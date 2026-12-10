@@ -36,10 +36,18 @@ Institutional entry points:
 - [Arabic institutional brief](INSTITUTIONAL_BRIEF_AR.md)
 - [Institutional brief](INSTITUTIONAL_BRIEF.md)
 - [Pilot design](PILOT_DESIGN.md)
-- [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail) is the
-  companion rail design, simulator, operations, and safety-case project. In this
-  repo, rail-related work is treated as governed enabling works and evidence,
-  not as a duplicated rail engineering stack.
+
+## How the projects work together
+
+Cylinder Seal contributes the economic and accountability models. These can assess whether work is funded, whether the evidence supports a wage instruction and whether a claimed public benefit was measured. [Civic-work system](docs/national-civic-work-system.md) · [Benefit auditing](docs/benefit-realization-and-claim-audit.md)
+
+- **EcoCollect** is the planned environmental service project. The proposed integration brings municipal work, material handoffs, reconciled payments and environmental outcomes into review.
+- **OpenSourceRail** supplies versioned railway plans, engineering quantities and lifecycle costs for screening related investment and enabling works. Its team owns the railway design and operating evidence. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
+- **OpenSourceDataCentre** supplies hosting and recovery plans for the workloads that process and retain approved economic and audit records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
+
+The first planned Baghdad case tests whether a civic-work assessment can be traced from an agreed service budget to verified delivery, confirmed settlement and a measured outcome. Those records keep the wage instruction, payment confirmation and benefit claim distinct.
+
+The local Baghdad public baseline now calls the civic-work intake reviewer to identify the records needed for that trace. [EcoCollect intake review](docs/ecocollect-intake-review.md)
 
 ![Cylinder Seal business value chain](docs/diagrams/business-value-chain-overview.svg)
 
