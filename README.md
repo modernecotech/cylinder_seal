@@ -16,7 +16,7 @@ Cylinder Seal contributes the economic and accountability models. These can asse
 - **OpenSourceRail** supplies versioned railway plans, engineering quantities and lifecycle costs for screening related investment and enabling works. Its team owns the railway design and operating evidence. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
 - **OpenSourceDataCentre** supplies hosting and recovery plans for the workloads that process and retain approved economic and audit records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
 
-The first planned Baghdad case tests whether a civic-work assessment can be traced from an agreed service budget to verified delivery, confirmed settlement and a measured outcome. Those records keep the wage instruction, payment confirmation and benefit claim distinct.
+**Try a funding decision in the Baghdad digital twin.** Allocate the same simulated budget to existing service, workshop rehabilitation or additional fleet and receiving capacity. Cut funding by 20%, then inspect the commitments, held invoices, dispute decisions and simulated settlements. The model uses Cylinder Seal’s weekly hours limit and verification requirement. [Run the comparison and inspect an order](https://github.com/modernecotech/EcoCollect/tree/main/twin)
 
 The local Baghdad public baseline now calls the civic-work intake reviewer to identify the records needed for that trace. [EcoCollect intake review](docs/ecocollect-intake-review.md)
 
