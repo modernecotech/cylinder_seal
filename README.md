@@ -41,7 +41,7 @@ Institutional entry points:
 
 Cylinder Seal contributes the economic and accountability models. These can assess whether work is funded, whether the evidence supports a wage instruction and whether a claimed public benefit was measured. [Civic-work system](docs/national-civic-work-system.md) · [Benefit auditing](docs/benefit-realization-and-claim-audit.md)
 
-- **EcoCollect** is the planned environmental service project. The proposed integration brings municipal work, material handoffs, reconciled payments and environmental outcomes into review.
+- **EcoCollect** is the planned environmental service project. The proposed integration brings municipal work, material handoffs, reconciled payments and environmental outcomes into review. [EcoCollect](https://github.com/modernecotech/EcoCollect)
 - **OpenSourceRail** supplies versioned railway plans, engineering quantities and lifecycle costs for screening related investment and enabling works. Its team owns the railway design and operating evidence. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
 - **OpenSourceDataCentre** supplies hosting and recovery plans for the workloads that process and retain approved economic and audit records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
 
