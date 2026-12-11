@@ -1,5 +1,7 @@
 # Pilot Design
 
+**Which pilot is this?** Samawah / Al-Muthanna is Cylinder Seal’s proposed civic-work and procurement pilot. Baghdad is the reference for the four-project environmental service case. The two proposals require their own local authority, funding and partner records. [Joint programme and Baghdad case](https://github.com/modernecotech/EcoCollect/blob/main/docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service)
+
 Cylinder Seal should move from national narrative to a bounded operating test:
 one minimum viable jurisdiction, one payment flow, one civic-work flow, one
 procurement flow, and one dashboard that records the evidence trail.

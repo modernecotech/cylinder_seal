@@ -1,37 +1,8 @@
 # Cylinder Seal
 
-Cylinder Seal is an evidence-based national economic operating model for Iraq,
-using digital transaction infrastructure to make capital allocation, public
-benefits, local production, civic work, ministry funding, credit, and citizen
-dividends measurable, auditable, and contestable.
+Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. Start with one public investment or civic-work commitment. Compare its funding, operating cost and expected benefit, then trace which assumptions and records support the decision.
 
-The strongest current claim is that Cylinder Seal has pilot-grade software and
-scenario engines for testing whether public spending, local production, civic
-work, capital allocation, benefits, taxes, credit, and citizen dividends can be
-measured, audited, contested, and governed before national-scale commitments are
-made.
-
-It is primarily a national economic-system proposal: a way to convert oil
-income, project finance, existing Iraqi facilities, Iraqi labor, domestic
-production, tourism, civic works, culture, and environmental repair into
-auditable cashflows and public benefits.
-
-The main subject is the economy. Oil income becomes productive capital; domestic
-industry, services, tourism, infrastructure, finance, and civic work create
-measured value; ministries are funded through explicit taxes, levies, and
-service contracts; citizens benefit through wages, services, credit access,
-civic-work income, domestic digital services, and equal dividends from audited
-surplus.
-
-The Cylinder Seal software sits behind that model as an evidence, settlement,
-and analytics layer. It is included to test how contracts, payments, invoices,
-local-content evidence, public transfers, tax flows, credit features, and
-dashboards could be measured. The code is a pilot-grade prototype, not the main
-claim of the repository. It is not production CBDC infrastructure, not an
-official Central Bank of Iraq project, and not an externally validated
-macroeconomic forecast.
-
-Institutional entry points:
+The project proposes ways to turn oil income and domestic production into services, wages and citizen dividends. Its pilot-grade software tests investment, taxation, credit, settlement and benefit accounting under stated assumptions. National adoption, official monetary infrastructure and independently validated economic forecasts remain outside the demonstrated scope.
 
 - [Arabic institutional brief](INSTITUTIONAL_BRIEF_AR.md)
 - [Institutional brief](INSTITUTIONAL_BRIEF.md)
