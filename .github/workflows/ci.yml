@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  civic-work-and-analytics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt
+          rustup default 1.100.0
+      - name: Check civic-work formatting
+        run: cargo fmt --check -p cs-civic-work
+      - name: Test civic-work contracts
+        run: cargo test --locked -p cs-civic-work
+      - name: Test analytics library
+        run: cargo test --locked -p cs-analytics --lib
