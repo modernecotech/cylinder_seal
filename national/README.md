@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+[**Who will maintain Iraq’s new equipment?**](upkeep/) compares seven rules in 16,383 local simulations. Of 16,128 intervention cases under stress, 713 funded renewal and upkeep. Only 507 also met the service, wage and power thresholds. [Decision brief](upkeep/output/pdf/iraq-upkeep.pdf) · [Compare the results](upkeep/data/summary.csv)
+
 [**Can Iraq afford to replace what it builds?**](renewal/) tests service contracts and programme size in 14,061 local simulations. Of 13,824 intervention cases under stress, 223 funded renewal and met the service and payment tests. All 223 deferred some upkeep. [Read the report](renewal/output/pdf/iraq-renewal.pdf) · [Explore the comparisons](renewal/data/summary.csv)
 
 [**Iraq’s investment choices under stress**](sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](sweep/output/pdf/iraq-transition.pdf) or [download the run records](sweep/data/runs.csv).

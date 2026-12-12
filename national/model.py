@@ -6,6 +6,7 @@ from collections import Counter
 from math import isclose
 from pathlib import Path
 
+import continuity
 import drivers
 import fiscal
 from delivery import deliver, settlement
@@ -245,6 +246,7 @@ def regions(d, year, city, sectors, plan, cost, service, households):
                 "wash",
                 "water_saved",
                 "process",
+                "visit_power",
                 "saving",
                 "solar",
                 "worker",
@@ -267,7 +269,7 @@ def regions(d, year, city, sectors, plan, cost, service, households):
                 "contract_m": sum(d.weights[k][name] * s["contract"] for k, s in sectors.items()),
                 "incremental_tax_m": amount["tax"],
                 "water_change_mm3": amount["wash"] - amount["water_saved"],
-                "load_change_gwh": amount["process"] - amount["saving"],
+                "load_change_gwh": amount["process"] - amount["saving"] + amount["visit_power"],
                 "pv_gwh": amount["solar"],
                 "city_cash_m": city["integrated_public_cash_usd"] / 1e6 if name == "Baghdad" else 0,
                 "household_change_m": part * households
@@ -310,6 +312,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         and options["performance"] > 0,
         "invalid scenario",
     )
+    if "continuity" in p:
+        continuity.validate(p["continuity"], d.industries, t["charge_usd_kwh"])
     state = initial(d)
     h = a["household"]
     output = {

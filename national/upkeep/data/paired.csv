@@ -1,0 +1,1981 @@
+package,limit_m,mode,control,metric,median_change,average_change,increased,decreased,unchanged
+All,65.0,renew_only,standard,unreplaced_m,0.0,-19.615854513416323,0,256,896
+All,65.0,renew_only,standard,maintenance_deferred_m,0.0,4.584449164301771,256,0,896
+All,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,1.2618595919464446,88,0,1064
+All,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,1152
+All,65.0,renew_only,standard,contract_m,0.0,32.88586222226146,256,0,896
+All,65.0,renew_only,standard,capital_m,0.0,-0.015482216912704731,0,4,1148
+All,65.0,renew_only,standard,extra_job_years,0.0,1783.1446233058039,256,0,896
+All,65.0,renew_only,standard,extra_bill_relief_m,0.0,0.6805963458391865,120,136,896
+All,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-16.19294962753664,0,256,896
+All,65.0,renew_only,standard,extra_imports_m,0.0,3.5581713055249162,208,48,896
+All,65.0,renew_only,standard,extra_access_pp,0.0,0.0009146672123022784,144,100,908
+Maintenance,65.0,renew_only,standard,unreplaced_m,0.0,-73.12499999999999,0,32,96
+Maintenance,65.0,renew_only,standard,maintenance_deferred_m,0.0,17.414042127682865,32,0,96
+Maintenance,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Maintenance,65.0,renew_only,standard,contract_m,0.0,164.00009835171986,32,0,96
+Maintenance,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,renew_only,standard,extra_job_years,0.0,7091.1019404620165,32,0,96
+Maintenance,65.0,renew_only,standard,extra_bill_relief_m,0.0,11.87387434239015,32,0,96
+Maintenance,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-73.56514995852694,0,32,96
+Maintenance,65.0,renew_only,standard,extra_imports_m,0.0,-9.549541023643087,4,28,96
+Maintenance,65.0,renew_only,standard,extra_access_pp,0.0,-3.5241810294600606e-06,0,32,96
+All,65.0,crews_only,standard,unreplaced_m,0.0,-5.677140695980155,4,36,1112
+All,65.0,crews_only,standard,maintenance_deferred_m,-186.94773320855032,-223.86785519602185,0,1152,0
+All,65.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-0.4119600126671136,12,468,672
+All,65.0,crews_only,standard,visit_contract_m,181.5793119304214,211.46165707508106,1152,0,0
+All,65.0,crews_only,standard,contract_m,16.04581324032955,70.50405407473716,920,232,0
+All,65.0,crews_only,standard,capital_m,0.0,7.5139553604676275,28,8,1116
+All,65.0,crews_only,standard,extra_job_years,5599.590335543267,7346.126896680387,1152,0,0
+All,65.0,crews_only,standard,extra_bill_relief_m,0.0,-3.6057288948473905,312,552,288
+All,65.0,crews_only,standard,extra_unmet_spending_m,-43.235694181144936,-60.472480040461996,0,1152,0
+All,65.0,crews_only,standard,extra_imports_m,-3.4894633605290437,-13.905063944768294,384,768,0
+All,65.0,crews_only,standard,extra_access_pp,0.0,9.819947587304922e-05,304,128,720
+Maintenance,65.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,65.0,crews_only,standard,maintenance_deferred_m,-132.65889294361855,-147.1459792465828,0,128,0
+Maintenance,65.0,crews_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,crews_only,standard,visit_contract_m,143.59714267547528,166.46683541278998,128,0,0
+Maintenance,65.0,crews_only,standard,contract_m,111.40690775817177,116.2949337770672,112,16,0
+Maintenance,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,crews_only,standard,extra_job_years,3324.6372403558344,3935.846061669581,128,0,0
+Maintenance,65.0,crews_only,standard,extra_bill_relief_m,0.7253632890380217,4.679273759746907,64,0,64
+Maintenance,65.0,crews_only,standard,extra_unmet_spending_m,-32.18950976129781,-38.92113449627573,0,128,0
+Maintenance,65.0,crews_only,standard,extra_imports_m,-30.205777395822224,-29.263497254097274,16,112,0
+Maintenance,65.0,crews_only,standard,extra_access_pp,0.0,0.0,0,0,128
+All,65.0,combined,standard,unreplaced_m,0.0,-25.339597315366504,4,292,856
+All,65.0,combined,standard,maintenance_deferred_m,-186.94773320855032,-223.86785519602185,0,1152,0
+All,65.0,combined,standard,unfunded_renewal_provision_m,0.0,0.845320303258646,68,440,644
+All,65.0,combined,standard,visit_contract_m,198.38628412741886,216.2758363037423,1152,0,0
+All,65.0,combined,standard,contract_m,27.44708934229712,105.34069620140279,980,172,0
+All,65.0,combined,standard,capital_m,0.0,7.4984731435549214,28,12,1112
+All,65.0,combined,standard,extra_job_years,6639.574632843025,9277.934982844308,1152,0,0
+All,65.0,combined,standard,extra_bill_relief_m,0.0,-2.999700720257556,328,552,272
+All,65.0,combined,standard,extra_unmet_spending_m,-51.629766155572725,-77.88423223192585,0,1152,0
+All,65.0,combined,standard,extra_imports_m,-2.567313056111743,-10.991061307088078,444,708,0
+All,65.0,combined,standard,extra_access_pp,0.0,0.0010140354090157672,336,220,596
+Maintenance,65.0,combined,standard,unreplaced_m,0.0,-73.12499999999999,0,32,96
+Maintenance,65.0,combined,standard,maintenance_deferred_m,-132.65889294361855,-147.1459792465828,0,128,0
+Maintenance,65.0,combined,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,combined,standard,visit_contract_m,172.81664864504455,186.1910524192889,128,0,0
+Maintenance,65.0,combined,standard,contract_m,155.24070035023647,294.4575233580123,112,16,0
+Maintenance,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,combined,standard,extra_job_years,4482.132358048111,11485.252813004132,128,0,0
+Maintenance,65.0,combined,standard,extra_bill_relief_m,5.095950749221483,17.09056083165858,80,0,48
+Maintenance,65.0,combined,standard,extra_unmet_spending_m,-39.859642102099315,-117.01094903892454,0,128,0
+Maintenance,65.0,combined,standard,extra_imports_m,-38.332309908430034,-42.42948000054275,16,112,0
+Maintenance,65.0,combined,standard,extra_access_pp,0.0,-3.5241810294600606e-06,0,32,96
+All,65.0,limited,standard,unreplaced_m,0.0,-25.339597315481026,4,292,856
+All,65.0,limited,standard,maintenance_deferred_m,-106.84206220222892,-103.50447117639978,8,1144,0
+All,65.0,limited,standard,unfunded_renewal_provision_m,0.0,1.827489653019845,76,424,652
+All,65.0,limited,standard,visit_contract_m,104.13996987018677,93.99102340104393,1152,0,0
+All,65.0,limited,standard,contract_m,9.825928466336453,29.240718747002656,804,348,0
+All,65.0,limited,standard,capital_m,0.0,7.4984731435549214,28,12,1112
+All,65.0,limited,standard,extra_job_years,4389.940742028877,6172.893721520468,1152,0,0
+All,65.0,limited,standard,extra_bill_relief_m,0.0,-2.064319235202615,328,552,272
+All,65.0,limited,standard,extra_unmet_spending_m,-36.16401180087996,-51.80575474419087,0,1152,0
+All,65.0,limited,standard,extra_imports_m,0.7616695845572394,8.964988466530208,596,556,0
+All,65.0,limited,standard,extra_access_pp,0.0,0.00101403605240487,336,212,604
+All,65.0,limited,combined,unreplaced_m,0.0,-1.1452448865788432e-10,0,0,1152
+All,65.0,limited,combined,maintenance_deferred_m,74.85770739754639,120.36338401962206,880,0,272
+All,65.0,limited,combined,unfunded_renewal_provision_m,0.0,0.9821693497611991,104,0,1048
+All,65.0,limited,combined,visit_contract_m,-85.30159995005735,-122.28481290269838,0,880,272
+All,65.0,limited,combined,contract_m,-40.612986679265504,-76.09997745440015,40,840,272
+All,65.0,limited,combined,capital_m,0.0,0.0,0,0,1152
+All,65.0,limited,combined,extra_job_years,-1729.2980991201475,-3105.041261323841,0,880,272
+All,65.0,limited,combined,extra_bill_relief_m,0.0,0.9353814850549413,456,104,592
+All,65.0,limited,combined,extra_unmet_spending_m,14.0052653040093,26.078477487734972,880,0,272
+All,65.0,limited,combined,extra_imports_m,10.925710818533844,19.956049773618286,816,64,272
+All,65.0,limited,combined,extra_access_pp,0.0,6.433891027970675e-10,8,8,1136
+Maintenance,65.0,limited,standard,unreplaced_m,0.0,-73.12499999999999,0,32,96
+Maintenance,65.0,limited,standard,maintenance_deferred_m,-60.70516867052968,-66.60585495519788,0,128,0
+Maintenance,65.0,limited,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,standard,visit_contract_m,107.41403387113951,89.54290326962699,128,0,0
+Maintenance,65.0,limited,standard,contract_m,20.859356247857853,197.8093742083504,100,28,0
+Maintenance,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,standard,extra_job_years,2786.7991148289293,9811.869724853022,128,0,0
+Maintenance,65.0,limited,standard,extra_bill_relief_m,5.095950749221483,17.09056083165858,80,0,48
+Maintenance,65.0,limited,standard,extra_unmet_spending_m,-28.3217167673738,-102.45251617200643,0,128,0
+Maintenance,65.0,limited,standard,extra_imports_m,-5.14076966153516,-15.045837741459309,32,96,0
+Maintenance,65.0,limited,standard,extra_access_pp,0.0,-3.5241810294600606e-06,0,32,96
+Maintenance,65.0,limited,combined,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,combined,maintenance_deferred_m,54.50217897825421,80.54012429138491,96,0,32
+Maintenance,65.0,limited,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,combined,visit_contract_m,-65.40261477390504,-96.64814914966189,0,96,32
+Maintenance,65.0,limited,combined,contract_m,-65.4026147739051,-96.64814914966189,0,96,32
+Maintenance,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,combined,extra_job_years,-1132.3923990922049,-1673.3830881511094,0,96,32
+Maintenance,65.0,limited,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Maintenance,65.0,limited,combined,extra_unmet_spending_m,9.851813872111961,14.55843286691811,96,0,32
+Maintenance,65.0,limited,combined,extra_imports_m,18.530740852613235,27.383642259083445,96,0,32
+Maintenance,65.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+All,65.0,reserve,standard,unreplaced_m,0.0,-25.339597315366504,4,292,856
+All,65.0,reserve,standard,maintenance_deferred_m,-186.94773320855032,-223.92490514388172,0,1152,0
+All,65.0,reserve,standard,unfunded_renewal_provision_m,0.0,0.845320303258646,68,440,644
+All,65.0,reserve,standard,visit_contract_m,198.38628412741886,216.33389891498712,1152,0,0
+All,65.0,reserve,standard,contract_m,27.44708934229712,105.33554161111348,980,172,0
+All,65.0,reserve,standard,capital_m,0.0,7.230064608477019,28,20,1104
+All,65.0,reserve,standard,extra_job_years,6633.907012742013,9274.534972794027,1152,0,0
+All,65.0,reserve,standard,extra_bill_relief_m,0.0,-2.991462410070012,332,552,268
+All,65.0,reserve,standard,extra_unmet_spending_m,-51.629766155572725,-77.85692692783475,0,1152,0
+All,65.0,reserve,standard,extra_imports_m,-2.567313056111743,-10.94427212241668,444,708,0
+All,65.0,reserve,standard,extra_access_pp,0.0,0.0010125186187456068,336,224,592
+All,65.0,reserve,combined,unreplaced_m,0.0,-1.603655480014115e-16,0,0,1152
+All,65.0,reserve,combined,maintenance_deferred_m,0.0,-0.05704994785987917,0,2,1150
+All,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,1152
+All,65.0,reserve,combined,visit_contract_m,0.0,0.05806261124478329,2,6,1144
+All,65.0,reserve,combined,contract_m,0.0,-0.005154590289299123,2,6,1144
+All,65.0,reserve,combined,capital_m,0.0,-0.2684085350779021,0,8,1144
+All,65.0,reserve,combined,extra_job_years,0.0,-3.4000100502808994,0,8,1144
+All,65.0,reserve,combined,extra_bill_relief_m,0.0,0.008238310187544513,8,0,1144
+All,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.02730530409110088,8,0,1144
+All,65.0,reserve,combined,extra_imports_m,0.0,0.04678918467139839,8,0,1144
+All,65.0,reserve,combined,extra_access_pp,0.0,-1.5167902701602854e-06,0,4,1148
+Maintenance,65.0,reserve,standard,unreplaced_m,0.0,-73.12499999999999,0,32,96
+Maintenance,65.0,reserve,standard,maintenance_deferred_m,-132.65889294361855,-147.1459792465828,0,128,0
+Maintenance,65.0,reserve,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,standard,visit_contract_m,172.81664864504455,186.1910524192889,128,0,0
+Maintenance,65.0,reserve,standard,contract_m,155.24070035023647,294.4575233580123,112,16,0
+Maintenance,65.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,standard,extra_job_years,4482.132358048111,11485.252813004132,128,0,0
+Maintenance,65.0,reserve,standard,extra_bill_relief_m,5.095950749221483,17.09056083165858,80,0,48
+Maintenance,65.0,reserve,standard,extra_unmet_spending_m,-39.859642102099315,-117.01094903892454,0,128,0
+Maintenance,65.0,reserve,standard,extra_imports_m,-38.332309908430034,-42.42948000054275,16,112,0
+Maintenance,65.0,reserve,standard,extra_access_pp,0.0,-3.5241810294600606e-06,0,32,96
+Maintenance,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Maintenance,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+All,65.0,deposits_first,standard,unreplaced_m,0.0,-25.339597315366504,4,292,856
+All,65.0,deposits_first,standard,maintenance_deferred_m,-186.94773320855032,-223.86785519602185,0,1152,0
+All,65.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,0.845320303258646,68,440,644
+All,65.0,deposits_first,standard,visit_contract_m,198.38628412741886,216.2758363037423,1152,0,0
+All,65.0,deposits_first,standard,contract_m,27.447089342297062,105.34069620140279,980,172,0
+All,65.0,deposits_first,standard,capital_m,0.0,7.4984731435549214,28,12,1112
+All,65.0,deposits_first,standard,extra_job_years,6639.574632843025,9277.934982844308,1152,0,0
+All,65.0,deposits_first,standard,extra_bill_relief_m,0.0,-2.999700720257556,328,552,272
+All,65.0,deposits_first,standard,extra_unmet_spending_m,-51.629766155572725,-77.8842322319257,0,1152,0
+All,65.0,deposits_first,standard,extra_imports_m,-2.567313056111743,-10.991061307088078,444,708,0
+All,65.0,deposits_first,standard,extra_access_pp,0.0,0.0010140354090157672,336,220,596
+All,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,contract_m,0.0,3.824101529264428e-15,0,0,1152
+All,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,1.5158245029548803e-13,0,0,1152
+All,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,1152
+All,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,1152
+Maintenance,65.0,deposits_first,standard,unreplaced_m,0.0,-73.12499999999999,0,32,96
+Maintenance,65.0,deposits_first,standard,maintenance_deferred_m,-132.65889294361855,-147.1459792465828,0,128,0
+Maintenance,65.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,standard,visit_contract_m,172.81664864504455,186.1910524192889,128,0,0
+Maintenance,65.0,deposits_first,standard,contract_m,155.24070035023647,294.45752335801234,112,16,0
+Maintenance,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,standard,extra_job_years,4482.132358048111,11485.252813004132,128,0,0
+Maintenance,65.0,deposits_first,standard,extra_bill_relief_m,5.095950749221483,17.09056083165858,80,0,48
+Maintenance,65.0,deposits_first,standard,extra_unmet_spending_m,-39.859642102099315,-117.01094903892454,0,128,0
+Maintenance,65.0,deposits_first,standard,extra_imports_m,-38.332309908430034,-42.42948000054275,16,112,0
+Maintenance,65.0,deposits_first,standard,extra_access_pp,0.0,-3.5241810294600606e-06,0,32,96
+Maintenance,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,contract_m,0.0,3.197442310920451e-14,0,0,128
+Maintenance,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Maintenance,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+All,130.0,renew_only,standard,unreplaced_m,0.0,-36.11808169275472,0,256,896
+All,130.0,renew_only,standard,maintenance_deferred_m,0.0,8.002806051527392,254,2,896
+All,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,4.061324810310607,116,8,1028
+All,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,1152
+All,130.0,renew_only,standard,contract_m,0.0,57.87437089131098,254,2,896
+All,130.0,renew_only,standard,capital_m,0.0,-3.6424670476859564,12,76,1064
+All,130.0,renew_only,standard,extra_job_years,0.0,3189.969836737453,256,0,896
+All,130.0,renew_only,standard,extra_bill_relief_m,0.0,1.3578655612622041,108,148,896
+All,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-29.02864477214852,0,256,896
+All,130.0,renew_only,standard,extra_imports_m,0.0,7.002001643895761,226,30,896
+All,130.0,renew_only,standard,extra_access_pp,0.0,0.0014468072870629988,144,104,904
+Maintenance,130.0,renew_only,standard,unreplaced_m,0.0,-146.24999999999997,0,32,96
+Maintenance,130.0,renew_only,standard,maintenance_deferred_m,0.0,35.43871026464762,32,0,96
+Maintenance,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,18.430843815104886,12,0,116
+Maintenance,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Maintenance,130.0,renew_only,standard,contract_m,0.0,308.56819380457335,32,0,96
+Maintenance,130.0,renew_only,standard,capital_m,0.0,-3.685417924262154,0,8,120
+Maintenance,130.0,renew_only,standard,extra_job_years,0.0,14399.871147929603,32,0,96
+Maintenance,130.0,renew_only,standard,extra_bill_relief_m,0.0,23.555695064783926,32,0,96
+Maintenance,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-148.75005813492965,0,32,96
+Maintenance,130.0,renew_only,standard,extra_imports_m,0.0,-9.76239383596976,12,20,96
+Maintenance,130.0,renew_only,standard,extra_access_pp,0.0,-6.988579420406926e-06,0,32,96
+All,130.0,crews_only,standard,unreplaced_m,0.0,-11.510323741897174,6,40,1106
+All,130.0,crews_only,standard,maintenance_deferred_m,-309.64864239092475,-396.79426002301676,0,1120,32
+All,130.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-4.1815111470419115,31,526,595
+All,130.0,crews_only,standard,visit_contract_m,314.7538686896521,370.514707335153,1120,0,32
+All,130.0,crews_only,standard,contract_m,27.972151961164457,119.28435691091669,878,242,32
+All,130.0,crews_only,standard,capital_m,0.0,15.4178965376367,36,12,1104
+All,130.0,crews_only,standard,extra_job_years,10250.13543398492,13355.451481874785,1120,0,32
+All,130.0,crews_only,standard,extra_bill_relief_m,0.0,-6.891740670821012,304,532,316
+All,130.0,crews_only,standard,extra_unmet_spending_m,-79.51022906748403,-109.64316500588757,0,1120,32
+All,130.0,crews_only,standard,extra_imports_m,-6.579720634952537,-23.116847509792112,378,742,32
+All,130.0,crews_only,standard,extra_access_pp,0.0,0.00019869903950580432,294,178,680
+Maintenance,130.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,130.0,crews_only,standard,maintenance_deferred_m,-254.93774745722948,-269.4332762046749,0,128,0
+Maintenance,130.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-14.382212562499351,6,14,108
+Maintenance,130.0,crews_only,standard,visit_contract_m,253.85423710201013,298.49759704055026,128,0,0
+Maintenance,130.0,crews_only,standard,contract_m,148.61284225451004,216.71292569284304,112,16,0
+Maintenance,130.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Maintenance,130.0,crews_only,standard,extra_job_years,6036.8761663250625,7220.1520275888615,128,0,0
+Maintenance,130.0,crews_only,standard,extra_bill_relief_m,1.4513869141919145,9.801661071916847,64,0,64
+Maintenance,130.0,crews_only,standard,extra_unmet_spending_m,-52.52082264716228,-72.61698371193677,0,128,0
+Maintenance,130.0,crews_only,standard,extra_imports_m,-31.806975499450346,-55.631933828608226,16,112,0
+Maintenance,130.0,crews_only,standard,extra_access_pp,0.0,-2.43087556667243e-07,0,8,120
+All,130.0,combined,standard,unreplaced_m,0.0,-47.70232012041562,6,296,850
+All,130.0,combined,standard,maintenance_deferred_m,-296.6861026195982,-395.3817413877412,0,1120,32
+All,130.0,combined,standard,unfunded_renewal_provision_m,0.0,-0.5155422670779748,81,496,575
+All,130.0,combined,standard,visit_contract_m,316.96927913201847,377.2220576128085,1120,0,32
+All,130.0,combined,standard,contract_m,48.29660146215633,179.79760844249415,926,194,32
+All,130.0,combined,standard,capital_m,0.0,11.775429489950746,48,88,1016
+All,130.0,combined,standard,extra_job_years,11966.891063431278,16761.52010631386,1120,0,32
+All,130.0,combined,standard,extra_bill_relief_m,0.0,-5.669081471077818,320,532,300
+All,130.0,combined,standard,extra_unmet_spending_m,-96.7285750368228,-140.4166602250527,0,1120,32
+All,130.0,combined,standard,extra_imports_m,-5.07809238826303,-17.039590649942497,430,690,32
+All,130.0,combined,standard,extra_access_pp,0.0,0.0016463701434501822,326,246,580
+Maintenance,130.0,combined,standard,unreplaced_m,0.0,-146.24999999999997,0,32,96
+Maintenance,130.0,combined,standard,maintenance_deferred_m,-254.17100106584562,-262.45268510851184,0,128,0
+Maintenance,130.0,combined,standard,unfunded_renewal_provision_m,0.0,1.6002887220714823,14,10,104
+Maintenance,130.0,combined,standard,visit_contract_m,253.85423710201013,329.5191813496769,128,0,0
+Maintenance,130.0,combined,standard,contract_m,148.61284225451004,547.9120606313878,112,16,0
+Maintenance,130.0,combined,standard,capital_m,0.0,-3.685417924262154,0,8,120
+Maintenance,130.0,combined,standard,extra_job_years,8127.300955305807,22399.268515592586,128,0,0
+Maintenance,130.0,combined,standard,extra_bill_relief_m,10.194865367926091,34.53688140485765,80,0,48
+Maintenance,130.0,combined,standard,extra_unmet_spending_m,-79.65136358773816,-229.32600157367028,0,128,0
+Maintenance,130.0,combined,standard,extra_imports_m,-31.806975499450346,-71.27280776506859,16,112,0
+Maintenance,130.0,combined,standard,extra_access_pp,0.0,-7.269057651589084e-06,0,36,92
+All,130.0,limited,standard,unreplaced_m,0.0,-46.433599347246314,6,296,850
+All,130.0,limited,standard,maintenance_deferred_m,-106.95025954511155,-103.00812417044492,30,1090,32
+All,130.0,limited,standard,unfunded_renewal_provision_m,0.0,2.7941753663735143,88,446,618
+All,130.0,limited,standard,visit_contract_m,98.8810837737871,95.7832968372405,1120,0,32
+All,130.0,limited,standard,contract_m,13.51701590156766,43.09761324606413,685,435,32
+All,130.0,limited,standard,capital_m,0.0,10.963166306615712,48,88,1016
+All,130.0,limited,standard,extra_job_years,5501.647395004518,8528.427490447499,1120,0,32
+All,130.0,limited,standard,extra_bill_relief_m,0.0,-1.4134290646996222,316,536,300
+All,130.0,limited,standard,extra_unmet_spending_m,-43.98748129038722,-73.02638994720809,0,1120,32
+All,130.0,limited,standard,extra_imports_m,7.390599547674356,16.592045693627863,688,432,32
+All,130.0,limited,standard,extra_access_pp,0.0,0.0016416670175043078,326,216,610
+All,130.0,limited,combined,unreplaced_m,0.0,1.2687207731692973,36,0,1116
+All,130.0,limited,combined,maintenance_deferred_m,225.08184594668717,292.3736172172963,1062,0,90
+All,130.0,limited,combined,unfunded_renewal_provision_m,0.0,3.3097176334514895,388,17,747
+All,130.0,limited,combined,visit_contract_m,-207.37199678188549,-281.43876077556797,0,1062,90
+All,130.0,limited,combined,contract_m,-53.1642582549639,-136.69999519643,132,930,90
+All,130.0,limited,combined,capital_m,0.0,-0.8122631833350344,4,8,1140
+All,130.0,limited,combined,extra_job_years,-5296.6991598419845,-8233.092615866359,0,1062,90
+All,130.0,limited,combined,extra_bill_relief_m,0.0,4.2556524063781955,510,200,442
+All,130.0,limited,combined,extra_unmet_spending_m,43.93682477556831,67.39027027784462,1060,2,90
+All,130.0,limited,combined,extra_imports_m,14.61561453674949,33.631636343570364,858,204,90
+All,130.0,limited,combined,extra_access_pp,0.0,-4.703125945874292e-06,64,72,1016
+Maintenance,130.0,limited,standard,unreplaced_m,0.0,-146.24999999999997,0,32,96
+Maintenance,130.0,limited,standard,maintenance_deferred_m,-54.596802395244694,-68.26956078343183,12,116,0
+Maintenance,130.0,limited,standard,unfunded_renewal_provision_m,0.0,-1.2210861007350522,8,14,106
+Maintenance,130.0,limited,standard,visit_contract_m,99.74802725225234,96.9580259970074,128,0,0
+Maintenance,130.0,limited,standard,contract_m,31.649012242367576,320.2348634525427,100,28,0
+Maintenance,130.0,limited,standard,capital_m,0.0,-3.685417924262154,0,8,120
+Maintenance,130.0,limited,standard,extra_job_years,2609.7314536813647,18268.889245799335,128,0,0
+Maintenance,130.0,limited,standard,extra_bill_relief_m,10.194865367926091,34.33372257352667,80,0,48
+Maintenance,130.0,limited,standard,extra_unmet_spending_m,-31.29029347260257,-193.18854309512642,0,128,0
+Maintenance,130.0,limited,standard,extra_imports_m,-5.623914427502314,-7.375703223310893,32,96,0
+Maintenance,130.0,limited,standard,extra_access_pp,0.0,-7.269057651589084e-06,0,36,92
+Maintenance,130.0,limited,combined,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,130.0,limited,combined,maintenance_deferred_m,128.42184154146483,194.18312432508003,112,0,16
+Maintenance,130.0,limited,combined,unfunded_renewal_provision_m,0.0,-2.8213748228065345,6,8,114
+Maintenance,130.0,limited,combined,visit_contract_m,-154.10620984975776,-232.5611553526695,0,112,16
+Maintenance,130.0,limited,combined,contract_m,-154.10620984975776,-227.67719717884506,0,112,16
+Maintenance,130.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Maintenance,130.0,limited,combined,extra_job_years,-2668.22207782045,-4130.379269793251,0,112,16
+Maintenance,130.0,limited,combined,extra_bill_relief_m,0.0,-0.20315883133098644,0,30,98
+Maintenance,130.0,limited,combined,extra_unmet_spending_m,23.21353207705579,36.13745847854386,112,0,16
+Maintenance,130.0,limited,combined,extra_imports_m,43.66342612410517,63.8971045417577,112,0,16
+Maintenance,130.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+All,130.0,reserve,standard,unreplaced_m,0.0,-51.226941341087105,10,353,789
+All,130.0,reserve,standard,maintenance_deferred_m,-359.70432187705444,-424.6268447397976,0,1120,32
+All,130.0,reserve,standard,unfunded_renewal_provision_m,0.0,-4.159292784873127,80,516,556
+All,130.0,reserve,standard,visit_contract_m,377.8893947777216,403.3902421111527,1120,0,32
+All,130.0,reserve,standard,contract_m,45.593977794831744,179.19954099222682,928,192,32
+All,130.0,reserve,standard,capital_m,0.0,-15.439622067209083,46,220,886
+All,130.0,reserve,standard,extra_job_years,11783.215370002203,16577.53700816417,1098,22,32
+All,130.0,reserve,standard,extra_bill_relief_m,0.0,-4.539823387317277,388,512,252
+All,130.0,reserve,standard,extra_unmet_spending_m,-97.33444167509333,-139.34091208017986,20,1100,32
+All,130.0,reserve,standard,extra_imports_m,-4.785650492551213,-11.339597885057136,458,662,32
+All,130.0,reserve,standard,extra_access_pp,0.0,0.0009745913609300817,358,296,498
+All,130.0,reserve,combined,unreplaced_m,0.0,-3.5246212206714898,8,69,1075
+All,130.0,reserve,combined,maintenance_deferred_m,0.0,-29.245103352056347,0,154,998
+All,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-3.643750517795152,3,60,1089
+All,130.0,reserve,combined,visit_contract_m,0.0,26.168184498344264,147,25,980
+All,130.0,reserve,combined,contract_m,0.0,-0.5980674502673252,68,104,980
+All,130.0,reserve,combined,capital_m,0.0,-27.21505155715983,0,172,980
+All,130.0,reserve,combined,extra_job_years,0.0,-183.98309814968928,57,115,980
+All,130.0,reserve,combined,extra_bill_relief_m,0.0,1.1292580837605406,126,46,980
+All,130.0,reserve,combined,extra_unmet_spending_m,0.0,1.0757481448728374,116,56,980
+All,130.0,reserve,combined,extra_imports_m,0.0,5.699992764885362,148,24,980
+All,130.0,reserve,combined,extra_access_pp,0.0,-0.0006717787825201004,64,90,998
+Maintenance,130.0,reserve,standard,unreplaced_m,0.0,-150.66327571556687,0,40,88
+Maintenance,130.0,reserve,standard,maintenance_deferred_m,-255.07510176872222,-292.68024714985023,0,128,0
+Maintenance,130.0,reserve,standard,unfunded_renewal_provision_m,0.0,0.6701503592941378,14,12,102
+Maintenance,130.0,reserve,standard,visit_contract_m,332.0529179988868,360.60150063708414,128,0,0
+Maintenance,130.0,reserve,standard,contract_m,143.21637836972172,540.9643607080284,112,16,0
+Maintenance,130.0,reserve,standard,capital_m,0.0,-52.79549009154262,0,32,96
+Maintenance,130.0,reserve,standard,extra_job_years,7781.40100450255,21840.953646992013,124,4,0
+Maintenance,130.0,reserve,standard,extra_bill_relief_m,6.135985063931955,31.833171609059708,80,8,40
+Maintenance,130.0,reserve,standard,extra_unmet_spending_m,-77.91830601358743,-220.673798590542,4,124,0
+Maintenance,130.0,reserve,standard,extra_imports_m,-23.456398631533375,-57.259682989510566,22,106,0
+Maintenance,130.0,reserve,standard,extra_access_pp,0.0,-6.495595362830675e-06,14,36,78
+Maintenance,130.0,reserve,combined,unreplaced_m,0.0,-4.413275715566908,0,12,116
+Maintenance,130.0,reserve,combined,maintenance_deferred_m,0.0,-30.22756204133837,0,32,96
+Maintenance,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-0.9301383627773445,2,8,118
+Maintenance,130.0,reserve,combined,visit_contract_m,0.0,31.08231928740727,30,2,96
+Maintenance,130.0,reserve,combined,contract_m,0.0,-6.947699923359352,10,22,96
+Maintenance,130.0,reserve,combined,capital_m,0.0,-49.110072167280464,0,32,96
+Maintenance,130.0,reserve,combined,extra_job_years,0.0,-558.3148686005734,8,24,96
+Maintenance,130.0,reserve,combined,extra_bill_relief_m,0.0,-2.7037097957979475,0,32,96
+Maintenance,130.0,reserve,combined,extra_unmet_spending_m,0.0,8.65220298312829,30,2,96
+Maintenance,130.0,reserve,combined,extra_imports_m,0.0,14.013124775558026,32,0,96
+Maintenance,130.0,reserve,combined,extra_access_pp,0.0,7.734622887584086e-07,26,0,102
+All,130.0,deposits_first,standard,unreplaced_m,0.0,-47.70232012041562,6,296,850
+All,130.0,deposits_first,standard,maintenance_deferred_m,-296.6861026195982,-395.0410126895178,0,1120,32
+All,130.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-0.9244163971137029,70,500,582
+All,130.0,deposits_first,standard,visit_contract_m,316.96927913201847,376.8131831749403,1120,0,32
+All,130.0,deposits_first,standard,contract_m,48.29660146215633,179.79760844249412,926,194,32
+All,130.0,deposits_first,standard,capital_m,0.0,11.775429489950746,48,88,1016
+All,130.0,deposits_first,standard,extra_job_years,11966.891063431278,16745.85441903922,1120,0,32
+All,130.0,deposits_first,standard,extra_bill_relief_m,0.0,-5.669081391041389,320,532,300
+All,130.0,deposits_first,standard,extra_unmet_spending_m,-96.7285750368228,-140.28036882579968,0,1120,32
+All,130.0,deposits_first,standard,extra_imports_m,-5.07809238826303,-17.107736389587117,430,690,32
+All,130.0,deposits_first,standard,extra_access_pp,0.0,0.0016463701434501822,326,246,580
+All,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,1152
+All,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.3407286982234575,13,0,1139
+All,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,-0.40887413003572814,0,13,1139
+All,130.0,deposits_first,combined,visit_contract_m,0.0,-0.4088744378681493,0,13,1139
+All,130.0,deposits_first,combined,contract_m,0.0,-5.156369158814616e-15,0,0,1152
+All,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,1152
+All,130.0,deposits_first,combined,extra_job_years,0.0,-15.66568727464053,0,13,1139
+All,130.0,deposits_first,combined,extra_bill_relief_m,0.0,8.003642938526747e-08,2,0,1150
+All,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.1362913992530063,13,0,1139
+All,130.0,deposits_first,combined,extra_imports_m,0.0,-0.0681457396446174,0,13,1139
+All,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,1152
+Maintenance,130.0,deposits_first,standard,unreplaced_m,0.0,-146.24999999999997,0,32,96
+Maintenance,130.0,deposits_first,standard,maintenance_deferred_m,-254.17100106584562,-259.96525292738136,0,128,0
+Maintenance,130.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-1.384629895285107,8,14,106
+Maintenance,130.0,deposits_first,standard,visit_contract_m,253.85423710201013,326.5342627323203,128,0,0
+Maintenance,130.0,deposits_first,standard,contract_m,148.61284225451004,547.9120606313878,112,16,0
+Maintenance,130.0,deposits_first,standard,capital_m,0.0,-3.685417924262154,0,8,120
+Maintenance,130.0,deposits_first,standard,extra_job_years,8127.300955305807,22284.903817609593,128,0,0
+Maintenance,130.0,deposits_first,standard,extra_bill_relief_m,10.194865367926091,34.53688140485765,80,0,48
+Maintenance,130.0,deposits_first,standard,extra_unmet_spending_m,-79.51022906748403,-228.3310287012182,0,128,0
+Maintenance,130.0,deposits_first,standard,extra_imports_m,-31.806975499450346,-71.77029420129406,16,112,0
+Maintenance,130.0,deposits_first,standard,extra_access_pp,0.0,-7.269057651589084e-06,0,36,92
+Maintenance,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Maintenance,130.0,deposits_first,combined,maintenance_deferred_m,0.0,2.487432181130491,8,0,120
+Maintenance,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,-2.9849186173565894,0,8,120
+Maintenance,130.0,deposits_first,combined,visit_contract_m,0.0,-2.984918617356591,0,8,120
+Maintenance,130.0,deposits_first,combined,contract_m,0.0,1.5987211554602254e-14,0,0,128
+Maintenance,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Maintenance,130.0,deposits_first,combined,extra_job_years,0.0,-114.36469798299368,0,8,120
+Maintenance,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Maintenance,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.994972872452081,8,0,120
+Maintenance,130.0,deposits_first,combined,extra_imports_m,0.0,-0.49748643622547206,0,8,120
+Maintenance,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+Cooling,65.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+Cooling,65.0,crews_only,standard,unreplaced_m,0.0,-51.070565701749246,0,28,100
+Cooling,65.0,crews_only,standard,maintenance_deferred_m,-206.5799380953053,-241.39120763470555,0,128,0
+Cooling,65.0,crews_only,standard,unfunded_renewal_provision_m,0.0,27.00362684386583,12,0,116
+Cooling,65.0,crews_only,standard,visit_contract_m,235.89658982044233,242.63178141714903,128,0,0
+Cooling,65.0,crews_only,standard,contract_m,144.62961724620783,227.5518837283036,120,8,0
+Cooling,65.0,crews_only,standard,capital_m,0.0,67.64062499999999,28,0,100
+Cooling,65.0,crews_only,standard,extra_job_years,5763.80050995294,8570.897512008494,128,0,0
+Cooling,65.0,crews_only,standard,extra_bill_relief_m,4.773769579665012,7.547322465666735,112,16,0
+Cooling,65.0,crews_only,standard,extra_unmet_spending_m,-55.49533704147689,-83.61663011552673,0,128,0
+Cooling,65.0,crews_only,standard,extra_imports_m,-41.16854286391754,-49.74894262445059,4,124,0
+Cooling,65.0,crews_only,standard,extra_access_pp,0.0,-1.7042845568276954e-06,0,28,100
+Cooling,65.0,combined,standard,unreplaced_m,0.0,-51.070565701749246,0,28,100
+Cooling,65.0,combined,standard,maintenance_deferred_m,-206.5799380953053,-241.39120763470555,0,128,0
+Cooling,65.0,combined,standard,unfunded_renewal_provision_m,0.0,27.00362684386583,12,0,116
+Cooling,65.0,combined,standard,visit_contract_m,235.89658982044233,242.63178141714903,128,0,0
+Cooling,65.0,combined,standard,contract_m,144.62961724620783,227.5518837283036,120,8,0
+Cooling,65.0,combined,standard,capital_m,0.0,67.64062499999999,28,0,100
+Cooling,65.0,combined,standard,extra_job_years,5763.80050995294,8570.897512008494,128,0,0
+Cooling,65.0,combined,standard,extra_bill_relief_m,4.773769579665012,7.547322465666735,112,16,0
+Cooling,65.0,combined,standard,extra_unmet_spending_m,-55.49533704147689,-83.61663011552673,0,128,0
+Cooling,65.0,combined,standard,extra_imports_m,-41.16854286391754,-49.74894262445059,4,124,0
+Cooling,65.0,combined,standard,extra_access_pp,0.0,-1.7042845568276954e-06,0,28,100
+Cooling,65.0,limited,standard,unreplaced_m,0.0,-51.070565701749246,0,28,100
+Cooling,65.0,limited,standard,maintenance_deferred_m,-97.8644469682504,-94.65339420517064,8,120,0
+Cooling,65.0,limited,standard,unfunded_renewal_provision_m,0.0,27.00362684386583,12,0,116
+Cooling,65.0,limited,standard,visit_contract_m,117.02274006179425,98.0318482466454,128,0,0
+Cooling,65.0,limited,standard,contract_m,26.35603088907893,122.49170564719115,96,32,0
+Cooling,65.0,limited,standard,capital_m,0.0,67.64062499999999,28,0,100
+Cooling,65.0,limited,standard,extra_job_years,3844.0321325780824,5236.933927172096,128,0,0
+Cooling,65.0,limited,standard,extra_bill_relief_m,3.9331707787518875,5.035406773584115,112,16,0
+Cooling,65.0,limited,standard,extra_unmet_spending_m,-38.34082232952642,-52.09923123533713,0,128,0
+Cooling,65.0,limited,standard,extra_imports_m,-4.057745860394789,-18.787423079389555,32,96,0
+Cooling,65.0,limited,standard,extra_access_pp,0.0,-1.7042845568276954e-06,0,28,100
+Cooling,65.0,limited,combined,unreplaced_m,0.0,4.440892098500626e-16,0,0,128
+Cooling,65.0,limited,combined,maintenance_deferred_m,104.85792745260255,146.7378134295349,112,0,16
+Cooling,65.0,limited,combined,unfunded_renewal_provision_m,0.0,-1.7763568394002505e-15,0,0,128
+Cooling,65.0,limited,combined,visit_contract_m,-115.61134975864809,-144.59993317050362,0,112,16
+Cooling,65.0,limited,combined,contract_m,-81.04865008634346,-105.06017808111244,0,112,16
+Cooling,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Cooling,65.0,limited,combined,extra_job_years,-2178.6513349739835,-3333.963584836398,0,112,16
+Cooling,65.0,limited,combined,extra_bill_relief_m,0.0,-2.51191569208262,48,48,32
+Cooling,65.0,limited,combined,extra_unmet_spending_m,18.954056496841076,31.517398880189603,112,0,16
+Cooling,65.0,limited,combined,extra_imports_m,23.89409960865305,30.961519545061037,112,0,16
+Cooling,65.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+Cooling,65.0,reserve,standard,unreplaced_m,0.0,-51.070565701749246,0,28,100
+Cooling,65.0,reserve,standard,maintenance_deferred_m,-206.5799380953053,-241.39120763470555,0,128,0
+Cooling,65.0,reserve,standard,unfunded_renewal_provision_m,0.0,27.00362684386583,12,0,116
+Cooling,65.0,reserve,standard,visit_contract_m,235.89658982044233,242.63178141714903,128,0,0
+Cooling,65.0,reserve,standard,contract_m,144.62961724620783,227.5518837283036,120,8,0
+Cooling,65.0,reserve,standard,capital_m,0.0,67.64062499999999,28,0,100
+Cooling,65.0,reserve,standard,extra_job_years,5763.80050995294,8570.897512008494,128,0,0
+Cooling,65.0,reserve,standard,extra_bill_relief_m,4.773769579665012,7.547322465666735,112,16,0
+Cooling,65.0,reserve,standard,extra_unmet_spending_m,-55.49533704147689,-83.61663011552673,0,128,0
+Cooling,65.0,reserve,standard,extra_imports_m,-41.16854286391754,-49.74894262445059,4,124,0
+Cooling,65.0,reserve,standard,extra_access_pp,0.0,-1.7042845568276954e-06,0,28,100
+Cooling,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Cooling,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,standard,unreplaced_m,0.0,-51.070565701749246,0,28,100
+Cooling,65.0,deposits_first,standard,maintenance_deferred_m,-206.5799380953053,-241.39120763470555,0,128,0
+Cooling,65.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,27.00362684386583,12,0,116
+Cooling,65.0,deposits_first,standard,visit_contract_m,235.89658982044233,242.63178141714903,128,0,0
+Cooling,65.0,deposits_first,standard,contract_m,144.62961724620783,227.5518837283036,120,8,0
+Cooling,65.0,deposits_first,standard,capital_m,0.0,67.64062499999999,28,0,100
+Cooling,65.0,deposits_first,standard,extra_job_years,5763.80050995294,8570.897512008494,128,0,0
+Cooling,65.0,deposits_first,standard,extra_bill_relief_m,4.773769579665012,7.547322465666735,112,16,0
+Cooling,65.0,deposits_first,standard,extra_unmet_spending_m,-55.49533704147689,-83.61663011552673,0,128,0
+Cooling,65.0,deposits_first,standard,extra_imports_m,-41.16854286391754,-49.74894262445059,4,124,0
+Cooling,65.0,deposits_first,standard,extra_access_pp,0.0,-1.7042845568276954e-06,0,28,100
+Cooling,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,contract_m,0.0,9.769962616701378e-15,0,0,128
+Cooling,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Cooling,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+Cooling,130.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+Cooling,130.0,crews_only,standard,unreplaced_m,0.0,-98.59369987416187,0,28,100
+Cooling,130.0,crews_only,standard,maintenance_deferred_m,-313.4261080591916,-420.72990505141473,0,112,16
+Cooling,130.0,crews_only,standard,unfunded_renewal_provision_m,0.0,61.92415576101003,21,0,107
+Cooling,130.0,crews_only,standard,visit_contract_m,391.7118966059413,432.1674531357933,112,0,16
+Cooling,130.0,crews_only,standard,contract_m,285.3189384887344,419.1234005393751,104,8,16
+Cooling,130.0,crews_only,standard,capital_m,0.0,135.28124999999997,28,0,100
+Cooling,130.0,crews_only,standard,extra_job_years,10981.735037166625,15465.28905801705,112,0,16
+Cooling,130.0,crews_only,standard,extra_bill_relief_m,9.144356613043412,13.195131088973026,104,8,16
+Cooling,130.0,crews_only,standard,extra_unmet_spending_m,-107.50969069827624,-150.748159438735,0,112,16
+Cooling,130.0,crews_only,standard,extra_imports_m,-76.35452061023534,-89.30891430740724,6,106,16
+Cooling,130.0,crews_only,standard,extra_access_pp,0.0,-3.1708727069520992e-06,0,28,100
+Cooling,130.0,combined,standard,unreplaced_m,0.0,-98.59369987416187,0,28,100
+Cooling,130.0,combined,standard,maintenance_deferred_m,-313.4261080591916,-420.72990505141473,0,112,16
+Cooling,130.0,combined,standard,unfunded_renewal_provision_m,0.0,61.92415576101003,21,0,107
+Cooling,130.0,combined,standard,visit_contract_m,391.7118966059413,432.1674531357933,112,0,16
+Cooling,130.0,combined,standard,contract_m,285.3189384887344,419.1234005393751,104,8,16
+Cooling,130.0,combined,standard,capital_m,0.0,135.28124999999997,28,0,100
+Cooling,130.0,combined,standard,extra_job_years,10981.735037166625,15465.28905801705,112,0,16
+Cooling,130.0,combined,standard,extra_bill_relief_m,9.144356613043412,13.195131088973026,104,8,16
+Cooling,130.0,combined,standard,extra_unmet_spending_m,-107.50969069827624,-150.748159438735,0,112,16
+Cooling,130.0,combined,standard,extra_imports_m,-76.35452061023534,-89.30891430740724,6,106,16
+Cooling,130.0,combined,standard,extra_access_pp,0.0,-3.1708727069520992e-06,0,28,100
+Cooling,130.0,limited,standard,unreplaced_m,0.0,-87.17521523042127,0,28,100
+Cooling,130.0,limited,standard,maintenance_deferred_m,-68.29899566334592,-50.5870431267285,18,94,16
+Cooling,130.0,limited,standard,unfunded_renewal_provision_m,0.0,59.936431238474796,16,0,112
+Cooling,130.0,limited,standard,visit_contract_m,97.875,87.54896347248724,112,0,16
+Cooling,130.0,limited,standard,contract_m,18.484741832934077,184.86870222504956,80,32,16
+Cooling,130.0,limited,standard,capital_m,0.0,127.96874999999997,28,0,100
+Cooling,130.0,limited,standard,extra_job_years,4267.891952035017,6168.528613437462,112,0,16
+Cooling,130.0,limited,standard,extra_bill_relief_m,4.575527701072929,5.701811731872473,92,20,16
+Cooling,130.0,limited,standard,extra_unmet_spending_m,-42.75660862255245,-62.210824324520445,0,112,16
+Cooling,130.0,limited,standard,extra_imports_m,-5.237334244571684,-23.758904750136026,34,78,16
+Cooling,130.0,limited,standard,extra_access_pp,0.0,-2.6977139781156345e-06,0,28,100
+Cooling,130.0,limited,combined,unreplaced_m,0.0,11.418484643740591,8,0,120
+Cooling,130.0,limited,combined,maintenance_deferred_m,252.45560508511062,370.1428619246862,112,0,16
+Cooling,130.0,limited,combined,unfunded_renewal_provision_m,0.0,-1.9877245225352296,0,9,119
+Cooling,130.0,limited,combined,visit_contract_m,-293.84027426497954,-344.61848966330604,0,112,16
+Cooling,130.0,limited,combined,contract_m,-157.6401233435961,-234.2546983143255,0,112,16
+Cooling,130.0,limited,combined,capital_m,0.0,-7.3125000000000036,0,8,120
+Cooling,130.0,limited,combined,extra_job_years,-7118.974059338681,-9296.760444579588,0,112,16
+Cooling,130.0,limited,combined,extra_bill_relief_m,-0.184693542649768,-7.493319357100553,26,78,24
+Cooling,130.0,limited,combined,extra_unmet_spending_m,62.421720764592465,88.53733511421456,112,0,16
+Cooling,130.0,limited,combined,extra_imports_m,51.57204565473512,65.55000955727121,112,0,16
+Cooling,130.0,limited,combined,extra_access_pp,0.0,4.731587288364647e-07,8,0,120
+Cooling,130.0,reserve,standard,unreplaced_m,0.0,-98.59369987416187,0,28,100
+Cooling,130.0,reserve,standard,maintenance_deferred_m,-313.4261080591916,-421.2577788060301,0,112,16
+Cooling,130.0,reserve,standard,unfunded_renewal_provision_m,0.0,61.955269200433754,22,0,106
+Cooling,130.0,reserve,standard,visit_contract_m,391.7118966059413,432.78583423321044,112,0,16
+Cooling,130.0,reserve,standard,contract_m,285.3189384887344,419.6072129690575,104,8,16
+Cooling,130.0,reserve,standard,capital_m,0.0,134.6071616979168,28,2,98
+Cooling,130.0,reserve,standard,extra_job_years,10981.735037166625,15469.218466001374,112,0,16
+Cooling,130.0,reserve,standard,extra_bill_relief_m,9.144356613043412,13.193905323026428,104,8,16
+Cooling,130.0,reserve,standard,extra_unmet_spending_m,-107.50969069827624,-150.7661403694069,0,112,16
+Cooling,130.0,reserve,standard,extra_imports_m,-76.35452061023534,-89.3559219420672,6,106,16
+Cooling,130.0,reserve,standard,extra_access_pp,0.0,-3.1687156952717177e-06,0,28,100
+Cooling,130.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Cooling,130.0,reserve,combined,maintenance_deferred_m,0.0,-0.5278737546153904,0,2,126
+Cooling,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.03111343942372663,1,0,127
+Cooling,130.0,reserve,combined,visit_contract_m,0.0,0.6183810974171484,2,0,126
+Cooling,130.0,reserve,combined,contract_m,0.0,0.48381242968245886,2,0,126
+Cooling,130.0,reserve,combined,capital_m,0.0,-0.6740883020831774,0,2,126
+Cooling,130.0,reserve,combined,extra_job_years,0.0,3.929407984323916,2,0,126
+Cooling,130.0,reserve,combined,extra_bill_relief_m,0.0,-0.0012257659465991777,0,2,126
+Cooling,130.0,reserve,combined,extra_unmet_spending_m,0.0,-0.017980930671910755,1,1,126
+Cooling,130.0,reserve,combined,extra_imports_m,0.0,-0.047007634659962605,0,2,126
+Cooling,130.0,reserve,combined,extra_access_pp,0.0,2.1570116803815154e-09,0,0,128
+Cooling,130.0,deposits_first,standard,unreplaced_m,0.0,-98.59369987416187,0,28,100
+Cooling,130.0,deposits_first,standard,maintenance_deferred_m,-313.4261080591916,-420.1507789485341,0,112,16
+Cooling,130.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,61.22920720804506,16,0,112
+Cooling,130.0,deposits_first,standard,visit_contract_m,391.7118966059413,431.47250181233653,112,0,16
+Cooling,130.0,deposits_first,standard,contract_m,285.3189384887344,419.1234005393751,104,8,16
+Cooling,130.0,deposits_first,standard,capital_m,0.0,135.28124999999997,28,0,100
+Cooling,130.0,deposits_first,standard,extra_job_years,10981.735037166625,15438.662570528279,112,0,16
+Cooling,130.0,deposits_first,standard,extra_bill_relief_m,9.144356613043412,13.195131809300891,104,8,16
+Cooling,130.0,deposits_first,standard,extra_unmet_spending_m,-107.50969069827624,-150.51650971791003,0,112,16
+Cooling,130.0,deposits_first,standard,extra_imports_m,-76.35452061023534,-89.42473952798377,6,106,16
+Cooling,130.0,deposits_first,standard,extra_access_pp,0.0,-3.1708727069520992e-06,0,28,100
+Cooling,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Cooling,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.5791261028806265,5,0,123
+Cooling,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,-0.694948552964964,0,5,123
+Cooling,130.0,deposits_first,combined,visit_contract_m,0.0,-0.6949513234567526,0,5,123
+Cooling,130.0,deposits_first,combined,contract_m,0.0,3.907985046680551e-14,0,0,128
+Cooling,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Cooling,130.0,deposits_first,combined,extra_job_years,0.0,-26.62648748877109,0,5,123
+Cooling,130.0,deposits_first,combined,extra_bill_relief_m,0.0,7.203278644674072e-07,2,0,126
+Cooling,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.2316497208249757,5,0,123
+Cooling,130.0,deposits_first,combined,extra_imports_m,0.0,-0.11582522057653932,0,5,123
+Cooling,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Food & water,65.0,renew_only,standard,unreplaced_m,0.0,-24.674318769597107,0,48,80
+Food & water,65.0,renew_only,standard,maintenance_deferred_m,0.0,3.4403018479071164,48,0,80
+Food & water,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Food & water,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Food & water,65.0,renew_only,standard,contract_m,0.0,33.10956206825795,48,0,80
+Food & water,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,renew_only,standard,extra_job_years,0.0,2937.1041344586993,48,0,80
+Food & water,65.0,renew_only,standard,extra_bill_relief_m,0.0,-5.853985123753307,0,48,80
+Food & water,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-19.69748705405914,0,48,80
+Food & water,65.0,renew_only,standard,extra_imports_m,0.0,4.55956715013599,32,16,80
+Food & water,65.0,renew_only,standard,extra_access_pp,0.0,0.0035186535315330624,48,0,80
+Food & water,65.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Food & water,65.0,crews_only,standard,maintenance_deferred_m,-84.54619517027572,-93.1857801787531,0,128,0
+Food & water,65.0,crews_only,standard,unfunded_renewal_provision_m,-6.156866064088717e-06,-0.5082536687783739,0,64,64
+Food & water,65.0,crews_only,standard,visit_contract_m,98.41461697239221,104.29872426209074,128,0,0
+Food & water,65.0,crews_only,standard,contract_m,20.739433137684188,48.946390103853375,104,24,0
+Food & water,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,crews_only,standard,extra_job_years,2272.1835997449234,3014.8272878854186,128,0,0
+Food & water,65.0,crews_only,standard,extra_bill_relief_m,-0.7446487272494693,-3.618019301831662,0,128,0
+Food & water,65.0,crews_only,standard,extra_unmet_spending_m,-19.46509031642381,-22.610978102743616,0,128,0
+Food & water,65.0,crews_only,standard,extra_imports_m,-27.212316209057462,-27.50041459489148,0,128,0
+Food & water,65.0,crews_only,standard,extra_access_pp,0.00013818649252715642,0.000496996137485173,96,0,32
+Food & water,65.0,combined,standard,unreplaced_m,0.0,-24.80253438937551,0,48,80
+Food & water,65.0,combined,standard,maintenance_deferred_m,-84.54619517027572,-93.1857801787531,0,128,0
+Food & water,65.0,combined,standard,unfunded_renewal_provision_m,-6.156866064088717e-06,-0.5082536687783739,0,64,64
+Food & water,65.0,combined,standard,visit_contract_m,98.41461697239221,108.05400007829725,128,0,0
+Food & water,65.0,combined,standard,contract_m,63.46054101851479,82.59254963052148,124,4,0
+Food & water,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,combined,standard,extra_job_years,3137.2645256230608,6099.143178266066,128,0,0
+Food & water,65.0,combined,standard,extra_bill_relief_m,-0.7446487272494693,-9.676558680772722,0,128,0
+Food & water,65.0,combined,standard,extra_unmet_spending_m,-26.977298610414437,-43.38464552844255,0,128,0
+Food & water,65.0,combined,standard,extra_imports_m,-19.437415975771728,-23.91827459420483,16,112,0
+Food & water,65.0,combined,standard,extra_access_pp,0.00013818649252715642,0.004025893548218693,96,0,32
+Food & water,65.0,limited,standard,unreplaced_m,0.0,-24.80253438937551,0,48,80
+Food & water,65.0,limited,standard,maintenance_deferred_m,-74.31102972878398,-68.16354896953756,0,128,0
+Food & water,65.0,limited,standard,unfunded_renewal_provision_m,-6.156866064088717e-06,-0.5082536687783739,0,64,64
+Food & water,65.0,limited,standard,visit_contract_m,86.1324184426021,78.0273226272386,128,0,0
+Food & water,65.0,limited,standard,contract_m,33.324159473031216,52.56668145049889,124,4,0
+Food & water,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,limited,standard,extra_job_years,2283.27804787457,5579.238998127985,128,0,0
+Food & water,65.0,limited,standard,extra_bill_relief_m,-0.7438720469100986,-9.676311139044047,0,128,0
+Food & water,65.0,limited,standard,extra_unmet_spending_m,-19.012148906189395,-38.86172670297026,0,128,0
+Food & water,65.0,limited,standard,extra_imports_m,-11.057277005063952,-15.41108015504642,16,112,0
+Food & water,65.0,limited,standard,extra_access_pp,0.00013818649252715642,0.004025893548218693,96,0,32
+Food & water,65.0,limited,combined,unreplaced_m,0.0,0.0,0,0,128
+Food & water,65.0,limited,combined,maintenance_deferred_m,10.235165441491757,25.02223120921554,80,0,48
+Food & water,65.0,limited,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Food & water,65.0,limited,combined,visit_contract_m,-12.282198529790115,-30.026677451058646,0,80,48
+Food & water,65.0,limited,combined,contract_m,-12.28189213109772,-30.025868180022584,0,80,48
+Food & water,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,limited,combined,extra_job_years,-212.66258439794183,-519.9041801380808,0,80,48
+Food & water,65.0,limited,combined,extra_bill_relief_m,9.37219529646427e-05,0.00024754172867380575,80,0,48
+Food & water,65.0,limited,combined,extra_unmet_spending_m,1.8500707622915797,4.5229188254722885,80,0,48
+Food & water,65.0,limited,combined,extra_imports_m,3.479818370680732,8.507194439158411,80,0,48
+Food & water,65.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+Food & water,65.0,reserve,standard,unreplaced_m,0.0,-24.80253438937551,0,48,80
+Food & water,65.0,reserve,standard,maintenance_deferred_m,-84.54619517027572,-93.1857801787531,0,128,0
+Food & water,65.0,reserve,standard,unfunded_renewal_provision_m,-6.156866064088717e-06,-0.5082536687783739,0,64,64
+Food & water,65.0,reserve,standard,visit_contract_m,98.41461697239221,108.05400007829725,128,0,0
+Food & water,65.0,reserve,standard,contract_m,63.46054101851479,82.59254963052148,124,4,0
+Food & water,65.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,standard,extra_job_years,3137.2645256230608,6099.143178266066,128,0,0
+Food & water,65.0,reserve,standard,extra_bill_relief_m,-0.7446487272494693,-9.676558680772722,0,128,0
+Food & water,65.0,reserve,standard,extra_unmet_spending_m,-26.977298610414437,-43.38464552844255,0,128,0
+Food & water,65.0,reserve,standard,extra_imports_m,-19.437415975771728,-23.91827459420483,16,112,0
+Food & water,65.0,reserve,standard,extra_access_pp,0.00013818649252715642,0.004025893548218693,96,0,32
+Food & water,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Food & water,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,standard,unreplaced_m,0.0,-24.80253438937551,0,48,80
+Food & water,65.0,deposits_first,standard,maintenance_deferred_m,-84.54619517027572,-93.1857801787531,0,128,0
+Food & water,65.0,deposits_first,standard,unfunded_renewal_provision_m,-6.156866064088717e-06,-0.5082536687783739,0,64,64
+Food & water,65.0,deposits_first,standard,visit_contract_m,98.41461697239221,108.05400007829725,128,0,0
+Food & water,65.0,deposits_first,standard,contract_m,63.46054101851479,82.59254963052148,124,4,0
+Food & water,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,standard,extra_job_years,3137.2645256230608,6099.143178266066,128,0,0
+Food & water,65.0,deposits_first,standard,extra_bill_relief_m,-0.7446487272494693,-9.676558680772722,0,128,0
+Food & water,65.0,deposits_first,standard,extra_unmet_spending_m,-26.977298610414437,-43.38464552844255,0,128,0
+Food & water,65.0,deposits_first,standard,extra_imports_m,-19.437415975771728,-23.91827459420483,16,112,0
+Food & water,65.0,deposits_first,standard,extra_access_pp,0.00013818649252715642,0.004025893548218693,96,0,32
+Food & water,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,contract_m,0.0,-4.884981308350689e-15,0,0,128
+Food & water,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Food & water,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Food & water,130.0,renew_only,standard,unreplaced_m,0.0,-49.34871011290722,0,48,80
+Food & water,130.0,renew_only,standard,maintenance_deferred_m,0.0,6.475983962615062,48,0,80
+Food & water,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.39982803423621105,10,0,118
+Food & water,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Food & water,130.0,renew_only,standard,contract_m,0.0,62.00733574401832,48,0,80
+Food & water,130.0,renew_only,standard,capital_m,0.0,-13.212112025708365,0,24,104
+Food & water,130.0,renew_only,standard,extra_job_years,0.0,5482.312665791251,48,0,80
+Food & water,130.0,renew_only,standard,extra_bill_relief_m,0.0,-10.853836017722,0,48,80
+Food & water,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-36.546136873764,0,48,80
+Food & water,130.0,renew_only,standard,extra_imports_m,0.0,12.27443498493426,40,8,80
+Food & water,130.0,renew_only,standard,extra_access_pp,0.0,0.006815671056537138,48,0,80
+Food & water,130.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Food & water,130.0,crews_only,standard,maintenance_deferred_m,-122.93881362364758,-169.3220345024077,0,128,0
+Food & water,130.0,crews_only,standard,unfunded_renewal_provision_m,-6.284163191594416e-05,-9.74454388014405,0,78,50
+Food & water,130.0,crews_only,standard,visit_contract_m,135.3420407384259,186.57097654452824,128,0,0
+Food & water,130.0,crews_only,standard,contract_m,40.43297737673993,85.44566398958064,106,22,0
+Food & water,130.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Food & water,130.0,crews_only,standard,extra_job_years,4297.590323230252,5646.846453780949,128,0,0
+Food & water,130.0,crews_only,standard,extra_bill_relief_m,-1.278809069475642,-7.358405072400759,0,128,0
+Food & water,130.0,crews_only,standard,extra_unmet_spending_m,-34.338168728027085,-41.769159075424795,0,128,0
+Food & water,130.0,crews_only,standard,extra_imports_m,-36.663007891103916,-53.097802484939166,0,128,0
+Food & water,130.0,crews_only,standard,extra_access_pp,0.0002390647639778365,0.0010128099008370455,96,0,32
+Food & water,130.0,combined,standard,unreplaced_m,0.0,-49.60516567311299,0,48,80
+Food & water,130.0,combined,standard,maintenance_deferred_m,-122.93881362364758,-166.57791348651324,0,128,0
+Food & water,130.0,combined,standard,unfunded_renewal_provision_m,-6.284163191594416e-05,-9.57845026512727,0,78,50
+Food & water,130.0,combined,standard,visit_contract_m,135.3420407384259,190.25889305844188,128,0,0
+Food & water,130.0,combined,standard,contract_m,73.02423263431183,145.39925774768687,122,6,0
+Food & water,130.0,combined,standard,capital_m,0.0,-13.212112025708365,0,24,104
+Food & water,130.0,combined,standard,extra_job_years,4547.594635763206,11361.39063713391,128,0,0
+Food & water,130.0,combined,standard,extra_bill_relief_m,-1.278809069475642,-18.60277462985848,0,128,0
+Food & water,130.0,combined,standard,extra_unmet_spending_m,-39.55935077179856,-79.9451613206005,0,128,0
+Food & water,130.0,combined,standard,extra_imports_m,-33.98070638866193,-41.839435379587485,20,108,0
+Food & water,130.0,combined,standard,extra_access_pp,0.0002390647639778365,0.007849387274596494,96,0,32
+Food & water,130.0,limited,standard,unreplaced_m,0.0,-49.60516546267797,0,48,80
+Food & water,130.0,limited,standard,maintenance_deferred_m,-78.801364639543,-80.7418674105756,0,128,0
+Food & water,130.0,limited,standard,unfunded_renewal_provision_m,-6.284163191594416e-05,-9.578376349624135,0,78,50
+Food & water,130.0,limited,standard,visit_contract_m,86.64297138139167,87.262921048262,128,0,0
+Food & water,130.0,limited,standard,contract_m,13.452393911406972,42.46741252431724,98,30,0
+Food & water,130.0,limited,standard,capital_m,0.0,-13.212112025708365,0,24,104
+Food & water,130.0,limited,standard,extra_job_years,2842.734821293503,9576.737742221041,128,0,0
+Food & water,130.0,limited,standard,extra_bill_relief_m,-1.2752930748075073,-18.597570448956155,0,128,0
+Food & water,130.0,limited,standard,extra_unmet_spending_m,-22.687371830048505,-64.42388531576216,0,128,0
+Food & water,130.0,limited,standard,extra_imports_m,-5.818618699428043,-12.661357604305522,36,92,0
+Food & water,130.0,limited,standard,extra_access_pp,0.0002390647639778365,0.007848887394816473,96,0,32
+Food & water,130.0,limited,combined,unreplaced_m,0.0,2.1043502407280812e-07,8,0,120
+Food & water,130.0,limited,combined,maintenance_deferred_m,44.30487533760893,85.83604607593765,112,0,16
+Food & water,130.0,limited,combined,unfunded_renewal_provision_m,0.0,7.39155031359573e-05,40,0,88
+Food & water,130.0,limited,combined,visit_contract_m,-53.1658504051307,-102.99597201017987,0,112,16
+Food & water,130.0,limited,combined,contract_m,-53.1642582549639,-102.93184522336963,0,112,16
+Food & water,130.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Food & water,130.0,limited,combined,extra_job_years,-920.5563392918557,-1784.6528949128697,0,112,16
+Food & water,130.0,limited,combined,extra_bill_relief_m,0.0017039310657764872,0.0052041809023262164,104,0,24
+Food & water,130.0,limited,combined,extra_unmet_spending_m,8.00835314127471,15.521276004838342,112,0,16
+Food & water,130.0,limited,combined,extra_imports_m,15.062941147261881,29.178077775281963,112,0,16
+Food & water,130.0,limited,combined,extra_access_pp,0.0,-4.998797800206956e-07,0,12,116
+Food & water,130.0,reserve,standard,unreplaced_m,0.0,-50.47076199779416,0,56,72
+Food & water,130.0,reserve,standard,maintenance_deferred_m,-163.62022662965376,-184.57328410684505,0,128,0
+Food & water,130.0,reserve,standard,unfunded_renewal_provision_m,-6.284163191594416e-05,-12.626422770587741,0,78,50
+Food & water,130.0,reserve,standard,visit_contract_m,184.0245340964533,208.94913553649766,128,0,0
+Food & water,130.0,reserve,standard,contract_m,73.02423263431183,143.1186660398388,124,4,0
+Food & water,130.0,reserve,standard,capital_m,0.0,-72.29760682765729,0,48,80
+Food & water,130.0,reserve,standard,extra_job_years,4421.788458390161,10291.001104100578,120,8,0
+Food & water,130.0,reserve,standard,extra_bill_relief_m,-1.2692032561339985,-14.120199526318876,16,112,0
+Food & water,130.0,reserve,standard,extra_unmet_spending_m,-38.46502562046044,-73.80281499894829,4,124,0
+Food & water,130.0,reserve,standard,extra_imports_m,-5.976686538298964,-27.747925220988463,34,94,0
+Food & water,130.0,reserve,standard,extra_access_pp,0.00017635862520794243,0.004961813471065778,88,16,24
+Food & water,130.0,reserve,combined,unreplaced_m,0.0,-0.8655963246811729,0,8,120
+Food & water,130.0,reserve,combined,maintenance_deferred_m,0.0,-17.995370620331826,0,28,100
+Food & water,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-3.0479725054604705,0,4,124
+Food & water,130.0,reserve,combined,visit_contract_m,0.0,18.690242478055776,24,12,92
+Food & water,130.0,reserve,combined,contract_m,0.0,-2.280591707848046,8,28,92
+Food & water,130.0,reserve,combined,capital_m,0.0,-59.08549480194893,0,36,92
+Food & water,130.0,reserve,combined,extra_job_years,0.0,-1070.3895330333326,0,36,92
+Food & water,130.0,reserve,combined,extra_bill_relief_m,0.0,4.482575103539605,36,0,92
+Food & water,130.0,reserve,combined,extra_unmet_spending_m,0.0,6.142346321652212,34,2,92
+Food & water,130.0,reserve,combined,extra_imports_m,0.0,14.091510158599021,34,2,92
+Food & water,130.0,reserve,combined,extra_access_pp,0.0,-0.002887573803530717,0,36,92
+Food & water,130.0,deposits_first,standard,unreplaced_m,0.0,-49.60516567311299,0,48,80
+Food & water,130.0,deposits_first,standard,maintenance_deferred_m,-122.93881362364758,-166.57791348651324,0,128,0
+Food & water,130.0,deposits_first,standard,unfunded_renewal_provision_m,-6.284163191594416e-05,-9.57845026512727,0,78,50
+Food & water,130.0,deposits_first,standard,visit_contract_m,135.3420407384259,190.25889305844188,128,0,0
+Food & water,130.0,deposits_first,standard,contract_m,73.02423263431183,145.39925774768685,122,6,0
+Food & water,130.0,deposits_first,standard,capital_m,0.0,-13.212112025708365,0,24,104
+Food & water,130.0,deposits_first,standard,extra_job_years,4547.594635763206,11361.39063713391,128,0,0
+Food & water,130.0,deposits_first,standard,extra_bill_relief_m,-1.278809069475642,-18.60277462985848,0,128,0
+Food & water,130.0,deposits_first,standard,extra_unmet_spending_m,-39.55935077179856,-79.9451613206005,0,128,0
+Food & water,130.0,deposits_first,standard,extra_imports_m,-33.98070638866193,-41.839435379587485,20,108,0
+Food & water,130.0,deposits_first,standard,extra_access_pp,0.0002390647639778365,0.007849387274596494,96,0,32
+Food & water,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,contract_m,0.0,-2.531308496145357e-14,0,0,128
+Food & water,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Food & water,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+Enabling systems,65.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,65.0,crews_only,standard,unreplaced_m,0.0,-1.9984014443252818e-15,0,0,128
+Enabling systems,65.0,crews_only,standard,maintenance_deferred_m,-245.90551472990865,-266.6040286352635,0,128,0
+Enabling systems,65.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-3.9212808172957025,0,32,96
+Enabling systems,65.0,crews_only,standard,visit_contract_m,239.24536973961028,239.7919321296426,128,0,0
+Enabling systems,65.0,crews_only,standard,contract_m,9.55181844847985,13.688229064768397,96,32,0
+Enabling systems,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,crews_only,standard,extra_job_years,7311.389370927587,9232.526464795985,128,0,0
+Enabling systems,65.0,crews_only,standard,extra_bill_relief_m,0.0,-4.79122306560123e-06,0,16,112
+Enabling systems,65.0,crews_only,standard,extra_unmet_spending_m,-63.60908752701289,-80.32297134571763,0,128,0
+Enabling systems,65.0,crews_only,standard,extra_imports_m,4.270329736908025,7.7525916177169165,72,56,0
+Enabling systems,65.0,crews_only,standard,extra_access_pp,0.0,9.448622680426066e-05,16,16,96
+Enabling systems,65.0,combined,standard,unreplaced_m,0.0,-1.9984014443252818e-15,0,0,128
+Enabling systems,65.0,combined,standard,maintenance_deferred_m,-245.90551472990865,-266.6040286352635,0,128,0
+Enabling systems,65.0,combined,standard,unfunded_renewal_provision_m,0.0,-3.9212808172957025,0,32,96
+Enabling systems,65.0,combined,standard,visit_contract_m,239.24536973961028,239.7919321296426,128,0,0
+Enabling systems,65.0,combined,standard,contract_m,9.55181844847985,13.688229064768397,96,32,0
+Enabling systems,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,combined,standard,extra_job_years,7311.389370927587,9232.526464795985,128,0,0
+Enabling systems,65.0,combined,standard,extra_bill_relief_m,0.0,-4.79122306560123e-06,0,16,112
+Enabling systems,65.0,combined,standard,extra_unmet_spending_m,-63.60908752701289,-80.32297134571763,0,128,0
+Enabling systems,65.0,combined,standard,extra_imports_m,4.270329736908025,7.7525916177169165,72,56,0
+Enabling systems,65.0,combined,standard,extra_access_pp,0.0,9.448622680426066e-05,16,16,96
+Enabling systems,65.0,limited,standard,unreplaced_m,0.0,-1.9984014443252818e-15,0,0,128
+Enabling systems,65.0,limited,standard,maintenance_deferred_m,-129.2386570521369,-122.64026875308507,0,128,0
+Enabling systems,65.0,limited,standard,unfunded_renewal_provision_m,0.0,-3.921280817295708,0,32,96
+Enabling systems,65.0,limited,standard,visit_contract_m,118.01650019436482,97.93443346461778,128,0,0
+Enabling systems,65.0,limited,standard,contract_m,8.790654493170447,-48.97316202297869,76,52,0
+Enabling systems,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,limited,standard,extra_job_years,4504.034171584062,5113.262472081697,128,0,0
+Enabling systems,65.0,limited,standard,extra_bill_relief_m,0.0,-4.79122306560123e-06,0,16,112
+Enabling systems,65.0,limited,standard,extra_unmet_spending_m,-39.18509729274956,-44.485374609109385,0,128,0
+Enabling systems,65.0,limited,standard,extra_imports_m,5.251906289347971,22.7679462801143,80,48,0
+Enabling systems,65.0,limited,standard,extra_access_pp,0.0,9.448622680426066e-05,16,16,96
+Enabling systems,65.0,limited,combined,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,65.0,limited,combined,maintenance_deferred_m,111.92034773298565,143.96375988217844,96,0,32
+Enabling systems,65.0,limited,combined,unfunded_renewal_provision_m,0.0,-5.329070518200751e-15,0,0,128
+Enabling systems,65.0,limited,combined,visit_contract_m,-121.22886954524546,-141.8574986650248,0,96,32
+Enabling systems,65.0,limited,combined,contract_m,-47.831665733676886,-62.661391087747084,12,84,32
+Enabling systems,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,limited,combined,extra_job_years,-2413.852786395699,-4119.263992714288,0,96,32
+Enabling systems,65.0,limited,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,65.0,limited,combined,extra_unmet_spending_m,21.000519241646543,35.83759673660825,96,0,32
+Enabling systems,65.0,limited,combined,extra_imports_m,10.07189150441991,15.015354662397385,76,20,32
+Enabling systems,65.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,standard,unreplaced_m,0.0,-1.9984014443252818e-15,0,0,128
+Enabling systems,65.0,reserve,standard,maintenance_deferred_m,-245.90551472990865,-266.6040286352635,0,128,0
+Enabling systems,65.0,reserve,standard,unfunded_renewal_provision_m,0.0,-3.9212808172957025,0,32,96
+Enabling systems,65.0,reserve,standard,visit_contract_m,239.24536973961028,239.7919321296426,128,0,0
+Enabling systems,65.0,reserve,standard,contract_m,9.55181844847985,13.688229064768397,96,32,0
+Enabling systems,65.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,standard,extra_job_years,7311.389370927587,9232.526464795985,128,0,0
+Enabling systems,65.0,reserve,standard,extra_bill_relief_m,0.0,-4.79122306560123e-06,0,16,112
+Enabling systems,65.0,reserve,standard,extra_unmet_spending_m,-63.60908752701289,-80.32297134571763,0,128,0
+Enabling systems,65.0,reserve,standard,extra_imports_m,4.270329736908025,7.7525916177169165,72,56,0
+Enabling systems,65.0,reserve,standard,extra_access_pp,0.0,9.448622680426066e-05,16,16,96
+Enabling systems,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Enabling systems,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,standard,unreplaced_m,0.0,-1.9984014443252818e-15,0,0,128
+Enabling systems,65.0,deposits_first,standard,maintenance_deferred_m,-245.90551472990865,-266.6040286352635,0,128,0
+Enabling systems,65.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-3.9212808172957025,0,32,96
+Enabling systems,65.0,deposits_first,standard,visit_contract_m,239.24536973961028,239.7919321296426,128,0,0
+Enabling systems,65.0,deposits_first,standard,contract_m,9.55181844847985,13.68822906476839,96,32,0
+Enabling systems,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,standard,extra_job_years,7311.389370927587,9232.526464795985,128,0,0
+Enabling systems,65.0,deposits_first,standard,extra_bill_relief_m,0.0,-4.79122306560123e-06,0,16,112
+Enabling systems,65.0,deposits_first,standard,extra_unmet_spending_m,-63.60908752701289,-80.32297134571763,0,128,0
+Enabling systems,65.0,deposits_first,standard,extra_imports_m,4.270329736908025,7.7525916177169165,72,56,0
+Enabling systems,65.0,deposits_first,standard,extra_access_pp,0.0,9.448622680426066e-05,16,16,96
+Enabling systems,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,contract_m,0.0,-6.217248937900877e-15,0,0,128
+Enabling systems,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Enabling systems,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+Enabling systems,130.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,130.0,crews_only,standard,unreplaced_m,0.0,-4.946240501129325,0,4,124
+Enabling systems,130.0,crews_only,standard,maintenance_deferred_m,-492.28806567363085,-534.7834763715384,0,128,0
+Enabling systems,130.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-7.056720785425515,4,32,92
+Enabling systems,130.0,crews_only,standard,visit_contract_m,484.4484896872823,481.27500926686787,128,0,0
+Enabling systems,130.0,crews_only,standard,contract_m,19.105851786005616,27.489752586094635,96,32,0
+Enabling systems,130.0,crews_only,standard,capital_m,0.0,3.65625,4,0,124
+Enabling systems,130.0,crews_only,standard,extra_job_years,14666.64715162851,18601.341810334212,128,0,0
+Enabling systems,130.0,crews_only,standard,extra_bill_relief_m,0.0,-1.2059869469758372e-05,0,20,108
+Enabling systems,130.0,crews_only,standard,extra_unmet_spending_m,-127.59983021919106,-161.91290135300642,0,128,0
+Enabling systems,130.0,crews_only,standard,extra_imports_m,8.539183387212688,17.37909422024609,72,56,0
+Enabling systems,130.0,crews_only,standard,extra_access_pp,0.0,0.00018652173677431716,16,16,96
+Enabling systems,130.0,combined,standard,unreplaced_m,0.0,-4.946240501129325,0,4,124
+Enabling systems,130.0,combined,standard,maintenance_deferred_m,-492.28806567363085,-534.7834763715384,0,128,0
+Enabling systems,130.0,combined,standard,unfunded_renewal_provision_m,0.0,-7.056720785425515,4,32,92
+Enabling systems,130.0,combined,standard,visit_contract_m,484.4484896872823,481.27500926686787,128,0,0
+Enabling systems,130.0,combined,standard,contract_m,19.105851786005616,27.489752586094635,96,32,0
+Enabling systems,130.0,combined,standard,capital_m,0.0,3.65625,4,0,124
+Enabling systems,130.0,combined,standard,extra_job_years,14666.64715162851,18601.341810334212,128,0,0
+Enabling systems,130.0,combined,standard,extra_bill_relief_m,0.0,-1.2059869469758372e-05,0,20,108
+Enabling systems,130.0,combined,standard,extra_unmet_spending_m,-127.59983021919106,-161.91290135300642,0,128,0
+Enabling systems,130.0,combined,standard,extra_imports_m,8.539183387212688,17.37909422024609,72,56,0
+Enabling systems,130.0,combined,standard,extra_access_pp,0.0,0.00018652173677431716,16,16,96
+Enabling systems,130.0,limited,standard,unreplaced_m,0.0,-4.9462405011293225,0,4,124
+Enabling systems,130.0,limited,standard,maintenance_deferred_m,-147.88837710546215,-139.29575880256021,0,128,0
+Enabling systems,130.0,limited,standard,unfunded_renewal_provision_m,0.0,-7.056720785425512,4,32,92
+Enabling systems,130.0,limited,standard,visit_contract_m,127.02520860734029,107.26509123843009,128,0,0
+Enabling systems,130.0,limited,standard,contract_m,-82.21808564569136,-78.70954567939177,48,80,0
+Enabling systems,130.0,limited,standard,capital_m,0.0,3.65625,4,0,124
+Enabling systems,130.0,limited,standard,extra_job_years,6725.398498767987,6501.645157110295,128,0,0
+Enabling systems,130.0,limited,standard,extra_bill_relief_m,0.0,-1.2059869469758372e-05,0,20,108
+Enabling systems,130.0,limited,standard,extra_unmet_spending_m,-58.51096693931504,-56.6455404699534,0,128,0
+Enabling systems,130.0,limited,standard,extra_imports_m,33.456947332153504,37.61471178839065,112,16,0
+Enabling systems,130.0,limited,standard,extra_access_pp,0.0,0.00018652173677431716,16,16,96
+Enabling systems,130.0,limited,combined,unreplaced_m,0.0,2.220446049250313e-15,0,0,128
+Enabling systems,130.0,limited,combined,maintenance_deferred_m,333.9923424215178,395.48771756897816,128,0,0
+Enabling systems,130.0,limited,combined,unfunded_renewal_provision_m,0.0,3.552713678800501e-15,0,0,128
+Enabling systems,130.0,limited,combined,visit_contract_m,-357.423281079942,-374.00991802843777,0,128,0
+Enabling systems,130.0,limited,combined,contract_m,-8.025571177450466,-106.19929826548639,40,88,0
+Enabling systems,130.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Enabling systems,130.0,limited,combined,extra_job_years,-8015.520385249518,-12099.696653223917,0,128,0
+Enabling systems,130.0,limited,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,130.0,limited,combined,extra_unmet_spending_m,69.73502735163129,105.26736088305302,128,0,0
+Enabling systems,130.0,limited,combined,extra_imports_m,1.2268173242773628,20.235617568144562,80,48,0
+Enabling systems,130.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+Enabling systems,130.0,reserve,standard,unreplaced_m,0.0,-4.946240501129325,0,4,124
+Enabling systems,130.0,reserve,standard,maintenance_deferred_m,-492.28806567363085,-534.9750421639709,0,128,0
+Enabling systems,130.0,reserve,standard,unfunded_renewal_provision_m,0.0,-7.056720785425515,4,32,92
+Enabling systems,130.0,reserve,standard,visit_contract_m,484.4484896872823,481.4954944623235,128,0,0
+Enabling systems,130.0,reserve,standard,contract_m,19.105851786005616,27.676926196734282,96,32,0
+Enabling systems,130.0,reserve,standard,capital_m,0.0,3.1739330637331022,4,2,122
+Enabling systems,130.0,reserve,standard,extra_job_years,14666.64715162851,18604.078413782903,128,0,0
+Enabling systems,130.0,reserve,standard,extra_bill_relief_m,0.0,-1.1618173825552608e-05,2,20,106
+Enabling systems,130.0,reserve,standard,extra_unmet_spending_m,-127.59983021919106,-161.92599246916313,0,128,0
+Enabling systems,130.0,reserve,standard,extra_imports_m,8.539183387212688,17.328812620271265,72,56,0
+Enabling systems,130.0,reserve,standard,extra_access_pp,0.0,0.00018652273347558035,16,16,96
+Enabling systems,130.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,130.0,reserve,combined,maintenance_deferred_m,0.0,-0.19156579243246602,0,2,126
+Enabling systems,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,130.0,reserve,combined,visit_contract_m,0.0,0.22048519545563572,2,0,126
+Enabling systems,130.0,reserve,combined,contract_m,0.0,0.18717361063964688,2,0,126
+Enabling systems,130.0,reserve,combined,capital_m,0.0,-0.48231693626689776,0,2,126
+Enabling systems,130.0,reserve,combined,extra_job_years,0.0,2.7366034486913122,2,0,126
+Enabling systems,130.0,reserve,combined,extra_bill_relief_m,0.0,4.41695644205764e-07,2,0,126
+Enabling systems,130.0,reserve,combined,extra_unmet_spending_m,0.0,-0.013091116156715543,0,2,126
+Enabling systems,130.0,reserve,combined,extra_imports_m,0.0,-0.05028159997482362,0,2,126
+Enabling systems,130.0,reserve,combined,extra_access_pp,0.0,9.967012631895145e-10,0,0,128
+Enabling systems,130.0,deposits_first,standard,unreplaced_m,0.0,-4.946240501129325,0,4,124
+Enabling systems,130.0,deposits_first,standard,maintenance_deferred_m,-492.28806567363085,-534.7834763715384,0,128,0
+Enabling systems,130.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-7.056720785425515,4,32,92
+Enabling systems,130.0,deposits_first,standard,visit_contract_m,484.4484896872823,481.27500926686787,128,0,0
+Enabling systems,130.0,deposits_first,standard,contract_m,19.105851786005587,27.489752586094628,96,32,0
+Enabling systems,130.0,deposits_first,standard,capital_m,0.0,3.65625,4,0,124
+Enabling systems,130.0,deposits_first,standard,extra_job_years,14666.64715162851,18601.341810334212,128,0,0
+Enabling systems,130.0,deposits_first,standard,extra_bill_relief_m,0.0,-1.2059869469758372e-05,0,20,108
+Enabling systems,130.0,deposits_first,standard,extra_unmet_spending_m,-127.59983021919106,-161.91290135300642,0,128,0
+Enabling systems,130.0,deposits_first,standard,extra_imports_m,8.539183387212688,17.37909422024609,72,56,0
+Enabling systems,130.0,deposits_first,standard,extra_access_pp,0.0,0.00018652173677431716,16,16,96
+Enabling systems,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,contract_m,0.0,-6.217248937900877e-15,0,0,128
+Enabling systems,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Enabling systems,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Storage,65.0,renew_only,standard,unreplaced_m,0.0,-22.555086673927494,0,48,80
+Storage,65.0,renew_only,standard,maintenance_deferred_m,0.0,7.319169828211612,48,0,80
+Storage,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,5.9162905762408915,24,0,104
+Storage,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Storage,65.0,renew_only,standard,contract_m,0.0,20.517670709518768,48,0,80
+Storage,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,renew_only,standard,extra_job_years,0.0,765.5282448975486,48,0,80
+Storage,65.0,renew_only,standard,extra_bill_relief_m,0.0,1.008762007079791,44,4,80
+Storage,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-7.6687667309454355,0,48,80
+Storage,65.0,renew_only,standard,extra_imports_m,0.0,18.306921728935777,48,0,80
+Storage,65.0,renew_only,standard,extra_access_pp,0.0,-8.914458283354465e-07,0,36,92
+Storage,65.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Storage,65.0,crews_only,standard,maintenance_deferred_m,-211.17720797966427,-240.50792278620432,0,128,0
+Storage,65.0,crews_only,standard,unfunded_renewal_provision_m,-1.4166261280479375e-05,-8.448755418770588,0,88,40
+Storage,65.0,crews_only,standard,visit_contract_m,214.39317955546824,212.14422645002466,128,0,0
+Storage,65.0,crews_only,standard,contract_m,8.60426405440547,15.450614533776301,88,40,0
+Storage,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,crews_only,standard,extra_job_years,6388.010182359256,8407.819665285817,128,0,0
+Storage,65.0,crews_only,standard,extra_bill_relief_m,-13.304450306632752,-23.652895742510502,0,128,0
+Storage,65.0,crews_only,standard,extra_unmet_spending_m,-42.40567296538029,-49.495134555751974,0,128,0
+Storage,65.0,crews_only,standard,extra_imports_m,0.7536155769121251,-3.7758522007320607,64,64,0
+Storage,65.0,crews_only,standard,extra_access_pp,0.0,2.9942004924399246e-05,16,32,80
+Storage,65.0,combined,standard,unreplaced_m,0.0,-22.72444238360779,0,48,80
+Storage,65.0,combined,standard,maintenance_deferred_m,-211.17720797966427,-240.50792278620432,0,128,0
+Storage,65.0,combined,standard,unfunded_renewal_provision_m,-1.1100483135351169e-05,-2.588604825877689,16,76,36
+Storage,65.0,combined,standard,visit_contract_m,223.53443255047551,218.76797118226955,128,0,0
+Storage,65.0,combined,standard,contract_m,8.896521441979658,36.07043285596,96,32,0
+Storage,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,combined,standard,extra_job_years,7782.0745364017785,9446.970081657055,128,0,0
+Storage,65.0,combined,standard,extra_bill_relief_m,-13.854406712841891,-24.067367047728368,0,128,0
+Storage,65.0,combined,standard,extra_unmet_spending_m,-50.700572813782856,-58.12118064055062,0,128,0
+Storage,65.0,combined,standard,extra_imports_m,8.85496548145602,14.41566572298143,84,44,0
+Storage,65.0,combined,standard,extra_access_pp,-4.481200986949929e-07,2.9039575759157166e-05,16,60,52
+Storage,65.0,limited,standard,unreplaced_m,0.0,-22.72444238360779,0,48,80
+Storage,65.0,limited,standard,maintenance_deferred_m,-113.37805926787892,-115.933313573004,0,128,0
+Storage,65.0,limited,standard,unfunded_renewal_provision_m,-1.1100481351888902e-05,0.12250692785383155,16,72,40
+Storage,65.0,limited,standard,visit_contract_m,115.25583962510541,95.52210200186559,128,0,0
+Storage,65.0,limited,standard,contract_m,8.60426405440547,-23.710561798994725,96,32,0
+Storage,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,limited,standard,extra_job_years,4745.997679661028,5923.988095971581,128,0,0
+Storage,65.0,limited,standard,extra_bill_relief_m,-10.376646288579533,-16.087104688774094,0,128,0
+Storage,65.0,limited,standard,extra_unmet_spending_m,-27.560211371854166,-35.45149972821514,0,128,0
+Storage,65.0,limited,standard,extra_imports_m,8.85496548145602,32.777421870866874,84,44,0
+Storage,65.0,limited,standard,extra_access_pp,-5.124789481669723e-13,2.9097808991226937e-05,16,56,56
+Storage,65.0,limited,combined,unreplaced_m,0.0,0.0,0,0,128
+Storage,65.0,limited,combined,maintenance_deferred_m,97.79914871178536,124.57460921320033,96,0,32
+Storage,65.0,limited,combined,unfunded_renewal_provision_m,0.0,2.7111117537315206,28,0,100
+Storage,65.0,limited,combined,visit_contract_m,-108.2785929253701,-123.24586918040394,0,96,32
+Storage,65.0,limited,combined,contract_m,-54.62082323638194,-59.780994654954725,12,84,32
+Storage,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Storage,65.0,limited,combined,extra_job_years,-2083.525364088826,-3522.981985685474,0,96,32
+Storage,65.0,limited,combined,extra_bill_relief_m,0.000469329277212438,7.980262358954272,96,0,32
+Storage,65.0,limited,combined,extra_unmet_spending_m,17.67801949339264,22.66968091233548,96,0,32
+Storage,65.0,limited,combined,extra_imports_m,17.880871720873984,18.361756147885444,84,12,32
+Storage,65.0,limited,combined,extra_access_pp,0.0,5.8233232069770935e-08,4,0,124
+Storage,65.0,reserve,standard,unreplaced_m,0.0,-22.72444238360779,0,48,80
+Storage,65.0,reserve,standard,maintenance_deferred_m,-211.17720797966427,-240.50792278620432,0,128,0
+Storage,65.0,reserve,standard,unfunded_renewal_provision_m,-1.1100483135351169e-05,-2.588604825877689,16,76,36
+Storage,65.0,reserve,standard,visit_contract_m,223.53443255047551,218.76797118226955,128,0,0
+Storage,65.0,reserve,standard,contract_m,8.896521441979658,36.07043285596,96,32,0
+Storage,65.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,standard,extra_job_years,7782.0745364017785,9446.970081657055,128,0,0
+Storage,65.0,reserve,standard,extra_bill_relief_m,-13.854406712841891,-24.067367047728368,0,128,0
+Storage,65.0,reserve,standard,extra_unmet_spending_m,-50.700572813782856,-58.12118064055062,0,128,0
+Storage,65.0,reserve,standard,extra_imports_m,8.85496548145602,14.41566572298143,84,44,0
+Storage,65.0,reserve,standard,extra_access_pp,-4.481200986949929e-07,2.9039575759157166e-05,16,60,52
+Storage,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Storage,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,standard,unreplaced_m,0.0,-22.72444238360779,0,48,80
+Storage,65.0,deposits_first,standard,maintenance_deferred_m,-211.17720797966427,-240.50792278620432,0,128,0
+Storage,65.0,deposits_first,standard,unfunded_renewal_provision_m,-1.1100483135351169e-05,-2.588604825877689,16,76,36
+Storage,65.0,deposits_first,standard,visit_contract_m,223.53443255047551,218.76797118226955,128,0,0
+Storage,65.0,deposits_first,standard,contract_m,8.896521441979658,36.07043285595999,96,32,0
+Storage,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,standard,extra_job_years,7782.0745364017785,9446.970081657055,128,0,0
+Storage,65.0,deposits_first,standard,extra_bill_relief_m,-13.854406712841891,-24.067367047728368,0,128,0
+Storage,65.0,deposits_first,standard,extra_unmet_spending_m,-50.700572813782856,-58.12118064055062,0,128,0
+Storage,65.0,deposits_first,standard,extra_imports_m,8.85496548145602,14.41566572298143,84,44,0
+Storage,65.0,deposits_first,standard,extra_access_pp,-4.481200986949929e-07,2.9039575759157166e-05,16,60,52
+Storage,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,contract_m,0.0,-7.105427357601002e-15,0,0,128
+Storage,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Storage,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Storage,130.0,renew_only,standard,unreplaced_m,0.0,-43.33641971403611,0,48,80
+Storage,130.0,renew_only,standard,maintenance_deferred_m,0.0,14.204971202426117,48,0,80
+Storage,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,11.688356076564235,28,0,100
+Storage,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Storage,130.0,renew_only,standard,contract_m,0.0,39.164903872545146,48,0,80
+Storage,130.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,renew_only,standard,extra_job_years,0.0,1447.7256009882549,48,0,80
+Storage,130.0,renew_only,standard,extra_bill_relief_m,0.0,1.9269885153565092,44,4,80
+Storage,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-14.522027291956078,0,48,80
+Storage,130.0,renew_only,standard,extra_imports_m,0.0,35.27138541037607,48,0,80
+Storage,130.0,renew_only,standard,extra_access_pp,0.0,-1.693590668178091e-06,0,40,88
+Storage,130.0,crews_only,standard,unreplaced_m,0.0,0.0,0,0,128
+Storage,130.0,crews_only,standard,maintenance_deferred_m,-415.8414038146283,-450.74185280015746,0,120,8
+Storage,130.0,crews_only,standard,unfunded_renewal_provision_m,-5.666732489828519e-05,-15.399800352543,0,84,44
+Storage,130.0,crews_only,standard,visit_contract_m,382.67091008131507,397.03071769701415,120,0,8
+Storage,130.0,crews_only,standard,contract_m,17.208927835292677,29.7306043410599,80,40,8
+Storage,130.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,crews_only,standard,extra_job_years,12588.422095227055,15896.00768783904,120,0,8
+Storage,130.0,crews_only,standard,extra_bill_relief_m,-25.415688143622237,-44.00623449763119,0,120,8
+Storage,130.0,crews_only,standard,extra_unmet_spending_m,-83.13546619620865,-94.28903134561801,0,120,8
+Storage,130.0,crews_only,standard,extra_imports_m,0.0,-7.556171330262259,60,60,8
+Storage,130.0,crews_only,standard,extra_access_pp,0.0,4.264040078406223e-05,12,36,80
+Storage,130.0,combined,standard,unreplaced_m,0.0,-43.54986674649382,0,48,80
+Storage,130.0,combined,standard,maintenance_deferred_m,-415.8414038146283,-450.58626057183864,0,120,8
+Storage,130.0,combined,standard,unfunded_renewal_provision_m,-4.440331190380675e-05,-4.010292761159352,18,70,40
+Storage,130.0,combined,standard,visit_contract_m,391.39002459227197,409.5805312070312,120,0,8
+Storage,130.0,combined,standard,contract_m,17.208927835292677,69.1624421008104,82,38,8
+Storage,130.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,combined,standard,extra_job_years,15141.047437333502,17858.903407383914,120,0,8
+Storage,130.0,combined,standard,extra_bill_relief_m,-27.136798090918955,-44.77999475649145,0,120,8
+Storage,130.0,combined,standard,extra_unmet_spending_m,-101.44766371736478,-110.59228963858266,0,120,8
+Storage,130.0,combined,standard,extra_imports_m,12.557534961146303,27.46666265020781,76,44,8
+Storage,130.0,combined,standard,extra_access_pp,-1.1347983108755955e-06,4.09174991071147e-05,12,64,52
+Storage,130.0,limited,standard,unreplaced_m,0.0,-43.54986564615657,0,48,80
+Storage,130.0,limited,standard,maintenance_deferred_m,-105.77163271663484,-106.91998735339624,0,120,8
+Storage,130.0,limited,standard,unfunded_renewal_provision_m,0.0,3.4996350066855255,18,56,54
+Storage,130.0,limited,standard,visit_contract_m,98.88110983959311,96.28654340742882,120,0,8
+Storage,130.0,limited,standard,contract_m,12.653808432223784,-4.850039148933078,72,48,8
+Storage,130.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,limited,standard,extra_job_years,6028.651257779449,6812.281589023798,120,0,8
+Storage,130.0,limited,standard,extra_bill_relief_m,-13.104859974642821,-15.838903476656556,8,112,8
+Storage,130.0,limited,standard,extra_unmet_spending_m,-35.40720120624246,-43.4277711069152,0,120,8
+Storage,130.0,limited,standard,extra_imports_m,22.310997667344054,50.09203426429485,100,20,8
+Storage,130.0,limited,standard,extra_access_pp,-7.858158568296858e-13,4.140550963900591e-05,12,56,60
+Storage,130.0,limited,combined,unreplaced_m,0.0,1.1003372457629723e-06,6,0,122
+Storage,130.0,limited,combined,maintenance_deferred_m,296.20258440091266,343.6662732184424,108,0,20
+Storage,130.0,limited,combined,unfunded_renewal_provision_m,0.0,7.509927767844877,56,0,72
+Storage,130.0,limited,combined,visit_contract_m,-289.7494566395725,-313.29398779960235,0,108,20
+Storage,130.0,limited,combined,contract_m,-3.8470139734557947,-74.01248124974347,40,68,20
+Storage,130.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Storage,130.0,limited,combined,extra_job_years,-6366.034932225011,-11046.621818360116,0,108,20
+Storage,130.0,limited,combined,extra_bill_relief_m,0.09405024621890945,28.941091279834893,108,0,20
+Storage,130.0,limited,combined,extra_unmet_spending_m,53.54066131996842,67.16451853166745,108,0,20
+Storage,130.0,limited,combined,extra_imports_m,1.4562182588415453,22.625371614087044,72,36,20
+Storage,130.0,limited,combined,extra_access_pp,0.0,4.880105318912087e-07,16,0,112
+Storage,130.0,reserve,standard,unreplaced_m,0.0,-43.54986674649382,0,48,80
+Storage,130.0,reserve,standard,maintenance_deferred_m,-415.8414038146283,-450.58626057183864,0,120,8
+Storage,130.0,reserve,standard,unfunded_renewal_provision_m,-4.440331190380675e-05,-4.010292761159352,18,70,40
+Storage,130.0,reserve,standard,visit_contract_m,391.39002459227197,409.5805312070312,120,0,8
+Storage,130.0,reserve,standard,contract_m,17.208927835292677,69.1624421008104,82,38,8
+Storage,130.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,standard,extra_job_years,15141.047437333502,17858.903407383914,120,0,8
+Storage,130.0,reserve,standard,extra_bill_relief_m,-27.136798090918955,-44.77999475649145,0,120,8
+Storage,130.0,reserve,standard,extra_unmet_spending_m,-101.44766371736478,-110.59228963858266,0,120,8
+Storage,130.0,reserve,standard,extra_imports_m,12.557534961146303,27.46666265020781,76,44,8
+Storage,130.0,reserve,standard,extra_access_pp,-1.1347983108755955e-06,4.09174991071147e-05,12,64,52
+Storage,130.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Storage,130.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,standard,unreplaced_m,0.0,-43.54986674649382,0,48,80
+Storage,130.0,deposits_first,standard,maintenance_deferred_m,-415.8414038146283,-450.58626057183864,0,120,8
+Storage,130.0,deposits_first,standard,unfunded_renewal_provision_m,-4.440331190380675e-05,-4.010292761159352,18,70,40
+Storage,130.0,deposits_first,standard,visit_contract_m,391.39002459227197,409.5805312070312,120,0,8
+Storage,130.0,deposits_first,standard,contract_m,17.208927835292677,69.1624421008104,82,38,8
+Storage,130.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,standard,extra_job_years,15141.047437333502,17858.903407383914,120,0,8
+Storage,130.0,deposits_first,standard,extra_bill_relief_m,-27.136798090918955,-44.77999475649145,0,120,8
+Storage,130.0,deposits_first,standard,extra_unmet_spending_m,-101.44766371736478,-110.59228963858266,0,120,8
+Storage,130.0,deposits_first,standard,extra_imports_m,12.557534961146303,27.46666265020781,76,44,8
+Storage,130.0,deposits_first,standard,extra_access_pp,-1.1347983108755955e-06,4.09174991071147e-05,12,64,52
+Storage,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,contract_m,0.0,3.552713678800501e-15,0,0,128
+Storage,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Storage,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+People & culture,65.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+People & culture,65.0,crews_only,standard,unreplaced_m,0.0,-0.023700626936588254,0,8,120
+People & culture,65.0,crews_only,standard,maintenance_deferred_m,-321.8705930781417,-360.22635465519693,0,128,0
+People & culture,65.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-3.839905893182893,0,40,88
+People & culture,65.0,crews_only,standard,visit_contract_m,313.51007663196623,322.47254537706203,128,0,0
+People & culture,65.0,crews_only,standard,contract_m,52.19626204657152,101.12886202218527,116,12,0
+People & culture,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,crews_only,standard,extra_job_years,8410.494211778976,10873.78868293672,128,0,0
+People & culture,65.0,crews_only,standard,extra_bill_relief_m,0.0,-7.134527616553532e-06,0,16,112
+People & culture,65.0,crews_only,standard,extra_unmet_spending_m,-73.1712996424776,-94.60194829172758,0,128,0
+People & culture,65.0,crews_only,standard,extra_imports_m,0.7594911369451438,-7.547065417893009,64,64,0
+People & culture,65.0,crews_only,standard,extra_access_pp,0.0,2.0836256378498064e-05,16,24,88
+People & culture,65.0,combined,standard,unreplaced_m,0.0,-0.023700626936588254,0,8,120
+People & culture,65.0,combined,standard,maintenance_deferred_m,-321.8705930781417,-360.22635465519693,0,128,0
+People & culture,65.0,combined,standard,unfunded_renewal_provision_m,0.0,-3.839905893182893,0,40,88
+People & culture,65.0,combined,standard,visit_contract_m,313.51007663196623,322.47254537706203,128,0,0
+People & culture,65.0,combined,standard,contract_m,52.19626204657152,101.12886202218527,116,12,0
+People & culture,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,combined,standard,extra_job_years,8410.494211778976,10873.78868293672,128,0,0
+People & culture,65.0,combined,standard,extra_bill_relief_m,0.0,-7.134527616553532e-06,0,16,112
+People & culture,65.0,combined,standard,extra_unmet_spending_m,-73.1712996424776,-94.60194829172758,0,128,0
+People & culture,65.0,combined,standard,extra_imports_m,0.7594911369451438,-7.547065417893009,64,64,0
+People & culture,65.0,combined,standard,extra_access_pp,0.0,2.0836256378498064e-05,16,24,88
+People & culture,65.0,limited,standard,unreplaced_m,0.0,-0.023700626936587366,0,8,120
+People & culture,65.0,limited,standard,maintenance_deferred_m,-132.45803981210196,-128.61581081114892,0,128,0
+People & culture,65.0,limited,standard,unfunded_renewal_provision_m,0.0,-2.572389092595232,0,36,92
+People & culture,65.0,limited,standard,visit_contract_m,121.0683560777739,101.76679953950247,128,0,0
+People & culture,65.0,limited,standard,contract_m,12.638485437339057,-14.827655299871829,72,56,0
+People & culture,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,limited,standard,extra_job_years,4522.522216727957,4748.221722481365,128,0,0
+People & culture,65.0,limited,standard,extra_bill_relief_m,0.0,-7.134527616553532e-06,0,16,112
+People & culture,65.0,limited,standard,extra_unmet_spending_m,-39.34594328555977,-41.30951573576829,0,128,0
+People & culture,65.0,limited,standard,extra_imports_m,4.410609474791272,15.727971304659832,88,40,0
+People & culture,65.0,limited,standard,extra_access_pp,0.0,2.0955192443286585e-05,16,20,92
+People & culture,65.0,limited,combined,unreplaced_m,0.0,8.881784197001252e-16,0,0,128
+People & culture,65.0,limited,combined,maintenance_deferred_m,178.1108373651497,231.61054384404798,112,0,16
+People & culture,65.0,limited,combined,unfunded_renewal_provision_m,0.0,1.2675168005876607,4,0,124
+People & culture,65.0,limited,combined,visit_contract_m,-189.9158494066519,-220.70574583755956,0,112,16
+People & culture,65.0,limited,combined,contract_m,-94.42838341418889,-115.9565173220571,8,104,16
+People & culture,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,limited,combined,extra_job_years,-3700.610915186815,-6125.566960455355,0,112,16
+People & culture,65.0,limited,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+People & culture,65.0,limited,combined,extra_unmet_spending_m,32.19531496208765,53.292432555959294,112,0,16
+People & culture,65.0,limited,combined,extra_imports_m,6.703571375794127,23.27503672255284,92,20,16
+People & culture,65.0,limited,combined,extra_access_pp,0.0,1.1893606478852181e-07,4,0,124
+People & culture,65.0,reserve,standard,unreplaced_m,0.0,-0.023700626936588254,0,8,120
+People & culture,65.0,reserve,standard,maintenance_deferred_m,-321.8705930781417,-360.73980418593584,0,128,0
+People & culture,65.0,reserve,standard,unfunded_renewal_provision_m,0.0,-3.839905893182893,0,40,88
+People & culture,65.0,reserve,standard,visit_contract_m,313.51007663196623,323.0271438531264,128,0,0
+People & culture,65.0,reserve,standard,contract_m,52.19626204657152,101.37790091973508,116,12,0
+People & culture,65.0,reserve,standard,capital_m,0.0,-1.3633852663442596,0,4,124
+People & culture,65.0,reserve,standard,extra_job_years,8410.494211778976,10862.059525422403,128,0,0
+People & culture,65.0,reserve,standard,extra_bill_relief_m,0.0,-8.640124791528536e-07,4,16,108
+People & culture,65.0,reserve,standard,extra_unmet_spending_m,-73.1712996424776,-94.46961881623213,0,128,0
+People & culture,65.0,reserve,standard,extra_imports_m,0.7594911369451438,-7.3774626512577015,64,64,0
+People & culture,65.0,reserve,standard,extra_access_pp,0.0,2.085196299857206e-05,16,24,88
+People & culture,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+People & culture,65.0,reserve,combined,maintenance_deferred_m,0.0,-0.5134495307389126,0,2,126
+People & culture,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+People & culture,65.0,reserve,combined,visit_contract_m,0.0,0.5545984760643554,2,2,124
+People & culture,65.0,reserve,combined,contract_m,0.0,0.24903889754980923,2,2,124
+People & culture,65.0,reserve,combined,capital_m,0.0,-1.3633852663442596,0,4,124
+People & culture,65.0,reserve,combined,extra_job_years,0.0,-11.729157514317194,0,4,124
+People & culture,65.0,reserve,combined,extra_bill_relief_m,0.0,6.2705151374006785e-06,4,0,124
+People & culture,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.13232947549545315,4,0,124
+People & culture,65.0,reserve,combined,extra_imports_m,0.0,0.1696027666353075,4,0,124
+People & culture,65.0,reserve,combined,extra_access_pp,0.0,1.570662007399637e-08,0,0,128
+People & culture,65.0,deposits_first,standard,unreplaced_m,0.0,-0.023700626936588254,0,8,120
+People & culture,65.0,deposits_first,standard,maintenance_deferred_m,-321.8705930781417,-360.22635465519693,0,128,0
+People & culture,65.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-3.839905893182893,0,40,88
+People & culture,65.0,deposits_first,standard,visit_contract_m,313.51007663196623,322.47254537706203,128,0,0
+People & culture,65.0,deposits_first,standard,contract_m,52.19626204657152,101.12886202218527,116,12,0
+People & culture,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,standard,extra_job_years,8410.494211778976,10873.78868293672,128,0,0
+People & culture,65.0,deposits_first,standard,extra_bill_relief_m,0.0,-7.134527616553532e-06,0,16,112
+People & culture,65.0,deposits_first,standard,extra_unmet_spending_m,-73.1712996424776,-94.60194829172758,0,128,0
+People & culture,65.0,deposits_first,standard,extra_imports_m,0.7594911369451438,-7.547065417893009,64,64,0
+People & culture,65.0,deposits_first,standard,extra_access_pp,0.0,2.0836256378498064e-05,16,24,88
+People & culture,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,contract_m,0.0,3.552713678800501e-15,0,0,128
+People & culture,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+People & culture,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,unreplaced_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,maintenance_deferred_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,contract_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,extra_job_years,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,extra_bill_relief_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,extra_unmet_spending_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,extra_imports_m,0.0,0.0,0,0,128
+People & culture,130.0,renew_only,standard,extra_access_pp,0.0,0.0,0,0,128
+People & culture,130.0,crews_only,standard,unreplaced_m,0.0,-0.05297347447499323,0,8,120
+People & culture,130.0,crews_only,standard,maintenance_deferred_m,-477.64650863433775,-543.1534691914894,0,128,0
+People & culture,130.0,crews_only,standard,unfunded_renewal_provision_m,0.0,-5.564897007531727,0,52,76
+People & culture,130.0,crews_only,standard,visit_contract_m,375.6542560706795,463.2619145382263,128,0,0
+People & culture,130.0,crews_only,standard,contract_m,33.516256887242264,93.5657051392371,104,24,0
+People & culture,130.0,crews_only,standard,capital_m,0.0,-0.14293747805935908,0,2,126
+People & culture,130.0,crews_only,standard,extra_job_years,14783.052644440904,17227.327778534993,128,0,0
+People & culture,130.0,crews_only,standard,extra_bill_relief_m,0.0,-1.4118653766782494e-05,0,16,112
+People & culture,130.0,crews_only,standard,extra_unmet_spending_m,-128.61251642680872,-149.87454906447908,0,128,0
+People & culture,130.0,crews_only,standard,extra_imports_m,1.4819243841193384,10.14498608512622,64,64,0
+People & culture,130.0,crews_only,standard,extra_access_pp,0.0,4.137975819579198e-05,16,34,78
+People & culture,130.0,combined,standard,unreplaced_m,0.0,-0.05297347447499323,0,8,120
+People & culture,130.0,combined,standard,maintenance_deferred_m,-477.64650863433775,-543.1534691914894,0,128,0
+People & culture,130.0,combined,standard,unfunded_renewal_provision_m,0.0,-5.564897007531727,0,52,76
+People & culture,130.0,combined,standard,visit_contract_m,375.6542560706795,463.2619145382263,128,0,0
+People & culture,130.0,combined,standard,contract_m,33.516256887242264,93.5657051392371,104,24,0
+People & culture,130.0,combined,standard,capital_m,0.0,-0.14293747805935908,0,2,126
+People & culture,130.0,combined,standard,extra_job_years,14783.052644440904,17227.327778534993,128,0,0
+People & culture,130.0,combined,standard,extra_bill_relief_m,0.0,-1.4118653766782494e-05,0,16,112
+People & culture,130.0,combined,standard,extra_unmet_spending_m,-128.61251642680872,-149.87454906447908,0,128,0
+People & culture,130.0,combined,standard,extra_imports_m,1.4819243841193384,10.14498608512622,64,64,0
+People & culture,130.0,combined,standard,extra_access_pp,0.0,4.137975819579198e-05,16,34,78
+People & culture,130.0,limited,standard,unreplaced_m,0.0,-0.052973474474991455,0,8,120
+People & culture,130.0,limited,standard,maintenance_deferred_m,-139.139982648456,-132.85079890747707,0,128,0
+People & culture,130.0,limited,standard,unfunded_renewal_provision_m,0.0,-3.738810728154493,0,42,86
+People & culture,130.0,limited,standard,visit_contract_m,98.33781427196308,94.5628676692214,128,0,0
+People & culture,130.0,limited,standard,contract_m,-24.399985382164232,-42.53114257112921,58,70,0
+People & culture,130.0,limited,standard,capital_m,0.0,-0.14091919449820622,0,2,126
+People & culture,130.0,limited,standard,extra_job_years,5491.46444039233,5601.133263845346,128,0,0
+People & culture,130.0,limited,standard,extra_bill_relief_m,0.0,-1.3911703170178466e-05,0,16,112
+People & culture,130.0,limited,standard,extra_unmet_spending_m,-47.77570412924979,-48.7267020217588,0,128,0
+People & culture,130.0,limited,standard,extra_imports_m,21.136683554417687,27.782701327123505,92,36,0
+People & culture,130.0,limited,standard,extra_access_pp,0.0,4.1320432572863885e-05,16,24,88
+People & culture,130.0,limited,combined,unreplaced_m,0.0,1.7763568394002505e-15,0,0,128
+People & culture,130.0,limited,combined,maintenance_deferred_m,335.3977445351807,410.3026702840123,128,0,0
+People & culture,130.0,limited,combined,unfunded_renewal_provision_m,0.0,1.826086279377233,52,0,76
+People & culture,130.0,limited,combined,visit_contract_m,-279.8181152189804,-368.6990468690049,0,128,0
+People & culture,130.0,limited,combined,contract_m,-70.47200641651796,-136.09684771036632,14,114,0
+People & culture,130.0,limited,combined,capital_m,0.0,0.002018283561152856,2,0,126
+People & culture,130.0,limited,combined,extra_job_years,-8391.354068603367,-11626.194514689647,0,128,0
+People & culture,130.0,limited,combined,extra_bill_relief_m,0.0,2.0695059660402748e-07,8,0,120
+People & culture,130.0,limited,combined,extra_unmet_spending_m,73.00478039681911,101.14784704272029,128,0,0
+People & culture,130.0,limited,combined,extra_imports_m,3.4034892906274763,17.637715241997284,82,46,0
+People & culture,130.0,limited,combined,extra_access_pp,0.0,-5.9325622928096955e-08,10,16,102
+People & culture,130.0,reserve,standard,unreplaced_m,0.0,-9.561383709573999,4,32,92
+People & culture,130.0,reserve,standard,maintenance_deferred_m,-641.8996264212906,-682.2598290427624,0,128,0
+People & culture,130.0,reserve,standard,unfunded_renewal_provision_m,-4.211197282582816,-26.624205703810482,0,66,62
+People & culture,130.0,reserve,standard,visit_contract_m,574.6073191444955,580.0600028828652,128,0,0
+People & culture,130.0,reserve,standard,contract_m,35.83499210955611,109.02556256780375,106,22,0
+People & culture,130.0,reserve,standard,capital_m,0.0,-64.53115843628926,0,40,88
+People & culture,130.0,reserve,standard,extra_job_years,14783.052644440904,17964.74427297144,122,6,0
+People & culture,130.0,reserve,standard,extra_bill_relief_m,0.0,0.002003257682243383,38,16,74
+People & culture,130.0,reserve,standard,extra_unmet_spending_m,-128.61251642680872,-154.86296976751032,8,120,0
+People & culture,130.0,reserve,standard,extra_imports_m,1.4819243841193384,15.46000215398135,64,64,0
+People & culture,130.0,reserve,standard,extra_access_pp,0.0,4.402396162739297e-05,48,34,46
+People & culture,130.0,reserve,combined,unreplaced_m,0.0,-9.508410235099005,4,24,100
+People & culture,130.0,reserve,combined,maintenance_deferred_m,0.0,-139.10635985127297,0,40,88
+People & culture,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-21.059308696278755,0,24,104
+People & culture,130.0,reserve,combined,visit_contract_m,0.0,116.79808834463886,40,0,88
+People & culture,130.0,reserve,combined,contract_m,0.0,15.459857428566643,26,14,88
+People & culture,130.0,reserve,combined,capital_m,0.0,-64.3882209582299,0,40,88
+People & culture,130.0,reserve,combined,extra_job_years,0.0,737.4164944364456,28,12,88
+People & culture,130.0,reserve,combined,extra_bill_relief_m,0.0,0.0020173763360101654,40,0,88
+People & culture,130.0,reserve,combined,extra_unmet_spending_m,0.0,-4.988420703031238,12,28,88
+People & culture,130.0,reserve,combined,extra_imports_m,0.0,5.31501606885513,30,10,88
+People & culture,130.0,reserve,combined,extra_access_pp,0.0,2.644203431600989e-06,36,2,90
+People & culture,130.0,deposits_first,standard,unreplaced_m,0.0,-0.05297347447499323,0,8,120
+People & culture,130.0,deposits_first,standard,maintenance_deferred_m,-477.64650863433775,-543.1534691914894,0,128,0
+People & culture,130.0,deposits_first,standard,unfunded_renewal_provision_m,0.0,-5.564897007531727,0,52,76
+People & culture,130.0,deposits_first,standard,visit_contract_m,375.6542560706795,463.2619145382263,128,0,0
+People & culture,130.0,deposits_first,standard,contract_m,33.516256887242236,93.5657051392371,104,24,0
+People & culture,130.0,deposits_first,standard,capital_m,0.0,-0.14293747805935908,0,2,126
+People & culture,130.0,deposits_first,standard,extra_job_years,14783.052644440904,17227.327778534993,128,0,0
+People & culture,130.0,deposits_first,standard,extra_bill_relief_m,0.0,-1.4118653766782494e-05,0,16,112
+People & culture,130.0,deposits_first,standard,extra_unmet_spending_m,-128.61251642680872,-149.87454906447908,0,128,0
+People & culture,130.0,deposits_first,standard,extra_imports_m,1.4819243841193384,10.14498608512622,64,64,0
+People & culture,130.0,deposits_first,standard,extra_access_pp,0.0,4.137975819579198e-05,16,34,78
+People & culture,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,contract_m,0.0,-7.105427357601002e-15,0,0,128
+People & culture,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+People & culture,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Local livelihoods,65.0,renew_only,standard,unreplaced_m,0.0,-20.33038815884188,0,48,80
+Local livelihoods,65.0,renew_only,standard,maintenance_deferred_m,0.0,4.365502482086179,48,0,80
+Local livelihoods,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,2.2280879302426566,24,0,104
+Local livelihoods,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,renew_only,standard,contract_m,0.0,23.974728031522545,48,0,80
+Local livelihoods,65.0,renew_only,standard,capital_m,0.0,-0.1393399522143426,0,4,124
+Local livelihoods,65.0,renew_only,standard,extra_job_years,0.0,2078.9629551292164,48,0,80
+Local livelihoods,65.0,renew_only,standard,extra_bill_relief_m,0.0,-1.746729402962295,12,36,80
+Local livelihoods,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-16.33545201407901,0,48,80
+Local livelihoods,65.0,renew_only,standard,extra_imports_m,0.0,9.02357487253812,48,0,80
+Local livelihoods,65.0,renew_only,standard,extra_access_pp,0.0,0.0027361696330485685,48,0,80
+Local livelihoods,65.0,crews_only,standard,unreplaced_m,0.0,2.220446049250313e-16,0,0,128
+Local livelihoods,65.0,crews_only,standard,maintenance_deferred_m,-195.4268068319534,-213.5663344916146,0,128,0
+Local livelihoods,65.0,crews_only,standard,unfunded_renewal_provision_m,-0.16747852291018006,-2.3283616984201445,0,80,48
+Local livelihoods,65.0,crews_only,standard,visit_contract_m,193.15340800092184,196.92818229000244,128,0,0
+Local livelihoods,65.0,crews_only,standard,contract_m,7.8242139792399925,30.59196642664952,88,40,0
+Local livelihoods,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,crews_only,standard,extra_job_years,5875.927884229459,7136.329670526553,128,0,0
+Local livelihoods,65.0,crews_only,standard,extra_bill_relief_m,-13.273528541904398,-23.06460276822263,16,112,0
+Local livelihoods,65.0,crews_only,standard,extra_unmet_spending_m,-39.533845540519906,-39.02146528850653,0,128,0
+Local livelihoods,65.0,crews_only,standard,extra_imports_m,0.8589635196040035,-0.5534217641829855,72,56,0
+Local livelihoods,65.0,crews_only,standard,extra_access_pp,0.0,3.0430200895291415e-05,40,8,80
+Local livelihoods,65.0,combined,standard,unreplaced_m,0.0,-20.38167944676562,0,48,80
+Local livelihoods,65.0,combined,standard,maintenance_deferred_m,-195.4268068319534,-213.5663344916146,0,128,0
+Local livelihoods,65.0,combined,standard,unfunded_renewal_provision_m,-1.8345672408770497e-05,-0.1002489096982484,16,72,40
+Local livelihoods,65.0,combined,standard,visit_contract_m,200.6107154082142,201.27045127932212,128,0,0
+Local livelihoods,65.0,combined,standard,contract_m,9.298036577634033,55.26501537263974,100,28,0
+Local livelihoods,65.0,combined,standard,capital_m,0.0,-0.1393399522143426,0,4,124
+Local livelihoods,65.0,combined,standard,extra_job_years,6787.088501187041,9372.837902490108,128,0,0
+Local livelihoods,65.0,combined,standard,extra_bill_relief_m,-14.094156679467464,-24.361774019595583,16,112,0
+Local livelihoods,65.0,combined,standard,extra_unmet_spending_m,-45.58166209425144,-57.1771163029473,0,128,0
+Local livelihoods,65.0,combined,standard,extra_imports_m,4.696596678761125,8.280717671987077,84,44,0
+Local livelihoods,65.0,combined,standard,extra_access_pp,6.97646045000333e-05,0.002756267094117311,72,8,48
+Local livelihoods,65.0,limited,standard,unreplaced_m,0.0,-20.381679446765624,0,48,80
+Local livelihoods,65.0,limited,standard,maintenance_deferred_m,-113.90588257618136,-110.3424238055281,0,128,0
+Local livelihoods,65.0,limited,standard,unfunded_renewal_provision_m,-1.8345672408770497e-05,0.204632974897494,16,72,40
+Local livelihoods,65.0,limited,standard,visit_contract_m,113.19970282494958,93.36683222509022,128,0,0
+Local livelihoods,65.0,limited,standard,contract_m,7.8242139792399925,-15.106535505707981,80,48,0
+Local livelihoods,65.0,limited,standard,capital_m,0.0,-0.1393399522143426,0,4,124
+Local livelihoods,65.0,limited,standard,extra_job_years,4692.326758285984,6716.306919174676,128,0,0
+Local livelihoods,65.0,limited,standard,extra_bill_relief_m,-12.201843094471716,-18.932646852918083,16,112,0
+Local livelihoods,65.0,limited,standard,extra_unmet_spending_m,-25.79613648351733,-39.49442391559228,0,128,0
+Local livelihoods,65.0,limited,standard,extra_imports_m,15.268972790960106,26.2943681920583,96,32,0
+Local livelihoods,65.0,limited,standard,extra_access_pp,6.97646045000333e-05,0.0027562671146922693,72,8,48
+Local livelihoods,65.0,limited,combined,unreplaced_m,0.0,-3.219646771412954e-15,0,0,128
+Local livelihoods,65.0,limited,combined,maintenance_deferred_m,81.47308537919749,103.22391068608651,96,0,32
+Local livelihoods,65.0,limited,combined,unfunded_renewal_provision_m,0.0,0.3048818845957424,24,0,104
+Local livelihoods,65.0,limited,combined,visit_contract_m,-86.16284180571837,-107.9036190542319,0,96,32
+Local livelihoods,65.0,limited,combined,contract_m,-62.24195944162298,-70.37155087834772,0,96,32
+Local livelihoods,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,limited,combined,extra_job_years,-1847.6007618727162,-2656.5309833154315,0,96,32
+Local livelihoods,65.0,limited,combined,extra_bill_relief_m,0.003192110824130623,5.429127166677497,96,0,32
+Local livelihoods,65.0,limited,combined,extra_unmet_spending_m,13.842838247019245,17.68269238735502,96,0,32
+Local livelihoods,65.0,limited,combined,extra_imports_m,14.954939172195736,18.013650520071224,92,4,32
+Local livelihoods,65.0,limited,combined,extra_access_pp,0.0,2.0574958403685173e-11,0,0,128
+Local livelihoods,65.0,reserve,standard,unreplaced_m,0.0,-20.38167944676562,0,48,80
+Local livelihoods,65.0,reserve,standard,maintenance_deferred_m,-195.4268068319534,-213.5663344916146,0,128,0
+Local livelihoods,65.0,reserve,standard,unfunded_renewal_provision_m,-1.8345672408770497e-05,-0.1002489096982484,16,72,40
+Local livelihoods,65.0,reserve,standard,visit_contract_m,200.6107154082142,201.2384163044608,128,0,0
+Local livelihoods,65.0,reserve,standard,contract_m,9.298036577634033,54.96958516248624,100,28,0
+Local livelihoods,65.0,reserve,standard,capital_m,0.0,-1.1916315015712016,0,8,120
+Local livelihoods,65.0,reserve,standard,extra_job_years,6650.070763264783,9353.966969551897,128,0,0
+Local livelihoods,65.0,reserve,standard,extra_bill_relief_m,-13.27493595299454,-24.28763549842282,16,112,0
+Local livelihoods,65.0,reserve,standard,extra_unmet_spending_m,-44.89786568408999,-57.06369804162284,0,128,0
+Local livelihoods,65.0,reserve,standard,extra_imports_m,4.696596678761125,8.532217567394355,84,44,0
+Local livelihoods,65.0,reserve,standard,extra_access_pp,6.97646045000333e-05,0.0027426002750657943,72,12,44
+Local livelihoods,65.0,reserve,combined,unreplaced_m,0.0,-1.4432899320127035e-15,0,0,128
+Local livelihoods,65.0,reserve,combined,maintenance_deferred_m,0.0,1.6653345369377348e-16,0,0,128
+Local livelihoods,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,reserve,combined,visit_contract_m,0.0,-0.0320349748613058,0,4,124
+Local livelihoods,65.0,reserve,combined,contract_m,0.0,-0.29543021015350135,0,4,124
+Local livelihoods,65.0,reserve,combined,capital_m,0.0,-1.052291549356859,0,4,124
+Local livelihoods,65.0,reserve,combined,extra_job_years,0.0,-18.8709329382109,0,4,124
+Local livelihoods,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0741385211727632,4,0,124
+Local livelihoods,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.11341826132445476,4,0,124
+Local livelihoods,65.0,reserve,combined,extra_imports_m,0.0,0.251499895407278,4,0,124
+Local livelihoods,65.0,reserve,combined,extra_access_pp,0.0,-1.3666819051516566e-05,0,4,124
+Local livelihoods,65.0,deposits_first,standard,unreplaced_m,0.0,-20.38167944676562,0,48,80
+Local livelihoods,65.0,deposits_first,standard,maintenance_deferred_m,-195.4268068319534,-213.5663344916146,0,128,0
+Local livelihoods,65.0,deposits_first,standard,unfunded_renewal_provision_m,-1.8345672408770497e-05,-0.1002489096982484,16,72,40
+Local livelihoods,65.0,deposits_first,standard,visit_contract_m,200.6107154082142,201.27045127932212,128,0,0
+Local livelihoods,65.0,deposits_first,standard,contract_m,9.29803657763404,55.26501537263975,100,28,0
+Local livelihoods,65.0,deposits_first,standard,capital_m,0.0,-0.1393399522143426,0,4,124
+Local livelihoods,65.0,deposits_first,standard,extra_job_years,6787.088501187041,9372.837902490108,128,0,0
+Local livelihoods,65.0,deposits_first,standard,extra_bill_relief_m,-14.094156679467464,-24.361774019595583,16,112,0
+Local livelihoods,65.0,deposits_first,standard,extra_unmet_spending_m,-45.58166209425144,-57.1771163029473,0,128,0
+Local livelihoods,65.0,deposits_first,standard,extra_imports_m,4.696596678761125,8.280717671987077,84,44,0
+Local livelihoods,65.0,deposits_first,standard,extra_access_pp,6.97646045000333e-05,0.002756267094117311,72,8,48
+Local livelihoods,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,contract_m,0.0,1.4654943925052066e-14,0,0,128
+Local livelihoods,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Local livelihoods,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Local livelihoods,130.0,renew_only,standard,unreplaced_m,0.0,-26.263002842651005,0,48,80
+Local livelihoods,130.0,renew_only,standard,maintenance_deferred_m,0.0,1.6486593701225525,46,2,80
+Local livelihoods,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,-2.220550933475101,20,8,100
+Local livelihoods,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,renew_only,standard,contract_m,0.0,25.38383962759056,48,0,80
+Local livelihoods,130.0,renew_only,standard,capital_m,0.0,-9.498181187139622,8,24,96
+Local livelihoods,130.0,renew_only,standard,extra_job_years,0.0,2297.424581071333,48,0,80
+Local livelihoods,130.0,renew_only,standard,extra_bill_relief_m,0.0,-4.711371957047769,0,48,80
+Local livelihoods,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-15.063678680336125,0,48,80
+Local livelihoods,130.0,renew_only,standard,extra_imports_m,0.0,9.999441847269054,46,2,80
+Local livelihoods,130.0,renew_only,standard,extra_access_pp,0.0,0.00360318455930085,48,0,80
+Local livelihoods,130.0,crews_only,standard,unreplaced_m,0.0,2.7755575615628914e-16,0,0,128
+Local livelihoods,130.0,crews_only,standard,maintenance_deferred_m,-267.8631817943956,-331.7368046364364,0,128,0
+Local livelihoods,130.0,crews_only,standard,unfunded_renewal_provision_m,-0.8443382358791496,-14.524917050659017,0,94,34
+Local livelihoods,130.0,crews_only,standard,visit_contract_m,219.79446124000617,295.17424034161144,128,0,0
+Local livelihoods,130.0,crews_only,standard,contract_m,17.696328061695795,38.877638255336805,86,42,0
+Local livelihoods,130.0,crews_only,standard,capital_m,0.0,-0.0034518862278716256,0,2,126
+Local livelihoods,130.0,crews_only,standard,extra_job_years,9649.567031546496,11614.667877134576,128,0,0
+Local livelihoods,130.0,crews_only,standard,extra_bill_relief_m,-31.757305839616926,-44.18014120622141,16,112,0
+Local livelihoods,130.0,crews_only,standard,extra_unmet_spending_m,-50.649350677202165,-56.86739246614604,0,128,0
+Local livelihoods,130.0,crews_only,standard,extra_imports_m,1.714507635042537,0.3160438171601072,72,56,0
+Local livelihoods,130.0,crews_only,standard,extra_access_pp,0.0,5.983462133042671e-05,40,24,64
+Local livelihoods,130.0,combined,standard,unreplaced_m,0.0,-26.365605222163452,0,48,80
+Local livelihoods,130.0,combined,standard,maintenance_deferred_m,-267.8631817943956,-328.9913195623463,0,128,0
+Local livelihoods,130.0,combined,standard,unfunded_renewal_provision_m,-0.7187067774360685,-14.158994778500038,6,92,30
+Local livelihoods,130.0,combined,standard,visit_contract_m,224.50901246892522,294.2801863709385,128,0,0
+Local livelihoods,130.0,combined,standard,contract_m,18.899767735653825,59.16923916327525,94,34,0
+Local livelihoods,130.0,combined,standard,capital_m,0.0,-9.501633073367493,8,26,94
+Local livelihoods,130.0,combined,standard,extra_job_years,11966.891063431278,13896.626432106073,128,0,0
+Local livelihoods,130.0,combined,standard,extra_bill_relief_m,-33.45658098500586,-48.3373545794971,16,112,0
+Local livelihoods,130.0,combined,standard,extra_unmet_spending_m,-65.55188360917236,-72.35066918732377,0,128,0
+Local livelihoods,130.0,combined,standard,extra_imports_m,10.24839327794325,12.094906975659114,82,46,0
+Local livelihoods,130.0,combined,standard,extra_access_pp,0.00013955066269977223,0.003642434571936589,72,12,44
+Local livelihoods,130.0,limited,standard,unreplaced_m,0.0,-26.365604669995882,0,48,80
+Local livelihoods,130.0,limited,standard,maintenance_deferred_m,-111.22694468695441,-114.07511587842536,0,128,0
+Local livelihoods,130.0,limited,standard,unfunded_renewal_provision_m,-8.366232300716092e-05,-10.16494050854942,12,80,36
+Local livelihoods,130.0,limited,standard,visit_contract_m,90.46439914667894,90.4654757001914,128,0,0
+Local livelihoods,130.0,limited,standard,contract_m,13.33899491201749,-26.385488942279906,74,54,0
+Local livelihoods,130.0,limited,standard,capital_m,0.0,-9.501520006943966,8,26,94
+Local livelihoods,130.0,limited,standard,extra_job_years,7218.928586251102,7571.043605153944,128,0,0
+Local livelihoods,130.0,limited,standard,extra_bill_relief_m,-29.892065751605628,-26.197949141860054,24,104,0
+Local livelihoods,130.0,limited,standard,extra_unmet_spending_m,-33.2504642912827,-39.45750654461233,0,128,0
+Local livelihoods,130.0,limited,standard,extra_imports_m,13.217946131815552,29.888746670910223,94,34,0
+Local livelihoods,130.0,limited,standard,extra_access_pp,0.0001395506627026588,0.0036431314690311342,72,8,48
+Local livelihoods,130.0,limited,combined,unreplaced_m,0.0,5.521675692787831e-07,8,0,120
+Local livelihoods,130.0,limited,combined,maintenance_deferred_m,158.9711723189792,214.91620368392097,120,0,8
+Local livelihoods,130.0,limited,combined,unfunded_renewal_provision_m,4.4526773308462e-06,3.994054269950617,74,0,54
+Local livelihoods,130.0,limited,combined,visit_contract_m,-134.59633960350664,-203.8147106707471,0,120,8
+Local livelihoods,130.0,limited,combined,contract_m,-38.89656884676617,-85.55472810555516,18,102,8
+Local livelihoods,130.0,limited,combined,capital_m,0.0,0.00011306642352693075,2,0,126
+Local livelihoods,130.0,limited,combined,extra_job_years,-4106.306158370338,-6325.58282695213,0,120,8
+Local livelihoods,130.0,limited,combined,extra_bill_relief_m,4.415571880990456,22.13940543763705,120,0,8
+Local livelihoods,130.0,limited,combined,extra_unmet_spending_m,26.875473203308502,32.893162642711445,118,2,8
+Local livelihoods,130.0,limited,combined,extra_imports_m,1.5071832149842521,17.79383969525111,86,34,8
+Local livelihoods,130.0,limited,combined,extra_access_pp,0.0,6.968970945450334e-07,10,0,118
+Local livelihoods,130.0,reserve,standard,unreplaced_m,-11.338605380310696,-43.29991383396136,0,64,64
+Local livelihoods,130.0,reserve,standard,maintenance_deferred_m,-373.2806293281769,-401.5655734061705,0,128,0
+Local livelihoods,130.0,reserve,standard,unfunded_renewal_provision_m,-3.2551302055066174,-21.91023360334409,4,96,28
+Local livelihoods,130.0,reserve,standard,visit_contract_m,351.07249224484065,359.6678312136607,128,0,0
+Local livelihoods,130.0,reserve,standard,contract_m,18.000472630536642,45.920639819219105,92,36,0
+Local livelihoods,130.0,reserve,standard,capital_m,0.0,-71.56516381184382,6,52,70
+Local livelihoods,130.0,reserve,standard,extra_job_years,11820.018644401804,13179.285240085912,124,4,0
+Local livelihoods,130.0,reserve,standard,extra_bill_relief_m,-30.972667096117604,-39.969271696294314,28,100,0
+Local livelihoods,130.0,reserve,standard,extra_unmet_spending_m,-65.45611410084348,-73.10010889488558,4,124,0
+Local livelihoods,130.0,reserve,standard,extra_imports_m,24.723280794511084,29.90988477997621,90,38,0
+Local livelihoods,130.0,reserve,standard,extra_access_pp,2.0177099040452617e-06,0.0005208152271345976,64,42,22
+Local livelihoods,130.0,reserve,combined,unreplaced_m,0.0,-16.93430861179791,4,24,100
+Local livelihoods,130.0,reserve,combined,maintenance_deferred_m,0.0,-72.57425384382414,0,38,90
+Local livelihoods,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-7.751238824844052,0,20,108
+Local livelihoods,130.0,reserve,combined,visit_contract_m,0.0,65.38764484272217,38,4,86
+Local livelihoods,130.0,reserve,combined,contract_m,0.0,-13.248599344056142,12,30,86
+Local livelihoods,130.0,reserve,combined,capital_m,0.0,-62.06353073847633,0,42,86
+Local livelihoods,130.0,reserve,combined,extra_job_years,0.0,-717.3411920201615,14,28,86
+Local livelihoods,130.0,reserve,combined,extra_bill_relief_m,0.0,8.368082883202788,38,4,86
+Local livelihoods,130.0,reserve,combined,extra_unmet_spending_m,0.0,-0.7494397075618053,24,18,86
+Local livelihoods,130.0,reserve,combined,extra_imports_m,0.0,17.814977804317095,40,2,86
+Local livelihoods,130.0,reserve,combined,extra_access_pp,0.0,-0.0031216193448019916,0,42,86
+Local livelihoods,130.0,deposits_first,standard,unreplaced_m,0.0,-26.365605222163452,0,48,80
+Local livelihoods,130.0,deposits_first,standard,maintenance_deferred_m,-267.8631817943956,-328.9913195623463,0,128,0
+Local livelihoods,130.0,deposits_first,standard,unfunded_renewal_provision_m,-0.7187067774360685,-14.158994778500038,6,92,30
+Local livelihoods,130.0,deposits_first,standard,visit_contract_m,224.50901246892522,294.2801863709385,128,0,0
+Local livelihoods,130.0,deposits_first,standard,contract_m,18.899767735653825,59.169239163275236,94,34,0
+Local livelihoods,130.0,deposits_first,standard,capital_m,0.0,-9.501633073367493,8,26,94
+Local livelihoods,130.0,deposits_first,standard,extra_job_years,11966.891063431278,13896.626432106073,128,0,0
+Local livelihoods,130.0,deposits_first,standard,extra_bill_relief_m,-33.45658098500586,-48.3373545794971,16,112,0
+Local livelihoods,130.0,deposits_first,standard,extra_unmet_spending_m,-65.55188360917236,-72.35066918732377,0,128,0
+Local livelihoods,130.0,deposits_first,standard,extra_imports_m,10.24839327794325,12.094906975659569,82,46,0
+Local livelihoods,130.0,deposits_first,standard,extra_access_pp,0.00013955066269977223,0.003642434571936589,72,12,44
+Local livelihoods,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,contract_m,0.0,-1.4210854715202004e-14,0,0,128
+Local livelihoods,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Local livelihoods,130.0,deposits_first,combined,extra_imports_m,0.0,4.547473508864641e-13,0,0,128
+Local livelihoods,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Trade and reuse,65.0,renew_only,standard,unreplaced_m,0.0,-17.62668530580213,0,32,96
+Trade and reuse,65.0,renew_only,standard,maintenance_deferred_m,0.0,5.135241335352519,32,0,96
+Trade and reuse,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,1.6704495398827497,16,0,112
+Trade and reuse,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,renew_only,standard,contract_m,0.0,31.995654729241167,32,0,96
+Trade and reuse,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,renew_only,standard,extra_job_years,0.0,1614.9969135627616,32,0,96
+Trade and reuse,65.0,renew_only,standard,extra_bill_relief_m,0.0,3.363424155310262,32,0,96
+Trade and reuse,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-17.41299795203986,0,32,96
+Trade and reuse,65.0,renew_only,standard,extra_imports_m,0.0,2.918438317676646,28,4,96
+Trade and reuse,65.0,renew_only,standard,extra_access_pp,0.0,-3.365216914977265e-06,0,32,96
+Trade and reuse,65.0,crews_only,standard,unreplaced_m,0.0,-2.220446049250313e-16,0,0,128
+Trade and reuse,65.0,crews_only,standard,maintenance_deferred_m,-234.24627090231525,-255.07988364655705,0,128,0
+Trade and reuse,65.0,crews_only,standard,unfunded_renewal_provision_m,-9.788303444224766e-06,-9.956998530790532,0,84,44
+Trade and reuse,65.0,crews_only,standard,visit_contract_m,231.56530727012284,234.11351148158118,128,0,0
+Trade and reuse,65.0,crews_only,standard,contract_m,9.358274383415257,19.418795856679417,80,48,0
+Trade and reuse,65.0,crews_only,standard,capital_m,0.0,-0.015026755791346602,0,8,120
+Trade and reuse,65.0,crews_only,standard,extra_job_years,7003.478346453048,9051.610675180098,128,0,0
+Trade and reuse,65.0,crews_only,standard,extra_bill_relief_m,5.790648739402684,10.820876813657783,112,16,0
+Trade and reuse,65.0,crews_only,standard,extra_unmet_spending_m,-67.3947414097911,-89.56954614019924,0,128,0
+Trade and reuse,65.0,crews_only,standard,extra_imports_m,2.649436256411718,8.333443475024069,80,48,0
+Trade and reuse,65.0,crews_only,standard,extra_access_pp,0.0,3.583419902072893e-05,16,20,92
+Trade and reuse,65.0,combined,standard,unreplaced_m,0.0,-17.62668530580213,0,32,96
+Trade and reuse,65.0,combined,standard,maintenance_deferred_m,-234.24627090231525,-255.07988364655705,0,128,0
+Trade and reuse,65.0,combined,standard,unfunded_renewal_provision_m,-9.788303444224766e-06,-8.286443450797623,8,84,36
+Trade and reuse,65.0,combined,standard,visit_contract_m,240.51691361054048,239.45402798393974,128,0,0
+Trade and reuse,65.0,combined,standard,contract_m,9.956915530887521,53.52699088252105,88,40,0
+Trade and reuse,65.0,combined,standard,capital_m,0.0,-0.015026755791346602,0,8,120
+Trade and reuse,65.0,combined,standard,extra_job_years,8285.257371927612,10826.861733026104,128,0,0
+Trade and reuse,65.0,combined,standard,extra_bill_relief_m,7.699680512486501,14.645408664237525,112,16,0
+Trade and reuse,65.0,combined,standard,extra_unmet_spending_m,-79.88813908817428,-108.83786284277267,0,128,0
+Trade and reuse,65.0,combined,standard,extra_imports_m,2.649436256411718,10.830333936560237,80,48,0
+Trade and reuse,65.0,combined,standard,extra_access_pp,0.0,3.2468982105751665e-05,16,52,60
+Trade and reuse,65.0,limited,standard,unreplaced_m,0.0,-17.626685305802134,0,32,96
+Trade and reuse,65.0,limited,standard,maintenance_deferred_m,-117.28687845619835,-115.20611656358346,0,128,0
+Trade and reuse,65.0,limited,standard,unfunded_renewal_provision_m,-7.670465024034456e-06,-4.2746400881094475,16,76,36
+Trade and reuse,65.0,limited,standard,visit_contract_m,119.10551618985028,98.33874726548885,128,0,0
+Trade and reuse,65.0,limited,standard,contract_m,9.357520151449371,-16.39632353646514,72,56,0
+Trade and reuse,65.0,limited,standard,capital_m,0.0,-0.015026755791346602,0,8,120
+Trade and reuse,65.0,limited,standard,extra_job_years,4994.597945234738,6888.535599484458,128,0,0
+Trade and reuse,65.0,limited,standard,extra_bill_relief_m,6.248522824986653,11.273288160616447,112,16,0
+Trade and reuse,65.0,limited,standard,extra_unmet_spending_m,-48.92340719599633,-71.2023049773577,0,128,0
+Trade and reuse,65.0,limited,standard,extra_imports_m,10.838672831603617,27.15649456776191,100,28,0
+Trade and reuse,65.0,limited,standard,extra_access_pp,0.0,3.2468982105751665e-05,16,52,60
+Trade and reuse,65.0,limited,combined,unreplaced_m,0.0,-2.220446049250313e-16,0,0,128
+Trade and reuse,65.0,limited,combined,maintenance_deferred_m,116.97705386868691,139.8737670829736,96,0,32
+Trade and reuse,65.0,limited,combined,unfunded_renewal_provision_m,0.0,4.011803362688177,24,0,104
+Trade and reuse,65.0,limited,combined,visit_contract_m,-121.40976298583504,-141.1152807184509,0,96,32
+Trade and reuse,65.0,limited,combined,contract_m,-71.01670308632015,-69.9233144189862,8,88,32
+Trade and reuse,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,limited,combined,extra_job_years,-2430.4510713713244,-3938.3261335416464,0,96,32
+Trade and reuse,65.0,limited,combined,extra_bill_relief_m,0.0,-3.372120503621078,48,48,32
+Trade and reuse,65.0,limited,combined,extra_unmet_spending_m,21.90778838146798,37.63555786541497,96,0,32
+Trade and reuse,65.0,limited,combined,extra_imports_m,12.868028517907078,16.326160631201674,88,8,32
+Trade and reuse,65.0,limited,combined,extra_access_pp,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,standard,unreplaced_m,0.0,-17.62668530580213,0,32,96
+Trade and reuse,65.0,reserve,standard,maintenance_deferred_m,-234.24627090231525,-255.07988364655705,0,128,0
+Trade and reuse,65.0,reserve,standard,unfunded_renewal_provision_m,-9.788303444224766e-06,-8.286443450797623,8,84,36
+Trade and reuse,65.0,reserve,standard,visit_contract_m,240.51691361054048,239.45402798393974,128,0,0
+Trade and reuse,65.0,reserve,standard,contract_m,9.956915530887521,53.52699088252105,88,40,0
+Trade and reuse,65.0,reserve,standard,capital_m,0.0,-0.015026755791346602,0,8,120
+Trade and reuse,65.0,reserve,standard,extra_job_years,8285.257371927612,10826.861733026104,128,0,0
+Trade and reuse,65.0,reserve,standard,extra_bill_relief_m,7.699680512486501,14.645408664237525,112,16,0
+Trade and reuse,65.0,reserve,standard,extra_unmet_spending_m,-79.88813908817428,-108.83786284277267,0,128,0
+Trade and reuse,65.0,reserve,standard,extra_imports_m,2.649436256411718,10.830333936560237,80,48,0
+Trade and reuse,65.0,reserve,standard,extra_access_pp,0.0,3.2468982105751665e-05,16,52,60
+Trade and reuse,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,standard,unreplaced_m,0.0,-17.62668530580213,0,32,96
+Trade and reuse,65.0,deposits_first,standard,maintenance_deferred_m,-234.24627090231525,-255.07988364655705,0,128,0
+Trade and reuse,65.0,deposits_first,standard,unfunded_renewal_provision_m,-9.788303444224766e-06,-8.286443450797623,8,84,36
+Trade and reuse,65.0,deposits_first,standard,visit_contract_m,240.51691361054048,239.45402798393974,128,0,0
+Trade and reuse,65.0,deposits_first,standard,contract_m,9.956915530887517,53.52699088252103,88,40,0
+Trade and reuse,65.0,deposits_first,standard,capital_m,0.0,-0.015026755791346602,0,8,120
+Trade and reuse,65.0,deposits_first,standard,extra_job_years,8285.257371927612,10826.861733026104,128,0,0
+Trade and reuse,65.0,deposits_first,standard,extra_bill_relief_m,7.699680512486501,14.645408664237525,112,16,0
+Trade and reuse,65.0,deposits_first,standard,extra_unmet_spending_m,-79.88813908817428,-108.83786284277267,0,128,0
+Trade and reuse,65.0,deposits_first,standard,extra_imports_m,2.649436256411718,10.830333936560237,80,48,0
+Trade and reuse,65.0,deposits_first,standard,extra_access_pp,0.0,3.2468982105751665e-05,16,52,60
+Trade and reuse,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,contract_m,0.0,-1.9984014443252818e-14,0,0,128
+Trade and reuse,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Trade and reuse,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Trade and reuse,130.0,renew_only,standard,unreplaced_m,0.0,-34.96018716323115,0,32,96
+Trade and reuse,130.0,renew_only,standard,maintenance_deferred_m,0.0,9.130327750629744,32,0,96
+Trade and reuse,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,3.5371677319876476,16,0,112
+Trade and reuse,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,renew_only,standard,contract_m,0.0,59.86594174925965,32,0,96
+Trade and reuse,130.0,renew_only,standard,capital_m,0.0,-6.3864922920634655,4,20,104
+Trade and reuse,130.0,renew_only,standard,extra_job_years,0.0,3049.2772806966677,32,0,96
+Trade and reuse,130.0,renew_only,standard,extra_bill_relief_m,0.0,5.7358587159344125,32,0,96
+Trade and reuse,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-32.12110709700073,0,32,96
+Trade and reuse,130.0,renew_only,standard,extra_imports_m,0.0,6.2598958769353885,32,0,96
+Trade and reuse,130.0,renew_only,standard,extra_access_pp,0.0,-5.147128138441315e-06,0,32,96
+Trade and reuse,130.0,crews_only,standard,unreplaced_m,0.0,2.220446049250313e-15,0,0,128
+Trade and reuse,130.0,crews_only,standard,maintenance_deferred_m,-422.9742762702049,-464.34456128506497,0,128,0
+Trade and reuse,130.0,crews_only,standard,unfunded_renewal_provision_m,-3.9177450943839176e-05,-27.665565944849305,0,88,40
+Trade and reuse,130.0,crews_only,standard,visit_contract_m,424.43268267668793,423.08389053697516,128,0,0
+Trade and reuse,130.0,crews_only,standard,contract_m,18.729094853621085,41.70354842076633,80,48,0
+Trade and reuse,130.0,crews_only,standard,capital_m,0.0,-0.03004179698243803,4,8,116
+Trade and reuse,130.0,crews_only,standard,extra_job_years,13096.412826953456,16825.943129455933,128,0,0
+Trade and reuse,130.0,crews_only,standard,extra_bill_relief_m,9.925491733540085,20.724120216177614,112,16,0
+Trade and reuse,130.0,crews_only,standard,extra_unmet_spending_m,-125.32281430593503,-167.10913901762524,0,128,0
+Trade and reuse,130.0,crews_only,standard,extra_imports_m,5.820963723686873,14.646065248543664,80,48,0
+Trade and reuse,130.0,crews_only,standard,extra_access_pp,0.0,7.073778069903447e-05,16,32,80
+Trade and reuse,130.0,combined,standard,unreplaced_m,0.0,-34.96018716323115,0,32,96
+Trade and reuse,130.0,combined,standard,maintenance_deferred_m,-422.9742762702049,-464.34456128506497,0,128,0
+Trade and reuse,130.0,combined,standard,unfunded_renewal_provision_m,-3.9177450943839176e-05,-24.857586830160855,4,88,36
+Trade and reuse,130.0,combined,standard,visit_contract_m,437.272097158434,432.58076641845497,128,0,0
+Trade and reuse,130.0,combined,standard,contract_m,21.11768914078992,106.5907456860605,92,36,0
+Trade and reuse,130.0,combined,standard,capital_m,0.0,-6.416534089045896,8,28,92
+Trade and reuse,130.0,combined,standard,extra_job_years,14990.737713539973,20149.490800067637,128,0,0
+Trade and reuse,130.0,combined,standard,extra_bill_relief_m,15.415389218819197,27.17838551041197,112,16,0
+Trade and reuse,130.0,combined,standard,extra_unmet_spending_m,-140.14005690435806,-202.3348050851764,0,128,0
+Trade and reuse,130.0,combined,standard,extra_imports_m,5.820963723686873,19.659264870426114,80,48,0
+Trade and reuse,130.0,combined,standard,extra_access_pp,-1.3322676295501878e-15,6.561088798570647e-05,16,56,56
+Trade and reuse,130.0,limited,standard,unreplaced_m,0.0,-34.96018716323115,0,32,96
+Trade and reuse,130.0,limited,standard,maintenance_deferred_m,-127.7637618845043,-125.73329654295335,0,128,0
+Trade and reuse,130.0,limited,standard,unfunded_renewal_provision_m,-2.988697045225308e-05,-6.380683406815578,12,80,36
+Trade and reuse,130.0,limited,standard,visit_contract_m,124.3826497548273,106.94149913268845,128,0,0
+Trade and reuse,130.0,limited,standard,contract_m,13.51701590156766,-12.143354586035347,76,52,0
+Trade and reuse,130.0,limited,standard,capital_m,0.0,-6.416534089045882,8,28,92
+Trade and reuse,130.0,limited,standard,extra_job_years,6934.8106290968135,9759.80605326037,128,0,0
+Trade and reuse,130.0,limited,standard,extra_bill_relief_m,9.905444287958218,16.69575400706174,112,16,0
+Trade and reuse,130.0,limited,standard,extra_unmet_spending_m,-69.58155072234877,-101.46191628460315,0,128,0
+Trade and reuse,130.0,limited,standard,extra_imports_m,34.65303627738467,41.532179778829686,108,20,0
+Trade and reuse,130.0,limited,standard,extra_access_pp,0.0,6.656798884700776e-05,16,48,64
+Trade and reuse,130.0,limited,combined,unreplaced_m,0.0,8.881784197001252e-16,0,0,128
+Trade and reuse,130.0,limited,combined,maintenance_deferred_m,296.79856808535294,338.61126474211164,128,0,0
+Trade and reuse,130.0,limited,combined,unfunded_renewal_provision_m,5.6691981882295295e-06,18.476903423345277,88,0,40
+Trade and reuse,130.0,limited,combined,visit_contract_m,-309.6273524730091,-325.63926728576655,0,128,0
+Trade and reuse,130.0,limited,combined,contract_m,-43.40997671107493,-118.73410027209584,20,108,0
+Trade and reuse,130.0,limited,combined,capital_m,0.0,1.4210854715202004e-14,0,0,128
+Trade and reuse,130.0,limited,combined,extra_job_years,-6503.883920662105,-10389.684746807266,0,128,0
+Trade and reuse,130.0,limited,combined,extra_bill_relief_m,-0.07798767508290894,-10.482631503350232,44,84,0
+Trade and reuse,130.0,limited,combined,extra_unmet_spending_m,56.59237338886305,100.87288880057326,128,0,0
+Trade and reuse,130.0,limited,combined,extra_imports_m,2.6596544022177113,21.872914908403573,88,40,0
+Trade and reuse,130.0,limited,combined,extra_access_pp,0.0,9.571008613012966e-07,12,0,116
+Trade and reuse,130.0,reserve,standard,unreplaced_m,0.0,-34.96018716323115,0,32,96
+Trade and reuse,130.0,reserve,standard,maintenance_deferred_m,-422.9742762702049,-465.782577603709,0,128,0
+Trade and reuse,130.0,reserve,standard,unfunded_renewal_provision_m,-3.9177450943839176e-05,-24.887276223283152,4,88,36
+Trade and reuse,130.0,reserve,standard,visit_contract_m,437.272097158434,434.1067462401838,128,0,0
+Trade and reuse,130.0,reserve,standard,contract_m,21.11768914078992,107.44606942094208,92,36,0
+Trade and reuse,130.0,reserve,standard,capital_m,0.0,-10.835395714137555,8,34,86
+Trade and reuse,130.0,reserve,standard,extra_job_years,14990.737713539973,20123.322767078498,128,0,0
+Trade and reuse,130.0,reserve,standard,extra_bill_relief_m,15.415389218819197,27.139176641711252,112,16,0
+Trade and reuse,130.0,reserve,standard,extra_unmet_spending_m,-140.14005690435806,-201.96975086377267,0,128,0
+Trade and reuse,130.0,reserve,standard,extra_imports_m,5.820963723686873,19.766212697594938,80,48,0
+Trade and reuse,130.0,reserve,standard,extra_access_pp,-1.3322676295501878e-15,6.56447825981149e-05,18,56,54
+Trade and reuse,130.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,reserve,combined,maintenance_deferred_m,0.0,-1.4380163186440478,0,6,122
+Trade and reuse,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-0.029689393122296792,0,2,126
+Trade and reuse,130.0,reserve,combined,visit_contract_m,0.0,1.5259798217287805,6,2,120
+Trade and reuse,130.0,reserve,combined,contract_m,0.0,0.8553237348815799,4,4,120
+Trade and reuse,130.0,reserve,combined,capital_m,0.0,-4.418861625091658,0,8,120
+Trade and reuse,130.0,reserve,combined,extra_job_years,0.0,-26.168032989138737,2,6,120
+Trade and reuse,130.0,reserve,combined,extra_bill_relief_m,0.0,-0.03920886870071971,0,8,120
+Trade and reuse,130.0,reserve,combined,extra_unmet_spending_m,0.0,0.36505422140373867,6,2,120
+Trade and reuse,130.0,reserve,combined,extra_imports_m,0.0,0.106947827168824,6,2,120
+Trade and reuse,130.0,reserve,combined,extra_access_pp,0.0,3.3894612408436053e-08,2,0,126
+Trade and reuse,130.0,deposits_first,standard,unreplaced_m,0.0,-34.96018716323115,0,32,96
+Trade and reuse,130.0,deposits_first,standard,maintenance_deferred_m,-422.9742762702049,-464.34456128506497,0,128,0
+Trade and reuse,130.0,deposits_first,standard,unfunded_renewal_provision_m,-3.9177450943839176e-05,-24.857586830160855,4,88,36
+Trade and reuse,130.0,deposits_first,standard,visit_contract_m,437.272097158434,432.58076641845497,128,0,0
+Trade and reuse,130.0,deposits_first,standard,contract_m,21.117689140789906,106.59074568606047,92,36,0
+Trade and reuse,130.0,deposits_first,standard,capital_m,0.0,-6.416534089045896,8,28,92
+Trade and reuse,130.0,deposits_first,standard,extra_job_years,14990.737713539973,20149.490800067637,128,0,0
+Trade and reuse,130.0,deposits_first,standard,extra_bill_relief_m,15.415389218819197,27.17838551041197,112,16,0
+Trade and reuse,130.0,deposits_first,standard,extra_unmet_spending_m,-140.14005690435806,-202.3348050851764,0,128,0
+Trade and reuse,130.0,deposits_first,standard,extra_imports_m,5.820963723686873,19.659264870426114,80,48,0
+Trade and reuse,130.0,deposits_first,standard,extra_access_pp,-1.3322676295501878e-15,6.561088798570647e-05,16,56,56
+Trade and reuse,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,contract_m,0.0,-3.019806626980426e-14,0,0,128
+Trade and reuse,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Trade and reuse,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Mixed,65.0,renew_only,standard,unreplaced_m,0.0,-18.231211712578308,0,48,80
+Mixed,65.0,renew_only,standard,maintenance_deferred_m,0.0,3.5857848574756463,48,0,80
+Mixed,65.0,renew_only,standard,unfunded_renewal_provision_m,0.0,1.541908281151704,24,0,104
+Mixed,65.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Mixed,65.0,renew_only,standard,contract_m,0.0,22.37504611009281,48,0,80
+Mixed,65.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,renew_only,standard,extra_job_years,0.0,1560.6074212419917,48,0,80
+Mixed,65.0,renew_only,standard,extra_bill_relief_m,0.0,-2.519978865511924,0,48,80
+Mixed,65.0,renew_only,standard,extra_unmet_spending_m,0.0,-11.056692938179367,0,48,80
+Mixed,65.0,renew_only,standard,extra_imports_m,0.0,6.7645807040807995,48,0,80
+Mixed,65.0,renew_only,standard,extra_access_pp,0.0,0.001984962589911647,48,0,80
+Mixed,65.0,crews_only,standard,unreplaced_m,0.0,6.486443804298858e-08,4,0,124
+Mixed,65.0,crews_only,standard,maintenance_deferred_m,-185.44460698164806,-197.10320548931867,0,128,0
+Mixed,65.0,crews_only,standard,unfunded_renewal_provision_m,-0.24900588796402445,-1.7077109306316194,0,80,48
+Mixed,65.0,crews_only,standard,visit_contract_m,183.89673118344615,184.30717485538707,128,0,0
+Mixed,65.0,crews_only,standard,contract_m,31.522501859523516,61.46481115935134,116,12,0
+Mixed,65.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,crews_only,standard,extra_job_years,5299.210017141886,5891.496049834823,128,0,0
+Mixed,65.0,crews_only,standard,extra_bill_relief_m,-3.5511083868827846,-5.163503354382461,8,120,0
+Mixed,65.0,crews_only,standard,extra_unmet_spending_m,-42.55201876223873,-46.09251202770895,0,128,0
+Mixed,65.0,crews_only,standard,extra_imports_m,-17.165058570797555,-22.842416739408236,12,116,0
+Mixed,65.0,crews_only,standard,extra_access_pp,8.920322700955996e-05,0.00017697454190591932,104,0,24
+Mixed,65.0,combined,standard,unreplaced_m,0.0,-18.301767984061648,4,48,76
+Mixed,65.0,combined,standard,maintenance_deferred_m,-185.44460698164806,-197.10320548931867,0,128,0
+Mixed,65.0,combined,standard,unfunded_renewal_provision_m,-1.1976512013234242e-05,-0.1510065489074881,16,72,40
+Mixed,65.0,combined,standard,visit_contract_m,188.79810088231102,187.84876486670962,128,0,0
+Mixed,65.0,combined,standard,contract_m,55.575652304457606,83.7847788977133,128,0,0
+Mixed,65.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,combined,standard,extra_job_years,5876.16730517894,7593.136477414111,128,0,0
+Mixed,65.0,combined,standard,extra_bill_relief_m,-4.3241598091501015,-8.174886770033494,8,120,0
+Mixed,65.0,combined,standard,extra_unmet_spending_m,-47.68011730298349,-57.884785980722995,0,128,0
+Mixed,65.0,combined,standard,extra_imports_m,-7.566544363769935,-16.55509807594717,24,104,0
+Mixed,65.0,combined,standard,extra_access_pp,8.920322700955996e-05,0.002172555463344522,104,0,24
+Mixed,65.0,limited,standard,unreplaced_m,0.0,-18.301767985092365,4,48,76
+Mixed,65.0,limited,standard,maintenance_deferred_m,-114.68257777070966,-109.37950895134227,0,128,0
+Mixed,65.0,limited,standard,unfunded_renewal_provision_m,-1.1976512013234242e-05,0.3932037973402105,16,72,40
+Mixed,65.0,limited,standard,visit_contract_m,113.16566175031906,93.3882219693194,128,0,0
+Mixed,65.0,limited,standard,contract_m,8.867919908343012,9.312945581001802,88,40,0
+Mixed,65.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,limited,standard,extra_job_years,3878.893431801349,5537.686034337326,128,0,0
+Mixed,65.0,limited,standard,extra_bill_relief_m,-3.572510543977444,-7.282054276195767,8,120,0
+Mixed,65.0,limited,standard,extra_unmet_spending_m,-30.173862312640267,-40.89519962136126,0,128,0
+Mixed,65.0,limited,standard,extra_imports_m,0.21352682260476286,5.205034959205932,68,60,0
+Mixed,65.0,limited,standard,extra_access_pp,8.920322700955996e-05,0.0021723840639746306,104,0,24
+Mixed,65.0,limited,combined,unreplaced_m,0.0,-1.0307182884972121e-09,0,0,128
+Mixed,65.0,limited,combined,maintenance_deferred_m,70.3355128909539,87.72369653797638,96,0,32
+Mixed,65.0,limited,combined,unfunded_renewal_provision_m,0.0,0.5442103462476986,24,0,104
+Mixed,65.0,limited,combined,visit_contract_m,-73.86401583158172,-94.46054289739023,0,96,32
+Mixed,65.0,limited,combined,contract_m,-57.10937063211236,-74.4718333167115,0,96,32
+Mixed,65.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,limited,combined,extra_job_years,-1485.523540967144,-2055.4504430767847,0,96,32
+Mixed,65.0,limited,combined,extra_bill_relief_m,0.0004593613692662757,0.8928324938377273,88,8,32
+Mixed,65.0,limited,combined,extra_unmet_spending_m,12.923722584606367,16.989586359361738,96,0,32
+Mixed,65.0,limited,combined,extra_imports_m,16.328462986792147,21.760133035153103,96,0,32
+Mixed,65.0,limited,combined,extra_access_pp,0.0,-1.7139936989152282e-07,0,8,120
+Mixed,65.0,reserve,standard,unreplaced_m,0.0,-18.301767984061648,4,48,76
+Mixed,65.0,reserve,standard,maintenance_deferred_m,-185.44460698164806,-197.10320548931867,0,128,0
+Mixed,65.0,reserve,standard,unfunded_renewal_provision_m,-1.1976512013234242e-05,-0.1510065489074881,16,72,40
+Mixed,65.0,reserve,standard,visit_contract_m,188.79810088231102,187.84876486670962,128,0,0
+Mixed,65.0,reserve,standard,contract_m,55.575652304457606,83.7847788977133,128,0,0
+Mixed,65.0,reserve,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,standard,extra_job_years,5876.16730517894,7593.136477414111,128,0,0
+Mixed,65.0,reserve,standard,extra_bill_relief_m,-4.3241598091501015,-8.174886770033494,8,120,0
+Mixed,65.0,reserve,standard,extra_unmet_spending_m,-47.68011730298349,-57.884785980722995,0,128,0
+Mixed,65.0,reserve,standard,extra_imports_m,-7.566544363769935,-16.55509807594717,24,104,0
+Mixed,65.0,reserve,standard,extra_access_pp,8.920322700955996e-05,0.002172555463344522,104,0,24
+Mixed,65.0,reserve,combined,unreplaced_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,visit_contract_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,contract_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,extra_job_years,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,extra_imports_m,0.0,0.0,0,0,128
+Mixed,65.0,reserve,combined,extra_access_pp,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,standard,unreplaced_m,0.0,-18.301767984061648,4,48,76
+Mixed,65.0,deposits_first,standard,maintenance_deferred_m,-185.44460698164806,-197.10320548931867,0,128,0
+Mixed,65.0,deposits_first,standard,unfunded_renewal_provision_m,-1.1976512013234242e-05,-0.1510065489074881,16,72,40
+Mixed,65.0,deposits_first,standard,visit_contract_m,188.79810088231102,187.84876486670962,128,0,0
+Mixed,65.0,deposits_first,standard,contract_m,55.57565230445755,83.78477889771331,128,0,0
+Mixed,65.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,standard,extra_job_years,5876.16730517894,7593.136477414111,128,0,0
+Mixed,65.0,deposits_first,standard,extra_bill_relief_m,-4.3241598091501015,-8.174886770033494,8,120,0
+Mixed,65.0,deposits_first,standard,extra_unmet_spending_m,-47.68011730298349,-57.88478598072163,0,128,0
+Mixed,65.0,deposits_first,standard,extra_imports_m,-7.566544363769935,-16.55509807594717,24,104,0
+Mixed,65.0,deposits_first,standard,extra_access_pp,8.920322700955996e-05,0.002172555463344522,104,0,24
+Mixed,65.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,contract_m,0.0,1.2656542480726785e-14,0,0,128
+Mixed,65.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,extra_unmet_spending_m,0.0,1.3642420526593924e-12,0,0,128
+Mixed,65.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Mixed,65.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128
+Mixed,130.0,renew_only,standard,unreplaced_m,0.0,-24.90441540196705,0,48,80
+Mixed,130.0,renew_only,standard,maintenance_deferred_m,0.0,5.126601913305429,48,0,80
+Mixed,130.0,renew_only,standard,unfunded_renewal_provision_m,0.0,4.716278568377584,30,0,98
+Mixed,130.0,renew_only,standard,visit_contract_m,0.0,0.0,0,0,128
+Mixed,130.0,renew_only,standard,contract_m,0.0,25.87912322381178,46,2,80
+Mixed,130.0,renew_only,standard,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,renew_only,standard,extra_job_years,0.0,2033.1172541599663,48,0,80
+Mixed,130.0,renew_only,standard,extra_bill_relief_m,0.0,-3.432544269945243,0,48,80
+Mixed,130.0,renew_only,standard,extra_unmet_spending_m,0.0,-14.2547948713501,0,48,80
+Mixed,130.0,renew_only,standard,extra_imports_m,0.0,8.975250511516833,48,0,80
+Mixed,130.0,renew_only,standard,extra_access_pp,0.0,0.002616239265956029,48,0,80
+Mixed,130.0,crews_only,standard,unreplaced_m,0.0,1.7269160479393975e-07,6,0,122
+Mixed,130.0,crews_only,standard,maintenance_deferred_m,-357.21052243239467,-386.902960163967,0,120,8
+Mixed,130.0,crews_only,standard,unfunded_renewal_provision_m,-1.1410686682355191,-5.21909850073526,0,84,44
+Mixed,130.0,crews_only,standard,visit_contract_m,341.76438578704165,357.57056691481057,120,0,8
+Mixed,130.0,crews_only,standard,contract_m,70.08825906372408,120.90997323395669,110,10,8
+Mixed,130.0,crews_only,standard,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,crews_only,standard,extra_job_years,10250.13543398492,11701.48751418745,120,0,8
+Mixed,130.0,crews_only,standard,extra_bill_relief_m,-7.745380195839914,-10.201771459679998,8,112,8
+Mixed,130.0,crews_only,standard,extra_unmet_spending_m,-80.77288241604037,-91.60116958001674,0,120,8
+Mixed,130.0,crews_only,standard,extra_imports_m,-33.12312058178941,-44.9429950079882,8,112,8
+Mixed,130.0,crews_only,standard,extra_access_pp,0.00016286613383664772,0.0003777811171951802,98,0,30
+Mixed,130.0,combined,standard,unreplaced_m,0.0,-24.997142428972985,6,48,74
+Mixed,130.0,combined,standard,maintenance_deferred_m,-357.21052243239467,-386.8160818609537,0,120,8
+Mixed,130.0,combined,standard,unfunded_renewal_provision_m,-5.3718677378356006e-05,-2.9373824588785253,14,74,40
+Mixed,130.0,combined,standard,visit_contract_m,347.4170518214862,362.07458316984525,120,0,8
+Mixed,130.0,combined,standard,contract_m,92.41497186609263,149.76587238851954,120,0,8
+Mixed,130.0,combined,standard,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,combined,standard,extra_job_years,10846.714758690447,13894.04251765435,120,0,8
+Mixed,130.0,combined,standard,extra_bill_relief_m,-8.403293016659966,-14.211981099572743,8,112,8
+Mixed,130.0,combined,standard,extra_unmet_spending_m,-87.07798036392342,-106.66540536390016,0,120,8
+Mixed,130.0,combined,standard,extra_imports_m,-29.480089749748004,-37.68007319908452,14,106,8
+Mixed,130.0,combined,standard,extra_access_pp,0.00016286613383664772,0.0030015194928141664,98,0,30
+Mixed,130.0,limited,standard,unreplaced_m,0.0,-24.997141977129743,6,48,74
+Mixed,130.0,limited,standard,maintenance_deferred_m,-103.76591094837502,-108.59968872845612,0,120,8
+Mixed,130.0,limited,standard,unfunded_renewal_provision_m,-2.105936198404379e-05,-0.14787006849450002,18,64,46
+Mixed,130.0,limited,standard,visit_contract_m,98.24923951782728,94.75828386944771,120,0,8
+Mixed,130.0,limited,standard,contract_m,14.76864030844608,4.92711194043697,79,41,8
+Mixed,130.0,limited,standard,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,limited,standard,extra_job_years,5621.201311226934,6495.782144175901,120,0,8
+Mixed,130.0,limited,standard,extra_bill_relief_m,-6.369883945388594,-8.817700855712076,0,120,8
+Mixed,130.0,limited,standard,extra_unmet_spending_m,-41.5195177311798,-47.694820361620884,0,120,8
+Mixed,130.0,limited,standard,extra_imports_m,1.9090015566471266,6.214002990854283,80,40,8
+Mixed,130.0,limited,standard,extra_access_pp,0.0001628661338410886,0.0029571353974876726,98,0,30
+Mixed,130.0,limited,combined,unreplaced_m,0.0,4.51843242488259e-07,6,0,122
+Mixed,130.0,limited,combined,maintenance_deferred_m,252.57086624254507,278.2163931324976,114,0,14
+Mixed,130.0,limited,combined,unfunded_renewal_provision_m,1.5200474052790014e-06,2.7895123903840253,72,0,56
+Mixed,130.0,limited,combined,visit_contract_m,-246.09230058464084,-267.3162993003976,0,114,14
+Mixed,130.0,limited,combined,contract_m,-72.87406023821052,-144.83876044808258,0,114,14
+Mixed,130.0,limited,combined,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,limited,combined,extra_job_years,-5375.209606145509,-7398.26037347845,0,114,14
+Mixed,130.0,limited,combined,extra_bill_relief_m,0.031342242277503374,5.394280243860667,100,8,20
+Mixed,130.0,limited,combined,extra_unmet_spending_m,46.58437145423886,58.97058500227928,114,0,14
+Mixed,130.0,limited,combined,extra_imports_m,21.98676925887412,43.8940761899388,114,0,14
+Mixed,130.0,limited,combined,extra_access_pp,0.0,-4.438409532649384e-05,8,44,76
+Mixed,130.0,reserve,standard,unreplaced_m,0.0,-24.997142527871397,6,49,73
+Mixed,130.0,reserve,standard,maintenance_deferred_m,-357.21052243239467,-387.96100980700163,0,120,8
+Mixed,130.0,reserve,standard,unfunded_renewal_provision_m,-5.3718677378356006e-05,-2.9439027759757024,14,74,40
+Mixed,130.0,reserve,standard,visit_contract_m,347.29662919860726,363.265102587518,120,0,8
+Mixed,130.0,reserve,standard,contract_m,93.06067277355191,149.87398910760683,120,0,8
+Mixed,130.0,reserve,standard,capital_m,0.0,-4.712878485061097,0,10,118
+Mixed,130.0,reserve,standard,extra_job_years,10745.361529768445,13866.325755080892,120,0,8
+Mixed,130.0,reserve,standard,extra_bill_relief_m,-8.403293016659966,-14.15718972005666,8,112,8
+Mixed,130.0,reserve,standard,extra_unmet_spending_m,-84.77999542392354,-106.3743431288072,0,120,8
+Mixed,130.0,reserve,standard,extra_imports_m,-29.480089749748004,-37.624425714979566,14,106,8
+Mixed,130.0,reserve,standard,extra_access_pp,0.00016286613383664772,0.0029612488844202598,98,4,26
+Mixed,130.0,reserve,combined,unreplaced_m,0.0,-9.889840973942299e-08,0,1,127
+Mixed,130.0,reserve,combined,maintenance_deferred_m,0.0,-1.1449279460479158,0,6,122
+Mixed,130.0,reserve,combined,unfunded_renewal_provision_m,0.0,-0.006520317097177042,0,2,126
+Mixed,130.0,reserve,combined,visit_contract_m,0.0,1.1905194176727387,5,5,118
+Mixed,130.0,reserve,combined,contract_m,0.0,0.10811671908728471,4,6,118
+Mixed,130.0,reserve,combined,capital_m,0.0,-4.712878485061097,0,10,118
+Mixed,130.0,reserve,combined,extra_job_years,0.0,-27.716762573458254,1,9,118
+Mixed,130.0,reserve,combined,extra_bill_relief_m,0.0,0.05479137951608304,10,0,118
+Mixed,130.0,reserve,combined,extra_unmet_spending_m,0.0,0.2910622350929657,9,1,118
+Mixed,130.0,reserve,combined,extra_imports_m,0.0,0.05564748410495213,6,4,118
+Mixed,130.0,reserve,combined,extra_access_pp,0.0,-4.027060839390667e-05,0,10,118
+Mixed,130.0,deposits_first,standard,unreplaced_m,0.0,-24.997142428972985,6,48,74
+Mixed,130.0,deposits_first,standard,maintenance_deferred_m,-357.21052243239467,-386.8160818609537,0,120,8
+Mixed,130.0,deposits_first,standard,unfunded_renewal_provision_m,-5.3718677378356006e-05,-2.9373824588785253,14,74,40
+Mixed,130.0,deposits_first,standard,visit_contract_m,347.4170518214862,362.07458316984525,120,0,8
+Mixed,130.0,deposits_first,standard,contract_m,92.4149718660924,149.7658723885195,120,0,8
+Mixed,130.0,deposits_first,standard,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,standard,extra_job_years,10846.714758690447,13894.04251765435,120,0,8
+Mixed,130.0,deposits_first,standard,extra_bill_relief_m,-8.403293016659966,-14.211981099572743,8,112,8
+Mixed,130.0,deposits_first,standard,extra_unmet_spending_m,-87.07798036392342,-106.66540536390016,0,120,8
+Mixed,130.0,deposits_first,standard,extra_imports_m,-29.480089749748004,-37.68007319908452,14,106,8
+Mixed,130.0,deposits_first,standard,extra_access_pp,0.00016286613383664772,0.0030015194928141664,98,0,30
+Mixed,130.0,deposits_first,combined,unreplaced_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,maintenance_deferred_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,unfunded_renewal_provision_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,visit_contract_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,contract_m,0.0,-2.19824158875781e-14,0,0,128
+Mixed,130.0,deposits_first,combined,capital_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,extra_job_years,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,extra_bill_relief_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,extra_unmet_spending_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,extra_imports_m,0.0,0.0,0,0,128
+Mixed,130.0,deposits_first,combined,extra_access_pp,0.0,0.0,0,0,128

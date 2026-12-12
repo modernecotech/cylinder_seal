@@ -54,8 +54,13 @@ def simulate_policy(base, values, name, cap, rule):
 
 
 def evaluate(base, setting, name, cap, rule, baseline):
+    run = simulate_policy(base, setting[1], name, cap, rule)
+    return measure(base, setting, name, cap, rule, baseline, run)
+
+
+def measure(base, setting, name, cap, rule, baseline, run):
+    """Apply the same 25-year tests to related policy experiments."""
     i, values = setting
-    run = simulate_policy(base, values, name, cap, rule)
     annual = run["annual"]
     require(len(annual) == 25 and len(run["monthly"]) == 300, "incomplete run")
     if baseline is None:

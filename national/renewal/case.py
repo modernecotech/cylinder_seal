@@ -17,15 +17,6 @@ def export(out, cell, name, limit, rule):
     d = Data()
     results = simulate_policy(d, values, name, limit, rule)
     results["continuation"] = simulate_policy(d, values, "Continuation", 0, "ordinary")["annual"]
-    out.mkdir(parents=True, exist_ok=False)
-    for table, rows in results.items():
-        if not rows:
-            continue
-        fields = list(dict.fromkeys(k for r in rows for k in r))
-        with (out / (table + ".csv")).open("w", newline="") as f:
-            w = csv.DictWriter(f, fields, lineterminator="\n")
-            w.writeheader()
-            w.writerows(rows)
     manifest = {
         "cell": cell,
         "conditions": values,
@@ -35,6 +26,19 @@ def export(out, cell, name, limit, rule):
         "rule": rule,
         "deposit_activity_floor": RULES[rule],
     }
+    write_case(out, results, manifest)
+
+
+def write_case(out, results, manifest):
+    out.mkdir(parents=True, exist_ok=False)
+    for table, rows in results.items():
+        if not rows:
+            continue
+        fields = list(dict.fromkeys(k for r in rows for k in r))
+        with (out / (table + ".csv")).open("w", newline="") as f:
+            w = csv.DictWriter(f, fields, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
     (out / "case.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
 
 

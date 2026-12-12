@@ -1,0 +1,22 @@
+{
+  "coverage":"Iraq, 2027-2051, constant model USD, assumed policies",
+  "programme_limits_m":[65,130],
+  "policies":{
+    "standard":[false,0],
+    "renew_only":[true,0],
+    "crews_only":[false,3000],
+    "combined":[true,3000],
+    "limited":[true,250],
+    "reserve":[true,3000],
+    "deposits_first":[true,3000]
+  },
+  "reserve_workers":2500,
+  "essential":["repair","water","dates","crops","dairy","grid","solar","battery"],
+  "rate":{
+    "invoice_per_m":1.2,
+    "wages_per_m":0.40,
+    "imported_parts_m":0.20,
+    "parts_t":10,
+    "gwh":0.1
+  }
+}

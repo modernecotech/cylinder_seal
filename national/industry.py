@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+import continuity
 from inputs.physical import recipe, recovery
 from inputs.transition import check_operator, require
 
@@ -51,7 +52,8 @@ def invest(data, state, case, package, year, city):
         (data.a["energy"]["federal_2023_twh"] + t["kri_twh"]) * p["extensions"]["generation"]
         + data.a["energy"]["imports_2023_twh"]
     ) * (1 - max(case["loss"], t["grid_loss"]))
-    budget *= min(1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55))
+    workshop = min(1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55))
+    budget *= workshop
     expired_cost = Counter()
     share = 1 - p["training_share"] - p["overlap_share"] - p["protection_share"]
     live, expired = [], []
@@ -113,6 +115,8 @@ def invest(data, state, case, package, year, city):
         )
         price = case["cost"] + freight + disposal
         renewal[k] = min(state["fund"][k], expired_cost[k]) if budget > 0 else 0
+        if continuity.release(p, state, case, k, workshop):
+            renewal[k] = min(state["fund"][k], expired_cost[k] * workshop)
         plans[k] = (price, freight, disposal)
         growth = state["performance"].get(k, 1)
         if not case["funded"] and growth < 0.25:
@@ -187,6 +191,13 @@ def invest(data, state, case, package, year, city):
         for k, n in need.items()
         if n - first[k] > 1e-9
     }
+    # Renewal bids have already taken priority. Hold part of the remaining
+    # workforce out of new builds, without increasing the number available.
+    reserve = p.get("continuity", {}).get("reserve", 0)
+    if reserve and "technicians" in fractions:
+        after_renewal = limits["technicians"] - initial * first["technicians"]
+        growth_need = need["technicians"] - first["technicians"]
+        fractions["technicians"] = max(0, after_renewal - reserve) / growth_need
     factor = min([1, *fractions.values()])
     decisions = []
     totals = Counter()
@@ -205,6 +216,8 @@ def invest(data, state, case, package, year, city):
         cost_freight = q * freight
         own = min(cap, renewal[k])
         public = cap - own
+        if "continuity" in p and budget == 0:
+            require(public <= 1e-7 and own <= expired_cost[k] + 1e-7, "expansion during hold")
         jobs = q * x["service_jobs_m"]
         state["renewed"][k] = own
         state["retiring"][k] = expired_cost[k]
@@ -257,6 +270,11 @@ def invest(data, state, case, package, year, city):
         )
     for k in need:
         require(sum(r[k] for r in decisions) <= limits[k] + 1e-6, k + " exhausted")
+    if "continuity" in p:
+        for key in ("technicians", "fx", "port"):
+            totals["free_" + key] = max(0, limits[key] - sum(r[key] for r in decisions))
+        for r in decisions:
+            r["held_renewal_m"] = r["renewal_cash_m"] if budget == 0 else 0
     state["expired"] = expired
     for v in expired:
         totals.update(
@@ -410,6 +428,7 @@ def operate(data, state, sectors, plan, case, limits):
         ceiling = 0
     fraction = min(1, ceiling / max(1e-9, sum(needs.values())))
     flows = Counter()
+    damage = state["damage"].copy() if "continuity" in p else None
     state["operating"] = Counter()
     for k, s in sectors.items():
         limit = limits.get(k, 0)
@@ -515,8 +534,13 @@ def operate(data, state, sectors, plan, case, limits):
         )
         check_operator(s)
         flows.update(s)
+    deposits_first = p.get("continuity", {}).get("deposits_first", False)
+    if "continuity" in p and not deposits_first:
+        continuity.visits(data, state, sectors, flows, plan, ceiling, damage)
     if "deposit_activity_floor" in p:
         supplement(state, sectors, flows, ceiling, p["deposit_activity_floor"])
+    if deposits_first:
+        continuity.visits(data, state, sectors, flows, plan, ceiling, damage)
     plan["contract"] = flows["contract"]
     plan["legacy"] -= plan["contract"]
     return flows

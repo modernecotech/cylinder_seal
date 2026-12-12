@@ -4,6 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from math import fsum
 
+import continuity
 from industry import operate, production, returns
 from inputs import physical
 from inputs.transition import require
@@ -116,6 +117,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
     if state["external_gap"] > 0:
         # Imported licences cannot be renewed while external invoices are unpaid.
         require(ai["users"] == 0, "unfinanced licences")
+    if "continuity" in d.p:
+        plan["offpeak"] = min(t["offpeak_gwh_y"], min(r["curtailed_gwh"] for r in base) * 12)
     f = operate(d, state, sectors, plan, case, limits)
     f["wash"] += plan["washing"]
     f["ai"] = ai["gwh"]
@@ -152,6 +155,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         r["essential_ratio"] = slot["essential"]
         r["essential_gwh"] = slot["essential_gwh"]
         r["reserved_gwh"] = slot["allocated_gwh"]
+        if "continuity" in d.p:
+            continuity.meter(r, f["visit_power"] / 12)
         used = r["essential_gwh"] + r["production_gwh"] + r["ai_gwh"]
         require(
             used <= r["served_gwh"] + 1e-6 and used <= r["reserved_gwh"] + 1e-6,
