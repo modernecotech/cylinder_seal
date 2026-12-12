@@ -36,16 +36,29 @@ def configure(base, profile="reference", **overrides):
         policy["bank_share"] + policy["foreign_share"] <= 1,
         "financing exceeds investment",
     )
+    require(
+        policy["held_fx_m"] <= policy["equity_m"],
+        "FX holdings must be part of owner equity",
+    )
+    require(policy["chain_port_t_m"] > 0, "equipment freight coefficient")
+    require(policy["chain_quality"] <= 1, "invalid PET qualification fraction")
+    require(
+        type(policy["infra_years"]) is int and policy["infra_years"] > 0,
+        "invalid grid maturity",
+    )
     space = base.g["investment"] - max(
         r["rail_capital_usd"] / 1e6 for r in base.city.values()
     )
     require(policy["public_m"] <= space, "reallocation exceeds unprotected investment")
     d = copy(base)
     weights = DESIGN["public_mix"].copy() if policy["public_m"] else {}
+    if policy["infra_m"]:
+        weights.setdefault("grid", 0)
     if policy["workshops_m"]:
         weights[SHOP] = 0
     d.p = base.p | {
         "choice": policy,
+        "reserve_floor_m": policy["reserve_floor_m"] or 0,
         "annual_ceiling_m": policy["public_m"],
         "contract_limit": policy["contract_share"],
         "packages": base.p["packages"] | {profile: weights},
@@ -76,6 +89,8 @@ def prepare(base, profile, changes, paths, mix):
         )
     if has_public:
         weights = (DESIGN["public_mix"] if mix is None else mix).copy()
+        if data.p["choice"]["infra_m"]:
+            weights.setdefault("grid", 0)
         if data.p["choice"]["workshops_m"]:
             weights[SHOP] = 0
         data.p["packages"][profile] = weights

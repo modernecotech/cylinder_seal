@@ -18,6 +18,10 @@ def treasury(d, state, case, plan, f):
         revenue -= facility["tax_saved_m"] / 12
     interest = debt * state["rate"] / 12
     obligations = (g["expense"] - g["interest"]) / 12 + interest
+    if facility:
+        # External proceeds pay the extra grid invoice directly. Debt service
+        # competes with other obligations for treasury cash and domestic credit.
+        obligations += (facility["infra_interest_m"] + facility["infra_paid_m"]) / 12
     if "service_plan" in state:
         approval = state["service_plan"]
         obligations += approval["service_order_m"] - approval["cancelled_m"]
@@ -82,9 +86,15 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("term funding", "depositors", "banks", cash.bank_in)
     pay("loss provision", "banks", "loss reserve", cash.losses)
     pay("oil receipts", "firms", "central", cash.oil)
-    pay("tax", "firms", "central", (g["tax"] + f["tax"]) / 12)
+    chain = plan.get("chain", {})
+    pay("tax", "firms", "central", (g["tax"] + f["tax"] - chain.get("tax_m", 0)) / 12)
     pay("non-tax", "firms", "central", g["other"] / 12)
-    pay("revenue rounding", "firms", "central", (g["revenue"] - g["oil"] - g["tax"] - g["other"]) / 12)
+    pay(
+        "revenue rounding",
+        "firms",
+        "central",
+        (g["revenue"] - g["oil"] - g["tax"] - g["other"]) / 12,
+    )
     pay("KRI own income", "firms", "KRI", local)
     pay("refinancing and draw", "banks", "central", cash.due + cash.net)
     pay("principal", "central", "banks", cash.due)
@@ -94,7 +104,12 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         amount = g[label] / 12
         if label == "transfers" and p.get("transfer_cash_share", 1) < 1:
             outside = amount * (1 - p["transfer_cash_share"])
-            pay("transfers outside household coverage", "central", "unclassified recipients", outside)
+            pay(
+                "transfers outside household coverage",
+                "central",
+                "unclassified recipients",
+                outside,
+            )
             amount -= outside
         pay(label, "central", "households", amount)
     pay(
@@ -104,7 +119,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         (
             g["expense"]
             - sum(
-                g[k] for k in ("salary", "pensions", "transfers", "services", "investment", "interest")
+                g[k]
+                for k in ("salary", "pensions", "transfers", "services", "investment", "interest")
             )
         )
         / 12,
@@ -166,12 +182,13 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     funded_fx = 0
     if facility:
         from choices.capital import payments
+        from choices.link import post
 
-        funded_fx = payments(facility, pay)
+        funded_fx = payments(facility, pay) + post(plan, pay)
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
     earned += plan.get("wage_premium", 0) / 12
-    pay("private earnings", "firms", "households", earned)
+    pay("private earnings", "firms", "households", earned - chain.get("wages_m", 0) / 12)
     pay("employee distribution", "firms", "households", f["worker"] / 12)
     pay("citizen distribution", "firms", "households", f["citizen"] / 12)
     # The household survey and national-accounts boundaries differ. Keep a separate bridge.
@@ -193,16 +210,21 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         hh_gap = gap_before - saving
     pay("prior household savings", "household reserves", "households", saving)
     pay("household purchases", "households", "firms", survey - hh_gap)
-    pay("domestic AI costs", "firms", "digital providers", (ai["cost"] - ai["fx"] - ai["levy"]) / 12)
+    pay(
+        "domestic AI costs", "firms", "digital providers", (ai["cost"] - ai["fx"] - ai["levy"]) / 12
+    )
     pay("AI equipment provision", "firms", "host renewal fund", ai["levy"] / 12)
-    pay("AI equipment replacement", "host renewal fund", "firms", ai["renewal"] if month == 1 else 0)
+    pay(
+        "AI equipment replacement", "host renewal fund", "firms", ai["renewal"] if month == 1 else 0
+    )
     legacy_replaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_import_share"]
     added_fx = plan["imports"] - legacy_replaced + f["operating_fx"] + ai["fx"]
     if approvals:
         # Imports for cancelled tenders are avoided. Only current paid additions require imports.
         extra_paid = max(0, approvals["service_order_m"] - service_gap)
         service_fx = (
-            extra_paid * p["service_import_share"] - approvals["cancelled_m"] * p["legacy_import_share"]
+            extra_paid * p["service_import_share"]
+            - approvals["cancelled_m"] * p["legacy_import_share"]
         )
         added_fx += 12 * service_fx
         old_services = state.get("service_arrears", 0)
@@ -241,7 +263,11 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     public = base * a["public_consumption_share"]
     private = base * a["consumption_share"] - public
     base_trade = (
-        bop["crude"] + bop["other"] + bop["services"] - bop["goods_imports"] - bop["services_imports"]
+        bop["crude"]
+        + bop["other"]
+        + bop["services"]
+        - bop["goods_imports"]
+        - bop["services_imports"]
     ) * annual
     discrepancy = base - private - public - gross_invest - base_trade
     ai_output = ai["output"] * p["wage_usd_y"] / 12e6
@@ -273,7 +299,9 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         va -= reduction
     if facility:
         # Additional capital is final investment. Sales of servicing to firms are intermediate.
-        additions = (plan["enterprise"] + plan["renewal"]) / 12
+        additions = (
+            plan["enterprise"] + plan["renewal"] + plan["extra_grid"] + chain.get("capital_m", 0)
+        ) / 12
         gross_invest += additions
         va += additions
     # No sale, wage, transfer or tax is added again as GDP.
@@ -358,10 +386,24 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         stats["credit_m"] += stats["bank_term_m"]
         stats.update(
             project_fx_m=funded_fx,
+            grid_principal_m=facility["infra_paid_m"] / 12,
+            grid_interest_m=facility["infra_interest_m"] / 12,
+            grid_debt_m=facility["infra_opening_m"]
+            + (facility["infra_closing_m"] - facility["infra_opening_m"]) * month / 12,
+            additional_grid_m=plan["extra_grid"] / 12,
+            project_currency_close_m=facility["held_open_m"]
+            + (facility["held_close_m"] - facility["held_open_m"]) * month / 12,
+            national_capital_fx_m=facility["national_fx_m"] / 12,
+            direct_capital_fx_m=facility["direct_fx_m"] / 12,
+            owner_capital_fx_m=facility["held_used_m"] / 12,
+            chain_wages_m=chain.get("wages_m", 0) / 12,
+            chain_capital_m=chain.get("capital_m", 0) / 12,
             enterprise_m=plan["enterprise"] / 12,
             enterprise_loans_m=(facility["bank_new_m"] + facility["foreign_new_m"]) / 12,
         )
     stats.update(detail)
     state["receivable"] = stats["supplier_receivable_m"]
-    require(abs(stats["bank_residual"]) < 1e-6 and state["receivable"] >= -1e-6, "financing mismatch")
+    require(
+        abs(stats["bank_residual"]) < 1e-6 and state["receivable"] >= -1e-6, "financing mismatch"
+    )
     return stats, entries

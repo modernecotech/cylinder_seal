@@ -2,11 +2,13 @@
 
 **Which investments can run together when money, workers, water and electricity are scarce?** The model follows Iraq’s economy from 2027 to 2051. Compare ordinary public commitments with changes to investment, retained earnings, debt and the allocation of tax receipts. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
 
-**[Start with the 42 policy cases and three threshold replays](choices/).** Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
+**[Save the policy comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Choose among 15 paired comparisons of reserves, loans, public grid upgrades, linked PET businesses, payment risk and crew allocation.
+
+[Read the 60 policy cases and three threshold replays](choices/). Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
 
 ## Choose a comparison
 
-**[Download the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html)** and open it offline. Choose a pair of programmes, an annual cap and an economic setting. All three languages show the same results. Translations await local review.
+**[Download the earlier combined programme comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html)** and open it offline. Choose a pair of programmes, an annual cap and an economic setting. All three languages show the same results. Translations await local review.
 
 - [العربية](synergy/) — قارن بين برنامجين ضمن ميزانية واحدة وتابع أثرهما في فرص العمل وفواتير الأسر واستمرار الخدمات.
 - [کوردیی سۆرانی](synergy/) — دوو بەرنامە لە چوارچێوەی یەک بودجەدا بەراورد بکە و کاریگەرییان لەسەر هەلی کار و پسوولەی خێزانەکان و بەردەوامیی خزمەتگوزارییەکان ببینە.

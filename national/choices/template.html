@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq · National policy choices</title>
+<style>
+:root{--ink:#163c3c;--dim:#48605e;--line:#cddad6;--sea:#00685c;--gold:#965000;--cream:#f6f5ed;--rule:1px solid var(--line)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:1rem/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;padding:20px clamp(12px,4vw,46px);margin:auto}
+header{background:#123935;color:white;border-top:5px solid #70d0b4}
+nav,.tools,.title,.notes,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{color:#c2ebe1;font-weight:bold}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:12px 0 5px}
+h2{font-size:1.55rem}
+header p{color:#e1eee8}
+select,button{color:var(--ink);background:white;font:inherit;font-weight:600;border:1px solid #788f88;cursor:pointer;min-height:44px;border-radius:6px;padding:7px 10px;max-width:100%}
+button{min-width:44px}
+button:hover{background:#e2f5ef}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header :focus-visible{outline-color:#ffe699}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px 10px}
+.tools label{grid-column:1/-1;color:var(--dim);font-weight:650}
+#case{min-width:0;font-weight:700}
+.go{font-size:1.45rem;line-height:1}
+[dir=rtl] .go{transform:scaleX(-1)}
+.reading{background:#fff;border:var(--rule);border-inline-start:5px solid var(--sea);padding:16px 20px;margin:16px 0 22px;border-radius:6px;overflow-wrap:anywhere}
+#claim{max-width:90ch;line-height:1.55;font-size:1.1rem}
+#inputs{display:flex;gap:8px 24px;flex-wrap:wrap;margin:0 0 7px}
+#inputs div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#inputs dt{font-weight:650}
+#inputs dd{color:var(--sea);margin:0;font-weight:700}
+#inputs bdi:first-child{color:var(--gold)}
+#context,.caption,footer,details,.notes{font-size:.91rem;color:var(--dim)}
+#context{margin-top:6px}
+#context:empty{display:none}
+.title{margin-bottom:6px}
+.caption{margin-bottom:10px}
+.sheet{overflow:hidden;border:var(--rule);border-radius:7px;background:white;margin:10px 0 18px}
+table{border-spacing:0;width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.35}
+th,td{padding:11px 16px;text-align:end;overflow-wrap:anywhere}
+th:first-child{width:38%;text-align:start}
+thead{background:#e8efeb}
+thead th:first-child{color:var(--dim)}
+thead th:nth-child(2){color:#7c4202}
+thead th:nth-child(3){color:var(--sea)}
+tbody th{font-weight:550}
+tbody tr{border-top:var(--rule)}
+td:last-child{font-weight:750}
+td bdi{display:block;font-variant-numeric:tabular-nums}
+td bdi + span{display:block;margin-top:5px;height:5px;border-radius:2px;background:#eef1ed}
+td bdi + span i{display:block;height:100%;background:#b8711a;border-radius:2px}
+td:nth-child(3) i{background:#008473}
+small{display:block;color:var(--dim);font-size:.84rem}
+#national{margin-top:22px}
+#national tr{background:#f5fbf7}
+a,summary{color:var(--sea);font-weight:650;text-underline-offset:.18em}
+summary{cursor:pointer}
+details{border-block:var(--rule);padding:13px 0}
+details p{margin:10px 0}
+footer{padding:14px 0;justify-content:start;gap:8px 20px}
+code{font-size:.95em;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .wrap{padding:16px}
+ #inputs div{gap:3px 7px}
+ .reading{padding:12px}
+ .tools{gap:6px}
+ .tools select{grid-column:1/-1;width:100%}
+ .tools button{grid-row:1}
+ .tools label{grid-row:1;grid-column:1}
+ thead th:first-child{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ thead tr,tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr}
+ tbody th:first-child{width:auto;grid-column:1/-1;padding-bottom:0}
+ th,td{padding:8px;font-size:.93rem;text-align:start}
+ td bdi{font-size:clamp(.81rem,3.7vw,1rem)}
+ .tools select{font-size:.93rem;padding-inline:5px}
+ #economy bdi{font-size:clamp(.78rem,3.5vw,1rem)}
+ #claim{font-size:1rem}
+}
+@media(max-width:380px){.wrap{padding:12px}th,td{padding:7px 4px}.tools select{font-size:.86rem}}
+@media print{header,body{background:white;color:black}nav,header p,.go,footer{display:none}.wrap{padding:8px}tr,.reading{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav><span data-i="brand"></span>
+   <select id="lang" aria-label="Language · اللغة · زمان">
+    <option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option><option value="ckb" lang="ckb">کوردیی سۆرانی</option>
+   </select>
+  </nav>
+  <h1 data-i="title"></h1>
+  <p data-i="intro"></p>
+ </div>
+</header>
+<main class="wrap">
+ <div class="tools">
+  <label for="case" data-i="choose"></label>
+  <select id="case"></select>
+  <button class="go" id="prev">←</button><button class="go" id="next">→</button>
+ </div>
+ <section class="reading" aria-live="polite" aria-atomic="true">
+  <dl id="inputs"></dl>
+  <p id="claim"></p>
+  <p id="context"></p>
+ </section>
+ <section>
+  <div class="title"><h2 id="focus"></h2></div>
+  <p class="caption" data-i="caption"></p>
+  <div id="comparison" class="sheet"></div>
+ </section>
+ <section id="national">
+  <h2 id="nationalTitle" data-i="national"></h2>
+  <div id="economy" class="sheet"></div>
+  <p class="caption" data-i="people"></p>
+ </section>
+ <details>
+  <summary data-i="read"></summary>
+  <p data-i="limits"></p>
+  <p data-i="evidence"></p>
+  <code id="cases" dir="ltr"></code>
+ </details>
+ <footer>
+  <a data-i="report" href="https://github.com/modernecotech/cylinder_seal/tree/main/national/choices"></a>
+  <a data-i="results" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/data/results.csv"></a>
+  <a data-i="assumptions" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/tests.json"></a>
+  <a data-i="records" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/data/decisions.csv"></a>
+ </footer>
+ <noscript>Enable JavaScript to read these offline comparisons. <a href="README.md">Report</a></noscript>
+</main>
+<script type="application/json" id="translations">
+{
+"brand":["Iraq · Development choices","العراق · خيارات التنمية","عێراق · هەڵبژاردەکانی گەشەپێدان"],
+"title":["Who gains when a rule changes?","من يستفيد عند تغيير القواعد؟","کێ سوود دەبینێت کاتێک ڕێسایەک دەگۆڕێت؟"],
+"intro":["Compare two simulated paths for Iraq, 2027–2051. Each pair shares the same external conditions.","قارن بين مسارين افتراضيين للعراق بين 2027 و2051 في الظروف الخارجية نفسها.","دوو ڕێڕەوی گریمانەیی عێراق لە ٢٠٢٧ تا ٢٠٥١ لە هەمان بارودۆخی دەرەکیدا بەراورد بکە."],
+"choose":["Choose a comparison","اختر مقارنة","بەراوردێک هەڵبژێرە"],
+"prev":["Previous comparison","المقارنة السابقة","بەراوردی پێشوو"],
+"next":["Next comparison","المقارنة التالية","بەراوردی دواتر"],
+"before":["Base case","الحالة الأساس","دۆخی بنەڕەتی"],
+"after":["Alternative","البديل","جێگرەوە"],
+"change":["Difference","الفرق","جیاوازی"],
+"measure":["Measure","المؤشر","پێوەر"],
+"first":["The first purchase · 2027","أول عملية شراء · 2027","یەکەم کڕین · ٢٠٢٧"],
+"whole":["Over 25 years","على مدى 25 سنة","لە ماوەی ٢٥ ساڵدا"],
+"caption":["Money in millions of constant US dollars. Each row has its own scale. A rise can be a cost or a benefit.","المبالغ بملايين الدولارات الأمريكية الثابتة. لكل صف مقياس خاص. قد تكون الزيادة كلفة أو منفعة.","بڕەکان بە ملیۆن دۆلاری ئەمریکی بە نرخی جێگیرن. هەر ڕیزێک پێوەری خۆی هەیە. زیادبوون دەکرێت تێچوو یان سوود بێت."],
+"people":["One person employed for a year counts as one job-year. The national income estimate averages across residents. Small differences can disappear with rounding.","سنة العمل تعني عمل شخص واحد لمدة عام. الدخل متوسط لكل السكان. قد تختفي فروق صغيرة عند التقريب.","یەک ساڵی کار واتە یەک کەس بۆ ماوەی ساڵێک کار بکات. داهات تێکڕای هەموو دانیشتووانە. ڕەنگە جیاوازیی بچووک بە خڕکردنەوە دیار نەبێت."],
+"national":["Across Iraq","في عموم العراق","لە سەرتاسەری عێراق"],
+"job_years":["Job-years in 2027–2051","سنوات العمل في 2027–2051","ساڵەکانی کار لە ٢٠٢٧–٢٠٥١"],
+"income_2051":["2051 annual income per resident (USD)","الدخل السنوي للفرد في 2051 بالدولار","داهاتی ساڵانەی هەر کەسێک لە ٢٠٥١ بە دۆلار"],
+"read":["How to check this comparison","كيف تتحقق من المقارنة؟","چۆن ئەم بەراوردە بپشکنیت؟"],
+"limits":["These results depend on assumed financing, demand and operating performance. The gap between household surveys and national accounts remains unresolved. These simulations cannot establish actual household needs or predict future earnings.","تعتمد النتائج على افتراضات تخص التمويل والطلب والأداء. ما زال الفرق بين مسوح الأسر والحسابات الوطنية غير محسوم. لا تحدد المحاكاة حاجات الأسر الفعلية ولا تتنبأ بدخلها.","ئەنجامەکان بە گریمانەکانی دارایی، داواکاری و کارکردنەوە بەستراون. جیاوازیی نێوان ڕووپێوی خێزانەکان و حسابە نیشتمانییەکان هێشتا ڕوون نییە. ئەم مۆدێلە پێویستیی ڕاستەقینەی خێزان یان داهاتی داهاتوو دیاری ناکات."],
+"evidence":["Look up both case names in the results file. Subtract the first column from the second before rounding. The page runs offline. Evidence links require internet access. Arabic and Sorani await local review.","ابحث عن اسمي الحالتين في ملف النتائج. اطرح العمود الأول من الثاني قبل التقريب. تعمل الصفحة دون اتصال. تحتاج روابط الأدلة إلى الإنترنت. تنتظر الترجمتان العربية والسورانية مراجعة محلية.","ناوی هەردوو دۆخەکە لە پەڕگەی ئەنجامەکان بگەڕێ. پێش خڕکردنەوە ستوونی یەکەم لە دووەم کەم بکەوە. پەڕەکە بەبێ ئینتەرنێت کار دەکات. بەستەرەکان ئینتەرنێتیان پێویستە. وەرگێڕانە عەرەبی و سۆرانییەکان چاوەڕێی پێداچوونەوەی ناوخۆیین."],
+"report":["Report","التقرير","ڕاپۆرت"],
+"records":["Bid decisions","قرارات العطاءات","بڕیارەکانی کڕین"],
+"assumptions":["Case definitions","تعريف الحالات","پێناسەی دۆخەکان"],
+"results":["Results","النتائج","ئەنجامەکان"],
+"yes":["On","مفعّل","چالاک"],
+"no":["Off","غير مفعّل","ناچالاک"],
+"chain_crews":["Skilled positions reserved for shade","وظائف ماهرة مخصصة للمظلات","شوێنی کاری شارەزا بۆ سێبەر"],
+"linked_crews":["Reserving crews for shade","تخصيص فرق عمل للمظلات","تەرخانکردنی تیم بۆ سێبەر"],
+"linked_crews_note":["Reserving workers for shade keeps more covered space in use. The workshop gets fewer job-years, and more equipment across the programme goes unreplaced.","يبقي تخصيص عمال للمظلات مساحة مظللة أكبر قيد الاستخدام. تخسر الورشة سنوات عمل وتزيد قيمة المعدات التي لم تُستبدل في البرنامج.","تەرخانکردنی کرێکار بۆ سێبەر ڕووبەرێکی زیاتری سێبەردار لە بەکارهێناندا دەهێڵێتەوە. ساڵەکانی کار لە کارگە کەم دەبنەوە و ئامێری زیاتر لە بەرنامەکەدا جێگرەوەی بۆ دابین ناکرێت."],
+"public_debt_total_m":["Total public debt in 2051","إجمالي الدين العام في 2051","کۆی قەرزی گشتی لە ٢٠٥١"],
+"fx_loan":["Workshop with a foreign loan","ورشة بقرض خارجي","کارگە بە قەرزی دەرەکی"],
+"fx_release":["Removing the reserve floor","إلغاء الحد الأدنى للاحتياطي","لابردنی کەمترین ئاستی یەدەگ"],
+"fx_held":["Workshop’s own foreign currency","عملة أجنبية لدى الورشة","دراوی بیانیی خودی کارگە"],
+"fx_cap":["Capping project imports","وضع سقف للاستيراد","سنووردارکردنی هاوردە"],
+"infra_loan":["Grid upgrade with debt or grant","تطوير الشبكة بقرض أو منحة","تۆڕی کارەبا بە قەرز یان بەخشین"],
+"chain_unfunded":["Removing processor equity","غياب رأس مال مصنع المعالجة","نەبوونی سەرمایەی کارگەی پرۆسەکردن"],
+"chain_rejects":["Lower plastic quality","انخفاض جودة البلاستيك","کەمبوونەوەی کوالێتیی پلاستیک"],
+"exposure_full":["Public payment risk","مخاطر السداد الحكومي","مەترسیی پارەدانی حکومەت"],
+"combined_proportional":["Shared crews and the workshop","تقاسم الفرق مع الورشة","هاوبەشکردنی تیمەکان لەگەڵ کارگە"],
+"proportional":["Sharing public repair crews","توزيع فرق الصيانة العامة","دابەشکردنی تیمەکانی چاکسازی"],
+"own_veto":["Blocking bids during arrears","وقف العطاءات عند التأخر في الدفع","ڕاگرتنی کڕین لەکاتی دواخستنی پارەدان"],
+"currency":["Faster currency depreciation","تسارع هبوط قيمة العملة","خێراتر دابەزینی نرخی دراو"],
+"fx_empty":["No currency available","انعدام العملة الأجنبية","نەبوونی دراوی بیانی"],
+"infra_mixed":["Grid upgrade with shared funding","تمويل مشترك لتطوير الشبكة","دارایی هاوبەش بۆ تۆڕی کارەبا"],
+"fx_loan_note":["The workshop can order equipment because its lender pays for imported parts. The workshop takes on repayment risk.","تستطيع الورشة طلب المعدات لأن المقرض يمول الأجزاء المستوردة. تتحمل الورشة مخاطر السداد.","کارگە دەتوانێت ئامێر بکڕێت چونکە قەرزدەر پارەی پارچە هاوردەکراوەکان دەدات. مەترسیی گەڕاندنەوەی قەرز لەسەر کارگەیە."],
+"fx_release_note":["The workshop gets access to national currency reserves for imports. The country gives up some protection against future shortages. This test cannot tell us how large a buffer Iraq needs.","تحصل الورشة على عملة للاستيراد من الاحتياطي الوطني فتقل الحماية من نقص العملة مستقبلا. لا تحدد هذه التجربة حجم الاحتياطي المناسب للعراق.","کارگە بۆ هاوردەکردن لە یەدەگی دراوی وڵات بەکاردەهێنێت. پاراستن لە کەمیی دراو لە داهاتوودا کەم دەبێتەوە. ئەم تاقیکردنەوەیە بڕی گونجاوی یەدەگ بۆ عێراق دیاری ناکات."],
+"fx_held_note":["The owner already holds foreign currency within the same equity commitment. This pays for part of the order while protecting national reserves. The owner has less currency left for other uses.","يحتفظ المالك بعملة أجنبية ضمن رأس المال نفسه. يدفع بها ثمن جزء من الطلب مع الحفاظ على الاحتياطي الوطني. يتبقى له مبلغ أقل لاستخدامات أخرى.","خاوەنکار لە ناو هەمان سەرمایەدا دراوی بیانی هەڵگرتووە. پارەی بەشێک لە داواکارییەکە دەدات و یەدەگی وڵات دەپارێزرێت. بڕێکی کەمتری بۆ مەبەستی تر دەمێنێتەوە."],
+"fx_cap_note":["The lender is willing to finance the order. The import ceiling still limits the workshop’s purchases even when it can pay suppliers without drawing on national reserves.","المقرض مستعد للتمويل. يظل سقف الاستيراد يحد من مشتريات الورشة حتى عندما تستطيع دفع ثمنها من دون السحب من الاحتياطي الوطني.","قەرزدەر ئامادەیە پارە دابین بکات. سنووری هاوردە کڕینی کارگە سنووردار دەکات تەنانەت کاتێک دەتوانێت بەبێ بەکارهێنانی یەدەگی وڵات پارە بدات."],
+"fx_empty_note":["Neither case sets a reserve floor. Without national currency reserves, dedicated project currency or a foreign loan, the workshop cannot pay for imports at the start.","لا حد أدنى للاحتياطي في الحالتين. من دون احتياطي وطني أو عملة مخصصة للمشروع أو قرض خارجي، لا تستطيع الورشة دفع ثمن الواردات في البداية.","لە هیچکامدا سنووری یەدەگ دانەنراوە. بەبێ یەدەگی دراوی وڵات، دراوی تایبەت بە پڕۆژە یان قەرزی دەرەکی، کارگە لە سەرەتادا ناتوانێت پارەی هاوردە بدات."],
+"infra_loan_note":["Both offers fund equipment for the grid operator. With a loan, the treasury pays principal and interest. With a grant, the donor bears the capital cost. Equipment still needs upkeep.","يموّل العرضان معدات شبكة الكهرباء. تسدد الخزانة أصل القرض والفائدة عند الاقتراض، بينما يتحمل المانح كلفة المعدات عند تقديم منحة. وتبقى الصيانة ضرورية.","هەردوو پێشنیارەکە پارەی ئامێری تۆڕی کارەبا دابین دەکەن. گەنجینەی دەوڵەت قەرز و سوو دەگەڕێنێتەوە. لە بەخشیندا بەخشەر تێچووی ئامێر دەدات. چاکسازی هەر پێویستە."],
+"infra_mixed_note":["For each purchase the donor pays half and a lender advances half. The treasury must repay the borrowed share with interest. Compare delivered equipment as well as debt service.","يدفع المانح نصف ثمن كل طلب ويمول المقرض النصف الآخر. على الخزانة رد المبلغ المقترض مع الفائدة. قارن قيمة المعدات المسلّمة وتكلفة خدمة الدين معا.","بەخشەر نیوەی نرخی هەر کڕینێک دەدات و قەرزدەر نیوەکەی تر. گەنجینەی دەوڵەت بەشی قەرزکراو لەگەڵ سوو دەگەڕێنێتەوە. هەم ئامێری گەیشتوو هەم تێچووی قەرز بەراورد بکە."],
+"chain_unfunded_note":["Without start-up capital the processor cannot supply usable plastic. Collectors, fabricators and installers lose orders. Customers receive less shade even when the other businesses have funds.","من دون رأس مال للبدء يعجز المعالج عن توريد بلاستيك صالح. يخسر عمال الجمع والتصنيع والتركيب طلبات، ويحصل الزبائن على ظل أقل حتى مع وجود تمويل لبقية الشركات.","بەبێ سەرمایەی دەستپێک، کارگە ناتوانێت پلاستیکی گونجاو دابین بکات. کۆکەرەوە و بەرهەمهێنەر و دامەزرێنەر داواکاری لەدەست دەدەن. تەنانەت ئەگەر کۆمپانیاکانی تر پارەیان هەبێت، کڕیار سێبەری کەمتر وەردەگرێت."],
+"chain_rejects_note":["When more plastic fails inspection, workers earn less and customers get less shade. Waste falls in total because production shrinks. More waste remains per square metre installed.","عند رفض مزيد من البلاستيك تنخفض أجور العمال ويحصل الزبائن على ظل أقل. تتراجع النفايات الإجمالية نتيجة تقلص الإنتاج، لكن كميتها لكل متر مربع مركب تزداد.","کاتێک پلاستیکی زیاتر ڕەت دەکرێتەوە، داهاتی کرێکاران کەم دەبێتەوە و کڕیار سێبەری کەمتر وەردەگرێت. کۆی پاشماوە بەهۆی کەمبوونەوەی بەرهەمهێنان دادەبەزێت، بەڵام بۆ هەر مەترێکی چوارگۆشەی سێبەر زیاتر دەبێت."],
+"exposure_full_note":["When arrears put all public purchases at risk, suppliers lose service contracts. The order schedule changes. More capital is delivered over 25 years, but workers lose job-years and peak arrears rise.","عند تعرّض كل المشتريات العامة لمخاطر التأخر في السداد، يخسر الموردون عقود خدمة. يتغيّر توقيت الطلبات فيرتفع الاستثمار المنفذ خلال 25 سنة، لكن سنوات العمل تنخفض وتزداد ذروة المتأخرات.","کاتێک هەموو کڕینە گشتییەکان لە مەترسیی دواخستنی پارەداندان، دابینکەران گرێبەستی خزمەتگوزاری لەدەست دەدەن. کاتی داواکارییەکان دەگۆڕێت. لە ٢٥ ساڵدا وەبەرهێنانی زیاتر جێبەجێ دەکرێت، بەڵام ساڵەکانی کار کەم دەبنەوە و زۆرترین بڕی پارەی دواکەوتوو زیاد دەکات."],
+"combined_proportional_note":["Sharing scarce resources proportionally reduces missed replacements across the portfolio. The workshop loses out as more of its own equipment expires without replacement.","التوزيع النسبي للموارد النادرة يخفض قيمة المعدات التي لم تُستبدل في مجموع المشاريع. لكن الورشة تخسر إذ ينتهي عمر المزيد من معداتها من دون استبدال.","دابەشکردنی سەرچاوە کەمەکان بە ڕێژە، نرخی ئامێرە جێگرەوەنەکراوەکان لە هەموو پڕۆژەکاندا کەم دەکاتەوە. کارگە زیان دەکات چونکە ئامێری زیاتری بەبێ جێگرەوە دەمێنێتەوە."],
+"proportional_note":["Giving expiring assets first call on crews changes which equipment gets built and when it wears out. Sharing crews proportionally leaves public operators with fewer missed replacements in this case.","تؤثر أولوية استبدال المعدات على نوع المعدات المركبة ومواعيد تقادمها. في هذه التجربة يقل عجز الاستبدال لدى المشغلين العموميين عند تقاسم الفرق بنسب متناسبة.","پێشەنگی دان بە گۆڕینەوەی ئامێر جۆر و کاتی بەسەرچوونی ئامێری نوێ دەگۆڕێت. لەم دۆخەدا دابەشکردنی تیمەکان بە ڕێژە بۆ بەڕێوەبەرانی گشتی کەموکوڕیی گۆڕینەوە کەم دەکاتەوە."],
+"own_veto_note":["The workshop has separate working cash. Blocking orders whenever public bills are overdue cuts work for its staff and leaves more equipment unreplaced.","لدى الورشة سيولة تشغيلية مستقلة. يقل عمل الموظفين وتزداد المعدات التي لم تستبدل عند وقف الطلبات كلما تأخرت الحكومة في الدفع.","کارگە پارەی جیاوازی بۆ کارکردن هەیە. ڕاگرتنی کڕین کاتێک حکومەت پارەدان دوا دەخات کار بۆ کارمەندان کەم دەکاتەوە و ئامێری زیاتر بەبێ جێگرەوە دەمێنێتەوە."],
+"currency_note":["Faster depreciation makes foreign obligations more expensive for the workshop. The owner can invest less and the lender faces a larger overdue balance.","يزيد تسارع انخفاض قيمة العملة كلفة الالتزامات الخارجية على الورشة. تتراجع قدرة المالك على الاستثمار ويواجه المقرض متأخرات أكبر.","خێراتر دابەزینی نرخی دراو تێچووی قەرزی دەرەکی بۆ کارگە زیاد دەکات. خاوەنکار کەمتر وەبەرهێنان دەکات و بڕی قەرزی دواکەوتوو بۆ قەرزدەر زیاتر دەبێت."],
+"foreign_share":["Borrowed abroad","نسبة التمويل الخارجي","ڕێژەی قەرزی دەرەکی"],
+"reserve_floor_m":["Reserve floor","الحد الأدنى للاحتياطي","کەمترین ئاستی یەدەگ"],
+"opening_reserves_m":["Initial national reserves","الاحتياطي الوطني الأولي","یەدەگی سەرەتایی وڵات"],
+"held_fx_m":["Owner’s foreign currency","عملة المالك الأجنبية","دراوی بیانیی خاوەنکار"],
+"import_cap_m":["Annual import ceiling","سقف الاستيراد السنوي","سنووری هاوردەی ساڵانە"],
+"infra_grant_share":["Grant share","حصة المنحة","ڕێژەی بەخشین"],
+"infra_grant_line_m":["Grant limit","سقف المنحة","سنووری بەخشین"],
+"infra_loan_line_m":["Loan limit","سقف القرض","سنووری قەرز"],
+"processor_equity_m":["Processor equity","رأس مال المعالج","سەرمایەی کارگەی پرۆسەکردن"],
+"chain_quality":["Usable plastic share","نسبة البلاستيك الصالح","ڕێژەی پلاستیکی گونجاو"],
+"exposed_share":["Public payment exposure","نسبة الدفعات المعرضة للخطر","ڕێژەی پارەدانی لە مەترسیدا"],
+"renewal_first":["Replace first","أولوية الاستبدال","پێشینە بۆ گۆڕینەوە"],
+"arrears_hold":["Freeze during arrears","الوقف عند تراكم المتأخرات","ڕاگرتن لەکاتی دواخستن"],
+"depreciation":["Annual currency depreciation","انخفاض قيمة العملة سنويا","دابەزینی ساڵانەی نرخی دراو"],
+"first_workshop_m":["Workshop equipment","معدات الورشة","ئامێری کارگە"],
+"first_imports_m":["Imported part of the order","الجزء المستورد من الطلب","بەشی هاوردەکراوی داواکاری"],
+"first_foreign_m":["Foreign loan drawn","المسحوب من القرض الخارجي","بڕی قەرزی دەرەکیی وەرگیراو"],
+"first_project_fx_m":["Imports paid from loan","واردات موّلت بالقرض","هاوردەی پارەدراو بە قەرز"],
+"first_held_fx_m":["Imports paid from owner’s currency","واردات موّلت بعملة المالك","هاوردە بە دراوی خاوەنکار"],
+"first_national_fx_m":["Imports using national reserves","واردات موّلت بالاحتياطي الوطني","هاوردە بە یەدەگی وڵات"],
+"infra_capital_m":["Extra grid equipment","معدات شبكة إضافية","ئامێری زیادەی تۆڕ"],
+"infra_grant_m":["Grant received","المنحة المستلمة","بەخشینی وەرگیراو"],
+"infra_new_m":["Public loan drawn","القرض العام المسحوب","قەرزی گشتیی وەرگیراو"],
+"infra_paid_m":["Principal repaid","أصل القرض المسدد","بڕی قەرزی گەڕێنراوە"],
+"infra_interest_m":["Interest paid","الفائدة المدفوعة","سووی دراو"],
+"infra_closing_m":["Grid loan balance in 2051","رصيد قرض الشبكة في 2051","ماوەی قەرزی تۆڕ لە ٢٠٥١"],
+"chain_shade_m2":["Shade installed (m²)","المظلات المركّبة (م²)","سێبەری دامەزراو (م²)"],
+"chain_active_m2":["Shade in use in 2051 (m²)","المظلات المستخدمة في 2051 (م²)","سێبەری بەکارهاتوو لە ٢٠٥١ (م²)"],
+"chain_wages_m":["Workers’ earnings","أجور العمال","کرێی کرێکاران"],
+"chain_sales_m":["Sales to final customers","مبيعات للزبائن النهائيين","فرۆشتن بە کڕیاری کۆتایی"],
+"chain_job_years":["Job-years in shade production","سنوات العمل في إنتاج المظلات","ساڵەکانی کار لە بەرهەمهێنانی سێبەر"],
+"chain_power_gwh":["Electricity used (GWh)","الكهرباء المستهلكة (غيغاواط ساعة)","کارەبای بەکارهاتوو (گیگاوات کاتژمێر)"],
+"chain_waste_t":["Residual waste (tonnes)","النفايات المتبقية (طن)","پاشماوە (تەن)"],
+"public_m":["Public capital delivered","الاستثمار العام المنفذ","وەبەرهێنانی گشتیی جێبەجێکراو"],
+"contracts_m":["Public service contracts","عقود الخدمة العامة","گرێبەستی خزمەتگوزاریی گشتی"],
+"peak_arrears_m":["Peak government arrears","أعلى رصيد للمتأخرات الحكومية","زۆرترین بڕی پارەی دواکەوتووی حکومەت"],
+"lapsed_m":["Unreplaced equipment overall","إجمالي المعدات التي لم تُستبدل","کۆی ئامێری جێگرەوەنەکراو"],
+"workshop_lapsed_m":["Unreplaced workshop equipment","معدات الورشة التي لم تُستبدل","ئامێری جێگرەوەنەکراوی کارگە"],
+"workshop_capital_m":["Workshop investment","استثمار الورشة","وەبەرهێنانی کارگە"],
+"shop_job_years":["Workshop job-years","سنوات العمل في الورشة","ساڵەکانی کاری کارگە"],
+"foreign_interest_m":["Interest paid abroad","فوائد مدفوعة للخارج","سووی دراو بۆ دەرەوە"],
+"closing_unpaid_term_m":["Overdue workshop loans in 2051","قروض الورشة المتأخرة في 2051","قەرزی دواکەوتووی کارگە لە ٢٠٥١"],
+"shock":["Oil receipts at 80% in 2030–34. Monthly bank funding (USD millions)","إيرادات النفط عند 80% بين 2030 و2034. التمويل المصرفي الشهري بملايين الدولارات","داهاتی نەوت ٨٠٪ لە ٢٠٣٠–٢٠٣٤. دارایی مانگانەی بانک بە ملیۆن دۆلار"],
+"fx":["Opening national reserves and reserve floor both equal $22bn.","يبلغ كل من الاحتياطي الوطني الأولي والحد الأدنى 22 مليار دولار.","یەدەگی سەرەتایی وڵات و کەمترین ئاستی یەدەگ هەردووکیان ٢٢ ملیار دۆلارن."]
+}
+</script>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const data=JSON.parse(get("payload").textContent);
+const labels=JSON.parse(get("translations").textContent);
+const choice=get("case"), language=get("lang");
+const t=key=>labels[key][language.selectedIndex];
+function amount(value,places=2,signed=false){
+ const rounded=Number(value.toFixed(places));
+ return (rounded || 0).toLocaleString("en-US",{maximumFractionDigits:places,signDisplay:signed?"exceptZero":"auto"});
+}
+function setting(key,value){
+ if(value===null || typeof value==="boolean")return t(value?"yes":"no");
+ if(key==="chain_crews")return amount(value);
+ return key.endsWith("_m") ? "$"+amount(value)+"m" : amount(value*100)+"%";
+}
+function add(parent,tag,content){
+ const child=document.createElement(tag);
+ if(content!==undefined)child.textContent=content;
+ parent.appendChild(child);
+ return child;
+}
+function table(id,title,measures,bars){
+ const container=get(id);
+ container.replaceChildren();
+ const panel=add(container,"table");
+ panel.setAttribute("aria-labelledby",title);
+ const head=panel.createTHead().insertRow();
+ for(const key of ["measure","before","after","change"])add(head,"th",t(key)).scope="col";
+ const body=panel.createTBody();
+ for(const [label,values] of measures){
+  const row=body.insertRow();
+  add(row,"th",t(label)).scope="row";
+  const maximum=Math.max(values[0],values[1]);
+  values.forEach((value,i)=>{
+   const cell=row.insertCell();
+   const places=label.endsWith("_m2") || label.includes("job_years") ? 0 : label==="income_2051" ? 4 : 2;
+   add(cell,"bdi",amount(value,places,i===2)).dir="ltr";
+   if(bars && i<2){
+    const track=add(cell,"span");
+    track.setAttribute("aria-hidden","true");
+    add(track,"i").style.width=(maximum>0?100*value/maximum:0)+"%";
+   }
+  });
+ }
+}
+function show(){
+ const row=data[choice.selectedIndex];
+ const first=row.id.startsWith("fx_");
+ get("focus").textContent=t(first?"first":"whole");
+ get("claim").textContent=t(row.id+"_note");
+ const context=get("context");
+ context.replaceChildren();
+ if(row.shock.bank_inflow_m){
+   context.textContent=t("shock")+" ";
+   add(context,"bdi",amount(row.shock.bank_inflow_m[0][1])).dir="ltr";
+ }else if(first && !["fx_release","fx_empty"].includes(row.id)){
+   context.textContent=t("fx");
+ }
+ const inputs=get("inputs");
+ inputs.replaceChildren();
+ for(const [key,values] of Object.entries(row.changes)){
+   const pair=add(inputs,"div");
+   add(pair,"dt",t(key));
+   const value=add(pair,"dd");
+   add(value,"bdi",setting(key,values[0]));
+   value.append(document.dir==="rtl"?" ← ":" → ");
+   add(value,"bdi",setting(key,values[1]));
+ }
+ get("cases").textContent=row.control+" → "+row.id;
+ const all=Object.entries(row.measures);
+ table("comparison","focus",all.filter(([key])=>!row.outcomes.includes(key)),true);
+ table("economy","nationalTitle",all.filter(([key])=>row.outcomes.includes(key)),false);
+}
+function translate(){
+ const current=choice.selectedIndex;
+ document.documentElement.lang=language.value;
+ document.dir=language.value==="en"?"ltr":"rtl";
+ document.title=t("brand");
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ for(const id of ["prev","next"])get(id).setAttribute("aria-label",t(id));
+ choice.replaceChildren(...data.map(row=>new Option(t(row.id),row.id)));
+ choice.selectedIndex=Math.max(0,current);
+ show();
+}
+choice.onchange=show;
+language.onchange=translate;
+for(const [id,step] of [["prev",-1],["next",1]]){
+ get(id).onclick=()=>{
+  choice.selectedIndex=(data.length+choice.selectedIndex+step)%data.length;
+  show();
+ };
+}
+translate();
+</script>
+</body>
+</html>

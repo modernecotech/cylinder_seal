@@ -1,0 +1,21 @@
+{
+  "scope": "Assumed annual coefficients for the Iraq PET shade experiment in 2027–2051. No field is a measured plant result.",
+  "orders_m2": 600000, "raw_capacity_t": 750, "resin_kg_m2": 0.80,
+  "process_yield": 0.89, "fabric_yield": 0.90, "takeback": 0.65,
+  "cloth_years": 6, "equipment_years": 8, "retirement_usd_m2": 0.30,
+  "maintenance": {"price": 0.90, "jobs": 0.00004, "kwh": 0.10, "water_m3": 0.008, "other_usd": 0.28},
+  "stages": [
+    {"id": "pet_collection", "owner": "collector cooperative", "worker": "sorter", "equity_m": 0.84,
+      "equipment_m": 0.45, "import_share": 0.30, "unit": "tonne raw", "price": 960,
+      "jobs": 0.032, "kwh": 90, "water_m3": 0.3, "other_usd": 75},
+    {"id": "pet_processing", "owner": "polymer investors", "worker": "process operator",
+      "equipment_m": 1.40, "import_share": 0.70, "unit": "tonne qualified", "price": 3000,
+      "jobs": 0.105, "kwh": 1550, "water_m3": 5, "other_usd": 120},
+    {"id": "pet_fabrication", "owner": "weaving partnership", "worker": "weaver", "equity_m": 6.10,
+      "equipment_m": 2.40, "import_share": 0.65, "unit": "tonne pellet", "price": 7,
+      "jobs": 0.30, "kwh": 1250, "water_m3": 0.5, "other_usd": 690},
+    {"id": "pet_installation", "owner": "installer association", "worker": "installer", "equity_m": 10.70,
+      "equipment_m": 0.75, "import_share": 0.50, "unit": "square metre", "price": 13,
+      "jobs": 0.00039, "kwh": 0.30, "water_m3": 0.0005, "other_usd": 0.9}
+  ]
+}

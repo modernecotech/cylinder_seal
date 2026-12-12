@@ -1,16 +1,59 @@
-# What stops an investment in Iraq?
+# Who gains when an investment rule changes?
 
-**In one maintenance experiment, a procurement rule left $702m of equipment unreplaced. In another, lifting a ban on bids did nothing because a bank had no cash for the workshop.** These are different problems. The first calls for examining the rule. The second calls for identifying a real source of working capital.
+**[Save the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Select one of 15 comparisons to see which assumption changed, who gains or loses, and how the result changes over time. The numbers come from the same national accounts in each language. Translations await local review.
 
-[42 simulated cases](data/results.csv) · [Changes from named comparisons](data/changes.csv) · [2,175 decisions](data/decisions.csv) · [1,050 annual financing records](data/financing.csv) · [Three historical replays](data/hold.csv)
+**The workshop could buy the equipment. It could not keep up with repayments.** With opening national reserves at an assumed $22bn and a $22bn procurement floor, a committed foreign loan pays for a $55m order in 2027. The workshop needs no national currency for the imported portion. By 2051 it owes $194.45m in overdue debt. A first purchase and a sustainable business are separate tests.
 
-**Scope.** Each run covers Iraq over 2027–2051. Dollar amounts are undiscounted constant model USD. Unless stated otherwise, amounts are cumulative. Flows ending in `_m` are millions of dollars, except explicitly labelled physical quantities. Closing debt, overdue amounts and account balances are stocks. All case results are **simulated**. The financing offers, behavioural responses and policy settings are **assumed**. None is a forecast or a recommendation to borrow.
+[60 simulated cases](data/results.csv) · [Changes from named comparisons](data/changes.csv) · [2,850 bids](data/decisions.csv) · [1,500 annual funding records](data/financing.csv) · [700 supplier records](data/chain.csv) · [Three threshold replays](data/hold.csv)
 
-**العربية** في إحدى المحاكاة، منع شرط إداري استبدال معدات بقيمة 702 مليون دولار رغم توافر المال. وفي حالة أخرى، لم يكفِ رفع الحظر لأن المصرف لم يمتلك السيولة اللازمة. هذه نتائج افتراضية تعتمد على شروط التجربة. يبدأ النموذج بالدفع الطوعي بالدينار العراقي.
+**Scope.** Iraq, 2027–2051. Amounts are undiscounted constant model USD. Financial flows are cumulative unless labelled with a year. Financial columns ending in `_m` are millions of dollars. Balances, arrears and closing debts are stocks. [Observed inputs and coverage](../inputs/sources.json) inform the accounts. The financing offers, behaviour and policy settings are **assumed**. Results are **simulated**. Household survey coverage remains **unresolved**. No case can establish creditworthiness or an appropriate national reserve target.
 
-**کوردیی سۆرانی** لە یەکێک لە تاقیکردنەوەکاندا مەرجێکی کارگێڕی ڕێگری لە گۆڕینی ئامێر بە بەهای ٧٠٢ ملیۆن دۆلار کرد، هەرچەندە پارە بەردەست بوو. لە حاڵەتێکی دیکەدا لابردنی قەدەغەکە بەس نەبوو، چونکە بانک پارەی نەختی پێویستی نەبوو. ئەمانە ئەنجامی مۆدێلن و بە گریمانەکانەوە بەستراون.
+## Who supplies the foreign currency?
 
-Translations await local review.
+Each case begins with a $55m workshop offer, 38% imported equipment, a $160m owner commitment, a $160m foreign credit line and $50m of separate working cash. The line is undrawn unless the firm selects borrowing and receives an award. All but the last case start with $22bn in national reserves. The table isolates **2027**. A zero first order need not prevent later entry.
+
+| Case | Rule or funding change | Order | Import bill | Source of currency or reason for refusal |
+|---|---|---:|---:|---|
+| `fx_owner` | $22bn floor, domestic equity | $0 | $0 | Selected reserve policy bars use of opening reserves |
+| `fx_loan` | Same floor, 100% foreign borrowing | $55m | $20.90m | Lender funds the imports and the rest converts for local spending |
+| `fx_release` | Equity, floor off | $55m | $20.90m | National currency pool |
+| `fx_held` | $10m already held in foreign currency within owner equity | $26.32m | $10m | Owner currency exhausted, floor still applies |
+| `fx_cap` | Foreign financing with a $10m import allowance | $26.32m | $10m | Lender can pay, selected allowance limits purchases |
+| `fx_empty` | No opening currency, equity, floor off | $0 | $0 | Financing unavailable |
+
+The $160m workshop line caps outstanding new credit. Principal repayments reopen room. Under `fx_loan` the firm draws $436.36m over 25 years and uses the entire $160m callable owner commitment to support repayments. Arrears begin in 2038. Capitalised unpaid interest can push the closing balance above the line without supplying cash. No new expansion is allowed while debt is overdue. The model assumes no restructuring or write-off.
+
+The [currency calculation](currency.py) takes the quoted, drawable share of the purchase and the owner's eligible foreign balances into account before applying shared resource limits. It shares the remaining national currency proportionally across uncovered bills. It records only actual draws after rationing. A dedicated offer cannot fund another firm or an operator's separately financed renewal. A gross import allowance still applies to every source. The floor governs **new capital purchases**. Operating imports, debt service and other external flows can move national balances below it. The ordinary reference has this policy switched off. That is a comparator, not a recommendation.
+
+The [IMF balance of payments manual, paragraph 6.64](https://data.imf.org/-/media/iData/External-Storage/Documents/73FBCD5B6CDE4D289C60B9B0CAA40622/en/2-bpm6.pdf#page=130) distinguishes monetary authority control and availability when defining reserves. The simulation uses a simplified national currency pool. Dedicated balances are private assets. The model assumes remaining loan proceeds convert locally and enter that pool. It does not establish actual central bank settlement arrangements.
+
+## Can the public grid expand without cancelling other investment?
+
+The [grid financing experiment](INFRASTRUCTURE.md) adds $100m of annual orders for five years outside the reallocation account. All three offers deliver $500m of equipment, need $300m of imported components and leave **$353.12m of equipment unreplaced at expiry**. Mean supplied electricity rises from 70.03% to 70.11% of demand. The operator still needs staff, working credit, maintenance and future replacement cash.
+
+| Payer | Grant | Public loan drawn and repaid | Direct interest | Closing public debt |
+|---|---:|---:|---:|---:|
+| External donor | $500m | $0 | $0 | $478.50bn |
+| Equal grant and loan | $250m | $250m | $33.75m | $478.88bn |
+| External lender | $0 | $500m | $67.50m | $479.25bn |
+
+The treasury services the eight-year loans. It may borrow domestically to cover those payments, so a repaid project loan need not restore the original government debt path. `public_debt_total_m` includes outstanding external grid principal alongside domestic sovereign debt. Later maturities appear in `grid_runoff.csv` on individual exports when obligations remain after 2051.
+
+## Who loses when one supplier cannot deliver?
+
+The [PET shade chain](CHAIN.md) links a collection cooperative, a processor, a fabricator and an installer serving market operators. They have separate owners, workers, equipment, working cash and retained earnings. Intermediate orders cancel within the chain. Only end-customer installation and service payments enter final customer sales.
+
+| Assumption | Installed over 25 years | In use in 2051 | Direct job-years | Wages | Residual PET |
+|---|---:|---:|---:|---:|---:|
+| 80% of incoming PET qualifies | 8.42m m² | 1.84m m² | 8,246 | $71.74m | 5,615 t |
+| 40% qualifies | 1.64m m² | 0 | 1,704 | $14.82m | 3,643 t |
+| Processor has no initial equity | 0 | 0 | 0 | $0 | 0 |
+
+The lower-quality case leaves **more waste per installed square metre**, about 2.22 kg versus 0.67 kg. Lower total waste reflects lost production. There is no substitute supplier in this test. At 98% grid losses or a 10 km³ annual abstraction ceiling, no new shade is delivered. Baseline municipal and industrial water claims take precedence. Farms may still bear part of the cost of added process water.
+
+**Who gets scarce crews?** In `linked`, the workshop, public mix and additional grid facility draw from the technician pool before new shade orders. Reserving up to 400 skilled positions for shade in `linked_crews` raises usable shade in 2051 from zero to 1.27m m². The shade businesses gain 3,444 job-years and the workshop loses 503. Unreplaced equipment in the public and workshop programme rises from $1.091bn to $1.124bn. The reservation can leave workers idle. The shade firms' own equipment is accounted for in the separate supplier records. Job-years measure paid work, not identified workers moving between employers.
+
+**Who bears late payment risk?** Under a five-year oil shock and $1.7bn of monthly bank inflows, compare zero and full exposure of new public bids and contracts to arrears. Full exposure leaves $596m less in service contracts and about 11,114 fewer national job-years, even as cumulative public capital rises by $450m under the changed order schedule. The `exposed_share` setting changes public offers. The separate `arrears_hold` switch can also stop independent investment.
 
 ## Start with ordinary payments
 
@@ -18,6 +61,10 @@ Run from the repository root with Python 3.11 or later. Use a new directory for 
 
 ```sh
 python3 -B national
+python3 -B national --profile fx_owner --changes '{"foreign_share":1}' --out fx-loan
+python3 -B national --profile infra_grant --changes '{"infra_grant_share":0}' --out grid-loan
+python3 -B national --profile chain --changes '{"chain_quality":0.4}' --out low-quality
+python3 -B national --profile public --condition exposed --changes '{"exposed_share":1}' --out full-exposure
 python3 -B national --profile public --changes '{"public_m":6000,"contract_share":0.30}'
 python3 -B national --profile coordinated --mix '{"repair":0.6,"solar":0.4}' --paths '{"annual_ceiling_m":[[2031,6000]]}' --changes '{"renewal_first":false}'
 python3 -B national --profile retained --condition stress --changes '{"working_cash_m":50}' --out open-orders
@@ -59,7 +106,7 @@ The public mix offers 45% to grid work, 30% to solar, 15% to technical colleges 
 
 Doubling the proposed allowance increased the number of bids limited by technicians from 48 to 84 out of 100. Less equipment installed can mean fewer expiries. Compare output and access alongside replacement costs. Mean electricity supplied as a share of demand rose from 70.03% in the ordinary reference to 70.85% with the $1bn public plan. The 2051 service index moved from 0.5544 to 0.5579.
 
-**Does priority help?** The three published profiles with public investment reserve capacity for expiring assets first. The ordinary reference makes no such reservation. With the same $1bn public allocation, sharing capacity proportionally lowers the cumulative replacement gap from $488.54m to $409.12m as the timing and mix of later expiries change. In the coordinated case the overall gap falls from $856.65m to $626.12m, yet the workshop's own gap **rises** from $82.16m to $221.68m. Distinguish the distribution of losses from the national total. Compare `proportional` and `combined_proportional` with their named controls.
+**Does priority help?** The public, reallocation and coordinated profiles reserve capacity for expiring assets first. The ordinary reference makes no such reservation. With the same $1bn public allocation, sharing capacity proportionally lowers the cumulative replacement gap from $488.54m to $409.12m as the timing and mix of later expiries change. In the coordinated case the overall gap falls from $856.65m to $626.12m, yet the workshop's own gap **rises** from $82.16m to $221.68m. Distinguish the distribution of losses from the national total. Compare `proportional` and `combined_proportional` with their named controls.
 
 The `reallocation` case adds the earlier $620m import allowance, $1.2bn project credit limit, $23.5bn sovereign borrowing limit, 0.50 access and 0.75 earnings tests and arrears veto to the same mix. It gives the **same** public capital as `public` in normal conditions. A rule can be present without being decisive. For the earlier packages and original accounting conventions use the [fixed-budget workbench](../README.md#open-the-original-workbench).
 
@@ -103,14 +150,15 @@ The creditor-first case still owes $1.76m of performing principal at the horizon
 
 **Decision labels.** Each unfilled order shows one primary reason under the selected allocation sequence. Policy covers imposed holds or allowances. Finance covers cash, lender availability or unpaid claims. Resources cover physical capacity. Economics covers customers, utilisation and margins. Multiple limits can bind together. Test a cause by changing one input and checking actual output. The `against` column identifies the subtraction in [changes.csv](data/changes.csv). Comparisons of complete profiles or shocks can change several inputs simultaneously.
 
-**Unresolved.** The reference closes with $478.54bn of simulated sovereign debt. The household survey difference after modelled savings rises from $16.94bn in 2027 to $30.13bn in 2051. Informal income, coverage, borrowing and asset drawdowns need independent reconciliation. The reference keeps cash purchases within available funds without treating this difference as measured deprivation or imposing a matching GDP loss. The `survey_link` variant restores the earlier demand feedback. Cash priorities, the reserve floor, broad income groups and much of the background economy remain assumed. The workshop illustrates one production chain. It cannot identify economy-wide firm entry, occupational mobility or household welfare.
+**Unresolved.** The reference closes with $478.54bn of simulated sovereign debt. The household survey difference after modelled savings rises from $16.94bn in 2027 to $30.13bn in 2051. Informal income, coverage, borrowing and asset drawdowns need independent reconciliation. The reference keeps cash purchases within available funds without treating this difference as measured deprivation or imposing a matching GDP loss. The `survey_link` variant restores the earlier demand feedback. Cash priorities, broad income groups and much of the background economy remain assumed. The workshop illustrates one production chain. It cannot identify economy-wide firm entry, occupational mobility or household welfare.
 
 [Observed inputs and coverage](../inputs/sources.json) · [Accounting methods](../METHODS.md) · [Separate payment scenarios](../../docs/payment-scenarios.md) · [Public grants and commercial borrowing](../../crates/cs-analytics/APPRAISAL.md). The [IMF investment and debt study](https://www.imf.org/en/publications/wp/issues/2016/12/31/public-investment-growth-and-debt-sustainability-putting-together-the-pieces-25962) motivates examining delivery, financing and debt together. It supplies no calibration for this workshop.
 
 Rebuild from the `national` directory. The first command checks behaviour and the second recomputes the published tables and [hashes](data/receipt.json) without replacing them.
 
 ```sh
-python3 -B -m unittest -v choices.test_choices
+python3 -B -m unittest discover -s choices -v
 python3 -B -m choices.compare --check
+python3 -B -m choices.explore --check
 python3 -B -m choices.compare --out my-comparisons
 ```

@@ -16,7 +16,6 @@ def explain(
     wage,
     rule,
     limits,
-    fx,
     cash,
 ):
     private = row["id"] == "workshop"
@@ -39,10 +38,10 @@ def explain(
         kind = "resources"
     elif reason in ("customer demand", "qualified road demand", "renewal shortfall"):
         kind = "economics"
-    elif reason == "fx":
-        kind = "policy" if limits["fx"] < max(0, fx) else "finance"
-        reason = "import allocation" if kind == "policy" else "available currency"
-    elif reason == "owner working cash":
+    elif reason in ("fx", "reserve floor"):
+        kind = "policy"
+        reason = "import allocation" if reason == "fx" else reason
+    elif reason in ("available currency", "owner working cash"):
         kind = "finance"
     elif reason == "credit":
         kind = "policy" if limits["credit"] < cash else "finance"
@@ -62,6 +61,8 @@ def explain(
         kind, reason = "economics", "prior utilisation"
     elif power < 1 - 1e-7:
         kind, reason = "resources", "workshop power"
+    elif row["id"] == "grid" and row["grid_offer_m"] + 1e-6 < rule["infra_m"]:
+        kind, reason = "finance", "grid commitment exhausted"
     elif not private and risk < 1:
         kind, reason = "finance", "payment risk"
     elif row["delivered_m"] + 1e-6 < wanted:

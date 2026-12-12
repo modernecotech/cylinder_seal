@@ -54,9 +54,12 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
     )
     # Maintenance of efficiency assets and pumping also require metered power.
     for k, s in sectors.items():
-        s["process"] += s["installed"] * {"water": 0.08, "repair": 0.04, "pet": 0.11, "hdpe": 0.09}.get(
-            k, 0.012
-        )
+        s["process"] += s["installed"] * {
+            "water": 0.08,
+            "repair": 0.04,
+            "pet": 0.11,
+            "hdpe": 0.09,
+        }.get(k, 0.012)
     requests = {k: s["process"] / 12 for k, s in sectors.items()}
     requests["sorting"] = plan["retired"] * t["recovery_kwh_t"] / 12e6
 
@@ -76,6 +79,13 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             for heat in d.heat
         ]
 
+    chain = None
+    if "chain" in state:
+        from choices.link import chain_order
+
+        chain = chain_order(d, state, plan, year, trial=True)
+        requests["shade_chain"] = chain["power_gwh"] / 12
+        full["wash"] += chain["water_mm3"]
     base = run(Counter())
     slots = [physical.allocate(t, r, requests, trial["gwh"] / 12) for r in base]
 
@@ -121,6 +131,36 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         plan["offpeak"] = min(t["offpeak_gwh_y"], min(r["curtailed_gwh"] for r in base) * 12)
     f = operate(d, state, sectors, plan, case, limits)
     f["wash"] += plan["washing"]
+    if chain is not None:
+        # Reserve process water only after municipal, baseline industrial and
+        # other funded workloads. Do not borrow future water savings.
+        w = d.a["water"]
+        accessible = min(
+            t["abstraction_cap_km3"],
+            max(0, w["renewable_km3"] * case["inflow"] - t["environment_km3"]),
+        )
+        room = max(
+            0,
+            (accessible + w["reuse_km3"] - w["municipal_km3"] * pop - w["industry_km3"]) * 1000
+            - city["district_freshwater_m3"] / 1e6
+            - f["wash"],
+        )
+        chain = chain_order(
+            d,
+            state,
+            plan,
+            year,
+            power=chain["power_gwh"] * mean("shade_chain"),
+            water=min(room, chain["water_mm3"] * water_cap),
+        )
+        for field, name in (
+            ("wash", "water_mm3"),
+            ("jobs", "jobs"),
+            ("process", "power_gwh"),
+            ("tax", "tax_m"),
+            ("stock_t", "installed_stock_t"),
+        ):
+            f[field] += chain[name]
     f["ai"] = ai["gwh"]
     f["process"] += plan["sorting"]
     # Spread each flexible annual workload over the months that actually have power.
@@ -136,9 +176,11 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         # Cooling vintages already include it. Pump and motor savings stay fixed.
         effects["saving"] /= cooling
         effects["ai"] = scheduled("computing", ai["gwh"])
-        effects["process"] = sum(scheduled(k, s["process"]) for k, s in sectors.items()) + scheduled(
-            "sorting", plan["sorting"]
-        )
+        effects["process"] = sum(
+            scheduled(k, s["process"]) for k, s in sectors.items()
+        ) + scheduled("sorting", plan["sorting"])
+        if chain is not None:
+            effects["process"] += scheduled("shade_chain", chain["power_gwh"])
         r = physical.month(
             t,
             d.a,
@@ -150,6 +192,9 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             city,
             effects,
         )
+        if chain is not None:
+            r["chain_gwh"] = scheduled("shade_chain", chain["power_gwh"]) / 12
+            r["chain_water_mm3"] = chain["water_mm3"] / 12
         r["ai_gwh"] = effects["ai"] / 12
         r["production_gwh"] = effects["process"] / 12
         r["essential_ratio"] = slot["essential"]

@@ -63,7 +63,9 @@ class Data:
             "city year error",
         )
         self.weather = read_json("weather")["properties"]["parameter"]["T2M"]
-        means = [sum(self.weather[f"{y}{m:02}"] for y in range(2023, 2026)) / 3 for m in range(1, 13)]
+        means = [
+            sum(self.weather[f"{y}{m:02}"] for y in range(2023, 2026)) / 3 for m in range(1, 13)
+        ]
         degree = [max(1, x - 18) for x in means]
         self.heat = [12 * x / sum(degree) for x in degree]
         self.kri = (
@@ -74,9 +76,15 @@ class Data:
         self.fx = a["iqd_per_usd"]
         self.g = {k: v * 1e6 / self.fx for k, v in a["central_iqd_trillion"].items()}
         self.credit = a["bank_claims_other_iqd_bn"] * 1000 / self.fx
-        self.income = h["monthly_income_iqd_person"] * 12 / self.fx * self.a["census"]["people"] / 1e6
-        self.spending = self.income * h["monthly_spending_iqd_person"] / h["monthly_income_iqd_person"]
-        self.private_income = self.income - sum(self.g[k] for k in ("salary", "pensions", "transfers"))
+        self.income = (
+            h["monthly_income_iqd_person"] * 12 / self.fx * self.a["census"]["people"] / 1e6
+        )
+        self.spending = (
+            self.income * h["monthly_spending_iqd_person"] / h["monthly_income_iqd_person"]
+        )
+        self.private_income = self.income - sum(
+            self.g[k] for k in ("salary", "pensions", "transfers")
+        )
         self.validate()
 
     def validate(self):
@@ -138,7 +146,9 @@ class Data:
         for name, weights in p["packages"].items():
             require(
                 set(weights) <= self.industries.keys()
-                and (not weights or isclose(sum(weights.values()), 1) and min(weights.values()) >= 0),
+                and (
+                    not weights or isclose(sum(weights.values()), 1) and min(weights.values()) >= 0
+                ),
                 name + " weights",
             )
         require(
@@ -146,7 +156,10 @@ class Data:
             "transition shares",
         )
         require(
-            all(0 <= r["vulnerability"] <= 1 and r["residents"] >= r["rural"] >= 0 for r in self.areas),
+            all(
+                0 <= r["vulnerability"] <= 1 and r["residents"] >= r["rural"] >= 0
+                for r in self.areas
+            ),
             "geography",
         )
         for r in self.industries.values():
@@ -160,7 +173,9 @@ class Data:
         for year in range(2047, 2052):
             row = self.city[year]
             due = sum(
-                r["usd_m"] for r in self.rail["renewals_by_operating_year"] if r["year"] == year - 2038
+                r["usd_m"]
+                for r in self.rail["renewals_by_operating_year"]
+                if r["year"] == year - 2038
             )
             for field, expected in [
                 ("rail_renewal_usd", due * 1e6),
@@ -278,7 +293,11 @@ def regions(d, year, city, sectors, plan, cost, service, households):
             }
         )
     require(
-        isclose(sum(x["allocation_m"] for x in rows), plan["capital"], abs_tol=1e-6),
+        isclose(
+            sum(x["allocation_m"] for x in rows),
+            plan["capital"] + plan.get("extra_grid", 0),
+            abs_tol=1e-6,
+        ),
         "geographic investment",
     )
     return rows
@@ -337,8 +356,19 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         state["wallets"] = Wallets(d, output["wallets"])
     if "choice" in p:
         from choices.capital import Enterprise
+        from choices.infrastructure import Infrastructure
+        from choices.link import distribute, settle_projects
 
-        state["enterprise"] = Enterprise(p["choice"])
+        rule = p["choice"]
+        state["enterprise"] = Enterprise(rule)
+        state["infra"] = Infrastructure(rule)
+        if rule["opening_reserves_m"] is not None:
+            state["fx"] = rule["opening_reserves_m"]
+        if rule["chain_scale"]:
+            from choices.chain import Chain
+
+            state["chain"] = Chain(rule)
+            output["chain"] = []
         output["funding"] = []
     for age in range(p["years"]):
         year = age + p["start"]
@@ -407,6 +437,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         if "choice" in p:
             enterprise = state["enterprise"]
             finance = enterprise.settle(d, sectors, f, plan, state)
+            settle_projects(state, year, plan, finance)
+            for seller in plan.get("chain", {}).get("firms", ()):
+                save("chain", seller)
             save("funding", finance)
             plan["wage_premium"] = (
                 finance["service_jobs"] * (enterprise.wage - 1) * p["wage_usd_y"] / 1e6
@@ -421,7 +454,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         sorted_t = delivered("aggregate")
         road_t = sorted_t * ext["qualified_share"] * ext["crusher_yield"]
         require(
-            road_t <= min(ext["road_buyer_t"], sorted_t) + 1e-6 and sorted_t <= ext["debris_t"] + 1e-6,
+            road_t <= min(ext["road_buyer_t"], sorted_t) + 1e-6
+            and sorted_t <= ext["debris_t"] + 1e-6,
             "debris or road demand exceeded",
         )
         for r in tasks:
@@ -555,7 +589,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             return sum(m[k] for m in records)
 
         require(
-            abs(total("contract_paid_m") - f["contract"]) < 1e-6 and abs(state["receivable"]) < 1e-6,
+            abs(total("contract_paid_m") - f["contract"]) < 1e-6
+            and abs(state["receivable"]) < 1e-6,
             "unsettled contracts",
         )
         require(abs(f["stock_t"] - state["stock"]) < 1e-5, "vintage stock")
@@ -565,10 +600,14 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             city,
             sectors,
             plan,
-            displaced + ai["displacement"] - (service["service_jobs"] if "service_rule" in p else 0),
+            displaced
+            + ai["displacement"]
+            - (service["service_jobs"] if "service_rule" in p else 0),
             total("services_m"),
             changes + relief + f["citizen"] - job_delta * p["wage_usd_y"] / 1e6,
         )
+        if "choice" in p:
+            distribute(areas, d, plan)
         for r in areas:
             r["service_usd_person"] = (
                 (r["service_transfer_m"] + r["regional_own_m"]) * 1e6 / (r["residents_2024"] * pop)
@@ -581,7 +620,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         ) * (1 - total("water_short_mm3") / total("water_need_mm3"))
         if "service_rule" in p:
             require(
-                abs(total("extra_paid_m") - service["funded_extra_m"]) < 1e-6, "unfunded service jobs"
+                abs(total("extra_paid_m") - service["funded_extra_m"]) < 1e-6,
+                "unfunded service jobs",
             )
             access *= min(pop, total("service_paid_m") / d.g["services"])
         else:
@@ -720,7 +760,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             visitor_turned_away=f["denied_visits"],
             peak_nights=f["peak_visits"],
             income_at_risk_m=displaced * p["wage_usd_y"] / 1e6,
-            crop_receipts_usd_m3=sum(s["fee"] for k, s in sectors.items() if k in ("dates", "crops"))
+            crop_receipts_usd_m3=sum(
+                s["fee"] for k, s in sectors.items() if k in ("dates", "crops")
+            )
             / max(1, total("farm_mm3")),
             ai_net_profit=ai["profits"] * p["wage_usd_y"] / 1e6 - ai["cost"],
             ai_training=ai["training"],
@@ -742,6 +784,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
                 state["consumption_ratio"] = 1
             summary.update(
                 private_m=plan["enterprise"],
+                additional_grid_m=plan["extra_grid"],
+                grid_debt_m=finance["infra_closing_m"],
+                public_debt_total_m=summary["debt"] + finance["infra_closing_m"],
+                chain_jobs=finance.get("chain_jobs", 0),
+                shade_active_m2=finance.get("chain_active_m2", 0),
                 workshop_sales_m=finance["sales_m"],
                 programme_tax_m=f["tax"],
                 workshop_wage_premium_m=plan["wage_premium"],
@@ -750,4 +797,6 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
                 survey_difference_m=summary["household_gap"],
             )
         save("annual", summary)
+    if "choice" in p:
+        output["grid_runoff"] = state["infra"].runoff()
     return output

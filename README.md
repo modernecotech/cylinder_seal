@@ -2,7 +2,9 @@
 
 **How can Iraq invest in better services while keeping existing obligations funded?** Cylinder Seal brings the accounts for households, firms, government, banks and trade into one national simulation. It uses monthly balances and annual investment decisions for 2027–2051. The proposed Baghdad railway and city services are detailed inputs to that national comparison.
 
-**[Start with the policy comparison](national/choices/)** or run `python3 -B national` from this directory. The reference keeps ordinary voluntary payments and existing budget responsibilities. The full Baghdad rail proposal stays in every case. No new development allowance, merchant preference, conversion deadline or institutional restructuring is required.
+**[Download the policy comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. A workshop can buy $55m of equipment without using opening national reserves and still end up with overdue loans. [Follow the money, compare grant and loan funding for the grid, or inspect the four shade suppliers](national/choices/).
+
+For the ordinary reference, run `python3 -B national` from this directory. The reference keeps ordinary voluntary payments and existing budget responsibilities. The full Baghdad rail proposal stays in every case. No new development allowance, merchant preference, conversion deadline or institutional restructuring is required.
 
 A procurement rule alone left $702m of retiring equipment unreplaced in one replay. Removing the rule closed that gap. In another experiment, removing the arrears veto changed nothing until a workshop had its own working cash. [Compare the funding records](national/choices/data/financing.csv) and [read the reasons behind each decision](national/choices/data/decisions.csv).
 

@@ -1,5 +1,20 @@
 {
   "experiments": [
+    ["fx_loan","fx_owner",{"foreign_share":1},"normal","fx_owner"],
+    ["fx_release","fx_owner",{"reserve_floor_m":null},"normal","fx_owner"],
+    ["fx_held","fx_owner",{"held_fx_m":10},"normal","fx_owner"],
+    ["fx_cap","fx_owner",{"foreign_share":1,"import_cap_m":10},"normal","fx_loan"],
+    ["fx_empty","fx_owner",{"opening_reserves_m":0,"reserve_floor_m":null},"normal","fx_release"],
+    ["infra_loan","infra_grant",{"infra_grant_share":0},"normal","infra_grant"],
+    ["infra_mixed","infra_grant",{"infra_grant_share":0.5,"infra_grant_line_m":250,"infra_loan_line_m":250},"normal","infra_grant"],
+    ["chain_unfunded","chain",{"processor_equity_m":0},"normal","chain"],
+    ["chain_rejects","chain",{"chain_quality":0.4},"normal","chain"],
+    ["chain_water","chain",{},"rationed_water","chain"],
+    ["chain_outage","chain",{},"no_grid","chain"],
+    ["exposure_none","public",{"exposed_share":0},"exposed","public"],
+    ["exposure_full","public",{"exposed_share":1},"exposed","exposure_none"],
+    ["linked","coordinated",{"infra_m":100,"infra_grant_line_m":250,"infra_loan_line_m":250,"infra_grant_share":0.5,"chain_scale":1},"normal","coordinated"],
+    ["linked_crews","coordinated",{"infra_m":100,"infra_grant_line_m":250,"infra_loan_line_m":250,"infra_grant_share":0.5,"chain_scale":1,"chain_crews":400},"normal","linked"],
     ["proportional","public",{"renewal_first":false},"normal","public"],
     ["combined_proportional","coordinated",{"renewal_first":false},"normal","coordinated"],
     ["larger","public",{"public_m":2000},"normal","public"],
@@ -37,9 +52,11 @@
   ],
   "conditions":{
     "normal":{},
+    "exposed":{"oil":[[2030,0.8],[2034,0.8],[2035,1]],"bank_inflow_m":[[2027,1700]]},
     "lower_losses":{"grid_loss":[[2027,0.15]]},
     "low_performance":{"performance":[[2027,0.3]]},
     "no_crews":{"technicians":[[2027,0]]},
+    "rationed_water":{"abstraction_cap_km3":[[2027,10]]},
     "no_grid":{"grid_loss":[[2027,0.98]]},
     "stress":{"oil":[[2030,0.80],[2034,0.80],[2035,1]],"bank_inflow_m":[[2027,1100]]}
   }

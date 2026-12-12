@@ -14,6 +14,7 @@ class Enterprise:
     def __init__(self, rule):
         self.r = rule
         self.equity = rule["equity_m"]
+        self.held = rule["held_fx_m"]
         self.working = 0
         self.cash = self.earmarked = self.overdue = self.experience = 0
         self.reliability = 0.75
@@ -104,17 +105,21 @@ class Enterprise:
         self.margin = margin
         return min(limits.values())
 
-    def allocate(self, amount):
+    def allocate(self, amount, held=0):
         """Use yesterday's earmark and profits before calling on committed owners."""
         r = self.r
         self.draw = {k: amount * r[k + "_share"] for k in ("bank", "foreign")}
         needed = max(0, amount - fsum(self.draw.values()))
+        require(held <= min(needed, self.held) + TOL, "unavailable project currency")
+        needed = max(0, needed - held)
+        self.equity = max(0, self.equity - held)
         for key in ("earmarked", "cash", "equity"):
             reserved = self.reserved_cash if key == "cash" else 0
             use = min(needed, getattr(self, key) - reserved)
             self.draw[key] = use
             setattr(self, key, max(0, getattr(self, key) - use))
             needed -= use
+        self.draw["equity"] += held
         require(
             needed < TOL and abs(sum(self.draw.values()) - amount) < TOL,
             "unfunded investment",
@@ -233,6 +238,15 @@ class Enterprise:
             workshop_power_gwh=s.get("process", 0),
             workshop_water_mm3=s.get("wash", 0),
         )
+        # Dedicated currency is a subset of the owner's commitment. Any
+        # balance converted for local spending or debt service also leaves it.
+        out["held_open_m"] = self.held
+        out["held_used_m"] = plan["held_used"]
+        self.held = max(0, min(self.held - plan["held_used"], self.equity))
+        out["held_converted_m"] = max(
+            0, out["held_open_m"] - self.held - plan["held_used"]
+        )
+        out["held_close_m"] = self.held
         self.draw = {}
         out.update(
             working_open_m=self.working,
@@ -337,5 +351,9 @@ def payments(book, pay):
             "lender income" if k == "bank" else party,
         )
     return (
-        book["foreign_new_m"] - book["foreign_paid_m"] - book["foreign_interest_m"]
+        book["foreign_new_m"]
+        + book["held_used_m"]
+        + book["held_converted_m"]
+        - book["foreign_paid_m"]
+        - book["foreign_interest_m"]
     ) / 12

@@ -78,6 +78,7 @@ jobs:
         run: |
           python3 -B . --profile reference
           python3 -B -m choices.compare --check
+          python3 -B -m choices.explore --check
       - name: Check the local 10,240-run study and recompute all contrasts
         run: python3 -B -m sweep.analyse sweep/data --check
       - name: Check the 14,061 renewal comparisons and matched controls

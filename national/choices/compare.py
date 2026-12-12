@@ -111,6 +111,54 @@ def describe(name, profile, changed, condition, against, result):
         "survey_difference_m": money(years, "survey_difference_m"),
         **{cause + "_bids": count[cause] for cause in CAUSES},
     }
+    first = funds[0]
+    row.update(
+        first_workshop_m=first["expansion_m"],
+        first_foreign_m=first["foreign_new_m"],
+        first_national_fx_m=first["national_fx_m"],
+        first_held_fx_m=first["held_used_m"],
+        first_project_fx_m=first["direct_fx_m"],
+        first_imports_m=first["purchase_imports_m"],
+        opening_reserves_m=first["opening_reserves_m"],
+        reserve_floor_m=first["reserve_floor_m"],
+        closing_reserves_m=years[-1]["reserves"],
+        floor_bids=sum(x["detail"] == "reserve floor" for x in bids),
+        direct_capital_fx_m=money(funds, "direct_fx_m"),
+        national_capital_fx_m=money(funds, "national_fx_m"),
+        held_capital_fx_m=money(funds, "held_used_m"),
+        infra_closing_m=funds[-1]["infra_closing_m"],
+        public_debt_total_m=years[-1]["public_debt_total_m"],
+        chain_active_m2=funds[-1].get("chain_active_m2", 0),
+        chain_job_years=money(years, "chain_jobs"),
+        **{
+            k: money(funds, k)
+            for k in (
+                "infra_capital_m",
+                "infra_grant_m",
+                "infra_new_m",
+                "infra_paid_m",
+                "infra_interest_m",
+                "infra_revaluation_m",
+            )
+        },
+        **{
+            "chain_" + k: fsum(b.get("chain_" + k, 0) for b in funds)
+            for k in (
+                "sales_m",
+                "wages_m",
+                "shade_m2",
+                "waste_t",
+                "power_gwh",
+                "water_mm3",
+                "tax_m",
+                "feed_t",
+                "reprocessed_t",
+                "capital_m",
+                "imports_m",
+                "unserved_m2",
+            )
+        },
+    )
     for source in ("bank", "foreign"):
         for key in ("new", "paid", "interest", "interest_due", "revaluation"):
             field = source + "_" + key + "_m"
@@ -158,6 +206,7 @@ def build():
     rows = {}
     applications = []
     funding = []
+    chain = []
     delta = []
     for args in variants():
         name, profile, changes, condition, against = args
@@ -191,6 +240,15 @@ def build():
                             "detail",
                             "opening_renewal_m",
                             "expiring_m",
+                            "opening_reserves_m",
+                            "reserve_floor_m",
+                            "national_fx_m",
+                            "project_fx_m",
+                            "held_fx_m",
+                            "imports_m",
+                            "infrastructure_m",
+                            "grid_offer_m",
+                            "crew_hold",
                             "expected_unit_margin",
                             "access_veto",
                             "wage_veto",
@@ -204,11 +262,15 @@ def build():
             )
         for x in result["funding"]:
             funding.append({"name": name, **x})
+        for x in result.get("chain", ()):
+            chain.append({"name": name, **x})
+    columns = dict.fromkeys((k for x in funding for k in x), 0)
     outputs = {
+        "chain.csv": csv_bytes(chain),
         "results.csv": csv_bytes(list(rows.values())),
         "changes.csv": csv_bytes(delta),
         "decisions.csv": csv_bytes(applications),
-        "financing.csv": csv_bytes(funding),
+        "financing.csv": csv_bytes([columns | x for x in funding]),
         "hold.csv": csv_bytes(replay(data)),
     }
     require(len(funding) == len(rows) * 25, "incomplete funding records")

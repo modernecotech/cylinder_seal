@@ -75,6 +75,14 @@ def invest(data, state, case, package, year, city):
         1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55)
     )
     budget *= workshop
+    grid_offer = 0
+    if rule:
+        from choices.currency import cover
+        from choices.currency import reserve as reserve_currency
+
+        grid_offer = (
+            state["infra"].quote(year) * workshop if not enterprise.frozen else 0
+        )
     expired_cost = Counter()
     share = 1 - p["training_share"] - p["overlap_share"] - p["protection_share"]
     live, expired = [], []
@@ -95,7 +103,10 @@ def invest(data, state, case, package, year, city):
     fx_cap = rule["import_cap_m"] if rule else p["fx_cap_m"]
     credit_cap = rule["credit_cap_m"] if rule else p["credit_limit_m"]
     bank_room = state["bank_cash"]
-    if fx_cap is not None:
+    if rule:
+        # Apply any gross import allowance separately from national reserves.
+        remaining_fx = fx_cap if fx_cap is not None else float("inf")
+    elif fx_cap is not None:
         remaining_fx = min(fx_cap, remaining_fx)
     if credit_cap is not None:
         bank_room = min(
@@ -124,6 +135,12 @@ def invest(data, state, case, package, year, city):
         + state.get("handled", 0) * p["extensions"]["hub_share"],
         "seats": seats,
     }
+    # A selected crew reservation can trade off other installations against
+    # skilled capacity for this year's shade orders. Unused slots stay idle.
+    crew_hold = 0
+    if rule and rule["chain_scale"]:
+        crew_hold = min(limits["technicians"], rule["chain_crews"])
+        limits["technicians"] -= crew_hold
     separate = rule and rule["working_cash_m"] is not None
     if separate:
         tied = fsum(
@@ -141,6 +158,8 @@ def invest(data, state, case, package, year, city):
         heat = sum(where[r["area"]] * t["zones"][r["heat"]] for r in data.areas)
         item = recipe(t, base, case["storage"], age, heat)
         requested = budget * weight * share
+        if k == "grid":
+            requested += grid_offer
         # Freight is part of the delivered price, and disposal is prepaid.
         f = p["freight"]
         per_t = sum(
@@ -226,7 +245,7 @@ def invest(data, state, case, package, year, city):
             caps["renewal shortfall"] = 0
         if not item["eligible"]:
             caps["qualification"] = 0
-        if state["external_gap"] > 1e-6 or (not rule and state["arrears"] > 1e-6):
+        if not rule and (state["external_gap"] > 1e-6 or state["arrears"] > 1e-6):
             caps["prior financing gap"] = 0
         if rule and enterprise.frozen:
             caps["selected procurement hold"] = 0
@@ -255,6 +274,13 @@ def invest(data, state, case, package, year, city):
                 demand,
             )
         )
+    if rule:
+        bids = reserve_currency(
+            bids, plans, renewal, state, rule, grid_offer, p["credit_fraction"]
+        )
+        need = Counter()
+        for _, q, _, _, demand in bids:
+            need.update({key: q * v for key, v in demand.items()})
     # Reorder the same bids inside the same sector envelopes and scarce inputs.
     protected = Counter()
     first = Counter()
@@ -297,10 +323,20 @@ def invest(data, state, case, package, year, city):
         cost_freight = q * freight
         own = min(cap, renewal[k])
         public = cap - own
-        outside = 0
+        outside = extra_grid = 0
+        if rule:
+            direct, held = cover(
+                rule, k, public, x["import_share"], enterprise, grid_offer
+            )
+            national = max(0, q * demand["fx"] - direct - held)
+            totals.update(national_fx=national, direct_fx=direct, held_used=held)
+            if k == "grid":
+                extra_grid = min(public, grid_offer)
+                totals["extra_grid"] += extra_grid
+                public -= extra_grid
         if rule and k == "workshop":
             outside = public
-            enterprise.allocate(outside)
+            enterprise.allocate(outside, held)
             totals["enterprise"] += outside
             if separate:
                 totals["working_tied"] += cap * p["credit_fraction"]
@@ -313,7 +349,9 @@ def invest(data, state, case, package, year, city):
         jobs = q * x["service_jobs_m"]
         state["renewed"][k] = own
         state["retiring"][k] = expired_cost[k]
-        state["public_renewal"][k] = min(public, max(0, expired_cost[k] - own))
+        state["public_renewal"][k] = min(
+            public + extra_grid, max(0, expired_cost[k] - own)
+        )
         if rule:
             state["new_replacement"][k] = min(outside, max(0, expired_cost[k] - own))
         if q:
@@ -327,7 +365,7 @@ def invest(data, state, case, package, year, city):
                     year=year,
                     freight=cost_freight,
                     disposal=disposal * q,
-                    public=public,
+                    public=public + extra_grid,
                 )
             )
             state["training"].append(
@@ -356,6 +394,15 @@ def invest(data, state, case, package, year, city):
                     0 if separate else cap * p["credit_fraction"]
                 ) + outside * rule["bank_share"]
             decisions[-1].update(
+                crew_hold=crew_hold,
+                opening_reserves_m=state["fx"],
+                reserve_floor_m=p["reserve_floor_m"],
+                project_fx_m=direct,
+                held_fx_m=held,
+                national_fx_m=national,
+                imports_m=q * demand["fx"],
+                infrastructure_m=extra_grid,
+                grid_offer_m=grid_offer if k == "grid" else 0,
                 prior_access=state["access"],
                 prior_wage_cover=state["wage_cover"],
                 prior_arrears_m=state["arrears"],
@@ -365,7 +412,8 @@ def invest(data, state, case, package, year, city):
             explain(
                 decisions[-1],
                 enterprise,
-                offered * p["packages"][package][k] * share,
+                offered * p["packages"][package][k] * share
+                + (rule["infra_m"] if k == "grid" else 0),
                 expired_cost[k],
                 state["fund"][k],
                 outside,
@@ -375,7 +423,6 @@ def invest(data, state, case, package, year, city):
                 wage,
                 rule,
                 limits,
-                state["fx"] - p["reserve_floor_m"],
                 state["bank_cash"],
             )
         totals.update(
@@ -392,6 +439,19 @@ def invest(data, state, case, package, year, city):
         )
     for k in need:
         require(sum(r[k] for r in decisions) <= limits[k] + 1e-6, k + " exhausted")
+    if rule:
+        require(
+            totals["national_fx"] <= max(0, state["fx"] - p["reserve_floor_m"]) + 1e-6,
+            "reserve use",
+        )
+        totals["free_technicians"] = crew_hold + max(
+            0, limits["technicians"] - sum(r["technicians"] for r in decisions)
+        )
+        totals["free_allowance"] = max(0, limits["fx"] - totals["imports"])
+        totals["free_fx"] = max(
+            0, state["fx"] - p["reserve_floor_m"] - totals["national_fx"]
+        )
+        totals["free_port"] = max(0, limits["port"] - sum(r["port"] for r in decisions))
     if "continuity" in p:
         for key in ("technicians", "fx", "port"):
             totals["free_" + key] = max(0, limits[key] - sum(r[key] for r in decisions))
