@@ -31,7 +31,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 ### national
 
 - [Iraq national development and economic transition](https://github.com/modernecotech/cylinder_seal/blob/main/national/README.md) · `national/README.md`
-- [What stops an investment in Iraq?](https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/README.md) · `national/choices/README.md`
+- [Who gains when an investment rule changes?](https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/README.md) · `national/choices/README.md`
 - [Which households can actually pay their bills?](https://github.com/modernecotech/cylinder_seal/blob/main/national/household/README.md) · `national/household/README.md`
 - [Iraq · simulated national comparisons](https://github.com/modernecotech/cylinder_seal/blob/main/national/published/README.md) · `national/published/README.md`
 - [Can Iraq afford to replace what it builds?](https://github.com/modernecotech/cylinder_seal/blob/main/national/renewal/README.md) · `national/renewal/README.md`
