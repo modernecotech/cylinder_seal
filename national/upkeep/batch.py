@@ -23,6 +23,11 @@ def policies():
 
 def evaluate(base, setting, name, cap, mode, baseline):
     x = run(base, setting[1], name, cap, mode)
+    return measure_run(base, setting, name, cap, mode, baseline, x)
+
+
+def measure_run(base, setting, name, cap, mode, baseline, x):
+    """Retain the same eligibility and cash checks in paired portfolio experiments."""
     rule = "half" if cap else "ordinary"
     row, _, errors, baseline = measure(base, setting, name, cap, rule, baseline, x)
     annual = x["annual"]

@@ -16,6 +16,8 @@ def overview(rows, effects, packages):
     text = [
         "# Iraq · simulated national comparisons",
         "",
+        "These are the original ten-package experiments. The [national study guide](../README.md) connects them to the later [stress](../sweep/), [renewal](../renewal/), [maintenance](../upkeep/) and [combined portfolio](../synergy/) studies. Each study defines its own comparisons and reuses some controls.",
+        "",
         "All ten packages use the same $1bn annual ceiling within existing capital spending for 2027–51. Amounts are undiscounted constant model USD. These are conditional simulations. No probability, financing commitment or forecast is implied.",
         "",
         "- [Named scenarios](comparison.csv) cover ten packages under each of 21 sets of conditions.",

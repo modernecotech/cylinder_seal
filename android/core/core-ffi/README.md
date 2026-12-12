@@ -1,6 +1,8 @@
 # core-ffi
 
-Wraps the UniFFI-generated Kotlin bindings for `cs-mobile-core`.
+This module wraps the UniFFI-generated Kotlin bindings for `cs-mobile-core`. The [iOS scaffold](../../../ios/) uses Swift bindings to the same Rust core. See the [merchant terminal](../../../crates/cs-pos/) for the receiving side of an offline payment.
+
+The [national study](../../../national/) runs from local scenario data. Its synthetic households have no wallet keys or connection to these bindings.
 
 ## Generating bindings
 

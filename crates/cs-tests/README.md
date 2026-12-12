@@ -1,11 +1,8 @@
 # cs-tests — workspace-wide validation
 
-Two things live here:
+This crate covers prototype payment and invoice behaviour. The [national model](../../national/) has separate checks for budgets, physical supply, funding and household outcomes. From the repository root, run `(cd national && python3 -B -m unittest -q)` for those checks. A simulated transaction in the policy study cannot settle an invoice.
 
-1. **Spec checks** — one integration-test file per README promise. Each
-   test asserts a specific claim in the project specification. Failure
-   messages are phrased as `"Spec violation: …"` so mismatches between
-   implementation and documentation are easy to find.
+1. **Spec checks** exercise selected technical requirements. A `"Spec violation: …"` message identifies the requirement under test.
 2. **End-to-end harnesses** — hermetic, in-process simulations of the
    full payment and invoice flows. No Docker required.
 
@@ -24,7 +21,7 @@ cargo test -p cs-tests --test e2e_offline_payment
 
 ## File index
 
-| File                               | README section validated                           |
+| File                               | Technical behaviour under test                           |
 |------------------------------------|----------------------------------------------------|
 | `spec_01_crypto_primitives.rs`     | Technical Implementation — crypto primitives       |
 | `spec_02_canonical_signing.rs`     | Security Model — Ed25519 over canonical CBOR       |

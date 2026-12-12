@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq · Comparing joint programmes</title>
+<style>
+*{box-sizing:border-box}body{--ink:#14383b;--muted:#465f61;--teal:#056e60;--line:#c6d9d6;--rust:#963d18;margin:0;background:#f6f6f0;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1110px;margin:auto;padding:25px 36px}
+header{background:var(--ink);color:white;border-top:6px solid #44b6a2}header p{max-width:800px;margin:10px 0}
+h1,h2{font-family:Georgia,serif;line-height:1.12;margin:12px 0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:27px}
+small,.kicker{font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+.kicker{color:#b4e1d4}a{color:var(--teal)}header a{color:white;float:right}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,select{color:var(--ink);font:inherit;background:white;padding:8px 12px;border:1px solid #94b1ad;border-radius:5px;cursor:pointer}button{font-size:14px}button:hover{background:#d5ede7}button:focus-visible,select:focus-visible{outline:3px solid #c15221}
+form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin:20px 0 0}label{font-weight:650;font-size:14px}select{display:block;width:100%;margin-top:4px;font-size:16px;font-weight:450}
+#assumptions,footer,p.hint{font-size:14px;color:var(--muted)}#assumptions{padding-bottom:17px;border-bottom:1px solid var(--line)}
+#decision{background:#dceee9;padding:12px 18px;border-left:4px solid var(--teal);margin:18px 0}
+#decision.bad{background:#faebdc;border-color:var(--rust)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+article{background:white;padding:15px 17px;border:1px solid var(--line);border-radius:6px}
+strong.value{display:block;font:700 30px Georgia,serif;margin:9px 0}article span{display:block;color:var(--muted);font-size:14px}article span+span{margin-top:3px}
+.track{height:6px;background:#e8efed;margin:15px 0}.fill{height:6px;background:var(--teal)}.bad .fill{background:var(--rust)}
+#joint{font-weight:700;font-size:15px;margin:18px 0}section{margin:25px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;background:white}td,th{padding:9px 11px;text-align:right}thead{background:var(--ink);color:white}tr:nth-child(even){background:#eef4f3}tr>*:first-child{text-align:left}tbody tr>*:last-child{font-weight:700}td{white-space:nowrap}
+details{margin:22px 0}summary{font-weight:700;cursor:pointer}footer{border-top:1px solid var(--line);padding:18px 0}
+@media(max-width:730px){main,header div{padding:18px 15px}header a{float:none;display:block;margin-bottom:6px}form{grid-template-columns:1fr 1fr;gap:9px}label:first-child{grid-column:1/-1}.cards{grid-template-columns:1fr;gap:8px}article{padding:10px}.track{margin:9px 0}strong.value{font-size:26px}nav small{width:100%}table{min-width:640px}h2{font-size:23px}}
+</style></head>
+<body><header><div><a href="https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy">Data and methods</a>
+<span class="kicker">Iraq &nbsp; / &nbsp; National simulation &nbsp; / &nbsp; 2027–2051</span>
+<h1>What changes when two programmes share a budget?</h1>
+<p>Each option draws from the same $1 billion annual allowance. The joint programme splits proposed orders equally. Service contracts can use up to $480 million each year.</p>
+</div></header>
+<main>
+<nav aria-label="Worked examples"><small>Try an example</small>
+<button data-case="826" data-pair="Cooling + People &amp; culture">Cover two shortfalls</button>
+<button data-case="0" data-pair="Maintenance + Trade and reuse">Test a smaller scale</button>
+<button data-case="530" data-pair="Storage + Trade and reuse">Isolate the freight effect</button></nav>
+<form><label>Programme pair<select id="pair"></select></label><label>Annual programme cap<select id="cap"><option value="130">$130 million</option><option value="65">$65 million</option></select></label>
+<label>Economic setting<select id="cell"></select></label></form>
+<p id="assumptions"></p>
+<div aria-live="polite"><h2 id="title"></h2><p id="decision"></p>
+<div class="cards" id="cards"></div>
+<p id="joint"></p><p class="hint" id="split"></p></div>
+<section><h2>Compare the three allocations</h2>
+<p class="hint">Changes use Continuation in this setting. Positive relief means lower bills. Negative import, water and unfunded spending changes mean reductions. The remaining amounts are levels. “pp” means percentage points.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Comparison by programme"><table><thead id="head"></thead><tbody id="body"></tbody></table></div></section>
+<section id="freight"><h2>How much does freight handling help?</h2><p id="effect"></p></section>
+<details><summary>Which costs and services must be covered?</summary>
+<p>The renewal test checks replacement, deposits, current payments and activity. Each component must deliver every year, with installed operators at least 50% active. The next test adds complete upkeep. Protection also requires minimum access of 0.50, wage coverage of 75% and essential electricity coverage of 99%.</p>
+<p>Shared gains require protection, higher employment measured in job-years, lower bills and a smaller cumulative household funding gap. No case resolves the household funding gap. Each study is conditional on its assumptions.</p>
+<p>Oil varies in 2030–34, water in 2030–40 and port space in 2027–35. Other settings apply for 25 years. The programme cap covers public orders, training, overlap and income protection. Operator balances can also pay for renewals. Unused public allocations stay in existing work.</p>
+</details>
+<footer>Simulated in constant model USD, without discounting. One job held for ten years counts as ten job-years. The bars compare job-years in the three options. A setting is a test case with no assigned probability. <a href="https://github.com/modernecotech/cylinder_seal/tree/main/national">National study guide</a></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const grade={gap:"Renewal or payment test failed",paid:"Renewal covered, upkeep missed",upkeep_current:"Upkeep covered, protection test failed",protected:"Service protected",shared:"Service protected with shared gains"};
+const fmt=(x,n=0)=>(Math.abs(x)<0.5*10**-n?0:x).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const signed=(x,n=0)=>(x>=.5*10**-n?'+':'')+fmt(x,n);
+const pct=x=>fmt(x*100)+'%';
+const put=(el,tag,s,cls)=>{const e=document.createElement(tag);e.textContent=s;if(cls)e.className=cls;el.append(e);return e};
+data.names.slice(9).forEach(s=>$('pair').add(new Option(s,s)));
+Object.keys(data.settings).forEach(s=>$('cell').add(new Option(s==='0'?'Reference':'Setting '+s,s)));
+function display(){
+const cell=$('cell').value,cap=$('cap').value,pair=$('pair').value, [a,b]=pair.split(' + '),d=data.settings[cell];
+const lookup=(name,c=cap,link=1)=>data.records[[cell,c,data.names.indexOf(name),link].join('/')];
+const A=lookup(a), B=lookup(b), P=lookup(pair), options=[A,B,P];
+$('assumptions').textContent='Oil '+pct(d.oil)+' · Water '+pct(d.inflow)+' · Grid losses '+pct(d.grid_loss)+' · Port '+fmt(d.port_capacity_t)+' t/year · Banks $'+fmt(d.bank_inflow_m)+'m/month · '+fmt(d.technicians)+' technicians · Capital cost '+pct(d.cost);
+$('title').textContent=pair;
+$('decision').className=['protected','shared'].includes(P[0])?'':'bad';
+$('decision').textContent=grade[P[0]]+'. The peak annual gap in household funding remains $'+fmt(P[12]/1000,2)+'bn.';
+$('cards').replaceChildren();$('head').replaceChildren();$('body').replaceChildren();
+const heading=put($('head'),'tr','');put(heading,'th','Measure');
+const max=Math.max(...options.map(r=>Math.abs(r[1])),1);
+options.forEach((r,i)=>{
+const label=[a,b,'Joint programme'][i];
+put(heading,'th',label);
+const card=put($('cards'),'article','',r[1]<0?'bad':'');
+put(card,'small',label);put(card,'strong',signed(r[1]),'value');put(card,'span','job-years against Continuation');
+put(put(card,'div','','track'),'div','','fill').style.width=(100*Math.abs(r[1])/max)+'%';
+put(card,'span',signed(r[2],2)+' million USD in bill relief');put(card,'span',grade[r[0]])});
+data.metrics.forEach(([metric,n],i)=>{const tr=put($('body'),'tr','');put(tr,'th',metric).scope='row';options.forEach(r=>put(tr,'td',fmt(r[i+1],n)))});
+const versus=(r,t,scale)=>signed(P[1]-(r[1]+t[1])*scale,1)+' job-years and '+signed(P[2]-(r[2]+t[2])*scale,3)+' million USD in bill relief.';
+$('joint').textContent='Compared with the average of the two standalone options at $'+cap+'m, the joint result differs by '+versus(A,B,.5);
+$('split').textContent=cap==='130'?'Compared with adding the changes from two independent $65m cases, the difference is '+versus(lookup(a,65),lookup(b,65),1)+' Those separate cases do not compete for resources.':'Select $130 million to compare with the sum of two independent $65 million cases.';
+const off=lookup(pair,cap,0);$('freight').hidden=!off;
+if(off)$('effect').textContent='Allowing 1.2% of freight handled to add to next year’s import capacity changes employment by '+signed(P[1]-off[1],1)+' job-years, bill relief by '+signed(P[2]-off[2],3)+' million USD and unreplaced equipment by '+signed(P[10]-off[10],3)+' million USD. Both cases keep customs processing and freight operations.';
+}
+function choose(b){$('pair').value=b.dataset.pair;$('cell').value=b.dataset.case;$('cap').value='130';display()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>choose(b));
+document.querySelector('form').onchange=display;
+choose(document.querySelector('nav button'));
+</script></body></html>

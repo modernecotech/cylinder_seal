@@ -5,7 +5,7 @@ from copy import copy
 from pathlib import Path
 
 from inputs.transition import require
-from renewal.batch import PACKAGES, simulate_policy
+from renewal.batch import simulate_policy
 
 ROOT = Path(__file__).resolve().parent
 DESIGN = json.loads((ROOT / "design.json").read_bytes())
@@ -17,7 +17,7 @@ def run(base, settings, package, cap, mode):
     if package == "Continuation":
         require(cap == 0 and mode == "standard", "invalid comparator")
         return simulate_policy(base, settings, package, 0, "ordinary")
-    require(package in PACKAGES and mode in MODES and 0 < cap <= 520, "unknown policy")
+    require(base.p["packages"].get(package) and mode in MODES and 0 < cap <= 520, "unknown policy")
     data = copy(base)
     data.p = base.p.copy()
     if mode != "standard":

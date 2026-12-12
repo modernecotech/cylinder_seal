@@ -1,16 +1,20 @@
 # Cylinder Seal
 
-[**Who will maintain Iraq’s new equipment?**](national/upkeep/) compares seven rules in 16,383 local simulations. Of 16,128 intervention cases under stress, 713 funded renewal and upkeep. Only 507 also met the service, wage and power thresholds. [Decision brief](national/upkeep/output/pdf/iraq-upkeep.pdf) · [Compare the results](national/upkeep/data/summary.csv)
+**How can Iraq invest in better services while keeping existing obligations funded?** Cylinder Seal brings the accounts for households, firms, government, banks and trade into one national simulation. It uses monthly balances and annual investment decisions for 2027–2051. The proposed Baghdad railway and city services are detailed inputs to that national comparison.
 
-[**Can Iraq afford to replace what it builds?**](national/renewal/) tests service contracts and programme size in 14,061 local simulations. Of 13,824 intervention cases under stress, 223 funded renewal and met the service and payment tests. All 223 deferred some upkeep. [Read the report](national/renewal/output/pdf/iraq-renewal.pdf) · [Explore the comparisons](national/renewal/data/summary.csv)
+Start with the [national study guide](national/README.md) for a governorate map, household accounts, public finance and the English, Arabic and Sorani Kurdish workbench. The [combined portfolio study](national/synergy/) compares all 36 pairs of nine investment programmes at a fixed budget. It shows what happens to bills, job-years, imports and service continuity when projects share workers and infrastructure.
 
-[**Iraq’s investment choices under stress**](national/sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](national/sweep/output/pdf/iraq-transition.pdf) or [download the run records](national/sweep/data/runs.csv).
+| Question | Evidence to open |
+|---|---|
+| Does a combined programme outperform its alternatives? | [12,900 runs and a freight experiment](national/synergy/) |
+| Who performs maintenance when production stops? | [Crew capacity, payment priority and tariffs](national/upkeep/) |
+| Can an operator pay for replacement when equipment expires? | [Operator savings and renewal contracts](national/renewal/) |
+| What changes when oil, credit, weather and power fail together? | [Ten-factor stress comparison](national/sweep/) |
+| How can I change the assumptions? | [Run a custom experiment](national/EXPERIMENTS.md) · [Methods](national/METHODS.md) · [Sources](national/inputs/sources.json) |
 
-Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. The [Iraq national transition study](national/README.md) compares ten uses of the same investment ceiling across 25 years. [Published results](national/published/) cover 21 named scenarios and 32 combinations of five independently varied conditions. [Custom experiments](national/EXPERIMENTS.md) can change annual paths and industry weights. Explore the governorate map, household budgets, employment, service continuity, imports and resource constraints. The study includes the full proposed Baghdad railway and city service account once. [Payment timing](national/README.md#can-bills-be-paid-on-time) tests how power, supplier delays and funded replacement affect actual services. The public summary is available in English, Arabic and Sorani Kurdish.
+Each study reuses controls. Read its denominator before comparing results. The public investment allowance is a modelling assumption. The household funding gap remains unresolved, and no simulated receipt authorises a payment or dividend.
 
-[National programme and evidence priorities](national/PROGRAMME.md) · [Model assumptions and accounting](national/METHODS.md) · [Source register](national/inputs/sources.json)
-
-The project proposes ways to turn oil income and domestic production into services, wages and citizen dividends. Its pilot-grade software tests investment, taxation, credit, settlement and benefit accounting under stated assumptions. National adoption, official monetary infrastructure and independently validated economic forecasts remain outside the demonstrated scope.
+The [national programme](national/PROGRAMME.md) defines evidence still needed for the wider development plan. The institutional and payment software below explores how public commitments could be reviewed and audited.
 
 - [Arabic institutional brief](INSTITUTIONAL_BRIEF_AR.md)
 - [Institutional brief](INSTITUTIONAL_BRIEF.md)
@@ -18,11 +22,17 @@ The project proposes ways to turn oil income and domestic production into servic
 
 ## How the projects work together
 
-Cylinder Seal contributes the economic and accountability models. These can assess whether work is funded, whether the evidence supports a wage instruction and whether a claimed public benefit was measured. [Civic-work system](docs/national-civic-work-system.md) · [Benefit auditing](docs/benefit-realization-and-claim-audit.md)
+The national model runs offline using [pinned versions and file hashes](national/inputs/snapshots.json). Use the links below to inspect how each calculation is produced. New upstream results enter the study only after review. [Browse the README index across all five projects](national/PROJECT-GUIDES.md).
 
-- **EcoCollect** is the planned environmental service project. The proposed integration brings municipal work, material handoffs, reconciled payments and environmental outcomes into review. [EcoCollect](https://github.com/modernecotech/EcoCollect)
-- **OpenSourceRail** supplies versioned railway plans, engineering quantities and lifecycle costs for screening related investment and enabling works. Its team owns the railway design and operating evidence. [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail)
-- **OpenSourceDataCentre** supplies hosting and recovery plans for the workloads that process and retain approved economic and audit records. [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre)
+| Project | What it supplies or checks |
+|---|---|
+| [Cylinder Seal](national/) | Applies the budget once, pays operators, allocates scarce resources and compares household and regional outcomes. |
+| [EcoCollect](https://github.com/modernecotech/EcoCollect/tree/main/national) | Supplies the physical model, technology assumptions and integrated Baghdad account through 2051, including material recovery and power allocation. |
+| [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) | Exports one full metropolitan reference. Rail capital, power and workshop hours enter through the integrated city account. Adding its capital a second time would overstate costs. |
+| [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) | Prices AI workloads and limits service by available power, equipment and renewal funding. The existing city records host is accounted for separately. |
+| [platform-automation](https://github.com/modernecotech/platform-automation) | Supplies the balance and behaviour checks and explains how to verify a five-repository workspace. |
+
+For a practical example, follow [power available to computing](https://github.com/modernecotech/EcoCollect/tree/main/national#how-shortages-affect-computing) into [subscriptions and equipment replacement](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready#what-happens-after-power-returns). To inspect the economics of public work, see [civic-work evidence](docs/national-civic-work-system.md) and [benefit auditing](docs/benefit-realization-and-claim-audit.md).
 
 **Try a funding decision in the Baghdad digital twin.** Allocate the same simulated budget to existing service, workshop rehabilitation or additional fleet and receiving capacity. Cut funding by 20%, then inspect the commitments, held invoices, dispute decisions and simulated settlements. The model uses Cylinder Seal’s weekly hours limit and verification requirement. [Run the comparison and inspect an order](https://github.com/modernecotech/EcoCollect/tree/main/twin)
 
@@ -32,7 +42,7 @@ The local Baghdad public baseline now calls the civic-work intake reviewer to id
 
 ## Economic Model
 
-The front-door subject is the national economic cycle:
+The proposed economic cycle links investment, service delivery and audited cash.
 
 ```text
 Oil income and project finance
@@ -43,7 +53,7 @@ Oil income and project finance
   -> citizen dividends only from audited distributable surplus
 ```
 
-The model has six practical rules:
+Six proposed governance rules guide the institutional design. The numerical study tests a subset of these conditions.
 
 1. No cash claim without settled evidence.
 2. No benefit claim without source-tagged measurement.
@@ -87,7 +97,7 @@ The model has six practical rules:
 
 ## Business Charts
 
-The strategy is visualized as business chains rather than only policy prose:
+These diagrams describe the wider institutional proposal.
 
 | Chart | What it demonstrates |
 | --- | --- |
@@ -166,12 +176,7 @@ project would need at minimum:
 
 ## Software Appendix
 
-This is intentionally a back-of-README section. The software is not the main
-policy claim; it is an evidence rail for testing whether the economic model can
-be measured, audited, settled, and challenged without relying on narrative
-claims alone.
-
-The workspace is organized as focused Rust crates:
+The [national model](national/) uses Python and local data. The Rust workspace tests separate parts of a proposed payment and evidence system. The two can be reviewed independently.
 
 | Area | Crates and files |
 | --- | --- |
@@ -179,8 +184,8 @@ The workspace is organized as focused Rust crates:
 | Sync and consensus | `crates/cs-sync`, `crates/cs-consensus`, `proto/chain_sync.proto` |
 | Policy, AML, credit | `crates/cs-policy`, `crates/cs-credit`, `crates/cs-exchange`, `crates/cs-feeds` |
 | APIs and node runtime | `crates/cs-api`, `crates/cs-node` |
-| POS and mobile surfaces | `crates/cs-pos`, `crates/cs-mobile-core`, `android/`, `ios/` |
-| CBI-style dashboard and analytics | `crates/cbi-dashboard`, `crates/cs-analytics` |
+| POS and mobile surfaces | [Merchant POS](crates/cs-pos/), `crates/cs-mobile-core`, [Android bindings](android/core/core-ffi/), [iOS app](ios/) |
+| CBI-style dashboard and analytics | [Dashboard prototype](crates/cbi-dashboard/), `crates/cs-analytics` |
 | Civic-work evidence models | `crates/cs-civic-work` |
 | Specification tests | `crates/cs-tests` |
 

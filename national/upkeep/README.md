@@ -1,5 +1,7 @@
 # Who will maintain Iraq's new equipment?
 
+[National study guide](../README.md) · The [combined programme study](../synergy/) reuses the staff reservation rule and both caps to test whether two portfolios can share resources.
+
 [Four-page brief](output/pdf/iraq-upkeep.pdf) · [All 16,383 runs](data/runs.csv) · [Portfolio results](data/summary.csv) · [Reproduce the study](#reproduce-the-study)
 
 **Reserving qualified staff helped more equipment stay in service. It also postponed construction.** Of 16,128 intervention cases under stress, 713 covered replacement, deposits and upkeep while meeting the operating and payment tests. Of those, 507 also met the thresholds for service access, wage protection and essential power. Only 168 added job-years, cut household bills and reduced the gap between target spending and available income together.

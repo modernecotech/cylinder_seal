@@ -1,5 +1,7 @@
 # Iraq's investment choices under stress
 
+[National study guide](../README.md) · This comparison varies the environment around single portfolios. The [renewal study](../renewal/) carries 128 of its settings into a test of operator funding.
+
 [Four-page report (PDF)](output/pdf/iraq-transition.pdf) · [10,240 run records (CSV)](data/runs.csv) · [Portfolio summary](data/summary.csv) · [Reproduction instructions](#reproduce-the-study)
 
 **No portfolio cleared every funding test.** Every intervention had at least one year of inadequate replacement deposits. All simulations, including Continuation, left some household spending unfunded. A portfolio could still improve individual services. Maintenance delivered the greatest bill relief in every setting, Food & water cut water demand the most in every setting, and Storage led on electricity service in 960 of 1,024 settings.

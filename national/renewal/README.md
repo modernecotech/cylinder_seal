@@ -1,5 +1,7 @@
 # Can Iraq afford to replace what it builds?
 
+[National study guide](../README.md) · The [maintenance study](../upkeep/) tests what happens when operators can pay separate crews for the upkeep missed here.
+
 [Four-page decision brief](output/pdf/iraq-renewal.pdf) · [14,061 run records](data/runs.csv) · [Results by portfolio](data/summary.csv) · [Reproduce the study](#reproduce-the-study)
 
 **Paying for the first replacement proved much easier than sustaining the programme.** Of 13,824 intervention cases under stress, 6,444 covered the first year of retirements. Only 449 replaced everything due through 2051. Of those, 223 also covered all annual deposits and passed the service and payment tests. Just 89 of those 223 increased job-years and lowered household bills relative to continuing existing work.

@@ -1,9 +1,8 @@
 # cs-pos — CylinderSeal merchant POS terminal
 
-Native Rust kiosk app for Linux ARM64 boards (Raspberry Pi 4/5, Orange Pi 5,
-RK3588 panels, etc.). Accepts Digital Iraqi Dinar payments over NFC (PC/SC
-readers), BLE GATT, or QR scan, queues them locally, and drains to the
-nearest super-peer over gRPC.
+A prototype Rust kiosk for Linux ARM64 boards. Its payment flow receives a request over NFC, BLE GATT or QR, queues the record locally and sends it for confirmation. A local receipt and a confirmed transaction represent different stages.
+
+See the [Android bindings](../../android/core/core-ffi/), [iOS scaffold](../../ios/) and [offline payment tests](../cs-tests/) for related implementation work. The [national model](../../national/) uses simulated counterparty entries for budget and household analysis. Those entries do not establish merchant settlement or actual demand.
 
 ## Hardware reference
 

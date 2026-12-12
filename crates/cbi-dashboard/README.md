@@ -2,7 +2,11 @@
 
 ## Overview
 
-The CBI Dashboard is a dedicated web application for Iraqi Central Bank staff to manage and monitor the Digital Iraqi Dinar system's economic impact. It provides real-time visibility into:
+This is a prototype operator interface for a proposed Digital Iraqi Dinar system. Several handlers use placeholders or have no live data connection. The name describes the intended audience. It does not indicate a deployment by the Central Bank of Iraq.
+
+For simulated national policy comparisons, open the [national workbench guide](../../national/README.md) or [compare two programmes](../../national/synergy/). Those offline results need no operator account or database. They do not change balances or monetary policy here.
+
+The dashboard design covers these areas.
 
 - **Economic indicators** — GDP, M2, inflation, monetary aggregates
 - **Industrial projects** — lifecycle tracking, capacity utilization, GDP multiplier calculation

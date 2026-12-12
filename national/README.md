@@ -1,14 +1,34 @@
 # Iraq national development and economic transition
 
-[**Who will maintain Iraq’s new equipment?**](upkeep/) compares seven rules in 16,383 local simulations. Of 16,128 intervention cases under stress, 713 funded renewal and upkeep. Only 507 also met the service, wage and power thresholds. [Decision brief](upkeep/output/pdf/iraq-upkeep.pdf) · [Compare the results](upkeep/data/summary.csv)
+**Which investments can run together when money, workers, water and electricity are scarce?** The national model compares ways to allocate $1bn a year from existing public investment over 2027–2051. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
 
-[**Can Iraq afford to replace what it builds?**](renewal/) tests service contracts and programme size in 14,061 local simulations. Of 13,824 intervention cases under stress, 223 funded renewal and met the service and payment tests. All 223 deferred some upkeep. [Read the report](renewal/output/pdf/iraq-renewal.pdf) · [Explore the comparisons](renewal/data/summary.csv)
+## Choose a comparison
 
-[**Iraq’s investment choices under stress**](sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](sweep/output/pdf/iraq-transition.pdf) or [download the run records](sweep/data/runs.csv).
+| Study | What changes | What to inspect |
+|---|---|---|
+| [Combined programmes](synergy/) | 12,900 runs including every pair of nine intervention packages, two caps and a freight test | [Four-page brief](synergy/output/pdf/iraq-synergy.pdf) · [Offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) |
+| [Maintenance](upkeep/) | 16,383 runs testing crews, deposit priority and replacement during a freeze | [Why 713 cases funded upkeep but only 507 met protection tests](upkeep/output/pdf/iraq-upkeep.pdf) |
+| [Renewal](renewal/) | 14,061 runs testing programme size and conditional deposits | [Follow a replacement fund through 2033](renewal/output/pdf/iraq-renewal.pdf) |
+| [Stress](sweep/) | 10,240 runs across ten two-level assumptions | [Oil and credit, bill savings, service and employment](sweep/output/pdf/iraq-transition.pdf) |
+| [Original workbench](published/) | 210 named cases and 320 crossed cases | [Named scenarios](published/comparison.csv) · [Five-factor experiment](published/cells.csv) |
 
-**Which services can keep running when power, cash and replacement capacity are scarce?** Version 3 compares ten packages under 21 named scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.
+The studies reuse controls. Adding their sizes would double count cases. Each uses matched Continuation under the same conditions. The results are conditional simulations, and the household survey gap remains unresolved. A positive result for one service cannot establish national affordability. See [model assumptions](METHODS.md), [observations and sources](inputs/sources.json) and [programme priorities](PROGRAMME.md).
 
-Extract the edition and open `results/index.html`. The English, Arabic and Sorani Kurdish summaries share the package, scenario, year and regional results. Choose English for the full map, timeline, household, operator and payment tables. The two translations need independent local review. The [methods](METHODS.md) explain what was observed, assumed or remains unresolved. The [programme](PROGRAMME.md) lists evidence needed before decisions.
+## Follow one decision across all five projects
+
+From this directory, run `python3 -B -m synergy.case my-case --first Storage --second "Trade and reuse" --cell 530`. Choose a fresh output directory. The case combines storage and freight under one $130m annual programme cap, inside the common $1bn allowance.
+
+1. Check `case.json` for the allocation and `applications.csv` for actual orders, imports, workforce and port limits. The extra port space is conditional on freight handled in the preceding year.
+2. Follow [EcoCollect's power and water model](https://github.com/modernecotech/EcoCollect/tree/main/national) into `monthly.csv`. [OpenSourceRail's Baghdad account](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) already contributes capital, electricity and workshop hours. The city files cover [2027–46](inputs/city.csv) and [2047–51](inputs/city-tail.csv).
+3. Compare `tasks.csv` with `monthly.csv` to see how [AI capacity and costs](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) affect delivered work. City hosting and incremental AI workloads have distinct accounts.
+4. Use `firms.csv`, `transactions.csv`, `regions.csv` and `households.csv` to follow operating payments, renewal, regional allocations and income. Compare `annual.csv` with `without_hub_effect.csv` to isolate the assumed freight link.
+5. From a five-repository checkout, follow the [shared verification guide](https://github.com/modernecotech/platform-automation) to check the [pinned inputs](inputs/snapshots.json), the city boundary and a full example. The standalone model needs only this repository. Use the [README index](PROJECT-GUIDES.md) to find technical, city and archival guides in all five projects.
+
+## Open the original workbench
+
+Download the **Iraq-National-Transition** artifact from [a successful CI run](https://github.com/modernecotech/cylinder_seal/actions/workflows/ci.yml) and open `results/index.html` after extraction, or build it locally with the commands below. English, Arabic and Sorani Kurdish summaries share the package, scenario, year and regional results. Choose English for the detailed map, timeline, household, operator and payment tables. Translations need independent local review. Later studies above have separate reports and data.
+
+The examples below describe the original workbench.
 
 ## What changes when risks coincide?
 
@@ -55,7 +75,7 @@ The table uses Funded transition. Public capital includes public replacement pur
 
 ## Reproduce or challenge a result
 
-Python 3.11+ and the standard library suffice. Run in this directory. Use a fresh output name for each study.
+Use Python 3.13 and the standard library to match the published checks. Run in this directory. Use a fresh output name for each study.
 
 ```sh
 python3 -B -m unittest -v
