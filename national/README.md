@@ -11,6 +11,7 @@
 
 | Study | What changes | What to inspect |
 |---|---|---|
+| [Household accounts](household/) | 5,160 cases comparing survey coverage, separate savings and transfer rules | [Four-page report](household/output/pdf/iraq-household.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) |
 | [Combined programmes](synergy/) | 12,900 runs including every pair of nine intervention packages, two caps and a freight test | [Four-page brief](synergy/output/pdf/iraq-synergy.pdf) · [Offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) |
 | [Maintenance](upkeep/) | 16,383 runs testing crews, deposit priority and replacement during a freeze | [Why 713 cases funded upkeep but only 507 met protection tests](upkeep/output/pdf/iraq-upkeep.pdf) |
 | [Renewal](renewal/) | 14,061 runs testing programme size and conditional deposits | [Follow a replacement fund through 2033](renewal/output/pdf/iraq-renewal.pdf) |

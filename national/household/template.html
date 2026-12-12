@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq · Household accounts</title>
+<style>
+*{box-sizing:border-box}body{--ink:#113637;--light:#dff0e9;--sea:#006f60;--rust:#a33c12;--line:#c0d6cc;margin:0;color:var(--ink);background:#f6f6f1;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,.head{max-width:1100px;margin:auto;padding:22px 32px}
+header{background:var(--ink);border-top:6px solid #46bca9;color:white}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:white}.top select{margin-inline-start:auto;width:auto}
+small{font-size:13px;font-weight:700}.top small{color:#b5e8d5}
+h1,h2,strong{font-family:Georgia,serif;line-height:1.16}h1{font-size:clamp(34px,5vw,50px);margin:8px 0}
+h2{font-size:26px;margin:26px 0 8px}
+header p{max-width:800px;margin:8px 0 4px}
+form{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+label,summary{font-weight:bold}select,summary{cursor:pointer}select{display:block;font:inherit;font-weight:400;width:100%;color:var(--ink);background:white;border:1px solid #88a8a5;border-radius:5px;padding:8px;margin-top:4px}
+label,select,article{min-width:0}
+.hint,#assumptions,footer{font-size:14px;color:#455e5c}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{background:white;padding:14px 17px;border:1px solid var(--line);border-top:4px solid var(--sea);border-radius:5px}
+article:first-child{border-top-color:#72928b}
+article b,article span,strong{display:block}
+strong{font-size:clamp(23px,3vw,33px);margin:10px 0}
+article p{margin:10px 0 0;font-size:14px}
+table{width:100%;font-size:15px;border-collapse:collapse;background:white}
+th,td{padding:9px 12px;text-align:right}th:first-child{text-align:start}
+td,strong{direction:ltr;unicode-bidi:isolate}
+thead{background:var(--ink);color:white}tbody tr:nth-child(even){background:#ebf3ef}
+td[data-sign=minus]{color:var(--sea);font-weight:700}td[data-sign=plus]{color:var(--rust);font-weight:700}
+tbody tr.total{background:var(--light);border-top:1px solid var(--line);font-weight:700}
+.scroll{overflow:auto}a{color:var(--sea)}summary{color:var(--sea)}
+details{margin-top:25px;padding:16px 0;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:14px 0}
+td.bar{background:linear-gradient(to right,#b8dfce var(--bar),transparent var(--bar))}
+:focus-visible{outline:3px solid #d26221;outline-offset:2px}
+[dir=rtl] h1,[dir=rtl] h2{font-family:inherit;line-height:1.45}
+[dir=rtl] strong{text-align:right}
+[dir=rtl] .hint,[dir=rtl] article p,[dir=rtl] #assumptions{font-size:16px}
+@media(max-width:790px){.cards{grid-template-columns:1fr;gap:10px}main,.head{padding:16px}form{grid-template-columns:1fr;gap:8px}article{padding:10px 14px}article p{margin-top:6px}strong{margin:5px 0}table{min-width:650px}.top{gap:8px}.top small{width:100%}.top select{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<div class="top"><small data-i="tag"></small>
+<select id="lang" aria-label="Language · اللغة · زمان" dir="ltr"><option value="en">English</option><option value="ar" lang="ar">العربية</option><option value="ckb" lang="ckb">کوردیی سۆرانی</option></select>
+<a data-i="evidence" href="https://github.com/modernecotech/cylinder_seal/tree/main/national/household"></a></div>
+<h1 data-i="title"></h1><p data-i="intro"></p>
+</div></header>
+<main>
+<form><label><span data-i="programme"></span><select id="package"></select></label>
+<label><span data-i="setting"></span><select id="cell"></select></label></form>
+<p id="assumptions"></p>
+<div aria-live="polite" class="cards" id="totals"></div>
+<h2 id="result" data-i="table"></h2>
+<p class="hint" data-i="why"></p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="result"><table id="national"></table></div>
+<details open><summary data-i="limits"></summary><p data-i="coverage"></p><p data-i="caution"></p></details>
+<section>
+<h2 id="regional" data-i="geography"></h2><p class="hint" data-i="regional"></p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="regional"><table id="areas"></table></div>
+</section>
+<footer><a data-i="back" href="https://github.com/modernecotech/cylinder_seal/tree/main/national/synergy"></a></footer>
+</main>
+<script type="application/json" id="inputs">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id);
+const source=JSON.parse($('inputs').textContent);
+const formats=[0,1,2,3].map(n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}));
+function fmt(x,n=0,signed=false){
+  const number=Math.abs(x)<0.5*10**-n?0:x;
+  return (signed&&number>0?'+':'')+formats[n].format(number);
+}
+const pct=x=>fmt(x*100)+'%';
+const isolate=s=>'\u2066'+s+'\u2069';
+const msg=(s,parts)=>s.replace(/{(\w+)}/g,(_,k)=>isolate(parts[k]));
+function put(parent,tag,value=''){
+  const e=document.createElement(tag);
+  e.textContent=value;
+  parent.append(e);
+  return e;
+}
+function init(id,labels){
+  $(id).replaceChildren();
+  const tr=put(put($(id),'thead'),'tr');
+  for(const label of labels)put(tr,'th',label).scope='col';
+  return put($(id),'tbody');
+}
+let t;
+function display(){
+  const c=$('cell').value,p=$('package').value,d=source.settings[c];
+  const values=[0,1,2].map(i=>source.data[[c,p,i].join('/')]);
+  $('assumptions').textContent=msg(t.assumptions,{oil:pct(d.oil),water:pct(d.inflow),losses:pct(d.grid_loss),
+    tonnes:fmt(d.port_capacity_t),banks:fmt(d.bank_inflow_m),staff:fmt(d.technicians),cost:pct(d.cost)});
+  $('totals').replaceChildren();
+  values.forEach((row,i)=>{
+    const el=put($('totals'),'article');
+    put(el,'b',t.policies[i]);
+    put(el,'strong',fmt(row[0],2));
+    put(el,'small',t.redirect+' · '+t.money);
+    put(el,'p',t.how[i]);
+  });
+  const body=init('national',[t.measure,...t.policies]);
+  function metric(label,index,digits=2,change=false,currency=true){
+    const tr=put(body,'tr');
+    if(label===t.total)tr.className='total';
+    put(tr,'th',label+(currency?' · '+t.money:'')).scope='row';
+    for(const row of values){
+      const x=row[index]-(change?values[0][index]:0);
+      const td=put(tr,'td',fmt(x,digits,change));
+      if(change&&currency&&Math.abs(x)>=0.5*10**-digits)td.dataset.sign=x<0?'minus':'plus';
+    }
+  }
+  metric(t.remaining,1);
+  const sub=put(put(body,'tr'),'th',t.improvement);
+  sub.colSpan=4;
+  [t.lower,t.middle,t.higher,t.total].forEach((label,i)=>metric(label,i===3?1:i+2,3,true));
+  metric(t.savings,5);
+  metric(t.care,6,1,false,false);
+  metric(t.employment,7,2,true,false);
+  const rows=init('areas',[t.area,...t.policies.slice(1)]);
+  const amounts=t.areas.map((name,i)=>[1,2].map(k=>source.areas[[p,i,k].join('/')]));
+  const max=Math.max(...amounts.flat(),1);
+  t.areas.forEach((name,i)=>{
+    const tr=put(rows,'tr');
+    put(tr,'th',name).scope='row';
+    for(const value of amounts[i]){
+      const cell=put(tr,'td',fmt(value,2));
+      cell.className='bar';
+      cell.style.setProperty('--bar',100*value/max+'%');
+    }
+  });
+}
+function translate(){
+  const language=$('lang').value;
+  t=source.labels[language];
+  document.documentElement.dir=language==='en'?'ltr':'rtl';
+  document.documentElement.lang=language;
+  document.title=t.title;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i].replace(/\d{4}–\d{4}/g,isolate));
+  const old=$('cell').value,p=$('package').value;
+  $('package').replaceChildren(...t.cases.map((s,i)=>new Option(s,i)));
+  $('cell').replaceChildren(...Object.keys(source.settings).map(number=>new Option(number==='0'?t.reference:msg(t.number,{number}),number)));
+  $('cell').value=old||'0';
+  $('package').value=p||'2';
+  display();
+}
+$('lang').onchange=translate;
+document.querySelector('form').onchange=display;
+translate();
+</script>
+</body>
+</html>

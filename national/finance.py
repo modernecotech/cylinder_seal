@@ -56,7 +56,12 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("interest", "central", "banks", interest)
     pay("contingency draw", "contingency", "central", draw)
     for label in ("salary", "pensions", "transfers"):
-        pay(label, "central", "households", g[label] / 12)
+        amount = g[label] / 12
+        if label == "transfers" and p.get("transfer_cash_share", 1) < 1:
+            outside = amount * (1 - p["transfer_cash_share"])
+            pay("transfers outside household coverage", "central", "unclassified recipients", outside)
+            amount -= outside
+        pay(label, "central", "households", amount)
     pay(
         "expense rounding",
         "central",
@@ -125,10 +130,20 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     # The household survey and national-accounts boundaries differ. Keep a separate bridge.
     survey = d.spending * pop / 12 - relief / 12
     # Spending cannot be financed by an unnamed counterparty.
-    gap_before = max(0, survey - balances["households"])
-    saving = min(gap_before, state["hh_savings"])
-    state["hh_savings"] -= saving
-    hh_gap = gap_before - saving
+    detail = {}
+    if "wallets" in state:
+        gap_before, saving, hh_gap, deposit, closing, moved = state["wallets"].settle(
+            month, balances["households"], survey
+        )
+        require(abs(state["hh_savings"] - saving + deposit - closing) < 1e-6, "household reserves")
+        state["hh_savings"] = closing
+        pay("household savings deposit", "households", "household reserves", deposit)
+        detail = dict(savings_deposit_m=deposit, redirected_m=moved, cash_target_m=survey)
+    else:
+        gap_before = max(0, survey - balances["households"])
+        saving = min(gap_before, state["hh_savings"])
+        state["hh_savings"] -= saving
+        hh_gap = gap_before - saving
     pay("prior household savings", "household reserves", "households", saving)
     pay("household purchases", "households", "firms", survey - hh_gap)
     pay("domestic AI costs", "firms", "digital providers", (ai["cost"] - ai["fx"] - ai["levy"]) / 12)
@@ -237,6 +252,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "fx_residual": state["fx"] - fx + imports - exports - other - state["external_gap"] + external,
         "goods_residual": va + imports - private - public - gross_invest - exports - discrepancy,
     }
+    stats.update(detail)
     state["receivable"] = stats["supplier_receivable_m"]
     require(abs(stats["bank_residual"]) < 1e-6 and state["receivable"] >= -1e-6, "financing mismatch")
     return stats, entries

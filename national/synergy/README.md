@@ -8,6 +8,8 @@
 
 Save [index.html](index.html) and open it in a browser. The three examples separate the effects of smaller investments, competition for shared resources and the assumed contribution of freight hubs. The page works offline. Choose English, العربية or کوردیی سۆرانی to compare the same figures, funding conditions and protection tests. Changing language preserves your selections. Arabic and Sorani Kurdish text needs local review. The [original national workbench](../README.md#open-the-original-workbench) uses a separate set of scenarios.
 
+The [household study](../household/) reuses 645 cases here to test who can pay when each area and income group retains its own savings.
+
 ## What the budget could sustain
 
 Every case covers 2027–2051 with the same **$1bn annual reallocation** within existing public investment. The programme cap covers asset orders, training, overlap and income protection. Public buyers can spend up to $480m per year on service contracts within that same $1bn. Operators can also draw on previously accumulated funds for replacement. The unused allocation stays with existing work. Dollar figures are undiscounted constant model USD.

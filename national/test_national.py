@@ -89,8 +89,6 @@ class National(unittest.TestCase):
             self.assertAlmostEqual(
                 sum(r["household_change_m"] for r in areas),
                 annual["bill_relief"]
-                + annual["worker"]
-                + annual["dividend"]
                 + (annual["income"] - self.d.income * 1e6 / 46118793) * annual["population"] / 1e6,
             )
             self.assertAlmostEqual(annual["ceiling"], reference["ceiling"])

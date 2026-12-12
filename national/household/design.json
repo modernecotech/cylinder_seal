@@ -1,0 +1,20 @@
+{
+  "years": [2027,2051],
+  "market_income_iqd_person_month": 201400,
+  "market_spending_iqd_person_month": 284600,
+  "imputed_rent_iqd_person_month": 33900,
+  "actual_rent_iqd_person_month": 4000,
+  "source_sha256": "bb3cf5fd18a9569d022fc4adaa594f749dec887490005314573c59346e3fdfb7",
+  "packages": ["Continuation", "Maintenance", "Local livelihoods", "Cooling + People & culture", "Storage + Trade and reuse"],
+  "limit_m": 130,
+  "rules": {
+    "release": ["original", 1, "pooled", 0, false],
+    "one_side": ["spending", 1, "pooled", 0, false],
+    "matched": ["both", 0.4, "pooled", 0, false],
+    "bands": ["both", 0.4, "national", 0, false],
+    "regional": ["both", 0.4, "area", 0, false],
+    "redirect": ["both", 0.4, "area", 0.05, false],
+    "guarded": ["both", 0.4, "area", 0.05, true],
+    "tight": ["both", 0.5, "area", 0, false]
+  }
+}

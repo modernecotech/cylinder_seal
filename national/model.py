@@ -330,6 +330,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             "tasks",
         )
     }
+    if "wallets" in p:
+        from household import Wallets
+
+        output["wallets"] = []
+        state["wallets"] = Wallets(d, output["wallets"])
     for age in range(p["years"]):
         year = age + p["start"]
 
@@ -461,6 +466,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
         for r in household:
             save("households", r)
+        if "wallets" in state:
+            state["wallets"].prepare(d, year, output["households"][-len(household) :], pop)
         previous = state["employment"]
         exits = previous * 0.025 + max(0, previous * 0.975 - jobs)
         entrants = jobs - previous + exits
@@ -554,6 +561,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         for row in output["households"][-len(household) :]:
             row["actual_usd_person"] = row["spending_usd_person"] * state["consumption_ratio"]
             row["unmet_usd_person"] = row["spending_usd_person"] - row["actual_usd_person"]
+        if "wallets" in state:
+            state["wallets"].finish()
         state["access"] = access
         state["supplier"] = max(0, 1 - total("delayed_m") / d.g["investment"])
         state["wage_cover"] = (
