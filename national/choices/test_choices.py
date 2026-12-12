@@ -185,3 +185,36 @@ class Choices(unittest.TestCase):
         )["funding"]
         self.assertEqual(rows[19]["sales_m"], 0)
         self.assertGreater(rows[20]["sales_m"], 0)
+
+    def test_renewal_order_is_a_policy(self):
+        self.assertFalse(configure(self.data).p["choice"]["renewal_first"])
+        protected = run(self.data, "public")
+        proportional = run(self.data, "public", changes={"renewal_first": False})
+        for row, other in zip(protected["annual"], proportional["annual"], strict=True):
+            self.assertEqual(row["ceiling"], other["ceiling"])
+        self.assertLess(
+            fsum(y["lapsed"] for y in proportional["annual"]),
+            fsum(y["lapsed"] for y in protected["annual"]),
+        )
+
+    def test_choose_industries_and_year_of_public_entry(self):
+        mix = {"repair": 0.6, "solar": 0.4}
+        r = run(
+            self.data, "retained", paths={"annual_ceiling_m": [[2031, 6000]]}, mix=mix
+        )
+        self.assertEqual(
+            {x["id"] for x in r["applications"]}, {"repair", "solar", "workshop"}
+        )
+        self.assertEqual(r["annual"][3]["committed"], 0)
+        self.assertGreater(r["annual"][4]["committed"], 0)
+        self.assertGreater(r["annual"][0]["private_m"], 0)
+        self.assertNotIn("workshop", mix)
+        for bad in (
+            {"bogus": 1},
+            {"repair": True},
+            {"repair": 0.6},
+            {"repair": 1.1, "solar": -0.1},
+            {"workshop": 1},
+        ):
+            with self.assertRaises(ValueError):
+                run(self.data, "public", mix=bad)

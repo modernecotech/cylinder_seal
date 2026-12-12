@@ -2,7 +2,7 @@
 
 **Which investments can run together when money, workers, water and electricity are scarce?** The model follows Iraq’s economy from 2027 to 2051. Compare ordinary public commitments with changes to investment, retained earnings, debt and the allocation of tax receipts. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
 
-**[Start with the 40 policy cases and three threshold replays](choices/).** Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
+**[Start with the 42 policy cases and three threshold replays](choices/).** Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
 
 ## Choose a comparison
 

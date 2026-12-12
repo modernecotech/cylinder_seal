@@ -30,21 +30,41 @@ def money(rows, key):
 
 
 def describe(name, profile, changed, condition, against, result):
-    years, month, funds, bids = (result[k] for k in ("annual", "monthly", "funding", "applications"))
+    years, month, funds, bids = (
+        result[k] for k in ("annual", "monthly", "funding", "applications")
+    )
     require(len(years) == len(funds) == 25 and len(month) == 300, "incomplete horizon")
     count = Counter(x["cause"] for x in bids if x["unfilled_m"] > 1e-6)
     require(count.keys() <= set(CAUSES), "unexplained rejection")
-    equity = PROFILES[profile].get("equity_m", 0) if "equity_m" not in changed else changed["equity_m"]
+    equity = (
+        PROFILES[profile].get("equity_m", 0)
+        if "equity_m" not in changed
+        else changed["equity_m"]
+    )
     for f in funds:
         equity -= f["equity_m"] + f["equity_cure_m"]
         require(abs(equity - f["remaining_equity_m"]) < TOL, "owner cash")
     for y, f in zip(years, funds, strict=True):
         charges = fsum(
-            y[k] for k in ("committed", "contract", "legacy", "training", "overlap", "protection")
+            y[k]
+            for k in (
+                "committed",
+                "contract",
+                "legacy",
+                "training",
+                "overlap",
+                "protection",
+            )
         )
         require(abs(charges - y["ceiling"]) < TOL, "reallocation")
         require(
-            abs(f["prior_tax_m"] + f["tax_saved_m"] - f["earmark_used_m"] - f["closing_tax_m"]) < TOL,
+            abs(
+                f["prior_tax_m"]
+                + f["tax_saved_m"]
+                - f["earmark_used_m"]
+                - f["closing_tax_m"]
+            )
+            < TOL,
             "earmark",
         )
     for k in RESIDUALS:
@@ -82,7 +102,9 @@ def describe(name, profile, changed, condition, against, result):
         "renewal_m": money(years, "renewal"),
         "shop_renewals_m": money(funds, "renewal_spent_m"),
         "lapsed_m": money(years, "lapsed"),
-        "workshop_lapsed_m": fsum(x["lapsed"] for x in result["firms"] if x["id"] == "workshop"),
+        "workshop_lapsed_m": fsum(
+            x["lapsed"] for x in result["firms"] if x["id"] == "workshop"
+        ),
         "mean_reliability": money(years, "reliability") / 25,
         "access_2051": years[-1]["access"],
         "income_2051": years[-1]["income"],
@@ -121,7 +143,9 @@ def replay(data):
                     "gap_m": y["lapsed"],
                     "access": y["access"],
                     "access_hold": int(
-                        threshold is not None and last is not None and last["access"] < threshold
+                        threshold is not None
+                        and last is not None
+                        and last["access"] < threshold
                     ),
                 }
             )
@@ -137,7 +161,9 @@ def build():
     delta = []
     for args in variants():
         name, profile, changes, condition, against = args
-        result = run(data, profile, paths=TESTS["conditions"][condition], changes=changes)
+        result = run(
+            data, profile, paths=TESTS["conditions"][condition], changes=changes
+        )
         require(name not in rows, "duplicate policy id")
         rows[name] = r = describe(*args, result)
         if against:
@@ -198,11 +224,15 @@ def build():
                 HERE / "renewal/batch.py",
                 HERE / "renewal/design.json",
                 HERE / "sweep/analyse.py",
+                HERE / "sweep/batch.py",
+                HERE / "sweep/design.json",
             ]
         },
         "outputs": {k: sha256(raw).hexdigest() for k, raw in outputs.items()},
     }
-    outputs["receipt.json"] = (json.dumps(stamps, indent=2, sort_keys=True) + "\n").encode()
+    outputs["receipt.json"] = (
+        json.dumps(stamps, indent=2, sort_keys=True) + "\n"
+    ).encode()
     return outputs
 
 
@@ -220,4 +250,6 @@ if __name__ == "__main__":
             require(path.read_bytes() == content, "mismatch " + key)
         else:
             path.write_bytes(content)
-    print(f"{len(list(variants()))} policy cases and three historical access replays verified")
+    print(
+        f"{len(list(variants()))} policy cases and three historical access replays verified"
+    )

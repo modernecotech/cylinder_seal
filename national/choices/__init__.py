@@ -2,7 +2,7 @@
 
 import json
 from copy import copy
-from math import isfinite
+from math import fsum, isfinite
 from pathlib import Path
 
 from industry import locations
@@ -28,9 +28,17 @@ def configure(base, profile="reference", **overrides):
             require(type(v) in (float, int) and isfinite(v) and v >= 0, "invalid " + k)
             if k.endswith(("_hold", "_share")) or k == "tax_recycle":
                 require(v <= 1, "invalid fraction " + k)
-    require(type(policy["years_to_repay"]) is int and policy["years_to_repay"] > 0, "invalid maturity")
-    require(policy["bank_share"] + policy["foreign_share"] <= 1, "financing exceeds investment")
-    space = base.g["investment"] - max(r["rail_capital_usd"] / 1e6 for r in base.city.values())
+    require(
+        type(policy["years_to_repay"]) is int and policy["years_to_repay"] > 0,
+        "invalid maturity",
+    )
+    require(
+        policy["bank_share"] + policy["foreign_share"] <= 1,
+        "financing exceeds investment",
+    )
+    space = base.g["investment"] - max(
+        r["rail_capital_usd"] / 1e6 for r in base.city.values()
+    )
     require(policy["public_m"] <= space, "reallocation exceeds unprotected investment")
     d = copy(base)
     weights = DESIGN["public_mix"].copy() if policy["public_m"] else {}
@@ -47,15 +55,41 @@ def configure(base, profile="reference", **overrides):
     return d
 
 
-def run(base, profile="reference", *, paths=None, changes=None):
+def prepare(base, profile, changes, paths, mix):
+    data = configure(base, profile, **changes)
+    require(isinstance(paths, dict), "paths must be an object")
+    require(
+        "worker_share" not in paths,
+        "workshop ownership distributions require debt settlement first",
+    )
+    has_public = data.p["annual_ceiling_m"] > 0 or "annual_ceiling_m" in paths
+    if mix is not None:
+        require(has_public, "a public mix needs an allocation or a budget path")
+        require(
+            isinstance(mix, dict) and mix and mix.keys() <= base.industries.keys(),
+            "expected public industry weights",
+        )
+        require(
+            all(type(x) in (int, float) and 0 < x <= 1 for x in mix.values())
+            and abs(fsum(mix.values()) - 1) < 1e-12,
+            "positive weights must sum to one",
+        )
+    if has_public:
+        weights = (DESIGN["public_mix"] if mix is None else mix).copy()
+        if data.p["choice"]["workshops_m"]:
+            weights[SHOP] = 0
+        data.p["packages"][profile] = weights
+    return data
+
+
+def simulate_case(data, profile, paths):
     from model import simulate
 
-    data = configure(base, profile, **(changes or {}))
-    if paths:
-        require(
-            "worker_share" not in paths,
-            "workshop ownership distributions require debt settlement first",
-        )
-        if "annual_ceiling_m" in paths:
-            data.p["packages"][profile] = DESIGN["public_mix"] | data.p["packages"][profile]
-    return simulate(data, profile, "Central", {"funded": True, "renewal_first": True}, paths=paths)
+    options = {"funded": True, "renewal_first": data.p["choice"]["renewal_first"]}
+    return simulate(data, profile, "Central", options, paths=paths)
+
+
+def run(base, profile="reference", *, paths=None, changes=None, mix=None):
+    paths = {} if paths is None else paths
+    data = prepare(base, profile, changes or {}, paths, mix)
+    return simulate_case(data, profile, paths)

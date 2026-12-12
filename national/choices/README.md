@@ -2,7 +2,7 @@
 
 **In one maintenance experiment, a procurement rule left $702m of equipment unreplaced. In another, lifting a ban on bids did nothing because a bank had no cash for the workshop.** These are different problems. The first calls for examining the rule. The second calls for identifying a real source of working capital.
 
-[40 simulated cases](data/results.csv) · [Changes from named comparisons](data/changes.csv) · [1,950 decisions](data/decisions.csv) · [1,000 annual financing records](data/financing.csv) · [Three historical replays](data/hold.csv)
+[42 simulated cases](data/results.csv) · [Changes from named comparisons](data/changes.csv) · [2,175 decisions](data/decisions.csv) · [1,050 annual financing records](data/financing.csv) · [Three historical replays](data/hold.csv)
 
 **Scope.** Each run covers Iraq over 2027–2051. Dollar amounts are undiscounted constant model USD. Unless stated otherwise, amounts are cumulative. Flows ending in `_m` are millions of dollars, except explicitly labelled physical quantities. Closing debt, overdue amounts and account balances are stocks. All case results are **simulated**. The financing offers, behavioural responses and policy settings are **assumed**. None is a forecast or a recommendation to borrow.
 
@@ -19,11 +19,14 @@ Run from the repository root with Python 3.11 or later. Use a new directory for 
 ```sh
 python3 -B national
 python3 -B national --profile public --changes '{"public_m":6000,"contract_share":0.30}'
+python3 -B national --profile coordinated --mix '{"repair":0.6,"solar":0.4}' --paths '{"annual_ceiling_m":[[2031,6000]]}' --changes '{"renewal_first":false}'
 python3 -B national --profile retained --condition stress --changes '{"working_cash_m":50}' --out open-orders
 python3 -B national --profile retained --condition stress --changes '{"working_cash_m":50,"arrears_hold":true}' --out held-orders
 ```
 
 The first command preserves the existing obligations and the **full proposed Baghdad railway**, counted once. It assumes ordinary IQD and voluntary payment channels. No new development budget, salary spending cap, local-content fee, cash expiry, digital currency, holding company, oil lockbox, restructuring or dividend is required. Existing government responsibilities are simplified. This reference cannot establish current law, completeness of regional accounts or affordability.
+
+Choose any combination of the [22 public industries](../inputs/industries.csv) with positive shares summing to one. The separate workshop draws only on its specified financing. A [driver path](../inputs/drivers.json) overrides the same named condition. Values interpolate between dated points and persist after the last point. Settings before the first point remain unchanged. This route reserves `worker_share` for future distribution tests after debt settlement. Use [the original experiment runner](../EXPERIMENTS.md) for earlier worker ownership comparisons.
 
 Open `case.json` for assumptions, `applications.csv` for individual bids and `funding.csv` for debt, cash and investment. Follow actual payments in `transactions.csv`, balances in `monthly.csv` and outcomes in `annual.csv`, `firms.csv`, `households.csv` and `regions.csv`. Empty tables are omitted.
 
@@ -55,6 +58,8 @@ The public mix offers 45% to grid work, 30% to solar, 15% to technical colleges 
 | $1bn, 48%, 0.70 access hold | $5.62bn | $3.54bn | $4,493m |
 
 Doubling the proposed allowance increased the number of bids limited by technicians from 48 to 84 out of 100. Less equipment installed can mean fewer expiries. Compare output and access alongside replacement costs. Mean electricity supplied as a share of demand rose from 70.03% in the ordinary reference to 70.85% with the $1bn public plan. The 2051 service index moved from 0.5544 to 0.5579.
+
+**Does priority help?** The three published profiles with public investment reserve capacity for expiring assets first. The ordinary reference makes no such reservation. With the same $1bn public allocation, sharing capacity proportionally lowers the cumulative replacement gap from $488.54m to $409.12m as the timing and mix of later expiries change. In the coordinated case the overall gap falls from $856.65m to $626.12m, yet the workshop's own gap **rises** from $82.16m to $221.68m. Distinguish the distribution of losses from the national total. Compare `proportional` and `combined_proportional` with their named controls.
 
 The `reallocation` case adds the earlier $620m import allowance, $1.2bn project credit limit, $23.5bn sovereign borrowing limit, 0.50 access and 0.75 earnings tests and arrears veto to the same mix. It gives the **same** public capital as `public` in normal conditions. A rule can be present without being decisive. For the earlier packages and original accounting conventions use the [fixed-budget workbench](../README.md#open-the-original-workbench).
 

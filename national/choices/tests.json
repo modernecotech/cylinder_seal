@@ -1,5 +1,7 @@
 {
   "experiments": [
+    ["proportional","public",{"renewal_first":false},"normal","public"],
+    ["combined_proportional","coordinated",{"renewal_first":false},"normal","coordinated"],
     ["larger","public",{"public_m":2000},"normal","public"],
     ["less_support","public",{"contract_share":0.20},"normal","public"],
     ["imports","public",{"import_cap_m":100},"normal","public"],

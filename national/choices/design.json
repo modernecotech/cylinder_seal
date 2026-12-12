@@ -2,7 +2,7 @@
   "defaults": {
     "public_m":0, "contract_share":0, "import_cap_m":null, "credit_cap_m":null, "sovereign_cap_m":null,
     "access_hold":null, "wage_hold":null, "arrears_hold":false, "exposed_share":0.35,
-    "survey_feedback":false, "workshops_m":0, "equity_m":0, "retain":true, "callable_equity":true, "debt_first":false,
+    "survey_feedback":false,"renewal_first":false, "workshops_m":0, "equity_m":0, "retain":true, "callable_equity":true, "debt_first":false,
     "working_cash_m":null,"bank_share":0, "bank_line_m":0, "bank_rate":0.08, "foreign_share":0, "foreign_line_m":0, "foreign_rate":0.03,
     "years_to_repay":6, "inflation":0.03, "depreciation":0.03, "tax_recycle":0, "risk_premium":0.025,
     "demand":1, "learning":0.12, "reliability_gain":0.25, "price_response":0.10, "wage_response":0.18, "income_response":0.5
@@ -16,12 +16,12 @@
   "public_mix":{"grid":0.45, "solar":0.30, "college":0.15, "water":0.10},
   "profiles":{
     "reference": {},
-    "reallocation":{"public_m":1000,"contract_share":0.48,"import_cap_m":620,"credit_cap_m":1200,"sovereign_cap_m":23500,"access_hold":0.50,"wage_hold":0.75,"arrears_hold":true},
-    "public":{"public_m":1000,"contract_share":0.48},
+    "reallocation":{"public_m":1000,"renewal_first":true,"contract_share":0.48,"import_cap_m":620,"credit_cap_m":1200,"sovereign_cap_m":23500,"access_hold":0.50,"wage_hold":0.75,"arrears_hold":true},
+    "public":{"public_m":1000,"renewal_first":true,"contract_share":0.48},
     "equity":{"workshops_m":55,"equity_m":160,"retain":false},
     "retained":{"workshops_m":55,"equity_m":160},
     "domestic":{"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120},
     "development":{"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120,"foreign_share":0.25,"foreign_line_m":160},
-    "coordinated":{"public_m":1000,"contract_share":0.48,"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120,"foreign_share":0.25,"foreign_line_m":160,"tax_recycle":0.5}
+    "coordinated":{"public_m":1000,"renewal_first":true,"contract_share":0.48,"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120,"foreign_share":0.25,"foreign_line_m":160,"tax_recycle":0.5}
   }
 }
