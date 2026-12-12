@@ -1,5 +1,7 @@
 # Cylinder Seal
 
+[**Can Iraq afford to replace what it builds?**](national/renewal/) tests service contracts and programme size in 14,061 local simulations. Of 13,824 intervention cases under stress, 223 funded renewal and met the service and payment tests. All 223 deferred some upkeep. [Read the report](national/renewal/output/pdf/iraq-renewal.pdf) · [Explore the comparisons](national/renewal/data/summary.csv)
+
 [**Iraq’s investment choices under stress**](national/sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](national/sweep/output/pdf/iraq-transition.pdf) or [download the run records](national/sweep/data/runs.csv).
 
 Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. The [Iraq national transition study](national/README.md) compares ten uses of the same investment ceiling across 25 years. [Published results](national/published/) cover 21 named scenarios and 32 combinations of five independently varied conditions. [Custom experiments](national/EXPERIMENTS.md) can change annual paths and industry weights. Explore the governorate map, household budgets, employment, service continuity, imports and resource constraints. The study includes the full proposed Baghdad railway and city service account once. [Payment timing](national/README.md#can-bills-be-paid-on-time) tests how power, supplier delays and funded replacement affect actual services. The public summary is available in English, Arabic and Sorani Kurdish.

@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+[**Can Iraq afford to replace what it builds?**](renewal/) tests service contracts and programme size in 14,061 local simulations. Of 13,824 intervention cases under stress, 223 funded renewal and met the service and payment tests. All 223 deferred some upkeep. [Read the report](renewal/output/pdf/iraq-renewal.pdf) · [Explore the comparisons](renewal/data/summary.csv)
+
 [**Iraq’s investment choices under stress**](sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](sweep/output/pdf/iraq-transition.pdf) or [download the run records](sweep/data/runs.csv).
 
 **Which services can keep running when power, cash and replacement capacity are scarce?** Version 3 compares ten packages under 21 named scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.

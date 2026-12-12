@@ -33,6 +33,14 @@ def invest(data, state, case, package, year, city):
     age = year - p["start"]
     ceiling = p["annual_ceiling_m"]
     budget = ceiling * (1 - p["contract_limit"] * case["funded"])
+    # A smaller programme leaves more capital with inherited work. It never
+    # increases the contract ceiling or limits purchases from opening funds.
+    if "programme_limit_m" in p:
+        require(
+            type(p["programme_limit_m"]) in (int, float) and 0 < p["programme_limit_m"] <= ceiling,
+            "programme allocation",
+        )
+        budget = min(budget, p["programme_limit_m"])
     # Protect inherited work until the last observed access and wage tests pass.
     if state["access"] < p["access_floor"] or state["wage_cover"] < p["wage_floor"]:
         budget = 0
@@ -507,6 +515,42 @@ def operate(data, state, sectors, plan, case, limits):
         )
         check_operator(s)
         flows.update(s)
+    if "deposit_activity_floor" in p:
+        supplement(state, sectors, flows, ceiling, p["deposit_activity_floor"])
     plan["contract"] = flows["contract"]
     plan["legacy"] -= plan["contract"]
     return flows
+
+
+def supplement(state, sectors, flows, ceiling, floor):
+    """Complete eligible deposits only after meeting current service claims.
+
+    Use the unspent part of the existing contract authorisation. A blocked
+    instalment prevents this additional commitment for the year. It cannot
+    change production or fund a purchase already made in the current year.
+    """
+    require(type(floor) in (int, float) and 0 < floor <= 1, "invalid deposit activity threshold")
+    spare = max(0, ceiling - flows["contract"]) if state["on_time"] == 1 else 0
+    eligible = {
+        k: s["unprovided"]
+        for k, s in sectors.items()
+        if s["activity"] >= floor and s["delivered"] > 0 and s["unprovided"] > 0
+    }
+    gap = sum(eligible.values())
+    fraction = min(1, spare / gap) if gap else 0
+    for k, s in sectors.items():
+        amount = eligible.get(k, 0) * fraction
+        # The unprovided balance is measured after ordinary deposits.
+        state["fund"][k] += amount
+        for key, change in (
+            ("contract", amount),
+            ("deposit_support", amount),
+            ("renewal_deposit", amount),
+            ("closing_fund", amount),
+            ("unprovided", -amount),
+        ):
+            s[key] += change
+            flows[key] += change
+        check_operator(s)
+    flows["unprovided"] = sum(s["unprovided"] for s in sectors.values())
+    require(flows["contract"] <= ceiling + 1e-6, "contract ceiling breached")

@@ -44,6 +44,8 @@ jobs:
         run: python3 -B -m unittest -v
       - name: Check the local 10,240-run study and recompute all contrasts
         run: python3 -B -m sweep.analyse sweep/data --check
+      - name: Check the 14,061 renewal comparisons and matched controls
+        run: python3 -B -m renewal.analyse renewal/data --check
       - name: Rebuild and verify the offline workbench
         run: |
           python3 -B run.py results

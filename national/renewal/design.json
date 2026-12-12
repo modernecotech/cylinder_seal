@@ -1,0 +1,7 @@
+{
+  "scenario":"Renewal first",
+  "fixed_from_sweep":{"heat":1, "ai":0.32, "contract_limit":0.48},
+  "programme_limits_m":[520,260,130,65],
+  "deposit_activity_floors":{"ordinary":null,"half":0.50,"three_quarters":0.75},
+  "reference":{"oil":1, "inflow":1, "grid_loss":0.25, "heat":1, "port_capacity_t":85000, "bank_inflow_m":1800, "technicians":31500, "cost":1, "ai":0.32, "contract_limit":0.48}
+}
