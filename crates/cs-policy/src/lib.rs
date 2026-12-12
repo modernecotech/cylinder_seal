@@ -1,23 +1,15 @@
-//! CylinderSeal policy engine.
+//! Cylinder Seal policy engine.
 //!
-//! Two load-bearing features from the Digital Dinar spec live here:
-//!
-//! 1. **Merchant tier classifier** — routes transactions through a fee/cap
-//!    policy based on the merchant's Iraqi-content percentage (Tier 1 = 100%
-//!    local content → 0% fee; Tier 4 = pure imports → 3-5% fee and ~15%
-//!    salary cap). Implements "trade policy without tariffs."
-//!
-//! 2. **AML/CFT screener** — checks transactions against sanctions lists
-//!    (OFAC, UN, EU) and applies velocity / structuring / geographic rules
-//!    to flag suspicious activity.
-//!
-//! Both are data-driven: classifier rules live in PostgreSQL so CBI can
-//! update them without a redeploy.
+//! Ordinary voluntary payments carry no local-content charge or salary cap.
+//! Historical trade incentives and illustrative transfer rules are explicit
+//! simulation choices. The transfer gate separately enforces configured active
+//! controls. AML/CFT, signature and funds-origin checks remain independent.
 
 pub mod aml;
 pub mod hard_restrictions;
 pub mod individual_producer;
 pub mod merchant_tier;
+pub mod payment_scenario;
 pub mod pg;
 pub mod primitives;
 pub mod reporting;
@@ -36,6 +28,7 @@ pub use aml::{AmlDecision, AmlEngine, AmlFlag, SanctionsRepository, VelocityWind
 pub use merchant_tier::{
     MerchantRecord, MerchantRepository, MerchantTier, MerchantTierClassifier, TierPolicy,
 };
+pub use payment_scenario::PaymentScenario;
 pub use pg::{PgMerchantRepository, PgSanctionsRepository};
 pub use reporting::{CtrReport, RegulatoryReport, ReportStatus, ReportType, SarReport, StrReport};
 pub use risk_scoring::{CounterpartyRiskScore, RiskAssessment, RiskFactor, UserRiskProfile};

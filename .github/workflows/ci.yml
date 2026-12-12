@@ -27,6 +27,38 @@ jobs:
       - name: Test analytics library
         run: cargo test --locked -p cs-analytics --lib
 
+  payment-scenarios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install payment test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler postgresql
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup default 1.100.0
+      - name: Test seed deactivation on an isolated local socket
+        run: |
+          export PATH="$(pg_config --bindir):$PATH"
+          scratch=$(mktemp -d)
+          initdb -D "$scratch/db" --no-locale --encoding=UTF8 -A trust
+          pg_ctl -D "$scratch/db" -o "-c listen_addresses='' -k $scratch" -l "$scratch/postgres.log" -w start
+          trap 'pg_ctl -D "$scratch/db" -m fast -w stop' EXIT
+          psql -X -v ON_ERROR_STOP=1 -h "$scratch" -d postgres -f crates/cs-tests/tests/payment_defaults.sql
+      - name: Verify ordinary payments and the optional historical comparison
+        shell: bash
+        run: |
+          cargo test --locked -p cs-policy --all-targets
+          cargo test --locked -p cs-sync --lib
+          cargo test --locked -p cs-tests --test spec_06_merchant_tiers --test spec_19_ubi_distribution --test spec_23_tier_policy_enforcement
+          cargo run --locked --quiet -p cs-policy --example payment_scenarios -- 20 75 | diff -u docs/data/payment-scenarios.csv -
+
   national-study:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -42,6 +74,10 @@ jobs:
           python-version: "3.13"
       - name: Test national accounts and stress cases
         run: python3 -B -m unittest -v
+      - name: Reproduce the ordinary reference and matched policy comparisons
+        run: |
+          python3 -B . --profile reference
+          python3 -B -m choices.compare --check
       - name: Check the local 10,240-run study and recompute all contrasts
         run: python3 -B -m sweep.analyse sweep/data --check
       - name: Check the 14,061 renewal comparisons and matched controls

@@ -1,5 +1,7 @@
 # Technical Primitives And Readiness Notes
 
+A validation primitive describes what a prototype can check. It does not authorise a restriction. Read the [ordinary payment baseline](institutional-choices.md) and the [source check for seeded merchant tiers](institutional-choices.md#what-the-central-bank-sources-establish) before interpreting test results.
+
 This document maps the main technical claims to code that exists today and to the production gaps that still need to be closed. It is intentionally conservative: if something has a prototype implementation but lacks deployment hardening, it is marked as partial.
 
 For visual maps of the software architecture, transaction lifecycle, and financial-flow combinations, see [System And Financial Flow Diagrams](system-and-financial-flow-diagrams.md).

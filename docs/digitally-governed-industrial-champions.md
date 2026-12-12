@@ -1,15 +1,8 @@
 # Digitally Governed Industrial Champions
 
-This document refines the INDHC industrial-conglomerate idea. The model should
-not be described as copying Korean chaebols. It should be described as building
-digitally governed Iraqi industrial champions: sector-focused production groups
-that receive demand, credit, and payment privileges only while they prove local
-content, job creation, price discipline, tax compliance, export progress, and
-audit quality through Cylinder Seal data.
+**Optional industrial policy.** First compare firms on delivered prices, quality, service life and reliability with open competition. Test supplier training, shared laboratories, procurement preferences and credit support separately. Publish subsidy costs, competing bids, expiry dates and performance after support ends.
 
-Status: policy-design scenario. It is not a competition-law opinion, investment
-recommendation, procurement plan, or claim that any champion group should receive
-permanent protection.
+The proposal below bundles privileges for selected groups. Merchant tiers and payment privileges are additional hypotheses. Ordinary wages, pensions and general transfers remain usable without project-imposed purchasing restrictions in the [baseline](institutional-choices.md). The [illustrative circular reference](institutional-choices.md#what-the-central-bank-sources-establish) supplies no authority. Compare exclusion, price rises and lost choice alongside local production.
 
 Use this document with the
 [Political-Economy Transition And Anti-Capture Model](political-economy-transition-and-anti-capture.md).

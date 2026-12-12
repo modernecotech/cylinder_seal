@@ -11,8 +11,7 @@ or externally validated macroeconomic model.
 
 ## Purpose
 
-Cylinder Seal should not be presented as only a payment application or only an
-industrial-policy idea. The coherent model is broader:
+This longer-term scenario combines several [institutional choices](institutional-choices.md). Its projections cannot establish that any one change is necessary. Use the [national study](../national/README.md) for its distinct 2027–2051 comparison. Avoid adding estimates for overlapping assets, jobs or services.
 
 ```text
 Digital IQD evidence

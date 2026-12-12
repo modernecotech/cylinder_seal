@@ -1,12 +1,8 @@
 # Unified Economic Model
 
-This document ties the Cylinder Seal payment rail, policy primitives, INDHC,
-ministries, banks, producers, infrastructure projects, domestic data/cloud/AI
-sovereignty, tourism, green capital, citizen dividends, and verified civic work
-into one economic model.
+**Historical combined proposal.** This document explores a package of institutional changes. For today's institutions begin with the [national simulation](../national/README.md), existing budgets, ordinary IQD and voluntary payment channels. Compare [each institutional choice](institutional-choices.md) separately before attributing any effect to the package.
 
-Status: planning architecture. It is not a validated macroeconomic model, not a
-budget law, not a CBDC launch plan, and not a production-readiness claim.
+The roles, restrictions, deadlines and governance rules below are assumptions of the proposal. They have no official force. Some have prototype implementations. Neither national adoption nor the availability of every feature follows from this design.
 
 For the reviewer-facing business charts that map sector value chains, capital
 lanes, repayment paths, and society/economy feedback loops, see
@@ -14,13 +10,7 @@ lanes, repayment paths, and society/economy feedback loops, see
 
 ## One Sentence Model
 
-Cylinder Seal makes economic activity visible and programmable; INDHC converts
-oil income and project debt into productive Iraqi assets; private producers and
-state subsidiaries expand domestic supply; domestic data/cloud/AI infrastructure
-keeps critical digital services auditable and locally operable; ministries are
-funded from explicit taxes, levies, and service contracts; citizens receive
-wages, public services, credit access, verified civic-work income, and equal
-Digital IQD dividends from audited surplus.
+In this scenario a proposed holding company invests in production, ministries buy services under explicit contracts, and citizens can share audited surplus. The proposal also tests a digital settlement instrument. The same investment and service questions can be studied with existing payments.
 
 ## System Boundary
 
@@ -54,11 +44,7 @@ The system has twenty-five layers:
 | Civic work and dignity layer | Productivity gains fund verified public-value work, training, care, environmental restoration, sport, culture, municipal repair, and disaster resilience. | `docs/national-civic-work-system.md` |
 | Ministry transition layer | Deprecates, merges, regulates, corporatizes, or sunsets ministry functions only after legal authority, service continuity, staff protection, payroll reconciliation, audit, anti-capture, appeal, and local-compact gates pass. | `docs/ministry-transition-roadmap.md` |
 
-The layers should not be read separately. The payment layer provides the
-evidence and controls; the economic operating layer decides how events are
-classified, gated, scored, and escalated; the public-finance layer changes the
-fiscal incentives; the productive economy layer gives the system real goods,
-services, jobs, and profit to measure.
+These layers interact in the combined example. When omitting a layer, identify who still owns assets, pays workers, covers losses and keeps the service operating. For instance, municipal procurement records and ordinary bank statements can establish a paid invoice without a Digital IQD wallet.
 
 ## Core Actors
 
@@ -496,9 +482,7 @@ The unified dashboard should answer seventeen questions:
 12. Which diaspora channels are producing settled income, export orders,
     expertise, investment leads, marketing conversion, or formalized
     remittances?
-13. Is the cash formalization window accepting only legal, capped,
-    identity-verified, AML-screened, receipted, audited, and appealable deposits
-    before post-window rejection begins?
+13. If the [optional conversion window](cash-formalization-and-demonetization-window.md) is tested, who loses access at expiry and what recourse remains?
 14. Is the citizen dividend funded by real surplus?
 15. Is productivity displacement being absorbed into verified civic work,
     training, and bridge-to-work pathways?
@@ -528,13 +512,13 @@ The unified dashboard should answer seventeen questions:
 
 ## What This Unifies
 
-The model gives each existing Cylinder Seal component a place:
+The historical design hypothesises the following roles for its components.
 
 - **Digital IQD** is the transaction and settlement substrate.
 - **Policy primitives** are the programmable controls.
 - **AML and audit** are the legitimacy layer.
 - **Credit scoring** converts visibility into finance.
-- **Merchant tiers and spend constraints** steer demand toward domestic supply.
+- **Merchant tiers and spending conditions** are separate industrial-policy experiments. They do not apply to ordinary income in the baseline.
 - **INDHC** turns oil and debt into productive assets.
 - **The ten-year plan** defines where capital goes.
 - **Cash formalization** moves legacy physical cash into supervised,
@@ -678,7 +662,7 @@ Initial implementation status:
 
 ## Bottom Line
 
-Cylinder Seal should be read as one economic operating system:
+The combined proposal makes a hypothesis about reinvestment.
 
 ```text
 Oil and international capital
@@ -689,5 +673,4 @@ Oil and international capital
   -> more visible demand and stronger domestic production
 ```
 
-The point is not only to digitize money. The point is to make Iraq's economic
-feedback loops visible, governable, productive, and citizen-owned.
+Compare each step with a service delivered under existing institutions. If a payment or governance reform adds cost or exclusion without improving outcomes, keep the service and drop that reform.

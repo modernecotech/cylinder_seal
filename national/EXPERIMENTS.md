@@ -1,5 +1,7 @@
 # Designing a national experiment
 
+For ordinary payments and comparisons of borrowing, ownership and government rules, start with [the policy experiments](choices/). The commands below reproduce the earlier workbench. Both routes accept a reallocation above $5bn. The upper bound for this particular source is the inherited investment budget less the largest annual rail charge, calculated in [the driver validator](drivers.py). The null maximum for `annual_ceiling_m` signals that calculation. This bound has no bearing on separately financed investment.
+
 Use [the published tables](published/) for the reviewed comparison. To explore the same data offline, open `results/index.html` and choose **Experiment**. Change the five controls independently. The ten rows share the same conditions. Select a package at the top of the page to change the chart. The experiment always covers 2027–51 under **Renewal first**. The main scenario and year selectors control the rest of the page.
 
 ## Run your own assumptions

@@ -1,16 +1,11 @@
-//! Hard restrictions: gate government transfers (salary, pension, UBI) to
-//! Tier 1-2 merchants when the product category is on the CBI restricted
-//! list.
-//!
-//! The list lives in `restricted_categories` (migration 20260420000001).
-//! CBI can expand or retract the list via quarterly circular. This module
-//! provides the in-memory gate that the payment flow calls during
-//! authorization.
+//! Gate configured, active restrictions on government-origin transfers.
+//! Registration, category and date checks operate independently of any
+//! simulation. A reference supplied by a repository is not verified here.
 
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 
-use cs_core::producer::{FundsOrigin, RestrictedCategory};
+use cs_core::producer::{restriction_reference_status, FundsOrigin, RestrictedCategory};
 
 /// Context the payment flow passes into the gate.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -66,13 +61,18 @@ pub fn evaluate(
     if !ctx.funds_origin.is_government_transfer() {
         return HardRestrictionOutcome::Allowed;
     }
-    if restrictions.is_empty() {
+    // Expired rows are excluded by the repository. Never treat an inactive
+    // or future example as grounds for rejecting an unregistered recipient.
+    if !restrictions
+        .iter()
+        .any(|r| r.is_active && r.effective_from <= ctx.today)
+    {
         return HardRestrictionOutcome::Allowed;
     }
     let Some(category) = ctx.product_category.as_deref() else {
         return HardRestrictionOutcome::Blocked {
             reason: format!(
-                "{} funds require a registered merchant category while CBI restrictions are active",
+                "{} funds require a registered merchant category while configured restrictions are active",
                 ctx.funds_origin.as_str()
             ),
         };
@@ -85,7 +85,7 @@ pub fn evaluate(
     if ctx.merchant_tier == 0 {
         return HardRestrictionOutcome::Blocked {
             reason: format!(
-                "{} funds cannot be sent to an unregistered counterparty while CBI restrictions are active",
+                "{} funds cannot be sent to an unregistered counterparty while configured restrictions are active",
                 ctx.funds_origin.as_str()
             ),
         };
@@ -102,14 +102,12 @@ pub fn evaluate(
         HardRestrictionOutcome::Blocked {
             reason: format!(
                 "{} funds cannot be spent in category '{}' at Tier {} merchants \
-                 (max allowed Tier {}, per CBI circular {})",
+                 (max allowed Tier {}, reference status {})",
                 ctx.funds_origin.as_str(),
                 rule.category,
                 ctx.merchant_tier,
                 rule.max_allowed_tier,
-                rule.cbi_circular_ref
-                    .clone()
-                    .unwrap_or_else(|| "n/a".into())
+                restriction_reference_status(rule.cbi_circular_ref.as_deref())
             ),
         }
     } else {
@@ -148,6 +146,36 @@ mod tests {
             product_category: cat.map(|s| s.to_string()),
             merchant_tier: tier,
             today: NaiveDate::from_ymd_opt(d.0, d.1, d.2).unwrap(),
+        }
+    }
+
+    #[test]
+    fn only_active_current_rules_restrict_unregistered_recipients() {
+        let mut controls = rules();
+        let mut c = ctx(FundsOrigin::Pension, None, 0, (2026, 9, 30));
+        assert!(evaluate(&c, &controls).is_allowed());
+        c.today = NaiveDate::from_ymd_opt(2027, 1, 1).unwrap();
+        controls[0].is_active = false;
+        assert!(evaluate(&c, &controls).is_allowed());
+        controls[0].is_active = true;
+        assert!(!evaluate(&c, &controls).is_allowed());
+    }
+
+    #[test]
+    fn an_active_configured_rule_is_enforced_without_asserting_regulatory_authority() {
+        let c = ctx(FundsOrigin::Salary, Some("food"), 4, (2027, 1, 1));
+        let mut controls = rules();
+        for (reference, status) in [
+            (Some("CBI-2026-Q4-001"), "illustrative_unverified"),
+            (Some("operator record"), "not_checked"),
+            (None, "not_provided"),
+        ] {
+            controls[0].cbi_circular_ref = reference.map(str::to_owned);
+            let HardRestrictionOutcome::Blocked { reason } = evaluate(&c, &controls) else {
+                panic!("active rule ignored");
+            };
+            assert!(reason.contains(status));
+            assert!(!reason.contains("per CBI"));
         }
     }
 

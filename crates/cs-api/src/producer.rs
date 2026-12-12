@@ -73,6 +73,7 @@ pub struct RestrictedCategoryView {
     pub effective_from: NaiveDate,
     pub max_allowed_tier: u8,
     pub cbi_circular_ref: Option<String>,
+    pub reference_status: &'static str,
     pub is_active: bool,
     pub notes: Option<String>,
 }
@@ -83,6 +84,9 @@ impl From<RestrictedCategory> for RestrictedCategoryView {
             category: c.category,
             effective_from: c.effective_from,
             max_allowed_tier: c.max_allowed_tier,
+            reference_status: cs_core::producer::restriction_reference_status(
+                c.cbi_circular_ref.as_deref(),
+            ),
             cbi_circular_ref: c.cbi_circular_ref,
             is_active: c.is_active,
             notes: c.notes,

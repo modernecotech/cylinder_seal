@@ -1,5 +1,11 @@
 # How the national study works
 
+## Which rules apply?
+
+The [ordinary reference and policy cases](choices/) use the same national ledgers and infrastructure with selectable funding, procurement and demand assumptions. The reference leaves the $1bn allocation, project import and credit ceilings, sovereign borrowing ceiling, automatic access and earnings holds, and blanket arrears veto off. The default still assumes a payment order, a currency buffer, finite bank funding and particular physical capacities. These assumptions need evidence. The survey discrepancy remains visible without an automatic reduction in output or subsequent fee demand.
+
+The remainder of this guide describes the **original fixed-budget studies** unless it explicitly names another experiment. Use [the new design](choices/design.json) and [case overrides](choices/tests.json) for the newer comparisons. The [Rust project appraisal](../crates/cs-analytics/APPRAISAL.md) and [payment simulations](../docs/payment-scenarios.md) run independently of both sets of national results.
+
 ## Read a row before using it
 
 The [source register](inputs/sources.json) records year, geography, evidence status, unit or field convention and source. [Anchors](inputs/anchors.json) keep the original units. The [census rows](inputs/governorates.csv) use persons in 2024 for residents and rural residents. The climate index is a dimensionless [UNDP estimate](inputs/climate.csv) for 19 areas. The 18-area [display geometry](inputs/map.json) is a projected outline from geoBoundaries IRQ-ADM1-90741666, CC0, longitude and latitude converted to SVG coordinates. A representative interior point locates each label. The 2022 geography is illustrative.

@@ -1,15 +1,8 @@
 # INDHC Ten-Year Industrial And Infrastructure Plan
 
-This document translates the National Dividend Holding Company architecture into
-a ten-year investment plan. It is a planning scenario, not a budget law, a
-procurement package, or a validated macroeconomic forecast.
+This is an illustrative ten-year portfolio under one [optional institutional design](institutional-choices.md). The scenario assigns part of oil income to the proposed Iraq National Dividend Holding Company (INDHC), which invests, borrows against selected projects and may distribute audited surplus through Digital IQD. No allocation or distribution is authorised here.
 
-The premise is simple: oil income should stop acting as an automatic ministry
-funding tap. A defined portion of oil income becomes equity capital in the Iraq
-National Dividend Holding Company (INDHC). INDHC then raises additional debt only
-for bankable projects, builds profitable Iraqi businesses, taxes gross profit to
-fund the state, reinvests into domestic industry and infrastructure, and pays
-the remaining distributable surplus as monthly Digital IQD dividends.
+For a comparison under existing institutions, keep the same proposed products and customers. Name a current buyer, owner and source of finance for each investment. Include the cost of servicing debt and replacing equipment before comparing delivery, income or returns. A project may fail under either owner.
 
 This plan sits inside the [Unified Economic Model](unified-economic-model.md).
 The ten-year investments are the productive-asset side of the model; Digital IQD

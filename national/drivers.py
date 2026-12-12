@@ -14,6 +14,9 @@ def schedule(data, paths):
     for key, knots in paths.items():
         require(key in data.drivers, f"unknown driver {key}")
         _, low, high, unit = data.drivers[key]
+        if key == "annual_ceiling_m":
+            # This driver reallocates existing investment. Other sources use choices.
+            high = data.g["investment"] - max(r["rail_capital_usd"] / 1e6 for r in data.city.values())
         require(isinstance(knots, list) and knots, f"missing knots for {key}")
         previous, last = start - 1, 0
         for knot in knots:
@@ -53,6 +56,14 @@ def apply(base, case, values):
     for key, value in values.items():
         section = base.drivers[key][0]
         targets[section]["import_capacity_t" if key == "port_capacity_t" else key] = value
+    if "choice" in d.p:
+        remap = {
+            "credit_limit_m": "credit_cap_m",
+            "fx_cap_m": "import_cap_m",
+            "annual_ceiling_m": "public_m",
+            "contract_limit": "contract_share",
+        }
+        d.p["choice"] = base.p["choice"] | {remap[k]: v for k, v in values.items() if k in remap}
     if "grid_loss" in values:
         case["loss"] = 0  # explicit path replaces any named loss shock
     return d

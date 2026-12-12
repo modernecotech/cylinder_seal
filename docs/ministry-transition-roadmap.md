@@ -1,14 +1,8 @@
 # Ministry Transition And Deprecation Roadmap
 
-This document describes how the unified Cylinder Seal / INDHC model could
-eventually deprecate ministry structures that become duplicative, low-feedback,
-or primarily commercial once Digital IQD, INDHC subsidiaries, regulators,
-municipal service contracts, and public dashboards are operating.
+**Optional restructuring scenario.** The comparison starts with the existing ministry responsible for its service. Test better maintenance, purchasing and reporting under the same mandate. Compare a transfer, merger or closure only if it would solve a documented problem that remains.
 
-Status: governance-transition scenario with an executable analytics primitive.
-It is not a legal recommendation, not a constitutional plan, and not a claim
-that any current ministry can be abolished without parliamentary action, staff
-transition, service-continuity guarantees, and public audit.
+The historical roadmap below assumes a wider package of [institutional changes](institutional-choices.md). Its analytics can flag missing conditions. They cannot authorise any transfer of powers. Budget the overlap, payroll, training and the cost of keeping the current provider available. A missed service or income floor should halt the change. Record any harm that reversing it could not repair.
 
 ## Source Discipline
 

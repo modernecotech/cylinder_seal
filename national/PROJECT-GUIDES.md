@@ -1,10 +1,10 @@
 # Iraq national study and companion projects
 
-872 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
+873 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
 
 Search by city, subject or directory. Archived and generated studies retain their own scope.
 
-- [cylinder_seal](#cylinder_seal) · 14
+- [cylinder_seal](#cylinder_seal) · 15
 - [EcoCollect](#ecocollect) · 4
 - [OpenSourceDataCentre](#opensourcedatacentre) · 30
 - [OpenSourceRail](#opensourcerail) · 823
@@ -13,7 +13,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 ## cylinder_seal
 
 - [Overview](#cylinder_seal-0) · 1
-- [national](#cylinder_seal-1) · 8
+- [national](#cylinder_seal-1) · 9
 - [android](#cylinder_seal-2) · 1
 - [crates](#cylinder_seal-3) · 3
 - [ios](#cylinder_seal-4) · 1
@@ -31,6 +31,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 ### national
 
 - [Iraq national development and economic transition](https://github.com/modernecotech/cylinder_seal/blob/main/national/README.md) · `national/README.md`
+- [What stops an investment in Iraq?](https://github.com/modernecotech/cylinder_seal/blob/main/national/choices/README.md) · `national/choices/README.md`
 - [Which households can actually pay their bills?](https://github.com/modernecotech/cylinder_seal/blob/main/national/household/README.md) · `national/household/README.md`
 - [Iraq · simulated national comparisons](https://github.com/modernecotech/cylinder_seal/blob/main/national/published/README.md) · `national/published/README.md`
 - [Can Iraq afford to replace what it builds?](https://github.com/modernecotech/cylinder_seal/blob/main/national/renewal/README.md) · `national/renewal/README.md`

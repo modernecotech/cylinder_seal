@@ -53,12 +53,8 @@ pub struct ChainSyncService {
     /// keeps the service usable in development/test deployments without a
     /// merchant registry.
     merchants: Option<Arc<dyn MerchantRepository>>,
-    /// Optional CBI-mutable restricted-category list. When present,
-    /// `hard_restrictions::evaluate` fires on government-funded transfers
-    /// (`FundsOrigin::Salary`/`Pension`/`Ubi`/`SocialProtection`) and
-    /// rejects entries routed to Tier 3-4 merchants in restricted
-    /// categories. When `None`, the gate is inert — same permissive
-    /// behaviour as before the tier system was wired.
+    /// The node supplies configured category restrictions. An active rule
+    /// can also restrict transfers to unregistered recipients.
     restricted_categories: Option<Arc<dyn RestrictedCategoryRepository>>,
     /// Optional source-bucket ledger. When present, users with bucketed
     /// balances must declare an origin with enough balance for each outbound
@@ -99,9 +95,7 @@ impl ChainSyncService {
         self
     }
 
-    /// Attach a restricted-category repository so the hard-restrictions
-    /// gate can reject government-funded transfers routed to Tier 3-4
-    /// merchants in CBI-restricted categories. Chainable builder form.
+    /// Attach the repository that supplies approved category controls.
     pub fn with_restricted_categories(
         mut self,
         restricted: Arc<dyn RestrictedCategoryRepository>,
@@ -225,10 +219,8 @@ impl ChainSyncService {
             }
         }
 
-        // Hard-restrictions gate: government transfers to Tier 3-4
-        // merchants in CBI-restricted categories are rejected. Fires only
-        // when a restricted-category repository is wired; otherwise inert
-        // (permissive fallback for dev/test deployments).
+        // Enforce active, dated repository controls. An empty list adds no
+        // merchant restrictions. Policy simulations never change this path.
         let declared_origin = tx.funds_origin.unwrap_or(FundsOrigin::Personal);
         if declared_origin.is_government_transfer() {
             if let Some(repo) = &self.restricted_categories {
@@ -276,13 +268,7 @@ impl ChainSyncService {
         let Some(m) = record else {
             return Ok((0, None));
         };
-        let tier = match MerchantTier::from_content_percent(m.iraqi_content_pct) {
-            MerchantTier::Tier1 => 1,
-            MerchantTier::Tier2 => 2,
-            MerchantTier::Tier3 => 3,
-            MerchantTier::Tier4 => 4,
-            MerchantTier::Unclassified => 0,
-        };
+        let tier = MerchantTier::from_content_percent(m.iraqi_content_pct).code();
         Ok((tier, Some(m.category)))
     }
 

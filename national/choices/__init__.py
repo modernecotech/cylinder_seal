@@ -1,0 +1,61 @@
+"""Current-institution reference and independently selectable national experiments."""
+
+import json
+from copy import copy
+from math import isfinite
+from pathlib import Path
+
+from industry import locations
+from inputs.transition import require
+
+ROOT = Path(__file__).resolve().parent
+DESIGN = json.loads((ROOT / "design.json").read_bytes())
+PROFILES = DESIGN["profiles"]
+SHOP = "workshop"
+
+
+def configure(base, profile="reference", **overrides):
+    require(profile in PROFILES, "unknown funding profile")
+    defaults = DESIGN["defaults"]
+    require(overrides.keys() <= defaults.keys(), "unknown policy")
+    policy = defaults | PROFILES[profile] | overrides
+    for k, v in policy.items():
+        if isinstance(defaults[k], bool):
+            require(type(v) is bool, "expected switch " + k)
+        elif defaults[k] is None and v is None:
+            continue
+        else:
+            require(type(v) in (float, int) and isfinite(v) and v >= 0, "invalid " + k)
+            if k.endswith(("_hold", "_share")) or k == "tax_recycle":
+                require(v <= 1, "invalid fraction " + k)
+    require(type(policy["years_to_repay"]) is int and policy["years_to_repay"] > 0, "invalid maturity")
+    require(policy["bank_share"] + policy["foreign_share"] <= 1, "financing exceeds investment")
+    space = base.g["investment"] - max(r["rail_capital_usd"] / 1e6 for r in base.city.values())
+    require(policy["public_m"] <= space, "reallocation exceeds unprotected investment")
+    d = copy(base)
+    weights = DESIGN["public_mix"].copy() if policy["public_m"] else {}
+    if policy["workshops_m"]:
+        weights[SHOP] = 0
+    d.p = base.p | {
+        "choice": policy,
+        "annual_ceiling_m": policy["public_m"],
+        "contract_limit": policy["contract_share"],
+        "packages": base.p["packages"] | {profile: weights},
+    }
+    d.industries = base.industries | {SHOP: DESIGN["workshop"]}
+    d.weights = base.weights | {SHOP: locations(d, d.industries[SHOP])}
+    return d
+
+
+def run(base, profile="reference", *, paths=None, changes=None):
+    from model import simulate
+
+    data = configure(base, profile, **(changes or {}))
+    if paths:
+        require(
+            "worker_share" not in paths,
+            "workshop ownership distributions require debt settlement first",
+        )
+        if "annual_ceiling_m" in paths:
+            data.p["packages"][profile] = DESIGN["public_mix"] | data.p["packages"][profile]
+    return simulate(data, profile, "Central", {"funded": True, "renewal_first": True}, paths=paths)

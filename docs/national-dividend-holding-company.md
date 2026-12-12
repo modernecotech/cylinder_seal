@@ -1,12 +1,8 @@
 # National Dividend Holding Company Architecture
 
-This document adds a policy architecture to Cylinder Seal: Iraq's oil income is
-not treated as a direct ministry-funding stream. It is treated as national
-productive capital held through a state development holding company whose
-beneficial shareholders are Iraqi citizens.
+**Optional ownership proposal.** Existing public bodies, private firms or cooperatives can commission and operate the same projects. Compare them with the proposed Iraq National Dividend Holding Company (INDHC) at the same budget and level of service. Disclose guarantees and losses, including any costs returned to the Treasury.
 
-Status: policy architecture proposal. It is not legal advice, not an investment
-product, and not a production-ready public-finance design.
+The [institutional choices](institutional-choices.md) are separate. A holding company could retain earnings without a citizen share scheme. It could be financed without earmarking oil income. Any distribution could use ordinary IQD. The combined example below assumes several choices together and conveys no legal or investment authority.
 
 This document is one component of the broader
 [Unified Economic Model](unified-economic-model.md), which connects the Oil
@@ -71,7 +67,7 @@ or permanent protection.
 
 For citizen entitlement, privacy, suspension, and appeal controls, use
 [Citizen Entitlement, Privacy, And Appeals](citizen-entitlement-privacy-and-appeals.md).
-For the physical-cash transition, use
+For a separate test of the impact of a cash deadline, see
 [Cash Formalization And Demonetization Window](cash-formalization-and-demonetization-window.md).
 
 ### Ownership
@@ -88,12 +84,7 @@ For the physical-cash transition, use
 
 ### Cash Formalization Window
 
-The policy question is how to transition legacy physical cash into the formal
-Digital IQD system without creating an amnesty for illicit proceeds.
-
-For credibility and AML compliance, Cylinder Seal should model the transition
-as a **time-limited cash formalization and demonetization window**, not
-anonymous cash laundering:
+The holding company can be evaluated with no change to cash. The following historical variant adds a special receipt for conversion. [Compare the effects of a deadline and loss of redemption separately](cash-formalization-and-demonetization-window.md#would-people-still-be-able-to-pay).
 
 - Window length: 12 months from legal launch.
 - Cash can be deposited into supervised conversion points and recorded in
@@ -107,11 +98,7 @@ anonymous cash laundering:
 - Politically exposed persons, sanctioned parties, public officials, and
   high-risk entities receive stricter limits and manual review.
 - Conversion can include haircuts, caps, tax settlement, or quarantine periods.
-- After the window, physical cash is no longer eligible for share conversion and
-  may be demonetized or made non-redeemable only through explicit monetary law.
-
-The goal is to pull cash into the formal ledger while avoiding an amnesty for
-theft, sanctions evasion, terrorism finance, or corruption proceeds.
+- The strict variant ends eligibility for the special receipt after the deadline, subject to exceptions. Any further withdrawal of ordinary redemption would require a separate decision and an assessment of stranded balances and lost access.
 
 ### Revenue Waterfall
 
@@ -184,7 +171,7 @@ productive investment, ministry funding, and citizen capital income.
 | Monthly dividend | Dividend pool | Citizen wallets | `DividendDistribution` | Eligibility snapshot, duplicate check, exception queue | Shares audited distributable surplus equally with citizens. |
 | Cash conversion accepted | Citizen physical cash deposit | Locked supplemental entitlement or transition balance | `CashConversionReceipt` | KYC, caps, source-of-funds risk, receipt | Pulls cash into the formal system during the one-year window. |
 | Cash conversion held | High-risk cash deposit | Quarantine account | Held receipt | EDD, PEP/sanctions review, referral | Prevents the cash window from laundering corruption or illicit funds. |
-| Cash conversion rejected | Ineligible or post-window cash | No conversion | Rejection receipt | Appeal path, operator audit | Enforces the demonetization boundary. |
+| Cash conversion rejected | Ineligible or post-window cash | No conversion | Rejection receipt | Appeal path, operator audit | Records refusal within the optional scheme. |
 | Inheritance transfer | Deceased citizen entitlement | Eligible heir or social reserve | `InheritanceTransfer` | Civil registry proof, dispute window, court order where needed | Allows intergenerational continuity without saleable shares. |
 | Correction / appeal | Citizen, auditor, or court | Corrected ledger state | Adjustment entry | Four-eyes approval, immutable reason code | Repairs identity, inheritance, dividend, or cash-window errors. |
 | Public aggregate disclosure | Cylinder Seal analytics | Public dashboard / parliament / auditors | Aggregate report | Privacy thresholding, audit trail | Lets citizens see oil receipts, allocations, levy, and dividend performance. |
@@ -221,7 +208,7 @@ productive investment, ministry funding, and citizen capital income.
 3. Cylinder Seal runs risk checks and applies caps, holds, or EDD.
 4. Accepted amount becomes locked supplemental entitlement or transition balance.
 5. Suspicious amount is held or referred.
-6. After the window, physical cash is no longer accepted for conversion.
+6. This example rejects late conversion to the special receipt, subject to exceptions.
 
 ### Ministry Funding
 

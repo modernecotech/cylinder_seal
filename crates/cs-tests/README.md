@@ -28,7 +28,7 @@ cargo test -p cs-tests --test e2e_offline_payment
 | `spec_03_nonce_chain.rs`           | Security Model — RFC 6979 hardware-bound nonces    |
 | `spec_04_journal_chain.rs`         | Architecture — per-user chained journals           |
 | `spec_05_raft_consensus.rs`        | Architecture Decisions — 3-of-5 Raft (CFT)         |
-| `spec_06_merchant_tiers.rs`        | Key Features #3 — trade policy without tariffs    |
+| `spec_06_merchant_tiers.rs`        | Ordinary quotes and opt-in legacy fees and caps  |
 | `spec_07_aml_flagging.rs`          | Monetary Policy Framework — AML/CFT monitoring     |
 | `spec_08_credit_scoring.rs`        | Key Features #4 — supply chain financing           |
 | `spec_09_account_types.rs`         | Account Types — Individual / POS / Electronic      |
@@ -40,6 +40,7 @@ cargo test -p cs-tests --test e2e_offline_payment
 | `spec_15_risk_scoring.rs`          | AML/CFT — user-level risk scoring (Basel/FATF)     |
 | `spec_16_regulatory_reporting.rs`  | AML/CFT — SAR/CTR/STR reporting (FinCEN/CBI)      |
 | `spec_17_cbi_integration.rs`       | Real-Time Monetary Policy — CBI data integration   |
+| `spec_23_tier_policy_enforcement.rs` | [Explicit restriction fixtures and signed origins](../../docs/payment-scenarios.md) |
 | `e2e_offline_payment.rs`           | Full flow: sign → CBOR → wire → decode → verify    |
 | `e2e_invoice_flow.rs`              | Full flow: register → issue key → pay → webhook    |
 

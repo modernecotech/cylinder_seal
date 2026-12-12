@@ -1,18 +1,6 @@
-//! Spec §Merchant Tier System + Hard Restrictions — end-to-end enforcement
-//! at the CBI super-peer. Verifies:
-//!
-//!   * Government-funded transfers (`FundsOrigin::Salary`/`Pension`/`Ubi`/
-//!     `SocialProtection`) to Tier 3-4 merchants in CBI-restricted
-//!     categories are rejected at ingest by the hard-restrictions gate.
-//!   * Personal-funded transfers to the same merchant are NOT rejected.
-//!   * The `funds_origin` field is covered by the sender's signature —
-//!     tampering invalidates the transaction.
-//!   * Tier resolution from a registered merchant's `iraqi_content_pct`.
-//!
-//! Both `hard_restrictions::evaluate` (the gate) and the validators it
-//! relies on (`RestrictedCategoryRepository::list_active_on`) are
-//! exercised. The stub repositories below mirror the production traits
-//! so the test-layer behaviour matches the deployed super-peer path.
+//! Explicit, synthetic active rules passed to the transfer gate. The historical
+//! identifier CBI-2026-Q4-001 is illustrative and unverified. No database or
+//! super-peer is started. These tests check policy functions and signed origins.
 
 use async_trait::async_trait;
 use chrono::NaiveDate;

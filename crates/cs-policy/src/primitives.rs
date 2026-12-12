@@ -7,15 +7,9 @@
 //!
 //! Composition with existing policy:
 //!
-//! * `hard_restrictions::evaluate` still runs first — a government transfer
-//!   to a Tier 3-4 merchant in a restricted category is blocked before any
-//!   primitive is considered.
-//! * `spend_constraint` then narrows the allow-list further for transfers
-//!   the *sender* wanted to pin (e.g. a construction-loan tranche that can
-//!   only go to cement suppliers).
-//! * `expiry` and `release_condition` affect whether the receiver can
-//!   actually spend the credited balance, not whether the entry was
-//!   accepted. They're evaluated at the receiver's spend time.
+//! The sync service checks signed spend constraints and release conditions
+//! before checking configured active category restrictions. Both must pass.
+//! Expiry and release can also limit use of a credited balance.
 
 use cs_core::cryptography;
 use cs_core::primitives::{

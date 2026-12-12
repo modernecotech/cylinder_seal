@@ -1,12 +1,13 @@
-//! Spec 19: Universal Basic Income Distribution Mechanism
-//!
-//! Tests for UBI monthly disbursement, hard restrictions to Tier 1-2 merchants,
-//! and fund accounting (government reallocation + seigniorage + import levies).
-//!
-//! Phase: Planned for Phase 2+ (after CBI Dashboard MVP)
+//! Historical UBI proposal and illustrative funding arithmetic.
+//! No disbursement or levy is enacted by these tests. An active transfer
+//! rule must be explicitly supplied to change eligibility at payment time.
 
 #[cfg(test)]
 mod ubi_distribution_tests {
+    use chrono::NaiveDate;
+    use cs_core::producer::FundsOrigin;
+    use cs_policy::{PaymentScenario, TransferContext};
+
     /// Test monthly UBI calculation
     ///
     /// UBI should be calculated as:
@@ -45,25 +46,24 @@ mod ubi_distribution_tests {
         }
     }
 
-    /// Test hard restriction: UBI ONLY spendable at Tier 1-2 merchants
-    ///
-    /// - Tier 1 (100% Iraqi): Unrestricted access to UBI funds
-    /// - Tier 2 (50-99% Iraqi): Unrestricted access to UBI funds
-    /// - Tier 3 (1-49% Iraqi): BLOCKED from UBI spending
-    /// - Tier 4 (0% imports/pure foreign): BLOCKED from UBI spending
     #[test]
-    fn test_ubi_hard_restriction_tier_1_and_2_only() {
-        let ubi_eligible_tiers = vec!["tier_1", "tier_2"];
-        let ubi_blocked_tiers = vec!["tier_3", "tier_4"];
-
-        for tier in ubi_eligible_tiers {
-            // UBI should be usable at these tiers
-            assert!(tier == "tier_1" || tier == "tier_2");
-        }
-
-        for tier in ubi_blocked_tiers {
-            // UBI should NOT be usable at these tiers
-            assert!(tier == "tier_3" || tier == "tier_4");
+    fn ubi_restrictions_are_an_explicit_scenario() {
+        for merchant_tier in 1..=4 {
+            let ctx = TransferContext {
+                funds_origin: FundsOrigin::Ubi,
+                product_category: Some("food".into()),
+                merchant_tier,
+                today: NaiveDate::from_ymd_opt(2027, 1, 1).unwrap(),
+            };
+            assert!(PaymentScenario::default()
+                .illustrative_gate(&ctx)
+                .is_allowed());
+            assert_eq!(
+                PaymentScenario::IllustrativeRestrictions
+                    .illustrative_gate(&ctx)
+                    .is_allowed(),
+                merchant_tier <= 2,
+            );
         }
     }
 
@@ -72,7 +72,7 @@ mod ubi_distribution_tests {
     /// Funding streams:
     /// 1. Government budget reallocation (5-10% of transfer spending)
     /// 2. Seigniorage (2-3% annual Digital Dinar money creation)
-    /// 3. Import levy fees (4% Tier 4 merchant fees)
+    /// 3. Hypothetical levy contribution, with no collection model
     /// 4. Trade balance improvements (as exports grow, foreign currency reserves fund part)
     #[test]
     fn test_ubi_fund_sources_composition() {
@@ -123,27 +123,17 @@ mod ubi_distribution_tests {
         assert_eq!(disbursement_day, 1);
     }
 
-    /// Test that discretionary spending remains unrestricted
-    ///
-    /// Only UBI is restricted to Tier 1-2. Citizen personal income, savings,
-    /// and discretionary spending remain unrestricted (can buy Tier 3-4 goods).
     #[test]
-    fn test_discretionary_spending_unrestricted_tier_3_and_4() {
-        // Personal income (wages, investments) can be spent anywhere
-        let personal_income = true; // Unrestricted
-        let can_spend_tier_3_4_with_personal = personal_income;
-
-        assert!(can_spend_tier_3_4_with_personal);
-
-        // Savings can be spent anywhere
-        let savings = true; // Unrestricted
-        let can_spend_tier_3_4_with_savings = savings;
-
-        assert!(can_spend_tier_3_4_with_savings);
-
-        // Only UBI is restricted
-        let ubi_restricted_to_tier_1_2 = true;
-        assert!(ubi_restricted_to_tier_1_2);
+    fn illustrative_ubi_rule_leaves_personal_payments_alone() {
+        let ctx = TransferContext {
+            funds_origin: FundsOrigin::Personal,
+            product_category: Some("food".into()),
+            merchant_tier: 4,
+            today: NaiveDate::from_ymd_opt(2027, 1, 1).unwrap(),
+        };
+        assert!(PaymentScenario::LegacyCombined
+            .illustrative_gate(&ctx)
+            .is_allowed());
     }
 
     /// Test UBI accounting prevents double-spend
@@ -202,12 +192,8 @@ mod ubi_distribution_tests {
         assert!(q4_ubi > q3_ubi);
     }
 
-    /// Test UBI impact on merchant spending patterns
-    ///
-    /// Expected behavior:
-    /// - Tier 1-2 merchant volume increases by 25-40% (due to UBI)
-    /// - Tier 3-4 merchant volume unchanged (UBI not usable there)
-    /// - Overall Digital Dinar transaction volume increases 30-50%
+    /// Hypothetical allocation of a fixed budget entirely to the first two
+    /// tiers. These shares are assumptions and establish no demand response.
     #[test]
     fn test_ubi_impact_on_tier_spending() {
         // Baseline (no UBI)

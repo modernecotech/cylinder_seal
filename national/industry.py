@@ -1,6 +1,7 @@
 """Annual applications, shared inputs, asset vintages, contracted service accounts."""
 
 from collections import Counter
+from math import fsum
 
 import continuity
 from inputs.physical import recipe, recovery
@@ -14,7 +15,8 @@ def locations(data, x):
     for r in data.areas:
         rural = r["rural"] / r["residents"]
         freight = r["road_km"] * (
-            (1 - r["rail_share"]) * f["road_usd_tkm"] + r["rail_share"] * f["rail_usd_tkm"]
+            (1 - r["rail_share"]) * f["road_usd_tkm"]
+            + r["rail_share"] * f["rail_usd_tkm"]
         )
         match = {
             "cooling": data.t["zones"][r["heat"]] * (1 - rural / 2),
@@ -25,7 +27,9 @@ def locations(data, x):
             match *= 1 + data.p["vulnerability_weight"] * r["vulnerability"]
         if x["id"] in ("tourism", "culture"):
             match *= r["visitor_index"]
-        weights[r["area"]] = r["residents"] * match / (1 + (freight + f["port_usd_t"]) / 200)
+        weights[r["area"]] = (
+            r["residents"] * match / (1 + (freight + f["port_usd_t"]) / 200)
+        )
     return {k: v / sum(weights.values()) for k, v in weights.items()}
 
 
@@ -38,21 +42,38 @@ def invest(data, state, case, package, year, city):
     # increases the contract ceiling or limits purchases from opening funds.
     if "programme_limit_m" in p:
         require(
-            type(p["programme_limit_m"]) in (int, float) and 0 < p["programme_limit_m"] <= ceiling,
+            type(p["programme_limit_m"]) in (int, float)
+            and 0 < p["programme_limit_m"] <= ceiling,
             "programme allocation",
         )
         budget = min(budget, p["programme_limit_m"])
-    # Protect inherited work until the last observed access and wage tests pass.
-    if state["access"] < p["access_floor"] or state["wage_cover"] < p["wage_floor"]:
-        budget = 0
-    budget *= state["supplier"]
+    rule = p.get("choice")
+    offered = budget
+    if rule:
+        enterprise = state["enterprise"]
+        access = (
+            rule["access_hold"] is not None and state["access"] < rule["access_hold"]
+        )
+        wage = rule["wage_hold"] is not None and state["wage_cover"] < rule["wage_hold"]
+        arrears = state["arrears"] > 1e-6
+        enterprise.frozen = access or wage or (rule["arrears_hold"] and arrears)
+        risk = 1 - rule["exposed_share"] if arrears else 1
+        budget = 0 if enterprise.frozen else budget * risk * state["supplier"]
+    else:
+        # The archived studies used explicit administrative holds.
+        if state["access"] < p["access_floor"] or state["wage_cover"] < p["wage_floor"]:
+            budget = 0
+        budget *= state["supplier"]
     # Installation crews need functioning workshops. Commissioning is constrained
     # before contracts are let, using dependable grid supply without new projects.
     grid = (
-        (data.a["energy"]["federal_2023_twh"] + t["kri_twh"]) * p["extensions"]["generation"]
+        (data.a["energy"]["federal_2023_twh"] + t["kri_twh"])
+        * p["extensions"]["generation"]
         + data.a["energy"]["imports_2023_twh"]
     ) * (1 - max(case["loss"], t["grid_loss"]))
-    workshop = min(1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55))
+    workshop = min(
+        1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55)
+    )
     budget *= workshop
     expired_cost = Counter()
     share = 1 - p["training_share"] - p["overlap_share"] - p["protection_share"]
@@ -70,7 +91,23 @@ def invest(data, state, case, package, year, city):
     graduates = sum(n for date, n in state["training"] if date <= year < date + 8)
     labs = p["lab_hours"] + state["operating"]["college"] * 9
     seats = p["apprentice_places"] + state["operating"]["college"] * 7
-    remaining_fx = min(p["fx_cap_m"], max(0, state["fx"] - p["reserve_floor_m"]))
+    remaining_fx = max(0, state["fx"] - p["reserve_floor_m"])
+    fx_cap = rule["import_cap_m"] if rule else p["fx_cap_m"]
+    credit_cap = rule["credit_cap_m"] if rule else p["credit_limit_m"]
+    bank_room = state["bank_cash"]
+    if fx_cap is not None:
+        remaining_fx = min(fx_cap, remaining_fx)
+    if credit_cap is not None:
+        bank_room = min(
+            bank_room,
+            credit_cap
+            - state["loans"]
+            - (
+                sum(x["balance"] for x in enterprise.loans if x["source"] == "bank")
+                if rule
+                else 0
+            ),
+        )
     limits = {
         "technicians": max(
             0,
@@ -81,12 +118,18 @@ def invest(data, state, case, package, year, city):
         ),
         "lab": labs,
         "fx": remaining_fx,
-        "credit": max(0, min(p["credit_limit_m"] - state["loans"], state["bank_cash"])),
+        "credit": max(0, bank_room),
         "port": p["freight"]["import_capacity_t"]
         + state["operating"]["customs"] * 15
         + state.get("handled", 0) * p["extensions"]["hub_share"],
         "seats": seats,
     }
+    separate = rule and rule["working_cash_m"] is not None
+    if separate:
+        tied = fsum(
+            v["cost"] * p["credit_fraction"] for v in live if v["id"] == "workshop"
+        )
+        limits["owner working cash"] = max(0, rule["working_cash_m"] - tied)
     # Keep unfunded bids on record. Scale remaining bids in proportion, independent of priority.
     bids = []
     plans = {}
@@ -105,16 +148,23 @@ def invest(data, state, case, package, year, city):
             * (
                 f["port_usd_t"]
                 + r["road_km"]
-                * ((1 - r["rail_share"]) * f["road_usd_tkm"] + r["rail_share"] * f["rail_usd_tkm"])
+                * (
+                    (1 - r["rail_share"]) * f["road_usd_tkm"]
+                    + r["rail_share"] * f["rail_usd_tkm"]
+                )
             )
             for r in data.areas
         )
         freight = item["mass_t_m"] * item["import_share"] * per_t / 1e6
         disposal = (
-            item["mass_t_m"] * (t["takeback_usd_t"] + t["process_usd_t"] * item["recovery"]) / 1e6
+            item["mass_t_m"]
+            * (t["takeback_usd_t"] + t["process_usd_t"] * item["recovery"])
+            / 1e6
         )
         price = case["cost"] + freight + disposal
         renewal[k] = min(state["fund"][k], expired_cost[k]) if budget > 0 else 0
+        if rule and not enterprise.frozen:
+            renewal[k] = min(state["fund"][k], expired_cost[k] * workshop)
         if continuity.release(p, state, case, k, workshop):
             renewal[k] = min(state["fund"][k], expired_cost[k] * workshop)
         plans[k] = (price, freight, disposal)
@@ -149,24 +199,52 @@ def invest(data, state, case, package, year, city):
             + max(0, item["water_m3_m"]) * p["water_usd_m3"] / 1e6
         )
         net -= item["service_jobs_m"] * p["wage_usd_y"] / 1e6
-        net -= price * (item["upkeep_share"] + p["credit_fraction"] * p["credit_rate"])
+        working = 0 if separate and k == "workshop" else p["credit_fraction"]
+        net -= price * (item["upkeep_share"] + working * p["credit_rate"])
+        if rule and k == "workshop":
+            enterprise.base_wage = p["wage_usd_y"]
+            requested = (
+                enterprise.quote(
+                    state,
+                    case,
+                    item,
+                    installed(k),
+                    price,
+                    net,
+                    limits["credit"],
+                    p["public_tax"],
+                )
+                * workshop
+            )
+            caps["request"] = (requested + renewal[k]) / price
         if not requested and not renewal[k]:
             caps["prior performance or continuity floor"] = 0
-        if case["commercial"] and net - max(net, 0) * p["public_tax"] < price / item["life_y"]:
+        if (
+            case["commercial"]
+            and net - max(net, 0) * p["public_tax"] < price / item["life_y"]
+        ):
             caps["renewal shortfall"] = 0
         if not item["eligible"]:
             caps["qualification"] = 0
-        if state["arrears"] > 1e-6 or state["external_gap"] > 1e-6:
+        if state["external_gap"] > 1e-6 or (not rule and state["arrears"] > 1e-6):
             caps["prior financing gap"] = 0
+        if rule and enterprise.frozen:
+            caps["selected procurement hold"] = 0
         q = min(caps.values())
         demand = {
             "technicians": item["build_jobs_m"] + item["service_jobs_m"],
             "lab": item["lab_h_m"],
             "fx": item["import_share"] * price,
-            "credit": p["credit_fraction"] * price,
+            "credit": working * price,
             "port": item["mass_t_m"] * item["import_share"],
             "seats": item["build_jobs_m"] * 0.13,
         }
+        if separate:
+            demand["owner working cash"] = (p["credit_fraction"] - working) * price
+        if rule and k == "workshop" and q > 0:
+            # Only additional investment needs a term loan. The blended reservation
+            # is an upper bound because own renewal money is spent first.
+            demand["credit"] += max(0, q * price - renewal[k]) * rule["bank_share"] / q
         need.update({key: q * v for key, v in demand.items()})
         bids.append(
             (
@@ -208,7 +286,10 @@ def invest(data, state, case, package, year, city):
             reason = (
                 min(fractions, key=fractions.get)
                 if initial == 1
-                else min((k for k in first if first[k] > 0), key=lambda k: limits[k] / first[k])
+                else min(
+                    (k for k in first if first[k] > 0),
+                    key=lambda k: limits[k] / first[k],
+                )
             )
         k = x["id"]
         price, freight, disposal = plans[k]
@@ -216,12 +297,25 @@ def invest(data, state, case, package, year, city):
         cost_freight = q * freight
         own = min(cap, renewal[k])
         public = cap - own
+        outside = 0
+        if rule and k == "workshop":
+            outside = public
+            enterprise.allocate(outside)
+            totals["enterprise"] += outside
+            if separate:
+                totals["working_tied"] += cap * p["credit_fraction"]
+            public = 0
         if "continuity" in p and budget == 0:
-            require(public <= 1e-7 and own <= expired_cost[k] + 1e-7, "expansion during hold")
+            require(
+                public <= 1e-7 and own <= expired_cost[k] + 1e-7,
+                "expansion during hold",
+            )
         jobs = q * x["service_jobs_m"]
         state["renewed"][k] = own
         state["retiring"][k] = expired_cost[k]
         state["public_renewal"][k] = min(public, max(0, expired_cost[k] - own))
+        if rule:
+            state["new_replacement"][k] = min(outside, max(0, expired_cost[k] - own))
         if q:
             live.append(
                 dict(
@@ -256,6 +350,34 @@ def invest(data, state, case, package, year, city):
                 **{k: v * q for k, v in demand.items()},
             )
         )
+        if rule:
+            if k == "workshop":
+                decisions[-1]["credit"] = (
+                    0 if separate else cap * p["credit_fraction"]
+                ) + outside * rule["bank_share"]
+            decisions[-1].update(
+                prior_access=state["access"],
+                prior_wage_cover=state["wage_cover"],
+                prior_arrears_m=state["arrears"],
+            )
+            from choices.decisions import explain
+
+            explain(
+                decisions[-1],
+                enterprise,
+                offered * p["packages"][package][k] * share,
+                expired_cost[k],
+                state["fund"][k],
+                outside,
+                workshop,
+                risk,
+                access,
+                wage,
+                rule,
+                limits,
+                state["fx"] - p["reserve_floor_m"],
+                state["bank_cash"],
+            )
         totals.update(
             capital=public,
             renewal=own,
@@ -275,10 +397,15 @@ def invest(data, state, case, package, year, city):
             totals["free_" + key] = max(0, limits[key] - sum(r[key] for r in decisions))
         for r in decisions:
             r["held_renewal_m"] = r["renewal_cash_m"] if budget == 0 else 0
+    if separate:
+        totals["working_returned"] = fsum(
+            v["cost"] * p["credit_fraction"] for v in expired if v["id"] == "workshop"
+        )
     state["expired"] = expired
     for v in expired:
         totals.update(
-            retired=v["mass_t_m"] * v["scale"], recovered=v["mass_t_m"] * v["scale"] * v["recovery"]
+            retired=v["mass_t_m"] * v["scale"],
+            recovered=v["mass_t_m"] * v["scale"] * v["recovery"],
         )
     state["assets"] = live
     gross = totals["capital"] / share
@@ -299,7 +426,9 @@ def production(data, state, case, year):
     for v in state["assets"]:
         k = v["id"]
         q = v["scale"]
-        performance = case["performance"] * (p["commissioning"] if v["year"] == year else 1)
+        performance = case["performance"] * (
+            p["commissioning"] if v["year"] == year else 1
+        )
         performance *= max(0.5, 1 - state["damage"][k])
         cost = v["cost"]
         elec = q * v["gwh_m"]
@@ -323,13 +452,23 @@ def production(data, state, case, year):
             comfort=q * v["comfort"] * performance,
             wash=max(0, q * v["water_m3_m"]) / 1e6,
             water_saved=max(0, -q * v["water_m3_m"]) * performance / 1e6,
-            operating_fx=cost * v["upkeep_share"] * (1 + state["damage"][k]) * v["import_share"],
+            operating_fx=cost
+            * v["upkeep_share"]
+            * (1 + state["damage"][k])
+            * v["import_share"],
             stock_t=q * v["mass_t_m"],
         )
+        if k == "workshop":
+            shop = state["enterprise"]
+            f["wages"] *= shop.wage
+            f["capacity"] *= shop.productivity
+            f["fee"] *= shop.productivity * shop.price
         if v["group"] == "cooling":
             f["saving"] *= p["extensions"]["heat"]
         if k == "grid":
-            f["loss_cut"] = service / ((data.a["energy"]["federal_2023_twh"] + data.t["kri_twh"]) * 1e6)
+            f["loss_cut"] = service / (
+                (data.a["energy"]["federal_2023_twh"] + data.t["kri_twh"]) * 1e6
+            )
         if k == "gas":
             f["gas"] = service / 1000
         if k == "water":
@@ -338,7 +477,9 @@ def production(data, state, case, year):
             f["leaks"] = f["water_saved"]
         if k == "aggregate":
             # Price is per qualified tonne. Costs attach to all sorted tonnes.
-            f["fee"] *= p["extensions"]["qualified_share"] * p["extensions"]["crusher_yield"]
+            f["fee"] *= (
+                p["extensions"]["qualified_share"] * p["extensions"]["crusher_yield"]
+            )
         if k == "care":
             f["capacity"] *= state["consumption_ratio"]
             f["fee"] *= state["consumption_ratio"]
@@ -368,12 +509,28 @@ def production(data, state, case, year):
         f["install_jobs"] = q * v["build_jobs_m"] * (v["year"] == year)
         f["committed_m"] = v["public"] * (v["year"] == year)
         f["capital_fx"] = f["committed_m"] * v["import_share"]
+        if "choice" in p:
+            f["capital_fx"] = cost * v["import_share"] * (v["year"] == year)
         # Working capital is revolving principal, returned from the same facility at expiry.
         f["credit_service"] = (
-            cost * p["credit_fraction"] * p["credit_rate"] * (11 / 24 if v["year"] == year else 1)
+            cost
+            * p["credit_fraction"]
+            * p["credit_rate"]
+            * (11 / 24 if v["year"] == year else 1)
         )
+        if k == "workshop" and p["choice"]["working_cash_m"] is not None:
+            f["credit_service"] = 0
         sectors.setdefault(k, Counter()).update(f)
         flows.update(f)
+    if "workshop" in sectors:
+        shop = sectors["workshop"]
+        orders = (
+            state["enterprise"].sales_capacity * data.industries["workshop"]["units_m"]
+        )
+        fraction = min(1, orders / max(1e-8, shop["capacity"]))
+        for key in ("capacity", "fee"):
+            flows[key] -= shop[key] * (1 - fraction)
+            shop[key] *= fraction
     return sectors, flows
 
 
@@ -387,7 +544,9 @@ def returns(data, state, plan, ratio):
         b = recovery(t, k, v["scale"] * v["mass_t_m"], v["recovery"], buyer, ratio)
         require(b["cost_m"] <= v["disposal"] + 1e-7, "unfunded disposal")
         plan[k + "_reused"] += b["substitute_t"]
-        plan.update(substitute=b["substitute_t"], sorting=b["power_gwh"], washing=b["wash_mm3"])
+        plan.update(
+            substitute=b["substitute_t"], sorting=b["power_gwh"], washing=b["wash_mm3"]
+        )
         rows.append(
             dict(
                 id=k,
@@ -420,11 +579,29 @@ def operate(data, state, sectors, plan, case, limits):
             + s["wash"] * p["water_usd_m3"]
         )
         net = (
-            s["fee"] - s["utility"] - s["upkeep"] - s["commission"] - s["wages"] - s["credit_service"]
+            s["fee"]
+            - s["utility"]
+            - s["upkeep"]
+            - s["commission"]
+            - s["wages"]
+            - s["credit_service"]
         ) * factor
-        needs[k] = max(0, s["replacements"] * factor - net + max(net, 0) * p["public_tax"])
-    ceiling = min(plan["legacy"], p["annual_ceiling_m"] * p["contract_limit"]) * case["funded"]
-    if state["arrears"] > 1e-6 or state["external_gap"] > 1e-6:
+        needs[k] = max(
+            0, s["replacements"] * factor - net + max(net, 0) * p["public_tax"]
+        )
+    ceiling = (
+        min(plan["legacy"], p["annual_ceiling_m"] * p["contract_limit"])
+        * case["funded"]
+    )
+    if "choice" in p:
+        # Independent shops have no public operating guarantee.
+        needs["workshop"] = 0
+        rule = p["choice"]
+        if state["arrears"] > 1e-6:
+            ceiling *= 0 if rule["arrears_hold"] else 1 - rule["exposed_share"]
+        if state["external_gap"] > 1e-6:
+            ceiling = 0
+    elif state["arrears"] > 1e-6 or state["external_gap"] > 1e-6:
         ceiling = 0
     fraction = min(1, ceiling / max(1e-9, sum(needs.values())))
     flows = Counter()
@@ -437,7 +614,13 @@ def operate(data, state, sectors, plan, case, limits):
         contract = needs[k] * fraction
         held = contract * (1 - state["on_time"])
         contract -= held
-        costs = s["utility"] + s["upkeep"] + s["wages"] + s["commission"] + s["credit_service"]
+        costs = (
+            s["utility"]
+            + s["upkeep"]
+            + s["wages"]
+            + s["commission"]
+            + s["credit_service"]
+        )
         deficit = max(0, costs - s["fee"])
         # Working cash has to arrive before the service window. The December
         # payment restores reserves but cannot restore lost operating time.
@@ -480,8 +663,14 @@ def operate(data, state, sectors, plan, case, limits):
         margin = s["fee"] - cash_cost
         tax = max(0, margin) * p["public_tax"]
         cash = max(0, margin - tax + contract + draw)
-        deposit = min(s["replacements"], cash)
-        surplus = max(0, cash - deposit)
+        senior = 0
+        if k == "workshop" and p["choice"]["debt_first"]:
+            # Keep loan service liquid first. Any reduction in renewal deposits stays visible.
+            senior = min(
+                cash, max(0, state["enterprise"].protected - state["enterprise"].cash)
+            )
+        deposit = min(s["replacements"], cash - senior)
+        surplus = max(0, cash - deposit - senior)
         reserve = surplus * p["reserve_share"]
         retain = surplus * p["reinvestment"]
         available = surplus - reserve - retain
@@ -501,6 +690,9 @@ def operate(data, state, sectors, plan, case, limits):
         state["operating"][k] = s["installed"] * activity
         due = state["retiring"][k]
         lapse = max(0, due - state["renewed"][k] - state["public_renewal"][k])
+        if "choice" in p:
+            s["private_renewal"] = state["new_replacement"][k]
+            lapse = max(0, lapse - s["private_renewal"])
         s.update(
             activity=activity,
             resource_limit=limits.get(k, 0),
@@ -530,7 +722,7 @@ def operate(data, state, sectors, plan, case, limits):
             reinvest=retain,
             worker=worker,
             citizen=citizen,
-            retained_profit=retain + available - worker - citizen,
+            retained_profit=retain + available - worker - citizen + senior,
         )
         check_operator(s)
         flows.update(s)
@@ -553,7 +745,10 @@ def supplement(state, sectors, flows, ceiling, floor):
     instalment prevents this additional commitment for the year. It cannot
     change production or fund a purchase already made in the current year.
     """
-    require(type(floor) in (int, float) and 0 < floor <= 1, "invalid deposit activity threshold")
+    require(
+        type(floor) in (int, float) and 0 < floor <= 1,
+        "invalid deposit activity threshold",
+    )
     spare = max(0, ceiling - flows["contract"]) if state["on_time"] == 1 else 0
     eligible = {
         k: s["unprovided"]

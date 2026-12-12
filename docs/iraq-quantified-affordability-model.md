@@ -6,9 +6,7 @@ dividend, industrial-champion, and civic-work architecture.
 Status: scenario model. It is not a budget law, financing offer, investment
 prospectus, sovereign-debt recommendation, or externally validated forecast.
 
-The purpose is to make the plan falsifiable: reviewers can change oil prices,
-GDP, capex, project delays, debt cost, margins, dividend policy, and loan terms
-and immediately see whether the model remains affordable.
+The figures below apply to the [combined institutional proposal](institutional-choices.md). The [national financing study](../national/README.md) uses separate budgets and payment rules. Compare the same project under existing ownership and finance before attributing changes in cost to a new institution. Do not combine the two funding envelopes.
 
 This model should be managed through the
 [National Economic Operating Logic](national-economic-operating-logic.md), which

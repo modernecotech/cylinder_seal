@@ -26,7 +26,7 @@
  "port_usd_t":["freight",0,250,"USD per imported tonne at port"],
  "road_usd_tkm":["freight",0,0.6,"USD per road tonne km"],
  "rail_usd_tkm":["freight",0,0.6,"USD per rail tonne km"],
- "annual_ceiling_m":["policy",0,5000,"reallocated public capital USD million per year"],
+ "annual_ceiling_m":["policy",0,null,"reallocated public capital USD million per year, bounded by unprotected investment"],
  "technicians":["policy",0,200000,"qualified workers"],
  "lab_hours":["policy",0,250000,"testing hours per year"],
  "apprentice_places":["policy",0,30000,"training places per year"],

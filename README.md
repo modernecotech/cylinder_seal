@@ -2,10 +2,15 @@
 
 **How can Iraq invest in better services while keeping existing obligations funded?** Cylinder Seal brings the accounts for households, firms, government, banks and trade into one national simulation. It uses monthly balances and annual investment decisions for 2027–2051. The proposed Baghdad railway and city services are detailed inputs to that national comparison.
 
-Start with the [national study guide](national/README.md) for a governorate map, household accounts, public finance and the English, Arabic and Sorani Kurdish workbench. The [combined portfolio study](national/synergy/) compares all 36 pairs of nine investment programmes at a fixed budget. Its [offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) shows how sharing workers and infrastructure affects bills, job-years, imports and service continuity. Save the file and open it in English, العربية or کوردیی سۆرانی. The translations need local review.
+**[Start with the policy comparison](national/choices/)** or run `python3 -B national` from this directory. The reference keeps ordinary voluntary payments and existing budget responsibilities. The full Baghdad rail proposal stays in every case. No new development allowance, merchant preference, conversion deadline or institutional restructuring is required.
+
+A procurement rule alone left $702m of retiring equipment unreplaced in one replay. Removing the rule closed that gap. In another experiment, removing the arrears veto changed nothing until a workshop had its own working cash. [Compare the funding records](national/choices/data/financing.csv) and [read the reasons behind each decision](national/choices/data/decisions.csv).
+
+See the [national study guide](national/README.md) for a governorate map, household accounts, public finance and the English, Arabic and Sorani Kurdish workbench. The [combined portfolio study](national/synergy/) compares all 36 pairs of nine investment programmes at a fixed budget. Its [offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) shows how sharing workers and infrastructure affects bills, job-years, imports and service continuity. Save the file and open it in English, العربية or کوردیی سۆرانی. The translations need local review.
 
 | Question | Evidence to open |
 |---|---|
+| Which changes are optional? | [Institutional choices](docs/institutional-choices.md) · [Payment alternatives](docs/payment-scenarios.md) · [Grants, debt and macroeconomic advice](crates/cs-analytics/APPRAISAL.md) |
 | Can services keep pace with population growth? | [6,192 budget cases, payment failures and employment effects](national/services/) |
 | Who can pay when each household group keeps its own savings? | [5,160 household cases and the transfer comparison](national/household/) |
 | Does a combined programme outperform its alternatives? | [12,900 runs and a freight experiment](national/synergy/) |
@@ -42,54 +47,35 @@ The local Baghdad public baseline now calls the civic-work intake reviewer to id
 
 ![Cylinder Seal business value chain](docs/diagrams/business-value-chain-overview.svg)
 
-## Economic Model
+## How to read the institutional proposals
 
-The proposed economic cycle links investment, service delivery and audited cash.
+The [reference economy](national/choices/) uses budgets, invoices and payments. Funded investment can expand production when customers, labour, electricity, water, equipment and finance are available. The study counts intermediate purchases, wages, taxes and loan flows separately from final output. Its results depend on the assumed response of firms and households.
 
-```text
-Oil income and project finance
-  -> productive Iraqi assets
-  -> domestic goods, services, infrastructure, tourism, exports, and civic work
-  -> booked cash plus source-tagged public benefits
-  -> maintenance, debt service, Treasury levy, retained earnings
-  -> citizen dividends only from audited distributable surplus
-```
-
-Six proposed governance rules guide the institutional design. The numerical study tests a subset of these conditions.
-
-1. No cash claim without settled evidence.
-2. No benefit claim without source-tagged measurement.
-3. No capital allocation without legal, fiscal, macro, debt, revenue, FX,
-   maintenance, audit, privacy, and anti-capture gates.
-4. No dividend from oil receipts, borrowing, asset revaluation, or estimated GDP
-   effects.
-5. Existing Iraqi facilities are screened before greenfield capex.
-6. Digital IQD evidence exists to make the economy bankable and governable, not
-   to overstate readiness.
+The documents below describe proposals with different degrees of institutional change. The older combined design links a holding company, Digital IQD, oil receipts and citizen dividends. Each choice needs a separate case for its cost, authority, alternatives and effect on residents. Ordinary payments remain available in the reference. Any dividend requires settled surplus after obligations and can be zero.
 
 ## System Map
 
 | Layer | Purpose | Main document |
 | --- | --- | --- |
-| Unified model | Connects Digital IQD, INDHC, ministries, banks, producers, tourism, green capital, rail, taxes, reinvestment, civic work, and dividends into one accounting structure. | [Unified economic model](docs/unified-economic-model.md) |
+| Unified model | Explores the earlier combined institutional design. | [Unified economic model](docs/unified-economic-model.md) |
 | Business value chains | Shows sector value chains, funding lanes, repayment paths, and society/economy feedback loops. | [Business value chain charts](docs/business-value-chain-charts.md) |
-| Operating logic | Defines ledgers, hard gates, scorecards, waterfalls, cash/benefit conversion, capital allocation, dashboards, and escalation rules. | [National economic operating logic](docs/national-economic-operating-logic.md) |
+| Operating logic | Describes optional project screens and the records needed to check cash and claimed benefits. | [National economic operating logic](docs/national-economic-operating-logic.md) |
 | Data and AI sovereignty | Plans domestic data centres, open-source cloud, public-interest social media, and AI infrastructure that can operate without proprietary foreign cloud or AI dependencies. | [National data centre, cloud, social media, and AI sovereignty system](docs/national-data-centre-cloud-ai-sovereignty.md) |
 | Legal roadmap | Maps the authority path for the oil lockbox, INDHC, citizen entitlements, Digital IQD, project debt, securities, privacy, emergency powers, federalism, and appeals. | [National legal and institutional roadmap](docs/national-legal-institutional-roadmap.md) |
 | Project pipeline | Converts sector ambition into project families with capex, revenue source, DSCR, FX exposure, facility reuse, environmental, legal, and evidence gates. | [Project pipeline and investment gates](docs/project-pipeline-and-investment-gates.md) |
 | Political economy | Models resistance, capture risk, reform coalition strength, service continuity, staff transition, procurement transparency, and pause/rollback rules. | [Political-economy transition and anti-capture model](docs/political-economy-transition-and-anti-capture.md) |
 | Citizen rights | Controls citizen-share legal authority, identity integrity, non-saleability, pledge/collateral protection, inheritance, minors, deceased records, diaspora/displaced claims, privacy separation, data minimization, payment exceptions, appeals, suspensions, accessibility, public dashboard, and independent audit. | [Citizen entitlement, privacy, and appeals](docs/citizen-entitlement-privacy-and-appeals.md) |
-| Cash formalization | Controls the one-year physical-cash transition window through legal authority, supervised conversion points, KYC, caps, source-of-funds scoring, EDD, quarantine, tax settlement, receipts, audit hashes, appeals, dashboards, and post-window rejection. | [Cash formalization and demonetization window](docs/cash-formalization-and-demonetization-window.md) |
+| Cash formalization | Compares continued cash access with voluntary conversion, deadlines and the risk of losing redemption. | [Cash formalization and demonetization window](docs/cash-formalization-and-demonetization-window.md) |
 | Federalism equity | Controls governorate/regional authority, local compact readiness, needs-adjusted allocation fairness, local revenue/jobs/suppliers, grievance resolution, data publication, audit, appeals, and land/water/heritage disputes. | [Federalism, governorate equity, and local compacts](docs/federalism-governorate-equity-and-local-compacts.md) |
 | Environmental and social safeguards | Blocks or redesigns projects when water, pollution, marshland, biodiversity, heritage, resettlement, safety, maintenance, remediation, monitoring, audit, or accessibility gates fail. | [Environmental, social, water, and cultural safeguards](docs/environmental-social-cultural-safeguards.md) |
-| Macro stability | Controls inflation, food prices, FX premium, reserve cover, liquidity injections, sterilization capacity, credit growth, domestic absorption, import leakage, non-oil FX cover, distribution phasing, CBI independence, and FX transparency. | [Macro, monetary, inflation, and FX stability](docs/macro-monetary-fx-stability.md) |
+| Macro stability | Compares advisory signals with the earlier stop rules. The national accounts run independently of this Rust screen. | [Macro, monetary, inflation, and FX stability](docs/macro-monetary-fx-stability.md) |
 | Fiscal stress | Tests oil-equity caps, stressed DSCR, FX mismatch, maintenance gaps, guarantees, collection weakness, capex overruns, and dividend affordability under downside cases. | [Fiscal stress and contingent liability model](docs/fiscal-stress-and-contingent-liability-model.md) |
-| Program sequencing | Decides whether each domain is not ready, evidence-only, pilot, build, controlled scale, or hold/rollback based on dependencies and gates. | [National program sequencing and dependency control](docs/national-program-sequencing-and-dependency-control.md) |
+| Program sequencing | Proposes review and restart conditions for the combined institutional design. | [National program sequencing and dependency control](docs/national-program-sequencing-and-dependency-control.md) |
 | Procurement integrity | Controls beneficial ownership, competition depth, price benchmarks, single-source justification, contract variations, milestone evidence, payment discipline, quality, and SME participation. | [Procurement integrity and market discipline](docs/procurement-integrity-and-market-discipline.md) |
 | Benefit realization | Audits whether claimed cashflows, public benefits, avoided costs, service outcomes, and dividends are measured, attributable, audited, and correctly classified. | [Benefit realization and claim audit](docs/benefit-realization-and-claim-audit.md) |
 | Public-finance architecture | Proposes an oil-income lockbox, citizen beneficial shares, ministry-funding feedback, cash formalization controls, and Digital IQD dividends. | [National dividend holding company](docs/national-dividend-holding-company.md) |
 | Ten-year productive plan | Maps import substitution, profitable subsidiaries, strategic resilience, electronics, HVAC, water, irrigation, food, tourism, green capital, rail, raw-material processing, and Iraqi-only staffing. | [INDHC ten-year plan](docs/indhc-10-year-plan.md) |
-| Affordability and cashflow | Uses IMF-baseline constraints to distinguish fiscal-safe, constrained-base, and strategic-upper envelopes. | [Iraq quantified affordability model](docs/iraq-quantified-affordability-model.md) |
+| Affordability and cashflow | Explores assumed spending envelopes using fiscal reference figures. | [Iraq quantified affordability model](docs/iraq-quantified-affordability-model.md) |
 | Growth and benefits | Quantifies scenario paths for non-oil growth, infrastructure, environmental, social, cultural, and dividend benefits. | [Growth model](docs/iraq-integrated-growth-impact-model.md), [benefits model](docs/iraq-comprehensive-benefits-model.md) |
 | Facility recycling | Screens underutilized Iraqi assets before greenfield builds and maps international credit, PPP, domestic bond/sukuk/equity, local-bank, and diaspora finance lanes. | [Facility recycling and capital markets](docs/facility-recycling-and-capital-markets.md) |
 | Import, services, diaspora | Adds missing import screens, attraction-based service production, and diaspora income, expertise, capital, marketing, and distribution channels. | [Import, services, and diaspora expansion](docs/import-services-diaspora-expansion.md) |

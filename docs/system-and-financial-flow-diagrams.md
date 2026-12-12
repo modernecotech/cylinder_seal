@@ -1,5 +1,7 @@
 # System And Financial Flow Diagrams
 
+The diagrams combine several [institutional options](institutional-choices.md). For a payment in ordinary IQD, trace the invoice, agreed payment channel and settlement record. Wallets, a new currency, merchant preferences and a holding company are separate experiments. The arrows describe proposed flows and do not establish deployment or authority.
+
 This document maps the Cylinder Seal prototype as a software system and as a set
 of financial-flow patterns. It is intentionally conservative: diagrams describe
 the target architecture and current prototype boundaries, not production-ready
@@ -208,8 +210,7 @@ Use case: shows where a payment becomes more than a balance transfer: it can
 also produce risk signals, credit features, policy compliance, and aggregate
 economic visibility.
 
-Advantage: makes it clear that restrictions are meant to be enforced in the
-validation path, not only in wallet UI code.
+The diagram shows where a selected restriction would be checked. Verify the [policy and example data](institutional-choices.md#what-the-central-bank-sources-establish) before interpreting a rejection.
 
 ### 3. Online Transaction Lifecycle
 

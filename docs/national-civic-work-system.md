@@ -1,18 +1,8 @@
 # National Civic Work System
 
-As Iraq formalizes, automates, and industrializes through Digital IQD, INDHC,
-and digitally governed industrial champions, some low-productivity work will
-disappear. Cylinder Seal therefore includes a National Civic Work System: a
-digitally verified, locally administered, dignity-preserving labor platform that
-pays citizens for measurable social, environmental, cultural, sport, care,
-education, municipal, food-security, and disaster-resilience work.
+A municipality can test voluntary, funded work with existing institutions. A resident could take a paid park maintenance task, submit evidence on paper and receive ordinary IQD. Verify the task and payment separately. Participation, a wallet and a spending history are never conditions for essential services in this baseline.
 
-Status: policy-design scenario with an executable analytics primitive. It is
-not a welfare law, labor-market forecast, budget appropriation, production task
-platform, or payment system.
-
-The objective is not to hide unemployment. The objective is to convert spare
-labor capacity into public value.
+The [institutional alternatives](institutional-choices.md) include a separate digital settlement experiment. The proposal below also considers optional credentials and training benefits. Its analytics confer no public authority or budget. Employment changes from automation remain hypotheses.
 
 ## Source Discipline
 
@@ -83,9 +73,7 @@ Purpose:
 - fraud and ghost-worker controls;
 - privacy-bounded aggregate reporting.
 
-The module connects to Digital IQD wallets but should not expose full payment
-history to local supervisors. Task verification, wage payment, identity, and
-reputation need separate permissions.
+Keep task verification, identity and payroll under separate permissions. A supervisor checking work needs no access to a participant's purchases. Any wallet integration needs its own consent and alternative route.
 
 The current repository implements a planning primitive in
 `crates/cs-analytics/src/civic_work.rs`, persistence in
@@ -100,14 +88,13 @@ municipal verifier operations, and wage-payment release remains future work.
    heritage authority, or approved community institution posts a task.
 2. The task is checked against approved categories, wage rules, safety rules,
    budget availability, and verifier requirements.
-3. Citizen accepts the task through a Civic Work Wallet linked to Digital IQD.
+3. A resident opts in through an assisted, paper or digital process.
 4. Citizen completes the work.
 5. Evidence is submitted: supervisor approval, GPS check-in where lawful,
    timestamped photo, sensor evidence, peer validation, institutional sign-off,
    or output count.
-6. Cylinder Seal calculates wage, credit bonus, training record, and reputation
-   update.
-7. Payment is released in Digital IQD.
+6. Calculate the wage under the agreed terms. Assess any separate bonus or training record only if included in the trial.
+7. Record payment through the agreed ordinary IQD channel and reconcile the receipt.
 8. Public dashboards show aggregate public value by district and category.
 
 ## Work Categories
@@ -129,8 +116,8 @@ There are three payment types.
 
 | Payment | Purpose | Guardrail |
 | --- | --- | --- |
-| Civic wage | Direct Digital IQD payment for verified work. | Paid only after task evidence passes; capped by hours, category, and local budget. |
-| Civic credit bonus | Extra credit for transport, training, sports memberships, childcare, local goods, or housing deposits. | Spend categories are transparent and appealable; credits must not become hidden patronage. |
+| Civic wage | Ordinary IQD wage for verified work. | Paid only after task evidence passes; capped by hours, category, and local budget. |
+| Civic credit bonus | Optional, separately funded transport, training or care benefit. | Keep wages unrestricted. Disclose conditions and provide an appeal. |
 | Progression wage | Higher pay after verified certification. | Requires training certificate, task quality record, and periodic reassessment. |
 
 Suggested progression ladder:
@@ -163,17 +150,7 @@ and displaced people where appropriate.
 | Food And Water Corps | Irrigation, farming support, greenhouses, water-saving campaigns. |
 | Disaster Resilience Corps | Heatwave teams, flood drills, first aid, emergency supply distribution. |
 
-After 12 months, participants receive:
-
-- Digital IQD income history;
-- verified work record;
-- training certificates;
-- preferential access to apprenticeships;
-- mortgage or rent-support points where lawful;
-- SME credit score boost;
-- public recognition badge;
-- optional transition interview with banks, SMEs, INDHC subsidiaries, schools,
-  municipalities, or NGOs.
+Under this proposal, participants receive an earnings record and evidence of work and training after 12 months. A preferential apprenticeship, housing support, a credit assessment, public recognition or an introduction to an employer would each be a separate choice. Receiving wages does not require agreeing to further use of personal data.
 
 ## Funding Model
 
@@ -227,25 +204,9 @@ privacy-bounded. The system should not normalize surveillance for low-risk work.
 
 ## Governance Safeguards
 
-The civic-work system can become corrupt unless designed carefully.
+For each task, name an independent verifier, publish aggregate results by district and offer a practical appeal. Use attendance records with an assisted alternative and proportionate identity checks. Limit any images or location records to what the task requires.
 
-Required controls:
-
-- no ghost workers;
-- wallet-based attendance and lawful identity checks;
-- random audits;
-- public dashboards by district and category;
-- NGO, school, university, and civil-society verification roles;
-- photo, GPS, sensor, or supervisor evidence only where appropriate;
-- grievance and appeal system;
-- anti-nepotism controls;
-- caps on local political appointments;
-- verifier rotation;
-- conflict-of-interest disclosure;
-- worker safety rules and incident reporting;
-- disability and gender-access review;
-- independent audit by civil society, universities, and the supreme audit
-  authority or equivalent.
+Budget for worker safety, incident reporting and accessible participation. Rotate verifiers, disclose conflicts, cap local political appointments and sample records for duplicate claims or fictitious workers. Include independent reviewers from civil society, universities and appropriate audit bodies.
 
 ## Dashboard Metrics
 
@@ -268,13 +229,13 @@ Suggested product primitives:
 
 | Model | Purpose |
 | --- | --- |
-| `CivicWorkWallet` | Links a participant to Digital IQD payments, civic reputation, training, and work limits. |
+| `CivicWorkWallet` | Optional digital record of participation and payment in the wallet scenario. |
 | `CivicTask` | Approved unit of work with category, location rules, verifier, wage, budget, safety level, and expiry. |
 | `CivicTaskPosting` | Institution request to create tasks, with budget source and approval state. |
 | `CivicWorkClaim` | Worker claim that a task was performed. |
 | `CivicEvidenceBundle` | Supervisor sign-off, photo, sensor, GPS, attendance, peer, or institutional evidence. |
 | `CivicVerificationDecision` | Approved, rejected, held, disputed, or audit-required. |
-| `CivicWagePayment` | Digital IQD payment for verified work. |
+| `CivicWagePayment` | Settlement evidence for an ordinary wage or an optional test channel. |
 | `CivicCreditBonus` | Spend-limited bonus for transport, training, childcare, housing deposit, sport, or local goods. |
 | `CivicReputationScore` | Reliability, certification, dispute, safety, and task-completion history. |
 | `CivicCertificate` | Training or skill credential. |
@@ -344,7 +305,7 @@ Suggested events:
 
 | Pillar | Integration |
 | --- | --- |
-| Digital IQD | Pays civic wages and credits, records income history, supports category-limited bonuses. |
+| Digital IQD | Optional settlement experiment with separate bonus controls. Compare it with ordinary wage payment. |
 | INDHC | Funds community-benefit work and creates bridge-to-work apprenticeships. |
 | Industrial champions | Offer progression routes from civic training into supplier jobs, maintenance, tourism, food, water, and green sectors. |
 | Ministry transition | Absorbs some staff and citizens into measurable public-value work rather than hidden payroll. |
@@ -360,7 +321,7 @@ Suggested events:
 | Becomes fake jobs. | Output metrics, task expiry, random audit, no payment without evidence. |
 | Becomes punitive workfare. | Voluntary participation, no loss of legal rights for refusal, dignity charter, grievance path. |
 | Becomes patronage. | Verifier rotation, anti-nepotism rules, public dashboards, local appointment caps. |
-| Ghost workers appear. | Wallet-based attendance, evidence bundles, random audits, duplicate detection. |
+| Ghost workers appear. | Attendance records, evidence checks, random audits, duplicate detection. |
 | Supervisors abuse workers. | Appeals, worker ratings of verifiers, civil-society audit, sanctions. |
 | Low-value tasks crowd out real jobs. | Wage bands below skilled market roles, bridge-to-work design, SME/private placement targets. |
 | Privacy harms vulnerable groups. | Aggregate public reporting, sensitive-task controls, minimal GPS/photo use. |

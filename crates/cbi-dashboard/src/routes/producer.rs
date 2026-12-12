@@ -178,6 +178,7 @@ pub struct RestrictedRow {
     pub effective_from: String,
     pub max_allowed_tier: i16,
     pub cbi_circular_ref: Option<String>,
+    pub reference_status: &'static str,
     pub is_active: bool,
 }
 
@@ -203,6 +204,9 @@ pub async fn list_restricted(
                     .unwrap_or_default(),
                 max_allowed_tier: r.try_get("max_allowed_tier").unwrap_or(0),
                 cbi_circular_ref: r.try_get("cbi_circular_ref").ok(),
+                reference_status: cs_core::producer::restriction_reference_status(
+                    r.try_get("cbi_circular_ref").ok(),
+                ),
                 is_active: r.try_get("is_active").unwrap_or(false),
             })
             .collect(),

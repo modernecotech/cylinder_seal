@@ -1,12 +1,8 @@
 # National Economic Operating Logic
 
-This document defines the management logic that holds the Cylinder Seal,
-Digital IQD, INDHC, ministry-transition, industrial-champion, civic-work,
-tourism, domestic data/cloud/AI sovereignty, green, rail, and dividend model
-together.
+The six accounts below can record an existing ministry's purchases and ordinary IQD payments. The rest of this historical proposal combines [optional institutions](institutional-choices.md). Apply each condition to the particular change it governs. A test for distributing dividends, transferring a ministry function or closing a conversion window has no bearing on a worker receiving ordinary wages.
 
-Status: operating architecture. It is not a budget law, investment mandate,
-central-bank rulebook, sovereign-debt recommendation, or production system.
+These are design proposals. They do not confer public authority or establish production readiness.
 
 ## Core Principle
 
@@ -29,22 +25,13 @@ No scale before predecessor dependencies pass.
 No award or privilege without procurement integrity.
 No delivered-outcome claim without benefit-realization audit.
 No citizen batch without entitlement, privacy, and appeal readiness.
-No cash conversion without window authority, KYC, caps, AML review, receipt, audit, and post-window rejection.
+In the strict window scenario only, test conversion authority, identity, caps, review, receipts, audit and late refusal.
 No critical sovereign digital service without an open-source domestic operating path.
 ```
 
-The purpose is to stop oil income from flowing directly into passive ministry
-budgets while also avoiding a new opaque conglomerate. Oil, loans, PPP capital,
-public procurement, tourism, civic work, and citizen dividends all become parts
-of one managed circuit.
+## How to use the accounts
 
-## One Operating Sentence
-
-Cylinder Seal records economic events; INDHC and private producers turn capital
-into productive assets; those assets generate cash, public benefits, resilience,
-and citizen income; the operating logic decides which claims are cash, which are
-benefits, which are risks, and which are eligible for reinvestment, ministry
-funding, or dividends.
+For example, record a pump repair against the current municipal budget. The invoice documents the amount due, settlement establishes the amount paid, and metered water documents the service. Improved water supply is a benefit. It creates no new cash until someone actually pays or spending falls. Only the optional ownership case assigns these flows to a new holding company.
 
 ## The Six Ledgers
 

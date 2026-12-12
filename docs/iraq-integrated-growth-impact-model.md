@@ -10,8 +10,7 @@ prospectus, debt recommendation, or externally validated macroeconomic model.
 
 ## Bottom Line
 
-The model can plausibly create high non-oil growth if it is governed as a
-disciplined productive-capital program rather than a spending program.
+This older scenario combines multiple [institutional choices](institutional-choices.md). Its growth contributions are hypotheses. Test the same projects under current ownership and ordinary payments before assigning a productivity gain to a new currency or capital allocator. Keep these projections separate from the [national accounts study](../national/README.md).
 
 Using IMF 2025 Article IV data, Iraq's baseline non-oil real GDP growth is
 projected at 2.5-3.0 percent for 2027-2030, with current non-oil potential

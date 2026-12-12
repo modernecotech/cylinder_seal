@@ -8,7 +8,7 @@ ranges, sovereign-rating ladders, fixed government-spending numbers, and
 diaspora-capital figures. Those claims should not be used as project evidence or
 as the front-door description of Cylinder Seal.
 
-Use the current document set instead:
+Start with the [national comparison](../national/README.md) and [institutional choices](institutional-choices.md). The following documents include older proposals that combined several changes. Treat their targets and conditions as specific to each proposal.
 
 | Current source | Purpose |
 | --- | --- |
@@ -23,23 +23,6 @@ Use the current document set instead:
 | [National civic work system](national-civic-work-system.md) | Verified civic work, training, cultural, environmental, care, sport, municipal, and resilience layer. |
 | [Ministry transition roadmap](ministry-transition-roadmap.md) | Staged ministry deprecation, merger, corporatization, regulation, and service-continuity gates. |
 
-## Replacement Thesis
+## How to compare proposals
 
-Cylinder Seal is not a promise of instant national transformation. It is a
-prototype and policy architecture for making Iraq's economic feedback loops
-visible and governable:
-
-```text
-Digital IQD evidence
-  -> formal transactions and auditable public payments
-  -> INDHC productive capital and private-sector crowd-in
-  -> infrastructure, open-source rail, industry, green power, water, food,
-     tourism, civic work, and cultural production
-  -> booked cash, public benefits, resilience, skills, and social trust
-  -> Treasury levy, reinvestment, ministry service contracts, and citizen
-     dividends
-```
-
-All macroeconomic and policy claims should be treated as scenario-model outputs
-until validated by independent legal, fiscal, economic, security, and social
-review.
+Keep the service target, budget and shocks the same. Compare current delivery with a gradual improvement, then vary one institutional choice at a time. Use ordinary IQD and existing payment channels as the baseline. Record disruptions, costs and losses alongside any improvement. None of these documents authorises a change in currency, public powers or entitlement.

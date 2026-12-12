@@ -1,6 +1,6 @@
-//! Spec §Key Features #3 — "Trade Policy Without Tariffs: Iraqi Made Preference".
+//! Ordinary payments, plus the historical fee/cap proposal for explicit simulations.
 //!
-//! Asserts the exact fee bands and salary caps the README promises:
+//! The table below describes the legacy scenario only.
 //!
 //! | Tier                           | Fee    | Salary cap |
 //! |--------------------------------|--------|------------|
@@ -11,6 +11,7 @@
 //! | Tier 4 (0%, essential-exempt)  | 8%     | unlimited  |
 
 use cs_policy::merchant_tier::{MerchantRecord, MerchantTier};
+use cs_policy::PaymentScenario;
 use uuid::Uuid;
 
 fn merchant(pct: u8, essential: bool) -> MerchantRecord {
@@ -96,7 +97,7 @@ impl MerchantRepository for StubRepo {
     }
 }
 
-async fn classify(m: MerchantRecord, amount: i64) -> cs_policy::merchant_tier::TierPolicy {
+async fn ordinary(m: MerchantRecord, amount: i64) -> cs_policy::merchant_tier::TierPolicy {
     let classifier = MerchantTierClassifier::new(StubRepo {
         merchant: Some(m.clone()),
     });
@@ -107,8 +108,19 @@ async fn classify(m: MerchantRecord, amount: i64) -> cs_policy::merchant_tier::T
 }
 
 #[tokio::test]
-async fn spec_tier1_zero_fee_uncapped() {
-    let policy = classify(merchant(100, false), 1_000_000).await;
+async fn default_classifier_preserves_content_bands_but_applies_no_tier_charge_or_cap() {
+    for pct in [0, 1, 49, 50, 99, 100] {
+        let policy = ordinary(merchant(pct, false), 10_000_000).await;
+        assert!(policy.allowed);
+        assert_eq!(policy.tier, MerchantTier::from_content_percent(pct));
+        assert_eq!((policy.fee_micro_owc, policy.salary_cap_bps), (0, None));
+    }
+    assert!(!ordinary(merchant(101, false), 1).await.allowed);
+}
+
+#[test]
+fn legacy_tier1_zero_fee_uncapped() {
+    let policy = PaymentScenario::LegacyMerchantTiers.quote(Some(&merchant(100, false)), 1_000_000);
     assert_eq!(policy.tier, MerchantTier::Tier1);
     assert_eq!(policy.fee_micro_owc, 0, "Spec: Tier 1 fee must be 0%");
     assert!(
@@ -118,10 +130,10 @@ async fn spec_tier1_zero_fee_uncapped() {
     assert!(policy.allowed);
 }
 
-#[tokio::test]
-async fn spec_tier2_half_percent_fee_and_50pct_cap() {
+#[test]
+fn legacy_tier2_half_percent_fee_and_50pct_cap() {
     // 0.5% of 1 OWC = 5_000 micro-OWC.
-    let policy = classify(merchant(75, false), 1_000_000).await;
+    let policy = PaymentScenario::LegacyMerchantTiers.quote(Some(&merchant(75, false)), 1_000_000);
     assert_eq!(policy.tier, MerchantTier::Tier2);
     assert_eq!(policy.fee_micro_owc, 5_000, "Spec: Tier 2 fee must be 0.5%");
     assert_eq!(
@@ -131,10 +143,10 @@ async fn spec_tier2_half_percent_fee_and_50pct_cap() {
     );
 }
 
-#[tokio::test]
-async fn spec_tier3_three_percent_fee_uncapped() {
+#[test]
+fn legacy_tier3_three_percent_fee_uncapped() {
     // 3% of 10 OWC = 300_000 micro-OWC.
-    let policy = classify(merchant(25, false), 10_000_000).await;
+    let policy = PaymentScenario::LegacyMerchantTiers.quote(Some(&merchant(25, false)), 10_000_000);
     assert_eq!(policy.tier, MerchantTier::Tier3);
     assert_eq!(policy.fee_micro_owc, 300_000, "Spec: Tier 3 fee must be 3%");
     assert!(
@@ -143,9 +155,9 @@ async fn spec_tier3_three_percent_fee_uncapped() {
     );
 }
 
-#[tokio::test]
-async fn spec_tier4_eight_percent_import_levy() {
-    let policy = classify(merchant(0, false), 10_000_000).await;
+#[test]
+fn legacy_tier4_eight_percent_import_levy() {
+    let policy = PaymentScenario::LegacyMerchantTiers.quote(Some(&merchant(0, false)), 10_000_000);
     assert_eq!(policy.tier, MerchantTier::Tier4);
     assert_eq!(
         policy.fee_micro_owc, 800_000,
@@ -158,9 +170,9 @@ async fn spec_tier4_eight_percent_import_levy() {
     );
 }
 
-#[tokio::test]
-async fn spec_tier4_essential_exempt_not_capped() {
-    let policy = classify(merchant(0, true), 10_000_000).await;
+#[test]
+fn legacy_tier4_essential_exempt_not_capped() {
+    let policy = PaymentScenario::LegacyMerchantTiers.quote(Some(&merchant(0, true)), 10_000_000);
     assert_eq!(policy.tier, MerchantTier::Tier4);
     assert!(
         policy.salary_cap_bps.is_none(),

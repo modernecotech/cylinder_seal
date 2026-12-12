@@ -13,6 +13,9 @@ def treasury(d, state, case, plan, f):
     debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
     oil = g["oil"] * case["oil"] * case["remittance"] / 12
     revenue = (g["revenue"] - g["oil"]) / 12 + oil + f["tax"] / 12
+    facility = plan.get("facility")
+    if facility:
+        revenue -= facility["tax_saved_m"] / 12
     interest = debt * state["rate"] / 12
     obligations = (g["expense"] - g["interest"]) / 12 + interest
     if "service_plan" in state:
@@ -22,14 +25,18 @@ def treasury(d, state, case, plan, f):
     due = debt * 0.06 / 12
     # Bank funding is finite. Existing deposits and wholesale funding are scenario inputs.
     bank_open = state["bank_cash"]
-    advance = plan["purchases"] * p["credit_fraction"] / 12
+    advance = max(0, plan["purchases"] * p["credit_fraction"] - plan.get("working_tied", 0)) / 12
     repayment = state["maturing"] / 12
     bank_in = p["bank_inflow_m"] + min(60, state["prior_payments"] * 0.05)
     losses = d.credit * p["annual_bank_loss"] / 12 + f["impairment"] / 12
     losses *= 1 - min(0.3, state["prior_finance"] * 0.0004)
     room = bank_open + bank_in + repayment - losses - advance
     require(room >= -1e-7, "insufficient bank funding for approved projects")
-    net = min(p["bank_net_limit_m"] / 12, max(0, room), max(-debt + due, gap + old))
+    cap = p["choice"]["sovereign_cap_m"] if facility else p["bank_net_limit_m"]
+    if facility:
+        room += (facility["bank_paid_m"] - facility["bank_new_m"]) / 12
+        require(room >= -1e-7, "term loan exceeds available bank funds")
+    net = min(max(0, room) if cap is None else cap / 12, max(0, room), max(-debt + due, gap + old))
     state["bank_cash"] = max(0, room - net)
     draw = min(buffer, max(0, gap + old - net))
     unpaid = max(0, gap + old - net - draw)
@@ -155,8 +162,15 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("new credit", "banks", "firms", cash.advance)
     pay("credit repayment", "firms", "banks", cash.repayment)
     pay("credit interest", "firms", "banks", credit_interest)
+    facility = plan.get("facility")
+    funded_fx = 0
+    if facility:
+        from choices.capital import payments
+
+        funded_fx = payments(facility, pay)
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
+    earned += plan.get("wage_premium", 0) / 12
     pay("private earnings", "firms", "households", earned)
     pay("employee distribution", "firms", "households", f["worker"] / 12)
     pay("citizen distribution", "firms", "households", f["citizen"] / 12)
@@ -219,7 +233,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("other international income", "external", "firms", other)
     # Unfinanced FX is reported as required trade credit, never as negative reserves.
     external = state["external_gap"]
-    available = cash.fx + exports + other - imports - external
+    available = cash.fx + exports + other - imports - external + funded_fx
     state.update(fx=max(0, available), external_gap=max(0, -available))
     # Supply-use in constant scenario dollars. Base statistical discrepancy stays explicit.
     base = a["gdp_bn"] * annual
@@ -232,8 +246,13 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     discrepancy = base - private - public - gross_invest - base_trade
     ai_output = ai["output"] * p["wage_usd_y"] / 12e6
     # Actual household demand and delayed public work lower contemporaneous use.
-    contraction = hh_gap + delayed - settled
-    private += ai_output - hh_gap
+    if facility and not p["choice"]["survey_feedback"]:
+        # Do not infer a macro demand shock from differences in survey coverage.
+        hh_gap_in_output = 0
+    else:
+        hh_gap_in_output = hh_gap
+    contraction = hh_gap_in_output + delayed - settled
+    private += ai_output - hh_gap_in_output
     gross_invest -= delayed - settled
     va = (
         base
@@ -252,6 +271,11 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         public += current
         gross_invest -= current + reduction
         va -= reduction
+    if facility:
+        # Additional capital is final investment. Sales of servicing to firms are intermediate.
+        additions = (plan["enterprise"] + plan["renewal"]) / 12
+        gross_invest += additions
+        va += additions
     # No sale, wage, transfer or tax is added again as GDP.
     households = balances["households"]
     stats = {
@@ -324,6 +348,19 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         + external,
         "goods_residual": va + imports - private - public - gross_invest - exports - discrepancy,
     }
+    if facility:
+        stats["bank_residual"] += (facility["bank_paid_m"] - facility["bank_new_m"]) / 12
+        stats["fx_residual"] -= funded_fx
+        for lender in ("bank", "foreign"):
+            opening = facility[lender + "_opening_m"]
+            change = facility[lender + "_closing_m"] - opening
+            stats[lender + "_term_m"] = opening + month * change / 12
+        stats["credit_m"] += stats["bank_term_m"]
+        stats.update(
+            project_fx_m=funded_fx,
+            enterprise_m=plan["enterprise"] / 12,
+            enterprise_loans_m=(facility["bank_new_m"] + facility["foreign_new_m"]) / 12,
+        )
     stats.update(detail)
     state["receivable"] = stats["supplier_receivable_m"]
     require(abs(stats["bank_residual"]) < 1e-6 and state["receivable"] >= -1e-6, "financing mismatch")

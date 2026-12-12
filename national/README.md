@@ -1,6 +1,8 @@
 # Iraq national development and economic transition
 
-**Which investments can run together when money, workers, water and electricity are scarce?** The national model compares ways to allocate $1bn a year from existing public investment over 2027–2051. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
+**Which investments can run together when money, workers, water and electricity are scarce?** The model follows Iraq’s economy from 2027 to 2051. Compare ordinary public commitments with changes to investment, retained earnings, debt and the allocation of tax receipts. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
+
+**[Start with the 40 policy cases and three threshold replays](choices/).** Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
 
 ## Choose a comparison
 
@@ -21,7 +23,7 @@
 
 **[What happens when the population grows?](services/)** Keeping central service payments at $298.56 per resident costs $84.27bn in cancelled public works in the reference simulation. Under the original population path, the 40% limit meets that target every month in 384 of 512 stress comparisons. Only 128 of those also avoid arrears across government.
 
-The studies reuse controls. Adding their sizes would double count cases. Each uses matched Continuation under the same conditions. The results are conditional simulations, and the household survey gap remains unresolved. A positive result for one service cannot establish national affordability. See [model assumptions](METHODS.md), [observations and sources](inputs/sources.json) and [programme priorities](PROGRAMME.md).
+The studies reuse controls. Adding their sizes would double count cases. The earlier studies use Continuation as their comparator. The new policy cases identify their comparison in the `against` column. The results are conditional simulations, and the household survey gap remains unresolved. A positive result for one service cannot establish national affordability. See [model assumptions](METHODS.md), [observations and sources](inputs/sources.json) and [programme priorities](PROGRAMME.md).
 
 ## Follow one decision across all five projects
 
@@ -47,7 +49,7 @@ The examples below describe the original workbench.
 
 **Oil and port access interact.** Under Renewal first, increasing the annual programme import allowance from 4,500 to 85,000 tonnes in 2027–35 raises Mixed's extra job-years by about 57,257 when oil receipts and sales fall 20% in 2030–34. With oil at reference levels the same change adds about 152,206 job-years. Both comparisons average over identical water, heat and grid settings. The difference of about 94,949 job-years is an interaction. Port capacity alone cannot pay suppliers during a fiscal shortfall.
 
-**No package clears every screen in the 32 settings.** The first issue in 160 runs is financing, in 144 it is renewal and in 16 it is household affordability. A smaller renewal bill can reflect less equipment installed. Read the unmet household spending and replacement provision columns alongside any gains. These external tests assume different operating conditions. They do not include a priced investment programme to create those conditions.
+**No package clears every screen in the 32 settings.** The first issue in 160 runs is financing, in 144 it is renewal and in 16 it is household affordability. A smaller renewal bill can reflect less equipment installed. Read the unresolved household survey difference and replacement provision columns alongside any gains. These external tests assume different operating conditions. They do not include a priced investment programme to create those conditions.
 
 ## Can bills be paid on time?
 

@@ -1,5 +1,7 @@
 # National Program Sequencing And Dependency Control
 
+The starting point is continuity under current institutions. Read each row as a condition on that [optional change](institutional-choices.md) alone. An ordinary payment or local service need not wait for a lockbox, Digital IQD, share registry or conversion window. Retaining the present arrangement is a valid outcome at every review.
+
 Status: program-control model. This is not a government implementation plan,
 legal instruction, procurement timetable, financing commitment, or claim that
 any Iraqi institution has approved the sequence.
@@ -21,7 +23,7 @@ No cashflow evidence -> no debt or dividend.
 No political readiness -> no scale.
 No fiscal stress pass -> no expansion.
 No citizen-rights pass -> no citizen dividend rollout.
-No cash-window authority -> no physical-cash conversion.
+No special window authority -> no special conversion scheme. Ordinary payment channels remain separate.
 No ministry-transition assessment -> no deprecation or budget transfer.
 ```
 

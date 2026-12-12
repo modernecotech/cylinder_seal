@@ -10,8 +10,21 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 // ---------------------------------------------------------------------------
-// Restricted categories (CBI-mutable list)
+// Configured restricted categories
 // ---------------------------------------------------------------------------
+
+/// Unverified identifier from the original illustrative SQL fixtures.
+pub const ILLUSTRATIVE_RESTRICTION_REF: &str = "CBI-2026-Q4-001";
+
+/// A stored identifier does not establish legal authority. No external
+/// verification is performed when reading a category record.
+pub fn restriction_reference_status(reference: Option<&str>) -> &'static str {
+    match reference {
+        Some(ILLUSTRATIVE_RESTRICTION_REF) => "illustrative_unverified",
+        Some(_) => "not_checked",
+        None => "not_provided",
+    }
+}
 
 /// A product category that hard-restriction rules apply to.
 ///
@@ -29,7 +42,7 @@ pub struct RestrictedCategory {
 }
 
 /// Origin of the funds being spent — determines whether hard restrictions
-/// apply. Government transfers are restricted; personal income is not.
+/// apply. Government origin alone imposes no merchant restriction.
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum FundsOrigin {

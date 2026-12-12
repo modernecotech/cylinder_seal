@@ -434,45 +434,17 @@ fn primitives_record_for(tx: &Transaction) -> Option<EntryPrimitivesRecord> {
     })
 }
 
-/// Convert a Rust `MerchantTier` to the u8 column value used in
-/// `tier_transaction_log`. Matches the README's Tier 1..=4 scheme; 0
-/// indicates an unregistered receiver (P2P).
-fn merchant_tier_to_u8(tier: MerchantTier) -> u8 {
-    match tier {
-        MerchantTier::Tier1 => 1,
-        MerchantTier::Tier2 => 2,
-        MerchantTier::Tier3 => 3,
-        MerchantTier::Tier4 => 4,
-        MerchantTier::Unclassified => 0,
-    }
-}
-
-/// Merchant-tier fee schedule in basis points. Matches the figures used
-/// in `cs_policy::merchant_tier::classify_tier` so the audit log agrees
-/// with what the classifier would return if invoked.
-fn tier_fee_bps(tier: MerchantTier) -> i32 {
-    match tier {
-        MerchantTier::Tier1 => 0,
-        MerchantTier::Tier2 => 50,  // 0.5%
-        MerchantTier::Tier3 => 300, // 3%
-        MerchantTier::Tier4 => 800, // 8% import levy
-        MerchantTier::Unclassified => 0,
-    }
-}
-
-/// Build a `tier_transaction_log` row for one committed transaction. The
-/// log captures:
-///   * tier + iraqi_content_pct + fee_bps applied
-///   * funds origin (so analytics can bucket by salary/pension/UBI/etc.)
-///   * hard-restriction flag (true iff this tx would have been blocked,
-///     for post-hoc audit — note we only reach this code path if
-///     validation accepted the entry, so the flag is informational)
-///   * product_category from the merchant record
+/// Audit only committed entries. Merchant content is descriptive. The ledger
+/// does not debit an origin-based fee or collect a hypothetical levy.
 async fn build_tier_log_entry(
     tx: &Transaction,
     merchants: &dyn MerchantRepository,
 ) -> Result<TierTxLogEntry, cs_core::error::CylinderSealError> {
     let record = merchants.get_by_public_key(&tx.to_public_key).await?;
+    Ok(tier_log_entry(tx, record))
+}
+
+fn tier_log_entry(tx: &Transaction, record: Option<cs_policy::MerchantRecord>) -> TierTxLogEntry {
     let (merchant_id, tier, iraqi_content_pct, product_category) = match record {
         Some(m) => {
             let tier = MerchantTier::from_content_percent(m.iraqi_content_pct);
@@ -492,16 +464,16 @@ async fn build_tier_log_entry(
         .as_str()
         .to_string();
 
-    Ok(TierTxLogEntry {
+    TierTxLogEntry {
         log_id: 0,
         transaction_id: tx.transaction_id,
         merchant_id,
         producer_id: None, // set by merchant-registry wiring (future)
         doc_id: None,      // SKU-level DOC wiring (future)
         ip_id: None,       // set when receiver is an IP (future)
-        effective_tier: merchant_tier_to_u8(tier),
+        effective_tier: tier.code(),
         iraqi_content_pct,
-        fee_applied_bps: tier_fee_bps(tier),
+        fee_applied_bps: 0,
         funds_origin: funds_origin_str,
         product_category,
         // We only reach this code path if validate() accepted the tx, so
@@ -514,7 +486,7 @@ async fn build_tier_log_entry(
         amount_micro_owc: tx.amount_owc,
         micro_tax_withheld_owc: 0, // IP micro-tax withholding hooks in via a separate pass
         logged_at: chrono::Utc::now(),
-    })
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -975,6 +947,29 @@ mod tests {
             journal,
             balances,
         )
+    }
+
+    #[test]
+    fn audit_logs_origin_bands_without_claiming_hypothetical_fees() {
+        let tx = test_tx([1; 32], [2; 32], 1_000_000).with_funds_origin(FundsOrigin::Salary);
+        for (pct, tier) in [(0, 4), (49, 3), (50, 2), (100, 1)] {
+            let merchant = cs_policy::MerchantRecord {
+                merchant_id: Uuid::new_v4(),
+                display_name: "Test shop".into(),
+                iraqi_content_pct: pct,
+                category: "food".into(),
+                public_key: tx.to_public_key.to_vec(),
+                essential_exempt: false,
+                business_user_id: None,
+            };
+            let entry = super::tier_log_entry(&tx, Some(merchant));
+            assert_eq!(entry.effective_tier, tier);
+            assert_eq!(entry.fee_applied_bps, 0);
+            assert_eq!(entry.amount_micro_owc, tx.amount_owc);
+            assert_eq!(entry.funds_origin, "salary");
+        }
+        let peer = super::tier_log_entry(&tx, None);
+        assert_eq!((peer.effective_tier, peer.fee_applied_bps), (0, 0));
     }
 
     #[test]

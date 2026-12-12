@@ -335,6 +335,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
 
         output["wallets"] = []
         state["wallets"] = Wallets(d, output["wallets"])
+    if "choice" in p:
+        from choices.capital import Enterprise
+
+        state["enterprise"] = Enterprise(p["choice"])
+        output["funding"] = []
     for age in range(p["years"]):
         year = age + p["start"]
 
@@ -376,8 +381,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         state["prior_payments"] = state["operating"]["payments"]
         state["prior_finance"] = state["operating"]["finance"]
         state["maturing"] = sum(
-            v["cost"] * p["credit_fraction"] for v in state["assets"] if v["expiry"] == year
+            v["cost"] * p["credit_fraction"]
+            for v in state["assets"]
+            if v["expiry"] == year
+            and not (v["id"] == "workshop" and p["choice"]["working_cash_m"] is not None)
         )
+        if "choice" in p:
+            state["new_replacement"] = Counter()
         bids, plan = invest(d, state, case, package, year, city)
         for row in bids:
             save("applications", row)
@@ -394,6 +404,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         def delivered(k, sectors=sectors):
             return sectors.get(k, {}).get("delivered", 0)
 
+        if "choice" in p:
+            enterprise = state["enterprise"]
+            finance = enterprise.settle(d, sectors, f, plan, state)
+            save("funding", finance)
+            plan["wage_premium"] = (
+                finance["service_jobs"] * (enterprise.wage - 1) * p["wage_usd_y"] / 1e6
+            )
         state["handled"] = delivered("freight")
         care = delivered("care")
         participants = min(
@@ -469,6 +486,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         user_fees += sectors.get("care", {}).get("fee", 0)
         relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
+        changes += plan.get("wage_premium", 0)
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
         for r in household:
             save("households", r)
@@ -716,6 +734,20 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
                 service_target_m=total("service_target_m"),
                 service_order_m=total("service_order_m"),
                 cancelled_m=total("cancelled_m"),
+            )
+        if "choice" in p:
+            enterprise.reliability = summary["reliability"]
+            enterprise.income = income / (d.income * 1e6 / d.a["census"]["people"])
+            if not p["choice"]["survey_feedback"]:
+                state["consumption_ratio"] = 1
+            summary.update(
+                private_m=plan["enterprise"],
+                workshop_sales_m=finance["sales_m"],
+                programme_tax_m=f["tax"],
+                workshop_wage_premium_m=plan["wage_premium"],
+                workshop_jobs=finance["service_jobs"],
+                project_overdue_m=enterprise.overdue,
+                survey_difference_m=summary["household_gap"],
             )
         save("annual", summary)
     return output

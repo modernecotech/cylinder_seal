@@ -3,6 +3,10 @@
 //! This module separates fiscal solvency from monetary absorbability. A project
 //! portfolio can pass debt and cashflow tests while still creating too much
 //! liquidity, import demand, inflation, credit heat, or exchange-rate pressure.
+//!
+//! These thresholds describe one policy experiment. The Python national study
+//! runs independently. Use `review` to choose whether a numerical signal
+//! invites investigation or blocks expansion under the historical rules.
 
 use serde::{Deserialize, Serialize};
 
@@ -123,6 +127,33 @@ pub struct MacroStabilityGateResult {
 }
 
 impl MacroStabilityGateResult {
+    fn apply_advisory_policy(&mut self, input: &MacroStabilityInput) {
+        use MacroStabilityGateKind::*;
+        if self.status == GateStatus::Pass {
+            return;
+        }
+        self.reason = match self.gate {
+            DistributionPhasing | PolicyCoordination | CbiIndependence | FxTransparency => return,
+            FoodInflation => format!(
+                "food inflation is {:.2}%. Compare storage and distribution with targeted food support",
+                input.food_inflation_pct
+            ),
+            Inflation => format!(
+                "review headline inflation at {:.2}% and core inflation at {:.2}%",
+                input.consumer_inflation_pct, input.core_inflation_pct
+            ),
+            FxPremium | ReserveCover | LiquidityInjection | SterilizationCapacity
+            | CreditGrowth | DomesticAbsorption | ImportLeakage | NonOilFxCover => {
+                if self.status == GateStatus::Warn {
+                    return;
+                }
+                let name = self.gate.as_str().replace('_', " ");
+                format!("{name} crossed a planning threshold and warrants review")
+            }
+        };
+        self.status = GateStatus::Warn;
+    }
+
     pub fn pass(gate: MacroStabilityGateKind, reason: impl Into<String>) -> Self {
         Self {
             gate,
@@ -148,9 +179,57 @@ impl MacroStabilityGateResult {
     }
 }
 
+/// The original screens mix numerical signals with institutional checks.
+/// Select how the numerical indicators affect this particular review.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub enum MacroPolicy {
+    Advisory,
+    LegacyStops,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub struct MacroReview {
+    pub policy: MacroPolicy,
+    pub assessment: MacroStabilityAssessment,
+    pub gates: Vec<MacroStabilityGateResult>,
+}
+
+impl MacroReview {
+    /// Permission under this screen alone. Project finance is assessed separately.
+    pub fn can_scale(&self) -> bool {
+        MacroStabilityEngine::can_scale(&self.gates)
+    }
+}
+
 pub struct MacroStabilityEngine;
 
 impl MacroStabilityEngine {
+    /// Keep the same measured pressures under either policy. In the advisory
+    /// case only the four institutional checks can veto a proposal.
+    pub fn review(input: &MacroStabilityInput, policy: MacroPolicy) -> MacroReview {
+        let mut assessment = Self::assess(input);
+        let mut gates = Self::evaluate_gates(input);
+        if policy == MacroPolicy::Advisory {
+            for gate in &mut gates {
+                gate.apply_advisory_policy(input);
+            }
+            // A warning must not leave a second, contradictory instruction
+            // to halt expansion or distributions in the assessment.
+            if assessment.recommended_mode != MacroStabilityMode::Stable
+                || gates.iter().any(|gate| gate.status != GateStatus::Pass)
+            {
+                assessment.recommended_mode = MacroStabilityMode::Watch;
+            }
+            assessment.required_actions = institutional_actions(input);
+        }
+        MacroReview {
+            policy,
+            assessment,
+            gates,
+        }
+    }
+
+    /// Historical recommendations. For an explicit response policy, use `review`.
     pub fn assess(input: &MacroStabilityInput) -> MacroStabilityAssessment {
         let gross_liquidity_injection = gross_liquidity_injection(input);
         let unsterilized_liquidity = unsterilized_liquidity(input, gross_liquidity_injection);
@@ -184,6 +263,7 @@ impl MacroStabilityEngine {
         }
     }
 
+    /// Historical thresholds, including numerical stops. See `review`.
     pub fn evaluate_gates(input: &MacroStabilityInput) -> Vec<MacroStabilityGateResult> {
         let gross_liquidity_injection = gross_liquidity_injection(input);
         let unsterilized_to_gdp = pct(
@@ -311,6 +391,24 @@ fn required_actions(
         actions
             .push("raise non-oil FX receipts before expanding FX-sensitive programs".to_string());
     }
+    actions.extend(institutional_actions(input));
+    if matches!(
+        mode,
+        MacroStabilityMode::PauseDistributions | MacroStabilityMode::StopScaleUp
+    ) {
+        actions
+            .push("pause dividend growth and non-critical local-currency injections".to_string());
+    }
+    if actions.is_empty() {
+        actions.push(
+            "proceed with monitored liquidity, FX, credit, and inflation dashboard".to_string(),
+        );
+    }
+    actions
+}
+
+fn institutional_actions(input: &MacroStabilityInput) -> Vec<String> {
+    let mut actions = Vec::new();
     if !input.distribution_phasing_plan {
         actions.push("approve monthly and quarterly distribution phasing plan".to_string());
     }
@@ -325,18 +423,6 @@ fn required_actions(
     if !input.fx_intervention_transparency {
         actions.push(
             "publish FX intervention, auction, and allocation transparency controls".to_string(),
-        );
-    }
-    if matches!(
-        mode,
-        MacroStabilityMode::PauseDistributions | MacroStabilityMode::StopScaleUp
-    ) {
-        actions
-            .push("pause dividend growth and non-critical local-currency injections".to_string());
-    }
-    if actions.is_empty() {
-        actions.push(
-            "proceed with monitored liquidity, FX, credit, and inflation dashboard".to_string(),
         );
     }
     actions
@@ -695,6 +781,70 @@ mod tests {
             cbi_independence_review_complete: true,
             fx_intervention_transparency: true,
         }
+    }
+
+    #[test]
+    fn food_shock_can_prompt_a_supply_review_instead_of_a_veto() {
+        let mut shock = input();
+        shock.food_inflation_pct = 21.0;
+        let legacy = MacroStabilityEngine::review(&shock, MacroPolicy::LegacyStops);
+        assert_eq!(legacy.assessment, MacroStabilityEngine::assess(&shock));
+        assert_eq!(legacy.gates, MacroStabilityEngine::evaluate_gates(&shock));
+        assert_eq!(
+            legacy.assessment.recommended_mode,
+            MacroStabilityMode::StopScaleUp
+        );
+        assert!(!legacy.can_scale());
+
+        let review = MacroStabilityEngine::review(&shock, MacroPolicy::Advisory);
+        assert!(review.can_scale());
+        assert_eq!(
+            review.assessment.recommended_mode,
+            MacroStabilityMode::Watch
+        );
+        assert_eq!(
+            review.assessment.inflation_pressure_score,
+            legacy.assessment.inflation_pressure_score
+        );
+        assert_eq!(
+            review.assessment.macro_risk_score,
+            legacy.assessment.macro_risk_score
+        );
+        assert!(review.assessment.required_actions.is_empty());
+        assert!(review
+            .gates
+            .iter()
+            .any(|r| r.gate == MacroStabilityGateKind::FoodInflation
+                && r.status == GateStatus::Warn
+                && r.reason.contains("storage")));
+    }
+
+    #[test]
+    fn advisory_preserves_institutional_requirements_under_larger_shocks() {
+        let mut shock = input();
+        shock.core_inflation_pct = 18.0;
+        shock.import_cover_months = 1.0;
+        shock.private_credit_growth_pct = 35.0;
+        let review = MacroStabilityEngine::review(&shock, MacroPolicy::Advisory);
+        assert!(review.can_scale());
+        assert!(
+            review
+                .gates
+                .iter()
+                .filter(|r| r.status == GateStatus::Warn)
+                .count()
+                >= 3
+        );
+
+        shock.cbi_independence_review_complete = false;
+        let review = MacroStabilityEngine::review(&shock, MacroPolicy::Advisory);
+        assert!(!review.can_scale());
+        assert_eq!(review.assessment.required_actions.len(), 1);
+        assert!(review
+            .gates
+            .iter()
+            .any(|r| r.gate == MacroStabilityGateKind::CbiIndependence
+                && r.status == GateStatus::Fail));
     }
 
     #[test]

@@ -4,6 +4,8 @@ A development proposal should answer three questions together. Can the country p
 
 The demonstration treats demand from better living conditions as a hypothesis. A paid order can train suppliers and improve production. It can also shift imports, displace a workshop or consume scarce water. Record who pays, what the order replaces and what happens after the first asset retires. A wage, a tax payment and the selling price can refer to the same output.
 
+The [funding comparison](choices/) tests a workshop alongside grid, solar, training and water investment. The [institutional alternatives](../docs/institutional-choices.md) distinguish an ordinary service contract from proposals for a new holding company, payment unit or cash deadline. Any project can be studied independently of those proposals.
+
 ## Responsibilities and release decisions
 
 | Stage | Owner and running evidence | Evidence required before stronger claims |

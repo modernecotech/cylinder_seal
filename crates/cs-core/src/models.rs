@@ -139,8 +139,8 @@ pub struct Transaction {
 
     /// Origin of the funds being spent. When set to a government transfer
     /// variant (`Salary`, `Pension`, `Ubi`, `SocialProtection`), the
-    /// hard-restrictions gate applies at super-peer validation time —
-    /// restricted-category spending at Tier 3/4 merchants is rejected.
+    /// super-peer checks any active category restrictions separately from
+    /// signature and funds-origin balance validation.
     /// `None` is interpreted as `FundsOrigin::Personal` at evaluation time,
     /// preserving byte-compatibility with pre-2026-04 retail wire format.
     /// Cryptographically bound: covered by the sender's signature.

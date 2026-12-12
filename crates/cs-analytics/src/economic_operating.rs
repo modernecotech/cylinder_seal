@@ -1,8 +1,9 @@
-//! Economic operating kernel for the national portfolio model.
+//! Standalone project appraisal and distribution scenarios.
 //!
-//! This module starts the executable bridge from the policy docs to software:
-//! it separates ledgers, evaluates hard gates, calculates the cash waterfall,
-//! and refuses dividends unless booked cash remains after senior claims.
+//! The Python national simulations run independently. These screens apply only
+//! when a caller chooses them. The original entry point models a borrower.
+//! Grant-funded projects can instead document public value and appropriations
+//! without inventing debt service or commercial receipts.
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -356,6 +357,70 @@ pub struct HardGateInput {
     pub citizen_appeal_path_ready: bool,
 }
 
+/// Choose the financing terms before evaluating a proposal. A mixed project
+/// with debt service belongs on the borrowing path, even if it also has a grant.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub enum ProjectFunding {
+    Borrowing {
+        annual_oil_equity_draw_usd_b: f64,
+        fiscal_cap_usd_b: f64,
+        base_dscr: f64,
+        stress_dscr: f64,
+        minimum_base_dscr: f64,
+        stress_warning_dscr: f64,
+        revenue_source_identified: bool,
+    },
+    /// Debt-free public investment. The operating budget covers one year
+    /// separately from capital and the maintenance reserve.
+    PublicGrant {
+        public_value_supported: bool,
+        public_value_evidence_ref: String,
+        capital_cost_usd: f64,
+        capital_appropriation_usd: f64,
+        annual_operating_cost_usd: f64,
+        annual_operating_appropriation_usd: f64,
+    },
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct ProjectAppraisalInput {
+    pub funding: ProjectFunding,
+    pub legal_authority_confirmed: bool,
+    pub maintenance_reserve_funded: bool,
+    pub public_benefits_excluded_from_dividends: bool,
+    pub iraqi_staffing_and_transfer_plan: bool,
+    pub related_party_exposure_pct: f64,
+    pub procurement_concentration_pct: f64,
+    pub privacy_security_review_passed: bool,
+    pub citizen_appeal_path_ready: bool,
+}
+
+impl From<&HardGateInput> for ProjectAppraisalInput {
+    fn from(input: &HardGateInput) -> Self {
+        Self {
+            funding: ProjectFunding::Borrowing {
+                annual_oil_equity_draw_usd_b: input.annual_oil_equity_draw_usd_b,
+                fiscal_cap_usd_b: input.fiscal_cap_usd_b,
+                base_dscr: input.base_dscr,
+                stress_dscr: input.stress_dscr,
+                minimum_base_dscr: 1.30,
+                stress_warning_dscr: 1.10,
+                revenue_source_identified: input.revenue_source_identified,
+            },
+            legal_authority_confirmed: input.legal_authority_confirmed,
+            maintenance_reserve_funded: input.maintenance_reserve_funded,
+            public_benefits_excluded_from_dividends: input.public_benefits_excluded_from_dividends,
+            iraqi_staffing_and_transfer_plan: input.iraqi_staffing_and_transfer_plan,
+            related_party_exposure_pct: input.related_party_exposure_pct,
+            procurement_concentration_pct: input.procurement_concentration_pct,
+            privacy_security_review_passed: input.privacy_security_review_passed,
+            citizen_appeal_path_ready: input.citizen_appeal_path_ready,
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct WaterfallInput {
     pub gross_operating_receipts_usd: f64,
@@ -391,108 +456,167 @@ pub struct CapitalAllocationDecision {
     pub reason: String,
 }
 
+fn covered(cost: f64, budget: f64) -> bool {
+    cost.is_finite() && budget.is_finite() && cost >= 0.0 && budget >= cost
+}
+
+fn check(gate: HardGateKind, pass: bool, success: &str, failure: &str) -> HardGateResult {
+    if pass {
+        HardGateResult::pass(gate, success)
+    } else {
+        HardGateResult::fail(gate, failure)
+    }
+}
+
+fn debt_cover(base: f64, stress: f64, minimum: f64, warning: f64) -> HardGateResult {
+    use HardGateKind::DebtSafety;
+    if ![base, stress, minimum, warning]
+        .iter()
+        .all(|v| v.is_finite())
+        || minimum <= 0.0
+        || warning <= 0.0
+    {
+        HardGateResult::fail(DebtSafety, "invalid debt coverage inputs or thresholds")
+    } else if base < minimum {
+        HardGateResult::fail(DebtSafety, "base DSCR is below threshold")
+    } else if stress < warning {
+        HardGateResult::warn(DebtSafety, "base DSCR passes but stress DSCR is weak")
+    } else {
+        HardGateResult::pass(DebtSafety, "base and stress DSCR thresholds pass")
+    }
+}
+
 pub struct EconomicOperatingKernel;
 
 impl EconomicOperatingKernel {
+    /// Compatibility entry point for the original 1.30 base and 1.10 stress case.
     pub fn evaluate_hard_gates(input: &HardGateInput) -> Vec<HardGateResult> {
-        vec![
-            if input.legal_authority_confirmed {
-                HardGateResult::pass(HardGateKind::LegalAuthority, "statutory mandate is present")
-            } else {
-                HardGateResult::fail(HardGateKind::LegalAuthority, "missing statutory mandate")
-            },
-            if input.annual_oil_equity_draw_usd_b <= input.fiscal_cap_usd_b {
-                HardGateResult::pass(
-                    HardGateKind::FiscalAffordability,
+        Self::appraise_project(&input.into())
+    }
+
+    /// A grant has no debt or revenue gates. Fiscal affordability tests capital,
+    /// maintenance coverage tests continued operation, and benefit discipline
+    /// includes a documented appraisal of public value. Both paths keep the
+    /// same legal, distribution, capability, procurement and rights checks.
+    pub fn appraise_project(input: &ProjectAppraisalInput) -> Vec<HardGateResult> {
+        use HardGateKind::*;
+        let mut results = vec![check(
+            LegalAuthority,
+            input.legal_authority_confirmed,
+            "statutory mandate is present",
+            "missing statutory mandate",
+        )];
+        let reserve = input.maintenance_reserve_funded;
+        let exclude_benefits = input.public_benefits_excluded_from_dividends;
+        match &input.funding {
+            ProjectFunding::Borrowing {
+                annual_oil_equity_draw_usd_b,
+                fiscal_cap_usd_b,
+                base_dscr,
+                stress_dscr,
+                minimum_base_dscr,
+                stress_warning_dscr,
+                revenue_source_identified,
+            } => results.extend([
+                check(
+                    FiscalAffordability,
+                    covered(*annual_oil_equity_draw_usd_b, *fiscal_cap_usd_b),
                     "oil-equity draw is within fiscal cap",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::FiscalAffordability,
                     "oil-equity draw exceeds fiscal cap",
-                )
-            },
-            if input.base_dscr >= 1.30 && input.stress_dscr >= 1.10 {
-                HardGateResult::pass(
-                    HardGateKind::DebtSafety,
-                    "base and stress DSCR thresholds pass",
-                )
-            } else if input.base_dscr >= 1.30 {
-                HardGateResult::warn(
-                    HardGateKind::DebtSafety,
-                    "base DSCR passes but stress DSCR is weak",
-                )
-            } else {
-                HardGateResult::fail(HardGateKind::DebtSafety, "base DSCR is below threshold")
-            },
-            if input.maintenance_reserve_funded {
-                HardGateResult::pass(
-                    HardGateKind::MaintenanceCoverage,
+                ),
+                debt_cover(
+                    *base_dscr,
+                    *stress_dscr,
+                    *minimum_base_dscr,
+                    *stress_warning_dscr,
+                ),
+                check(
+                    MaintenanceCoverage,
+                    reserve,
                     "maintenance reserve is funded",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::MaintenanceCoverage,
                     "maintenance reserve is unfunded",
-                )
-            },
-            if input.revenue_source_identified {
-                HardGateResult::pass(HardGateKind::RevenueProof, "cashflow source is identified")
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::RevenueProof,
+                ),
+                check(
+                    RevenueProof,
+                    *revenue_source_identified,
+                    "cashflow source is identified",
                     "cashflow source is not identified",
-                )
-            },
-            if input.public_benefits_excluded_from_dividends {
-                HardGateResult::pass(
-                    HardGateKind::BenefitDiscipline,
+                ),
+                check(
+                    BenefitDiscipline,
+                    exclude_benefits,
                     "public benefits are excluded from dividend cash",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::BenefitDiscipline,
                     "public benefits are being counted as dividend cash",
-                )
-            },
-            if input.iraqi_staffing_and_transfer_plan {
-                HardGateResult::pass(
-                    HardGateKind::LocalCapability,
-                    "local staffing and transfer plan exists",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::LocalCapability,
-                    "local staffing and transfer plan is missing",
-                )
-            },
+                ),
+            ]),
+            ProjectFunding::PublicGrant {
+                public_value_supported,
+                public_value_evidence_ref,
+                capital_cost_usd,
+                capital_appropriation_usd,
+                annual_operating_cost_usd,
+                annual_operating_appropriation_usd,
+            } => results.extend([
+                check(
+                    FiscalAffordability,
+                    *capital_cost_usd > 0.0
+                        && covered(*capital_cost_usd, *capital_appropriation_usd),
+                    "grant appropriation covers capital costs",
+                    "valid capital cost and sufficient grant appropriation required",
+                ),
+                if !reserve {
+                    HardGateResult::fail(MaintenanceCoverage, "maintenance reserve is unfunded")
+                } else {
+                    check(
+                        MaintenanceCoverage,
+                        covered(
+                            *annual_operating_cost_usd,
+                            *annual_operating_appropriation_usd,
+                        ),
+                        "annual operations and maintenance reserve are funded",
+                        "annual operations lack a valid, sufficient appropriation",
+                    )
+                },
+                if !exclude_benefits {
+                    HardGateResult::fail(
+                        BenefitDiscipline,
+                        "public benefits are being counted as dividend cash",
+                    )
+                } else {
+                    check(
+                        BenefitDiscipline,
+                        *public_value_supported && !public_value_evidence_ref.trim().is_empty(),
+                        "public value is documented and excluded from dividend cash",
+                        "a positive public value appraisal with an evidence reference is required",
+                    )
+                },
+            ]),
+        }
+        results.extend([
+            check(
+                LocalCapability,
+                input.iraqi_staffing_and_transfer_plan,
+                "local staffing and transfer plan exists",
+                "local staffing and transfer plan is missing",
+            ),
             Self::anti_capture_gate(
                 input.related_party_exposure_pct,
                 input.procurement_concentration_pct,
             ),
-            if input.privacy_security_review_passed {
-                HardGateResult::pass(
-                    HardGateKind::PrivacySecurity,
-                    "privacy and security review passed",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::PrivacySecurity,
-                    "privacy or security review has not passed",
-                )
-            },
-            if input.citizen_appeal_path_ready {
-                HardGateResult::pass(
-                    HardGateKind::CitizenFairness,
-                    "citizen appeal path is ready",
-                )
-            } else {
-                HardGateResult::fail(
-                    HardGateKind::CitizenFairness,
-                    "citizen appeal path is missing",
-                )
-            },
-        ]
+            check(
+                PrivacySecurity,
+                input.privacy_security_review_passed,
+                "privacy and security review passed",
+                "privacy or security review has not passed",
+            ),
+            check(
+                CitizenFairness,
+                input.citizen_appeal_path_ready,
+                "citizen appeal path is ready",
+                "citizen appeal path is missing",
+            ),
+        ]);
+        results
     }
 
     pub fn can_allocate_capital(results: &[HardGateResult]) -> bool {
@@ -627,6 +751,126 @@ mod tests {
             privacy_security_review_passed: true,
             citizen_appeal_path_ready: true,
         }
+    }
+
+    fn school_grant() -> ProjectAppraisalInput {
+        ProjectAppraisalInput {
+            funding: ProjectFunding::PublicGrant {
+                public_value_supported: true,
+                public_value_evidence_ref: "school access review".into(),
+                capital_cost_usd: 100_000.0,
+                capital_appropriation_usd: 100_000.0,
+                annual_operating_cost_usd: 15_000.0,
+                annual_operating_appropriation_usd: 15_000.0,
+            },
+            legal_authority_confirmed: true,
+            maintenance_reserve_funded: true,
+            public_benefits_excluded_from_dividends: true,
+            iraqi_staffing_and_transfer_plan: true,
+            related_party_exposure_pct: 0.0,
+            procurement_concentration_pct: 10.0,
+            privacy_security_review_passed: true,
+            citizen_appeal_path_ready: true,
+        }
+    }
+
+    #[test]
+    fn school_grant_needs_neither_sales_nor_invented_debt_ratios() {
+        let grant = school_grant();
+        let gates = EconomicOperatingKernel::appraise_project(&grant);
+        assert!(EconomicOperatingKernel::can_allocate_capital(&gates));
+        assert!(gates.iter().all(|r| !matches!(
+            r.gate,
+            HardGateKind::DebtSafety | HardGateKind::RevenueProof
+        )));
+        let mut mixed = serde_json::to_value(&grant).unwrap();
+        mixed["funding"]["PublicGrant"]["base_dscr"] = 1.40.into();
+        assert!(serde_json::from_value::<ProjectAppraisalInput>(mixed).is_err());
+    }
+
+    #[test]
+    fn grant_requires_public_value_capital_and_running_costs_independently() {
+        use HardGateKind::*;
+        for (field, value, expected) in [
+            ("public_value_supported", false.into(), BenefitDiscipline),
+            ("public_value_evidence_ref", " ".into(), BenefitDiscipline),
+            (
+                "capital_appropriation_usd",
+                99_999.into(),
+                FiscalAffordability,
+            ),
+            (
+                "annual_operating_appropriation_usd",
+                14_999.into(),
+                MaintenanceCoverage,
+            ),
+            (
+                "annual_operating_cost_usd",
+                (-1).into(),
+                MaintenanceCoverage,
+            ),
+        ] {
+            let mut proposal = serde_json::to_value(school_grant()).unwrap();
+            proposal["funding"]["PublicGrant"][field] = value;
+            let grant = serde_json::from_value(proposal).unwrap();
+            let gates = EconomicOperatingKernel::appraise_project(&grant);
+            assert!(
+                gates
+                    .iter()
+                    .any(|r| r.gate == expected && r.status == GateStatus::Fail),
+                "{field}"
+            );
+            assert!(!EconomicOperatingKernel::can_allocate_capital(&gates));
+        }
+    }
+
+    #[test]
+    fn grant_keeps_common_obligations_and_excludes_public_value_from_cash() {
+        let mut grant = school_grant();
+        grant.maintenance_reserve_funded = false;
+        grant.public_benefits_excluded_from_dividends = false;
+        grant.legal_authority_confirmed = false;
+        let gates = EconomicOperatingKernel::appraise_project(&grant);
+        for kind in [
+            HardGateKind::MaintenanceCoverage,
+            HardGateKind::BenefitDiscipline,
+            HardGateKind::LegalAuthority,
+        ] {
+            assert!(gates
+                .iter()
+                .any(|r| r.gate == kind && r.status == GateStatus::Fail));
+        }
+    }
+
+    #[test]
+    fn debt_terms_are_selectable_and_the_legacy_boundary_is_preserved() {
+        let mut input = passing_gate_input();
+        input.base_dscr = 1.30;
+        input.stress_dscr = 1.10;
+        let original = EconomicOperatingKernel::evaluate_hard_gates(&input);
+        assert!(original.iter().all(|r| r.status == GateStatus::Pass));
+        input.base_dscr = 1.29;
+        input.stress_dscr = 1.09;
+        let failed = EconomicOperatingKernel::evaluate_hard_gates(&input);
+        assert!(!EconomicOperatingKernel::can_allocate_capital(&failed));
+
+        let mut custom = ProjectAppraisalInput::from(&input);
+        let ProjectFunding::Borrowing {
+            minimum_base_dscr, ..
+        } = &mut custom.funding
+        else {
+            unreachable!()
+        };
+        *minimum_base_dscr = 1.20;
+        let gates = EconomicOperatingKernel::appraise_project(&custom);
+        assert!(EconomicOperatingKernel::can_allocate_capital(&gates));
+        assert!(gates
+            .iter()
+            .any(|r| r.gate == HardGateKind::DebtSafety && r.status == GateStatus::Warn));
+        input.base_dscr = f64::INFINITY;
+        assert!(!EconomicOperatingKernel::can_allocate_capital(
+            &EconomicOperatingKernel::evaluate_hard_gates(&input)
+        ));
     }
 
     #[test]

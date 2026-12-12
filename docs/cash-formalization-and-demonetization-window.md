@@ -1,13 +1,25 @@
 # Cash Formalization And Demonetization Window
 
-Status: cash-transition control model. This is not a monetary-law instruction,
-AML approval, tax amnesty, sanctions determination, or official demonetization
-plan.
+**Optional disruption scenario.** The [ordinary payment baseline](institutional-choices.md) keeps existing IQD channels open, including cash where available and permitted. People may choose electronic payments without surrendering cash or applying for a new entitlement. This proposal carries no official authority, monetary instruction, tax amnesty or approval to hold funds.
 
-The cash window is the highest-abuse-risk bridge between the old economy and
-the formal Digital IQD / INDHC model. It must pull legitimate physical cash into
-auditable channels without laundering corruption, sanctions exposure, theft,
-terror finance, or unexplained public-office wealth.
+## Would people still be able to pay?
+
+A cash deposit, entry into a special conversion scheme and withdrawal of redemption rights are three different decisions. Compare the following cases under the same service budget, geography and disruptions.
+
+| Case | What changes for a late applicant? | What the comparison needs to show |
+| --- | --- | --- |
+| Existing channels | No programme deadline. | Current journey time, fees, acceptance and missed payments. |
+| Voluntary deposits | An additional deposit option remains available. Existing payment routes continue. | Net savings after fees, failed attempts, fraud losses and access without a smartphone. |
+| Optional conversion deadline | The special receipt is unavailable after the deadline. Ordinary currency remains usable in the scenario. | Who missed the offer, why, and the cost of assisted access, extensions and appeals. |
+| Loss of conversion value | In the strict historical proposal below, late cash loses conversion value unless an exception succeeds. Separately stress what happens if people also lose ordinary redemption or acceptance. | Value stranded, lost purchases, delayed wages, business closures and costs of restoring access and compensating losses. |
+
+Test a closure during the final week, lost identity documents, delayed notice, disability access, displacement and long journeys to a staffed point. Report failures and recovery time by area and income group. A high share of deposits converted can conceal families unable to buy essentials.
+
+Before considering any change, identify who funds parallel channels, corrections and appeals. Keep an accessible fallback. If the alternative fails, suspend the change and restore access. If value could be permanently lost, report that as an irreversible harm. Excluded balances are never a source of programme income.
+
+## Scope of the historical proposal
+
+The remaining rules describe the one-year conversion experiment for a hypothetical Digital IQD or citizen-share scheme. They apply only inside that experiment. Its screening function does not estimate the household and merchant effects above.
 
 ## Core Rule
 
@@ -59,10 +71,7 @@ reporting.
 
 ## Why It Matters
 
-The model originally needs a way to bring legacy cash into the new formal
-system. Without this layer, the cash window can become the easiest way for
-unknown provenance money to become state-recognized wealth. With this layer,
-cash conversion becomes a controlled migration path:
+This case tests whether a new entitlement could be issued against a deposit with unclear provenance. The proposed checks can themselves delay access or exclude legitimate holders. Count those costs alongside suspected abuse.
 
 ```text
 Physical cash
@@ -83,15 +92,13 @@ Physical cash
 - Supplemental entitlements or transition balances are capped, locked, and
   auditable.
 - Excess, suspicious, or post-window cash is rejected, held, or referred.
-- Physical cash after the window has no conversion value unless explicit law
-  creates a narrow appeal or correction exception.
+- In this strict scenario, physical cash presented after the window has no
+  conversion value unless a specified appeal or correction exception applies.
+  This assumption cannot establish the status of any real banknote.
 
 ## Software And Data Surface
 
-The executable implementation is:
-
-- `crates/cs-analytics/src/cash_formalization.rs`
-- `migrations/20260721000001_cash_formalization.sql`
+[The screening code](../crates/cs-analytics/src/cash_formalization.rs) takes assumed authority and supervision as inputs. [The historical migration](../migrations/20260721000001_cash_formalization.sql) describes records. Neither can confer authority or determine a person's rights.
 
 Core objects:
 
@@ -135,9 +142,6 @@ If receipts or audit hashes are missing, reject.
 If appeal paths or dashboards are missing, do not scale.
 ```
 
-## Bottom Line
+## Decision
 
-The cash formalization window is credible only if it makes unexplained cash
-less powerful, not more powerful. The system should welcome legitimate cash
-into formal channels while making corruption, coercion, sanctions evasion, and
-post-window arbitrage harder to hide.
+Keep voluntary, ordinary payments as the comparison even if every proposed screening check passes. A decision about withdrawing redemption requires separate evidence on harm, alternatives, legal authority and enforceable remedies. The model supplies no timetable for changing the status of cash.

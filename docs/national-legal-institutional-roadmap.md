@@ -1,5 +1,7 @@
 # National Legal And Institutional Roadmap
 
+Use this checklist for the [institutional choice](institutional-choices.md) under review. A proposed rule for establishing a holding company, issuing a new monetary claim or refusing late conversions belongs only to that case. The dates and legal instruments below are questions for independent review. None is evidence that Iraq has adopted the proposed rule.
+
 Status: legal-design checklist. This is not legal advice, not a draft bill, not
 an opinion on Iraqi constitutional law, and not a claim that any public body has
 approved Cylinder Seal, Digital IQD, INDHC, or the ministry transition model.
