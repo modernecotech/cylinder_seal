@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq · Public services</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b39;--muted:#475f5d;--line:#c9dad5;--sea:#00685c;--tint:#e5f2eb;--paper:#fff;--gold:#f2b458}
+body{margin:0;background:#f6f6f0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103937;color:#fff;position:relative;isolation:isolate;border-top:5px solid #59beaa}
+header svg{position:absolute;inset-block:0;inset-inline-end:0;height:100%;max-width:40%;opacity:.12;z-index:-1}
+.wrap{max-width:1152px;margin:auto;padding:22px 32px}
+nav,footer,.headline,.context{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+nav span{margin-inline-end:auto;color:#b8eadc;font-weight:700}
+nav a,nav a:visited{color:#fff}
+nav,footer,.context,details,.note{font-size:.92rem}
+h1,h2{font-family:Georgia,serif;line-height:1.13;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,3.5vw,2.85rem);margin:18px 0 8px}
+h2{font-size:clamp(1.5rem,2.5vw,1.95rem);margin:0}
+header p{max-width:78ch;margin:0 0 5px;color:#e3f6f1}
+a,summary{color:var(--sea);text-underline-offset:.2em;font-weight:650}
+summary,select{cursor:pointer}
+summary{padding-block:6px}
+:focus-visible{outline:3px solid #ac5315;outline-offset:3px}
+header :focus-visible{outline-color:var(--gold)}
+form{display:grid;grid-template-columns:1.45fr 1fr 1.1fr;gap:18px}
+label{display:block;min-width:0;font-weight:650}
+select{width:100%;background:var(--paper);color:var(--ink);font:inherit;font-weight:450;padding:9px 10px;border:1px solid #73918e;border-radius:6px;min-height:44px;margin-top:5px}
+nav select{margin:0;width:auto;font-size:1rem;background:#fff}
+.context{margin-top:7px;color:var(--muted);gap:0 18px;justify-content:space-between}
+.context p{margin:6px 0}
+details[open]{width:100%}
+details p,.note,footer{color:var(--muted)}
+dl{margin:10px 0 5px}
+#inputsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:16px;background:var(--paper);padding:16px;border:1px solid var(--line);border-radius:6px}
+dd{margin:0}
+#inputsList dd{font-size:1.12rem;color:var(--ink);font-weight:680}
+section{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+section:first-of-type{margin-top:12px;padding-top:16px}
+.headline{justify-content:space-between}
+.target{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
+.target strong{display:inline-block;padding:5px 10px;border-radius:5px;background:var(--tint);color:#00574a;font-size:1.2rem}
+.note{margin:6px 0 14px}
+.panel{border:1px solid var(--line);border-radius:7px;background:var(--paper);overflow-x:auto}
+table{width:100%;font-size:.96rem;border-spacing:0;line-height:1.38;text-align:end}
+td,th{padding:11px 16px;vertical-align:middle}
+thead{background:var(--ink);color:#fff;font-size:.9rem}
+th{font-weight:650}
+th:first-child{text-align:start;width:24%}
+td{white-space:nowrap}
+tbody tr+tr>*{border-top:1px solid #e2eae6}
+tbody tr:first-child{background:var(--tint)}
+tbody tr:hover{background:#f2f0de}
+#coverage th:nth-child(3){width:37%}
+#coverage td:nth-child(2){font-weight:650}
+.meter{display:grid;grid-template-columns:1fr 6.4ch;gap:14px;align-items:center}
+.track{display:block;background:#dae5e1;border-radius:2px;height:10px;overflow:hidden}
+.track span{display:block;background:#007468;height:100%}
+tr:first-child .track span{background:#476663}
+#rules{padding-top:7px}
+#descriptions{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px}
+#descriptions dt{font-weight:700}
+#descriptions dd{color:var(--muted)}
+#finances{min-width:795px}
+#finances th:first-child{width:20%}
+#finances tr{background:inherit}
+#finances tbody tr{background:var(--paper)}
+#finances tbody tr:first-child{background:var(--tint)}
+#finances tbody tr:hover{background:#f2f0de}
+#finances th:first-child{position:sticky;inset-inline-start:0;background:inherit;border-inline-end:1px solid var(--line)}
+#people th:first-child{width:35%}
+#people td[data-change=up]{color:#006150;font-weight:650}
+#people td[data-change=down]{color:#9b3d17;font-weight:650}
+footer{border-top:1px solid var(--line);margin-block:22px 4px;padding-top:14px;justify-content:space-between}
+footer p{max-width:72ch;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[dir=rtl] h1,[dir=rtl] h2{font-family:inherit;letter-spacing:normal;line-height:1.4}
+[dir=rtl] .note,[dir=rtl] details,[dir=rtl] nav,[dir=rtl] footer,[dir=rtl] .context{font-size:1rem}
+[dir=rtl] body{line-height:1.65}
+@media(max-width:780px){
+  .wrap{padding:16px}
+  form{grid-template-columns:1fr 1fr;gap:10px}
+  label:first-child{grid-column:1/-1}
+  #descriptions{grid-template-columns:1fr}
+  td,th{padding:10px 8px}
+  #coverage th:nth-child(3){width:28%}
+  #finances th:first-child{width:18%}
+  nav{gap:8px 14px}
+  nav span{width:100%}
+  nav select{margin-inline-start:auto}
+  .meter{display:flex;flex-direction:column-reverse;align-items:stretch;gap:5px}
+  .track{height:7px}
+}
+@media(max-width:540px){
+  form{display:block}
+  label+label{margin-top:10px}
+  table,thead{font-size:.85rem}
+  th{overflow-wrap:anywhere;hyphens:auto}
+  td,th{padding:10px 5px}
+  #coverage th:nth-child(3){width:23%}
+  #coverage th:first-child{width:28%}
+  #finances th:first-child{width:15%}
+  .wrap{padding:14px 10px}
+  .target{flex-wrap:wrap}
+  h1{margin-top:12px}
+  .headline{gap:6px}
+}
+@media print{
+  .wrap{padding:6px}
+  header{background:white;color:black}
+  header p,nav span,nav a{color:black}
+  nav select,svg{display:none}
+  table,thead{font-size:9pt}
+  td,th{padding:5px}
+  .panel{overflow:visible}
+  #finances{min-width:0}
+  thead{background:#eef2ef;color:black}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+  <defs><pattern width="96" height="96" patternUnits="userSpaceOnUse" id="tile" stroke="#bcedd9" stroke-width="1.5" fill="none">
+    <path d="M0 24H24V0H72V24H96V72H72V96H24V72H0ZM48 0L96 48L48 96L0 48Z"/>
+    <path d="M24 24H72V72H24ZM48 14L82 48L48 82L14 48Z"/>
+  </pattern></defs>
+  <rect width="320" height="240" fill="url(#tile)"/>
+</svg>
+<div class="wrap">
+<nav>
+  <span data-i="tag"></span>
+  <a data-i="evidence" href="https://github.com/modernecotech/cylinder_seal/tree/main/national/services"></a>
+  <select id="lang" aria-label="Language · اللغة · زمان" dir="ltr">
+    <option value="en" lang="en">English</option>
+    <option value="ar" lang="ar">العربية</option>
+    <option value="ckb" lang="ckb">کوردیی سۆرانی</option>
+  </select>
+</nav>
+<h1 data-i="title"></h1>
+<p data-i="intro"></p>
+</div>
+</header>
+<main class="wrap">
+<form>
+  <label><span data-i="programme"></span><select id="package"></select></label>
+  <label><span data-i="setting"></span><select id="cell"></select></label>
+  <label><span data-i="population"></span><select id="population"></select></label>
+</form>
+<div class="context">
+  <p id="pathNote"></p>
+  <details id="assumptions">
+    <summary data-i="assumptions"></summary>
+    <dl id="inputsList"></dl>
+    <p data-i="basis"></p>
+  </details>
+</div>
+<p class="sr" id="selection" role="status" aria-atomic="true"></p>
+<section>
+  <div class="headline">
+    <h2 id="serviceTitle" data-i="service"></h2>
+    <div class="target"><span data-i="target"></span><strong id="target"></strong></div>
+  </div>
+  <p class="note" data-i="quality" id="serviceNote"></p>
+  <div class="panel" role="region" aria-labelledby="serviceTitle">
+    <table id="coverage" aria-labelledby="serviceTitle" aria-describedby="serviceNote"></table>
+  </div>
+  <details id="rules">
+    <summary data-i="reading"></summary>
+    <dl id="descriptions"></dl>
+  </details>
+</section>
+<section>
+  <h2 id="financeTitle" data-i="budget"></h2>
+  <p class="note" id="financeNote"><b data-i="money"></b> · <span data-i="timing"></span></p>
+  <div class="panel" tabindex="0" role="region" aria-labelledby="financeTitle">
+    <table id="finances" aria-labelledby="financeTitle" aria-describedby="financeNote"></table>
+  </div>
+</section>
+<section>
+  <h2 id="peopleTitle" data-i="households"></h2>
+  <p class="note" id="peopleNote" data-i="comparison"></p>
+  <div class="panel" role="region" aria-labelledby="peopleTitle">
+    <table id="people" aria-labelledby="peopleTitle" aria-describedby="peopleNote"></table>
+  </div>
+</section>
+<footer>
+  <p data-i="limits"></p>
+  <a data-i="back" href="https://github.com/modernecotech/cylinder_seal/tree/main/national/household"></a>
+</footer>
+</main>
+<script type="application/json" id="inputs">@@DATA@@</script>
+<script>
+const $ = id => document.getElementById(id);
+const source = JSON.parse($('inputs').textContent);
+const formats = [0, 1, 2, 3, 4].map(n =>
+  new Intl.NumberFormat('en-US', {minimumFractionDigits:n, maximumFractionDigits:n})
+);
+const language = $('lang');
+let t;
+
+function fmt(value, digits=2, change=false) {
+  const rounded = Math.abs(value) < 0.5 * 10 ** -digits ? 0 : value;
+  return (change && rounded > 0 ? '+' : '') + formats[digits].format(rounded);
+}
+function local(text) {
+  // Keep years, ranges, decimal points and percentage signs together in RTL prose.
+  return language.value === 'en' ? text : text.replace(/\d+(?:[.–]\d+)*%?/g, '\u2066$&\u2069');
+}
+function add(parent, tag, value='') {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  parent.append(el);
+  return el;
+}
+function numeric(parent, value) {
+  add(parent, 'bdi', value).dir = 'ltr';
+}
+function table(id, headers) {
+  const el = $(id);
+  el.replaceChildren();
+  const row = add(add(el, 'thead'), 'tr');
+  for (const title of [t.policy, ...headers]) add(row, 'th', local(title)).scope = 'col';
+  return add(el, 'tbody');
+}
+function line(body, name) {
+  const tr = add(body, 'tr');
+  add(tr, 'th', name).scope = 'row';
+  return tr;
+}
+function setting(id) {
+  return id === '0' ? t.reference : local(t.number.replace('{number}', id));
+}
+function options(id, items, initial) {
+  const select = $(id);
+  const value = select.value || initial;
+  select.replaceChildren(...items);
+  select.value = value;
+}
+function context(cell, path) {
+  $('pathNote').textContent = local(t.demography[path]);
+  $('inputsList').replaceChildren();
+  source.settings[cell].forEach((value, i) => {
+    const item = add($('inputsList'), 'div');
+    add(item, 'dt', local(t.inputs[i]));
+    numeric(add(item, 'dd'), [0,1,2,6].includes(i) ? fmt(value * 100, 0) + '%' : fmt(value, 0));
+  });
+}
+function display() {
+  const cell = $('cell').value, programme = $('package').value, path = $('population').value;
+  const values = source.data[[cell, programme, path].join('/')].map(row =>
+    Object.fromEntries(source.fields.map((name, i) => [name, row[i]]))
+  );
+  context(cell, path);
+  const fixed = values[0];
+  $('target').replaceChildren();
+  numeric($('target'), fmt(fixed.target_usd_person));
+  $('target').append(' ' + t.dollars);
+
+  const services = table('coverage', [t.paid + ' · ' + t.dollars, t.coverage, t.access + ' (0–1)']);
+  const budget = table('finances', [t.cancelled, t.unbudgeted, t.cash, t.arrears, t.debt]);
+  const people = table('people', [t.jobs, t.gap + ' · ' + t.money]);
+  values.forEach((r, i) => {
+    const name = t.policies[i];
+    const service = line(services, name);
+    numeric(add(service, 'td'), fmt(r.paid_2051_usd_person));
+    const share = r.paid_2051_usd_person / r.target_usd_person * 100;
+    const meter = add(add(service, 'td'), 'div');
+    meter.className = 'meter';
+    const track = add(meter, 'span');
+    track.className = 'track';
+    track.setAttribute('aria-hidden', 'true');
+    add(track, 'span').style.width = Math.max(0, Math.min(100, share)) + '%';
+    numeric(meter, fmt(share, 1) + '%');
+    numeric(add(service, 'td'), fmt(r.access_2051, 4));
+
+    const costs = line(budget, name);
+    for (const amount of [r.cancelled_m, r.unbudgeted_m, r.service_gap_m, r.peak_arrears_m, r.closing_debt_m]) {
+      numeric(add(costs, 'td'), fmt(amount));
+    }
+    const changes = line(people, name);
+    for (const key of ['job_years', 'gap_m']) {
+      const difference = r[key] - fixed[key];
+      const td = add(changes, 'td');
+      numeric(td, fmt(difference, 2, true));
+      if (Math.abs(difference) >= 0.005) {
+        const improves = key === 'gap_m' ? difference < 0 : difference > 0;
+        td.dataset.change = improves ? 'up' : 'down';
+      }
+    }
+  });
+  $('selection').textContent = [t.cases[programme], setting(cell), t.paths[path]].join(' · ');
+}
+function translate() {
+  const lang = language.value;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  t = source.labels[lang];
+  document.title = t.title;
+  document.querySelectorAll('[data-i]').forEach(el => el.textContent = local(t[el.dataset.i]));
+  options('package', t.cases.map((name, i) => new Option(name, i)), '0');
+  options('cell', Object.keys(source.settings).map(id => new Option(setting(id), id)), '0');
+  options('population', t.paths.map((name, i) => new Option(name, i)), '0');
+  $('descriptions').replaceChildren();
+  t.policies.forEach((name, i) => {
+    const rule = add($('descriptions'), 'div');
+    add(rule, 'dt', name);
+    add(rule, 'dd', local(t.how[i]));
+  });
+  display();
+}
+language.addEventListener('change', translate);
+document.querySelector('form').addEventListener('change', display);
+translate();
+</script>
+</body>
+</html>

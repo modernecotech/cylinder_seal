@@ -11,12 +11,15 @@
 
 | Study | What changes | What to inspect |
 |---|---|---|
+| [Service funding](services/) | 6,192 runs testing per-person payments, capital cancellations, staff and debt | [Four-page report](services/output/pdf/iraq-services.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/services/index.html) |
 | [Household accounts](household/) | 5,160 cases comparing survey coverage, separate savings and transfer rules | [Four-page report](household/output/pdf/iraq-household.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) |
 | [Combined programmes](synergy/) | 12,900 runs including every pair of nine intervention packages, two caps and a freight test | [Four-page brief](synergy/output/pdf/iraq-synergy.pdf) · [Offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) |
 | [Maintenance](upkeep/) | 16,383 runs testing crews, deposit priority and replacement during a freeze | [Why 713 cases funded upkeep but only 507 met protection tests](upkeep/output/pdf/iraq-upkeep.pdf) |
 | [Renewal](renewal/) | 14,061 runs testing programme size and conditional deposits | [Follow a replacement fund through 2033](renewal/output/pdf/iraq-renewal.pdf) |
 | [Stress](sweep/) | 10,240 runs across ten two-level assumptions | [Oil and credit, bill savings, service and employment](sweep/output/pdf/iraq-transition.pdf) |
 | [Original workbench](published/) | 210 named cases and 320 crossed cases | [Named scenarios](published/comparison.csv) · [Five-factor experiment](published/cells.csv) |
+
+**[What happens when the population grows?](services/)** Keeping central service payments at $298.56 per resident costs $84.27bn in cancelled public works in the reference simulation. Under the original population path, the 40% limit meets that target every month in 384 of 512 stress comparisons. Only 128 of those also avoid arrears across government.
 
 The studies reuse controls. Adding their sizes would double count cases. Each uses matched Continuation under the same conditions. The results are conditional simulations, and the household survey gap remains unresolved. A positive result for one service cannot establish national affordability. See [model assumptions](METHODS.md), [observations and sources](inputs/sources.json) and [programme priorities](PROGRAMME.md).
 

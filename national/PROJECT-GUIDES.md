@@ -1,10 +1,10 @@
 # Iraq national study and companion projects
 
-871 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
+872 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
 
 Search by city, subject or directory. Archived and generated studies retain their own scope.
 
-- [cylinder_seal](#cylinder_seal) · 13
+- [cylinder_seal](#cylinder_seal) · 14
 - [EcoCollect](#ecocollect) · 4
 - [OpenSourceDataCentre](#opensourcedatacentre) · 30
 - [OpenSourceRail](#opensourcerail) · 823
@@ -13,7 +13,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 ## cylinder_seal
 
 - [Overview](#cylinder_seal-0) · 1
-- [national](#cylinder_seal-1) · 7
+- [national](#cylinder_seal-1) · 8
 - [android](#cylinder_seal-2) · 1
 - [crates](#cylinder_seal-3) · 3
 - [ios](#cylinder_seal-4) · 1
@@ -34,6 +34,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 - [Which households can actually pay their bills?](https://github.com/modernecotech/cylinder_seal/blob/main/national/household/README.md) · `national/household/README.md`
 - [Iraq · simulated national comparisons](https://github.com/modernecotech/cylinder_seal/blob/main/national/published/README.md) · `national/published/README.md`
 - [Can Iraq afford to replace what it builds?](https://github.com/modernecotech/cylinder_seal/blob/main/national/renewal/README.md) · `national/renewal/README.md`
+- [Can Iraq keep public service spending level per person?](https://github.com/modernecotech/cylinder_seal/blob/main/national/services/README.md) · `national/services/README.md`
 - [Iraq's investment choices under stress](https://github.com/modernecotech/cylinder_seal/blob/main/national/sweep/README.md) · `national/sweep/README.md`
 - [What changes when two programmes share a budget?](https://github.com/modernecotech/cylinder_seal/blob/main/national/synergy/README.md) · `national/synergy/README.md`
 - [Who will maintain Iraq's new equipment?](https://github.com/modernecotech/cylinder_seal/blob/main/national/upkeep/README.md) · `national/upkeep/README.md`

@@ -2,8 +2,57 @@
 
 from collections import Counter
 from math import fsum
+from types import SimpleNamespace
 
 from inputs.transition import require
+
+
+def treasury(d, state, case, plan, f):
+    """Advance only treasury and bank stocks. A trial on a copy can price funded shifts before hiring."""
+    p, g = d.p, d.g
+    debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
+    oil = g["oil"] * case["oil"] * case["remittance"] / 12
+    revenue = (g["revenue"] - g["oil"]) / 12 + oil + f["tax"] / 12
+    interest = debt * state["rate"] / 12
+    obligations = (g["expense"] - g["interest"]) / 12 + interest
+    if "service_plan" in state:
+        approval = state["service_plan"]
+        obligations += approval["service_order_m"] - approval["cancelled_m"]
+    gap = obligations - revenue
+    due = debt * 0.06 / 12
+    # Bank funding is finite. Existing deposits and wholesale funding are scenario inputs.
+    bank_open = state["bank_cash"]
+    advance = plan["purchases"] * p["credit_fraction"] / 12
+    repayment = state["maturing"] / 12
+    bank_in = p["bank_inflow_m"] + min(60, state["prior_payments"] * 0.05)
+    losses = d.credit * p["annual_bank_loss"] / 12 + f["impairment"] / 12
+    losses *= 1 - min(0.3, state["prior_finance"] * 0.0004)
+    room = bank_open + bank_in + repayment - losses - advance
+    require(room >= -1e-7, "insufficient bank funding for approved projects")
+    net = min(p["bank_net_limit_m"] / 12, max(0, room), max(-debt + due, gap + old))
+    state["bank_cash"] = max(0, room - net)
+    draw = min(buffer, max(0, gap + old - net))
+    unpaid = max(0, gap + old - net - draw)
+    state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw)
+    return SimpleNamespace(
+        debt=debt,
+        old=old,
+        fx=fx,
+        oil=oil,
+        revenue=revenue,
+        interest=interest,
+        obligations=obligations,
+        gap=gap,
+        due=due,
+        bank_open=bank_open,
+        advance=advance,
+        repayment=repayment,
+        bank_in=bank_in,
+        losses=losses,
+        net=net,
+        draw=draw,
+        unpaid=unpaid,
+    )
 
 
 def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, food_loss):
@@ -21,40 +70,19 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         balances[payer] -= amount
         balances[payee] += amount
 
-    debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
-    # Separate missing central lines from the small assumed KRI own-source supplement.
     local = p["kri_local_revenue_m"] / 12
-    oil = g["oil"] * case["oil"] * case["remittance"] / 12
-    revenue = (g["revenue"] - g["oil"]) / 12 + oil + f["tax"] / 12
-    interest = debt * state["rate"] / 12
-    obligations = (g["expense"] - g["interest"]) / 12 + interest
-    gap = obligations - revenue
-    due = debt * 0.06 / 12
-    # Bank funding is finite. Existing deposits and wholesale funding are scenario inputs.
-    bank_open = state["bank_cash"]
-    advance = plan["purchases"] * p["credit_fraction"] / 12
-    repayment = state["maturing"] / 12
-    bank_in = p["bank_inflow_m"] + min(60, state["prior_payments"] * 0.05)
-    losses = d.credit * p["annual_bank_loss"] / 12 + f["impairment"] / 12
-    losses *= 1 - min(0.3, state["prior_finance"] * 0.0004)
-    room = bank_open + bank_in + repayment - losses - advance
-    require(room >= -1e-7, "insufficient bank funding for approved projects")
-    net = min(p["bank_net_limit_m"] / 12, max(0, room), max(-debt + due, gap + old))
-    state["bank_cash"] = max(0, room - net)
-    pay("term funding", "depositors", "banks", bank_in)
-    pay("loss provision", "banks", "loss reserve", losses)
-    draw = min(buffer, max(0, gap + old - net))
-    unpaid = max(0, gap + old - net - draw)
-    state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw)
-    pay("oil receipts", "firms", "central", oil)
+    cash = treasury(d, state, case, plan, f)
+    pay("term funding", "depositors", "banks", cash.bank_in)
+    pay("loss provision", "banks", "loss reserve", cash.losses)
+    pay("oil receipts", "firms", "central", cash.oil)
     pay("tax", "firms", "central", (g["tax"] + f["tax"]) / 12)
     pay("non-tax", "firms", "central", g["other"] / 12)
     pay("revenue rounding", "firms", "central", (g["revenue"] - g["oil"] - g["tax"] - g["other"]) / 12)
     pay("KRI own income", "firms", "KRI", local)
-    pay("refinancing and draw", "banks", "central", due + net)
-    pay("principal", "central", "banks", due)
-    pay("interest", "central", "banks", interest)
-    pay("contingency draw", "contingency", "central", draw)
+    pay("refinancing and draw", "banks", "central", cash.due + cash.net)
+    pay("principal", "central", "banks", cash.due)
+    pay("interest", "central", "banks", cash.interest)
+    pay("contingency draw", "contingency", "central", cash.draw)
     for label in ("salary", "pensions", "transfers"):
         amount = g[label] / 12
         if label == "transfers" and p.get("transfer_cash_share", 1) < 1:
@@ -80,11 +108,16 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("Baghdad service", "central", "firms", municipal)
     pay("rail capital", "central", "firms", rail)
     ordinary = (g["investment"] - p["annual_ceiling_m"]) / 12 - rail
-    delayed = max(0, unpaid - old)
-    settled = max(0, old - unpaid)
+    approvals = state.get("service_plan")
+    if approvals:
+        ordinary -= approvals["cancelled_m"]
+    delayed = max(0, cash.unpaid - cash.old)
+    settled = max(0, cash.old - cash.unpaid)
     # Capital vendors wait first. Report any remaining inability to pay service providers.
     service_gap = max(0, delayed - ordinary)
     services = g["services"] / 12 - municipal
+    if approvals:
+        services += approvals["service_order_m"]
     maintenance = services * p["maintenance_share"]
     # If even core services exhaust cash, report the unpayable balance explicitly.
     core_gap = max(0, service_gap - services)
@@ -117,10 +150,10 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("prior arrears", "central", "firms", settled)
     # Working capital is a loan, never a sale. Loan persists until the cohort expires.
     prior = state["loans"]
-    state["loans"] = prior + advance - repayment
+    state["loans"] = prior + cash.advance - cash.repayment
     credit_interest = f["credit_service"] / 12
-    pay("new credit", "banks", "firms", advance)
-    pay("credit repayment", "firms", "banks", repayment)
+    pay("new credit", "banks", "firms", cash.advance)
+    pay("credit repayment", "firms", "banks", cash.repayment)
     pay("credit interest", "firms", "banks", credit_interest)
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
@@ -138,7 +171,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         require(abs(state["hh_savings"] - saving + deposit - closing) < 1e-6, "household reserves")
         state["hh_savings"] = closing
         pay("household savings deposit", "households", "household reserves", deposit)
-        detail = dict(savings_deposit_m=deposit, redirected_m=moved, cash_target_m=survey)
+        detail = {"savings_deposit_m": deposit, "redirected_m": moved, "cash_target_m": survey}
     else:
         gap_before = max(0, survey - balances["households"])
         saving = min(gap_before, state["hh_savings"])
@@ -151,6 +184,25 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("AI equipment replacement", "host renewal fund", "firms", ai["renewal"] if month == 1 else 0)
     legacy_replaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_import_share"]
     added_fx = plan["imports"] - legacy_replaced + f["operating_fx"] + ai["fx"]
+    if approvals:
+        # Imports for cancelled tenders are avoided. Only current paid additions require imports.
+        extra_paid = max(0, approvals["service_order_m"] - service_gap)
+        service_fx = (
+            extra_paid * p["service_import_share"] - approvals["cancelled_m"] * p["legacy_import_share"]
+        )
+        added_fx += 12 * service_fx
+        old_services = state.get("service_arrears", 0)
+        cleared = min(old_services, settled)
+        state["service_arrears"] = old_services + service_gap - cleared
+        require(-1e-6 <= state["service_arrears"] <= cash.unpaid + 1e-6, "service arrears")
+        detail.update(
+            approvals,
+            service_paid_m=g["services"] / 12 + approvals["service_order_m"] - service_gap,
+            extra_paid_m=extra_paid,
+            service_fx_change_m=service_fx,
+            old_services_settled_m=cleared,
+            service_arrears_m=state["service_arrears"],
+        )
     food_fx = food_loss * 320 / 1e6 - f["food_saved_t"] * 320 / 12e6
     imports = (
         (ai["renewal"] if month == 1 else 0)
@@ -167,7 +219,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("other international income", "external", "firms", other)
     # Unfinanced FX is reported as required trade credit, never as negative reserves.
     external = state["external_gap"]
-    available = fx + exports + other - imports - external
+    available = cash.fx + exports + other - imports - external
     state.update(fx=max(0, available), external_gap=max(0, -available))
     # Supply-use in constant scenario dollars. Base statistical discrepancy stays explicit.
     base = a["gdp_bn"] * annual
@@ -192,13 +244,21 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         - contraction
         - (ai["renewal"] if month == 1 else 0)
     )
+    if approvals:
+        # Existing cash convention: late delivery enters use on settlement, never backfills
+        # missed current service. Clear old service bills before old capital bills.
+        current = approvals["service_order_m"] - service_gap + cleared
+        reduction = approvals["cancelled_m"] - approvals["service_order_m"]
+        public += current
+        gross_invest -= current + reduction
+        va -= reduction
     # No sale, wage, transfer or tax is added again as GDP.
     households = balances["households"]
     stats = {
-        "oil_m": oil,
-        "revenue_m": revenue,
-        "obligations_m": obligations,
-        "interest_m": interest,
+        "oil_m": cash.oil,
+        "revenue_m": cash.revenue,
+        "obligations_m": cash.obligations,
+        "interest_m": cash.interest,
         "salary_m": g["salary"] / 12,
         "pensions_m": g["pensions"] / 12,
         "transfers_m": g["transfers"] / 12,
@@ -206,14 +266,14 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "service_gap_m": service_gap,
         "maintenance_m": maintenance - missed_maintenance,
         "kri_own_m": local,
-        "gross_borrowing_m": due + net,
-        "principal_m": due,
+        "gross_borrowing_m": cash.due + cash.net,
+        "principal_m": cash.due,
         "debt_m": state["debt"],
-        "arrears_m": unpaid,
+        "arrears_m": cash.unpaid,
         "delayed_m": delayed,
         "arrears_paid_m": settled,
         "contingency_m": state["buffer"],
-        "financing_m": gap,
+        "financing_m": cash.gap,
         "fx_gap_m": state["external_gap"],
         "reserves_m": state["fx"],
         "imports_m": imports,
@@ -226,18 +286,24 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "statistical_m": discrepancy,
         "credit_m": state["loans"] + d.credit,
         "working_credit_m": state["loans"],
-        "new_credit_m": advance,
-        "repaid_credit_m": repayment,
+        "new_credit_m": cash.advance,
+        "repaid_credit_m": cash.repayment,
         "credit_interest_m": credit_interest,
         "household_cash_change_m": households,
         "household_gap_m": hh_gap,
         "firm_cash_change_m": balances["firms"],
         "bank_net_m": balances["banks"],
-        "bank_open_m": bank_open,
-        "bank_funding_m": bank_in,
-        "bank_loss_m": losses,
+        "bank_open_m": cash.bank_open,
+        "bank_funding_m": cash.bank_in,
+        "bank_loss_m": cash.losses,
         "bank_cash_m": state["bank_cash"],
-        "bank_residual": bank_open + bank_in + repayment - losses - advance - net - state["bank_cash"],
+        "bank_residual": cash.bank_open
+        + cash.bank_in
+        + cash.repayment
+        - cash.losses
+        - cash.advance
+        - cash.net
+        - state["bank_cash"],
         "unmet_survey_m": gap_before,
         "savings_draw_m": saving,
         "savings_m": state["hh_savings"],
@@ -247,9 +313,15 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "supplier_receivable_m": state["receivable"] + escrow - release,
         "cash_residual": fsum(balances.values()),
         "government_residual": balances["central"],
-        "debt_residual": state["debt"] - debt + unpaid - old + draw - gap,
-        "credit_residual": state["loans"] - prior - advance + repayment,
-        "fx_residual": state["fx"] - fx + imports - exports - other - state["external_gap"] + external,
+        "debt_residual": state["debt"] - cash.debt + cash.unpaid - cash.old + cash.draw - cash.gap,
+        "credit_residual": state["loans"] - prior - cash.advance + cash.repayment,
+        "fx_residual": state["fx"]
+        - cash.fx
+        + imports
+        - exports
+        - other
+        - state["external_gap"]
+        + external,
         "goods_residual": va + imports - private - public - gross_invest - exports - discrepancy,
     }
     stats.update(detail)

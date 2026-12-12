@@ -441,6 +441,12 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         displaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_jobs_m"]
         displaced += supplier_loss + outage_jobs
         project_jobs = f["jobs"] + plan["build_jobs"]
+        if "service_rule" in p:
+            from services import authorise
+
+            service = authorise(d, state, case, city, pop, plan, f, essential)
+            displaced += service["lost_build_jobs"]
+            project_jobs += service["service_jobs"]
         job_delta = project_jobs - displaced - ai["displacement"]
         jobs = base_jobs + job_delta
         require(0 <= jobs <= workforce, "workforce exhausted")
@@ -541,7 +547,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             city,
             sectors,
             plan,
-            displaced + ai["displacement"],
+            displaced + ai["displacement"] - (service["service_jobs"] if "service_rule" in p else 0),
             total("services_m"),
             changes + relief + f["citizen"] - job_delta * p["wage_usd_y"] / 1e6,
         )
@@ -555,7 +561,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             h["grid_connection"],
             1,
         ) * (1 - total("water_short_mm3") / total("water_need_mm3"))
-        access *= 1 - total("service_gap_m") / d.g["services"]
+        if "service_rule" in p:
+            require(
+                abs(total("extra_paid_m") - service["funded_extra_m"]) < 1e-6, "unfunded service jobs"
+            )
+            access *= min(pop, total("service_paid_m") / d.g["services"])
+        else:
+            access *= 1 - total("service_gap_m") / d.g["services"]
         access *= essential * min(1, 1 / pop)
         state["consumption_ratio"] = total("actual_purchases_m") / max(1, d.spending * pop - relief)
         for row in output["households"][-len(household) :]:
@@ -697,5 +709,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             forgone_junior=sum(r["lost_entry_roles"] for r in tasks),
             price_relief=ai["prices"] * p["wage_usd_y"] / 1e6,
         )
+        if "service_rule" in p:
+            summary.update(
+                service,
+                service_paid_m=total("service_paid_m"),
+                service_target_m=total("service_target_m"),
+                service_order_m=total("service_order_m"),
+                cancelled_m=total("cancelled_m"),
+            )
         save("annual", summary)
     return output

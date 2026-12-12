@@ -6,6 +6,7 @@ Start with the [national study guide](national/README.md) for a governorate map,
 
 | Question | Evidence to open |
 |---|---|
+| Can services keep pace with population growth? | [6,192 budget cases, payment failures and employment effects](national/services/) |
 | Who can pay when each household group keeps its own savings? | [5,160 household cases and the transfer comparison](national/household/) |
 | Does a combined programme outperform its alternatives? | [12,900 runs and a freight experiment](national/synergy/) |
 | Who performs maintenance when production stops? | [Crew capacity, payment priority and tariffs](national/upkeep/) |

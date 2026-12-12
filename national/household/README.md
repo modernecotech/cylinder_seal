@@ -8,6 +8,8 @@
 
 Save [index.html](index.html) and open it in a browser. Choose English, العربية or کوردیی سۆرانی, an investment programme and an economic setting. Figures come from the same records in all three languages. The area breakdown always uses the reference economy. Translations need local review.
 
+The [service funding study](../services/) carries these household balances into a wider budget decision. It tests how employment and fee demand change when proposed public works give way to service purchases. Its 516 matched controls use the conditional transfer rule below.
+
 ## Who pays and who gains?
 
 The [reference Local livelihoods case](data/reference.csv) combines childcare, dairy refrigeration, water services, dates, training and solar equipment. Each of 18 census areas contains three synthetic income groups. Assume equal transfers per resident initially. The fixed rule moves 5% of each area's household transfer budget from its higher to its lower income group each month. The conditional rule moves at most that amount. It also limits the shift to the higher group's income above target and the lower group's remaining shortfall after savings.
