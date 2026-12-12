@@ -6,6 +6,7 @@ from collections import Counter
 from math import isclose
 from pathlib import Path
 
+import fiscal
 from finance import accounts
 from industry import invest, locations, operate, production
 from inputs import physical
@@ -36,6 +37,10 @@ class Data:
         self.p, self.a, self.t, self.host, self.site, self.sources = map(
             read_json, ("policy", "anchors", "technology", "workload", "site", "sources")
         )
+        self.fiscal_history = fiscal.replay(fiscal.records(), self.a)
+        oil = [row["oil_mineral_m_iqd"] for row in self.fiscal_history]
+        self.receipt_factor = sum(oil[12:]) / sum(oil[:12])
+        require(0 < self.receipt_factor < 1, "expected decline in CBI oil and mineral receipts")
         self.rail = read_json("rail")
         self.areas = table("governorates")
         self.climate = table("climate")
@@ -76,7 +81,19 @@ class Data:
         validate_inputs(self.sources, p, t, self.host, self.rail)
         require(
             set(self.sources)
-            >= {"imf", "household", "energy", "census", "food", "water", "city", "design"},
+            >= {
+                "imf",
+                "cbi24",
+                "cbi25",
+                "cbi_report",
+                "household",
+                "energy",
+                "census",
+                "food",
+                "water",
+                "city",
+                "design",
+            },
             "missing sources",
         )
         require(0 < t["kri_twh"] <= self.a["energy"]["kri_2024_upper_twh"], "KRI power ceiling")
@@ -234,6 +251,7 @@ def simulate(d, package, scenario, override=None):
             0 <= options[k] <= 1
             for k in ("ai", "worker_share", "dividend_share", "oil", "birth", "visitors")
         )
+        and isinstance(options["receipt_test"], bool)
         and options["cost"] > 0
         and options["performance"] > 0,
         "invalid scenario",
@@ -261,8 +279,11 @@ def simulate(d, package, scenario, override=None):
 
         city = d.city[min(2046, year)]
         case = options.copy()
-        if not p["shock_start"] <= year <= p["shock_end"]:
+        shock = p["shock_start"] <= year <= p["shock_end"]
+        if not shock:
             case.update(oil=1, inflow=1, visitors=1)
+        # Scale public remittances separately from national crude sales. Apply once to the level.
+        case["remittance"] = d.receipt_factor if shock and case["receipt_test"] else 1
         ages = state["ages"]
         if age:
             ages, demo = advance(ages, case)
@@ -300,7 +321,12 @@ def simulate(d, package, scenario, override=None):
         ]
         crop = sum(r["crop_ratio"] for r in physics) / 12
         dispatch = sum(r["charge_gwh"] for r in physics) / f["charge"] if f["charge"] else 1
-        case["settled"] = state["arrears"] < 1e-6 and state["external_gap"] < 1e-6 and case["oil"] == 1
+        case["settled"] = (
+            state["arrears"] < 1e-6
+            and state["external_gap"] < 1e-6
+            and case["oil"] == 1
+            and case["remittance"] == 1
+        )
         operate(d, sectors, f, case, crop, dispatch)
         for k, s in sectors.items():
             save("firms", dict(id=k, **s))

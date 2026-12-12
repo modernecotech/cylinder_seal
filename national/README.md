@@ -23,6 +23,16 @@ The mixed case improves water demand, electricity demand and the fraction of pow
 
 Under the commercial screen the cooling proposals receive no new capital. The assumed fees fail to cover the full operating and replacement cost. A service can still warrant public support, but the support would need funding. Under the oil shock, ordinary capital deferrals cannot protect all existing service payments. Every package needs a wider fiscal response. The grid, service, worker, spending and import paths after a breach describe requirements conditional on filling the gaps.
 
+## Can bills be paid on time?
+
+Version 1.1 adds a **Payment timing** view and a **Lower public oil receipts** scenario. The study now covers seven packages and eleven scenarios. All original comparisons remain available.
+
+- **Historical test.** Across the [Central Bank of Iraq bulletins](https://cbi.iq/page/142), the federal deficit increased from IQD 9.753 trillion in 2024 to IQD 17.043 trillion in 2025. Repeating the prior year's monthly pattern produced an average monthly financing error of IQD 4.95 trillion in absolute terms. Dividing the same annual totals evenly produced IQD 2.51 trillion. Neither rule anticipated the annual change.
+- **Payment dates.** Select Mixed, Central, 2035. With the 2025 receipt pattern and even investment instalments, unpaid bills peak at $860 million in May and clear by December. Using the 2025 pattern for both receipts and ordinary investment avoids the shortfall at the same annual cost. The test fixes borrowing dates and preserves the railway and portfolio allocations.
+- **Persistent shortfall.** Select Lower public oil receipts. All seven packages accumulate arrears when treasury oil receipts fall 13.47% below baseline for five years while crude exports hold steady. In Mixed, year-end unpaid bills reach $9.65bn in 2034. They clear in 2036. New portfolio investment resumes in 2037. The duration, financing limits and protection of existing obligations are scenario choices.
+
+The [replay method](METHODS.md#federal-budget-replay-and-payment-dates) explains the scope of federal accounts, changes in domestic debt, signed revisions and the optional source-file check. The historical values are in nominal dinars. Only timing shares and the scale of the receipts shock enter the separate dollar experiments.
+
 ## Reproduce or challenge a result
 
 Python 3.11+ and the standard library suffice. Run in this directory. Use a fresh output name for each study.
@@ -42,6 +52,8 @@ Change the weights in [policy.json](inputs/policy.json) in a copy, keeping conti
 | Output in the generated directory | What to inspect |
 |---|---|
 | baseline.csv, historical.csv | Opening accounts, boundary differences, persistence errors and Baghdad station comparison |
+| fiscal-history.csv, fiscal-checks.csv | Monthly federal flows, debt changes, 2025 errors and annual publication differences in IQD millions |
+| liquidity.csv, payment-timing.csv | Annual and monthly payment tests in USD millions, including temporary delays and unpaid balances |
 | comparison.csv, annual.csv | Full-period changes and annual national indicators by package and scenario |
 | monthly.csv, transactions.csv | 300 months per case, physical balances, counterparties, closing debt and shortfalls |
 | regions.csv, households.csv | Area allocations, synthetic household groups, work incentives and ownership |

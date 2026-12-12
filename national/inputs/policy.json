@@ -19,9 +19,10 @@
   "Visitor slump":{"visitors":0.35},
   "Cost pressure":{"cost":1.28,"performance":0.75},
   "Lower fertility":{"birth":0.016,"migration":-0.002},
-  "Combined stress":{"inflow":0.54,"oil":0.57,"ai":0.85,"visitors":0.35,"cost":1.28}
+  "Combined stress":{"inflow":0.54,"oil":0.57,"ai":0.85,"visitors":0.35,"cost":1.28},
+  "Lower public oil receipts":{"receipt_test":true}
  },
- "defaults":{"oil":1,"inflow":1,"visitors":1,"ai":0.32,"worker_share":0,"cost":1,"performance":1,"birth":0.024,"migration":0,"storage":"staged","audited":false,"dividend_share":0.25,"adults_only":true,"commercial":false},
+ "defaults":{"oil":1,"receipt_test":false,"inflow":1,"visitors":1,"ai":0.32,"worker_share":0,"cost":1,"performance":1,"birth":0.024,"migration":0,"storage":"staged","audited":false,"dividend_share":0.25,"adults_only":true,"commercial":false},
  "shock_start":2030,"shock_end":2034,
  "visitor_peak_share":0.38,"peak_capacity_share":0.4,"resident_reservation":0.2,
  "bank_net_limit_m":23500,"fx_cap_m":620,"reserve_floor_m":22000,"cash_buffer_m":4000,

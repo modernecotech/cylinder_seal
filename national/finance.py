@@ -24,7 +24,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
     # Separate missing central lines from the small assumed KRI own-source supplement.
     local = p["kri_local_revenue_m"] / 12
-    oil = g["oil"] * case["oil"] / 12
+    oil = g["oil"] * case["oil"] * case["remittance"] / 12
     revenue = (g["revenue"] - g["oil"]) / 12 + oil + f["tax"] / 12
     interest = debt * state["rate"] / 12
     obligations = (g["expense"] - g["interest"]) / 12 + interest

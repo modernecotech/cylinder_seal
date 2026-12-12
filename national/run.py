@@ -9,6 +9,7 @@ from contextlib import ExitStack
 from math import isfinite
 from pathlib import Path
 
+import fiscal
 import sync_inputs
 from baseline import opening
 from comparison import compare
@@ -82,6 +83,10 @@ def check_release(out):
     require(m["years"] == years, "horizon drift")
     for table, expected in {
         "comparison": runs,
+        "fiscal-history": 24,
+        "fiscal-checks": 14,
+        "liquidity": runs * years * len(fiscal.CALENDARS),
+        "payment-timing": runs * years * 12 * len(fiscal.CALENDARS),
         "annual": runs * years,
         "monthly": runs * years * 12,
         "regions": runs * years * len(read_json("map")),
@@ -114,6 +119,8 @@ def build(out, d):
     require(not any(out.iterdir()), "choose an empty output directory")
     p = d.p
     cooling, storage = catalogue(d.t)
+    history = d.fiscal_history
+    weights = fiscal.calendars(history)
     bundle = {
         "policy": p,
         "rail": d.rail,
@@ -125,13 +132,16 @@ def build(out, d):
         "paths": read_json("map"),
         "storage": storage,
         "checks": historical(d),
+        "fiscalHistory": history,
+        "receiptFactor": d.receipt_factor,
+        "fiscalChecks": fiscal.backtest(history, d.a["cbi_report"]),
         "opening": opening(d),
         "comparisons": [],
         "runs": {},
         "columns": {},
     }
     maxima = {k: 0 for k in RESIDUALS}
-    names = ["annual", "firms", "regions", "households", "applications"]
+    names = ["annual", "firms", "regions", "households", "applications", "liquidity"]
     writers = {}
     counts = {}
     with ExitStack() as stack:
@@ -150,6 +160,8 @@ def build(out, d):
 
         write("baseline", bundle["opening"])
         write("historical", bundle["checks"])
+        write("fiscal-history", bundle["fiscalHistory"])
+        write("fiscal-checks", bundle["fiscalChecks"])
         write("cooling", cooling)
         write("storage", storage)
         for scenario in p["scenarios"]:
@@ -157,6 +169,10 @@ def build(out, d):
             baseline = None
             for package in p["packages"]:
                 run = simulate(d, package, scenario)
+                run["liquidity"], timings = fiscal.liquidity(
+                    run, d.g["investment"], p["cash_buffer_m"], weights
+                )
+                write("payment-timing", timings)
                 if package == "Continuation":
                     baseline = run["annual"]
                 require(baseline is not None, "first package must be Continuation")

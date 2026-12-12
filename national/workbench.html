@@ -335,6 +335,14 @@
       border-radius: 2px;
       margin-right: 6px;
     }
+    #historyChart {
+      display: block;
+      width: 100%;
+      min-width: 640px;
+      max-height: 245px;
+      font: 13px system-ui;
+      fill: var(--muted);
+    }
     #trend {
       display: block;
       width: 100%;
@@ -434,7 +442,8 @@
         >Cylinder Seal <span style="opacity: 0.55">/</span> Iraq
       </div>
       <nav>
-        <a href="#compare">Compare</a><a href="#accounts">Accounts</a><a href="#evidence">Evidence</a>
+        <a href="#compare">Compare</a><a href="#accounts">Accounts</a><a href="#timing">Payment timing</a
+        ><a href="#evidence">Evidence</a>
       </nav>
     </div>
   </header>
@@ -528,6 +537,55 @@
         benefit withdrawal, travel and care from a hypothetical extra working year at 10% of the assumed wage.
       </p>
     </section>
+    <section id="timing">
+      <div class="spread">
+        <h2>Can the treasury pay on time?</h2>
+        <span id="budgetCase" class="eyebrow"></span>
+      </div>
+      <p id="cashFinding"></p>
+      <p class="sub">
+        Model USD millions. Keep annual spending, borrowing dates, rail, the policy package and current bills
+        fixed. Move receipts to the monthly shares recorded in each historical year. Pay ordinary investment
+        using the same year’s investment shares or equal monthly instalments.
+      </p>
+      <div class="scroll" id="liquidity"></div>
+      <p class="sub" id="openingCash"></p>
+      <p class="sub">
+        The last column adds up new delays that exceed ordinary investment due that month. These put other
+        payments at risk. No extra credit is assumed. The payment test leaves the main projections unchanged.
+        <a href="payment-timing.csv" download>Inspect each month</a>
+      </p>
+    </section>
+    <section id="history">
+      <div class="spread">
+        <h2>Inside the federal budget</h2>
+        <select id="historyLine" aria-label="Federal budget series"></select>
+      </div>
+      <p class="sub">
+        Central Bank of Iraq bulletins · Nominal IQD trillions · Monthly differences of year-to-date reports.
+        A positive financing need means spending exceeded receipts. Negative entries can include revisions.
+      </p>
+      <div class="scroll">
+        <svg id="historyChart" role="img" viewBox="0 0 850 196" aria-describedby="historySummary"></svg>
+      </div>
+      <div class="keys" id="historyKey"></div>
+      <p id="historySummary" aria-live="polite"></p>
+      <p class="sub" id="historyError"></p>
+      <p class="sub">
+        These figures exclude repayment of government obligations. The KRG line is part of federal spending.
+        It cannot establish the Kurdistan Region’s total income or spending. Changes in domestic debt alone
+        cannot explain how a deficit was financed.
+      </p>
+      <details>
+        <summary>Monthly values and changes</summary>
+        <div id="historyRows" class="scroll"></div>
+        <p class="sub">
+          Compare <a href="fiscal-history.csv" download>all monthly entries</a> and
+          <a href="fiscal-checks.csv" download>historical checks</a> with the
+          <a href="../inputs/cbi_budget.csv" download>original cumulative figures</a>.
+        </p>
+      </details>
+    </section>
     <section>
       <h2>Can operators cover their costs?</h2>
       <p class="sub">
@@ -577,8 +635,8 @@
       <p class="keys" id="downloads"></p>
     </details>
     <footer>
-      National transition study v1 · Constant USD · Map adapted from geoBoundaries and Wikimedia Commons, CC0,
-      2022. Boundaries are illustrative.
+      National transition study v1.1 · Constant model USD and historical IQD · Map adapted from geoBoundaries
+      and Wikimedia Commons, CC0, 2022. Boundaries are illustrative.
     </footer>
   </main>
   <script id="data" type="application/json">
@@ -768,6 +826,173 @@
       }
       locationInfo();
     }
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function cashTiming() {
+      const rows = values(pack, "liquidity"),
+        ledger = rows[0];
+      $("budgetCase").textContent = year + " · " + pack + " · " + scenario;
+      const calendars = [
+        "Model schedule",
+        "2024 receipts & investment",
+        "2024 receipts, even investment",
+        "2025 receipts & investment",
+        "2025 receipts, even investment",
+      ];
+      table(
+        "liquidity",
+        [
+          "Schedule",
+          "Lowest cash",
+          "Peak unpaid",
+          "Peak month",
+          "Months unpaid",
+          "Beyond ordinary investment",
+        ],
+        rows.map((r, i) => [
+          calendars[i],
+          fmt(r.lowest_cash_m),
+          fmt(r.peak_unpaid_m),
+          months[r.peak_month - 1] || "—",
+          r.unpaid_months,
+          fmt(r.outside_ordinary_m),
+        ]),
+        0,
+      );
+      const peak = Math.max(...rows.map((r) => r.peak_unpaid_m));
+      const worst = rows.findIndex((r) => r.peak_unpaid_m === peak);
+      $("cashFinding").textContent =
+        ledger.closing_unpaid_m > 0
+          ? "Every schedule ends December with $" +
+            fmt(ledger.closing_unpaid_m) +
+            "m unpaid. Changing payment dates alone cannot close the gap."
+          : peak > 0
+            ? "Every schedule clears the bills by December. The largest temporary shortfall is $" +
+              fmt(peak) +
+              "m in " +
+              months[rows[worst].peak_month - 1] +
+              " (" +
+              calendars[worst] +
+              ")."
+            : "All five schedules clear the bills at every month end.";
+      $("openingCash").textContent =
+        "January opens with $" +
+        fmt(ledger.opening_cash_m) +
+        "m in cash and $" +
+        fmt(ledger.opening_unpaid_m) +
+        "m in unpaid bills. Each schedule closes December with $" +
+        fmt(ledger.closing_cash_m) +
+        "m in cash.";
+    }
+    const series = {
+      financing_need: "Financing need",
+      revenue: "Total receipts",
+      oil_mineral: "Oil and mineral receipts",
+      other_receipts: "Other receipts",
+      expense: "Total spending",
+      current: "Current spending",
+      compensation: "Employee compensation",
+      welfare: "Social welfare",
+      maintenance: "Asset maintenance",
+      krg_line: "KRG budget line",
+      investment: "Investment",
+      agriculture: "Agricultural investment",
+      industry: "Industrial investment",
+      transport: "Transport and communications",
+      construction_services: "Construction and services",
+      education: "Education investment",
+      internal_debt_change: "Change in domestic debt",
+      unexplained: "Need less domestic debt change",
+    };
+    for (const [key, label] of Object.entries(series)) $("historyLine").add(new Option(label, key));
+    function budgetHistory() {
+      const key = $("historyLine").value,
+        label = series[key],
+        colors = ["#087269", "#a54a26"];
+      const amounts = D.fiscalHistory.map((r) => r[key + "_m_iqd"] / 1e6);
+      const top = Math.max(0, ...amounts),
+        low = Math.min(0, ...amounts);
+      const x = (i) => 84 + i * 65,
+        y = (n) => 156 - (138 * (n - low)) / (top - low || 1);
+      const text = (x, y, v) => '<text x="' + x + '" y="' + y + '" text-anchor="middle">' + v + "</text>";
+      let plot = "";
+      for (const v of new Set([low, 0, top])) {
+        plot +=
+          text(24, y(v) + 5, fmt(v, 2)) +
+          '<path d="M52 ' +
+          y(v) +
+          'h782" stroke="' +
+          (v === 0 ? "#708985" : "#d3ddd7") +
+          '"/>';
+      }
+      const totals = [];
+      $("historyKey").innerHTML = [2024, 2025]
+        .map((yr, j) => {
+          const data = amounts.slice(j * 12, j * 12 + 12);
+          totals[j] = data.reduce((a, b) => a + b, 0);
+          data.forEach((v, i) => {
+            if (!j) plot += text(x(i), 184, months[i]);
+            plot +=
+              '<rect x="' +
+              (x(i) - 21 + 22 * j) +
+              '" y="' +
+              y(Math.max(v, 0)) +
+              '" width="19" height="' +
+              Math.abs(y(v) - y(0)) +
+              '" fill="' +
+              colors[j] +
+              '"><title>' +
+              months[i] +
+              " " +
+              yr +
+              " · " +
+              fmt(v, 3) +
+              "</title></rect>";
+          });
+          return (
+            '<span><b style="background:' +
+            colors[j] +
+            '"></b>' +
+            yr +
+            " total · IQD " +
+            fmt(totals[j], 3) +
+            " trillion</span>"
+          );
+        })
+        .join("");
+      $("historyChart").innerHTML = plot;
+      $("historyChart").setAttribute("aria-label", label + " in 2024 and 2025, trillion Iraqi dinars");
+      const maximum = Math.max(...amounts.slice(12));
+      const i = amounts.indexOf(maximum, 12);
+      $("historySummary").textContent =
+        label +
+        " changed by " +
+        delta(totals[1] - totals[0], 3) +
+        " trillion IQD from 2024 to 2025. The highest monthly figure in 2025 was " +
+        fmt(maximum, 3) +
+        " trillion IQD in " +
+        months[i - 12] +
+        ".";
+      const checks = D.fiscalChecks.filter((c) => c.line === key && c.monthly_mae_m_iqd !== null);
+      $("historyError").textContent = checks.length
+        ? "Using 2024 to estimate 2025, the average absolute monthly error was IQD " +
+          fmt(checks[0].monthly_mae_m_iqd / 1e6, 2) +
+          " trillion with equal instalments and IQD " +
+          fmt(checks[1].monthly_mae_m_iqd / 1e6, 2) +
+          " trillion repeating each month. One year is too short to establish a seasonal pattern."
+        : "";
+      table(
+        "historyRows",
+        ["Month", "2024", "2025", "Change"],
+        months.map((m, i) => [
+          m,
+          fmt(amounts[i], 4),
+          fmt(amounts[i + 12], 4),
+          delta(amounts[i + 12] - amounts[i], 4),
+        ]),
+      );
+    }
+    $("historyLine").onchange = budgetHistory;
+    budgetHistory();
     function trend() {
       const [field, label, factor, unit, digits] = fields.find((x) => x[0] === $("measure").value);
       const s1 = values(pack, "annual", true).map((r) => r[field] * factor),
@@ -854,6 +1079,14 @@
         "Visitor slump": "Funded tourism projects lose 65% of visitor demand in 2030–34.",
         "Cost pressure": "Installation costs rise 28% and service performance falls 25%.",
         "Lower fertility": "Annual births are 1.6% of residents. Net migration is −0.2%.",
+        "Lower public oil receipts":
+          "From " +
+          P.shock_start +
+          " through " +
+          P.shock_end +
+          ", oil payments to the treasury stay " +
+          fmt((1 - D.receiptFactor) * 100, 2) +
+          "% below baseline. This uses the size of the 2024–25 decline in federal oil and mineral receipts. Crude exports stay fixed. Firms retain the difference.",
         "Combined stress":
           "Oil, water and visitor shocks in 2030–34 coincide with rapid AI adoption and higher capital costs.",
       };
@@ -982,6 +1215,7 @@
         : pack === "Continuation"
           ? "The full ceiling stays with existing work."
           : "All requested applications fit the annual inputs.";
+      cashTiming();
       trend();
       $("public").textContent =
         "Public obligations total $" +
@@ -1119,6 +1353,10 @@
         "storage",
         "cooling",
         "historical",
+        "fiscal-history",
+        "fiscal-checks",
+        "liquidity",
+        "payment-timing",
       ]
         .map((k) => '<a href="' + k + '.csv" download>' + k + ".csv</a>")
         .join("") + '<a href="receipt.json">receipt.json</a>';

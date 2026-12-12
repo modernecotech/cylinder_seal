@@ -19,6 +19,43 @@ All model money is in constant USD millions unless marked otherwise. Multiply IQ
 - The dollar account starts with gross reserves. Add crude, other exports, services and net primary and secondary receipts. Deduct import payments and prior external shortfalls. A negative result is a required external financing amount. The programme cannot spend negative reserves. It holds new bids after a year-end financing breach. Gross imports include imported capital net of displaced legacy inputs, upkeep imports, licences, visitor commissions and the food balance. Imports which the trade accounts miss are unknown. Net capital movements and currency repricing are outside this screen.
 - Value added plus imports equals private and public final use, gross investment, exports and the opening statistical difference. The model adjusts the opening GDP level for crude receipts, visitor exports, import changes and additional AI output. A fixed final demand assumption treats additional local supply as replacing imports. Sales, household transfers, wages and taxes do not enter again. This is an aggregate supply-use bridge. Product-level intermediate transactions, real price responses, displaced private output and inventory accounts require a supply-use table.
 
+## Federal budget replay and payment dates
+
+### What was reported
+
+The [Central Bank of Iraq annual bulletins](https://cbi.iq/page/142) for [2024](https://cbi.iq/static/uploads/up/file-178902674077067.pdf) and [2025](https://cbi.iq/static/uploads/up/file-178928577587683.pdf) provide the [monthly source table](inputs/cbi_budget.csv). All amounts are nominal millions of Iraqi dinars. Read each year-to-date column as a cumulative flow starting in January. Subtract the previous observation within that calendar year. Changes can include corrections to earlier months. They cannot identify the date an invoice fell due or a payment reached a household.
+
+| Table | Fields taken from the bulletin | Accounting treatment |
+|---|---|---|
+| 31 | Receipts, spending, signed balance | Receipts less spending must equal the balance. Positive financing need is its negative. |
+| 32 | Oil and mineral receipts | Other receipts are the difference from total receipts. Revisions can drive this difference below zero. |
+| 33 | Kurdistan Regional Government line | Already in federal spending. Keep separate from the assumed KRI own resources. December 2024 revises the cumulative line down by IQD 2.327 trillion. The cause remains unknown. |
+| 34 | Employee compensation, asset maintenance, social welfare and total current spending | The other current lines remain a residual. These classifications differ from the model's protected salary and pension commitments. |
+| 35 | Agriculture, industry, transport and communications, construction and services, education, total investment | Sector amounts must sum to investment. Current spending plus investment must equal total spending. |
+| 36 | Internal public debt outstanding | Stock at each month end. Start with December 2023 debt and carry the December 2024 stock into 2025. Compare the total across the change in instrument classifications. |
+
+The 2025 bulletin repeats the 2024 totals for receipts, spending and debt. The replay checks all three. The [2025 economic report, table 18](https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=41) gives provisional annual figures in IQD billions excluding repayment of government obligations. The 2025 spending figure there exceeds the bulletin by IQD 75 million. The check retains the difference. Both publications draw on the same reporting system. They offer a transcription and coverage check, with no independent audit.
+
+The IMF and CBI estimates for 2024 use different coverage and vintages. Keep the IMF deficit of IQD 15 trillion in the original baseline. Do not treat its difference from the bulletin's IQD 9.753 trillion as a prediction error or as available cash. In 2025, the bulletin's deficit of IQD 17.043 trillion exceeds the increase in domestic public debt by IQD 9.578 trillion. The column `unexplained_m_iqd` records this difference. Cash balances, external borrowing, arrears, valuation and coverage would have to be reconciled before attributing it.
+
+The historical test uses only 2024 to estimate 2025. The first rule divides each annual amount by twelve. The second repeats the amount for each corresponding month. Report annual estimate minus outturn and mean absolute monthly error for both. The comparison uses published vintages retrospectively. It cannot establish which figures would have been available to a planner at the time. A blank monthly error marks an annual publication check.
+
+To check the transcription against original files, download the two bulletins linked above. With Poppler's `pdftotext` available, run `python3 -B check_bulletins.py 2024.pdf 2025.pdf`. This optional check pins both PDF hashes and compares every numeric field across all 24 rows. A revised source or a changed extraction layout may need manual inspection. Generating the study needs neither Poppler nor the PDFs.
+
+### When money arrives
+
+`payment-timing.csv` retests each simulated central ledger year in USD millions. The first schedule reproduces the monthly ledger. For each historical year, apply that year's **shares** of annual receipts to model revenue. In the paired schedule, also apply its investment shares to ordinary capital. In the even schedule, pay ordinary capital in equal instalments. Ordinary capital is gross public investment less Baghdad rail capital and the entire portfolio ceiling, including unallocated legacy funds. All other bills keep their original dates.
+
+Carry the model's opening cash and unpaid bills into each test. Cash less unpaid bills changes by receipts plus net borrowing less obligations due. Net borrowing keeps the ledger's monthly gross borrowing less principal. A positive closing position becomes cash available in the next month. A negative one becomes unpaid bills. The increase in unpaid bills first delays ordinary investment due that month. The excess is reported as new delays outside ordinary investment. It does not identify which individual supplier or service went unpaid.
+
+Every schedule must preserve annual receipts, obligations, ordinary investment and both December balances. `liquidity.csv` shows the largest end-month unpaid stock, its first peak month, months with a positive stock and the sum of new delays beyond ordinary investment. Never sum unpaid stocks across months. There is no extra borrowing, interest on delayed bills, rescheduling cost or feedback into production in this timing diagnostic. It tests payment risk under assumed dates. A late supplier payment could disrupt output even if cleared before December.
+
+### When the treasury receives less
+
+The **Lower public oil receipts** scenario changes the main ledger. Divide 2025 oil and mineral receipts (108,412,262 million IQD) by their 2024 level (125,285,097 million IQD). Apply this factor to public oil receipts in each of 2030–34, without compounding. National crude sales stay at the reference level. Firms retain the reduction in payments to the centre. Borrowing, the buffer, arrears, interest, investment holds and subsequent recovery follow the ordinary rules. The shock suspends the hypothetical citizen distribution.
+
+Using a nominal federal change as a scale for a real oil remittance shock, attributing the difference to firms and holding it for five years are explicit stress assumptions. This experiment makes no claim about the cause, duration or destination of the actual decline. The separate **Oil disruption** case reduces both public receipts and export earnings.
+
 ## Admission and operations
 
 The [register](inputs/industries.csv) expresses physical units, installation jobs, service positions, lab hours, annual GWh and m³ and installed tonnes **per $1m of reference capital**. Negative electricity or water means demand avoided, except for PV generation. Market limits are maximum active reference capital in $m. Fees and upkeep are annual shares. Life and training time are years. The cooling and storage recipe overwrites placeholders in the register from [technology.json](inputs/technology.json) before each bid.
