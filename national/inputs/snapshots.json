@@ -1,0 +1,64 @@
+{
+  "revisions": {
+    "EcoCollect": "789f270c2be3e88f5a4effcc25c1ab099c02bd29",
+    "OpenSourceDataCentre": "05eb0eefd3229a198e62c45b32e2d651fee95673",
+    "OpenSourceRail": "3c38a3a038d670aa7ca9a96e6aeca4a5f641f928",
+    "platform-automation": "50be83676cc14f6345f09f4ff64ced52028e273c"
+  },
+  "sources": {
+    "EcoCollect/studies/city-twins-r2/data/baghdad-station.json": "18aac048d28fd9a9a6f8402bac41be8036920e4d2d4c9a8852c8ebb004486003",
+    "EcoCollect/studies/city-twins-r2/results/baghdad-integrated.csv": "54a3fbfe234c6afa0a05e3f905dc72f01d56476af142b5fff2083ec1063e3854",
+    "EcoCollect/studies/city-twins-r2/data/baghdad-weather.json": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064",
+    "EcoCollect/national/technology.json": "7c936cbd7f9bee423cb67ce6d31e87002545e0491f170c82cb9c93395a6b8d43",
+    "EcoCollect/national/physical.py": "2fb7fb1d458bb4f2b648ee21790a43fa9236e1645d7fd8248f4332f0807628a4",
+    "OpenSourceDataCentre/data/ai-ready/iraq-workload.json": "23c7ecc75c7b952a735e031073130e9f78be85e8cad29c33e2f5f5d43e1576eb",
+    "OpenSourceDataCentre/data/country-profiles/iraq-example.json": "12007c20213d0370fd8292744291fa9154d96eef5fa20dc648ce319e03c9f18e",
+    "OpenSourceDataCentre/scripts/iraq_workload.py": "c6912f8f3cec9153db1e2411cea71358347485b5a4c4653d6b296f70f3ee936c",
+    "platform-automation/execution_receipts/transition.py": "a83f2d3947bc6e1bc4ae9e07d91409db00fcaa04361a8484da2e739b12aad4c0",
+    "OpenSourceRail/cities/Baghdad/metropolitan-network.json": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47",
+    "OpenSourceRail/cities/Baghdad/national_reference.py": "8729765db9d36f6dbd139d5fa4ddbdb02a0d051ab35fd7e109a65db7d946a0ae",
+    "EcoCollect/studies/city-twins-r2/metropolitan/inputs/rail.json": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47"
+  },
+  "snapshots": {
+    "stations.json": {
+      "source": "EcoCollect/studies/city-twins-r2/data/baghdad-station.json",
+      "sha256": "18aac048d28fd9a9a6f8402bac41be8036920e4d2d4c9a8852c8ebb004486003"
+    },
+    "city.csv": {
+      "source": "EcoCollect/studies/city-twins-r2/results/baghdad-integrated.csv",
+      "sha256": "4b9ac20984e7160c18632d8082d93362fbebd26110e4b833aa46a20441e1e45b"
+    },
+    "weather.json": {
+      "source": "EcoCollect/studies/city-twins-r2/data/baghdad-weather.json",
+      "sha256": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064"
+    },
+    "technology.json": {
+      "source": "EcoCollect/national/technology.json",
+      "sha256": "7c936cbd7f9bee423cb67ce6d31e87002545e0491f170c82cb9c93395a6b8d43"
+    },
+    "physical.py": {
+      "source": "EcoCollect/national/physical.py",
+      "sha256": "2fb7fb1d458bb4f2b648ee21790a43fa9236e1645d7fd8248f4332f0807628a4"
+    },
+    "workload.json": {
+      "source": "OpenSourceDataCentre/data/ai-ready/iraq-workload.json",
+      "sha256": "23c7ecc75c7b952a735e031073130e9f78be85e8cad29c33e2f5f5d43e1576eb"
+    },
+    "site.json": {
+      "source": "OpenSourceDataCentre/data/country-profiles/iraq-example.json",
+      "sha256": "12007c20213d0370fd8292744291fa9154d96eef5fa20dc648ce319e03c9f18e"
+    },
+    "iraq_workload.py": {
+      "source": "OpenSourceDataCentre/scripts/iraq_workload.py",
+      "sha256": "c6912f8f3cec9153db1e2411cea71358347485b5a4c4653d6b296f70f3ee936c"
+    },
+    "transition.py": {
+      "source": "platform-automation/execution_receipts/transition.py",
+      "sha256": "a83f2d3947bc6e1bc4ae9e07d91409db00fcaa04361a8484da2e739b12aad4c0"
+    },
+    "rail.json": {
+      "source": "OpenSourceRail/cities/Baghdad/metropolitan-network.json",
+      "sha256": "bbec54e2848c783c1a1e9197850b18eedb3a5e55bd6ddaa0b0b286980505d1c6"
+    }
+  }
+}

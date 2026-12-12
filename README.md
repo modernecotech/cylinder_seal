@@ -1,6 +1,8 @@
 # Cylinder Seal
 
-Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. Start with one public investment or civic-work commitment. Compare its funding, operating cost and expected benefit, then trace which assumptions and records support the decision.
+Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. The [Iraq national transition study](national/README.md) compares seven uses of the same investment ceiling across 25 years. Explore the governorate map, household budgets, employment, service continuity, imports and resource constraints. The study includes the full proposed Baghdad railway and city service account once.
+
+[National programme and evidence priorities](national/PROGRAMME.md) · [Model assumptions and accounting](national/METHODS.md) · [Source register](national/inputs/sources.json)
 
 The project proposes ways to turn oil income and domestic production into services, wages and citizen dividends. Its pilot-grade software tests investment, taxation, credit, settlement and benefit accounting under stated assumptions. National adoption, official monetary infrastructure and independently validated economic forecasts remain outside the demonstrated scope.
 

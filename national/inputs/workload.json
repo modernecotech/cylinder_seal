@@ -1,0 +1,12 @@
+{
+  "contract": "iraq.transition/1",
+  "status": "assumed",
+  "coverage": "Iraq shared AI services 2027–51, outside Baghdad records host",
+  "pue": 1.55,
+  "it_kwh_per_user_year": 95,
+  "support_usd_per_user_year": 80,
+  "imported_licence_usd_per_user_year": 65,
+  "training_usd_per_new_user": 180,
+  "max_facility_gwh_year": 850,
+  "availability": 0.95
+}

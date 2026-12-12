@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iraq • National transition workbench</title>
+  <style>
+    :root {
+      --paper: #f5f4ee;
+      --ink: #122e32;
+      --muted: #536b6b;
+      --rule: #d3ddd7;
+      --sea: #08675e;
+      --copper: #a54a26;
+      --card: #fffefa;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main,
+    .top {
+      width: min(1310px, 94%);
+      margin: auto;
+    }
+    header {
+      background: #0f3437;
+      color: white;
+    }
+    .top,
+    .spread,
+    nav,
+    .scale {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .top {
+      min-height: 56px;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+    }
+    nav a {
+      color: #e2eee6;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    h1 {
+      font-size: clamp(32px, 3.6vw, 53px);
+    }
+    h2 {
+      font-size: 29px;
+    }
+    h3 {
+      font-size: 17px;
+    }
+    .intro {
+      padding: 26px 0 21px;
+      align-items: flex-end;
+    }
+    .intro p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .flag {
+      color: #884020;
+      background: #f7e8d9;
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 22px;
+      padding: 17px 21px;
+      background: #e4ece7;
+      border: 1px solid #d0dcd4;
+      border-radius: 9px;
+    }
+    label,
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    select {
+      background: var(--card);
+      border: 1px solid #a6bbb3;
+      border-radius: 5px;
+      padding: 7px 10px;
+      max-width: 100%;
+    }
+    .controls select {
+      display: block;
+      width: 100%;
+      font-weight: 550;
+      margin-top: 4px;
+      letter-spacing: 0;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--sea);
+      cursor: pointer;
+      margin: 7px 0 0;
+    }
+    output {
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .scale {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.15;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    section,
+    details,
+    .panel {
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 21px;
+      min-width: 0;
+    }
+    section,
+    details {
+      margin-bottom: 17px;
+      scroll-margin-top: 12px;
+    }
+    .sub,
+    small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .sub {
+      margin-top: 6px;
+    }
+    .map {
+      background: linear-gradient(156deg, #fdfcf6, #edf2eb);
+      position: relative;
+    }
+    #map {
+      display: block;
+      width: 100%;
+      height: 360px;
+      margin: 4px 0;
+    }
+    path[role] {
+      cursor: pointer;
+      stroke: #fffefa;
+      stroke-width: 1.1;
+    }
+    path[role]:hover,
+    path[role]:focus,
+    path.selected {
+      outline: none;
+      stroke: #122e32;
+      stroke-width: 2.2;
+    }
+    #map text {
+      pointer-events: none;
+      fill: #112e31;
+      stroke: #f9faf6;
+      stroke-width: 3px;
+      paint-order: stroke;
+      stroke-linejoin: round;
+      font: 600 13px system-ui;
+    }
+    #mapflag {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    #ramp {
+      display: flex;
+      height: 9px;
+      width: 34%;
+      gap: 2px;
+    }
+    #ramp i {
+      flex: 1;
+    }
+    #location {
+      border-top: 1px solid #cadad0;
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+    #location select {
+      padding: 5px;
+      font-weight: 600;
+    }
+    a {
+      color: var(--sea);
+      text-underline-offset: 3px;
+    }
+    .outcome {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding: 12px 0;
+      gap: 6px;
+    }
+    .outcome strong {
+      text-align: right;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .outcome span:last-child {
+      text-align: right;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .pos {
+      color: var(--sea);
+    }
+    .neg {
+      color: var(--copper);
+    }
+    #metrics {
+      margin: 10px 0 14px;
+    }
+    #notice {
+      font-size: 14px;
+      padding: 12px 14px;
+      color: #804725;
+      background: #fbf1e6;
+      border-left: 3px solid #c97c44;
+    }
+    .scroll {
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      white-space: nowrap;
+      margin-top: 15px;
+    }
+    th,
+    td {
+      padding: 11px;
+      text-align: right;
+      border-bottom: 1px solid var(--rule);
+    }
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    tr.active {
+      background: #e0eee7;
+    }
+    td button {
+      padding: 0;
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .track {
+      display: flex;
+      border-radius: 4px;
+      overflow: hidden;
+      height: 16px;
+      margin: 18px 0 10px;
+      background: #e7ece5;
+    }
+    .keys {
+      display: flex;
+      gap: 8px 22px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .keys b {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    #trend {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      margin: 15px 0;
+    }
+    #trend text {
+      font: 13px system-ui;
+      fill: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    p + p,
+    details p {
+      margin-top: 10px;
+    }
+    #sources p {
+      font-size: 14px;
+      max-width: 980px;
+    }
+    pre {
+      white-space: pre-wrap;
+      max-height: 340px;
+      overflow: auto;
+      background: #edf3ef;
+      padding: 14px;
+    }
+    footer {
+      padding: 10px 0 45px;
+      color: var(--muted);
+    }
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls > div {
+        grid-column: 1/-1;
+      }
+      #map {
+        height: 335px;
+      }
+      .top {
+        padding: 10px 0;
+      }
+    }
+    @media (max-width: 570px) {
+      body {
+        font-size: 14px;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      section,
+      details,
+      .panel,
+      .controls {
+        padding: 14px;
+      }
+      .outcome strong {
+        font-size: 15px;
+      }
+      .outcome span:last-child {
+        font-size: 12px;
+      }
+      #map {
+        height: 305px;
+      }
+      h2 {
+        font-size: 25px;
+      }
+      .grid {
+        gap: 12px;
+      }
+      .intro {
+        padding: 18px 0;
+      }
+      .sub {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+          <g stroke="#9bd7b5" stroke-width="2" fill="none">
+            <circle cx="15" cy="15" r="13" />
+            <path d="M8 9h14m-14 6h14M8 21h14M11 9v6m8 0v6" />
+          </g></svg
+        >Cylinder Seal <span style="opacity: 0.55">/</span> Iraq
+      </div>
+      <nav>
+        <a href="#compare">Compare</a><a href="#accounts">Accounts</a><a href="#evidence">Evidence</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="spread intro">
+      <div>
+        <h1>Iraq’s economic transition</h1>
+        <p id="lead"></p>
+      </div>
+      <span class="flag">Scenario study · No forecast or funding approval</span>
+    </div>
+    <div class="controls">
+      <label>Investment package<select id="pack"></select></label>
+      <label>Scenario<select id="scenario"></select></label>
+      <div>
+        <div class="scale"><label for="year">Policy year</label><output id="date" for="year"></output></div>
+        <input id="year" type="range" min="2027" max="2051" value="2035" />
+        <div class="scale" id="ends"></div>
+      </div>
+    </div>
+    <p class="sub" id="context"></p>
+    <div class="grid">
+      <div class="panel map">
+        <div class="spread">
+          <h2>Across Iraq</h2>
+          <select id="indicator" aria-label="Map measure">
+            <option value="allocation_m">New capital · $m</option>
+            <option value="net_jobs">Jobs vs continuation</option>
+            <option value="water_change_mm3">Water change · Mm³</option>
+            <option value="load_change_gwh">Load change · GWh</option>
+            <option value="service_transfer_m">Service transfers · $m</option>
+            <option value="incremental_tax_m">Tax receipts · $m</option>
+            <option value="vulnerability">Climate vulnerability</option>
+          </select>
+        </div>
+        <svg id="map" viewBox="-12 -3 475 452" aria-label="Governorates on the 2024 census basis"></svg>
+        <div id="mapflag"></div>
+        <div id="location">
+          <div class="spread">
+            <select id="area" aria-label="Reporting area"></select
+            ><strong id="local"></strong>
+          </div>
+          <p class="sub" id="detail"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="spread">
+          <h2>National outcomes</h2>
+          <span class="eyebrow" id="stamp"></span>
+        </div>
+        <p class="sub">Annual level and change from continuation under the same conditions.</p>
+        <div id="metrics"></div>
+        <div id="notice" role="status"></div>
+      </div>
+    </div>
+    <section id="compare">
+      <h2>One budget, seven choices</h2>
+      <p class="sub">
+        Select a row to explore it. Changes are relative to continuation. Bill relief is shown per person per
+        year. Job counts are positions in the selected year.
+      </p>
+      <div class="scroll" id="table"></div>
+      <div id="budget"></div>
+      <p class="sub" id="reason"></p>
+      <details style="margin: 16px 0 0">
+        <summary>Compare the entire 25 years</summary>
+        <p class="sub">
+          Undiscounted differences from continuation. Joint years count years with lower water and power
+          demand and a higher share of electricity served. This test gives no weight to cost, equity or
+          affordability. The screen records the first type of gap in order of severity.
+        </p>
+        <div id="longrun" class="scroll"></div>
+      </details>
+    </section>
+    <section>
+      <div class="spread">
+        <h2>Through the transition</h2>
+        <select id="measure" aria-label="Trend measure"></select>
+      </div>
+      <svg id="trend" viewBox="0 0 850 180" aria-label="Annual comparison with continuation"></svg>
+      <div class="keys" id="trendkey"></div>
+      <p class="sub" id="stress"></p>
+    </section>
+    <section id="accounts">
+      <h2>Who gains, and what stays unfunded?</h2>
+      <p id="public"></p>
+      <div class="scroll" id="people"></div>
+      <p class="sub" id="wages"></p>
+      <p class="sub">
+        The care case overlaps other households and carries no population weight. Work gain deducts taxes,
+        benefit withdrawal, travel and care from a hypothetical extra working year at 10% of the assumed wage.
+      </p>
+    </section>
+    <section>
+      <h2>Can operators cover their costs?</h2>
+      <p class="sub">
+        USD millions per year. The last column includes tax and an annual replacement provision. Negative
+        amounts require a different price, design or funding decision.
+      </p>
+      <div class="scroll" id="firms"></div>
+      <p id="services"></p>
+      <p class="sub" id="baghdad"></p>
+    </section>
+    <details>
+      <summary>Storage options and qualification</summary>
+      <div id="batteries" class="scroll"></div>
+      <p class="sub">
+        Levelised service cost includes charging, heat derating and upkeep. Thermal storage supplies cooling
+        only. Qualification here is a modelling permission. All local product claims still require testing.
+      </p>
+    </details>
+    <details>
+      <summary>Opening accounts and unexplained differences</summary>
+      <p>
+        These are starting values for the study. Base years and original units appear in the source register.
+        A positive difference between spending and income still needs an explanation.
+      </p>
+      <div class="scroll" id="opening"></div>
+    </details>
+    <details id="evidence">
+      <summary>Evidence, uncertainty and limits</summary>
+      <p>
+        Each run holds the 2024 economic structure in constant dollars at the start of 2027. The budget is
+        central government plus an assumed balanced KRI supplement. Unknown regional trade and finance remain
+        material. The map uses 18 census reporting groups. For the combined Sulaymaniyah and Halabja area, the
+        higher UNDP index weights cooling and food investment. Both scores are shown when the area is
+        selected. Location weights and household examples are synthetic.
+      </p>
+      <p id="errors"></p>
+      <div id="sources"></div>
+      <h3>Input register</h3>
+      <pre id="raw"></pre>
+    </details>
+    <details>
+      <summary>Download accounts and reproduce the study</summary>
+      <p>
+        The full offline folder includes these CSV tables and the replay receipt. For the method and model
+        commands see the <a href="../README.md">study guide</a>.
+      </p>
+      <p class="keys" id="downloads"></p>
+    </details>
+    <footer>
+      National transition study v1 · Constant USD · Map adapted from geoBoundaries and Wikimedia Commons, CC0,
+      2022. Boundaries are illustrative.
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    @@BUNDLE@@
+  </script>
+  <script>
+    "use strict";
+    const D = JSON.parse(document.getElementById("data").textContent),
+      P = D.policy,
+      $ = (id) => document.getElementById(id);
+    const fmt = (n, nf = 1) =>
+      n.toLocaleString("en-US", { minimumFractionDigits: nf, maximumFractionDigits: nf });
+    const delta = (v, n = 1) =>
+      Math.abs(v) < 0.5 * 10 ** -n ? "—" : (v > 0 ? "+" : "−") + fmt(Math.abs(v), n);
+    const esc = (x) =>
+      String(x)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    function options(id, list, value) {
+      for (const k of list) $(id).add(new Option(k, k));
+      $(id).value = value;
+    }
+    const packages = Object.keys(P.packages);
+    options("pack", packages, "Mixed");
+    options("scenario", Object.keys(P.scenarios), "Central");
+    options("area", Object.keys(D.paths).sort(), "Baghdad");
+    $("lead").textContent =
+      "Compare how Iraq could use $" +
+      (P.annual_ceiling_m === 1000 ? "1 billion" : fmt(P.annual_ceiling_m, 0) + " million") +
+      " of existing capital spending each year.";
+    $("year").min = P.start;
+    $("year").max = P.start + P.years - 1;
+    $("ends").innerHTML = "<span>" + P.start + "</span><span>" + $("year").max + "</span>";
+    const fields = [
+      ["income", "Real income / person", 1, "$", 2, 1],
+      ["employment", "People employed", 1, "", 0, 1],
+      ["access", "Service access proxy", 100, "%", 2, 1],
+      ["financing", "Public financing need", 0.001, "$bn", 3, -1],
+      ["fx", "Import bill", 0.001, "$bn", 3, -1],
+      ["stress", "Water demand / limit", 100, "%", 2, -1],
+      ["reliability", "Electricity served", 100, "%", 2, 1],
+      ["debt", "Public debt", 0.001, "$bn", 2, -1],
+      ["load", "Electricity demand", 0.001, "TWh", 2, -1],
+      ["arrears", "Arrears", 0.001, "$bn", 2, -1],
+      ["reserves", "FX reserves", 0.001, "$bn", 2, 1],
+      ["va", "Domestic value added", 0.001, "$bn", 2, 1],
+      ["per_person", "Bill relief / person", 1, "$", 2, 1],
+      ["service_gap", "Unpaid services", 0.001, "$bn", 3, -1],
+    ];
+    for (const [key, label, scale, unit] of fields) $("measure").add(new Option(label + " " + unit, key));
+    $("measure").value = "reliability";
+    let data, base, reg, current, year, scenario, pack;
+    function values(pkg, key, all = false) {
+      const rows = D.runs[scenario][pkg][key] || [],
+        keys = D.columns[key];
+      return rows
+        .filter((r) => all || r[0] === year)
+        .map((r) => Object.fromEntries(keys.map((k, i) => [k, r[i]])));
+    }
+    function table(id, headers, rows, active = -1) {
+      $(id).innerHTML =
+        "<table><thead><tr>" +
+        headers.map((k) => "<th>" + k + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (r, i) =>
+              '<tr class="' +
+              (i === active ? "active" : "") +
+              '">' +
+              r.map((c) => "<td>" + c + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table>";
+    }
+    function locationInfo() {
+      const r = reg.find((r) => r.area === $("area").value),
+        b = values("Continuation", "regions").find((x) => x.area === r.area);
+      $("local").textContent = "$" + fmt(r.allocation_m) + "m invested";
+      $("detail").textContent =
+        delta(r.net_jobs - b.net_jobs, 0) +
+        " jobs · $" +
+        fmt(r.service_transfer_m) +
+        "m in service transfers · " +
+        fmt(r.residents_2024 / 1e6, 2) +
+        "m residents in 2024. " +
+        (r.account === "KRI" ? "Kurdistan Region. " : "") +
+        (r.area === "Sulaymaniyah" ? "Includes Halabja. " : "") +
+        "UNDP index · " +
+        D.climate
+          .filter((x) => x.area === r.area)
+          .map((x) => x.governorate + " " + fmt(x.cvi, 3))
+          .join(" / ") +
+        ". Modelled allocation.";
+      for (const el of $("map").querySelectorAll("path"))
+        el.classList.toggle("selected", el.dataset.name === r.area);
+    }
+    function map() {
+      const k = $("indicator").value,
+        ref = values("Continuation", "regions"),
+        vals = reg.map((r, i) => r[k] - (k === "net_jobs" ? ref[i][k] : 0));
+      const low = Math.min(0, ...vals),
+        hi = k === "vulnerability" ? 1 : Math.max(0, ...vals);
+      const colors =
+        low < 0
+          ? [
+              "#a24c26",
+              "#ca8356",
+              "#edbb8b",
+              "#f5e0c1",
+              "#e5e7d7",
+              "#abd2bb",
+              "#68ad98",
+              "#2f857a",
+              "#095854",
+            ]
+          : ["#dae9dc", "#bcdac6", "#94c7ae", "#69ae99", "#439481", "#22796f", "#125e5a", "#0b4848"];
+      const color = (n) =>
+        colors[
+          low < 0
+            ? Math.round(4 + (4 * n) / Math.max(hi, -low))
+            : Math.round(((colors.length - 1) * n) / (hi || 1))
+        ];
+      let labels = "";
+      $("map").innerHTML =
+        reg
+          .map((r, i) => {
+            const [pt, path] = D.paths[r.area],
+              txt = r.area + " " + fmt(vals[i], 2);
+            if (
+              [
+                "Anbar",
+                "Basra",
+                "Erbil",
+                "Nineveh",
+                "Baghdad",
+                "Muthanna",
+                "Najaf",
+                "Diyala",
+                "Dhi Qar",
+                "Kirkuk",
+              ].includes(r.area)
+            )
+              labels +=
+                '<text text-anchor="middle" x="' +
+                pt[0] +
+                '" y="' +
+                (pt[1] + 3) +
+                '">' +
+                esc(r.area) +
+                "</text>";
+            return (
+              '<path role="button" tabindex="0" data-name="' +
+              esc(r.area) +
+              '" aria-label="' +
+              esc(txt) +
+              '" fill="' +
+              color(vals[i]) +
+              '" d="' +
+              esc(path) +
+              '"><title>' +
+              esc(txt) +
+              "</title></path>"
+            );
+          })
+          .join("") + labels;
+      $("mapflag").innerHTML =
+        fmt(low < 0 ? -Math.max(hi, -low) : 0, 1) +
+        '<div id="ramp">' +
+        colors.map((x) => '<i style="background:' + x + '"></i>').join("") +
+        "</div>" +
+        fmt(Math.max(hi, -low), 1);
+      for (const el of $("map").querySelectorAll("path")) {
+        el.onclick = () => {
+          $("area").value = el.dataset.name;
+          locationInfo();
+        };
+        el.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            el.onclick();
+          }
+        };
+      }
+      locationInfo();
+    }
+    function trend() {
+      const [field, label, factor, unit, digits] = fields.find((x) => x[0] === $("measure").value);
+      const s1 = values(pack, "annual", true).map((r) => r[field] * factor),
+        s2 = values("Continuation", "annual", true).map((r) => r[field] * factor);
+      const top = Math.max(...s1, ...s2),
+        low = Math.min(...s1, ...s2),
+        x = (i) => 105 + (710 * i) / (s1.length - 1),
+        y = (n) => 145 - ((n - low) * 120) / (top - low || 1);
+      const line = (data, color, dash) =>
+        '<polyline fill="none" stroke="' +
+        color +
+        '" stroke-width="3" stroke-dasharray="' +
+        dash +
+        '" points="' +
+        data.map((n, i) => x(i) + "," + y(n)).join(" ") +
+        '"/>';
+      const t = (x, y, n) => '<text x="' + x + '" y="' + y + '">' + n + "</text>";
+      let axes = "";
+      for (let i = 0; i < s1.length; i += 4) axes += t(x(i) - 16, 170, P.start + i);
+      for (const n of new Set([top, (top + low) / 2, low]))
+        axes += t(1, y(n) + 4, fmt(n, digits)) + '<path d="M105 ' + y(n) + 'h712" stroke="#d0dbd5"/>';
+      const j = year - P.start;
+      $("trend").innerHTML =
+        axes +
+        line(s1, "#087269", "none") +
+        line(s2, "#ac643c", "5 5") +
+        '<path stroke="#84958a" d="M' +
+        x(j) +
+        ' 12v136"/><circle cx="' +
+        x(j) +
+        '" cy="' +
+        y(s1[j]) +
+        '" r="6" fill="#087269"/>';
+      $("trendkey").innerHTML =
+        '<span><b style="background:#087269"></b>' +
+        esc(pack) +
+        " · " +
+        fmt(s1[j], digits) +
+        " " +
+        unit +
+        '</span><span><b style="background:#ac643c"></b>Continuation · ' +
+        fmt(s2[j], digits) +
+        " " +
+        unit +
+        "</span>";
+      const alternatives = Object.keys(P.scenarios)
+        .slice(1)
+        .map((s) => [s, D.runs[s][pack].annual[j][D.columns.annual.indexOf(field)] * factor]);
+      const ref = D.runs.Central[pack].annual[j][D.columns.annual.indexOf(field)] * factor;
+      alternatives.sort((a, b) => Math.abs(b[1] - ref) - Math.abs(a[1] - ref));
+      const [name, val] = alternatives[0];
+      $("stress").textContent =
+        Math.abs(val - ref) < 0.00001
+          ? "No change in this measure across the tested scenarios for this year."
+          : "Largest change from the central case in " +
+            year +
+            " comes from “" +
+            name +
+            "” (" +
+            delta(val - ref, digits) +
+            " " +
+            (unit === "%" ? "percentage points" : unit) +
+            "). These scenarios have no assigned probabilities.";
+    }
+    function render() {
+      pack = $("pack").value;
+      year = +$("year").value;
+      scenario = $("scenario").value;
+      $("date").value = year;
+      $("stamp").textContent = year + " · " + pack;
+      const settings = {
+        Central:
+          "Reference assumptions apply throughout. All packages include the same proposed Baghdad railway.",
+        Drought:
+          "Renewable inflow falls to 54% in 2030–34. The environmental release and abstraction limit remain in place.",
+        "Oil disruption":
+          "Crude exports and public oil receipts fall 43% in 2030–34. Unpaid bills can persist beyond the shock.",
+        "Rapid AI":
+          "Adoption rises towards 85% over ten years, subject to a shared power limit. Review and error correction still take time.",
+        "Worker ownership":
+          "Employees receive 35% of qualifying cash after costs, debt, tax, renewal, reinvestment and reserves.",
+        "Commercial screen":
+          "Reject new proposals if full utilisation cannot cover operating costs and replacement without support.",
+        "Visitor slump": "Funded tourism projects lose 65% of visitor demand in 2030–34.",
+        "Cost pressure": "Installation costs rise 28% and service performance falls 25%.",
+        "Lower fertility": "Annual births are 1.6% of residents. Net migration is −0.2%.",
+        "Combined stress":
+          "Oil, water and visitor shocks in 2030–34 coincide with rapid AI adoption and higher capital costs.",
+      };
+      $("context").textContent = settings[scenario];
+      data = packages.map((k) => values(k, "annual")[0]);
+      current = data[packages.indexOf(pack)];
+      base = data[0];
+      reg = values(pack, "regions");
+      map();
+      const c = current,
+        b = base;
+      $("metrics").innerHTML = fields
+        .slice(0, 7)
+        .map(([k, name, m, u, n, sign]) => {
+          let v = (c[k] - b[k]) * m,
+            change = delta(v, n);
+          return (
+            '<div class="outcome"><span>' +
+            name +
+            "</span><strong>" +
+            (u.startsWith("$") ? "$" : "") +
+            fmt(c[k] * m, n) +
+            u.replace("$", "") +
+            '</strong><span class="' +
+            (v * sign > 0 ? "pos" : v * sign < 0 ? "neg" : "") +
+            '">' +
+            change +
+            (u === "%" && change !== "—" ? " pp" : "") +
+            "</span></div>"
+          );
+        })
+        .join("");
+      $("notice").textContent =
+        c.arrears + c.external_gap + c.service_gap > 0
+          ? "Financing gap · $" +
+            fmt(c.arrears / 1000, 2) +
+            "bn arrears, $" +
+            fmt(c.service_gap / 1000, 2) +
+            "bn unpaid services and $" +
+            fmt(c.external_gap / 1000, 2) +
+            "bn external shortfall."
+          : c.operating_gap > 0
+            ? "Operators need $" +
+              fmt(c.operating_gap) +
+              "m this year to cover running costs. No public rescue is assumed."
+            : "No current operating shortfall in the funded portfolio. Check replacement costs and outstanding public debt below.";
+      table(
+        "table",
+        [
+          "Package",
+          "Capital $m",
+          "Jobs Δ",
+          "Bill relief Δ $",
+          "Financing Δ $m",
+          "Imports Δ $m",
+          "Load Δ GWh",
+          "Water Δ Mm³",
+        ],
+        data.map((v, i) => [
+          '<button data-index="' + i + '">' + esc(packages[i]) + "</button>",
+          fmt(v.committed),
+          delta(v.employment - b.employment, 0),
+          delta(v.per_person - b.per_person, 2),
+          ...["financing", "fx", "load", "water"].map((k) => delta(v[k] - b[k])),
+        ]),
+        packages.indexOf(pack),
+      );
+      for (const el of $("table").querySelectorAll("button"))
+        el.onclick = () => {
+          $("pack").value = packages[el.dataset.index];
+          render();
+        };
+      const comparison = D.comparisons.filter((v) => v.scenario === scenario);
+      table(
+        "longrun",
+        [
+          "Package",
+          "Capital $bn",
+          "Job-years Δ",
+          "Bill relief Δ $m",
+          "Imports Δ $m",
+          "Financing Δ $m",
+          "Joint years",
+          "Screen",
+        ],
+        comparison.map((v) => [
+          esc(v.package),
+          fmt(v.capital_m / 1000, 2),
+          delta(v.extra_job_years, 0),
+          delta(v.extra_bill_relief_m, 0),
+          delta(v.extra_imports_m, 0),
+          delta(v.extra_financing_m, 0),
+          v.joint_improvement_years,
+          esc(v.outcome),
+        ]),
+        packages.indexOf(pack),
+      );
+      const parts = [
+        ["Capital", c.committed, "#116a60"],
+        ["Training", c.training, "#82bbaa"],
+        ["Overlap", c.overlap, "#ce8947"],
+        ["Income protection", c.protection, "#845a41"],
+        ["Existing work", c.legacy, "#c3d0c9"],
+      ];
+      $("budget").innerHTML =
+        '<div class="track">' +
+        parts
+          .map(
+            ([k, v, color]) =>
+              '<i style="background:' + color + ";width:" + (100 * v) / c.ceiling + '%"></i>',
+          )
+          .join("") +
+        '</div><div class="keys">' +
+        parts
+          .map(
+            ([k, v, color]) =>
+              '<span><b style="background:' + color + '"></b>' + k + " $" + fmt(v) + "m</span>",
+          )
+          .join("") +
+        "</div>";
+      const holds = values(pack, "applications").filter((a) => a.limit !== "request");
+      $("reason").textContent = holds.length
+        ? "Limits on new capital include " +
+          [...new Set(holds.map((a) => a.limit))].join(", ") +
+          ". The balance stays with existing work."
+        : pack === "Continuation"
+          ? "The full ceiling stays with existing work."
+          : "All requested applications fit the annual inputs.";
+      trend();
+      $("public").textContent =
+        "Public obligations total $" +
+        fmt(c.existing / 1000, 2) +
+        "bn against $" +
+        fmt(c.revenue / 1000, 2) +
+        "bn revenue. Debt closes at $" +
+        fmt(c.debt / 1000, 2) +
+        "bn. Household survey outlays exceed modelled cash income by $" +
+        fmt(c.household_gap / 1000, 2) +
+        "bn. The source of this difference is unresolved.";
+      table(
+        "people",
+        ["Synthetic group", "Income $/person", "Bill relief $/person", "Work gain $", "Worker return $/home"],
+        values(pack, "households").map((r) => [
+          esc(r.group),
+          fmt(r.income_usd_person),
+          fmt(r.bill_relief_usd_person, 2),
+          fmt(r.work_gain_usd),
+          fmt(r.worker_return_usd_household, 2),
+        ]),
+      );
+      $("wages").textContent =
+        fmt(c.apprentices, 0) +
+        " apprenticeship starts. AI adoption reaches " +
+        fmt(c.ai_users / 1e6, 2) +
+        "m users at $" +
+        fmt(c.ai_cost) +
+        "m annual cost. An assumed " +
+        fmt(c.ai_displaced, 0) +
+        " jobs are displaced, including " +
+        fmt(c.forgone_junior, 0) +
+        " entry roles. Citizen dividend $" +
+        fmt(c.dividend) +
+        "m. Audited surplus is unavailable.";
+      const firms = values(pack, "firms");
+      if (firms.length)
+        table(
+          "firms",
+          ["Activity", "Capital stock", "Sales", "Upkeep", "Wages", "Credit service", "After renewal"],
+          firms.map((r) => [
+            esc(D.profiles[r.id].product),
+            ...["capital_stock_m", "fee", "upkeep", "wages", "credit_service"].map((k) => fmt(r[k])),
+            '<span class="' + (r.unsubsidised < 0 ? "neg" : "pos") + '">' + fmt(r.unsubsidised) + "</span>",
+          ]),
+        );
+      else $("firms").textContent = "No new operating cohorts in this year.";
+      $("services").textContent =
+        fmt(c.food_saved, 0) +
+        " t of avoided food losses · " +
+        fmt(c.discharge, 0) +
+        " GWh delivered from storage · " +
+        fmt(c.visitor_nights, 0) +
+        " visitor nights · " +
+        fmt(c.cultural_visits, 0) +
+        " cultural visits.";
+      $("baghdad").textContent =
+        "Baghdad uses $" +
+        fmt(c.city) +
+        "m of existing public spending, including $" +
+        fmt(c.rail) +
+        "m of rail capital and the city records host. The 12-year construction case covers " +
+        D.rail.services.length +
+        " services, " +
+        D.rail.unique_stations +
+        " stations and " +
+        fmt(D.rail.route_km, 2) +
+        " route-km. " +
+        (year > 2046 ? "The 2046 service account repeats." : "");
+    }
+    table(
+      "opening",
+      ["Item", "Amount", "Units", "Coverage", "Source"],
+      D.opening.map((r) => [esc(r.item), fmt(r.value), esc(r.unit), esc(r.coverage), esc(r.source)]),
+    );
+    table(
+      "batteries",
+      ["Route", "Life, years", "Imported share", "$/useful kWh", "Admission"],
+      D.storage.map((r) => [
+        esc(r.path),
+        r.life_y,
+        fmt(100 * r.import_share, 0) + "%",
+        fmt(r.usd_per_useful_kwh, 3),
+        !r.qualified
+          ? "Research only"
+          : r.service === "cooling"
+            ? "Cooling only"
+            : "From " + (P.start + r.qualification_y),
+      ]),
+    );
+    $("sources").innerHTML = Object.entries(D.sources)
+      .map(
+        ([k, [y, g, status, n, url]]) =>
+          '<p><a href="' +
+          esc(url.startsWith("https://") ? url : "../README.md") +
+          '">' +
+          esc(k) +
+          "</a> · " +
+          esc(y) +
+          " · " +
+          esc(status) +
+          " · " +
+          esc(g) +
+          "<br>" +
+          esc(n) +
+          "</p>",
+      )
+      .join("");
+    $("raw").textContent = JSON.stringify(
+      { anchors: D.anchors, policy: P, industries: D.profiles, geography: D.areas, climate: D.climate },
+      null,
+      2,
+    );
+    const cmp = D.checks.filter((c) => c.comparison.startsWith("Grid"));
+    $("errors").textContent =
+      "Holding the 2023 budget fixed misses the 2024 central deficit by IQD " +
+      fmt(Math.abs(D.checks[0].error)) +
+      " trillion. Mean absolute temperature difference across " +
+      cmp.length +
+      " eligible Baghdad station months is " +
+      fmt(cmp.reduce((n, a) => n + Math.abs(a.error), 0) / cmp.length, 2) +
+      " °C. Neither check validates the investment returns.";
+    $("downloads").innerHTML =
+      [
+        "baseline",
+        "comparison",
+        "annual",
+        "monthly",
+        "transactions",
+        "regions",
+        "applications",
+        "firms",
+        "households",
+        "tasks",
+        "storage",
+        "cooling",
+        "historical",
+      ]
+        .map((k) => '<a href="' + k + '.csv" download>' + k + ".csv</a>")
+        .join("") + '<a href="receipt.json">receipt.json</a>';
+    $("pack").onchange = $("scenario").onchange = $("year").oninput = render;
+    $("area").onchange = locationInfo;
+    $("indicator").onchange = map;
+    $("measure").onchange = trend;
+    render();
+  </script>
+</html>

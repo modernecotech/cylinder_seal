@@ -1,0 +1,504 @@
+"""Deterministic national comparison. No web calls, random draws or language-model arithmetic."""
+
+import csv
+import json
+from collections import Counter
+from math import isclose
+from pathlib import Path
+
+from finance import accounts
+from industry import invest, locations, operate, production
+from inputs import physical
+from inputs.transition import check, require, validate_inputs
+from people import adoption, advance, payoffs
+
+HERE = Path(__file__).resolve().parent
+
+
+def read_json(name):
+    return json.loads((HERE / "inputs" / f"{name}.json").read_bytes())
+
+
+def numeric(value):
+    try:
+        return float(value)
+    except ValueError:
+        return value
+
+
+def table(name):
+    with (HERE / "inputs" / f"{name}.csv").open() as f:
+        return [{k: numeric(v) for k, v in r.items()} for r in csv.DictReader(f)]
+
+
+class Data:
+    def __init__(self):
+        self.p, self.a, self.t, self.host, self.site, self.sources = map(
+            read_json, ("policy", "anchors", "technology", "workload", "site", "sources")
+        )
+        self.rail = read_json("rail")
+        self.areas = table("governorates")
+        self.climate = table("climate")
+        require(
+            len({r["governorate"] for r in self.climate}) == len(self.climate) == 19
+            and {r["area"] for r in self.climate} == {r["area"] for r in self.areas},
+            "climate crosswalk",
+        )
+        for area in self.areas:
+            area["vulnerability"] = max(r["cvi"] for r in self.climate if r["area"] == area["area"])
+        self.industries = {r["id"]: r for r in table("industries")}
+        self.weights = {k: locations(self, x) for k, x in self.industries.items()}
+        rows = table("city")
+        self.city = {x["year"]: x for x in rows}
+        require(
+            len(rows) == len(self.city) == 20 and set(self.city) == set(range(2027, 2047)),
+            "city year error",
+        )
+        self.weather = read_json("weather")["properties"]["parameter"]["T2M"]
+        means = [sum(self.weather[f"{y}{m:02}"] for y in range(2023, 2026)) / 3 for m in range(1, 13)]
+        degree = [max(1, x - 18) for x in means]
+        self.heat = [12 * x / sum(degree) for x in degree]
+        self.kri = (
+            sum(r["residents"] for r in self.areas if r["account"] == "KRI")
+            / self.a["census"]["people"]
+        )
+        a, h = self.a["imf"], self.a["household"]
+        self.fx = a["iqd_per_usd"]
+        self.g = {k: v * 1e6 / self.fx for k, v in a["central_iqd_trillion"].items()}
+        self.credit = a["bank_claims_other_iqd_bn"] * 1000 / self.fx
+        self.income = h["monthly_income_iqd_person"] * 12 / self.fx * self.a["census"]["people"] / 1e6
+        self.spending = self.income * h["monthly_spending_iqd_person"] / h["monthly_income_iqd_person"]
+        self.private_income = self.income - sum(self.g[k] for k in ("salary", "pensions", "transfers"))
+        self.validate()
+
+    def validate(self):
+        p, t = self.p, self.t
+        validate_inputs(self.sources, p, t, self.host, self.rail)
+        require(
+            set(self.sources)
+            >= {"imf", "household", "energy", "census", "food", "water", "city", "design"},
+            "missing sources",
+        )
+        require(0 < t["kri_twh"] <= self.a["energy"]["kri_2024_upper_twh"], "KRI power ceiling")
+        require(0 < t["yield"] <= 1 and 0 < t["grid_loss"] < 1, "physical factors")
+        require(
+            all(0 < s[3] <= 1 and s[1] > 0 and s[0] > 0 for s in t["storage"].values()),
+            "storage parameters",
+        )
+        require(
+            len({r["area"] for r in self.areas}) == 18
+            and sum(r["residents"] for r in self.areas)
+            == sum(self.a["census"]["ages"])
+            == self.a["census"]["people"]
+            and sum(r["rural"] for r in self.areas) == self.a["census"]["rural"],
+            "census coverage",
+        )
+        require(
+            0
+            < p["annual_ceiling_m"]
+            <= self.g["investment"] - max(x["rail_capital_usd"] / 1e6 for x in self.city.values()),
+            "capital ceiling",
+        )
+        require(
+            isclose(sum(p["allocation"].values()), 1)
+            and isclose(sum(r[0] for r in p["tasks"].values()), 1),
+            "AI shares",
+        )
+        require(0 <= p["reinvestment"] + p["reserve_share"] <= 1, "retention")
+        for name, weights in p["packages"].items():
+            require(
+                set(weights) <= self.industries.keys()
+                and (not weights or isclose(sum(weights.values()), 1) and min(weights.values()) >= 0),
+                name + " weights",
+            )
+        require(
+            0 < self.p["training_share"] + self.p["overlap_share"] + self.p["protection_share"] < 1,
+            "transition shares",
+        )
+        require(
+            all(0 <= r["vulnerability"] <= 1 and r["residents"] >= r["rural"] >= 0 for r in self.areas),
+            "geography",
+        )
+        for r in self.industries.values():
+            require(
+                0 <= r["import_share"] <= 1
+                and 0 <= r["recovery"] <= 1
+                and r["market_m"] >= 0
+                and (r["life_y"] > 0 or r["id"] in ("roof", "pet", "hdpe", "battery")),
+                r["id"] + " industry inputs",
+            )
+        for row in self.city.values():
+            construction = row["year"] < 2039
+            capital = self.rail["installed_planning_usd_m"] * 1e6 / 12 if construction else 0
+            grid = 0 if construction else self.rail["annual_grid_gwh"]
+            require(
+                isclose(row["rail_capital_usd"], capital, rel_tol=0, abs_tol=0.01)
+                and isclose(row["rail_annual_grid_gwh"], grid, rel_tol=0, abs_tol=1e-6),
+                "Baghdad rail schedule differs from full costed network",
+            )
+            require(
+                row["metropolitan_option"] == "metro_12y" and row["district_option"] == "current",
+                "wrong Baghdad case",
+            )
+            require(
+                abs(
+                    row["source_public_cash_usd"]
+                    - row["removed_district_environmental_cash_usd"]
+                    + row["replacement_district_public_cash_usd"]
+                    - row["integrated_public_cash_usd"]
+                )
+                < 0.01,
+                "city overlap",
+            )
+
+
+def initial(d):
+    debt = d.a["imf"]["debt_bn"] * 1000
+    h = d.a["household"]
+    ages = d.a["census"]["ages"]
+    work = sum(ages[1:]) * h["participation"] * (1 - h["unemployment"])
+    return {
+        "assets": [],
+        "training": [],
+        "loans": 0,
+        "fx": d.a["imf"]["reserves_bn"] * 1000,
+        "debt": debt,
+        "rate": d.g["interest"] / debt,
+        "arrears": 0,
+        "external_gap": 0,
+        "buffer": d.p["cash_buffer_m"],
+        "users": 0,
+        "employment": work,
+        "employment0": work,
+        "ages": ages,
+        "stock": 0,
+        "project_jobs": 0,
+    }
+
+
+def regions(d, year, city, sectors, plan, cost, service, households):
+    rows = []
+    for r in d.areas:
+        name = r["area"]
+        part = r["residents"] / d.a["census"]["people"]
+        amount = Counter()
+        for k, s in sectors.items():
+            w = d.weights[k][name]
+            for key in (
+                "committed_m",
+                "jobs",
+                "install_jobs",
+                "tax",
+                "wash",
+                "water_saved",
+                "process",
+                "saving",
+                "solar",
+                "worker",
+                "stock_t",
+            ):
+                amount[key] += w * s[key]
+        net = amount["jobs"] + amount["install_jobs"] - part * cost
+        rows.append(
+            {
+                "area": name,
+                "vulnerability": r["vulnerability"],
+                "account": r["account"],
+                "residents_2024": r["residents"],
+                "allocation_m": amount["committed_m"],
+                "net_jobs": net,
+                "service_transfer_m": part * service,
+                "incremental_tax_m": amount["tax"],
+                "water_change_mm3": amount["wash"] - amount["water_saved"],
+                "load_change_gwh": amount["process"] - amount["saving"],
+                "pv_gwh": amount["solar"],
+                "city_cash_m": city["integrated_public_cash_usd"] / 1e6 if name == "Baghdad" else 0,
+                "household_change_m": part * households
+                + net * d.p["wage_usd_y"] / 1e6
+                + amount["worker"],
+            }
+        )
+    require(
+        isclose(sum(x["allocation_m"] for x in rows), plan["capital"], abs_tol=1e-6),
+        "geographic investment",
+    )
+    return rows
+
+
+def simulate(d, package, scenario, override=None):
+    p, a, t = d.p, d.a, d.t
+    options = p["defaults"] | p["scenarios"][scenario] | (override or {})
+    require(options.keys() == p["defaults"].keys(), "unknown option")
+    require(
+        all(
+            0 <= options[k] <= 1
+            for k in ("ai", "worker_share", "dividend_share", "oil", "birth", "visitors")
+        )
+        and options["cost"] > 0
+        and options["performance"] > 0,
+        "invalid scenario",
+    )
+    state = initial(d)
+    h = a["household"]
+    output = {
+        k: []
+        for k in (
+            "annual",
+            "regions",
+            "monthly",
+            "transactions",
+            "firms",
+            "applications",
+            "households",
+            "tasks",
+        )
+    }
+    for age in range(p["years"]):
+        year = age + p["start"]
+
+        def save(name, row, year=year):
+            output[name].append(dict(package=package, scenario=scenario, year=year, **row))
+
+        city = d.city[min(2046, year)]
+        case = options.copy()
+        if not p["shock_start"] <= year <= p["shock_end"]:
+            case.update(oil=1, inflow=1, visitors=1)
+        ages = state["ages"]
+        if age:
+            ages, demo = advance(ages, case)
+            state["ages"] = ages
+        else:
+            demo = {"births": 0, "deaths": 0, "migration": 0, "population_residual": 0}
+        people = sum(ages)
+        pop = people / a["census"]["people"]
+        workforce = sum(ages[1:]) * h["participation"]
+        base_jobs = min(workforce, state["employment0"] * 1.013**age)
+        tasks, ai = adoption(d, state, case, age, base_jobs)
+        for row in tasks:
+            save("tasks", row)
+        state["maturing"] = sum(
+            v["cost"] * p["credit_fraction"] for v in state["assets"] if v["expiry"] == year
+        )
+        bids, plan = invest(d, state, case, package, year, city)
+        for row in bids:
+            save("applications", row)
+        sectors, f = production(d, state, case, year)
+        f["ai"] = ai["gwh"]
+        physics = [
+            physical.month(
+                t,
+                a,
+                pop,
+                (1 + t["grid_growth"]) ** age,
+                heat,
+                0.8 + 0.2 * heat,
+                case["inflow"],
+                city,
+                f,
+            )
+            for heat in d.heat
+        ]
+        crop = sum(r["crop_ratio"] for r in physics) / 12
+        dispatch = sum(r["charge_gwh"] for r in physics) / f["charge"] if f["charge"] else 1
+        case["settled"] = state["arrears"] < 1e-6 and state["external_gap"] < 1e-6 and case["oil"] == 1
+        operate(d, sectors, f, case, crop, dispatch)
+        for k, s in sectors.items():
+            save("firms", dict(id=k, **s))
+        displaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_jobs_m"]
+        project_jobs = f["jobs"] + plan["build_jobs"]
+        job_delta = project_jobs - displaced - ai["displacement"]
+        jobs = base_jobs + job_delta
+        require(0 <= jobs <= workforce, "workforce exhausted")
+        # Only consumption previously paid for can reduce a bill. Public cash relief is zero.
+        cost_per = (
+            t["generator_share"] * t["generator_usd_kwh"]
+            + (1 - t["generator_share"]) * t["grid_usd_kwh"]
+        )
+        energy_relief = (f["saving"] + f["discharge"] * dispatch) * cost_per * 0.58
+        food_relief = f["food_saved_t"] * 190 / 1e6
+        # Explicit order keeps output hashes stable across hash seeds.
+        user_fees = (
+            sum(
+                sectors[k]["fee"]
+                for k in sorted(sectors)
+                if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates")
+            )
+            * 0.26
+        )
+        relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
+        changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
+        household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
+        for r in household:
+            save("households", r)
+        previous = state["employment"]
+        exits = previous * 0.025 + max(0, previous * 0.975 - jobs)
+        entrants = jobs - previous + exits
+        switches = min(previous - exits, project_jobs, displaced)
+        state["employment"] = jobs
+        records = []
+        for month, res in enumerate(physics, 1):
+            loss = (1 - res["crop_ratio"]) * a["food"]["cereal_2024_t"] / 12
+            money, entries = accounts(
+                d, state, case, city, plan, f, ai, pop, job_delta, relief, month, loss
+            )
+            for label, (source, to, v) in entries.items():
+                save(
+                    "transactions",
+                    {"month": month, "item": label, "payer": source, "recipient": to, "usd_m": v},
+                )
+            old = state["stock"]
+            state["stock"] += (plan["products"] - plan["retired"]) / 12
+            inputs = (plan["feed"] + city["citywide_collected_t"]) / 12
+            recovered = (plan["recovered"] + city["citywide_recovered_output_t"]) / 12
+            waste = (
+                plan["feed"]
+                - plan["products"]
+                + plan["retired"]
+                - plan["recovered"]
+                + city["citywide_disposed_t"]
+                + city["process_loss_t"]
+            ) / 12
+            first = month == 1
+            amounts = {
+                k + "_m": plan[k] / 12
+                for k in ("capital", "legacy", "protection", "training", "overlap")
+            }
+            row = dict(
+                **res,
+                **money,
+                **amounts,
+                month=month,
+                ceiling_m=p["annual_ceiling_m"] / 12,
+                inputs_t=inputs,
+                products_t=plan["products"] / 12,
+                retired_t=plan["retired"] / 12,
+                recovered_t=recovered,
+                residual_waste_t=waste,
+                stocks_t=state["stock"],
+                employment=jobs,
+                entrants=entrants * first,
+                exits=exits * first,
+                switches=switches * first,
+                materials_residual=old + inputs - recovered - waste - state["stock"],
+                workers_residual=(previous + entrants - exits - jobs) * first,
+                population_residual=demo["population_residual"] * first,
+                budget_residual=p["annual_ceiling_m"] / 12 - sum(amounts.values()),
+            )
+            check(dict(year=year, **row))
+            save("monthly", row)
+            records.append(row)
+
+        def total(k, records=records):
+            return sum(m[k] for m in records)
+
+        require(abs(f["stock_t"] - state["stock"]) < 1e-5, "vintage stock")
+        areas = regions(
+            d,
+            year,
+            city,
+            sectors,
+            plan,
+            displaced + ai["displacement"],
+            total("services_m"),
+            changes + relief + f["citizen"] - job_delta * p["wage_usd_y"] / 1e6,
+        )
+        for r in areas:
+            save("regions", r)
+        access = min(
+            h["water_connection"] + f["leaks"] / max(1, total("water_need_mm3")),
+            h["grid_connection"],
+            1,
+        ) * (1 - total("water_short_mm3") / total("water_need_mm3"))
+        access *= 1 - total("service_gap_m") / d.g["services"]
+        income = (d.income * pop + changes + f["worker"] + f["citizen"]) * 1e6 / people
+        summary = dict(
+            population=people,
+            children=ages[0],
+            working_age=ages[1],
+            older=ages[2],
+            **demo,
+            income=income,
+            household_gap=total("household_gap_m"),
+            service_gap=total("service_gap_m"),
+            employment=jobs,
+            unemployment=1 - jobs / workforce,
+            access=access,
+            financing=total("financing_m"),
+            fx=total("imports_m"),
+            exports=total("exports_m"),
+            water=total("water_need_mm3"),
+            water_short=total("water_short_mm3"),
+            stress=sum(r["water_stress"] for r in records) / 12,
+            load=total("load_gwh"),
+            reliability=total("served_gwh") / total("load_gwh"),
+            va=total("goods_and_services_va_m"),
+            debt=state["debt"],
+            reserves=state["fx"],
+            arrears=state["arrears"],
+            external_gap=state["external_gap"],
+            revenue=total("revenue_m"),
+            existing=total("obligations_m"),
+            ceiling=p["annual_ceiling_m"],
+            committed=plan["capital"],
+            legacy=plan["legacy"],
+            training=plan["training"],
+            overlap=plan["overlap"],
+            protection=plan["protection"],
+            fx_capital=plan["imports"],
+            bill_relief=relief,
+            per_person=relief * 1e6 / people,
+            energy_relief=energy_relief,
+            food_relief=food_relief,
+            fees=user_fees,
+            worker=f["worker"],
+            dividend=f["citizen"],
+            net_jobs=job_delta,
+            displaced=displaced,
+            entrants=entrants,
+            exits=exits,
+            switches=switches,
+            unsubsidised=f["unsubsidised"],
+            operating_gap=f["operating_gap"],
+            ai_users=ai["users"],
+            ai_cost=ai["cost"],
+            ai_power=ai["gwh"],
+            ai_displaced=ai["displacement"],
+            ai_output=ai["output"],
+            ai_wages=ai["wages"],
+            ai_prices=ai["prices"],
+            ai_profit=ai["profits"],
+            ai_shorter=ai["shorter"],
+            apprentices=plan["apprentices"],
+            places=f["places"],
+            visitor_nights=f["visitor_nights"],
+            cultural_visits=f["cultural_visits"],
+            food_saved=f["food_saved_t"],
+            farm_water=total("farm_mm3"),
+            usable_hours_m2=f["comfort"],
+            pet=plan["pet_t"],
+            hdpe=plan["hdpe_t"],
+            discharge=total("discharge_gwh"),
+            rail=city["rail_capital_usd"] / 1e6,
+            solar=total("solar_gwh"),
+            host=city["city_records_host_cost_usd"],
+            city=city["integrated_public_cash_usd"] / 1e6,
+            kcal_per_m3=(a["food"]["cereal_2024_t"] * crop + f["food_saved_t"])
+            * 3.3
+            / max(1, total("farm_mm3")),
+            visitor_local_m=sum(
+                v["fee"] - v["upkeep"] - v["commission"] - v["wages"]
+                for k, v in sectors.items()
+                if k == "tourism"
+            ),
+            visitor_turned_away=f["denied_visits"],
+            peak_nights=f["peak_visits"],
+            income_at_risk_m=displaced * p["wage_usd_y"] / 1e6,
+            crop_receipts_usd_m3=sum(s["fee"] for k, s in sectors.items() if k in ("dates", "crops"))
+            / max(1, total("farm_mm3")),
+            ai_net_profit=ai["profits"] * p["wage_usd_y"] / 1e6 - ai["cost"],
+            ai_training=ai["training"],
+            forgone_junior=sum(r["lost_entry_roles"] for r in tasks),
+            price_relief=ai["prices"] * p["wage_usd_y"] / 1e6,
+        )
+        save("annual", summary)
+    return output

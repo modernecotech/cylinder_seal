@@ -1,0 +1,23 @@
+{
+  "contract": "iraq.transition/1",
+  "status": "assumed",
+  "coverage": "Baghdad proposed full metropolitan network, base planning case",
+  "publication_id": "b9ed32b34392a7b0e79ac7dd113fcd0a7454e8c299ab887d8560ba40cb1b49ff",
+  "candidate_id": "baghdad-network-adbde6609af7332f",
+  "source_sha256": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47",
+  "services": [
+    "M09",
+    "M15",
+    "M16",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "U01"
+  ],
+  "unique_stations": 256,
+  "route_km": 350.254448,
+  "costed_headway_s": 360,
+  "annual_grid_gwh": 978.2819567920683,
+  "installed_planning_usd_m": 17532.28493529193
+}

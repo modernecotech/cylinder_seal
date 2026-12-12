@@ -1,0 +1,19 @@
+area,account,residents,rural,heat,visitor_index,road_km,rail_share
+Duhok,KRI,1599871,326325,north,1,900,0
+Nineveh,governorates,4261980,1950367,north,1.6,830,0
+Sulaymaniyah,KRI,2401724,264629,north,1.6,750,0
+Kirkuk,governorates,2034627,538592,north,1,700,0
+Erbil,KRI,2517534,414899,north,1.6,810,0
+Diyala,governorates,1934504,904819,central,1,565,0
+Anbar,governorates,2004418,845016,central,1,700,0
+Baghdad,governorates,9780429,1445763,central,1.6,500,0.3
+Babil,governorates,2482324,1354430,central,1,430,0.3
+Karbala,governorates,1754065,461707,central,4,480,0
+Wasit,governorates,1643406,598303,central,1,340,0
+Salah al-Din,governorates,1774542,907248,central,1,650,0
+Najaf,governorates,1950833,770749,central,4,400,0
+Qadisiyah,governorates,1477310,678212,south,1,280,0.3
+Muthanna,governorates,1043087,621331,south,1,220,0.3
+Dhi Qar,governorates,2499468,796520,south,1.6,180,0.3
+Maysan,governorates,1294503,291236,south,1,240,0
+Basra,governorates,3664168,584998,south,1,70,0.3

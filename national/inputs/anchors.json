@@ -1,0 +1,11 @@
+{
+ "census":{"people":46118793,"ages":[16554808,27875610,1688375],"rural":13755144},
+ "household":{"people_per_household":5.9,"monthly_income_iqd_person":201300,"monthly_spending_iqd_person":248600,"poor":0.175,"participation":0.381,"unemployment":0.135,"water_connection":0.8648,"grid_connection":0.9671},
+ "imf":{"iqd_per_usd":1300,"gdp_bn":274.6,"consumption_share":0.848,"public_consumption_share":0.234,"investment_share":0.139,"debt_bn":129.5,"reserves_bn":100.3,"bank_claims_other_iqd_bn":42424,
+ "central_iqd_trillion":{"oil":128.7,"tax":4.8,"other":6.8,"revenue":140.4,"salary":60.8,"pensions":17.8,"services":17.9,"transfers":27.5,"interest":2.5,"investment":28.8,"expense":155.4},
+ "bop_bn":{"crude":98.4,"other":4.4,"services":8.5,"goods_imports":82.2,"services_imports":25.7,"primary":1.7,"secondary":0.7}},
+ "replay":{"revenue_2023_iqd_trillion":142.6,"expense_2023_iqd_trillion":146.7,"deficit_2024_iqd_trillion":15.0,"unemployment_2021":0.165},
+ "energy":{"federal_2023_twh":150,"kri_2024_upper_twh":17,"imports_2023_twh":3.1},
+ "water":{"renewable_km3":89.86,"agriculture_km3":37.20,"industry_km3":3.65,"municipal_km3":7.45,"reuse_km3":0.01,"total_km3":48.29},
+ "food":{"cereal_2024_t":6205000}
+}

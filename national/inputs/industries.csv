@@ -1,0 +1,14 @@
+id,group,product,customer,skill,inputs,unit,units_m,life_y,market_m,import_share,build_jobs_m,service_jobs_m,lab_h_m,training_y,fee_share,upkeep_share,gwh_m,water_m3_m,mass_t_m,recovery
+repair,maintenance,Refurbished pumps and motors,utilities,mechanic,bearings and controls,repairs,240,6,4800,0.27,39,6,14,1,0.16,0.06,-0.42,300,55,0.71
+roof,cooling,Insulated reflective roof,homes and schools,installer,graded mineral binder insulation,m2,0,0,4400,0,34,3,18,1,0.045,0,0,0,0,0
+pet,cooling,Maintained PET shade,markets and schools,weaver,PET yarn mineral finish,m2,0,0,1650,0,41,6,31,1,0.09,0,0,0,0,0
+hdpe,cooling,HDPE shade,farms and stations,fabricator,sorted HDPE,m2,0,0,1100,0,34,4,24,1,0.09,0,0,0,0,0
+water,food,Leak repair and reuse,municipalities,water technician,pipes seals and pumps,m3 saved,410000,10,3900,0.31,32,5,22,1,0.13,0.045,-0.12,-410000,85,0.48
+dates,food,Date sorting and cold storage,cooperatives and exporters,food inspector,dates reusable crates refrigeration,t handled,1450,11,510,0.55,25,11,44,2,0.24,0.06,0.17,3400,74,0.55
+crops,food,Drip scheduling and grain storage,farms and millers,agronomist,meters seals bins,t handled,2600,9,1740,0.41,33,8,23,1,0.21,0.05,0.05,-125000,81,0.41
+solar,storage,Distributed PV,clinics and workshops,electrician,modules inverters racking,kW,820,18,5800,0.7,19,3,22,1,0.14,0.034,-1.42,190,71,0.49
+battery,storage,Stationary storage,clinics and cold rooms,electrician,qualified cells and controls,kWh,0,0,4300,0,24,5,49,2,0.19,0,0,370,52,0.51
+tourism,people,Visitor nights,visitors,guides,rooms food water and sanitation,visitor nights,3600,12,1700,0.29,34,12,6,1,0.32,0.085,0.14,1300,80,0.41
+culture,people,Conservation and creative spaces,residents and visitors,conservator,crafts media venues,visits,15000,8,950,0.18,42,11,15,2,0.07,0.06,0.06,560,41,0.32
+college,people,Shared labs and apprenticeships,workers and firms,instructor,tools testing and teaching,places,65,10,1800,0.39,31,10,21,2,0.055,0.05,0.11,390,78,0.48
+digital,people,Shared business software,small firms,software support,hosting and connectivity,users,1400,5,810,0.49,25,8,11,1,0.23,0.07,0.23,190,12,0.62
