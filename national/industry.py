@@ -40,7 +40,8 @@ def invest(data, state, case, package, year, city):
     # Installation crews need functioning workshops. Commissioning is constrained
     # before contracts are let, using dependable grid supply without new projects.
     grid = (
-        data.a["energy"]["federal_2023_twh"] + data.a["energy"]["imports_2023_twh"] + t["kri_twh"]
+        (data.a["energy"]["federal_2023_twh"] + t["kri_twh"]) * p["extensions"]["generation"]
+        + data.a["energy"]["imports_2023_twh"]
     ) * (1 - max(case["loss"], t["grid_loss"]))
     budget *= min(1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55))
     expired_cost = Counter()
@@ -71,7 +72,9 @@ def invest(data, state, case, package, year, city):
         "lab": labs,
         "fx": remaining_fx,
         "credit": max(0, min(p["credit_limit_m"] - state["loans"], state["bank_cash"])),
-        "port": p["freight"]["import_capacity_t"] + state["operating"]["customs"] * 15,
+        "port": p["freight"]["import_capacity_t"]
+        + state["operating"]["customs"] * 15
+        + state.get("handled", 0) * p["extensions"]["hub_share"],
         "seats": seats,
     }
     # Keep unfunded bids on record. Scale remaining bids in proportion, independent of priority.
@@ -110,6 +113,14 @@ def invest(data, state, case, package, year, city):
             "request": (requested + renewal[k]) / price,
             "customer demand": max(0, item["market_m"] - installed(k)),
         }
+        if k == "aggregate":
+            # Limit the order book to full-rate throughput with buyers and segregated feed.
+            ext = p["extensions"]
+            yield_t = ext["qualified_share"] * ext["crusher_yield"]
+            buyers = ext["road_buyer_t"] / yield_t if yield_t else 0
+            caps["qualified road demand"] = max(
+                0, min(ext["debris_t"], buyers) / item["units_m"] - installed(k)
+            )
         if item["feed"]:
             caps[k.upper() + " feed"] = t[k + "_feed_t_y"] / item["feed"]
         # Refuse a new cohort if full-utilisation receipts cannot cover renewal.
@@ -118,6 +129,8 @@ def invest(data, state, case, package, year, city):
             * case["performance"]
             * (case["visitors"] * 0.925 if k == "tourism" else 1)
         )
+        if k == "aggregate":
+            net *= p["extensions"]["qualified_share"] * p["extensions"]["crusher_yield"]
         net -= (
             max(0, item["gwh_m"]) * t["grid_usd_kwh"]
             + item["charge"] * t["charge_usd_kwh"]
@@ -287,6 +300,8 @@ def production(data, state, case, year):
             operating_fx=cost * v["upkeep_share"] * (1 + state["damage"][k]) * v["import_share"],
             stock_t=q * v["mass_t_m"],
         )
+        if v["group"] == "cooling":
+            f["saving"] *= p["extensions"]["heat"]
         if k == "grid":
             f["loss_cut"] = service / ((data.a["energy"]["federal_2023_twh"] + data.t["kri_twh"]) * 1e6)
         if k == "gas":
@@ -295,8 +310,14 @@ def production(data, state, case, year):
             f["reuse"] = f["water_saved"] * 0.15
             f["water_saved"] -= f["reuse"]
             f["leaks"] = f["water_saved"]
+        if k == "aggregate":
+            # Price is per qualified tonne. Costs attach to all sorted tonnes.
+            f["fee"] *= p["extensions"]["qualified_share"] * p["extensions"]["crusher_yield"]
+        if k == "care":
+            f["capacity"] *= state["consumption_ratio"]
+            f["fee"] *= state["consumption_ratio"]
         # Purchases by exposed households respond to the previous funded consumption share.
-        if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates"):
+        if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates", "dairy"):
             f["fee"] *= 0.74 + 0.26 * state["consumption_ratio"]
         if k == "tourism":
             # Peak demand must leave room for residents at shared facilities.

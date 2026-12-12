@@ -6,6 +6,7 @@ from collections import Counter
 from math import isclose
 from pathlib import Path
 
+import drivers
 import fiscal
 from delivery import deliver, settlement
 from finance import accounts
@@ -37,6 +38,7 @@ class Data:
         self.p, self.a, self.t, self.host, self.site, self.sources = map(
             read_json, ("policy", "anchors", "technology", "workload", "site", "sources")
         )
+        self.drivers = read_json("drivers")
         self.fiscal_history = fiscal.replay(fiscal.records(), self.a)
         oil = [row["oil_mineral_m_iqd"] for row in self.fiscal_history]
         self.receipt_factor = sum(oil[12:]) / sum(oil[:12])
@@ -78,6 +80,9 @@ class Data:
 
     def validate(self):
         p, t = self.p, self.t
+        require(p["paths"].keys() <= p["scenarios"].keys(), "unknown scenario path")
+        for paths in p["paths"].values():
+            drivers.schedule(self, paths)
         validate_inputs(self.sources, p, t, self.host, self.rail)
         require(
             set(self.sources)
@@ -277,7 +282,17 @@ def regions(d, year, city, sectors, plan, cost, service, households):
     return rows
 
 
-def simulate(d, package, scenario, override=None):
+def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
+    base = d
+    require(paths is None or isinstance(paths, dict), "paths must be an object")
+    curves = d.p["paths"].get(scenario, {}) | (paths if paths is not None else {})
+    calendar = drivers.schedule(d, curves)
+    for key, (start, end, level) in (windows or {}).items():
+        require(type(start) is int and type(end) is int and start <= end, "invalid window")
+        drivers.schedule(d, {key: [[y, level] for y in sorted({start, end})]})
+        for y in range(start, end + 1):
+            calendar[y][key] = level
+    growth = 1
     p, a, t = d.p, d.a, d.t
     options = p["defaults"] | p["scenarios"][scenario] | (override or {})
     require(options.keys() == p["defaults"].keys(), "unknown option")
@@ -322,6 +337,16 @@ def simulate(d, package, scenario, override=None):
         shock = p["shock_start"] <= year <= p["shock_end"]
         if not shock:
             case.update(oil=1, inflow=1, visitors=1)
+        d = drivers.apply(base, case, calendar[year])
+        p, t = d.p, d.t
+        ext = p["extensions"]
+        if "grid_growth" in curves or "grid_growth" in (windows or {}):
+            if age:
+                growth *= 1 + t["grid_growth"]
+        else:
+            growth = (1 + t["grid_growth"]) ** age
+        case["supply_factor"] = growth * ext["generation"]
+        case["year"] = year
         # Scale public remittances separately from national crude sales. Apply once to the level.
         case["remittance"] = d.receipt_factor if shock and case["receipt_test"] else 1
         ages = state["ages"]
@@ -350,11 +375,28 @@ def simulate(d, package, scenario, override=None):
         case["settled"] = (
             state["arrears"] < 1e-6
             and state["external_gap"] < 1e-6
-            and case["oil"] == 1
+            and case["oil"] >= 1
             and case["remittance"] == 1
         )
         sectors, f, tasks, ai, physics, retired = deliver(
             d, state, case, plan, year, pop, age, city, base_jobs
+        )
+
+        def delivered(k, sectors=sectors):
+            return sectors.get(k, {}).get("delivered", 0)
+
+        state["handled"] = delivered("freight")
+        care = delivered("care")
+        participants = min(
+            care * ext["care_uptake"], ages[1] * ext["female_share"] * ext["paid_care_pp"] / 100
+        )
+        workforce += participants
+        milk = delivered("dairy") * ext["milk_loss_avoided"]
+        sorted_t = delivered("aggregate")
+        road_t = sorted_t * ext["qualified_share"] * ext["crusher_yield"]
+        require(
+            road_t <= min(ext["road_buyer_t"], sorted_t) + 1e-6 and sorted_t <= ext["debris_t"] + 1e-6,
+            "debris or road demand exceeded",
         )
         for r in tasks:
             save("tasks", r)
@@ -399,16 +441,17 @@ def simulate(d, package, scenario, override=None):
             + (1 - t["generator_share"]) * t["grid_usd_kwh"]
         )
         energy_relief = (f["saving"] + f["discharge"]) * cost_per * 0.58
-        food_relief = f["food_saved_t"] * 190 / 1e6
+        food_relief = (f["food_saved_t"] * 190 + milk * ext["milk_usd_t"]) / 1e6
         # Explicit order keeps output hashes stable across hash seeds.
         user_fees = (
             sum(
                 sectors[k]["fee"]
                 for k in sorted(sectors)
-                if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates")
+                if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates", "dairy")
             )
             * 0.26
         )
+        user_fees += sectors.get("care", {}).get("fee", 0)
         relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
@@ -516,6 +559,15 @@ def simulate(d, package, scenario, override=None):
         )
         income = (d.income * pop + changes + f["worker"] + f["citizen"]) * 1e6 / people
         summary = dict(
+            workforce=workforce,
+            paid_care_places=care,
+            additional_participants=participants,
+            milk_chilled_t=delivered("dairy"),
+            milk_saved_t=milk,
+            sorted_debris_t=sorted_t,
+            road_base_t=road_t,
+            rejects_t=sorted_t - road_t,
+            freight_handled_t=state["handled"],
             population=people,
             children=ages[0],
             working_age=ages[1],

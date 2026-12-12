@@ -1,8 +1,18 @@
 # Iraq national development and economic transition
 
-**Which services can keep running when power, cash and replacement capacity are scarce?** Version 2 compares eight packages under seventeen scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.
+**Which services can keep running when power, cash and replacement capacity are scarce?** Version 3 compares ten packages under 21 named scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.
 
 Extract the edition and open `results/index.html`. The English, Arabic and Sorani Kurdish summaries share the package, scenario, year and regional results. Choose English for the full map, timeline, household, operator and payment tables. The two translations need independent local review. The [methods](METHODS.md) explain what was observed, assumed or remains unresolved. The [programme](PROGRAMME.md) lists evidence needed before decisions.
+
+## What changes when risks coincide?
+
+[Review the published results](published/) for all 210 named comparisons and 320 additional runs. The **Experiment** controls let you switch five conditions independently, compare the ten packages against continuation under exactly the same conditions and see which pairs interact. Every run covers 2027–51. Changing a control selects a computed result. The number of cases is a design choice and carries no probability.
+
+[Design your own experiment](EXPERIMENTS.md) with any of 40 time-varying inputs and mixes of 22 industries. Try the [worked example](inputs/example.json) to vary oil receipts, workforce capacity, operating quality and the amount available to spend. Four new activities model dairy refrigeration, childcare, qualified road aggregate and intermodal freight. Their operating coefficients are assumptions.
+
+**Oil and port access interact.** Under Renewal first, increasing the annual programme import allowance from 4,500 to 85,000 tonnes in 2027–35 raises Mixed's extra job-years by about 57,257 when oil receipts and sales fall 20% in 2030–34. With oil at reference levels the same change adds about 152,206 job-years. Both comparisons average over identical water, heat and grid settings. The difference of about 94,949 job-years is an interaction. Port capacity alone cannot pay suppliers during a fiscal shortfall.
+
+**No package clears every screen in the 32 settings.** The first issue in 160 runs is financing, in 144 it is renewal and in 16 it is household affordability. A smaller renewal bill can reflect less equipment installed. Read the unmet household spending and replacement provision columns alongside any gains. These external tests assume different operating conditions. They do not include a priced investment programme to create those conditions.
 
 ## Can bills be paid on time?
 
@@ -24,9 +34,11 @@ The table uses Funded transition. Public capital includes public replacement pur
 | Enabling systems | 8.28 | 5.96 | 6.06 | 762.9 | 342,598 | −0.4 |
 | Storage | 7.96 | 6.58 | 4.57 | 237.0 | 242,396 | 470 |
 | People and culture | 4.18 | 7.06 | 3.88 | 869.7 | 412,333 | −0.9 |
+| Local livelihoods | 3.88 | 5.70 | 3.65 | 827.9 | 450,205 | −1,274 |
+| Trade and reuse | 5.92 | 4.98 | 5.26 | 110.6 | 411,744 | 447 |
 | Mixed | 6.71 | 7.64 | 6.11 | 504.5 | 447,685 | −435 |
 
-**No intervention covers every retirement under this rule.** None of the eight packages maintains all existing service payments in Funded stress. To close the gaps, test actual service prices, dedicated multiyear funding, technician training and fewer simultaneous commitments. For the oil shock, identify wider budget and credit changes before committing new capital. Substituting one $1bn portfolio for another cannot repair the national baseline.
+**No intervention covers every retirement under this rule.** None of the ten packages maintains all existing service payments in Funded stress. To close the gaps, test actual service prices, dedicated multiyear funding, technician training and fewer simultaneous commitments. For the oil shock, identify wider budget and credit changes before committing new capital. Substituting one $1bn portfolio for another cannot repair the national baseline.
 
 ## What still needs evidence?
 
@@ -43,16 +55,18 @@ Python 3.11+ and the standard library suffice. Run in this directory. Use a fres
 python3 -B -m unittest -v
 python3 -B run.py my-study
 python3 -B run.py --verify my-study
+python3 -B publish.py my-study --check
 ```
 
 To reproduce the packaged edition, verify `results`, build a second directory with the same interpreter, then compare the receipts with `diff results/receipt.json my-study/receipt.json`. Input and output SHA-256 hashes, row counts and maximum balance errors are recorded. The receipt detects changed files against that record. It is neither a signature nor independent validation.
 
-Change the weights in [policy.json](inputs/policy.json) in a copy, keeping continuation first and each funded package at 100%. Set a different common ceiling, technology path or adverse assumptions. [Industry inputs](inputs/industries.csv) hold prices, customers and requirements. The [source register](inputs/sources.json) gives scope and dates. Core runs use checked local copies, with no calls to external services. With all sibling checkouts available, `python3 -B sync_inputs.py` checks them against the pinned snapshots. Only use `--refresh` to intentionally import reviewed changes from the companion projects, then rerun the tests and review output differences.
+Use a copy of [example.json](inputs/example.json) for a new counterfactual without changing the reference edition. [Industry inputs](inputs/industries.csv) hold prices, customers and requirements. The [source register](inputs/sources.json) gives scope and dates. Core runs use checked local copies, with no calls to external services. With all sibling checkouts available, `python3 -B sync_inputs.py` checks them against the pinned snapshots. Only use `--refresh` to intentionally import reviewed changes from the companion projects, then rerun the tests and review output differences.
 
 ## Find the evidence
 
 | Output in the generated directory | What to inspect |
 |---|---|
+| cells.csv, effects.csv | Full factorial combinations and paired endpoint differences for the design in inputs/design.json |
 | baseline.csv, historical.csv | Opening accounts, boundary differences, persistence errors and Baghdad station comparison |
 | fiscal-history.csv, fiscal-checks.csv | Monthly federal flows, debt changes, 2025 errors and annual publication differences in IQD millions |
 | liquidity.csv, payment-timing.csv | Annual and monthly payment tests in USD millions, including temporary delays and unpaid balances |

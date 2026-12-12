@@ -36,6 +36,7 @@ def settlement(d, state, case):
 
 def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
     """Reserve before promising service. New savings cannot power their own installation."""
+    cooling = d.p["extensions"]["heat"]
     t = d.t | {"grid_loss": max(d.t["grid_loss"], case["loss"])}
     sectors, full = production(d, state, case, year)
     _, trial = adoption(
@@ -64,8 +65,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
                 t,
                 d.a,
                 pop,
-                (1 + t["grid_growth"]) ** age,
-                heat,
+                case["supply_factor"],
+                heat * cooling,
                 0.8 + 0.2 * heat,
                 case["inflow"],
                 city,
@@ -100,6 +101,14 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             )
             / 12
         )
+        if k == "aggregate" and s["capacity"]:
+            ext = d.p["extensions"]
+            yield_t = ext["qualified_share"] * ext["crusher_yield"]
+            limits[k] = min(
+                limits[k],
+                ext["debris_t"] / s["capacity"],
+                ext["road_buyer_t"] / (yield_t * s["capacity"]) if yield_t else 0,
+            )
         if k == "battery" and s["charge"]:
             limits[k] = min(limits[k], t["offpeak_gwh_y"] / s["charge"])
         if state["external_gap"] > 0 and s["operating_fx"] > 0:
@@ -120,6 +129,9 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             return v * slot[k] / ratios[k] if ratios.get(k) else 0
 
         effects = f.copy()
+        # The physical kernel applies the demand factor to avoided load too.
+        # Cooling vintages already include it. Pump and motor savings stay fixed.
+        effects["saving"] /= cooling
         effects["ai"] = scheduled("computing", ai["gwh"])
         effects["process"] = sum(scheduled(k, s["process"]) for k, s in sectors.items()) + scheduled(
             "sorting", plan["sorting"]
@@ -128,8 +140,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             t,
             d.a,
             pop,
-            (1 + t["grid_growth"]) ** age,
-            heat,
+            case["supply_factor"],
+            heat * cooling,
             0.8 + 0.2 * heat,
             case["inflow"],
             city,

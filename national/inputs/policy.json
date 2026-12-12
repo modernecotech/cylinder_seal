@@ -8,6 +8,8 @@
    "Enabling systems":{"grid":0.38,"gas":0.25,"customs":0.14,"payments":0.11,"finance":0.12},
    "Storage":{"solar":0.51,"battery":0.49},
    "People & culture":{"tourism":0.32,"culture":0.2,"college":0.32,"digital":0.16},
+   "Local livelihoods":{"care":0.22,"dairy":0.24,"water":0.23,"dates":0.1,"college":0.11,"solar":0.1},
+   "Trade and reuse":{"freight":0.22,"aggregate":0.2,"customs":0.1,"repair":0.16,"grid":0.14,"dairy":0.18},
    "Mixed":{"roof":0.18,"pet":0.08,"hdpe":0.04,"water":0.16,"dates":0.05,"crops":0.12,"solar":0.19,"battery":0.13,"college":0.05}
  },
  "scenarios":{
@@ -27,9 +29,20 @@
   "Renewal first":{"funded":true,"renewal_first":true,"worker_share":0.25},
   "Funded stress":{"funded":true,"oil":0.57,"inflow":0.54,"visitors":0.35,"worker_share":0.25},
   "Supplier delay":{"funded":true,"timing":true,"worker_share":0.25},
+  "Heat and water stress":{"funded":true},
+  "Port disruption":{"funded":true},
+  "Skills and credit":{"funded":true,"renewal_first":true},
+  "Gradual recovery":{"funded":true,"renewal_first":true,"worker_share":0.25},
   "Severe power loss":{"funded":true,"loss":0.95,"worker_share":0.25}
  },
  "defaults":{"renewal_first":false,"earlier_ai":false,"funded":false,"timing":false,"loss":0,"oil":1,"receipt_test":false,"inflow":1,"visitors":1,"ai":0.32,"worker_share":0,"cost":1,"performance":1,"birth":0.024,"migration":0,"storage":"least cost","audited":false,"dividend_share":0.25,"adults_only":true,"commercial":false},
+ "paths":{
+  "Heat and water stress":{"heat":[[2027,1],[2040,1.28],[2051,1.4]],"generation":[[2027,1],[2040,0.88],[2051,0.85]],"inflow":[[2027,1],[2035,0.8],[2045,0.65]]},
+  "Port disruption":{"port_capacity_t":[[2031,3000],[2034,3000],[2037,85000]],"port_usd_t":[[2031,86],[2034,86],[2037,17]],"fx_cap_m":[[2031,95],[2035,620]]},
+  "Skills and credit":{"technicians":[[2027,12000],[2035,35000],[2040,42000]],"lab_hours":[[2027,10000],[2036,42000]],"credit_limit_m":[[2027,100],[2038,1350]],"credit_rate":[[2027,0.12],[2038,0.05]]},
+  "Gradual recovery":{"oil":[[2029,0.78],[2033,0.78],[2039,1]],"grid_loss":[[2027,0.25],[2042,0.16]],"inflow":[[2029,0.8],[2036,0.9]],"ai":[[2027,0.18],[2043,0.7]],"care_uptake":[[2027,0.2],[2038,0.6]]}
+ },
+ "extensions":{"heat":1,"generation":1,"care_uptake":0.35,"female_share":0.5,"paid_care_pp":0.5,"milk_loss_avoided":0.10,"milk_usd_t":380,"qualified_share":0.65,"crusher_yield":0.8,"debris_t":4700000,"road_buyer_t":1600000,"hub_share":0.012},
  "shock_start":2030,"shock_end":2034,
  "visitor_peak_share":0.38,"peak_capacity_share":0.4,"resident_reservation":0.2,
  "bank_net_limit_m":23500,"fx_cap_m":620,"reserve_floor_m":22000,"cash_buffer_m":4000,

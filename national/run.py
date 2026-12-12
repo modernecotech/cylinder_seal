@@ -9,6 +9,7 @@ from contextlib import ExitStack
 from math import isfinite
 from pathlib import Path
 
+import experiments
 import fiscal
 import sync_inputs
 from baseline import opening
@@ -79,11 +80,15 @@ def check_release(out):
     m = json.loads((out / "receipt.json").read_text())
     p = read_json("policy")
     runs = len(p["packages"]) * len(p["scenarios"])
+    design = read_json("design")
+    k = len(design["axes"])
     years = p["years"]
     require(m["years"] == years, "horizon drift")
     for table, expected in {
         "diagnostic": 2,
         "comparison": runs,
+        "cells": experiments.validate(Data(), design),
+        "effects": len(design["packages"]) * k * (k + 1) // 2,
         "fiscal-history": 24,
         "fiscal-checks": 14,
         "liquidity": runs * years * len(fiscal.CALENDARS),
@@ -131,6 +136,7 @@ def build(out, d):
     weights = fiscal.calendars(history)
     bundle = {
         "policy": p,
+        "design": read_json("design"),
         "rail": d.rail,
         "sources": d.sources,
         "anchors": d.a,
@@ -221,6 +227,10 @@ def build(out, d):
                             name, [k for k in rows[0] if k not in ("package", "scenario")]
                         )
                         block[package][name] = [[compact(r[k]) for k in columns] for r in rows]
+        cells, effects = experiments.experiment(d, bundle["design"])
+        write("cells", cells)
+        write("effects", effects)
+        bundle.update(cells=cells, effects=effects)
     # JSON is inert data. Escape '<' so editable labels cannot end the script element.
     payload = json.dumps(bundle, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
         "<", "\\u003c"

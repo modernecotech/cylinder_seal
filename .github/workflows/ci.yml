@@ -29,7 +29,7 @@ jobs:
 
   national-study:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     defaults:
       run:
         working-directory: national
@@ -46,6 +46,7 @@ jobs:
         run: |
           python3 -B run.py results
           python3 -B run.py --verify results
+          python3 -B publish.py results --check
       - name: Retain the national workbench, model and replay inputs
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

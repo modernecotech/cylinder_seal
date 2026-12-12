@@ -17,3 +17,7 @@ gas,systems,Captured gas electricity,power distributors,plant technicians,gas ga
 customs,systems,Trade processing,importers,customs agents,scanning and software,clearances,6500,7,950,0.29,34,7,13,1,0.26,0.04,0.02,70,16,0.32
 payments,systems,Payment access,retailers,accountants,terminals,accounts,5600,6,850,0.4,24,6,12,1,0.25,0.04,0.06,30,10,0.32
 finance,systems,SME credit assessment,local banks,analysts,risk monitoring software,files,700,8,800,0.32,26,8,18,1,0.2,0.05,0.05,25,10,0.36
+dairy,food,Milk collection and chilling,dairy cooperatives,refrigeration technician,raw milk tanks and chillers,t chilled,3200,9,300,0.52,24,10,36,2,0.29,0.06,0.29,4100,64,0.45
+care,people,Staffed childcare,working families,early years educator,rooms meals and accessible facilities,place years,165,10,740,0.19,31,22,5,2,0.18,0.052,0.08,960,51,0.39
+aggregate,systems,Certified road base,road contractors,materials tester,segregated inert debris and crushers,t sorted,30000,12,280,0.42,28,8,52,2,0.3,0.06,0.25,3000,110,0.67
+freight,systems,Intermodal handling,shippers,logistics planner,yards handling equipment and scheduling,t handled,9000,14,620,0.44,25,9,24,2,0.26,0.05,0.13,410,125,0.62

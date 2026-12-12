@@ -85,7 +85,9 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     core_gap = max(0, service_gap - services)
     service_gap = min(service_gap, services)
     if core_gap:
-        raise ValueError("unpayable protected obligations beyond the supported stress range")
+        raise ValueError(
+            f"unpayable protected obligations in {case['year']}-{month:02d}, USD {core_gap:.3f}m beyond the supported stress range"
+        )
     missed_maintenance = max(0, service_gap - (services - maintenance))
     paid_services = max(0, services - maintenance - service_gap)
     pay("maintenance", "central", "firms", maintenance - missed_maintenance)

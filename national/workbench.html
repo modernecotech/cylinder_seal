@@ -475,6 +475,59 @@
     [dir="rtl"] #brief .sub {
       font-size: 15px;
     }
+    #axisControls {
+      margin: 16px 0;
+      grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
+      gap: 13px;
+    }
+    #axisControls label {
+      letter-spacing: 0.04em;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #effectStudy {
+      margin: 20px 0 0;
+    }
+    #effectBars {
+      margin: 18px 0;
+    }
+    #experiment a {
+      color: var(--sea);
+    }
+    .factor {
+      display: grid;
+      grid-template-columns: minmax(285px, 1fr) 2fr 110px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .factor strong {
+      text-align: right;
+    }
+    .change {
+      position: relative;
+      height: 12px;
+      background: linear-gradient(to right, #edf2ef 49.8%, #75938a 49.8% 50.2%, #edf2ef 50.2%);
+    }
+    .change i {
+      position: absolute;
+      height: 100%;
+      border-radius: 2px;
+    }
+    @media (max-width: 730px) {
+      .factor {
+        grid-template-columns: 1fr auto;
+        gap: 5px;
+      }
+      .change {
+        grid-row: 2;
+        grid-column: 1/-1;
+      }
+      #effectStudy {
+        padding: 10px;
+      }
+    }
   </style>
   <header>
     <div class="top">
@@ -492,8 +545,8 @@
         <option lang="ckb" value="ckb">کوردیی سۆرانی</option>
       </select>
       <nav id="technicalLinks">
-        <a href="#compare">Compare</a><a href="#accounts">Accounts</a><a href="#timing">Payment timing</a
-        ><a href="#evidence">Evidence</a>
+        <a href="#experiment" id="experimentLink">Experiment</a><a href="#compare">Compare</a
+        ><a href="#accounts">Accounts</a><a href="#timing">Payment timing</a><a href="#evidence">Evidence</a>
       </nav>
     </div>
   </header>
@@ -524,6 +577,50 @@
     </div>
     <p class="sub" id="context"></p>
     <section id="brief" aria-live="polite"></section>
+    <details id="experiment">
+      <summary id="labTitle"></summary>
+      <p id="labNote" class="sub"></p>
+      <div class="controls" id="axisControls"></div>
+      <div class="spread">
+        <strong id="caseNumber" aria-live="polite"></strong><a id="saveDesign" download="experiment.json"></a>
+      </div>
+      <div class="scroll" id="cellTable"></div>
+      <section id="effectStudy" lang="en">
+        <div class="spread">
+          <h2 id="effectTitle"></h2>
+          <select id="effectMetric" aria-label="Measure for main effects and interactions">
+            <option value="extra_job_years">Extra job-years</option>
+            <option value="extra_bill_relief_m">Bill relief change · $m</option>
+            <option value="extra_imports_m">Import change · $m</option>
+            <option value="mean_reliability_pct">Mean electricity served · pp</option>
+            <option value="peak_water_shortfall_mm3">Peak annual water shortfall · Mm³</option>
+            <option value="peak_arrears_m">Peak arrears · $m</option>
+            <option value="contract_m">Paid contracts · $m</option>
+            <option value="unreplaced_m">Unreplaced assets · $m</option>
+          </select>
+        </div>
+        <p class="sub">
+          Across all 32 settings, each bar shows the average change when one factor rises and the rest stay
+          fixed. Use the package selector at the top to change the highlighted row and the chart. The annual
+          scenario and year controls do not affect this experiment.
+        </p>
+        <div id="effectBars"></div>
+        <details>
+          <summary>When do two factors interact?</summary>
+          <p class="sub">
+            Each row shows how much the first factor’s effect changes as the second rises, averaged across the
+            eight settings of the remaining factors. A dash means zero at the displayed precision. No
+            probabilities are assigned.
+          </p>
+          <div class="scroll" id="pairTable"></div>
+        </details>
+        <p class="sub">
+          To try different values, dates or industry weights, download the settings and follow the
+          <a href="../EXPERIMENTS.md">experiment guide</a>. Full results are in
+          <a href="cells.csv">cells.csv</a> and <a href="effects.csv">effects.csv</a>.
+        </p>
+      </section>
+    </details>
     <details id="localSummary">
       <summary id="regionHeading"></summary>
       <p class="sub" id="geography"></p>
@@ -565,7 +662,7 @@
         </div>
       </div>
       <section id="compare">
-        <h2>One budget, eight choices</h2>
+        <h2>One budget, ten choices</h2>
         <p class="sub">
           Select a row to explore it. Changes are relative to continuation. Bill relief is shown per person
           per year. Job counts are positions in the selected year.
@@ -714,7 +811,7 @@
         <p class="keys" id="downloads"></p>
       </details>
       <footer>
-        National transition study v2 · Constant model USD and historical IQD · Map adapted from geoBoundaries
+        National transition study v3 · Constant model USD and historical IQD · Map adapted from geoBoundaries
         and Wikimedia Commons, CC0, 2022. Boundaries are illustrative.
       </footer>
     </div>
@@ -917,6 +1014,12 @@
       "Enabling systems": ["الكهرباء والجمارك والتمويل", "کارەبا و گومرگ و دارایی"],
       Storage: ["تخزين الطاقة", "هەڵگرتنی وزە"],
       "People & culture": ["التعليم والسياحة والثقافة", "پەروەردە و گەشتوگوزار و کەلتوور"],
+      "Local livelihoods": ["سبل العيش المحلية", "بژێوی ناوخۆیی"],
+      "Trade and reuse": ["التجارة وإعادة الاستخدام", "بازرگانی و دووبارە بەکارهێنانەوە"],
+      "Heat and water stress": ["الحر وشح المياه", "گەرما و کەمی ئاو"],
+      "Port disruption": ["تعطّل الميناء", "وەستانی بەندەر"],
+      "Skills and credit": ["المهارات والائتمان", "شارەزایی و قەرز"],
+      "Gradual recovery": ["التعافي التدريجي", "بووژانەوەی هێواش"],
       Mixed: ["حزمة مختلطة", "بەرنامەی تێکەڵ"],
       Central: ["الحالة الأساسية", "دۆخی بنەڕەتی"],
       Drought: ["الجفاف", "وشکەساڵی"],
@@ -939,7 +1042,144 @@
       "Supplier delay": ["تأخر مستحقات المورّدين", "دواکەوتنی پارەی دابینکەران"],
       "Severe power loss": ["فقدان ٩٥٪ من كهرباء الشبكة", "لەدەستدانی ٩٥٪ی کارەبای تۆڕ"],
     };
+    const axisLabels = {
+      oil: ["Oil sales and receipts", "المبيعات والإيرادات النفطية", "فرۆشتن و داهاتی نەوت"],
+      inflow: ["Renewable water", "المياه المتجددة", "ئاوی نوێبووەوە"],
+      grid_loss: ["Network losses", "فاقد الشبكة", "بەفیڕۆچوونی کارەبا"],
+      heat: ["Cooling demand factor", "معامل طلب التبريد", "ڕێژەی داواکاریی ساردکردنەوە"],
+      port_capacity_t: ["Port access · t/year", "طاقة الميناء · طن سنوياً", "توانای بەندەر · تەن لە ساڵێکدا"],
+    };
+    const outcomeLabels = {
+      "financing breach": ["Financing gap", "فجوة تمويل", "کەموکوڕی دارایی"],
+      "household funding unresolved": [
+        "Unmet household spending",
+        "إنفاق أسري غير مموّل",
+        "خەرجیی دابیننەکراوی خێزان",
+      ],
+      "renewal gap": ["Renewal gap", "فجوة التجديد", "کەموکوڕی نوێکردنەوە"],
+    };
+    const axisNames = Object.keys(D.design.axes);
+    const defaults = { oil: 1, inflow: 1, grid_loss: 0.18, heat: 1, port_capacity_t: 85000 };
+    const formatLevel = (k, v) => (k === "port_capacity_t" ? fmt(v, 0) : fmt(v * 100, 0) + "%");
+    function experimentControls() {
+      $("labTitle").textContent = pick(
+        "Experiment · combine five conditions",
+        "تجربة تجمع خمسة عوامل",
+        "تاقیکردنەوەی پێنج هۆکار پێکەوە",
+      );
+      $("labNote").textContent = pick(
+        "Separate 2027–51 comparison under Renewal first. Choose the conditions below. Each setting shows ten simulated packages under the same $1bn annual ceiling. Δ compares each package with continuation in that setting. Percentages use normal levels except for network losses, which show the share lost.",
+        "مقارنة مستقلة للفترة ٢٠٢٧–٢٠٥١ تعطي الأولوية للتجديد. غيّر العوامل أدناه لرؤية محاكاة لعشر حزم بسقف مليار دولار سنوياً. تشير Δ إلى الفرق عن استمرار النهج الحالي في الظروف ذاتها. النسب من المستوى المعتاد عدا فاقد الشبكة فهو نسبة الفقد.",
+        "بەراوردێکی سەربەخۆ بۆ ٢٠٢٧–٢٠٥١ بە پێشینەی نوێکردنەوە. هۆکارەکان بگۆڕە بۆ بینینی دە بەرنامە بە بودجەی ساڵانەی یەک ملیار دۆلار. Δ جیاوازی لەگەڵ بەردەوامیی سیاسەتی ئێستایە لە هەمان بارودۆخدا. ڕێژەکان بە بەراورد لەگەڵ ئاستی ئاسایین، جگە لە ڕێژەی بەفیڕۆچوونی کارەبا.",
+      );
+      $("saveDesign").textContent = pick(
+        "Download these settings · JSON",
+        "تنزيل هذه الإعدادات · JSON",
+        "داگرتنی ئەم هەڵبژاردنانە · JSON",
+      );
+      for (const key of axisNames) {
+        const axis = D.design.axes[key];
+        const id = "axis-" + key;
+        if (!$(id)) {
+          const label = document.createElement("label"),
+            title = document.createElement("span"),
+            select = document.createElement("select");
+          title.id = id + "-title";
+          select.id = id;
+          for (const level of axis.levels) select.add(new Option(formatLevel(key, level), String(level)));
+          select.value = String(axis.levels.includes(defaults[key]) ? defaults[key] : axis.levels[0]);
+          select.onchange = showCells;
+          label.append(title, select);
+          $("axisControls").append(label);
+        }
+        $(id + "-title").textContent = pick(...axisLabels[key]) + " · " + axis.years.join("–");
+      }
+      showCells();
+    }
+    function showCells() {
+      const setting = Object.fromEntries(axisNames.map((k) => [k, +$("axis-" + k).value]));
+      const runs = D.cells.filter((r) => axisNames.every((k) => r[k] === setting[k]));
+      const design = {
+        ...D.design,
+        axes: Object.fromEntries(
+          axisNames.map((k) => [k, { years: D.design.axes[k].years, levels: [setting[k]] }]),
+        ),
+      };
+      $("saveDesign").href =
+        "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(design, null, 2));
+      $("caseNumber").textContent =
+        pick("Setting", "الحالة", "دۆخ") +
+        " " +
+        runs[0].cell +
+        " / " +
+        D.cells.length / D.design.packages.length;
+      const hdr = [
+        pick("Package", "الحزمة", "بەرنامە"),
+        pick("Job-years Δ", "فرق سنوات العمل", "گۆڕانی ساڵی کار"),
+        pick("Bill relief Δ $m", "وفر الفواتير · مليون دولار", "پاشەکەوتی پسووڵە · ملیۆن دۆلار"),
+        pick("Mean power served", "تغطية الكهرباء", "دابینکردنی کارەبا"),
+        pick("Unreplaced $m", "غير مستبدل · مليون دولار", "جێگرەوەی دابیننەکراو · ملیۆن دۆلار"),
+        pick("First issue", "أول عائق", "یەکەم کێشە"),
+      ];
+      const num = (n) => "<bdi>" + n + "</bdi>";
+      table(
+        "cellTable",
+        hdr,
+        runs.map((r) => [
+          esc(pick(r.package, ...localNames[r.package])),
+          num(delta(r.extra_job_years, 0)),
+          num(delta(r.extra_bill_relief_m, 1)),
+          num(fmt(r.mean_reliability_pct, 2) + "%"),
+          num(fmt(r.unreplaced_m, 2)),
+          esc(outcomeLabels[r.outcome] ? pick(...outcomeLabels[r.outcome]) : r.outcome),
+        ]),
+        runs.findIndex((r) => r.package === pack),
+      );
+      $("effectStudy").hidden = language.value !== "en";
+      if (language.value === "en") {
+        const metric = $("effectMetric").value;
+        const effects = D.effects.filter((r) => r.package === pack);
+        $("effectTitle").textContent = "What changes the result for " + pack + "?";
+        const max = Math.max(1e-10, ...effects.map((r) => Math.abs(r[metric])));
+        const label = (k) => esc(axisLabels[k][0]);
+        const single = effects
+          .filter((r) => !r.interaction_with)
+          .sort((a, b) => Math.abs(b[metric]) - Math.abs(a[metric]));
+        $("effectBars").innerHTML = single
+          .map((r) => {
+            const amount = r[metric],
+              width = (50 * Math.abs(amount)) / max;
+            const range = D.design.axes[r.driver].levels.map((x) => formatLevel(r.driver, x));
+            return (
+              '<div class="factor"><span>' +
+              label(r.driver) +
+              " <small>" +
+              range.join(" → ") +
+              '</small></span><div class="change"><i style="width:' +
+              width +
+              "%;left:" +
+              (amount < 0 ? 50 - width : 50) +
+              "%;background:" +
+              (amount < 0 ? "var(--copper)" : "var(--sea)") +
+              '"></i></div><strong>' +
+              delta(amount, 2) +
+              "</strong></div>"
+            );
+          })
+          .join("");
+        table(
+          "pairTable",
+          ["Driver", "Second driver", "Change in effect", "Matched sets"],
+          effects
+            .filter((r) => r.interaction_with)
+            .sort((a, b) => Math.abs(b[metric]) - Math.abs(a[metric]))
+            .map((r) => [label(r.driver), label(r.interaction_with), delta(r[metric], 2), r.matched_sets]),
+        );
+      }
+    }
+    $("effectMetric").onchange = showCells;
     function brief(c, b) {
+      experimentControls();
       const places = {
         Duhok: ["دهوك", "دهۆک"],
         Nineveh: ["نينوى", "نەینەوا"],
@@ -1005,9 +1245,9 @@
         "ئەنجامی هاوشێوەسازی · بڕیاری دابینکردنی پارە نییە",
       );
       $("lead").textContent = pick(
-        "Compare eight uses of the same annual capital budget.",
-        "قارن ثمانية خيارات ضمن موازنة استثمارية سنوية واحدة.",
-        "هەشت هەڵبژاردە بە هەمان بودجەی ساڵانەی وەبەرهێنان بەراورد بکە.",
+        "Compare ten uses of the same annual capital budget.",
+        "قارن عشرة خيارات ضمن موازنة استثمارية سنوية واحدة.",
+        "دە هەڵبژاردە بە هەمان بودجەی ساڵانەی وەبەرهێنان بەراورد بکە.",
       );
       $("packLabel").textContent = pick("Investment package", "الحزمة الاستثمارية", "بەرنامەی وەبەرهێنان");
       $("caseLabel").textContent = pick("Scenario", "السيناريو", "سیناریۆ");
@@ -1346,6 +1586,14 @@
       $("date").value = year;
       $("stamp").textContent = year + " · " + pack;
       const settings = {
+        "Heat and water stress":
+          "Cooling demand increases as power plants lose available output and renewable water supply falls. The simulated stress grows over time.",
+        "Port disruption":
+          "Programme imports face higher handling charges, a throughput limit and less foreign currency from 2031. Capacity recovers by 2037.",
+        "Skills and credit":
+          "Technicians, laboratory hours and finance start scarce. Capacity expands over time as the project loan rate declines.",
+        "Gradual recovery":
+          "Oil income falls in 2029 and recovers by 2039. Network losses fall as AI eligibility and childcare uptake rise. Water stays below its reference level.",
         "Renewal first":
           "Use the same contract and sector budgets as Funded transition. Give scarce labour, credit, foreign currency and laboratory time to due replacements before expansion.",
         "Funded transition":
@@ -1657,7 +1905,19 @@
       else $("firms").textContent = "No new operating cohorts in this year.";
       $("services").textContent =
         fmt(c.food_saved, 0) +
-        " t of avoided food losses · " +
+        " t of avoided crop losses · " +
+        fmt(c.milk_saved_t, 0) +
+        " t of milk saved · " +
+        fmt(c.paid_care_places, 0) +
+        " paid care places · " +
+        fmt(c.additional_participants, 0) +
+        " additional labour market participants · " +
+        fmt(c.road_base_t, 0) +
+        " t of road base · " +
+        fmt(c.rejects_t, 0) +
+        " t of rejects · " +
+        fmt(c.freight_handled_t, 0) +
+        " t handled · " +
         fmt(c.discharge, 0) +
         " GWh delivered from storage · " +
         fmt(c.visitor_nights, 0) +
@@ -1748,6 +2008,8 @@
         "cooling",
         "historical",
         "diagnostic",
+        "cells",
+        "effects",
         "retirements",
         "fiscal-history",
         "fiscal-checks",
@@ -1756,6 +2018,9 @@
       ]
         .map((k) => '<a href="' + k + '.csv" download>' + k + ".csv</a>")
         .join("") + '<a href="receipt.json">receipt.json</a>';
+    $("experimentLink").onclick = () => {
+      $("experiment").open = true;
+    };
     language.onchange = render;
     $("pack").onchange = $("scenario").onchange = $("year").oninput = render;
     $("area").onchange = locationInfo;
