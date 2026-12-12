@@ -1,0 +1,78 @@
+package,issue,first,anywhere,runs
+All,continuity breach,2560,2560,10240
+All,financing breach,5072,7632,10240
+All,essential power shortfall,0,0,10240
+All,service curtailed for cash,34,4770,10240
+All,renewal gap,2318,9216,10240
+All,all proposals held,0,0,10240
+All,household funding unresolved,256,10240,10240
+Continuation,continuity breach,256,256,1024
+Continuation,financing breach,512,768,1024
+Continuation,essential power shortfall,0,0,1024
+Continuation,service curtailed for cash,0,0,1024
+Continuation,renewal gap,0,0,1024
+Continuation,all proposals held,0,0,1024
+Continuation,household funding unresolved,256,1024,1024
+Maintenance,continuity breach,256,256,1024
+Maintenance,financing breach,512,768,1024
+Maintenance,essential power shortfall,0,0,1024
+Maintenance,service curtailed for cash,0,96,1024
+Maintenance,renewal gap,256,1024,1024
+Maintenance,all proposals held,0,0,1024
+Maintenance,household funding unresolved,0,1024,1024
+Cooling,continuity breach,256,256,1024
+Cooling,financing breach,512,768,1024
+Cooling,essential power shortfall,0,0,1024
+Cooling,service curtailed for cash,16,754,1024
+Cooling,renewal gap,240,1024,1024
+Cooling,all proposals held,0,0,1024
+Cooling,household funding unresolved,0,1024,1024
+Food & water,continuity breach,256,256,1024
+Food & water,financing breach,512,768,1024
+Food & water,essential power shortfall,0,0,1024
+Food & water,service curtailed for cash,0,238,1024
+Food & water,renewal gap,256,1024,1024
+Food & water,all proposals held,0,0,1024
+Food & water,household funding unresolved,0,1024,1024
+Enabling systems,continuity breach,256,256,1024
+Enabling systems,financing breach,464,720,1024
+Enabling systems,essential power shortfall,0,0,1024
+Enabling systems,service curtailed for cash,0,288,1024
+Enabling systems,renewal gap,304,1024,1024
+Enabling systems,all proposals held,0,0,1024
+Enabling systems,household funding unresolved,0,1024,1024
+Storage,continuity breach,256,256,1024
+Storage,financing breach,512,768,1024
+Storage,essential power shortfall,0,0,1024
+Storage,service curtailed for cash,6,582,1024
+Storage,renewal gap,250,1024,1024
+Storage,all proposals held,0,0,1024
+Storage,household funding unresolved,0,1024,1024
+People & culture,continuity breach,256,256,1024
+People & culture,financing breach,512,768,1024
+People & culture,essential power shortfall,0,0,1024
+People & culture,service curtailed for cash,4,752,1024
+People & culture,renewal gap,252,1024,1024
+People & culture,all proposals held,0,0,1024
+People & culture,household funding unresolved,0,1024,1024
+Local livelihoods,continuity breach,256,256,1024
+Local livelihoods,financing breach,512,768,1024
+Local livelihoods,essential power shortfall,0,0,1024
+Local livelihoods,service curtailed for cash,0,688,1024
+Local livelihoods,renewal gap,256,1024,1024
+Local livelihoods,all proposals held,0,0,1024
+Local livelihoods,household funding unresolved,0,1024,1024
+Trade and reuse,continuity breach,256,256,1024
+Trade and reuse,financing breach,512,768,1024
+Trade and reuse,essential power shortfall,0,0,1024
+Trade and reuse,service curtailed for cash,0,610,1024
+Trade and reuse,renewal gap,256,1024,1024
+Trade and reuse,all proposals held,0,0,1024
+Trade and reuse,household funding unresolved,0,1024,1024
+Mixed,continuity breach,256,256,1024
+Mixed,financing breach,512,768,1024
+Mixed,essential power shortfall,0,0,1024
+Mixed,service curtailed for cash,8,762,1024
+Mixed,renewal gap,248,1024,1024
+Mixed,all proposals held,0,0,1024
+Mixed,household funding unresolved,0,1024,1024

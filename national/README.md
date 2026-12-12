@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+[**Iraq’s investment choices under stress**](sweep/) compares 10,240 local simulations across 1,024 sets of conditions. [Read the four-page report](sweep/output/pdf/iraq-transition.pdf) or [download the run records](sweep/data/runs.csv).
+
 **Which services can keep running when power, cash and replacement capacity are scarce?** Version 3 compares ten packages under 21 named scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.
 
 Extract the edition and open `results/index.html`. The English, Arabic and Sorani Kurdish summaries share the package, scenario, year and regional results. Choose English for the full map, timeline, household, operator and payment tables. The two translations need independent local review. The [methods](METHODS.md) explain what was observed, assumed or remains unresolved. The [programme](PROGRAMME.md) lists evidence needed before decisions.

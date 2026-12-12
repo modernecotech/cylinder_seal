@@ -1,0 +1,16 @@
+{
+  "scenario": "Renewal first",
+  "packages": ["Continuation","Maintenance","Cooling","Food & water","Enabling systems","Storage","People & culture","Local livelihoods","Trade and reuse","Mixed"],
+  "axes": {
+    "oil": {"years":[2030,2034],"levels":[0.80,1]},
+    "inflow": {"years":[2030,2040],"levels":[0.60,1]},
+    "grid_loss": {"years":[2027,2051],"levels":[0.18,0.32]},
+    "heat": {"years":[2030,2051],"levels":[1,1.3]},
+    "port_capacity_t": {"years":[2027,2035],"levels":[4500,85000]},
+    "bank_inflow_m": {"years":[2027,2051],"levels":[1100,1800]},
+    "technicians": {"years":[2027,2051],"levels":[18000,31500]},
+    "cost": {"years":[2027,2051],"levels":[1,1.28]},
+    "ai": {"years":[2027,2051],"levels":[0.32,0.85]},
+    "contract_limit": {"years":[2027,2051],"levels":[0.30,0.48]}
+  }
+}

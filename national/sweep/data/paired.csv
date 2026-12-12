@@ -1,0 +1,481 @@
+package,driver,metric,low,high,mean_change,median_change,increases,unchanged,decreases
+Continuation,contract_limit,capital_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,contract_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,extra_job_years,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,extra_bill_relief_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,extra_closing_jobs,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,renewal_due_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,unreplaced_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,unfunded_renewal_provision_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,mean_ai_users,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,total_ai_cost_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,closing_debt_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,contract_limit,closing_arrears_m,0.3,0.48,0.0,0.0,0,512,0
+Continuation,technicians,capital_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,contract_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,extra_job_years,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,extra_bill_relief_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,extra_closing_jobs,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,renewal_due_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,unreplaced_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,unfunded_renewal_provision_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,mean_ai_users,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,total_ai_cost_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,closing_debt_m,18000,31500,0.0,0.0,0,512,0
+Continuation,technicians,closing_arrears_m,18000,31500,0.0,0.0,0,512,0
+Continuation,ai,capital_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,contract_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,extra_job_years,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,extra_bill_relief_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,extra_closing_jobs,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,renewal_due_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,unreplaced_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,unfunded_renewal_provision_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,mean_ai_users,0.32,0.85,130435.60416669762,128878.0308951048,512,0,0
+Continuation,ai,total_ai_cost_m,0.32,0.85,737.0450005494945,727.6759816721394,512,0,0
+Continuation,ai,closing_debt_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,ai,closing_arrears_m,0.32,0.85,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,capital_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,contract_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,extra_job_years,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,extra_bill_relief_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,extra_closing_jobs,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,renewal_due_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,unreplaced_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,mean_ai_users,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,total_ai_cost_m,1100,1800,0.0,0.0,0,512,0
+Continuation,bank_inflow_m,closing_debt_m,1100,1800,69086.28848199776,69086.28848199776,512,0,0
+Continuation,bank_inflow_m,closing_arrears_m,1100,1800,-55374.30268018783,-55374.30268018783,0,0,512
+Maintenance,contract_limit,capital_m,0.3,0.48,-702.7515664005663,-244.70528027817636,0,168,344
+Maintenance,contract_limit,contract_m,0.3,0.48,605.7400275400914,267.0070802170749,306,156,50
+Maintenance,contract_limit,extra_job_years,0.3,0.48,-18416.992514655212,-3996.060252679512,18,156,338
+Maintenance,contract_limit,extra_bill_relief_m,0.3,0.48,-25.552994278290868,-4.834612704200026,2,208,302
+Maintenance,contract_limit,extra_closing_jobs,0.3,0.48,-594.5203171578905,0.0,122,176,214
+Maintenance,contract_limit,renewal_due_m,0.3,0.48,-344.750112792227,-72.93911405016479,0,208,304
+Maintenance,contract_limit,unreplaced_m,0.3,0.48,-114.48245342002426,-13.307072591450378,6,224,282
+Maintenance,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-982.7291750706447,-461.53684677625927,0,156,356
+Maintenance,contract_limit,mean_ai_users,0.3,0.48,10.643234592059244,0.9857255190690921,304,208,0
+Maintenance,contract_limit,total_ai_cost_m,0.3,0.48,0.06330123003355126,0.004930198737724822,304,208,0
+Maintenance,contract_limit,closing_debt_m,0.3,0.48,4.621237958690244,0.0,248,246,18
+Maintenance,contract_limit,closing_arrears_m,0.3,0.48,0.27909548658916705,0.0,100,384,28
+Maintenance,technicians,capital_m,18000,31500,2320.822166280649,2060.582975452141,448,64,0
+Maintenance,technicians,contract_m,18000,31500,936.438005145001,653.4284764601034,442,70,0
+Maintenance,technicians,extra_job_years,18000,31500,101035.39322403382,102036.56014036573,448,64,0
+Maintenance,technicians,extra_bill_relief_m,18000,31500,180.7589568924102,168.16052845346036,448,64,0
+Maintenance,technicians,extra_closing_jobs,18000,31500,5066.333097326824,4769.208254110999,398,64,50
+Maintenance,technicians,renewal_due_m,18000,31500,2083.1783312365033,1953.1824403852654,448,64,0
+Maintenance,technicians,unreplaced_m,18000,31500,395.36516372372364,310.83432157030325,332,64,116
+Maintenance,technicians,unfunded_renewal_provision_m,18000,31500,1787.3005868629539,1327.2969784944703,448,64,0
+Maintenance,technicians,mean_ai_users,18000,31500,-37.55979279224384,-23.12313103194174,0,64,448
+Maintenance,technicians,total_ai_cost_m,18000,31500,-0.20397816438379646,-0.11409714355659162,0,64,448
+Maintenance,technicians,closing_debt_m,18000,31500,-48.64806362298759,-16.333579650730826,4,108,400
+Maintenance,technicians,closing_arrears_m,18000,31500,17.625224389197463,0.0,112,320,80
+Maintenance,ai,capital_m,0.32,0.85,0.4264981690900074,0.0,210,302,0
+Maintenance,ai,contract_m,0.32,0.85,-0.12014896383030127,-0.17060948639823437,132,0,380
+Maintenance,ai,extra_job_years,0.32,0.85,17.67384040633624,18.94817403331399,406,0,106
+Maintenance,ai,extra_bill_relief_m,0.32,0.85,-0.39287162647507223,-0.386495202531421,0,0,512
+Maintenance,ai,extra_closing_jobs,0.32,0.85,-0.31987078810198,0.27534283697605133,351,0,161
+Maintenance,ai,renewal_due_m,0.32,0.85,-0.01961159035956328,0.0,0,486,26
+Maintenance,ai,unreplaced_m,0.32,0.85,0.007828535297044192,0.0,17,479,16
+Maintenance,ai,unfunded_renewal_provision_m,0.32,0.85,0.7899846727111872,0.6230056668418911,512,0,0
+Maintenance,ai,mean_ai_users,0.32,0.85,130303.61645195841,128671.46780138786,512,0,0
+Maintenance,ai,total_ai_cost_m,0.32,0.85,736.2904149824592,726.5222885341657,512,0,0
+Maintenance,ai,closing_debt_m,0.32,0.85,0.02499636633820046,0.007576911943033338,262,0,250
+Maintenance,ai,closing_arrears_m,0.32,0.85,0.036306600669016476,0.0,254,256,2
+Maintenance,bank_inflow_m,capital_m,1100,1800,2034.3951596303968,1767.8294514447807,512,0,0
+Maintenance,bank_inflow_m,contract_m,1100,1800,1641.542454777441,1296.3393816433945,512,0,0
+Maintenance,bank_inflow_m,extra_job_years,1100,1800,94367.57931322881,69190.7377665909,512,0,0
+Maintenance,bank_inflow_m,extra_bill_relief_m,1100,1800,131.3558454597449,81.08516361240714,512,0,0
+Maintenance,bank_inflow_m,extra_closing_jobs,1100,1800,20279.469387380268,18297.837764131837,512,0,0
+Maintenance,bank_inflow_m,renewal_due_m,1100,1800,1199.7533490224237,755.3027345190848,256,256,0
+Maintenance,bank_inflow_m,unreplaced_m,1100,1800,-596.3089525049576,-408.58078523872234,160,96,256
+Maintenance,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,890.9316969457949,447.42142507457,408,0,104
+Maintenance,bank_inflow_m,mean_ai_users,1100,1800,-10.979023572384236,-2.8721099025933654,0,0,512
+Maintenance,bank_inflow_m,total_ai_cost_m,1100,1800,-0.050960684552796676,-0.013259813392807018,0,0,512
+Maintenance,bank_inflow_m,closing_debt_m,1100,1800,69136.19055505544,69213.11259924437,512,0,0
+Maintenance,bank_inflow_m,closing_arrears_m,1100,1800,-55426.93285550321,-55547.4959630054,0,0,512
+Cooling,contract_limit,capital_m,0.3,0.48,-1284.7248109793345,-885.1426799393162,6,80,426
+Cooling,contract_limit,contract_m,0.3,0.48,687.9766476756579,350.4345214870973,324,80,108
+Cooling,contract_limit,extra_job_years,0.3,0.48,-13449.379314408212,-8412.750788629055,34,80,398
+Cooling,contract_limit,extra_bill_relief_m,0.3,0.48,-31.07312907954461,-14.322113990037913,16,80,416
+Cooling,contract_limit,extra_closing_jobs,0.3,0.48,-199.3048692397315,0.0,196,80,236
+Cooling,contract_limit,renewal_due_m,0.3,0.48,-466.0662174377796,-411.88519467450783,84,80,348
+Cooling,contract_limit,unreplaced_m,0.3,0.48,-160.76719791515276,-75.79737895021401,70,134,308
+Cooling,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-1463.9428058088606,-1058.5969614376154,6,80,426
+Cooling,contract_limit,mean_ai_users,0.3,0.48,15.045766125147154,4.939881465077633,348,80,84
+Cooling,contract_limit,total_ai_cost_m,0.3,0.48,0.08870179706622083,0.023847938788549072,348,80,84
+Cooling,contract_limit,closing_debt_m,0.3,0.48,9.546511875237456,0.0,160,336,16
+Cooling,contract_limit,closing_arrears_m,0.3,0.48,-8.32699117847763,0.0,16,336,160
+Cooling,technicians,capital_m,18000,31500,1831.0332397403122,1323.0662503161795,424,88,0
+Cooling,technicians,contract_m,18000,31500,361.25959871986214,202.19733542372092,424,88,0
+Cooling,technicians,extra_job_years,18000,31500,27293.241087902894,13583.201507187448,418,88,6
+Cooling,technicians,extra_bill_relief_m,18000,31500,60.620771248164296,19.628286178844895,424,88,0
+Cooling,technicians,extra_closing_jobs,18000,31500,208.50329301882084,8.581629913300276,298,88,126
+Cooling,technicians,renewal_due_m,18000,31500,721.0118756847756,345.9414049824286,408,104,0
+Cooling,technicians,unreplaced_m,18000,31500,130.97575988338923,53.46251200111851,314,136,62
+Cooling,technicians,unfunded_renewal_provision_m,18000,31500,1381.988601925306,709.3832904563244,424,88,0
+Cooling,technicians,mean_ai_users,18000,31500,-18.800423712175117,-6.753478579499642,0,88,424
+Cooling,technicians,total_ai_cost_m,18000,31500,-0.1017316777158549,-0.0352186429968242,0,88,424
+Cooling,technicians,closing_debt_m,18000,31500,-45.5186077642868,0.0,0,340,172
+Cooling,technicians,closing_arrears_m,18000,31500,43.44320575325167,0.0,172,340,0
+Cooling,ai,capital_m,0.32,0.85,0.4866877005261756,0.1138608524825031,344,164,4
+Cooling,ai,contract_m,0.32,0.85,-0.35304576813465804,-0.3998852628938039,41,0,471
+Cooling,ai,extra_job_years,0.32,0.85,15.798731414619397,14.97067394014448,441,0,71
+Cooling,ai,extra_bill_relief_m,0.32,0.85,-0.3598252638353303,-0.2172730535639964,0,0,512
+Cooling,ai,extra_closing_jobs,0.32,0.85,0.256026984363416,0.3556002080440521,420,0,92
+Cooling,ai,renewal_due_m,0.32,0.85,-0.051260032263219735,0.0,86,263,163
+Cooling,ai,unreplaced_m,0.32,0.85,0.012617322562737732,0.0,100,262,150
+Cooling,ai,unfunded_renewal_provision_m,0.32,0.85,0.7858715704950625,0.3194726254064335,488,0,24
+Cooling,ai,mean_ai_users,0.32,0.85,130316.16366252654,128661.32080569846,512,0,0
+Cooling,ai,total_ai_cost_m,0.32,0.85,736.374511073709,726.4798957907929,512,0,0
+Cooling,ai,closing_debt_m,0.32,0.85,-0.009475674132772838,0.0,13,256,243
+Cooling,ai,closing_arrears_m,0.32,0.85,0.008733953966821417,0.0,243,256,13
+Cooling,bank_inflow_m,capital_m,1100,1800,2931.2506332010885,2438.9790139050574,512,0,0
+Cooling,bank_inflow_m,contract_m,1100,1800,1618.1472871929802,1137.0540237853093,512,0,0
+Cooling,bank_inflow_m,extra_job_years,1100,1800,46062.43808086388,33642.12466308847,512,0,0
+Cooling,bank_inflow_m,extra_bill_relief_m,1100,1800,40.196151527147165,30.091441215501945,512,0,0
+Cooling,bank_inflow_m,extra_closing_jobs,1100,1800,12030.529794547921,11446.155127562582,512,0,0
+Cooling,bank_inflow_m,renewal_due_m,1100,1800,570.1311278246972,334.61999999999995,256,256,0
+Cooling,bank_inflow_m,unreplaced_m,1100,1800,-573.9766903752551,-629.4524530992178,0,94,418
+Cooling,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,1214.423936983093,591.9086222539866,444,0,68
+Cooling,bank_inflow_m,mean_ai_users,1100,1800,-11.772208728695958,-2.8573101752845105,0,0,512
+Cooling,bank_inflow_m,total_ai_cost_m,1100,1800,-0.054640219953722924,-0.013191486751878756,0,0,512
+Cooling,bank_inflow_m,closing_debt_m,1100,1800,69341.83576042403,69497.95783615255,512,0,0
+Cooling,bank_inflow_m,closing_arrears_m,1100,1800,-55611.19527635886,-55768.50477262392,0,0,512
+Food & water,contract_limit,capital_m,0.3,0.48,-344.6230961064341,-114.21975185473593,0,64,448
+Food & water,contract_limit,contract_m,0.3,0.48,-37.62623939069219,-11.6023068591619,64,64,384
+Food & water,contract_limit,extra_job_years,0.3,0.48,-19030.574814140567,-6654.690227537416,72,64,376
+Food & water,contract_limit,extra_bill_relief_m,0.3,0.48,56.19702478589451,20.074375033302402,448,64,0
+Food & water,contract_limit,extra_closing_jobs,0.3,0.48,-667.3080239526134,-1.580128670670092,150,64,298
+Food & water,contract_limit,renewal_due_m,0.3,0.48,-312.3420173264696,-133.30022002811938,0,72,440
+Food & water,contract_limit,unreplaced_m,0.3,0.48,-216.88214759201193,-112.75935088441292,8,96,408
+Food & water,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-301.5639446455373,-28.294872379490585,4,64,444
+Food & water,contract_limit,mean_ai_users,0.3,0.48,32.91300000279202,10.345095865683106,372,64,76
+Food & water,contract_limit,total_ai_cost_m,0.3,0.48,0.1911721019585163,0.05018617625566435,364,64,84
+Food & water,contract_limit,closing_debt_m,0.3,0.48,7.676868681941528,0.9617294157797005,398,64,50
+Food & water,contract_limit,closing_arrears_m,0.3,0.48,3.9678409455594252,0.0,152,320,40
+Food & water,technicians,capital_m,18000,31500,1519.3671463062462,1755.796614161346,448,64,0
+Food & water,technicians,contract_m,18000,31500,1096.065866015104,1185.472995932332,448,64,0
+Food & water,technicians,extra_job_years,18000,31500,101539.89789525796,96755.05810398236,448,64,0
+Food & water,technicians,extra_bill_relief_m,18000,31500,-278.6382311227714,-283.1688941122578,0,64,448
+Food & water,technicians,extra_closing_jobs,18000,31500,6687.350389017327,6802.230135856196,440,64,8
+Food & water,technicians,renewal_due_m,18000,31500,1225.30203969972,925.8951954625542,424,88,0
+Food & water,technicians,unreplaced_m,18000,31500,101.45499596860846,20.34879210988629,264,96,152
+Food & water,technicians,unfunded_renewal_provision_m,18000,31500,625.4750758399574,499.02531254320877,448,64,0
+Food & water,technicians,mean_ai_users,18000,31500,-83.93537770173614,-51.428430170359206,0,64,448
+Food & water,technicians,total_ai_cost_m,18000,31500,-0.44981939408517635,-0.26958570191362696,0,64,448
+Food & water,technicians,closing_debt_m,18000,31500,-72.08122953316422,-43.20876793243224,0,64,448
+Food & water,technicians,closing_arrears_m,18000,31500,14.456138986356006,0.0,102,320,90
+Food & water,ai,capital_m,0.32,0.85,0.022609524240131407,0.0,101,411,0
+Food & water,ai,contract_m,0.32,0.85,0.002838164060222803,-0.02301033410678599,143,0,369
+Food & water,ai,extra_job_years,0.32,0.85,113.35569169639712,108.36085398402065,512,0,0
+Food & water,ai,extra_bill_relief_m,0.32,0.85,-0.6035460777105816,-0.5866057447319122,0,0,512
+Food & water,ai,extra_closing_jobs,0.32,0.85,3.165788412679831,2.2666880544275045,493,0,19
+Food & water,ai,renewal_due_m,0.32,0.85,0.00027669858057555174,0.0,9,503,0
+Food & water,ai,unreplaced_m,0.32,0.85,0.0002967988505911401,0.0,17,469,26
+Food & water,ai,unfunded_renewal_provision_m,0.32,0.85,0.19476717273048516,0.14625812751978629,512,0,0
+Food & water,ai,mean_ai_users,0.32,0.85,130113.10050419264,128407.17177738612,512,0,0
+Food & water,ai,total_ai_cost_m,0.32,0.85,735.2229156224477,725.0515560503081,512,0,0
+Food & water,ai,closing_debt_m,0.32,0.85,0.014047981868202442,9.431902435608208e-05,256,0,256
+Food & water,ai,closing_arrears_m,0.32,0.85,0.018095052069126538,0.0007926345861051232,256,256,0
+Food & water,bank_inflow_m,capital_m,1100,1800,1993.3938651735211,1632.705678043828,426,86,0
+Food & water,bank_inflow_m,contract_m,1100,1800,1194.9883077543361,975.8401736512453,510,2,0
+Food & water,bank_inflow_m,extra_job_years,1100,1800,75316.36931388828,45045.48425061628,512,0,0
+Food & water,bank_inflow_m,extra_bill_relief_m,1100,1800,-202.61844899666633,-127.59939214140775,0,0,512
+Food & water,bank_inflow_m,extra_closing_jobs,1100,1800,15650.183529894388,15346.763333643787,512,0,0
+Food & water,bank_inflow_m,renewal_due_m,1100,1800,334.98593417739124,77.21999999999991,256,256,0
+Food & water,bank_inflow_m,unreplaced_m,1100,1800,-274.5674068267329,-176.93120541193798,80,128,304
+Food & water,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,244.46974706586732,194.02680233752795,390,0,122
+Food & water,bank_inflow_m,mean_ai_users,1100,1800,-30.27496583031032,-6.571442358381319,0,0,512
+Food & water,bank_inflow_m,total_ai_cost_m,1100,1800,-0.14077609648037492,-0.030338706508103996,0,0,512
+Food & water,bank_inflow_m,closing_debt_m,1100,1800,69075.59629531576,69102.46790051262,512,0,0
+Food & water,bank_inflow_m,closing_arrears_m,1100,1800,-55389.89671390608,-55495.81432482883,0,0,512
+Enabling systems,contract_limit,capital_m,0.3,0.48,-655.5579515567332,-435.9169390062307,38,64,410
+Enabling systems,contract_limit,contract_m,0.3,0.48,-78.73563322145894,-55.54793216397479,68,64,380
+Enabling systems,contract_limit,extra_job_years,0.3,0.48,-14975.510799917542,-8772.065272462554,2,64,446
+Enabling systems,contract_limit,extra_bill_relief_m,0.3,0.48,0.04573245071916251,0.025783364316074087,440,66,6
+Enabling systems,contract_limit,extra_closing_jobs,0.3,0.48,-966.0511345786181,-35.05240025464445,166,64,282
+Enabling systems,contract_limit,renewal_due_m,0.3,0.48,-506.43733737627366,-378.8143941758375,4,64,444
+Enabling systems,contract_limit,unreplaced_m,0.3,0.48,-212.07562888922084,-142.27283114536806,8,130,374
+Enabling systems,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-536.1182642013636,-302.09929726386235,4,64,444
+Enabling systems,contract_limit,mean_ai_users,0.3,0.48,22.97868303435054,12.955084340799658,440,64,8
+Enabling systems,contract_limit,total_ai_cost_m,0.3,0.48,0.13168979866263386,0.06717116800456324,440,64,8
+Enabling systems,contract_limit,closing_debt_m,0.3,0.48,-64.06674214063241,0.0,222,96,194
+Enabling systems,contract_limit,closing_arrears_m,0.3,0.48,57.42071486930084,0.0,170,340,2
+Enabling systems,technicians,capital_m,18000,31500,2116.0832008093016,2459.352605067327,416,96,0
+Enabling systems,technicians,contract_m,18000,31500,690.4047061586114,562.9986966204626,416,96,0
+Enabling systems,technicians,extra_job_years,18000,31500,34960.26660354856,14698.055565870367,364,96,52
+Enabling systems,technicians,extra_bill_relief_m,18000,31500,-0.04800249985652593,-0.01590299918415261,0,96,416
+Enabling systems,technicians,extra_closing_jobs,18000,31500,3695.1497765974455,2220.377534719184,350,96,66
+Enabling systems,technicians,renewal_due_m,18000,31500,783.4712047476468,371.29830130756454,388,124,0
+Enabling systems,technicians,unreplaced_m,18000,31500,-35.90196874872992,0.0,180,192,140
+Enabling systems,technicians,unfunded_renewal_provision_m,18000,31500,1001.9086949621234,766.6196878053031,416,96,0
+Enabling systems,technicians,mean_ai_users,18000,31500,-24.11928973221113,-7.990605615937966,0,96,416
+Enabling systems,technicians,total_ai_cost_m,18000,31500,-0.12226213335833014,-0.0379507499742715,0,96,416
+Enabling systems,technicians,closing_debt_m,18000,31500,144.36618050584048,0.0,194,140,178
+Enabling systems,technicians,closing_arrears_m,18000,31500,-99.51325076586981,0.0,8,362,142
+Enabling systems,ai,capital_m,0.32,0.85,0.49444900843181205,0.16337782068649176,313,95,104
+Enabling systems,ai,contract_m,0.32,0.85,1.4881600571198503,0.009843833327295215,260,0,252
+Enabling systems,ai,extra_job_years,0.32,0.85,-31.69844020313394,-7.400034210644662,187,0,325
+Enabling systems,ai,extra_bill_relief_m,0.32,0.85,-0.2650553774649124,-0.2270780132198882,0,0,512
+Enabling systems,ai,extra_closing_jobs,0.32,0.85,-1.5543455627375806,0.33869979716837406,328,0,184
+Enabling systems,ai,renewal_due_m,0.32,0.85,-0.08754397683085946,-0.02021270995010127,55,121,336
+Enabling systems,ai,unreplaced_m,0.32,0.85,-0.005492143092212465,-0.007541266448725992,43,154,315
+Enabling systems,ai,unfunded_renewal_provision_m,0.32,0.85,1.1430345886161655,0.7043817138005579,509,0,3
+Enabling systems,ai,mean_ai_users,0.32,0.85,130302.4246976436,128647.96089414577,512,0,0
+Enabling systems,ai,total_ai_cost_m,0.32,0.85,736.3028406459794,726.4166389593125,512,0,0
+Enabling systems,ai,closing_debt_m,0.32,0.85,-0.06989469625796119,0.005052654159953818,256,0,256
+Enabling systems,ai,closing_arrears_m,0.32,0.85,0.3219820443749728,0.0,232,280,0
+Enabling systems,bank_inflow_m,capital_m,1100,1800,2606.8122524446,2109.9506202111625,484,28,0
+Enabling systems,bank_inflow_m,contract_m,1100,1800,985.209332141092,507.9399318297295,442,70,0
+Enabling systems,bank_inflow_m,extra_job_years,1100,1800,26367.50972874989,9858.817446340807,480,28,4
+Enabling systems,bank_inflow_m,extra_bill_relief_m,1100,1800,-0.025127096411694246,-0.0033059122340953206,0,28,484
+Enabling systems,bank_inflow_m,extra_closing_jobs,1100,1800,7622.212256545059,7046.0394948842,484,28,0
+Enabling systems,bank_inflow_m,renewal_due_m,1100,1800,361.2233162497782,136.02639673730164,256,256,0
+Enabling systems,bank_inflow_m,unreplaced_m,1100,1800,-622.2047977986723,-427.77989532450437,0,28,484
+Enabling systems,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,814.1828355242344,454.43333680444374,484,28,0
+Enabling systems,bank_inflow_m,mean_ai_users,1100,1800,-12.625336603183186,-1.6610854693317378,0,28,484
+Enabling systems,bank_inflow_m,total_ai_cost_m,1100,1800,-0.05858085414412095,-0.007668816340668627,0,28,484
+Enabling systems,bank_inflow_m,closing_debt_m,1100,1800,67644.82211553174,68003.10768231848,512,0,0
+Enabling systems,bank_inflow_m,closing_arrears_m,1100,1800,-54116.30695332793,-54571.49349189519,0,48,464
+Storage,contract_limit,capital_m,0.3,0.48,-789.6013200145371,-648.0,2,64,446
+Storage,contract_limit,contract_m,0.3,0.48,-140.64757160523862,-111.13436527367003,52,64,396
+Storage,contract_limit,extra_job_years,0.3,0.48,-13136.426987259758,-8496.903457911685,56,64,392
+Storage,contract_limit,extra_bill_relief_m,0.3,0.48,-15.280456442162581,-3.4869219700899237,126,64,322
+Storage,contract_limit,extra_closing_jobs,0.3,0.48,-333.65166176036655,-10.892691984772682,152,64,296
+Storage,contract_limit,renewal_due_m,0.3,0.48,-500.4107327575647,-367.1697631451882,0,128,384
+Storage,contract_limit,unreplaced_m,0.3,0.48,-284.53574354589654,-159.48843922455927,0,146,366
+Storage,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-593.8684003265575,-400.00704565152057,0,64,448
+Storage,contract_limit,mean_ai_users,0.3,0.48,8.49458498132681,4.966147044906393,448,64,0
+Storage,contract_limit,total_ai_cost_m,0.3,0.48,0.04763705245294936,0.027359505064367795,448,64,0
+Storage,contract_limit,closing_debt_m,0.3,0.48,24.556847514786114,7.483775622298708,366,128,18
+Storage,contract_limit,closing_arrears_m,0.3,0.48,-5.021506995247751,0.0,80,320,112
+Storage,technicians,capital_m,18000,31500,1749.4316467417214,1690.0325464293464,388,124,0
+Storage,technicians,contract_m,18000,31500,441.1414255637837,232.15572110276594,388,124,0
+Storage,technicians,extra_job_years,18000,31500,13119.221509075942,0.0,246,124,142
+Storage,technicians,extra_bill_relief_m,18000,31500,39.81529762911776,12.82937841747578,381,124,7
+Storage,technicians,extra_closing_jobs,18000,31500,0.3451418313816248,0.0,210,124,178
+Storage,technicians,renewal_due_m,18000,31500,175.00489855484955,0.0,224,288,0
+Storage,technicians,unreplaced_m,18000,31500,-197.76321738070453,0.0,24,264,224
+Storage,technicians,unfunded_renewal_provision_m,18000,31500,698.0612626768828,337.9951283768419,388,124,0
+Storage,technicians,mean_ai_users,18000,31500,-3.963465188710032,-0.8922291225171648,0,124,388
+Storage,technicians,total_ai_cost_m,18000,31500,-0.01937741906911905,-0.004246455335533028,0,124,388
+Storage,technicians,closing_debt_m,18000,31500,-79.6902056480942,-0.16682032935204916,19,229,264
+Storage,technicians,closing_arrears_m,18000,31500,65.42809572743747,0.0,136,368,8
+Storage,ai,capital_m,0.32,0.85,0.22441227054112822,0.0,169,343,0
+Storage,ai,contract_m,0.32,0.85,1.4353722050051503,-0.00815142322124629,250,0,262
+Storage,ai,extra_job_years,0.32,0.85,-53.226715799217345,-24.320387369021773,34,0,478
+Storage,ai,extra_bill_relief_m,0.32,0.85,0.17523521792594549,-0.010242895131118868,208,0,304
+Storage,ai,extra_closing_jobs,0.32,0.85,-4.1860407045642205,-0.10499975457787514,231,0,281
+Storage,ai,renewal_due_m,0.32,0.85,0.0,0.0,0,512,0
+Storage,ai,unreplaced_m,0.32,0.85,-0.0004002708545421535,0.0,3,488,21
+Storage,ai,unfunded_renewal_provision_m,0.32,0.85,1.0479579407198383,0.4902085502208138,512,0,0
+Storage,ai,mean_ai_users,0.32,0.85,130397.36755656065,128810.32123240407,512,0,0
+Storage,ai,total_ai_cost_m,0.32,0.85,736.8347320503559,727.3103505426437,512,0,0
+Storage,ai,closing_debt_m,0.32,0.85,0.14454853254233058,0.0016438236052636057,256,0,256
+Storage,ai,closing_arrears_m,0.32,0.85,0.1434300924082592,0.0037452316828421317,256,256,0
+Storage,bank_inflow_m,capital_m,1100,1800,2955.6861354116695,2335.1904196815926,472,40,0
+Storage,bank_inflow_m,contract_m,1100,1800,1099.1501155534631,670.9591825040748,512,0,0
+Storage,bank_inflow_m,extra_job_years,1100,1800,19100.0061980214,19251.937418099493,421,0,91
+Storage,bank_inflow_m,extra_bill_relief_m,1100,1800,68.41460181624193,30.3343113773669,512,0,0
+Storage,bank_inflow_m,extra_closing_jobs,1100,1800,8805.479054220978,8045.30091031827,436,0,76
+Storage,bank_inflow_m,renewal_due_m,1100,1800,0.0,0.0,0,512,0
+Storage,bank_inflow_m,unreplaced_m,1100,1800,-824.5122577870839,-665.8200758629275,0,0,512
+Storage,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,554.2400285658765,352.18495735256124,302,0,210
+Storage,bank_inflow_m,mean_ai_users,1100,1800,-3.5165128132583305,-0.6687466545154166,0,0,512
+Storage,bank_inflow_m,total_ai_cost_m,1100,1800,-0.016324500745193204,-0.0030874361172834597,0,0,512
+Storage,bank_inflow_m,closing_debt_m,1100,1800,69352.07272008838,69487.51221483102,512,0,0
+Storage,bank_inflow_m,closing_arrears_m,1100,1800,-55631.116468395376,-55840.805392461574,0,0,512
+People & culture,contract_limit,capital_m,0.3,0.48,-212.06771076005145,-15.70247078701982,44,96,372
+People & culture,contract_limit,contract_m,0.3,0.48,147.73336181447576,-5.684341886080802e-14,178,94,240
+People & culture,contract_limit,extra_job_years,0.3,0.48,-6079.853034824948,-519.7889095861465,134,94,284
+People & culture,contract_limit,extra_bill_relief_m,0.3,0.48,0.036344660011201,0.0003661538724140656,373,100,39
+People & culture,contract_limit,extra_closing_jobs,0.3,0.48,-185.96063596736712,0.0,212,94,206
+People & culture,contract_limit,renewal_due_m,0.3,0.48,-110.564242970442,-4.019798722097903,72,108,332
+People & culture,contract_limit,unreplaced_m,0.3,0.48,-95.40860935826349,-0.989235638901107,48,146,318
+People & culture,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-302.80226782793784,-16.4821557337616,30,94,388
+People & culture,contract_limit,mean_ai_users,0.3,0.48,18.261702779000743,0.18397732121229637,374,96,42
+People & culture,contract_limit,total_ai_cost_m,0.3,0.48,0.11013202403077182,0.0009392137674240075,374,97,41
+People & culture,contract_limit,closing_debt_m,0.3,0.48,1.972529434156172,0.0034990291169378906,262,202,48
+People & culture,contract_limit,closing_arrears_m,0.3,0.48,-0.20328080523575753,0.0,82,338,92
+People & culture,technicians,capital_m,18000,31500,1641.6055732163932,1743.7119534693884,448,64,0
+People & culture,technicians,contract_m,18000,31500,1353.666836120611,1426.3925506351204,448,64,0
+People & culture,technicians,extra_job_years,18000,31500,74360.08938849428,70804.72458457388,448,64,0
+People & culture,technicians,extra_bill_relief_m,18000,31500,-0.23384934286798167,-0.14639541658887012,0,64,448
+People & culture,technicians,extra_closing_jobs,18000,31500,2501.5642932427836,2839.264413928613,336,64,112
+People & culture,technicians,renewal_due_m,18000,31500,1242.9878882016537,1166.9471320242562,448,64,0
+People & culture,technicians,unreplaced_m,18000,31500,285.20383008029575,184.83876705208445,376,96,40
+People & culture,technicians,unfunded_renewal_provision_m,18000,31500,1160.1353578476053,1040.4700989454577,448,64,0
+People & culture,technicians,mean_ai_users,18000,31500,-117.49971503939229,-73.55769967666129,0,64,448
+People & culture,technicians,total_ai_cost_m,18000,31500,-0.6541952314530018,-0.40690184372826366,0,64,448
+People & culture,technicians,closing_debt_m,18000,31500,-45.03449568435815,-9.928227337863063,42,144,326
+People & culture,technicians,closing_arrears_m,18000,31500,32.69793493309778,0.0,168,320,24
+People & culture,ai,capital_m,0.32,0.85,0.4578172179476665,0.2547451310101678,344,168,0
+People & culture,ai,contract_m,0.32,0.85,0.2134690627181497,-0.2361760715053549,162,0,350
+People & culture,ai,extra_job_years,0.32,0.85,57.449359801627,54.54222713597119,506,0,6
+People & culture,ai,extra_bill_relief_m,0.32,0.85,-0.647407167678162,-0.5533303690815113,0,0,512
+People & culture,ai,extra_closing_jobs,0.32,0.85,1.1342909252016398,1.0700469883158803,441,0,71
+People & culture,ai,renewal_due_m,0.32,0.85,-0.005967449349844056,0.0,138,192,182
+People & culture,ai,unreplaced_m,0.32,0.85,-0.007096898540184693,0.0,85,234,193
+People & culture,ai,unfunded_renewal_provision_m,0.32,0.85,0.8658107227626561,0.6134705100879501,512,0,0
+People & culture,ai,mean_ai_users,0.32,0.85,130110.308586288,128408.42131410116,512,0,0
+People & culture,ai,total_ai_cost_m,0.32,0.85,735.1723493707814,725.0224326586817,512,0,0
+People & culture,ai,closing_debt_m,0.32,0.85,0.05083527335466442,-0.0015968874795362353,256,0,256
+People & culture,ai,closing_arrears_m,0.32,0.85,0.06011501645907291,0.002707364605157636,256,256,0
+People & culture,bank_inflow_m,capital_m,1100,1800,1512.156699249223,1106.4173538419273,512,0,0
+People & culture,bank_inflow_m,contract_m,1100,1800,1368.2129337777594,905.3191700144315,512,0,0
+People & culture,bank_inflow_m,extra_job_years,1100,1800,58404.96589541579,34393.64645513892,512,0,0
+People & culture,bank_inflow_m,extra_bill_relief_m,1100,1800,-0.05376476922402844,-0.009387217148299376,0,0,512
+People & culture,bank_inflow_m,extra_closing_jobs,1100,1800,12686.165425176707,11289.735166874714,512,0,0
+People & culture,bank_inflow_m,renewal_due_m,1100,1800,411.1696386084468,177.1777347657512,256,256,0
+People & culture,bank_inflow_m,unreplaced_m,1100,1800,-255.03474294449055,-223.6159030849526,8,0,504
+People & culture,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,669.6340830172351,326.64027065409437,310,0,202
+People & culture,bank_inflow_m,mean_ai_users,1100,1800,-27.014594035221435,-4.71669206513252,0,0,512
+People & culture,bank_inflow_m,total_ai_cost_m,1100,1800,-0.12564229559701656,-0.021775788091616732,0,0,512
+People & culture,bank_inflow_m,closing_debt_m,1100,1800,69225.89589534292,69289.08345662229,512,0,0
+People & culture,bank_inflow_m,closing_arrears_m,1100,1800,-55502.12466055298,-55586.371637878095,0,0,512
+Local livelihoods,contract_limit,capital_m,0.3,0.48,-170.98929594932787,-25.90724519416335,84,64,364
+Local livelihoods,contract_limit,contract_m,0.3,0.48,-45.45204363828078,-14.18927472863652,46,64,402
+Local livelihoods,contract_limit,extra_job_years,0.3,0.48,-7859.8586597068825,-2661.2737654121593,36,64,412
+Local livelihoods,contract_limit,extra_bill_relief_m,0.3,0.48,28.644337008565735,12.304682320918346,448,64,0
+Local livelihoods,contract_limit,extra_closing_jobs,0.3,0.48,-317.53290509575163,-32.18734354432672,61,64,387
+Local livelihoods,contract_limit,renewal_due_m,0.3,0.48,-138.19684435276943,-34.92648351885549,112,72,328
+Local livelihoods,contract_limit,unreplaced_m,0.3,0.48,-119.97564693569896,-5.746012991549094,112,80,320
+Local livelihoods,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-143.1331935274718,-7.873356341264753,138,64,310
+Local livelihoods,contract_limit,mean_ai_users,0.3,0.48,19.809912272733825,2.7924231360739213,296,64,152
+Local livelihoods,contract_limit,total_ai_cost_m,0.3,0.48,0.11695889215602162,0.01569228720126148,296,64,152
+Local livelihoods,contract_limit,closing_debt_m,0.3,0.48,4.466040249383127,1.0643668542907108,372,64,76
+Local livelihoods,contract_limit,closing_arrears_m,0.3,0.48,-0.0289027808421638,0.0,96,320,96
+Local livelihoods,technicians,capital_m,18000,31500,1390.582977523173,1556.2267606719452,448,64,0
+Local livelihoods,technicians,contract_m,18000,31500,1219.348081032547,1284.1222657343649,448,64,0
+Local livelihoods,technicians,extra_job_years,18000,31500,79008.68078503801,78570.07856324036,448,64,0
+Local livelihoods,technicians,extra_bill_relief_m,18000,31500,-282.3941570458633,-260.5991537224395,0,64,448
+Local livelihoods,technicians,extra_closing_jobs,18000,31500,3818.9687120537783,4341.1552509134635,380,64,68
+Local livelihoods,technicians,renewal_due_m,18000,31500,900.4241117346344,862.6365940704432,440,72,0
+Local livelihoods,technicians,unreplaced_m,18000,31500,249.36374839786993,250.92305211748794,352,72,88
+Local livelihoods,technicians,unfunded_renewal_provision_m,18000,31500,597.3169026149399,564.9713994185337,448,64,0
+Local livelihoods,technicians,mean_ai_users,18000,31500,-91.08990411575148,-55.14823608001825,0,64,448
+Local livelihoods,technicians,total_ai_cost_m,18000,31500,-0.4986063424483509,-0.28461908965073235,0,64,448
+Local livelihoods,technicians,closing_debt_m,18000,31500,-50.67929346351718,-24.423413992859423,0,64,448
+Local livelihoods,technicians,closing_arrears_m,18000,31500,22.595499510869754,0.0,144,320,48
+Local livelihoods,ai,capital_m,0.32,0.85,0.19119444688087572,0.09934738588776781,345,167,0
+Local livelihoods,ai,contract_m,0.32,0.85,0.1593574051474272,-0.10195546959380408,174,0,338
+Local livelihoods,ai,extra_job_years,0.32,0.85,75.65893871771914,69.34118891414255,512,0,0
+Local livelihoods,ai,extra_bill_relief_m,0.32,0.85,-0.41259375763956657,-0.37407892910900387,16,0,496
+Local livelihoods,ai,extra_closing_jobs,0.32,0.85,2.009856003212917,1.6297916295006871,492,0,20
+Local livelihoods,ai,renewal_due_m,0.32,0.85,-0.002198044778916053,0.0,54,420,38
+Local livelihoods,ai,unreplaced_m,0.32,0.85,-0.0017500856594839798,0.0,71,315,126
+Local livelihoods,ai,unfunded_renewal_provision_m,0.32,0.85,0.46260843819141506,0.36163376159834115,512,0,0
+Local livelihoods,ai,mean_ai_users,0.32,0.85,130115.76410136957,128433.10986399549,512,0,0
+Local livelihoods,ai,total_ai_cost_m,0.32,0.85,735.2151175820865,725.1704175665639,512,0,0
+Local livelihoods,ai,closing_debt_m,0.32,0.85,0.03338039445191043,0.002051323011983186,256,0,256
+Local livelihoods,ai,closing_arrears_m,0.32,0.85,0.04245285509331698,0.0044239996204851195,256,256,0
+Local livelihoods,bank_inflow_m,capital_m,1100,1800,1531.4646350545863,1081.9275048566665,504,8,0
+Local livelihoods,bank_inflow_m,contract_m,1100,1800,1175.643562955528,823.1968801283715,512,0,0
+Local livelihoods,bank_inflow_m,extra_job_years,1100,1800,57333.98034151814,31892.725580787286,512,0,0
+Local livelihoods,bank_inflow_m,extra_bill_relief_m,1100,1800,-153.29626075942952,-106.45791548104323,0,0,512
+Local livelihoods,bank_inflow_m,extra_closing_jobs,1100,1800,11460.94849374549,11045.082239024341,512,0,0
+Local livelihoods,bank_inflow_m,renewal_due_m,1100,1800,284.0367386573094,55.468141828939,256,256,0
+Local livelihoods,bank_inflow_m,unreplaced_m,1100,1800,-166.6527458466344,-124.33996243091087,96,0,416
+Local livelihoods,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,362.15682943941346,180.0695105843829,336,0,176
+Local livelihoods,bank_inflow_m,mean_ai_users,1100,1800,-28.130592923251683,-5.0696143637396744,0,0,512
+Local livelihoods,bank_inflow_m,total_ai_cost_m,1100,1800,-0.130940273445586,-0.023405142113801958,0,0,512
+Local livelihoods,bank_inflow_m,closing_debt_m,1100,1800,69153.80543477059,69212.34322768592,512,0,0
+Local livelihoods,bank_inflow_m,closing_arrears_m,1100,1800,-55445.09452871841,-55533.23884087197,0,0,512
+Trade and reuse,contract_limit,capital_m,0.3,0.48,-445.6348789566492,-328.06544879144894,22,0,490
+Trade and reuse,contract_limit,contract_m,0.3,0.48,-200.2144529528058,-108.12771429432814,12,0,500
+Trade and reuse,contract_limit,extra_job_years,0.3,0.48,-17341.891340628514,-9531.387426210567,0,0,512
+Trade and reuse,contract_limit,extra_bill_relief_m,0.3,0.48,-19.087915695450413,-11.910768015635004,2,0,510
+Trade and reuse,contract_limit,extra_closing_jobs,0.3,0.48,-577.9591865845068,-54.42706557083875,102,0,410
+Trade and reuse,contract_limit,renewal_due_m,0.3,0.48,-435.54065338580295,-355.23172814954796,0,0,512
+Trade and reuse,contract_limit,unreplaced_m,0.3,0.48,-133.6449346072809,-82.05216617530346,50,0,462
+Trade and reuse,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-300.64746369358045,-181.52483561733823,0,0,512
+Trade and reuse,contract_limit,mean_ai_users,0.3,0.48,26.888935409384302,17.098997579931165,496,0,16
+Trade and reuse,contract_limit,total_ai_cost_m,0.3,0.48,0.1574351780704275,0.09820617276560029,496,0,16
+Trade and reuse,contract_limit,closing_debt_m,0.3,0.48,17.256815035671025,7.339504545379896,512,0,0
+Trade and reuse,contract_limit,closing_arrears_m,0.3,0.48,0.14230325648652542,0.0,170,256,86
+Trade and reuse,technicians,capital_m,18000,31500,1232.6570765242157,1290.9579199346895,416,96,0
+Trade and reuse,technicians,contract_m,18000,31500,736.4927628318483,722.2925269278904,416,96,0
+Trade and reuse,technicians,extra_job_years,18000,31500,42920.30081543089,27214.46201331634,416,96,0
+Trade and reuse,technicians,extra_bill_relief_m,18000,31500,51.601084726545736,36.43291102501928,416,96,0
+Trade and reuse,technicians,extra_closing_jobs,18000,31500,2514.1085250119795,1485.1839931122959,334,96,82
+Trade and reuse,technicians,renewal_due_m,18000,31500,828.3321163514842,599.1995593605816,396,116,0
+Trade and reuse,technicians,unreplaced_m,18000,31500,71.37167551508976,0.0,238,192,82
+Trade and reuse,technicians,unfunded_renewal_provision_m,18000,31500,607.4728528910778,488.89282554865895,416,96,0
+Trade and reuse,technicians,mean_ai_users,18000,31500,-20.242310670784505,-8.908052031063562,0,96,416
+Trade and reuse,technicians,total_ai_cost_m,18000,31500,-0.10421855799546398,-0.04218799884537816,0,96,416
+Trade and reuse,technicians,closing_debt_m,18000,31500,-55.32435231257068,-6.541416419873713,24,150,338
+Trade and reuse,technicians,closing_arrears_m,18000,31500,26.996740496987645,0.0,124,352,36
+Trade and reuse,ai,capital_m,0.32,0.85,0.25352101721316256,0.13787015908974354,302,70,140
+Trade and reuse,ai,contract_m,0.32,0.85,1.0243620417663921,0.3976925690212738,342,0,170
+Trade and reuse,ai,extra_job_years,0.32,0.85,39.313081324784434,36.76652164012194,476,0,36
+Trade and reuse,ai,extra_bill_relief_m,0.32,0.85,-0.7410685715043624,-0.6685293975201603,0,0,512
+Trade and reuse,ai,extra_closing_jobs,0.32,0.85,0.008542588322598021,0.555473449639976,329,0,183
+Trade and reuse,ai,renewal_due_m,0.32,0.85,-0.17247232062503715,-0.12818500594994475,50,141,321
+Trade and reuse,ai,unreplaced_m,0.32,0.85,-0.04920327603003392,0.0,100,167,245
+Trade and reuse,ai,unfunded_renewal_provision_m,0.32,0.85,0.834013907567684,0.6629141308810631,473,0,39
+Trade and reuse,ai,mean_ai_users,0.32,0.85,130123.60087449687,128502.14424819328,512,0,0
+Trade and reuse,ai,total_ai_cost_m,0.32,0.85,735.2542952933129,725.5707381920356,512,0,0
+Trade and reuse,ai,closing_debt_m,0.32,0.85,0.1664453175383187,0.02976294280961156,308,0,204
+Trade and reuse,ai,closing_arrears_m,0.32,0.85,0.15037464563472636,0.006649954385920864,256,256,0
+Trade and reuse,bank_inflow_m,capital_m,1100,1800,1744.9038344732717,1381.753460345843,512,0,0
+Trade and reuse,bank_inflow_m,contract_m,1100,1800,1004.4235560476121,685.8426959079083,512,0,0
+Trade and reuse,bank_inflow_m,extra_job_years,1100,1800,51304.37204205924,33749.75725442916,512,0,0
+Trade and reuse,bank_inflow_m,extra_bill_relief_m,1100,1800,48.31424429255659,31.08741389848126,512,0,0
+Trade and reuse,bank_inflow_m,extra_closing_jobs,1100,1800,11933.530604674132,11666.081674457528,512,0,0
+Trade and reuse,bank_inflow_m,renewal_due_m,1100,1800,375.22893231126085,169.22974504346314,256,256,0
+Trade and reuse,bank_inflow_m,unreplaced_m,1100,1800,-605.6432063836972,-570.96,0,0,512
+Trade and reuse,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,517.8956139946496,385.4669970362596,362,0,150
+Trade and reuse,bank_inflow_m,mean_ai_users,1100,1800,-24.2807119474992,-4.49045236184611,0,0,512
+Trade and reuse,bank_inflow_m,total_ai_cost_m,1100,1800,-0.11297082931643065,-0.02073129594154466,0,0,512
+Trade and reuse,bank_inflow_m,closing_debt_m,1100,1800,69140.73962065933,69180.49853813031,512,0,0
+Trade and reuse,bank_inflow_m,closing_arrears_m,1100,1800,-55434.495667723946,-55551.01655726684,0,0,512
+Mixed,contract_limit,capital_m,0.3,0.48,-632.5982306819338,-422.7474394699798,24,64,424
+Mixed,contract_limit,contract_m,0.3,0.48,163.17647407806467,-5.871684521748989,154,64,294
+Mixed,contract_limit,extra_job_years,0.3,0.48,-19422.10063090077,-10153.582240091637,30,64,418
+Mixed,contract_limit,extra_bill_relief_m,0.3,0.48,19.68330530667477,16.211705228927173,416,64,32
+Mixed,contract_limit,extra_closing_jobs,0.3,0.48,-858.0067355586325,-5.614408685825765,154,64,294
+Mixed,contract_limit,renewal_due_m,0.3,0.48,-409.20278700961416,-308.41422633109596,8,64,440
+Mixed,contract_limit,unreplaced_m,0.3,0.48,-201.2568293154219,-87.05317743369497,10,102,400
+Mixed,contract_limit,unfunded_renewal_provision_m,0.3,0.48,-725.4861991008326,-395.25881413417017,0,64,448
+Mixed,contract_limit,mean_ai_users,0.3,0.48,26.454717262167364,10.448032195366977,440,64,8
+Mixed,contract_limit,total_ai_cost_m,0.3,0.48,0.15247275314895503,0.06058479411888129,440,64,8
+Mixed,contract_limit,closing_debt_m,0.3,0.48,10.954251678315813,5.362574887665687,390,64,58
+Mixed,contract_limit,closing_arrears_m,0.3,0.48,-0.208843761023366,0.0,127,320,65
+Mixed,technicians,capital_m,18000,31500,2091.243400744983,2394.8138068871012,432,80,0
+Mixed,technicians,contract_m,18000,31500,799.4513480557264,495.81519093562497,432,80,0
+Mixed,technicians,extra_job_years,18000,31500,57775.70616823202,46122.93153598253,432,80,0
+Mixed,technicians,extra_bill_relief_m,18000,31500,-66.54713521808992,-59.97538294489675,0,80,432
+Mixed,technicians,extra_closing_jobs,18000,31500,3348.664736094255,916.6291652061045,352,80,80
+Mixed,technicians,renewal_due_m,18000,31500,884.5633284046796,512.0448157688463,420,92,0
+Mixed,technicians,unreplaced_m,18000,31500,103.5986361456652,24.40077159256218,284,132,96
+Mixed,technicians,unfunded_renewal_provision_m,18000,31500,1156.3893316782176,844.036992356041,432,80,0
+Mixed,technicians,mean_ai_users,18000,31500,-40.58507041504443,-17.070928894463577,0,80,432
+Mixed,technicians,total_ai_cost_m,18000,31500,-0.21033080620492461,-0.0823698075903394,0,80,432
+Mixed,technicians,closing_debt_m,18000,31500,-75.62292664942561,-19.04902720786049,10,80,422
+Mixed,technicians,closing_arrears_m,18000,31500,46.19392258254279,0.0,150,336,26
+Mixed,ai,capital_m,0.32,0.85,0.3209662146644101,0.14047457875085456,356,156,0
+Mixed,ai,contract_m,0.32,0.85,0.1562411563164122,-0.07613149195515234,168,0,344
+Mixed,ai,extra_job_years,0.32,0.85,32.43117648104817,29.14346895739436,485,0,27
+Mixed,ai,extra_bill_relief_m,0.32,0.85,-0.3043484623483128,-0.269300310987731,0,0,512
+Mixed,ai,extra_closing_jobs,0.32,0.85,0.38151342842684244,0.44135358463972807,395,0,117
+Mixed,ai,renewal_due_m,0.32,0.85,-0.04310841428513612,-0.00340701715731484,53,168,291
+Mixed,ai,unreplaced_m,0.32,0.85,-0.003649002404914982,0.0,102,223,187
+Mixed,ai,unfunded_renewal_provision_m,0.32,0.85,0.7354033384838798,0.4628354313379077,512,0,0
+Mixed,ai,mean_ai_users,0.32,0.85,130262.90098651491,128580.82835860876,512,0,0
+Mixed,ai,total_ai_cost_m,0.32,0.85,736.081905238593,726.0419926479999,512,0,0
+Mixed,ai,closing_debt_m,0.32,0.85,0.04384397449689459,0.00040455348789691925,256,0,256
+Mixed,ai,closing_arrears_m,0.32,0.85,0.05429933355683492,0.0019715390153578483,256,256,0
+Mixed,bank_inflow_m,capital_m,1100,1800,2624.376618025973,2132.131099764256,512,0,0
+Mixed,bank_inflow_m,contract_m,1100,1800,1407.130609449023,1088.8730234990878,512,0,0
+Mixed,bank_inflow_m,extra_job_years,1100,1800,51129.233267815136,31020.73091744259,512,0,0
+Mixed,bank_inflow_m,extra_bill_relief_m,1100,1800,-49.0819338763115,-22.66252795957611,208,0,304
+Mixed,bank_inflow_m,extra_closing_jobs,1100,1800,13472.686420401387,12041.247282407247,512,0,0
+Mixed,bank_inflow_m,renewal_due_m,1100,1800,302.11017253385563,126.21771853790892,256,256,0
+Mixed,bank_inflow_m,unreplaced_m,1100,1800,-602.1668311582583,-568.6684290949224,0,0,512
+Mixed,bank_inflow_m,unfunded_renewal_provision_m,1100,1800,632.2529086049753,357.26422173575315,310,0,202
+Mixed,bank_inflow_m,mean_ai_users,1100,1800,-16.821957369097376,-3.549460740057839,0,0,512
+Mixed,bank_inflow_m,total_ai_cost_m,1100,1800,-0.07812888478730595,-0.016386972871742955,0,0,512
+Mixed,bank_inflow_m,closing_debt_m,1100,1800,69245.95312191224,69323.284790415,512,0,0
+Mixed,bank_inflow_m,closing_arrears_m,1100,1800,-55534.973149510195,-55665.43055893079,0,0,512
