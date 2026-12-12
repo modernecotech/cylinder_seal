@@ -12,6 +12,7 @@ from synergy import MODE, PAIRS, ROOT, configure, mix, policies
 from synergy.analyse import paired, read
 from synergy.batch import evaluate
 from synergy.case import export
+from synergy.explore import check_translation, languages
 from upkeep import run
 
 
@@ -20,6 +21,27 @@ class Synergy(unittest.TestCase):
     def setUpClass(cls):
         cls.base = Data()
         cls.cells = dict(conditions())
+
+    def test_language_variables_and_key_figures(self):
+        text = languages()
+        self.assertEqual(set(text), {"en", "ar", "ckb"})
+        for lang, content in text.items():
+            self.assertEqual(len(set(content["names"])), 9)
+            self.assertEqual(len(set(content["metrics"])), 12)
+            self.assertEqual(len(content["grade"]), 5)
+            self.assertIn("1.2%", content["effect"])
+            self.assertIn("480", content["intro"])
+            self.assertIn("2027", content["kicker"])
+            self.assertIn("2051", content["kicker"])
+            if lang != "en":
+                self.assertRegex(content["question"], r"[\u0600-\u06FF]")
+        for invalid in ("{jobs}", "{bills} {jobs} {jobs}", "", "Wrong budget 650"):
+            with self.assertRaises(ValueError):
+                check_translation("65 {jobs} {bills}", invalid)
+        with self.assertRaises(ValueError):
+            check_translation(text["en"], text["ar"] | {"names": []})
+        with self.assertRaises(ValueError):
+            check_translation(text["en"], text["ckb"] | {"intro": "4800"})
 
     def test_overlap_has_one_operator_and_one_budget(self):
         self.assertEqual(len(PAIRS), 36)

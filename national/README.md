@@ -4,6 +4,11 @@
 
 ## Choose a comparison
 
+**[Download the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html)** and open it offline. Choose a pair of programmes, an annual cap and an economic setting. All three languages show the same results. Translations await local review.
+
+- [العربية](synergy/) — قارن بين برنامجين ضمن ميزانية واحدة وتابع أثرهما في فرص العمل وفواتير الأسر واستمرار الخدمات.
+- [کوردیی سۆرانی](synergy/) — دوو بەرنامە لە چوارچێوەی یەک بودجەدا بەراورد بکە و کاریگەرییان لەسەر هەلی کار و پسوولەی خێزانەکان و بەردەوامیی خزمەتگوزارییەکان ببینە.
+
 | Study | What changes | What to inspect |
 |---|---|---|
 | [Combined programmes](synergy/) | 12,900 runs including every pair of nine intervention packages, two caps and a freight test | [Four-page brief](synergy/output/pdf/iraq-synergy.pdf) · [Offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) |

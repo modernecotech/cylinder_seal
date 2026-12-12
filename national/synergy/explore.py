@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 
 from inputs.transition import require
 from renewal.batch import PACKAGES, conditions
@@ -9,19 +10,53 @@ from synergy import PAIRS, ROOT
 from upkeep.analyse import flags, read
 
 FIELDS = {
-    "extra_job_years": ("Extra job-years", 0),
-    "extra_bill_relief_m": ("Household bill relief · $m", 2),
-    "extra_unmet_spending_m": ("Unfunded spending change · $m", 2),
-    "extra_imports_m": ("Imports change · $m", 2),
-    "extra_water_mm3": ("Water demand change · million m³", 2),
-    "mean_reliability_change_pp": ("Electricity served · change in pp", 4),
-    "contract_m": ("Service contracts · $m", 2),
-    "capital_m": ("Public capital · $m", 2),
-    "unfunded_renewal_provision_m": ("Missing renewal deposits · $m", 2),
-    "unreplaced_m": ("Unreplaced assets · $m", 2),
-    "maintenance_deferred_m": ("Deferred upkeep · $m", 2),
-    "peak_unmet_household_m": ("Peak unfunded household spending · $m", 2),
+    "extra_job_years": 0,
+    "extra_bill_relief_m": 2,
+    "extra_unmet_spending_m": 2,
+    "extra_imports_m": 2,
+    "extra_water_mm3": 2,
+    "mean_reliability_change_pp": 4,
+    "contract_m": 2,
+    "capital_m": 2,
+    "unfunded_renewal_provision_m": 2,
+    "unreplaced_m": 2,
+    "maintenance_deferred_m": 2,
+    "peak_unmet_household_m": 2,
 }
+
+
+def check_translation(source, local):
+    """Preserve amounts, substitutions and the sizes of metric and package lists."""
+    require(type(source) is type(local), "translation value type")
+    if isinstance(source, dict):
+        require(source.keys() == local.keys(), "language keys differ")
+        for key, value in source.items():
+            check_translation(value, local[key])
+    elif isinstance(source, list):
+        require(len(source) == len(local), "incomplete language list")
+        for en, value in zip(source, local, strict=True):
+            check_translation(en, value)
+    else:
+
+        def variables(value):
+            return sorted(re.findall(r"\{[^{}]*\}|[0-9]+(?:\.[0-9]+)?%?", value))
+
+        require(
+            local.strip() and variables(source) == variables(local),
+            "translation changed a number or placeholder",
+        )
+
+
+def languages():
+    texts = {
+        key: json.loads((ROOT / "languages" / (key + ".json")).read_bytes())
+        for key in ("en", "ar", "ckb")
+    }
+    en = texts["en"]
+    require(en["names"] == list(PACKAGES) and len(en["metrics"]) == len(FIELDS), "label alignment")
+    for text in texts.values():
+        check_translation(en, text)
+    return texts
 
 
 def render():
@@ -39,7 +74,8 @@ def render():
     data = {
         "settings": dict(conditions()),
         "names": labels,
-        "metrics": list(FIELDS.values()),
+        "precision": list(FIELDS.values()),
+        "translations": languages(),
         "records": records,
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(

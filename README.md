@@ -2,7 +2,7 @@
 
 **How can Iraq invest in better services while keeping existing obligations funded?** Cylinder Seal brings the accounts for households, firms, government, banks and trade into one national simulation. It uses monthly balances and annual investment decisions for 2027–2051. The proposed Baghdad railway and city services are detailed inputs to that national comparison.
 
-Start with the [national study guide](national/README.md) for a governorate map, household accounts, public finance and the English, Arabic and Sorani Kurdish workbench. The [combined portfolio study](national/synergy/) compares all 36 pairs of nine investment programmes at a fixed budget. It shows what happens to bills, job-years, imports and service continuity when projects share workers and infrastructure.
+Start with the [national study guide](national/README.md) for a governorate map, household accounts, public finance and the English, Arabic and Sorani Kurdish workbench. The [combined portfolio study](national/synergy/) compares all 36 pairs of nine investment programmes at a fixed budget. Its [offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) shows how sharing workers and infrastructure affects bills, job-years, imports and service continuity. Save the file and open it in English, العربية or کوردیی سۆرانی. The translations need local review.
 
 | Question | Evidence to open |
 |---|---|
