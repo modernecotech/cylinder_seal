@@ -14,7 +14,7 @@ import sync_inputs
 from baseline import opening
 from comparison import compare
 from inputs.physical import catalogue
-from inputs.transition import CONTRACT, RESIDUALS, require
+from inputs.transition import CONTRACT, RESIDUALS, check_shortage, require
 from model import HERE, Data, read_json, simulate
 
 
@@ -82,6 +82,7 @@ def check_release(out):
     years = p["years"]
     require(m["years"] == years, "horizon drift")
     for table, expected in {
+        "diagnostic": 2,
         "comparison": runs,
         "fiscal-history": 24,
         "fiscal-checks": 14,
@@ -119,6 +120,13 @@ def build(out, d):
     require(not any(out.iterdir()), "choose an empty output directory")
     p = d.p
     cooling, storage = catalogue(d.t)
+    # A successful build must also reproduce the adverse response, independent of
+    # the workbench's editable package ordering.
+    reference = Data()
+    reference.t["grid_loss"] = 0.25
+    normal = simulate(reference, "Mixed", "Central")["annual"][0]
+    shock = simulate(reference, "Mixed", "Central", {"loss": 0.95})["annual"][0]
+    check_shortage(normal, shock)
     history = d.fiscal_history
     weights = fiscal.calendars(history)
     bundle = {
@@ -141,7 +149,7 @@ def build(out, d):
         "columns": {},
     }
     maxima = {k: 0 for k in RESIDUALS}
-    names = ["annual", "firms", "regions", "households", "applications", "liquidity"]
+    names = ["annual", "firms", "regions", "households", "applications", "liquidity", "tasks"]
     writers = {}
     counts = {}
     with ExitStack() as stack:
@@ -158,6 +166,13 @@ def build(out, d):
             counts[name] += len(rows)
             writers[name].writerows(rows)
 
+        write(
+            "diagnostic",
+            [
+                dict(status="simulated", grid_loss=loss, **row)
+                for loss, row in ((reference.t["grid_loss"], normal), (0.95, shock))
+            ],
+        )
         write("baseline", bundle["opening"])
         write("historical", bundle["checks"])
         write("fiscal-history", bundle["fiscalHistory"])

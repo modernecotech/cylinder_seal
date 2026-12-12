@@ -32,6 +32,10 @@
  },
  "discount":0.05,"charge_usd_kwh":0.045,"offpeak_gwh_y":5500,
  "pet_feed_t_y":9500,"hdpe_feed_t_y":7000,"yield":0.76,
+ "priority":{"water":0.8,"dates":0.65,"repair":0.4,"crops":0.45,"computing":0.1},
+ "essential_fraction":0.36,
+ "resin_quality":{"pet":0.72,"hdpe":0.81},
+ "takeback_usd_t":65,"process_usd_t":300,"recovery_water_m3_t":2.8,"recovery_kwh_t":410,
  "grid_loss":0.25,"load_twh_y":160,"kri_twh":14,"grid_growth":0.012,
  "environment_km3":18.7,"abstraction_cap_km3":54,"return_share":0.28,"grid_kgco2e_kwh":0.56
 }

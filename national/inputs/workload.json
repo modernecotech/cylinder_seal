@@ -8,5 +8,7 @@
   "imported_licence_usd_per_user_year": 65,
   "training_usd_per_new_user": 180,
   "max_facility_gwh_year": 850,
+  "equipment_life_years": 5,
+  "replacement_usd_per_seat": 110,
   "availability": 0.95
 }

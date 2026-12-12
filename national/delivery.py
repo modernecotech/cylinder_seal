@@ -1,0 +1,153 @@
+"""Physical reservations, supplier cash windows and delivered production."""
+
+from collections import Counter
+from copy import deepcopy
+from math import fsum
+
+from industry import operate, production, returns
+from inputs import physical
+from inputs.transition import require
+from people import adoption
+
+
+def settlement(d, state, case):
+    """Identify instalments at risk using the CBI 2025 receipt shares and even capital.
+
+    Use the opening debt rate and omit uncertain new taxes in this ex-ante test.
+    Only delay instalments that can be settled by December. Permanent gaps use the
+    arrears rules, never another unrecorded source of credit.
+    """
+    state["blocked"] = []
+    if case["timing"]:
+        need = d.g["expense"] - d.g["interest"] + state["debt"] * state["rate"]
+        revenue = d.g["revenue"] - d.g["oil"] * (1 - case["oil"] * case["remittance"])
+        credit = min(need - revenue, d.p["bank_net_limit_m"])
+        cash = state["buffer"] - state["arrears"]
+        shares = d.fiscal_history[12:]
+        total = sum(m["revenue_m_iqd"] for m in shares)
+        for r in shares:
+            cash += revenue * r["revenue_m_iqd"] / total + (credit - need) / 12
+            if cash < -1e-6:
+                state["blocked"].append(r["month"])
+        if cash < -1e-6:
+            state["blocked"] = []
+    state["on_time"] = 1 - len(state["blocked"]) / 12
+
+
+def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
+    """Reserve before promising service. New savings cannot power their own installation."""
+    t = d.t | {"grid_loss": max(d.t["grid_loss"], case["loss"])}
+    sectors, full = production(d, state, case, year)
+    _, trial = adoption(
+        d,
+        {
+            "users": state["users"],
+            "equipment": deepcopy(state["equipment"]),
+            "quality": state.get("quality", 1),
+        },
+        case,
+        age,
+        base_jobs,
+        1,
+    )
+    # Maintenance of efficiency assets and pumping also require metered power.
+    for k, s in sectors.items():
+        s["process"] += s["installed"] * {"water": 0.08, "repair": 0.04, "pet": 0.11, "hdpe": 0.09}.get(
+            k, 0.012
+        )
+    requests = {k: s["process"] / 12 for k, s in sectors.items()}
+    requests["sorting"] = plan["retired"] * t["recovery_kwh_t"] / 12e6
+
+    def run(effects):
+        return [
+            physical.month(
+                t,
+                d.a,
+                pop,
+                (1 + t["grid_growth"]) ** age,
+                heat,
+                0.8 + 0.2 * heat,
+                case["inflow"],
+                city,
+                effects,
+            )
+            for heat in d.heat
+        ]
+
+    base = run(Counter())
+    slots = [physical.allocate(t, r, requests, trial["gwh"] / 12) for r in base]
+
+    def mean(key):
+        return fsum(s[key] for s in slots) / 12
+
+    tasks, ai = adoption(
+        d, state, case, age, base_jobs, mean("computing"), trial["gwh"] * mean("computing")
+    )
+    # Test peak water requirements without crediting any yet-unfunded saving.
+    water = run(Counter(wash=full["wash"] + plan["retired"] * t["recovery_water_m3_t"] / 1e6))
+    water_cap = min(r["process_water_ratio"] for r in water)
+    retired = returns(d, state, plan, min(mean("sorting"), water_cap))
+    limits = {}
+    for k, s in sectors.items():
+        limits[k] = (
+            fsum(
+                min(
+                    slot[k],
+                    r["crop_ratio"] if k in ("dates", "crops") else 1,
+                    r["process_water_ratio"] if s["wash"] else 1,
+                )
+                for slot, r in zip(slots, water, strict=True)
+            )
+            / 12
+        )
+        if k == "battery" and s["charge"]:
+            limits[k] = min(limits[k], t["offpeak_gwh_y"] / s["charge"])
+        if state["external_gap"] > 0 and s["operating_fx"] > 0:
+            limits[k] = 0
+    if state["external_gap"] > 0:
+        # Imported licences cannot be renewed while external invoices are unpaid.
+        require(ai["users"] == 0, "unfinanced licences")
+    f = operate(d, state, sectors, plan, case, limits)
+    f["wash"] += plan["washing"]
+    f["ai"] = ai["gwh"]
+    f["process"] += plan["sorting"]
+    # Spread each flexible annual workload over the months that actually have power.
+    ratios = {k: mean(k) for k in slots[0]}
+    physics = []
+    for ix, (heat, slot) in enumerate(zip(d.heat, slots, strict=True)):
+
+        def scheduled(k, v, slot=slot):
+            return v * slot[k] / ratios[k] if ratios.get(k) else 0
+
+        effects = f.copy()
+        effects["ai"] = scheduled("computing", ai["gwh"])
+        effects["process"] = sum(scheduled(k, s["process"]) for k, s in sectors.items()) + scheduled(
+            "sorting", plan["sorting"]
+        )
+        r = physical.month(
+            t,
+            d.a,
+            pop,
+            (1 + t["grid_growth"]) ** age,
+            heat,
+            0.8 + 0.2 * heat,
+            case["inflow"],
+            city,
+            effects,
+        )
+        r["ai_gwh"] = effects["ai"] / 12
+        r["production_gwh"] = effects["process"] / 12
+        r["essential_ratio"] = slot["essential"]
+        r["essential_gwh"] = slot["essential_gwh"]
+        r["reserved_gwh"] = slot["allocated_gwh"]
+        used = r["essential_gwh"] + r["production_gwh"] + r["ai_gwh"]
+        require(
+            used <= r["served_gwh"] + 1e-6 and used <= r["reserved_gwh"] + 1e-6,
+            f"unserved process power {year} {ix} {used} {r['served_gwh']} {r['reserved_gwh']}",
+        )
+        physics.append(r)
+    require(
+        abs(sum(r["discharge_gwh"] for r in physics) - f["discharge"]) < 1e-6,
+        "storage service without dispatch",
+    )
+    return sectors, f, tasks, ai, physics, retired

@@ -65,7 +65,7 @@ class Budget(unittest.TestCase):
         self.assertEqual(series["2025 paired"]["peak_unpaid_m"], 0)
         even = series["2025 even"]
         self.assertEqual(even["peak_month"], 5)
-        self.assertAlmostEqual(even["peak_unpaid_m"], 860.34, places=2)
+        self.assertAlmostEqual(even["peak_unpaid_m"], 859.54, places=2)
         self.assertEqual(even["unpaid_months"], 2)
         self.assertEqual(even["closing_unpaid_m"], 0)
         self.assertAlmostEqual(even["closing_cash_m"], 4000)
@@ -105,7 +105,7 @@ class Budget(unittest.TestCase):
         self.assertEqual(years[2030]["arrears"], 0)
         self.assertGreater(years[2031]["arrears"], 400)
         self.assertEqual(years[2032]["committed"], 0)
-        self.assertAlmostEqual(years[2034]["arrears"], 9654.9, places=1)
+        self.assertAlmostEqual(years[2034]["arrears"], 9705.5, places=1)
         self.assertEqual(years[2036]["arrears"], 0)
         self.assertGreater(years[2037]["committed"], 0)
         self.assertEqual(sum(row["service_gap"] for row in years.values()), 0)

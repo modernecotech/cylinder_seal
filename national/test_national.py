@@ -98,7 +98,9 @@ class National(unittest.TestCase):
     def test_baghdad_single_charge_and_tail(self):
         rail = sum(y["rail"] for y in self.mix["annual"])
         self.assertAlmostEqual(rail, 17532.28493529193)
-        self.assertEqual(self.mix["annual"][-1]["city"], self.mix["annual"][19]["city"])
+        self.assertAlmostEqual(self.mix["annual"][-1]["city"], 498.13855025886554)
+        self.assertAlmostEqual(self.mix["annual"][20]["city"], 498.6604650646603)
+        self.assertNotEqual(self.mix["annual"][21]["host"], self.mix["annual"][19]["host"])
         self.assertAlmostEqual(fsum(m["rail_gwh"] for m in self.mix["monthly"]), 13 * 978.2819567920684)
         for y in self.mix["annual"]:
             self.assertAlmostEqual(
@@ -116,7 +118,7 @@ class National(unittest.TestCase):
         self.assertLess(cooling["annual"][0]["load"], self.base["annual"][0]["load"])
         self.assertAlmostEqual(cooling["annual"][0]["revenue"], self.base["annual"][0]["revenue"])
         self.assertFalse(any(r["dividend"] for r in self.mix["annual"]))
-        paid = simulate(self.d, "Storage", "Worker ownership", {"audited": True})
+        paid = simulate(self.d, "Storage", "Worker ownership", {"audited": True, "performance": 1.6})
         self.assertGreater(sum(r["dividend"] for r in paid["annual"]), 0)
         for s in paid["firms"]:
             self.assertLessEqual(

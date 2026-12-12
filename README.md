@@ -1,6 +1,6 @@
 # Cylinder Seal
 
-Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. The [Iraq national transition study](national/README.md) compares seven uses of the same investment ceiling across 25 years. Explore the governorate map, household budgets, employment, service continuity, imports and resource constraints. The study includes the full proposed Baghdad railway and city service account once. [Payment timing](national/README.md#can-bills-be-paid-on-time) tests the effect of federal receipts and investment schedules on unpaid bills.
+Cylinder Seal helps planners, funders and residents ask what Iraq should fund, how it can afford it and who benefits. The [Iraq national transition study](national/README.md) compares eight uses of the same investment ceiling across 25 years. Explore the governorate map, household budgets, employment, service continuity, imports and resource constraints. The study includes the full proposed Baghdad railway and city service account once. [Payment timing](national/README.md#can-bills-be-paid-on-time) tests how power, supplier delays and funded replacement affect actual services. The public summary is available in English, Arabic and Sorani Kurdish.
 
 [National programme and evidence priorities](national/PROGRAMME.md) · [Model assumptions and accounting](national/METHODS.md) · [Source register](national/inputs/sources.json)
 

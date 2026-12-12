@@ -30,7 +30,19 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     obligations = (g["expense"] - g["interest"]) / 12 + interest
     gap = obligations - revenue
     due = debt * 0.06 / 12
-    net = min(p["bank_net_limit_m"] / 12, max(-debt + due, gap + old))
+    # Bank funding is finite. Existing deposits and wholesale funding are scenario inputs.
+    bank_open = state["bank_cash"]
+    advance = plan["purchases"] * p["credit_fraction"] / 12
+    repayment = state["maturing"] / 12
+    bank_in = p["bank_inflow_m"] + min(60, state["prior_payments"] * 0.05)
+    losses = d.credit * p["annual_bank_loss"] / 12 + f["impairment"] / 12
+    losses *= 1 - min(0.3, state["prior_finance"] * 0.0004)
+    room = bank_open + bank_in + repayment - losses - advance
+    require(room >= -1e-7, "insufficient bank funding for approved projects")
+    net = min(p["bank_net_limit_m"] / 12, max(0, room), max(-debt + due, gap + old))
+    state["bank_cash"] = max(0, room - net)
+    pay("term funding", "depositors", "banks", bank_in)
+    pay("loss provision", "banks", "loss reserve", losses)
     draw = min(buffer, max(0, gap + old - net))
     unpaid = max(0, gap + old - net - draw)
     state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw)
@@ -69,7 +81,11 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     service_gap = max(0, delayed - ordinary)
     services = g["services"] / 12 - municipal
     maintenance = services * p["maintenance_share"]
-    require(service_gap <= services, "continuity fails beyond service budget")
+    # If even core services exhaust cash, report the unpayable balance explicitly.
+    core_gap = max(0, service_gap - services)
+    service_gap = min(service_gap, services)
+    if core_gap:
+        raise ValueError("unpayable protected obligations beyond the supported stress range")
     missed_maintenance = max(0, service_gap - (services - maintenance))
     paid_services = max(0, services - maintenance - service_gap)
     pay("maintenance", "central", "firms", maintenance - missed_maintenance)
@@ -79,14 +95,23 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         pay(key + " essential services", key, "firms", transfer + (local if key == "KRI" else 0))
     for label in ("training", "overlap", "protection", "capital", "legacy"):
         pay(label, "central", "households" if label == "protection" else "firms", plan[label] / 12)
+    # Contract instalments are appropriated monthly. Blocked payments clear in December.
+    instalment = plan["contract"] / 12
+    escrow = instalment if month in state["blocked"] else 0
+    release = f["held"] if month == 12 else 0
+    pay("paid service contracts", "central", "firms", instalment - escrow)
+    pay("contract hold", "central", "supplier escrow", escrow)
+    pay("delayed settlement", "supplier escrow", "firms", release)
+    pay("renewal contributions", "firms", "replacement fund", f["renewal_deposit"] / 12)
+    pay("renewal purchases", "replacement fund", "firms", plan["renewal"] / 12)
+    pay("reserve deposit", "firms", "operating reserves", (f["reserve"] - f["held"]) / 12 + release)
+    pay("reserve use", "operating reserves", "firms", f["draw"] / 12)
     pay("other existing capital", "central", "firms", max(0, ordinary - delayed))
     pay("prior arrears", "central", "firms", settled)
     # Working capital is a loan, never a sale. Loan persists until the cohort expires.
     prior = state["loans"]
-    advance = plan["capital"] * p["credit_fraction"] / 12
-    repayment = state["maturing"] / 12
     state["loans"] = prior + advance - repayment
-    credit_interest = prior * p["credit_rate"] / 12
+    credit_interest = f["credit_service"] / 12
     pay("new credit", "banks", "firms", advance)
     pay("credit repayment", "firms", "banks", repayment)
     pay("credit interest", "firms", "banks", credit_interest)
@@ -97,15 +122,25 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("citizen distribution", "firms", "households", f["citizen"] / 12)
     # The household survey and national-accounts boundaries differ. Keep a separate bridge.
     survey = d.spending * pop / 12 - relief / 12
-    pay("household purchases", "households", "firms", survey)
-    # Survey deficit is an explicit funding requirement. Neither credit nor saving is assumed available.
-    hh_gap = max(0, -balances["households"])
-    pay("required household financing", "unidentified", "households", hh_gap)
-    pay("domestic AI costs", "firms", "digital providers", (ai["cost"] - ai["fx"]) / 12)
+    # Spending cannot be financed by an unnamed counterparty.
+    gap_before = max(0, survey - balances["households"])
+    saving = min(gap_before, state["hh_savings"])
+    state["hh_savings"] -= saving
+    hh_gap = gap_before - saving
+    pay("prior household savings", "household reserves", "households", saving)
+    pay("household purchases", "households", "firms", survey - hh_gap)
+    pay("domestic AI costs", "firms", "digital providers", (ai["cost"] - ai["fx"] - ai["levy"]) / 12)
+    pay("AI equipment provision", "firms", "host renewal fund", ai["levy"] / 12)
+    pay("AI equipment replacement", "host renewal fund", "firms", ai["renewal"] if month == 1 else 0)
     legacy_replaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_import_share"]
     added_fx = plan["imports"] - legacy_replaced + f["operating_fx"] + ai["fx"]
     food_fx = food_loss * 320 / 1e6 - f["food_saved_t"] * 320 / 12e6
-    imports = (bop["goods_imports"] + bop["services_imports"]) * annual + added_fx / 12 + food_fx
+    imports = (
+        (ai["renewal"] if month == 1 else 0)
+        + (bop["goods_imports"] + bop["services_imports"]) * annual
+        + added_fx / 12
+        + food_fx
+    )
     exports = (bop["crude"] * case["oil"] + bop["other"] + bop["services"]) * annual + f[
         "visitor_exports"
     ] / 12
@@ -127,13 +162,18 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     ) * annual
     discrepancy = base - private - public - gross_invest - base_trade
     ai_output = ai["output"] * p["wage_usd_y"] / 12e6
-    private += ai_output
+    # Actual household demand and delayed public work lower contemporaneous use.
+    contraction = hh_gap + delayed - settled
+    private += ai_output - hh_gap
+    gross_invest -= delayed - settled
     va = (
         base
         + (case["oil"] - 1) * bop["crude"] * annual
         + (f["visitor_exports"] - added_fx) / 12
         - food_fx
         + ai_output
+        - contraction
+        - (ai["renewal"] if month == 1 else 0)
     )
     # No sale, wage, transfer or tax is added again as GDP.
     households = balances["households"]
@@ -176,6 +216,18 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "household_gap_m": hh_gap,
         "firm_cash_change_m": balances["firms"],
         "bank_net_m": balances["banks"],
+        "bank_open_m": bank_open,
+        "bank_funding_m": bank_in,
+        "bank_loss_m": losses,
+        "bank_cash_m": state["bank_cash"],
+        "bank_residual": bank_open + bank_in + repayment - losses - advance - net - state["bank_cash"],
+        "unmet_survey_m": gap_before,
+        "savings_draw_m": saving,
+        "savings_m": state["hh_savings"],
+        "actual_purchases_m": survey - hh_gap,
+        "contract_paid_m": instalment - escrow + release,
+        "contract_held_m": escrow,
+        "supplier_receivable_m": state["receivable"] + escrow - release,
         "cash_residual": fsum(balances.values()),
         "government_residual": balances["central"],
         "debt_residual": state["debt"] - debt + unpaid - old + draw - gap,
@@ -183,4 +235,6 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "fx_residual": state["fx"] - fx + imports - exports - other - state["external_gap"] + external,
         "goods_residual": va + imports - private - public - gross_invest - exports - discrepancy,
     }
+    state["receivable"] = stats["supplier_receivable_m"]
+    require(abs(stats["bank_residual"]) < 1e-6 and state["receivable"] >= -1e-6, "financing mismatch")
     return stats, entries

@@ -85,4 +85,21 @@ def opening(d):
         "assumed",
     )
     add("Water withdrawal", d.a["water"]["total_km3"], "km3/y", "water", "Iraq", "estimated")
+    add(
+        "Opening finite household savings",
+        d.p["household_savings_m"],
+        "USD m",
+        "design",
+        "assumed 2027 bridge",
+        "assumed",
+    )
+    add(
+        "Opening loanable funds",
+        d.p["bank_opening_m"],
+        "USD m",
+        "design",
+        "bank sector 2027",
+        "assumed",
+    )
+    add("Monthly term funding", d.p["bank_inflow_m"], "USD m/month", "design", "bank sector", "assumed")
     return rows

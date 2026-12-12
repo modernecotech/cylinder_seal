@@ -17,6 +17,7 @@ exporter = "OpenSourceRail/cities/Baghdad/national_reference.py"
 shared_rail = city + "/metropolitan/inputs/rail.json"
 paths = {
     "stations.json": city + "/data/baghdad-station.json",
+    "city-tail.csv": "EcoCollect/national/city-tail.csv",
     "city.csv": city + "/results/baghdad-integrated.csv",
     "weather.json": city + "/data/baghdad-weather.json",
     "technology.json": "EcoCollect/national/technology.json",
@@ -65,7 +66,13 @@ def upstream(revisions=None):
             for repo in repos
         }
     files = {}
-    for src in [*paths.values(), exporter, shared_rail]:
+    for src in [
+        *paths.values(),
+        exporter,
+        shared_rail,
+        "EcoCollect/national/extend_city.py",
+        city + "/metropolitan/results/annual.csv",
+    ]:
         data = committed(src, revisions[src.split("/")[0]])
         if data != (root / src).read_bytes():
             raise ValueError("Working source differs from pinned revision: " + src)

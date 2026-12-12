@@ -430,6 +430,51 @@
         font-size: 12px;
       }
     }
+
+    [hidden] {
+      display: none !important;
+    }
+    #language {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .briefRows {
+      display: grid;
+      gap: 14px 28px;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    }
+    .briefRows h3 {
+      color: var(--sea);
+      margin: 12px 0 6px;
+    }
+    .briefRows dl {
+      margin: 0 0 12px;
+    }
+    .briefRows dl div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .briefRows dd {
+      margin: 0;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #brief {
+      margin-bottom: 18px;
+    }
+    [dir="rtl"] .controls label {
+      letter-spacing: normal;
+      font-size: 15px;
+    }
+    [dir="rtl"] #brief {
+      line-height: 1.8;
+    }
+    [dir="rtl"] #brief .sub {
+      font-size: 15px;
+    }
   </style>
   <header>
     <div class="top">
@@ -441,7 +486,12 @@
           </g></svg
         >Cylinder Seal <span style="opacity: 0.55">/</span> Iraq
       </div>
-      <nav>
+      <select id="language" aria-label="Language · اللغة · زمان">
+        <option value="en">English</option>
+        <option lang="ar" value="ar">العربية</option>
+        <option lang="ckb" value="ckb">کوردیی سۆرانی</option>
+      </select>
+      <nav id="technicalLinks">
         <a href="#compare">Compare</a><a href="#accounts">Accounts</a><a href="#timing">Payment timing</a
         ><a href="#evidence">Evidence</a>
       </nav>
@@ -450,194 +500,224 @@
   <main>
     <div class="spread intro">
       <div>
-        <h1>Iraq’s economic transition</h1>
+        <h1 id="countryTitle">Iraq’s economic transition</h1>
         <p id="lead"></p>
       </div>
-      <span class="flag">Scenario study · No forecast or funding approval</span>
+      <span class="flag" id="flag">Scenario study · No forecast or funding approval</span>
     </div>
     <div class="controls">
-      <label>Investment package<select id="pack"></select></label>
-      <label>Scenario<select id="scenario"></select></label>
+      <label
+        ><span id="packLabel">Investment package</span
+        ><select id="pack"></select
+      ></label>
+      <label
+        ><span id="caseLabel">Scenario</span
+        ><select id="scenario"></select
+      ></label>
       <div>
-        <div class="scale"><label for="year">Policy year</label><output id="date" for="year"></output></div>
+        <div class="scale">
+          <label for="year" id="yearLabel">Policy year</label><output id="date" for="year"></output>
+        </div>
         <input id="year" type="range" min="2027" max="2051" value="2035" />
         <div class="scale" id="ends"></div>
       </div>
     </div>
     <p class="sub" id="context"></p>
-    <div class="grid">
-      <div class="panel map">
-        <div class="spread">
-          <h2>Across Iraq</h2>
-          <select id="indicator" aria-label="Map measure">
-            <option value="allocation_m">New capital · $m</option>
-            <option value="net_jobs">Jobs vs continuation</option>
-            <option value="water_change_mm3">Water change · Mm³</option>
-            <option value="load_change_gwh">Load change · GWh</option>
-            <option value="service_transfer_m">Service transfers · $m</option>
-            <option value="incremental_tax_m">Tax receipts · $m</option>
-            <option value="vulnerability">Climate vulnerability</option>
-          </select>
-        </div>
-        <svg id="map" viewBox="-12 -3 475 452" aria-label="Governorates on the 2024 census basis"></svg>
-        <div id="mapflag"></div>
-        <div id="location">
+    <section id="brief" aria-live="polite"></section>
+    <details id="localSummary">
+      <summary id="regionHeading"></summary>
+      <p class="sub" id="geography"></p>
+      <div class="scroll" id="regionalTable"></div>
+    </details>
+    <div id="technical" lang="en">
+      <div class="grid">
+        <div class="panel map">
           <div class="spread">
-            <select id="area" aria-label="Reporting area"></select
-            ><strong id="local"></strong>
+            <h2>Across Iraq</h2>
+            <select id="indicator" aria-label="Map measure">
+              <option value="allocation_m">New capital · $m</option>
+              <option value="net_jobs">Jobs vs continuation</option>
+              <option value="water_change_mm3">Water change · Mm³</option>
+              <option value="load_change_gwh">Load change · GWh</option>
+              <option value="service_transfer_m">Service transfers · $m</option>
+              <option value="incremental_tax_m">Tax receipts · $m</option>
+              <option value="vulnerability">Climate vulnerability</option>
+            </select>
           </div>
-          <p class="sub" id="detail"></p>
+          <svg id="map" viewBox="-12 -3 475 452" aria-label="Governorates on the 2024 census basis"></svg>
+          <div id="mapflag"></div>
+          <div id="location">
+            <div class="spread">
+              <select id="area" aria-label="Reporting area"></select
+              ><strong id="local"></strong>
+            </div>
+            <p class="sub" id="detail"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="spread">
+            <h2>National outcomes</h2>
+            <span class="eyebrow" id="stamp"></span>
+          </div>
+          <p class="sub">Annual level and change from continuation under the same conditions.</p>
+          <div id="metrics"></div>
+          <div id="notice" role="status"></div>
         </div>
       </div>
-      <div class="panel">
+      <section id="compare">
+        <h2>One budget, eight choices</h2>
+        <p class="sub">
+          Select a row to explore it. Changes are relative to continuation. Bill relief is shown per person
+          per year. Job counts are positions in the selected year.
+        </p>
+        <div class="scroll" id="table"></div>
+        <div id="budget"></div>
+        <p class="sub" id="reason"></p>
+        <details style="margin: 16px 0 0">
+          <summary>Compare the entire 25 years</summary>
+          <p class="sub">
+            Undiscounted differences from continuation. Joint years count years with lower water and power
+            demand and a higher share of electricity served. This test gives no weight to cost, equity or
+            affordability. The screen records the first type of gap in order of severity.
+          </p>
+          <div id="longrun" class="scroll"></div>
+        </details>
+      </section>
+      <section>
         <div class="spread">
-          <h2>National outcomes</h2>
-          <span class="eyebrow" id="stamp"></span>
+          <h2>Through the transition</h2>
+          <select id="measure" aria-label="Trend measure"></select>
         </div>
-        <p class="sub">Annual level and change from continuation under the same conditions.</p>
-        <div id="metrics"></div>
-        <div id="notice" role="status"></div>
-      </div>
-    </div>
-    <section id="compare">
-      <h2>One budget, seven choices</h2>
-      <p class="sub">
-        Select a row to explore it. Changes are relative to continuation. Bill relief is shown per person per
-        year. Job counts are positions in the selected year.
-      </p>
-      <div class="scroll" id="table"></div>
-      <div id="budget"></div>
-      <p class="sub" id="reason"></p>
-      <details style="margin: 16px 0 0">
-        <summary>Compare the entire 25 years</summary>
+        <svg id="trend" viewBox="0 0 850 180" aria-label="Annual comparison with continuation"></svg>
+        <div class="keys" id="trendkey"></div>
+        <p class="sub" id="stress"></p>
+      </section>
+      <section id="accounts">
+        <h2>Who gains, and what stays unfunded?</h2>
+        <p id="public"></p>
+        <div class="scroll" id="people"></div>
+        <p class="sub" id="wages"></p>
+        <details>
+          <summary>Which AI applications justify the cost?</summary>
+          <p id="equipment"></p>
+          <div class="scroll" id="applicationsAI"></div>
+        </details>
         <p class="sub">
-          Undiscounted differences from continuation. Joint years count years with lower water and power
-          demand and a higher share of electricity served. This test gives no weight to cost, equity or
-          affordability. The screen records the first type of gap in order of severity.
+          The care case overlaps other households and carries no population weight. Work gain deducts taxes,
+          benefit withdrawal, travel and care from a hypothetical extra working year at 10% of the assumed
+          wage.
         </p>
-        <div id="longrun" class="scroll"></div>
-      </details>
-    </section>
-    <section>
-      <div class="spread">
-        <h2>Through the transition</h2>
-        <select id="measure" aria-label="Trend measure"></select>
-      </div>
-      <svg id="trend" viewBox="0 0 850 180" aria-label="Annual comparison with continuation"></svg>
-      <div class="keys" id="trendkey"></div>
-      <p class="sub" id="stress"></p>
-    </section>
-    <section id="accounts">
-      <h2>Who gains, and what stays unfunded?</h2>
-      <p id="public"></p>
-      <div class="scroll" id="people"></div>
-      <p class="sub" id="wages"></p>
-      <p class="sub">
-        The care case overlaps other households and carries no population weight. Work gain deducts taxes,
-        benefit withdrawal, travel and care from a hypothetical extra working year at 10% of the assumed wage.
-      </p>
-    </section>
-    <section id="timing">
-      <div class="spread">
-        <h2>Can the treasury pay on time?</h2>
-        <span id="budgetCase" class="eyebrow"></span>
-      </div>
-      <p id="cashFinding"></p>
-      <p class="sub">
-        Model USD millions. Keep annual spending, borrowing dates, rail, the policy package and current bills
-        fixed. Move receipts to the monthly shares recorded in each historical year. Pay ordinary investment
-        using the same year’s investment shares or equal monthly instalments.
-      </p>
-      <div class="scroll" id="liquidity"></div>
-      <p class="sub" id="openingCash"></p>
-      <p class="sub">
-        The last column adds up new delays that exceed ordinary investment due that month. These put other
-        payments at risk. No extra credit is assumed. The payment test leaves the main projections unchanged.
-        <a href="payment-timing.csv" download>Inspect each month</a>
-      </p>
-    </section>
-    <section id="history">
-      <div class="spread">
-        <h2>Inside the federal budget</h2>
-        <select id="historyLine" aria-label="Federal budget series"></select>
-      </div>
-      <p class="sub">
-        Central Bank of Iraq bulletins · Nominal IQD trillions · Monthly differences of year-to-date reports.
-        A positive financing need means spending exceeded receipts. Negative entries can include revisions.
-      </p>
-      <div class="scroll">
-        <svg id="historyChart" role="img" viewBox="0 0 850 196" aria-describedby="historySummary"></svg>
-      </div>
-      <div class="keys" id="historyKey"></div>
-      <p id="historySummary" aria-live="polite"></p>
-      <p class="sub" id="historyError"></p>
-      <p class="sub">
-        These figures exclude repayment of government obligations. The KRG line is part of federal spending.
-        It cannot establish the Kurdistan Region’s total income or spending. Changes in domestic debt alone
-        cannot explain how a deficit was financed.
-      </p>
+      </section>
+      <section id="timing">
+        <div class="spread">
+          <h2>Can the treasury pay on time?</h2>
+          <span id="budgetCase" class="eyebrow"></span>
+        </div>
+        <p id="cashFinding"></p>
+        <p class="sub">
+          Model USD millions. Keep annual spending, borrowing dates, rail, the policy package and current
+          bills fixed. Move receipts to the monthly shares recorded in each historical year. Pay ordinary
+          investment using the same year’s investment shares or equal monthly instalments.
+        </p>
+        <div class="scroll" id="liquidity"></div>
+        <p class="sub" id="openingCash"></p>
+        <p class="sub">
+          The last column adds up new delays that exceed ordinary investment due that month. These put other
+          payments at risk. No extra credit is assumed. These five timing diagnostics keep the same annual
+          totals. The Supplier delay scenario separately feeds blocked instalments into operating decisions.
+          <a href="payment-timing.csv" download>Inspect each month</a>
+        </p>
+      </section>
+      <section id="history">
+        <div class="spread">
+          <h2>Inside the federal budget</h2>
+          <select id="historyLine" aria-label="Federal budget series"></select>
+        </div>
+        <p class="sub">
+          Central Bank of Iraq bulletins · Nominal IQD trillions · Monthly differences of year-to-date
+          reports. A positive financing need means spending exceeded receipts. Negative entries can include
+          revisions.
+        </p>
+        <div class="scroll">
+          <svg id="historyChart" role="img" viewBox="0 0 850 196" aria-describedby="historySummary"></svg>
+        </div>
+        <div class="keys" id="historyKey"></div>
+        <p id="historySummary" aria-live="polite"></p>
+        <p class="sub" id="historyError"></p>
+        <p class="sub">
+          These figures exclude repayment of government obligations. The KRG line is part of federal spending.
+          It cannot establish the Kurdistan Region’s total income or spending. Changes in domestic debt alone
+          cannot explain how a deficit was financed.
+        </p>
+        <details>
+          <summary>Monthly values and changes</summary>
+          <div id="historyRows" class="scroll"></div>
+          <p class="sub">
+            Compare <a href="fiscal-history.csv" download>all monthly entries</a> and
+            <a href="fiscal-checks.csv" download>historical checks</a> with the
+            <a href="../inputs/cbi_budget.csv" download>original cumulative figures</a>.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Can operators cover their costs?</h2>
+        <p id="renewalSummary"></p>
+        <p class="sub" id="reserves"></p>
+        <details>
+          <summary>Follow replacement money across the full period</summary>
+          <div id="cycle" class="scroll"></div>
+        </details>
+        <p class="sub">
+          USD millions per year. The last column includes tax and an annual replacement provision. Negative
+          amounts require a different price, design or funding decision.
+        </p>
+        <div class="scroll" id="firms"></div>
+        <p id="services"></p>
+        <p class="sub" id="baghdad"></p>
+      </section>
       <details>
-        <summary>Monthly values and changes</summary>
-        <div id="historyRows" class="scroll"></div>
+        <summary>Storage options and qualification</summary>
+        <div id="batteries" class="scroll"></div>
         <p class="sub">
-          Compare <a href="fiscal-history.csv" download>all monthly entries</a> and
-          <a href="fiscal-checks.csv" download>historical checks</a> with the
-          <a href="../inputs/cbi_budget.csv" download>original cumulative figures</a>.
+          Levelised service cost includes charging, heat derating and upkeep. Thermal storage supplies cooling
+          only. Qualification here is a modelling permission. All local product claims still require testing.
         </p>
       </details>
-    </section>
-    <section>
-      <h2>Can operators cover their costs?</h2>
-      <p class="sub">
-        USD millions per year. The last column includes tax and an annual replacement provision. Negative
-        amounts require a different price, design or funding decision.
-      </p>
-      <div class="scroll" id="firms"></div>
-      <p id="services"></p>
-      <p class="sub" id="baghdad"></p>
-    </section>
-    <details>
-      <summary>Storage options and qualification</summary>
-      <div id="batteries" class="scroll"></div>
-      <p class="sub">
-        Levelised service cost includes charging, heat derating and upkeep. Thermal storage supplies cooling
-        only. Qualification here is a modelling permission. All local product claims still require testing.
-      </p>
-    </details>
-    <details>
-      <summary>Opening accounts and unexplained differences</summary>
-      <p>
-        These are starting values for the study. Base years and original units appear in the source register.
-        A positive difference between spending and income still needs an explanation.
-      </p>
-      <div class="scroll" id="opening"></div>
-    </details>
-    <details id="evidence">
-      <summary>Evidence, uncertainty and limits</summary>
-      <p>
-        Each run holds the 2024 economic structure in constant dollars at the start of 2027. The budget is
-        central government plus an assumed balanced KRI supplement. Unknown regional trade and finance remain
-        material. The map uses 18 census reporting groups. For the combined Sulaymaniyah and Halabja area, the
-        higher UNDP index weights cooling and food investment. Both scores are shown when the area is
-        selected. Location weights and household examples are synthetic.
-      </p>
-      <p id="errors"></p>
-      <div id="sources"></div>
-      <h3>Input register</h3>
-      <pre id="raw"></pre>
-    </details>
-    <details>
-      <summary>Download accounts and reproduce the study</summary>
-      <p>
-        The full offline folder includes these CSV tables and the replay receipt. For the method and model
-        commands see the <a href="../README.md">study guide</a>.
-      </p>
-      <p class="keys" id="downloads"></p>
-    </details>
-    <footer>
-      National transition study v1.1 · Constant model USD and historical IQD · Map adapted from geoBoundaries
-      and Wikimedia Commons, CC0, 2022. Boundaries are illustrative.
-    </footer>
+      <details>
+        <summary>Opening accounts and unexplained differences</summary>
+        <p>
+          These are starting values for the study. Base years and original units appear in the source
+          register. A positive difference between spending and income still needs an explanation.
+        </p>
+        <div class="scroll" id="opening"></div>
+      </details>
+      <details id="evidence">
+        <summary>Evidence, uncertainty and limits</summary>
+        <p>
+          Each run holds the 2024 economic structure in constant dollars at the start of 2027. The budget is
+          central government plus an assumed balanced KRI supplement. Unknown regional trade and finance
+          remain material. The map uses 18 census reporting groups. For the combined Sulaymaniyah and Halabja
+          area, the higher UNDP index weights cooling and food investment. Both scores are shown when the area
+          is selected. Location weights and household examples are synthetic.
+        </p>
+        <p id="errors"></p>
+        <div id="sources"></div>
+        <h3>Input register</h3>
+        <pre id="raw"></pre>
+      </details>
+      <details>
+        <summary>Download accounts and reproduce the study</summary>
+        <p>
+          The full offline folder includes these CSV tables and the replay receipt. For the method and model
+          commands see the <a href="../README.md">study guide</a>.
+        </p>
+        <p class="keys" id="downloads"></p>
+      </details>
+      <footer>
+        National transition study v2 · Constant model USD and historical IQD · Map adapted from geoBoundaries
+        and Wikimedia Commons, CC0, 2022. Boundaries are illustrative.
+      </footer>
+    </div>
   </main>
   <script id="data" type="application/json">
     @@BUNDLE@@
@@ -663,7 +743,7 @@
     }
     const packages = Object.keys(P.packages);
     options("pack", packages, "Mixed");
-    options("scenario", Object.keys(P.scenarios), "Central");
+    options("scenario", Object.keys(P.scenarios), "Funded transition");
     options("area", Object.keys(D.paths).sort(), "Baghdad");
     $("lead").textContent =
       "Compare how Iraq could use $" +
@@ -827,6 +907,208 @@
       locationInfo();
     }
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const language = $("language");
+    const pick = (en, ar, ckb) => ({ en, ar, ckb })[language.value];
+    const localNames = {
+      Continuation: ["استمرار النهج الحالي", "بەردەوامیی سیاسەتی ئێستا"],
+      Maintenance: ["الصيانة", "چاکسازی و چاودێری"],
+      Cooling: ["التبريد والظل", "ساردکردنەوە و سێبەر"],
+      "Food & water": ["الغذاء والمياه", "خۆراک و ئاو"],
+      "Enabling systems": ["الكهرباء والجمارك والتمويل", "کارەبا و گومرگ و دارایی"],
+      Storage: ["تخزين الطاقة", "هەڵگرتنی وزە"],
+      "People & culture": ["التعليم والسياحة والثقافة", "پەروەردە و گەشتوگوزار و کەلتوور"],
+      Mixed: ["حزمة مختلطة", "بەرنامەی تێکەڵ"],
+      Central: ["الحالة الأساسية", "دۆخی بنەڕەتی"],
+      Drought: ["الجفاف", "وشکەساڵی"],
+      "Oil disruption": ["اضطراب صادرات النفط", "تێکچوونی هەناردەی نەوت"],
+      "Earlier AI terms": [
+        "حصة صاحب العمل السابقة من مكاسب الذكاء الاصطناعي",
+        "بەشی پێشووی خاوەنکار لە سوودی زیرەکیی دەستکرد",
+      ],
+      "Rapid AI": ["التوسع السريع في الذكاء الاصطناعي", "گەشەی خێرای زیرەکیی دەستکرد"],
+      "Commercial screen": ["اختبار الجدوى التجارية", "تاقیکردنەوەی قازانجی بازرگانی"],
+      "Worker ownership": ["ملكية العاملين", "خاوەندارێتیی کرێکاران"],
+      "Visitor slump": ["انخفاض أعداد الزوار", "کەمبوونەوەی سەردانکەران"],
+      "Cost pressure": ["ارتفاع التكاليف", "بەرزبوونەوەی تێچوو"],
+      "Lower fertility": ["انخفاض الخصوبة", "کەمبوونەوەی ڕێژەی منداڵبوون"],
+      "Combined stress": ["صدمات متزامنة", "فشاری هاوکات"],
+      "Lower public oil receipts": ["انخفاض إيرادات النفط الحكومية", "کەمبوونەوەی داهاتی نەوتی حکومەت"],
+      "Renewal first": ["الأولوية للتجديد", "پێشینە بۆ نوێکردنەوە"],
+      "Funded transition": ["الانتقال بعقود مموّلة", "گواستنەوە بە گرێبەستی دارایی دابینکراو"],
+      "Funded stress": ["عقود مموّلة مع صدمات", "گرێبەستی دارایی دابینکراو لە کاتی قەیران"],
+      "Supplier delay": ["تأخر مستحقات المورّدين", "دواکەوتنی پارەی دابینکەران"],
+      "Severe power loss": ["فقدان ٩٥٪ من كهرباء الشبكة", "لەدەستدانی ٩٥٪ی کارەبای تۆڕ"],
+    };
+    function brief(c, b) {
+      const places = {
+        Duhok: ["دهوك", "دهۆک"],
+        Nineveh: ["نينوى", "نەینەوا"],
+        Sulaymaniyah: ["السليمانية وحلبجة", "سلێمانی و هەڵەبجە"],
+        Kirkuk: ["كركوك", "کەرکووک"],
+        Erbil: ["أربيل", "هەولێر"],
+        Diyala: ["ديالى", "دیالە"],
+        Anbar: ["الأنبار", "ئەنبار"],
+        Baghdad: ["بغداد", "بەغدا"],
+        Babil: ["بابل", "بابل"],
+        Karbala: ["كربلاء", "کەربەلا"],
+        Wasit: ["واسط", "واسیت"],
+        "Salah al-Din": ["صلاح الدين", "سەلاحەدین"],
+        Najaf: ["النجف", "نەجەف"],
+        Qadisiyah: ["القادسية", "قادسیە"],
+        Muthanna: ["المثنى", "موسەننا"],
+        "Dhi Qar": ["ذي قار", "زیقار"],
+        Maysan: ["ميسان", "مەیسان"],
+        Basra: ["البصرة", "بەسرە"],
+      };
+      $("regionHeading").textContent = pick(
+        "Funding and work across Iraq",
+        "التمويل والعمل في أنحاء العراق",
+        "دارایی و کار لە سەرانسەری عێراق",
+      );
+      $("geography").textContent = pick(
+        "Simulated allocations in USD millions. Jobs are changes against continuation. Per-person services include assumed regional own resources. The 18 census groups combine Halabja with Sulaymaniyah.",
+        "توزيع افتراضي بملايين الدولارات. التغيّر في الوظائف مقارنة باستمرار النهج الحالي. تشمل نفقات الخدمات للفرد موارد محلية مفترضة للإقليم. تضم مجموعات التعداد الثماني عشرة حلبجة مع السليمانية.",
+        "دابەشکردنی گریمانەیی بە ملیۆن دۆلار. گۆڕانی کار بە بەراورد بە سیاسەتی ئێستا. خەرجی خزمەتگوزاری بۆ تاک داهاتی گریمانەیی هەرێمیش دەگرێتەوە. لە ١٨ گرووپی سەرژمێریدا هەڵەبجە لەگەڵ سلێمانییە.",
+      );
+      const locals = values("Continuation", "regions");
+      table(
+        "regionalTable",
+        [
+          pick("Area", "المحافظة", "پارێزگا"),
+          pick("Capital", "الاستثمار", "وەبەرهێنان"),
+          pick("Contracts", "العقود", "گرێبەستەکان"),
+          pick("Jobs Δ", "تغيّر الوظائف", "گۆڕانی کار"),
+          pick("Services $/person", "الخدمات بالدولار للفرد", "خزمەتگوزاری بە دۆلار بۆ تاک"),
+        ],
+        reg.map((r) => [
+          esc(pick(r.area, ...(places[r.area] || [r.area, r.area]))),
+          fmt(r.allocation_m, 2),
+          fmt(r.contract_m, 2),
+          "<bdi>" + delta(r.net_jobs - locals.find((s) => s.area === r.area).net_jobs, 0) + "</bdi>",
+          fmt(r.service_usd_person, 2),
+        ]),
+      );
+      const rtl = language.value !== "en";
+      document.documentElement.lang = language.value;
+      document.documentElement.dir = rtl ? "rtl" : "ltr";
+      $("technical").hidden = rtl;
+      $("context").hidden = rtl;
+      $("technicalLinks").hidden = rtl;
+      $("countryTitle").textContent = pick(
+        "Iraq’s economic transition",
+        "التحوّل الاقتصادي في العراق",
+        "گۆڕانی ئابووریی عێراق",
+      );
+      $("flag").textContent = pick(
+        "Simulated · No funding approval",
+        "نتائج محاكاة · لا تمثل موافقة على التمويل",
+        "ئەنجامی هاوشێوەسازی · بڕیاری دابینکردنی پارە نییە",
+      );
+      $("lead").textContent = pick(
+        "Compare eight uses of the same annual capital budget.",
+        "قارن ثمانية خيارات ضمن موازنة استثمارية سنوية واحدة.",
+        "هەشت هەڵبژاردە بە هەمان بودجەی ساڵانەی وەبەرهێنان بەراورد بکە.",
+      );
+      $("packLabel").textContent = pick("Investment package", "الحزمة الاستثمارية", "بەرنامەی وەبەرهێنان");
+      $("caseLabel").textContent = pick("Scenario", "السيناريو", "سیناریۆ");
+      $("yearLabel").textContent = pick("Policy year", "السنة", "ساڵ");
+      for (const id of ["pack", "scenario"])
+        for (const op of $(id).options) {
+          const pair = localNames[op.value] || [op.value, op.value];
+          op.text = pick(op.value, ...pair);
+        }
+      const item = (label, value) => "<div><dt>" + label + '</dt><dd dir="ltr">' + value + "</dd></div>";
+      const money = (m) => "$" + fmt(m, 1) + "m";
+      const row = (label, items) => "<div><h3>" + label + "</h3><dl>" + items.join("") + "</dl></div>";
+      const summary = D.comparisons.find((x) => x.package === pack && x.scenario === scenario);
+      $("brief").innerHTML =
+        "<h2>" +
+        pick(
+          "How does this choice affect people?",
+          "كيف يؤثر هذا الخيار في الناس؟",
+          "ئەم هەڵبژاردەیە چی لە ژیانی خەڵک دەگۆڕێت؟",
+        ) +
+        '</h2><p class="sub">' +
+        pick(
+          "Simulated annual levels. Changes in jobs, income and bills are relative to continuation. Amounts in USD millions unless shown per person.",
+          "نتائج سنوية محاكاة مقارنة باستمرار النهج الحالي. القيم بملايين الدولارات ما لم تكن للفرد.",
+          "ئەنجامی ساڵانەی هاوشێوەسازی بە بەراورد بە سیاسەتی ئێستا. بڕی پارە بە ملیۆن دۆلارە، جگە لە بڕی تاکەکەسی.",
+        ) +
+        '</p><div class="briefRows">' +
+        row(pick("Who gains or loses?", "من يستفيد ومن يتضرر؟", "کێ سوود یان زیان دەبینێت؟"), [
+          item(
+            pick("Jobs gained or lost", "التغيّر في الوظائف", "گۆڕانی ژمارەی کار"),
+            delta(c.employment - b.employment, 0),
+          ),
+          item(
+            pick("Income change per person", "تغيّر دخل الفرد", "گۆڕانی داهاتی تاک"),
+            delta(c.income - b.income, 2) + " $",
+          ),
+          item(
+            pick("Bill savings per person", "توفير الفواتير للفرد", "پاشەکەوتی پسووڵە بۆ تاک"),
+            delta(c.per_person - b.per_person, 2) + " $",
+          ),
+          item(
+            pick(
+              "Essential service access",
+              "الوصول إلى الخدمات الأساسية",
+              "دەستگەیشتن بە خزمەتگوزاریی بنەڕەتی",
+            ),
+            fmt(100 * c.access) + "%",
+          ),
+        ]) +
+        row(pick("Who pays?", "من يدفع؟", "کێ پارە دەدات؟"), [
+          item(pick("Public capital", "الاستثمار العام", "وەبەرهێنانی گشتی"), money(c.committed)),
+          item(
+            pick("Public service contracts", "عقود الخدمة العامة", "گرێبەستی خزمەتگوزاریی گشتی"),
+            money(c.contract),
+          ),
+          item(pick("Household user fees", "رسوم تدفعها الأسر", "کرێی خزمەتگوزاریی خێزان"), money(c.fees)),
+          item(
+            pick("Renewal funds spent", "ما دفعه المشغّلون للتجديد", "پارەی نوێکردنەوە لە سندوقی کارپێکەران"),
+            money(c.renewal),
+          ),
+        ]) +
+        row(pick("What can fail?", "أين قد يحدث العجز؟", "کێشەکان چین؟"), [
+          item(
+            pick("Electricity served", "الطلب الملبّى على الكهرباء", "داواکاریی دابینکراوی کارەبا"),
+            fmt(c.reliability * 100) + "%",
+          ),
+          item(
+            pick("Water demand / limit", "طلب المياه إلى الحد المتاح", "داواکاریی ئاو بەرامبەر سنوور"),
+            fmt(c.stress * 100) + "%",
+          ),
+          item(
+            pick("Public bills unpaid", "مستحقات حكومية غير مسددة", "پارەی نەدراوی حکومەت"),
+            money(c.arrears),
+          ),
+          item(
+            pick("Unmet household spending", "إنفاق أسري بلا تمويل", "خەرجیی دابیننەکراوی خێزان"),
+            money(c.household_gap),
+          ),
+        ]) +
+        "</div><p>" +
+        pick(
+          "Assumed · Services require cash, water and power. Shortages reduce paid work. Across 25 years, assets that retire without replacement cost ",
+          "افتراض · تتطلب الخدمات تمويلاً ومياهاً وكهرباء. يقل العمل المدفوع عند نقصها. خلال ٢٥ سنة بلغت تكلفة الأصول التي خرجت من الخدمة دون استبدال ",
+          "گریمانە · خزمەتگوزاری پێویستی بە پارە و ئاو و کارەبا هەیە. کەمییان کاری بەکرێ کەم دەکاتەوە. لە ٢٥ ساڵدا تێچووی ئەو سامانانەی لە کار کەوتوون و نەگۆڕدراونەتەوە دەگاتە ",
+        ) +
+        "<bdi>" +
+        money(summary.unreplaced_m) +
+        '</bdi>.</p><p class="sub">' +
+        pick(
+          "Observed · Federal accounts, 2024–25. Unresolved · Household financing and regional coverage.",
+          "بيانات مرصودة · الحسابات الاتحادية ٢٠٢٤–٢٠٢٥. لم تُحسم فجوة تمويل الأسر وتغطية حسابات الإقليم.",
+          "داتای تۆمارکراو · هەژمارە فیدراڵییەکانی ٢٠٢٤–٢٠٢٥. دابینکردنی پارەی خێزان و تەواوی هەژمارەکانی هەرێم هێشتا دیار نین.",
+        ) +
+        ' <a href="comparison.csv">' +
+        pick("Results", "النتائج", "ئەنجامەکان") +
+        '</a> · <a href="fiscal-history.csv">' +
+        pick("Federal accounts", "الحسابات الاتحادية", "هەژمارە فیدراڵییەکان") +
+        '</a> · <a href="../METHODS.md">' +
+        pick("Methods", "المنهجية بالإنجليزية", "ڕێباز بە ئینگلیزی") +
+        "</a></p>";
+    }
     function cashTiming() {
       const rows = values(pack, "liquidity"),
         ledger = rows[0];
@@ -1064,12 +1346,24 @@
       $("date").value = year;
       $("stamp").textContent = year + " · " + pack;
       const settings = {
+        "Renewal first":
+          "Use the same contract and sector budgets as Funded transition. Give scarce labour, credit, foreign currency and laboratory time to due replacements before expansion.",
+        "Funded transition":
+          "Reserve up to 48% of the $1bn ceiling for annual service contracts. Unused money remains with existing work. Every award competes with new investment.",
+        "Funded stress":
+          "Combine the funded policy with lower oil receipts, exports, water inflow and visitors in 2030–34. Prior financing breaches stop new awards.",
+        "Supplier delay":
+          "Delay instalments in months at risk under the 2025 receipts pattern. December settlement restores cash. Work missed during the year stays lost.",
+        "Severe power loss":
+          "A diagnostic with 95% grid losses. Essential demand has priority. This is an extreme test, with no probability assigned.",
         Central:
           "Reference assumptions apply throughout. All packages include the same proposed Baghdad railway.",
         Drought:
           "Renewable inflow falls to 54% in 2030–34. The environmental release and abstraction limit remain in place.",
         "Oil disruption":
           "Crude exports and public oil receipts fall 43% in 2030–34. Unpaid bills can persist beyond the shock.",
+        "Earlier AI terms":
+          "Employers retain 15% of measured time savings, as in the earlier study. Test whether any application pays for its first year.",
         "Rapid AI":
           "Adoption rises towards 85% over ten years, subject to a shared power limit. Review and error correction still take time.",
         "Worker ownership":
@@ -1098,6 +1392,7 @@
       map();
       const c = current,
         b = base;
+      brief(c, b);
       $("metrics").innerHTML = fields
         .slice(0, 7)
         .map(([k, name, m, u, n, sign]) => {
@@ -1131,8 +1426,8 @@
           : c.operating_gap > 0
             ? "Operators need $" +
               fmt(c.operating_gap) +
-              "m this year to cover running costs. No public rescue is assumed."
-            : "No current operating shortfall in the funded portfolio. Check replacement costs and outstanding public debt below.";
+              "m more to run at available capacity. Service is reduced."
+            : "Check actual delivery, unfunded replacement and household spending before judging affordability.";
       table(
         "table",
         [
@@ -1165,6 +1460,8 @@
         [
           "Package",
           "Capital $bn",
+          "Contracts $bn",
+          "Unreplaced $m",
           "Job-years Δ",
           "Bill relief Δ $m",
           "Imports Δ $m",
@@ -1175,6 +1472,8 @@
         comparison.map((v) => [
           esc(v.package),
           fmt(v.capital_m / 1000, 2),
+          fmt(v.contract_m / 1000, 2),
+          fmt(v.unreplaced_m),
           delta(v.extra_job_years, 0),
           delta(v.extra_bill_relief_m, 0),
           delta(v.extra_imports_m, 0),
@@ -1186,6 +1485,7 @@
       );
       const parts = [
         ["Capital", c.committed, "#116a60"],
+        ["Service contracts", c.contract, "#395685"],
         ["Training", c.training, "#82bbaa"],
         ["Overlap", c.overlap, "#ce8947"],
         ["Income protection", c.protection, "#845a41"],
@@ -1225,15 +1525,33 @@
         "bn revenue. Debt closes at $" +
         fmt(c.debt / 1000, 2) +
         "bn. Household survey outlays exceed modelled cash income by $" +
+        fmt(c.survey_gap / 1000, 2) +
+        "bn. The model draws $" +
+        fmt(c.savings_draw) +
+        "m from finite household savings and reduces purchases by $" +
         fmt(c.household_gap / 1000, 2) +
-        "bn. The source of this difference is unresolved.";
+        "bn. Survey coverage remains unresolved. Bank funding closes at $" +
+        fmt(c.bank_cash / 1000, 2) +
+        "bn after $" +
+        fmt(c.bank_loss) +
+        "m in loss provisions.";
       table(
         "people",
-        ["Synthetic group", "Income $/person", "Bill relief $/person", "Work gain $", "Worker return $/home"],
+        [
+          "Synthetic group",
+          "Income $/person",
+          "Bill relief $/person",
+          "Unmet $/person",
+          "Work gain before help $",
+          "With help $",
+          "Worker return $/home",
+        ],
         values(pack, "households").map((r) => [
           esc(r.group),
           fmt(r.income_usd_person),
           fmt(r.bill_relief_usd_person, 2),
+          fmt(r.unmet_usd_person),
+          fmt(r.unassisted_gain_usd),
           fmt(r.work_gain_usd),
           fmt(r.worker_return_usd_household, 2),
         ]),
@@ -1250,15 +1568,89 @@
         fmt(c.forgone_junior, 0) +
         " entry roles. Citizen dividend $" +
         fmt(c.dividend) +
-        "m. Audited surplus is unavailable.";
+        "m. Audited surplus is unavailable. The care example assumes access to one of " +
+        fmt(c.care_places, 0) +
+        " funded places where available.";
+      table(
+        "applicationsAI",
+        [
+          "Employer use",
+          "Active users",
+          "Annual cost $m",
+          "Review FTE",
+          "Error correction FTE",
+          "Employer gain after cost $m",
+        ],
+        values(pack, "tasks").map((r) => [
+          esc(r.task),
+          fmt(r.users, 0),
+          fmt(r.cost_m, 2),
+          fmt(r.review_fte),
+          fmt(r.error_fte),
+          fmt(r.net_payer_m, 2),
+        ]),
+      );
+      $("equipment").textContent =
+        "Host renewal fund $" +
+        fmt(c.ai_reserve) +
+        "m after equipment purchases of $" +
+        fmt(c.ai_renewal) +
+        "m. The employer share of time savings is " +
+        (scenario === "Earlier AI terms" ? "15%" : "50%") +
+        ". The model screens employer returns before adoption and limits paid subscriptions to electricity and equipment available.";
+      $("renewalSummary").textContent =
+        "This year $" +
+        fmt(c.renewal_due) +
+        "m of assets retire. Operators spend $" +
+        fmt(c.renewal) +
+        "m from prior collections and $" +
+        fmt(c.public_renewal) +
+        "m comes from this year's capital budget. Retirements worth $" +
+        fmt(c.lapsed) +
+        "m have no replacement. Qualified resin replaces " +
+        fmt(c.substitute, 0) +
+        " tonnes of new feed.";
+      $("reserves").textContent =
+        "Contract instalments delayed $" +
+        fmt(c.held) +
+        "m · operating reserves used $" +
+        fmt(c.draw) +
+        "m · deferred maintenance $" +
+        fmt(c.maintenance_deferred) +
+        "m · closing replacement funds $" +
+        fmt(c.fund) +
+        "m.";
+      const all = values(pack, "annual", true).filter((y) => y.renewal_due > 0);
+      if (all.length)
+        table(
+          "cycle",
+          ["Year", "Retiring", "From prior funds", "Public capital", "Unreplaced", "Closing fund"],
+          all.map((r) => [
+            r.year,
+            ...["renewal_due", "renewal", "public_renewal", "lapsed", "fund"].map((k) => fmt(r[k], 2)),
+          ]),
+          all.findIndex((r) => r.year === year),
+        );
+      else $("cycle").textContent = "No assets retire during this run.";
       const firms = values(pack, "firms");
       if (firms.length)
         table(
           "firms",
-          ["Activity", "Capital stock", "Sales", "Upkeep", "Wages", "Credit service", "After renewal"],
+          [
+            "Operator",
+            "Activity",
+            "Sales",
+            "Public contract",
+            "Power & water",
+            "Upkeep",
+            "Wages",
+            "Credit service",
+            "Without subsidy",
+          ],
           firms.map((r) => [
             esc(D.profiles[r.id].product),
-            ...["capital_stock_m", "fee", "upkeep", "wages", "credit_service"].map((k) => fmt(r[k])),
+            fmt(100 * r.activity) + "%",
+            ...["fee", "contract", "utility", "upkeep", "wages", "credit_service"].map((k) => fmt(r[k])),
             '<span class="' + (r.unsubsidised < 0 ? "neg" : "pos") + '">' + fmt(r.unsubsidised) + "</span>",
           ]),
         );
@@ -1284,7 +1676,9 @@
         " stations and " +
         fmt(D.rail.route_km, 2) +
         " route-km. " +
-        (year > 2046 ? "The 2046 service account repeats." : "");
+        (year > 2046
+          ? "The metropolitan schedule continues. Only district service stays at the 2046 level."
+          : "");
     }
     table(
       "opening",
@@ -1353,6 +1747,8 @@
         "storage",
         "cooling",
         "historical",
+        "diagnostic",
+        "retirements",
         "fiscal-history",
         "fiscal-checks",
         "liquidity",
@@ -1360,6 +1756,7 @@
       ]
         .map((k) => '<a href="' + k + '.csv" download>' + k + ".csv</a>")
         .join("") + '<a href="receipt.json">receipt.json</a>';
+    language.onchange = render;
     $("pack").onchange = $("scenario").onchange = $("year").oninput = render;
     $("area").onchange = locationInfo;
     $("indicator").onchange = map;

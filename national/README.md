@@ -1,37 +1,39 @@
 # Iraq national development and economic transition
 
-**What can Iraq afford while keeping services and livelihoods going?** The first national study compares how seven uses of the same annual capital allowance change income, jobs, service access, financing, imports, water and electricity. It starts with a country account and carries the Baghdad city and railway simulation inside it.
+**Which services can keep running when power, cash and replacement capacity are scarce?** Version 2 compares eight packages under seventeen scenarios, with a common $1bn annual allocation from existing public investment in 2027–51. All figures below are simulations in constant USD. They confer no spending authority. The national accounts include the same proposed full Baghdad railway once in every case.
 
-Open `results/index.html` in the extracted edition. Select a package, a shock and a year. Select a governorate with the map, keyboard or list. The national comparison holds the shock and year fixed. Expand the 25-year comparison to inspect cumulative effects. The [programme](PROGRAMME.md) defines what further evidence each release needs. The [methods](METHODS.md) explain units, equations and limits.
-
-## How to read the first experiment
-
-This is a reproducible scenario prototype. It has no spending authority. The illustrative ceiling reallocates **$1 billion a year for 2027–51** within a frozen real central spending plan. The same proposed full Baghdad railway is in every case, including continuation. The comparison isolates the additional portfolio decision. It cannot establish whether to build the railway.
-
-The table uses the central case and shows changes from continuation across 25 years. Positive bill relief means households pay less. Job-years count an additional occupied position for one year. Changes in water and power refer to demand. The operator gap is the cash needed before replacement, without an assumed public rescue. Sums are undiscounted, in constant scenario dollars.
-
-| Package | New capital $bn | Extra job-years | Bill relief $bn | Imports Δ $bn | Public financing Δ $bn | Load Δ TWh | Water Δ km³ | Operator gap $bn |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Maintenance | 16.92 | 810,741 | 1.76 | −2.42 | −0.47 | −38.19 | 0.03 | 0 |
-| Cooling | 16.89 | 687,682 | 1.09 | 0.54 | 0 | −66.46 | 0.04 | 4.80 |
-| Food and water | 11.84 | 755,285 | −2.23 | −3.01 | −0.83 | −2.58 | −22.28 | 0 |
-| Storage | 15.29 | 599,800 | −0.92 | 7.14 | −2.18 | 0 | 0.04 | 0 |
-| People and culture | 8.09 | 770,926 | 0 | 0.58 | −0.42 | 7.75 | 0.05 | 3.22 |
-| Mixed | 14.33 | 725,126 | −0.78 | 1.15 | −0.99 | −17.85 | −8.30 | 1.82 |
-
-The mixed case improves water demand, electricity demand and the fraction of power served together in all 25 years. It also raises household bills under the assumed user fees. About $9.07bn remains with existing work and $1.59bn goes to training, overlap and income protection. Inspect the individual losses before treating lower public borrowing as a saving. The fiscal comparison does **not** buy out those losses.
-
-Under the commercial screen the cooling proposals receive no new capital. The assumed fees fail to cover the full operating and replacement cost. A service can still warrant public support, but the support would need funding. Under the oil shock, ordinary capital deferrals cannot protect all existing service payments. Every package needs a wider fiscal response. The grid, service, worker, spending and import paths after a breach describe requirements conditional on filling the gaps.
+Extract the edition and open `results/index.html`. The English, Arabic and Sorani Kurdish summaries share the package, scenario, year and regional results. Choose English for the full map, timeline, household, operator and payment tables. The two translations need independent local review. The [methods](METHODS.md) explain what was observed, assumed or remains unresolved. The [programme](PROGRAMME.md) lists evidence needed before decisions.
 
 ## Can bills be paid on time?
 
-Version 1.1 adds a **Payment timing** view and a **Lower public oil receipts** scenario. The study now covers seven packages and eleven scenarios. All original comparisons remain available.
+Start with **Mixed → Funded transition**. Service contracts compete with investment inside the same ceiling. They pay for delivered service and part of the cost of renewal. In 2032 the first $18.72m of retiring assets can be replaced from earlier collections. In 2038 the HDPE operator's opening balance is below the value retiring and technicians constrain the remaining order. About $5m goes unreplaced that year. Across 25 years the package leaves $505m unreplaced and raises household bills by $435m relative to continuation.
 
-- **Historical test.** Across the [Central Bank of Iraq bulletins](https://cbi.iq/page/142), the federal deficit increased from IQD 9.753 trillion in 2024 to IQD 17.043 trillion in 2025. Repeating the prior year's monthly pattern produced an average monthly financing error of IQD 4.95 trillion in absolute terms. Dividing the same annual totals evenly produced IQD 2.51 trillion. Neither rule anticipated the annual change.
-- **Payment dates.** Select Mixed, Central, 2035. With the 2025 receipt pattern and even investment instalments, unpaid bills peak at $860 million in May and clear by December. Using the 2025 pattern for both receipts and ordinary investment avoids the shortfall at the same annual cost. The test fixes borrowing dates and preserves the railway and portfolio allocations.
-- **Persistent shortfall.** Select Lower public oil receipts. All seven packages accumulate arrears when treasury oil receipts fall 13.47% below baseline for five years while crude exports hold steady. In Mixed, year-end unpaid bills reach $9.65bn in 2034. They clear in 2036. New portfolio investment resumes in 2037. The duration, financing limits and protection of existing obligations are scenario choices.
+Under **Renewal first**, give expiring assets priority over expansion within the same limits. Mixed leaves about $336m unreplaced. Service contracts rise from $7.64bn to $7.82bn and public capital falls from $6.71bn to $6.58bn. A smaller replacement gap still requires a decision on the remaining assets. Check the effect of a different order book on employment and access before preferring this rule.
 
-The [replay method](METHODS.md#federal-budget-replay-and-payment-dates) explains the scope of federal accounts, changes in domestic debt, signed revisions and the optional source-file check. The historical values are in nominal dinars. Only timing shares and the scale of the receipts shock enter the separate dollar experiments.
+Under **Supplier delay**, two instalments in 2027 reach operators in December. The same annual contract amount buys less service. First-year non-farm sales outside batteries fall by $3m and employment falls by about 306 positions relative to timely payment. Later withdrawals from operating reserves can bridge some delays.
+
+## Who pays for renewal?
+
+The table uses Funded transition. Public capital includes public replacement purchases. Operator funds include deposits from fees and contracts. Do not add them to public spending a second time. Job-years and bill relief are changes from continuation over 25 years. A negative relief figure means higher household bills. Amounts are undiscounted. The figures show costs and trade-offs without combining them into a welfare score.
+
+| Package | Public capital $bn | Service contracts $bn | Replaced from operator funds $bn | Unreplaced $m | Extra job-years | Bill relief $m |
+|---|---:|---:|---:|---:|---:|---:|
+| Maintenance | 5.88 | 8.91 | 10.19 | 0.6 | 671,905 | 1,168 |
+| Cooling | 10.00 | 9.85 | 5.17 | 323.7 | 331,311 | 314 |
+| Food and water | 4.54 | 4.98 | 6.25 | 248.1 | 618,957 | −1,479 |
+| Enabling systems | 8.28 | 5.96 | 6.06 | 762.9 | 342,598 | −0.4 |
+| Storage | 7.96 | 6.58 | 4.57 | 237.0 | 242,396 | 470 |
+| People and culture | 4.18 | 7.06 | 3.88 | 869.7 | 412,333 | −0.9 |
+| Mixed | 6.71 | 7.64 | 6.11 | 504.5 | 447,685 | −435 |
+
+**No intervention covers every retirement under this rule.** None of the eight packages maintains all existing service payments in Funded stress. To close the gaps, test actual service prices, dedicated multiyear funding, technician training and fewer simultaneous commitments. For the oil shock, identify wider budget and credit changes before committing new capital. Substituting one $1bn portfolio for another cannot repair the national baseline.
+
+## What still needs evidence?
+
+- **Power.** In the paired first-year Mixed diagnostic, changing only grid losses from 25% to 95% reduces electricity served from 75.0% to 1.8%. Active AI subscriptions fall from 66,459 to zero and employment falls from 9,749,696 to 9,565,675. The extreme case tests behaviour. It has no forecast probability.
+- **AI.** With the earlier assumed 15% employer share, none of the seven uses pays for its first year. The new 50% sensitivity admits administration and translation. Both allocations need employer evidence. The model charges for review time, errors, training, operations, licences and equipment renewal.
+- **Affordability.** Mixed under Funded transition closes with roughly $478bn of public debt. Even after drawing $3.2bn of assumed household savings, the survey implies about $16.9bn of unmet spending in 2027. The model reduces actual purchases and later fee demand. The difference could reflect reporting coverage or missing income. There is no evidence for interpreting it as actual borrowing.
+- **Observed evidence.** The [Central Bank bulletins](https://cbi.iq/page/142) report a federal deficit of IQD 9.753 trillion in 2024 and IQD 17.043 trillion in 2025. Repeating the earlier monthly pattern misses the following year's financing need by IQD 4.95 trillion per month on average in absolute terms. Equal instalments miss by IQD 2.51 trillion. Keep these nominal federal accounts separate from the national scenarios.
 
 ## Reproduce or challenge a result
 
@@ -58,10 +60,12 @@ Change the weights in [policy.json](inputs/policy.json) in a copy, keeping conti
 | monthly.csv, transactions.csv | 300 months per case, physical balances, counterparties, closing debt and shortfalls |
 | regions.csv, households.csv | Area allocations, synthetic household groups, work incentives and ownership |
 | applications.csv, firms.csv | Annual requests, binding constraints, capital stock, fees, costs, cash and provision for replacement |
+| diagnostic.csv | Original network-loss counterexample with the same package and only the grid loss changed |
+| retirements.csv | Cohort mass, qualification, matched buyer, actual input displacement, residuals, disposal cost and prepayment |
 | tasks.csv | Occupation-level task time, review, rework and lost junior roles |
 | cooling.csv, storage.csv | Building and climate comparisons, pathway costs, service type and qualification assumptions |
 
-The interactive reader is in English. Independent Arabic and Kurdish review, local surveys and external validation remain open. The previously released city reader retains its own languages, controls and scope.
+Local surveys and independent economic validation remain open. The previously released city reader retains its own languages, controls and scope.
 
 ## Download or check a repository build
 

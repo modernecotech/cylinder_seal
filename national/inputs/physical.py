@@ -96,6 +96,14 @@ def recipe(t, base, route, age, heat):
         if k != "roof":
             x["feed"] = x["mass_t_m"] / t["yield"]
     if k == "battery":
+        if route == "least cost":
+            options = [storage(t, name) for name in t["storage"]]
+            eligible = [
+                b
+                for b in options
+                if b["service"] == "electricity" and b["qualified"] and age >= b["qualification_y"]
+            ]
+            route = min(eligible, key=lambda b: b["usd_per_useful_kwh"])["path"]
         if route == "staged":
             route = (
                 "sodium local service"
@@ -144,7 +152,8 @@ def month(t, a, pop, growth, heat, season, drought, city, effects):
     e = a["energy"]
     domestic = (e["federal_2023_twh"] + t["kri_twh"]) * 1000 * growth / 12
     imports = e["imports_2023_twh"] * 1000 / 12
-    loss = (domestic + imports) * t["grid_loss"]
+    domestic += effects["gas"] / 12
+    loss = (domestic + imports) * max(0, t["grid_loss"] - effects["loss_cut"])
     solar = effects["solar"] * season / 12
     grid = domestic + imports - loss + solar
     load = t["load_twh_y"] * 1000 * pop * (0.72 + 0.28 * heat) / 12
@@ -172,6 +181,7 @@ def month(t, a, pop, growth, heat, season, drought, city, effects):
         "farm_mm3": farm_served,
         "water_stress": (demand - reuse) / max(1e-9, accessible),
         "crop_ratio": crop_ratio,
+        "process_water_ratio": min(1, max(0, served - municipal) / process) if process else 1,
         "water_residual": fsum([supply, reuse, -release, -spill, -consumption, -returns]),
         "generation_gwh": domestic,
         "power_imports_gwh": imports,
@@ -191,3 +201,53 @@ def month(t, a, pop, growth, heat, season, drought, city, effects):
             [domestic, imports, solar, discharge, -loss, -charge, -curtailed, -delivered]
         ),
     }
+
+
+def allocate(t, balance, requests, computing):
+    """Reserve monthly grid energy for clinics, public services, pumping, rail and hosting.
+
+    The residual is shared with ordinary demand. Priority tiers buy their
+    stated share before the rest of the load is rationed proportionally.
+    """
+    essential = balance["load_gwh"] * t["essential_fraction"] + (
+        balance["rail_gwh"] + balance["host_gwh"]
+    ) * (1 - t["essential_fraction"])
+    available = balance["served_gwh"]
+    first = min(essential, available)
+    spare = available - first
+    loads = dict(requests, computing=computing, ordinary=balance["load_gwh"] - essential)
+    if any(v < 0 for v in loads.values()):
+        raise ValueError("Negative power request")
+    floors = {k: v * t["priority"].get(k, 0) for k, v in loads.items()}
+    floor = sum(floors.values())
+    protected = min(1, spare / floor) if floor else 1
+    remaining = sum(loads.values()) - floor
+    ratio = min(1, max(0, spare - floor) / remaining) if remaining else 0
+    served = {k: floors[k] * protected + (v - floors[k]) * ratio for k, v in loads.items()}
+    if sum(served.values()) + first > available + 1e-6:
+        raise ValueError("Over-allocated grid")
+    return {k: served[k] / v if v else 1 for k, v in loads.items()} | {
+        "essential": first / essential if essential else 1,
+        "essential_gwh": first,
+        "allocated_gwh": first + sum(served.values()) - served["ordinary"],
+    }
+
+
+def recovery(t, polymer, retired, collection, buyer, power):
+    """One batch in tonnes. Reprocessing is limited by purchases of the same resin."""
+    if min(retired, buyer) < 0 or not 0 <= collection <= 1 or not 0 <= power <= 1:
+        raise ValueError("Invalid return batch")
+    quality = t["resin_quality"].get(polymer, 0)
+    accepted = retired * collection * quality
+    processed = min(accepted * power, buyer / t["yield"])
+    substitute = processed * t["yield"]
+    return dict(
+        retired_t=retired,
+        qualified_t=accepted,
+        processed_t=processed,
+        substitute_t=substitute,
+        reject_t=retired - substitute,
+        cost_m=(retired * t["takeback_usd_t"] + processed * t["process_usd_t"]) / 1e6,
+        wash_mm3=processed * t["recovery_water_m3_t"] / 1e6,
+        power_gwh=processed * t["recovery_kwh_t"] / 1e6,
+    )

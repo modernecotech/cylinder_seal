@@ -2,8 +2,8 @@
 
 from collections import Counter
 
-from inputs.physical import recipe
-from inputs.transition import require
+from inputs.physical import recipe, recovery
+from inputs.transition import check_operator, require
 
 
 def locations(data, x):
@@ -31,19 +31,34 @@ def locations(data, x):
 def invest(data, state, case, package, year, city):
     p, t = data.p, data.t
     age = year - p["start"]
-    budget = p["annual_ceiling_m"]
+    ceiling = p["annual_ceiling_m"]
+    budget = ceiling * (1 - p["contract_limit"] * case["funded"])
+    # Protect inherited work until the last observed access and wage tests pass.
+    if state["access"] < p["access_floor"] or state["wage_cover"] < p["wage_floor"]:
+        budget = 0
+    budget *= state["supplier"]
+    # Installation crews need functioning workshops. Commissioning is constrained
+    # before contracts are let, using dependable grid supply without new projects.
+    grid = (
+        data.a["energy"]["federal_2023_twh"] + data.a["energy"]["imports_2023_twh"] + t["kri_twh"]
+    ) * (1 - max(case["loss"], t["grid_loss"]))
+    budget *= min(1, max(0, grid - t["offpeak_gwh_y"] / 1000) / (t["load_twh_y"] * 0.55))
+    expired_cost = Counter()
     share = 1 - p["training_share"] - p["overlap_share"] - p["protection_share"]
     live, expired = [], []
     for v in state["assets"]:
         (live if v["expiry"] > year else expired).append(v)
+
+    for v in expired:
+        expired_cost[v["id"]] += v["cost"]
 
     def installed(k):
         return sum(v["scale"] for v in live if v["id"] == k)
 
     # Only prior graduates and labs can help this year's investments.
     graduates = sum(n for date, n in state["training"] if date <= year < date + 8)
-    labs = p["lab_hours"] + installed("college") * 9
-    seats = p["apprentice_places"] + installed("college") * 7
+    labs = p["lab_hours"] + state["operating"]["college"] * 9
+    seats = p["apprentice_places"] + state["operating"]["college"] * 7
     remaining_fx = min(p["fx_cap_m"], max(0, state["fx"] - p["reserve_floor_m"]))
     limits = {
         "technicians": max(
@@ -55,12 +70,14 @@ def invest(data, state, case, package, year, city):
         ),
         "lab": labs,
         "fx": remaining_fx,
-        "credit": max(0, p["credit_limit_m"] - state["loans"]),
-        "port": p["freight"]["import_capacity_t"],
+        "credit": max(0, min(p["credit_limit_m"] - state["loans"], state["bank_cash"])),
+        "port": p["freight"]["import_capacity_t"] + state["operating"]["customs"] * 15,
         "seats": seats,
     }
     # Keep unfunded bids on record. Scale remaining bids in proportion, independent of priority.
     bids = []
+    plans = {}
+    renewal = Counter()
     need = Counter()
     for k, weight in p["packages"][package].items():
         base = data.industries[k]
@@ -68,9 +85,29 @@ def invest(data, state, case, package, year, city):
         heat = sum(where[r["area"]] * t["zones"][r["heat"]] for r in data.areas)
         item = recipe(t, base, case["storage"], age, heat)
         requested = budget * weight * share
-        price = case["cost"]
+        # Freight is part of the delivered price, and disposal is prepaid.
+        f = p["freight"]
+        per_t = sum(
+            where[r["area"]]
+            * (
+                f["port_usd_t"]
+                + r["road_km"]
+                * ((1 - r["rail_share"]) * f["road_usd_tkm"] + r["rail_share"] * f["rail_usd_tkm"])
+            )
+            for r in data.areas
+        )
+        freight = item["mass_t_m"] * item["import_share"] * per_t / 1e6
+        disposal = (
+            item["mass_t_m"] * (t["takeback_usd_t"] + t["process_usd_t"] * item["recovery"]) / 1e6
+        )
+        price = case["cost"] + freight + disposal
+        renewal[k] = min(state["fund"][k], expired_cost[k]) if budget > 0 else 0
+        plans[k] = (price, freight, disposal)
+        growth = state["performance"].get(k, 1)
+        if not case["funded"] and growth < 0.25:
+            requested = 0
         caps = {
-            "request": requested / price,
+            "request": (requested + renewal[k]) / price,
             "customer demand": max(0, item["market_m"] - installed(k)),
         }
         if item["feed"]:
@@ -81,10 +118,15 @@ def invest(data, state, case, package, year, city):
             * case["performance"]
             * (case["visitors"] * 0.925 if k == "tourism" else 1)
         )
-        net -= item["service_jobs_m"] * p["wage_usd_y"] / 1e6
-        net -= price * (
-            item["upkeep_share"] + p["credit_fraction"] * (p["credit_rate"] + 1 / item["life_y"])
+        net -= (
+            max(0, item["gwh_m"]) * t["grid_usd_kwh"]
+            + item["charge"] * t["charge_usd_kwh"]
+            + max(0, item["water_m3_m"]) * p["water_usd_m3"] / 1e6
         )
+        net -= item["service_jobs_m"] * p["wage_usd_y"] / 1e6
+        net -= price * (item["upkeep_share"] + p["credit_fraction"] * p["credit_rate"])
+        if not requested and not renewal[k]:
+            caps["prior performance or continuity floor"] = 0
         if case["commercial"] and net - max(net, 0) * p["public_tax"] < price / item["life_y"]:
             caps["renewal shortfall"] = 0
         if not item["eligible"]:
@@ -101,31 +143,51 @@ def invest(data, state, case, package, year, city):
             "seats": item["build_jobs_m"] * 0.13,
         }
         need.update({key: q * v for key, v in demand.items()})
-        bids.append((item, q, requested, min(caps, key=caps.get), demand))
-    fractions = {k: limits[k] / n for k, n in need.items() if n > 0}
+        bids.append(
+            (
+                item,
+                q,
+                requested,
+                min(reversed(caps), key=caps.get) if not q else min(caps, key=caps.get),
+                demand,
+            )
+        )
+    # Reorder the same bids inside the same sector envelopes and scarce inputs.
+    protected = Counter()
+    first = Counter()
+    if case["renewal_first"]:
+        for x, bid, _, _, demand in bids:
+            k = x["id"]
+            protected[k] = min(bid, expired_cost[k] / plans[k][0])
+            first.update({name: protected[k] * v for name, v in demand.items()})
+    initial = min([1, *[limits[k] / n for k, n in first.items() if n > 0]])
+    fractions = {
+        k: max(0, limits[k] - initial * first[k]) / (n - first[k])
+        for k, n in need.items()
+        if n - first[k] > 1e-9
+    }
     factor = min([1, *fractions.values()])
     decisions = []
     totals = Counter()
     for x, bid, request, reason, demand in bids:
-        q = bid * factor
-        if factor < 1 and bid:
-            reason = min(fractions, key=fractions.get)
-        cap = q * case["cost"]
-        jobs = q * x["service_jobs_m"]
-        cost_freight = 0
-        for r in data.areas:
-            f = p["freight"]
-            cost_freight += (
-                data.weights[x["id"]][r["area"]]
-                * q
-                * demand["port"]
-                * (
-                    f["port_usd_t"]
-                    + r["road_km"]
-                    * ((1 - r["rail_share"]) * f["road_usd_tkm"] + r["rail_share"] * f["rail_usd_tkm"])
-                )
-                / 1e6
+        reserved = protected[x["id"]]
+        q = reserved * initial + (bid - reserved) * factor
+        if q < bid - 1e-8:
+            reason = (
+                min(fractions, key=fractions.get)
+                if initial == 1
+                else min((k for k in first if first[k] > 0), key=lambda k: limits[k] / first[k])
             )
+        k = x["id"]
+        price, freight, disposal = plans[k]
+        cap = q * price
+        cost_freight = q * freight
+        own = min(cap, renewal[k])
+        public = cap - own
+        jobs = q * x["service_jobs_m"]
+        state["renewed"][k] = own
+        state["retiring"][k] = expired_cost[k]
+        state["public_renewal"][k] = min(public, max(0, expired_cost[k] - own))
         if q:
             live.append(
                 dict(
@@ -136,6 +198,8 @@ def invest(data, state, case, package, year, city):
                     jobs=jobs,
                     year=year,
                     freight=cost_freight,
+                    disposal=disposal * q,
+                    public=public,
                 )
             )
             state["training"].append(
@@ -146,9 +210,12 @@ def invest(data, state, case, package, year, city):
                 id=x["id"],
                 path=x["path"],
                 request_m=request,
-                capital_m=cap,
+                capital_m=public,
+                renewal_cash_m=own,
+                delivered_m=cap,
+                takeback_m=q * disposal,
                 limit=reason,
-                commissioned_units=q * x["units_m"],
+                commissioned_units=q * x["units_m"] * p["commissioning"],
                 unit=x["unit"],
                 freight_m=cost_freight,
                 skill=x["skill"],
@@ -156,7 +223,9 @@ def invest(data, state, case, package, year, city):
             )
         )
         totals.update(
-            capital=cap,
+            capital=public,
+            renewal=own,
+            purchases=cap,
             imports=q * demand["fx"],
             build_jobs=q * x["build_jobs_m"],
             products=q * x["mass_t_m"],
@@ -166,7 +235,8 @@ def invest(data, state, case, package, year, city):
             hdpe_t=q * x["feed"] * (x["id"] == "hdpe"),
         )
     for k in need:
-        require(factor * need[k] <= limits[k] + 1e-6, k + " exhausted")
+        require(sum(r[k] for r in decisions) <= limits[k] + 1e-6, k + " exhausted")
+    state["expired"] = expired
     for v in expired:
         totals.update(
             retired=v["mass_t_m"] * v["scale"], recovered=v["mass_t_m"] * v["scale"] * v["recovery"]
@@ -177,7 +247,7 @@ def invest(data, state, case, package, year, city):
         training=gross * p["training_share"],
         overlap=gross * p["overlap_share"],
         protection=gross * p["protection_share"],
-        legacy=max(0, budget - gross),
+        legacy=max(0, ceiling - gross),
     )
     return decisions, totals
 
@@ -190,16 +260,20 @@ def production(data, state, case, year):
     for v in state["assets"]:
         k = v["id"]
         q = v["scale"]
-        performance = case["performance"]
+        performance = case["performance"] * (p["commissioning"] if v["year"] == year else 1)
+        performance *= max(0.5, 1 - state["damage"][k])
         cost = v["cost"]
         elec = q * v["gwh_m"]
         service = q * v["units_m"] * performance
         f = Counter(
             jobs=v["jobs"],
+            installed=q,
+            maintenance_due=cost * v["upkeep_share"] * (1 + state["damage"][k]),
+            commission=0,
             capital_stock_m=cost,
             capacity=service,
             fee=q * v["fee_share"] * performance,
-            upkeep=cost * v["upkeep_share"],
+            upkeep=cost * v["upkeep_share"] * (1 + state["damage"][k]),
             wages=v["jobs"] * p["wage_usd_y"] / 1e6,
             replacements=cost / v["life_y"],
             charge=q * v["charge"],
@@ -210,13 +284,20 @@ def production(data, state, case, year):
             comfort=q * v["comfort"] * performance,
             wash=max(0, q * v["water_m3_m"]) / 1e6,
             water_saved=max(0, -q * v["water_m3_m"]) * performance / 1e6,
-            operating_fx=cost * v["upkeep_share"] * v["import_share"],
+            operating_fx=cost * v["upkeep_share"] * (1 + state["damage"][k]) * v["import_share"],
             stock_t=q * v["mass_t_m"],
         )
+        if k == "grid":
+            f["loss_cut"] = service / ((data.a["energy"]["federal_2023_twh"] + data.t["kri_twh"]) * 1e6)
+        if k == "gas":
+            f["gas"] = service / 1000
         if k == "water":
             f["reuse"] = f["water_saved"] * 0.15
             f["water_saved"] -= f["reuse"]
             f["leaks"] = f["water_saved"]
+        # Purchases by exposed households respond to the previous funded consumption share.
+        if k in ("roof", "pet", "hdpe", "battery", "water", "crops", "dates"):
+            f["fee"] *= 0.74 + 0.26 * state["consumption_ratio"]
         if k == "tourism":
             # Peak demand must leave room for residents at shared facilities.
             peak = p["visitor_peak_share"]
@@ -238,44 +319,173 @@ def production(data, state, case, year):
         if k in ("dates", "crops"):
             f["food_saved_t"] = service * (0.14 if k == "dates" else 0.08)
         f["install_jobs"] = q * v["build_jobs_m"] * (v["year"] == year)
-        f["committed_m"] = cost * (v["year"] == year)
+        f["committed_m"] = v["public"] * (v["year"] == year)
         f["capital_fx"] = f["committed_m"] * v["import_share"]
-        f["credit_service"] = cost * p["credit_fraction"] * (p["credit_rate"] + 1 / v["life_y"])
+        # Working capital is revolving principal, returned from the same facility at expiry.
+        f["credit_service"] = (
+            cost * p["credit_fraction"] * p["credit_rate"] * (11 / 24 if v["year"] == year else 1)
+        )
         sectors.setdefault(k, Counter()).update(f)
         flows.update(f)
     return sectors, flows
 
 
-def operate(data, sectors, flows, case, crop_ratio, dispatch):
-    """Each operator stands on its own. No pooling of losses to manufacture a dividend."""
-    p = data.p
-    for k, s in sectors.items():
-        if k in ("dates", "crops", "battery"):
-            ratio = dispatch if k == "battery" else crop_ratio
-            for field in ("fee", "food_saved_t"):
-                flows[field] -= s[field] * (1 - ratio)
-                s[field] *= ratio
-        gross = s["fee"] - s["upkeep"] - s["wages"] - s["commission"] - s["credit_service"]
-        tax = max(0, gross) * p["public_tax"]
-        residue = max(0, gross - tax - s["replacements"])
-        reserve = residue * p["reserve_share"]
-        retained = residue * p["reinvestment"]
-        available = residue - reserve - retained
-        worker = available * case["worker_share"]
-        citizen = (
-            (available - worker) * case["dividend_share"] if case["audited"] and case["settled"] else 0
+def returns(data, state, plan, ratio):
+    """Prepaid dismantling and same-resin purchases. No credit for an unplaced output."""
+    rows = []
+    t = data.t
+    for v in state["expired"]:
+        k = v["id"]
+        buyer = max(0, plan[k + "_t"] - plan[k + "_reused"])
+        b = recovery(t, k, v["scale"] * v["mass_t_m"], v["recovery"], buyer, ratio)
+        require(b["cost_m"] <= v["disposal"] + 1e-7, "unfunded disposal")
+        plan[k + "_reused"] += b["substitute_t"]
+        plan.update(substitute=b["substitute_t"], sorting=b["power_gwh"], washing=b["wash_mm3"])
+        rows.append(
+            dict(
+                id=k,
+                installed=v["year"],
+                buyer=k if b["substitute_t"] else "none",
+                prepaid_m=v["disposal"],
+                **b,
+            )
         )
-        m = {
-            "margin": gross,
-            "unsubsidised": gross - tax - s["replacements"],
-            "tax": tax,
-            "reserve": reserve,
-            "reinvest": retained,
-            "worker": worker,
-            "citizen": citizen,
-            "retained_profit": available - worker - citizen,
-            "operating_gap": max(0, -gross),
-        }
-        s.update(m)
-        flows.update(m)
+    # Stock leaves the in-use boundary on retirement. Internal reuse displaces feed one for one.
+    plan["feed"] -= plan["substitute"]
+    plan["recovered"] = 0
+    return rows
+
+
+def operate(data, state, sectors, plan, case, limits):
+    """Settle paid service, replacement deposits and retained balances independently."""
+    p = data.p
+    # Include retiring operators even if no new assets were admitted.
+    for k, n in state["retiring"].items():
+        if n:
+            sectors.setdefault(k, Counter())
+    needs = Counter()
+    for k, s in sectors.items():
+        factor = limits.get(k, 0)
+        # GWh times USD/kWh and million m³ times USD/m³ both give USD m.
+        s["utility"] = (
+            s["process"] * data.t["grid_usd_kwh"]
+            + s["charge"] * data.t["charge_usd_kwh"]
+            + s["wash"] * p["water_usd_m3"]
+        )
+        net = (
+            s["fee"] - s["utility"] - s["upkeep"] - s["commission"] - s["wages"] - s["credit_service"]
+        ) * factor
+        needs[k] = max(0, s["replacements"] * factor - net + max(net, 0) * p["public_tax"])
+    ceiling = min(plan["legacy"], p["annual_ceiling_m"] * p["contract_limit"]) * case["funded"]
+    if state["arrears"] > 1e-6 or state["external_gap"] > 1e-6:
+        ceiling = 0
+    fraction = min(1, ceiling / max(1e-9, sum(needs.values())))
+    flows = Counter()
+    state["operating"] = Counter()
+    for k, s in sectors.items():
+        limit = limits.get(k, 0)
+        reserve0 = state["reserves"][k]
+        fund0 = state["fund"][k]
+        contract = needs[k] * fraction
+        held = contract * (1 - state["on_time"])
+        contract -= held
+        costs = s["utility"] + s["upkeep"] + s["wages"] + s["commission"] + s["credit_service"]
+        deficit = max(0, costs - s["fee"])
+        # Working cash has to arrive before the service window. The December
+        # payment restores reserves but cannot restore lost operating time.
+        draw = min(reserve0, held + max(0, limit * deficit - contract - held))
+        if held > 0:
+            limit *= min(1, (contract + draw) / (contract + held))
+        activity = min(limit, (contract + draw) / deficit) if deficit > 0 else limit
+        # A missed service window cannot be sold after settlement.
+        loss = (1 - activity) * s["credit_service"]
+        for field in (
+            "fee",
+            "utility",
+            "upkeep",
+            "wages",
+            "commission",
+            "credit_service",
+            "jobs",
+            "process",
+            "saving",
+            "solar",
+            "charge",
+            "discharge",
+            "food_saved_t",
+            "wash",
+            "water_saved",
+            "leaks",
+            "reuse",
+            "comfort",
+            "peak_visits",
+            "visitor_nights",
+            "visitor_exports",
+            "cultural_visits",
+            "places",
+            "operating_fx",
+            "gas",
+            "loss_cut",
+        ):
+            s[field] *= activity
+        cash_cost = costs * activity
+        margin = s["fee"] - cash_cost
+        tax = max(0, margin) * p["public_tax"]
+        cash = max(0, margin - tax + contract + draw)
+        deposit = min(s["replacements"], cash)
+        surplus = max(0, cash - deposit)
+        reserve = surplus * p["reserve_share"]
+        retain = surplus * p["reinvestment"]
+        available = surplus - reserve - retain
+        distributable = available if contract + held + draw < 1e-7 else 0
+        worker = distributable * case["worker_share"]
+        citizen = (
+            (distributable - worker) * case["dividend_share"]
+            if case["audited"] and case["settled"]
+            else 0
+        )
+        state["fund"][k] += deposit - state["renewed"][k]
+        state["reserves"][k] += reserve + held - draw
+        state["damage"][k] = min(
+            0.5, max(0, state["damage"][k] + 0.2 * (1 - activity) - 0.08 * activity)
+        )
+        state["performance"][k] = activity
+        state["operating"][k] = s["installed"] * activity
+        due = state["retiring"][k]
+        lapse = max(0, due - state["renewed"][k] - state["public_renewal"][k])
+        s.update(
+            activity=activity,
+            resource_limit=limits.get(k, 0),
+            paid_limit=limit,
+            delivered=s["capacity"] * activity,
+            deferred_upkeep=s["maintenance_due"] - s["upkeep"],
+            impairment=loss,
+            margin=margin,
+            tax=tax,
+            cash_cost=cash_cost,
+            operating_gap=max(0, deficit * limit - contract - draw),
+            unsubsidised=margin - tax - s["replacements"],
+            contract=contract + held,
+            held=held,
+            draw=draw,
+            opening_reserve=reserve0,
+            reserve=reserve + held,
+            closing_reserve=state["reserves"][k],
+            opening_fund=fund0,
+            renewal_paid=state["renewed"][k],
+            renewal_deposit=deposit,
+            closing_fund=state["fund"][k],
+            renewal_due=due,
+            public_renewal=state["public_renewal"][k],
+            lapsed=lapse,
+            unprovided=max(0, s["replacements"] - deposit),
+            reinvest=retain,
+            worker=worker,
+            citizen=citizen,
+            retained_profit=retain + available - worker - citizen,
+        )
+        check_operator(s)
+        flows.update(s)
+    plan["contract"] = flows["contract"]
+    plan["legacy"] -= plan["contract"]
     return flows

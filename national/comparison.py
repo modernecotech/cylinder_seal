@@ -33,6 +33,18 @@ def compare(package, scenario, years, baseline):
         "extra_load_gwh": difference("load"),
         "mean_reliability_change_pp": 100 * difference("reliability") / len(years),
         "joint_improvement_years": len(joint),
+        "contract_m": total("contract"),
+        "late_contract_m": total("held"),
+        "renewal_due_m": total("renewal_due"),
+        "renewal_from_funds_m": total("renewal"),
+        "renewal_from_budget_m": total("public_renewal"),
+        "unreplaced_m": total("lapsed"),
+        "first_renewal_year": next((r["year"] for r in years if r["renewal_due"] > 1e-6), None),
+        "closing_replacement_fund_m": years[-1]["fund"],
+        "lowest_service_access": min(r["access"] for r in years),
+        "material_substitution_t": total("substitute"),
+        "peak_unmet_household_m": peak("household_gap"),
+        "unfunded_renewal_provision_m": total("unprovided"),
         "operator_gap_m": total("operating_gap"),
         "peak_service_gap_m": peak("service_gap"),
         "peak_arrears_m": peak("arrears"),
@@ -42,11 +54,15 @@ def compare(package, scenario, years, baseline):
         if peak("service_gap") > 1e-6
         else "financing breach"
         if peak("arrears") + peak("external_gap") > 1e-6
-        else "operating support needed"
+        else "essential power shortfall"
+        if any(r["essential"] < 0.99 for r in years)
+        else "service curtailed for cash"
         if total("operating_gap") > 1e-6
         else "renewal gap"
-        if any(r["unsubsidised"] < -1e-6 for r in years)
+        if total("unprovided") + total("lapsed") > 1e-6
         else "all proposals held"
         if package != "Continuation" and total("committed") < 1e-6
+        else "household funding unresolved"
+        if peak("household_gap") > 0
         else "no breach in tested flows",
     }

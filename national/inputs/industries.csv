@@ -12,3 +12,8 @@ tourism,people,Visitor nights,visitors,guides,rooms food water and sanitation,vi
 culture,people,Conservation and creative spaces,residents and visitors,conservator,crafts media venues,visits,15000,8,950,0.18,42,11,15,2,0.07,0.06,0.06,560,41,0.32
 college,people,Shared labs and apprenticeships,workers and firms,instructor,tools testing and teaching,places,65,10,1800,0.39,31,10,21,2,0.055,0.05,0.11,390,78,0.48
 digital,people,Shared business software,small firms,software support,hosting and connectivity,users,1400,5,810,0.49,25,8,11,1,0.23,0.07,0.23,190,12,0.62
+grid,systems,Reduced distribution losses,power distributors,electricians,transformers and cables,MWh recovered,950,15,4500,0.6,20,3,22,2,0.15,0.04,0.02,90,92,0.61
+gas,systems,Captured gas electricity,power distributors,plant technicians,gas gathering and generation,MWh generated,1100,14,2600,0.56,25,4,26,2,0.18,0.06,0.04,580,103,0.54
+customs,systems,Trade processing,importers,customs agents,scanning and software,clearances,6500,7,950,0.29,34,7,13,1,0.26,0.04,0.02,70,16,0.32
+payments,systems,Payment access,retailers,accountants,terminals,accounts,5600,6,850,0.4,24,6,12,1,0.25,0.04,0.06,30,10,0.32
+finance,systems,SME credit assessment,local banks,analysts,risk monitoring software,files,700,8,800,0.32,26,8,18,1,0.2,0.05,0.05,25,10,0.36

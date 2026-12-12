@@ -19,5 +19,35 @@
   "route_km": 350.254448,
   "costed_headway_s": 360,
   "annual_grid_gwh": 978.2819567920683,
+  "annual_train_km": 46023434.46631487,
+  "annual_operations_usd_m": 486.17537906156394,
+  "renewals_by_operating_year": [
+    {
+      "scope": "common signalling and brake systems",
+      "usd_m": 350.2544479932635,
+      "year": 15
+    },
+    {
+      "scope": "grid electronics",
+      "usd_m": 416.5191390728477,
+      "year": 15
+    },
+    {
+      "scope": "standard bearings",
+      "usd_m": 175.09,
+      "year": 20
+    },
+    {
+      "scope": "line traction equipment",
+      "usd_m": 201.45006116021577,
+      "year": 25
+    },
+    {
+      "scope": "major fleet renewal",
+      "usd_m": 1567.2135876923076,
+      "year": 25
+    }
+  ],
+  "operating_years": 30,
   "installed_planning_usd_m": 17532.28493529193
 }
