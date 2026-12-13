@@ -6,7 +6,7 @@
 
 These are **simulated** results from deliberately contrasting assumptions. They describe the people and rules in the experiment. Iraq’s actual level of security, the size of an appropriate service budget and the voluntary nature of unpaid work remain **unknown**.
 
-[How the model works](METHODS.md) · [96 activity templates](CATALOGUE.md) · [25-year records for both Iraqs](two-iraqs.json) · [3,072 designs and their trade-offs](comparison.csv) · [36,864 cases in Parquet](results.parquet) · [Source and result hashes](receipt.json)
+[Four-page illustrated report](output/pdf/iraq-society.pdf) · [How the model works](METHODS.md) · [96 activity templates](CATALOGUE.md) · [25-year records for both Iraqs](two-iraqs.json) · [3,072 designs and their trade-offs](comparison.csv) · [36,864 cases in Parquet](results.parquet) · [Source and result hashes](receipt.json)
 
 ## Two Iraqs under rapid automation
 
@@ -35,6 +35,8 @@ Both keep the existing full Baghdad rail proposal, its city funding and the same
 | Programme water | 34.71 million m³ | 280.26 million m³ |
 
 Amounts are undiscounted constant model dollars. The output index measures one market task bundle. It excludes programme services and ecological change. Weekly hours average across adults including nonworkers. A lower target week can coexist with more paid service hours. The bridge covers part of income lost in the first five years. Other spending is shown separately.
+
+**The final year matters.** In 2027 both cases start near 41 secure hours per adult per week. Both lose time with security as the population grows and inherited service access declines. The [full series](two-iraqs.json) also shows swings as simulated AI service quality changes. The shared advantage is 6.29 hours in 2050 and 11.38 in 2051. This difference between years is a reason to examine the trajectory before quoting either endpoint.
 
 ### Where the difference comes from
 

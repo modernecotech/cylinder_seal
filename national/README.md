@@ -17,6 +17,7 @@
 
 | Study | What changes | What to inspect |
 |---|---|---|
+| [Ownership and secure time](society/) | 3,072 economic designs across 12 futures, with four separate fiscal failures | [Illustrated brief](society/output/pdf/iraq-society.pdf) · [Trade-offs](society/comparison.csv) |
 | [Service funding](services/) | 6,192 runs testing per-person payments, capital cancellations, staff and debt | [Four-page report](services/output/pdf/iraq-services.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/services/index.html) |
 | [Household accounts](household/) | 5,160 cases comparing survey coverage, separate savings and transfer rules | [Four-page report](household/output/pdf/iraq-household.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) |
 | [Combined programmes](synergy/) | 12,900 runs including every pair of nine intervention packages, two caps and a freight test | [Four-page brief](synergy/output/pdf/iraq-synergy.pdf) · [Offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) |
