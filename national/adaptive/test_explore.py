@@ -1,4 +1,4 @@
-"""Regression checks for the three-language, offline national comparison."""
+"""Regression checks for the English-only offline national comparison."""
 
 import json
 import re
@@ -24,8 +24,12 @@ class AdaptiveReader(unittest.TestCase):
         ids = re.findall(r'\bid="([A-Za-z]+)"', text)
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(set(re.findall(r'href="#([A-Za-z]+)"', text)) <= set(ids))
-        for lang in ("en", "ar", "ckb"):
-            self.assertIn(f'lang="{lang}"', text)
+        self.assertIn('<html lang="en">', text)
+        self.assertNotIn('id="language"', text)
+        self.assertNotIn('$("language")', text)
+        labels = json.loads(text.split('id="labels">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(labels["save"], "Save brief")
+        self.assertTrue(all(isinstance(label, str) for label in labels.values()))
         # Every product/route is retained, including years with no admissible bid.
         rows = embedded["rows"]
         self.assertTrue(any(r["options"] == 0 and r["delivery_pct"] > 0 for r in rows))

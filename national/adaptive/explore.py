@@ -223,12 +223,9 @@ def render():
     ):
         keys.extend(prefix + "_" + name for name in items)
     for key in keys:
-        require(key in labels, "missing translation " + key)
-    for name, triple in labels.items():
-        require(
-            len(triple) == 3 and all(isinstance(s, str) and s.strip() for s in triple),
-            "incomplete translation " + name,
-        )
+        require(key in labels, "missing label " + key)
+    for name, label in labels.items():
+        require(isinstance(label, str) and label.strip(), "invalid label " + name)
     require(template.count("@@DATA@@") == 1, "expected one offline data block")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return template.replace("@@DATA@@", body.replace("<", "\\u003c")).encode()
