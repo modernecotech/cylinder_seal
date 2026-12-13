@@ -1,0 +1,24 @@
+id,product,operator,plant_or_group,areas,capacity_t
+P01,cement,Al-Douh,Samawah,Muthanna,1500000
+P02,cement,Bazian Cement,Sarchinar,Sulaymaniyah,2600000
+P03,cement,Gharb Cement,Al Muthanna,Muthanna,2000000
+C1,cement,Iraqi Cement State,Fallujah Qaim Kirkuk Kubaisa,Anbar|Kirkuk,5000000
+P04,cement,Kar Cement,Qarachough,Erbil,1900000
+P05,cement,Kar Cement,Najaf,Najaf,2100000
+P06,cement,Karbala Cement Manufacturing,Karbala,Karbala,2700000
+P07,cement,Lucky Cement,Al Basrah,Basra,1740000
+P08,cement,Lucky Cement,Samawah,Muthanna,1200000
+P09,cement,Mass Group Holding,Bazian,,6000000
+C2,cement,Northern Cement State,Badoosh I-III Mosul Hammam Al Aleel I-II Mosul Sinjar,Nineveh,5630000
+P10,cement,Saqr Al Keetan,Al Basrah,Basra,900000
+C3,cement,Southern Cement State,Al Basrah Al Najaf Karbala Samawah Kufa Muthena Nora,Basra|Najaf|Karbala|Muthanna,7000000
+P11,cement,United Cement,Tasluja,Sulaymaniyah,2300000
+S01,steel,Al Anmaa,Khawr az Zubayr,Basra,735000
+S02,steel,Darin Steel,Erbil,Erbil,360000
+S03,steel,Erbil Steel,Erbil,Erbil,220000
+S04,steel,F&F Steel,Erbil,Erbil,600000
+S05,steel,Mass Iraq Iron and Steel Industry,Bazian,Sulaymaniyah,1250000
+S06,steel,Med Steel,Erbil,Erbil,720000
+S07,steel,North Gas,Al Basra,Basra,500000
+S08,steel,North Gas,Al Taji,Baghdad,600000
+S09,steel,State Company for Iron and Steel,Khawr az Zubayr,Basra,500000

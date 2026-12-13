@@ -1,5 +1,5 @@
 {
-  "source_sha256": "ae3e965082d9eb0aac71c8db78ef4d7392fee9fe88527b6e2c88e11ce3ba6141",
+  "source_sha256": "918bf487a82ba68d979c227a181d58ba0b37cfc732da32c7bff04f0c3103d9e2",
   "sources": {
     "__main__.py": "0f5d04daf6fa8f8b8a552c98905cd3abe777376eae1e34fb757465b6ea364446",
     "baseline.py": "6ddb429bc378d3338f2c99e766c036fa4a5518ed67a0ebbc6ee4977cc7823c8c",
@@ -67,7 +67,7 @@
     "society/__init__.py": "227069376cb0e84bba8b595f2b8ed0efece4f2e08cdb141e0708457d7f315af6",
     "society/__main__.py": "942298220ff0500edd4e7536a4ee811197ee9582ec45272aff92c032dbaa5b34",
     "society/analysis.py": "e481b9cf93a99c504098ae6f9016f7481b23146f23319c006b7e80aaf79e1acf",
-    "society/anchors.py": "6e7ad3b0b0474b878a3b96fef60f6da24ade7b62216369903f5cdce1c15a5c8f",
+    "society/anchors.py": "e19d0adb14fe3b6e75d6c7c7e866085c1ffafac0c5f5c51db7e357b40b634fbe",
     "society/archive.py": "df761488bab360d350546070609d19be3e6cff7db797aa6b3cafc299855133bc",
     "society/campaign.py": "11e01fa81089c43c686560fd8e7bef059cfc7b2633ae0e78a59a072c7906f80a",
     "society/catalogue.py": "b4adaafbb08668610e103073d5b8d10f898beaddac31e6f98f33b2411f2f70f6",

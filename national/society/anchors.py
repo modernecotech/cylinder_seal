@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 FUTURES = json.loads((ROOT / "futures.json").read_bytes())
 
 
-def anchor(name, overrides=None):
+def anchor(name, overrides=None, *, resources=False):
     data = Data()
     paths = {
         k: v if isinstance(v, list) else [[2027, v]]
@@ -78,6 +78,19 @@ def anchor(name, overrides=None):
                 "cost": t.get("cost", 1),
             }
         )
+        if resources:
+            # Allow a regional replay to read the same physical dispatch without
+            # allocating a second load to existing trains or computing facilities.
+            rows[-1].update(
+                irrigation=sum(m["crop_ratio"] for m in month) / 12,
+                nonfarm_mm3=sum(
+                    max(0, m["withdrawn_mm3"] - m["farm_mm3"]) for m in month
+                ),
+                general_gwh=sum(
+                    max(0, m["served_gwh"] - m["rail_gwh"] - m["host_gwh"])
+                    for m in month
+                ),
+            )
     return {
         "future": name,
         "rail_id": data.rail["publication_id"],

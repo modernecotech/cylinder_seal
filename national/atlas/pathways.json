@@ -1,0 +1,10 @@
+{
+ "hold":[],
+ "maintain":["maintain","repair","water","grid","shade"],
+ "restore":["water","restore","conserve","maintain","learn","food","heritage","care","grid"],
+ "industry":["grid","repair","food","automation","water","maintain","learn"],
+ "knowledge":["learn","care","heritage","shade","maintain","grid","automation","repair"],
+ "automation":["grid","learn","automation","repair","care","food","water","shade"],
+ "combined":["maintain","grid","learn","water","repair","food","care","restore","heritage","automation","shade","conserve"],
+ "conserve":["conserve","heritage","maintain","restore","learn"]
+}

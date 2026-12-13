@@ -1,0 +1,18 @@
+{
+ "wetlands":[
+  {"id":"2241","name":"Central Marshes","areas":["Dhi Qar","Basra","Maysan"],"ha":219700,"year":2014},
+  {"id":"2242","name":"Hammar Marsh","areas":["Dhi Qar"],"ha":180000,"year":2014},
+  {"id":"1718","name":"Hawizeh Marsh","areas":["Basra","Maysan"],"ha":137700,"year":2007},
+  {"id":"2240","name":"Sawa Lake","areas":["Muthanna"],"ha":500,"year":2014}
+ ],
+ "heritage":[
+  {"name":"Hatra","areas":["Nineveh"],"year":1985,"source":"unesco"},
+  {"name":"Erbil Citadel","areas":["Erbil"],"year":2014,"source":"unesco"},
+  {"name":"Babylon","areas":["Babil"],"year":2019,"source":"unesco"},
+  {"name":"Ashur (Qal'at Sherqat)","areas":["Salah al-Din"],"year":2003,"source":"unesco"},
+  {"name":"Samarra Archaeological City","areas":["Salah al-Din"],"year":2007,"source":"unesco"},
+  {"name":"The Ahwar of Southern Iraq","areas":["Dhi Qar","Maysan","Basra"],"year":2016,"source":"unesco"},
+  {"name":"Al-Mudhif building traditions","areas":["Dhi Qar","Maysan","Basra"],"year":2023,"source":"craft"},
+  {"name":"Baghdad City of Literature","areas":["Baghdad"],"year":2015,"source":"literature"}
+ ]
+}

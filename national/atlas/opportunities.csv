@@ -1,0 +1,13 @@
+id,cost_m,life,upkeep_m,power_gwh,water_mm3,skills_h,import_pct,land_ha,supply_gwh,saved_mm3,material_t,staff_h,change,unit,output,dependency,owner
+maintain,1,6,0.08,0.03,0.0003,4900,23,0,0,0,55,3600,maintain,assets serviced,240,spares,municipality
+grid,1,15,0.04,0.02,0.00009,9200,60,1.3,1.25,0,92,1800,rehabilitate,MW solar and feeder,0.85,connection and inverter,utility
+water,1,10,0.075,0.085,0.004,7100,31,0.2,0,0.22,85,3800,reduce demand,million m3 reusable supply,0.22,power and treatment,utility
+repair,1,8,0.084,0.28,0.006,7300,29,0.3,0,0,126,7500,rehabilitate,workshop service orders,240,tested components,cooperative
+food,1,12,0.09,0.48,0.016,6900,42,0.7,0,0,170,6600,build,tonnes grain handled,6300,harvest and transport,cooperative
+learn,1,10,0.12,0.11,0.00039,5200,39,0.1,0,0,78,8700,share,annual practical places,65,instructors and tools,college
+care,1,10,0.17,0.08,0.00096,4700,19,0.1,0,0,51,13500,public service,accessible places,165,staff and accessible transport,municipality
+heritage,1,8,0.09,0.06,0.00056,5900,18,0,0,0,41,6100,conserve,annual participant visits,15000,conservators and resident agreement,community
+restore,1,9,0.078,0.04,0.155,5700,12,0,0,0,18,6200,restore,hectares treated,190,environmental releases,stewardship group
+automation,1,5,0.18,0.14725,0.00045,8700,65,0.04,0,0,26,2300,share,service seats,1000,power and hosting,shared provider
+shade,1,6,0.075,0.02,0.00044,6400,38,0,0,0,39,3900,reduce demand,maintained square metres,55555,qualified fabric,local installer
+conserve,1,12,0.04,0.005,0.00002,2300,5,0,0,0,3,2200,avoid development,hectares set aside,325,stewardship agreement,community

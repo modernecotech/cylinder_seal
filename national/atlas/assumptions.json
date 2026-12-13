@@ -1,0 +1,12 @@
+{
+ "start":2027,"first":2031,"second":2040,"end":2051,
+ "budget_m":1150,"grant_m":0,"loan_share":0.15,"term":9,"interest":0.04,
+ "discount":[0,0.03,0.07],"materials_t":120000,"imports_m":520,
+ "skill_offer":0.022,"participation":0.65,"annual_energy_gwh":1650,"water_mm3":135,
+ "effluent_mm3":48,"freight_t":1250000,"redeploy_care":0.04,"reserve":0.3,"recovery":0.52,"grade":0.6,"process_yield":0.78,
+ "open_habitat":0.58,"open_culture":0.64,"loss_share":0.117,
+ "missing_grain_t_per_rural":0.25,"solar_ratio":0.75,"flexible":true,
+ "ownership":0.42,"automation_ownership":0.85,"automation_access":0.74,"decommission":0.04,
+ "site_ha_per_person":0.003,"national_line_m":1350,
+ "location":{},"technologies":{},"starts":{},"priorities":{},"budget_path":{}
+}

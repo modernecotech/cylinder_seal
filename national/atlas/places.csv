@@ -1,0 +1,19 @@
+id,centre,latitude,longitude,basin,cluster
+Duhok,Duhok,36.86,42.99,tigris,north
+Nineveh,Mosul,36.34,43.13,tigris,north
+Sulaymaniyah,Sulaymaniyah,35.56,45.44,tigris,north
+Kirkuk,Kirkuk,35.47,44.39,tigris,north
+Erbil,Erbil,36.19,44.01,tigris,north
+Diyala,Baqubah,33.75,44.64,tigris,central
+Anbar,Ramadi,33.43,43.3,euphrates,central
+Baghdad,Baghdad,33.31,44.36,tigris,metro
+Babil,Hillah,32.48,44.43,euphrates,central
+Karbala,Karbala,32.61,44.02,euphrates,central
+Wasit,Kut,32.51,45.82,tigris,central
+Salah al-Din,Tikrit,34.61,43.68,tigris,central
+Najaf,Najaf,32,44.34,euphrates,central
+Qadisiyah,Diwaniyah,31.99,44.92,euphrates,central
+Muthanna,Samawah,31.31,45.28,euphrates,central
+Dhi Qar,Nasiriyah,31.05,46.26,south,river
+Maysan,Amarah,31.84,47.14,south,river
+Basra,Basra,30.51,47.81,south,port

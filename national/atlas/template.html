@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iraq’s development atlas</title>
+<style>
+:root{--navy:#102f43;--ink:#1a3444;--slate:#465d68;--line:#cedade;--cloud:#eef3f3;--paper:#f5f5ef;--a:#165f91;--b:#9e3c19;--teal:#00665e;--accent:#f3c864;--radius:14px;color-scheme:light}
+*{box-sizing:border-box}
+html{font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,ul,p,figure,dl,dd{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1260px,94%);margin:auto;padding-inline:clamp(0px,1.2vw,20px)}
+header{background:var(--navy);color:white;padding-block:22px 58px}
+.row,.brand,.tools,.scope,.tabs,.legend,.barhead,.spectrum,footer,.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row,.barhead,.spectrum{justify-content:space-between}
+.brand{color:#b1dfd9;font-weight:740;letter-spacing:.04em}
+.brand svg{color:var(--accent);flex:none}
+h1,h2,h3,summary{line-height:1.2;text-wrap:balance}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.018em}
+h1{font-size:clamp(2rem,4.35vw,3.45rem);margin-block:15px 8px}
+h2{font-size:clamp(1.6rem,2.7vw,2.1rem)}
+h3{font-size:1.08rem;line-height:1.4}
+[dir=rtl] h1,[dir=rtl] h2{font-family:system-ui,sans-serif;line-height:1.5;letter-spacing:normal}
+p{max-width:86ch}
+header p{color:#e2eef2;font-size:1.04rem;max-width:92ch}
+button,select,summary{cursor:pointer;font:inherit;font-weight:640}
+button,select{min-height:44px;padding:8px 12px;color:var(--ink);background:white;border-radius:8px;border:1px solid #839a9e;text-align:start;max-width:100%}
+button:hover,summary:hover,a:hover{color:var(--b)}
+button:hover{background:#fff7e6}
+select{width:100%;font-weight:550;font-size:1rem}
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.91rem;font-weight:710}
+:focus-visible{outline:3px solid #c04611;outline-offset:4px}
+a{color:var(--teal);text-underline-offset:3px}
+button,a,summary{touch-action:manipulation}
+.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip:focus{display:block;margin-block:8px;padding:8px;background:white}
+:where(h3,dd,.fact,#readout){overflow-wrap:anywhere}
+#lang{width:auto;min-width:118px;background:#153f56;border-color:#88a4b2;color:white}
+#save{background:var(--accent);border-color:transparent}
+#save:hover{color:var(--ink);background:#ffe2a1}
+.sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+.box{background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.pad{padding:clamp(16px,2vw,26px)}
+#controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;margin-top:-34px;box-shadow:0 5px 18px #1032450a}
+.a{color:var(--a)}
+.b{color:var(--b)}
+.scope{justify-content:space-between;margin:22px 0 14px}
+.tabs{background:#dfe9e9;gap:4px;padding:4px;border-radius:10px}
+.tabs button{background:transparent;border:0;text-align:center;flex:auto;min-height:40px}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #12334522;color:var(--teal)}
+.nav{gap:24px;font-size:.94rem;font-weight:650}
+.main{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}
+.main>*{min-width:0}
+.mapcard{padding:18px;background:#edf3f1;border-color:#bacecd}
+#mapBy{width:min(100%,310px)}
+.mapcard label{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#map{display:block;width:100%;max-height:456px;margin:4px auto 0}
+#map path{cursor:pointer;stroke:#f4faf8;stroke-width:1.45;stroke-linejoin:round}
+#map path[aria-pressed=true]{stroke:#ffba27;stroke-width:4}
+#map path:hover,#map path:focus-visible{stroke:#132532;stroke-width:3.2;outline:none}
+#map text{font-size:12px;font-weight:750;paint-order:stroke;pointer-events:none;stroke:#f8fcf9;stroke-width:2.65;stroke-linejoin:round;fill:#102f43;letter-spacing:0}
+.spectrum{gap:12px;margin-block:6px;font-size:.88rem;color:var(--ink);font-weight:660}
+#scale{height:12px;border-radius:4px;flex:1}
+#readout{min-height:32px;text-align:center;font-weight:720;color:var(--navy);margin:10px auto 0}
+#places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+#places button{font-size:.9rem;padding-inline:8px;overflow-wrap:anywhere}
+#places button[aria-pressed=true]{color:white;background:var(--navy)}
+.info,.note,footer{color:var(--slate)}
+.info{font-size:.96rem;line-height:1.55;margin-block:8px 12px}
+.note{font-size:.88rem;margin-top:10px}
+.kicker{font-size:.81rem;font-weight:740;color:var(--teal);letter-spacing:.045em;text-transform:uppercase;margin-bottom:5px}
+#placeName{font-size:clamp(2rem,3vw,2.65rem)}
+#facts,.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{display:inline-block;padding:1px 5px;margin-inline-start:6px;font-size:.72rem;font-weight:660;line-height:1.6;background:#dfe7ef;color:#214e70;border-radius:4px}
+.chip.assumed{background:#f6e9d7;color:#76451b}
+.chip.estimated{background:#d6eae3;color:#195a48}
+.chip.missing{background:#fee4de;color:#872b22}
+.fact{background:var(--cloud);border-radius:9px;padding:13px 15px}
+dt{font-size:.89rem;color:var(--slate)}
+dd{font-size:1rem;font-weight:660}
+.fact dd{font-size:clamp(1.18rem,2vw,1.52rem);font-weight:710;font-variant-numeric:tabular-nums;margin-top:4px}
+.panel{margin-top:18px}
+summary{color:var(--teal);padding:13px 0;min-height:46px}
+details{border-top:1px solid var(--line);margin-top:12px}
+.details div{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,44%);gap:12px;padding:8px 0;border-bottom:1px solid #e5ebea;align-items:baseline}
+.details dd{text-align:end;font-size:.96rem}
+.lead{padding:16px;border-radius:10px;background:#faf5ea;border:1px solid #f1e4c7;margin-top:16px}
+.lead .row{gap:6px}
+.lead .note{margin-top:6px}
+#spotValues{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:1.23rem;font-weight:750;margin-top:9px}
+section{scroll-margin-top:16px}
+.section{margin-top:34px}
+.heading{margin-bottom:14px;align-items:flex-end}
+.heading label{width:min(100%,360px)}
+bdi{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-weight:680}
+.legend span:before{content:"";height:12px;width:12px;background:currentColor;border-radius:2px}
+.legend .b:before{border-radius:50%}
+.timeline,.twins,.optionStats{display:grid;gap:16px}
+.timeline{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.moment{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.moment.active{background:#eef6f4;border-color:#678d88}
+.moment h3{margin-bottom:11px}
+.moment .barhead{font-weight:710}
+.track{height:10px;overflow:hidden;border-radius:3px;background:#e6eded;margin:5px 0 12px}
+.track i{display:block;height:100%;background:currentColor;border-radius:3px}
+.callout{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:.91rem;border-top:1px solid var(--line);padding-top:9px}
+.table{overflow:auto;border-radius:11px;border:1px solid var(--line);margin-block:10px}
+table{table-layout:fixed;width:100%;border-spacing:0;font-size:.95rem}
+th,td{padding:11px 14px;vertical-align:middle;text-align:end;overflow-wrap:anywhere}
+th{font-weight:660}
+th:first-child{width:40%;text-align:start}
+thead th{background:#edf2f2;font-size:.91rem}
+tbody :is(th,td){border-top:1px solid #e1e8e8}
+tbody tr.selected{background:#fff5dd}
+tbody tr:hover{background:#f7f4ed}
+.twins{grid-template-columns:repeat(2,minmax(0,1fr))}
+.path{border-top:4px solid currentColor}
+.path h3{font-size:1.2rem}
+.path p,.path div{color:var(--ink)}
+.path p{margin-block:8px}
+.priority{display:flex;gap:7px;flex-wrap:wrap}
+.priority button{font-size:.91rem;border-color:#b5c5c5;min-height:40px;padding:7px 10px;font-weight:600}
+.priority button[aria-pressed=true]{background:var(--navy);color:white}
+.optionStats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.optionStats .fact dd{font-size:1.11rem}
+.link{border:0;padding:3px 0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#caveats{background:var(--navy);color:white}
+#caveats p{color:#d9e5e5}
+#caveats a{color:#f6ce74}
+footer{padding-block:22px 40px;font-size:.91rem;gap:12px 20px}
+footer p{flex-basis:100%}
+@media(max-width:1010px){
+ #controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main{gap:12px;grid-template-columns:1fr 1.12fr}
+ .mapcard{padding:12px}
+ #places{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .optionStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .moment{padding:12px}
+ .nav{gap:12px}
+}
+@media(max-width:790px){
+ .main{grid-template-columns:1fr}
+ .mapcard{padding:16px}
+ #map{max-height:335px}
+ #places{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #controls{gap:10px}
+ .timeline{gap:8px}
+ .moment .barhead{gap:2px;font-size:.95rem}
+ .optionStats{grid-template-columns:1fr 1fr}
+ th,td{padding:9px 8px;font-size:.9rem}
+ .heading label{width:100%}
+}
+@media(max-width:610px){
+ .wrap{padding:0;width:93%}
+ .nav{gap:10px 18px}
+ header{padding-top:14px}
+ .tools{justify-content:space-between;width:100%}
+ #controls{grid-template-columns:1fr;padding:14px}
+ #controls label{display:grid;grid-template-columns:34% minmax(0,1fr);gap:8px;align-items:center;font-size:.86rem}
+ select{padding-inline:7px}
+ .mapcard label,#mapBy{width:100%}
+ #places{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scope{margin-top:14px}
+ .tabs,.nav{width:100%;justify-content:space-between}
+ .fact{padding:10px}
+ .twins{grid-template-columns:1fr}
+ .heading{gap:10px}
+ .timeline{grid-template-columns:1fr}
+ tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ th:first-child{grid-column:1/-1;width:auto}
+ thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ td,thead th{text-align:start;font-size:.83rem;padding:8px 6px}
+ tbody th:first-child{background:#f1f5f3}
+ tbody tr.selected th{background:#fff2cf}
+ .section{margin-top:24px}
+ .pad{padding:13px}
+}
+@media(max-width:360px){
+ #controls label{display:flex;gap:4px;align-items:stretch}
+ .table td{padding-inline:3px}
+}
+@media(prefers-contrast:more){.box,.moment,button,select,td,th{border-color:var(--ink)}}
+@media print{
+ header{padding:0;color:#102f43;background:white}
+ header p,.brand{color:#102f43}
+ .tools,.nav,#save,#places{display:none}
+ #controls{margin-top:15px}
+ body,html{background:white;font-size:10pt}
+ .wrap{width:100%;padding:0}
+ #map{max-height:320px}
+ tr,.moment,.main,.twins,.optionStats{break-inside:avoid}
+ #caveats,#caveats p,#caveats a{color:var(--navy);background:white}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="row">
+   <span class="brand"><svg viewBox="0 0 36 33" width="34" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 12 4 10-4v23l-10 4-12-4-10 4zM12 3v23M24 7v23"/><path d="M2 19l10-5 12 4 10-4" stroke="#b1dfd9"/></svg><span data-i="brand"></span></span>
+   <div class="tools">
+    <label><span class="sr" data-i="language"></span><select id="lang"><option lang="en" value="en">English</option><option lang="ar" value="ar">العربية</option><option lang="ckb" value="ckb">کوردیی سۆرانی</option></select></label>
+    <button id="save" data-i="save"></button>
+   </div>
+  </div>
+  <h1 data-i="title"></h1>
+  <p data-i="intro"></p>
+ </div>
+</header>
+<main class="wrap">
+ <div id="controls" class="box pad">
+  <label><span data-i="place"></span><select id="area"></select></label>
+  <label><span data-i="future"></span><select id="future"></select></label>
+  <label><span class="a" data-i="a"></span><select id="first"></select></label>
+  <label><span class="b" data-i="b"></span><select id="second"></select></label>
+ </div>
+ <div class="scope">
+  <div class="tabs"><button id="local"></button><button id="country" data-i="national"></button></div>
+  <nav class="nav"><a href="#compare" data-i="compare"></a><a href="#options" data-i="options"></a><a href="#across" data-i="across"></a></nav>
+ </div>
+ <div class="main">
+  <figure class="box mapcard">
+   <label><span data-i="mapBy"></span><select id="mapBy"></select></label>
+   <a class="skip" href="#placeName" data-i="skipMap"></a>
+   <svg id="map" viewBox="-12 -3 475 452" role="group" aria-labelledby="mapCaption"></svg>
+   <div class="spectrum" dir="ltr"><bdi id="low"></bdi><span id="scale"></span><bdi id="high"></bdi></div>
+   <div id="readout"></div>
+   <p class="note" id="mapSummary" hidden></p>
+   <p class="note" id="mapEffect" data-i="modelEffect" hidden></p>
+   <figcaption id="mapCaption" class="note" data-i="mapCaption"></figcaption>
+   <details>
+    <summary data-i="list"></summary>
+    <div id="places"></div>
+   </details>
+  </figure>
+  <section class="box pad" aria-labelledby="placeName">
+   <div class="kicker" data-i="profile"></div>
+   <h2 id="placeName" tabindex="-1" aria-live="polite"></h2>
+   <p id="profileNote" class="info"></p>
+   <dl id="facts"></dl>
+   <p class="note" data-i="evidence"></p>
+   <div class="lead">
+    <h3 id="spotTitle"></h3>
+    <div id="spotValues"></div>
+    <p class="note" data-i="accessNote"></p>
+   </div>
+   <details id="resources">
+    <summary data-i="resources"></summary>
+    <dl id="assets" class="details"></dl>
+    <p class="note" data-i="proxies"></p>
+   </details>
+   <p class="note" id="coverage"></p>
+  </section>
+ </div>
+ <section class="section" id="compare">
+  <div class="row heading">
+   <div><div class="kicker" id="modelTitle"></div><h2 data-i="change"></h2></div>
+   <label><span data-i="objective"></span><select id="metric"></select></label>
+  </div>
+  <div class="box pad">
+   <div class="row">
+    <div class="legend" id="legend"></div>
+    <div class="tabs" id="years" role="group"></div>
+   </div>
+   <p id="metricNote" class="info"></p>
+   <div class="timeline" id="timeline"></div>
+   <p class="note" data-i="bars"></p>
+   <div class="panel"><h3 id="yearTitle" aria-live="polite"></h3><p class="info" data-i="timing"></p></div>
+   <div id="result" class="table"></div>
+   <p class="note" data-i="caveat"></p>
+   <details>
+    <summary id="grainTitle" data-i="foodChain"></summary>
+    <p class="info" data-i="foodNote"></p>
+    <div class="table" id="grain"></div>
+   </details>
+   <details>
+    <summary data-i="sensitivity"></summary>
+    <h3 id="stressTitle"></h3>
+    <p class="info" data-i="variants"></p>
+    <div class="table" id="stress"></div>
+   </details>
+   <details>
+    <summary data-i="finance"></summary>
+    <p class="info" data-i="ceiling"></p>
+    <dl id="financial" class="details"></dl>
+   </details>
+  </div>
+ </section>
+ <section class="section" id="options">
+  <div class="kicker" id="planTitle"></div>
+  <h2 data-i="priorities"></h2>
+  <p class="info"><span data-i="prioritiesNote"></span> <span data-i="phasing"></span></p>
+  <div class="twins" id="plans"></div>
+  <p id="constraint" class="note"></p>
+  <div class="box pad panel" id="require">
+   <div class="row heading">
+    <h3 data-i="require"></h3>
+    <label><span data-i="option"></span><select id="project"></select></label>
+   </div>
+   <p class="info" data-i="unitNote"></p>
+   <dl class="optionStats" id="units"></dl>
+  </div>
+ </section>
+ <section class="section box pad" id="across">
+  <div class="kicker" id="acrossTitle"></div>
+  <h2 data-i="nationalFit"></h2>
+  <p class="info" id="fitText"></p>
+  <div id="allPlaces" class="table"></div>
+  <p class="note" data-i="fitNote"></p>
+  <div id="nationalInfo" class="panel">
+   <h3 id="nationalYear"></h3>
+   <p class="info" data-i="debtNote"></p>
+   <div id="nationalAccounts" class="table"></div>
+  </div>
+ </section>
+ <section id="caveats" class="section box pad">
+  <h2 data-i="limits"></h2>
+  <p data-i="safety" class="info"></p>
+  <p data-i="translation" class="info"></p>
+  <nav class="nav">
+   <a data-i="report" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/README.md"></a>
+   <a data-i="register" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/REGISTER.md"></a>
+   <a data-i="data" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/public.json"></a>
+   <a data-i="records" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/results.parquet"></a>
+  </nav>
+ </section>
+ <footer>
+  <p data-i="attribution"></p>
+  <a id="censusLink" data-i="census"></a><a id="climateLink" data-i="climate"></a><a id="mapLink">geoBoundaries · CC0</a>
+ </footer>
+ <noscript>JavaScript is needed for the offline atlas. <a href="README.md">Read the report</a></noscript>
+</main>
+<script type="application/json" id="labels">
+{
+"brand":["Iraq  •  \u20662027–2051\u2069","العراق  •  \u20662027–2051\u2069","عێراق  •  \u2066٢٠٢٧–٢٠٥١\u2069"],
+"timeShort":["Time saved on care","وقت الرعاية الموفّر","کاتی پاشەکەوتی چاودێری"],
+"skipMap":["Skip map to place details","انتقل من الخريطة إلى تفاصيل المكان","لە نەخشە بپەڕە بۆ زانیاریی شوێن"],
+"title":["Iraq’s development atlas","أطلس التنمية في العراق","ئەتڵەسی گەشەپێدانی عێراق"],
+"intro":["Choose a place to explore its resources and needs. Compare two ways of investing the same budget and see how local projects shape Iraq’s future.","اختر مكاناً لاستكشاف موارده واحتياجاته. قارن بين طريقتين لاستثمار الميزانية نفسها وشاهد كيف تشكّل المشاريع المحلية مستقبل العراق.","شوێنێک هەڵبژێرە بۆ ناسینی سەرچاوە و پێویستییەکانی. دوو ڕێگای وەبەرهێنان بە هەمان بودجە بەراورد بکە و ببینە پڕۆژە ناوخۆییەکان چۆن داهاتووی عێراق دادەڕێژن."],
+"language":["Language","اللغة","زمان"],
+"save":["Save brief","حفظ الموجز","پاشەکەوتی پوختە"],
+"place":["Place","المكان","شوێن"],
+"Iraq":["Iraq","العراق","عێراق"],
+"national":["All Iraq","العراق كله","هەموو عێراق"],
+"future":["Shared conditions","الظروف المشتركة","بارودۆخی هاوبەش"],
+"a":["A · First path","A · المسار الأول","A · ڕێگای یەکەم"],
+"b":["B · Second path","B · المسار الثاني","B · ڕێگای دووەم"],
+"compare":["Compare paths","قارن المسارين","بەراوردی ڕێگاکان"],
+"options":["Projects","المشاريع","پڕۆژەکان"],
+"across":["National picture","الصورة الوطنية","وێنەی نیشتمانی"],
+"mapBy":["Map measure","مؤشر الخريطة","پێوەری نەخشە"],
+"mapCaption":["Select an area on the map or from the list. The 18 census groups include Halabja with Sulaymaniyah. The map uses the higher climate index of those two.","اختر منطقة من الخريطة أو القائمة. تضم مجموعات التعداد الثماني عشرة حلبجة مع السليمانية. تعرض الخريطة القيمة الأعلى لمؤشر المناخ بينهما.","ناوچەیەک لە نەخشە یان لیست هەڵبژێرە. لە ١٨ گرووپی سەرژمێریدا هەڵەبجە لەگەڵ سلێمانییە. نەخشەکە بەرزترین پێوەری کەشوهەوای ئەم دووانە بەکاردەهێنێت."],
+"list":["Choose from all 18 areas","اختر من المناطق الثماني عشرة","لە ١٨ ناوچەکە هەڵبژێرە"],
+"profile":["Local evidence","بيانات محلية","داتای ناوخۆیی"],
+"placeNote":["Use survey and census figures to identify pressures before comparing projects.","استعن بأرقام المسح والتعداد لتحديد مواطن الضغط قبل مقارنة المشاريع.","پێش بەراوردی پڕۆژەکان ژمارەکانی ڕووپێوی و سەرژمێری بۆ دیاریکردنی فشارەکان بەکاربهێنە."],
+"countryNote":["Census counts cover all 18 areas. Ranges show how conditions vary between areas with data.","تشمل أعداد التعداد المناطق الثماني عشرة. تبيّن النطاقات التفاوت بين المناطق التي تتوفر عنها بيانات.","ژمارەکانی سەرژمێری هەموو ١٨ ناوچە دەگرنەوە. مەوداکان جیاوازیی نێوان ناوچە خاوەن داتاکان پیشان دەدەن."],
+"evidence":["2024 census and 2023–24 household survey. Grid hours are estimated from reported ranges. A higher 2025 UNDP index means greater climate vulnerability.","تعداد 2024 ومسح الأسر 2023–2024. ساعات الشبكة تقديرات من نطاقات الإجابات. ارتفاع مؤشر برنامج الأمم المتحدة الإنمائي لعام 2025 يعني هشاشة مناخية أكبر.","سەرژمێریی ٢٠٢٤ و ڕووپێوی ماڵان لە ٢٠٢٣–٢٠٢٤. کاتژمێری کارەبا لە مەودای وەڵامەکان خەمڵێنراوە. بەرزبوونی پێوەری ٢٠٢٥ی بەرنامەی گەشەپێدانی نەتەوە یەکگرتووەکان واتە لاوازیی زیاتر بەرامبەر کەشوهەوا."],
+"resources":["Work, resources and connections","العمل والموارد والروابط","کار و سەرچاوە و پەیوەندییەکان"],
+"proxies":["Wheat and industrial counts refer to 2024. Solar yield assumes 75% performance. Basin, cluster and road distance are model assumptions. Site examples can span several areas. Pipe use alone cannot establish water safety.","القمح والمنشآت الصناعية لعام 2024. يفترض إنتاج الطاقة الشمسية أداءً بنسبة 75%. الحوض والتجمع ومسافة الطريق افتراضات للنموذج. قد يمتد الموقع إلى عدة مناطق. استخدام الأنابيب وحده لا يثبت سلامة المياه.","گەنم و ژمارەی دامەزراوە پیشەسازییەکان بۆ ساڵی ٢٠٢٤ن. بەرهەمی خۆر کارایی ٧٥٪ گریمانە دەکات. حەوز و کۆمەڵە و دووریی ڕێگا گریمانەن. شوێنەکان دەکرێت چەند ناوچە بگرنەوە. بەکارهێنانی بۆری بە تەنیا سەلامەتیی ئاو ناسەلمێنێت."],
+"kriNote":["The production series leaves gaps in the Kurdistan Region. The simulation assumes grain availability where observed crop volumes are missing.","توجد فجوات في سلسلة بيانات الإنتاج في إقليم كردستان. تفترض المحاكاة توافر الحبوب عند غياب بيانات المحصول.","زانیاریی بەرهەم لە هەرێمی کوردستان کەموکوڕی هەیە. کاتێک بڕی بەرهەم تۆمار نەکراوە مۆدێلەکە بەردەستی دانەوێڵە گریمانە دەکات."],
+"unknown":["Unknown","غير معلوم","نەزانراو"],
+"residents":["Residents","السكان","دانیشتووان"],
+"rural":["Rural residents","سكان الريف","دانیشتووانی گوند"],
+"cvi":["Climate vulnerability (0–1)","الهشاشة المناخية (0–1)","لاوازیی بەرامبەر کەشوهەوا (٠–١)"],
+"participation":["Labour force participation","المشاركة في القوى العاملة","بەشداری لە هێزی کار"],
+"unemployment":["Unemployment rate","معدل البطالة","ڕێژەی بێکاری"],
+"hours":["Usual weekly hours at work","ساعات العمل الأسبوعية المعتادة","کاتژمێری ئاسایی کار لە هەفتەدا"],
+"grid_hours_day":["Grid hours per day","ساعات كهرباء الشبكة يومياً","کاتژمێری کارەبای تۆڕ لە ڕۆژێکدا"],
+"piped_drinking_share":["Drinking from public pipes in home or yard","مياه الشرب من أنابيب عامة داخل المسكن أو الفناء","ئاوی خواردنەوە لە بۆریی گشتی لە ماڵ یان حەوشە"],
+"income_person_iqd_month":["Monthly income per person (IQD)","الدخل الشهري للفرد (دينار عراقي)","داهاتی مانگانەی تاک (دیناری عێراقی)"],
+"large_establishments":["Large industrial establishments","المنشآت الصناعية الكبيرة","دامەزراوە پیشەسازییە گەورەکان"],
+"wheat_t":["Wheat produced (t)","إنتاج القمح (طن)","بەرهەمی گەنم (تەن)"],
+"wheat_ha":["Wheat area (ha)","مساحة القمح (هكتار)","ڕووبەری گەنم (هێکتار)"],
+"solar_kwh":["Annual solar estimate (kWh/kWp)","تقدير إنتاج الشمس سنوياً (ك.و.س لكل ك.و ذروة)","خەمڵاندنی بەرهەمی ساڵانەی خۆر (kWh/kWp)"],
+"heritage":["Heritage example","مثال تراثي","نموونەی کەلەپوور"],
+"wetland":["Wetland example","مثال لأرض رطبة","نموونەی زەویی تەڕ"],
+"basin":["Water grouping","التجمع المائي","گرووپی ئاوی"],
+"cluster":["Economic grouping","التجمع الاقتصادي","گرووپی ئابووری"],
+"road_km":["Road distance (km)","المسافة البرية (كم)","دووریی ڕێگا (کم)"],
+"basin_tigris":["Tigris","دجلة","دیجلە"],
+"basin_euphrates":["Euphrates","الفرات","فورات"],
+"basin_south":["South","الجنوب","باشوور"],
+"cluster_north":["North","الشمال","باکوور"],
+"cluster_metro":["Metropolitan","الحواضر","شارە گەورەکان"],
+"cluster_river":["River","النهر","ڕووبار"],
+"cluster_port":["Port","الميناء","بەندەر"],
+"cluster_central":["Central","الوسط","ناوەڕاست"],
+"accessNote":["Simulated reach of essential services. The gap to full coverage indicates possible need. Actual household access remains uncertain.","محاكاة لمدى وصول الخدمات الأساسية. يشير البعد عن التغطية الكاملة إلى احتياج محتمل. وصول الأسر الفعلي غير مؤكد.","مۆدێلی گەیشتن بە خزمەتگوزاریی سەرەکی. بۆشایی بەراورد بە داپۆشینی تەواو پێویستیی ئەگەری پیشان دەدات. دەستگەیشتنی ڕاستەقینەی خێزان نادیارە."],
+"change":["How do the paths differ over time?","كيف يختلف المساران بمرور الوقت؟","ڕێگاکان بە تێپەڕبوونی کات چۆن جیاواز دەبن؟"],
+"objective":["Outcome to follow","النتيجة المراد تتبّعها","ئەنجام بۆ بەدواداچوون"],
+"bars":["Bars start at zero and share one scale across years. The differences show B minus A, with percentages compared in percentage points.","تبدأ الأعمدة من الصفر على مقياس واحد للسنوات الثلاث. الفروق تساوي B ناقص A وتقاس فروق النسب بالنقاط المئوية.","ستوونەکان لە سفرەوە بە هەمان پێوەر بۆ هەموو ساڵەکان دەست پێدەکەن. جیاوازییەکان B کەم A پیشان دەدەن. جیاوازیی ڕێژەکان بە خاڵی سەدییە."],
+"delta":["B minus A","B ناقص A","B کەم A"],
+"points":["pp","نقطة","خاڵ"],
+"simulated":["Simulated","محاكاة","مۆدێل"],
+"year":["Comparison year","سنة المقارنة","ساڵی بەراورد"],
+"measure":["Measure","المؤشر","پێوەر"],
+"timing":["Totals run from 2027 to the selected year. Annual flows and closing balances refer to that year. Money is in millions of model US dollars.","المجاميع من 2027 حتى السنة المختارة. التدفقات السنوية والأرصدة الختامية تخص تلك السنة. المبالغ بملايين الدولارات الأمريكية في النموذج.","کۆی گشتی لە ٢٠٢٧ تا ساڵی هەڵبژێردراوە. ڕەوتی ساڵانە و باڵانسی کۆتایی بۆ ئەو ساڵەن. بڕەکان بە ملیۆن دۆلاری ئەمریکیی مۆدێلن."],
+"caveat":["Renewal shows the next replacement of each active asset. Unfilled bids measure proposed work left undone. They do not imply debt.","يشمل التجديد الاستبدال المقبل لكل أصل عامل. تبيّن الطلبات غير المنفّذة قيمة العمل المقترح المتبقي ولا تعني نشوء دين.","نوێکردنەوە گۆڕینی داهاتووی هەر سامانێکی چالاک پیشان دەدات. داواکاریی جێبەجێنەکراو کاری پێشنیارکراوی ماوەیە و بە مانای قەرز نییە."],
+"spend_m":["Spending to date (USD m)","الإنفاق التراكمي (مليون دولار)","خەرجیی کەڵەکەبوو (ملیۆن دۆلار)"],
+"imports_m":["Imports to date (USD m)","الواردات التراكمية (مليون دولار)","هاوردەی کەڵەکەبوو (ملیۆن دۆلار)"],
+"water_mm3":["Fresh water used to date (million m³)","استخدام المياه العذبة التراكمي (مليون م³)","ئاوی شیرینی بەکارهاتووی کەڵەکەبوو (ملیۆن م³)"],
+"power_gwh":["Electricity used to date (GWh)","الكهرباء التراكمية (غيغاواط ساعة)","کارەبای بەکارهاتووی کەڵەکەبوو (گیگاوات کاتژمێر)"],
+"food_t":["Grain recovered annually (t)","الحبوب المستردة سنوياً (طن)","دانەوێڵەی گەڕێنراوە لە ساڵێکدا (تەن)"],
+"income_m":["Annual local earnings (USD m)","الدخل المحلي السنوي (مليون دولار)","داهاتی ساڵانەی ناوخۆ (ملیۆن دۆلار)"],
+"time_h":["Potential unpaid care hours saved per year, before participation changes (millions)","الوفر السنوي المحتمل في ساعات الرعاية غير المدفوعة قبل تغيّر المشاركة (بالملايين)","کاتژمێری ئەگەریی پاشەکەوتکراوی چاودێریی بێ کرێ لە ساڵێکدا پێش گۆڕانی بەشداری (ملیۆن)"],
+"habitat_pct":["Habitat condition","حالة الموائل الطبيعية","باری ژینگەی سروشتی"],
+"culture_pct":["Cultural condition","الحالة الثقافية","باری کەلتووری"],
+"access_pct":["Essential service reach","وصول الخدمات الأساسية","گەیشتن بە خزمەتگوزاریی سەرەکی"],
+"renewal_m":["Next renewals due (USD m)","التجديدات المقبلة (مليون دولار)","نوێکردنەوەی داهاتوو (ملیۆن دۆلار)"],
+"debt_m":["Closing programme debt (USD m)","دين البرنامج في نهاية السنة (مليون دولار)","قەرزی بەرنامە لە کۆتایی ساڵ (ملیۆن دۆلار)"],
+"gap_m":["Unfilled bids to date (USD m)","الطلبات التراكمية غير المنفّذة (مليون دولار)","داواکاریی کەڵەکەبووی جێبەجێنەکراو (ملیۆن دۆلار)"],
+"observed":["Observed","مرصود","تۆمارکراو"],
+"estimated":["Estimated","تقديري","خەمڵێنراو"],
+"assumed":["Assumed","مفترض","گریمانەکراو"],
+"missing":["Missing","مفقود","بەردەست نییە"],
+"priorities":["What could be built or maintained?","ما الذي يمكن بناؤه أو صيانته؟","چی دروست یان چاک دەکرێت؟"],
+"prioritiesNote":["Earlier projects have higher starting weights. Choose a project to see what it needs. Funding and resources determine what actually goes ahead.","الأرقام تبيّن أولوية النظر في المشتريات الجديدة. اختر مشروعاً لتعرف متطلباته. يحدّد التمويل والموارد ما يُنفّذ فعلاً.","ژمارەکان ڕیزبەندیی لێکۆڵینەوە لە کڕینی نوێ پیشان دەدەن. پڕۆژەیەک هەڵبژێرە بۆ بینینی پێویستییەکانی. پارە و سەرچاوەکان دیاری دەکەن چی جێبەجێ دەکرێت."],
+"most":["Largest purchase category to date","أكبر فئة مشتريات حتى الآن","گەورەترین جۆری کڕین تا ئێستا"],
+"limit":["Potential constraint this year","قيد محتمل هذه السنة","سنوورداریی ئەگەریی ئەمساڵ"],
+"require":["Requirements per project unit","متطلبات كل وحدة مشروع","پێویستیی هەر یەکەی پڕۆژە"],
+"option":["Project to examine","المشروع المراد فحصه","پڕۆژە بۆ پشکنین"],
+"unitNote":["Assumed inputs for one unit. Skilled hours apply during construction. Energy, water and upkeep are annual. This selector only changes the project description.","مدخلات مفترضة لوحدة واحدة. ساعات المهارات للبناء والطاقة والمياه والصيانة سنوية. يغيّر هذا الاختيار وصف المشروع فقط.","پێداویستیی گریمانەکراو بۆ یەک یەکە. کاتژمێری شارەزایی بۆ دروستکردنە. وزە و ئاو و چاکسازی ساڵانەن. ئەم هەڵبژاردنە تەنها وەسفی پڕۆژە دەگۆڕێت."],
+"cost_m":["Acquisition (USD m)","الشراء (مليون دولار)","کڕین (ملیۆن دۆلار)"],
+"life":["Useful life (years)","العمر النافع (سنة)","تەمەنی بەکارهێنان (ساڵ)"],
+"upkeep_m":["Upkeep (USD m)","الصيانة (مليون دولار)","چاکسازی (ملیۆن دۆلار)"],
+"skills_h":["Skilled construction hours","ساعات العمل الماهر للبناء","کاتژمێری کاری شارەزای دروستکردن"],
+"import_pct":["Imported share","حصة الواردات","پشکی هاوردە"],
+"land_ha":["Land (ha)","الأرض (هكتار)","زەوی (هێکتار)"],
+"unitPower":["Electricity needed (GWh)","الكهرباء المطلوبة (غيغاواط ساعة)","کارەبای پێویست (گیگاوات کاتژمێر)"],
+"unitWater":["Water needed (million m³)","المياه المطلوبة (مليون م³)","ئاوی پێویست (ملیۆن م³)"],
+"supply_gwh":["Indicative generation (GWh)","توليد تقريبي (غيغاواط ساعة)","بەرهەمی خەمڵێنراو (گیگاوات کاتژمێر)"],
+"saved_mm3":["Water saved (million m³)","المياه الموفرة (مليون م³)","ئاوی پاشەکەوتکراو (ملیۆن م³)"],
+"path_hold":["No new orders","بلا طلبات جديدة","بەبێ داواکاریی نوێ"],
+"path_maintain":["Maintenance first","الصيانة أولاً","چاکسازی لە پێشدا"],
+"path_restore":["Water and restoration","المياه والاستصلاح","ئاو و بووژاندنەوە"],
+"path_industry":["Rapid industry","التصنيع السريع","پیشەسازیی خێرا"],
+"path_knowledge":["Knowledge and services","المعرفة والخدمات","زانیاری و خزمەتگوزاری"],
+"path_automation":["Shared automation","الأتمتة المشتركة","ئۆتۆماتیککردنی هاوبەش"],
+"path_combined":["Combined","مسار مشترك","تێکەڵ"],
+"path_conserve":["Conservation","الحفاظ على الطبيعة","پاراستنی سروشت"],
+"o_none":["None","لا شيء","هیچ"],
+"o_maintain":["Maintain existing assets","صيانة الأصول القائمة","چاکسازیی سامانە هەبووەکان"],
+"o_grid":["Grid and solar","الشبكة والطاقة الشمسية","تۆڕ و وزەی خۆر"],
+"o_water":["Water reuse","إعادة استخدام المياه","دووبارە بەکارهێنانی ئاو"],
+"o_repair":["Repair workshop","ورشة إصلاح","وەرشەی چاککردنەوە"],
+"o_food":["Grain storage","تخزين الحبوب","کۆگاکردنی دانەوێڵە"],
+"o_learn":["Training","التدريب","ڕاهێنان"],
+"o_care":["Accessible care","الرعاية الميسّرة","چاودێریی بەردەست"],
+"o_heritage":["Heritage stewardship","صون التراث","پاراستنی کەلەپوور"],
+"o_restore":["Wetland restoration","استعادة الأراضي الرطبة","بووژاندنەوەی زەویی تەڕ"],
+"o_automation":["Shared computing","الحوسبة المشتركة","کۆمپیوتەری هاوبەش"],
+"o_shade":["Efficient shade","تظليل فعّال","سێبەری کارا"],
+"o_conserve":["Conserve land","حماية الأراضي","پاراستنی زەوی"],
+"limit_cash":["Finance","التمويل","دارایی"],
+"limit_energy":["Electricity","الكهرباء","کارەبا"],
+"limit_water":["Water","المياه","ئاو"],
+"limit_skills":["Skilled labour","العمالة الماهرة","کاری شارەزا"],
+"limit_demand":["Demand","الطلب","داواکاری"],
+"limit_none":["None identified","لم يُحدّد قيد","دیاری نەکراوە"],
+"nationalFit":["How do local choices add up?","كيف تتكامل الخيارات المحلية؟","هەڵبژاردە ناوخۆییەکان چۆن یەکتر تەواو دەکەن؟"],
+"fitText":["Compare the same outcome across all areas. Select any row to explore that place.","قارن النتيجة نفسها في جميع المناطق. اختر أي صف لاستكشاف المنطقة.","هەمان ئەنجام لە هەموو ناوچەکان بەراورد بکە. هەر ڕیزێک هەڵبژێرە بۆ بینینی شوێنەکە."],
+"fitNote":["The Iraq row comes from the national simulation. Percentage results cannot be added across areas. Both pathways keep Baghdad’s full 256-station railway and 350.25 route-km in the city accounts, counted once.","يأتي صف العراق من المحاكاة الوطنية. لا تُجمع النسب المئوية بين المناطق. يحتفظ المساران بكامل شبكة سكك بغداد ذات 256 محطة و350.25 كم من المسارات في حسابات المدينة مرة واحدة.","ڕیزی عێراق لە مۆدێلی نیشتمانییەوەیە. ڕێژە سەدییەکان لە ناوچەکان کۆ ناکرێنەوە. هەردوو ڕێگا هەموو تۆڕی ئاسنڕێی بەغدا بە ٢٥٦ وێستگە و ٣٥٠٫٢٥ کم ڕێڕەو یەک جار لە هەژماری شاردا دەهێڵنەوە."],
+"limits":["What remains uncertain?","ما الذي يبقى غير مؤكد؟","چی هێشتا نادیارە؟"],
+"safety":["These scenarios test assumptions about prices, local capacity and priorities. Spending covers purchases, upkeep and debt payments including principal. Care services can reduce unpaid work. We count potential hours saved before estimating how people use that time.","تختبر السيناريوهات افتراضات الأسعار والقدرات المحلية والأولويات. يشمل الإنفاق المشتريات والصيانة ومدفوعات الدين مع أصل القرض. قد تخفف خدمات الرعاية العمل غير المدفوع. نحسب الوفر المحتمل في الساعات قبل تقدير كيفية استخدام الناس لهذا الوقت.","ئەم سیناریۆیانە گریمانەی نرخ و توانای ناوخۆیی و ئەولەویەت تاقی دەکەنەوە. خەرجی کڕین و چاکسازی و دانی قەرز لەگەڵ بنەڕەتی قەرز دەگرێتەوە. خزمەتگوزاریی چاودێری دەکرێت کاری بێ کرێ کەم بکاتەوە. پێش خەمڵاندنی چۆنیەتیی بەکارهێنانی کات، کاتژمێری پاشەکەوتی ئەگەری دەژمێرین."],
+"translation":["Arabic and Sorani translations await local review. Site names follow the register. This atlas works offline. The links below need an internet connection.","الترجمتان العربية والسورانية بانتظار المراجعة المحلية. تتبع أسماء المواقع السجل. يعمل الأطلس دون اتصال. تتطلب الروابط أدناه الإنترنت.","وەرگێڕانە عەرەبی و سۆرانییەکان چاوەڕێی پێداچوونەوەی ناوخۆیین. ناوی شوێنەکان بەپێی تۆمارەکەن. ئەتڵەسەکە بەبێ ئینتەرنێت کار دەکات. بەستەرەکانی خوارەوە ئینتەرنێتیان دەوێت."],
+"register":["Place evidence","أدلة المناطق","بەڵگەی شوێنەکان"],
+"attribution":["Simplified 2022 boundaries from geoBoundaries and Wikimedia Commons for display only. No boundary claim.","حدود مبسّطة لعام 2022 من geoBoundaries وويكيميديا كومنز للعرض فقط دون إقرار للحدود.","سنوورە سادەکراوەکانی ٢٠٢٢ لە geoBoundaries و ویکیمیدیا کۆمنز تەنها بۆ پیشاندانن و بە مانای دانپێدانان بە سنوور نییە."],
+"census":["2024 census","تعداد 2024","سەرژمێریی ٢٠٢٤"],
+"climate":["UNDP climate index","مؤشر المناخ الإنمائي الأممي","پێوەری کەشوهەوای UNDP"],
+"material_t":["Construction materials (t)","مواد البناء (طن)","کەرەستەی دروستکردن (تەن)"],
+"staff_h":["Annual staff hours","ساعات العمل السنوية للموظفين","کاتژمێری ساڵانەی ستاف"],
+"mapped":["Mapped change","فرق على الخريطة","جیاوازی لەسەر نەخشە"],
+"mapPrompt":["Select a place to read its value.","اختر مكاناً لقراءة قيمته.","شوێنێک هەڵبژێرە بۆ بینینی بەهاکەی."],
+"owner":["Proposed operator","المشغّل المقترح","بەڕێوەبەری پێشنیارکراو"],
+"dependency":["Also required","متطلب إضافي","پێویستیی زیاتر"],
+"nominal":["Illustrative capacity","قدرة توضيحية","توانای نموونەیی"],
+"assets serviced":["assets serviced","أصل قيد الخدمة","سامانی چاککراو"],
+"MW solar and feeder":["MW solar and feeder","ميغاواط شمسية وخط تغذية","مێگاواتی خۆر و هێڵی دابینکردن"],
+"million m3 reusable supply":["million m³ for reuse","مليون م³ لإعادة الاستخدام","ملیۆن م³ بۆ دووبارە بەکارهێنان"],
+"workshop service orders":["workshop orders","طلب خدمة للورشة","داواکاریی وەرشە"],
+"tonnes grain handled":["tonnes of grain handled","طن حبوب مناولة","تەن دانەوێڵەی مامەڵەکراو"],
+"annual practical places":["training places annually","مقعد تدريب سنوياً","شوێنی ڕاهێنان لە ساڵێکدا"],
+"accessible places":["accessible places","مكان رعاية ميسّر","شوێنی چاودێریی بەردەست"],
+"annual participant visits":["visits annually","زيارة سنوياً","سەردان لە ساڵێکدا"],
+"hectares treated":["hectares treated","هكتار معالج","هێکتاری چارەسەرکراو"],
+"service seats":["service seats","مقعد خدمة","شوێنی خزمەتگوزاری"],
+"maintained square metres":["m² maintained","م² مع صيانة","م² لەگەڵ چاکسازی"],
+"hectares set aside":["hectares protected","هكتار محمي","هێکتاری پارێزراو"],
+"spares":["Spare parts","قطع الغيار","پارچەی یەدەگ"],
+"connection and inverter":["Grid connection and inverter","ربط شبكي وعاكس","پەیوەندیی تۆڕ و ئینڤێرتەر"],
+"power and treatment":["Power and treatment","الكهرباء والمعالجة","کارەبا و پاککردنەوە"],
+"tested components":["Tested components","مكوّنات مختبرة","پێکهاتەی تاقیکراوە"],
+"harvest and transport":["Harvest and transport","الحصاد والنقل","دروێنە و گواستنەوە"],
+"instructors and tools":["Instructors and tools","مدرّبون وأدوات","ڕاهێنەر و ئامراز"],
+"staff and accessible transport":["Staff and accessible transport","عاملون ونقل ميسّر","ستاف و گواستنەوەی بەردەست"],
+"conservators and resident agreement":["Conservators and residents’ consent","خبراء صيانة وموافقة السكان","پارێزەر و ڕەزامەندی دانیشتووان"],
+"environmental releases":["Environmental water releases","إطلاقات مياه بيئية","بەردانی ئاو بۆ ژینگە"],
+"power and hosting":["Power and hosting","الكهرباء والاستضافة","کارەبا و میوانداری"],
+"qualified fabric":["Qualified fabric","نسيج معتمد","قوماشی پەسەندکراو"],
+"stewardship agreement":["Stewardship agreement","اتفاق رعاية","ڕێککەوتنی پاراستن"],
+"municipality":["Municipality","البلدية","شارەوانی"],
+"utility":["Utility","مؤسسة مرافق","دامەزراوەی خزمەتگوزاری"],
+"cooperative":["Cooperative","تعاونية","کۆمەڵەی هەرەوەزی"],
+"college":["College","كلية","کۆلێژ"],
+"community":["Community","المجتمع المحلي","کۆمەڵگەی ناوخۆیی"],
+"stewardship group":["Stewardship group","مجموعة رعاية","گرووپی پاراستن"],
+"shared provider":["Shared provider","مقدّم خدمة مشترك","دابینکەری هاوبەش"],
+"local installer":["Local installer","جهة تركيب محليّة","دامەزرێنەری ناوخۆیی"],
+"finance":["Shared financing assumptions","افتراضات التمويل المشتركة","گریمانەی هاوبەشی دابینکردنی پارە"],
+"budget_m":["Annual programme budget (USD m)","ميزانية البرنامج السنوية (مليون دولار)","بودجەی ساڵانەی بەرنامە (ملیۆن دۆلار)"],
+"national_line_m":["Revolving credit limit (USD m)","حد الائتمان المتجدد (مليون دولار)","سنووری متمانەی نوێبووەوە (ملیۆن دۆلار)"],
+"loan_share":["New capital financed by loans","حصة القروض من رأس المال الجديد","پشکی قەرز لە سەرمایەی نوێ"],
+"term":["Years to principal repayment","السنوات حتى سداد أصل القرض","ساڵ تا دانەوەی بنەڕەتی قەرز"],
+"interest":["Annual interest","الفائدة السنوية","سوودی ساڵانە"],
+"phasing":["The year on each project is its first eligible order date. Purchased units can begin operating the following year.","سنة كل مشروع هي أول سنة يمكن طلبه فيها. يمكن للوحدات المشتراة العمل في السنة التالية.","ساڵی هەر پڕۆژەیەک یەکەم ساڵی گونجاوی داواکردنیەتی. یەکە کڕدراوەکان دەتوانن لە ساڵی دواتر کار بکەن."],
+"shared":["Local share of recovered grain surplus","الحصة المحلية من فائض الحبوب المستردة","پشکی ناوخۆ لە زیادەی دانەوێڵەی گەڕێنراوە"],
+"holdNote":["This comparison leaves the programme budget undrawn.","يترك هذا المسار ميزانية البرنامج دون سحب.","ئەم ڕێگایە هیچ پارەیەک لە بودجەی بەرنامە وەرناگرێت."],
+"ceiling":["These are financing assumptions. The inherited capital budget, oil income and repayment obligations may reduce available funds.","هذه افتراضات تمويل. يمكن لميزانية الاستثمار الموروثة وإيرادات النفط والتزامات السداد تقليل المبالغ المتاحة.","ئەمانە گریمانەی داراییین. بودجەی وەبەرهێنانی پێشوو و داهاتی نەوت و پابەندیی دانەوە دەکرێت پارەی بەردەست کەم بکەنەوە."],
+"balance":["Iraq’s obligations","التزامات العراق","پابەندییەکانی عێراق"],
+"baseline_debt_m":["National debt before the programme (USD m)","الدين الوطني قبل إضافة البرنامج (مليون دولار)","قەرزی نیشتمانی پێش زیادکردنی بەرنامە (ملیۆن دۆلار)"],
+"inherited_debt_m":["National debt including the programme (USD m)","الدين الوطني مع البرنامج (مليون دولار)","قەرزی نیشتمانی لەگەڵ بەرنامە (ملیۆن دۆلار)"],
+"future_upkeep_m":["Annual upkeep of current stock (USD m)","صيانة السنة المقبلة للأصول الحالية (مليون دولار)","چاکسازیی ساڵی داهاتووی سامانی ئێستا (ملیۆن دۆلار)"],
+"overdue_m":["Overdue debt payments (USD m)","دفعات الدين المتأخرة (مليون دولار)","پارەی دواکەوتووی قەرز (ملیۆن دۆلار)"],
+"floor_pct":["Lowest service reach across places and years","أدنى وصول للخدمات عبر المناطق والسنوات","نزمترین گەیشتن بە خزمەتگوزاری لە ناوچە و ساڵەکان"],
+"place_gap_pct":["Regional gap in reach (pp)","تفاوت الوصول بين المناطق (نقطة)","جیاوازیی نێوان ناوچەکان لە گەیشتن (خاڵ)"],
+"reused_mm3":["Water reused to date (million m³)","المياه المعاد استخدامها حتى الآن (مليون م³)","ئاوی دووبارە بەکارهاتوو تا ئێستا (ملیۆن م³)"],
+"harvest_t":["Harvest this year (t)","محصول هذه السنة (طن)","بەرهەمی ئەمساڵ (تەن)"],
+"installed_store_t":["Installed grain storage (t)","السعة التخزينية المركّبة للحبوب (طن)","توانای دانراوی کۆگای دانەوێڵە (تەن)"],
+"operating_store_t":["Working grain storage (t)","سعة تخزين الحبوب العاملة (طن)","توانای کارای کۆگای دانەوێڵە (تەن)"],
+"grain_value_m":["Estimated annual value of avoided grain losses after extra freight costs (USD m)","القيمة السنوية التقديرية لفقد الحبوب المتجنّب بعد خصم كلفة النقل الإضافية (مليون دولار)","بەهای ساڵانەی خەمڵێنراوی ڕێگری لە لەدەستدانی دانەوێڵە دوای کەمکردنەوەی تێچووی زیادەی گواستنەوە (ملیۆن دۆلار)"],
+"foodChain":["How much grain is saved?","كم من الحبوب أمكن إنقاذه؟","چەند دانەوێڵە پاشەکەوت دەکرێت؟"],
+"foodNote":["Harvest, transport, storage and demand limit how much grain reaches buyers. The value of grain saved from spoilage is reduced by the extra cost of hauling it. A share of the remainder goes into local earnings.","يحدّ المحصول والنقل والتخزين والطلب من كمية الحبوب التي تصل إلى المشترين. نخصم كلفة النقل الإضافية من قيمة الحبوب المحمية من التلف. تضاف حصة من الباقي إلى الدخل المحلي.","بەرهەم و گواستنەوە و کۆگاکردن و خواست سنوور بۆ بڕی دانەوێڵەی گەیشتوو بە کڕیار دادەنێن. تێچووی زیادەی گواستنەوە لە بەهای ئەو دانەوێڵەیە کەم دەکەینەوە کە لە تێکچوون پارێزراوە. بەشێک لە ماوەکە دەچێتە ناو داهاتی ناوخۆ."],
+"modelEffect":["The map shows B minus A for the selected outcome and year. Blue means less in B and orange means more. Whether that helps depends on the measure.","تعرض الخريطة B ناقص A للمؤشر والسنة المختارين. الأزرق يعني انخفاضاً في B والبرتقالي زيادة. تعتمد الفائدة على المؤشر.","نەخشەکە B کەم A بۆ پێوەر و ساڵی هەڵبژێردراو پیشان دەدات. شین واتە کەمتر لە B و پرتەقاڵی واتە زیاتر. سوودەکە بە پێوەرەکەوە بەستراوە."],
+"debtNote":["The national comparison adds outstanding programme loans to the inherited debt path. Renewal estimates describe future purchases. The figures depend on assumed borrowing terms and future funding.","تضيف المقارنة الوطنية قروض البرنامج القائمة إلى المسار الموروث للدين. تقديرات التجديد تخص المشتريات المستقبلية. تعتمد الأرقام على شروط اقتراض مفترضة وتمويل مستقبلي.","بەراوردی نیشتمانی قەرزی ماوەی بەرنامە بە ڕێڕەوی قەرزی پێشوو زیاد دەکات. خەمڵاندنی نوێکردنەوە بۆ کڕینی داهاتووە. ژمارەکان پەیوەستن بە مەرجی گریمانەکراوی قەرز و دابینکردنی پارە لە داهاتوودا."],
+"limit_imports":["Import capacity","قدرة الاستيراد","توانای هاوردە"],
+"limit_materials":["Materials","المواد","کەرەستە"],
+"limit_land":["Land","الأرض","زەوی"],
+"limit_freight":["Freight","نقل البضائع","گواستنەوەی کاڵا"],
+"areaLimit":["A shared constraint can appear even where there were no local bids. It signals pressure on projects or services this year. Several factors can contribute.","قد يظهر قيد مشترك حتى دون طلبات محلية. يشير إلى ضغط على المشاريع أو الخدمات هذه السنة. قد تساهم عدة عوامل.","سنوورداریی هاوبەش دەکرێت لە شوێنی بێ داواکاریی ناوخۆییش دیار بێت. ئاماژەیە بۆ فشار لەسەر پڕۆژە و خزمەتگوزارییەکانی ئەمساڵ. چەند هۆکارێک دەکرێت بەشدار بن."],
+"iraqLimit":["The national indicator flags the strongest pressure found across areas this year. It can reflect a shared constraint even where no orders were placed. Pressures differ by area.","يوضّح المؤشر الوطني أشد ضغط بين المناطق هذه السنة. قد يعكس قيداً مشتركاً حتى دون تقديم طلبات. تختلف الضغوط محلياً.","پێوەری نیشتمانی توندترین فشاری ئەمساڵ لە ناوچەکان دیاری دەکات. دەکرێت سنوورداریی هاوبەش پیشان بدات تەنانەت لە شوێنی بێ داواکاری. فشارەکان لە ناوچەکان دەگۆڕێن."],
+"sensitivity":["What happens under different conditions?","ماذا يحدث في ظروف مختلفة؟","لە بارودۆخی جیاوازدا چی ڕوودەدات؟"],
+"variants":["Compare the selected outcome for the same place, year and pathways. Each row changes the conditions for both paths. The scenarios have no assigned probabilities.","قارن النتيجة المختارة للمكان والسنة والمسارين ذاتها. يغيّر كل صف الظروف لكلا المسارين. لم تُحدّد احتمالات للسيناريوهات.","ئەنجامی هەڵبژێردراو بۆ هەمان شوێن و ساڵ و ڕێگا بەراورد بکە. هەر ڕیزێک بارودۆخی هەردوو ڕێگا دەگۆڕێت. ئەگەری ڕوودانی سیناریۆکان دیاری نەکراوە."],
+"Duhok":["Duhok","دهوك","دهۆک"],
+"Nineveh":["Nineveh","نينوى","نەینەوا"],
+"Sulaymaniyah":["Sulaymaniyah","السليمانية","سلێمانی"],
+"Kirkuk":["Kirkuk","كركوك","کەرکووک"],
+"Erbil":["Erbil","أربيل","هەولێر"],
+"Diyala":["Diyala","ديالى","دیالە"],
+"Anbar":["Anbar","الأنبار","ئەنبار"],
+"Baghdad":["Baghdad","بغداد","بەغدا"],
+"Babil":["Babil","بابل","بابل"],
+"Karbala":["Karbala","كربلاء","کەربەلا"],
+"Wasit":["Wasit","واسط","واست"],
+"Salah al-Din":["Salah al-Din","صلاح الدين","سەلاحەدین"],
+"Najaf":["Najaf","النجف","نەجەف"],
+"Qadisiyah":["Qadisiyah","القادسية","قادسیە"],
+"Muthanna":["Muthanna","المثنى","موسەننا"],
+"Dhi Qar":["Dhi Qar","ذي قار","زیقار"],
+"Maysan":["Maysan","ميسان","مەیسان"],
+"Basra":["Basra","البصرة","بەسرە"],
+"f_central":["Central assumptions","الافتراضات الأساسية","گریمانە بنەڕەتییەکان"],
+"f_rapid":["Rapid automation","تسارع الأتمتة","خێرابوونی ئۆتۆماتیککردن"],
+"f_slow":["Slow automation","بطء الأتمتة","هێوابوونی ئۆتۆماتیککردن"],
+"f_oil":["Oil slump","تراجع النفط","دابەزینی نەوت"],
+"f_drought":["Drought","الجفاف","وشکەساڵی"],
+"f_heat":["Extreme heat","الحر الشديد","گەرمای توند"],
+"f_trade":["Higher trade costs","ارتفاع تكاليف التجارة","زیادبوونی تێچووی بازرگانی"],
+"f_growth":["Population growth","النمو السكاني","گەشەی دانیشتووان"],
+"f_outages":["Power outages","انقطاع الكهرباء","پچڕانی کارەبا"],
+"f_compound":["Combined shocks","صدمات متزامنة","شۆکی هاوکات"],
+"f_abundant":["Abundant resources","وفرة الموارد","زۆریی سەرچاوەکان"],
+"f_recovery":["Recovery after drought","التعافي بعد الجفاف","چاکبوونەوە دوای وشکەساڵی"],
+"report":["Methods and results","المنهجية والنتائج","ڕێباز و ئەنجام"],
+"data":["Reader data (JSON)","بيانات المقارنة (JSON)","داتای بەراورد (JSON)"],
+"records":["Full results (Parquet)","جميع النتائج (Parquet)","هەموو ئەنجامەکان (Parquet)"]
+}
+</script>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const strings=JSON.parse($("labels").textContent);
+const {model,geo,links,futures,years,policy}=JSON.parse($("data").textContent);
+const t=key=>strings[key][$("lang").selectedIndex];
+const areas=Object.keys(geo);
+const byId=rows=>Object.fromEntries(rows.map(r=>[r.id,r]));
+const profiles=byId(model.places), options=byId(model.options);
+const index=new Map(model.rows.map(r=>[[r.future,r.path,r.area,r.year].join("/"),r]));
+const facts=["residents","unemployment","grid_hours_day","cvi"];
+const assets=["rural","participation","hours","income_person_iqd_month","piped_drinking_share","wheat_t","wheat_ha","large_establishments","solar_kwh","heritage","wetland","road_km","basin","cluster"];
+const unitFields=["cost_m","life","upkeep_m","skills_h","staff_h","import_pct","land_ha","material_t","power_gwh","water_mm3","supply_gwh","saved_mm3"];
+const choices=["first","second"];
+const fields=["access_pct","income_m","food_t","time_h","habitat_pct","culture_pct","spend_m","imports_m","water_mm3","reused_mm3","power_gwh","future_upkeep_m","renewal_m","debt_m","overdue_m","gap_m"];
+const grain=["harvest_t","installed_store_t","operating_store_t","food_t","grain_value_m"];
+const fiscal=["baseline_debt_m","debt_m","overdue_m","inherited_debt_m","future_upkeep_m","renewal_m","floor_pct","place_gap_pct"];
+const mapFields=["cvi","grid_hours_day","unemployment","residents","piped_drinking_share","mapped"];
+const needSums=new Set(["rural","residents"]);
+const proportions=new Set(["participation","unemployment","piped_drinking_share"]);
+const evidenceType=field=>["unemployment","participation","hours","income_person_iqd_month","piped_drinking_share","wheat_t","wheat_ha","large_establishments","cvi","grid_hours_day","solar_kwh"].includes(field)?"estimated":(["basin","cluster","road_km"].includes(field)?"assumed":"observed");
+let currentYear=years[0],lastArea="Dhi Qar",mapState,selectedPaths;
+const selected=()=>$("area").value;
+const pathName=p=>t("path_"+p);
+const projectName=p=>t("o_"+p);
+const futureName=()=>t("f_"+$("future").value);
+const query=(area=selected(),year=currentYear,future=$("future").value)=>choices.map(id=>index.get([future,$(id).value,area,year].join("/")));
+const delta=(rows,field)=>rows[1][field]-rows[0][field];
+const num=(digits=2,change=false)=>new Intl.NumberFormat("en-US",{maximumFractionDigits:digits,signDisplay:change?"exceptZero":"auto"});
+const plain=num(),signed=num(2,true),precise=num(5),fineChange=num(5,true);
+const tonnes=num(0),tonneChange=num(0,true);
+function fmt(n,field,change=false,exact=false){
+ if(n==null)return t("unknown");
+ const pct=(field.endsWith("_pct")&&field!=="place_gap_pct")||proportions.has(field);
+ const value=field==="time_h"?n/1e6:proportions.has(field)?n*100:n;
+ if(field.endsWith("_t") && Math.abs(value)>=1000 && !exact)return (change?tonneChange:tonnes).format(value);
+ const fine=exact || (Math.abs(value)<0.01 && value!==0);
+ const format=fine?(change?fineChange:precise):(change?signed:plain);
+ return format.format(value)+(pct?(change?" "+t("points"):"%"):"");
+}
+function node(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);
+ return el;
+}
+function digits(parent,text,cls){
+ const el=node(parent,"bdi",text,cls);
+ el.dir="ltr";
+ return el;
+}
+function button(parent,text,fn,cls){
+ const el=node(parent,"button",text,cls);
+ el.type="button";
+ el.onclick=fn;
+ return el;
+}
+function pressed(el,state){
+ el.setAttribute("aria-pressed",String(state));
+}
+function menu(id,items,initial,translate=t){
+ const el=$(id), keep=el.options.length?el.value:initial;
+ el.replaceChildren();
+ for(const opt of items)el.add(new Option(translate(opt),opt));
+ el.value=keep;
+}
+function svg(parent,kind,attributes){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",kind);
+ for(const [key,v] of Object.entries(attributes))el.setAttribute(key,v);
+ parent.append(el);
+ return el;
+}
+function choose(id){
+ if(id!=="Iraq")lastArea=id;
+ $("area").value=id;
+ draw();
+}
+function mapValue(key,area){
+ if(key==="mapped")return delta(query(area),$("metric").value);
+ return profiles[area][key];
+}
+function readout(area){
+ const {field,values}=mapState;
+ const el=$("readout");
+ el.replaceChildren();
+ if(area==="Iraq"){el.textContent=t("mapPrompt");return;}
+ node(el,"span",t(area)+" · ");
+ if(values[area]==null)node(el,"span",t("missing"));
+ else digits(el,fmt(values[area],field,mapState.compare));
+}
+const mapButtons={},placeButtons={};
+const namesToShow=["Anbar","Basra","Erbil","Nineveh","Baghdad","Muthanna","Najaf","Diyala","Dhi Qar","Kirkuk"];
+function initMap(){
+ $("map").replaceChildren();
+ $("places").replaceChildren();
+ for(const area of areas){
+  const path=svg($("map"),"path",{d:geo[area][1],role:"button",tabindex:0,"data-key":area});
+  mapButtons[area]=path;
+  svg(path,"title",{});
+  path.onclick=()=>choose(area);
+  path.onkeydown=event=>{
+   if(["Enter"," "].includes(event.key)){event.preventDefault();choose(area);}
+  };
+  path.onfocus=path.onmouseenter=()=>readout(area);
+  path.onblur=path.onmouseleave=()=>readout(selected());
+  placeButtons[area]=button($("places"),t(area),()=>choose(area));
+ }
+ for(const area of namesToShow){
+  const [x,y]=geo[area][0];
+  svg($("map"),"text",{x,y:y+3,"text-anchor":"middle","aria-hidden":"true"}).textContent=t(area);
+ }
+}
+function drawMap(){
+ const key=$("mapBy").value,compare=key==="mapped",field=compare?$("metric").value:key;
+ const values=Object.fromEntries(areas.map(area=>[area,mapValue(key,area)]));
+ $("mapEffect").hidden=!compare;
+ $("mapSummary").hidden=!compare;
+ $("mapSummary").textContent=t("delta")+" · "+t(field)+" · "+currentYear+" · "+futureName();
+ mapState={field,values,compare};
+ const nums=Object.values(values).filter(n=>n!=null);
+ const size=Math.max(0,...nums.map(Math.abs));
+ const low=compare?-size:Math.min(...nums),high=compare?size:Math.max(...nums);
+ const ramp=compare?["#155c91","#5894ba","#b0cfdf","#f9f7eb","#f1b68c","#cf7343","#963a19"]:["#d8e9df","#a8d8cf","#76beb8","#4c9e9b","#217775","#145458"];
+ $("scale").style.background="linear-gradient(to right,"+ramp.join(",")+")";
+ for(const [id,n] of [["low",low],["high",high]])$(id).textContent=nums.length?fmt(n,field,compare):"—";
+ $("mapBy").querySelector('[value="mapped"]').textContent=t("mapped")+" · "+currentYear;
+ for(const area of areas){
+  const n=values[area],path=mapButtons[area],active=selected()===area;
+  const step=high===low?0.5:(n-low)/(high-low);
+  path.setAttribute("fill",n==null?"#c9cccf":ramp[Math.round(step*(ramp.length-1))]);
+  const desc=t(area)+" · "+fmt(n,field,compare);
+  path.setAttribute("aria-label",desc);
+  path.firstChild.textContent=desc;
+  pressed(path,active);
+  pressed(placeButtons[area],active);
+ }
+ readout(selected());
+}
+function placeDetail(area,field){
+ if(area!=="Iraq"){
+  const raw=profiles[area][field];
+  if(raw==null)return null;
+  if(field==="basin"||field==="cluster")return t(field+"_"+raw);
+  return typeof raw==="number"?fmt(raw,field):raw;
+ }
+ const nums=model.places.map(p=>p[field]).filter(n=>Number.isFinite(n));
+ if(!nums.length)return null;
+ if(needSums.has(field))return nums.length===areas.length?fmt(nums.reduce((a,b)=>a+b,0),field):null;
+ return fmt(Math.min(...nums),field)+" – "+fmt(Math.max(...nums),field);
+}
+function placeFields(area,keys){
+ return area==="Iraq"?keys.filter(field=>!["heritage","wetland","basin","cluster"].includes(field)):keys;
+}
+function detail(parent,label,value,chip=null,card=false){
+ const group=node(parent,"div",undefined,card?"fact":"");
+ const dt=node(group,"dt",label);
+ if(chip)node(dt,"span",t(value===null?"missing":chip),"chip "+(value===null?"missing":chip));
+ const dd=node(group,"dd");
+ if(value===null)dd.textContent="—";
+ else if(/[0-9]/.test(value))digits(dd,value);
+ else node(dd,"bdi",value);
+}
+function showProfile(){
+ const area=selected(),country=area==="Iraq";
+ $("placeName").textContent=t(area);
+ $("local").textContent=t(lastArea);
+ pressed($("country"),country);
+ pressed($("local"),!country);
+ $("profileNote").textContent=t(country?"countryNote":"placeNote");
+ for(const [id,keys] of [["facts",facts],["assets",assets]]){
+  $(id).replaceChildren();
+  for(const field of placeFields(area,keys))detail($(id),t(field),placeDetail(area,field),evidenceType(field),id==="facts");
+ }
+ $("coverage").textContent=country||profiles[area].wheat_t==null?t("kriNote"):"";
+ $("spotTitle").textContent=t("access_pct")+" · "+currentYear+" · "+t("simulated");
+ $("spotValues").replaceChildren();
+ query().forEach((r,i)=>digits($("spotValues"),(i?"B ":"A ")+fmt(r.access_pct,"access_pct"),i?"b":"a"));
+}
+function table(id,heading,items){
+ const panel=$(id);
+ panel.replaceChildren();
+ const table=node(panel,"table");
+ const headingId={result:"yearTitle",grain:"grainTitle",allPlaces:"acrossTitle",nationalAccounts:"nationalYear",stress:"stressTitle"};
+ table.setAttribute("aria-label",$(headingId[id]).textContent);
+ const head=table.createTHead().insertRow();
+ const headers=[heading,"A · "+pathName($("first").value),"B · "+pathName($("second").value),t("delta")];
+ headers.forEach((text,i)=>node(head,"th",text,["","a","b",""][i]).scope="col");
+ const body=table.createTBody();
+ for(const [name,field,rows] of items){
+  const line=body.insertRow();
+  const th=node(line,"th");
+  th.scope="row";
+  if(id==="allPlaces"){
+   button(th,t(name),()=>{choose(name);$("area").focus();},"link");
+   if(name===selected())line.className="selected";
+  }else{
+   th.textContent=t(name);
+   if(name===$("metric").value || name==="f_"+$("future").value)line.className="selected";
+  }
+  for(const r of rows)digits(line.insertCell(),fmt(r[field],field));
+  digits(line.insertCell(),fmt(delta(rows,field),field,true));
+ }
+}
+function timeline(){
+ const el=$("timeline"),field=$("metric").value;
+ const sets=years.map(year=>query(selected(),year));
+ const high=field.endsWith("_pct")?100:Math.max(...sets.flat().map(row=>Math.abs(row[field])));
+ $("legend").replaceChildren();
+ node($("legend"),"span","A · "+pathName($("first").value),"a");
+ node($("legend"),"span","B · "+pathName($("second").value),"b");
+ $("metricNote").textContent=t(field)+" · "+futureName();
+ el.replaceChildren();
+ sets.forEach((rows,j)=>{
+  const group=node(el,"div",undefined,"moment"+(years[j]===currentYear?" active":""));
+  node(group,"h3",years[j]);
+  rows.forEach((r,i)=>{
+   const cls=i?"b":"a";
+   const row=node(group,"div",undefined,"barhead "+cls);
+   node(row,"span",i?"B":"A");
+   digits(row,fmt(r[field],field));
+   const track=node(group,"div",undefined,"track "+cls);
+   track.setAttribute("aria-hidden","true");
+   node(track,"i").style.width=(high?100*Math.abs(r[field])/high:0)+"%";
+  });
+  const diff=node(group,"div",undefined,"callout");
+  node(diff,"span",t("delta"));
+  digits(diff,fmt(delta(rows,field),field,true));
+  if(selected()!=="Iraq"){
+   const country=node(group,"div",undefined,"row note");
+   node(country,"span",t("Iraq")+" · "+t("delta"));
+   digits(country,fmt(delta(query("Iraq",years[j]),field),field,true));
+  }
+ });
+}
+function funding(){
+ return Object.entries(policy).map(([key,value])=>{
+  const isRate=["loan_share","interest"].includes(key);
+  return [t(key),fmt(isRate?value*100:value,isRate?"rate_pct":key)];
+ });
+}
+function projectFields(id){
+ const option=options[id];
+ return [[t("owner"),t(option.owner)],[t("dependency"),t(option.dependency)],
+ [t("nominal"),fmt(option.output,"output")+" "+t(option.unit)],...unitFields.map(key=>{
+  const label=key==="power_gwh"?"unitPower":key==="water_mm3"?"unitWater":key;
+  return [t(label),fmt(option[key],key,false,true)];
+ })];
+}
+function project(){
+ const id=$("project").value;
+ $("units").replaceChildren();
+ for(const [name,value] of projectFields(id))detail($("units"),name,value,null,true);
+ document.querySelectorAll("[data-project]").forEach(el=>pressed(el,el.dataset.project===id));
+}
+function priorities(rows){
+ $("constraint").textContent=t(selected()==="Iraq"?"iraqLimit":"areaLimit");
+ $("plans").replaceChildren();
+ rows.forEach((r,i)=>{
+  const card=node($("plans"),"div",undefined,"box pad path "+(i?"b":"a"));
+  node(card,"h3",(i?"B · ":"A · ")+pathName(r.path));
+  const dl=node(card,"dl",undefined,"details");
+  detail(dl,t("most"),projectName(r.most));
+  detail(dl,t("limit"),t("limit_"+r.limit));
+  dl.lastElementChild.title=$("constraint").textContent;
+  dl.lastElementChild.setAttribute("aria-describedby","constraint");
+  const plan=model.designs[r.path];
+  if(r.path==="hold"){node(card,"p",t("holdNote"));return;}
+  detail(dl,t("shared"),fmt(plan.shared*100,"shared_pct"));
+  const list=node(card,"div",undefined,"priority panel");
+  model.plans[r.path].forEach(key=>{
+   const b=button(list,plan.start[key]+" · "+projectName(key),()=>{
+    $("project").value=key;
+    project();
+    $("project").focus({preventScroll:true});
+    $("require").scrollIntoView({block:"nearest"});
+   });
+   b.dataset.project=key;
+  });
+ })
+}
+function draw(){
+ const area=selected(),rows=query(),field=$("metric").value;
+ selectedPaths=choices.map(id=>$(id).value);
+ const tag=t(area)+" · "+futureName()+" · "+t("simulated");
+ $("modelTitle").textContent=tag;
+ $("planTitle").textContent=tag+" · "+currentYear;
+ $("yearTitle").textContent=t(area)+" · "+currentYear;
+ $("acrossTitle").textContent=t(field)+" · "+currentYear+" · "+futureName();
+ $("fitText").textContent=t("fitText");
+ for(const b of $("years").children)pressed(b,+b.textContent===currentYear);
+ showProfile();
+ drawMap();
+ timeline();
+ table("result",t("measure"),fields.map(key=>[key,key,rows]));
+ table("allPlaces",t("place"),["Iraq",...areas].map(key=>[key,field,query(key)]));
+ table("grain",t("measure"),grain.map(key=>[key,key,rows]));
+ $("stressTitle").textContent=t(area)+" · "+t(field)+" · "+currentYear;
+ table("stress",t("future"),futures.map(f=>["f_"+f,field,query(area,currentYear,f)]));
+ $("nationalYear").textContent=t("balance")+" · "+currentYear;
+ table("nationalAccounts",t("measure"),fiscal.map(key=>[key,key,query("Iraq")]));
+ priorities(rows);
+ project();
+}
+function translate(){
+ document.documentElement.lang=$("lang").value;
+ document.dir=$("lang").value==="en"?"ltr":"rtl";
+ document.title=t("title");
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ $("financial").replaceChildren();
+ for(const [label,value] of funding())detail($("financial"),label,value);
+ for(const [key,url] of Object.entries(links))$(key+"Link").href=url;
+ menu("area",["Iraq",...areas],"Dhi Qar");
+ menu("future",futures,"central",id=>t("f_"+id));
+ menu("first",Object.keys(model.plans),"restore",pathName);
+ menu("second",Object.keys(model.plans),"industry",pathName);
+ menu("metric",fields,"access_pct",key=>t(key==="time_h"?"timeShort":key));
+ menu("mapBy",mapFields,"cvi");
+ menu("project",Object.keys(options),"water",projectName);
+ $("years").setAttribute("aria-label",t("year"));
+ initMap();
+ draw();
+}
+function saveBrief(){
+ const area=selected(),chosen=$("project").value;
+ const lines=[t("title"),[area,$("future").value,...selectedPaths].join(" / "),t(area)+" · "+futureName(),t("intro"),"",t("profile"),t("evidence")];
+ const iso=value=>"\u2066"+value+"\u2069";
+ const line=(key,val)=>lines.push(key+"    "+val);
+ for(const key of placeFields(area,[...facts,...assets])){
+  const value=placeDetail(area,key);
+  line(t(key)+" · "+t(value===null?"missing":evidenceType(key)),value===null?"—":iso(value));
+ }
+ lines.push(t(area==="Iraq"?"countryNote":"placeNote"),t("proxies"),$("coverage").textContent,"",t("finance"));
+ for(const item of funding())line(...item);
+ lines.push(t("ceiling"),"",t("priorities"),t("prioritiesNote"),t("phasing"),t("areaLimit"),t("iraqLimit"));
+ selectedPaths.forEach((p,i)=>{
+  lines.push((i?"B":"A")+" · "+pathName(p));
+  if(p!=="hold")line(t("shared"),fmt(model.designs[p].shared*100,"shared_pct"));
+  lines.push("  "+(model.plans[p].map(key=>model.designs[p].start[key]+" · "+projectName(key)).join(" / ")||t("holdNote")));
+ });
+ lines.push("",t("require")+" · "+projectName(chosen),t("unitNote"));
+ for(const item of projectFields(chosen))line(...item);
+ lines.push("",t("simulated"),t("timing"),t("accessNote"),t("caveat"),t("bars"));
+ for(const place of new Set([area,"Iraq"])){
+  for(const year of years){
+   const pair=query(place,year);
+   lines.push("",t(place)+" · "+year);
+   for(const [label,key] of [["most",projectName],["limit",v=>t("limit_"+v)]]){
+    line(t(label),"A "+key(pair[0][label])+"   B "+key(pair[1][label]));
+   }
+   for(const key of new Set(place==="Iraq"?[...fields,...grain,...fiscal]:[...fields,...grain])){
+    const data=pair.map((row,i)=>iso((i?"B ":"A ")+fmt(row[key],key)));
+    line(t(key),data.join("    ")+"    "+t("delta")+" "+iso(fmt(delta(pair,key),key,true)));
+   }
+  }
+ }
+ lines.push("",t("sensitivity"),t("variants"),$("stressTitle").textContent);
+ const field=$("metric").value;
+ for(const future of futures){
+  const values=query(area,currentYear,future).map((row,i)=>iso((i?"B ":"A ")+fmt(row[field],field)));
+  line(t("f_"+future),values.join("    "));
+ }
+ lines.push("",t("foodNote"),t("debtNote"),t("fitNote"),t("safety"),t("translation"),document.querySelector("#caveats a").href,"");
+ const a=node(document.body,"a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+ a.download=["iraq",area.replaceAll(" ","-"),$("future").value,...selectedPaths,$("lang").value].join("-")+".txt";
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$("lang").onchange=translate;
+$("save").onclick=saveBrief;
+$("local").onclick=()=>choose(lastArea);
+$("country").onclick=()=>choose("Iraq");
+$("area").onchange=()=>choose(selected());
+$("future").onchange=draw;
+$("metric").onchange=()=>{$("mapBy").value="mapped";draw();};
+$("mapBy").onchange=drawMap;
+$("project").onchange=project;
+choices.forEach((key,i)=>$(key).onchange=()=>{
+ const other=$(choices[1-i]);
+ if(other.value===$(key).value)other.value=selectedPaths[i];
+ draw();
+});
+years.forEach(year=>button($("years"),year,()=>{currentYear=year;draw();}));
+translate();
+</script>
+</body>
+</html>

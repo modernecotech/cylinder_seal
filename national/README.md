@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+**[Explore Iraq’s development atlas](atlas/)**. Select a place and compare how investment changes access, livelihoods, water use and cultural and habitat conditions through 2051. [Save the offline map](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/atlas/index.html) in English, العربية or کوردیی سۆرانی. The [four-page report](atlas/output/pdf/iraq-atlas.pdf) shows who gains and who gives something up across 36,864 simulated cases.
+
 **Who gets the time saved by automation?** [Compare two hypothetical Iraqs](society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
 
 **Which investments can run together when money, workers, water and electricity are scarce?** The model follows Iraq’s economy from 2027 to 2051. Compare ordinary public commitments with changes to investment, retained earnings, debt and the allocation of tax receipts. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
@@ -17,6 +19,7 @@
 
 | Study | What changes | What to inspect |
 |---|---|---|
+| [Place and investment](atlas/) | 18 reporting areas, eight public pathways and 3,072 spatial designs across 12 futures | [Local evidence](atlas/REGISTER.md) · [Matched changes](atlas/experiments.csv) |
 | [Ownership and secure time](society/) | 3,072 economic designs across 12 futures, with four separate fiscal failures | [Illustrated brief](society/output/pdf/iraq-society.pdf) · [Trade-offs](society/comparison.csv) |
 | [Service funding](services/) | 6,192 runs testing per-person payments, capital cancellations, staff and debt | [Four-page report](services/output/pdf/iraq-services.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/services/index.html) |
 | [Household accounts](household/) | 5,160 cases comparing survey coverage, separate savings and transfer rules | [Four-page report](household/output/pdf/iraq-household.pdf) · [Three-language comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) |
