@@ -1,5 +1,7 @@
 # How much of your week is your own?
 
+**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
+
 **[Download the interactive comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html)** and open the file offline. Compare two or three arrangements in English, العربية or کوردیی سۆرانی. Choose a future, inspect households and areas, then save a brief. Arabic and Sorani need local review.
 
 **In one rapid automation experiment, two hypothetical Iraqs deliver the same amount of market work by 2051. People have 19.79 secure hours a week in one and 31.17 in the other.** Shared returns help lower-income adults, but the change costs owners income and the service programme uses more water. The two economies deliver different amounts during the transition.

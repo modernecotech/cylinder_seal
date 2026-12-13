@@ -1,5 +1,7 @@
 # Iraq’s development atlas
 
+**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
+
 **[Save the interactive atlas and open it offline](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/atlas/index.html)** in English, العربية or کوردیی سۆرانی. Choose a place on the map, compare two programmes, then change the year or the external conditions. The reader works without a server. It includes a text download of the comparison. Arabic and Sorani translations await local review.
 
 [Four-page illustrated report](output/pdf/iraq-atlas.pdf) · [Local evidence](REGISTER.md) · [Programme requirements](opportunities.csv) · [Change one assumption](experiments.csv) · [3,072 designs](comparison.csv) · [Model and replay](METHODS.md)

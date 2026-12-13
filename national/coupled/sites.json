@@ -1,0 +1,64 @@
+{
+  "terms_status": "Assumed per block. Rounded examples adapted from atlas/opportunities.csv. See REGIONS.md for units, coverage and differences.",
+  "terms": {
+    "Baghdad": {
+      "power": 0.48, "water": 0.0058, "hours": 82000, "upkeep": 1.03,
+      "build_h": 28500, "cost": 6.0,
+      "trades": {"civil": 15000, "electrical": 7500, "cultural": 6000}
+    },
+    "Nineveh": {
+      "power": 0.38, "water": 0.0005, "hours": 6000, "upkeep": 0.085,
+      "build_h": 5500, "cost": 0.8,
+      "trades": {"civil": 2000, "mechanical": 2500, "electrical": 1000}
+    },
+    "Dhi Qar": {
+      "power": 0.09, "water": 0.326, "hours": 13500, "upkeep": 0.17,
+      "build_h": 12000, "cost": 2.1,
+      "trades": {"waterworks": 6000, "habitat": 3500, "cultural": 2500}
+    }
+  },
+  "sites": {
+    "Baghdad": {
+      "project": "Transport-linked care centres and literary rooms",
+      "evidence": {
+        "proposed_network": "../inputs/rail.json",
+        "literature_2015": "https://www.unesco.org/en/creative-cities/baghdad",
+        "participation_barriers": "https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40arabstates/%40ro-beirut/documents/publication/wcms_916523.pdf#page=69"
+      },
+      "unknown": {"available_sites": null, "attendance": null, "round_trip_saving_min": null, "repair_orders": null},
+      "assumed": {
+        "places": 1000, "days": 220, "daily_hours": 3,
+        "linked_share": 0.3, "round_trip_saving_min": 12,
+        "culture": {"opening_jobs": 65, "due_per_year": 95, "jobs_per_block": 1, "visits_per_job": 240}
+      }
+    },
+    "Nineveh": {
+      "project": "Rehabilitation of wheat handling at existing mills",
+      "evidence": {
+        "harvest_estimates_2024": "../atlas/production.csv",
+        "agriculture_tables_2_to_5": "https://ihsa.gov.iq/ar/DynamicPage/Menu/62",
+        "mill_study_2020": "https://magrj.uomosul.edu.iq/index.php/magrj/article/view/57593"
+      },
+      "unknown": {"available_mills": null, "current_mill_losses": null, "contracted_t": null, "additional_haul_usd_per_t": null},
+      "assumed": {
+        "capacity_t": 5000, "contract_share": 0.5, "irrigation_power": 0.55, "heat_power": 0.35,
+        "loss_before": 0.07, "loss_after": 0.025, "value_usd_per_t": 210,
+        "remote_share": 0.65, "haul_usd_per_tkm": 0.09
+      }
+    },
+    "Dhi Qar": {
+      "project": "Hammar Marsh stewardship and Al-Mudhif craft",
+      "evidence": {
+        "ramsar_id": "2242",
+        "designation_2014": "https://rsis.ramsar.org/RISapp/files/RISrep/IQ2242RIS_1509_en.pdf#page=5",
+        "registered_area_ha": "../atlas/sites.json",
+        "craft_2023": "https://ich.unesco.org/en/RL/traditional-craftsmanship-of-the-mudhif-building-01950"
+      },
+      "unknown": {"inundated_ha": null, "eligible_ha": null, "healthy_ha": null, "seasonal_inflow_mm3": null, "connectivity_pct": null, "repair_orders": null},
+      "assumed": {
+        "treatment_ha": 400, "opening_healthy_share": 0.35,
+        "culture": {"opening_jobs": 48, "due_per_year": 60, "jobs_per_block": 1, "visits_per_job": 72}
+      }
+    }
+  }
+}

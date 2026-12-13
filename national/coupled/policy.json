@@ -1,0 +1,142 @@
+{
+  "defaults": {
+    "budget_m": 550,
+    "service_m": 0,
+    "start": 2027,
+    "train": 2027,
+    "feeders": 2027,
+    "service_ramp": 18,
+    "loan_share": 0.2,
+    "rate": 0.04,
+    "term": 9,
+    "credit_m": 550,
+    "ownership": 0.5,
+    "basket": 1860,
+    "survival": 0.72,
+    "pressure": 0.03,
+    "withholding": 0.08,
+    "capacity": 1,
+    "power_share": 0.03,
+    "water_share": 0.025,
+    "transfer": 0.72,
+    "automation": 0.25,
+    "retire_share": 0.04,
+    "legacy_yield": 0.04,
+    "energy_loss_m": 0.18,
+    "water_loss_m": 0.5,
+    "allocation": "population",
+    "training_lag": 2,
+    "training_m": 7,
+    "efficiency": 1,
+    "blocks": {
+      "Baghdad": 150,
+      "Nineveh": 150,
+      "Dhi Qar": 150
+    },
+    "starts": {},
+    "budget_path": {},
+    "prices": "fixed",
+    "priority": "maintenance",
+    "condition": 0.7,
+    "utilisation": 0.8,
+    "qualified": 0.7,
+    "contractible": 0.06,
+    "recovery": 0.55,
+    "processing_yield": 0.75,
+    "marginal_imports": 0.4
+  },
+  "cases": {
+    "reference": {
+      "budget_m": 0,
+      "blocks": {}
+    },
+    "baghdad": {
+      "blocks": {
+        "Baghdad": 150
+      },
+      "train": null,
+      "feeders": null
+    },
+    "food": {
+      "blocks": {
+        "Nineveh": 150
+      },
+      "train": null,
+      "feeders": null
+    },
+    "marsh": {
+      "blocks": {
+        "Dhi Qar": 150
+      },
+      "train": null,
+      "feeders": null
+    },
+    "linked": {
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "late": {
+      "train": 2038,
+      "feeders": 2038,
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "private": {
+      "ownership": 0,
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "shared": {
+      "ownership": 1,
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "expansion": {
+      "budget_m": 12500,
+      "service_m": 11800
+    },
+    "cheaper": {
+      "basket": 1350,
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "dearer": {
+      "basket": 2148.88,
+      "budget_m": 2200,
+      "service_m": 1600
+    },
+    "freeze": {
+      "budget_path": {
+        "2033": 0,
+        "2036": 2200
+      },
+      "budget_m": 2200,
+      "service_m": 1600
+    }
+  },
+  "lives": {
+    "Baghdad": 12,
+    "Nineveh": 9,
+    "Dhi Qar": 8,
+    "feeder": 15
+  },
+  "foreign": {
+    "Baghdad": 0.26,
+    "Nineveh": 0.42,
+    "Dhi Qar": 0.16
+  },
+  "tonnes": {
+    "steel": {
+      "Baghdad": 22,
+      "Nineveh": 13,
+      "Dhi Qar": 4,
+      "feeder": 23
+    },
+    "cement": {
+      "Baghdad": 100,
+      "Nineveh": 24,
+      "Dhi Qar": 6,
+      "feeder": 18
+    }
+  }
+}

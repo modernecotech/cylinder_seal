@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+**[Follow one local investment through Iraq’s national accounts](coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
+
 **[Explore Iraq’s development atlas](atlas/)**. Select a place and compare how investment changes access, livelihoods, water use and cultural and habitat conditions through 2051. [Save the offline map](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/atlas/index.html) in English, العربية or کوردیی سۆرانی. The [four-page report](atlas/output/pdf/iraq-atlas.pdf) shows who gains and who gives something up across 36,864 simulated cases.
 
 **Who gets the time saved by automation?** [Compare two hypothetical Iraqs](society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.

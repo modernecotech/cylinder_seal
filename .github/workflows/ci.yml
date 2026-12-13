@@ -59,6 +59,33 @@ jobs:
           cargo test --locked -p cs-tests --test spec_06_merchant_tiers --test spec_19_ubi_distribution --test spec_23_tier_policy_enforcement
           cargo run --locked --quiet -p cs-policy --example payment_scenarios -- 20 75 | diff -u docs/data/payment-scenarios.csv -
 
+  coupled-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: national
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Reconcile the same orders, 18 areas and households in 4,608 pathways
+        run: |
+          python3 -m pip install duckdb==2.0.1
+          python3 -B -m unittest discover -s coupled
+          python3 -B -m coupled.public --check
+          python3 -B -m coupled.explore --check
+          python3 -B -m coupled.analysis --check
+          python3 -B -m coupled.search --jobs 2 --check
+          python3 -B -m coupled --design 94fd49a2c6f1 --future central --verify
+          python3 -B -m coupled.receipt --check
+
   atlas-replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
