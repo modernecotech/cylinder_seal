@@ -10,13 +10,12 @@ The model starts with [people and regional capabilities](atlas/REGISTER.md), [na
 
 | Question | Compare |
 | --- | --- |
-| What could be developed? | Continuation and diversified investment. Inspect dates from Basra, road material from Baghdad and stays in Babil. |
-| Would machines change the business? | Diversified investment and private automation. Compare price, units sold, payroll and electricity. |
-| Who owns the gains and losses? | Keep automation fixed. Compare private investors, a citizen fund and a cooperative. Inspect cash income and closing equity separately. |
-| Can essential commitments continue? | Select the combined shock and move from 2030 to 2051. Check closures, arrears, public debt and service access. |
-| When does infrastructure help? | Compare the same investment under reference conditions and lower grid losses. Inspect customers and exports. The improvement itself has no modelled construction cost. |
+| What could be developed? | Compare continuation and linked investment. Inspect the milk and date orders that support freight handling in Anbar. |
+| Who gains from machines? | Move from linked investment to private automation, then switch to the citizen fund. Check wages, ownership, claims and time. |
+| Who carries the transition? | Add income protection. Compare 2028 with 2033. Then add services and check the public works forgone. |
+| What can fail? | Check closures and arrears after the oil, orders and drought shock. Test equipment disruption separately. |
 
-The [worked example](development/) follows investment, customers, profit and benefits. The [methods](development/METHODS.md) distinguish measured inputs from assumptions. [Annual results](development/annual.csv) and [business accounts](development/enterprises.csv) supply the numbers.
+The [worked example](development/) connects the [national results](development/national.csv) to [each business](development/network.csv). The [methods](development/METHODS.md) explain the assumptions. The same reader also preserves **Three businesses**, the original comparison including cooperatives and the uncosted grid sensitivity. Each comparison has its own baseline.
 
 ## Reproduce the comparison
 
@@ -24,9 +23,9 @@ Use Python 3.13 in this directory. No network or external package is required fo
 
 ```sh
 python3 -B .
-python3 -B -m development --future grid --year 2035
-python3 -B -m development --plan cooperative --future shock --year 2030
-python3 -B -m unittest development.test_development
+python3 -B -m development --future chips --year 2036
+python3 -B -m development --plan inclusive --future shock --year 2030
+python3 -B -m unittest development.test_development development.test_network
 python3 -B -m development --check
 ```
 

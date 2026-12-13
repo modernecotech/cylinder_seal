@@ -1,0 +1,29 @@
+{
+  "plans": {
+    "baseline": {"name":"Continuation", "owner":null, "automation":0, "tasks":null, "replacement":0, "services":"fixed"},
+    "linked": {"name":"Linked investment", "owner":"private", "automation":0, "tasks":null, "replacement":0, "services":"fixed"},
+    "machines": {"name":"Automation · private", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0, "services":"fixed"},
+    "shared": {"name":"Automation · citizen fund", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0, "services":"fixed"},
+    "protected": {"name":"Fund + income protection", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"fixed"},
+    "inclusive": {"name":"Fund + protection + services", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited"}
+  },
+  "policy": {
+    "credit":450, "equity":850, "loan":0.35, "term":6, "buffer":0.14, "retain":0.36, "rollout":10,
+    "earnings_share":0.60, "hours":1600, "seed":160, "overlap":5, "mass_per_fx":25,
+    "rival_payroll":0.24, "rival_margin":0.10,
+    "basket":1860, "travel":4, "care_hours":1100,
+    "habitat_area":12000, "healthy":6000, "annual_loss":0.024, "survival":0.67, "cost_ha":1900,
+    "culture":{"opening_jobs":360, "due_per_year":48, "jobs_per_block":120, "visits_per_job":80}
+  },
+  "public": {"public_m":400, "contract_share":0.48, "import_cap_m":620, "credit_cap_m":1200},
+  "mix": {"grid":0.45, "solar":0.30, "college":0.15, "water":0.10},
+  "lines": [
+    {"id":"dates","area":"Basra","title":"Date packing","unit":"tonnes","buyers":590000,"foreign":0.55,"price":680,"normal_cost":240,"input_cost":165,"imported":0.18,"plant":140,"places_per_unit":0,"import_market":0.12,"haul":0.7,"stewardship":0,"elasticity":0.65},
+    {"id":"dairy","area":"Nineveh","title":"Milk chilling","unit":"tonnes","buyers":1120000,"foreign":0.08,"price":545,"normal_cost":345,"input_cost":304,"imported":0.12,"plant":180,"places_per_unit":0,"import_market":0.56,"haul":0.45,"stewardship":0,"elasticity":0.85},
+    {"id":"freight","area":"Anbar","title":"Freight handling","unit":"tonnes","buyers":0,"foreign":0,"price":72,"normal_cost":30,"input_cost":18,"imported":0.3,"plant":32,"places_per_unit":0,"import_market":0,"haul":0,"stewardship":0,"elasticity":0},
+    {"id":"digital","area":"Erbil","title":"Business software","unit":"users","buyers":1210000,"foreign":0.41,"price":745,"normal_cost":218,"input_cost":147,"imported":0.44,"plant":260,"places_per_unit":0,"import_market":0.65,"haul":0,"stewardship":0,"elasticity":1.2},
+    {"id":"care","area":"Diyala","title":"Childcare","unit":"place years","buyers":132000,"foreign":0,"price":4900,"normal_cost":2010,"input_cost":770,"imported":0.12,"plant":175,"places_per_unit":0,"import_market":0,"haul":0,"stewardship":0,"elasticity":1},
+    {"id":"aggregate","area":"Baghdad","title":"Recycled road base","unit":"tonnes","buyers":1400000,"foreign":0,"price":54,"normal_cost":22,"input_cost":15,"imported":0.22,"plant":42,"places_per_unit":0,"import_market":0.28,"haul":0,"stewardship":1,"elasticity":0.3},
+    {"id":"tourism","area":"Babil","title":"Heritage stays","unit":"nights","buyers":1480000,"foreign":0.36,"price":268,"normal_cost":103,"input_cost":69,"imported":0.15,"plant":185,"places_per_unit":0.025,"import_market":0.10,"haul":0,"stewardship":2,"elasticity":0.9}
+  ]
+}

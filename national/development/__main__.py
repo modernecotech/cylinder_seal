@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from . import ROOT, SPEC, run
+from . import NETWORK, ROOT, SPEC, integrated, run
 from .publish import annual, files
 
 
@@ -12,8 +12,10 @@ def main(args=None):
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--build", action="store_true", help="regenerate the full comparison")
     action.add_argument("--check", action="store_true", help="verify the saved comparison")
-    action.add_argument("--plan", choices=SPEC["plans"], help="print one national year as JSON")
-    parser.add_argument("--future", choices=SPEC["futures"], default="central")
+    action.add_argument(
+        "--plan", choices=NETWORK["plans"] | SPEC["plans"], help="print one national year as JSON"
+    )
+    parser.add_argument("--future", choices=NETWORK["futures"] | SPEC["futures"], default="central")
     parser.add_argument("--year", type=int, default=2051)
     opts = parser.parse_args(args)
     if opts.check or opts.build:
@@ -28,8 +30,12 @@ def main(args=None):
         return
     if not 2027 <= opts.year <= 2051:
         parser.error("year must be in 2027–2051")
+    original = opts.plan in SPEC["plans"] or (not opts.plan and opts.future == "grid")
+    spec, simulate = (SPEC, run) if original else (NETWORK, integrated)
+    if opts.future not in spec["futures"]:
+        parser.error("this future is unavailable for the selected comparison")
     if opts.plan:
-        result = run(opts.plan, opts.future)
+        result = simulate(opts.plan, opts.future)
         row = list(annual(result))[opts.year - 2027]
         projects = [r for r in result.get("projects", []) if r["year"] == opts.year]
         print(
@@ -40,11 +46,23 @@ def main(args=None):
             )
         )
         return
-    print(f"Iraq · {opts.year} · {SPEC['futures'][opts.future]['name']} · conditional simulation")
+    print(f"Iraq · {opts.year} · {spec['futures'][opts.future]['name']} · conditional simulation")
+    if not original:
+        print(
+            "Annual USD per lower-income resident. Trade and payouts in millions. Access covers public services."
+        )
+        print(f"{'Plan':<31} {'Lower group':>12} {'Trade':>10} {'Payouts':>10} {'Access':>8}")
+        for key, plan in spec["plans"].items():
+            row = list(annual(simulate(key, opts.future)))[opts.year - 2027]
+            print(
+                f"{plan['name']:<31} {row['low']:12.2f} {row['trade_change']:10.2f}"
+                f" {row['payouts']:10.2f} {row['access']:8.1%}"
+            )
+        return
     print("Constant USD. Lower group income per person. Other columns in millions for new firms.")
     print(f"{'Plan':<28} {'Lower group':>12} {'Wages':>9} {'Exports':>9} {'Tax':>8} {'Payouts':>9}")
-    for key, plan in SPEC["plans"].items():
-        row = list(annual(run(key, opts.future)))[opts.year - 2027]
+    for key, plan in spec["plans"].items():
+        row = list(annual(simulate(key, opts.future)))[opts.year - 2027]
         print(
             f"{plan['name']:<28} {row['low']:12.2f} {row['wages']:9.2f} {row['exports']:9.2f}"
             f" {row['tax']:8.2f} {row['dividend']:9.2f}"

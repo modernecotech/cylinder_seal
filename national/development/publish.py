@@ -10,7 +10,7 @@ from engine import NATIONAL
 from engine.geography.register import register
 from inputs.transition import require
 
-from . import ROOT, SPEC, run
+from . import NETWORK, ROOT, SPEC, integrated, run
 
 
 def annual(result):
@@ -51,7 +51,7 @@ def annual(result):
                 "water",
             )
         }
-        yield dict(
+        row = dict(
             year=year["year"],
             **sums,
             operating_income=sums["wages"] + sums["profit"] + sums["interest"],
@@ -76,6 +76,45 @@ def annual(result):
             closures=sum(r["status"] == "closed" for r in projects),
         )
 
+        if "development" in year:
+            row.update(year["development"])
+            for name in (
+                "internal",
+                "new_demand",
+                "replaced",
+                "displaced_sales",
+                "rival_wages",
+                "rival_profit",
+                "rival_tax",
+                "foreign_haul",
+                "local_haul",
+            ):
+                row[name] = fsum(r[name] for r in projects)
+            row.update(
+                final_sales=row["sales"] - row["internal"],
+                trade_change=row["exports"]
+                + row["replaced"]
+                - row["imports"]
+                - row["task_imports"],
+                net_income=row["operating_income"] - row["rival_wages"] - row["rival_profit"],
+                direct_tax=row["tax"] - row["rival_tax"] + row["task_tax"],
+                payouts=row["dividend"] + row["task_return"],
+                paid_low=row["distributions_low"] + row["task_return_low"],
+                low_spent=homes[0]["actual_usd_person"],
+                high_spent=homes[2]["actual_usd_person"],
+                unmet=year["household_gap"],
+                spending=year["actual_spending"],
+                public_works=year["ceiling"] - year["legacy"],
+                capital=year["committed"],
+                services=year["funded_extra_m"],
+                cancelled=year["cancelled_m"],
+                value_added=year["va"],
+                national_imports=year["fx"],
+                national_exports=year["exports"],
+                total_protection=year["protection"] + row["compensation"],
+            )
+        yield row
+
 
 def encode(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
@@ -90,25 +129,33 @@ def table(rows):
     return stream.getvalue().encode()
 
 
-def files():
+def comparison(spec, simulate):
     scenarios = {}
     accounts, enterprises = [], []
-    for future in SPEC["futures"]:
+    for future in spec["futures"]:
         scenarios[future] = {}
-        for plan in SPEC["plans"]:
-            result = run(plan, future)
+        for plan in spec["plans"]:
+            result = simulate(plan, future)
             series = list(annual(result))
             firms = result.get("projects", [])
             scenarios[future][plan] = dict(years=series, firms=firms)
             for target, rows in ((accounts, series), (enterprises, firms)):
                 target.extend(dict(future=future, plan=plan, **r) for r in rows)
-    areas = {line["area"] for line in SPEC["lines"]}
+    return dict(spec=spec, scenarios=scenarios), accounts, enterprises
+
+
+def files():
+    original, accounts, enterprises = comparison(SPEC, run)
+    national, years, operators = comparison(NETWORK, integrated)
+    areas = {line["area"] for line in SPEC["lines"] + NETWORK["lines"]}
     fields = ("residents", "grid_hours_day", "large_establishments", "heritage")
     evidence = {r["id"]: {k: r[k] for k in fields} for r in register() if r["id"] in areas}
-    bundle = encode(dict(spec=SPEC, scenarios=scenarios, evidence=evidence))
+    bundle = encode(dict(**original, national=national, evidence=evidence))
     bundle = bundle.replace("<", "\\u003c")
     html = (ROOT / "template.html").read_text().replace("@@BUNDLE@@", bundle)
     outputs = {
+        "national.csv": table(years),
+        "network.csv": table(operators),
         "annual.csv": table(accounts),
         "enterprises.csv": table(enterprises),
         "index.html": html.encode(),
@@ -119,6 +166,14 @@ def files():
         *(NATIONAL / "inputs").glob("*"),
         *ROOT.glob("*.py"),
         ROOT / "assumptions.json",
+        ROOT / "network.json",
+        NATIONAL / "engine/technology/tasks.json",
+        *(NATIONAL / f"{study}/design.json" for study in ("household", "services", "society")),
+        NATIONAL / "society/futures.json",
+        NATIONAL / "adaptive/worlds.json",
+        NATIONAL / "adaptive/plans.json",
+        NATIONAL / "coupled/sites.json",
+        NATIONAL / "coupled/policy.json",
         ROOT / "template.html",
         ROOT / "published.json",
         NATIONAL / "choices/design.json",
@@ -126,7 +181,9 @@ def files():
         *(NATIONAL / "atlas").glob("*.json"),
     ]
     receipt = dict(
-        contract="iraq.development/1",
+        contract="iraq.development/2",
+        national_years=len(years),
+        linked_enterprise_years=len(operators),
         years=len(accounts),
         enterprise_years=len(enterprises),
         sources={

@@ -22,7 +22,7 @@ def sources():
         *sorted(ROOT.glob("*.py")),
         *(
             ROOT / x
-            for x in ("template.html", "settings.json", "tasks.json", "pinned.json")
+            for x in ("template.html", "settings.json", "pinned.json")
         ),
     ]:
         files["transition/" + file.name] = digest(file)

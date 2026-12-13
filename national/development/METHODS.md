@@ -1,22 +1,69 @@
 # Reproduce the development comparison
 
-Run from `national/` with Python 3.13 and the standard library. The [reader](README.md) and both CSV files come from the same calculations. No network is required.
+Run from `national/` with Python 3.13 and the standard library. The [reader](README.md) and all four CSV files come from the same calculations. No network is required.
 
 ```sh
-python3 -B -m development --plan diversify --future central --year 2028
+python3 -B -m development --plan inclusive --future central --year 2028
 python3 -B -m development --check
-python3 -B -m unittest development.test_development
+python3 -B -m unittest development.test_development development.test_network
 ```
 
-Edit a working copy of [assumptions.json](assumptions.json) to change investment sizes, potential customers, funding or ownership. Use `python3 -B -m development --build` to replace the generated files in that copy. Check the accompanying prose against new assumptions before publication. The saved [receipt](receipt.json) records source and output hashes. [Published fingerprints](published.json) preserve the output fields of 13 earlier release records at commit `571ff11`. The tests compare those fields independently of changes to source hashes. The original study checks still verify their tables.
+Edit a working copy of [network.json](network.json) or [the original assumptions](assumptions.json) to change investment sizes, potential customers, funding or ownership. Use `python3 -B -m development --build` to replace the generated files in that copy. Check the accompanying prose against new assumptions before publication. The saved [receipt](receipt.json) records source and output hashes. [Published fingerprints](published.json) preserve the output fields of 13 earlier release records at commit `571ff11`. The tests compare those fields independently of changes to source hashes. The original study checks still verify their tables. The two original development CSVs also have byte-level checks against commit 71cacd0.
 
-## Scope and evidence
+## Linked economy
+
+[Six plans](network.json) share the same 2027–2051 monthly national accounts, population path, ordinary payments, pensions, protected salaries and proposed Baghdad railway. Each plan runs from a fresh opening state. The [industry recipes](../inputs/industries.csv), [regional register](../atlas/REGISTER.md) and [national anchors](../inputs/anchors.json) supply starting conditions. Enterprise scale, locations, customers, responses, funding, technology and site effects are assumptions. The model represents seven proposed businesses in seven governorates. It does not estimate an economy-wide equilibrium.
+
+### Follow the interventions
+
+| Plan key | Change from previous row |
+| --- | --- |
+| baseline | Separate national household balances for three income groups, fixed service rule, no additional projects. All six plans switch off the earlier office AI intervention. |
+| linked | Seven private businesses and up to $400m each year redirected from existing investment. The public bids target grid improvements, solar, college and water with weights 45%, 30%, 15% and 10%. Training, overlap, maintenance and income protection compete for this allowance. Unused amounts stay with ordinary works. |
+| machines | Leased machinery at the entrants and purchased task equipment on part of existing private payroll. |
+| shared | Beneficial interests in the new firms, including losses, and task distributions pass from higher-income investors to residents in equal shares per person. No purchase price or separate government grant accompanies this assumed transfer. |
+| protected | Temporary payments take priority over task distributions. |
+| inclusive | The [service rule](../engine/public_services.py) redirects up to 15% of ordinary investment remaining after the public programme and rail, targeting the opening service budget per resident. Only funded additions support jobs. Cancelled construction reduces employment and imports. |
+
+Reference conditions use the ordinary drivers. The oil, orders and drought shock uses the same 2030–35 reductions as the earlier comparison below. The equipment disruption uses the [chips path](../adaptive/worlds.json) only for the task supplier. From 2031 physical equipment costs 45% of its reference price. From 2036 standard chips are unavailable, parts availability is 75% and software availability 5%. Substitution and offline work remain possible.
+
+### Capital, demand and displacement
+
+[Household balances](../engine/wallets.py) use the matched survey basis excluding imputed rent from both income and spending and counting 40% of transfers within coverage. The initial $3,200m in savings is allocated by opening income. The higher group starts with about $1,079.41m. One subscription round precedes January spending. Entry requires an individually profitable trial, available bank funding, equity and equipment. At most $850m can enter plant equity and $450m can enter the enterprise loan facility. The separate task reserve takes $160m when selected. A subscription reduces liquid reserves dollar for dollar without reducing current earnings. Each group spends receipts and its own remaining savings. Spending above available cash goes unmet. The large unresolved survey gap is a coverage problem, so its level should not be read as observed deprivation or a shock to national GDP.
+
+The common firm equations below apply with these changes.
+
+- The original loan fraction, buffer, interest, tax, depreciation and reinvestment rules continue. After launch only retained funds buy more plant. Existing programmes take priority for equipment, then task orders, then firms in the listed order. The task supplier draws on remaining technical hours, currency and port capacity at an assumed 25 tonnes per $1m imported. Plant imports share the remaining currency and port capacity. The annual equipment allowance is $620m. Firms share national electricity and water availability with the task supplier.
+- The dates and dairy businesses buy handling for 70% and 45% of sold tonnes respectively at $72 per tonne. Anbar allocates available capacity proportionally. An imported service covers any shortfall at the same price. The freight bill is inside the buyers’ supply costs. Apply the other import share to supplies after removing that bill. Domestic handling cancels in consolidated sales. It earns no additional import-replacement credit. The hub tests entry against trial volumes, then trades against realised orders.
+- Each final seller multiplies domestic demand by the benchmark-to-quote price ratio raised to its own elasticity. Together with the income term this gives response factor R. The assumed additional fraction of realised domestic sales is max(0, 1 − 1/R). This proportional attribution holds market growth and the external shock fixed. It measures a change in the product mix within existing spending. The line’s assumed import share of the previous market splits the remaining sales between avoided imports and displaced Iraqi sales.
+- Each displaced dollar removes $0.24 in rival wages and $0.10 in profit, including $0.015 of tax. Lost pay reduces employment at the common $8,700 wage and flows through group receipts. Rival after-tax losses reduce retained profit only. Prior firms’ prices, financing, inputs, entry and exit are outside this approximation. Full import replacement at the entrant price and fully incremental exports are optimistic assumptions. No second credit is given for domestic sales.
+
+### Payment for tasks and time
+
+The entrants retain the original ten-year lease ramp. [Work](../engine/development/work.py) applies the [twelve-task calculation](../engine/technology/tasks.py) separately to 60% of opening private earnings left after salary, pensions and covered transfers. This fixed $1,430m tranche represents roughly 164,400 full-year jobs at 1,600 hours each. It assumes no overlap with displaced suppliers, public work or entrants. The near profile allows every eligible hour to qualify. Delivery lags, review, error, outages, equipment retirement, electricity, water and cash limit realised savings. The supplier pays for operation and then orders from opening cash. Setup and support hours are paid work and are already in supplier costs.
+
+Saved payroll first refills the reserve up to estimated replacement cost. Tax takes 15% of what remains. The [temporary replacement rule](../engine/technology/tasks.py) requests 80% of the difference between current lost payroll and the lowest loss in the current and five preceding years, using available history. Payments cannot exceed after-tax cash. Other task returns go to the selected owners. This is a claim on a cash stream. Only enterprise equity includes a book claim on plant. The reserve earns no interest and equipment has no resale value in the comparison.
+
+The [monthly ledger](../finance.py) posts wages net of displaced work, owner distributions, temporary payments, taxes, credit and trade once. Compensation follows the same access weights as lost wages. [Household incidence](../engine/contracts/living.py) reuses settled annual income and employment, splitting carers out of the middle group. It adds no new money. Each additional childcare place supports 1,100 hours of care. Weekly time uses 77 personal hours, four travel hours and the inherited 14-hour paid-work reference across all adults. The voluntary estimate takes 42% of net saved task hours after support work and divides by adult weeks. It is a subset of time released, never added to free time. The security index weights basket affordability, national service access and unmet care. The annual $1,860 basket adjusts for dependants. These are illustrative averages. No individual’s preferences, health outcome or actual access is measured.
+
+### Public value and table units
+
+- Each sold heritage night pays $2 for maintenance in addition to the class contribution. The [heritage calculation](../engine/contracts/places.py) starts with 360 jobs due and adds 48 a year. Each $1m supports 120 jobs, bounded by work due. The backlog is a maintenance proxy. There is no measured monument condition or learning outcome.
+- Each tonne of road base sold pays $1 for treatment at $1,900 per equivalent hectare. A hypothetical 12,000-hectare site starts half healthy. [Habitat recovery](../inputs/habitat.py) loses 2.4% of opening healthy area each year. Last year’s treatment establishes at 67% times the inflow fraction capped at one. These costs reduce plant profits. Neither site produces additional cash.
+- [National results](national.csv) contain 450 plan-years. Financial totals are annual flows or closing stocks in constant USD millions. Income, gap and group spending are USD per person. Security, task rate, access, grid delivery and water pressure are ratios. Time outcomes are hours per adult per week, except saved and support task hours which are national annual totals. Habitat is in equivalent hectares. The reader converts chosen hours to minutes.
+- [Business accounts](network.csv) contain 2,625 operator-years. Units follow each [line](network.json). Sales outside the group exclude internal handling. Production income deducts displaced rival wages and profits from enterprise wages, interest and trading profit. Direct tax deducts displaced tax and adds task tax. Trade contribution adds exports and replaced imports, then deducts firm and task imports. These partial effects exclude other public programmes. Use national revenue, debt, value added, imports and exports to compare the wider accounts.
+
+## Earlier three-business comparison
+
+The remainder documents the 15 original paths. Their separate funding, survey, AI and grid assumptions remain fixed for reproduction. Use each comparison’s own continuation.
+
+### Scope and evidence
 
 Each scenario runs the [same monthly national accounts](../model.py) for 300 months. Continuation is the unmodified ordinary reference, including the full proposed Baghdad railway. Investment cases add an optional [portfolio](../engine/development/) to that loop. There is no additional public grant, oil allocation or new currency. Existing office automation remains in every plan.
 
 [Opening accounts](../inputs/anchors.json), [the source register](../inputs/sources.json) and [regional survey coverage](../atlas/LABOUR.md) identify the statistical inputs and dates. The [industry table](../inputs/industries.csv) supplies assumed capacity, jobs, energy, water, useful life, upkeep and equipment import shares. The [national policy](../inputs/policy.json) supplies the wage, credit rate, tax and material yields. All activity locations, project prices, demand responses, technology choices, margins and ownership arrangements below are experiments. Nothing establishes spare land, permits, funding approval or commercial viability.
 
-## Order of calculation
+### Order of calculation
 
 1. **Reserve resources.** Opening plant requests the electricity and water required for full operation. [Delivery](../delivery.py) reserves essential loads first, allocates remaining power alongside existing demand and checks process water before crediting any project benefit. The annual power fraction is multiplied by 0.75 plus 0.25 times the area's reported daily grid hours divided by 24. This local adjustment is a proxy. The entry screen sees no project rationing when the requested load is zero. Actual production waits a year and faces dispatch. Dates also depend on irrigation. Certified road material is limited by the available debris, the road buyer ceiling and a 65% qualification rate followed by 80% processing yield.
 2. **Quote and sell.** Each company faces a fixed rival price. Its quote equals the benchmark plus half the difference between variable cost per unit and the assumed normal cost. The customer pool grows 1.2% annually. Domestic orders respond to last year's group incomes relative to opening values, weighted 45%, 45% and 10%, with elasticity 0.7. Foreign orders respond to delivery reliability. The attainable share is the smaller of one and 0.65 times availability times the rival-to-offer price ratio raised to 1.4. Domestic and foreign buyers share limited supply proportionally. Other suppliers take unfilled business. The model does not estimate their profits or displacement. Domestic orders use existing demand. No unverified import substitution is credited.
@@ -26,13 +73,13 @@ Each scenario runs the [same monthly national accounts](../model.py) for 300 mon
 6. **Invest and distribute.** A profitable operator first seeks to replace wear. If orders exceed sales volume by more than 5%, it also seeks to invest 36% of after-tax profit in growth. Available cash, the buffer and equipment limits cap investment. After full replacement the operator can distribute up to 64% of after-tax profit subject to closing cash. Residual cash remains in the firm. Closing equity equals remaining plant plus cash less principal owed. Opening plant plus investment less wear and impairment determines next year's plant.
 7. **Settle nationally.** [Finance](../finance.py) spreads annual project payments evenly over twelve months. Taxes enter public receipts, loan draws and repayments affect available bank cash, wages and distributions enter household receipts, and imports and foreign sales enter the external account. Interest is bank income outside the lending cash pool. New investment, exports and imported content affect final use. Domestic sales, wages and tax are not counted again as additional GDP. Actual process loads follow available monthly power. There is no economy-wide clearing of wages, interest rates or prices.
 
-## Alternatives and risks
+### Alternatives and risks
 
 Private investors belong to the higher-income group. A citizen fund allocates equity, payouts and losses by the three national population weights, 17.5%, 62.5% and 20%. Cooperative membership allocates 48%, 48% and 4%. These are beneficial interests in the three businesses, including retained cash. The model omits voting, eligibility administration, transfers of existing national wealth and individual participation. The earlier [transition experiment](../transition/) allocates a different return stream.
 
 The grid sensitivity lowers losses from 25% to 12% by 2034. The cost of delivering that improvement is unknown. The combined shock multiplies oil receipts and crude sales by 0.78, water inflow by 0.54 and potential buyers by 0.27 for 2030–35. These are deterministic stresses with no assigned probability. A combined stress cannot identify the contribution of each cause.
 
-## Reading the tables
+### Reading the tables
 
 - [Annual](annual.csv) has one row per future, plan and year. Income and the high-minus-low gap are annual USD per person. Employment and population are people. The unpaid-month count records how often government arrears remain positive at month end. Water stress is monthly demand net of reuse divided by accessible supply, averaged over the year. Debt, revenue, oil receipts, service shortfalls, arrears, grid delivery, water stress and access describe national accounts. The remaining financial series are the additional businesses only. Operating income combines wages, interest and profit after wear before tax, a narrow measure of non-oil income. It excludes other sectors and capital losses.
 - [Enterprises](enterprises.csv) has one row per additional business each year, including closures. Amounts use constant USD millions except price in USD per unit. Units are tonnes or nights. Electricity uses GWh and water uses million cubic metres. Claims, payouts and losses are arrays in lower, middle and higher group order. Losses sum each firm's negative annual equity result before distributions, without offsetting other firms' gains. A claim is a balance, a payout is cash and a loss is a change in value.

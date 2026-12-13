@@ -197,8 +197,7 @@ class Economy:
         )
         source = income + payroll
         self.at_risk.append(source)
-        protected = min(self.at_risk[-(p["overlap"] + 1) :])
-        request = (source - protected) * p["replacement"]
+        request = tasks.replacement(self.at_risk, p["overlap"], p["replacement"])
         # The public purse advances orders. Recover invoices once, oldest first.
         cost = work["capital_m"] + work["upkeep_m"]
         due = self.outstanding + cost

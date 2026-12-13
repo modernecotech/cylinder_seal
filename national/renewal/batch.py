@@ -5,7 +5,7 @@ import csv
 import json
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from engine.programmes import PACKAGES, RENEWAL as DESIGN, RULES, simulate_policy
+from programme_cases import PACKAGES, RENEWAL as DESIGN, RULES, simulate_policy
 from math import fsum
 from pathlib import Path
 

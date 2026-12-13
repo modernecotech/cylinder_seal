@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from engine.programmes import household_case as simulate
+from programme_cases import household_case as simulate
 from household import DESIGN, RULES
 from inputs.transition import require
 from model import Data

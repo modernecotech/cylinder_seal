@@ -120,6 +120,13 @@ class Wallets:
                     self.balances[key] = d.p["household_savings_m"] * base * n / (d.income * pop * 1e6)
                 self.profile.append((key, n, income, target, p))
 
+    def subscribe(self, amount):
+        """Convert opening high-income liquid reserves to investment before spending."""
+        key = ("Iraq", GROUPS[-1])
+        require(self.year == 2027 and key in self.balances and 0 <= amount <= self.balances[key],
+                "subscription exceeds opening household reserves")
+        self.balances[key] -= amount
+
     def settle(self, month, receipts, survey):
         """Ring-fence savings. Only explicit changes in the allocation of transfers cross cells."""
         gap = draw = deposit = unmet = redirect = 0.0

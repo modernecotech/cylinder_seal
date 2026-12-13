@@ -49,6 +49,15 @@ class Portfolio:
         self.history = []
         self.rows = []
 
+    def validate(self, d):
+        require(
+            not d.p["packages"]["reference"] and "wallets" not in d.p,
+            "separate-capital comparison requires the original accounts",
+        )
+
+    def order(self, d, line, stock, args, rows, trial):
+        return operate(d, line, stock, *args)
+
     def request(self, d, age):
         self.auto = self.automation * min(1, age / self.policy["rollout"])
         power = water = 0
@@ -71,10 +80,10 @@ class Portfolio:
             recipe = d.industries[key]
             market = self.shock if 2030 <= case["year"] <= 2035 else 1
             args = (self.auto, power, water, crop, self.income, market, age)
-            row = operate(d, line, firm.stock, *args)
+            row = self.order(d, line, firm.stock, args, rows, False)
             # Buyers observe current trading conditions. New plant starts next year.
             rate = d.p["credit_rate"]
-            trial = operate(d, line, line["plant"], *args)
+            trial = self.order(d, line, line["plant"], args, rows, True)
             row["expected_profit"] = (
                 trial["sales"]
                 - trial["operating"]
@@ -126,9 +135,11 @@ class Portfolio:
         )
         return totals
 
+    def payouts(self):
+        return [fsum(row["payouts"][i] for row in self.rows) for i in range(3)]
+
     def households(self, d, population, groups):
-        payouts = [fsum(row["payouts"][i] for row in self.rows) for i in range(3)]
-        allocate(groups, payouts)
+        allocate(groups, self.payouts())
         # Buyers respond to last year's actual distribution. Lower incomes have more weight.
         cohort = list(d.p["cohorts"].values())[:3]
         weight = sum(w * b for w, b, *_ in cohort)

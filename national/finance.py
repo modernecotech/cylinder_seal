@@ -199,11 +199,22 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     projects = plan.get("projects")
     if projects:
         # All firms consolidate here. Domestic sales are within existing demand.
-        pay("plant subscriptions", "owner capital", "firms", projects["paid_in"] / 12)
+        if projects.get("integrated"):
+            # Convert liquid savings once at launch. Equity purchases are not current income.
+            if month == 1:
+                pay("plant subscriptions", "household reserves", "firms", projects["paid_in"])
+                pay("task capital", "household reserves", "task reserve", projects["seed"])
+            pay("equipment funding", "task reserve", "firms", projects["task_cost"] / 12)
+            pay("retained task receipts", "firms", "task reserve", projects["provision"] / 12)
+            pay("temporary protection", "firms", "households", projects["compensation"] / 12)
+            pay("task distributions", "firms", "households", projects["task_return"] / 12)
+        else:
+            pay("plant subscriptions", "owner capital", "firms", projects["paid_in"] / 12)
         pay("plant lending", "banks", "firms", projects["loan"] / 12)
         pay("plant principal", "firms", "banks", projects["principal"] / 12)
         pay("plant interest", "firms", "banks", projects["interest"] / 12)
-        pay("plant distributions", "firms", "households", projects["dividend"] / 12)
+        pay("plant distributions", "firms", "households",
+            (projects["dividend"] - projects.get("task_return", 0)) / 12)
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
     earned += plan.get("wage_premium", 0) / 12

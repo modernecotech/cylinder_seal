@@ -6,13 +6,15 @@
 
 Consider a date grower who can sell only during the harvest. Refrigeration and grading could help a processor reach new customers. The processor needs willing buyers and dependable electricity. Sales must cover supplies, wages, upkeep, finance and the cost of replacing equipment. If orders fall, lenders and owners can lose money.
 
-The [Iraq comparison](national/development/) tests this business alongside recycled road materials and cultural tourism. Together they require an illustrative $202 million in equipment and $28.28 million in working cash at launch. Owners supply $159.58 million and banks lend $70.70 million. The model keeps ordinary public commitments in the national accounts.
+The [Iraq comparison](national/development/) links the processor and a milk chiller to a freight hub. Software, childcare, road materials and heritage stays complete the seven proposed businesses. Higher-income households move $801.06 million from savings into equity. Banks lend $354.90 million. The automated plans also set aside $160 million from those savings for equipment across twelve tasks in existing businesses.
 
 ## Who benefits?
 
-In the reference conditions for 2051, the three businesses pay $19.05 million in wages under diversified investment and $6.20 million with private automation. Automation reduces paid work per unit. A citizen fund redirects ownership returns across the population. A cooperative concentrates them among members. Both expose beneficiaries to loss.
+The model tracks displaced suppliers alongside new sales. In 2028 under the citizen fund with protection and services, the businesses sell $637.28 million outside the group. About $326.49 million comes from customers switching away from other Iraqi suppliers. That reduces their payroll and profits.
 
-Under the assumed oil, water and demand shock, all three businesses close without the additional automation. With automation, only the visitor business survives. This difference depends on illustrative costs, demand and closure rules. It cannot establish which companies would succeed in Iraq.
+The fund assigns residents equal shares in the new businesses and a share of task returns. A temporary payment absorbs some lost earnings. In this simulation, lower-income residents still earn less than under continuation in 2028. They earn more by 2051 when the government redirects part of construction spending to services. The projected income gap between higher and lower groups also widens.
+
+Under the assumed oil, water and demand shock, five of the seven businesses close in 2030. Owners and lenders bear losses. The model cannot establish which businesses would succeed in Iraq.
 
 ## How to use the results
 

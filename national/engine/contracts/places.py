@@ -54,7 +54,7 @@ def _anchors():
 CROP, ROAD_KM, MARSH_HA = _anchors()
 
 
-def _culture(plan, state, units):
+def culture(plan, state, units):
     """Unfinished work remains due. Count visits linked to completed maintenance."""
     opening = plan["opening_jobs"] if state is None else state["backlog"]
     due = opening + plan["due_per_year"]
@@ -167,7 +167,7 @@ def update(
     plan = SITES[area]["assumed"]
     out = dict.fromkeys(FIELDS, 0.0)
     if "culture" in plan:
-        out.update(_culture(plan["culture"], state, units))
+        out.update(culture(plan["culture"], state, units))
     if area == "Baghdad":
         out.update(_care(plan, units, rail_open))
     elif area == "Nineveh":

@@ -34,7 +34,7 @@ Try **Import disruption** and **Combined shocks** before relying on a recovery i
 
 The page compares **540 distinct national paths** and displays annual measures for 2027–2051. The original 360 include the 30 capital-first paths used again in the schedule comparison. Six more schedules add 180 paths. Select **Run your own** to prepare a Python replay. Choose a parameter and add a new value or edit the JSON directly. The example buttons replace the draft edits. **Save replay commands** gives two commands for a POSIX shell. Each command includes its schedule. Draft edits override the corresponding settings in B only. Run the commands in the repository’s `national/` directory to calculate the edited path. The browser leaves the published comparison unchanged.
 
-For instance, applying `{"tasks":{"potential":1}}` to the modest plan lets all tasks qualify while keeping its adoption speed and equipment costs. A change to the external events in B means the new pair no longer shares one future. The [model settings](settings.json) and [task specifications](tasks.json) define the available assumptions. Check the [methods](METHODS.md) for units, validity checks and treatment of household time.
+For instance, applying `{"tasks":{"potential":1}}` to the modest plan lets all tasks qualify while keeping its adoption speed and equipment costs. A change to the external events in B means the new pair no longer shares one future. The [model settings](settings.json) and [task specifications](../engine/technology/tasks.json) define the available assumptions. Check the [methods](METHODS.md) for units, validity checks and treatment of household time.
 
 ## Rebuild the page
 

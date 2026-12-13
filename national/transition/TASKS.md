@@ -1,6 +1,6 @@
 # How much human work remains?
 
-[National comparison](README.md) · [Task assumptions](tasks.json) · [Calculation](tasks.py) · [Equipment and power](pinned/task_workload.py) · [Tests](test_tasks.py)
+[National comparison](README.md) · [Task assumptions](../engine/technology/tasks.json) · [Calculation](../engine/technology/tasks.py) · [Equipment and power](../engine/technology/task_workload.py) · [Tests](test_tasks.py)
 
 **The near-total experiment permits every conventional task-hour to be technically eligible.** How much work people actually stop doing depends on orders, equipment lives, access to parts and software, funding, electricity, water, errors and review. A household can lose earnings even as production continues. The national accounts allocate the income and time changes separately.
 

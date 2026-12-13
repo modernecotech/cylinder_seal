@@ -10,13 +10,13 @@ Imagine growers reaching export markets through refrigerated packing, builders b
 
 **National assets and capabilities → investment → enterprises and public services → goods, services and public value → household income, public revenue and ownership returns → reinvestment and better living conditions.**
 
-The [national comparison](national/) follows that cycle through three hypothetical businesses. Start with continuation and diversified investment. Then change automation, hold production technology constant while changing ownership, or test a period of weak orders, drought and lower oil receipts.
+The [national comparison](national/) follows seven businesses in seven governorates. A dairy in Nineveh buys handling in Anbar. When the hub runs out of capacity, the dairy pays a foreign supplier. Follow these orders through national trade, jobs, ownership income and the next year’s investment.
 
-In the reference simulation, the three businesses together export about $48 million in 2051. The lower-income group gains about **$0.36 per person that year** compared with continuation. A profitable project can make a small difference when its income is spread across a country. [See how the money reaches households and what can fail](national/development/).
+**Who gains when machines take on more work?** In the reference simulation for 2051, annual income per lower-income resident is $680.90 under continuation, $667.02 with private automation and $677.31 with a citizen fund. With temporary protection and a shift from other public works to services, it reaches $684.75. [See the early losses and the costs of that shift](national/development/).
 
 ## What is being tested?
 
-- **Implemented** — The Python model connects annual investment, physical production, customers, monthly settlements and household income. The three business cases add competition, loans, ownership claims, losses and reinvestment. [See the calculations](national/ENGINE.md).
+- **Implemented** — The Python model connects annual investment, physical production, customers, monthly settlements and household income. The same comparison tracks displaced business, task equipment, household time, service access and habitat. [See the calculations](national/ENGINE.md).
 - **Assumed** — Business sizes, customer responses, project prices, technology, funding terms and ownership rights are illustrative. The household survey gap remains unresolved. [Inputs and limitations](national/development/METHODS.md) · [Source register](national/inputs/sources.json).
 - **Proposed** — A national holding company, a citizen fund, cooperatives, alternative taxes and payment systems are choices to assess separately. Ordinary payments remain available. The records and payment prototypes support audit and experimentation. [Institutional choices](docs/institutional-choices.md).
 
@@ -28,7 +28,7 @@ Save the linked HTML file and open it locally. With Python 3.13, run these comma
 
 ```sh
 python3 -B national
-python3 -B national development --plan citizen --future shock --year 2030
+python3 -B national development --plan inclusive --future shock --year 2030
 python3 -B national development --check
 ```
 

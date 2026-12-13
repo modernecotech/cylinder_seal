@@ -15,7 +15,7 @@ SOURCES = {
 
 
 def supplier_path(name):
-    if name == "materials.py":
+    if name in ("materials.py", "task_workload.py"):
         return ROOT.parent / "engine/technology" / name
     return ROOT / "pinned" / name
 

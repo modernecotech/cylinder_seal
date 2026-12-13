@@ -305,9 +305,9 @@ def regions(d, year, city, sectors, plan, cost, service, households):
 
 def simulate(d, package, scenario, override=None, *, paths=None, windows=None, portfolio=None):
     if portfolio is not None:
-        require(package == "reference" and "choice" in d.p and not d.p["packages"][package]
-                and not d.p["choice"]["chain_scale"] and "wallets" not in d.p,
-                "commercial portfolio requires an unmixed reference account")
+        require(package == "reference" and "choice" in d.p and not d.p["choice"]["chain_scale"],
+                "commercial portfolio requires reference settlement")
+        portfolio.validate(d)
     base = d
     require(paths is None or isinstance(paths, dict), "paths must be an object")
     curves = d.p["paths"].get(scenario, {}) | (paths if paths is not None else {})
@@ -510,6 +510,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             service = authorise(d, state, case, city, pop, plan, f, essential)
             displaced += service["lost_build_jobs"]
             project_jobs += service["service_jobs"]
+        projects = plan.get("projects", {})
+        displaced += projects.get("displaced", 0)
         job_delta = project_jobs - displaced - ai["displacement"]
         jobs = base_jobs + job_delta
         require(0 <= jobs <= workforce, "workforce exhausted")
@@ -532,7 +534,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         user_fees += sectors.get("care", {}).get("fee", 0)
         relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
-        changes += plan.get("wage_premium", 0)
+        changes += plan.get("wage_premium", 0) + projects.get("compensation", 0)
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
         returns = plan.get("projects", {}).get("dividend", 0)
         if portfolio is not None:
@@ -541,6 +543,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             save("households", r)
         if "wallets" in state:
             state["wallets"].prepare(d, year, output["households"][-len(household) :], pop)
+            if projects.get("subscription"):
+                state["wallets"].subscribe(projects["subscription"])
+                state["hh_savings"] -= projects["subscription"]
         previous = state["employment"]
         exits = previous * 0.025 + max(0, previous * 0.975 - jobs)
         entrants = jobs - previous + exits
@@ -623,6 +628,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         )
         if "choice" in p:
             distribute(areas, d, plan)
+        if projects.get("integrated"):
+            portfolio.regions(d, areas)
         for r in areas:
             r["service_usd_person"] = (
                 (r["service_transfer_m"] + r["regional_own_m"]) * 1e6 / (r["residents_2024"] * pop)
@@ -650,8 +657,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             state["wallets"].finish()
         state["access"] = access
         state["supplier"] = max(0, 1 - total("delayed_m") / d.g["investment"])
+        protection = plan["protection"] + projects.get("compensation", 0)
         state["wage_cover"] = (
-            min(1, (project_jobs + plan["protection"] * 1e6 / p["wage_usd_y"]) / max(1, displaced))
+            min(1, (project_jobs + protection * 1e6 / p["wage_usd_y"]) / max(1, displaced))
             if displaced
             else 1
         )
@@ -811,6 +819,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
                 project_overdue_m=enterprise.overdue,
                 survey_difference_m=summary["household_gap"],
             )
+        if projects.get("integrated"):
+            summary["development"] = portfolio.outcomes(summary, household, state)
         save("annual", summary)
     if portfolio is not None:
         output["projects"] = portfolio.history

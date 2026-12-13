@@ -1,7 +1,7 @@
 """Joint scenarios on the common renewal grid."""
 
 from engine import NATIONAL
-from engine.programmes import (
+from programme_cases import (
     CAPS as CAPS,
     PACKAGES as PACKAGES,
     PAIRS as PAIRS,

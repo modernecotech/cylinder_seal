@@ -17,6 +17,8 @@ def operate(d, line, stock, automation, power, water, crop, income, market, age)
     teaching = line["places_per_unit"] * 120 * units / 1e6
     supplies = line["input_cost"] * units / 1e6
     variable = supplies + labour + utilities + lease + teaching
+    stewardship = line.get("stewardship", 0) * units / 1e6
+    variable += stewardship
     cost = variable * 1e6 / units if units else line["normal_cost"]
     orders = markets.quote(line, cost, availability, income, market, age)
     physical = stock * units * availability
@@ -30,6 +32,7 @@ def operate(d, line, stock, automation, power, water, crop, income, market, age)
         limit = "customers"
     return dict(
         **sale,
+        **({"stewardship": stewardship * used} if "stewardship" in line else {}),
         **resources.benefits(key, sale["units"], used, energy, wash, r, line["places_per_unit"]),
         capacity=stock * units,
         available=physical,

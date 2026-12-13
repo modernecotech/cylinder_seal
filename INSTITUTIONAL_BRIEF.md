@@ -4,7 +4,7 @@
 
 **How can Iraq diversify production, improve living conditions and share the gains from automation while protecting its heritage?** Cylinder Seal helps public institutions and residents compare ways to invest, operate and own productive assets. The [economic model](docs/unified-economic-model.md) links customers and operating costs to wages, taxes, services and reinvestment.
 
-In the [national comparison](national/development/), a date processor needs growers, cold storage and buyers. Banks and owners supply capital. A citizen fund or cooperative can share the returns and losses. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
+In the [national comparison](national/development/), a date processor and a milk chiller share a freight hub. Banks lend and savers give up spending power to finance plant. The citizen fund assumes those savers transfer rights to residents. Compare lost earnings with temporary payments, ownership returns and the public works displaced by better services. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
 
 ## What a service pilot can test
 
