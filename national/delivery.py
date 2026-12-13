@@ -81,11 +81,16 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
 
     chain = None
     if "chain" in state:
-        from choices.link import chain_order
+        from engine.link import chain_order
 
         chain = chain_order(d, state, plan, year, trial=True)
         requests["shade_chain"] = chain["power_gwh"] / 12
         full["wash"] += chain["water_mm3"]
+    portfolio = plan.get("portfolio")
+    if portfolio is not None:
+        gwh, mm3 = portfolio.request(d, age)
+        requests["projects"] = gwh / 12
+        full["wash"] += mm3
     base = run(Counter())
     slots = [physical.allocate(t, r, requests, trial["gwh"] / 12) for r in base]
 
@@ -161,6 +166,16 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             ("stock_t", "installed_stock_t"),
         ):
             f[field] += chain[name]
+    if portfolio is not None:
+        projects = portfolio.trade(
+            d, state, case, plan, mean("projects"), water_cap,
+            fsum(r["crop_ratio"] for r in water) / 12,
+        )
+        plan["projects"] = projects
+        f["wash"] += projects["water"]
+        f["process"] += projects["power"]
+        f["jobs"] += projects["wages"] * 1e6 / d.p["wage_usd_y"]
+        f["tax"] += projects["tax"]
     f["ai"] = ai["gwh"]
     f["process"] += plan["sorting"]
     # Spread each flexible annual workload over the months that actually have power.
@@ -181,6 +196,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         ) + scheduled("sorting", plan["sorting"])
         if chain is not None:
             effects["process"] += scheduled("shade_chain", chain["power_gwh"])
+        if portfolio is not None:
+            effects["process"] += scheduled("projects", projects["power"])
         r = physical.month(
             t,
             d.a,

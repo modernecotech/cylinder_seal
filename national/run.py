@@ -69,7 +69,12 @@ def inputs():
     return {
         str(f.relative_to(HERE)): digest(f)
         for f in sorted(
-            [*HERE.glob("*.py"), HERE / "workbench.html", *list((HERE / "inputs").glob("*"))]
+            [
+                *HERE.glob("*.py"),
+                *(HERE / "engine").glob("*.py"),
+                HERE / "workbench.html",
+                *(HERE / "inputs").glob("*"),
+            ]
         )
         if f.is_file()
     }

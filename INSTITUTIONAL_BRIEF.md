@@ -2,9 +2,12 @@
 
 [العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](national/README.md) · [Institutional choices and sources](docs/institutional-choices.md)
 
-**Can Iraq improve a service without interrupting it or leaving workers and suppliers unpaid?** Cylinder Seal brings together simulated budgets, households, firms, employment and physical resources. Public institutions, local operators and residents can compare costs, access and risks under the same shocks. The results are conditional on the data and assumptions.
+**How can Iraq diversify production, improve living conditions and share the gains from automation while protecting its heritage?** Cylinder Seal helps public institutions and residents compare ways to invest, operate and own productive assets. The [economic model](docs/unified-economic-model.md) links customers and operating costs to wages, taxes, services and reinvestment.
 
-## The Problem
+In the [national comparison](national/development/), a date processor needs growers, cold storage and buyers. Banks and owners supply capital. A citizen fund or cooperative can share the returns and losses. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
+
+## What a service pilot can test
+
 
 A contract can be approved while money, spare parts or electricity are unavailable. A repair can be paid for without restoring service. Follow a single job from authorisation to completion and payment, then check who benefited and who waited. A resident's shopping history is unnecessary for that review.
 
@@ -31,7 +34,7 @@ Start with existing institutions, ordinary IQD and available payment channels, i
 
 ## What Must Not Be Claimed
 
-A simulation cannot authorise policy, validate a monetary reform or guarantee returns. The [earlier combined proposal](docs/unified-economic-model.md) links a national holding company, designated oil receipts, a digital currency, dividends, ministry restructuring, cash conversion and supplier preferences. Each is optional. Test gradual improvements first and compare any structural change separately, including its costs and failure conditions.
+A simulation cannot authorise policy, validate a monetary reform or guarantee returns. The [earlier combined proposal](docs/combined-institutional-proposal.md) links a national holding company, designated oil receipts, a digital currency, dividends, ministry restructuring, cash conversion and supplier preferences. Each is optional. Test gradual improvements first and compare any structural change separately, including its costs and failure conditions.
 
 A citizen distribution can be zero. It requires verified cash after operating costs, maintenance, replacement, taxes, debt service, reinvestment and reserves. Borrowing, higher asset values and projected economic gains cannot fund it.
 

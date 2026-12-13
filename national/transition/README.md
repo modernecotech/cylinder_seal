@@ -1,5 +1,7 @@
 # Who gains when machines do more?
 
+[National development choices](../development/) · [Where this experiment fits](../ENGINE.md)
+
 [Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) and open it offline. [Read the six-page report](output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)
 
 **The income transition can fail years before the new system pays a dividend.** In the opening citizen-fund experiment, the model assigns 96.5% of conventional paid hours to machines by 2051. Adults have more secure time on average, yet the lower-income group loses over half its starting secure time in 2028. Repaying public capital more slowly helps under ordinary trade. A sustained import shock can leave that advance unpaid.

@@ -8,7 +8,7 @@
 
 **Combining programmes sometimes kept services running. No pair beat both standalone programmes on job-years and household bill relief together.** The strongest reason to test smaller projects is that the larger versions can promise more equipment than operators can maintain and replace.
 
-Save [index.html](index.html) and open it in a browser. The three examples separate the effects of smaller investments, competition for shared resources and the assumed contribution of freight hubs. The page works offline. Choose English, العربية or کوردیی سۆرانی to compare the same figures, funding conditions and protection tests. Changing language preserves your selections. Arabic and Sorani Kurdish text needs local review. The [original national workbench](../README.md#open-the-original-workbench) uses a separate set of scenarios.
+Save [index.html](index.html) and open it in a browser. The three examples separate the effects of smaller investments, competition for shared resources and the assumed contribution of freight hubs. The page works offline. Choose English, العربية or کوردیی سۆرانی to compare the same figures, funding conditions and protection tests. Changing language preserves your selections. Arabic and Sorani Kurdish text needs local review. The [original national workbench](../STUDIES.md#open-the-original-workbench) uses a separate set of scenarios.
 
 The [household study](../household/) reuses 645 cases here to test who can pay when each area and income group retains its own savings.
 

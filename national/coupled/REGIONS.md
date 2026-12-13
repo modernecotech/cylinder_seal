@@ -1,6 +1,6 @@
 # What one year of regional service delivers
 
-[Compare programmes](index.html) · [Change block assumptions](sites.json) · [Inspect the calculations](places.py) · [Run the tests](test_places.py)
+[Compare programmes](index.html) · [Change block assumptions](sites.json) · [Inspect the calculations](../engine/contracts/places.py) · [Run the tests](test_places.py)
 
 An operating block represents one year of contracted work. A half year at full service counts as half a block. The common simulation settles commissioning, staffing, money, electricity and fresh water before passing operating blocks to these calculations. The examples below use one **fully supplied** block, normal heat and inflow, full irrigation and the reference freight rate. All benefit figures are **simulated**. The historical evidence establishes the local setting. The available contracts, unit costs and effects still need local measurement.
 

@@ -2,7 +2,7 @@
 
 In 2024 Nineveh reported **1,393,738 tonnes of wheat**, including 955,698 tonnes from rainfed land. In Salah al-Din, irrigated land accounted for 844,813 of 854,272 tonnes. These are useful starting points for comparing drought and pumping risks. Translating a loss of rainfall or electricity into a loss of grain still requires a response assumption.
 
-[Survey rows](production.csv) · [Plant groups](production_facilities.csv) · [Reader and checks](production.py) · [Tests](test_production.py)
+[Survey rows](production.csv) · [Plant groups](production_facilities.csv) · [Reader and checks](../engine/geography/production.py) · [Tests](test_production.py)
 
 ## How to use a row
 

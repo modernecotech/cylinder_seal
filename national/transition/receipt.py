@@ -8,7 +8,7 @@ from run import digest
 from society.archive import fingerprint, read
 from transition.config import ROOT, FUTURES
 from transition.campaign import designs, RESULT, compare
-from transition.pin import SOURCES
+from transition.pin import SOURCES, supplier_path
 from transition import timing
 
 
@@ -36,8 +36,9 @@ def sources():
         if k == "../inputs/rail.json":
             expected = json.loads((ROOT / k).read_bytes())["source_sha256"]
         else:
-            expected = digest(ROOT / "pinned" / k)
-            files["transition/pinned/" + k] = expected
+            file = supplier_path(k)
+            expected = digest(file)
+            files[str(file.relative_to(ROOT.parent))] = expected
         require(record["sha256"] == expected, "supplier mismatch " + k)
     return files
 

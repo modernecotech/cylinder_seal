@@ -40,6 +40,10 @@ def treasury(d, state, case, plan, f):
     if facility:
         room += (facility["bank_paid_m"] - facility["bank_new_m"]) / 12
         require(room >= -1e-7, "term loan exceeds available bank funds")
+    if "projects" in plan:
+        projects = plan["projects"]
+        room += (projects["principal"] - projects["loan"]) / 12
+        require(room >= -1e-7, "commercial credit exceeds funding")
     net = min(max(0, room) if cap is None else cap / 12, max(0, room), max(-debt, gap + old))
     # A windfall can retire principal early. Save any excess after debt and
     # arrears are cleared, keeping gross borrowing and debt nonnegative.
@@ -188,10 +192,18 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     facility = plan.get("facility")
     funded_fx = 0
     if facility:
-        from choices.capital import payments
-        from choices.link import post
+        from engine.capital import payments
+        from engine.link import post
 
         funded_fx = payments(facility, pay) + post(plan, pay)
+    projects = plan.get("projects")
+    if projects:
+        # All firms consolidate here. Domestic sales are within existing demand.
+        pay("plant subscriptions", "owner capital", "firms", projects["paid_in"] / 12)
+        pay("plant lending", "banks", "firms", projects["loan"] / 12)
+        pay("plant principal", "firms", "banks", projects["principal"] / 12)
+        pay("plant interest", "firms", "banks", projects["interest"] / 12)
+        pay("plant distributions", "firms", "households", projects["dividend"] / 12)
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
     earned += plan.get("wage_premium", 0) / 12
@@ -232,6 +244,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     )
     legacy_replaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_import_share"]
     added_fx = plan["imports"] - legacy_replaced + f["operating_fx"] + ai["fx"]
+    if projects:
+        added_fx += projects["imports"]
     if approvals:
         # Imports for cancelled tenders are avoided. Only current paid additions require imports.
         extra_paid = max(0, approvals["service_order_m"] - service_gap)
@@ -262,6 +276,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     exports = (bop["crude"] * case["oil"] + bop["other"] + bop["services"]) * annual + f[
         "visitor_exports"
     ] / 12
+    if projects:
+        exports += projects["exports"] / 12
     other = (bop["primary"] + bop["secondary"]) * annual
     pay("export receipts", "external", "firms", exports)
     pay("imports", "firms", "external", imports)
@@ -317,6 +333,9 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         ) / 12
         gross_invest += additions
         va += additions
+    if projects:
+        gross_invest += projects["investment"] / 12
+        va += (projects["investment"] + projects["exports"]) / 12
     # No sale, wage, transfer or tax is added again as GDP.
     households = balances["households"]
     stats = {
@@ -420,6 +439,11 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
             enterprise_m=plan["enterprise"] / 12,
             enterprise_loans_m=(facility["bank_new_m"] + facility["foreign_new_m"]) / 12,
         )
+    if projects:
+        stats["bank_residual"] += (projects["principal"] - projects["loan"]) / 12
+        stats["credit_m"] += projects["debt_open"] + (
+            projects["debt"] - projects["debt_open"]
+        ) * month / 12
     stats.update(detail)
     state["receivable"] = stats["supplier_receivable_m"]
     require(

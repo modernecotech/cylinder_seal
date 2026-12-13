@@ -77,8 +77,8 @@ def invest(data, state, case, package, year, city):
     budget *= workshop
     grid_offer = 0
     if rule:
-        from choices.currency import cover
-        from choices.currency import reserve as reserve_currency
+        from engine.currency import cover
+        from engine.currency import reserve as reserve_currency
 
         grid_offer = (
             state["infra"].quote(year) * workshop if not enterprise.frozen else 0
@@ -407,7 +407,7 @@ def invest(data, state, case, package, year, city):
                 prior_wage_cover=state["wage_cover"],
                 prior_arrears_m=state["arrears"],
             )
-            from choices.decisions import explain
+            from engine.decisions import explain
 
             explain(
                 decisions[-1],
@@ -736,7 +736,7 @@ def operate(data, state, sectors, plan, case, limits):
         retain = surplus * p["reinvestment"]
         available = surplus - reserve - retain
         distributable = available if contract + held + draw < 1e-7 else 0
-        # Workshop payouts follow term debt settlement in choices.capital.
+        # Workshop payouts follow term debt settlement in engine.capital.
         worker = 0.0 if k == "workshop" else distributable * case["worker_share"]
         citizen = (
             (distributable - worker) * case["dividend_share"]

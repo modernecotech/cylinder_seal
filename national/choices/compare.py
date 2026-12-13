@@ -10,7 +10,8 @@ from pathlib import Path
 from choices import PROFILES, ROOT, run
 from inputs.transition import RESIDUALS, require
 from model import HERE, Data
-from renewal.batch import conditions, simulate_policy
+from engine.programmes import simulate_policy
+from renewal.batch import conditions
 from run import digest, inputs
 from sweep.analyse import csv_bytes
 
@@ -283,6 +284,8 @@ def build():
             for p in [
                 *sorted(ROOT.glob("*.py")),
                 *sorted(ROOT.glob("*.json")),
+                HERE / "upkeep/design.json",
+                HERE / "household/design.json",
                 HERE / "renewal/batch.py",
                 HERE / "renewal/design.json",
                 HERE / "sweep/analyse.py",

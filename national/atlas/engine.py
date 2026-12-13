@@ -5,11 +5,11 @@ import numpy as np
 from atlas.design import instruction
 from atlas.physical import ratio, sum_place
 from atlas.project import F, acquire, prepare
-from atlas.register import IDS, configure, register
+from engine.geography.register import IDS, configure, register
 from atlas.services import operate
 from inputs.transition import require
 from model import Data
-from society.anchors import anchor
+from engine.social.anchors import anchor
 
 LIMITS = [
     "cash",

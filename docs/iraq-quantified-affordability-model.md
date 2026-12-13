@@ -496,7 +496,7 @@ New model primitives needed:
   first under Iraq's fiscal baseline.
 - [National dividend holding company](national-dividend-holding-company.md)
   supplies the legal and public-finance architecture.
-- [Unified economic model](unified-economic-model.md) supplies the system-wide
+- [Combined institutional proposal](combined-institutional-proposal.md) supplies the system-wide
   feedback loop.
 - [National civic work system](national-civic-work-system.md) protects social
   legitimacy while productivity and formalization change the labor market.

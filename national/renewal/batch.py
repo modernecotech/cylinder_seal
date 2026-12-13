@@ -5,20 +5,17 @@ import csv
 import json
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from copy import copy
+from engine.programmes import PACKAGES, RENEWAL as DESIGN, RULES, simulate_policy
 from math import fsum
 from pathlib import Path
 
 from comparison import compare
 from inputs.transition import RESIDUALS, require
-from model import Data, simulate
-from sweep.batch import SPEC, settings
+from model import Data
+from sweep.batch import settings
 
 ROOT = Path(__file__).resolve().parent
-DESIGN = json.loads((ROOT / "design.json").read_bytes())
 LIMITS = DESIGN["programme_limits_m"]
-RULES = DESIGN["deposit_activity_floors"]
-PACKAGES = SPEC["packages"][1:]
 EPS = 1e-6
 
 
@@ -36,21 +33,6 @@ def policies():
         for cap in LIMITS:
             for rule in RULES:
                 yield name, cap, rule
-
-
-def simulate_policy(base, values, name, cap, rule):
-    data = copy(base)
-    data.p = base.p.copy()
-    if cap:
-        data.p["programme_limit_m"] = cap
-    if RULES[rule] is not None:
-        data.p["deposit_activity_floor"] = RULES[rule]
-    return simulate(
-        data,
-        name,
-        DESIGN["scenario"],
-        windows={k: (*SPEC["axes"][k]["years"], v) for k, v in values.items()},
-    )
 
 
 def evaluate(base, setting, name, cap, rule, baseline):

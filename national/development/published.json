@@ -1,0 +1,15 @@
+{
+  "adaptive/receipt.json": "1db6d7f0b2f3c183df518911149c0c9baf9609078108ef0e99cded4f6d32f217",
+  "atlas/receipt.json": "871c751943de38a004f1ab26736bbccb10181404eb460a8e4bab10eb6e46deff",
+  "choices/data/receipt.json": "68e50bfc5202bfc39678f83b2061b326ea51484da0ba4b917862d73016da000b",
+  "coupled/receipt.json": "f37183aabe3aac6253cd8310497bb1b2dbfbdc1a81d9fa44724198c65b22a235",
+  "household/data/receipt.json": "6be6be1a895629631f548fb688f6bf618d3b011253bdd2445f4dc811e3d7dfe4",
+  "renewal/data/receipt.json": "5d869208bd5b7caf602cdb91aff4f034bc159c41acf8da5f827512d640fdceed",
+  "services/data/receipt.json": "ee91c86c0cf9405fff326bbe07a761f0c1d3a1619c3a61d49236971e1ecde01d",
+  "society/receipt.json": "68afa15308956c4f74a22bd053b097402980023eefd7fe72436d0254b72b0a92",
+  "sweep/data/receipt.json": "17fc71eb3ed556d195884841e0c1be064d9faee658ea5c6a75e670069f708586",
+  "synergy/data/receipt.json": "9ee303c1fb233a86e3d84a733b29b427f75596887a32cdef7a314b445ff111f0",
+  "transition/receipt.json": "52d774ce044c924dce70f32af20dc597515ec37c45f9283a435169f6373aa094",
+  "upkeep/data/receipt.json": "cf66027bd5bd9175c85aca64343a690ca475264929581a6e3fd90f5448cb1335",
+  "published/hashes.json": "0208e696527e5f2753caeb50f8ab87b966b0cd3f5dccd7e0cd22ef34c7a91551"
+}

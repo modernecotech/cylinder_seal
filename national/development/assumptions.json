@@ -1,0 +1,21 @@
+{
+  "lines": [
+    {"id":"dates","area":"Basra","title":"Date packing","unit":"tonnes","buyers":340000,"foreign":0.55,"price":680,"normal_cost":240,"input_cost":165,"imported":0.18,"plant":74,"places_per_unit":0},
+    {"id":"aggregate","area":"Baghdad","title":"Recycled road base","unit":"tonnes","buyers":1400000,"foreign":0,"price":54,"normal_cost":21,"input_cost":15,"imported":0.22,"plant":42,"places_per_unit":0},
+    {"id":"tourism","area":"Babil","title":"Heritage stays","unit":"nights","buyers":940000,"foreign":0.36,"price":268,"normal_cost":103,"input_cost":69,"imported":0.15,"plant":86,"places_per_unit":0.025}
+  ],
+  "policy":{"credit":85,"equity":180,"loan":0.35,"term":6,"buffer":0.14,"retain":0.36,"rollout":10},
+  "owners":{"private":[0,0,1],"citizen":[0.175,0.625,0.20],"cooperative":[0.48,0.48,0.04]},
+  "plans":{
+    "continuation":{"name":"Continuation","automation":0,"owner":null},
+    "diversify":{"name":"Diversified investment","automation":0,"owner":"private"},
+    "automate":{"name":"Automation · private","automation":0.68,"owner":"private"},
+    "citizen":{"name":"Automation · citizen fund","automation":0.68,"owner":"citizen"},
+    "cooperative":{"name":"Automation · cooperative","automation":0.68,"owner":"cooperative"}
+  },
+  "futures":{
+    "central":{"name":"Reference conditions","market":1,"paths":{}},
+    "grid":{"name":"Lower grid losses","market":1,"paths":{"grid_loss":[[2027,0.25],[2034,0.12]]}},
+    "shock":{"name":"Oil, orders and drought shock","market":0.27,"paths":{"oil":[[2027,1],[2029,1],[2030,0.78],[2035,0.78],[2036,1]],"inflow":[[2027,1],[2029,1],[2030,0.54],[2035,0.54],[2036,1]]}}
+  }
+}

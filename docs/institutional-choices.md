@@ -2,7 +2,7 @@
 
 **Start with ordinary Iraqi dinars and existing responsibilities.** A municipality can compare two ways to repair pumps by recording the budget, work accepted, invoices, payments and water delivered. The comparison works with paper records or digital receipts. It needs neither a national holding company nor new money.
 
-The [national study](../national/README.md) tests budgets, resources and outcomes. The [combined proposal](unified-economic-model.md) describes an earlier institutional design. The choices below are questions for separate comparisons. Some have prototype rules. Check the methods for each study before attributing a result to a change in institutions.
+The [economic model](unified-economic-model.md) sets the development goals. The [national study](../national/README.md) tests budgets, resources and outcomes. The [combined proposal](combined-institutional-proposal.md) describes an earlier institutional design. The choices below are questions for separate comparisons. Some have prototype rules. Check the methods for each study before attributing a result to a change in institutions.
 
 ## Three comparisons
 

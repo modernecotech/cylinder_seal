@@ -2,10 +2,10 @@
 
 import json
 from math import fsum
-from adaptive.integration import simulate, take
-from coupled.living import LABOUR, _adjustment, _affordable
+from engine.technology.integration import simulate, take
+from engine.contracts.living import LABOUR, _adjustment, _affordable
 from inputs.transition import require
-from society.economy import GROUPS, WEIGHTS, distribute, mean
+from engine.social.economy import GROUPS, WEIGHTS, distribute, mean
 from transition import tasks
 from transition.config import configuration, environment
 from transition.pinned.settlement import allocation, rollforward

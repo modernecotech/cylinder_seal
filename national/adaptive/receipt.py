@@ -28,6 +28,8 @@ def receipt():
     files = parent["sources"].copy()
     for key, expected in files.items():
         require(digest(ROOT.parent / key) == expected, "changed inherited input " + key)
+    for source in sorted((ROOT.parent / "engine/technology").glob("*.py")):
+        files[str(source.relative_to(ROOT.parent))] = digest(source)
     for p in [
         *sorted(ROOT.glob("*.py")),
         *(

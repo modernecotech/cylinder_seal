@@ -3,9 +3,9 @@
 import json
 from functools import lru_cache
 
-from atlas.register import DEFAULT, IDS, PLANS, ROOT
+from engine.geography.register import DEFAULT, IDS, PLANS, ROOT
 from inputs.transition import require
-from society.policy import resolve
+from engine.social.policy import resolve
 
 SCENES = ("restore", "industry", "knowledge", "automation", "combined", "conserve")
 LABELS = {

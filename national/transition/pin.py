@@ -14,6 +14,12 @@ SOURCES = {
 }
 
 
+def supplier_path(name):
+    if name == "materials.py":
+        return ROOT.parent / "engine/technology" / name
+    return ROOT / "pinned" / name
+
+
 def records():
     output = {}
     for key, source in SOURCES.items():
@@ -32,7 +38,7 @@ def records():
             )
         else:
             require(
-                data == (ROOT / "pinned" / key).read_bytes(), "source changed " + key
+                data == supplier_path(key).read_bytes(), "source changed " + key
             )
         output[key] = dict(source=source, revision=sha, sha256=sha256(data).hexdigest())
     return output

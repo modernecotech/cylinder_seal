@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from household.case import simulate as run
+from engine.programmes import household_case as run
 from inputs.transition import require
 from model import Data
 from renewal.batch import conditions

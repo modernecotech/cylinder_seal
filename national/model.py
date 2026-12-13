@@ -303,7 +303,11 @@ def regions(d, year, city, sectors, plan, cost, service, households):
     return rows
 
 
-def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
+def simulate(d, package, scenario, override=None, *, paths=None, windows=None, portfolio=None):
+    if portfolio is not None:
+        require(package == "reference" and "choice" in d.p and not d.p["packages"][package]
+                and not d.p["choice"]["chain_scale"] and "wallets" not in d.p,
+                "commercial portfolio requires an unmixed reference account")
     base = d
     require(paths is None or isinstance(paths, dict), "paths must be an object")
     curves = d.p["paths"].get(scenario, {}) | (paths if paths is not None else {})
@@ -352,14 +356,14 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         )
     }
     if "wallets" in p:
-        from household import Wallets
+        from engine.wallets import Wallets
 
         output["wallets"] = []
         state["wallets"] = Wallets(d, output["wallets"])
     if "choice" in p:
-        from choices.capital import Enterprise
-        from choices.infrastructure import Infrastructure
-        from choices.link import distribute, settle_projects
+        from engine.capital import Enterprise
+        from engine.infrastructure import Infrastructure
+        from engine.link import distribute, settle_projects
 
         rule = p["choice"]
         state["enterprise"] = Enterprise(rule)
@@ -367,7 +371,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         if rule["opening_reserves_m"] is not None:
             state["fx"] = rule["opening_reserves_m"]
         if rule["chain_scale"]:
-            from choices.chain import Chain
+            from engine.chain import Chain
 
             state["chain"] = Chain(rule)
             output["chain"] = []
@@ -421,6 +425,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         if "choice" in p:
             state["new_replacement"] = Counter()
         bids, plan = invest(d, state, case, package, year, city)
+        if portfolio is not None:
+            plan["portfolio"] = portfolio
         for row in bids:
             save("applications", row)
         case["settled"] = (
@@ -499,7 +505,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         displaced += supplier_loss + outage_jobs
         project_jobs = f["jobs"] + plan["build_jobs"]
         if "service_rule" in p:
-            from services import authorise
+            from engine.public_services import authorise
 
             service = authorise(d, state, case, city, pop, plan, f, essential)
             displaced += service["lost_build_jobs"]
@@ -528,6 +534,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
         changes += plan.get("wage_premium", 0)
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
+        returns = plan.get("projects", {}).get("dividend", 0)
+        if portfolio is not None:
+            portfolio.households(d, people, household)
         for r in household:
             save("households", r)
         if "wallets" in state:
@@ -646,7 +655,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
             if displaced
             else 1
         )
-        income = (d.income * pop + changes + f["worker"] + f["citizen"]) * 1e6 / people
+        income = (d.income * pop + changes + f["worker"] + f["citizen"] + returns) * 1e6 / people
         summary = dict(
             workforce=workforce,
             paid_care_places=care,
@@ -803,6 +812,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
                 survey_difference_m=summary["household_gap"],
             )
         save("annual", summary)
+    if portfolio is not None:
+        output["projects"] = portfolio.history
     if "choice" in p:
         output["grid_runoff"] = state["infra"].runoff()
     return output

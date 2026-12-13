@@ -4,10 +4,11 @@ import json
 from functools import lru_cache
 from math import isclose, isfinite
 from pathlib import Path
-from adaptive.scenarios import path, policy
-from coupled.base import make, settings
+from engine.technology.scenarios import path, policy
+from engine.contracts.base import make, settings
 from inputs.transition import require
-from transition import innovation, tasks
+from engine.technology import innovation
+from transition import tasks
 
 ROOT = Path(__file__).parent
 SPEC = json.loads((ROOT / "settings.json").read_text())

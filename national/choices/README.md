@@ -27,7 +27,7 @@ Each case begins with a $55m workshop offer, 38% imported equipment, a $160m own
 
 The $160m workshop line caps outstanding new credit. Principal repayments reopen room. Under `fx_loan` the firm draws $436.36m over 25 years and uses the entire $160m callable owner commitment to support repayments. Arrears begin in 2038. Capitalised unpaid interest can push the closing balance above the line without supplying cash. No new expansion is allowed while debt is overdue. The model assumes no restructuring or write-off.
 
-The [currency calculation](currency.py) takes the quoted, drawable share of the purchase and the owner's eligible foreign balances into account before applying shared resource limits. It shares the remaining national currency proportionally across uncovered bills. It records only actual draws after rationing. A dedicated offer cannot fund another firm or an operator's separately financed renewal. A gross import allowance still applies to every source. The floor governs **new capital purchases**. Operating imports, debt service and other external flows can move national balances below it. The ordinary reference has this policy switched off. That is a comparator, not a recommendation.
+The [currency calculation](../engine/currency.py) takes the quoted, drawable share of the purchase and the owner's eligible foreign balances into account before applying shared resource limits. It shares the remaining national currency proportionally across uncovered bills. It records only actual draws after rationing. A dedicated offer cannot fund another firm or an operator's separately financed renewal. A gross import allowance still applies to every source. The floor governs **new capital purchases**. Operating imports, debt service and other external flows can move national balances below it. The ordinary reference has this policy switched off. That is a comparator, not a recommendation.
 
 The [IMF balance of payments manual, paragraph 6.64](https://data.imf.org/-/media/iData/External-Storage/Documents/73FBCD5B6CDE4D289C60B9B0CAA40622/en/2-bpm6.pdf#page=130) distinguishes monetary authority control and availability when defining reserves. The simulation uses a simplified national currency pool. Dedicated balances are private assets. The model assumes remaining loan proceeds convert locally and enter that pool. It does not establish actual central bank settlement arrangements.
 
@@ -64,7 +64,7 @@ The lower-quality case leaves **more waste per installed square metre**, about 2
 Run from the repository root with Python 3.11 or later. Use a new directory for each export.
 
 ```sh
-python3 -B national
+python3 -B national --profile reference
 python3 -B national --drivers
 python3 -B national --profile retained --paths '{"worker_share":[[2027,0.5]]}' --out workers-retained
 python3 -B national --profile development --paths '{"worker_share":[[2027,0.5]]}' --out workers-development
@@ -117,7 +117,7 @@ Doubling the proposed allowance increased the number of bids limited by technici
 
 **Does priority help?** The public, reallocation and coordinated profiles reserve capacity for expiring assets first. The ordinary reference makes no such reservation. With the same $1bn public allocation, sharing capacity proportionally lowers the cumulative replacement gap from $488.54m to $409.12m as the timing and mix of later expiries change. In the coordinated case the overall gap falls from $856.65m to $626.12m, yet the workshop's own gap **rises** from $82.16m to $221.68m. Distinguish the distribution of losses from the national total. Compare `proportional` and `combined_proportional` with their named controls.
 
-The `reallocation` case adds the earlier $620m import allowance, $1.2bn project credit limit, $23.5bn sovereign borrowing limit, 0.50 access and 0.75 earnings tests and arrears veto to the same mix. It gives the **same** public capital as `public` in normal conditions. A rule can be present without being decisive. For the earlier packages and original accounting conventions use the [fixed-budget workbench](../README.md#open-the-original-workbench).
+The `reallocation` case adds the earlier $620m import allowance, $1.2bn project credit limit, $23.5bn sovereign borrowing limit, 0.50 access and 0.75 earnings tests and arrears veto to the same mix. It gives the **same** public capital as `public` in normal conditions. A rule can be present without being decisive. For the earlier packages and original accounting conventions use the [fixed-budget workbench](../STUDIES.md#open-the-original-workbench).
 
 ## How does a business grow and who takes the loss?
 
@@ -143,7 +143,7 @@ The creditor-first case still owes $1.76m of performing principal at the horizon
 
 ## How to challenge the model
 
-[Design and coefficients](design.json) · [Variants and shock paths](tests.json) · [Investment decisions](../industry.py) · [Loan accounts](capital.py) · [Monthly balances](../finance.py) · [Tests](test_choices.py)
+[Design and coefficients](design.json) · [Variants and shock paths](tests.json) · [Investment decisions](../industry.py) · [Loan accounts](../engine/capital.py) · [Monthly balances](../finance.py) · [Tests](test_choices.py)
 
 | Kind of rule | How to interpret it |
 |---|---|

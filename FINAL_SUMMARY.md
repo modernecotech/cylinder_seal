@@ -1,4 +1,6 @@
-# Cylinder Seal Summary
+# Institutional and software proposal summary
+
+For the project purpose and current scope, see the [economic model](docs/unified-economic-model.md) and [development comparison](national/development/). This summary concerns the [combined proposal](docs/combined-institutional-proposal.md).
 
 ## Status
 
@@ -7,7 +9,7 @@ IQD evidence and analytics appendix. It is not production-ready CBDC/payment
 infrastructure, not an official Central Bank of Iraq project, and not a
 validated investment program.
 
-Current posture:
+## Scope of the proposal
 
 - **Economic model:** documented as a unified operating architecture for oil
   income, productive capital, domestic industry, tourism, services, civic work,

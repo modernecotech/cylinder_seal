@@ -1,6 +1,6 @@
 # Can local suppliers keep essential equipment working?
 
-[Assumed terms](routes.json) · [Calculation](capability.py) · [Tests](test_capability.py) · [National accounts](integration.py) · [External changes](worlds.json) · [Policy alternatives](plans.json)
+[Assumed terms](routes.json) · [Calculation](../engine/technology/capability.py) · [Tests](test_capability.py) · [National accounts](../engine/technology/integration.py) · [External changes](worlds.json) · [Policy alternatives](plans.json)
 
 **In one simulation, faster engineering leaves more than a fifth of equipment demand unmet in some years.** Faster work cannot replace a failed hot-cycle test, missing controller or unavailable power. A second result goes the other way. When imports get much cheaper, all five buyers prefer imported equipment in 2034. Domestic production has to compete on the cost of providing the service.
 

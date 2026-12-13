@@ -2,13 +2,13 @@
 
 The [activity catalogue](activities.csv) describes **94 services and two references to work already counted**. A visit, a concert, a repair or a riverbank project can be worth doing without a sale. Every activity still needs time, tools and a way to cover its cash expenses.
 
-Use the [same service](catalogue.py) with different [ownership, financing and participation choices](policy.py). The input describes what people would do. The scenario determines how much can be delivered and who receives the proceeds. A cooperative workshop, a municipal service and a private workshop can start with the same repair specification. An ownership change alone provides no additional workers, money or materials. An arrangement with volunteer labour still requires willing participants. The current calculator assigns these settings at programme level.
+Use the [same service](../engine/social/catalogue.py) with different [ownership, financing and participation choices](../engine/social/policy.py). The input describes what people would do. The scenario determines how much can be delivered and who receives the proceeds. A cooperative workshop, a municipal service and a private workshop can start with the same repair specification. An ownership change alone provides no additional workers, money or materials. An arrangement with volunteer labour still requires willing participants. The current calculator assigns these settings at programme level.
 
 ## A repair order from request to follow-up
 
 Take `circular_repair`. Its output is one item returned to use. The assumed inputs are 0.68 paid hours, 0.15 volunteer hours, 0.36 kWh, one litre of water and 0.21 kg of materials. Its share of equipment capacity costs $3.80 with a six-year service life. Annual upkeep costs $0.40.
 
-At $4 per paid hour and the [illustrative service prices](services.py), the order costs **$3.85** before changing tasks, prices or delivery rates. This includes $2.72 of wages and about $0.63 for equipment rental. Charging the full equipment cost as well would double count it. A grant can cover the bill without charging the household.
+At $4 per paid hour and the [illustrative service prices](../engine/social/services.py), the order costs **$3.85** before changing tasks, prices or delivery rates. This includes $2.72 of wages and about $0.63 for equipment rental. Charging the full equipment cost as well would double count it. A grant can cover the bill without charging the household.
 
 The useful question is whether the item **still works after 90 days**. Check repeat faults and interview nearby repair shops about lost orders. A larger count of repairs could mean longer product life, frequent failures or displaced work. Neither the outcome nor the harm is an observed effect of this model.
 
@@ -33,7 +33,7 @@ Each family has eight variants. A variant number selects one row across the fami
 
 **A scale check.** One of each starter unit per adult over one year requires 4.08 paid hours, 2.54 voluntary hours, 1.93 kWh, 23.3 litres of water, 0.767 kg of materials, $24.63 in equipment capacity and $2.90 in upkeep per adult. At the example prices, using annual equipment rent of $4.67, the cash requirement is about **$24.33 per adult**. This is a unit check. Actual orders depend on care demand, funding, ecology allocations, voluntary time, maintenance and physical limits. Choosing the same weighting for two services need not buy the same quantity.
 
-To try a different mix, pass a `portfolio` object using positive weights that sum to one. The [service calculation](services.py) treats care separately and divides the other spending between ecological work and other services. Read these as relative weights within each group.
+To try a different mix, pass a `portfolio` object using positive weights that sum to one. The [service calculation](../engine/social/services.py) treats care separately and divides the other spending between ecological work and other services. Read these as relative weights within each group.
 
 ```json
 {
@@ -53,7 +53,7 @@ To try a different mix, pass a `portfolio` object using positive weights that su
 - **Time.** The `paid_h` and `volunteer_h` coefficients are delivery hours per output unit. A music attendance uses a share of the performers' and venue workers' time. It does not tell us how long the listener stayed. Common hour equivalents across activities describe effort. They cannot establish hours of family care freed, gains in learning, restored land area or personal wellbeing. The `automation` fraction represents the assumed share of paid tasks susceptible to automation. Actual changes depend on adoption, equipment costs and available electricity.
 - **Physical requirements.** `power_kwh`, `water_l` and `material_kg` describe direct additional inputs per output. A service handling ten kilograms of food or recycling may use only a small quantity of new supplies. The handled material is outside that additional input. No avoided energy, food loss, carbon or water is automatically credited from an expected outcome.
 - **Equipment and upkeep.** `capital_usd` buys capacity for one output unit per year. `life_y` is the assumed useful life in years. The service calculation spreads replacement cost across the life through an annual rental. The `upkeep` field describes the work and `maintenance_usd` gives its annual cash cost per unit of capacity. These are model dollars. The rental approximation does not demonstrate that a supplier can finance the initial purchase.
-- **Boundary.** Variant 8 contains two `reference_only` rows. The [PET shade businesses](../choices/CHAIN.md) and the [Baghdad rail account](../inputs/rail.json) already contribute to the [national backdrop](anchors.py). Their placeholders have zero additional inputs and a one-year reporting period. Actual costs stay in the source models. Variant 8 therefore selects ten additional services. Explicit orders for either placeholder are rejected. A renamed duplicate still needs human review.
+- **Boundary.** Variant 8 contains two `reference_only` rows. The [PET shade businesses](../choices/CHAIN.md) and the [Baghdad rail account](../inputs/rail.json) already contribute to the [national backdrop](../engine/social/anchors.py). Their placeholders have zero additional inputs and a one-year reporting period. Actual costs stay in the source models. Variant 8 therefore selects ten additional services. Explicit orders for either placeholder are rejected. A renamed duplicate still needs human review.
 
 ## Evidence and limitations
 

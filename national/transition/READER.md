@@ -1,6 +1,8 @@
 # Who gains when machines do more?
 
-**[Save the current comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html)** and open the saved HTML in a browser. The charts, tables and downloads work offline. Evidence links open online. [Read the results](README.md) or [inspect the calculations](METHODS.md).
+For the wider [national development comparison](../development/), start with investment and ownership. This study isolates compensation and repayment schedules.
+
+**[Save the work and ownership comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html)** and open the saved HTML in a browser. The charts, tables and downloads work offline. Evidence links open online. [Read the results](README.md) or [inspect the calculations](METHODS.md).
 
 ## Take one question through the model
 

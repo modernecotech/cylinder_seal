@@ -1,6 +1,6 @@
 # Work and household services across Iraq
 
-[Atlas](README.md) · [Local observations](labour.csv) · [Conversions](labour.py) · [Checks](test_labour.py)
+[Atlas](README.md) · [Local observations](labour.csv) · [Conversions](../engine/geography/labour.py) · [Checks](test_labour.py)
 
 A household can have an improved source of drinking water while relying on a treatment station. In Basra, 90.1% of households reported a reverse-osmosis station as their main drinking source and 5.0% reported a public pipe at home. Counting only the latter would miss much of the local supply system. Neither indicator measures whether the water was safe every day. See [IHSES3 table 4-16, p. 94][water].
 

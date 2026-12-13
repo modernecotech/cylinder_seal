@@ -18,7 +18,7 @@ Take the industrial programme in Nineveh under central conditions.
 
 ## Boundaries and interfaces
 
-For each [future](../society/futures.json), [the national model](../choices/) runs the existing chain case over 300 months. It retains ordinary payments, existing institutions, the four PET businesses, inherited salaries, pensions, trade, debt and city obligations. [Annual summaries](../society/anchors.py) preserve monthly farm water service, other withdrawals, general electricity, people, availability, heat, costs and digital service quality. Twelve backdrops support every design under matched external conditions.
+For each [future](../society/futures.json), [the national model](../choices/) runs the existing chain case over 300 months. It retains ordinary payments, existing institutions, the four PET businesses, inherited salaries, pensions, trade, debt and city obligations. [Annual summaries](../engine/social/anchors.py) preserve monthly farm water service, other withdrawals, general electricity, people, availability, heat, costs and digital service quality. Twelve backdrops support every design under matched external conditions.
 
 | Provider | Use here | Boundary |
 |---|---|---|

@@ -13,9 +13,12 @@ from society.sampling import SEED
 
 def hashes():
     code = inputs()
+    for source in sorted((ROOT.parent / "engine/social").glob("*.py")):
+        code[str(source.relative_to(ROOT.parent))] = digest(source)
     for file in sorted((ROOT.parent / "choices").glob("*.py")):
         code["choices/" + file.name] = digest(file)
-    code["choices/design.json"] = digest(ROOT.parent / "choices/design.json")
+    for name in ("design.json", "chain.json"):
+        code["choices/" + name] = digest(ROOT.parent / "choices" / name)
     for p in [
         *sorted(ROOT.glob("*.py")),
         *(

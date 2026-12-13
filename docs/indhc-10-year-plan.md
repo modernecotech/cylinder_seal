@@ -4,7 +4,7 @@ This is an illustrative ten-year portfolio under one [optional institutional des
 
 For a comparison under existing institutions, keep the same proposed products and customers. Name a current buyer, owner and source of finance for each investment. Include the cost of servicing debt and replacing equipment before comparing delivery, income or returns. A project may fail under either owner.
 
-This plan sits inside the [Unified Economic Model](unified-economic-model.md).
+This plan sits inside the [combined institutional proposal](combined-institutional-proposal.md).
 The ten-year investments are the productive-asset side of the model; Digital IQD
 is the evidence and distribution rail; ministry funding, credit, taxes,
 reinvestment, and dividends are the feedback mechanisms.

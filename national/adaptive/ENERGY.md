@@ -1,6 +1,6 @@
 # When would Iraq buy a new source of electricity?
 
-[Annual calculation](energy.py) · [Engineering and price assumptions](energy.json) · [Dated scenarios](worlds.json) · [Tests](test_energy.py)
+[Annual calculation](../engine/technology/energy.py) · [Engineering and price assumptions](energy.json) · [Dated scenarios](worlds.json) · [Tests](test_energy.py)
 
 In the **breakthrough** experiment an overseas development in 2033 can affect Iraq's export markets. An Iraqi commercial offer first appears in **2044**. Even with full financing and supplies, a new firm plant can first deliver in **2048**. In **missed**, the foreign change still occurs but an Iraqi offer never arrives. A buyer waiting exclusively for that offer gets no new electricity. A flexible buyer can order solar, storage and network upgrades while waiting.
 
@@ -8,7 +8,7 @@ These dates, prices and capabilities are **hypotheses**. A 2025 [US Government A
 
 ## Compare bids on the same basis
 
-This worked example assumes an incumbent delivered cost of $0.12/kWh, effective autonomy of 0.70, full access to parts and all external multipliers at one. The two bids illustrate a choice **if both are available**. They assume different lives and delivery profiles. In a [national run](integration.py), the smaller of power and controls capability scales the [requested autonomy](plans.json), so actual quotes can differ.
+This worked example assumes an incumbent delivered cost of $0.12/kWh, effective autonomy of 0.70, full access to parts and all external multipliers at one. The two bids illustrate a choice **if both are available**. They assume different lives and delivery profiles. In a [national run](../engine/technology/integration.py), the smaller of power and controls capability scales the [requested autonomy](plans.json), so actual quotes can differ.
 
 | Assumed per MW | Solar, storage and feeder work | Hypothetical firm plant |
 |---|---:|---:|

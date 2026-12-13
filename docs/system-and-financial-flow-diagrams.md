@@ -72,7 +72,7 @@ architecture. The business side is mapped separately in
 ## Unified Economic Model
 
 The unified model is documented in
-[Unified Economic Model](unified-economic-model.md). It connects the software
+[combined institutional proposal](combined-institutional-proposal.md). It connects the software
 system, financial flows, INDHC, ministries, banks, producers, tourism, green
 capital, rail, taxes, reinvestment, and citizen dividends into one accounting
 and feedback structure.

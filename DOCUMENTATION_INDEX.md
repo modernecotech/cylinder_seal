@@ -2,16 +2,21 @@
 
 ## Start Here
 
-- `README.md` - economic-system front door, source discipline, production-readiness boundary, and software appendix.
+- [Cylinder Seal](README.md) introduces national development choices.
+- [The economic model](docs/unified-economic-model.md) defines the six components and their limits.
+- [Iraq comparison](national/development/) traces enterprise, ownership, taxes and wellbeing through 2051.
+- [Concepts and code](national/ENGINE.md) assigns each account to its implementation.
+- [Published studies](national/STUDIES.md) preserves earlier results and controls.
+- [Project and software reference](REFERENCE.md) lists companion models, prototypes and their limits.
 - `INSTITUTIONAL_BRIEF_AR.md` - Arabic institutional brief for CBI, Ministry of Finance, MDB/development-finance, Iraqi investor, and diaspora readers.
 - `INSTITUTIONAL_BRIEF.md` - two-page institutional brief for CBI, Ministry of Finance, MDB/development-finance, Iraqi investor, and diaspora readers.
 - `PILOT_DESIGN.md` - Samawah / Al-Muthanna minimum viable jurisdiction pilot with Open Source Rail enabling works, 90-day, 180-day, 12-month, and executable stop/go gates.
 - `https://github.com/modernecotech/OpenSourceRail` - companion rail design, simulator, operations, manufacturing, and safety-case project referenced by the Samawah pilot.
 - `EXECUTIVE_SUMMARY.md` - economic-system summary for expert review.
-- `FINAL_SUMMARY.md` - current repository summary with economic model first and software appendix second.
+- `FINAL_SUMMARY.md` - scope of the earlier institutional and software proposal.
 - `docs/business-value-chain-charts.md` - rendered SVG business charts for all sector value chains, capital and repayment lanes, and society/economy feedback loops.
 - `docs/economic-assumptions.md` - source discipline and current public facts for Iraq-specific claims.
-- `docs/unified-economic-model.md` - integrated economic model linking Digital IQD, INDHC, ministries, banks, producers, strategic resilience manufacturing, infrastructure, tourism, credit, taxes, civic work, reinvestment, and citizen dividends.
+- [Combined institutional proposal](docs/combined-institutional-proposal.md) records the optional holding, currency and ministry package.
 - `docs/national-economic-operating-logic.md` - management spine for the model: ledgers, hard gates, portfolio modes, scoring, cash/benefit conversion, capital allocation, dashboards, and escalation rules.
 - `docs/national-data-centre-cloud-ai-sovereignty.md` - domestic data-centre, open-source cloud, social media, and AI infrastructure plan with cost bands, power demand, financing, revenue lanes, social safeguards, and growth benefits.
 - `docs/national-legal-institutional-roadmap.md` - authority path for the oil lockbox, INDHC, citizen entitlements, Digital IQD, project debt, domestic securities, privacy, emergency powers, federalism, and appeals.

@@ -15,7 +15,7 @@ Start with the [national comparison](../national/README.md) and [institutional c
 | [README](../README.md) | Concise project overview and production-readiness boundary. |
 | [Economic assumptions](economic-assumptions.md) | Source discipline and current public facts. |
 | [National economic operating logic](national-economic-operating-logic.md) | Management spine: ledgers, gates, portfolio modes, scoring, cash/benefit conversion, dashboards, and escalation rules. |
-| [Unified economic model](unified-economic-model.md) | Integrated Digital IQD, INDHC, ministry, producer, credit, tourism, green, rail, civic-work, and dividend architecture. |
+| [Combined institutional proposal](combined-institutional-proposal.md) | Integrated Digital IQD, INDHC, ministry, producer, credit, tourism, green, rail, civic-work, and dividend architecture. |
 | [Iraq integrated growth impact model](iraq-integrated-growth-impact-model.md) | Quantified non-oil growth-impact timeline. |
 | [Iraq quantified affordability model](iraq-quantified-affordability-model.md) | Fiscal-safe, constrained-base, and strategic-upper financing envelopes. |
 | [National dividend holding company](national-dividend-holding-company.md) | Oil-income lockbox, citizen beneficial shares, levy, reinvestment, and dividend architecture. |

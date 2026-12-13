@@ -1,6 +1,6 @@
 # Can paid learning make domestic cells competitive?
 
-[National comparison](README.md) · [Earlier equipment study](../adaptive/CAPABILITIES.md) · [Learning equations](innovation.py) · [Procurement](../adaptive/capability.py) · [Material balances](pinned/materials.py)
+[National comparison](README.md) · [Earlier equipment study](../adaptive/CAPABILITIES.md) · [Learning equations](../engine/technology/innovation.py) · [Procurement](../engine/technology/capability.py) · [Material balances](../engine/technology/materials.py)
 
 **In the worked example, lower conversion costs strongly affect the orders that follow qualification.** Domestic learning enables orders for 384 MWh of sodium-ion cells. With the same trial learning but no reduction in conversion costs, orders fall to 15 MWh. With cheap imports, a paid partnership achieves qualification and receives no production orders.
 

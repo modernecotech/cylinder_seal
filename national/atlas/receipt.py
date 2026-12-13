@@ -29,6 +29,8 @@ OUTPUTS = (
 def receipt():
     parent = hashes()
     files = parent["sources"]
+    for source in sorted((ROOT.parent / "engine/geography").glob("*.py")):
+        files[str(source.relative_to(ROOT.parent))] = digest(source)
     files["society/designs.json"] = parent["outputs"]["designs.json"]
     for file in sorted(ROOT.iterdir()):
         if file.suffix in (

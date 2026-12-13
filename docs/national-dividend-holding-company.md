@@ -4,8 +4,8 @@
 
 The [institutional choices](institutional-choices.md) are separate. A holding company could retain earnings without a citizen share scheme. It could be financed without earmarking oil income. Any distribution could use ordinary IQD. The combined example below assumes several choices together and conveys no legal or investment authority.
 
-This document is one component of the broader
-[Unified Economic Model](unified-economic-model.md), which connects the Oil
+This document describes one ownership choice within the [economic model](unified-economic-model.md). The
+[combined institutional proposal](combined-institutional-proposal.md) connects the Oil
 Income Lockbox, INDHC, Digital IQD, ministries, banks, producers, infrastructure,
 tourism, credit, reinvestment, and citizen dividends into one accounting loop.
 For resistance, capture, continuity, and legitimacy controls, use the

@@ -3,21 +3,12 @@
 import argparse
 from pathlib import Path
 
-from household import DESIGN, RULES, configure
+from engine.programmes import household_case as simulate
+from household import DESIGN, RULES
 from inputs.transition import require
 from model import Data
 from renewal.batch import conditions
 from renewal.case import write_case
-from synergy import MODE, PAIRS
-from synergy import configure as joint
-from upkeep import run
-
-
-def simulate(base, values, name, rule, limit=130, *, shift=None, share=None):
-    require(name in DESIGN["packages"] and 0 < limit <= 520, "invalid case")
-    d = configure(joint(base, name) if name in PAIRS else base, rule, shift=shift, share=share)
-    cap, mode = (0, "standard") if name == "Continuation" else (limit, MODE)
-    return d, run(d, values, name, cap, mode)
 
 
 def export(out, cell, package, rule, limit=130, *, shift=None, share=None):
