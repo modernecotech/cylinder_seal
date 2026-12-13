@@ -7,7 +7,7 @@ from collections import Counter
 from math import fsum
 
 from coupled.base import POLICY, ROOT, TERMS, common, settings
-from coupled.model import simulate
+from coupled.simulation import simulate
 
 
 def total(rows, field):

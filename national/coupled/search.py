@@ -11,7 +11,7 @@ from math import fsum
 from statistics import fmean
 
 from coupled.base import FUTURES, ROOT, common, settings
-from coupled.model import simulate
+from coupled.simulation import simulate
 from inputs.ensemble import batches, frontier, paired
 from inputs.transition import require
 from society.archive import read, save

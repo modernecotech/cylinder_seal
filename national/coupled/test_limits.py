@@ -5,8 +5,8 @@ from copy import deepcopy
 from math import fsum
 
 from coupled.base import common, settings
-from coupled.model import simulate
 from coupled.search import designs
+from coupled.simulation import simulate
 
 
 class Limits(unittest.TestCase):

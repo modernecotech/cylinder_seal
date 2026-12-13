@@ -4,8 +4,8 @@ import argparse
 from math import fsum
 
 from coupled.base import CASES, PUBLIC, ROOT, common, settings
-from coupled.model import simulate
 from coupled.search import encode
+from coupled.simulation import simulate
 from inputs.transition import require
 
 VARIANTS = {

@@ -4,8 +4,8 @@ import argparse
 import json
 
 from coupled.base import CASES, DATES, PUBLIC, ROOT, TERMS, common, settings
-from coupled.model import simulate
 from coupled.settle import FLOW, MEANS
+from coupled.simulation import simulate
 from inputs.transition import require
 
 ADDITIONAL = [

@@ -1,3 +1,3 @@
-from coupled.model import main
+from coupled.simulation import main
 
 main()
