@@ -1,5 +1,7 @@
 # How much of your week is your own?
 
+**[What should Iraq build now if technology and trade change?](../adaptive/)** Compare interrupted imports, cheaper AI-assisted research and a hypothetical energy breakthrough abroad before Iraq gains access. [Save the offline explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html) or [read the four-page report](../adaptive/output/pdf/iraq-adaptive.pdf) on 2,880 matched cases and a separate test of service funding.
+
 **[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
 
 **[Download the interactive comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html)** and open the file offline. Compare two or three arrangements in English, العربية or کوردیی سۆرانی. Choose a future, inspect households and areas, then save a brief. Arabic and Sorani need local review.

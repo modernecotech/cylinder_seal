@@ -181,8 +181,8 @@ def dispatch(env, a, rows, p, state):
     return dispatch
 
 
-def settle(env, a, p, state, *, groups=False):
-    rows, limit = plan(env, a, p, state)
+def settle(env, a, p, state, *, groups=False, programme=None):
+    rows, limit = plan(env, a, p, state, programme)
     served = dispatch(env, a, rows, p, state)
     net = sum(r["spend_m"] - r["draw_m"] for r in rows.values())
     # Last year's programme tax receipts offset redirection. Prior losses have first call.
@@ -213,6 +213,7 @@ def settle(env, a, p, state, *, groups=False):
         r["surplus_m"] = (
             max(0, r["automation_h"] * env.wage / 1e6 - r["lease_m"])
             + r["food_value_m"]
+            + r["equipment_margin_m"]
         )
         require(
             r["wage_m"] + r["input_m"] + r["surplus_m"] - r["food_value_m"]

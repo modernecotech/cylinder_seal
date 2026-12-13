@@ -1,0 +1,17 @@
+{
+ "defaults":{"ai":1,"robots":1,"machinery":1,"imports":1,"chips":1,"parts":1,"software":1,"heat":1,"dust":1,"inflow":1,"oil":1,"kwh":0.12,"quality":1,"market":1,"foreign":false,"domestic":false,"cost":1,"generation":1},
+ "events":{
+  "normal":{},
+  "embargo":{"2034":{"imports":3.8,"parts":0.08,"chips":0.12,"software":0.25,"machinery":1.5,"cost":1.18},"2044":{"imports":2,"parts":0.42,"chips":0.45,"software":0.6,"machinery":1.2,"cost":1.08}},
+  "research":{"2031":{"ai":8}},
+  "breakthrough":{"2033":{"foreign":true,"oil":0.89,"market":0.85},"2044":{"domestic":true}},
+  "missed":{"2033":{"foreign":true,"oil":0.89,"market":0.85}},
+  "early":{"2033":{"foreign":true,"oil":0.89,"market":0.85},"2034":{"domestic":true}},
+  "overlap":{"2031":{"ai":8},"2034":{"imports":3.8,"parts":0.08,"chips":0.12,"software":0.25,"machinery":1.5,"cost":1.18,"heat":1.32,"inflow":0.42,"dust":1.6,"oil":0.8,"generation":0.87}},
+  "chips":{"2031":{"robots":0.45},"2036":{"chips":0,"software":0.05,"parts":0.75}},
+  "cheap":{"2031":{"imports":0.44,"machinery":0.7,"robots":0.55,"market":0.55}},
+  "failure":{"2031":{"ai":8,"quality":0.45}},
+  "expensive":{"2031":{"ai":8,"machinery":2.5,"robots":2}},
+  "climate":{"2031":{"ai":8},"2035":{"heat":1.45,"dust":1.8,"inflow":0.34,"generation":0.79}}
+ }
+}

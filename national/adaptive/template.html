@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iraq · National policy comparisons</title>
+<style>
+:root{--ink:#152f36;--dim:#456067;--night:#133438;--green:#006553;--warm:#ffda91;--line:#cbdad6;--panel:#ebf3ef;--a:#365485;--b:#92381b;--radius:15px;color-scheme:light}
+*{box-sizing:border-box}
+html{background:#f6f5ee;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+body,figure,h1,h2,h3,h4,p,dt,dl,dd{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,93%);margin-inline:auto}
+h1,h2,h3,h4{line-height:1.23;text-wrap:balance}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+h1{font-size:clamp(2.04rem,4.2vw,3.56rem);margin:20px 0 9px}
+h2{font-size:clamp(1.55rem,2.7vw,2.05rem)}
+h3{font-size:1.1rem}
+[dir=rtl] h1,[dir=rtl] h2{font-family:system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+p{max-width:85ch}
+a{color:var(--green);text-underline-offset:3px}
+button,select{font:inherit;font-weight:620;text-align:start;cursor:pointer;color:var(--ink);border:1px solid #859c9a;border-radius:8px;padding:8px 12px;min-height:44px;max-width:100%;background:white}
+button,a,summary{touch-action:manipulation}
+button:hover{background:#fff1d4}
+select{font-size:1rem;width:100%;font-weight:580}
+label{font-size:.93rem;font-weight:685;display:flex;flex-direction:column;gap:5px;min-width:0}
+:focus-visible{outline:3px solid #c15116;outline-offset:3px}
+a:hover,summary:hover{color:var(--b)}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{display:block;background:white;margin-block:8px;padding:8px}
+header{color:white;background:var(--night);padding-block:20px 62px}
+header p{font-size:1.06rem;color:#dceee9;max-width:83ch}
+.row,.buttons,.brand,.strip,.nav,.key,footer{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.025em;color:#b6e6d6}
+.brand svg{color:var(--warm)}
+#language{width:auto;min-width:135px;color:white;background:var(--night);border-color:#9cbdb5}
+#save{background:var(--warm);border-color:transparent}
+#save:hover{background:#ffebbf}
+.card{background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.pad{padding:clamp(16px,2.15vw,26px)}
+#controls{margin-top:-37px;box-shadow:0 5px 12px #112e320b}
+.a{color:var(--a)}
+.b{color:var(--b)}
+.kicker{font-size:.84rem;font-weight:740;color:var(--green);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.note,.info,footer{color:var(--dim)}
+.note{font-size:.89rem;line-height:1.55;margin-top:8px}
+.info{font-size:.97rem;margin:8px 0 14px;line-height:1.53}
+.panel{margin-top:16px}
+.nav{gap:12px 23px;margin-block:18px 22px;font-size:.94rem;font-weight:650}
+section{margin-top:26px;scroll-margin-top:10px}
+.heading{align-items:flex-end;margin-bottom:12px}
+.heading label{width:min(100%,380px)}
+bdi{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.key{font-size:.96rem;font-weight:685;gap:8px 18px;margin:12px 0}
+.key span{display:inline-flex;gap:7px;align-items:center}
+.key span:before{content:"";width:12px;height:12px;background:currentColor;border-radius:2px}
+.key .b:before{border-radius:50%}
+.strip{background:#e5efe9;border-radius:10px;padding:12px 16px}
+.strip p{max-width:none}
+details{border-top:1px solid var(--line);margin-top:14px}
+summary{font-weight:680;color:var(--green);cursor:pointer;padding-block:11px;min-height:44px}
+.table{margin-block:12px;border:1px solid var(--line);border-radius:11px;overflow:auto}
+table{width:100%;table-layout:fixed;border-spacing:0;font-size:.95rem}
+td,th{padding:10px 14px;text-align:end;overflow-wrap:anywhere}
+th{font-weight:665}
+th:first-child{width:39%;text-align:start}
+thead th{background:#edf3f0;font-size:.92rem}
+tbody :is(th,td){border-top:1px solid #dde7e2}
+tbody tr:hover{background:#faf9f1}
+tbody tr.selected{background:#fff6df}
+.link{color:var(--green);background:transparent;text-decoration:underline;text-underline-offset:3px;border:0;padding:0 4px}
+#notes{background:var(--night);color:white}
+#notes p{color:#e2efea}
+#notes a{color:var(--warm)}
+footer{font-size:.91rem;padding-block:19px 34px}
+#presets{display:flex;gap:8px;overflow:auto;padding:5px;margin:-5px -5px 15px}
+#presets button{flex:1;border:1px solid #bfd0cb;border-radius:11px;min-width:0;display:flex;align-items:center;gap:12px;padding:10px}
+#presets b{display:grid;place-items:center;width:32px;height:32px;background:var(--panel);color:var(--green);border-radius:50%;flex:none}
+#presets [aria-pressed=true]{background:var(--night);border-color:var(--night);color:white}
+#presets [aria-pressed=true] b{background:var(--warm);color:var(--ink)}
+.inputs{display:grid;grid-template-columns:1.22fr 1fr auto 1fr;gap:14px;align-items:end}
+#swap{padding-inline:11px}
+#swap svg{display:block}
+#why{max-width:100%;margin-bottom:0}
+#answer{margin-top:8px}
+#summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden}
+.tile{padding:17px 20px;display:flex;flex-direction:column;gap:8px}
+.tile+.tile{border-inline-start:1px solid var(--line)}
+.tile h3{flex:1;font-size:1rem}
+.big{font-weight:725;line-height:1.18;font-size:clamp(1.5rem,2.4vw,2rem)}
+.totals{display:flex;gap:4px 17px;flex-wrap:wrap;font-size:.94rem;font-weight:690}
+#outlook{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:16px}
+#outlook>*{min-width:0}
+#answer>.heading label{width:auto}
+#year{font-weight:700;font-size:1.25rem;width:121px;color:var(--ink)}
+#chart{cursor:crosshair;direction:ltr;display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+#chart text{fill:#486269;font-size:15px;font-weight:620;font-variant-numeric:tabular-nums}
+#chart line{stroke:#d7e5e2}
+#chart .series{fill:none;stroke-width:3;stroke-linejoin:round}
+#chart .a{stroke:var(--a)}
+#chart .b{stroke:var(--b);stroke-dasharray:8 5}
+.scrub{display:flex;align-items:center;gap:12px;direction:ltr}
+.scrub input{width:100%;min-width:0;height:33px;cursor:pointer;accent-color:var(--green)}
+.scrub button{min-width:44px;text-align:center;font-size:1.25rem;padding:4px;background:var(--panel);border-color:var(--line)}
+.scrub button:disabled{opacity:.48;cursor:default}
+#events{list-style:none;margin:6px 0 0;padding:0;max-height:370px;overflow:auto;scrollbar-width:thin}
+#events button{width:100%;border:1px solid transparent;display:grid;align-items:baseline;grid-template-columns:auto 1fr;gap:9px;background:transparent;border-radius:8px;min-height:48px;font-size:.94rem;padding:9px 8px;line-height:1.4}
+#events button:hover{background:white}
+#events button:focus-visible{outline-offset:-3px}
+#events [aria-pressed=true]{background:white;border-color:#94b5b0}
+#events b{color:var(--green)}
+#eventBox{background:var(--panel)}
+#eventBox h3{margin-bottom:6px}
+#eventBox .info{margin:6px 0}
+#eventBox details{border-color:#bcd3cc}
+#yearData{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:1rem;font-weight:720}
+.factList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.factList div{padding:10px 12px;border-radius:9px;background:var(--panel)}
+dt{font-size:.91rem;color:var(--dim)}
+dd{font-weight:690;margin-top:4px}
+#badNews p{max-width:none;margin-block:4px}
+#badNews p strong{margin-inline-end:8px}
+#notes .nav{margin-block:12px 4px}
+#decisions ul{padding-inline-start:21px;overflow-wrap:anywhere}
+#decisions li{margin-block:6px}
+#decisions h4{margin-top:10px}
+#routesTable th:first-child,#alternatives th:first-child,#trace th:first-child{width:29%}
+@media(max-width:980px){
+ #outlook{grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:12px}
+ .pad{padding:17px}
+ #chart text{font-size:18px}
+ .inputs{grid-template-columns:1fr auto 1fr;gap:10px}
+ .inputs label:first-child{grid-column:1/-1}
+ .tile{padding:14px}
+ td,th{padding:9px 8px}
+ #presets b{width:28px;height:28px}
+ #presets button{gap:7px;padding:8px;font-size:.95rem}
+ .nav{gap:10px 15px}
+}
+@media(max-width:785px){
+ #outlook{grid-template-columns:1fr}
+ #events{max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #events button{height:100%}
+ #events li+li{border-top:0}
+ .heading label{width:100%}
+ #chart text{font-size:16px}
+}
+@media(max-width:630px){
+ .wrap{width:93%}
+ header{padding:14px 0 56px}
+ .buttons{width:100%;justify-content:space-between}
+ h1{margin-top:11px}
+ .pad{padding:14px}
+ #presets{display:grid;gap:6px}
+ #presets button{padding:6px 9px;gap:10px;font-size:.94rem}
+ .inputs{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .inputs label:last-child{grid-column:1}
+ #swap{grid-column:2;grid-row:2/4;align-self:center}
+ #swap svg{transform:rotate(90deg)}
+ .nav{font-size:.91rem;gap:9px 15px}
+ .tile{padding:11px 13px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+ .big{font-size:1.32rem}
+ .totals{grid-column:1/-1}
+ #summary{grid-template-columns:1fr}
+ .tile+.tile{border-inline-start:0;border-top:1px solid var(--line)}
+ #chart text{font-size:20px}
+ #events{display:block}
+ .big,.tile h3{overflow-wrap:anywhere}
+ .table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .table th:first-child,#routesTable th:first-child,#alternatives th:first-child,#trace th:first-child{grid-column:1/-1;width:auto}
+ .table thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .table tbody th:first-child{background:#f0f5f2}
+ .table tbody tr.selected th:first-child{background:#fff2cf}
+ .table td,.table thead th{text-align:start;padding:8px 6px;font-size:.85rem}
+ .table td{min-width:0}
+ section{margin-top:21px}
+}
+@media(max-width:395px){
+ .pad{padding:12px}
+ .tile{padding:10px}
+ #chart text{font-size:24px}
+ .table td,.table thead th{font-size:.81rem;padding-inline:4px}
+}
+@media print{
+ header,#notes,#notes p,#notes a,header p,.brand{background:white;color:var(--ink)}
+ header{padding:0}
+ .wrap{width:100%}
+ .nav,.buttons,.skip,#presets,.scrub,#swap{display:none}
+ #controls{margin-top:15px}
+ #events{max-height:none}
+ tr,.tile,#chart,.factList{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#answer" data-i="outcomes"></a>
+<header>
+ <div class="wrap">
+  <div class="row">
+   <span class="brand"><svg width="43" height="34" viewBox="0 0 43 34" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M3 17h10C23 17 19 5 29 5h5M13 17c10 0 6 12 16 12h5M14 17h20"/><circle cx="37" cy="5" r="3"/><circle cx="37" cy="17" r="3"/><circle cx="37" cy="29" r="3"/></svg><span data-i="brand"></span></span>
+   <div class="buttons">
+    <label><span class="sr" data-i="language"></span><select id="language"><option lang="en" value="en">English</option><option lang="ar" value="ar">العربية</option><option lang="ckb" value="ckb">کوردیی سۆرانی</option></select></label>
+    <button id="save" data-i="save"></button>
+   </div>
+  </div>
+  <h1 data-i="title"></h1>
+  <p data-i="intro"></p>
+ </div>
+</header>
+<main class="wrap">
+ <div id="controls" class="card pad">
+  <div id="presets" role="group"></div>
+  <div class="inputs">
+   <label><span data-i="world"></span><select id="world"></select></label>
+   <label><span data-i="a" class="a"></span><select id="first"></select></label>
+   <button id="swap"><svg width="21" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg></button>
+   <label><span data-i="b" class="b"></span><select id="second"></select></label>
+  </div>
+  <p id="why" class="info" role="status"></p>
+ </div>
+ <nav class="nav"><a href="#outlook" data-i="events"></a><a href="#people" data-i="people"></a><a href="#industry" data-i="industry"></a><a href="#energy" data-i="energy"></a><a href="#alternatives" data-i="stress"></a><a href="#notes" data-i="sources"></a></nav>
+ <section id="answer" tabindex="-1">
+  <div class="row heading">
+   <div>
+    <div class="kicker" id="simulated"></div>
+    <h2 data-i="outcomes"></h2>
+   </div>
+   <label><span class="sr" data-i="year"></span><select id="year"></select></label>
+  </div>
+  <p class="info" data-i="difference"></p>
+  <div id="summary" class="card" role="status" aria-atomic="true"></div>
+  <div id="outlook">
+   <div class="card pad">
+    <div class="row heading">
+     <h3 data-i="trajectory"></h3>
+     <label><span class="sr" data-i="metric"></span><select id="metric"></select></label>
+    </div>
+    <div id="legend" class="key"></div>
+    <p class="note" id="measure"></p>
+    <svg id="chart" viewBox="0 0 660 235" aria-hidden="true" dir="ltr"></svg>
+    <div class="scrub">
+     <button id="back">−</button>
+     <input id="slider" type="range" min="2027" max="2051" step="1" value="2051">
+     <button id="next">+</button>
+    </div>
+    <div id="yearData" class="panel" role="status"></div>
+    <details><summary data-i="allYears"></summary><div class="table" id="trace"></div></details>
+   </div>
+   <aside id="eventBox" class="card pad">
+    <h3 data-i="events"></h3>
+    <p class="info" data-i="eventNote"></p>
+    <ol id="events"></ol>
+   </aside>
+  </div>
+ </section>
+ <section class="card pad" id="people">
+  <div class="kicker current"></div><h2 data-i="who"></h2>
+  <p class="info" data-i="timeNote"></p>
+  <div class="strip" id="badNews"></div>
+  <div class="table" id="groups"></div>
+  <h3 data-i="accounts" class="panel"></h3>
+  <p class="info" data-i="moneyNote"></p>
+  <div class="table" id="publicMoney"></div>
+  <details><summary data-i="wholePeriod"></summary>
+   <p data-i="totalsNote" class="info"></p>
+   <div class="table" id="totals"></div>
+  </details>
+ </section>
+ <section class="card pad" id="industry">
+  <div class="kicker current"></div>
+  <h2 data-i="routes"></h2>
+  <p class="info" data-i="routesNote"></p>
+  <div class="table" id="routesTable"></div>
+  <h3 data-i="research" class="panel"></h3>
+  <p class="info" data-i="choicesNote"></p>
+  <p class="info" data-i="shiftNote"></p>
+  <div class="table" id="lab"></div>
+  <details><summary data-i="capabilities"></summary>
+   <p data-i="capNote" class="info"></p>
+   <div class="table" id="cap"></div>
+  </details>
+  <details><summary data-i="decisions"></summary>
+   <p class="info" data-i="logNote"></p>
+   <div id="decisions"></div>
+  </details>
+ </section>
+ <section class="card pad" id="energy">
+  <div class="kicker current"></div>
+  <h2 data-i="arrival"></h2>
+  <p class="info" data-i="offerNote"></p>
+  <dl class="factList" id="offer"></dl>
+  <div class="table" id="power"></div>
+  <h3 class="panel" data-i="without"></h3>
+  <p class="info" id="arrivalDescription"></p>
+  <div class="table" id="missing"></div>
+  <p class="note" data-i="arrivalNote"></p>
+ </section>
+ <section class="card pad" id="alternatives">
+  <div class="kicker current"></div>
+  <h2 data-i="stress"></h2>
+  <p id="measure2" class="info"></p>
+  <div class="table" id="stress"></div>
+  <p class="note" data-i="stressNote"></p>
+  <details>
+   <summary data-i="otherPlans"></summary>
+   <p id="otherMeasure" class="info"></p>
+   <div class="table" id="allPlans"></div>
+  </details>
+ </section>
+ <section class="card pad" id="evidence">
+  <div class="kicker" data-i="assumed"></div>
+  <h2 data-i="drivers"></h2>
+  <p class="info" data-i="driversNote"></p>
+  <div class="table" id="policy"></div>
+  <details>
+   <summary data-i="conditions"></summary>
+   <p class="info" data-i="conditionsNote"></p>
+   <dl class="factList" id="inputs"></dl>
+  </details>
+ </section>
+ <section class="card pad" id="notes">
+  <h2 data-i="before"></h2>
+  <p data-i="bounds" class="info"></p>
+  <p data-i="languages" class="info"></p>
+  <nav class="nav">
+   <a data-i="results" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/README.md"></a>
+   <a data-i="methods" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/METHODS.md"></a>
+   <a data-i="capabilities" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/CAPABILITIES.md"></a>
+   <a data-i="energy" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/ENERGY.md"></a>
+  </nav>
+ </section>
+ <footer>
+  <a data-i="worldData" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/worlds.json"></a>
+  <a data-i="plansData" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/plans.json"></a>
+  <a data-i="routeData" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/routes.json"></a>
+  <a data-i="energyData" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/energy.json"></a>
+  <a data-i="readerData" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/public.json"></a>
+  <a data-i="csv" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/comparison.csv"></a>
+  <a data-i="parquet" href="https://github.com/modernecotech/cylinder_seal/blob/main/national/adaptive/results.parquet"></a>
+ </footer>
+ <noscript>JavaScript is required to compare outcomes. <a href="README.md">Read the report</a>.</noscript>
+</main>
+<script type="application/json" id="labels">
+{
+"brand":["Iraq · National development","العراق · التنمية الوطنية","عێراق · گەشەپێدانی نیشتمانی"],
+"title":["What should Iraq build now?","ماذا ينبغي أن يبني العراق الآن؟","عێراق ئێستا چی دروست بکات؟"],
+"intro":["Put two plans through the same shocks. Follow living conditions, industrial choices and costs from 2027 to 2051. These are hypothetical experiments.","قارن خطتين في مواجهة الصدمات نفسها. تتبّع ظروف المعيشة وخيارات الصناعة والتكاليف من 2027 إلى 2051. هذه تجارب افتراضية.","دوو پلان لەبەردەم هەمان شۆکدا بەراورد بکە. لە 2027 تا 2051 شوێنی ژیان و هەڵبژاردەکانی پیشەسازی و تێچوو بکەوە. ئەمانە تاقیکردنەوەی گریمانەیین."],
+"language":["Language","اللغة","زمان"],
+"save":["Save brief","حفظ الملخص","پوختە پاشەکەوت بکە"],
+"world":["Shared future","المستقبل المشترك","داهاتووی هاوبەش"],
+"a":["A · First plan","A · الخطة الأولى","A · پلانی یەکەم"],
+"b":["B · Second plan","B · الخطة الثانية","B · پلانی دووەم"],
+"swap":["Swap plans","تبديل الخطتين","پلانەکان بگۆڕەوە"],
+"presets":["Three starting comparisons","ثلاث مقارنات للبدء","سێ بەراورد بۆ دەستپێکردن"],
+"world_normal":["No new shock","دون صدمة جديدة","بێ شۆکی نوێ"],
+"world_embargo":["Imports become unaffordable","ترتفع كلفة الاستيراد بشدة","هاوردە زۆر گران دەبێت"],
+"world_research":["AI speeds up research","الذكاء الاصطناعي يسرّع البحث","زیرەکی دەستکرد توێژینەوە خێراتر دەکات"],
+"world_breakthrough":["Firm power reaches Iraq later","تصل الكهرباء المستقرة إلى العراق لاحقاً","کارەبای جێگیر دواتر دەگاتە عێراق"],
+"world_missed":["New power only abroad","الكهرباء الجديدة في الخارج فقط","کارەبای نوێ تەنیا لە دەرەوە"],
+"world_early":["Early access in Iraq","وصول مبكر إلى العراق","دەستگەیشتنی زوو لە عێراق"],
+"world_overlap":["Multiple shocks","صدمات متزامنة","چەند شۆک پێکەوە"],
+"world_chips":["Chip shortage","نقص الرقائق","کەمی چیپ"],
+"world_cheap":["Cheaper imports","انخفاض كلفة الاستيراد","هاوردەی هەرزانتر"],
+"world_failure":["Unreliable AI research","بحث بالذكاء الاصطناعي أقل موثوقية","توێژینەوە بە زیرەکی دەستکردی کەم متمانە"],
+"world_expensive":["Costly machinery","آلات مكلفة","ئامێری گران"],
+"world_climate":["Heat and drought","حرارة وجفاف","گەرما و وشکەساڵی"],
+"why_normal":["External conditions stay at their opening settings. Each plan can still change what it buys and learns.","تبقى الظروف الخارجية عند مستويات البداية. ويمكن لكل خطة تغيير مشترياتها وما تتعلمه.","بارودۆخی دەرەکی وەک سەرەتا دەمێنێت. هەر پلانێک دەتوانێت کڕین و فێربوون بگۆڕێت."],
+"why_embargo":["In 2034 import prices reach 3.8 times their starting level and parts become scarce. Access partly recovers in 2044.","في 2034 تبلغ أسعار الواردات 3.8 أضعاف مستواها الأول وتندر القطع. يتحسن التوافر جزئياً في 2044.","لە 2034 نرخی هاوردە 3.8 هێندەی سەرەتا دەبێت و پارچە کەم دەبێت. لە 2044 بەشێک دەگەڕێتەوە."],
+"why_research":["From 2031 AI can speed up eligible work eightfold. The model applies this to 46% of engineering work, scaled by available computing. Check the effective multiplier and failed trials.","منذ 2031 قد يسرّع الذكاء الاصطناعي المهام المؤهلة ثماني مرات. يطبّق النموذج ذلك على 46% من العمل الهندسي بحسب توافر الحوسبة. تفحّص المعامل الفعلي والاختبارات الفاشلة.","لە 2031 زیرەکی دەستکرد دەتوانێت کاری گونجاو هەشت هێندە خێراتر بکات. مۆدێل ئەمە بۆ 46%ی کاری ئەندازیاری بە پێی بەردەستبوونی کۆمپیوتەر هەژمار دەکات. سەیری هێندەی کاریگەر و تاقیکردنەوە شکستخواردووەکان بکە."],
+"why_breakthrough":["A cheaper source of dependable power reaches foreign markets in 2033. Oil income comes under pressure. Iraq can buy the technology from 2044.","يصل مصدر أرخص للكهرباء المستقرة إلى الأسواق الأجنبية في 2033 وتتعرض إيرادات النفط للضغط. يستطيع العراق شراء التقنية من 2044.","سەرچاوەی هەرزانتری کارەبای جێگیر لە 2033 دەگاتە بازاڕی دەرەوە و داهاتی نەوت دەکەوێتە ژێر فشار. عێراق لە 2044 دەتوانێت تەکنەلۆژیاکە بکڕێت."],
+"why_missed":["The 2033 change abroad still affects oil income. The supplier never offers the technology in Iraq during this period.","يبقى أثر التغير الخارجي في 2033 على إيرادات النفط. لا يعرض المورّد التقنية في العراق خلال الفترة.","گۆڕانکاریی 2033 لە دەرەوە کاریگەری لەسەر داهاتی نەوت هەیە. لەم ماوەیەدا دابینکەر تەکنەلۆژیاکە لە عێراق پێشکەش ناکات."],
+"why_early":["The offer reaches Iraq in 2034, one year after foreign markets.","يصل العرض إلى العراق في 2034، بعد عام من وصوله للأسواق الأجنبية.","پێشنیارەکە لە 2034 دەگاتە عێراق، ساڵێک دوای بازاڕەکانی دەرەوە."],
+"why_overlap":["Faster research in 2031 precedes import, climate and oil shocks in 2034.","يتسارع البحث في 2031 ثم تأتي صدمات الاستيراد والمناخ والنفط في 2034.","توێژینەوە لە 2031 خێراتر دەبێت و لە 2034 شۆکی هاوردە و کەشوهەوا و نەوت ڕوودەدات."],
+"why_chips":["Robots get cheaper in 2031. New chip access ends in 2036 and software access falls sharply.","ترخص الروبوتات في 2031. في 2036 يتوقف الوصول إلى الرقائق الجديدة ويقل توافر البرمجيات بشدة.","ڕۆبۆت لە 2031 هەرزان دەبێت. لە 2036 دەستگەیشتن بە چیپی نوێ دەوەستێت و نەرمەکاڵا زۆر کەم دەبێت."],
+"why_cheap":["From 2031 cheaper imports and machinery change the price local suppliers must match.","منذ 2031 يغيّر انخفاض كلفة الاستيراد والآلات السعر الذي ينافس عليه المورّد المحلي.","لە 2031 هاوردە و ئامێری هەرزانتر نرخی کێبڕکێی دابینکەری ناوخۆ دەگۆڕن."],
+"why_failure":["From 2031 faster engineering coincides with less reliable testing.","منذ 2031 تتزامن الهندسة الأسرع مع انخفاض موثوقية الاختبارات.","لە 2031 ئەندازیاری خێراتر دەبێت و متمانە بە تاقیکردنەوە کەم دەبێت."],
+"why_expensive":["From 2031 research accelerates while machinery costs 2.5 times as much.","منذ 2031 يتسارع البحث وتبلغ كلفة الآلات 2.5 ضعف ما كانت عليه.","لە 2031 توێژینەوە خێراتر دەبێت و تێچووی ئامێر 2.5 هێندە دەبێت."],
+"why_climate":["Research accelerates in 2031. From 2035 heat and dust intensify as water inflows and electricity generation fall.","يتسارع البحث في 2031. منذ 2035 تشتد الحرارة والأتربة وتتراجع تدفقات المياه وتوليد الكهرباء.","توێژینەوە لە 2031 خێراتر دەبێت. لە 2035 گەرما و تۆز زیاترن و هاتنی ئاو و بەرهەمی کارەبا کەمترن."],
+"plan_imports":["Rely on imports","الاعتماد على الاستيراد","پشتبەستن بە هاوردە"],
+"plan_repair":["Repair and substitute","الإصلاح والإحلال","چاککردنەوە و جێگرتنەوە"],
+"plan_selective":["Selective local production","إنتاج محلي انتقائي","بەرهەمی ناوخۆی هەڵبژێردراو"],
+"plan_broad":["Broad local development","تطوير محلي واسع","گەشەپێدانی فراوانی ناوخۆ"],
+"plan_adaptive":["Adapt as conditions change","التكيف مع الظروف","گونجان لەگەڵ گۆڕان"],
+"plan_wait":["Wait for firm power","انتظار الكهرباء المستقرة","چاوەڕوانی کارەبای جێگیر"],
+"plan_grid":["Invest in the grid only","الاستثمار في الشبكة فقط","وەبەرهێنان تەنیا لە تۆڕ"],
+"events":["Turning points","محطات التحول","خاڵەکانی وەرچەرخان"],
+"people":["Households and costs","الأسر والتكاليف","خێزان و تێچوو"],
+"industry":["Industry","الصناعة","پیشەسازی"],
+"energy":["Electricity and water","الكهرباء والمياه","کارەبا و ئاو"],
+"stress":["Across futures","عبر الاحتمالات","لە داهاتووە جیاوازەکان"],
+"sources":["Evidence","الأدلة","بەڵگەکان"],
+"outcomes":["How do the plans differ?","كيف تختلف الخطتان؟","جیاوازی پلانەکان چییە؟"],
+"simulated":["Simulated","محاكاة","ئەنجامی هاوشێوەسازی"],
+"year":["Year","السنة","ساڵ"],
+"delta":["B minus A","B ناقص A","B کەم A"],
+"difference":["Each difference is B minus A in the selected year. Higher costs use more resources. Small differences can round to zero.","كل فرق يساوي B ناقص A في السنة المختارة. تستهلك التكاليف الأعلى موارد أكثر. قد تُقرّب الفروق الصغيرة إلى صفر.","هەر جیاوازییەک B کەم A لە ساڵی هەڵبژێردراودا. تێچووی بەرزتر سەرچاوەی زیاتر دەبات. جیاوازیی بچووک لەوانەیە بکرێتە سفر."],
+"trajectory":["Follow one measure","تتبّع مؤشراً","شوێنی پێوەرێک بکەوە"],
+"metric":["Measure","المؤشر","پێوەر"],
+"allYears":["Read all 25 years","اقرأ السنوات الـ25","هەموو 25 ساڵەکە بخوێنەوە"],
+"back":["Previous year","السنة السابقة","ساڵی پێشوو"],
+"next":["Next year","السنة التالية","ساڵی دواتر"],
+"eventNote":["Choose a year. Letters identify milestones for each plan.","اختر سنة. تشير الحروف إلى محطات كل خطة.","ساڵێک هەڵبژێرە. پیتەکان قۆناغەکانی هەر پلانێک دیاری دەکەن."],
+"first":["Starting conditions","ظروف البداية","بارودۆخی سەرەتا"],
+"last":["Closing year","سنة الختام","ساڵی کۆتایی"],
+"labStart":["First trials","أول اختبارات","یەکەم تاقیکردنەوەکان"],
+"opens":["New supply option","خيار توريد جديد","هەڵبژاردەی نوێی دابینکردن"],
+"lost":["No viable offers","لا عروض مجدية","هیچ پێشنیارێکی گونجاو نییە"],
+"switch":["First supplier route change","أول تغيير في مسار التوريد","یەکەم گۆڕینی ڕێگای دابینکردن"],
+"deploy":["First firm capacity","أول قدرة مستقرة","یەکەم توانای جێگیر"],
+"points":["pp","نقطة مئوية","خاڵی سەدی"],
+"who":["Whose time changes?","لمن يتغيّر الوقت المتاح؟","کاتی کێ دەگۆڕێت؟"],
+"timeNote":["Hours per adult per week. Freely chosen time counts here when essentials are secure. The groups are synthetic. Their averages can hide losses within each group.","ساعات أسبوعية لكل بالغ. يُحتسب وقت الاختيار الحر هنا عند تأمين الضروريات. الفئات افتراضية وقد تخفي المتوسطات خسائر داخل كل فئة.","کاتژمێر بۆ هەر پێگەیشتووێک لە هەفتەدا. کاتی ئازاد کاتێک دەژمێردرێت کە پێداویستییە سەرەکییەکان دابین بن. گرووپەکان گریمانەیین و تێکڕا ڕەنگە زیان بشارێتەوە."],
+"gain":["More secure time in B","وقت آمن أكثر في B","کاتی دڵنیای زیاتر لە B"],
+"loss":["Less secure time in B","وقت آمن أقل في B","کاتی دڵنیای کەمتر لە B"],
+"same":["No visible change","لا تغيّر ظاهر","گۆڕان دیار نییە"],
+"group":["Group","الفئة","گرووپ"],
+"accounts":["How much does it cost?","ما الكلفة؟","تێچووی چەندە؟"],
+"moneyNote":["Annual flows in millions of US dollars. Debt, arrears, external gaps and future obligations are balances at year end. Income and GDP changes use a common national backdrop.","تدفقات سنوية بملايين الدولارات الأمريكية. الديون والمتأخرات والفجوات الخارجية والالتزامات المقبلة أرصدة نهاية العام. يُقاس تغير الدخل والناتج على أساس وطني مشترك.","ڕەوتی ساڵانە بە ملیۆن دۆلاری ئەمریکی. قەرز و دواکەوتن و کەموکوڕی دەرەکی و پابەندیی داهاتوو لە کۆتایی ساڵدا هەژمار دەکرێن. گۆڕانی داهات و بەرهەم بە بنەمایەکی نیشتمانیی هاوبەشە."],
+"wholePeriod":["Total flows for 2027–2051","مجموع التدفقات 2027–2051","کۆی ڕەوتەکان بۆ 2027–2051"],
+"totalsNote":["Undiscounted sums over 25 years. Technology includes research and power investments. Rows overlap and cannot be added together.","مجاميع 25 سنة دون خصم. تشمل التقنية البحث والاستثمار في الطاقة. تتداخل الصفوف ولا يمكن جمعها.","کۆی 25 ساڵ بەبێ داشکاندن. تەکنەلۆژیا توێژینەوە و وەبەرهێنانی وزە دەگرێتەوە. ڕیزەکان هاوبەشن و نابێت کۆ بکرێنەوە."],
+"routes":["What can Iraq supply now?","ماذا يستطيع العراق توريده الآن؟","عێراق ئێستا چی دەتوانێت دابین بکات؟"],
+"routesNote":["Each column shows the preferred offer and the share of demand met by equipment in use. New orders depend on need and resources. Even an independent design needs some imported parts.","يعرض كل عمود العرض المفضّل ونسبة الطلب التي تلبيها المعدات العاملة. تتوقف الطلبات الجديدة على الحاجة والموارد. حتى التصميم المستقل يحتاج إلى قطع مستوردة.","هەر ستوونێک پێشنیاری پەسەندکراو و ڕێژەی داواکاریی دابینکراو بە ئامێری بەکارهاتوو نیشان دەدات. داواکاریی نوێ بە پێداویستی و سەرچاوەکانەوە بەستراوە. تەنانەت دیزاینی سەربەخۆش پارچەی هاوردەی دەوێت."],
+"newB":["New choices in B since 2027","خيارات جديدة في B منذ 2027","هەڵبژاردەی نوێ لە B لە 2027ەوە"],
+"research":["Research and delivery","البحث والتنفيذ","توێژینەوە و جێبەجێکردن"],
+"choicesNote":["A viable choice is a product and route that passes this year’s tests, including the plan’s buying rules. It can disappear. Existing equipment can still run with zero new offers.","الخيار المجدي هو منتج ومسار يجتازان اختبارات السنة ومنها قواعد الشراء في الخطة. قد يختفي الخيار. يمكن أن تعمل معدات سابقة دون عروض جديدة.","هەڵبژاردەی گونجاو بەرهەم و ڕێگایەکە کە لە پشکنینەکانی ئەم ساڵە و یاساکانی کڕین دەرباز دەبێت. ڕەنگە ون بێت. ئامێری پێشوو بێ پێشنیاری نوێش کار دەکات."],
+"capabilities":["Industrial capabilities","القدرات الصناعية","تواناکانی پیشەسازی"],
+"capNote":["Illustrative skills and experience as a percentage of the model’s maximum.","مهارات وخبرات افتراضية كنسبة من الحد الأعلى للنموذج.","لێهاتوویی و ئەزموونی گریمانەیی بە ڕێژەی سەدی بەرزترین ئاستی مۆدێل."],
+"decisions":["Inspect this year’s decisions","استعراض قرارات السنة","بڕیارەکانی ئەم ساڵە ببینە"],
+"logNote":["Technical log in English. Some decisions recur each year.","سجل تقني بالإنجليزية. تتكرر بعض القرارات سنوياً.","تۆماری تەکنیکی بە ئینگلیزی. هەندێک بڕیار ساڵانە دووبارە دەبێتەوە."],
+"arrival":["Who gets dependable power, and when?","من يحصل على كهرباء مستقرة ومتى؟","کێ و کەی کارەبای جێگیری دەست دەکەوێت؟"],
+"offerNote":["The new source is hypothetical. Iraq needs a local offer, an affordable bid, construction and maintenance before it can deliver electricity. The grid option combines solar, storage and network upgrades.","المصدر الجديد افتراضي. يلزم عرض محلي وسعر مقبول وبناء وصيانة قبل إيصال الكهرباء. يجمع خيار الشبكة بين الطاقة الشمسية والتخزين وتحديث الشبكة.","سەرچاوە نوێیەکە گریمانەییە. پێش گەیاندنی کارەبا پێشنیاری ناوخۆیی و نرخێکی گونجاو و بیناسازی و چاکسازی پێویستە. هەڵبژاردەی تۆڕ وزەی خۆر و هەڵگرتن و نوێکردنەوەی تۆڕ دەگرێتەوە."],
+"foreign":["Commercial abroad","متاحة تجارياً في الخارج","لە دەرەوە لە بازاڕدایە"],
+"domestic":["Offered in Iraq","معروضة في العراق","لە عێراق پێشکەش کراوە"],
+"yes":["Yes","نعم","بەڵێ"],
+"no":["No","لا","نەخێر"],
+"without":["What if the offer never comes?","ماذا لو لم يصل العرض؟","ئەگەر پێشنیارەکە هەر نەگات چی؟"],
+"arrivalNote":["Compare the same two plans. With overseas sales only, Iraq still faces the oil shock. With no new shock, neither event occurs.","قارن الخطتين نفسيهما. مع المبيعات الخارجية وحدها يظل العراق يواجه صدمة النفط. عند غياب الصدمات لا يقع أيّ من الحدثين.","هەمان دوو پلان بەراورد بکە. بە فرۆشتن تەنیا لە دەرەوە، عێراق هێشتا ڕووبەڕووی شۆکی نەوت دەبێت. بەبێ شۆکی نوێ هیچ ڕوونادات."],
+"stressNote":["Select a row to switch futures. These experiments have no assigned probabilities. Choose a different measure above to check for trade-offs.","اختر صفاً لتبديل المستقبل. لا احتمالات رقمية لهذه التجارب. غيّر المؤشر أعلاه لتفحّص المفاضلات.","ڕیزێک هەڵبژێرە بۆ گۆڕینی داهاتوو. ئەم تاقیکردنەوانە ئەگەری ژمارەییان نییە. لە سەرەوە پێوەرێکی تر هەڵبژێرە بۆ بەراورد."],
+"otherPlans":["Compare all seven plans","مقارنة الخطط السبع","هەموو حەوت پلانەکە بەراورد بکە"],
+"plan":["Plan","الخطة","پلان"],
+"assumed":["Assumed policy","سياسة مفترضة","سیاسەتی گریمانەیی"],
+"drivers":["Which buying rules change?","ما قواعد الشراء التي تتغيّر؟","کام یاساکانی کڕین دەگۆڕێن؟"],
+"driversNote":["A greater weight on foreign dependence favours less import exposure. Research and electricity budgets are annual limits. The plans can change several settings together.","زيادة وزن الاعتماد الخارجي ترجّح الخيارات الأقل تعرّضاً للاستيراد. ميزانيتا البحث والكهرباء حدّان سنويان. قد تتغيّر عدة إعدادات معاً.","کێشی بەرزتری پشتبەستن بە دەرەوە بەرژەوەندیی هەڵبژاردەی کەم هاوردە دەکات. بودجەی توێژینەوە و کارەبا سنووری ساڵانەن. دەکرێت چەند ڕێکخستن پێکەوە بگۆڕێن."],
+"conditions":["External conditions in the selected year","الظروف الخارجية في السنة المختارة","بارودۆخی دەرەکی لە ساڵی هەڵبژێردراودا"],
+"conditionsNote":["Both plans face the same conditions. A multiple of one keeps the opening value. Access to chips, software and parts is a percentage.","تواجه الخطتان الظروف نفسها. معامل يساوي واحداً يُبقي قيمة البداية. توافر الرقائق والبرمجيات والقطع نسبة مئوية.","هەردوو پلان هەمان بارودۆخیان هەیە. هێندەی یەک بەهای سەرەتا دەپارێزێت. دەستگەیشتن بە چیپ و نەرمەکاڵا و پارچە بە سەدییە."],
+"before":["Before drawing conclusions","قبل استخلاص النتائج","پێش دەرئەنجام"],
+"bounds":["Dates, technologies, prices, skills and market responses are assumptions. Household and national accounts contain gaps. Treat the results as conditional comparisons. Check the evidence and costs before acting.","التواريخ والتقنيات والأسعار والمهارات واستجابات السوق افتراضات. في حسابات الأسر والوطن فجوات. النتائج مقارنات مشروطة. راجع الأدلة والتكاليف قبل التنفيذ.","بەروار و تەکنەلۆژیا و نرخ و لێهاتوویی و وەڵامی بازاڕ گریمانەن. بۆشایی لە حسابی خێزان و نیشتماندا هەیە. ئەنجامەکان بەراوردی مەرجدارن. بەڵگە و تێچوو پێش کار بپشکنە."],
+"languages":["Arabic and Sorani are draft translations. Technical sources open online in English.","الترجمتان العربية والسورانية أوليتان. المصادر التقنية على الإنترنت بالإنجليزية.","وەرگێڕانی عەرەبی و سۆرانی سەرەتایین. سەرچاوە تەکنیکییەکان لە ئینتەرنێت بە ئینگلیزین."],
+"results":["Report","التقرير","ڕاپۆرت"],
+"methods":["Methods","المنهجية","ڕێباز"],
+"worldData":["Events","الأحداث","ڕووداوەکان"],
+"plansData":["Policies","السياسات","سیاسەتەکان"],
+"routeData":["Supply routes","مسارات التوريد","ڕێگاکانی دابینکردن"],
+"energyData":["Power costs","تكاليف الكهرباء","تێچووی کارەبا"],
+"readerData":["Public data","البيانات العامة","داتای گشتی"],
+"csv":["Comparison CSV","مقارنة CSV","بەراوردی CSV"],
+"parquet":["Results Parquet","نتائج Parquet","ئەنجامی Parquet"],
+"route_import":["Import","استيراد","هاوردە"],
+"route_repair":["Repair","إصلاح","چاککردنەوە"],
+"route_adapt":["Adapt","تعديل","گونجاندن"],
+"route_assemble":["Assembly","تجميع","پێکهێنان"],
+"route_manufacture":["Manufacture","تصنيع","دروستکردن"],
+"route_independent":["Own design","تصميم مستقل","دیزاینی سەربەخۆ"],
+"route_none":["None","لا يوجد","هیچ"],
+"product_pumps":["Pumps","مضخات","پەمپ"],
+"product_machinery":["Machinery","آلات","ئامێر"],
+"product_shade":["Shade","تظليل","سێبەر"],
+"product_storage":["Storage","تخزين","هەڵگرتن"],
+"product_compute":["Computing","حوسبة","کۆمپیوتەر"],
+"skill_mechanical":["Mechanical","ميكانيكا","میکانیک"],
+"skill_controls":["Controls","تحكّم","کۆنترۆڵ"],
+"skill_materials":["Materials","مواد","کەرەستە"],
+"skill_power":["Electrical","كهرباء","کارەبا"],
+"skill_software":["Software","برمجيات","نەرمەکاڵا"],
+"oil_m":["Oil receipts (USD m)","إيرادات النفط (مليون دولار)","داهاتی نەوت (ملیۆن دۆلار)"],
+"input_m":["Gross external orders (USD m)","إجمالي الطلبات الخارجية (مليون دولار)","کۆی داواکاریی دەرەکی (ملیۆن دۆلار)"],
+"research_m":["Research spending (USD m)","إنفاق البحث (مليون دولار)","خەرجی توێژینەوە (ملیۆن دۆلار)"],
+"trials":["Trials","اختبارات","تاقیکردنەوەکان"],
+"failed":["Failed trials","اختبارات فاشلة","تاقیکردنەوەی شکستخواردوو"],
+"options":["Viable supply choices","خيارات توريد مجدية","هەڵبژاردەی گونجاوی دابینکردن"],
+"delivery_pct":["Technology demand met","طلب التقنية الملبّى","داواکاریی تەکنەلۆژیای دابینکراو"],
+"supply_gwh":["New electricity supply (GWh)","إمداد الكهرباء الجديد (غيغاواط ساعة)","کارەبای نوێ (گیگاوات کاتژمێر)"],
+"reused_mm3":["Water reused (million m³)","مياه معاد استخدامها (مليون م³)","ئاوی دووبارە بەکارهاتوو (ملیۆن م³)"],
+"firm_mw":["Firm capacity (MW)","قدرة مستقرة (ميغاواط)","توانای جێگیر (مێگاوات)"],
+"tech_m":["Technology and power cost (USD m)","كلفة التقنية والطاقة (مليون دولار)","تێچووی تەکنەلۆژیا و وزە (ملیۆن دۆلار)"],
+"tech_gwh":["Technology electricity (GWh)","كهرباء التقنية (غيغاواط ساعة)","کارەبای تەکنەلۆژیا (گیگاوات کاتژمێر)"],
+"tech_mm3":["Technology water (million m³)","مياه التقنية (مليون م³)","ئاوی تەکنەلۆژیا (ملیۆن م³)"],
+"tech_hours":["Technology labour hours","ساعات العمل للتقنية","کاتژمێری کاری تەکنەلۆژیا"],
+"compute_pct":["Computing demand met","طلب الحوسبة الملبّى","داواکاریی کۆمپیوتەری دابینکراو"],
+"water_short_mm3":["Water shortfall (million m³)","عجز المياه (مليون م³)","کورتهێنانی ئاو (ملیۆن م³)"],
+"grid_mw":["Grid projects (MW)","مشاريع الشبكة (ميغاواط)","پڕۆژەکانی تۆڕ (مێگاوات)"],
+"offline_mw":["Unavailable capacity (MW)","قدرة غير متاحة (ميغاواط)","توانای بەردەستنەبوو (مێگاوات)"],
+"finish_m":["To finish construction (USD m)","لإكمال البناء (مليون دولار)","بۆ تەواوکردنی بیناسازی (ملیۆن دۆلار)"],
+"paused_m":["Spent on paused works (USD m)","إنفاق على أعمال متوقفة (مليون دولار)","خەرجی کاری ڕاگیراو (ملیۆن دۆلار)"],
+"retired_mw":["Retired capacity (MW)","قدرة خرجت من الخدمة (ميغاواط)","توانای لەکارخراو (مێگاوات)"],
+"tariff":["Electricity tariff (USD/kWh)","تعرفة الكهرباء (دولار لكل كيلوواط ساعة)","نرخی کارەبا (دۆلار بۆ کیلۆوات کاتژمێر)"],
+"unmet_gwh":["Unmet electricity (GWh)","عجز الكهرباء (غيغاواط ساعة)","کورتهێنانی کارەبا (گیگاوات کاتژمێر)"],
+"failed_m":["Failed trial cost (USD m)","كلفة الاختبارات الفاشلة (مليون دولار)","تێچووی تاقیکردنەوەی شکستخواردوو (ملیۆن دۆلار)"],
+"lab_h":["Laboratory hours available","ساعات المختبر المتاحة","کاتژمێری بەردەستی تاقیگە"],
+"lab_used_h":["Laboratory hours used","ساعات المختبر المستخدمة","کاتژمێری بەکارهاتووی تاقیگە"],
+"engineering":["Effective engineering multiplier","معامل الهندسة الفعلي","هێندەی ئەندازیاریی کاریگەر"],
+"delivered_gwh":["New power delivered (GWh)","كهرباء جديدة موصّلة (غيغاواط ساعة)","کارەبای نوێی گەیەندراو (گیگاوات کاتژمێر)"],
+"tech_fx_m":["Technology foreign exchange (USD m)","عملات أجنبية للتقنية (مليون دولار)","دراوی بیانی بۆ تەکنەلۆژیا (ملیۆن دۆلار)"],
+"strategy":["Procurement strategy","استراتيجية الشراء","ستراتیژی کڕین"],
+"powerPolicy":["Power investment","الاستثمار الكهربائي","وەبەرهێنانی کارەبا"],
+"mode_grid":["Grid only","الشبكة فقط","تەنیا تۆڕ"],
+"mode_firm":["Firm only","مستقرة فقط","تەنیا جێگیر"],
+"mode_flexible":["Either bid","أي من العرضين","هەر یەک لە دوو پێشنیارەکە"],
+"mode_none":["No new orders","لا طلبات جديدة","داواکاریی نوێ نییە"],
+"researchCap":["Research limit (USD m)","حد البحث (مليون دولار)","سنووری توێژینەوە (ملیۆن دۆلار)"],
+"power_m":["Power limit (USD m)","حد الكهرباء (مليون دولار)","سنووری کارەبا (ملیۆن دۆلار)"],
+"autonomy":["Weight on import exposure","وزن التعرض للاستيراد","کێشی پەیوەندی بە هاوردە"],
+"inventory":["Spare parts target (years)","مخزون القطع المستهدف (سنوات)","ئامانجی پارچەی یەدەگ (ساڵ)"],
+"hurdle":["Local cost ceiling / benchmark","حد الكلفة المحلية ÷ المرجع","سنووری تێچووی ناوخۆ ÷ پێوەر"],
+"energy_hurdle":["Minimum incumbent price / bid","أدنى نسبة للسعر القائم إلى العرض","کەمترین ڕێژەی نرخی ئێستا بە پێشنیار"],
+"input_ai":["AI engineering productivity","إنتاجية الهندسة بالذكاء الاصطناعي","بەرهەمداری ئەندازیاریی زیرەک"],
+"input_robots":["Robot price","سعر الروبوتات","نرخی ڕۆبۆت"],
+"input_machinery":["Machinery price","سعر الآلات","نرخی ئامێر"],
+"input_imports":["Import prices","أسعار الواردات","نرخی هاوردە"],
+"input_chips":["Chip access","توافر الرقائق","دەستگەیشتن بە چیپ"],
+"input_software":["Software access","توافر البرمجيات","دەستگەیشتن بە نەرمەکاڵا"],
+"input_parts":["Parts access","توافر القطع","دەستگەیشتن بە پارچە"],
+"input_heat":["Heat","حرارة","گەرما"],
+"input_inflow":["Water inflows","تدفق المياه","هاتنی ئاو"],
+"input_market":["Market price benchmark","مرجع سعر السوق","پێوەری نرخی بازاڕ"],
+"input_kwh":["Incumbent price (USD/kWh)","السعر القائم (دولار لكل كيلوواط ساعة)","نرخی ئێستا (دۆلار بۆ کیلۆوات کاتژمێر)"],
+"input_oil":["Oil receipts","إيرادات النفط","داهاتی نەوت"],
+"input_quality":["Quality","الجودة","کوالێتی"],
+"input_dust":["Dust","غبار","تۆز"],
+"input_cost":["Costs","تكاليف","تێچوو"],
+"input_generation":["Generation","توليد الكهرباء","بەرهەمی کارەبا"],
+"old_arrears_m":["Unpaid prior obligations (USD m)","التزامات سابقة غير مسددة (مليون دولار)","پابەندیی پێشووی نەدراو (ملیۆن دۆلار)"],
+"inventory_m":["Spare parts bought (USD m)","قطع غيار مشتراة (مليون دولار)","پارچەی یەدەگی کڕدراو (ملیۆن دۆلار)"],
+"shift_m":["Budget shifted to equipment (USD m)","موازنة محوّلة إلى المعدات (مليون دولار)","بودجەی گوازراوە بۆ ئامێر (ملیۆن دۆلار)"],
+"surplus_gwh":["Unused new supply (GWh)","إمداد جديد غير مستخدم (غيغاواط ساعة)","کارەبای نوێی بەکارنەهاتوو (گیگاوات کاتژمێر)"],
+"technology_m":["Equipment budget (USD m)","موازنة المعدات (مليون دولار)","بودجەی ئامێر (ملیۆن دۆلار)"],
+"equipment_hours":["Equipment labour limit (hours)","حد عمل المعدات (ساعات)","سنووری کاری ئامێر (کاتژمێر)"],
+"equipment_gwh":["Equipment electricity limit (GWh)","حد كهرباء المعدات (غيغاواط ساعة)","سنووری کارەبای ئامێر (گیگاوات کاتژمێر)"],
+"equipment_mm3":["Equipment water limit (million m³)","حد مياه المعدات (مليون م³)","سنووری ئاوی ئامێر (ملیۆن م³)"],
+"grid_hours":["Power project labour limit (hours)","حد العمل لمشاريع الكهرباء (ساعات)","سنووری کار بۆ پڕۆژەی کارەبا (کاتژمێر)"],
+"grid_gwh":["Power project electricity limit (GWh)","حد استهلاك مشاريع الكهرباء (غيغاواط ساعة)","سنووری کارەبای پڕۆژەی وزە (گیگاوات کاتژمێر)"],
+"grid_mm3":["Power project water limit (million m³)","حد مياه مشاريع الكهرباء (مليون م³)","سنووری ئاوی پڕۆژەی کارەبا (ملیۆن م³)"],
+"shiftNote":["Only the adaptive plan can move up to a quarter of its power budget to equipment after a service shortfall. Baghdad services depend on shade and computing, Nineveh on machinery and storage, and Dhi Qar on pumps and machinery.","تستطيع خطة التكيف وحدها تحويل ما يصل إلى ربع موازنة الكهرباء إلى المعدات بعد نقص الخدمة. تعتمد خدمات بغداد على التظليل والحوسبة، ونينوى على الآلات والتخزين، وذي قار على المضخات والآلات.","تەنیا پلانی گونجان دەتوانێت دوای کەمبوونی خزمەتگوزاری تا چارەکی بودجەی کارەبا بۆ ئامێر بگوازێتەوە. خزمەتگوزاریی بەغدا پێویستی بە سێبەر و کۆمپیوتەرە، نەینەوا بە ئامێر و هەڵگرتن و زیقار بە پەمپ و ئامێر."],
+"secure_h":["Secure free hours per adult each week","ساعات الفراغ الآمن لكل بالغ أسبوعياً","کاتژمێری ئازادی دڵنیا بۆ هەر پێگەیشتووێک لە هەفتەدا"],
+"low_secure_h":["Lower-income adults","الدخل المنخفض","داهاتی کەم"],
+"carer_secure_h":["Care responsibilities","مسؤوليات الرعاية","بەرپرسیارێتیی چاودێری"],
+"owner_secure_h":["Owners","المالكون","خاوەنکاران"],
+"ownership":["Net surplus shared equally","حصة الفائض الموزّعة بالتساوي","پشکی قازانجی یەکسان دابەشکراو"],
+"budget_m":["Annual allowance (USD m)","المخصص السنوي (مليون دولار)","بڕی ساڵانە (ملیۆن دۆلار)"],
+"spend_m":["Payments including debt service (USD m)","المدفوعات مع خدمة الدين (مليون دولار)","پارەدانی لەگەڵ خزمەتی قەرز (ملیۆن دۆلار)"],
+"redirected_m":["Prior investment cancelled (USD m)","استثمار سابق ملغى (مليون دولار)","وەبەرهێنانی پێشووی هەڵوەشاو (ملیۆن دۆلار)"],
+"debt_m":["Programme loans outstanding (USD m)","قروض البرنامج القائمة (مليون دولار)","قەرزی ماوەی بەرنامە (ملیۆن دۆلار)"],
+"overdue_m":["Debt payments overdue (USD m)","دفعات دين متأخرة (مليون دولار)","پارەدانی دواکەوتووی قەرز (ملیۆن دۆلار)"],
+"external_gap_m":["Unmet external obligations (USD m)","التزامات خارجية غير مسددة (مليون دولار)","پابەندیی دەرەکیی نەدراو (ملیۆن دۆلار)"],
+"service_pct":["Service demand met","الطلب على الخدمات الملبّى","خواستی خزمەتگوزاریی دابینکراو"],
+"contribution_m":["Household income change (USD m)","تغيّر دخل الأسر (مليون دولار)","گۆڕانی داهاتی خێزان (ملیۆن دۆلار)"],
+"change_va_m":["Change in GDP (USD m)","تغيّر الناتج المحلي الإجمالي (مليون دولار)","گۆڕانی بەرهەمی ناوخۆ (ملیۆن دۆلار)"],
+"healthy_ha":["Healthy habitat (ha)","موائل سليمة (هكتار)","ژینگەی تەندروست (هێکتار)"],
+"diverted_mm3":["Water diverted (million m³)","مياه محوّلة (مليون م³)","ئاوی گوازراوە (ملیۆن م³)"],
+"diverted_gwh":["Electricity diverted (GWh)","كهرباء محوّلة (غيغاواط ساعة)","کارەبای گوازراوە (گیگاوات کاتژمێر)"],
+"participants":["Participant visits","زيارات المشاركين","سەردانی بەشداران"],
+"renewal_m":["Next renewals (USD m)","التجديدات المقبلة (مليون دولار)","نوێکردنەوەی داهاتوو (ملیۆن دۆلار)"],
+"next_upkeep_m":["Annual upkeep on existing assets (USD m)","الصيانة السنوية للأصول القائمة (مليون دولار)","چاکسازیی ساڵانەی سامانە هەبووەکان (ملیۆن دۆلار)"],
+"total_debt_m":["Public debt including loans (USD m)","الدين العام شاملاً القروض (مليون دولار)","قەرزی گشتی لەگەڵ وەرگیراوەکان (ملیۆن دۆلار)"],
+"programme_arrears_m":["Programme arrears (USD m)","متأخرات البرنامج (مليون دولار)","پارەی دواکەوتووی بەرنامە (ملیۆن دۆلار)"],
+"deferred_m":["Maintenance deferred (USD m)","صيانة مؤجّلة (مليون دولار)","چاکسازیی دواخراو (ملیۆن دۆلار)"],
+"essential_pct":["Adults with secure essentials","بالغون يضمنون الضروريات","پێگەیشتووانی دڵنیا لە پێداویستییەکان"]
+}
+</script>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+"use strict";
+function node(parent,tag,text,cls){
+ const el=document.createElement(tag);
+ if(text!==undefined)el.textContent=text;
+ if(cls)el.className=cls;
+ parent.append(el);
+ return el;
+}
+function digits(parent,text,cls){
+ const el=node(parent,"bdi",text,cls);
+ el.dir="ltr";
+ return el;
+}
+function button(parent,text,fn,cls){
+ const el=node(parent,"button",text,cls);
+ el.type="button";
+ el.onclick=fn;
+ return el;
+}
+function pressed(el,state){
+ el.setAttribute("aria-pressed",String(state));
+}
+function menu(id,items,initial,translate=t){
+ const el=$(id), keep=el.options.length?el.value:initial;
+ el.replaceChildren();
+ for(const opt of items)el.add(new Option(translate(opt),opt));
+ el.value=keep;
+}
+function svg(parent,kind,attributes){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",kind);
+ for(const [key,v] of Object.entries(attributes))el.setAttribute(key,v);
+ parent.append(el);
+ return el;
+}
+function caption(id,value){$(id).textContent=value;}
+function table(id,name,head,items){
+ const root=$(id);
+ root.replaceChildren();
+ const tab=node(root,"table");
+ tab.setAttribute("aria-label",name);
+ const row=tab.createTHead().insertRow();
+ head.forEach((txt,i)=>node(row,"th",txt,id==="allPlans"?"":["","a","b",""][i]).scope="col");
+ const body=tab.createTBody();
+ for(const {label,cells,click,focused} of items){
+  const tr=body.insertRow();
+  if(focused)tr.className="selected";
+  const title=node(tr,"th");
+  title.scope="row";
+  if(click)button(title,label,click,"link");
+  else title.textContent=label;
+  for(const value of cells){
+   const cell=tr.insertCell();
+   if(/^[+0-9-]/.test(value))digits(cell,value);
+   else cell.textContent=value;
+  }
+ }
+}
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent), labels=JSON.parse($("labels").textContent);
+const t=key=>labels[key][["en","ar","ckb"].indexOf($("language").value)];
+const plan=id=>t("plan_"+id), world=id=>t("world_"+id);
+const split=str=>str.split(" ");
+const plans=Object.keys(data.plans), worlds=Object.keys(data.worlds);
+const presets=["embargo","research","breakthrough"];
+const years=Array.from({length:25},(_,i)=>2027+i);
+const records=new Map(data.rows.map(row=>[[row.future,row.plan,row.year].join("/"),row]));
+const at=(f,p,y)=>records.get([f,p,y].join("/"));
+const hours=split("secure_h low_secure_h carer_secure_h owner_secure_h");
+const money=split("essential_pct service_pct contribution_m change_va_m oil_m spend_m redirected_m input_m debt_m deferred_m overdue_m programme_arrears_m old_arrears_m total_debt_m external_gap_m renewal_m next_upkeep_m");
+const lab=split("options delivery_pct compute_pct engineering research_m trials failed failed_m lab_h lab_used_h shift_m inventory_m tech_m tech_fx_m tech_gwh tech_mm3 tech_hours");
+const power=split("oil_m grid_mw firm_mw offline_mw retired_mw paused_m finish_m supply_gwh delivered_gwh surplus_gwh unmet_gwh tariff diverted_gwh reused_mm3 diverted_mm3 water_short_mm3 healthy_ha participants");
+const flows=split("spend_m redirected_m input_m research_m tech_m tech_gwh tech_mm3 tech_hours trials failed delivered_gwh contribution_m oil_m");
+const metrics=[...new Set([...hours,...lab,...power,...money])];
+const letter=i=>i===0?"A":"B";
+const color=i=>i===0?"a":"b";
+const rounders=Array.from({length:7},(_,n)=>[false,true].map(delta=>new Intl.NumberFormat("en",{maximumFractionDigits:n,signDisplay:delta?"exceptZero":"auto"})));
+function fmt(value,field="",delta=false){
+ const n=Math.abs(value);
+ const places=field==="tariff"?5:n>=10000?0:n>=100?1:n>=1?2:n>=.01?3:5;
+ const text=rounders[places][+delta].format(n<.5*10**(-places)?0:value);
+ return field.endsWith("_pct")?text+(delta?" "+t("points"):"%"):text;
+}
+function comparison(pair,key){
+ return [fmt(pair[0],key),fmt(pair[1],key),fmt(pair[1]-pair[0],key,true)];
+}
+// Model data stay unchanged. The page only pairs rows and computes display differences.
+function settings(){
+ const f=$("world").value, y=+$("year").value, m=$("metric").value;
+ const ids=[$("first").value,$("second").value];
+ const both=(year=y,future=f)=>ids.map(p=>at(future,p,year));
+ const pair=both(), names=ids.map((p,i)=>letter(i)+" · "+plan(p));
+ const head=(first=t("metric"),last=t("delta"))=>[first,...names,last];
+ return {f,y,m,ids,pair,both,names,head};
+}
+function menuLabels(){
+ const lang=$("language").value;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="en"?"ltr":"rtl";
+ document.title=t("brand")+" · "+t("title");
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+ for(const id of ["presets","swap","back","next","slider"]){
+  const title=t(id==="slider"?"year":id);
+  $(id).setAttribute("aria-label",title);
+  $(id).title=title;
+ }
+ menu("world",worlds,"embargo",world);
+ menu("first",plans,"imports",plan);
+ menu("second",plans,"adaptive",plan);
+ menu("metric",metrics,"secure_h");
+ menu("year",years,2051,String);
+ $("presets").replaceChildren();
+ presets.forEach((id,i)=>{
+  const btn=button($("presets"),"",()=>{
+   $("world").value=id;
+   $("first").value=id==="breakthrough"?"wait":"imports";
+   $("second").value="adaptive";
+   draw();
+  });
+  node(btn,"b",i+1).setAttribute("aria-hidden","true");
+  node(btn,"span",world(id));
+  btn.dataset.future=id;
+ });
+}
+function showPair(root,pair,key){
+ pair.forEach((r,i)=>{
+  const label=node(root,"span",letter(i)+"  ",color(i));
+  digits(label,fmt(r[key],key));
+ });
+}
+function drawChart(s){
+ const {both,y,m,pair,names}=s, chart=$("chart");
+ const series=[0,1].map(i=>years.map(year=>both(year)[i][m]));
+ const vals=series.flat(), lo=Math.min(...vals), hi=Math.max(...vals);
+ const padding=hi>lo?(hi-lo)*.08:Math.max(Math.abs(hi)*.03,1);
+ const min=lo>=0?Math.max(0,lo-padding):lo-padding;
+ const max=m.endsWith("_pct")?Math.min(100,hi+padding):hi+padding;
+ const X=year=>105+530*(year-2027)/24;
+ const Y=value=>198-180*(value-min)/(max-min);
+ chart.replaceChildren();
+ for(let i=0;i<=4;i++){
+  const v=min+(max-min)*i/4;
+  svg(chart,"line",{x1:105,x2:635,y1:Y(v),y2:Y(v)});
+  const tick=svg(chart,"text",{x:95,y:Y(v)+5,"text-anchor":"end"});
+  tick.textContent=fmt(v);
+  if(tick.getComputedTextLength()>96){
+   tick.setAttribute("textLength",96);
+   tick.setAttribute("lengthAdjust","spacingAndGlyphs");
+  }
+  const yr=2027+i*6;
+  svg(chart,"text",{x:X(yr),y:228,"text-anchor":"middle"}).textContent=yr;
+ }
+ svg(chart,"path",{d:"M"+X(y)+" 9v191",stroke:"#647a77","stroke-width":2});
+ series.forEach((values,i)=>{
+  const cls=color(i);
+  svg(chart,"polyline",{class:"series "+cls,points:values.map((v,j)=>X(years[j])+","+Y(v)).join(" ")});
+  const cy=Y(pair[i][m]);
+  if(i===0)svg(chart,"rect",{class:cls,x:X(y)-6,y:cy-6,width:12,height:12,fill:"currentColor"});
+  else svg(chart,"circle",{class:cls,cx:X(y),cy,r:5,fill:"currentColor",stroke:"white"});
+ });
+ $("legend").replaceChildren();
+ names.forEach((name,i)=>node($("legend"),"span",name,color(i)));
+ caption("measure",t(m));
+ caption("yearData",y);
+ showPair($("yearData"),pair,m);
+ digits($("yearData"),comparison(pair.map(r=>r[m]),m)[2]);
+ table("trace",t(m),s.head(t("year")),years.map(yr=>({
+  label:yr,focused:y===yr,cells:comparison(both(yr).map(r=>r[m]),m),
+  click:()=>chooseYear(yr,"trace")
+ })));
+}
+function inputValue(k,v){
+ if(typeof v==="boolean")return t(v?"yes":"no");
+ if(["chips","software","parts"].includes(k))return fmt(100*v,"x_pct");
+ return k==="kwh"?fmt(v,"tariff"):fmt(v)+"×";
+}
+// Derive dated shocks and first decisions directly from each pair of histories.
+function events(s){
+ const map=new Map();
+ function add(year,label){
+  if(!map.has(year))map.set(year,[]);
+  map.get(year).push(label);
+ }
+ add(2027,t("first"));
+ for(const yr of years.slice(1)){
+  const old=s.both(yr-1)[0].world, now=s.both(yr)[0].world;
+  for(const k of Object.keys(now)){
+   if(k==="year"||old[k]===now[k])continue;
+   add(yr,t(typeof now[k]==="boolean"?k:"input_"+k)+" "+inputValue(k,now[k]));
+  }
+ }
+ const milestones={
+  labStart:r=>r.trials>0,
+  switch:(r,p)=>p&&Object.keys(r.routes).some(k=>p.routes[k]!==r.routes[k]),
+  opens:(r,p)=>p&&Object.keys(r.viable).some(k=>r.viable[k].some(id=>!p.viable[k].includes(id))),
+  lost:(r,p)=>p&&p.options>0&&r.options===0,
+  deploy:r=>r.firm_mw>0
+ };
+ for(const [key,test] of Object.entries(milestones)){
+  const found=s.ids.map(p=>years.find(yr=>test(at(s.f,p,yr),at(s.f,p,yr-1))));
+  for(const yr of new Set(found.filter(Boolean))){
+   const who=found.map((x,i)=>x===yr?letter(i):"").filter(Boolean).join(" + ");
+   add(yr,who+" · "+t(key));
+  }
+ }
+ add(2051,t("last"));
+ $("events").replaceChildren();
+ for(const year of years){
+  if(!map.has(year))continue;
+  const btn=button(node($("events"),"li"),"",()=>chooseYear(year,"events"));
+  node(btn,"b",year);node(btn,"span",map.get(year).join(" · "));
+  pressed(btn,year===s.y);
+ }
+}
+function people(s){
+ const root=$("badNews");
+ root.replaceChildren();
+ for(const [key,sign] of [["gain",1],["loss",-1],["same",0]]){
+  const names=hours.slice(1).filter(k=>{
+   const d=s.pair[1][k]-s.pair[0][k];
+   return sign===(Math.abs(d)<.000005?0:Math.sign(d));
+  }).map(t);
+  if(names.length){
+   const p=node(root,"p");
+   node(p,"strong",t(key));node(p,"span",names.join(" · "));
+  }
+ }
+ table("totals",t("wholePeriod"),s.head(),flows.map(k=>({
+  label:t(k),cells:comparison(s.ids.map(id=>years.reduce((a,y)=>a+at(s.f,id,y)[k],0)),k)
+ })));
+}
+function industry(s){
+ const {y,pair,names,head}=s;
+ const baseline=s.both(2027)[1], candidate=pair[1];
+ table("routesTable",t("routes"),head(t("routeData"),t("newB")),Object.keys(baseline.routes).map(k=>{
+  const newRoutes=candidate.viable[k].filter(r=>!baseline.viable[k].includes(r));
+  return {
+   label:t("product_"+k),
+   cells:[...pair.map(r=>t("route_"+r.routes[k])+" · "+fmt(100*r.by_product[k],"x_pct")),
+    newRoutes.length?newRoutes.map(r=>t("route_"+r)).join(" · "):"—"]
+  };
+ }));
+ table("cap",t("capabilities"),head(t("capabilities")),Object.keys(baseline.capabilities).map(k=>({
+  label:t("skill_"+k),cells:comparison(pair.map(r=>r.capabilities[k]*100),"x_pct")
+ })));
+ $("decisions").replaceChildren();
+ pair.forEach((r,i)=>{
+  node($("decisions"),"h4",names[i]+" · "+y,color(i));
+  const list=node($("decisions"),"ul");
+  list.lang="en"; list.dir="ltr";
+  for(const msg of r.decisions)node(list,"li",msg);
+  if(!r.decisions.length)node(list,"li","—");
+ });
+}
+function facts(id,rows){
+ $(id).replaceChildren();
+ for(const [label,value] of rows){
+  const el=node($(id),"div");
+  node(el,"dt",label);
+  node(el,"dd",value);
+ }
+}
+function evidence(s){
+ const {pair,head,ids}=s;
+ const env=pair[0].world;
+ facts("offer",["foreign","domestic"].map(k=>[t(k),inputValue(k,env[k])]));
+ facts("inputs",Object.keys(env).filter(k=>!["foreign","domestic","year"].includes(k))
+  .map(k=>[t("input_"+k),inputValue(k,env[k])]));
+ const rows=split("strategy powerPolicy budget_m researchCap technology_m power_m inventory autonomy hurdle energy_hurdle ownership equipment_hours equipment_gwh equipment_mm3 grid_hours grid_gwh grid_mm3").map(k=>{
+  const key={powerPolicy:"energy",researchCap:"research_m"}[k]||k;
+  const vals=ids.map(id=>data.plans[id][key]);
+  const pct=["autonomy","ownership"].includes(k);
+  const cells=typeof vals[0]==="string"?[...vals.map(v=>k==="strategy"?plan(v):t("mode_"+v)),"—"]:
+    comparison(vals.map(v=>pct?v*100:v),pct?"x_pct":key);
+  return {label:t(k),cells,focused:vals[0]!==vals[1]};
+ });
+ table("policy",t("drivers"),head(),rows);
+}
+function alternatives(s){
+ const {m,y,f,both,head}=s;
+ for(const [id,list] of [["missing",["normal","missed","breakthrough","early"]],["stress",worlds]]){
+  table(id,t(m),head(t("world")),list.map(w=>({
+   label:world(w),cells:comparison(both(y,w).map(r=>r[m]),m),focused:f===w,
+   click:()=>{$("world").value=w;draw();$("world").focus();}
+  })));
+ }
+ for(const id of ["measure2","arrivalDescription","otherMeasure"])caption(id,y+" · "+t(m));
+ const keys=[...new Set([m,"options","tech_m","delivery_pct"])].slice(0,3);
+ table("allPlans",t("otherPlans"),[t("plan"),...keys.map(t)],plans.map(p=>({
+  label:plan(p),cells:keys.map(key=>fmt(at(f,p,y)[key],key)),focused:s.ids.includes(p)
+ })));
+}
+function draw(){
+ const s=settings(),{y,f,pair,head,names}=s;
+ for(const id of ["first","second"])$(id).dataset.previous=$(id).value;
+ $("slider").value=y;
+ $("back").disabled=y===2027;
+ $("next").disabled=y===2051;
+ caption("why",t("why_"+f));
+ for(const btn of $("presets").children)pressed(btn,btn.dataset.future===f);
+ caption("simulated",t("simulated")+" · "+y);
+ for(const el of document.querySelectorAll(".current"))el.textContent=[y,world(f),...names].join(" · ");
+ $("summary").replaceChildren();
+ for(const key of ["secure_h","options","tech_m"]){
+  const card=node($("summary"),"div",undefined,"tile");
+  node(card,"h3",t(key));
+  digits(card,fmt(pair[1][key]-pair[0][key],key,true),"big");
+  showPair(node(card,"div",undefined,"totals"),pair,key);
+ }
+ drawChart(s);
+ events(s);
+ for(const [id,fields,heading] of [["groups",hours,"who"],["publicMoney",money,"accounts"],["lab",lab,"research"],["power",power,"energy"]]){
+  table(id,t(heading),head(id==="groups"?t("group"):t("metric")),
+   fields.map(k=>({label:t(k),cells:comparison(pair.map(r=>r[k]),k)})));
+ }
+ people(s);industry(s);alternatives(s);evidence(s);
+}
+function chooseYear(y,origin){
+ $("year").value=y;
+ draw();
+ if(origin==="events")$("events").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+ if(origin==="trace")$("trace").querySelector("tr.selected button").focus({preventScroll:true});
+}
+function save(){
+ const {f,y,ids,m,names}=settings();
+ const lines=[t("title"),[t("simulated"),world(f),y].join(" · "),...names,t("why_"+f),t("difference"),t("timeNote"),t("moneyNote"),t("choicesNote"),t("shiftNote")];
+ for(const [id,key] of Object.entries({groups:"who",publicMoney:"accounts",routesTable:"routes",lab:"research",power:"energy",policy:"drivers",trace:"trajectory",stress:"stress"})){
+  lines.push("",t(key)+(id==="trace"||id==="stress"?" · "+t(m):""));
+  for(const row of $(id).querySelectorAll("tr"))lines.push([...row.cells].map(td=>td.textContent).join("\t"));
+ }
+ lines.push("",t("bounds"),t("languages"),...Array.from(document.querySelectorAll("#notes a, footer a"),a=>a.href));
+ const link=document.createElement("a");
+ link.download=["iraq",f,...ids,y,$("language").value].join("-")+".txt";
+ link.href=URL.createObjectURL(new Blob(["\ufeff",lines.join("\n")],{type:"text/plain;charset=utf-8"}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function swap(){
+ const a=$("first").value;
+ $("first").value=$("second").value;
+ $("second").value=a;
+ draw();
+}
+for(const [index,id] of ["first","second"].entries()){
+ $(id).onchange=()=>{
+  const other=$(index===0?"second":"first");
+  if(other.value===$(id).value)other.value=$(id).dataset.previous;
+  draw();
+ };
+}
+$("swap").onclick=swap;
+$("world").onchange=draw;
+$("metric").onchange=draw;
+$("year").onchange=draw;
+$("language").onchange=()=>{menuLabels();draw();};
+$("save").onclick=save;
+$("slider").oninput=e=>chooseYear(e.target.value);
+$("next").onclick=()=>chooseYear(+$("year").value+1);
+$("back").onclick=()=>chooseYear(+$("year").value-1);
+$("chart").onclick=e=>{
+ const box=e.currentTarget.getBoundingClientRect();
+ const dx=(e.clientX-box.left)/box.width*660-105;
+ chooseYear(Math.max(2027,Math.min(2051,2027+Math.round(24*dx/530))));
+};
+menuLabels();
+draw();
+</script>
+</body>
+</html>

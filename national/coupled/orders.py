@@ -88,7 +88,7 @@ def trades(place, a, state, p):
     }
 
 
-def plan(env, a, p, state):
+def plan(env, a, p, state, programme=None):
     y = a["year"]
     stock = state["stock"]
     limit, retired, metal = release(state, p, a)
@@ -166,12 +166,23 @@ def plan(env, a, p, state):
         currency -= target * 0.16
         heads -= target * service_h / cost
 
+    def additional():
+        nonlocal available, currency, heads
+        if programme is not None:
+            available, currency, heads = programme(available, currency, heads, rows)
+
     if p["priority"] == "maintenance":
         operate()
-        buy_services()
+        if programme is not None and programme.first:
+            additional()
+            buy_services()
+        else:
+            buy_services()
+            additional()
     else:
         buy_services()
         operate()
+        additional()
     # Independent leases use spare facility power. Imported equipment and licences are inside the service bill.
     requests = target / cost * 95 * p["automation"]
     free = max(
@@ -261,11 +272,17 @@ def plan(env, a, p, state):
         rows[n][k + "_available_t"] = supplies[k]
     process_power = raw["cement"] * 0.00011 + raw["steel"] * 0.0006
     process_water = raw["cement"] * 0.0000004 + raw["steel"] * 0.000003
+    # Reserve already committed process loads before tendering for material.
+    grid_room = a["general_gwh"] * p["power_share"]
+    water_room = a["nonfarm_mm3"] * p["water_share"]
+    if programme is not None:
+        grid_room -= sum(r["process_gwh"] for r in rows.values())
+        water_room -= sum(r["process_mm3"] for r in rows.values())
     award = min(
         ratio(supplies["cement"], raw["cement"]),
         ratio(supplies["steel"] + recovered, raw["steel"]),
-        ratio(a["general_gwh"] * p["power_share"], process_power),
-        ratio(a["nonfarm_mm3"] * p["water_share"], process_water),
+        ratio(grid_room, process_power),
+        ratio(water_room, process_water),
         ratio(available, request * (1 + p["retire_share"] - funding)),
         ratio(currency, imported - request * funding),
         ratio(heads, hours),
@@ -276,8 +293,10 @@ def plan(env, a, p, state):
     )
     for k, n in source.items():
         rows[n][k + "_supplied_t"] = raw[k] * award
-        rows[n]["process_gwh"] = raw[k] * award * (0.00011 if k == "cement" else 0.0006)
-        rows[n]["process_mm3"] = (
+        rows[n]["process_gwh"] += (
+            raw[k] * award * (0.00011 if k == "cement" else 0.0006)
+        )
+        rows[n]["process_mm3"] += (
             raw[k] * award * (0.0000004 if k == "cement" else 0.000003)
         )
     for n, kind, q, unit, h, fx in tenders:
@@ -306,13 +325,15 @@ def plan(env, a, p, state):
     for n, r in rows.items():
         share = targets[n]
         r["service_m"] = share * target
-        r["input_m"] += 0.09 * r["upkeep_m"] + 0.16 * r["service_m"]
+        r["input_m"] += (
+            0.09 * (r["upkeep_m"] - r["contract_operations_m"]) + 0.16 * r["service_m"]
+        )
         r["steel_stock_t"] = sum(
             stock[n, k] * value for k, value in POLICY["tonnes"]["steel"].items()
         )
         r["debt_m"] = max(0, state["loans"][n])
         r["overdue_m"] = state["overdue"][n]
-        r["fund_m"] = state["deposit"][n]
+        r["fund_m"] = state["deposit"][n] + r["contract_fund_m"]
         r["seats"] = digital["users"] * share
         r["lease_m"] = lease * share
         r["equipment_fx_m"] = share * (digital["fx"] + lease - digital["cost"])
@@ -329,12 +350,12 @@ def plan(env, a, p, state):
             )
         )
         if n in TERMS:
-            r["renewal_m"] = (
+            r["renewal_m"] += (
                 cost
                 * (stock[n, n] * TERMS[n]["cost"] + stock[n, "feeder"] * 1.1)
                 * (1 + p["retire_share"])
             )
-            r["next_upkeep_m"] = cost * (
+            r["next_upkeep_m"] += cost * (
                 stock[n, n] * TERMS[n]["upkeep"] + stock[n, "feeder"] * 0.035
             )
     return rows, limit

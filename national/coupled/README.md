@@ -1,5 +1,7 @@
 # What would it take to improve everyday life?
 
+**[What should Iraq build now if technology and trade change?](../adaptive/)** Compare interrupted imports, cheaper AI-assisted research and a hypothetical energy breakthrough abroad before Iraq gains access. [Save the offline explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html) or [read the four-page report](../adaptive/output/pdf/iraq-adaptive.pdf) on 2,880 matched cases and a separate test of service funding.
+
 **[Save the development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html)** and open the HTML file offline. Choose a place, change the proposal, year or future, inspect local evidence and compare the national consequences. The same numbers appear in English, العربية and کوردیی سۆرانی. The translations need local review.
 
 [Four-page report](output/pdf/iraq-coupled.pdf) · [Follow Baghdad year by year](baghdad.csv) · [National trajectories](trajectory.csv) · [Change a single assumption](sensitivity.csv) · [Calculation and replay](METHODS.md) · [Source and result hashes](receipt.json)
