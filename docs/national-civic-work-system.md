@@ -4,6 +4,12 @@ A municipality can test voluntary, funded work with existing institutions. A res
 
 The [institutional alternatives](institutional-choices.md) include a separate digital settlement experiment. The proposal below also considers optional credentials and training benefits. Its analytics confer no public authority or budget. Employment changes from automation remain hypotheses.
 
+## Choosing how to contribute
+
+Care, learning, community work, art and recreation can continue for as long as people choose. Moving into paid employment is one possible outcome. [Compare households and time use](../national/society/) under different ways of sharing work and income. The comparison keeps individual reputations out of household security, services and distributions. It distinguishes willing support from care that falls to someone when a service is missing.
+
+Use any optional credential only to demonstrate suitability for a particular task, with the participant’s consent, correction rights and a limited retention period. Assess the delivery of the project. A resident’s standing, entitlement or creditworthiness cannot be inferred from volunteering or declining an invitation.
+
 ## Source Discipline
 
 | Public fact | Use in this design | Source |
@@ -130,8 +136,7 @@ Suggested progression ladder:
 | Team lead | 200 verified hours, certification, no fraud flags, ability to supervise small crews. | Higher wage, but capped crew size and random audits. |
 | Bridge-to-work | Employer, INDHC subsidiary, SME, school, municipality, or NGO apprenticeship offer. | Temporary wage support while transitioning to normal job or enterprise. |
 
-The system should be a bridge into better work, not a permanent low-wage holding
-pen.
+The paid track should offer progression and fair rates for continuing roles. Volunteers can keep contributing independently.
 
 ## Civic Service Year
 
@@ -263,7 +268,7 @@ Suggested events:
 | `TaskRejected` | Evidence fails or task is invalid. |
 | `PaymentReleased` | Civic wage or credit is paid. |
 | `CertificateIssued` | Training credential is recorded. |
-| `ReputationUpdated` | Civic score changes. |
+| `ReputationUpdated` | Optional task credential updated in the legacy demonstration. |
 | `AuditFlagRaised` | Fraud, ghost-worker, nepotism, or verifier abuse is suspected. |
 | `AppealResolved` | Dispute is closed with reason code. |
 
@@ -309,7 +314,7 @@ Suggested events:
 | INDHC | Funds community-benefit work and creates bridge-to-work apprenticeships. |
 | Industrial champions | Offer progression routes from civic training into supplier jobs, maintenance, tourism, food, water, and green sectors. |
 | Ministry transition | Absorbs some staff and citizens into measurable public-value work rather than hidden payroll. |
-| Credit scoring | Verified civic income, certificates, and reliability improve thin-file worker profiles. |
+| Credit scoring | With consent a participant can document paid income. Keep civic reputation separate. |
 | Tourism | Heritage, guide, festival, and public-space work improve visitor experience and local income. |
 | Green and rail | Civic work supports station-area maintenance, urban cooling, tree care, recycling, and public-space safety. |
 | Dividend system | Dividends provide capital income; civic work provides paid participation and skill development. |
@@ -339,7 +344,7 @@ Suggested events:
    verification, payment release, and appeal.
 5. Add dashboard projections: active workers, verified hours, public outputs,
    audit flags, payments, and bridge-to-work outcomes.
-6. Integrate with credit scoring only after privacy review.
+6. Keep credentials task-specific. Review privacy before any further use of income records.
 7. Add legal review for labor law, child protection, care work, biometric use,
    data protection, municipal authority, and anti-corruption enforcement.
 

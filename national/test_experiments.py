@@ -35,7 +35,7 @@ class Experiments(unittest.TestCase):
             {"heat": [[2040, 1], [2039, 1]]},
             {"heat": [[2052, 1]]},
             {"heat": [[True, 1]]},
-            *({"heat": [[2027, v]]} for v in ["1", True, float("inf"), float("nan"), 2.1]),
+            *({"heat": [[2027, v]]} for v in ["1", True, float("inf"), float("nan"), 0, -1]),
         ]:
             with self.subTest(x=x), self.assertRaises(ValueError):
                 drivers.schedule(d, x)

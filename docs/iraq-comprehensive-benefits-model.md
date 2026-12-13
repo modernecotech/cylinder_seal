@@ -9,6 +9,8 @@ Status: scenario model. It is not an official forecast, budget law,
 investment prospectus, production CBDC design, sovereign-debt recommendation,
 or externally validated macroeconomic model.
 
+**How to read these figures.** The Rust statements now identify these predefined ranges as `illustrative_scenario`, including records created before the label was added. For outcomes calculated from ownership, task costs, service delivery, care and regional assumptions, use the [society experiments](../national/society/). Their calculations never import these projection tables.
+
 ## Purpose
 
 This longer-term scenario combines several [institutional choices](institutional-choices.md). Its projections cannot establish that any one change is necessary. Use the [national study](../national/README.md) for its distinct 2027–2051 comparison. Avoid adding estimates for overlapping assets, jobs or services.

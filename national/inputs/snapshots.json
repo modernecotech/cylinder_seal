@@ -1,9 +1,9 @@
 {
   "revisions": {
-    "EcoCollect": "c4493b93867e578d6616f596020548344b4d6e97",
-    "OpenSourceDataCentre": "1d2e41faf3fb021c52500f6e61a8c9574d3abd23",
-    "OpenSourceRail": "2a22808c6ea27aa6c101b7d9e31be3904208bd1e",
-    "platform-automation": "523216fbbaddc4ab6b7eddf3cccf17a2e4a2b7a5"
+    "EcoCollect": "3f1d4a1a79797d5fa20cd7cdf054c399e831d94b",
+    "OpenSourceDataCentre": "c87592e9e00dd7a9e807896a2ebf259a1e83ea07",
+    "OpenSourceRail": "cba7904d80dd61ab8dfb32ebde051cac9a8f614b",
+    "platform-automation": "1f1e4db806d96829f7da2144d2f4b9331b5387a9"
   },
   "sources": {
     "EcoCollect/studies/city-twins-r2/data/baghdad-station.json": "18aac048d28fd9a9a6f8402bac41be8036920e4d2d4c9a8852c8ebb004486003",
@@ -12,6 +12,8 @@
     "EcoCollect/studies/city-twins-r2/data/baghdad-weather.json": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064",
     "EcoCollect/national/technology.json": "0954d8e93a3475722605ed9c4c70feec891f6d962f52323badec408417eb91b9",
     "EcoCollect/national/physical.py": "f8e0b59af0b3c04034583dbf8b5d6e6fb42c69448d891d6f77ec748021cbd4b0",
+    "EcoCollect/national/habitat.py": "0dc6f9bb4d7d503e679ff84d944e4aae1f8a9459bea80bbf987e7a21d321d4d8",
+    "platform-automation/execution_receipts/ensemble.py": "60bf1691e9a2f87e358541469c49d90e75b01a691ce6cf1d0e702c06170da195",
     "OpenSourceDataCentre/data/ai-ready/iraq-workload.json": "36a77275fc2db776332327485cbe2e4aa316f85b3073d6f8447bb451d19f1585",
     "OpenSourceDataCentre/data/country-profiles/iraq-example.json": "12007c20213d0370fd8292744291fa9154d96eef5fa20dc648ce319e03c9f18e",
     "OpenSourceDataCentre/scripts/iraq_workload.py": "71f628db67bf4d32f1c563e233ed99e09fe9def560cef24c1b2629209c403a5c",
@@ -46,6 +48,14 @@
     "physical.py": {
       "source": "EcoCollect/national/physical.py",
       "sha256": "f8e0b59af0b3c04034583dbf8b5d6e6fb42c69448d891d6f77ec748021cbd4b0"
+    },
+    "habitat.py": {
+      "source": "EcoCollect/national/habitat.py",
+      "sha256": "0dc6f9bb4d7d503e679ff84d944e4aae1f8a9459bea80bbf987e7a21d321d4d8"
+    },
+    "ensemble.py": {
+      "source": "platform-automation/execution_receipts/ensemble.py",
+      "sha256": "60bf1691e9a2f87e358541469c49d90e75b01a691ce6cf1d0e702c06170da195"
     },
     "workload.json": {
       "source": "OpenSourceDataCentre/data/ai-ready/iraq-workload.json",

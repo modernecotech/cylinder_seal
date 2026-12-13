@@ -22,6 +22,8 @@ paths = {
     "weather.json": city + "/data/baghdad-weather.json",
     "technology.json": "EcoCollect/national/technology.json",
     "physical.py": "EcoCollect/national/physical.py",
+    "habitat.py": "EcoCollect/national/habitat.py",
+    "ensemble.py": "platform-automation/execution_receipts/ensemble.py",
     "workload.json": "OpenSourceDataCentre/data/ai-ready/iraq-workload.json",
     "site.json": "OpenSourceDataCentre/data/country-profiles/iraq-example.json",
     "iraq_workload.py": "OpenSourceDataCentre/scripts/iraq_workload.py",

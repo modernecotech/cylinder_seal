@@ -32,9 +32,11 @@ class Infrastructure:
                     self.grant,
                     self.loan,
                     self.rate,
-                    inflation,
-                    depreciation,
                 )
+            )
+            and all(
+                type(x) in (int, float) and isfinite(x) and x > -1
+                for x in (inflation, depreciation)
             )
             and self.share <= 1,
             "invalid infrastructure financing",

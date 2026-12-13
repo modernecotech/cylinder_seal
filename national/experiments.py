@@ -47,7 +47,8 @@ def validate(d, spec):
         "invalid experiment fields",
     )
     require(
-        isinstance(spec["scenario"], str) and spec["scenario"] in d.p["scenarios"], "unknown scenario"
+        isinstance(spec["scenario"], str) and spec["scenario"] in d.p["scenarios"],
+        "unknown scenario",
     )
     mixes = spec.get("mixes", {})
     packages = spec["packages"]
@@ -120,7 +121,8 @@ def contrasts(rows, axes, packages):
                 changes = []
                 for cell in matches.values():
                     require(
-                        len(cell) == prod(len(axes[k]["levels"]) for k in pair), "incomplete factorial"
+                        len(cell) == prod(len(axes[k]["levels"]) for k in pair),
+                        "incomplete factorial",
                     )
                     diff = {}
                     for metric in METRICS:
@@ -192,6 +194,21 @@ def custom(source, out):
                 writer.writeheader()
                 writer.writerows(rows)
     (out / "experiment.json").write_text(json.dumps(spec, indent=2, allow_nan=False) + "\n")
+    guidance = drivers.outside_guidance(d, spec.get("paths", {}))
+    for key, axis in spec.get("axes", {}).items():
+        levels = [[axis["years"][0], x] for x in axis["levels"]]
+        warning = drivers.outside_guidance(d, {key: levels}).get(key)
+        if warning:
+            guidance[key] = {
+                "suggested": warning["suggested"],
+                "years": axis["years"],
+                "levels": [value for _, value in warning["knots"]],
+            }
+    if guidance:
+        (out / "outside-guidance.json").write_text(
+            json.dumps(guidance, indent=2, allow_nan=False) + "\n"
+        )
+        print("Outside suggested levels (see outside-guidance.json):", ", ".join(guidance))
     print(f"{len(cells)} runs, {len(effects)} contrasts, {len(annual)} annual summaries")
 
 

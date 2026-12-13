@@ -3,7 +3,7 @@
 from math import fsum
 
 from choices import SHOP
-from inputs.transition import require
+from inputs.transition import check_operator, require
 
 TOL = 1e-6
 
@@ -125,11 +125,12 @@ class Enterprise:
             "unfunded investment",
         )
 
-    def settle(self, d, sectors, flows, plan, state):
+    def settle(self, d, sectors, flows, plan, state, worker_share=None):
         """Old debt first. New loans start repayment next year. Overdue principal stays on book."""
         r = self.r
         s = sectors.get(SHOP, {})
-        available = s.get("retained_profit", 0) + self.cash
+        profit = s.get("retained_profit", 0)
+        available = profit + self.cash
         opening_cash = self.cash + self.draw.get("cash", 0)
         previously_due = self.overdue
         self.overdue = 0
@@ -199,6 +200,32 @@ class Enterprise:
                 }
             )
         self.loans = [x for x in self.loans if x["balance"] > 1e-10]
+        # Current cash after operating costs, tax, renewal, reserves, debt and
+        # reinvestment. No distribution of old savings or sponsor contributions.
+        payout = 0
+        if worker_share is not None:
+            service = fsum(
+                out[k + "_" + j + "_m"]
+                for k in ("bank", "foreign")
+                for j in ("paid", "interest")
+            )
+            eligible = min(available, max(0, profit - service - s.get("reinvest", 0)))
+            if (
+                self.overdue
+                + cure
+                + s.get("unprovided", 0)
+                + s.get("contract", 0)
+                + s.get("draw", 0)
+            ) > 1e-7:
+                eligible = 0
+            payout = eligible * worker_share
+            available -= payout
+            if payout:
+                for account in (s, flows):
+                    account["worker"] += payout
+                    account["retained_profit"] -= payout
+                check_operator(s)
+            out.update(worker_distribution_m=payout, distributable_m=eligible)
         self.cash = available if r["retain"] else 0
         self.experience += s.get("delivered", 0) / d.industries[SHOP]["units_m"]
         tax = flows["tax"] * r["tax_recycle"]
@@ -221,7 +248,7 @@ class Enterprise:
             tax_saved_m=tax,
             closing_tax_m=self.earmarked,
             closing_cash_m=self.cash,
-            profit_m=s.get("retained_profit", 0),
+            profit_m=profit,
             owner_distribution_m=available - self.cash,
             opening_overdue_m=previously_due,
             overdue_m=self.overdue,
@@ -302,6 +329,7 @@ class Enterprise:
                 + out["profit_m"]
                 - out["retained_used_m"]
                 - available
+                - payout
                 - sum(
                     out[k + "_" + j + "_m"]
                     for k in ("bank", "foreign")
@@ -339,6 +367,13 @@ def payments(book, pay):
         "earmark_used", "prior revenue contribution", "development account", "workshop"
     )
     post("profit", "retained operating cash", "firms", "workshop")
+    if "worker_distribution_m" in book:
+        post(
+            "worker_distribution",
+            "workshop employee distribution",
+            "workshop",
+            "households",
+        )
     post("owner_distribution", "owner withdrawal", "workshop", "committed owners")
     post("expansion", "enterprise investment", "workshop", "firms")
     for k, party in (("bank", "banks"), ("foreign", "external")):

@@ -2,7 +2,7 @@
 
 For ordinary payments and comparisons of borrowing, ownership and government rules, start with [the policy experiments](choices/). The [paired comparison page](choices/index.html) reads computed results offline. To run your own values, see [the policy commands](choices/README.md#start-with-ordinary-payments). Use `opening_reserves_m`, `reserve_floor_m`, `held_fx_m` and `foreign_share` separately. The [controls](choices/design.json) also include public payment exposure, replacement priority, crew reservations, grant and debt funding and supplier quality.
 
-The commands below reproduce the earlier workbench. Both routes accept a reallocation above $5bn. The upper bound for this particular source is the inherited investment budget less the largest annual rail charge, calculated in [the driver validator](drivers.py). The null maximum for `annual_ceiling_m` signals that calculation. This bound has no bearing on separately financed investment.
+The commands below reproduce the earlier workbench. Both routes accept a reallocation above $5bn. The upper bound for this particular source is the inherited investment budget less the largest annual rail charge, calculated in [the driver validator](drivers.py). The catalogue below reports the resulting maximum for `annual_ceiling_m`. This bound has no bearing on separately financed investment.
 
 Use [the published tables](published/) for the reviewed comparison. To explore the same data offline, open `results/index.html` and choose **Experiment**. Change the five controls independently. The ten rows share the same conditions. Select a package at the top of the page to change the chart. The experiment always covers 2027–51 under **Renewal first**. The main scenario and year selectors control the rest of the page.
 
@@ -35,10 +35,38 @@ The example below isolates an investment decision. A bid for milk collection com
 - **Packages** start with Continuation. Add an existing package or a distinct mix of positive [industry weights](inputs/industries.csv) summing to one. Each proposal competes for actual cash, skilled workers, testing, foreign currency, credit and freight capacity each year. A weight is a bid share. It does not guarantee spending.
 - **Paths** use ordered pairs of year and value. A custom path replaces the named path for that driver. Before its first point the underlying scenario rules apply. Between points the value interpolates linearly. The last value persists through 2051. Use adjacent years for a step change.
 - **Axes** set independent constant levels in inclusive year windows. Outside the window the underlying scenario resumes, including any named paths. Outstanding debt, prior damage, installed assets and other stocks carry forward. Use one level to fix a condition or multiple increasing levels to compare it. Omit axes to run just the paths. The same variable cannot appear in both sections of a custom specification.
-- [Drivers](inputs/drivers.json) give the model section, lower bound, upper bound and unit for each of 40 controls. For example, `oil` changes both crude sales and government oil revenue. The separate receipt shock affects the treasury share. `grid_loss` replaces any named loss shock. `generation` scales available domestic output. `grid_growth` compounds annually after 2027. `heat` scales the cooling component of demand and avoided cooling energy, leaving irrigation seasonality and savings per pump unchanged. Freight prices change delivered capital costs while the original regional location weights stay fixed.
+- [Drivers](inputs/drivers.json) give the model section, suggested low and high levels and unit for each of 40 controls. For example, `oil` changes both crude sales and government oil revenue. The separate receipt shock affects the treasury share. `grid_loss` replaces any named loss shock. `generation` scales available domestic output. `grid_growth` compounds annually after 2027. `heat` scales the cooling component of demand and avoided cooling energy, leaving irrigation seasonality and savings per pump unchanged. Freight prices change delivered capital costs while the original regional location weights stay fixed.
 - Each additional axis multiplies the number of simulations by its number of levels. The runner evaluates every combination in input order. It uses no sampling, network calls or automatic selection of a winner. Very large designs take time and memory proportional to the run count. Use separate small designs for distinct decisions.
 
-Input bounds are modelling ranges. A combination can still be infeasible. For example, holding oil sales at 55% from 2027 can exhaust all deferrable payments. The runner reports the offending portfolio, setting, month and shortfall. It stops before writing a partial comparison. Testing deeper stresses requires an explicit priority rule for missed protected payments. Other shortages within the model remain in the results, including arrears, reduced consumption, deferred maintenance and stopped operations.
+## Input domains and worker payments
+
+Run `python3 -B -m choices --drivers` to see both the suggested ranges and the accepted values. A null endpoint means that side of the interval is open. Both command-line runners use the same [validation](drivers.py). They preserve values beyond the suggested intervals. The policy runner reports those settings under `outside_guidance` in its summary and saved `case.json`. The experiment runner writes `outside-guidance.json` when a path or an axis goes beyond the suggestions.
+
+| Input | What still limits it |
+|---|---|
+| Shares, fractions and yields | Between zero and one inclusive. First-year commissioning can be zero. |
+| Output, capacity, prices and resource quantities | Nonnegative. Capital cost and the heat multiplier must be positive because the model divides by them. |
+| Grid growth | At least −1 so that capacity stays nonnegative. |
+| Migration | Signed. All resulting population cohorts must remain positive. |
+| Public reallocation | Zero through the unprotected investment budget. Separate external facilities have their own commitments and repayment schedules. |
+
+For example, `visitors` above one raises potential demand. Overnight stays remain constrained by available capacity and the resident reservation at peak times. If higher oil receipts create a treasury surplus, that cash clears arrears and retires debt, with any remainder going to the contingency account. The order of those uses is an assumption. Check `principal` and `contingency deposit` in the monthly transactions.
+
+The following illustration combines a changing worker share with annual deflation of 1% and currency appreciation of 3%. Use a new output directory.
+
+```sh
+python3 -B -m choices --profile development \
+  --changes '{"inflation":-0.01,"depreciation":-0.03}' \
+  --paths '{"worker_share":[[2027,0.25],[2032,0.40]]}' --out worker-test
+```
+
+Both rates are constant financing assumptions and must exceed −1. Existing workshop bank principal scales by `1 / (1 + inflation)`. External workshop and public grid principal scale by `(1 + depreciation) / (1 + inflation)`. In this example domestic debt rises in real terms while foreign principal falls before payments.
+
+In `funding.csv`, workshop `profit_m` is operating cash after costs, tax and deposits. Deduct loan interest, principal payments and reinvestment to obtain current cash eligible for sharing. Earlier savings, new loans and owner contributions cannot generate payouts. Public support, operating reserve draws, owner debt support, uncovered renewal provisions or overdue debt exclude a payout for that year. The workshop records `distributable_m` and `worker_distribution_m` when a share path is supplied. Each payment reaches households once and reduces cash available to the owners. Other programme operators use their existing operating rules. The separate PET supplier chain has no employee share mechanism.
+
+This run pays workshop employees about $452,000 in 2027. From 2028 onward their share rises or holds while actual distributions stay at zero. Compare `distributable_m` with the debt payments and the reinvestment line in `firms.csv`. These are simulated cash flows under the stated assumptions.
+
+A mathematically valid combination can still be infeasible. For example, holding oil sales at 55% from 2027 can exhaust all deferrable payments. The runner reports the offending portfolio, setting, month and shortfall. It stops before writing a partial comparison. Testing deeper stresses requires an explicit priority rule for missed protected payments. Other shortages within the model remain in the results, including arrears, reduced consumption, deferred maintenance and stopped operations.
 
 ## Reading the results
 

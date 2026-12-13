@@ -3,7 +3,7 @@
 import csv
 import json
 from collections import Counter
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 
 import continuity
@@ -111,7 +111,7 @@ class Data:
             "missing sources",
         )
         require(0 < t["kri_twh"] <= self.a["energy"]["kri_2024_upper_twh"], "KRI power ceiling")
-        require(0 < t["yield"] <= 1 and 0 < t["grid_loss"] < 1, "physical factors")
+        require(0 < t["yield"] <= 1 and 0 <= t["grid_loss"] <= 1, "physical factors")
         require(
             all(0 < s[3] <= 1 and s[1] > 0 and s[0] > 0 for s in t["storage"].values()),
             "storage parameters",
@@ -126,7 +126,7 @@ class Data:
         )
         require(
             0
-            < p["annual_ceiling_m"]
+            <= p["annual_ceiling_m"]
             <= self.g["investment"] - max(x["rail_capital_usd"] / 1e6 for x in self.city.values()),
             "capital ceiling",
         )
@@ -138,7 +138,7 @@ class Data:
         )
         require(
             0 <= p["contract_limit"] <= 1
-            and 0 < p["commissioning"] <= 1
+            and 0 <= p["commissioning"] <= 1
             and min(p["household_savings_m"], p["bank_inflow_m"], p["bank_opening_m"]) >= 0,
             "invalid funding",
         )
@@ -317,18 +317,20 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
     p, a, t = d.p, d.a, d.t
     options = p["defaults"] | p["scenarios"][scenario] | (override or {})
     require(options.keys() == p["defaults"].keys(), "unknown option")
+    fractions = ("ai", "worker_share", "dividend_share", "loss")
+    nonnegative = ("oil", "birth", "visitors", "inflow", "performance")
     require(
         all(
-            0 <= options[k] <= 1
-            for k in ("ai", "worker_share", "dividend_share", "oil", "birth", "visitors")
+            type(options[k]) in (int, float) and isfinite(options[k])
+            for k in fractions + nonnegative + ("migration", "cost")
         )
-        and 0 <= options["loss"] <= 1
+        and all(0 <= options[k] <= 1 for k in fractions)
+        and all(options[k] >= 0 for k in nonnegative)
         and all(
             isinstance(options[k], bool)
             for k in ("funded", "timing", "receipt_test", "renewal_first", "earlier_ai")
         )
-        and options["cost"] > 0
-        and options["performance"] > 0,
+        and options["cost"] > 0,
         "invalid scenario",
     )
     if "continuity" in p:
@@ -436,7 +438,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None):
 
         if "choice" in p:
             enterprise = state["enterprise"]
-            finance = enterprise.settle(d, sectors, f, plan, state)
+            share = case["worker_share"]
+            trace = "worker_share" in curves or "worker_share" in (windows or {})
+            finance = enterprise.settle(
+                d, sectors, f, plan, state, share if trace or share else None
+            )
             settle_projects(state, year, plan, finance)
             for seller in plan.get("chain", {}).get("firms", ()):
                 save("chain", seller)

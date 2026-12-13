@@ -40,12 +40,17 @@ def treasury(d, state, case, plan, f):
     if facility:
         room += (facility["bank_paid_m"] - facility["bank_new_m"]) / 12
         require(room >= -1e-7, "term loan exceeds available bank funds")
-    net = min(max(0, room) if cap is None else cap / 12, max(0, room), max(-debt + due, gap + old))
+    net = min(max(0, room) if cap is None else cap / 12, max(0, room), max(-debt, gap + old))
+    # A windfall can retire principal early. Save any excess after debt and
+    # arrears are cleared, keeping gross borrowing and debt nonnegative.
+    due = max(due, -net)
+    deposit = max(0, net - (gap + old))
     state["bank_cash"] = max(0, room - net)
     draw = min(buffer, max(0, gap + old - net))
     unpaid = max(0, gap + old - net - draw)
-    state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw)
+    state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw + deposit)
     return SimpleNamespace(
+        deposit=deposit,
         debt=debt,
         old=old,
         fx=fx,
@@ -100,6 +105,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     pay("principal", "central", "banks", cash.due)
     pay("interest", "central", "banks", cash.interest)
     pay("contingency draw", "contingency", "central", cash.draw)
+    if cash.deposit:
+        pay("contingency deposit", "central", "contingency", cash.deposit)
     for label in ("salary", "pensions", "transfers"):
         amount = g[label] / 12
         if label == "transfers" and p.get("transfer_cash_share", 1) < 1:
@@ -188,8 +195,14 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
     earned += plan.get("wage_premium", 0) / 12
-    pay("private earnings", "firms", "households", earned - chain.get("wages_m", 0) / 12)
-    pay("employee distribution", "firms", "households", f["worker"] / 12)
+    other_earnings = earned - chain.get("wages_m", 0) / 12
+    require(
+        other_earnings >= -1e-7,
+        "modelled income cannot support fixed public transfers and contracted wages",
+    )
+    pay("private earnings", "firms", "households", other_earnings)
+    shop_worker = facility.get("worker_distribution_m", 0) if facility else 0
+    pay("employee distribution", "firms", "households", (f["worker"] - shop_worker) / 12)
     pay("citizen distribution", "firms", "households", f["citizen"] / 12)
     # The household survey and national-accounts boundaries differ. Keep a separate bridge.
     survey = d.spending * pop / 12 - relief / 12
@@ -365,7 +378,13 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "supplier_receivable_m": state["receivable"] + escrow - release,
         "cash_residual": fsum(balances.values()),
         "government_residual": balances["central"],
-        "debt_residual": state["debt"] - cash.debt + cash.unpaid - cash.old + cash.draw - cash.gap,
+        "debt_residual": state["debt"]
+        - cash.debt
+        + cash.unpaid
+        - cash.old
+        + cash.draw
+        - cash.gap
+        - cash.deposit,
         "credit_residual": state["loans"] - prior - cash.advance + cash.repayment,
         "fx_residual": state["fx"]
         - cash.fx

@@ -25,7 +25,11 @@ def configure(base, profile="reference", **overrides):
         elif defaults[k] is None and v is None:
             continue
         else:
-            require(type(v) in (float, int) and isfinite(v) and v >= 0, "invalid " + k)
+            require(type(v) in (float, int) and isfinite(v), "invalid " + k)
+            if k in ("inflation", "depreciation"):
+                require(v > -1, k + " must exceed -1")
+            else:
+                require(v >= 0, "invalid " + k)
             if k.endswith(("_hold", "_share")) or k == "tax_recycle":
                 require(v <= 1, "invalid fraction " + k)
     require(
@@ -71,10 +75,6 @@ def configure(base, profile="reference", **overrides):
 def prepare(base, profile, changes, paths, mix):
     data = configure(base, profile, **changes)
     require(isinstance(paths, dict), "paths must be an object")
-    require(
-        "worker_share" not in paths,
-        "workshop ownership distributions require debt settlement first",
-    )
     has_public = data.p["annual_ceiling_m"] > 0 or "annual_ceiling_m" in paths
     if mix is not None:
         require(has_public, "a public mix needs an allocation or a budget path")

@@ -208,7 +208,7 @@ def invest(data, state, case, package, year, city):
         net = (
             item["fee_share"]
             * case["performance"]
-            * (case["visitors"] * 0.925 if k == "tourism" else 1)
+            * (min(1, case["visitors"]) * 0.925 if k == "tourism" else 1)
         )
         if k == "aggregate":
             net *= p["extensions"]["qualified_share"] * p["extensions"]["crusher_yield"]
@@ -504,8 +504,8 @@ def production(data, state, case, year):
             upkeep=cost * v["upkeep_share"] * (1 + state["damage"][k]),
             wages=v["jobs"] * p["wage_usd_y"] / 1e6,
             replacements=cost / v["life_y"],
-            charge=q * v["charge"],
-            discharge=q * v["discharge"],
+            charge=q * v["charge"] if performance else 0,
+            discharge=q * v["discharge"] if performance else 0,
             solar=max(0, -elec) * performance * (k == "solar"),
             process=max(0, elec),
             saving=max(0, -elec) * performance * (k != "solar"),
@@ -552,11 +552,12 @@ def production(data, state, case, year):
             demanded = service * case["visitors"]
             limit = service * p["peak_capacity_share"] * (1 - p["resident_reservation"])
             f["peak_visits"] = min(demanded * peak, limit)
-            f["visitor_nights"] = demanded * (1 - peak) + f["peak_visits"]
+            f["visitor_nights"] = min(service, demanded * (1 - peak) + f["peak_visits"])
             f["denied_visits"] = demanded - f["visitor_nights"]
-            f["wash"] *= f["visitor_nights"] / service
-            f["process"] *= f["visitor_nights"] / service
-            f["fee"] *= f["visitor_nights"] / service
+            occupancy = f["visitor_nights"] / service if service else 0
+            f["wash"] *= occupancy
+            f["process"] *= occupancy
+            f["fee"] *= occupancy
             f["visitor_exports"] = f["fee"] * 0.48
             f["commission"] = f["fee"] * 0.075
             f["operating_fx"] += f["commission"]
@@ -735,7 +736,8 @@ def operate(data, state, sectors, plan, case, limits):
         retain = surplus * p["reinvestment"]
         available = surplus - reserve - retain
         distributable = available if contract + held + draw < 1e-7 else 0
-        worker = distributable * case["worker_share"]
+        # Workshop payouts follow term debt settlement in choices.capital.
+        worker = 0.0 if k == "workshop" else distributable * case["worker_share"]
         citizen = (
             (distributable - worker) * case["dividend_share"]
             if case["audited"] and case["settled"]

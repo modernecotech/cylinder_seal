@@ -1,0 +1,35 @@
+{
+ "defaults": {
+   "public":0.12,"worker":0.18,"levy":0.105,"floor":0,"week":40,
+   "care_budget":0.5,"care":0.18,"volunteering":0.8,"hours_choice":0.42,"automation":0.63,
+   "access":0.8,"rollout":9,"overlap":5,"capacity":0.85,
+   "maintenance":1,"grant":0,"green":0.16,"local":0.42,"variant":1,
+   "basket":1860,"formation":1,"response":"steady","allocation":"universal",
+   "delivery":"bundle","price":"fixed","productivity":1,"equipment_cost":1,"geography":0,
+   "energy":125,"water":1.9,"materials":14,"task_power":55,
+   "initial_habitat":0.54,"survival":0.72,"study":0.18,"enterprise":0.06,
+   "recreation":0.32,"social":0.2,"paths":{},"portfolio":{}
+ },
+ "examples":{
+   "private":{"public":0,"worker":0,"care":0.04,"week":42,"hours_choice":0.14,"automation":0.93,"levy":0.065,"green":0.055},
+   "shared":{"public":0.45,"worker":0.4,"care":0.56,"week":29,"hours_choice":0.78,"automation":0.93,"levy":0.19,"green":0.26,"allocation":"need"}
+ },
+ "profiles":{
+   "mixed":{},
+   "concentrated":{"public":0.01,"worker":0.02,"care":0.06,"week":44,"hours_choice":0.14,"automation":0.98,"levy":0.065,"allocation":"market"},
+   "dividend":{"public":0.78,"worker":0.05,"automation":0.94,"levy":0.10,"care":0.2},
+   "universal":{"public":0.44,"worker":0.15,"levy":0.22,"care":0.54,"allocation":"need","access":0.98},
+   "floor":{"public":0.22,"worker":0.14,"levy":0.23,"floor":1850,"care":0.12,"allocation":"need"},
+   "worker":{"public":0.08,"worker":0.8,"care":0.3,"local":0.8,"hours_choice":0.65,"week":35},
+   "commons":{"public":0.25,"worker":0.5,"local":0.94,"care":0.38,"volunteering":2.8,"green":0.3,"allocation":"community","levy":0.14},
+   "shorter":{"week":26,"hours_choice":0.93,"public":0.24,"worker":0.48,"automation":0.93,"care":0.3,"levy":0.16}
+ },
+ "sampling":{
+   "public_shift":[-0.12,0.12],"worker_shift":[-0.13,0.13],"week_shift":[-7,5],
+   "automation_shift":[-0.37,0.14],"tax_factor":[0.5,1.45],"care_factor":[0.45,1.6],
+   "volunteer_factor":[0.3,1.9],"floor_extra":[0,600],"green":[0.03,0.4],"grant":[0,55],
+   "overlap":[0,10],"rollout":[2,20],"capacity":[0.5,1],"maintenance":[0.35,1],
+   "access":[0.3,1],"geography":[-0.6,0.95],"slot":[1,9],"hours_shift":[-0.24,0.18]
+ },
+ "screening":{"formation":[0.85,1.15],"basket":[1300,2450],"productivity":[0.7,1.5],"equipment_cost":[0.5,2.2],"survival":[0.3,0.95],"task_power":[10,190],"water":[0.2,3.4]}
+}

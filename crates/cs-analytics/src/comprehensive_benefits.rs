@@ -106,9 +106,19 @@ impl ComprehensiveBenefitLedgerEntry {
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct ComprehensiveBenefitStatement {
+    /// These values come from a predefined scenario table.
+    #[serde(default)]
+    pub evidence: ProjectionEvidence,
     pub horizon_year: i32,
     pub scenario: BenefitScenario,
     pub entries: Vec<ComprehensiveBenefitLedgerEntry>,
+}
+
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ProjectionEvidence {
+    #[default]
+    IllustrativeScenario,
 }
 
 impl ComprehensiveBenefitStatement {
@@ -318,6 +328,7 @@ impl ComprehensiveBenefitsModel {
     ) -> Option<ComprehensiveBenefitStatement> {
         let projection = Self::find(horizon_year, scenario)?;
         Some(ComprehensiveBenefitStatement {
+            evidence: ProjectionEvidence::IllustrativeScenario,
             horizon_year,
             scenario,
             entries: Self::ledger_entries_for(&projection),
@@ -507,6 +518,18 @@ fn projection(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn statements_label_assumed_projections_including_older_records() {
+        let statement =
+            ComprehensiveBenefitsModel::benefit_statement(2050, BenefitScenario::StrategicUpper)
+                .unwrap();
+        let mut record = serde_json::to_value(statement).unwrap();
+        assert_eq!(record["evidence"], "illustrative_scenario");
+        record.as_object_mut().unwrap().remove("evidence");
+        let old: ComprehensiveBenefitStatement = serde_json::from_value(record).unwrap();
+        assert_eq!(old.evidence, ProjectionEvidence::IllustrativeScenario);
+    }
 
     #[test]
     fn finds_2050_strategic_projection() {

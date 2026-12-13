@@ -1,0 +1,14 @@
+{
+ "central": {"ai":0.55},
+ "rapid": {"ai":1,"generation":1.17,"grid_growth":0.033},
+ "slow": {"ai":0.10,"generation":0.98},
+ "oil": {"oil":[[2027,1],[2031,0.59],[2040,0.63],[2051,0.70]],"ai":0.5},
+ "drought": {"inflow":0.43,"heat":1.25,"ai":0.62},
+ "heat": {"heat":1.65,"generation":0.89,"ai":0.7},
+ "trade": {"cost":1.75,"visitors":0.62,"ai":0.65},
+ "growth": {"birth":0.036,"migration":0.006,"ai":0.62},
+ "outages": {"grid_loss":0.54,"generation":0.84,"ai":0.9},
+ "compound": {"oil":0.65,"inflow":0.31,"cost":1.85,"ai":0.92,"heat":1.5,"generation":0.76,"migration":-0.004},
+ "abundant": {"oil":1.2,"inflow":1.4,"ai":0.84,"generation":1.18,"cost":0.85},
+ "recovery": {"inflow":[[2027,0.39],[2035,0.43],[2045,1.06]],"generation":[[2027,0.7],[2040,1.17]],"ai":[[2027,0.14],[2051,0.81]]}
+}

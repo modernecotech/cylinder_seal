@@ -1,5 +1,7 @@
 # Iraq national development and economic transition
 
+**Who gets the time saved by automation?** [Compare two hypothetical Iraqs](society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
+
 **Which investments can run together when money, workers, water and electricity are scarce?** The model follows Iraq’s economy from 2027 to 2051. Compare ordinary public commitments with changes to investment, retained earnings, debt and the allocation of tax receipts. It keeps the full proposed Baghdad railway and city services in every case. All monetary results here use undiscounted constant model USD unless explicitly labelled otherwise.
 
 **[Save the policy comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Choose among 15 paired comparisons of reserves, loans, public grid upgrades, linked PET businesses, payment risk and crew allocation.
