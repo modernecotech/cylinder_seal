@@ -1,0 +1,39 @@
+{
+  "profiles": {
+    "modest":   {"adoption":0.16,"capital_factor":1,"energy_factor":1,"quality_factor":1},
+    "extensive":{"adoption":0.42,"capital_factor":0.52,"energy_factor":0.55,"quality_factor":0.42},
+    "near":     {"adoption":1,"capital_factor":0.23,"energy_factor":0.16,"quality_factor":0.05}
+  },
+  "defaults": {
+    "offline":0.65, "substitute":0.45, "offline_cost":0.08, "alternative_cost":1.4,
+    "alternative_energy":1.65, "maintenance":0.055, "fx_share":0.6,
+    "litres":1.3, "pue":1.35, "setup":0.004, "support":0.0012,
+    "downtime":0.06, "life":7
+  },
+  "uses": {
+    "background":{"administration":11,"accounting":6,"law":2,"design":5,"teaching":8,"research":2,"management":8,"manufacturing":16,"construction":10,"transport":11,"farming":13,"care":8},
+    "service":{"administration":18,"accounting":6,"law":4,"design":4,"teaching":22,"research":2,"management":9,"transport":7,"care":28},
+    "operating":{"administration":4,"accounting":4,"design":7,"research":6,"management":7,"manufacturing":30,"construction":8,"transport":14,"farming":12,"care":8},
+    "build":{"administration":4,"design":8,"management":8,"manufacturing":15,"construction":53,"transport":10,"law":2},
+    "training":{"teaching":68,"research":4,"management":5,"manufacturing":10,"construction":5,"farming":4,"care":4}
+  },
+  "potential": {
+    "modest":{"administration":0.48,"accounting":0.54,"law":0.35,"design":0.34,"teaching":0.26,"research":0.35,"management":0.25,"manufacturing":0.22,"construction":0.12,"transport":0.2,"farming":0.15,"care":0.09},
+    "extensive":{"administration":0.9,"accounting":0.9,"law":0.7,"design":0.82,"teaching":0.66,"research":0.84,"management":0.68,"manufacturing":0.78,"construction":0.65,"transport":0.8,"farming":0.7,"care":0.5},
+    "near":{"administration":1,"accounting":1,"law":1,"design":1,"teaching":1,"research":1,"management":1,"manufacturing":1,"construction":1,"transport":1,"farming":1,"care":1}
+  },
+  "tasks": {
+    "administration":{"unit":"application checked","units":4,"capital":0.52,"it_kwh":0.024,"drive_kwh":0,"error":0.07,"review":0.13,"life":6},
+    "accounting":{"unit":"invoice reconciled","units":8,"capital":0.54,"it_kwh":0.033,"drive_kwh":0,"error":0.04,"review":0.16,"life":6},
+    "law":{"unit":"clause reviewed","units":2,"capital":0.75,"it_kwh":0.055,"drive_kwh":0,"error":0.12,"review":0.38,"life":6},
+    "design":{"unit":"drawing revision","units":1,"capital":1.05,"it_kwh":0.093,"drive_kwh":0,"error":0.1,"review":0.22,"life":6},
+    "teaching":{"unit":"tutorial","units":2,"capital":0.7,"it_kwh":0.038,"drive_kwh":0,"error":0.08,"review":0.22,"life":6},
+    "research":{"unit":"assay evaluated","units":2,"capital":1.35,"it_kwh":0.16,"drive_kwh":0,"error":0.13,"review":0.25,"life":6},
+    "management":{"unit":"schedule reviewed","units":2,"capital":0.8,"it_kwh":0.05,"drive_kwh":0,"error":0.09,"review":0.28,"life":6},
+    "manufacturing":{"unit":"part inspected","units":10,"capital":2.25,"it_kwh":0.055,"drive_kwh":0.24,"error":0.05,"review":0.13,"life":9},
+    "construction":{"unit":"panel fitted","units":1,"capital":3.05,"it_kwh":0.07,"drive_kwh":0.39,"error":0.09,"review":0.16,"life":9},
+    "transport":{"unit":"delivery leg","units":2,"capital":2.75,"it_kwh":0.095,"drive_kwh":0.18,"error":0.06,"review":0.13,"life":8},
+    "farming":{"unit":"irrigation zone checked","units":3,"capital":2.65,"it_kwh":0.042,"drive_kwh":0.34,"error":0.07,"review":0.17,"life":8},
+    "care":{"unit":"assisted routine","units":2,"capital":2.7,"it_kwh":0.055,"drive_kwh":0.14,"error":0.1,"review":0.34}
+  }
+}

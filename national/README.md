@@ -1,5 +1,14 @@
 # Iraq national development and economic transition
 
+[Understand Iraq today → choose a future → change a development plan → see who benefits and what it consumes → inspect the evidence.](https://github.com/modernecotech/cylinder_seal/tree/main/national/transition)
+
+**[Who gains when machines do more?](transition/)** Compare private returns, a citizen fund, essential bills, cooperatives and a mixed plan with the same production. Follow paid hours, care, living costs, local materials trials and public obligations through 2051. The full proposed Baghdad railway enters the accounts once.
+
+[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) · [Read the four-page report](transition/output/pdf/iraq-work-and-ownership.pdf) · [Change assumptions](transition/METHODS.md) · [Inspect the 2,880 cases](transition/results.parquet)
+
+<details>
+<summary>Earlier experiments and reference accounts</summary>
+
 **[What should Iraq build now if technology and trade change?](adaptive/)** Compare interrupted imports, cheaper AI-assisted research and a hypothetical energy breakthrough abroad before Iraq gains access. [Save the offline explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html) or [read the four-page report](adaptive/output/pdf/iraq-adaptive.pdf) on 2,880 matched cases and a separate test of service funding.
 
 **[Follow one local investment through Iraq’s national accounts](coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
@@ -13,6 +22,8 @@
 **[Save the policy comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Choose among 15 paired comparisons of reserves, loans, public grid upgrades, linked PET businesses, payment risk and crew allocation.
 
 [Read the 60 policy cases and three threshold replays](choices/). Run `python3 -B -m choices` here for the ordinary reference. The $1bn allowance belongs to selected experiments. A shortage can reflect a rule, cash, scarce resources or an unprofitable order. [See the individual decisions](choices/data/decisions.csv).
+
+</details>
 
 ## Choose a comparison
 

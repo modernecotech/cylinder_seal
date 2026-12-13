@@ -1,5 +1,7 @@
 # Who gains when an investment rule changes?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 **Who gets the time saved by automation?** [Compare two hypothetical Iraqs](../society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
 
 **[Save the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Select one of 15 comparisons to see which assumption changed, who gains or loses, and how the result changes over time. The numbers come from the same national accounts in each language. Translations await local review.

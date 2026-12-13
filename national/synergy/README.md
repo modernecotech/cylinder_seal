@@ -1,5 +1,7 @@
 # What changes when two programmes share a budget?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [National study guide](../README.md) · [Previous maintenance comparison](../upkeep/) · [Model assumptions](../METHODS.md)
 
 [Four-page brief](output/pdf/iraq-synergy.pdf) · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) · [Programme results](data/summary.csv) · [All 12,900 runs](data/runs.csv) · [Reproduce the study](#reproduce-the-study)

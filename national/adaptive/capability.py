@@ -37,6 +37,7 @@ class _Budget:
     def __init__(self, limits, kwh):
         self.room = [limits[k] for k in LIMITS]
         self.price = kwh
+        self.innovation = None
         self.spent = [0.0] * 5
         self.capital = 0.0
 
@@ -81,7 +82,8 @@ def _tests(s, w, p, b, engineering, lab, learning, out):
                     1.8 + r["skill"] * 2,
                 )
             )
-    # Failed tests need a material change in test conditions to justify a repeat.
+    research = b.innovation
+    # Historical buyers wait for a change in test conditions or market terms.
     for key, skills, gate, test, cost in candidates:
         if key in s["qualified"]:
             continue
@@ -89,17 +91,25 @@ def _tests(s, w, p, b, engineering, lab, learning, out):
         # bid was uncompetitive and market conditions have not improved.
         if (
             strategy == "adaptive"
+            and not (research and research.repeat)
             and key in s["cost_rejections"]
             and w["market"] * w["imports"] * p["hurdle"] <= s["cost_rejections"][key]
         ):
             continue
-        score = w["quality"]
-        if key in s["failures"] and score <= s["failures"][key] + 0.015:
+        score = research.score(key) if research else w["quality"]
+        # A failed result is evidence against paying for an identical trial.
+        # Domestic learning can justify a retry at unchanged external quality.
+        increment = 0 if research and research.repeat else 0.015
+        if key in s["failures"] and score <= s["failures"][key] + increment:
             continue
         required = cost * 1120 / engineering
         effort = cost * 57000 / engineering
         req = b.ask(
-            cost * 0.38, cost * 0.30 * w["imports"], effort, cost * 0.11, cost * 0.0012
+            cost * 0.38,
+            cost * (0.30 + (research.fee if research else 0)) * w["imports"],
+            effort,
+            cost * 0.11,
+            cost * 0.0012,
         )
         if (
             required > lab
@@ -114,6 +124,8 @@ def _tests(s, w, p, b, engineering, lab, learning, out):
         out["lab_used_h"] += required
         out["trials"] += 1
         out["research_m"] += req[0]
+        if research:
+            research.trial(key, skills, cost)
         passed = score >= gate
         if passed:
             s["qualified"][key] = w["year"]
@@ -171,6 +183,19 @@ def _capital(b, name, mode, w, skill, engineering):
     hours = amount * r["labour"] / WAGE / (engineering * (1 + 0.4 * applied))
     local = amount * (1 - r["fx"] - r["labour"]) / (1 + 0.3 * applied)
     disposal = amount * D["disposal_share"]
+    if b.innovation and mode != "import":
+        cost_factor = b.innovation.conversion(name + "/" + mode)
+        local *= cost_factor
+        hours *= cost_factor
+        if mode == "independent" and name in b.innovation.batches:
+            batch = b.innovation.batches[name]
+            return b.ask(
+                local + disposal + batch["local_m"],
+                fx,
+                hours,
+                hours * 1e-6 + batch["gwh"],
+                hours * 3e-9 + batch["mm3"],
+            ), disposal
     return b.ask(local + disposal, fx, hours, hours * 1e-6, hours * 3e-9), disposal
 
 
@@ -178,7 +203,10 @@ def _maintain(s, w, b, demand, out, learning):
     stock = []
     for name, mode, q, left, life, deposit in s["installed"]:
         if not left:
-            s["cores"][name] += q
+            if b.innovation and mode == "independent" and name in b.innovation.batches:
+                b.innovation.retire(name, q)
+            else:
+                s["cores"][name] += q
             out["disposal_m"] += deposit
         else:
             stock.append(
@@ -198,6 +226,8 @@ def _maintain(s, w, b, demand, out, learning):
         out["spares_used"] += used * supplied
         aged = perf * (1 - 0.012 * (life - left))
         out["by_product"][name] += supplied * aged / demand
+        if b.innovation:
+            b.innovation.production(name, mode, supplied * aged)
         for item, lack in missing.items():
             out["shortfalls"][item] += lack * supplied
         key = name + "/" + mode
@@ -251,6 +281,13 @@ def _quotes(s, w, p, b, name, engineering, tools, out):
             )
         ):
             reason = "precursors"
+        elif (
+            b.innovation
+            and mode == "independent"
+            and name in b.innovation.batches
+            and b.innovation.batches[name]["max_units"] == 0
+        ):
+            reason = "feedstock"
         elif not quality or (mode != "import" and tools <= 0):
             reason = "supply"
         elif b.fraction(build) <= 0:
@@ -306,8 +343,8 @@ def _purchase(s, w, p, b, engineering, tools, out, learning, demand):
                 f"{name} selected {mode} at {unit:.4f} USD per service unit."
             )
         left = sum(
-            q * _supply(n, m, w)[0] * (1 - 0.012 * (l - y))
-            for n, m, q, y, l, _ in s["installed"]
+            q * _supply(n, m, w)[0] * (1 - 0.012 * (span - y))
+            for n, m, q, y, span, _ in s["installed"]
             if n == name and y
         )
         q = max(0, demand * (1 + D["annual_growth"]) - left) / quality
@@ -316,6 +353,8 @@ def _purchase(s, w, p, b, engineering, tools, out, learning, demand):
         if mode != "import":
             q = min(q, tools * (0.25 + min(s["capabilities"][k] for k in t["skills"])))
         q = min(q, quality / ROUTES[mode]["availability"] * demand)
+        if b.innovation and mode == "independent" and name in b.innovation.batches:
+            q = min(q, b.innovation.batches[name]["max_units"])
         if q > 1e-9:
             orders.append((name, mode, q, build, life, deposit))
     factor = b.fraction([sum(x[2] * x[3][i] for x in orders) for i in range(5)])
@@ -324,6 +363,8 @@ def _purchase(s, w, p, b, engineering, tools, out, learning, demand):
         if not q:
             continue
         b.pay(build, q, True)
+        if b.innovation and mode == "independent" and name in b.innovation.batches:
+            b.innovation.award(name, q)
         out["orders"][name] = q
         out["deposit_m"] += q * deposit
         if mode in ("repair", "adapt"):
@@ -391,6 +432,10 @@ def step(state, world, policy, limits):
     s["qualified"] = {
         k: y for k, y in s["qualified"].items() if w["year"] - y <= D["test_life"]
     }
+    if "innovation" in p:
+        from transition.innovation import Programme
+
+        b.innovation = Programme(s, w, p["innovation"], out)
     learning = dict.fromkeys(s["capabilities"], 0.0)
     for name in PRODUCTS:
         s["cores"][name] *= 0.90
@@ -421,6 +466,8 @@ def step(state, world, policy, limits):
     s["lab"] = s["lab"] * 0.92 + out["lab_used_h"] * 0.16
     for k, x in s["capabilities"].items():
         s["capabilities"][k] = min(1.0, x * 0.966 + min(0.24, learning[k]))
+    if b.innovation:
+        b.innovation.close()
     s["year"] = w["year"]
     cash, fx, hours, power, water = b.spent
     out.update(

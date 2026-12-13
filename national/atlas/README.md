@@ -1,6 +1,6 @@
 # Iraq’s development atlas
 
-**[What should Iraq build now if technology and trade change?](../adaptive/)** Compare interrupted imports, cheaper AI-assisted research and a hypothetical energy breakthrough abroad before Iraq gains access. [Save the offline explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html) or [read the four-page report](../adaptive/output/pdf/iraq-adaptive.pdf) on 2,880 matched cases and a separate test of service funding.
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
 **[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
 

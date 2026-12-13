@@ -106,7 +106,7 @@ def dispatch(env, a, rows, p, state):
     for n, r in rows.items():
         t = TERMS.get(n)
         r["need_gwh"] = r["service_m"] * 0.06 / a["cost"] + r["digital_gwh"]
-        r["need_mm3"] = r["service_m"] * 0.012 / a["cost"]
+        r["need_mm3"] = r["service_m"] * 0.012 / a["cost"] + r.get("extra_water", 0)
         if t:
             r["need_gwh"] += t["power"] * r["funded"] * max(1, a["heat"] ** 0.3)
             r["need_mm3"] += t["water"] * r["funded"]
@@ -181,8 +181,10 @@ def dispatch(env, a, rows, p, state):
     return dispatch
 
 
-def settle(env, a, p, state, *, groups=False, programme=None):
+def settle(env, a, p, state, *, groups=False, programme=None, transition=None):
     rows, limit = plan(env, a, p, state, programme)
+    if transition is not None:
+        transition.order(env, a, p, state, rows, limit, programme)
     served = dispatch(env, a, rows, p, state)
     net = sum(r["spend_m"] - r["draw_m"] for r in rows.values())
     # Last year's programme tax receipts offset redirection. Prior losses have first call.
@@ -199,9 +201,13 @@ def settle(env, a, p, state, *, groups=False, programme=None):
             + r["diverted_mm3"] * p["water_loss_m"]
         )
         r["service_h"] = r["service_m"] * 0.55e6 / env.wage / a["cost"]
-        r["automation_h"] = min(
-            r["service_h"] * 0.3, r["seats"] * 480 * served * env.host["availability"]
-        )
+        if transition is None:
+            r["automation_h"] = min(
+                r["service_h"] * 0.3,
+                r["seats"] * 480 * served * env.host["availability"],
+            )
+        else:
+            r["automation_h"] = transition.released(r)
         r["worker_h"] = (
             r["training_h"]
             + r["build_h"]
@@ -232,6 +238,8 @@ def settle(env, a, p, state, *, groups=False, programme=None):
     required = (net - state["treasury"] - withholding * before_cut) / retention
     cancelled = max(cancelled, min(limit, required))
     state["forgone"] = 0.9 * state["forgone"] + cancelled * (1 - env.old_fx)
+    if transition is not None:
+        transition.allocate(env, a, rows, cancelled, served)
     group_records = {}
     for place in env.locations:
         n = place["id"]
@@ -291,7 +299,11 @@ def settle(env, a, p, state, *, groups=False, programme=None):
             if p["prices"] == "fixed"
             else 1 + 0.25 * (1 - grid) + 0.10 * max(0, a["cost"] - 1)
         )
-        hh = households(
+        settle_people = households
+        if transition is not None:
+            transition.region(place, r)
+            settle_people = transition.households
+        hh = settle_people(
             a,
             income_m=base + r["contribution_m"],
             baseline_m=base,
@@ -373,4 +385,6 @@ def settle(env, a, p, state, *, groups=False, programme=None):
         < 1e-6,
         "interregional settlement",
     )
+    if transition is not None:
+        transition.aggregate(env, rows, totals)
     return rows, totals, group_records

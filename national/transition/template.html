@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq · Who gains when machines do more?</title>
+<style>
+:root{--ink:#132f33;--muted:#496265;--paper:#f7f5ee;--rule:#cbd7d3;--a:#1c568d;--b:#a33516;--gold:#ffd078;--teal:#006354;--soft:#e6efea;--gap:clamp(15px,2vw,26px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,figure,p,dl,dd{margin:0}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+h1,h2,.big{font-family:Georgia,serif;letter-spacing:-.02em}
+h1{font-size:clamp(2.25rem,4.3vw,3.85rem);max-width:21ch;margin-bottom:14px}
+h2{font-size:clamp(1.6rem,2.55vw,2.15rem)}
+h3{font-size:1.12rem}
+header,footer{background:var(--ink);color:white}
+header p,footer p{color:#d9e8e4}
+header{padding:18px 0 56px}
+p{max-width:82ch}
+p+p{margin-top:9px}
+a,summary{cursor:pointer;color:var(--teal);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--b)}
+footer a,header a{color:var(--gold)}
+footer a:hover,header a:hover{color:white}
+:focus-visible{outline:3px solid #d57e0d;outline-offset:3px}
+.wrap{width:min(1160px,93%);margin:auto}
+.flex,.row,.links,.brand,.key{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap}
+.row{justify-content:space-between}
+.row.end{align-items:end;margin-bottom:14px}
+.brand{gap:9px;font-weight:700;color:#bce3d9;letter-spacing:.015em}
+.brand svg{color:var(--gold);width:37px}
+.hero{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:18px;padding-top:15px}
+.hero p{font-size:1.08rem;max-width:58ch}
+.hero svg{width:100%;max-height:194px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button,select{background:white;font-size:1rem;border:1px solid #8da2a1;border-radius:7px;padding:8px 12px;max-width:100%;text-align:start;font-weight:620}
+button:hover{background:#fff4d8}
+button:disabled{color:#718286;cursor:default}
+label{display:grid;gap:5px;font-size:.91rem;font-weight:680}
+select{width:100%;color:var(--ink)}
+summary{padding:11px 0;font-weight:680}
+#save{background:var(--gold);color:var(--ink);border:none}
+#save:hover{background:#ffe3a7}
+.skip:not(:focus),.sr{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+.card{background:white;border:1px solid var(--rule);border-radius:13px;padding:var(--gap)}
+.note{color:var(--muted);font-size:.92rem;margin-top:9px}
+.small,.eyebrow{font-size:.81rem;font-weight:740;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{color:var(--teal);margin-bottom:6px}
+section{margin-top:30px;scroll-margin-top:16px}
+#context{margin-top:-34px}
+#places{display:grid;align-items:center;grid-template-columns:1fr 2.2fr;gap:var(--gap)}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+#facts>div{border-left:1px solid var(--rule);padding-left:var(--gap)}
+.big{font-size:clamp(1.6rem,2.7vw,2.18rem);font-weight:700;line-height:1.22}
+#facts span{font-size:.89rem;display:block;color:var(--muted)}
+.links{font-size:.94rem;gap:9px 21px;font-weight:640;margin-top:19px}
+.a{color:var(--a)}
+.b{color:var(--b)}
+.card details{margin-top:10px;border-top:1px solid var(--rule)}
+.card details:last-child:not([open]) summary{padding-bottom:0}
+.table{overflow:auto;max-width:100%;margin-top:14px}
+table{border-spacing:0;table-layout:fixed;width:100%;font-size:.96rem;line-height:1.35}
+th,td{text-align:right;padding:10px;border-bottom:1px solid #d9e3e0;overflow-wrap:anywhere}
+th:first-child{text-align:left;width:41%}
+th{font-weight:630}
+thead th{background:var(--soft)}
+tbody tr:hover{background:#f8f7ef}
+tbody tr.selected{background:#fff2d5}
+td:last-child{font-weight:670}
+footer{margin-top:30px;padding:34px 0}
+footer p{margin-top:12px}
+footer .eyebrow{color:#a9d9cb}
+#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#controls>div{padding-top:16px;border-top:4px solid currentColor}
+#controls h3{font-size:1rem}
+.inputs{display:grid;gap:10px;grid-template-columns:1.15fr 1fr 1fr;margin-top:12px}
+#shared{display:grid;grid-template-columns:1.1fr 2.2fr;gap:18px;align-items:center;margin-bottom:22px}
+#shared p{color:var(--muted);font-size:.96rem}
+#presets{display:flex;flex-wrap:wrap;gap:8px}
+#presets button{color:var(--teal);font-size:.92rem}
+#presets button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#contrast{padding:10px 14px;background:var(--soft);border-radius:8px;margin-top:14px;max-width:none}
+#score{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0}
+#score>div{padding:var(--gap)}
+#score>div+div{border-left:1px solid var(--rule)}
+#score .big{margin:6px 0}
+#score strong{font-size:.94rem}
+.bands,.twocol{display:grid;gap:16px;margin-top:16px;align-items:start}
+.bands{grid-template-columns:3fr 2fr}
+.twocol{grid-template-columns:1fr 1fr}
+#year{width:116px}
+#indicator{width:min(100%,395px)}
+.key{font-size:.9rem;gap:7px 18px;font-weight:680}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key span:before{content:"";width:10px;height:10px;background:currentColor;flex:none}
+.key .b:before{border-radius:50%}
+#chart{display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y;overflow:visible;margin:9px 0 0}
+.track{display:flex;align-items:center;gap:8px}
+.track input{flex:1;accent-color:var(--teal)}
+.track button{font-size:1.22rem}
+#reading{margin-top:9px;padding:12px 15px;background:var(--soft);border-radius:9px}
+#groups{margin-top:16px}
+.group+.group{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+.group strong{font-size:.94rem}
+.bar{display:grid;grid-template-columns:1.1em 1fr auto;align-items:center;gap:10px;font-size:.93rem;margin-top:3px}
+.bar b{width:100%;height:9px;background:#edf0ee}
+.bar i{display:block;background:currentColor;height:100%}
+.bar span{min-width:6ch;text-align:end;font-weight:680}
+#accounts .table{margin-block:12px}
+#accounts button,.jump{font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--teal);border:none;background:transparent;padding:0}
+#accounts button:hover,.jump:hover{color:var(--b)}
+#parameter{justify-content:start;align-items:end;margin:10px 0} #parameter input{padding:5px 10px;max-width:100%;border-radius:7px;border:1px solid #8da2a1}
+#recipe pre,textarea{display:block;width:100%;font: .9rem/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f0;border-radius:8px;padding:14px;border:1px solid var(--rule)}
+#recipe textarea{margin-block:6px;resize:vertical}
+#warning{color:var(--b)}
+details summary{font-weight:740}
+@media(max-width:1100px){
+ .inputs{grid-template-columns:1fr 1fr}
+ .inputs label:first-child{grid-column:1/-1}
+ .twocol{grid-template-columns:1fr}
+ .bands{grid-template-columns:1.3fr 1fr}
+}
+@media(max-width:820px){
+ .bands,#places,#shared{grid-template-columns:1fr}
+ #places label,#shared label{display:flex;align-items:center;flex-wrap:wrap}
+ #places select,#shared select{width:auto;flex:1 1 205px}
+ #facts>div:first-child{border:none;padding-left:0}
+ #score>div{padding:14px}
+ #shared{gap:8px}
+ .hero{grid-template-columns:1.7fr 1fr}
+}
+@media(max-width:650px){
+ .hero{display:block}
+ .hero svg{display:none}
+ header{padding-top:12px}
+ .brand{font-size:.88rem}
+ .brand svg{width:27px}
+ .long{display:none}
+ #save{padding:6px 9px;font-size:.88rem}
+ #controls{grid-template-columns:1fr;gap:16px}
+ #controls>div{padding-top:10px;border-width:3px}
+ #score{grid-template-columns:1fr}
+ #score>div{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
+ #score>div+div{border-left:none;border-top:1px solid var(--rule)}
+ #score .big{font-size:1.6rem;grid-area:1 / 2 / 3 / 3}
+ .hero p{font-size:1rem}
+ #facts{gap:8px}
+ #facts>div{padding-left:8px}
+ #facts span{font-size:.8rem;line-height:1.35}
+ #facts .big{font-size:1.25rem}
+ #presets{gap:5px}
+ #presets button{padding:6px 8px;font-size:.9rem}
+ .table table{font-size:.86rem}
+ th:first-child{width:35%}
+ td,th{padding:10px 3px}
+ #accounts button{line-height:1.22}
+ .links{font-size:.89rem;gap:9px 14px}
+ #year{width:100px}
+}
+@media(max-width:405px){
+ #facts{display:block}
+ #facts>div{display:flex;gap:10px;justify-content:space-between;align-items:center;border:none;padding:4px 0}
+ #facts .big{order:1;white-space:nowrap}
+ #facts span{font-size:.89rem}
+ .inputs select{padding-inline:4px}
+ #score .key{gap:4px 9px;font-size:.83rem}
+ #score .big{font-size:1.3rem}
+ #score strong{font-size:.85rem}
+ th:first-child{width:33%}
+ .table table{font-size:.82rem}
+ .card{padding:12px}
+}
+@media print{
+ header,footer,body{background:white;color:var(--ink)}
+ footer p,header p,header .brand,footer a{color:var(--ink)}
+ .wrap{width:100%}
+ #save,#presets,#swap,.track,.skip,.links,#recipe,.hero svg{display:none}
+ .hero{display:block}
+ .card,tr,.group,#score{break-inside:avoid}
+ .table{overflow:visible}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+ <div class="wrap">
+  <div class="row">
+   <div class="brand">
+    <svg viewBox="0 0 43 34" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 17h10C23 17 19 5 29 5h5M13 17c10 0 6 12 16 12h5M14 17h20"/><circle cx="37" cy="5" r="3"/><circle cx="37" cy="17" r="3"/><circle cx="37" cy="29" r="3"/></svg>
+    Iraq · National development
+   </div>
+   <button id="save" aria-label="Save comparison">Save<span class="long"> comparison</span> ↓</button>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>Who gains when machines do more?</h1>
+    <p>Compare two ways Iraq could organise work, develop technology and share its benefits from 2027 to 2051.</p>
+   </div>
+   <svg viewBox="0 0 390 184" fill="none" aria-hidden="true">
+    <defs>
+     <path id="palm" d="M0 0 Q-5 -32 -2 -74 M-2 -74q-17 -21 -38 1Q-23 -79 -2 -74q-7 -19 -30 -21Q-7 -99 -2 -74q6 -25 0 -36Q-18 -96 -2 -74q6 -28 32 -21Q8 -93 -2 -74q29 -20 40 4Q14 -80 -2 -74q28 -1 30 22Q11 -72 -2 -74q-22 7 -26 23Q-24 -78 -2 -74"/>
+     <path id="arch" d="M0 0v-22a22 22 0 0 1 44 0V0"/>
+    </defs>
+    <circle cx="239" cy="68" r="50" fill="#ffd078"/>
+    <path d="M7 123H45V97H92V76H140V99H170V71H184V55H189V71H206V99H273V75H280V51H286V75H299V88H340V113H377V140H7Z" fill="#24605f"/>
+    <g stroke="#9bcfc3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M17 87H363V94H17Z" fill="#132f33"/>
+     <path d="M26 87V72H109Q122 72 134 87Z" fill="#ffd078" stroke="#ffd078"/>
+     <path d="M38 79H53M61 79H76M84 79H99M107 79H119" stroke="#132f33" stroke-width="5"/>
+     <path d="M17 140V94H363V140" fill="#132f33"/>
+     <g transform="translate(28 140)" fill="#24605f"><use href="#arch"/><use href="#arch" x="56"/><use href="#arch" x="112"/><use href="#arch" x="168"/><use href="#arch" x="224"/><use href="#arch" x="280"/></g>
+     <path d="M7 141H377M35 149H116M130 149H258M279 149H354M90 158H166M222 158H318" />
+     <g stroke="#c4e7d2"><use href="#palm" x="327" y="140"/><use href="#palm" transform="translate(360 140) scale(.63)"/></g>
+     <path d="M174 158H211M145 167H234M177 176H209" stroke="#ffd078"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="card" id="context" aria-label="Iraq today">
+  <div id="places">
+   <label><span>01 &nbsp; Explore local evidence</span><select id="place"></select></label>
+   <div id="facts"></div>
+  </div>
+  <details>
+   <summary>How to read these figures</summary>
+   <p>The 2024 census counts 46,118,793 residents across the 18 reporting areas shown here. Halabja is grouped with Sulaymaniyah. The 2023–24 household survey estimates weekly hours in the main job of employed people aged 15 and above and the share of households reporting 24 hours of public grid power per day in the preceding week.</p>
+   <p>Check the <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/LABOUR.md">survey notes</a> before interpreting the unusually high hours in Duhok. The area selector changes only this evidence. The national experiments below include all areas and count the full proposed Baghdad railway once.</p>
+  </details>
+ </section>
+ <section id="experiment" class="card">
+  <div id="shared">
+   <label><span>02 &nbsp; Choose one future for both plans</span><select id="future"></select></label>
+   <p id="conditions"></p>
+  </div>
+  <div class="row end">
+   <div>
+    <div class="eyebrow">03 &nbsp; Change a development plan</div>
+    <h2>What would you change?</h2>
+   </div>
+   <div id="presets" role="group" aria-label="Compare a single choice">
+    <button data-preset="policy">Ownership</button>
+    <button data-preset="level">Automation</button>
+    <button data-preset="research">Research</button>
+   </div>
+  </div>
+  <div id="controls">
+   <div class="a">
+    <div class="row"><h3>Plan A</h3><button id="swap">Swap A and B ⇄</button></div>
+    <div class="inputs" id="a"></div>
+   </div>
+   <div class="b">
+    <div class="row"><h3>Plan B</h3><button id="copy">Copy A into B</button></div>
+    <div class="inputs" id="b"></div>
+   </div>
+  </div>
+  <p id="contrast" aria-live="polite"></p>
+  <details>
+   <summary>What do these choices assume?</summary>
+   <div id="assumptions"></div>
+   <p class="note">This page reads saved simulations. Use the <a href="#recipe">replay instructions</a> to test other assumptions in the model.</p>
+  </details>
+ </section>
+ <nav class="links" aria-label="Study sections">
+  <a href="#results">Households</a><a href="#accounts">National accounts</a><a href="#resilience">Other futures</a><a href="#recipe">Run your own</a><a href="#evidence">Evidence</a>
+ </nav>
+ <section id="results">
+  <div class="row end">
+   <div>
+    <div class="eyebrow">04 &nbsp; Simulated outcomes</div>
+    <h2>Who benefits and what does it take?</h2>
+   </div>
+   <label>Selected year<select id="year"></select></label>
+  </div>
+  <div id="score" class="card" aria-live="polite"></div>
+  <p class="note">Differences are B minus A for the selected year. A positive number means more of that measure. Changes in percentages use percentage points (pp).</p>
+  <div class="bands">
+   <div class="card">
+    <div class="row end">
+     <h3>Over time</h3>
+     <label id="indicator"><span class="sr">Measure to follow</span><select id="metric"></select></label>
+    </div>
+    <div class="key" id="legend"></div>
+    <figure>
+     <svg id="chart" aria-hidden="true"></svg>
+     <div class="track">
+      <button id="back" aria-label="Previous year">←</button>
+      <input id="slider" type="range" min="2027" max="2051" value="2051" aria-label="Select year">
+      <button id="next" aria-label="Next year">→</button>
+     </div>
+     <figcaption id="reading"></figcaption>
+    </figure>
+    <details>
+     <summary>Read the 25 annual values</summary>
+     <div id="history" class="table"></div>
+    </details>
+   </div>
+   <div class="card">
+    <h3>Secure time in <span class="yr"></span></h3>
+    <p class="note">Free hours per adult each week, weighted by access to essentials, affordability and care needs met.</p>
+    <div id="groups"></div>
+    <p class="note">The groups are illustrative. Hours include adults outside paid employment. The bars share one scale.</p>
+   </div>
+  </div>
+ </section>
+ <section id="accounts">
+  <div class="row end">
+   <h2>Inside the two plans in <span class="yr"></span></h2>
+   <a href="#results">Change year ↑</a>
+  </div>
+  <p id="accountNote"></p>
+  <p id="stressYears"></p>
+  <p class="note">Select a measure to chart its full history. All money uses constant model USD. Flows cover one year. Balances and future obligations are shown at year end.</p>
+  <div id="tables" class="twocol"></div>
+ </section>
+ <section id="resilience" class="card">
+  <h2>Would the comparison change?</h2>
+  <p class="note" id="stressNote"></p>
+  <div class="table" id="stress"></div>
+  <p class="note">Each future is an assumption. None has a probability attached. Select a row label to explore that future.</p>
+ </section>
+ <section id="recipe" class="card">
+  <h2>Test a different assumption</h2>
+  <p class="note">The controls above select from 360 saved national paths. To calculate a new path, run these commands in the repository’s <code>national/</code> directory. The <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/METHODS.md">methods</a> describe the inputs and units.</p>
+  <p class="note">Start with a single change or edit the JSON. All amounts are in millions of USD except the annual basket per adult. Shares range from zero to one.</p>
+  <div class="links" id="examples">
+   <button data-edit="{}">Use plan B</button>
+   <button data-edit='{"protect_first":1}'>Protect income first</button>
+   <button data-edit='{"choice":1}'>Full time choice</button>
+   <button data-edit='{"price_share":0}'>No price rebate</button>
+   <button data-edit='{"hold":0}'>Release retained cash</button>
+   <button data-edit='{"credit_m":0}'>No new credit</button>
+   <button data-edit='{"tasks":{"potential":1}}'>All tasks eligible</button>
+  </div>
+  <details>
+   <summary>Inspect or adjust a model setting</summary>
+   <div id="parameter" class="row">
+    <label>Parameter<select id="param"></select></label>
+    <label>New value<input type="number" id="paramValue" step="any" min="0"></label>
+    <button id="apply">Add to edits</button>
+   </div>
+   <p class="note">Set protect_first to 1 to pay for operations and income protection before recovering public capital. Set hold to 1 to retain returns during deferred automation upkeep or overdue project debt. A value of 0 removes this hold. Open the <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/settings.json">plan settings</a> or <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/tasks.json">task specifications</a> for additional options. An amount above a limit can change which other constraints bind.</p>
+  </details>
+  <label>Optional settings for plan B in JSON<textarea id="changes" rows="2" spellcheck="false">{}</textarea></label>
+  <p class="note">Edits here change only the replay command. The Python model checks the keys and physical limits when it runs.</p>
+  <p id="warning" role="alert"></p>
+  <pre id="commands"></pre>
+  <button id="download">Save replay commands ↓</button>
+  <a href="#experiment">Back to the two plans ↑</a>
+ </section>
+</main>
+<footer id="evidence">
+ <div class="wrap">
+  <div class="eyebrow">05 &nbsp; Inspect the evidence</div>
+  <h2>Where knowledge ends</h2>
+  <p>The census and household survey document earlier conditions. Task shares, learning rates and the division of productive returns are assumptions. Near-total automation is a speculative technical possibility. Realised output depends on funded equipment, energy, skills and working components.</p>
+  <p>These experiments trace money and resources under specified conditions. They cannot establish future prices, the viability of a particular supplier or a family’s actual health, security or control over time.</p>
+  <nav class="links" aria-label="Sources and methods">
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/atlas/REGISTER.md">Census and atlas</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/README.md">Results</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/TASKS.md">Task assumptions</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/INNOVATION.md">Research and testing</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/METHODS.md">Accounting</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/public.json">Annual records</a>
+  </nav>
+ </div>
+</footer>
+<noscript>Enable JavaScript to use this offline comparison.</noscript>
+<script id="defaults" type="application/json">@@DEFAULTS@@</script>
+<script id="placesData" type="application/json">@@PLACES@@</script>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="metrics" type="application/json">
+{
+ "People and time":{
+  "secure_h":"Secure time (h/week)",
+  "low_secure_h":"Lower income (secure h/week)",
+  "carer_secure_h":"Carers (secure h/week)",
+  "middle_secure_h":"Middle income (secure h/week)",
+  "owner_secure_h":"Owners (secure h/week)",
+  "paid_h":"Paid work (h/week)",
+  "unpaid_h":"Voluntary contribution (h/week)",
+  "idle_h":"Unwanted idle time (h/week)",
+  "forced_h":"Imposed care (h/week)",
+  "chosen_care_h":"Chosen care (h/week)",
+  "care_gap_h":"Unmet care (h/week)",
+  "free_h":"Free time (h/week)",
+  "learning_h":"Learning (h/week)",
+  "creative_h":"Creative activity (h/week)"
+ },
+ "Access and distribution":{
+  "essential_pct":"Secure essentials (%)",
+  "affordable_pct":"Can afford the basket (%)",
+  "service_pct":"Service access index (%)",
+  "disposable":"Disposable income (USD/adult)",
+  "liquid_usd":"Liquid income (USD/adult)",
+  "inequality_h":"Owner less lower-income secure time (h/week)",
+  "health_pct":"Care coverage proxy (%)",
+  "price_pct":"Basket discount (%)",
+  "rebate_m":"Price rebates (USD m)",
+  "lost_income_m":"Earnings displaced (USD m)",
+  "compensation_m":"Compensation paid (USD m)",
+  "compensation_gap_m":"Compensation shortfall (USD m)",
+  "dividend_m":"Citizen distributions (USD m)",
+  "benefit_m":"Essential bills covered (USD m)",
+  "cooperative_m":"Cooperative distributions (USD m)",
+  "profit_m":"Private returns (USD m)",
+  "reserve_m":"Reinvestment reserve (USD m)"
+ },
+ "Work and equipment":{
+  "automated_pct":"Realised automation (%)",
+  "background_pct":"Wider economy automation (%)",
+  "work_mh":"Paid work (million hours)",
+  "output_h":"Extra service (hours equivalent)",
+  "automation_m":"Automation cost (USD m)",
+  "delivery_pct":"Equipment service delivered (%)",
+  "compute_pct":"Computing service delivered (%)"
+ },
+ "Research and production":{
+  "research_m":"Research spending (USD m)",
+  "trials":"Trials paid for",
+  "failed":"Failed trials",
+  "salt_score":"Last salt test score",
+  "residue_score":"Last crop residue score",
+  "refinery_score":"Last refinery carbon score",
+  "cell_ready":"Cell route qualified (0 or 1)",
+  "cell_orders_mwh":"Local cell orders (MWh)",
+  "reject_t":"Processing rejects (tonnes)"
+ },
+ "Finance and future costs":{
+  "automation_tax_m":"Automation tax (USD m)",
+  "unrecovered_m":"Unrecovered advances (USD m)",
+  "total_debt_m":"Public debt (USD m)",
+  "old_arrears_m":"Inherited arrears (USD m)",
+  "programme_arrears_m":"Programme arrears (USD m)",
+  "external_gap_m":"External financing gap (USD m)",
+  "redirected_m":"Investment redirected (USD m)",
+  "input_m":"Imported inputs (USD m)",
+  "renewal_m":"Future replacement (USD m)",
+  "next_upkeep_m":"Next upkeep (USD m)"
+ },
+ "Resources and places":{
+  "automation_gwh":"Automation electricity (GWh)",
+  "automation_mm3":"Automation water (million m³)",
+  "automation_fx_m":"Automation imports (USD m)",
+  "power_gwh":"Programme electricity (GWh)",
+  "water_mm3":"Programme water (million m³)",
+  "participants":"Baghdad cultural visits",
+  "healthy_ha":"Healthy marsh area in Dhi Qar (ha)"
+ }
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const json=id=>JSON.parse($(id).textContent);
+const data=json("data"), places=json("placesData"), sections=json("metrics");
+const labels=Object.assign({},...Object.values(sections));
+const years=Array.from({length:25},(_,i)=>2027+i);
+const futures=Object.keys(data.futures), plans=["a","b"];
+const dimensions={policy:"Distribution",level:"Automation",research:"Research"};
+const source={policy:data.policies,level:data.levels,research:data.research};
+const names={
+ normal:"Ordinary conditions",embargo:"Import disruption",research:"Faster research",
+ cheap:"Cheap imports",overlap:"Combined shocks",growth:"Population growth",
+ private:"Private returns",citizen:"Citizen fund",services:"Essential services",cooperative:"Cooperative",mixed:"Mixed transition",
+ modest:"Modest",extensive:"Extensive",near:"Near-total",
+ stagnant:"Stagnation",learning:"Learning",partner:"Partnership",failure:"Poor results"
+};
+const note={
+ "People and time":"Weekly hours per adult. Chosen care, learning and creative time can be part of free time. Avoid adding them twice.",
+ "Access and distribution":"Disposable income includes bill credits and rebates. The discount uses the starting basket. Unused service funding goes to equal dividends. Care coverage measures needs met.",
+ "Work and equipment":"The selected level describes technical potential. Actual automation depends on adoption, infrastructure, supervision and errors.",
+ "Research and production":"Scores are illustrative. Unknown means no score is recorded. A qualified route (1) can still receive no orders.",
+ "Finance and future costs":"Arrears and funding gaps indicate stress. A zero gap alone cannot establish solvency. Future upkeep and replacement are separate obligations.",
+ "Resources and places":"Automation inputs are included in the programme totals. Visits can include repeat participation. The marsh estimate covers a simulated restoration site. Neither series measures national cultural or ecosystem health."
+};
+const lookup=new Map(data.rows.map(r=>[[r.future,r.policy,r.level,r.research,r.year].join("/"),r]));
+const letter=i=>plans[i].toUpperCase();
+const values=(selector)=>plans.map(p=>$(p+selector).value);
+const path=(i)=>Object.keys(dimensions).map(k=>values(k)[i]);
+const record=(route,y,f)=>lookup.get([f,...route,y].join("/"));
+const year=()=>+$("year").value;
+function el(parent,tag,value,cls){
+ const item=document.createElement(tag);
+ if(value!==undefined)item.textContent=value;
+ if(cls)item.className=cls;
+ parent.append(item);
+ return item;
+}
+function menu(root,entries,selected){
+ for(const [key,value] of Object.entries(entries))root.add(new Option(value,key));
+ root.value=selected;
+}
+function nav(parent,name,action){
+ const btn=el(parent,"button",name,"jump");
+ btn.onclick=action;
+ return btn;
+}
+function placesView(){
+ const [population,hours,grid]=places[$("place").value];
+ $("facts").replaceChildren();
+ for(const [value,label] of [
+   [population.toLocaleString("en"),"Residents · 2024 census"],
+   [hours.toFixed(1)+" h","Main job per week · 2023–24"],
+   [grid.toFixed(1)+"%","24 h grid power · 2023–24"]
+ ]){
+  const root=el($("facts"),"div");
+  el(root,"div",value,"big");
+  el(root,"span",label);
+ }
+}
+const formatters={};
+function fmt(v,k="",sign=false){
+ const n=Math.abs(v);
+ if(v===null)return "Unknown";
+ if(!Number.isFinite(v))throw new Error("Missing "+k);
+ if(n>0&&n<0.0001)return (sign&&v>0?"+":"")+v.toExponential(1);
+ const places=k.endsWith("_score")?4:n>=1000?1:n>0&&n<0.01?5:n>0&&n<0.1?3:2;
+ const id=[places,sign].join("/");
+ formatters[id]??=new Intl.NumberFormat("en",{maximumFractionDigits:places,signDisplay:sign?"exceptZero":"auto"});
+ return formatters[id].format(v);
+}
+const counts=(pair,k)=>[fmt(pair[0][k],k),fmt(pair[1][k],k),fmt(pair.some(r=>r[k]===null)?null:pair[1][k]-pair[0][k],k,true)];
+function table(root,first,lines,caption){
+ root.replaceChildren();
+ const t=el(root,"table");
+ el(t,"caption",caption,"sr");
+ const head=el(el(t,"thead"),"tr");
+ [first,"A","B","B − A"].forEach((h,i)=>el(head,"th",h,plans[i-1]).scope="col");
+ const body=el(t,"tbody");
+ for(const [title,nums,action,chosen] of lines){
+  const row=el(body,"tr",undefined,chosen?"selected":"");
+  const th=el(row,"th");
+  th.scope="row";
+  if(action)nav(th,title,action);
+  else th.textContent=title;
+  nums.forEach((v,i)=>el(row,"td",v,plans[i]));
+ }
+}
+function state(){
+ const routes=[path(0),path(1)], f=$("future").value,y=year(),m=$("metric").value;
+ const both=(date=y,future=f)=>routes.map(route=>record(route,date,future));
+ const differences=Object.keys(dimensions).filter(k=>values(k)[0]!==values(k)[1]);
+ const legends=routes.map((r,i)=>letter(i)+" · "+r.filter((_,j)=>!differences.length||r[j]!==routes[1-i][j]).map(key=>names[key]).join(" / "));
+ return {routes,f,y,m,both,pair:both(),differences,legends};
+}
+function key(parent,texts){
+ parent.replaceChildren();
+ texts.forEach((t,i)=>el(parent,"span",t,plans[i]));
+}
+const summaries=[
+ ["secure_h","Secure hours per week"," h"],
+ ["essential_pct","Secure essentials"," pp"],
+ ["automated_pct","Realised automation"," pp"]
+];
+const groups={secure_h:"National average",low_secure_h:"Lower income",carer_secure_h:"Carers",middle_secure_h:"Middle income",owner_secure_h:"Owners"};
+function headlines(s){
+ $("score").replaceChildren();
+ for(const [k,title,unit] of summaries){
+  const root=el($("score"),"div");
+  const [a,b,d]=counts(s.pair,k);
+  el(root,"strong",title);
+  el(root,"div",d+unit,"big");
+  key(el(root,"div",undefined,"key"),["A  "+a,"B  "+b]);
+ }
+ $("groups").replaceChildren();
+ const maximum=Math.max(1,...s.pair.flatMap(r=>Object.keys(groups).map(k=>r[k])));
+ for(const [k,label] of Object.entries(groups)){
+  const group=el($("groups"),"div",undefined,"group");
+  el(group,"strong",label);
+  s.pair.forEach((r,i)=>{
+   const bar=el(group,"div",undefined,"bar "+plans[i]);
+   el(bar,"bdi",letter(i));
+   el(el(bar,"b"),"i").style.width=r[k]*100/maximum+"%";
+   el(bar,"span",fmt(r[k]));
+  });
+ }
+}
+function explain(s){
+ $("conditions").textContent=data.futures[s.f];
+ const same=s.differences.length===0;
+ const changed=s.differences.map(k=>dimensions[k].toLowerCase()).join(", ");
+ $("contrast").textContent=same?"Plans A and B are identical. Change one setting to compare them.":
+  s.differences.length===1?"Only "+changed+" differs. The other settings match. A single selection can change several assumptions.":
+  "Several choices differ ("+changed+"). This comparison shows their combined effect.";
+ for(const btn of $("presets").children)btn.setAttribute("aria-pressed",String(s.differences.length===1&&s.differences[0]===btn.dataset.preset));
+ $("assumptions").replaceChildren();
+ for(const k in dimensions)for(const v of new Set(values(k))){
+  const p=el($("assumptions"),"p");
+  el(p,"strong",names[v]+" · ");
+  p.append(source[k][v]);
+ }
+}
+function drawChart(s){
+ const svg=$("chart"),w=Math.max(244,Math.round(svg.getBoundingClientRect().width)),h=w<480?202:236;
+ const series=years.map(y=>s.both(y).map(r=>r[s.m]));
+ const all=series.flat().filter(Number.isFinite);
+ let lo=Math.min(...all),hi=Math.max(...all);
+ if(!all.length){lo=0;hi=1;}
+ if(lo===hi){hi+=1;lo-=1;}
+ const xs=all.map(v=>Math.abs(v));
+ const compact=Math.max(...xs)>=1e6;
+ const display=v=>compact?new Intl.NumberFormat("en",{notation:"compact",maximumFractionDigits:2}).format(v):fmt(v,s.m);
+ const ticks=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4);
+ const l=Math.min(102,Math.max(...ticks.map(v=>display(v).length))*7+15),r=w-18;
+ const x=i=>l+(r-l)*i/24;
+ const y=v=>h-32-(h-50)*(v-lo)/(hi-lo);
+ svg.setAttribute("viewBox",[0,0,w,h].join(" "));
+ svg.replaceChildren();
+ function add(tag,attrs,text){
+  const item=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+  if(text!==undefined)item.textContent=text;
+  svg.append(item);
+ }
+ const style={"font-size":12,fill:"var(--muted)","font-weight":610};
+ for(const tick of all.length?ticks:[]){
+  add("line",{x1:l,x2:r,y1:y(tick),y2:y(tick),stroke:"#dce5e1"});
+  add("text",{x:l-9,y:y(tick)+4,"text-anchor":"end",...style},display(tick));
+ }
+ for(let i=0;i<=24;i+=w<365?12:6)add("text",{x:x(i),y:h-9,"text-anchor":"middle",...style},years[i]);
+ const cursor=x(s.y-2027);
+ add("line",{x1:cursor,x2:cursor,y1:6,y2:h-26,stroke:"#586e6d","stroke-width":1.5});
+ if(!all.length)add("text",{x:w/2,y:h/2,"text-anchor":"middle",...style},"No scores recorded");
+ for(const i of [0,1]){
+  const color="var(--"+plans[i]+")",cy=y(s.pair[i][s.m]);
+  const path=series.map(([a,b],j)=>{
+   const v=i?b:a;
+   if(v===null)return "";
+   return (j===0||series[j-1][i]===null?"M":"L")+x(j)+","+y(v);
+  }).join(" ");
+  add("path",{d:path,fill:"none",stroke:color,"stroke-width":i?2.7:3.3,"stroke-dasharray":i?"7 5":"none","stroke-linejoin":"round"});
+  if(s.pair[i][s.m]===null)continue;
+  if(i)add("circle",{cx:cursor,cy,r:4.7,stroke:"white",fill:color});
+  else add("rect",{x:cursor-6,y:cy-6,width:12,height:12,fill:color});
+ }
+ svg.onclick=e=>{
+  const box=svg.getBoundingClientRect();
+  choose(Math.min(2051,Math.max(2027,2027+Math.round(24*((e.clientX-box.left)*w/box.width-l)/(r-l)))));
+ };
+ const [a,b,d]=counts(s.pair,s.m);
+ const same=all.length>0&&series.every(([x,y])=>x===y);
+ $("reading").textContent=s.y+" · "+labels[s.m]+" — A "+a+", B "+b+". Difference "+d+(s.m.endsWith("_pct")?" pp":"")+"."+(same?" Both plans follow the same path for this measure.":"");
+}
+const defaults=json("defaults");
+const parameters={
+ budget_m:"Investment ceiling (USD m)",automation_m:"Automation budget (USD m)",service_m:"Service target (USD m)",
+ credit_m:"Credit (USD m)",loan_share:"Loan share",rate:"Interest rate",power_share:"Power allocation",
+ water_share:"Water allocation",equipment_gwh:"Equipment power (GWh)",tax:"Tax rate",price_share:"Share for rebates",
+ reinvest:"Reinvestment share",protect_first:"Protect income before capital recovery (0 or 1)",hold:"Hold distributions (0 or 1)",overlap:"Overlap (years)",replacement:"Replacement share",
+ output_share:"Share for output",choice:"Control over time",study:"Study share",creative:"Creative share",
+ volunteer:"Volunteering share",basket:"Basket (USD per adult)",year_hours:"Hours per work year"
+};
+menu($("param"),parameters,"choice");
+$("param").onchange=()=>$("paramValue").value=defaults[$("param").value];
+$("param").onchange();
+$("apply").onclick=()=>{
+ if($("download").disabled||!$("paramValue").value||!$("paramValue").reportValidity()){
+  $("warning").textContent="Check the JSON and the new parameter value first.";
+  return;
+ }
+ const changes=JSON.parse($("changes").value);
+ changes[$("param").value]=$("paramValue").valueAsNumber;
+ $("changes").value=JSON.stringify(changes,null,2);
+ prescription();
+};
+function prescription(){
+ const s=state();
+ let edit;
+ try{
+  const value=JSON.parse($("changes").value);
+  if(typeof value!=="object"||Array.isArray(value)||!value)throw new Error();
+  edit=Object.keys(value).length?JSON.stringify(value).replaceAll("'","\\u0027"):"";
+ }catch{
+  $("warning").textContent='Use a JSON object, for example {"choice":1}.';
+  $("commands").textContent="";
+  $("download").disabled=true;
+  return;
+ }
+ $("warning").textContent="";
+ $("download").disabled=false;
+ $("commands").textContent=s.routes.map(([policy,level,research],i)=>
+  "# Plan "+letter(i)+(i&&edit?" with your edits":"")+"\npython3 -B -m transition --future "+s.f+
+  " --policy "+policy+" --level "+level+" --research "+research+(i&&edit?" --change '"+edit+"'":"")
+ ).join("\n\n");
+}
+function details(s){
+ const keys=["power_gwh","water_mm3","work_mh","delivery_pct","cell_orders_mwh"];
+ const same=years.every(y=>keys.every(k=>{const [a,b]=s.both(y);return a[k]===b[k];}));
+ $("accountNote").textContent=same?
+ "The two paths match on electricity, water, paid work, equipment service and cell orders in every saved year.":
+ "The paths differ on one or more physical measures. Check changes in production alongside changes in distribution.";
+ const problems=s.routes.map((_,i)=>years.filter(y=>{
+  const r=s.both(y)[i];
+  return r.old_arrears_m>0||r.programme_arrears_m>0||r.external_gap_m>0;
+ }));
+ $("stressYears").textContent=problems.map((list,i)=>"Plan "+letter(i)+" shows arrears or an external gap in "+list.length+" of 25 years"+(list.length?", starting in "+list[0]:"")+".").join(" ");
+ $("tables").replaceChildren();
+ for(const [name,items] of Object.entries(sections)){
+  const card=el($("tables"),"div",undefined,"card");
+  el(card,"h3",name);
+  const root=el(card,"div",undefined,"table");
+  table(root,String(s.y),Object.keys(items).map(k=>[labels[k],counts(s.pair,k),()=>{
+   $("metric").value=k;
+   draw();
+   $("metric").focus({preventScroll:true});
+   $("indicator").scrollIntoView({block:"start"});
+  },s.m===k]),name+" in "+s.y);
+  el(card,"p",note[name],"note");
+ }
+ $("stressNote").textContent=labels[s.m]+" for "+s.y+". The plans stay fixed across these futures.";
+ table($("stress"),"Future",futures.map(f=>[names[f],counts(s.both(s.y,f),s.m),()=>{
+  $("future").value=f;
+  draw();
+  $("future").focus();
+ },f===s.f]),$("stressNote").textContent);
+ table($("history"),"Year",years.map(y=>[y,counts(s.both(y),s.m),()=>choose(y,"history"),y===s.y]),labels[s.m]);
+}
+function draw(){
+ const s=state();
+ document.querySelectorAll(".yr").forEach(node=>node.textContent=s.y);
+ $("slider").value=s.y;
+ $("back").disabled=s.y===2027;
+ $("next").disabled=s.y===2051;
+ key($("legend"),s.legends);
+ explain(s);
+ headlines(s);
+ drawChart(s);
+ details(s);
+ prescription();
+}
+function choose(y,source){
+ $("year").value=y;
+ draw();
+ if(source==="history")$("history").querySelector("tr.selected button").focus({preventScroll:true});
+}
+function preset(k){
+ const selections={policy:["private","citizen"],level:["modest","near"],research:["stagnant","partner"]};
+ for(const field in dimensions){
+  $("b"+field).value=$("a"+field).value;
+ }
+ plans.forEach((p,i)=>$(p+k).value=selections[k][i]);
+ $("metric").value={policy:"secure_h",level:"automated_pct",research:"cell_orders_mwh"}[k];
+ draw();
+}
+function download(name,text){
+ const link=document.createElement("a");
+ link.download=name+".txt";
+ link.href=URL.createObjectURL(new Blob(["\ufeff",text,"\n"],{type:"text/plain;charset=utf-8"}));
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function save(){
+ const s=state();
+ const lines=[document.title,"Simulated · "+s.y+" · "+names[s.f],data.futures[s.f]];
+ s.routes.forEach((path,i)=>lines.push("Plan "+letter(i)+" · "+path.map(key=>names[key]).join(" / ")));
+ lines.push($("contrast").textContent,...[...$("assumptions").children].map(p=>p.textContent),
+  $("accountNote").textContent,$("stressYears").textContent,document.querySelector("#results .note").textContent);
+ for(const [name,items] of Object.entries(sections)){
+  lines.push("",name,note[name],"Measure\tA\tB\tB − A");
+  for(const k in items)lines.push([labels[k],...counts(s.pair,k)].join("\t"));
+ }
+ lines.push("",labels[s.m],"Year\tA\tB\tB − A");
+ for(const y of years)lines.push([y,...counts(s.both(y),s.m)].join("\t"));
+ lines.push("",$("stressNote").textContent,"Future\tA\tB\tB − A");
+ for(const f of futures)lines.push([names[f],...counts(s.both(s.y,f),s.m)].join("\t"));
+ lines.push("",...Array.from(document.querySelectorAll("footer p,footer a"),node=>node.href||node.textContent));
+ download(["iraq",s.f,...s.routes.flat(),s.y,s.m].join("-"),lines.join("\n"));
+}
+menu($("place"),Object.fromEntries(Object.keys(places).map(v=>[v,v])),"Baghdad");
+placesView();
+$("place").onchange=placesView;
+menu($("future"),Object.fromEntries(futures.map(f=>[f,names[f]])),"normal");
+menu($("year"),Object.fromEntries(years.map(y=>[y,y])),2051);
+for(const [name,items] of Object.entries(sections)){
+ const group=el($("metric"),"optgroup");
+ group.label=name;
+ for(const [k,label] of Object.entries(items))group.append(new Option(label,k));
+}
+const initial={policy:"private",level:"near",research:"learning"};
+for(const p of plans){
+ for(const [k,label] of Object.entries(dimensions)){
+  const field=el($(p),"label",label);
+  const select=el(field,"select");
+  select.id=p+k;
+  select.setAttribute("aria-label","Plan "+p.toUpperCase()+" "+label.toLowerCase());
+  menu(select,Object.fromEntries(Object.keys(source[k]).map(v=>[v,names[v]])),initial[k]);
+  select.onchange=draw;
+ }
+}
+for(const id of ["year","metric","future"])$(id).onchange=draw;
+$("swap").onclick=()=>{
+ for(const k in dimensions){
+  const [a,b]=values(k);
+  $("a"+k).value=b;
+  $("b"+k).value=a;
+ }
+ draw();
+};
+$("copy").onclick=()=>{
+ for(const k in dimensions)$("b"+k).value=$("a"+k).value;
+ draw();
+};
+$("changes").oninput=prescription;
+for(const btn of $("presets").children)btn.onclick=()=>preset(btn.dataset.preset);
+for(const btn of $("examples").children)btn.onclick=()=>{
+ $("changes").value=btn.dataset.edit;
+ prescription();
+};
+$("back").onclick=()=>choose(year()-1);
+$("next").onclick=()=>choose(year()+1);
+$("slider").oninput=e=>choose(+e.target.value);
+$("save").onclick=save;
+$("download").onclick=()=>download("iraq-replay",$("commands").textContent);
+window.addEventListener("resize",()=>drawChart(state()));
+preset("policy");
+</script>
+</body>
+</html>

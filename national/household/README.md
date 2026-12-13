@@ -1,5 +1,7 @@
 # Which households can actually pay their bills?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [National study](../README.md) · [Evidence and coverage](EVIDENCE.md) · [Earlier programme comparisons](../synergy/)
 
 [Four-page report](output/pdf/iraq-household.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) · [All cases](data/runs.csv) · [Reproduce the study](#reproduce-the-study)

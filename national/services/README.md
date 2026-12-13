@@ -1,5 +1,7 @@
 # Can Iraq keep public service spending level per person?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [Four-page report](output/pdf/iraq-services.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/services/index.html) · [Sources and coverage](EVIDENCE.md) · [Run a case](#reproduce-a-decision) · [National guide](../README.md)
 
 In the reference simulation, **keeping central service payments at $298.56 per resident costs $84.27bn in proposed public works over 25 years**. That requires a decision about the wider capital budget. The annual $1bn development programme stays intact. Salaries, pensions, transfers and the full integrated Baghdad plan retain priority.

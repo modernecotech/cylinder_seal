@@ -1,5 +1,7 @@
 # Who will maintain Iraq's new equipment?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [National study guide](../README.md) · The [combined programme study](../synergy/) reuses the staff reservation rule and both caps to test whether two portfolios can share resources.
 
 [Four-page brief](output/pdf/iraq-upkeep.pdf) · [All 16,383 runs](data/runs.csv) · [Portfolio results](data/summary.csv) · [Reproduce the study](#reproduce-the-study)

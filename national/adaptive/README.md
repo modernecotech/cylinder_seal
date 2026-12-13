@@ -1,5 +1,7 @@
 # What should Iraq build now?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 **[Save the technology explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html)** and open the file offline. Choose one of three questions, compare two plans under the same conditions, follow changes from 2027 to 2051 and save a short brief. The explorer, saved briefs and detailed decision logs are in English.
 
 [Four-page report](output/pdf/iraq-adaptive.pdf) · [How to run a different experiment](METHODS.md) · [Product costs and research](CAPABILITIES.md) · [Energy, water and construction](ENERGY.md) · [Results by plan](named.csv) · [Verification record](receipt.json)

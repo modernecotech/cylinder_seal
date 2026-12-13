@@ -1,0 +1,34 @@
+{
+ "defaults": {
+   "budget_m": 19400, "automation_m": 6000, "service_m": 10000,
+   "credit_m": 550, "loan_share": 0.2, "rate": 0.04,
+   "power_share": 0.12, "water_share": 0.025, "equipment_gwh": 750,
+   "tax": 0.12, "price_share": 0.15, "reinvest": 0.1,
+   "protect_first": 0, "hold": 1, "overlap": 5, "replacement": 0.80, "earnings_share": 0.75,
+   "output_share": 0.15, "choice": 0.25, "security_response": 1,
+   "study": 0.15, "creative": 0.1, "volunteer": 0.08,
+   "basket": 1860, "year_hours": 2000,
+   "mutual": 0, "universal": 0, "local": 0, "private": 1,
+   "tasks": {}, "innovation": {}, "events": {}, "national": {}, "contracts": {}, "regional": {}
+ },
+ "policies": {
+  "private": {"private":1,"mutual":0,"universal":0,"local":0},
+  "citizen": {"private":0,"mutual":1,"universal":0,"local":0},
+  "services": {"private":0,"mutual":0,"universal":1,"local":0},
+  "cooperative": {"private":0,"mutual":0,"universal":0,"local":1},
+  "mixed": {"private":0.2,"mutual":0.35,"universal":0.25,"local":0.2}
+ },
+ "futures": {
+  "normal":"Ordinary access to equipment and trade.",
+  "embargo":"Technology import costs rise 3.8 times in 2034. Parts, chips and software become scarce, then partially recover in 2044.",
+  "research":"From 2031 selected engineering tasks have eightfold potential speed. Computers and experiments still cost money.",
+  "cheap":"From 2031 cheaper imported products and machinery compete with domestic production.",
+  "overlap":"Faster engineering meets disruption to oil, trade, water and electricity in 2034.",
+  "growth":"Higher population pressure with annual births of 3.5% and net migration of 0.3% of residents."
+ },
+ "labels": {
+  "levels":{"modest":"Limited adoption at reference equipment prices.","extensive":"Faster adoption and lower energy and equipment costs.","near":"Speculative 100% potential in all tasks. Actual work still needs funded equipment and review."},
+  "policies":{"private":"Distribute net returns to the owner group.","citizen":"Equal adult dividends from the national investment fund.","services":"Use returns to cover essential bills, prioritising lower incomes within available service capacity.","cooperative":"Local cooperative payments follow regional earnings and member participation.","mixed":"35% citizen dividends, 25% essential bills, 20% cooperative and 20% private returns."},
+  "research":{"stagnant":"Only external quality changes trial results.","learning":"Paid experiments and production build knowledge that can decay.","partner":"Funded technical partnerships accelerate learning when suppliers are accessible.","failure":"Knowledge stagnates below key material thresholds despite paid trials."}
+ }
+}

@@ -1,10 +1,10 @@
 # Iraq national study and companion projects
 
-877 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
+878 tracked READMEs across 5 repositories. Titles come from local files. Links open the corresponding paths on GitHub main.
 
 Search by city, subject or directory. Archived and generated studies retain their own scope.
 
-- [cylinder_seal](#cylinder_seal) · 19
+- [cylinder_seal](#cylinder_seal) · 20
 - [EcoCollect](#ecocollect) · 4
 - [OpenSourceDataCentre](#opensourcedatacentre) · 30
 - [OpenSourceRail](#opensourcerail) · 823
@@ -13,7 +13,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 ## cylinder_seal
 
 - [Overview](#cylinder_seal-0) · 1
-- [national](#cylinder_seal-1) · 13
+- [national](#cylinder_seal-1) · 14
 - [android](#cylinder_seal-2) · 1
 - [crates](#cylinder_seal-3) · 3
 - [ios](#cylinder_seal-4) · 1
@@ -42,6 +42,7 @@ Search by city, subject or directory. Archived and generated studies retain thei
 - [How much of your week is your own?](https://github.com/modernecotech/cylinder_seal/blob/main/national/society/README.md) · `national/society/README.md`
 - [Iraq's investment choices under stress](https://github.com/modernecotech/cylinder_seal/blob/main/national/sweep/README.md) · `national/sweep/README.md`
 - [What changes when two programmes share a budget?](https://github.com/modernecotech/cylinder_seal/blob/main/national/synergy/README.md) · `national/synergy/README.md`
+- [Who gains when machines do more?](https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/README.md) · `national/transition/README.md`
 - [Who will maintain Iraq's new equipment?](https://github.com/modernecotech/cylinder_seal/blob/main/national/upkeep/README.md) · `national/upkeep/README.md`
 
 [Back to cylinder_seal](#cylinder_seal)

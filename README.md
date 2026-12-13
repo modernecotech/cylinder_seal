@@ -1,5 +1,14 @@
 # Cylinder Seal
 
+[Understand Iraq today → choose a future → change a development plan → see who benefits and what it consumes → inspect the evidence.](https://github.com/modernecotech/cylinder_seal/tree/main/national/transition)
+
+**[Who gains when machines do more?](national/transition/)** Compare private returns, a citizen fund, essential bills, cooperatives and a mixed plan with the same production. Follow paid hours, care, living costs, local materials trials and public obligations through 2051. The full proposed Baghdad railway enters the accounts once.
+
+[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) · [Read the four-page report](national/transition/output/pdf/iraq-work-and-ownership.pdf) · [Change assumptions](national/transition/METHODS.md) · [Inspect the 2,880 cases](national/transition/results.parquet)
+
+<details>
+<summary>Earlier experiments and reference accounts</summary>
+
 **[What should Iraq build now if technology and trade change?](national/adaptive/)** Compare interrupted imports, cheaper AI-assisted research and a hypothetical energy breakthrough abroad before Iraq gains access. [Save the offline explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/adaptive/index.html) or [read the four-page report](national/adaptive/output/pdf/iraq-adaptive.pdf) on 2,880 matched cases and a separate test of service funding.
 
 **[Follow one local investment through Iraq’s national accounts](national/coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](national/coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
@@ -36,6 +45,8 @@ The [national programme](national/PROGRAMME.md) defines evidence still needed fo
 - [Arabic institutional brief](INSTITUTIONAL_BRIEF_AR.md)
 - [Institutional brief](INSTITUTIONAL_BRIEF.md)
 - [Pilot design](PILOT_DESIGN.md)
+
+</details>
 
 ## How the projects work together
 

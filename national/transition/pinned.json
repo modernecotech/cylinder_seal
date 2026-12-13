@@ -1,0 +1,22 @@
+{
+  "task_workload.py": {
+    "source": "OpenSourceDataCentre/scripts/task_workload.py",
+    "revision": "f0f83c95f29fe6e7f37de0ba3f2cd1eb152174d5",
+    "sha256": "63165ca92a2c4a51a53f193101291af684b444202c393ea05d331c9758f61ce6"
+  },
+  "materials.py": {
+    "source": "EcoCollect/national/materials.py",
+    "revision": "2fa2c004f0667b1bd859624d4558de403b866ac8",
+    "sha256": "bf8b355f518693d8edf6e31939f21d89f92ffb7213e3abb6fcba588491ddcc5e"
+  },
+  "settlement.py": {
+    "source": "platform-automation/execution_receipts/settlement.py",
+    "revision": "ef79ac08643839d4990bf60431c0c3024c8bc46f",
+    "sha256": "d69d416b86bc8c75c1a72de66fe6d93e92d84c80769d260c41d557a7ccd8ed9f"
+  },
+  "../inputs/rail.json": {
+    "source": "OpenSourceRail/cities/Baghdad/metropolitan-network.json",
+    "revision": "a4767abae4f7a244cc1a6f888c437809e6b84c9b",
+    "sha256": "88c500cb6a926726288107ecf0a24aeaa70d346a56c881a0f55a0d944559ce47"
+  }
+}

@@ -1,5 +1,7 @@
 # Iraq's investment choices under stress
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [National study guide](../README.md) · This comparison varies the environment around single portfolios. The [renewal study](../renewal/) carries 128 of its settings into a test of operator funding.
 
 [Four-page report (PDF)](output/pdf/iraq-transition.pdf) · [10,240 run records (CSV)](data/runs.csv) · [Portfolio summary](data/summary.csv) · [Reproduction instructions](#reproduce-the-study)

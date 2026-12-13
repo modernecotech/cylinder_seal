@@ -1,5 +1,7 @@
 # Can Iraq afford to replace what it builds?
 
+[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+
 [National study guide](../README.md) · The [maintenance study](../upkeep/) tests what happens when operators can pay separate crews for the upkeep missed here.
 
 [Four-page decision brief](output/pdf/iraq-renewal.pdf) · [14,061 run records](data/runs.csv) · [Results by portfolio](data/summary.csv) · [Reproduce the study](#reproduce-the-study)

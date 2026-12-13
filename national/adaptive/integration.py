@@ -207,7 +207,7 @@ class Contracts:
         return left["cash_m"], left["fx_m"], left["hours"]
 
 
-def simulate(env, p, *, trace=False):
+def simulate(env, p, *, trace=False, transition=None):
     contracts = Contracts(env, p)
     core = settings(
         "linked",
@@ -222,6 +222,8 @@ def simulate(env, p, *, trace=False):
             )
         },
     )
+    if transition is not None:
+        core = transition.core
     state = opening()
     prior = previous(env)
     annual = []
@@ -232,7 +234,13 @@ def simulate(env, p, *, trace=False):
         a = contracts.a = base.copy()
         contracts.core = core.copy()
         rows, n, groups = settle(
-            env, a, contracts.core, state, groups=trace, programme=contracts
+            env,
+            a,
+            contracts.core,
+            state,
+            groups=trace,
+            programme=contracts,
+            transition=transition,
         )
         months = account(a, n, state, prior, trace=trace)
         bid = contracts.bids[-1]
@@ -305,7 +313,10 @@ def simulate(env, p, *, trace=False):
         require(
             n["tech_m"] <= n["spend_m"] + 1e-6
             and n["tech_fx_m"] <= n["input_m"] + 1e-6
-            and n["tech_hours"] <= n["worker_h"] + 1e-5,
+            and n["tech_hours"]
+            <= n["worker_h"]
+            + (n["automation_h"] if transition is not None else 0)
+            + 1e-5,
             "contract missing from accounts",
         )
         require(
@@ -313,6 +324,8 @@ def simulate(env, p, *, trace=False):
             and n["diverted_mm3"] <= a["nonfarm_mm3"] * p["water_share"] + 1e-6,
             "unfunded resource use",
         )
+        if transition is not None:
+            transition.finish(n, tech, bid, trace, months)
         annual.append(n)
     out = {"annual": annual, "policy": p, "future": env.future, "rail_id": env.rail_id}
     if trace:
