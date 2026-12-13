@@ -74,7 +74,7 @@ footer .eyebrow{color:#a9d9cb}
 #controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 #controls>div{padding-top:16px;border-top:4px solid currentColor}
 #controls h3{font-size:1rem}
-.inputs{display:grid;gap:10px;grid-template-columns:1.15fr 1fr 1fr;margin-top:12px}
+.inputs{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px}
 #shared{display:grid;grid-template-columns:1.1fr 2.2fr;gap:18px;align-items:center;margin-bottom:22px}
 #shared p{color:var(--muted);font-size:.96rem}
 #presets{display:flex;flex-wrap:wrap;gap:8px}
@@ -108,16 +108,20 @@ footer .eyebrow{color:#a9d9cb}
 .bar i{display:block;background:currentColor;height:100%}
 .bar span{min-width:6ch;text-align:end;font-weight:680}
 #accounts .table{margin-block:12px}
-#accounts button,.jump{font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--teal);border:none;background:transparent;padding:0}
-#accounts button:hover,.jump:hover{color:var(--b)}
+.jump{font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--teal);border:none;background:transparent;padding:0}
+.jump:hover{color:var(--b)}
+#timing th:first-child{width:29%}
+#timing tbody span{display:block;font-size:.89em;font-weight:500;color:var(--muted)}
+#timing td .jump{text-align:right}
+#timing tr.plan-a th{box-shadow:inset 3px 0 var(--a)}
+#timing tr.plan-b th{box-shadow:inset 3px 0 var(--b)}
+#continuity .note{max-width:none}
 #parameter{justify-content:start;align-items:end;margin:10px 0} #parameter input{padding:5px 10px;max-width:100%;border-radius:7px;border:1px solid #8da2a1}
 #recipe pre,textarea{display:block;width:100%;font: .9rem/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f0;border-radius:8px;padding:14px;border:1px solid var(--rule)}
 #recipe textarea{margin-block:6px;resize:vertical}
 #warning{color:var(--b)}
 details summary{font-weight:740}
 @media(max-width:1100px){
- .inputs{grid-template-columns:1fr 1fr}
- .inputs label:first-child{grid-column:1/-1}
  .twocol{grid-template-columns:1fr}
  .bands{grid-template-columns:1.3fr 1fr}
 }
@@ -149,12 +153,13 @@ details summary{font-weight:740}
  #facts>div{padding-left:8px}
  #facts span{font-size:.8rem;line-height:1.35}
  #facts .big{font-size:1.25rem}
- #presets{gap:5px}
+ #presets{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
  #presets button{padding:6px 8px;font-size:.9rem}
  .table table{font-size:.86rem}
  th:first-child{width:35%}
  td,th{padding:10px 3px}
- #accounts button{line-height:1.22}
+ .jump{line-height:1.22}
+ #timing th:first-child{width:30%;padding-left:6px}
  .links{font-size:.89rem;gap:9px 14px}
  #year{width:100px}
 }
@@ -164,11 +169,14 @@ details summary{font-weight:740}
  #facts .big{order:1;white-space:nowrap}
  #facts span{font-size:.89rem}
  .inputs select{padding-inline:4px}
+ .inputs{grid-template-columns:1fr}
  #score .key{gap:4px 9px;font-size:.83rem}
  #score .big{font-size:1.3rem}
  #score strong{font-size:.85rem}
  th:first-child{width:33%}
  .table table{font-size:.82rem}
+ #timing thead th{font-size:.75rem}
+ #timing thead th:last-child{width:25%}
  .card{padding:12px}
 }
 @media print{
@@ -242,6 +250,7 @@ details summary{font-weight:740}
     <h2>What would you change?</h2>
    </div>
    <div id="presets" role="group" aria-label="Compare a single choice">
+    <button data-preset="schedule">Income protection</button>
     <button data-preset="policy">Ownership</button>
     <button data-preset="level">Automation</button>
     <button data-preset="research">Research</button>
@@ -257,6 +266,7 @@ details summary{font-weight:740}
     <div class="inputs" id="b"></div>
    </div>
   </div>
+  <p class="note">Alternative payment schedules use near-total automation with domestic learning. Choosing one sets both assumptions for that plan. Other technology and research combinations use capital first.</p>
   <p id="contrast" aria-live="polite"></p>
   <details>
    <summary>What do these choices assume?</summary>
@@ -265,7 +275,7 @@ details summary{font-weight:740}
   </details>
  </section>
  <nav class="links" aria-label="Study sections">
-  <a href="#results">Households</a><a href="#accounts">National accounts</a><a href="#resilience">Other futures</a><a href="#recipe">Run your own</a><a href="#evidence">Evidence</a>
+  <a href="#results">Households</a><a href="#continuity">Income protection</a><a href="#accounts">National accounts</a><a href="#resilience">Other futures</a><a href="#recipe">Run your own</a><a href="#evidence">Evidence</a>
  </nav>
  <section id="results">
   <div class="row end">
@@ -306,6 +316,14 @@ details summary{font-weight:740}
    </div>
   </div>
  </section>
+ <section id="continuity" class="card">
+  <h2>Can households get through the transition?</h2>
+  <p class="note" id="scheduleContext"></p>
+  <div class="table" id="timing"></div>
+  <p class="note" id="scheduleResult"></p>
+  <p class="note" id="scheduleGuide">“Years behind” counts years when lower-income adults have less secure time than under the same future without new automation orders. Shortfalls add up unpaid income protection from 2027 to 2051. Each schedule can change the target by changing how much income is displaced. Advances show public money awaiting recovery at year end. Peak is the largest such balance. Avoid adding either measure to public debt.</p>
+  <p class="note">Select a schedule to compare it with capital first in the chart. Choose the low point to inspect household outcomes in that year.</p>
+ </section>
  <section id="accounts">
   <div class="row end">
    <h2>Inside the two plans in <span class="yr"></span></h2>
@@ -324,7 +342,7 @@ details summary{font-weight:740}
  </section>
  <section id="recipe" class="card">
   <h2>Test a different assumption</h2>
-  <p class="note">The controls above select from 360 saved national paths. To calculate a new path, run these commands in the repository’s <code>national/</code> directory. The <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/METHODS.md">methods</a> describe the inputs and units.</p>
+  <p class="note">The controls above select from <span id="pathCount"></span> saved national paths. To calculate a new path, run these commands in the repository’s <code>national/</code> directory. The <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/METHODS.md">methods</a> describe the inputs and units.</p>
   <p class="note">Start with a single change or edit the JSON. All amounts are in millions of USD except the annual basket per adult. Shares range from zero to one.</p>
   <div class="links" id="examples">
    <button data-edit="{}">Use plan B</button>
@@ -345,7 +363,7 @@ details summary{font-weight:740}
    <p class="note">Set protect_first to 1 to pay for operations and income protection before recovering public capital. Set hold to 1 to retain returns during deferred automation upkeep or overdue project debt. A value of 0 removes this hold. Open the <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/settings.json">plan settings</a> or <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/tasks.json">task specifications</a> for additional options. An amount above a limit can change which other constraints bind.</p>
   </details>
   <label>Optional settings for plan B in JSON<textarea id="changes" rows="2" spellcheck="false">{}</textarea></label>
-  <p class="note">Edits here change only the replay command. The Python model checks the keys and physical limits when it runs.</p>
+  <p class="note">The commands include the selected schedules. Edits replace the corresponding settings for B in the replay command alone. The Python model checks the keys and physical limits when it runs.</p>
   <p id="warning" role="alert"></p>
   <pre id="commands"></pre>
   <button id="download">Save replay commands ↓</button>
@@ -365,6 +383,7 @@ details summary{font-weight:740}
    <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/INNOVATION.md">Research and testing</a>
    <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/METHODS.md">Accounting</a>
    <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/public.json">Annual records</a>
+   <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/transition/schedules.json">Payment schedules</a>
   </nav>
  </div>
 </footer>
@@ -372,6 +391,28 @@ details summary{font-weight:740}
 <script id="defaults" type="application/json">@@DEFAULTS@@</script>
 <script id="placesData" type="application/json">@@PLACES@@</script>
 <script id="data" type="application/json">@@DATA@@</script>
+<script id="schedules" type="application/json">@@SCHEDULES@@</script>
+<script id="protection" type="application/json">
+{
+ "Income protection":{
+  "protection_target_m":"Protection target (USD m)",
+  "low_disposable":"Lower income (USD/adult)",
+  "carer_disposable":"Carers (USD/adult)",
+  "ref_low_secure_h":"Lower income without new automation (secure h/week)",
+  "ref_carer_secure_h":"Carers without new automation (secure h/week)",
+  "bridge_deposit_m":"New bridge funding (USD m)",
+  "bridge_paid_m":"Bridge compensation (USD m)",
+  "bridge_balance_m":"Bridge balance (USD m)",
+  "bridge_return_m":"Unused bridge funding returned (USD m)",
+  "old_power_pool_gwh":"Original programme power allowance (GWh)",
+  "new_power_pool_gwh":"Additional power allowance (GWh)",
+  "new_power_used_gwh":"New deliveries reassigned to programmes (GWh)",
+  "delivered_gwh":"New generation delivered (GWh)",
+  "diverted_gwh":"Electricity reassigned from other uses (GWh)",
+  "unmet_gwh":"Electricity shortfall for other users (GWh)"
+ }
+}
+</script>
 <script id="metrics" type="application/json">
 {
  "People and time":{
@@ -456,13 +497,16 @@ details summary{font-weight:740}
 "use strict";
 const $=id=>document.getElementById(id);
 const json=id=>JSON.parse($(id).textContent);
-const data=json("data"), places=json("placesData"), sections=json("metrics");
-const labels=Object.assign({},...Object.values(sections));
+const data=json("data"), places=json("placesData"), sections=json("metrics"), protection=json("protection");
+const {schedules,rows:scheduled}=json("schedules");
+const scheduleValues=key=>Object.fromEntries(Object.entries(schedules).map(([k,v])=>[k,v[key]]));
+let labels;
 const years=Array.from({length:25},(_,i)=>2027+i);
 const futures=Object.keys(data.futures), plans=["a","b"];
-const dimensions={policy:"Distribution",level:"Automation",research:"Research"};
-const source={policy:data.policies,level:data.levels,research:data.research};
+const dimensions={policy:"Distribution",level:"Automation",research:"Research",schedule:"Payment schedule"};
+const source={policy:data.policies,level:data.levels,research:data.research,schedule:scheduleValues("description")};
 const names={
+ ...scheduleValues("title"),
  normal:"Ordinary conditions",embargo:"Import disruption",research:"Faster research",
  cheap:"Cheap imports",overlap:"Combined shocks",growth:"Population growth",
  private:"Private returns",citizen:"Citizen fund",services:"Essential services",cooperative:"Cooperative",mixed:"Mixed transition",
@@ -470,6 +514,7 @@ const names={
  stagnant:"Stagnation",learning:"Learning",partner:"Partnership",failure:"Poor results"
 };
 const note={
+ "Income protection":"Annual disposable income includes bill credits. The comparison without new automation sets the new equipment budget to zero. Bridge payments count towards compensation paid. The fund uses redirected investment and returns unused funding to the Treasury.",
  "People and time":"Weekly hours per adult. Chosen care, learning and creative time can be part of free time. Avoid adding them twice.",
  "Access and distribution":"Disposable income includes bill credits and rebates. The discount uses the starting basket. Unused service funding goes to equal dividends. Care coverage measures needs met.",
  "Work and equipment":"The selected level describes technical potential. Actual automation depends on adoption, infrastructure, supervision and errors.",
@@ -477,11 +522,19 @@ const note={
  "Finance and future costs":"Arrears and funding gaps indicate stress. A zero gap alone cannot establish solvency. Future upkeep and replacement are separate obligations.",
  "Resources and places":"Automation inputs are included in the programme totals. Visits can include repeat participation. The marsh estimate covers a simulated restoration site. Neither series measures national cultural or ecosystem health."
 };
-const lookup=new Map(data.rows.map(r=>[[r.future,r.policy,r.level,r.research,r.year].join("/"),r]));
+const lookup=new Map();
+for(const row of [...data.rows,...scheduled]){
+ row.schedule??="capital";
+ const id=[row.future,row.policy,row.level,row.research,row.schedule,row.year].join("/");
+ lookup.set(id,Object.assign(lookup.get(id)||{},row));
+}
+$("pathCount").textContent=lookup.size/years.length;
 const letter=i=>plans[i].toUpperCase();
 const values=(selector)=>plans.map(p=>$(p+selector).value);
 const path=(i)=>Object.keys(dimensions).map(k=>values(k)[i]);
 const record=(route,y,f)=>lookup.get([f,...route,y].join("/"));
+const supports=plan=>$(plan+"level").value==="near"&&$(plan+"research").value==="learning";
+const activeSections=()=>plans.every(supports)?{...sections,...protection}:sections;
 const year=()=>+$("year").value;
 function el(parent,tag,value,cls){
  const item=document.createElement(tag);
@@ -584,7 +637,7 @@ function explain(s){
  const same=s.differences.length===0;
  const changed=s.differences.map(k=>dimensions[k].toLowerCase()).join(", ");
  $("contrast").textContent=same?"Plans A and B are identical. Change one setting to compare them.":
-  s.differences.length===1?"Only "+changed+" differs. The other settings match. A single selection can change several assumptions.":
+  s.differences.length===1?"Only the "+changed+" differs. The other settings match. A single selection can change several assumptions.":
   "Several choices differ ("+changed+"). This comparison shows their combined effect.";
  for(const btn of $("presets").children)btn.setAttribute("aria-pressed",String(s.differences.length===1&&s.differences[0]===btn.dataset.preset));
  $("assumptions").replaceChildren();
@@ -593,6 +646,61 @@ function explain(s){
   el(p,"strong",names[v]+" · ");
   p.append(source[k][v]);
  }
+}
+function compareSchedule(schedule,metric,date){
+ const policy=$("bpolicy").value;
+ for(const p of plans){
+  $(p+"policy").value=policy;
+  $(p+"level").value="near";
+  $(p+"research").value="learning";
+  $(p+"schedule").value=p==="a"?"capital":schedule;
+ }
+ updateMetrics();
+ $("metric").value=metric;
+ choose(date);
+ $("metric").focus({preventScroll:true});
+ $("results").scrollIntoView({block:"start"});
+}
+function continuity(s){
+ const policy=$("bpolicy").value;
+ const context=names[s.f]+" · Using plan B’s distribution ("+names[policy]+"), near-total automation and domestic learning for every schedule. The low point is the lowest weekly secure time for lower-income adults across 25 years.";
+ $("scheduleContext").textContent=context;
+ const root=$("timing");
+ root.replaceChildren();
+ const t=el(root,"table");
+ el(t,"caption",context,"sr");
+ const head=el(el(t,"thead"),"tr");
+ for(const title of ["Payment schedule","Low point (h/week)","Shortfall (USD bn)","Advances in 2051 (USD bn)"])el(head,"th",title).scope="col";
+ const body=el(t,"tbody");
+ let clear=0,active=0;
+ for(const k in schedules){
+  const records=years.map(y=>record([policy,"near","learning",k],y,s.f));
+  const worst=records.reduce((a,b)=>a.low_secure_h<=b.low_secure_h?a:b);
+  const sum=field=>records.reduce((v,r)=>v+r[field],0);
+  const gap=sum("compensation_gap_m"), advance=records.at(-1).unrecovered_m;
+  const target=sum("protection_target_m");
+  if(target>1e-5&&gap<1e-5&&advance<1e-5){
+   clear++;
+   if(records.at(-1).automated_pct>1e-6)active++;
+  }
+  const selected=s.routes.flatMap((r,i)=>supports(plans[i])&&r[0]===policy&&r[3]===k?[letter(i)]:[]);
+  const row=el(body,"tr",undefined,selected.length?"selected plan-"+selected[0].toLowerCase():"");
+  const th=el(row,"th");
+  th.scope="row";
+  nav(th,names[k],()=>compareSchedule(k,"compensation_gap_m",2028));
+  if(selected.length)el(th,"span","Plan "+selected.join(" and "));
+  el(th,"span","Years behind · "+records.filter(r=>r.low_secure_h<r.ref_low_secure_h).length);
+  const low=el(row,"td");
+  nav(low,fmt(worst.low_secure_h)+" · "+worst.year,()=>compareSchedule(k,"low_secure_h",worst.year))
+   .ariaLabel=names[k]+" low point, "+fmt(worst.low_secure_h)+" hours in "+worst.year;
+  el(low,"span","Started at "+fmt(records[0].low_secure_h));
+  const amount=el(row,"td",fmt(gap/1000));
+  el(amount,"span",target>1e-5?"Target "+fmt(target/1000):"No claim");
+  const outstanding=el(row,"td",fmt(advance/1000));
+  el(outstanding,"span","Peak "+fmt(Math.max(...records.map(r=>r.unrecovered_m))/1000));
+ }
+ $("scheduleResult").textContent="Schedules meeting the protection target and recovering all advances by 2051 · "+clear+" of "+Object.keys(schedules).length+
+  ". Of these, "+active+" still automate some work in 2051. Check household outcomes, service access and wider debt separately.";
 }
 function drawChart(s){
  const svg=$("chart"),w=Math.max(244,Math.round(svg.getBoundingClientRect().width)),h=w<480?202:236;
@@ -651,12 +759,16 @@ const parameters={
  credit_m:"Credit (USD m)",loan_share:"Loan share",rate:"Interest rate",power_share:"Power allocation",
  water_share:"Water allocation",equipment_gwh:"Equipment power (GWh)",tax:"Tax rate",price_share:"Share for rebates",
  reinvest:"Reinvestment share",protect_first:"Protect income before capital recovery (0 or 1)",hold:"Hold distributions (0 or 1)",overlap:"Overlap (years)",replacement:"Replacement share",
+ new_supply_share:"Share of new firm deliveries included in the pool",phase_years:"Automation phase-in (years)",parts_min:"Minimum parts access for orders",priority_share:"Priority for lower incomes and carers",
+ bridge_m:"Income bridge deposit (USD m)",bridge_years:"Income bridge duration (years)",
  output_share:"Share for output",choice:"Control over time",study:"Study share",creative:"Creative share",
  volunteer:"Volunteering share",basket:"Basket (USD per adult)",year_hours:"Hours per work year"
 };
 menu($("param"),parameters,"choice");
-$("param").onchange=()=>$("paramValue").value=defaults[$("param").value];
-$("param").onchange();
+$("param").onchange=()=>{
+ const k=$("param").value;
+ $("paramValue").value=schedules[$("bschedule").value].change[k]??defaults[k];
+};
 $("apply").onclick=()=>{
  if($("download").disabled||!$("paramValue").value||!$("paramValue").reportValidity()){
   $("warning").textContent="Check the JSON and the new parameter value first.";
@@ -673,7 +785,7 @@ function prescription(){
  try{
   const value=JSON.parse($("changes").value);
   if(typeof value!=="object"||Array.isArray(value)||!value)throw new Error();
-  edit=Object.keys(value).length?JSON.stringify(value).replaceAll("'","\\u0027"):"";
+  edit=value;
  }catch{
   $("warning").textContent='Use a JSON object, for example {"choice":1}.';
   $("commands").textContent="";
@@ -682,10 +794,12 @@ function prescription(){
  }
  $("warning").textContent="";
  $("download").disabled=false;
- $("commands").textContent=s.routes.map(([policy,level,research],i)=>
-  "# Plan "+letter(i)+(i&&edit?" with your edits":"")+"\npython3 -B -m transition --future "+s.f+
-  " --policy "+policy+" --level "+level+" --research "+research+(i&&edit?" --change '"+edit+"'":"")
- ).join("\n\n");
+ $("commands").textContent=s.routes.map(([policy,level,research,schedule],i)=>{
+  const changes={...schedules[schedule].change,...(i?edit:{})};
+  const arg=Object.keys(changes).length?" --change '"+JSON.stringify(changes).replaceAll("'","\\u0027")+"'":"";
+  return "# Plan "+letter(i)+(i&&Object.keys(edit).length?" with your edits":"")+"\npython3 -B -m transition --future "+s.f+
+   " --policy "+policy+" --level "+level+" --research "+research+arg;
+ }).join("\n\n");
 }
 function details(s){
  const keys=["power_gwh","water_mm3","work_mh","delivery_pct","cell_orders_mwh"];
@@ -699,7 +813,7 @@ function details(s){
  }));
  $("stressYears").textContent=problems.map((list,i)=>"Plan "+letter(i)+" shows arrears or an external gap in "+list.length+" of 25 years"+(list.length?", starting in "+list[0]:"")+".").join(" ");
  $("tables").replaceChildren();
- for(const [name,items] of Object.entries(sections)){
+ for(const [name,items] of Object.entries(activeSections())){
   const card=el($("tables"),"div",undefined,"card");
   el(card,"h3",name);
   const root=el(card,"div",undefined,"table");
@@ -719,8 +833,30 @@ function details(s){
  },f===s.f]),$("stressNote").textContent);
  table($("history"),"Year",years.map(y=>[y,counts(s.both(y),s.m),()=>choose(y,"history"),y===s.y]),labels[s.m]);
 }
+function updateMetrics(){
+ const metric=$("metric"), prior=metric.value;
+ const extra=plans.every(supports);
+ if(metric.dataset.extra===String(extra))return;
+ labels=Object.assign({},...Object.values(activeSections()));
+ metric.replaceChildren();
+ for(const [name,items] of Object.entries(activeSections())){
+  const group=el(metric,"optgroup");
+  group.label=name;
+  for(const [k,label] of Object.entries(items))group.append(new Option(label,k));
+ }
+ metric.value=prior;
+ if(!metric.value)metric.value="secure_h";
+ metric.dataset.extra=String(extra);
+}
 function draw(){
+ for(const p of plans)if(!supports(p))$(p+"schedule").value="capital";
+ updateMetrics();
  const s=state();
+ const param=$("param");
+ if(param.dataset.schedule!==$("bschedule").value){
+  param.dataset.schedule=$("bschedule").value;
+  param.onchange();
+ }
  document.querySelectorAll(".yr").forEach(node=>node.textContent=s.y);
  $("slider").value=s.y;
  $("back").disabled=s.y===2027;
@@ -729,6 +865,7 @@ function draw(){
  explain(s);
  headlines(s);
  drawChart(s);
+ continuity(s);
  details(s);
  prescription();
 }
@@ -738,11 +875,16 @@ function choose(y,source){
  if(source==="history")$("history").querySelector("tr.selected button").focus({preventScroll:true});
 }
 function preset(k){
+ if(k==="schedule"){
+  compareSchedule("protect","compensation_gap_m",2028);
+  return;
+ }
  const selections={policy:["private","citizen"],level:["modest","near"],research:["stagnant","partner"]};
  for(const field in dimensions){
   $("b"+field).value=$("a"+field).value;
  }
  plans.forEach((p,i)=>$(p+k).value=selections[k][i]);
+ if(k!=="policy")for(const p of plans)$(p+"schedule").value="capital";
  $("metric").value={policy:"secure_h",level:"automated_pct",research:"cell_orders_mwh"}[k];
  draw();
 }
@@ -759,7 +901,10 @@ function save(){
  s.routes.forEach((path,i)=>lines.push("Plan "+letter(i)+" · "+path.map(key=>names[key]).join(" / ")));
  lines.push($("contrast").textContent,...[...$("assumptions").children].map(p=>p.textContent),
   $("accountNote").textContent,$("stressYears").textContent,document.querySelector("#results .note").textContent);
- for(const [name,items] of Object.entries(sections)){
+ lines.push("",$("scheduleContext").textContent,...Array.from($("timing").querySelectorAll("tr"),
+  row=>Array.from(row.cells,cell=>cell.innerText.replaceAll("\n"," ")).join("\t")),
+  $("scheduleResult").textContent,$("scheduleGuide").textContent);
+ for(const [name,items] of Object.entries(activeSections())){
   lines.push("",name,note[name],"Measure\tA\tB\tB − A");
   for(const k in items)lines.push([labels[k],...counts(s.pair,k)].join("\t"));
  }
@@ -774,13 +919,8 @@ menu($("place"),Object.fromEntries(Object.keys(places).map(v=>[v,v])),"Baghdad")
 placesView();
 $("place").onchange=placesView;
 menu($("future"),Object.fromEntries(futures.map(f=>[f,names[f]])),"normal");
-menu($("year"),Object.fromEntries(years.map(y=>[y,y])),2051);
-for(const [name,items] of Object.entries(sections)){
- const group=el($("metric"),"optgroup");
- group.label=name;
- for(const [k,label] of Object.entries(items))group.append(new Option(label,k));
-}
-const initial={policy:"private",level:"near",research:"learning"};
+menu($("year"),Object.fromEntries(years.map(y=>[y,y])),2028);
+const initial={policy:"citizen",level:"near",research:"learning",schedule:"capital"};
 for(const p of plans){
  for(const [k,label] of Object.entries(dimensions)){
   const field=el($(p),"label",label);
@@ -788,7 +928,13 @@ for(const p of plans){
   select.id=p+k;
   select.setAttribute("aria-label","Plan "+p.toUpperCase()+" "+label.toLowerCase());
   menu(select,Object.fromEntries(Object.keys(source[k]).map(v=>[v,names[v]])),initial[k]);
-  select.onchange=draw;
+  select.onchange=()=>{
+   if(k==="schedule"&&select.value!=="capital"){
+    $(p+"level").value="near";
+    $(p+"research").value="learning";
+   }
+   draw();
+  };
  }
 }
 for(const id of ["year","metric","future"])$(id).onchange=draw;
@@ -816,7 +962,10 @@ $("slider").oninput=e=>choose(+e.target.value);
 $("save").onclick=save;
 $("download").onclick=()=>download("iraq-replay",$("commands").textContent);
 window.addEventListener("resize",()=>drawChart(state()));
-preset("policy");
+$("bschedule").value="protect";
+updateMetrics();
+$("metric").value="compensation_gap_m";
+draw();
 </script>
 </body>
 </html>

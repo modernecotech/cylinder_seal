@@ -94,7 +94,7 @@ def main():
             10,
             dim,
         )
-        text(550, 813, f"{n}   /   4", 10, ink, "B", True)
+        text(550, 813, f"{n}   /   6", 10, ink, "B", True)
 
     def label(x, y, s):
         text(x, y, s, 14, ink, "B")
@@ -390,10 +390,152 @@ def main():
     call(
         681,
         "Interpreting the evidence",
-        "The 360 paths in the explorer are a subset of the search. Another 29 controls vary individual rules and timing. These are unweighted experiments. The national totals depend on inherited prices, credit and synthetic households. No dates predict factory readiness.",
+        "The original 360 explorer paths are a subset of this search. Another 29 controls vary individual rules and timing. These are unweighted experiments. The national totals depend on inherited prices, credit and synthetic households. No dates predict factory readiness.",
         92,
     )
     source(785, "Open the model, evidence and tests", "/README.md")
+    c.showPage()
+    page(
+        5,
+        "Household continuity",
+        "How long do households fall behind?",
+        "A payment can meet its target while a family still loses secure time. Compare each transition with the same external conditions and no new automation orders. Earlier AI use remains in both paths.",
+    )
+    scenarios = json.loads((root / "schedules.json").read_bytes())
+
+    def series(code, future="normal"):
+        return [
+            a
+            for a in scenarios["rows"]
+            if a["future"] == future
+            and a["policy"] == "citizen"
+            and a["schedule"] == code
+        ]
+
+    label(45, 181, "Lower-income adults under ordinary trade, 2027–2051")
+    items = []
+    for code in ("capital", "protect", "phased", "bridge", "targeted"):
+        years = series(code)
+        short = [max(0, a["ref_low_secure_h"] - a["low_secure_h"]) for a in years]
+        items.append(
+            [
+                scenarios["schedules"][code]["title"],
+                f"{years[1]['low_secure_h']:.2f}",
+                str(sum(x > 0 for x in short)),
+                f"{52 * sum(short):,.0f}",
+                f"{sum(a['compensation_gap_m'] for a in years) / 1000:.2f}",
+            ]
+        )
+    tab(
+        197,
+        [138, 78, 94, 93, 102],
+        ["Policy", "2028 h/wk", "Years behind", "Lost hours", "Pay gap, $bn"],
+        items,
+    )
+    para(
+        45,
+        378,
+        "Lost hours add only the weekly secure-time deficits multiplied by 52. Later gains cannot cancel earlier losses in this measure. The calculation represents a synthetic adult in each year. The dollar gap covers the whole country.",
+        size=11,
+        leading=14,
+    )
+    label(45, 453, "How does the same $10.08bn affect disposable income in 2028?")
+    choices = [series(k)[1] for k in ("protect", "targeted")]
+    tab(
+        469,
+        [141, 117, 104, 143],
+        ["Average per adult", "Proportional", "Targeted", "Change, USD"],
+        [
+            [
+                name,
+                *[f"${r[k]:,.0f}" for r in choices],
+                f"{choices[1][k] - choices[0][k]:+,.0f}",
+            ]
+            for name, k in [
+                ("Lower income", "low_disposable"),
+                ("Carers", "carer_disposable"),
+            ]
+        ],
+    )
+    para(
+        45,
+        575,
+        "Changing the weights reduces annual disposable income by $98 for the middle group and $474 for owners. The simulation assumes that money reaches the intended groups. Real access and registration costs need local evidence.",
+    )
+    call(
+        675,
+        "What pre-funding costs",
+        "Setting aside $8bn of 2027 investment lowers the opening secure-time index from 5.23 to 4.87 hours. The fund pays $7.41bn in 2028. Its remaining $0.59bn goes back to the Treasury in 2037. This money cannot also finance a factory.",
+        94,
+    )
+    source(
+        785,
+        "Inspect payment timing, group weights and matching rules",
+        "/CONTINUITY.md",
+    )
+    c.showPage()
+    page(
+        6,
+        "Power and resilience",
+        "Who gets the next unit of electricity?",
+        "By 2051, under higher population growth, the reference rule allocates no electricity to new tasks. New generators still deliver 8,703 GWh. What happens if the same 12% allocation can include that supply?",
+    )
+    label(45, 182, "Citizen fund with protection first, higher population in 2051")
+    power = [
+        r
+        for r in table("power.csv")
+        if r["future"] == "growth" and r["policy"] == "citizen" and r["hold"] == "1"
+    ]
+    assert len(power) == 5
+    tab(
+        198,
+        [91, 102, 98, 98, 116],
+        ["Included", "Diverted GWh", "Automated", "All adults", "Lower income"],
+        [
+            [
+                f"{float(r['new_supply_share']):.0%}",
+                f"{float(r['end_new_power_used_gwh']):,.0f}",
+                f"{float(r['end_automated_pct']):.1f}%",
+                f"{float(r['end_secure_h']):.2f}",
+                f"{float(r['end_low_secure_h']):.2f}",
+            ]
+            for r in power
+        ],
+    )
+    para(
+        45,
+        379,
+        "Included is the fraction of dependable new deliveries entering the 12% rule. The final columns show weekly secure hours. Fully including this supply adds 1,044 GWh to other users’ shortfall. At the same power setting, spending nothing on new task equipment yields 27.45 secure hours nationally and 4.14 for lower-income adults.",
+        size=11,
+        leading=14,
+    )
+    label(45, 468, "Why partial access can look worse")
+    para(
+        45,
+        494,
+        "When only half the supply enters the rule, unserved machine work triggers a hold on distributions. The pool accumulates $271.74bn. Removing that hold raises lower-income secure time from 0.09 to 8.13 hours while $484m of task operation remains unfunded. The distribution rule drives much of this result.",
+        size=11.6,
+        leading=15,
+    )
+    label(45, 589, "A different failure under restricted imports")
+    para(
+        45,
+        614,
+        "Pausing new equipment orders below 25% parts access closes the citizen fund’s $1.45bn protection gap. Outstanding advances fall from $18.11bn to $12.20bn. Under combined shocks, the same rule clears the advances but task automation falls to zero.",
+        size=11.6,
+        leading=15,
+    )
+    call(
+        685,
+        "What the wider search found",
+        "Of 4,320 paths, 1,850 met the protection target and recovered advances. Only 1,340 of those still automated work in 2051. None of the 720 schedules met all three conditions across all six futures under the original grid rule.",
+        88,
+    )
+    source(
+        785,
+        "Compare all power rules with the same alternatives in the evidence table",
+        "/power.csv",
+    )
     c.save()
 
 

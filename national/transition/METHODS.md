@@ -2,6 +2,10 @@
 
 [Results](README.md) · [English comparison](READER.md) · [Task model](TASKS.md) · [Research](INNOVATION.md) · [All settings](settings.json)
 
+## Transition schedules and household continuity
+
+[The timing and electricity study](CONTINUITY.md) documents the 4,320 matched paths, overlapping controls and additional stock and transfer identities. See [the schedules](schedules.py) for named examples. The baseline below preserves the original capital-first experiment. Optional settings change rollout duration (`phase_years`), the minimum observed parts access for new orders (`parts_min`), compensation weights (`priority_share`), the opening escrow and duration (`bridge_m`, `bridge_years`) and eligibility of metered new electricity (`new_supply_share`). Fractional inputs range from zero to one. Years must be positive integers. These policy choices carry no legal status.
+
 ## Change one assumption
 
 From the repository's `national/` directory use Python 3.13. The first examples require only the standard library. Omit `--year` for all 25 years. A trace writes the whole path to a **new** file, even when one year is printed.
@@ -58,6 +62,9 @@ The model allocates optional parts of released time to study, creativity and vol
 python3 -m pip install duckdb==2.0.1
 python3 -B -m unittest discover -s transition
 python3 -B -m transition.public --jobs 4 --check
+python3 -B -m transition.schedules --jobs 4 --check
+python3 -B -m transition.power --jobs 4 --check
+python3 -B -m transition.continuity --jobs 4 --check
 python3 -B -m transition.explore --check
 python3 -B -m transition.controls --check
 python3 -B -m transition.campaign --jobs 4 --check
@@ -65,7 +72,7 @@ python3 -B -m transition --future normal --design near-citizen-learning-standard
 python3 -B -m transition.receipt --check
 ```
 
-Each of three technology levels, five distributions and four learning assumptions crosses two price rules, two time responses and two fiscal packages. The lean package sets a $14bn ceiling, $6.5bn service target, no new regional credit, a 5% incremental tax and one year of overlap. Each of the 480 designs faces the same six futures. The 360 reader paths are the standard fiscal, rebate and responsive-time subset. [Checks](public.py) require identical dated quantities within each five-way ownership contrast. The [search](campaign.py) repeats this across the wider experiment. Its four objectives maximise mean secure time and the worst closing lower-income time across futures, and minimise mean cumulative programme imports and water use. Numerical failures retain an error and prevent release of an incomplete comparison. Economically adverse paths stay in the results.
+Each of three technology levels, five distributions and four learning assumptions crosses two price rules, two time responses and two fiscal packages. The lean package sets a $14bn ceiling, $6.5bn service target, no new regional credit, a 5% incremental tax and one year of overlap. Each of the 480 designs faces the same six futures. The original 360 reader paths are the standard fiscal, rebate and responsive-time subset. [Checks](public.py) require identical dated quantities within each five-way ownership contrast. The [search](campaign.py) repeats this across the wider experiment. Its four objectives maximise mean secure time and the worst closing lower-income time across futures, and minimise mean cumulative programme imports and water use. Numerical failures retain an error and prevent release of an incomplete comparison. Economically adverse paths stay in the results.
 
 Run identity is source hash, design and future. A trace records all edited settings, task terms, 25 bids, 300 months, 450 local years with household groups and terminal obligations. The model is deterministic. The [supplemental pins](pinned.json) bind specialist revisions separately from the older historical input manifest. The receipt verifies both. To rebuild changed outputs, omit `--check` on the production commands, review the narrative against the changed findings, render `python3 -B -m transition.brief` with ReportLab 4.5.1, Carlito and Liberation Serif, and generate the receipt last. Run `python3 -B -m transition.pin` only when intentionally updating committed companion revisions.
 

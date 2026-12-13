@@ -4,7 +4,9 @@
 
 **[Who gains when machines do more?](national/transition/)** Compare private returns, a citizen fund, essential bills, cooperatives and a mixed plan with the same production. Follow paid hours, care, living costs, local materials trials and public obligations through 2051. The full proposed Baghdad railway enters the accounts once.
 
-[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) · [Read the four-page report](national/transition/output/pdf/iraq-work-and-ownership.pdf) · [Change assumptions](national/transition/METHODS.md) · [Inspect the 2,880 cases](national/transition/results.parquet)
+[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) · [Read the six-page report](national/transition/output/pdf/iraq-work-and-ownership.pdf) · [Change assumptions](national/transition/METHODS.md) · [Compare 4,320 transition paths](national/transition/CONTINUITY.md) · [Original 2,880 cases](national/transition/results.parquet)
+
+**[Can households get through the transition?](national/transition/CONTINUITY.md)** Compare paying people first, staging equipment orders, setting cash aside and sharing new power. Check how long households fall behind and what remains unpaid in 2051.
 
 <details>
 <summary>Earlier experiments and reference accounts</summary>

@@ -9,6 +9,7 @@ from society.archive import fingerprint, read
 from transition.config import ROOT, FUTURES
 from transition.campaign import designs, RESULT, compare
 from transition.pin import SOURCES
+from transition import continuity
 
 
 def sources():
@@ -48,7 +49,13 @@ def source_hash():
 def receipt():
     records = read(RESULT)
     table = compare(records)
+    timing = read(continuity.RESULT)
+    policies = continuity.compare(timing)
     outputs = (
+        "schedules.json",
+        "power.csv",
+        "continuity.csv",
+        "continuity.parquet",
         "comparison.csv",
         "results.parquet",
         "public.json",
@@ -58,7 +65,13 @@ def receipt():
     )
     pins = json.loads((ROOT / "pinned.json").read_bytes())
     return dict(
-        contract="iraq.work_and_ownership/1",
+        contract="iraq.work_and_ownership/2",
+        continuity=dict(
+            cases=len(timing),
+            designs=len(policies),
+            row_sha256=fingerprint(timing),
+            failed=sum(r["status"] != "ok" for r in timing),
+        ),
         sources=sources(),
         source_sha256=source_hash(),
         versions={v["source"].split("/")[0]: v["revision"] for v in pins.values()},

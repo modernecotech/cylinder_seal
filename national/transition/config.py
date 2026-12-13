@@ -32,12 +32,16 @@ def configuration(level="near", owner="citizen", research="partner", changes=Non
         require(type(v) in (int, float) and isfinite(v) and v >= 0, "invalid " + k)
         if k not in (
             "year_hours",
+            "phase_years",
+            "bridge_years",
             "basket",
             "overlap",
             "rate",
             "security_response",
         ) and not k.endswith(("_m", "_gwh")):
             require(v <= 1, "invalid fraction " + k)
+    for k in ("phase_years", "bridge_years"):
+        require(type(p[k]) is int and p[k] >= 1, k + " requires positive whole years")
     require(p["protect_first"] in (0, 1), "protect_first must be zero or one")
     require(p["hold"] in (0, 1), "hold must be zero or one")
     require(

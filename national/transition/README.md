@@ -1,14 +1,23 @@
 # Who gains when machines do more?
 
-[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) and open it offline. [Read the four-page report](output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)
+[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) and open it offline. [Read the six-page report](output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)
 
 **The income transition can fail years before the new system pays a dividend.** In the opening citizen-fund experiment, the model assigns 96.5% of conventional paid hours to machines by 2051. Adults have more secure time on average, yet the lower-income group loses over half its starting secure time in 2028. Repaying public capital more slowly helps under ordinary trade. A sustained import shock can leave that advance unpaid.
 
 This is a conditional experiment for Iraq, covering 2027–2051. Simulated outcomes depend on assumed machinery, costs, behaviour and rights to income. None of the scenarios has an assigned probability. Dollars are constant model USD. The proposed full Baghdad railway remains in the inherited accounts once.
 
+## What if we protect incomes first?
+
+[Follow the payment and power experiments](CONTINUITY.md) · [Compare 720 schedules](continuity.csv) · [Inspect 4,320 cases](continuity.parquet) · [Power and payout controls](power.csv)
+
+Of the 4,320 paths, 1,850 meet the income target and recover public advances. Only **1,340** of those still automate work in 2051. No design meets all three conditions in every future. These scenarios overlap the earlier search. The [explorer](READER.md) includes 540 distinct paths, with seven schedules for near-total technical potential and domestic learning.
+
+- **Payment timing.** Under ordinary trade, protecting income first closes the $7.41bn gap. Lower-income secure time still falls behind the comparison without new automation for seven years. Directing the same payments towards lower-income adults and carers cuts this to one year, at a cost to other groups.
+- **Access to electricity.** Under higher population pressure the original allocation leaves no power for automated tasks by 2047. Including dependable new deliveries in the same 12% allocation lets machines release 96.5% of hours in 2051. Other users lose 1,044 GWh. At the same power setting, the alternative without new automation yields more secure time nationally but less for the lower-income group.
+
 ## The same production can support different lives
 
-The opening comparison holds domestic learning and the near-total technology package fixed under ordinary trade. Every ownership plan has the same 2051 electricity and water use, **2,385 GWh and 190 million m³** across the programme. The same $31.08bn in net returns goes to different people. The services plan uses $10bn to cover essential bills and distributes the remainder equally. Existing salary and pension obligations continue in every plan.
+The capital-first ownership comparison holds domestic learning and the near-total technology package fixed under ordinary trade. Every ownership plan has the same 2051 electricity and water use, **2,385 GWh and 190 million m³** across the programme. The same $31.08bn in net returns goes to different people. The services plan uses $10bn to cover essential bills and distributes the remainder equally. Existing salary and pension obligations continue in every plan.
 
 | How the returns reach people | Secure essentials | All adults | Lower income | Carers | Owners |
 |---|---:|---:|---:|---:|---:|
@@ -58,7 +67,7 @@ With exceptionally cheap imports, partnership trials qualify but domestic cells 
 
 ## How resilient are the gains?
 
-[480 designs](comparison.csv) face [six common futures](settings.json). All [2,880 paths](results.parquet) completed. National secure time improved over its starting level in 1,360 paths. Lower-income and national secure time both improved in 1,076. The 360 paths in the explorer are a subset. Replays and controls are separate checks.
+[480 designs](comparison.csv) face [six common futures](settings.json). All [2,880 paths](results.parquet) completed. National secure time improved over its starting level in 1,360 paths. Lower-income and national secure time both improved in 1,076. The original 360 explorer paths are a subset. The new schedules add 180 paths. Replays and controls are separate checks.
 
 | Future | National gain | National and lower-income gains | Cases with a financing gap |
 |---|---:|---:|---:|

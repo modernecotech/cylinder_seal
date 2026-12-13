@@ -11,8 +11,8 @@
   },
   "settlement.py": {
     "source": "platform-automation/execution_receipts/settlement.py",
-    "revision": "ef79ac08643839d4990bf60431c0c3024c8bc46f",
-    "sha256": "d69d416b86bc8c75c1a72de66fe6d93e92d84c80769d260c41d557a7ccd8ed9f"
+    "revision": "788df940a3c19990e1a8d4cf538fa4b34f542e18",
+    "sha256": "43e6922b461c3e20d434685eceae847e3980ef4c13f60b765e41db0a8b9806e4"
   },
   "../inputs/rail.json": {
     "source": "OpenSourceRail/cities/Baghdad/metropolitan-network.json",

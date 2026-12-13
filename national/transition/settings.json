@@ -4,6 +4,8 @@
    "credit_m": 550, "loan_share": 0.2, "rate": 0.04,
    "power_share": 0.12, "water_share": 0.025, "equipment_gwh": 750,
    "tax": 0.12, "price_share": 0.15, "reinvest": 0.1,
+   "new_supply_share": 0, "phase_years": 1, "parts_min": 0, "priority_share": 0,
+   "bridge_m": 0, "bridge_years": 10,
    "protect_first": 0, "hold": 1, "overlap": 5, "replacement": 0.80, "earnings_share": 0.75,
    "output_share": 0.15, "choice": 0.25, "security_response": 1,
    "study": 0.15, "creative": 0.1, "volunteer": 0.08,

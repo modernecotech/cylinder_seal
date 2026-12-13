@@ -59,6 +59,30 @@ jobs:
           cargo test --locked -p cs-tests --test spec_06_merchant_tiers --test spec_19_ubi_distribution --test spec_23_tier_policy_enforcement
           cargo run --locked --quiet -p cs-policy --example payment_scenarios -- 20 75 | diff -u docs/data/payment-scenarios.csv -
 
+  income-continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: national
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - name: Replay the 720 schedules against six matched futures
+        run: |
+          python3 -m pip install duckdb==2.0.1
+          python3 -B -m transition.schedules --jobs 2 --check
+          python3 -B -m transition.power --jobs 2 --check
+          python3 -B -m transition.continuity --jobs 2 --check
+          python3 -B -m transition --design timing-near-citizen-1y-protect-direct-pause-proportional --future embargo --year 2051 --verify
+
   transition-replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

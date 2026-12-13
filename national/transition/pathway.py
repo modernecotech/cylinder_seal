@@ -8,7 +8,7 @@ from inputs.transition import require
 from society.economy import GROUPS, WEIGHTS, distribute, mean
 from transition import tasks
 from transition.config import configuration, environment
-from transition.pinned.settlement import allocation
+from transition.pinned.settlement import allocation, rollforward
 
 
 class Economy:
@@ -17,6 +17,8 @@ class Economy:
         self.stock = tasks.opening()
         self.outstanding = self.reserve = 0.0
         self.at_risk = []
+        self.bridge = 0.0
+        self.history = {"unrecovered_m": [], "bridge_balance_m": [], "reserve_m": []}
 
     def order(self, env, a, core, state, rows, limit, programme):
         """Existing debt, pilots and public orders first. Reserve scarce inputs once."""
@@ -26,6 +28,20 @@ class Economy:
             return fsum(r[k] for r in rows.values())
 
         base = a["base"]
+        # The default uses only pre-programme firm energy. In the alternative,
+        # extend the same allocation share to actual new deliveries available
+        # every month after existing reservations. Earlier bids are settled.
+        self.old_pool = a["general_gwh"] * core["power_share"]
+        self.access_credit = programme.p["interruption"]
+        firm_after = max(
+            0.0, 12 * min(m["served_gwh"] - m["reserved_gwh"] for m in a["months"])
+        )
+        added = min(
+            12 * min(m["delivered_gwh"] for m in a["months"]),
+            max(0.0, firm_after - a["general_gwh"]),
+        )
+        a["general_gwh"] += added * p["new_supply_share"]
+        self.extra_pool = added * p["new_supply_share"] * core["power_share"]
         self.paid = base["employment"] * p["year_hours"]
         demand = {k: total(k + "_h") for k in ("training", "operating", "build")}
         demand["service"] = total("service_m") * 0.55e6 / env.wage / a["cost"]
@@ -63,15 +79,43 @@ class Economy:
                 0.0, a["nonfarm_mm3"] * core["water_share"] - total("process_mm3")
             ),
         }
+        # Existing machines continue to operate during an order pause.
+        # A ramp changes the eligible share before ordering, never the
+        # performance of an attempted task or the availability of parts.
+        self.ramp = min(1.0, (a["year"] - 2026) / p["phase_years"])
+        self.paused = programme.w["parts"] < p["parts_min"]
+        terms = self.cfg
+        if self.paused or self.ramp < 1:
+            terms = {
+                k: spec
+                | {
+                    "potential": spec["potential"] * self.ramp,
+                    "adoption": 0.0 if self.paused else spec["adoption"],
+                }
+                for k, spec in self.cfg.items()
+            }
         work = self.work = tasks.step(
             self.stock,
-            self.cfg,
+            terms,
             programme.w | {"kwh": programme.bids[-1]["tariff"]},
             left,
             demand,
             env.wage,
         )
         take(left, work)
+        # Deposit only from settled appropriation left after all orders.
+        # The independent escrow is domestic saving, never a second investment.
+        unused = (
+            limit
+            + min(0, state["treasury"])
+            - total("spend_m")
+            + total("draw_m")
+            - work["upkeep_m"]
+            - work["capital_m"]
+        )
+        self.deposit = (
+            min(p["bridge_m"], max(0.0, unused)) if a["year"] == 2027 else 0.0
+        )
         self.demand = demand
         self.extra = work["rates"]["service"] * p["output_share"]
         # Redeploy part of released service time to more visits. Additional visits
@@ -92,6 +136,8 @@ class Economy:
             ):
                 r[field] += work[field] * w
             r["spend_m"] += (work["capital_m"] + work["upkeep_m"]) * w
+            r["bridge_deposit_m"] = self.deposit * w
+            r["spend_m"] += r["bridge_deposit_m"]
             r["process_gwh"] += work["gwh"] * w
             r["process_mm3"] += work["mm3"] * w
             r["digital_gwh"] += r["service_m"] * 0.06 / a["cost"] * self.extra
@@ -113,6 +159,20 @@ class Economy:
         p = self.p
         work = self.work
         rate = work["rates"]["background"]
+        diverted = fsum(r["diverted_gwh"] for r in rows.values())
+        reused = max(0.0, diverted - self.old_pool) if self.extra_pool else 0.0
+        require(reused <= self.extra_pool + 1e-6, "new supply overdraw")
+        if reused:
+            # Network reliability already deducts local diversions in settlement.
+            # Also remove these units from the inherited access improvement.
+            before = env.years[a["year"] - 2027]
+            delivered = fsum(m["delivered_gwh"] for m in a["months"])
+            a["inherited"] = min(
+                1,
+                before["inherited"]
+                + self.access_credit
+                * ((delivered - reused) / a["base"]["load"] + a["wet"] - before["wet"]),
+            )
         # A cancelled job cannot also be automated. Keep the committed workshop out.
         losses = (
             cancelled * env.legacy_h
@@ -144,19 +204,30 @@ class Economy:
         due = self.outstanding + cost
         opening = self.reserve
         released = min(opening, due)
+        # Draw only from previously settled cash, up to the shortfall if
+        # capital were recovered first. Unused money returns to the Treasury.
+        opening_bridge = self.bridge
+        capital_cash = max(0.0, source - (due - released)) * (1 - p["tax"])
+        draw = min(opening_bridge, max(0.0, request - capital_cash))
+        remaining = request - draw
+        returned = (
+            opening_bridge - draw if a["year"] == 2027 + p["bridge_years"] else 0.0
+        )
+        self.bridge = opening_bridge - draw - returned + self.deposit
         fee_ceiling = source
-        if p["protect_first"] and request and p["tax"] < 1:
+        if p["protect_first"] and remaining and p["tax"] < 1:
             # Operations always come first. The Treasury can postpone capital
             # recovery to cover earned compensation first, never borrow a dividend.
             current = max(0.0, work["upkeep_m"] - released)
-            fee_ceiling = min(source, max(current, source - request / (1 - p["tax"])))
+            fee_ceiling = min(source, max(current, source - remaining / (1 - p["tax"])))
         fee = min(fee_ceiling, due - released)
         self.outstanding = max(0.0, due - released - fee)
         after = source - fee
         tax = after * p["tax"]
         cash = after - tax
-        compensation = min(request, cash)
-        cash -= compensation
+        current_pay = min(remaining, cash)
+        compensation = min(request, current_pay + draw)
+        cash -= current_pay
         provision = min(
             cash * p["reinvest"], max(0.0, work["renewal_m"] - opening + released)
         )
@@ -194,10 +265,16 @@ class Economy:
             benefit_m=cover,
             dividend_m=net * p["mutual"] + unused,
         )
-        self.duty = tax + released + fee
+        self.duty = tax + released + fee + returned
         allocation(
-            {"reserve": opening, "freed_payroll": source},
-            self.balance | {"reserve": self.reserve, "treasury": self.duty},
+            {
+                "reserve": opening,
+                "freed_payroll": source,
+                "opening_bridge": opening_bridge,
+                "deposit": self.deposit,
+            },
+            self.balance
+            | {"reserve": self.reserve, "treasury": self.duty, "bridge": self.bridge},
         )
         self.stats = dict(
             self.balance,
@@ -214,6 +291,20 @@ class Economy:
             private_lost_m=income,
             contract_saving_m=payroll,
             compensation_gap_m=request - compensation,
+            held_m=held,
+            task_deferred_m=work["deferred_m"],
+            old_power_pool_gwh=self.old_pool,
+            new_power_pool_gwh=self.extra_pool,
+            new_power_used_gwh=reused,
+            protection_target_m=request,
+            orders_paused=int(self.paused),
+            rollout_pct=100 * self.ramp,
+            bridge_opening_m=opening_bridge,
+            bridge_deposit_m=self.deposit,
+            bridge_paid_m=draw,
+            bridge_return_m=returned,
+            bridge_balance_m=self.bridge,
+            opening_advance_m=due - cost,
             automation_m=cost,
             automation_gwh=work["gwh"],
             automation_mm3=work["mm3"],
@@ -249,6 +340,14 @@ class Economy:
         r["tax_m"] += self.duty * w
         r["background_saved_h"] = self.realised_rate * (self.paid * w - r["lost_h"])
         r.update(self.paid_here)
+        for key in (
+            "bridge_paid_m",
+            "bridge_balance_m",
+            "bridge_return_m",
+            "protection_target_m",
+            "compensation_gap_m",
+        ):
+            r[key] = self.stats[key] * w
 
     def households(
         self,
@@ -300,7 +399,11 @@ class Economy:
             benefits = paid["benefit_m"] * self.entitlement[i] / adult_m
             rebate = paid["rebate_m"] * factor / adult_m
             received = (
-                paid["compensation_m"] * factor
+                paid["compensation_m"]
+                * (
+                    (1 - p["priority_share"]) * factor
+                    + p["priority_share"] * self.entitlement[i]
+                )
                 + paid["dividend_m"]
                 + paid["profit_m"] * private
                 + paid["cooperative_m"] * self.coop[i]
@@ -368,11 +471,20 @@ class Economy:
             "area income reconciliation",
         )
         r.update({k: out[k] for k in EXTRA})
+        for g in group:
+            label = "carer" if g["id"] == "care" else g["id"]
+            r[label + "_disposable"] = g["disposable"]
         return out | {"groups": group}
 
     def aggregate(self, env, rows, n):
         n.update(self.stats)
-        for k in EXTRA:
+        for k in (
+            *EXTRA,
+            "low_disposable",
+            "carer_disposable",
+            "middle_disposable",
+            "owner_disposable",
+        ):
             n[k] = fsum(rows[reg["id"]][k] * reg["share"] for reg in env.locations)
         actual = self.paid - n["lost_h"] - self.cut + n["worker_h"]
         n.update(
@@ -423,10 +535,54 @@ class Economy:
             "offline_h",
         ):
             n[k] = self.work[k]
+        n["escrow_change_m"] = n["bridge_balance_m"] - n["bridge_opening_m"]
+        require(
+            abs(
+                n["change_va_m"]
+                - n["contribution_m"]
+                - n["tax_m"]
+                - n["firm_change_m"]
+                + n["bridge_paid_m"]
+                + n["bridge_return_m"]
+            )
+            < 1e-6,
+            "income and transfer reconciliation",
+        )
+        for key, start, added, paid in (
+            (
+                "unrecovered_m",
+                n["opening_advance_m"],
+                n["automation_m"],
+                n["fee_m"] + n["reserve_used_m"],
+            ),
+            (
+                "bridge_balance_m",
+                n["bridge_opening_m"],
+                n["bridge_deposit_m"],
+                n["bridge_paid_m"] + n["bridge_return_m"],
+            ),
+            (
+                "reserve_m",
+                n["reserve_start_m"],
+                n["reserve_add_m"],
+                n["reserve_used_m"] + n["reserve_return_m"],
+            ),
+        ):
+            self.history[key].append(
+                dict(
+                    period=n["year"],
+                    opening=start,
+                    additions=added,
+                    reductions=paid,
+                    closing=n[key],
+                )
+            )
         if trace:
             # Subledger only. These receipts are already in household and
             # Treasury cash. Use exactly the same payment calendar as the books.
             balance = n["reserve_start_m"]
+            bridge = n["bridge_opening_m"]
+            advance = n["opening_advance_m"]
             for month in months:
                 fraction = (
                     month["collateral_m"] / n["budget_room_m"]
@@ -441,6 +597,12 @@ class Economy:
                         "lost_income_m",
                         "automation_m",
                         "compensation_gap_m",
+                        "protection_target_m",
+                        "bridge_deposit_m",
+                        "bridge_paid_m",
+                        "bridge_return_m",
+                        "reserve_used_m",
+                        "fee_m",
                     )
                 }
                 previous = balance
@@ -448,16 +610,42 @@ class Economy:
                     n["reserve_add_m"] - n["reserve_used_m"] - n["reserve_return_m"]
                 ) * fraction
                 balance = max(0.0, balance)
+                paid.update(bridge_opening_m=bridge, opening_advance_m=advance)
+                bridge = max(
+                    0,
+                    bridge
+                    + paid["bridge_deposit_m"]
+                    - paid["bridge_paid_m"]
+                    - paid["bridge_return_m"],
+                )
+                advance = max(
+                    0,
+                    advance
+                    + paid["automation_m"]
+                    - paid["fee_m"]
+                    - paid["reserve_used_m"],
+                )
+                paid.update(bridge_balance_m=bridge, unrecovered_m=advance)
                 allocation(
-                    {"opening": previous, "income": paid["lost_income_m"]},
+                    {
+                        "opening": previous,
+                        "income": paid["lost_income_m"],
+                        "opening_bridge": paid["bridge_opening_m"],
+                        "deposit": paid["bridge_deposit_m"],
+                    },
                     {k: paid[k] for k in (*self.balance, "incremental_tax_m")}
-                    | {"closing": balance},
+                    | {"closing": balance, "bridge": bridge},
                 )
                 month["distribution"] = paid | {
                     "opening_m": previous,
                     "closing_m": balance,
                 }
             require(abs(balance - self.reserve) < 1e-6, "reserve closing value")
+            require(
+                abs(bridge - self.bridge) < 1e-6
+                and abs(advance - self.outstanding) < 1e-6,
+                "escrow or advance closing value",
+            )
             bid["automation"] = self.work
             bid["eligible_demand"] = self.demand
 
@@ -489,11 +677,17 @@ def run(
     env = environment(future, key("events"), key("national"))
     economy = Economy(p, core, cfg)
     out = simulate(env, tech, trace=trace, transition=economy)
+    for key, history in economy.history.items():
+        require(
+            abs(rollforward(history) - out["annual"][-1][key]) < 1e-6,
+            "stock continuity",
+        )
     out.update(level=level, policy=owner, research=research, settings=p)
     if trace:
         out.update(resolved_tasks=cfg, regional=core, contracts=tech)
         out["after"].update(
             task_stock=economy.stock,
+            bridge_balance_m=economy.bridge,
             reserve_m=economy.reserve,
             unrecovered_m=economy.outstanding,
         )

@@ -19,8 +19,12 @@ def main():
     parser.add_argument("--trace", type=Path)
     parser.add_argument("--year", type=int, choices=range(2027, 2052))
     args = parser.parse_args()
+    timing = bool(args.design and args.design.startswith("timing-"))
     if args.design:
-        from transition.campaign import designs
+        if timing:
+            from transition.continuity import designs
+        else:
+            from transition.campaign import designs
 
         if (
             any([args.level, args.policy, args.research, args.change is not None])
@@ -44,9 +48,16 @@ def main():
     except (ValueError, ArithmeticError) as exc:
         parser.error(str(exc))
     if args.verify:
-        from transition.campaign import RESULT, read, summary
+        if timing:
+            from transition.continuity import RESULT, read, summary, reference
 
-        row = summary(args.design, args.future, result["annual"])
+            row = summary(
+                args.design, args.future, result["annual"], reference(args.future)
+            )
+        else:
+            from transition.campaign import RESULT, read, summary
+
+            row = summary(args.design, args.future, result["annual"])
         if read(RESULT, args.design, args.future) != [row]:
             parser.error("replay differs")
     if args.trace:
@@ -61,6 +72,8 @@ def main():
         selected = [selected[args.year - 2027]]
     keys = (
         "year automated_pct paid_h idle_h secure_h low_secure_h carer_secure_h owner_secure_h "
+        "low_disposable carer_disposable protection_target_m bridge_paid_m bridge_return_m "
+        "bridge_deposit_m bridge_balance_m unrecovered_m orders_paused rollout_pct "
         "essential_pct lost_income_m compensation_m compensation_gap_m dividend_m profit_m "
         "benefit_m cooperative_m cell_ready cell_orders_mwh power_gwh water_mm3 "
         "healthy_ha participants total_debt_m old_arrears_m external_gap_m renewal_m"

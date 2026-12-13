@@ -70,13 +70,18 @@ def account(a, n, state, prior, *, trace):
     n["purchase_change_m"] = private
     n["domestic_purchase_loss_m"] = n["lost_consumption_m"]
     n["fiscal_gap_m"] = n["programme_arrears_m"]
-    firm = delta - n["contribution_m"] - tax
+    # A protection deposit is a transfer to an independent escrow, not
+    # production. Its subsequent payments do not reduce ordinary firm income.
+    release = n.get("bridge_paid_m", 0) + n.get("bridge_return_m", 0)
+    escrow = n.get("bridge_deposit_m", 0) - release
+    firm = delta - n["contribution_m"] - tax + release
     n["firm_change_m"] = firm
     n["firm_cash_change_m"] = sum(m["firm_cash_change_m"] for m in a["months"]) + firm
     require(
         abs(
             cash_change
             + deposit_change
+            + escrow
             + n["programme_savings_m"]
             + firm
             - external_change
@@ -203,6 +208,11 @@ def account(a, n, state, prior, *, trace):
                     "firm_cash_change_m": m["firm_cash_change_m"] + firm * f,
                     "firm_change_m": firm * f,
                     "retirement_cash_m": deposit_change * f,
+                    **(
+                        {"escrow_change_m": escrow * f}
+                        if "bridge_deposit_m" in n
+                        else {}
+                    ),
                     "treasury_change_m": cash_change * f,
                     "household_change_m": n["contribution_m"] * f,
                     "household_purchases_m": m["actual_purchases_m"] + private * f,
