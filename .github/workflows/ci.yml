@@ -183,7 +183,7 @@ jobs:
       - name: Verify local evidence, service constraints and national pathways
         run: |
           python3 -m pip install -r atlas/requirements.txt
-          python3 -B -m unittest discover -s atlas
+          python3 -B -m unittest discover -s atlas -t .
           python3 -B -m atlas.evidence --check
           python3 -B -m atlas.public --check
           python3 -B -m atlas.contrasts --check

@@ -81,7 +81,7 @@ The [design mapper](design.py) translates each of the [3,072 saved institutional
 The frontier maximises `min_access_pct`, `mean_food_t`, `mean_habitat_pct` and `mean_culture_pct`, and minimises `max_cost_m`, the worst across futures of the 3% discounted cost plus next renewal. For optional weights each selected axis is oriented and scaled from its sample minimum to maximum. The weighted mean retains tied leaders. Changing the search set can change this scale. See [other distribution and water outcomes](comparison.csv) before interpreting a rank.
 
 ```sh
-python3 -B -m unittest discover -s atlas
+python3 -B -m unittest discover -s atlas -t .
 python3 -B -m atlas.evidence --check
 python3 -B -m atlas.public --check
 python3 -B -m atlas.explore --check
