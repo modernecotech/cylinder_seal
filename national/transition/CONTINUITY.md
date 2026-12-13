@@ -33,7 +33,7 @@ A secure hour is a weekly hour of free time weighted by affordability, service a
 
 ## Which outcomes survive the wider search?
 
-The [timing experiment](continuity.py) crosses three technology packages, five uses of returns, phase lengths of one, six or ten years, two payment priorities, two opening escrow requests ($0 and $8bn), two thresholds for pausing orders (0 and 25%) and two targeting weights (0 and 1). Each of **720 designs** faces the same six futures. Domestic learning, the original electricity allocation, the standard fiscal package and the normal time and rebate rules are fixed here.
+The [timing experiment](timing.py) crosses three technology packages, five uses of returns, phase lengths of one, six or ten years, two payment priorities, two opening escrow requests ($0 and $8bn), two thresholds for pausing orders (0 and 25%) and two targeting weights (0 and 1). Each of **720 designs** faces the same six futures. Domestic learning, the original electricity allocation, the standard fiscal package and the normal time and rebate rules are fixed here.
 
 | Future | Pay the target | Also recover advances | Also automate work in 2051 | Also clear the financing check and improve both time measures |
 |---|---:|---:|---:|---:|
@@ -78,7 +78,7 @@ python3 -B -m transition --future normal --research learning --change '{"protect
 python3 -B -m transition --future growth --research learning --change '{"protect_first":1,"new_supply_share":0.5,"hold":0}' --year 2051
 python3 -B -m transition.schedules --jobs 4 --check
 python3 -B -m transition.power --jobs 4 --check
-python3 -B -m transition.continuity --jobs 4 --check
+python3 -B -m transition.timing --jobs 4 --check
 ```
 
 Monthly settlements use the inherited release calendar. The escrow, operating reserve and public advances each reconcile separately across years. Deposits enter escrow saving. Payments enter disposable income and returns enter public receipts. The value-added change equals household contribution plus public receipts plus the change in firm income less escrow payments and returns. The latter have already been funded. The [shared rollforward check](pinned/settlement.py) validates balances without prescribing the recipient. The [release record](receipt.json) binds both campaigns, source revisions and output checksums.

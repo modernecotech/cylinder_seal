@@ -80,7 +80,7 @@ jobs:
           python3 -m pip install duckdb==2.0.1
           python3 -B -m transition.schedules --jobs 2 --check
           python3 -B -m transition.power --jobs 2 --check
-          python3 -B -m transition.continuity --jobs 2 --check
+          python3 -B -m transition.timing --jobs 2 --check
           python3 -B -m transition --design timing-near-citizen-1y-protect-direct-pause-proportional --future embargo --year 2051 --verify
 
   transition-replay:

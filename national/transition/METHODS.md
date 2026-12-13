@@ -64,7 +64,7 @@ python3 -B -m unittest discover -s transition
 python3 -B -m transition.public --jobs 4 --check
 python3 -B -m transition.schedules --jobs 4 --check
 python3 -B -m transition.power --jobs 4 --check
-python3 -B -m transition.continuity --jobs 4 --check
+python3 -B -m transition.timing --jobs 4 --check
 python3 -B -m transition.explore --check
 python3 -B -m transition.controls --check
 python3 -B -m transition.campaign --jobs 4 --check

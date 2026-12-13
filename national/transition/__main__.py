@@ -22,7 +22,7 @@ def main():
     timing = bool(args.design and args.design.startswith("timing-"))
     if args.design:
         if timing:
-            from transition.continuity import designs
+            from transition.timing import designs
         else:
             from transition.campaign import designs
 
@@ -49,7 +49,7 @@ def main():
         parser.error(str(exc))
     if args.verify:
         if timing:
-            from transition.continuity import RESULT, read, summary, reference
+            from transition.timing import RESULT, read, summary, reference
 
             row = summary(
                 args.design, args.future, result["annual"], reference(args.future)

@@ -9,7 +9,7 @@ from society.archive import fingerprint, read
 from transition.config import ROOT, FUTURES
 from transition.campaign import designs, RESULT, compare
 from transition.pin import SOURCES
-from transition import continuity
+from transition import timing
 
 
 def sources():
@@ -49,8 +49,8 @@ def source_hash():
 def receipt():
     records = read(RESULT)
     table = compare(records)
-    timing = read(continuity.RESULT)
-    policies = continuity.compare(timing)
+    timing_rows = read(timing.RESULT)
+    policies = timing.compare(timing_rows)
     outputs = (
         "schedules.json",
         "power.csv",
@@ -67,10 +67,10 @@ def receipt():
     return dict(
         contract="iraq.work_and_ownership/2",
         continuity=dict(
-            cases=len(timing),
+            cases=len(timing_rows),
             designs=len(policies),
-            row_sha256=fingerprint(timing),
-            failed=sum(r["status"] != "ok" for r in timing),
+            row_sha256=fingerprint(timing_rows),
+            failed=sum(r["status"] != "ok" for r in timing_rows),
         ),
         sources=sources(),
         source_sha256=source_hash(),

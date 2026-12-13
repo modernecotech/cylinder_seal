@@ -3,7 +3,7 @@
 import unittest
 from math import fsum
 from transition.config import configuration
-from transition.continuity import designs, summary, tests
+from transition.timing import designs, summary, tests
 from transition.pathway import run
 from transition.pinned.settlement import rollforward, same_production
 from transition.public import PHYSICAL
