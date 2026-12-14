@@ -6,6 +6,7 @@ from pathlib import Path
 
 from iraq import PLANS, FUTURES, run
 from iraq.report import build, write_csv
+from iraq import possibilities
 from engine.opening import RailOrder
 
 
@@ -14,6 +15,13 @@ def main(args=None):
         description=__doc__,
         epilog="With no arguments build the full offline comparison. Use --plan to inspect one path.",
     )
+    parser.add_argument(
+        "--purpose",
+        action="store_true",
+        default=None,
+        help="trace a 25-year test of work, trade and claims on output",
+    )
+    parser.add_argument("--terms", type=Path, help="JSON parameters for --purpose")
     parser.add_argument("--plan", choices=PLANS)
     parser.add_argument("--future", choices=FUTURES)
     parser.add_argument("--year", type=int, choices=range(2027, 2052), metavar="2027–2051")
@@ -30,6 +38,22 @@ def main(args=None):
     a = parser.parse_args(args)
     if a.jobs < 1:
         parser.error("jobs must be positive")
+    if a.purpose or a.terms:
+        if any(
+            x is not None
+            for x in (a.plan, a.future, a.year, a.rights, a.ownership, a.automation, a.rail)
+        ):
+            parser.error("use --terms to set assumptions for the physical experiment")
+        try:
+            terms = json.loads(a.terms.read_text()) if a.terms else {}
+            years = possibilities.run(**terms)
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            parser.error(str(e))
+        if a.out:
+            a.out.mkdir(parents=True, exist_ok=False)
+            possibilities.write_path(a.out, years, terms, write_csv)
+        print(json.dumps(years[-1], allow_nan=False, indent=2))
+        return
     if not any(v is not None for k, v in vars(a).items() if k != "jobs"):
         return build(a.jobs)
     try:

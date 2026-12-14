@@ -10,6 +10,8 @@ The [design review](../archive/2026-12-14/Cylinder_Seal_National_Economic_Design
 
 **If Iraq could sustain a dignified life for everyone with 20% of available human labour, who would control production, how would people secure what they need and who could choose what to do with the other 80%?**
 
+The [controlled work and trade experiment](../national/PURPOSE.md) makes this question testable. Change the market opportunities, include the effort of paying for replacement, then change who receives claims on the same physical output. The comparison records what would have to change for the premise to hold.
+
 [Run the national comparison](../national/) · [Trace the country accounts](../national/ENGINE.md) · [Review institutional alternatives](institutional-choices.md)
 
 The research question is whether technology can support greater freedom and durable prosperity without continual growth in jobs, consumption or extraction. Iraq is the first comprehensive application. The 20% premise is a stress test. The existing [Iraq simulation](../national/development/) saves about 24% of baseline work hours by 2051 in its reference public-purchase case, before support and reassignment. Neither number predicts employment.

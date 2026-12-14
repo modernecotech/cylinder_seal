@@ -12,6 +12,10 @@
 
 [Earlier studies and commands](../national/STUDIES.md) use the restored revision. Historical checks confirm source or numeric agreement only. Both supplied HTML reports are preserved as review evidence. Their fixed price and trade credit assumptions differ from the live model.
 
+## Iraq 2050
+
+The supplied [open export experiment](2026-12-14/Cylinder_Seal_Iraq_2050.html) and [strategy](2026-12-14/Cylinder_Seal_Iraq_2050_Strategy.md) are independent of the historical release. The HTML contains the complete calculator and industry register. Run `node scripts/audit_2050.cjs` to exercise the embedded engine and [review the assumptions](../national/PURPOSE.md). No external model ZIP is needed.
+
 ## Restore the source and outputs
 
 Once restored, use `python3 -B national archive MODULE [arguments]` from the root. For example, `python3 -B national archive provision --check` verifies the restored files before launching the original provision reader. Use `python3 -B national archive unittest` for historical snapshot tests. For a clean historical test environment install only the dependencies specified by that study. The full dependency list and translation checks are preserved in the reviewed CI workflow.

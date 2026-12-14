@@ -22,3 +22,6 @@ with tempfile.TemporaryDirectory() as folder:
     if row["year"]!=2051 or row["rail"] or row["population"]<=0:
         raise SystemExit("unexpected independent run")
     print("Standalone Iraq comparison completed through 2051")
+    test=json.loads(subprocess.check_output(cmd[:5]+["--purpose"],cwd=root))
+    if test["year"]!=25 or not test["orders"]:
+        raise SystemExit("missing work and trade comparison")

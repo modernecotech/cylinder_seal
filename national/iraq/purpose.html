@@ -1,0 +1,494 @@
+<style>
+  .views {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 0;
+  }
+  .views button {
+    margin: 0;
+    border-color: #8fb7b1;
+    background: transparent;
+    color: #f4f9f7;
+    font-size: 15px;
+  }
+  .views button[aria-pressed="true"] {
+    background: #fcda9e;
+    color: #18393a;
+    border-color: #fcda9e;
+  }
+  #purpose nav {
+    grid-template-columns: 2fr repeat(3, 1.4fr) 1fr;
+  }
+  #purpose .two {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  #purpose .hint {
+    font-size: 14px;
+    color: #435c5a;
+    margin-top: 12px;
+  }
+  #purpose .intro {
+    max-width: 940px;
+    margin: 24px 0;
+  }
+  #purpose .meter {
+    display: flex;
+    height: 15px;
+    border-radius: 3px;
+    background: #dae7df;
+    position: relative;
+    margin: 20px 0 8px;
+  }
+  #purpose .meter:before {
+    content: "";
+    position: absolute;
+    left: 20%;
+    top: -6px;
+    bottom: -6px;
+    width: 2px;
+    background: #142f33;
+  }
+  #purpose .tag {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px 0 12px;
+  }
+  #purpose .tag:first-child {
+    margin-left: 0;
+  }
+  #purpose th {
+    white-space: normal;
+    min-width: 76px;
+  }
+  #purpose .households {
+    min-width: 620px;
+  }
+  #purpose .focus {
+    background: #e1f1ec;
+    font-weight: 600;
+  }
+  #purpose summary {
+    line-height: 1.6;
+  }
+  #purpose details p {
+    max-width: 930px;
+  }
+  #purpose .warning {
+    color: #8b4206;
+  }
+  #purpose code {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 900px) {
+    #purpose nav {
+      grid-template-columns: 1fr 1fr;
+    }
+    #purpose .two {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    #purpose nav {
+      grid-template-columns: 1fr;
+    }
+    #purpose .views button {
+      flex: 1;
+    }
+    #purpose table {
+      font-size: 13px;
+    }
+  }
+</style>
+<main id="purpose">
+  <div class="intro">
+    <b>One community · 100 people · 25 years</b>
+    <h2>Could everyone secure the essentials with 20% of the work?</h2>
+    <p>
+      Start with enough machines to serve everyone. Test who can use the output, how buyers abroad pay for
+      replacement parts and how much work remains. This deliberately small example tests a mechanism. Iraq’s
+      national accounts cannot yet establish this outcome.
+    </p>
+  </div>
+  <nav id="choices" aria-label="Physical experiment">
+    <label>Conditions<select id="condition"></select></label>
+    <label>Replacement rights<select id="subscription"></select></label>
+    <label
+      >Universal provision<select id="priority">
+        <option value="0">No prior claim</option>
+        <option value="0.5">Half a bundle</option>
+        <option value="1">One bundle</option>
+      </select></label
+    >
+    <label
+      >Work allocation<select id="schedule">
+        <option value="share">Shorter shifts</option>
+        <option value="concentrate">Fewer shifts</option>
+      </select></label
+    >
+    <label
+      >Year <output id="periodLabel" for="period"></output
+      ><input id="period" type="range" min="1" max="25" value="25"
+    /></label>
+  </nav>
+  <label
+    >Which orders to take<select id="trade" style="max-width: 370px">
+      <option value="expand">All competitive orders we can supply</option>
+      <option value="learn">All orders, then fund shared studios</option>
+      <option value="renew">Enough to fund routine upkeep and replacement</option>
+      <option value="opening">Keep only markets known in year one</option>
+      <option value="none">No export programme</option>
+    </select></label
+  >
+  <div id="findings" aria-live="polite"></div>
+  <details>
+    <summary>What would we have to check in Iraq?</summary>
+    <p>
+      Replace the single bundle with actual quantities by place and household, including food, housing, care,
+      mobility and learning. Verify quality, access, unpaid care and hours people can freely choose. Check the
+      cost of a manual fallback, energy and resource stocks, payment dates and rights to each asset. Without
+      that evidence, the model cannot certify prosperity.
+    </p>
+    <p>
+      Technology starts installed. In the opening test, making a bundle manually takes one unit of work, or
+      0.16 with assistance. The claim of 20% is a question. No calculation forces it. Each machine imports
+      0.08 currency units of upkeep. Each year 8% of capacity retires. Each new kit costs one foreign unit
+      unless changed. The opening balance is 80 foreign units.
+    </p>
+    <p>
+      Renewal uses a common export reserve. The selected group subscribes the funds under alternative
+      contracts on future proceeds. The experiment holds saving constant across those contracts. People cannot
+      sell the same bundle twice. A universal claim is paid by reducing all wage and capital claims
+      proportionally. It creates no additional output.
+    </p>
+    <p>
+      The two buyer offers are invented trials. Compare delivered cost including switching with the incumbent.
+      Prepay the trial, then meet lead time, quality, work, resource and currency constraints. Annual
+      contracts renew only from delivered orders. Sales clear after costs, so receipts can first finance next
+      year’s purchases. Foreign units have no assumed conversion into domestic welfare.
+    </p>
+    <p>
+      Use the <code>--purpose</code> command for a complete record. Supply a terms file to change the offers,
+      subscriber contract, work requirements or opening assets.
+    </p>
+  </details>
+  <button id="exportTerms">Download selected experiment inputs</button>
+  <footer>
+    Physical thought experiment · Annual quantities per 100 residents · No national forecast or ranking
+  </footer>
+</main>
+<script>
+  (() => {
+    const { design, physical, claims, fields } = model.experiment;
+    const value = (id) => $(id).value;
+    const n = (x) => (x == null ? "Unknown" : number(x, 2));
+    const percent = (x) => (x == null ? "Unknown" : number(100 * x, 1) + "%");
+    const plans = {
+      expand: "All competitive orders",
+      learn: "Orders + studios",
+      renew: "Fund renewal",
+      opening: "Opening markets only",
+      none: "No exports",
+    };
+    for (const [id, data] of [
+      ["condition", design.conditions],
+      ["subscription", design.subscriptions],
+    ]) {
+      for (const [key, item] of Object.entries(data)) $(id).add(new Option(item.label, key));
+    }
+    $("subscription").value = "common";
+    function choose(show) {
+      $("testView").setAttribute("aria-pressed", show);
+      $("iraqView").setAttribute("aria-pressed", !show);
+      $("purpose").hidden = !show;
+      $("programmes").hidden = show;
+    }
+    $("testView").onclick = () => choose(true);
+    $("iraqView").onclick = () => choose(false);
+    function grid(head, rows, selected) {
+      return (
+        '<div class="scroll"><table><thead><tr>' +
+        head.map((h) => '<th scope="col">' + h + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (r) =>
+              '<tr class="' +
+              (r[0] === selected ? "focus" : "") +
+              '">' +
+              r.map((v) => "<td>" + v + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody></table></div>"
+      );
+    }
+    function terms() {
+      return {
+        subscription: value("subscription"),
+        condition: value("condition"),
+        priority: +value("priority"),
+        schedule: value("schedule"),
+        trade: value("trade"),
+      };
+    }
+    function draw() {
+      const { subscription, condition, trade, priority, schedule } = terms();
+      const i = +value("period") - 1,
+        key = condition + "/" + trade;
+      $("periodLabel").value = i + 1;
+      const path = physical[key],
+        r = path[i];
+      function lookup(sub = subscription, t = trade, year = i) {
+        const values = claims[[condition, t, sub, priority, schedule].join("/")][year];
+        return Object.fromEntries(fields.map((f, j) => [f, values[j]]));
+      }
+      const c = lookup();
+      const headline =
+        r.accepted == null
+          ? "Quality evidence is missing. Access and secure time cannot be assessed."
+          : r.shortage > 1e-7
+            ? "There are too few accepted bundles. A change in ownership alone cannot fill the gap."
+            : c.worst < 1 - 1e-7
+              ? "Production covers everyone’s needs. At least one group still receives less than a full bundle."
+              : r.required > 0.20000001
+                ? "All groups can use a full bundle. Supporting this output takes more than 20% of the work budget."
+                : "All groups can use a full bundle within the work threshold this year. Check the transition and renewal accounts below.";
+      const claimRows = Object.entries(design.subscriptions).map(([id, v]) => {
+        const x = lookup(id);
+        return [
+          v.label,
+          percent(x.resident),
+          percent(x.member),
+          percent(x.unconditional),
+          percent(x.worst),
+          percent(x.access),
+        ];
+      });
+      const sales = Object.entries(plans).map(([id, label]) => {
+        const y = physical[condition + "/" + id][i];
+        return [
+          label,
+          n(y.gross),
+          n(y.net),
+          n(y.closing_fx),
+          n(y.active),
+          n(y.studio_places),
+          percent(y.required),
+          percent(lookup(subscription, id).worst),
+        ];
+      });
+      const years = path.slice(0, i + 1);
+      const early = years.find((y) => y.active < y.people - 1e-7);
+      const deficits = years.filter((y) => y.fx_gap > 1e-7).length;
+      const missed = years.filter((y, j) => lookup(subscription, trade, j).worst < 1 - 1e-7).length;
+      const chart = grid(
+        ["Year", "Machines used", "Closing stock", "Net foreign earnings", "Work needed", "Least served"],
+        path
+          .filter((y) => [1, 5, 10, 15, 20, 25, i + 1].includes(y.year))
+          .map((y) => [
+            y.year,
+            n(y.active),
+            n(y.closing_plant),
+            n(y.net),
+            percent(y.required),
+            percent(lookup(subscription, trade, y.year - 1).worst),
+          ]),
+        i + 1,
+      );
+      $("findings").innerHTML =
+        '<p class="note">' +
+        headline +
+        '</p><div class="grid">' +
+        card(
+          "Work required",
+          percent(r.required),
+          percent(r.domestic) +
+            " at home plus " +
+            percent(r.external_work) +
+            " for trade and " +
+            percent(r.studio_work) +
+            " for studios.",
+        ) +
+        card(
+          "Access without a job",
+          percent(c.unconditional),
+          "Universal provision and resident returns available without wages or a private stake.",
+        ) +
+        card(
+          "Least served group",
+          percent(c.worst),
+          "Share of the required bundle actually allocated. Benefits stop at one per person.",
+        ) +
+        "</div>" +
+        "<section><b>01 &nbsp; / &nbsp; Productive time</b><h2>How much time remains for other purposes?</h2>" +
+        '<div class="meter"><div style="background:#18716b;width:' +
+        100 * r.domestic +
+        '%"></div><div style="background:#d29643;width:' +
+        100 * r.external_work +
+        '%"></div><div style="background:#735185;width:' +
+        100 * r.studio_work +
+        '%"></div></div>' +
+        '<p class="sub"><i class="tag" style="background:#18716b"></i>Domestic work <i class="tag" style="background:#d29643"></i>Export work <i class="tag" style="background:#735185"></i>Studios <i class="tag" style="background:#dae7df"></i>Unallocated time · Black mark at 20%</p>' +
+        "<p>" +
+        percent(r.released) +
+        " of the productive work budget remains unallocated. " +
+        (c.released_with_access == null
+          ? "Access is unknown."
+          : percent(c.released_with_access) + " is held by workers with a full bundle.") +
+        " Unpaid care and freedom to use those hours have yet to be measured.</p>" +
+        "<p>For total work to stay within 20%, domestic production could use at most " +
+        percent(Math.max(0, r.max_domestic_work)) +
+        " of the work budget under these orders." +
+        (r.max_domestic_work < 0 ? " Trade and studio staffing alone exceed the budget." : "") +
+        "</p>" +
+        '<p class="hint">Try fewer shifts to see where the unallocated time goes. A worker without a shift may still need an income. The model makes no assumption that time away from a job is voluntary.</p></section>' +
+        "<section><b>02 &nbsp; / &nbsp; Distribution</b><h2>Who actually gets a bundle?</h2>" +
+        (c.groups.length
+          ? grid(
+              [
+                "Equal needs",
+                "People",
+                "Wage claim",
+                "Other title",
+                "Common claim",
+                "Received",
+                "Time released",
+              ],
+              c.groups.map(([name, count, wage, other, received, free]) => [
+                name,
+                n(count),
+                n(wage),
+                n(other),
+                n(c.unconditional),
+                n(received),
+                name.includes("members") || name.startsWith("Members") ? percent(free) : "Outside paid work",
+              ]),
+            )
+          : "<p>Missing quality evidence prevents an allocation.</p>") +
+        (c.groups.length
+          ? '<p class="hint">Claims are bundles per person. Of ' +
+            n(r.accepted) +
+            " accepted bundles, " +
+            n(c.unused) +
+            " exceed their holders’ needs. If everyone could redirect every unused claim at no cost, the least served group could reach " +
+            percent(c.best_floor) +
+            " under any of these contracts. That would still require cooperation. The selected rule and any short supply displace " +
+            n(c.wage_reduction) +
+            " wage claims.</p>"
+          : "") +
+        grid(
+          [
+            "Replacement subscriber",
+            "Resident title",
+            "Member title",
+            "Independent access",
+            "Least served",
+            "Needs covered¹",
+          ],
+          claimRows,
+          design.subscriptions[subscription].label,
+        ) +
+        '<p class="hint">¹ Share of total bundle requirements met. Identical machines, orders, starting title and work rules. The fund starts with 20% of machines. Only paid replacements change the mix. Worker membership survives loss of shifts.</p></section>' +
+        "<section><b>03 &nbsp; / &nbsp; International exchange</b><h2>Which orders make future production possible?</h2>" +
+        grid(
+          [
+            "Order rule",
+            "Gross sales",
+            "After foreign costs",
+            "Closing currency",
+            "Active kits",
+            "Studio places",
+            "Total work",
+            "Least served",
+          ],
+          sales,
+          plans[trade],
+        ) +
+        "<p>Full upkeep and replacement need " +
+        n(r.full_renewal_fx) +
+        " foreign units per year. This year earns " +
+        n(r.net) +
+        " after " +
+        n(r.inputs) +
+        " imported inputs, " +
+        n(r.support) +
+        " support and " +
+        n(r.pilots) +
+        " trials. " +
+        n(r.resource_used) +
+        " of " +
+        n(r.resource_limit) +
+        " renewable input units are used.</p>" +
+        grid(
+          [
+            "Product · destination",
+            "Offer + switching",
+            "Rival",
+            "New sales¹",
+            "Repeat¹",
+            "Decision or limit",
+          ],
+          r.orders.map((o) => [
+            o.product + " · " + o.destination,
+            n(o.bid),
+            n(o.rival),
+            n(o.new),
+            n(o.repeat),
+            o.status,
+          ]),
+        ) +
+        '<p class="hint">¹ Units delivered. Buyers, pilot results and costs are assumptions. A lower rival bid or an unfunded trial can eliminate a market. Compare opening markets with all competitive orders to isolate the second trial. A positive foreign margin alone cannot establish a domestic benefit.</p></section>' +
+        "<section><b>04 &nbsp; / &nbsp; Learning and creative work</b><h2>What else could the surplus make possible?</h2><p>The studio option funds " +
+        n(physical[condition + "/learn"][i].studio_places) +
+        " staffed places this year. The selected path provides " +
+        n(r.studio_places) +
+        " places, with " +
+        n(r.studio_inherited) +
+        " serviceable places carried into next year.</p>" +
+        '<p class="hint">This option spends up to last year’s earnings above routine renewal needs on shared studios. Each place costs one foreign unit up front, opens next year and lasts five years. Each staffed place requires 0.15 work units and 0.1 renewable input units. A place measures capacity. Who uses it and what they learn remain unknown.</p></section>' +
+        "<section><b>05 &nbsp; / &nbsp; Inheritance</b><h2>What survives the transition?</h2><p>Through year " +
+        (i + 1) +
+        ", earnings fell short of full renewal costs in " +
+        deficits +
+        " years. " +
+        (early
+          ? "Machine use first fell below one per resident in year " + early.year + "."
+          : "One machine per person was available before quality checks.") +
+        " " +
+        (c.worst == null
+          ? "Group access remains unknown."
+          : "At least one group missed a full bundle in " + missed + " years.") +
+        "</p>" +
+        chart +
+        '<p class="hint">This year started with ' +
+        n(r.plant) +
+        " machines. " +
+        n(r.retired) +
+        " retired and " +
+        n(r.built) +
+        " were replaced. Currency starts at " +
+        n(r.opening_fx) +
+        ", pays " +
+        n(r.upkeep) +
+        " for upkeep and " +
+        n(r.investment) +
+        " for new kits and " +
+        n(r.studio_cost) +
+        " for studio places, then receives net foreign earnings.</p></section>";
+    }
+    $("exportTerms").onclick = () => {
+      const a = document.createElement("a");
+      a.download = "experiment.json";
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(terms(), null, 2)], { type: "application/json" }),
+      );
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+    $("choices").addEventListener("input", draw);
+    $("trade").onchange = draw;
+    draw();
+  })();
+</script>

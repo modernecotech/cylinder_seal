@@ -20,10 +20,13 @@ th{font-weight:600;color:#486360;font-size:13px}tr>*:first-child{text-align:left
 summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;max-height:220px}#chart{min-height:140px}
 @media(max-width:880px){nav{grid-template-columns:repeat(2,1fr)}.two,.grid{grid-template-columns:1fr}section,article,details{padding:15px}nav label:last-child{grid-column:1/-1}strong{margin:.15em 0;font-size:2rem}}
 </style>
-<header><div><small>Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; · &nbsp; 2027–2051</small>
-<h1>What should Iraq build, and who benefits?</h1>
-<p>Compare how investment changes what people can afford, what they can create and what the next generation inherits. All figures are illustrative.</p></div></header>
-<main>
+<header><div><small>Cylinder Seal &nbsp; / &nbsp; Iraq</small>
+<h1>Who gains when production takes less work?</h1>
+<p>Follow what people can use, the time they could gain and the productive assets they inherit. Both experiments use illustrative assumptions.</p>
+<div class="views"><button id="testView" aria-pressed="true">Test the 20% premise</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2051</button></div>
+</div></header>
+<main id="programmes" hidden>
+<p class="note">The Iraq accounts test specific investments and monthly payments. Their automation rules set the split of gains in advance. They cannot establish whether everyone could live well on 20% of today's productive work.</p>
 <nav aria-label="Comparison settings">
 <label>Investment<select id="plan"></select></label><label>Conditions<select id="future"></select></label>
 <label>Service funding<select id="rights"><option value="fixed">Fixed spending</option><option value="limited">Per person, capped</option></select></label>
@@ -77,10 +80,17 @@ function update(){
  });
  const bids=z.bids.map(([id,want,got,why,missing,expiry])=>[id,m(want),m(got),m(missing),why,m(expiry)]);
  const shortage=a.years.find(t=>t.denied_m>0.0001||t.service_gap>0.0001);
+ const groups=Object.keys(z.groups).map(group=>{
+   const effects=a.years.slice(0,i+1).map((y,j)=>y.groups[group]-base.years[j].groups[group]);
+   const worst=effects.indexOf(Math.min(...effects));
+   return [group,money(effects.at(-1)),effects.filter(v=>v<-.005).length,money(effects[worst]),a.years[worst].year];
+ });
  $("report").innerHTML='<div class="grid">'+card("Lower-income purchasing power",money(z.low_real),money(change)+" vs continuation per person at opening basket prices.")+
  card("Training places",number(z.places),number(z.cultural_visits)+" cultural visits and "+number(z.paid_care_places)+" staffed care places.")+
  card("Active programme assets",money(z.capital_per_person),"Per resident. "+m(z.lapsed)+" of assets retired without replacement this year.")+'</div>'+
  ((f==="software"||f==="durable")?'<p class="note">The assumed foreign price falls as rivals improve. '+(f==="durable"?"New assets from 2030 last ten years at the same cost.":"Software assets still last five years.")+' Look at 2035 with export industries and a 70% resident claim.</p>':"")+
+ '<section><b>Distribution over the transition</b><h2>Who lost purchasing power along the way?</h2>'+table(["Household group","After-basket change now","Years worse off","Lowest change","First low"],groups)+
+ '<p class="sub">Annual cash after a comparable basket per person versus continuation under the same conditions, through the selected year. Losses count differences over half a cent. Group averages cannot establish individual access. Joint delivery of essentials and voluntary free time remain unknown.</p></section>'+
  '<section><b>'+conditions[f]+' · '+z.year+'</b><h2>What does the same investment ceiling buy?</h2>'+table(["Investment","Real income¹","Cash¹","Dividend²","Training","Food saved, t","Cultural visits","Care places"],rows)+
  '<p class="sub">¹ Annual USD per lower-income resident. ² Programme payout per resident. These are partial measures. A grant of rights can yield no cash.</p></section>'+
  '<div class="two"><section><b>Households</b><h2>Can a smaller income buy more?</h2><div id="chart">'+chart(a.years,base.years,i)+'</div><p class="sub">Teal shows '+names[p]+'. Ochre shows continuation under the same conditions.</p>'+
@@ -97,7 +107,7 @@ function update(){
  table(["National measure","Selected"],[["Service target unfunded",m(z.service_unfunded_m)],["Service bills unpaid",m(z.service_gap)],["Public arrears",m(z.arrears)],["Peak shortage, month "+z.peak_month,number(z.peak_short_gwh)+" GWh"],["Water short that month",number(z.peak_water_short_mm3)+" million m³"],["Desalination delivered",number(z.desal_mm3,1)+" million m³"],["Desalination energy",number(z.desal_gwh,1)+" GWh"]])+'</section></div>';
 }
 function csv(){
- const fields=Object.keys(model.runs.find(r=>r.years).years[0]).filter(k=>k!=="bids");
+ const fields=Object.keys(model.runs.find(r=>r.years).years[0]).filter(k=>!["bids","groups"].includes(k));
  const data=[["plan","future","rights","ownership","error",...fields]];
  for(const r of model.runs)for(const y of r.years||[{}])data.push([...r.case,r.error||"",...fields.map(k=>y[k])]);
  return data.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
@@ -106,4 +116,5 @@ $("download").onclick=()=>{const a=document.createElement("a");a.download="iraq-
 $("foot").textContent=model.runs.length+" national paths · "+model.runs.reduce((s,r)=>s+(r.years?.length||0),0)+" annual observations · Offline reader";
 document.querySelector("nav").addEventListener("input",update);update();
 </script>
+__EXPERIMENT__
 </html>

@@ -1,0 +1,49 @@
+{
+  "opening": {
+    "workers": 80,
+    "carers": 10,
+    "owners": 10,
+    "resident_share": 0.2,
+    "installed_per_person": 1,
+    "opening_fx": 80,
+    "replacement": 0.08,
+    "kit_fx": 1,
+    "upkeep_fx": 0.08,
+    "manual_work": 1,
+    "assisted_work": 0.16,
+    "studio_kit_fx": 1,
+    "studio_life": 5,
+    "studio_staff_work": 0.15,
+    "studio_resource": 0.1,
+    "resource_per_person": 1.1,
+    "accepted_share": 1,
+    "rival_cut": 0
+  },
+  "subscriptions": {
+    "private": {"label": "Private investors", "resident": 0, "member": 0},
+    "mixed": {"label": "Mixed ownership", "resident": 0.5, "member": 0},
+    "member": {"label": "Worker members", "resident": 0, "member": 1},
+    "common": {"label": "Resident fund", "resident": 1, "member": 0}
+  },
+  "conditions": {
+    "reference": {"label": "Illustrative offers"},
+    "direct20": {"label": "Domestic work alone uses 20%", "assisted_work": 0.2},
+    "manual": {"label": "No opening machines", "installed_per_person": 0},
+    "rival": {"label": "Rivals cut prices by 10%", "rival_cut": 0.1},
+    "cost": {"label": "Replacement kits cost twice as much", "kit_fx": 2},
+    "quality": {"label": "One in five bundles fails inspection", "accepted_share": 0.8},
+    "land": {"label": "Renewable inputs fall by one fifth", "resource_per_person": 0.88},
+    "late": {"label": "Only enough opening currency for upkeep", "opening_fx": 8},
+    "unknown": {"label": "Quality evidence missing", "accepted_share": null}
+  },
+  "markets": [
+    {"product": "Cooling controls", "destination": "A", "discovered": 1, "lead": 1,
+     "pilot_fx": 2, "pilot_work": 0.4, "new_orders": 5, "renewal": 0.75, "capacity": 12,
+     "price": 2.1, "rival": 2.45, "switching": 0.15, "foreign_inputs": 0.8, "support": 0.3,
+     "work": 0.25, "resource": 0.5, "qualified": true},
+    {"product": "Design services", "destination": "B", "discovered": 3, "lead": 2,
+     "pilot_fx": 1, "pilot_work": 0.3, "new_orders": 4, "renewal": 0.6, "capacity": 8,
+     "price": 1.6, "rival": 1.8, "switching": 0.1, "foreign_inputs": 0.4, "support": 0.2,
+     "work": 0.15, "resource": 0.1, "qualified": true}
+  ]
+}

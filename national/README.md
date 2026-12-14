@@ -1,8 +1,12 @@
 # Iraq’s national choices
 
-What can Iraq produce and improve, and how does that change life for different households? The [current model](ENGINE.md) starts with the [opening accounts](inputs/OPENING.md), with all optional proposals off. It follows investment, monthly production and settlement for 25 years.
+What could Iraq produce and improve, who could use it and what would people have time to do?
 
 From the repository root run `python3 -B national` and open `national/output/iraq/index.html`. Python 3.13 needs no packages, network, database or external projects for this comparison. The full build uses four workers by default. Use `--jobs 1` to reduce memory use.
+
+**Test the 20% premise** compares the same productive capability under different ownership, provision and work rules. The [physical experiment](PURPOSE.md) tests whether competitive orders can pay for replacement, how much effort remains and what new opportunities the proceeds could fund. Its 100 people are hypothetical. Use `python3 -B national --purpose` for one path. The full grid is in `possibilities.csv`.
+
+**Iraq programmes** starts with the [opening accounts](inputs/OPENING.md) and follows monthly production and settlement for 25 years. The [programme model](ENGINE.md) tracks partial cash and service outcomes separately from the physical experiment. The reader also compares each group's cash after the basket with continuation through the selected year.
 
 | In the reader | What to compare |
 | --- | --- |

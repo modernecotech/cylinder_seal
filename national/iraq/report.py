@@ -8,6 +8,7 @@ from itertools import product
 from pathlib import Path
 
 from iraq import DESIGN, FUTURES, PLANS, run
+from iraq import possibilities
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output" / "iraq"
@@ -20,7 +21,7 @@ FIELDS = """year population service_funded service_powered service_unfunded_m se
  revenue debt fx exports new_net_fx_m recurring_fx_m digital_exports_m substitution_m
  committed lapsed household_gap worst_group group_margin_usd worst_area area_change_usd
  ai_displaced ai_shorter ai_cost employment reliability water_fulfilled
- income price_index real_income low_cash low_basket low_real low_margin distribution_usd
+ income price_index real_income low_cash low_basket low_real low_margin distribution_usd joint_access
  equipment_local equipment_price equipment_saving_m equipment_renewal_m equipment_idle
  equipment_rival active_capital_m capital_per_person repaired clearances places
  food_saved cultural_visits paid_care_places bill_relief fees""".split()
@@ -39,8 +40,13 @@ def evaluate(case):
     bids = {}
     for row in result["applications"]:
         bids.setdefault(row["year"], []).append([row[k] for k in BID])
+    groups = {}
+    for h in result["households"]:
+        if h["people"]:
+            groups.setdefault(h["year"], {})[h["group"]] = h["cash_after_basket_usd"]
     years = [
-        {k: row[k] for k in FIELDS} | dict(bids=bids.get(row["year"], []))
+        {k: row[k] for k in FIELDS}
+        | dict(bids=bids.get(row["year"], []), groups=groups[row["year"]])
         for row in result["annual"]
     ]
     return dict(case=case, years=years)
@@ -54,13 +60,17 @@ def write_csv(path, rows):
 
 
 def render(folder, cases):
+    experiment = possibilities.report(folder, write_csv)
     content = json.dumps(
-        {"design": DESIGN, "runs": cases},
+        {"design": DESIGN, "runs": cases, "experiment": experiment},
         ensure_ascii=False,
         separators=(",", ":"),
         allow_nan=False,
     )
     template = (HERE / "reader.html").read_text(encoding="utf-8")
+    template = template.replace(
+        "__EXPERIMENT__", (HERE / "purpose.html").read_text(encoding="utf-8")
+    )
     (folder / "index.html").write_text(
         template.replace("__RESULTS__", content.replace("<", "\\u003c")), encoding="utf-8"
     )
@@ -88,7 +98,7 @@ def build(jobs, folder=OUTPUT):
     render(folder, cases)
     manifest = {
         name: sha256((folder / name).read_bytes()).hexdigest()
-        for name in ("index.html", "annual.csv", "orders.csv")
+        for name in ("index.html", "annual.csv", "orders.csv", "possibilities.csv")
     }
     (folder / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{len(grid)} paths, {len(annual)} annual or infeasible records, {len(orders)} bids")
