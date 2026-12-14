@@ -1,0 +1,100 @@
+@page {size:A4; margin:20mm 19mm 19mm;
+  @top-left {content:"CYLINDER SEAL      /      IRAQ";font: bold 8.2pt 'Liberation Sans'; color:#146460;letter-spacing:1.2px}
+  @top-right {content:"BOOKTITLE";font:8.2pt 'Liberation Sans';letter-spacing:.7px;color:#456562}
+  @bottom-left {content:"Independent research    /    December 2026";font:8.4pt 'Liberation Sans';color:#49635f}
+  @bottom-right {content:counter(page,decimal-leading-zero);font:bold 10pt 'Liberation Sans';color:#146460}}
+@page:first {margin:0;@top-left{content:none}@top-right{content:none}@bottom-right{content:none}@bottom-left{content:none}}
+body{margin:0;font:11.6pt/1.38 'Liberation Serif','Noto Naskh Arabic',serif;color:#193737}
+section{break-before:page;border-top:1.45pt solid #185d5c}
+.kicker{font: bold 8.7pt 'Liberation Sans';letter-spacing:1.3px;text-transform:uppercase;color:#985112;margin:6.1mm 0 2.9mm}
+h1,h2{font: bold 24pt/1.07 'Liberation Serif';letter-spacing:-.4px;color:#0c4041;margin:0 0 5.5mm}
+p{margin:0 0 3.15mm;orphans:2;widows:2}strong{color:#083f40}
+li{margin:0 0 2mm}li::marker{color:#a56024;font-weight:bold}ol,ul{margin:2mm 0 4mm 0;padding-left:6mm}
+a{color:#126660;text-decoration:underline;text-underline-offset:2px}
+table{width:100%;border-collapse:collapse;break-inside:avoid;margin:4.1mm 0 4.8mm;font:9.65pt/1.28 'Liberation Sans','DejaVu Sans'}
+td,th{padding:1.8mm 2.2mm;vertical-align:top;border-bottom:.5pt solid #b0c6bf;text-align:left}
+th{background:#10494b;color:white;vertical-align:middle;}
+tbody tr:nth-of-type(even){background:#edf4f0}
+section table strong{font-weight:700}td:first-child{color:#124d4e}
+section.has-two table td:first-child{width:31%}
+section.has-two:not(.toc) table td:first-child{font-weight:bold}
+section.toc td{padding:1.95mm 2.2mm}
+section.toc a{font-weight:600;text-decoration:none}
+section.toc td a:after{content:"   "target-counter(attr(href),page);color:#985112}
+section.toc td a{line-height:1.35}
+section.arabic{font:13.1pt/1.61 'Noto Naskh Arabic';text-align:right;direction:rtl}
+.arabic h2{font:bold 23pt 'Noto Naskh Arabic';letter-spacing:0}
+.arabic ul{padding-right:7mm}
+.arabic .kicker{direction:ltr;text-align:left}
+#cylinder-seal p:nth-of-type(1){font:bold 16pt/1.23 'Liberation Serif'}
+#cylinder-seal p:nth-of-type(3){font:9.3pt/1.45 'Liberation Sans','Noto Naskh Arabic';margin:5mm 0}
+#cylinder-seal li{margin:0 0 3mm}
+#earlier-illustrations table{table-layout:fixed} #earlier-illustrations td:first-child{width:50%!important}
+#earlier-illustrations img{display:block;max-width:100%;max-height:43mm;margin:auto}
+#earlier-illustrations p img{display:block;max-height:83mm;max-width:100%;margin:2mm auto}
+#exploring-the-results img{display:block;max-height:94mm;max-width:100%;margin:2mm auto}
+#exploring-the-results ol{font-size:10.8pt}
+section#exploring-the-results, section#earlier-illustrations{font-size:10.7pt;line-height:1.29}
+#customers-and-foreign-earnings{font-size:11.2pt;line-height:1.32}
+#customers-and-foreign-earnings th,#customers-and-foreign-earnings td{padding-top:1.45mm;padding-bottom:1.45mm}
+#earlier-illustrations p img[src$='7788.png']{max-height:59mm}
+#earlier-illustrations p img[src$='overview.png']{max-height:96mm}
+#earlier-illustrations p{margin-bottom:2.4mm}
+.toc td{font-size:9.4pt}
+.toc td a:after{content:" "target-counter(attr(href),page)}
+.front{height:297mm;box-sizing:border-box;padding:21mm 22mm 13mm;background:#0c393b;color:#fcfaf0;position:relative}
+.front .ed{font:bold 9pt 'Liberation Sans';letter-spacing:1.5px;color:#fac58c;border-top:1.25pt solid #bc8750;padding-top:5mm}
+.front .name{font:normal 47pt 'Liberation Serif';letter-spacing:-.9px;margin:18mm 0 0}
+.front .ar{font:25pt 'Noto Naskh Arabic';color:#fad3a5;direction:rtl;text-align:left}
+.front .topic{margin:8mm 0 0;font:21pt/1.22 'Liberation Serif';max-width:149mm}
+.front .line{margin:7mm 0 9mm;font:13pt/1.45 'Liberation Sans';color:#daebe5}
+.front .image{width:119mm;padding:4mm 6mm;background:white;box-sizing:border-box}
+.front .image img{display:block;width:100%}
+.front .end{position:absolute;bottom:18mm;left:22mm;right:22mm;border-top:.7pt solid #82aca8;padding-top:4mm;font:9pt 'Liberation Sans';letter-spacing:1px;color:#f9d5b1}
+
+section.arabic{font-size:12.5pt;line-height:1.43}
+section#cylinder-seal{font-size:11.35pt;line-height:1.31}
+section#cylinder-seal li{margin-bottom:2mm}
+section#construction-materials-and-existing-industrial-plants td, section#what-iraq-could-recover-and-use-again td,section#what-happens-when-equipment-wears-out td{padding-top:1.22mm;padding-bottom:1.22mm}
+section#what-happens-when-equipment-wears-out table:first-of-type td:first-child{width:60%}
+section.toc td:first-child{width:24%}
+section.toc td{padding-top:2.3mm;padding-bottom:2.3mm;font-size:9.8pt}
+section.toc td a:after{content:" "target-counter(attr(href),page);font-size:9pt}
+section.toc td:first-child{font-weight:700}
+
+section#guide-to-the-study td {padding-top:1.65mm;padding-bottom:1.65mm;font-size:9.4pt}
+section#the-first-decisions-in-a-sustainable-transition td {padding-top:1.5mm;padding-bottom:1.5mm}
+section.companion {font-size:12.2pt;line-height:1.43}
+section.companion table {font-size:10.2pt}
+.companion .kicker {margin-bottom:5mm}
+section.companion h2 {font-size:25pt;margin-bottom:6mm}
+section.appendix {font-size:11.4pt;line-height:1.38}
+section.appendix table {font-size:9.8pt}
+section.appendix td,section.appendix th {padding:1.65mm 2mm}
+section.appendix td:not(:first-child),section.appendix th:not(:first-child){text-align:right}
+section.toc table{margin-top:5mm}
+section.toc td {line-height:1.32}
+section.toc td:first-child {width:22%}
+h2{bookmark-level:1}
+.front .name{bookmark-level:1;bookmark-label:content()}
+.kicker a{color:inherit;text-decoration:none}
+figure{margin:7mm 0 8mm;font-family:'Liberation Sans';font-size:10pt}
+figcaption{font-size:10.4pt;font-weight:700;color:#154b4e;margin-bottom:4mm}
+.series{display:flex;align-items:center;margin:3mm 0}
+.label{width:46mm}
+.track{background:#e3ebe4;width:100mm}
+.bar{height:5mm;background:#137471}
+.highlight{background:#b36024}
+.reading{flex-grow:1;text-align:right;font-weight:700}
+.caption{font:9.5pt/1.43 'Liberation Sans'; color:#475e5a;margin:5mm 0}
+section#the-transition-handbook p:first-of-type{font-size:16pt;line-height:1.25}
+section#the-transition-handbook {font-size:12pt}
+section.compact {font-size:11.1pt;line-height:1.32}
+section.compact table {font-size:9.5pt}
+section.compact td,section.compact th {padding:1.4mm 1.8mm}
+
+.front .links {position:absolute;bottom:39mm;left:22mm;font:10pt 'Liberation Sans','Noto Naskh Arabic';color:#f6e7d5}
+.front .links a {color:#f6e7d5}
+.front .links a[lang="ar"] {font-size:13pt}
+
+#contents td, #investment-and-public-decisions td, #local-decisions-and-evidence td {padding-top:1.85mm;padding-bottom:1.85mm}

@@ -7,6 +7,10 @@ Cylinder Seal
 
 [Guide to the study](#guide-to-the-study) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [The figures to 2050](#one-possible-path-to-2050) · [The proposed first study](#a-neighbourhood-study-in-samawah)
 
+**Read the complete books** · [Iraq’s national economic study](Cylinder_Seal_Iraq_Economic_Study.pdf) · [The transition handbook](Cylinder_Seal_Iraq_Transition_Handbook.pdf)
+
+[When oil income falls, the population grows and AI changes work](#when-oil-income-falls-and-work-changes)
+
 ![A cylinder seal alongside the impression it leaves](cylinder_seal_diagram.jpeg)
 
 Imagine an Iraqi factory that learns to make the same air conditioners in half the working time. Families might pay less to cool their homes. Staff might work shorter weeks on the same pay. The owners might keep the saving, expand production or win orders abroad. Some workers might lose their livelihoods. The invention alone tells us very little about which of these things will happen.
@@ -35,6 +39,8 @@ These are results of experiments. Their purpose is to reveal which decisions mat
 
 يفترض أحد التمارين إمكان تلبية الاحتياجات الأساسية باستخدام خُمس ساعات العمل المتاحة. والغرض منه بحث كيفية ضمان حصول الناس على احتياجاتهم إذا قلّ اعتماد الإنتاج على العمل البشري. ويبقى مدى إمكان تحقيق ذلك في العراق سؤالاً مفتوحاً.
 
+إذا انخفضت عائدات النفط بنسبة ٢٠٪ وارتفع عدد السكان من ٤٧٫٨ إلى ٦٤٫٥ مليون نسمة، فإن نصيب الفرد من هذه العائدات ينخفض بنحو ٤١٪. ويدرس هذا الكتاب كيف يمكن تمويل دخل مؤقت وتدريب مدفوع الأجر عندما تُلغي الأتمتة والذكاء الاصطناعي بعض الوظائف في الوقت نفسه.
+
 **أربع نتائج تستحق الدراسة**
 
 - عند ثبات عدد السكان عند نحو ٦٤٫٥ مليون نسمة في عام ٢٠٥٠، يختلف عدد المساكن الجديدة التي يجري بناؤها بنحو ٤٫٤ ملايين مسكن بين افتراضين لمتوسط حجم الأسرة.
@@ -60,6 +66,9 @@ Guide to the study
 | Prosperity | [A better living standard](#a-better-living-standard) · [Which economic arrangements should Iraq compare?](#which-economic-arrangements-should-iraq-compare) · [What a guarantee would mean for a family](#what-a-guarantee-would-mean-for-a-family) |
 | Iraq today | [The Iraqi starting point](#the-iraqi-starting-point) · [A budget decision in a year of weaker oil income](#a-budget-decision-in-a-year-of-weaker-oil-income) · [Six tests of economic independence](#six-tests-of-economic-independence) |
 | Prices and evidence | [Three economic experiments](#three-economic-experiments) |
+| Oil, people and work | [When oil income falls and work changes](#when-oil-income-falls-and-work-changes) · [Three pressures in the same experiment](#three-pressures-in-the-same-experiment) · [Which commitment fails first?](#which-commitment-fails-first) |
+| Jobs and incomes | [What the employment figures can tell us](#what-the-employment-figures-can-tell-us) · [A harder test for a million existing jobs](#a-harder-test-for-a-million-existing-jobs) · [Paying people through the change](#paying-people-through-the-change) |
+| Transition decisions | [When a transition can pay its way](#when-a-transition-can-pay-its-way) · [What if employers lose orders in 2034?](#what-if-employers-lose-orders-in-2034) · [The first decisions in a sustainable transition](#the-first-decisions-in-a-sustainable-transition) |
 | Households | [Population and housing](#population-and-housing) · [What households could buy](#what-households-could-buy) · [What public service spending could provide](#what-public-service-spending-could-provide) |
 |  | [Homes, education and healthcare](#homes-education-and-healthcare) · [Transport, workplaces and public space](#transport-workplaces-and-public-space) |
 | The scale of change | [One possible path to 2050](#one-possible-path-to-2050) |
@@ -261,6 +270,191 @@ The project examines the same ambition at three different scales. The first asks
 A separate comparison gives the annual and monthly studies the same population and household assumptions through 2050. Their budgets and prices still differ. The community exercise measures work, physical goods and units of foreign currency. **Keep the three sets of totals separate.**
 
 **Reading the dollars.** Annual results here use constant 2026 US dollars. We take the original 2024 prices and apply 4% twice, a factor of 1.0816. At an assumed 4% annual inflation thereafter, the same purchase costing $100 in 2026 would cost $256.33 in 2050. Changing how prices are displayed changes no physical output. The inflation rate is an illustration.
+
+When oil income falls and work changes
+--------------------------------------
+
+**Who will pay for a young person’s first job, a parent’s retraining and a grandparent’s care if oil earns less at the same time?** The answer cannot depend on a future dividend arriving in time for this month’s bills.
+
+Start with a simple measure of the pressure. Suppose the country receives 100 units of oil income in 2026, when the study assumes 47.82 million residents. It receives 80 units in 2050. Where births fall 1% each year, the population still reaches 64.49 million. Oil income per person falls to **59.3% of its opening level**. A 20% loss of total receipts becomes a 40.7% fall per person.
+
+| What changes by 2050? | Residents, millions | Oil income per person if the opening level was 100 |
+| --- | ---: | ---: |
+| Oil receipts fall 20%, population unchanged | 47.82 | 80.0 |
+| Population grows, total receipts unchanged | 64.49 | 74.1 |
+| Both changes together | 64.49 | 59.3 |
+| Same fall in receipts, earlier high population comparison | 73.77 | 51.9 |
+
+These are ratios of purchasing power at constant prices. They describe the resources available to a country, before any allocation to households. The calculation divides the change in total receipts by the change in population. Adding percentage losses would give the wrong result.
+
+**Now consider a family.** A parent loses a clerical position. Their daughter finishes college just as local firms stop recruiting assistants. A hospital still needs people to arrange follow-up visits, but the governorate cannot promise a salary without a funded contract. A certificate alone will solve none of those three problems.
+
+Iraq could use the same technology to reduce the family’s bills, give staff more time and improve care. Doing so requires choices about working hours, prices, ownership, paid training and the public obligations that can still be met during a downturn. The next comparisons put dates and costs against those choices.
+
+Three pressures in the same experiment
+--------------------------------------
+
+The study follows **108 combinations from 2027 to 2050**. Each uses the same mix of investments in local production, repairs, energy, care and other services. Changes in population, oil and the use of artificial intelligence enter the same monthly accounts. A second decision concerns how much future construction to give up for current services.
+
+| Choice | Alternatives examined |
+| --- | --- |
+| Population | Hold the total flat or let it reach 59.66, 60.55, 64.49, 67.33 or 73.77 million. Each path includes its own age composition. |
+| Oil | Keep the reference conditions, or cut either the price or the volume by 20% from 2030 through 2050. |
+| Artificial intelligence, or AI | Set the potential reach of assistance at zero, 32% or 80% of employment before allowing for type of work, cost, equipment and electricity. |
+| Services | Keep the original allowance or redirect up to 15% of eligible ordinary works towards a per-person service target. |
+
+The programme proposes up to $2 billion of new orders each year. It awards no additional resident ownership share in these tests. Keeping that choice fixed rules out using a hoped-for dividend to close a gap. Amounts use the **programme’s own constant dollars**. The wider annual production study uses separate 2026 prices and a different oil path.
+
+**The warning emerges early.** All 72 combinations with weaker oil first record unpaid public obligations in 2034. The other 36 avoid them through 2050. This reflects common rules for revenue, spending and financing. A different borrowing limit or expenditure response could change the year. Counting cases gives no probability for Iraq.
+
+The service choice matters, but it cannot repair a large loss of revenue by itself. The experiment also covers only seven kinds of AI-assisted work. Treating an 80% reach assumption as the loss of 80% of jobs would misrepresent both the calculation and the labour market.
+
+Which commitment fails first?
+-----------------------------
+
+Follow the case with births falling 1% annually, a 20% oil price cut from 2030, wider AI use and the option to redirect up to 15% of eligible works. The first missed public payment comes while the model can still meet its service target. Later the country also loses the ability to pay for some imports.
+
+| Year | Unpaid bills at year end | Annual service shortfall | Foreign reserves at year end | Imports turned away that year |
+| --- | ---: | ---: | ---: | ---: |
+| 2029 | 0 | 0 | 118.69 | 0 |
+| 2030 | 0 | 0 | 105.29 | 0 |
+| 2033 | 0 | 0 | 65.66 | 0 |
+| 2034 | 8.22 | 0 | 52.61 | 0 |
+| 2035 | 21.15 | 0 | 39.66 | 0 |
+| 2037 | 47.93 | 0.07 | 13.83 | 0 |
+| 2038 | 61.80 | 0.28 | 0.90 | 0 |
+| 2039 | 75.97 | 0.48 | 0 | 12.07 |
+| 2040 | 90.46 | 0.68 | 0 | 13.00 |
+| 2050 | 252.99 | 3.03 | 0 | 13.00 |
+
+All figures are billions of constant programme dollars. An unpaid invoice is an obligation already incurred. The service shortfall is the difference between a target and the money paid that year. The same overdue invoice may remain in several year-end balances. Never add those balances across years.
+
+**What should happen before the first missed payment?** Establish a calendar of salaries, pensions, supplier bills and foreign purchases. Protect service continuity and the maintenance needed to deliver it. Reconsider unstarted capital works and obtain firm funding terms while there is still a choice.
+
+These results show the consequences of letting the original financing rules continue unchecked. Actual decisions should begin much earlier. The foreign balances belong to an illustrative programme and give no instruction to the central bank to spend its reserves.
+
+What the employment figures can tell us
+---------------------------------------
+
+Take the same population path and service rule. Change one assumption at a time. The table shows the 2050 position. Purchasing power is annual lower-income purchasing power per resident in constant programme dollars. Displacement is measured in the annual work of full-time staff.
+
+| Oil conditions | Potential AI reach | Employment, millions | Work displaced by AI | Purchasing power | Electricity demand met |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reference | 0% | 13.174 | 0 | $829.18 | 71.1% |
+| Reference | 80% | 13.173 | 897 | $829.14 | 71.1% |
+| Lower price | 0% | 12.771 | 0 | $758.80 | 70.9% |
+| Lower price | 32% | 12.771 | 362 | $758.78 | 70.9% |
+| Lower price | 80% | 12.771 | 904 | $758.76 | 70.9% |
+| Lower volume | 80% | 12.771 | 613 | $758.77 | 67.3% |
+
+The lower price case with wider AI use has about 403,000 fewer jobs than its reference counterpart. Most of that difference is associated with the oil shock and its effects on demand and financing. The calculation assigns only 12% of net time saved to displacement. Adoption can also retreat when firms cannot operate the equipment.
+
+**An annual loss of work is different from a count of named people dismissed.** In the lower price case the AI figure reaches 12,194 full-time equivalents in 2031 and falls to 904 in 2050. Those observations cannot be added to count unique workers. A fall in the measure could reflect failed equipment or fewer users.
+
+The [International Labour Organization’s study of occupational exposure](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure) distinguishes changes to tasks from the disappearance of whole occupations. The seven activities here leave out much industrial automation. A separate, deliberately severe employment exercise follows.
+
+A harder test for a million existing jobs
+-----------------------------------------
+
+Imagine a group of private employers with one million existing full-time jobs. Each year for ten years, AI takes over office tasks equal to 15,000 jobs and machines take over production tasks equal to another 10,000. Supervision, error correction, maintenance and training still require 5,000. **The net saving each year equals 20,000 additional full-time workloads.**
+
+Each year affects a different group. To keep the arithmetic clear we assume all changes persist through year ten. Compare two agreements. Employers could remove every post released. Alternatively they could retain one quarter of the time as shorter hours on unchanged pay, reassign another quarter and remove half the posts.
+
+| Annual change for each new group | Remove all released posts | Share time and reassign work |
+| --- | ---: | ---: |
+| Full-time workloads released | 20,000 | 20,000 |
+| Time returned to staff on full pay | 0 | 5,000 |
+| New duties within the firm | 0 | 5,000 |
+| Existing posts ended | 20,000 | 10,000 |
+| Annual wages removed, billion dinars | 240 | 120 |
+| Equipment and support, billion dinars | 60 | 60 |
+| Employer saving before worker support, billion dinars | 180 | 60 |
+
+The illustration uses a constant annual wage of 12 million dinars at 2026 prices. The cost of equipment includes finance, upkeep, replacement and imported services. The 5,000 workloads returned to staff could give 50,000 people a 36-hour week in place of 40 hours. Another 5,000 people could take on repairs, quality improvement or customer support.
+
+After ten rounds, employers would have ended 200,000 or 100,000 original posts. Those numbers describe this invented group. They tell us nothing certain about Iraqi redundancy rates. The next question is what happens to the people leaving, the applicants behind them and the bills still due at home.
+
+Paying people through the change
+--------------------------------
+
+Continue with the agreement that ends 10,000 posts a year. Each person leaving receives six million dinars of income support over the first year and a training allowance costing 1.2 million. Assume 60% enter steady employment at the start of the next year. Those still waiting receive another six million a year for as long as they remain without work in this ten-year exercise.
+
+There are no assumed later placements among those still waiting. That harsh assumption makes the long-term obligation visible. The employers pool their recurring savings. All amounts below are **billions of dinars at 2026 prices**, except the number of people.
+
+| Year | People awaiting work including new leavers | Employer savings | Income support | Training | Annual balance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 10,000 | 60 | 60 | 12 | −12 |
+| 2 | 14,000 | 120 | 84 | 12 | +24 |
+| 3 | 18,000 | 180 | 108 | 12 | +60 |
+| 5 | 26,000 | 300 | 156 | 12 | +132 |
+| 10 | 46,000 | 600 | 276 | 12 | +312 |
+
+**There is a financing gap before there is a surplus.** The first group needs 72 billion. An employer association could deposit the first year’s payments in advance and recover its contribution as savings arrive. The 12 billion shortfall is the annual minimum. The cash needed on the first day could be much higher. No government rescue is assumed.
+
+By year ten, 54,000 have found work. If their new wages are 90% of their former pay, the 100,000 leavers together still lose **340.8 billion dinars of annual income** after support. A positive balance for the fund can coexist with a serious loss for families.
+
+A scheme that closes in year ten still owes people a decision about year eleven. Require a funded plan for those waiting, failed employers and new entrants before starting another round.
+
+When a transition can pay its way
+---------------------------------
+
+The agreement depends on two things going right. The employer must actually save money and another employer must actually hire. Try weakening both. The comparison again covers ten annual groups, with 10,000 people leaving in each. The training bill remains 12 billion dinars a year.
+
+| In year ten | Central exercise | Fewer vacancies | Lower savings | Both pressures |
+| --- | ---: | ---: | ---: | ---: |
+| Enter steady work after one year | 60% | 20% | 60% | 20% |
+| People still waiting | 46,000 | 82,000 | 46,000 | 82,000 |
+| Recurring savings, billion dinars | 600 | 600 | 300 | 300 |
+| Support and training, billion dinars | 288 | 504 | 288 | 504 |
+| Annual balance, billion dinars | +312 | +96 | +12 | −204 |
+
+With both pressures, even the tenth year leaves a shortfall. Raising the price of imported equipment, poorer reliability or delayed customer payments could erode the savings. A fall in oil income could also reduce the orders that create vacancies.
+
+**Before the next group moves**, require evidence of recurring savings after all costs, written offers of work, a reserve for missed payments and an independent record of earnings after placement. A course completion alone earns no credit as a hire. Include trainees who leave, people who cannot travel and employers that close.
+
+If the money falls short, protect support already promised. Reduce the pace of new installations, negotiate a larger employer contribution, offer voluntary shorter schedules or secure an explicit, costed public appropriation. State whose investment or spending the appropriation would displace. Stop new commitments if none of these choices works.
+
+A longer-term gain should appear in lower living costs, better goods and services, more control of time and durable productive assets. Test those outcomes alongside the closing cash balance. The household and the public budget can have different answers.
+
+What if employers lose orders in 2034?
+--------------------------------------
+
+Suppose the ten-year agreement starts in 2030, as oil receipts fall. The first four years follow the central employment exercise. Employers retain the full balance of **168 billion dinars** after covering the initial shortfall. Meanwhile the population grows and, in the separate public accounts, unpaid bills appear in 2034.
+
+Now assume customers delay orders. From 2034 each group of installations saves only 30 billion dinars a year, including earlier installations. Just 20% of the previous year’s leavers find steady work. Existing placements hold. This is an additional stress assumption. The national accounts do not estimate how individual employers would respond.
+
+| If installations continue | People waiting | Annual balance | Cumulative balance |
+| --- | ---: | ---: | ---: |
+| 2033 | 22,000 | +96 | +168 |
+| 2034 | 30,000 | −42 | +126 |
+| 2035 | 38,000 | −60 | +66 |
+| 2036 | 46,000 | −78 | −12 |
+| 2037 | 54,000 | −96 | −108 |
+| 2038 | 62,000 | −114 | −222 |
+| 2039 | 70,000 | −132 | −354 |
+
+Balances are billions of dinars at 2026 prices before interest and administration. Negative cumulative amounts are unfunded commitments. From 2036 the original promise cannot be kept without an additional source of money. The public budget faces its own shortfall.
+
+**What if new installations pause in 2034?** Four groups continue to save 120 billion dinars a year in total. Of the 40,000 people who left, 20,000 have found work. Support for the other 20,000 costs 120 billion a year. No new course starts. The fund preserves its 168 billion cushion while existing equipment keeps working.
+
+Pausing protects existing promises in this example. It also delays productivity gains and leaves 20,000 people needing better options. Seek new customers, test redeployment and reopen the decision when there is evidence to fund the next group.
+
+The first decisions in a sustainable transition
+-----------------------------------------------
+
+**The immediate decision for Iraq is how to finance change while keeping livelihoods secure.** A government can buy equipment quickly. Reliable replacement incomes, capable suppliers and repeat customers take longer. Agree on the obligations that survive a bad year before offering a new benefit.
+
+| When to act | Who takes the lead | Evidence needed for the next decision |
+| --- | --- | --- |
+| Before contracts are signed | Finance officials, governorates and service operators | An affordable schedule of existing bills, essential services and maintenance under both oil shocks. Identify every foreign payment and the date it falls due. |
+| Before work changes | Employers, staff representatives and training providers | A register of affected roles, agreed pay and hours, funded income protection and vacancies with wages and starting dates. Include young applicants. |
+| First 90 days | Municipal purchaser, bank and independent reviewer | Compare one repair or cooling contract with the existing service. Check household bills, hours saved, staff pay, imported inputs and supplier payment dates. |
+| After six and twelve months | Employers and an independent survey team | Track the same workers and applicants. Publish earnings after travel and care costs, repeat employment, abandoned applications and voluntary changes in hours. |
+| Each budget year | Finance and planning authorities with public oversight | Publish arrears, the cost of commitments beyond the year, service quality per resident and net foreign receipts. Reprice the programme before admitting another group. |
+
+**What should expand?** Begin with firms that can show a paying buyer, an affordable bill for the customer and work for the people affected. A food processor with a verified cold chain, a supplier rebuilding imported equipment and an exporter providing after-sales service are three candidates. Check their real costs and demand locally.
+
+No national commitment follows from one good trial. A district with fewer employers may need transport, paid care or a different service first. A programme deserves to grow when the least secure households can use more of what they need and the next year’s obligations can still be paid.
 
 Population and housing
 ----------------------
