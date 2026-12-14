@@ -68,7 +68,9 @@ def scope(changed):
     affected = set()
     for name in changed:
         path = Path(name)
-        if path.suffix == ".md" or name.startswith("archive/2026-12-14/"):
+        if path.suffix == ".md" or name.startswith("archive/2026-12-14/") or name in (
+            ".github/workflows/prototypes.yml","scripts/check_migrations.sh","scripts/check_bindings.sh"
+        ):
             continue
         if name.startswith("national/") and len(path.parts) > 2 and path.parts[1] in studies:
             affected.add(path.parts[1])

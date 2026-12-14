@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler libxkbcommon-dev libwayland-dev
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler libxkbcommon-dev libwayland-dev libfontconfig1-dev
       - run: cargo check --locked --workspace
       - run: cargo test --locked -p cbi-dashboard --test fixture_inventory --test integration_dashboard --test route_integration
   android-and-bindings:

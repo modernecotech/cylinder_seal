@@ -1,0 +1,3 @@
+# Match libcs_mobile_core.so from the Cargo cdylib target.
+[bindings.kotlin]
+cdylib_name = "cs_mobile_core"

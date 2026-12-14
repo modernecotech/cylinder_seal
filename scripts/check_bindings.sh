@@ -11,10 +11,10 @@ protoc --proto_path=proto --descriptor_set_out="$work/protocol.pb" proto/chain_s
 test -s "$work/protocol.pb"
 udl=crates/cs-mobile-core/src/cs_mobile_core.udl
 for language in kotlin swift; do
-    cargo run --quiet --locked -p cs-mobile-core --bin uniffi-bindgen -- generate "$udl" --language "$language" --out-dir "$work" --no-format
+    cargo run --quiet --locked -p cs-mobile-core --bin uniffi-bindgen -- generate "$udl" --config crates/cs-mobile-core/uniffi.toml --language "$language" --out-dir "$work" --no-format
 done
 file=uniffi/cs_mobile_core/cs_mobile_core.kt
-diff -q "android/core/core-ffi/src/main/kotlin/$file" "$work/$file"
+diff -u "android/core/core-ffi/src/main/kotlin/$file" "$work/$file"
 test -s "$work/cs_mobile_core.swift"
 test -s "$work/cs_mobile_coreFFI.h"
 echo "Protocol, Kotlin and Swift generation complete"
