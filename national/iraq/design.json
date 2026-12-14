@@ -1,0 +1,33 @@
+{
+  "plans": {
+    "continuation": {},
+    "repair": {"repair": 35, "water": 25, "grid": 20, "roof": 20},
+    "domestic": {"water": 15, "desal": 15, "crops": 15, "solar": 15, "gas": 10, "grid": 10, "battery": 10, "care": 10},
+    "export": {"college": 20, "digital": 35, "tourism": 35, "customs": 10},
+    "integrated": {"water": 12, "desal": 6, "crops": 8, "roof": 10, "repair": 12, "solar": 10, "grid": 8, "gas": 6, "college": 6, "digital": 8, "tourism": 8, "care": 6}
+  },
+  "futures": {
+    "reference": {},
+    "oil-price": {"price": 0.8},
+    "oil-volume": {"volume": 0.8},
+    "hot-drought": {"inflow": 0.65, "heat": 1.32},
+    "export-loss": {"visitors": 0.4, "expiry": 2032},
+    "combined": {"price": 0.9, "volume": 0.9, "inflow": 0.65, "heat": 1.32, "visitors": 0.4, "expiry": 2032}
+  },
+  "start": 2030,
+  "annual_basket_usd_resident": 2000,
+  "annual_budget_m": 2000,
+  "service_reserve": 0.35,
+  "import_cap_m": 750,
+  "oil_linked_power_share": 0.25,
+  "digital": {"opens": 2029, "expiry": 2043, "foreign_share": 0.4, "users_per_place": 20, "annual_competitor_gain": 0.03},
+  "repair": {"replacement_usd": 250, "annual_market_m": 120},
+  "water": {"availability": 0.9, "loss": 0.15, "kwh_m3": 4.5, "recovery": 0.45, "brine_limit_mm3": 400},
+  "desal": {
+    "id": "desal", "group": "systems", "product": "Coastal desalination", "customer": "utilities",
+    "skill": "plant technicians", "inputs": "pumps membranes disposal", "unit": "m3 delivered",
+    "units_m": 365000, "life_y": 15, "market_m": 1000, "import_share": 0.65, "build_jobs_m": 22,
+    "service_jobs_m": 0, "lab_h_m": 25, "training_y": 2, "fee_share": 0, "upkeep_share": 0.06,
+    "gwh_m": 0, "water_m3_m": 0, "mass_t_m": 100, "recovery": 0.4
+  }
+}

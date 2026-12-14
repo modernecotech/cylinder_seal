@@ -295,6 +295,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
             service_arrears_m=state["service_arrears"],
         )
     food_fx = food_loss * 320 / 1e6 - f["food_saved_t"] * 320 / 12e6
+    if "national" in p:
+        added_fx -= f["substitution"]
     imports = (
         (ai["renewal"] if month == 1 else 0)
         + (bop["goods_imports"] + bop["services_imports"]) * annual
@@ -307,6 +309,24 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     if projects:
         exports += projects["exports"] / 12
     other = (bop["primary"] + bop["secondary"]) * annual
+    denied = 0
+    if "national" in p:
+        # Protect already ordered plant, its spares, computing, extra food and
+        # service inputs. Only ordinary final imports can be turned away here.
+        exports += f["digital_exports"] / 12
+        available_fx = cash.fx + exports + other + funded_fx
+        protected = (
+            (plan["imports"] + f["operating_fx"] + ai["fx"] + city["rail_imports_usd"]/1e6) / 12
+            + (ai["renewal"] if month == 1 else 0) + max(0, food_fx)
+            + detail["service_paid_m"] * p["service_import_share"]
+        )
+        require(protected <= min(available_fx, imports) + 1e-6,
+                f"unfunded protected imports in {case['year']}-{month:02d}")
+        denied = max(0, imports - available_fx)
+        detail.update(import_orders_m=imports, denied_m=denied, protected_m=protected,
+                      substitution_m=f["substitution"]/12, digital_exports_m=f["digital_exports"]/12,
+                      oil_price=case["oil_price"], oil_volume=case["oil_volume"])
+        imports -= denied
     pay("export receipts", "external", "firms", exports)
     pay("imports", "firms", "external", imports)
     pay("other international income", "external", "firms", other)
@@ -354,6 +374,11 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         public += current
         gross_invest -= current + reduction
         va -= reduction
+    if "national" in p:
+        # A rejected final import removes equal amounts from supply and use.
+        private -= denied
+        require(private >= 0, "rationing exceeds ordinary private demand")
+        va += f["digital_exports"] / 12
     if facility:
         # Additional capital is final investment. Sales of servicing to firms are intermediate.
         additions = (

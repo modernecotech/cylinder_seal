@@ -1,5 +1,6 @@
 """Separate existing municipal claims and dated optional proposals."""
 
+from collections import Counter
 from dataclasses import dataclass
 from math import isfinite
 
@@ -58,3 +59,40 @@ def headroom(data, year=None):
     return data.g["investment"] - max(
         (r["rail_capital_usd"] + r.get("rail_renewal_usd", 0)) / 1e6 for r in rows
     )
+
+
+def initial(d):
+    debt = d.a["imf"]["debt_bn"] * 1000
+    h = d.a["household"]
+    ages = d.a["census"]["ages"]
+    work = sum(ages[1:]) * h["participation"] * (1 - h["unemployment"])
+    return {
+        "fund": Counter(),
+        "reserves": Counter(),
+        "damage": Counter(),
+        "operating": Counter(),
+        "performance": {},
+        "consumption_ratio": 1,
+        "equipment": {},
+        "receivable": 0,
+        "access": 1,
+        "wage_cover": 1,
+        "supplier": 1,
+        "hh_savings": d.p["household_savings_m"],
+        "bank_cash": d.p["bank_opening_m"],
+        "assets": [],
+        "training": [],
+        "loans": 0,
+        "fx": d.a["imf"]["reserves_bn"] * 1000,
+        "debt": debt,
+        "rate": d.g["interest"] / debt,
+        "arrears": 0,
+        "external_gap": 0,
+        "buffer": d.p["cash_buffer_m"],
+        "users": 0,
+        "employment": work,
+        "employment0": work,
+        "ages": ages,
+        "stock": 0,
+        "project_jobs": 0,
+    }

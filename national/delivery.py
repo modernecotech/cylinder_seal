@@ -55,6 +55,7 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
     # Maintenance of efficiency assets and pumping also require metered power.
     for k, s in sectors.items():
         s["process"] += s["installed"] * {
+            "desal": 0,
             "water": 0.08,
             "repair": 0.04,
             "pet": 0.11,
@@ -127,6 +128,9 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             )
         if k == "battery" and s["charge"]:
             limits[k] = min(limits[k], t["offpeak_gwh_y"] / s["charge"])
+        if k == "desal" and s["brine"]:
+            cap = d.p["national"]["water"]["brine_limit_mm3"]
+            limits[k] = min(limits[k], cap / s["brine"])
         if state["external_gap"] > 0 and s["operating_fx"] > 0:
             limits[k] = 0
     if state["external_gap"] > 0:
@@ -192,6 +196,12 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         # Cooling vintages already include it. Pump and motor savings stay fixed.
         effects["saving"] /= cooling
         effects["ai"] = scheduled("computing", ai["gwh"])
+        if "national" in d.p:
+            for field in ("desal", "brine", "intake", "pipe_loss"):
+                effects[field] = scheduled("desal", f[field])
+            # The pinned kernel takes a single supplemental supply. Separate
+            # the two streams again for reporting and verification below.
+            effects["reuse"] += effects["desal"]
         effects["process"] = sum(
             scheduled(k, s["process"]) for k, s in sectors.items()
         ) + scheduled("sorting", plan["sorting"])
@@ -214,6 +224,13 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             r["chain_gwh"] = scheduled("shade_chain", chain["power_gwh"]) / 12
             r["chain_water_mm3"] = chain["water_mm3"] / 12
         r["ai_gwh"] = effects["ai"] / 12
+        if "national" in d.p:
+            r["desal_gwh"] = scheduled("desal", sectors.get("desal", {}).get("process", 0)) / 12
+            for field in ("desal", "brine", "intake", "pipe_loss"):
+                r[field + "_mm3"] = effects[field] / 12
+            r["reused_mm3"] -= r["desal_mm3"]
+            require(abs(r["intake_mm3"] - r["brine_mm3"] - r["pipe_loss_mm3"]
+                        - r["desal_mm3"]) < 1e-6, "seawater balance")
         r["production_gwh"] = effects["process"] / 12
         r["essential_ratio"] = slot["essential"]
         r["essential_gwh"] = slot["essential_gwh"]

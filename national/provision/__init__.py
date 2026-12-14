@@ -6,8 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 if __package__ == "national.provision":
+    from ..engine.provision import coverage
     from ..releases import artifact, OUTPUT
 else:
+    from engine.provision import coverage
     from releases import artifact, OUTPUT
 
 ROOT = Path(__file__).resolve().parent
@@ -26,15 +28,6 @@ def checked(path):
     if sha256(data).hexdigest() != expected:
         raise ValueError(f"Input differs from development receipt: {path}")
     return data.decode()
-
-
-def coverage(basket, services, cash):
-    """Direct delivery first. Spend unrestricted cash only on the remainder."""
-    if basket <= 0 or min(services, cash) < 0:
-        raise ValueError("Expected a positive basket and non-negative provision")
-    direct = min(services, basket)
-    extra = min(cash, basket - direct)
-    return dict(direct=direct / basket, cash=extra / basket, covered=(direct + extra) / basket)
 
 
 def accounts(service_credit=1, *, settled=None):

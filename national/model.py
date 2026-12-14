@@ -3,7 +3,7 @@
 import csv
 import json
 from collections import Counter
-from math import isclose, isfinite
+from math import isfinite
 from pathlib import Path
 
 import continuity
@@ -11,9 +11,11 @@ import drivers
 import fiscal
 from delivery import deliver, settlement
 from finance import accounts
-from engine.opening import opening_city, headroom
+from engine.opening import opening_city, initial
+from engine.results import regions, tables
+from engine.validation import check, validate
 from industry import invest, locations
-from inputs.transition import check, require, validate_inputs
+from inputs.transition import require
 from people import advance, payoffs
 
 HERE = Path(__file__).resolve().parent
@@ -100,223 +102,7 @@ class Data:
         self.validate()
 
     def validate(self):
-        p, t = self.p, self.t
-        require(p["paths"].keys() <= p["scenarios"].keys(), "unknown scenario path")
-        for paths in p["paths"].values():
-            drivers.schedule(self, paths)
-        validate_inputs(self.sources, p, t, self.host, *([self.rail] if self.rail else []))
-        require(
-            set(self.sources)
-            >= {
-                "imf",
-                "cbi24",
-                "cbi25",
-                "cbi_report",
-                "household",
-                "energy",
-                "census",
-                "food",
-                "water",
-                "city",
-                "design",
-            },
-            "missing sources",
-        )
-        require(0 < t["kri_twh"] <= self.a["energy"]["kri_2024_upper_twh"], "KRI power ceiling")
-        require(0 < t["yield"] <= 1 and 0 <= t["grid_loss"] <= 1, "physical factors")
-        require(
-            all(0 < s[3] <= 1 and s[1] > 0 and s[0] > 0 for s in t["storage"].values()),
-            "storage parameters",
-        )
-        require(
-            len({r["area"] for r in self.areas}) == 18
-            and sum(r["residents"] for r in self.areas)
-            == sum(self.a["census"]["ages"])
-            == self.a["census"]["people"]
-            and sum(r["rural"] for r in self.areas) == self.a["census"]["rural"],
-            "census coverage",
-        )
-        require(
-            0
-            <= p["annual_ceiling_m"]
-            <= headroom(self),
-            "capital ceiling",
-        )
-        require(
-            isclose(sum(p["allocation"].values()), 1)
-            and isclose(sum(p["earlier_allocation"].values()), 1)
-            and isclose(sum(r[0] for r in p["tasks"].values()), 1),
-            "AI shares",
-        )
-        require(
-            0 <= p["contract_limit"] <= 1
-            and 0 <= p["commissioning"] <= 1
-            and min(p["household_savings_m"], p["bank_inflow_m"], p["bank_opening_m"]) >= 0,
-            "invalid funding",
-        )
-        require(0 <= p["reinvestment"] + p["reserve_share"] <= 1, "retention")
-        for name, weights in p["packages"].items():
-            require(
-                set(weights) <= self.industries.keys()
-                and (
-                    not weights or isclose(sum(weights.values()), 1) and min(weights.values()) >= 0
-                ),
-                name + " weights",
-            )
-        require(
-            0 < self.p["training_share"] + self.p["overlap_share"] + self.p["protection_share"] < 1,
-            "transition shares",
-        )
-        require(
-            all(
-                0 <= r["vulnerability"] <= 1 and r["residents"] >= r["rural"] >= 0
-                for r in self.areas
-            ),
-            "geography",
-        )
-        for r in self.industries.values():
-            require(
-                0 <= r["import_share"] <= 1
-                and 0 <= r["recovery"] <= 1
-                and r["market_m"] >= 0
-                and (r["life_y"] > 0 or r["id"] in ("roof", "pet", "hdpe", "battery")),
-                r["id"] + " industry inputs",
-            )
-        if not self.historical:
-            require(all(row["municipal_usd"] + row["rail_operations_usd"] <= self.g["services"] * 1e6
-                        for row in self.city.values()), "city service commitments exceed budget")
-            return
-        for year in range(2047, 2052):
-            row = self.city[year]
-            due = sum(
-                r["usd_m"]
-                for r in self.rail["renewals_by_operating_year"]
-                if r["year"] == year - 2038
-            )
-            for field, expected in [
-                ("rail_renewal_usd", due * 1e6),
-                ("rail_train_km", self.rail["annual_train_km"]),
-                ("rail_operations_usd", self.rail["annual_operations_usd_m"] * 1e6),
-            ]:
-                require(isclose(row[field], expected, abs_tol=1e-6), "rail lifecycle mismatch")
-        for row in self.city.values():
-            construction = row["year"] < 2039
-            capital = self.rail["installed_planning_usd_m"] * 1e6 / 12 if construction else 0
-            grid = 0 if construction else self.rail["annual_grid_gwh"]
-            require(
-                isclose(row["rail_capital_usd"], capital, rel_tol=0, abs_tol=0.01)
-                and isclose(row["rail_annual_grid_gwh"], grid, rel_tol=0, abs_tol=1e-6),
-                "Baghdad rail schedule differs from full costed network",
-            )
-            require(
-                row["metropolitan_option"] == "metro_12y" and row["district_option"] == "current",
-                "wrong Baghdad case",
-            )
-            require(
-                abs(
-                    row["source_public_cash_usd"]
-                    - row["removed_district_environmental_cash_usd"]
-                    + row["replacement_district_public_cash_usd"]
-                    - row["integrated_public_cash_usd"]
-                )
-                < 0.01,
-                "city overlap",
-            )
-
-
-def initial(d):
-    debt = d.a["imf"]["debt_bn"] * 1000
-    h = d.a["household"]
-    ages = d.a["census"]["ages"]
-    work = sum(ages[1:]) * h["participation"] * (1 - h["unemployment"])
-    return {
-        "fund": Counter(),
-        "reserves": Counter(),
-        "damage": Counter(),
-        "operating": Counter(),
-        "performance": {},
-        "consumption_ratio": 1,
-        "equipment": {},
-        "receivable": 0,
-        "access": 1,
-        "wage_cover": 1,
-        "supplier": 1,
-        "hh_savings": d.p["household_savings_m"],
-        "bank_cash": d.p["bank_opening_m"],
-        "assets": [],
-        "training": [],
-        "loans": 0,
-        "fx": d.a["imf"]["reserves_bn"] * 1000,
-        "debt": debt,
-        "rate": d.g["interest"] / debt,
-        "arrears": 0,
-        "external_gap": 0,
-        "buffer": d.p["cash_buffer_m"],
-        "users": 0,
-        "employment": work,
-        "employment0": work,
-        "ages": ages,
-        "stock": 0,
-        "project_jobs": 0,
-    }
-
-
-def regions(d, year, city, sectors, plan, cost, service, households):
-    rows = []
-    for r in d.areas:
-        name = r["area"]
-        part = r["residents"] / d.a["census"]["people"]
-        amount = Counter()
-        for k, s in sectors.items():
-            w = d.weights[k][name]
-            for key in (
-                "committed_m",
-                "jobs",
-                "install_jobs",
-                "tax",
-                "wash",
-                "water_saved",
-                "process",
-                "visit_power",
-                "saving",
-                "solar",
-                "worker",
-                "stock_t",
-            ):
-                amount[key] += w * s[key]
-        net = amount["jobs"] + amount["install_jobs"] - part * cost
-        rows.append(
-            {
-                "area": name,
-                "vulnerability": r["vulnerability"],
-                "account": r["account"],
-                "residents_2024": r["residents"],
-                "allocation_m": amount["committed_m"],
-                "net_jobs": net,
-                "service_transfer_m": part * service,
-                "regional_own_m": part * d.p["kri_local_revenue_m"] / d.kri
-                if r["account"] == "KRI"
-                else 0,
-                "contract_m": sum(d.weights[k][name] * s["contract"] for k, s in sectors.items()),
-                "incremental_tax_m": amount["tax"],
-                "water_change_mm3": amount["wash"] - amount["water_saved"],
-                "load_change_gwh": amount["process"] - amount["saving"] + amount["visit_power"],
-                "pv_gwh": amount["solar"],
-                "city_cash_m": city["integrated_public_cash_usd"] / 1e6 if name == "Baghdad" else 0,
-                "household_change_m": part * households
-                + net * d.p["wage_usd_y"] / 1e6
-                + amount["worker"],
-            }
-        )
-    require(
-        isclose(
-            sum(x["allocation_m"] for x in rows),
-            plan["capital"] + plan.get("extra_grid", 0),
-            abs_tol=1e-6,
-        ),
-        "geographic investment",
-    )
-    return rows
+        validate(self)
 
 
 def simulate(d, package, scenario, override=None, *, paths=None, windows=None, portfolio=None):
@@ -357,20 +143,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         continuity.validate(p["continuity"], d.industries, t["charge_usd_kwh"])
     state = initial(d)
     h = a["household"]
-    output = {
-        k: []
-        for k in (
-            "annual",
-            "regions",
-            "monthly",
-            "transactions",
-            "retirements",
-            "firms",
-            "applications",
-            "households",
-            "tasks",
-        )
-    }
+    output = tables()
     if "wallets" in p:
         from engine.wallets import Wallets
 
@@ -413,6 +186,10 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             growth = (1 + t["grid_growth"]) ** age
         case["supply_factor"] = growth * ext["generation"]
         case["year"] = year
+        if "national" in p:
+            config = p["national"]
+            conditions = config["shock"] if year >= config["start"] else {}
+            case.update(oil_volume=conditions.get("volume", 1), oil_price=conditions.get("price", 1))
         # Scale public remittances separately from national crude sales. Apply once to the level.
         case["remittance"] = d.receipt_factor if shock and case["receipt_test"] else 1
         ages = state["ages"]
@@ -837,6 +614,17 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
                 project_overdue_m=enterprise.overdue,
                 survey_difference_m=summary["household_gap"],
             )
+        if "national" in p:
+            from engine.results import provision
+            from engine.provision import measure
+
+            provision(summary, records, state, areas, output["households"][-len(household):], f)
+            measure(summary, config["annual_basket_usd_resident"], case["dividend_share"], state["assets"])
+            # Survey cash and final goods are different boundaries. Reduced physical
+            # availability limits exposed purchases next year, without a second posting.
+            availability = total("private_use_m") / (total("private_use_m") + total("denied_m"))
+            state["consumption_ratio"] *= availability
+            summary["private_availability"] = availability
         if projects.get("integrated"):
             summary["development"] = portfolio.outcomes(summary, household, state)
         save("annual", summary)
