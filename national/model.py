@@ -144,6 +144,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
     state = initial(d)
     h = a["household"]
     output = tables()
+    if "national" in p:
+        output.update(equipment=[], supply=[])
     if "wallets" in p:
         from engine.wallets import Wallets
 
@@ -326,6 +328,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         )
         user_fees += sectors.get("care", {}).get("fee", 0)
         relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
+        if "national" in p:
+            from engine.living_costs import living_standard, order, supply_use
+
+            equipment = plan["equipment"] = order(config, state, year, people)
+            save("equipment", equipment)
+            supply_use(d, sectors, equipment, save)
+            relief += equipment["saved_m"]
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
         changes += plan.get("wage_premium", 0) + projects.get("compensation", 0)
         changes -= projects.get("shorter_pay", 0)
@@ -619,11 +628,17 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             from engine.provision import measure
 
             provision(summary, records, state, areas, output["households"][-len(household):], f)
-            measure(summary, config["annual_basket_usd_resident"], case["dividend_share"], state["assets"])
+            budget = config["annual_basket_usd_resident"]
+            living_standard(summary, output["households"][-len(household):], budget, equipment)
+            measure(summary, budget * summary["price_index"], case["dividend_share"], state["assets"])
+            summary.update(active_capital_m=f["capital_stock_m"],
+                           capital_per_person=f["capital_stock_m"]*1e6/people,
+                           repaired=delivered("repair"), clearances=delivered("customs"))
             # Survey cash and final goods are different boundaries. Reduced physical
             # availability limits exposed purchases next year, without a second posting.
             availability = total("private_use_m") / (total("private_use_m") + total("denied_m"))
             state["consumption_ratio"] *= availability
+            state["spares"] = availability
             summary["private_availability"] = availability
         if projects.get("integrated"):
             summary["development"] = portfolio.outcomes(summary, household, state)

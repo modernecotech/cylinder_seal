@@ -36,7 +36,7 @@ def run(
     factors = dict(
         oil=shock.get("price", 1) * volume,
         generation=1 - DESIGN["oil_linked_power_share"] * (1 - volume),
-        **{k: shock.get(k, 1) for k in ("heat", "inflow", "visitors")}
+        **{k: shock.get(k, 1) for k in ("heat", "inflow", "visitors", "cost")}
     )
     paths = {key: [[DESIGN["start"], value]] for key, value in factors.items()}
     changes = dict(

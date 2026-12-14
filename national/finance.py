@@ -296,7 +296,8 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         )
     food_fx = food_loss * 320 / 1e6 - f["food_saved_t"] * 320 / 12e6
     if "national" in p:
-        added_fx -= f["substitution"]
+        equipment = plan["equipment"]
+        added_fx -= f["substitution"] + equipment["saved_m"]
     imports = (
         (ai["renewal"] if month == 1 else 0)
         + (bop["goods_imports"] + bop["services_imports"]) * annual
@@ -319,6 +320,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
             (plan["imports"] + f["operating_fx"] + ai["fx"] + city["rail_imports_usd"]/1e6) / 12
             + (ai["renewal"] if month == 1 else 0) + max(0, food_fx)
             + detail["service_paid_m"] * p["service_import_share"]
+            + equipment["payment_m"] / 12
         )
         require(protected <= min(available_fx, imports) + 1e-6,
                 f"unfunded protected imports in {case['year']}-{month:02d}")
@@ -376,9 +378,9 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         va -= reduction
     if "national" in p:
         # A rejected final import removes equal amounts from supply and use.
-        private -= denied
+        private -= denied + equipment["saved_m"] / 12
         require(private >= 0, "rationing exceeds ordinary private demand")
-        va += f["digital_exports"] / 12
+        va += (f["digital_exports"] - equipment["saved_m"]) / 12
     if facility:
         # Additional capital is final investment. Sales of servicing to firms are intermediate.
         additions = (

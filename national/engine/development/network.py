@@ -3,6 +3,7 @@
 from math import fsum, isclose
 
 from engine.contracts import living
+from engine.living_costs import basket_price
 from engine.contracts.places import culture
 from inputs.habitat import restore
 from inputs.transition import require
@@ -24,6 +25,7 @@ class Network(Portfolio):
         self.places = 0
         self.heritage = None
         self.trials = {}
+        self.fixed_prices = settings.get("historical_prices", False)
 
     def validate(self, d):
         self.trust.participants(d)
@@ -264,7 +266,7 @@ class Network(Portfolio):
             adult_m=adults / 1e6,
             service=y["access"],
             travel_h=p["travel"],
-            price=1,
+            price=basket_price(p["basket"], 0 if self.fixed_prices else y["bill_relief"] * 1e6 / adults),
             basket=p["basket"],
             labour_h=paid - living.PAID * weeks,
             care_h=additional * p["care_hours"],

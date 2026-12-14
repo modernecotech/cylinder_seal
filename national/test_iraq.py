@@ -108,3 +108,32 @@ class Iraq(TestCase):
         ):
             with self.assertRaises(ValueError):
                 run(**args)
+
+    def test_equivalent_equipment_and_competitor(self):
+        from engine.living_costs import equipment_order, basket_price
+
+        spec = DESIGN["equipment"]
+        old = equipment_order(spec, 100, 0)
+        better = equipment_order(spec, 100, 100)
+        rival = equipment_order(spec, 100, 100, True)
+        self.assertEqual(old["delivered"], better["delivered"])
+        self.assertEqual(old["payment_m"], 2 * better["payment_m"])
+        self.assertEqual(better["payment_m"], better["renewal_m"] + better["running_m"])
+        self.assertEqual(better["surplus_m"], 0)
+        self.assertEqual(rival["idle_slots"], 100)
+        self.assertEqual(rival["payment_m"], better["payment_m"])
+        self.assertEqual(equipment_order(spec, 100, 100, qualified=False)["saved_m"], 0)
+        self.assertGreater(90 / basket_price(200, 100), 100)
+        result = run("production", "rival")
+        a, b = result["annual"][10:12]
+        self.assertLess(b["low_cash"], a["low_cash"])
+        self.assertGreater(b["low_real"], a["low_real"])
+        self.assertGreater(a["equipment_local"], 0)
+        self.assertEqual(b["equipment_local"], 0)
+        for row in result["supply"]:
+            self.assertAlmostEqual(
+                row["domestic"] + row["imported"], row["exports"] + row["home_use"]
+            )
+        for row in result["households"]:
+            if row["people"]:
+                self.assertAlmostEqual(row["basket_usd"] + row["bill_relief_usd_person"], 2000)

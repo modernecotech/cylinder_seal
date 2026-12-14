@@ -1,6 +1,8 @@
 {
   "plans": {
     "continuation": {},
+    "education": {"college": 40, "culture": 20, "crops": 25, "repair": 15},
+    "production": {"repair": 35, "crops": 30, "customs": 20, "college": 15},
     "repair": {"repair": 35, "water": 25, "grid": 20, "roof": 20},
     "domestic": {"water": 15, "desal": 15, "crops": 15, "solar": 15, "gas": 10, "grid": 10, "battery": 10, "care": 10},
     "export": {"college": 20, "digital": 35, "tourism": 35, "customs": 10},
@@ -8,6 +10,8 @@
   },
   "futures": {
     "reference": {},
+    "rival": {"rival_year": 2038},
+    "higher-cost": {"cost": 1.2},
     "oil-price": {"price": 0.8},
     "oil-volume": {"volume": 0.8},
     "hot-drought": {"inflow": 0.65, "heat": 1.32},
@@ -16,6 +20,8 @@
   },
   "start": 2030,
   "annual_basket_usd_resident": 2000,
+  "equipment": {"base_usd": 200, "improved_usd": 100, "renewal_share": 0.4,
+                "per_resident": 0.05, "units_per_place": 100, "first_year": 2031},
   "annual_budget_m": 2000,
   "service_reserve": 0.35,
   "import_cap_m": 750,

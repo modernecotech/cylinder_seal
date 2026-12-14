@@ -168,7 +168,13 @@ def comparison(spec, simulate):
 
 def files():
     original, accounts, enterprises = comparison(SPEC, run)
-    national, years, operators = comparison(NETWORK, integrated)
+    # This publication replays the frozen seven-business study including its original deflator.
+    def historical(plan, future):
+        plans = NETWORK["plans"]
+        selected = plans[plan] | {"historical_prices": True}
+        return integrated(plan, future, NETWORK | {"plans": plans | {plan: selected}})
+
+    national, years, operators = comparison(NETWORK, historical)
     areas = {line["area"] for line in SPEC["lines"] + NETWORK["lines"]}
     fields = (
         "residents",
