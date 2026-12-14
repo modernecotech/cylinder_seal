@@ -496,7 +496,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             access *= 1 - total("service_gap_m") / d.g["services"]
         if not settlement_book:
             access *= essential * min(1, 1 / pop)
-        state["consumption_ratio"] = total("actual_purchases_m") / max(1, d.spending * pop - relief)
+        consumption = total("private_use_m" if settlement_book else "actual_purchases_m")
+        state["consumption_ratio"] = consumption / max(1, d.spending * pop - relief)
         if not settlement_book:
             for row in output["households"][-len(household) :]:
                 row["actual_usd_person"] = row["spending_usd_person"] * state["consumption_ratio"]

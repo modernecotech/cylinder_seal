@@ -321,9 +321,10 @@
       const deficit = m.living_gap_m * 1.3e9 / (12 * m.population);
       make(
         "purchasingPower",
-        '<b>Monthly statement · average per person · constant IQD</b>' +
+        '<b>Monthly statement · average per person · IQD</b>' +
         list(["Without a job or dividends", "One resident", "Four residents at the mean"], [
           ["Entitlement", due], ["Actually paid", m.guarantee_iqd],
+          ["Payment at opening retail prices",m.real_credit_iqd],
           ["Remaining essentials", m.required_iqd - m.choice_iqd],
           ["Personal choice", m.choice_iqd], ["Uncovered cost", deficit],
         ].map(([label, v]) => [label, iqd(v), iqd(4 * v)])) +
@@ -333,9 +334,14 @@
         people(m.cash_failed_households / 1e6) + " households fall short in at least one month under the group assumptions. " +
         people(m.access_unknown_people / 1e6) + " others have unconfirmed access.</p>" +
         '<h3>How much digital IQD did domestic production support?</h3>' +
-        list(["Issuer account", "Trillion IQD at 2024 prices"], [
+        list(["Issuer account", "Trillion IQD"], [
           ["Created for additional local deliveries", m.issued_m],
-          ["Retired from collected surplus", m.retired_m],
+          ["Retired from collected surplus", m.public_retired_m],
+          ["Retired by suppliers on repeat purchases", m.merchant_retired_m],
+          ["Reused for payroll", m.tracked_wages_m],
+          ["Spent again from wallets", m.tracked_spent_m],
+          ["Held in wallets at year end", m.tracked_saved_m],
+          ["Held elsewhere at year end", m.outside_stock_m],
           ["Net issue this year", m.issued_m - m.retired_m],
           ["Outstanding at year end", m.issue_stock_m],
           ["Orders unmatched by available supply", m.physical_gap_m],
@@ -344,7 +350,7 @@
           ["Extra orders against old savings", m.savings_orders_m],
           ["Of those, paid on delivery", m.savings_spent_m],
         ].map(([label, v]) => [label, (v * 0.0013).toFixed(3)])) +
-        '<p class="sub">New IQD enters resident wallets and pays for the corresponding local goods and services once. Delivery is estimated from category orders and available plant at fixed prices. The outstanding stock requires a separate price and circulation check.</p>' +
+        '<p class="sub">New IQD enters resident wallets and pays for the corresponding local goods and services once. Retail prices changed by ' + pct(m.inflation) + ' over the year. The price index closed at ' + m.retail_index.toFixed(3) + ' relative to opening prices of 1. The circulation ceiling constrained ' + m.constrained_months + ' months. Payroll reuse and spending are transfers of existing money. The dollar display setting does not change the retail calculation.</p>' +
         '<h3>How much did the Treasury collect?</h3>' +
         list(["Annual account", usd], [
           ["Gross crude sales", bn(y.oil_bn)], ["Oil costs", bn(m.oil_cost_m / 1000)],
@@ -510,12 +516,12 @@
           bn(y.public_bn) +
           ". Ordinary purchases use assumed shares. New digital IQD follows the domestic orders matched below, within these totals.</p>" +
           "<details open><summary>What residents ordered with new digital IQD</summary>" +
-          list(["Household category", "Requested", "Delivered", "Unavailable", "Circulation limit", "Tooling"],
-            record.domestic_orders.map(([requested, issued, unavailable, tools], j) => [
+          list(["Household category", "Requested", "Issued", "Unavailable", "Circulation limit", "Tooling", "Real delivery"],
+            record.domestic_orders.map(([requested, issued, unavailable, tools, real], j) => [
               esc(design.householdTypes[j]), bn(requested), bn(issued), bn(unavailable),
-              bn(Math.max(0, requested - issued - unavailable)), bn(tools)
+              bn(Math.max(0, requested - issued - unavailable)), bn(tools), bn(real)
             ])) +
-          "<p class='sub'>These amounts are modelled at reference prices. They include only additional orders. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
+          "<p class='sub'>The first four amounts are order budgets. Real delivery removes the simulated retail price change. All amounts follow the selected reporting basis. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
           "<details><summary>Explore ten household and five public spending categories</summary>" +
           list(
             ["Payer", "Use", "Annual", "Per resident"],

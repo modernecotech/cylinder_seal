@@ -10,6 +10,11 @@ from .prices import price_table, factors, INFLATION
 # Compare one change at a time with the supplied case, then combine them.
 TESTS = {
     "transition": ("Digital IQD for domestic goods and services", {}),
+    "flatprices": ("Keep retail prices fixed under the new rules", {}),
+    "fixed": ("Replay fixed prices and 50% ready supply", {}),
+    "uncapped": ("Responsive prices without a stock ceiling", {}),
+    "noreturn": ("No supplier redemption", {}),
+    "stress": ("Withdraw savings with tight domestic supply", {}),
     "treasury": ("Earlier revenue-funded rule", {}),
     "liquidity": ("Limit outstanding issue to three months of ordinary local sales", {}),
     "drawdown": ("Spend 2% of available savings monthly from 2040", {}),
@@ -54,6 +59,11 @@ TESTS = {
 OPTIONS = {
     "ordinary": dict(ownership=0, policy=dict(tenure="private")),
     "lease": dict(policy=dict(tenure="lease")),
+    "fixed": dict(policy=dict(monetary_rule="fixed")),
+    "flatprices": dict(policy=dict(price_response=0)),
+    "uncapped": dict(policy=dict(turnover_months=None)),
+    "noreturn": dict(policy=dict(return_share=0)),
+    "stress": dict(policy=dict(savings_rate=0.02, ready_share=0.25)),
     "treasury": dict(policy=dict(issue_mode="treasury")),
     "liquidity": dict(policy=dict(stock_months=3)),
     "drawdown": dict(policy=dict(savings_rate=0.02, savings_from=2040)),
@@ -82,6 +92,11 @@ common_dividend_m owner_due_m eligible_margin_m free_operating_m
 local_order_m household_unmet_m household_order_m household_imports_m
 private_use_m public_use_m investment_m goods_and_services_va_m guarantee_due_m guarantee_m
 guarantee_gap_m guarantee_arrears_m guarantee_catchup_m required_m living_gap_m
+retail_price next_retail_price responsive capacity_use rationed_share ordinary_orders_m ordinary_filled_m
+tracked_open_m tracked_wages_m tracked_spent_m tracked_saved_m local_return_m outside_stock_m
+public_retired_m merchant_retired_m turnover_base_m ceiling_months actual_purchases_m savings_m
+ready_fraction staff_capacity input_capacity maintained_capacity normal_use price_response price_reversion
+payroll_share return_share sales_tax_rate
 issue_open_m issue_stock_m issued_m retired_m retirement_room_m opening_arrears_m treasury_credit_m ready_local_m
 matched_local_m additional_local_m ordinary_local_m physical_gap_m circulation_gap_m
 issue_limit_m limit_active production_mode opening_wallet_m savings_orders_m savings_spent_m
@@ -169,6 +184,7 @@ def build(folder, write_csv):
                                 v["issued_for_delivery_bn"],
                                 v["unavailable_bn"],
                                 v["targeted_tooling_bn"],
+                                v["real_delivery_bn"],
                             ]
                             for v in uses
                             if v["payer"] == "household"

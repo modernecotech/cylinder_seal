@@ -8,10 +8,12 @@ from .life.publish import TESTS, OPTIONS, PATHS
 
 DOMESTIC = """exports_bn annual_household_use_per_resident_usd remaining_gap annual_real_gdp_bn
 food_rebate_bn export_margin_bn common_export_stock_bn producer_cash_bn
-closing_fx_bn resident_savings_bn household_bn""".split()
+closing_fx_bn resident_savings_bn household_bn nominal_purchases_bn""".split()
 PROGRAMME = """guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
 issued_m retired_m issue_stock_m physical_gap_m circulation_gap_m treasury_credit_m
 savings_orders_m savings_spent_m guarantee_due_m
+retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
+tracked_wages_m outside_stock_m merchant_retired_m public_retired_m constrained_months overhang_months
 common_dividend_m lease_m distribution_usd guarantee_arrears_m voluntary_saving_m
 unmet_essentials_m worst_gap_iqd cash_failed_people access_unknown_people""".split()
 

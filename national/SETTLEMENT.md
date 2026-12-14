@@ -2,7 +2,7 @@
 
 **Iraq can create digital IQD when Iraqi producers deliver additional goods and services to residents.** This is the default national model. It asks whether producers can fill the orders, how much of the cost of living the new money covers and what happens to the money after the sale. Eligibility is independent of employment. Owner returns, public procurement and export contracts have distinct accounts.
 
-The [settlement](iraq/life/settlement.py) and [resident accounts](iraq/life/households.py) are illustrative. They have no connection to real accounts. All monetary assumptions below are scenario inputs. The economy uses constant 2024 US dollars, expressed in billions in the annual planning tables and millions in the monthly accounts. One model dollar equals 1,300 IQD, the [opening conversion](inputs/anchors.json). The fixed conversion treats mixed-year programme inputs as 2024 equivalents for this exercise. It is an assumption about relative prices. The reader’s 4% inflation option changes only the presentation.
+The [settlement](iraq/life/settlement.py) and [resident accounts](iraq/life/households.py) are illustrative. They have no connection to real accounts. All monetary assumptions below are scenario inputs. Production, imports and GDP use 2024 prices. Wallets, firm receipts, Treasury payments and issuer balances use nominal amounts. Annual planning tables report billions of model dollars and monthly accounts report millions. One model dollar equals 1,300 IQD, the [opening conversion](inputs/anchors.json). The fixed conversion treats mixed-year programme inputs as 2024 equivalents for this exercise. It is an assumption about relative prices. The reader’s separate 4% conversion changes only the display of dollar values. The monthly retail price mechanism below changes what households actually receive.
 
 ## How an order becomes purchasing power
 
@@ -22,11 +22,25 @@ The [issuer](iraq/life/issuance.py) operates inside every monthly clearing. The 
 ### What the model can and cannot establish
 
 - The monthly allowance of 100,000 IQD per resident is an illustrative order budget. It can be varied. It sets neither a target for national income nor a ceiling on ordinary consumption or exports. Everyone is assumed to request the whole allowance. New money is issued on redemption, so a missed order creates an unmet claim. No unspent new balance is assumed. Existing wallet savings remain available.
-- The model first accounts for ordinary funded purchases, public services and investment. It assumes that **50% of the residual production capacity** can deliver additional local orders with inputs already available. This is a sensitivity assumption. Changing `ready_share` to 0.2 reduces the 2050 payment to about 85,838 IQD. A value of zero blocks all issue. Overseas sales and empty premises cannot independently trigger issuance.
+- Ordinary orders, public services and funded investment take priority. The share of remaining capacity available for extra orders is the lowest of paid positions divided by offers, input availability and the previous year’s maintenance coverage. The first year starts fully maintained. The input proxy assumes 30% dependence on household imports, reduced proportionately by actual imports and domestic substitutes. It is a national proxy for missing inputs, not a bill of materials. Power and water already constrain the plant. A lower `ready_share` can impose a further ceiling.
 - Order shares follow the requested household mix. Supply starts from the opening mix, independent of later requests. Each category can deliver at most the lesser of its own orders and available supply. Paid tooling can shift next year’s mix towards shortages. The fraction moved is the smallest of the shortage and unused-for-specific-plants tooling budgets divided by production capacity, capped at one. The move preserves total capacity. These are aggregated scenarios. They do not establish domestic content, appliance specifications, service quality or physical availability in a particular town.
 - The issuer carries **opening outstanding + new issue − retirement = closing outstanding**. Spending transfers the money to a supplier. It does not destroy it. Unpaid historical claims remain recorded separately. A late delivery cannot restore last month’s missed service. The main rule does not automatically pay old claims.
-- The default has no mechanical stock ceiling. A separate sensitivity caps outstanding new issue at three months of ordinary domestic household sales, after retirement. That ratio is uncalibrated. An overhang suspends additional issuance without confiscating existing balances. This comparison tests a policy choice. It gives no estimate of a safe money supply.
+- The default ceiling uses six times average monthly ordinary local sales at reference prices over the preceding twelve months, or the available history. The first month uses its own ordinary sales only. Retirement frees room before matching new orders. When the ceiling falls below the outstanding balance, new issue pauses and existing balances remain valid. `turnover_months: null` removes the ceiling. A numeric `stock_months` overrides it using the current ordinary sale. These are uncalibrated policy tests.
 - The model records the outstanding digital IQD created by this mechanism. Bank lending, legacy cash, stocks of savings and foreign balances have different definitions. Adding them together would double count positions.
+
+## How prices and circulation change
+
+The [circulation account](iraq/life/circulation.py) carries the retail price, balances by household group, turnover and maintenance across years. These rules are hypotheses that can be changed in the terms file.
+
+1. The Treasury can retire only opening issue outside household wallets, up to current receipts left after bills and prior arrears. That payment reduces Treasury funds. New loans and foreign reserves cannot fund it.
+2. By assumption, earlier issue funds up to 25% of actual private payroll, capped by what remains outside wallets. This attributes part of an existing posting to previously issued IQD. It creates no new wages or deposits. Households spend that money in proportion to its share of available cash. Each group carries the rest into its next opening balance.
+3. Suppliers return 25% of this repeat spending on local deliveries after the normal sales tax. The ledger charges the supplier, credits the issuer and reduces investable firm cash. An ordinary sale alone never retires money. Today's newly issued payment cannot be redeemed again in this step.
+4. For each category, match the face amount requested against eligible spare supply valued at opening prices. Limit the result by the remaining room under the ceiling. A price increase alone cannot raise that category’s issuance limit. The supplier receives the face amount. Delivered volume at reference prices equals payment divided by the retail index. Only this volume enters consumption, plant use and GDP. The same conversion applies to ordinary purchases. Imported goods still require foreign settlement.
+5. At month end, the model updates the next retail quote. It uses the fraction of funded ordinary orders left unfilled and the fraction of plant in use. Unfunded entitlement requests exert no direct price pressure. Let `P` be the current index, starting at 1. The monthly change in log price is `0.08 × (utilisation − 0.90 + unfilled fraction) − 0.025 × log(P)`, limited to ±0.04. The new index is at least 1. The floor and return toward the opening cost are assumptions. They constrain inflation mechanically. Reported annual inflation compares the following January’s quote with the current January’s. Annual real credit averages the twelve separately deflated payments.
+
+Set `payroll_share`, `return_share`, `input_dependency`, `normal_use`, `price_response`, `price_reversion` and the two ceiling controls to test alternatives. The model uses one household retail index. It has no independently estimated price elasticities, regional inflation, exchange-rate response or full input inventory. It cannot establish stable purchasing power from a simulated price path.
+
+In `settlements.csv` reconcile `tracked_open_m + tracked_wages_m − tracked_spent_m = tracked_saved_m` and `tracked_saved_m + outside_stock_m = issue_stock_m`. Savings are part of the liability. The model groups firms, government, banks and other non-household holders together. The attribution assumes fungibility. Only recorded payments to the issuer reduce its liability. Compare `actual_purchases_m` with `private_use_m × retail_price`. In `uses.csv`, `real_delivery_bn` records the physical value that corresponds to `issued_for_delivery_bn`.
 
 ### What to verify before treating this as a workable monetary system
 
@@ -83,41 +97,41 @@ The economy still quotes construction, trade orders, technology and programme ca
 
 The command `python3 -B national --economy --out national/output/current` uses the default production rule. For comparison put `{"policy":{"issue_mode":"treasury"}}` or `{"policy":{"stock_months":3}}` into a terms file. Add `--terms FILE` and use a different output directory. In `uses.csv`, check each order against `issued_for_delivery_bn`, `unavailable_bn` and `circulation_gap_bn`. Reconcile the issue with the household statements, supplier postings and `programme_monthly.csv`.
 
-| Default population path, 2050 | Earlier budget rule | Production rule |
-| --- | ---: | ---: |
-| Monthly payment per resident | 10,554 IQD | 48,248 IQD |
-| Annual consumption by households, constant 2024 USD | $198.12bn | $229.10bn |
-| Annual non-crude exports, same prices | $456.22bn | $457.64bn |
-| Share of living costs covered without earnings, including services | 14.48% | 30.44% |
-
-Under production-linked issuance, the 2050 order budget totals 77.39 trillion IQD. Deliveries support 37.34 trillion IQD of new issue. The Treasury retires 14.75 trillion IQD of earlier issue. The outstanding liability rises to 254.43 trillion IQD, about 85% of annual household spending. The unfilled 40.05 trillion IQD for 2050 increases the separate stock of unmet claims. The production rule records past shortfalls without issuing money for them later.
-
 ### What changes the result?
 
-| Same population and year, 2050 | Average new IQD per resident each month | New IQD outstanding, trillions | Annual household purchases in 2024 USD |
-| --- | ---: | ---: | ---: |
-| Half of spare capacity ready | 48,248 | 254.43 | $229.10bn |
-| One quarter ready | 25,344 | 105.44 | $212.13bn |
-| Three months of ordinary local sales as a ceiling | 13,621 | 55.44 | $203.45bn |
-| Additional spending from savings from 2040 | 0 | 20.73 | $241.49bn |
+The comparison below keeps births falling 1% annually. Payment and purchasing power are monthly IQD per person. The price change is cumulative from the opening retail index to the end of 2050.
 
-The savings case uses `{"policy":{"savings_from":2040,"savings_rate":0.02}}`. Each month it offers 2% of the opening wallet balance left after covering ordinary orders beyond current receipts. New credits cannot finance that withdrawal. Unfilled orders leave money in the wallet. Trace `savings_orders_m` and `savings_spent_m` in the monthly file and the corresponding per-person columns in the statements. In 2050, withdrawals fund 54.66 trillion IQD of ordinary purchases. Those orders and investment absorb the capacity that could otherwise support fresh issue. Existing balances can therefore compete with the unconditional claim. The model gives ordinary orders priority. Reserving supply for universal access would require a separate policy decision.
+| 2050 rule | Payment | At opening prices | Retail price change | Outstanding trillion IQD | Living costs covered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Responsive pricing, six months of turnover | 24,889 | 23,662 | +4.39% | 107.50 | 19.71% |
+| Same rules with no price response | 26,567 | 26,567 | 0% | 112.59 | 21.26% |
+| No stock ceiling | 99,064 | 80,155 | +22.83% | 759.28 | 43.53% |
+| No supplier redemption | 15,013 | 14,600 | +2.00% | 108.59 | 16.00% |
+| Three times current ordinary sales | 17,334 | 16,711 | +2.53% | 54.19 | 16.85% |
+| Additional purchases from savings | 56,011 | 43,579 | +26.46% | 116.26 | 27.40% |
+| Savings withdrawals and 25% supply ceiling | 16,547 | 14,111 | +16.63% | 1.03 | 14.93% |
+| Earlier fixed-price production rule | 48,248 | 48,248 | 0% | 254.43 | 30.44% |
+| Treasury comparison | 10,554 | 10,554 | 0% | 0 | 14.48% |
 
-The test spends household deposits. It cannot identify which dinars originated in an earlier issue after suppliers spent them. It holds prices fixed, so shortages appear as unmet orders. The stock ratio measures exposure to future spending. It does not forecast inflation.
+**The default contains outstanding issue at a substantial cost to residents.** In 2050 the 77.39 trillion IQD claim produces 19.26 trillion of deliveries at transaction prices. Supply prevents 3.40 trillion of orders and the ceiling holds back another 54.73 trillion. The ceiling binds in every month. The Treasury retires 9.20 trillion and suppliers return 6.26 trillion. Household groups retain 91.49 trillion of the closing issue and other holders retain 16.01 trillion. The 1,359.11 trillion IQD cumulative unfilled claim is separate from the currency in circulation.
+
+Annual inflation is −1.52% in 2050 despite the cumulative price rise. The peak annual rate in the default path is 6.69%. Real household purchases reach $202.69bn. Nominal purchases converted at the model rate reach $213.17bn. A smaller outstanding stock alone does not prove that families can afford necessities. These results cannot identify an optimal ceiling or redemption rate.
+
+The savings case uses `{"policy":{"savings_from":2040,"savings_rate":0.02}}`. Each month households offer 2% of the opening balance still available after ordinary needs. In 2050 they spend 48.14 trillion IQD of those funds. This raises ordinary turnover as well as demand, affecting future issuance limits. The joint stress adds `"ready_share":0.25`. The earlier comparison uses `{"policy":{"monetary_rule":"fixed"}}`, with half of spare capacity available, no turnover ceiling, fixed prices, no holder attribution and only public retirement.
 
 To test changing preferences without changing the claim, set `policy.order_mix` to ten percentages totalling 100 in the household order of [the design file](iraq/life/data/design.json). The mix moves from the opening shares to these 2050 targets. In `uses.csv`, compare `resident_order_bn`, `unavailable_bn`, `issued_for_delivery_bn`, `circulation_gap_bn`, `targeted_tooling_bn` and `next_supply_share`. Targeted tooling is a use of the existing investment budget. If all categories sell out, the sector mix can change even when total issue stays constant.
 
 ### Why the supplied run differs
 
-The supplied patch on revision `5ef99e3` first met the full claim throughout 2044. We reproduced its [annual summary](reference/production_iqd_5ef99e3.csv) and the 2050 result of 100,000 IQD per month, 51.97% cost coverage and 1,045.01 trillion IQD outstanding. The table above uses the integrated model. It retains the later household spending, ownership, payroll and equipment rules. Ordinary purchases and capital orders draw on supply before the new orders clear. The matched Treasury comparison also includes those changes. Both models assume fixed reference prices and immediate payment on delivery.
+The supplied patch on revision `5ef99e3` first met the full claim throughout 2044. We reproduced its [annual summary](reference/production_iqd_5ef99e3.csv) and the 2050 result of 100,000 IQD per month, 51.97% cost coverage and 1,045.01 trillion IQD outstanding. Revision `4c1fee5` integrated the patch with household and industrial changes. The fixed replay preserves its production result. The main comparison also changes price formation, readiness, retirement and the turnover limit. It retains the later household spending, ownership, payroll and equipment rules. Ordinary purchases and capital orders draw on supply before the new orders clear. The matched Treasury comparison also includes those changes. All versions settle the initial purchase on delivery.
 
 ### Who would have to close the gaps?
 
 | Finding in the simulation | Proposed response and evidence required |
 | --- | --- |
-| The first missed instalment occurs in January 2027. In 2050 40.05 trillion IQD of the annual basic claim remains unpaid. | Before enrolment the issuer would publish a delivery schedule and a separate register of outstanding entitlements. Existing support would continue until replacement credits and services reach the same households. |
-| In 2050 the higher collection case still pays only 50,461 IQD per month against 212,607 IQD needed on average. | Treasury and independent auditors would test levies against actual firm cash after payroll and renewal. The service purchaser would seek lower delivered costs and publish any remaining unmet need each month. |
-| The 2050 strict rule blocks about $14.88bn of orders. | Procurement agencies would list each blocked essential, supplier, delivered quantity, alternative and expiry before any restriction. They would have to fund exceptions explicitly. The simulation lacks the invoice evidence to authorise restrictions. |
+| The first missed instalment occurs in January 2027. In 2050 58.13 trillion IQD of the annual basic claim remains unpaid. | Before enrolment the issuer would publish a delivery schedule and a separate register of outstanding entitlements. Existing support would continue until replacement credits and services reach the same households. |
+| In 2050 the higher collection case still pays only 69,330 IQD per month against 242,003 IQD needed on average. | Treasury and independent auditors would test levies against actual firm cash after payroll and renewal. The service purchaser would seek lower delivered costs and publish any remaining unmet need each month. |
+| The 2050 strict rule blocks about $3.87bn of orders. | Procurement agencies would list each blocked essential, supplier, delivered quantity, alternative and expiry before any restriction. They would have to fund exceptions explicitly. The simulation lacks the invoice evidence to authorise restrictions. |
 | Joint access remains unknown throughout 2027–2050. | Local providers would record waiting time, accessibility, availability and remedies against the same households. An independent appeals office would handle denials, including lost devices and guardian disputes. Publish aggregate results without purchase histories. |
 
 The proposed resident trust would publish operating costs, maintenance, renewal deposits, liabilities, realised distributions and conflicts of interest every year. Residents would keep their interest through job loss or refusal. Essential roles require paid, qualified cover. An inability to staff a service must appear as a missed delivery. No household would have to volunteer or disclose its use of free time to retain its claim.

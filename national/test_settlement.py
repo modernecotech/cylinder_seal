@@ -175,9 +175,10 @@ class Society(TestCase):
         for a, b in zip(public["programme_annual"], private["programme_annual"], strict=True):
             self.assertEqual(b["dividend"], 0)
             self.assertEqual(a["guarantee_due_m"], b["guarantee_due_m"])
-            self.assertAlmostEqual(
-                a["cash"], a["guarantee_iqd"] / (a["price_index"] * 2000 * 1300 / 12 + 21250)
-            )
+            # Rebuild coverage from monthly bills at the prices actually paid.
+            year = [r for r in public["programme_monthly"] if r["year"] == a["year"]]
+            costs = sum(r["direct_service_m"] + r["required_m"] for r in year)
+            self.assertAlmostEqual(a["cash"], sum(r["guarantee_m"] for r in year) / costs)
 
     def test_bad_policy_or_corrupted_result_fails(self):
         for policy in (
@@ -213,13 +214,22 @@ class ProductionMoney(TestCase):
         self.assertEqual(m["guarantee_m"], m["issued_m"])
         self.assertEqual(m["retired_m"], 0)
         self.assertGreater(max(m["retired_m"] for m in self.months), 0)
-        self.assertTrue(all(m["issued_m"] == m["matched_local_m"] for m in self.months))
+        self.assertTrue(any(m["issued_m"] < m["matched_local_m"] for m in self.months))
+        fixed = compare(**OPTIONS["fixed"])
+        self.assertTrue(
+            all(m["issued_m"] == m["matched_local_m"] for m in fixed["programme_monthly"])
+        )
         # Ordinary consumption now responds to income. Its capacity has to
         # be deducted before making any promise about year-end coverage.
         end = self.run_data["programme_annual"][-1]
         self.assertGreater(end["physical_gap_m"], 0)
-        self.assertAlmostEqual(end["guarantee_iqd"], 48247.770164, places=4)
-        self.assertAlmostEqual(end["guarantee_due_m"], end["issued_m"] + end["physical_gap_m"])
+        self.assertAlmostEqual(
+            fixed["programme_annual"][-1]["guarantee_iqd"], 48247.770164, places=4
+        )
+        self.assertAlmostEqual(
+            end["guarantee_due_m"],
+            end["issued_m"] + end["physical_gap_m"] + end["circulation_gap_m"],
+        )
 
     def test_domestic_supply_and_orders_are_both_necessary(self):
         for policy in ({"ready_share": 0}, {"monthly_iqd": 0}, {"issue_mode": "treasury"}):
@@ -250,7 +260,8 @@ class ProductionMoney(TestCase):
                         u["resident_order_bn"],
                         u["issued_for_delivery_bn"] + u["unavailable_bn"] + u["circulation_gap_bn"],
                     )
-                    self.assertLessEqual(u["issued_for_delivery_bn"], u["use_bn"])
+                    self.assertLessEqual(u["real_delivery_bn"], u["use_bn"] + 1e-9)
+                    self.assertLessEqual(u["real_delivery_bn"], u["issued_for_delivery_bn"] + 1e-9)
                     if u["payer"] == "public":
                         self.assertEqual(u["issued_for_delivery_bn"], 0)
 
@@ -283,8 +294,10 @@ class ProductionMoney(TestCase):
             )
         # With more ready supply, some industries run out of orders. Verify
         # the resulting effects on aggregate issue and capital spending too.
-        initial = compare(policy={"ready_share": 1})["national"]
-        shifted = compare(policy={"ready_share": 1, "order_mix": shares})["national"]
+        initial = compare(policy={"ready_share": 1, "monetary_rule": "fixed"})["national"]
+        shifted = compare(policy={"ready_share": 1, "monetary_rule": "fixed", "order_mix": shares})[
+            "national"
+        ]
         self.assertNotAlmostEqual(initial[-1]["issued_bn"], shifted[-1]["issued_bn"])
         self.assertNotAlmostEqual(initial[-1]["investment_bn"], shifted[-1]["investment_bn"])
 
@@ -343,6 +356,12 @@ class ProductionMoney(TestCase):
             {"issue_mode": "unknown"},
             {"stock_months": -1},
             {"ready_share": 1.2},
+            {"monetary_rule": "unknown"},
+            {"turnover_months": -1},
+            {"price_response": float("nan")},
+            {"payroll_share": 2},
+            {"return_share": -0.1},
+            {"input_dependency": 1.1},
             {"savings_rate": 2},
             {"order_mix": [100]},
             {"order_mix": [8] * 10},
@@ -354,6 +373,16 @@ class ProductionMoney(TestCase):
             "issue_open_m",
             "issue_stock_m",
             "retired_m",
+            "merchant_retired_m",
+            "public_retired_m",
+            "tracked_saved_m",
+            "tracked_spent_m",
+            "retail_price",
+            "next_retail_price",
+            "actual_purchases_m",
+            "outside_stock_m",
+            "ready_fraction",
+            "ordinary_filled_m",
             "additional_local_m",
             "ordinary_local_m",
             "matched_local_m",
@@ -369,3 +398,104 @@ class ProductionMoney(TestCase):
                     0,
                     0,
                 )
+
+
+class MonetaryCirculation(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.run_data = compare()
+        cls.months = cls.run_data["programme_monthly"]
+
+    def test_saved_stock_and_respending_by_cohort(self):
+        saved = Counter()
+        for line in self.run_data["programme_statements"]:
+            group = line["group"]
+            scale = line["people"] / 1.3e9
+            self.assertAlmostEqual(saved[group], line["tracked_open_iqd"] * scale)
+            saved[group] += (line["tracked_wages_iqd"] - line["tracked_spent_iqd"]) * scale
+            self.assertAlmostEqual(saved[group], line["tracked_saved_iqd"] * scale)
+            self.assertLessEqual(line["tracked_saved_iqd"], line["closing_iqd"] + 1e-6)
+            self.assertLessEqual(line["tracked_spent_iqd"], line["ordinary_spent_iqd"] + 1e-6)
+        self.assertGreater(sum(saved.values()), 0)
+        self.assertAlmostEqual(sum(saved.values()), self.months[-1]["tracked_saved_m"])
+        for m in self.months:
+            outside = m["issue_open_m"] - m["tracked_open_m"]
+            self.assertLessEqual(m["public_retired_m"] + m["tracked_wages_m"], outside + 1e-7)
+            self.assertAlmostEqual(
+                m["outside_stock_m"],
+                outside
+                + m["issued_m"]
+                - m["retired_m"]
+                - m["tracked_wages_m"]
+                + m["tracked_spent_m"],
+            )
+
+    def test_retirement_requires_returned_receipts(self):
+        disabled = compare(**OPTIONS["noreturn"])
+        self.assertTrue(any(m["tracked_spent_m"] > 0 for m in disabled["programme_monthly"]))
+        self.assertTrue(all(m["merchant_retired_m"] == 0 for m in disabled["programme_monthly"]))
+        self.assertGreater(sum(m["merchant_retired_m"] for m in self.months), 0)
+        frozen = compare(policy={"payroll_share": 0})
+        self.assertTrue(
+            all(
+                m["tracked_spent_m"] == m["merchant_retired_m"] == 0
+                for m in frozen["programme_monthly"]
+            )
+        )
+        self.assertTrue(any(m["public_retired_m"] > 0 for m in frozen["programme_monthly"]))
+
+    def test_real_sales_and_price_path(self):
+        fixed = compare(**OPTIONS["flatprices"])
+        self.assertTrue(all(r["retail_price"] == 1 for r in fixed["programme_monthly"]))
+        self.assertEqual(
+            fixed["programme_monthly"][0]["private_use_m"], self.months[0]["private_use_m"]
+        )
+        self.assertTrue(any(m["next_retail_price"] > m["retail_price"] for m in self.months))
+        self.assertTrue(any(m["next_retail_price"] < m["retail_price"] for m in self.months))
+        for i, m in enumerate(self.months):
+            if i:
+                self.assertEqual(m["retail_price"], self.months[i - 1]["next_retail_price"])
+            self.assertAlmostEqual(m["actual_purchases_m"] / m["retail_price"], m["private_use_m"])
+            self.assertAlmostEqual(m["issued_m"] / m["retail_price"], m["additional_local_m"])
+        last = self.run_data["programme_annual"][-1]
+        self.assertLess(last["real_credit_iqd"], last["guarantee_iqd"])
+        self.assertGreater(
+            self.run_data["national"][-1]["nominal_purchases_bn"],
+            self.run_data["national"][-1]["household_bn"],
+        )
+
+    def test_turnover_history_and_declining_limit(self):
+        for i, m in enumerate(self.months):
+            history = self.months[max(0, i - 12) : i] or [m]
+            self.assertAlmostEqual(
+                m["issue_limit_m"], 6 * sum(x["ordinary_local_m"] for x in history) / len(history)
+            )
+            if m["issue_open_m"] - m["retired_m"] > m["issue_limit_m"]:
+                self.assertEqual(m["issued_m"], 0)
+        uncapped = compare(**OPTIONS["uncapped"])
+        self.assertTrue(
+            all(
+                not m["limit_active"] and not m["circulation_gap_m"]
+                for m in uncapped["programme_monthly"]
+            )
+        )
+        self.assertGreater(
+            uncapped["programme_annual"][-1]["issue_stock_m"], self.months[-1]["issue_stock_m"]
+        )
+
+    def test_complementary_capacity_and_inflation(self):
+        from iraq.life.circulation import Circulation
+        from iraq.life.settlement import Policy
+
+        c = Circulation()
+        rule = Policy(input_dependency=0.6)
+        self.assertEqual(c.availability(rule, 0, 100, 1, 1, 0)["ready_fraction"], 0)
+        self.assertEqual(c.availability(rule, 100, 100, 1, 0, 0)["ready_fraction"], 0.4)
+        c.maintenance = 0.3
+        self.assertEqual(c.availability(rule, 100, 100, 1, 0, 1)["ready_fraction"], 0.3)
+        bad = {"idle_m": 0, "domestic_capacity_m": 10, "issue_stock_m": 0}
+        c.close(bad, rule, 20, 10)
+        price = c.price
+        self.assertGreater(price, 1)
+        c.close(dict(bad, idle_m=8), rule, 2, 2)
+        self.assertLess(c.price, price)

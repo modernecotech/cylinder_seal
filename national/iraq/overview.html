@@ -20,6 +20,7 @@ header a{color:#e8f4e9}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,strong{font-family:Georgia,serif;font-weight:400;line-height:1.13}
 h1{font-size:clamp(35px,5.3vw,64px);margin:26px 0 9px;letter-spacing:-1px}
+h3{font-size:22px;margin-bottom:12px}
 h2{font-size:29px;color:var(--ink);margin:8px 0 14px}
 header p{max-width:710px;color:#d5e7df}
 main{padding-bottom:44px}
@@ -79,7 +80,7 @@ footer{padding-top:24px}
 <div class="tag">Living without paid work · monthly IQD</div>
 <h2>What can each resident count on?</h2>
 <div class="amounts">
-<div><strong id="guarantee"></strong><small>Monthly credit delivered</small></div>
+<div><strong id="guarantee"></strong><small>Nominal monthly credit</small></div>
 <div><strong id="gap"></strong><small>Cost still uncovered</small></div>
 </div>
 <div class="bar" aria-hidden="true"><span id="direct"></span><span id="paid"></span></div>
@@ -91,7 +92,7 @@ footer{padding-top:24px}
 <div class="tag">Household account · annual per person</div>
 <h2>How much do residents spend?</h2>
 <strong id="purchases"></strong>
-<p class="sub">Actual purchases including income from work</p>
+<p class="sub">Real purchases including income from work · 2024 USD</p>
 <dl class="split" id="household"></dl>
 <p class="sub">Variable dividends, savings and back payments are excluded from the guarantee test.</p>
 </section>
@@ -101,10 +102,11 @@ footer{padding-top:24px}
 <h2>How much can domestic production support?</h2>
 <p class="sub" id="rule"></p>
 <div class="grid split"><dl id="orders"></dl><dl id="issuer"></dl></div>
+<div class="grid split"><div><h3>Where did the money go?</h3><dl id="holders"></dl></div><div><h3>What did it buy?</h3><dl id="prices"></dl></div></div>
 <p id="pressure" class="sub split"></p>
 <details open><summary>Compare rules and supply pressures</summary>
-<div class="scroll"><table><thead><tr><th>Scenario</th><th>Monthly IQD</th><th>Purchases per person</th><th>Outstanding IQD</th><th>Coverage</th></tr></thead><tbody id="rules"></tbody></table></div>
-<p class="sub">The production rule uses half the spare capacity after ordinary household orders, public provision and funded investment. Select a row to open that case for the same year and population.</p>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Monthly IQD</th><th>At opening prices</th><th>Inflation</th><th>Real purchases</th><th>Outstanding IQD</th><th>Coverage</th></tr></thead><tbody id="rules"></tbody></table></div>
+<p class="sub">The main case estimates spare supply from payroll, inputs and upkeep. Its ceiling uses six months of ordinary sales. The fixed replay uses half of spare capacity with no ceiling. Select a row to compare the same year and population.</p>
 </details>
 </article>
 <article>
@@ -156,14 +158,19 @@ function draw(){
  const per=m=>usd(m*1e6/r.population);
  list("household",[["Ownership dividends",usd(r.distribution_usd)],["Lower food bills",per(r.food_rebate_bn*1000)],["Voluntary savings",per(r.voluntary_saving_m)],["Undelivered essentials",per(r.unmet_essentials_m)]]);
  const tq=n=>fmt(n*.0013,2)+" tn";
+ const replay=choice.value==="fixed";
  const fiscal=data.cases[choice.value].policy?.issue_mode==="treasury";
  $("rule").textContent=fiscal?"The Treasury pays current credits from collected surplus. This case creates no new IQD.":"Each additional delivery credits the resident and pays the supplier once. Spending passes the money on. Only retirement reduces the issuer’s liability.";
  list("orders",[["Current claim",tq(r.guarantee_due_m)],["Paid by the Treasury",tq(r.treasury_credit_m)],["Issued for local delivery",tq(r.issued_m)],[fiscal?"Budget shortfall":"Supply shortfall",tq(fiscal?r.guarantee_due_m-r.treasury_credit_m:r.physical_gap_m)],["Held by circulation limit",tq(r.circulation_gap_m)]]);
- list("issuer",[["Opening balance",tq(r.issue_stock_m-r.issued_m+r.retired_m)],["New issue",tq(r.issued_m)],["Retired from public surplus",tq(r.retired_m)],["Outstanding at year end",tq(r.issue_stock_m)],["Extra purchases from savings",tq(r.savings_spent_m)]]);
- $("pressure").textContent="Figures in trillions of IQD. "+(r.household_bn?"Outstanding issue equals "+fmt(r.issue_stock_m/(1000*r.household_bn),2)+" times annual household purchases. ":"")+"The calculation holds prices fixed. This comparison cannot establish price stability.";
- $("rules").innerHTML=[["transition","Production"],["treasury","Treasury"],["liquidity","Three-month ceiling"],["limited","25% ready supply"],["drawdown","Spend savings from 2040"]].map(([key,label])=>{
+ list("issuer",[["Opening balance",tq(r.issue_stock_m-r.issued_m+r.retired_m)],["New issue",tq(r.issued_m)],["Retired from public surplus",tq(r.public_retired_m)],["Supplier redemption",tq(r.merchant_retired_m)],["Outstanding at year end",tq(r.issue_stock_m)],["Extra purchases from savings",tq(r.savings_spent_m)]]);
+ list("holders",[["Reused for payroll",tq(r.tracked_wages_m)],["Spent again from wallets",tq(r.tracked_spent_m)],["Saved in wallets",tq(r.tracked_saved_m)],["Held elsewhere",tq(r.outside_stock_m)],["Months above ceiling",fmt(r.overhang_months)]]);
+ list("prices",[["Credit at opening prices",fmt(r.real_credit_iqd)+" IQD"],["Retail price index · opening 100",fmt(r.retail_index*100,1)],["Annual retail inflation",pct(r.inflation)],["Spare supply ready",pct(r.ready_fraction)],["Months constrained by ceiling",fmt(r.constrained_months)]]);
+ const exposure=r.nominal_purchases_bn?r.issue_stock_m/(1000*r.nominal_purchases_bn):null;
+ $("pressure").textContent="Annual flows and closing balances in trillions of IQD. "+(exposure===null?"":"Outstanding issue equals "+fmt(exposure,2)+" times annual nominal purchases. ")+(replay||fiscal?"This replay keeps prices fixed and does not trace subsequent holders.":"Payroll reuse and repeat spending transfer existing IQD. They do not create or retire it. These price and turnover assumptions cannot establish stability.");
+ if(replay||fiscal) $("holders").innerHTML="<div><dt>Holder tracking is off for this comparison.</dt></div>";
+ $("rules").innerHTML=[["transition","Production"],["fixed","Fixed replay"],["flatprices","No price response"],["uncapped","No ceiling"],["noreturn","No redemption"],["treasury","Treasury"],["liquidity","Three-month ceiling"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;
- return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
+ return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd)+'</td><td>'+fmt(x.real_credit_iqd)+'</td><td>'+pct(x.inflation)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
  }).join("");
  $("owners").innerHTML=[["ordinary","Producer retention"],["transition","Resident equity"],["lease","Public lease"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;

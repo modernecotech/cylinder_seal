@@ -14,6 +14,7 @@ from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
 from .claims import Claims
+from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
 from .households import Residents, living_test
 from .issuance import Issuer
@@ -26,7 +27,15 @@ MONTH = 1000 / 12  # annual bn -> monthly million
 @dataclass(frozen=True)
 class Policy:
     issue_mode: str = "production"
-    ready_share: float = 0.5
+    monetary_rule: str = "responsive"
+    ready_share: float | None = None
+    turnover_months: float | None = 6
+    payroll_share: float = 0.25
+    return_share: float = 0.25
+    input_dependency: float = 0.30
+    normal_use: float = 0.90
+    price_response: float = 0.08
+    price_reversion: float = 0.025
     order_mix: tuple | None = None
     savings_rate: float = 0
     savings_from: int = 2040
@@ -55,6 +64,10 @@ class Policy:
     care_cost_iqd: int = 25000
     supplement_iqd: int = 0
 
+    @property
+    def responsive(self):
+        return self.monetary_rule == "responsive" and self.issue_mode == "production"
+
     def __post_init__(self):
         for field in ("monthly_iqd", "choice_iqd", "care_cost_iqd", "supplement_iqd"):
             check(getattr(self, field), field, 0, 1e9, integer=True)
@@ -72,7 +85,20 @@ class Policy:
         ):
             check(getattr(self, key), key, 0, 1)
         require(self.issue_mode in ("production", "treasury"), "unknown issue mode")
-        check(self.ready_share, "share deliverable locally", 0, 1)
+        require(self.monetary_rule in ("responsive", "fixed"), "unknown monetary rule")
+        for k in (
+            "payroll_share",
+            "return_share",
+            "input_dependency",
+            "normal_use",
+            "price_response",
+            "price_reversion",
+        ):
+            check(getattr(self, k), k, 0, 1)
+        if self.turnover_months is not None:
+            check(self.turnover_months, "turnover months", 0, 120)
+        if self.ready_share is not None:
+            check(self.ready_share, "share deliverable locally", 0, 1)
         check(self.savings_rate, "monthly savings withdrawal share", 0, 1)
         check(self.savings_from, "first withdrawal year", 2027, 2051, integer=True)
         if self.order_mix is not None:
@@ -110,6 +136,7 @@ class Settlement:
         self.years = [next(self.stream)]
         self.wallets = {}
         self.issuer = Issuer()
+        self.money = Circulation()
         self.oil_due = self.tax_due = self.unpaid = self.venture_tax = 0
         self.arrears = Counter()
         self.knowledge = set()
@@ -280,7 +307,8 @@ class Settlement:
         programme = annual("programme_capital_m")
         development = annual("venture_capital_m")
         renewal = min(max(0, investment - programme - development), self.upkeep / MONTH)
-        self.pool.close(renewal / (self.upkeep / MONTH) if self.upkeep else 1)
+        self.money.maintenance = renewal / (self.upkeep / MONTH) if self.upkeep else 1
+        self.pool.close(self.money.maintenance)
         additional = annual("venture_exports_m")
         foreign = annual("venture_foreign_m")
         return dict(
@@ -342,6 +370,8 @@ class Settlement:
             treasury_oil_bn=annual("oil_m"),
             guarantee_bn=annual("guarantee_m"),
             issued_bn=annual("issued_m"),
+            real_issue_bn=annual("additional_local_m"),
+            nominal_purchases_bn=annual("actual_purchases_m"),
             retired_bn=annual("retired_m"),
             issue_stock_bn=self.issuer.stock / 1000,
             living_gap_bn=annual("living_gap_m"),
@@ -393,7 +423,8 @@ class Settlement:
         # In the default system collected surplus retires outstanding money.
         # It never limits the release of new domestic purchasing power.
         fiscal = rule.issue_mode == "treasury"
-        retire = min(room, self.issuer.stock) if not fiscal else 0.0
+        accessible = max(0, self.issuer.stock - self.money.saved)
+        retire = min(room, accessible) if not fiscal else 0.0
         credit = min(room, entitlement) if fiscal else 0.0
         # Missed instalments survive as separate claims. Paying an old claim
         # raises wallet cash but cannot retroactively repair a failed month.
@@ -480,7 +511,7 @@ class Settlement:
             guarantee_due_m=entitlement,
             guarantee_m=credit,
             treasury_credit_m=credit,
-            retired_m=retire,
+            public_retired_m=retire,
             retirement_room_m=room,
             opening_arrears_m=cash.old,
             guarantee_gap_m=entitlement - credit,
@@ -619,8 +650,10 @@ class Settlement:
             self.backpay,
             direct,
             self.case["year"],
+            self.money.price,
         )
-        demand = sum(requests)
+        price = self.money.price
+        demand = sum(requests) / price
         # Imported finished needs are bounded by orders, never by an automatic
         # share of surplus FX. Domestic capacity substitutes only where installed.
         scale = 1 - (1 - self.t / N) ** p.early
@@ -646,8 +679,28 @@ class Settlement:
         rebate = production["food_rebate_m"]
         home -= rebate
         purchases -= rebate
-        pay("household purchases", "households", "firms", purchases)
+        pay("household purchases", "households", "firms", purchases * price)
         pay("household imports", "firms", "external", cleared)
+        self.money.trace(
+            rule,
+            r,
+            pay,
+            self.residents,
+            requests,
+            earned,
+            purchases * price,
+            home * price,
+            self.issuer.stock,
+        )
+        r.update(
+            self.money.availability(rule, paid_posts, self.offers, ordinary, cleared, local_order)
+        )
+        turnover, months = self.money.ceiling(rule, home)
+        r.update(
+            turnover_base_m=turnover,
+            ceiling_months=months if months is not None else -1,
+            retail_price=price,
+        )
 
         # Fund investment from actual retained sales. A domestic purchase
         # moves cash to builders, who return it to the consolidated producer
@@ -659,7 +712,7 @@ class Settlement:
         wanted = max(0, (rate * value - capital) / (1 - rate * (1 - kit)))
         # Reserve the tax on ordinary sales before allocating investment.
         # Withhold it once, together with tax on the new delivery below.
-        funds = self.firm_cash + balances["firms"] - home * rule.sales_tax
+        funds = self.firm_cash + balances["firms"] - home * price * rule.sales_tax
         other = max(0, min(wanted, remaining / (1 - kit), (available - cleared) / kit, funds))
         pay("capital order", "firms", "builders", other)
         pay("domestic construction", "builders", "firms", other * (1 - kit))
@@ -673,14 +726,19 @@ class Settlement:
         # Settle additional final consumption in the national accounts, once.
         # Existing household, provider and investment uses have first claim.
         issue = self.issuer.clear(month, rule, pay, r, idle, home)
-        idle -= issue
-        home += issue
-        self.previous_sales = home
-        self.tax_due = home * rule.sales_tax
+        real_issue = issue / price
+        idle -= real_issue
+        home += real_issue
+        self.previous_sales = home * price
+        self.tax_due = self.previous_sales * rule.sales_tax
         pay("sales tax withheld", "firms", "tax payable", self.tax_due)
-        required, gap = self.residents.deliver(requests, purchases, direct, rebate, issue)
-        purchases += issue
-        demand += issue
+        required, gap = self.residents.deliver(
+            requests, purchases * price, direct, rebate * price, issue, price
+        )
+        ordinary_orders = demand
+        ordinary_filled = purchases + rebate
+        purchases += real_issue
+        demand += real_issue
         r["guarantee_m"] += issue
         r["guarantee_gap_m"] = max(0, r["guarantee_due_m"] - r["guarantee_m"])
         self.unpaid += r["guarantee_gap_m"] - r["guarantee_catchup_m"]
@@ -804,9 +862,9 @@ class Settlement:
             domestic_capacity_m=self.plant,
             home_delivered_m=home,
             idle_m=idle - running - development,
-            actual_purchases_m=purchases,
+            actual_purchases_m=purchases * price,
             unfilled_orders_m=demand - purchases - rebate,
-            household_gap_m=self.residents.cash_short + demand - purchases - rebate,
+            household_gap_m=self.residents.cash_short + (demand - purchases - rebate) * price,
             unmet_survey_m=self.residents.cash_short,
             savings_m=closing_wallet,
             savings_draw_m=max(0, opening_wallet - closing_wallet),
@@ -834,6 +892,7 @@ class Settlement:
         )
         self.firm_cash += balances["firms"]
         require(self.firm_cash >= -1e-6, "producer liquidity exhausted")
+        self.money.close(r, rule, ordinary_orders, ordinary_filled)
         r["firm_cash_m"] = self.firm_cash
         return r, ledger
 

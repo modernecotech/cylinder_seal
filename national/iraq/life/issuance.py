@@ -30,6 +30,7 @@ class Issuer:
             )
         ]
         self.settled = [0.0] * len(self.wants)
+        self.real = [0.0] * len(self.wants)
         self.ordered = [0.0] * len(self.wants)
         self.short = [0.0] * len(self.wants)
 
@@ -45,7 +46,11 @@ class Issuer:
         # for items deliverable locally with inputs already available this month.
         active = policy.issue_mode == "production"
         orders = row["guarantee_due_m"] if active else 0.0
-        ready = max(0.0, spare) * policy.ready_share if active else 0.0
+        price = row.get("retail_price", 1)
+        fraction = row.get(
+            "ready_fraction", policy.ready_share if policy.ready_share is not None else 0.5
+        )
+        ready = max(0.0, spare) * fraction if active else 0.0
         offers = []
         for i, (weight, supply) in enumerate(zip(self.wants, self.supply, strict=True)):
             wanted = orders * weight
@@ -58,12 +63,14 @@ class Issuer:
         returned = row["retired_m"]
         # An adjustable liquidity assumption, not a measured money multiplier.
         # Count each ordinary local sale once. A new issue cannot raise its own limit.
-        capped = active and policy.stock_months is not None
-        limit = ordinary * policy.stock_months if capped else 0.0
+        months = row.get("ceiling_months", policy.stock_months)
+        capped = active and months is not None and months >= 0
+        limit = row.get("turnover_base_m", ordinary) * months if capped else 0.0
         issue = min(matched, max(0.0, limit - (opening - returned))) if capped else matched
         scale = issue / matched if matched else 0.0
         for i, offer in enumerate(offers):
             self.settled[i] += offer * scale / 1000
+            self.real[i] += offer * scale / (1000 * price)
         # Credit and purchase are simultaneous in the monthly model. An
         # unsuccessful or imported order cannot release a free-standing credit.
         pay("digital IQD issue", "IQD issuer", "households", issue)
@@ -79,7 +86,7 @@ class Issuer:
             ready_local_m=ready,
             matched_local_m=matched,
             issued_m=issue,
-            additional_local_m=issue,
+            additional_local_m=issue / price,
             ordinary_local_m=ordinary,
             physical_gap_m=max(0.0, orders - matched),
             circulation_gap_m=max(0.0, matched - issue),

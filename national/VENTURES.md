@@ -18,20 +18,20 @@ Open `national/output/iraq/create.html`. **Explore ventures** follows the links 
 
 | National case, 2027–2050 | Pilot exports collected | After foreign costs | Product development | Open studies |
 | --- | ---: | ---: | ---: | ---: |
-| Three pilots with reinvestment | $28,884,745 | $24,552,033 | $400,000 | $3,000,000 |
+| Three pilots with reinvestment | $28,884,745 | $24,552,033 | $400,000 | $2,900,000 |
 | No reinvestment | $21,990,024 | $18,691,520 | $0 | $0 |
 | No renewals | $6,428,160 | $5,463,936 | $0 | $0 |
 | No new buyers | $0 | $0 | $0 | $0 |
 
 The comparison uses constant 2024 USD and rounds totals independently. Each pilot case spends $300,000 across three launches. With no buyers, the sponsors also lose $108,000 on outreach and overhead. Sales after foreign costs still have to cover domestic bills. Compare the whole national run with the no-pilot case before drawing conclusions about the country. Changes to taxes, household spending, investment and other exports also affect reserves.
 
-**The income promise remains unmet.** Across the four cases, the 2050 average monthly payment is about 48,248 IQD against an estimated 212,591 IQD per resident after usable services. Creator earnings never enter the [test of independence](SETTLEMENT.md). A small commercial success cannot establish the viability of a universal income.
+**The income promise remains unmet.** Across the four cases, the 2050 average monthly payment is about 24,890 IQD against an estimated 222,668 IQD per resident after usable services. Creator earnings never enter the [test of independence](SETTLEMENT.md). A small commercial success cannot establish the viability of a universal income.
 
 ## Trace one season
 
-1. In `activities.csv`, find the Confluence league in 2029. The model records about 630,517 visits. Household and public contributions already sit within domestic spending. The pilot uses prior visits as evidence of interest and never charges the wallets again.
-2. In `programme_ventures.csv`, find `river` in 2030. Producers fund a $100,000 trial. The team approaches 180 clubs and wins an expected 28.8 orders at $3,000, collecting $86,400. Foreign costs take $12,960, outreach and overhead take $36,000 and local production costs about $18,674. That leaves $18,766 before export tax and the separate launch outlay.
-3. In December’s `programme_transactions.csv`, follow the entries beginning with `river`. Approximately $6,568 goes to tax payable, $1,525 to creator payable and $4,574 back to producers. The team carries $6,099 for future development. January’s entries settle the combined tax and creator liabilities for all teams. December 2050 liabilities remain outstanding at the boundary.
+1. In `activities.csv`, find the Confluence league in 2029. The model records about 632,321 visits. Household and public contributions already sit within domestic spending. The pilot uses prior visits as evidence of interest and never charges the wallets again.
+2. In `programme_ventures.csv`, find `river` in 2030. Producers fund a $100,000 trial. The team approaches 180 clubs and wins an expected 28.8 orders at $3,000, collecting $86,400. Foreign costs take $12,960, outreach and overhead take $36,000 and local production costs about $18,534. That leaves $18,906 before export tax and the separate launch outlay.
+3. In December’s `programme_transactions.csv`, follow the entries beginning with `river`. Approximately $6,617 goes to tax payable, $1,536 to creator payable and $4,608 back to producers. The team carries $6,144 for future development. January’s entries settle the combined tax and creator liabilities for all teams. December 2050 liabilities remain outstanding at the boundary.
 4. The team pays for kit design in 2032 and the app in 2034. Separate sales start the following years. In 2036, River Lines finances an open performance study through the shared design work. The study spends resources and earns no assumed sales.
 5. Match the year, month and team to the monthly ledger. Venture rows use dollars, `programme_monthly.csv` uses millions and `national.csv` uses billions. A payment carries both the USD equivalent and an IQD value at 1,300 IQD per dollar. The `currency` column identifies the settlement currency.
 

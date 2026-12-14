@@ -73,7 +73,7 @@ class Residents:
             )
         return credits
 
-    def orders(self, earned, support, guarantee, dividend, backpay, direct, year):
+    def orders(self, earned, support, guarantee, dividend, backpay, direct, year, price):
         self.savings_orders = self.savings_spent = 0
         self.cash_short = 0
         requests = []
@@ -109,6 +109,7 @@ class Residents:
                 - direct * share,
             )
             essentials += h["care_cost_iqd"] * h["people"] / self.fx / 1e6
+            essentials *= price
             need = essentials + self.choice * h["people"] / self.fx / 1e6
             extra = max(0, cash - need) * self.policy.spend_surplus
             saving = max(0, cash - need) - extra
@@ -128,13 +129,13 @@ class Residents:
             requests.append(ordinary + draw)
         return requests
 
-    def deliver(self, requests, paid, direct, rebate, issue):
+    def deliver(self, requests, paid, direct, rebate, issue, price):
         ratio = min(1, (paid + rebate) / max(1e-12, sum(requests)))
         required = shortage = 0
         for h, request in zip(self.groups, requests, strict=True):
             gross = ratio * request
             relief = rebate * gross / (paid + rebate) if paid + rebate else 0
-            h["rebate_m"] += relief
+            h["rebate_m"] += relief / price
             # New issue and the corresponding purchase clear together.
             # Keep its category mix separate from discretionary wallet orders.
             due = h["due_iqd"] * h["people"] / self.fx / 1e6
@@ -162,7 +163,7 @@ class Residents:
             h["necessities_m"] += min(essential, amount)
             h["unmet_essentials_m"] += max(0, essential - amount)
             h["extra_goods_m"] += extras - experiences
-            h["experiences_m"] += experiences
+            h["experiences_m"] += experiences / price
             # Only this month's unconditional payment counts. Even a fully
             # funded wallet cannot certify access to an appointment.
             gap = max(0, need - h["month_credit_m"])
@@ -172,6 +173,7 @@ class Residents:
             h["months_short"] += int(gap > 1e-8)
             to_iqd = self.fx * 1e6 / h["people"]
             receipts = h.pop("month_receipts_m")
+            before, wages, returned, saved = h.pop("tracked")
             self.statements.append(
                 dict(
                     group=h["group"],
@@ -186,6 +188,12 @@ class Residents:
                     entitlement_iqd=h["due_iqd"],
                     guaranteed_iqd=h["month_credit_m"] * to_iqd,
                     issued_iqd=release * to_iqd,
+                    retail_price=price,
+                    real_purchase_iqd=amount * to_iqd / price,
+                    tracked_open_iqd=before * to_iqd,
+                    tracked_wages_iqd=wages * to_iqd,
+                    tracked_spent_iqd=returned * to_iqd,
+                    tracked_saved_iqd=saved * to_iqd,
                     ordinary_spent_iqd=(gross - relief) * to_iqd,
                     savings_order_iqd=draw * to_iqd,
                     savings_spent_iqd=drawn * to_iqd,
@@ -253,6 +261,19 @@ def living_test(y, months, groups, policy, fx, reference):
     )
     direct = total("direct_service_m") * scale
     cash = (total("required_m") - total("living_gap_m")) * scale
+    if policy.responsive:
+        budget = direct + total("required_m") * scale
+        factor = total("retail_price") / 12
+        for h in weighted:
+            h["price_index"] *= factor
+            h["basket_usd"] *= factor
+            h["real_income_usd"] /= factor
+            h["cash_after_basket_usd"] = h["income_usd_person"] - h["basket_usd"]
+        y["price_index"] *= factor
+        y["real_income"] /= factor
+        y["low_basket"] *= factor
+        y["low_real"] /= factor
+        y["low_margin"] = y["low_cash"] - y["low_basket"]
     y.update(
         offered_jobs=months[-1]["offered_jobs"],
         accepted_jobs=months[-1]["accepted_jobs"],
@@ -267,6 +288,20 @@ def living_test(y, months, groups, policy, fx, reference):
         guarantee_due_m=total("guarantee_due_m"),
         guarantee_paid_m=total("guarantee_m"),
         issued_m=total("issued_m"),
+        public_retired_m=total("public_retired_m"),
+        merchant_retired_m=total("merchant_retired_m"),
+        tracked_wages_m=total("tracked_wages_m"),
+        tracked_spent_m=total("tracked_spent_m"),
+        tracked_saved_m=months[-1]["tracked_saved_m"],
+        outside_stock_m=months[-1]["outside_stock_m"],
+        retail_index=months[-1]["next_retail_price"],
+        inflation=months[-1]["next_retail_price"] / months[0]["retail_price"] - 1,
+        ready_fraction=total("ready_fraction") / 12,
+        constrained_months=sum(m["circulation_gap_m"] > 1e-7 for m in months),
+        overhang_months=sum(
+            m["limit_active"] and m["issue_stock_m"] > m["issue_limit_m"] + 1e-7 for m in months
+        ),
+        real_credit_iqd=fsum(r["guarantee_m"] / r["retail_price"] for r in months) * scale,
         savings_orders_m=total("savings_orders_m"),
         savings_spent_m=total("savings_spent_m"),
         retired_m=total("retired_m"),

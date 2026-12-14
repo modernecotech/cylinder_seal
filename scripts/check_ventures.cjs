@@ -127,7 +127,7 @@ const { chromium } = require("playwright"),
     await p.fill("#through", "2032");
     assert.match(await p.innerText("#portfolio"), /\$45,000 invested in 2032/);
     await p.fill("#through", "2050");
-    assert.match(await p.innerText("#portfolio"), /30 open studies/);
+    assert.match(await p.innerText("#portfolio"), /29 open studies/);
     const [d] = await Promise.all([p.waitForEvent("download"), p.click("#pilotTerms")]);
     const params = JSON.parse(require("node:fs").readFileSync(await d.path()));
     assert.deepEqual(params, { population: "fall1", ventures: {} });
@@ -146,11 +146,18 @@ const { chromium } = require("playwright"),
     for (const width of [320, 390, 800, 1280]) {
       await p.setViewportSize({ width, height: 910 });
       await p.click('[data-rule="transition"]');
+      assert.equal(await p.innerText("#guarantee"), "24,889");
+      assert.match(await p.innerText("#prices"), /23,662 IQD/);
+      assert.match(await p.innerText("#holders"), /91\.49 tn/);
+      await p.click('[data-rule="uncapped"]');
+      assert.equal(await p.innerText("#guarantee"), "99,064");
+      assert.match(await p.innerText("#prices"), /80,155 IQD/);
+      await p.click('[data-rule="fixed"]');
       assert.equal(await p.innerText("#guarantee"), "48,248");
       assert.match(await p.innerText("#issuer"), /254\.43 tn/);
       await p.click('[data-rule="drawdown"]');
-      assert.equal(await p.innerText("#guarantee"), "0");
-      assert.match(await p.innerText("#issuer"), /54\.66 tn/);
+      assert.equal(await p.innerText("#guarantee"), "56,011");
+      assert.match(await p.innerText("#issuer"), /48\.14 tn/);
       await p.click('[data-rule="treasury"]');
       assert.equal(await p.innerText("#guarantee"), "10,554");
       await p.selectOption("#economicCase", "transition");
@@ -170,7 +177,7 @@ const { chromium } = require("playwright"),
     await p.selectOption("#populationCase", "fall1");
     await p.selectOption("#economicCase", "transition");
     await p.fill("#lifeYear", "2050");
-    assert.match(await p.innerText("#purchasingPower"), /254\.431/);
+    assert.match(await p.innerText("#purchasingPower"), /107\.505/);
     assert.match(await p.innerText("#householdUses"), /Tooling/);
     for (const width of [320, 390, 800, 1280]) {
       await p.setViewportSize({ width, height: 910 });

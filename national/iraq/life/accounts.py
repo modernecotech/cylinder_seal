@@ -280,6 +280,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if live:
             for label, amount in (
                 ("issued_for_delivery_bn", y["issued_bn"]),
+                ("real_delivery_bn", y["real_issue_bn"]),
                 ("unavailable_bn", sum(m["physical_gap_m"] for m, _ in settlement.months) / 1000),
                 (
                     "circulation_gap_bn",

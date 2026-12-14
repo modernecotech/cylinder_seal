@@ -5,7 +5,7 @@ import csv
 from hashlib import sha256
 from itertools import product
 import json
-from math import isclose, isfinite
+from math import isclose, isfinite, exp, log
 
 
 def equal(context, actual, expected):
@@ -70,7 +70,11 @@ def verify_programme(result, reference):
         equal(f"{year} group population", r["population"], sum(h["people"] for h in groups))
         real = 0
         for h in groups:
-            basket = reference - h["bill_relief_usd_person"]
+            basket = (
+                (reference - h["bill_relief_usd_person"])
+                * sum(m.get("retail_price", 1) for m in months)
+                / 12
+            )
             cash = h["income_usd_person"]
             equal(f"{year} basket", h["basket_usd"], basket)
             equal(f"{year} remaining cash", h["cash_after_basket_usd"], cash - basket)
@@ -359,6 +363,8 @@ def audit(folder):
             float(previous.get("oil_due_m", 0)),
             float(previous.get("guarantee_arrears_m", 0)),
             float(previous.get("issue_stock_m", 0)),
+            float(previous.get("tracked_saved_m", 0)),
+            float(previous.get("retail_index", 1)),
         )
         equal(
             "owner return brought forward",
@@ -477,10 +483,11 @@ def audit(folder):
     )
 
 
-def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
+def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0, price=1):
     """Independent reconstruction from the monthly records, in memory or from CSV."""
     if [int(m["month"]) for m in months] != list(range(1, 13)):
         raise ValueError("Incomplete settlement")
+    first_price = price
     for m in months:
 
         def n(k):
@@ -534,14 +541,105 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
         if not mode and capped:
             raise ValueError("Treasury payments cannot create issuer liabilities")
         ordinary_bills = (
-            n("obligations_m") - retired - n("treasury_credit_m") - n("guarantee_catchup_m")
+            n("obligations_m")
+            - n("public_retired_m")
+            - n("treasury_credit_m")
+            - n("guarantee_catchup_m")
         )
         room = max(0, n("revenue_m") - ordinary_bills - n("opening_arrears_m"))
         equal("surplus for retirement", n("retirement_room_m"), room)
-        equal("money retired", retired, min(stock, room) * mode)
+        equal("opening tracked savings", saved, n("tracked_open_m"))
+        equal("opening retail price", price, n("retail_price"))
+        equal(
+            "staff capacity",
+            n("staff_capacity"),
+            min(1, n("paid_jobs") / n("offered_jobs")) if n("offered_jobs") else 0,
+        )
+        if n("responsive") not in (0, 1) or not 0 <= n("ready_fraction") <= 1:
+            raise ValueError("Invalid monetary rule or supply")
+        local_share = (
+            n("ordinary_local_m") / (n("private_use_m") - n("additional_local_m"))
+            if n("private_use_m") > n("additional_local_m") + 1e-9
+            else 0
+        )
+        equal("eligible receipts", n("local_return_m"), n("tracked_spent_m") * min(1, local_share))
+        equal("public retirement", n("public_retired_m"), min(max(0, stock - saved), room) * mode)
+        equal(
+            "supplier redemption",
+            n("merchant_retired_m"),
+            n("local_return_m") * (1 - n("sales_tax_rate")) * n("return_share"),
+        )
+        equal("retirement sources", retired, n("public_retired_m") + n("merchant_retired_m"))
+        outside = max(0, stock - saved - n("public_retired_m"))
+        equal(
+            "old issue used on payroll",
+            n("tracked_wages_m"),
+            min(outside, n("private_earnings_m") * n("payroll_share")) * n("responsive"),
+        )
+        saved += n("tracked_wages_m") - n("tracked_spent_m")
+        equal("closing tracked savings", saved, n("tracked_saved_m"))
+        equal("liability holders", stock + created - retired, saved + n("outside_stock_m"))
+        equal("nominal purchases", n("actual_purchases_m"), n("private_use_m") * price)
+        if (
+            min(
+                saved,
+                n("outside_stock_m"),
+                n("savings_m") - saved,
+                n("tracked_spent_m"),
+                n("local_return_m"),
+                n("tracked_spent_m") - n("local_return_m"),
+                n("actual_purchases_m") - created - n("tracked_spent_m"),
+            )
+            < -1e-6
+        ):
+            raise ValueError("Unfunded circulation")
+        equal(
+            "ordinary deliveries",
+            n("ordinary_filled_m"),
+            n("private_use_m") - n("additional_local_m") + n("food_rebate_m"),
+        )
+        equal(
+            "order rationing",
+            n("rationed_share"),
+            max(0, 1 - n("ordinary_filled_m") / n("ordinary_orders_m"))
+            if n("ordinary_orders_m")
+            else 0,
+        )
+        equal(
+            "capacity utilisation",
+            n("capacity_use"),
+            1 - n("idle_m") / max(1e-9, n("domestic_capacity_m")),
+        )
+        if n("responsive"):
+            pressure = n("capacity_use") - n("normal_use") + n("rationed_share")
+            movement = n("price_response") * pressure - n("price_reversion") * log(price)
+            price = max(1, price * exp(max(-0.04, min(0.04, movement))))
+            if (
+                n("ready_fraction")
+                > min(n("staff_capacity"), n("input_capacity"), n("maintained_capacity")) + 1e-8
+            ):
+                raise ValueError("Unqualified supply")
+        equal("next price", price, n("next_retail_price"))
+        equal(
+            "ready supply",
+            n("ready_local_m"),
+            mode
+            * n("ready_fraction")
+            * (
+                n("idle_m")
+                + n("venture_running_m")
+                + n("venture_capital_m")
+                + n("additional_local_m")
+            ),
+        )
+        equal(
+            "turnover ceiling",
+            n("issue_limit_m"),
+            n("turnover_base_m") * n("ceiling_months") if capped else 0,
+        )
         equal("credit sources", n("guarantee_m"), created + n("treasury_credit_m"))
-        equal("single delivery", created, n("additional_local_m"))
-        equal("local sales", n("home_delivered_m"), n("ordinary_local_m") + created)
+        equal("single delivery", created, n("additional_local_m") * n("retail_price"))
+        equal("local sales", n("home_delivered_m"), n("ordinary_local_m") + n("additional_local_m"))
         orders = mode * n("guarantee_due_m")
         matched = n("matched_local_m")
         equal("physical orders", orders, matched + n("physical_gap_m"))
@@ -557,7 +655,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
                 n("opening_wallet_m") - n("savings_orders_m"),
                 n("savings_orders_m") - n("savings_spent_m"),
                 n("savings_spent_m"),
-                n("private_use_m") - created - n("savings_spent_m"),
+                n("actual_purchases_m") - created - n("savings_spent_m"),
                 n("retirement_room_m"),
                 n("physical_gap_m"),
                 n("circulation_gap_m"),
@@ -566,7 +664,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
                 n("idle_m")
                 + n("venture_running_m")
                 + n("venture_capital_m")
-                + created
+                + n("additional_local_m")
                 - n("ready_local_m"),
             )
             < -1e-6
@@ -641,6 +739,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
         ("public_bn", "public_use_m"),
         ("investment_bn", "investment_m"),
         ("issued_bn", "issued_m"),
+        ("real_issue_bn", "additional_local_m"),
+        ("nominal_purchases_bn", "actual_purchases_m"),
         ("retired_bn", "retired_m"),
         ("guarantee_bn", "guarantee_m"),
         ("living_gap_bn", "living_gap_m"),
@@ -659,6 +759,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
         ("investment_m", "investment_m"),
         ("va", "goods_and_services_va_m"),
         ("issued_m", "issued_m"),
+        ("tracked_spent_m", "tracked_spent_m"),
+        ("tracked_wages_m", "tracked_wages_m"),
+        ("merchant_retired_m", "merchant_retired_m"),
+        ("public_retired_m", "public_retired_m"),
         ("savings_orders_m", "savings_orders_m"),
         ("savings_spent_m", "savings_spent_m"),
         ("retired_m", "retired_m"),
@@ -671,6 +775,32 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
     ):
         equal(field, _number(annual, field), total(key))
     equal("issuer stock", _number(annual, "issue_stock_m"), stock)
+    equal("average readiness", _number(annual, "ready_fraction"), total("ready_fraction") / 12)
+    equal(
+        "constrained months",
+        _number(annual, "constrained_months"),
+        sum(_number(r, "circulation_gap_m") > 1e-7 for r in months),
+    )
+    equal(
+        "overhang months",
+        _number(annual, "overhang_months"),
+        sum(
+            _number(r, "limit_active")
+            and _number(r, "issue_stock_m") > _number(r, "issue_limit_m") + 1e-7
+            for r in months
+        ),
+    )
+    equal("retail price", _number(annual, "retail_index"), price)
+    equal("annual inflation", _number(annual, "inflation"), price / first_price - 1)
+    equal("annual savings", _number(annual, "tracked_saved_m"), saved)
+    equal("annual outside", _number(annual, "outside_stock_m"), stock - saved)
+    equal(
+        "real monthly payment",
+        _number(annual, "real_credit_iqd"),
+        sum(_number(r, "guarantee_m") / _number(r, "retail_price") for r in months)
+        * 1.3e9
+        / (12 * _number(annual, "population")),
+    )
     equal("domestic issuer stock", _number(y, "issue_stock_bn"), stock / 1000)
     equal("reserves", _number(annual, "reserves"), fx)
     equal(
@@ -697,7 +827,8 @@ def verify_wallets(result, rate):
     transfers = {
         "digital IQD issue": ("IQD issuer", "households", "issued_m"),
         "additional local deliveries": ("households", "firms", "additional_local_m"),
-        "retire digital IQD": ("central", "IQD issuer", "retired_m"),
+        "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
+        "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
     batches = {}
     for t in result["transactions"]:
@@ -718,6 +849,12 @@ def verify_wallets(result, rate):
     for r in result["statements"]:
         statements[r["year"], r["month"]].append(r)
         equal("paid once", r["spent_iqd"], r["ordinary_spent_iqd"] + r["issued_iqd"])
+        equal("real resident purchases", r["spent_iqd"], r["real_purchase_iqd"] * r["retail_price"])
+        equal(
+            "saved dinars",
+            r["tracked_saved_iqd"],
+            r["tracked_open_iqd"] + r["tracked_wages_iqd"] - r["tracked_spent_iqd"],
+        )
         if (
             min(
                 r["ordinary_spent_iqd"],
@@ -746,11 +883,19 @@ def verify_wallets(result, rate):
         key = m["year"], m["month"]
         groups = statements[key]
         for _, _, field in transfers.values():
-            equal(field, batches.get((*key, field), 0), m[field])
+            equal(
+                field,
+                batches.get((*key, field), 0),
+                m["issued_m"] if field == "additional_local_m" else m[field],
+            )
         equal("statement weights", sum(h["people"] for h in groups), people[m["year"]])
         for column, amount in (
             ("guaranteed_iqd", "guarantee_m"),
             ("issued_iqd", "issued_m"),
+            ("tracked_saved_iqd", "tracked_saved_m"),
+            ("tracked_wages_iqd", "tracked_wages_m"),
+            ("tracked_spent_iqd", "tracked_spent_m"),
+            ("real_purchase_iqd", "private_use_m"),
             ("savings_order_iqd", "savings_orders_m"),
             ("savings_spent_iqd", "savings_spent_m"),
             ("opening_iqd", "opening_wallet_m"),

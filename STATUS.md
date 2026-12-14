@@ -4,7 +4,7 @@ Use the [national comparison](national/) for the current economic experiment. Th
 
 | Scope | Evidence to reproduce | Limit |
 | --- | --- | --- |
-| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 340 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
+| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 390 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
 | Work, ownership and trade | Run `python3 -B national --purpose` and in `national/` run `python3 -B -m unittest test_possibilities`. | [Counterexamples and assumptions](national/PURPOSE.md) for an illustrative community. No national calibration. |
 | Iraq | Run `python3 -B national`. In `national/` run `python3 -B -m unittest test_iraq test_opening test_national test_delivery test_experiments test_fiscal`. | Internal consistency, conditional household and asset outcomes. Income, prices and access remain incomplete. |
 | Reviewed studies | [Restore and replay](archive/). Run `python3 -B scripts/check_review.py --choices` after restoration. | Reproduction of scenarios at a named revision does not establish their realism. |
@@ -18,15 +18,15 @@ Run `python3 -B national` and then `python3 -B national --audit`. The [checker](
 
 | Active comparison | Coverage of this revision | Checks |
 | --- | ---: | --- |
-| Domestic economy | 8,500 annual records across 340 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
-| Reporting prices | 25,500 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
-| Monthly programme | 6,720 programme years, 8,160 matched years and 97,920 published months | Issue, retirement, outstanding liabilities, household withdrawals, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
+| Domestic economy | 9,750 annual records across 390 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
+| Reporting prices | 29,250 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
+| Monthly programme | 6,720 programme years, 9,360 matched years and 112,320 published months | Issue, retirement, outstanding liabilities, household withdrawals, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
 | [Venture pilots](national/VENTURES.md) | 2,880 team seasons in four cases across ten populations | Invoices, write-offs, displaced sales, development reserves, research and monthly payment lags |
 | Investment orders | 34,560 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
 | Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
 | Dashboard | 250 annual records | Every exported field against the shared ownership and income floor scenario |
 
-The [resident comparison](national/PROSPERITY.md) explains the ownership cases and traces unpaid claims to the original group. The [current settlement](national/SETTLEMENT.md) covers 2027–2050. The 280-case grid varies programme, future, service rule and ownership. The second grid varies 34 conditions across ten populations. Their common scenarios overlap. Each case has its own monthly settlement. The old 2051 results remain available with `--programme-study`.
+The [resident comparison](national/PROSPERITY.md) explains the ownership cases and traces unpaid claims to the original group. The [current settlement](national/SETTLEMENT.md) covers 2027–2050. The 280-case grid varies programme, future, service rule and ownership. The second grid varies 39 conditions across ten populations. Their common scenarios overlap. Each case has its own monthly settlement. The old 2051 results remain available with `--programme-study`.
 
 **Earlier study corrections.** The review found that a report reused the last facility’s staffing rate for all assets. In the 2050 70% case with births falling 1% annually, the implied operating gap falls from $16.49bn to $14.35bn in original 2024 prices. The correction changes 230 annual operating gap entries across the previous 2,500 rows. The other annual fields, including GDP and household use, are unchanged. We also separated funding for installed assets. In the 2033 education case under reference conditions with fixed service funding and zero resident ownership, installations worth $324.62m used $215.63m of public capital and $108.99m of renewal funds in programme dollars.
 

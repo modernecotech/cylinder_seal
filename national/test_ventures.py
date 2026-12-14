@@ -116,11 +116,16 @@ class VentureSeasons(TestCase):
                 key = (r["year"], r["research_route"])
                 self.assertNotIn(key, seen)
                 seen.add(key)
-        self.assertAlmostEqual(
-            total(self.path, "research"),
-            sum(r["closing_usd"] for r in without["programme_ventures"][-3:])
-            - sum(r["closing_usd"] for r in self.seasons[-3:]),
-        )
+        # Research uses scarce capacity and can change subsequent costs.
+        # Reconstruct savings independently under each price path.
+        for case in (self.path, without):
+            retained = sum(total(case, k) for k in ("profit", "loss_funding"))
+            outflows = sum(
+                total(case, k) for k in ("tax", "creator", "released", "development", "research")
+            )
+            self.assertAlmostEqual(
+                retained - outflows, sum(r["closing_usd"] for r in case["programme_ventures"][-3:])
+            )
 
     def test_no_second_credit_for_displaced_money(self):
         overlap = compare(ventures={"overlap": 100})

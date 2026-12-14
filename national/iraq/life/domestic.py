@@ -183,16 +183,17 @@ def participation(
             categories, shares[payer + "_start"], shares[payer + "_end"], strict=True
         ):
             i = len(rows)
-            order = issue = shortage = 0.0
+            order = issue = shortage = real = 0.0
             if payer == "household" and issuer is not None:
                 order = issuer.ordered[i]
                 issue = issuer.settled[i]
                 shortage = issuer.short[i]
-                ordinary = total - sum(issuer.settled)
+                real = issuer.real[i]
+                ordinary = total - sum(issuer.real)
             else:
                 ordinary = total
             discretionary = extra_experiences if payer == "household" else 0
-            value = (ordinary - discretionary) * mix(a, b, r) / 100 + issue
+            value = (ordinary - discretionary) * mix(a, b, r) / 100 + real
             if payer == "household" and name == categories[8]:
                 value += discretionary
             rows.append(
@@ -205,6 +206,7 @@ def participation(
                     next_supply_share=0.0,
                     targeted_tooling_bn=0.0,
                     issued_for_delivery_bn=issue,
+                    real_delivery_bn=real,
                     unavailable_bn=shortage,
                     circulation_gap_bn=max(0, order - issue - shortage),
                     per_person_usd=value * 1000 / demo["residents_m"],

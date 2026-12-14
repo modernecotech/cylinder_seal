@@ -2,7 +2,7 @@
 
 ## Production, money and the right to choose
 
-Every resident shares in Iraq’s capacity to produce, regardless of employment or asset ownership. In the [national model](../national/SETTLEMENT.md), additional final deliveries to residents create digital IQD at reference prices. Residents choose their purchases. Suppliers receive a payment they can spend again. Production can lift living standards through more choice, lower prices or greater access even when the amount of new money falls.
+Every resident shares in Iraq’s capacity to produce, regardless of employment or asset ownership. In the [national model](../national/SETTLEMENT.md), additional final deliveries to residents enable digital IQD issuance against available supply valued at reference prices. Residents choose their purchases. Suppliers receive a payment they can spend again. Production can lift living standards through more choice, lower prices or greater access even when the amount of new money falls.
 
 The local market gives an industry its first customers. A food processor can support packaging, refrigeration, design and equipment producers. A league can support clubs, clothing, software, performances and publishing. A locally used scientific instrument can win a second market abroad. Domestic orders justify testing and learning. They do not prove overseas demand. Compare recurring foreign receipts with imported machinery, inputs, licences and customer costs.
 

@@ -11,14 +11,14 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, what the Treasury retires and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 34 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 39 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
 
 ## Read a household statement first
 
 1. In **Full national study** → **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
-2. Compare production-linked issue, Treasury funding, the three-month circulation limit, reduced local supply and additional spending from household savings. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
+2. Compare the responsive rule with a fixed-price replay, unchanged prices under the new rules, no ceiling, no supplier redemption, a three-month ceiling, withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
 3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes claims on programme assets and newly commissioned export lines. A claim can yield zero cash.
 4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
 

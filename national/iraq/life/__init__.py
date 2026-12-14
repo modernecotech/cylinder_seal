@@ -15,7 +15,9 @@ service_target_m service_paid_m service_unfunded_m service_powered service_funde
 low_cash low_basket low_real low_margin price_index covered joint_access
 distribution_usd reserves denied_m debt reliability water_fulfilled active_capital_m
 capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced
-savings_orders_m savings_spent_m issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m circulation_gap_m
+savings_orders_m savings_spent_m constrained_months overhang_months retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
+tracked_wages_m outside_stock_m merchant_retired_m public_retired_m
+issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m circulation_gap_m
 guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
 living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
 cash_failed_people cash_failed_households access_unknown_people access_unknown_households
@@ -77,7 +79,18 @@ def coupled(
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
         previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
-        verify_settlement(y, annual, months, fx, payable, unpaid, previous)
+        before = result["annual"][i - 1] if i else {}
+        verify_settlement(
+            y,
+            annual,
+            months,
+            fx,
+            payable,
+            unpaid,
+            previous,
+            before.get("tracked_saved_m", 0),
+            before.get("retail_index", 1),
+        )
         fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
     if book.portfolio:
         from iraq.audit import verify_ventures
