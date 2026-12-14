@@ -43,6 +43,7 @@ async-trait = "0.1"
 futures = "0.3"
 
 # Internal crates
+cs-analytics = { path = "../cs-analytics" }
 cs-storage = { path = "../cs-storage" }
 cs-policy = { path = "../cs-policy" }
 cs-exchange = { path = "../cs-exchange" }

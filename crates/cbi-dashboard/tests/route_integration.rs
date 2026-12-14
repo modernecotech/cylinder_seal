@@ -90,6 +90,29 @@ async fn protected_api_requires_session() {
 }
 
 #[tokio::test]
+async fn national_planning_report_is_a_protected_read() {
+    let app = app_with_role("auditor").await;
+    let path = "/api/analytics/national";
+    let denied = app
+        .router
+        .clone()
+        .oneshot(request("GET", path).body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(denied.status(), StatusCode::UNAUTHORIZED);
+    let result = app
+        .router
+        .oneshot(bearer_request("GET", path).body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    if std::env::var_os("CYLINDER_SEAL_NATIONAL_REPORT").is_some() {
+        assert_eq!(result.status(), StatusCode::OK);
+    } else {
+        assert_eq!(result.status(), StatusCode::NOT_FOUND);
+    }
+}
+
+#[tokio::test]
 async fn protected_read_route_accepts_bearer_session() {
     let app = app_with_role("auditor").await;
 

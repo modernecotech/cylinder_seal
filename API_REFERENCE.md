@@ -4,6 +4,20 @@
 
 The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
 
+## National planning scenarios
+
+`GET /api/analytics/national` requires a dashboard session. The operator may point `CYLINDER_SEAL_NATIONAL_REPORT` to the generated `national/output/iraq/national.json`. The request takes no file path or parameters. The endpoint returns the illustrative investment ambition cases only. The [offline comparison](national/ECONOMY.md) includes the full grid.
+
+The [report contract](crates/cs-analytics/src/national.rs) checks schema `cylinder-seal/iraq/1`, kind `illustrative`, currency `2024 USD`, unique cases and annual rows from 2026 through 2050. Each case includes an ID, label and years. The reader reconciles population, housing gap, per-person use, foreign costs and GDP. Monetary totals use billions and population uses millions. It has no write route.
+
+| Response | Meaning |
+| --- | --- |
+| 200 | Validated planning report |
+| 401 | Session required |
+| 404 | Report unconfigured |
+| 422 | Malformed or inconsistent report |
+| 503 | Configured file unavailable |
+
 ## Quick Start
 
 ```bash

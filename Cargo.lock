@@ -1224,6 +1224,7 @@ dependencies = [
  "async-trait",
  "axum 0.8.9",
  "chrono",
+ "cs-analytics",
  "cs-core",
  "cs-exchange",
  "cs-policy",

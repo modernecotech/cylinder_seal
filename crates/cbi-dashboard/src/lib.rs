@@ -37,6 +37,7 @@ pub fn build_app(app_state: Arc<AppState>) -> Router {
 
     let protected_api = Router::new()
         .route("/api/overview", get(routes::overview::overview_data))
+        .route("/api/analytics/national", get(routes::analytics::national))
         .route("/api/projects", get(routes::industrial::list_projects))
         .route("/api/projects", post(routes::industrial::create_project))
         .route(

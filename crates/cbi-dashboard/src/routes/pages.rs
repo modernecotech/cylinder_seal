@@ -454,8 +454,8 @@ pub async fn analytics_page(State(app_state): State<Arc<AppState>>) -> Html<Stri
     table.push_str("</tbody></table>");
 
     let html = format!(
-        r#"{}<h1 class="text-3xl font-bold mb-6">Analytics & Trade Data</h1>{}{}"#,
-        HTML_HEADER, table, HTML_FOOTER
+        r#"{}<h1 class="text-3xl font-bold mb-6">Analytics & Trade Data</h1>{}{}{}"#,
+        HTML_HEADER, include_str!("../../templates/national.html"), table, HTML_FOOTER
     );
     Html(html)
 }

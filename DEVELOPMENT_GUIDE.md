@@ -4,6 +4,16 @@
 
 The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
 
+## Testing the national report in the dashboard
+
+Build the [national scenarios](national/ECONOMY.md) with `python3 -B national`. To run the protected read against that exact output, use
+
+```sh
+CYLINDER_SEAL_NATIONAL_REPORT="$PWD/national/output/iraq/national.json" cargo test --locked -p cbi-dashboard --test route_integration national_planning_report_is_a_protected_read
+```
+
+Set the same variable for the dashboard process to show the investment ambition cases on the analytics page. Without it the rest of the dashboard remains available. The [report contract](API_REFERENCE.md) permits only a read from a configured file.
+
 ## Verification boundaries
 
 - [Research and study replay](national/) use Python. No database, Rust compiler, digital wallet or payment approval enters the national results.
