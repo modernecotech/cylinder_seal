@@ -137,3 +137,32 @@ class Iraq(TestCase):
         for row in result["households"]:
             if row["people"]:
                 self.assertAlmostEqual(row["basket_usd"] + row["bill_relief_usd_person"], 2000)
+
+    def test_software_price_and_asset_life_are_separate(self):
+        standard = run("export", "software", ownership=0.7)
+        durable = run("export", "durable", ownership=0.7)
+        private = run("export", "durable", ownership=0)
+        for year in range(2027, 2030):
+            self.assertEqual(
+                standard["annual"][year - 2027]["reserves"],
+                durable["annual"][year - 2027]["reserves"],
+            )
+        self.assertEqual(standard["annual"][8]["dividend"], 0)
+        paid = durable["annual"][8]["dividend"]
+        self.assertGreater(paid, 0)
+        self.assertEqual(private["annual"][8]["dividend"], 0)
+        self.assertGreater(durable["annual"][8]["low_cash"], private["annual"][8]["low_cash"])
+        transfers = sum(
+            t["usd_m"]
+            for t in durable["transactions"]
+            if t["year"] == 2035 and t["item"] == "citizen distribution"
+        )
+        self.assertAlmostEqual(transfers, paid)
+        for firm in durable["firms"]:
+            if firm["id"] == "digital" and firm["year"] >= 2030:
+                self.assertLessEqual(firm["digital_units"], 496100)
+                if firm["year"] >= 2043:
+                    self.assertEqual(firm["digital_exports"], 0)
+                if firm["citizen"] > 0:
+                    self.assertAlmostEqual(firm["renewal_deposit"], firm["replacements"])
+                    self.assertEqual(firm["contract"], 0)

@@ -15,6 +15,8 @@ From the repository root run `python3 -B national` and open `national/output/ira
 
 A reported zero can mean no activity in that programme. Unknown household access, health outcomes, skills retained, ecological quality and detailed sector demand stay unknown. No result establishes adequacy. [See the economic principles](../docs/economic-principles-and-development-plan.md).
 
+For a distribution comparison choose **Export industries**, **70% of new assets** and **2035**. Switch between **Software offer** and **Offer + longer life** to isolate a change in the capital replacement cycle. Both assume the same foreign price path. Then change only the resident claim.
+
 ## Inspect one path
 
 ```sh

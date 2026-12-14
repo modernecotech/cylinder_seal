@@ -36,6 +36,7 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 <p>Only active programme assets count towards inheritance here, at original cost. The resident claim applies to these assets and distributable surplus after costs. A claim can yield zero cash. Legal control, joint household access, actual price surveys, habitat quality and much of Iraq’s wealth remain unknown. Programme training, food, care and culture totals cover the selected investments only.</p>
 <p>All paths use the same population and opening commitments. New programmes compete for up to $2bn of existing annual investment. Per-person service protection can divert up to 15% of other capital. The comparison holds this rule and ownership constant across each table. The equipment example assumes equal reliability. A cheaper foreign offer can release domestic capacity. The dollar figures do not value those unused slots.</p>
 <p>Exports and avoided imports less plant and upkeep imports are direct programme flows. The wider national balance includes oil, computing, food and household equipment. Water and electricity are national screens. Geographic and household allocations are estimates. No scenario establishes a national optimum.</p>
+<p>Compare Software offer and Offer + longer life in 2035. The same hypothetical export contract prices up to 496,100 qualified subscriptions against a falling overseas offer. The second case extends the support life of new software assets from five to ten years at unchanged installed cost. It is a sensitivity to durability, with no evidence of a free upgrade.</p>
 </details>
 <button id="download">Download annual comparison CSV</button>
 <footer id="foot"></footer></main>
@@ -44,7 +45,7 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 const model=__RESULTS__;
 const $=id=>document.getElementById(id);
 const names={continuation:"Continuation",repair:"Repair first",domestic:"Domestic capability",export:"Export industries",integrated:"Integrated",education:"Education & culture",production:"Production & trade"};
-const conditions={reference:"Reference",rival:"Rival matches cost","higher-cost":"Capital costs +20%","oil-price":"Oil price −20%","oil-volume":"Oil volume −20%","hot-drought":"Heat & drought","export-loss":"Export disruption",combined:"Combined shock"};
+const conditions={reference:"Reference",software:"Software offer",durable:"Offer + longer life",rival:"Rival matches cost","higher-cost":"Capital costs +20%","oil-price":"Oil price −20%","oil-volume":"Oil volume −20%","hot-drought":"Heat & drought","export-loss":"Export disruption",combined:"Combined shock"};
 for(const [id,map] of [["plan",names],["future",conditions]])for(const [k,v] of Object.entries(map))$(id).add(new Option(v,k));
 $("plan").value="education";
 const number=(x,n=0)=>x.toLocaleString("en-GB",{maximumFractionDigits:n,minimumFractionDigits:n});
@@ -79,6 +80,7 @@ function update(){
  $("report").innerHTML='<div class="grid">'+card("Lower-income purchasing power",money(z.low_real),money(change)+" vs continuation per person at opening basket prices.")+
  card("Training places",number(z.places),number(z.cultural_visits)+" cultural visits and "+number(z.paid_care_places)+" staffed care places.")+
  card("Active programme assets",money(z.capital_per_person),"Per resident. "+m(z.lapsed)+" of assets retired without replacement this year.")+'</div>'+
+ ((f==="software"||f==="durable")?'<p class="note">The assumed foreign price falls as rivals improve. '+(f==="durable"?"New assets from 2030 last ten years at the same cost.":"Software assets still last five years.")+' Look at 2035 with export industries and a 70% resident claim.</p>':"")+
  '<section><b>'+conditions[f]+' · '+z.year+'</b><h2>What does the same investment ceiling buy?</h2>'+table(["Investment","Real income¹","Cash¹","Dividend²","Training","Food saved, t","Cultural visits","Care places"],rows)+
  '<p class="sub">¹ Annual USD per lower-income resident. ² Programme payout per resident. These are partial measures. A grant of rights can yield no cash.</p></section>'+
  '<div class="two"><section><b>Households</b><h2>Can a smaller income buy more?</h2><div id="chart">'+chart(a.years,base.years,i)+'</div><p class="sub">Teal shows '+names[p]+'. Ochre shows continuation under the same conditions.</p>'+

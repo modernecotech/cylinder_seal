@@ -259,7 +259,8 @@ def operate(data, state, sectors, plan, case, limits):
         # A missed service window cannot be sold after settlement.
         loss = (1 - activity) * s["credit_service"]
         if "national" in p:
-            for field in ("desal", "brine", "intake", "pipe_loss", "digital_exports", "substitution"):
+            for field in ("desal", "brine", "intake", "pipe_loss", "digital_exports",
+                          "digital_units", "substitution"):
                 s[field] *= activity
         for field in (
             "fee",

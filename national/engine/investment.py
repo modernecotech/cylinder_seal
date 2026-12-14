@@ -137,6 +137,9 @@ def invest(data, state, case, package, year, city):
         where = data.weights[k]
         heat = sum(where[r["area"]] * t["zones"][r["heat"]] for r in data.areas)
         item = recipe(t, base, case["storage"], age, heat)
+        if k == "digital" and "national" in p and year >= p["national"]["start"]:
+            # Only new vintages benefit from extended component support.
+            item["life_y"] = p["national"]["shock"].get("software_life_y", item["life_y"])
         requested = budget * weight * share
         if k == "grid":
             requested += grid_offer

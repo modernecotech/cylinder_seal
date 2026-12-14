@@ -2,7 +2,7 @@
 
 [Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
-The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under eight futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
+The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under ten futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
 
 **How can productive investment improve daily life as machines take on more work?** Cylinder Seal helps countries explore economic diversification, the distribution of returns and the protection of environmental and cultural assets. Iraq is the first national application. The [economic model](docs/unified-economic-model.md) defines the project.
 

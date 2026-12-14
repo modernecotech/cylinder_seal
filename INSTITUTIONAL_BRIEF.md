@@ -2,7 +2,7 @@
 
 [Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
-The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under eight futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
+The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under ten futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
 
 [العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](national/README.md) · [Institutional choices and sources](docs/institutional-choices.md)
 

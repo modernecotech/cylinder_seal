@@ -10,6 +10,8 @@
   },
   "futures": {
     "reference": {},
+    "software": {"software_offer_usd": 745, "foreign_buyers": 496100},
+    "durable": {"software_offer_usd": 745, "foreign_buyers": 496100, "software_life_y": 10},
     "rival": {"rival_year": 2038},
     "higher-cost": {"cost": 1.2},
     "oil-price": {"price": 0.8},

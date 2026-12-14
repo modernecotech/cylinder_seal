@@ -89,9 +89,9 @@ def supply_use(data, sectors, equipment, save):
         equipment["required"],
     )
     for k, s in sectors.items():
-        # Qualified digital subscriptions use the same tariff in either market.
-        abroad = s["digital_exports"] if k == "digital" else s["visitor_exports"]
-        foreign = s["delivered"] * abroad / s["fee"] if s["fee"] else 0
+        foreign = s["delivered"] * s["visitor_exports"] / s["fee"] if s["fee"] else 0
+        if k == "digital":
+            foreign = s["digital_units"]
         post(k, data.industries[k]["unit"], s["delivered"], 0, foreign, s["capacity"], None)
 
 
