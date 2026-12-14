@@ -49,6 +49,44 @@ jobs:
       - name: Exercise live national balances and settlement contracts
         working-directory: national
         run: python3 -B -m unittest test_iraq test_opening test_national test_delivery test_experiments test_fiscal
+      - run: python3 -B scripts/check_links.py
+      - run: python3 -B scripts/standalone.py
+
+  national-comparison:
+    needs: scope
+    if: needs.scope.outputs.replay != 'docs-or-prototype'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.13"
+      - run: python3 -B scripts/opening_city.py
+      - run: python3 -B national
+      - name: Publish the offline national comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: iraq-national-choices
+          path: |
+            national/output/iraq/index.html
+            national/output/iraq/*.csv
+            national/output/iraq/checksums.json
+      - name: Test the current compatibility readers against frozen outputs
+        working-directory: national
+        run: |
+          python3 -B -m development --check
+          python3 -B -m provision --check
+          python3 -B -m unittest provision.test_provision
+      - name: Replay both supplied national comparisons
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'release' || github.event_name == 'schedule'
+        run: |
+          python3 -B scripts/evidence.py bundle
+          python3 -B scripts/evidence.py restore
+          python3 -B scripts/check_review.py
+          python3 -B scripts/check_review.py --choices
 
   civic-work-and-analytics:
     runs-on: ubuntu-24.04

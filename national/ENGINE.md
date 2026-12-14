@@ -15,6 +15,8 @@ All new coefficients are assumptions dated December 2026 for national stress tes
 
 ## Earlier comparisons
 
+The live command reads funding and service rules in `inputs/profiles.json` and `inputs/public_services.json`. Old paths forward to these files. Run `python3 -B scripts/standalone.py` at the root to exercise the maintained modules without the earlier studies, archived reports, city proposal schedules or supplier file. The [firm and workshop examples](provision/examples/) post nothing into the country ledger. The earlier [seven-business set](development/network.json) remains selectable through `python3 -B national development`. Its new single-path calculations use measured bill changes. The original publication and verification commands retain fixed prices to match the frozen reader.
+
 The remaining map describes the earlier linked and specialised studies. Their commercial projects, environmental outcomes and detailed trust transfers do not enter the current strategies.
 
 | Concept | Authoritative calculation | Boundary with other views |

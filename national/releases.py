@@ -33,3 +33,17 @@ def artifact(relative):
     if len(data) != expected["bytes"] or sha256(data).hexdigest() != expected["sha256"]:
         raise ValueError("Release checksum mismatch: " + name)
     return data
+
+
+def replay(args):
+    """Launch a reviewed command in the verified restored tree."""
+    import sys
+
+    if not args or args[0] in ("--help", "--list"):
+        print("python3 -B national archive MODULE [arguments]\n"
+              "Use development, provision, society.public, choices, unittest or another "
+              "module from the restored national tree. See archive/README.md.")
+        return
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/evidence.py"), "verify"], check=True)
+    raise SystemExit(subprocess.call([sys.executable, "-B", "-m", *args],
+                                     cwd=RESTORED / "national"))

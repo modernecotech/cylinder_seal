@@ -12,7 +12,7 @@ from engine.opening import headroom
 from people import advance
 
 ROOT = NATIONAL / "services"
-DESIGN = json.loads((ROOT / "design.json").read_bytes())
+DESIGN = json.loads((NATIONAL / "inputs" / "public_services.json").read_bytes())
 RULES = DESIGN["rules"]
 
 

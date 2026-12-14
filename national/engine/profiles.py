@@ -10,7 +10,7 @@ from inputs.transition import require
 from engine.opening import headroom
 
 ROOT = NATIONAL / "choices"
-DESIGN = json.loads((ROOT / "design.json").read_bytes())
+DESIGN = json.loads((NATIONAL / "inputs" / "profiles.json").read_bytes())
 PROFILES = DESIGN["profiles"]
 SHOP = "workshop"
 

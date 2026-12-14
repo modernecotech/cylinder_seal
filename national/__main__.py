@@ -4,7 +4,10 @@ import sys
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args[:1] == ["development"]:
+    if args[:1] == ["archive"]:
+        from releases import replay
+        replay(args[1:])
+    elif args[:1] == ["development"]:
         from development.__main__ import main
 
         main(args[1:])

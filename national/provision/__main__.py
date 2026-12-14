@@ -7,8 +7,8 @@ import sys
 from itertools import product
 
 from . import DESIGN, ROOT, OUTPUT, artifact, accounts
-from .constraints import desalination, fiscal, workshop
-from .economy import transition
+from .examples.constraints import desalination, fiscal, workshop
+from .examples.economy import transition
 
 AUTOMATION = (0, 20, 40, 60, 80, 90, 100)
 YEARS = (1, 5, 10, 15, 25)

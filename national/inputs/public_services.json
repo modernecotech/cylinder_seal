@@ -1,0 +1,17 @@
+{
+  "packages": ["Continuation", "Maintenance", "Local livelihoods", "Storage + Trade and reuse"],
+  "populations": ["model", "medium"],
+  "rules": {
+    "fixed":   {"cap":0,    "cover":0, "brake":false, "jobs_m":35},
+    "limited": {"cap":0.15, "cover":1, "brake":false, "jobs_m":35},
+    "indexed": {"cap":0.40, "cover":1, "brake":false, "jobs_m":35},
+    "brake":   {"cap":0.40, "cover":0, "brake":true,  "jobs_m":35},
+    "both":    {"cap":0.40, "cover":1, "brake":true,  "jobs_m":35},
+    "lean":    {"cap":0.40, "cover":1, "brake":false, "jobs_m":10}
+  },
+  "service_import_share": 0.16,
+  "medium_residents_2050": 73770000,
+  "source": "https://iraq.unfpa.org/en/news/ministry-planning-and-unfpa-launch-node4-depth-studies-iraqs-2entity24-census-drive-evidence",
+  "household_rule": "guarded",
+  "programme_limit_m": 130
+}

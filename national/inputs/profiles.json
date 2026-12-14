@@ -1,0 +1,33 @@
+{
+  "defaults": {
+    "reserve_floor_m":null, "opening_reserves_m":null, "held_fx_m":0,
+    "infra_m":0, "infra_grant_share":1, "infra_grant_line_m":0, "infra_loan_line_m":0, "infra_rate":0.03, "infra_years":8,
+    "chain_scale":0,"chain_crews":0,"chain_port_t_m":100, "chain_demand":1, "chain_quality":0.8, "processor_equity_m":2.5,
+    "public_m":0, "contract_share":0, "import_cap_m":null, "credit_cap_m":null, "sovereign_cap_m":null,
+    "access_hold":null, "wage_hold":null, "arrears_hold":false, "exposed_share":0.35,
+    "survey_feedback":false,"renewal_first":false, "workshops_m":0, "equity_m":0, "retain":true, "callable_equity":true, "debt_first":false,
+    "working_cash_m":null,"bank_share":0, "bank_line_m":0, "bank_rate":0.08, "foreign_share":0, "foreign_line_m":0, "foreign_rate":0.03,
+    "years_to_repay":6, "inflation":0.03, "depreciation":0.03, "tax_recycle":0, "risk_premium":0.025,
+    "demand":1, "learning":0.12, "reliability_gain":0.25, "price_response":0.10, "wage_response":0.18, "income_response":0.5
+  },
+  "workshop":{
+    "id":"workshop","group":"workshop","product":"Motor and pump servicing","customer":"Domestic businesses",
+    "skill":"mechanic","inputs":"tools, wire and bearings","unit":"jobs serviced","units_m":2500,"life_y":10,
+    "market_m":740,"import_share":0.38,"build_jobs_m":20,"service_jobs_m":13,"lab_h_m":22,"training_y":1,
+    "fee_share":0.55,"upkeep_share":0.065,"gwh_m":0.32,"water_m3_m":560,"mass_t_m":41,"recovery":0.65
+  },
+  "public_mix":{"grid":0.45, "solar":0.30, "college":0.15, "water":0.10},
+  "profiles":{
+    "reference": {},
+    "fx_owner":{"opening_reserves_m":22000,"reserve_floor_m":22000,"working_cash_m":50,"workshops_m":55,"equity_m":160,"foreign_line_m":160},
+    "infra_grant":{"infra_m":100,"infra_grant_share":1,"infra_grant_line_m":500,"infra_loan_line_m":500},
+    "chain":{"chain_scale":1},
+    "reallocation":{"reserve_floor_m":22000,"public_m":1000,"renewal_first":true,"contract_share":0.48,"import_cap_m":620,"credit_cap_m":1200,"sovereign_cap_m":23500,"access_hold":0.50,"wage_hold":0.75,"arrears_hold":true},
+    "public":{"public_m":1000,"renewal_first":true,"contract_share":0.48},
+    "equity":{"workshops_m":55,"equity_m":160,"retain":false},
+    "retained":{"workshops_m":55,"equity_m":160},
+    "domestic":{"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120},
+    "development":{"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120,"foreign_share":0.25,"foreign_line_m":160},
+    "coordinated":{"public_m":1000,"renewal_first":true,"contract_share":0.48,"workshops_m":55,"equity_m":160,"bank_share":0.35,"bank_line_m":120,"foreign_share":0.25,"foreign_line_m":160,"tax_recycle":0.5}
+  }
+}

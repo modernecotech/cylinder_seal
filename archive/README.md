@@ -14,6 +14,8 @@
 
 ## Restore the source and outputs
 
+Once restored, use `python3 -B national archive MODULE [arguments]` from the root. For example, `python3 -B national archive provision --check` verifies the restored files before launching the original provision reader. Use `python3 -B national archive unittest` for historical snapshot tests. For a clean historical test environment install only the dependencies specified by that study. The full dependency list and translation checks are preserved in the reviewed CI workflow.
+
 Generated reports live in the pinned revision. Old HTML addresses have small landing pages. For a direct reader, CSV, Parquet, JSON or PDF link replace the `main` component of the raw URL with the revision below. Existing downloaded readers continue to work. The original public path list is in the release manifest. Use the original checkout for historical publication commands and snapshot tests. Current development and provision builds write to `national/output/`. Their checks read verified release bytes, first from the restored directory, otherwise from local Git objects. The provision API also accepts in-memory settled rows.
 
 The [decision paper](2026-12-14/Cylinder_Seal_National_Review_and_Cleanup.md), [inventory](2026-12-14/Cylinder_Seal_Cleanup_Inventory.csv) and [offline stress report](2026-12-14/Cylinder_Seal_Iraq_National_Stress_Tests.html) describe [f4376925](https://github.com/modernecotech/cylinder_seal/tree/f4376925d6002bf2d4565d8aedbe00172aaae615). They describe the original conditional economy, including the proposed railway. The CSV records recommendations. It is never executed as cleanup instructions.

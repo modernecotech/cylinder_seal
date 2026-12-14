@@ -1,0 +1,24 @@
+"""Prove a national path works with only maintained inputs, engine and calculator."""
+
+from pathlib import Path
+from shutil import copy2, copytree
+import json
+import subprocess
+import sys
+import tempfile
+
+national = Path(__file__).resolve().parents[1] / "national"
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    for package in ("iraq", "inputs", "engine"):
+        copytree(national/package,root/package)
+    for module in ("__main__", "model", "industry", "drivers", "continuity", "delivery", "finance",
+                   "fiscal", "people"):
+        copy2(national/(module+".py"), root)
+    for proposal in ("city.csv", "city-tail.csv", "rail.json"):
+        (root/"inputs"/proposal).unlink()
+    cmd=[sys.executable, "-E", "-s", "-B", ".", "--plan", "integrated","--future","combined"]
+    row=json.loads(subprocess.check_output(cmd,cwd=root))
+    if row["year"]!=2051 or row["rail"] or row["population"]<=0:
+        raise SystemExit("unexpected independent run")
+    print("Standalone Iraq comparison completed through 2051")
