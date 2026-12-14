@@ -136,6 +136,10 @@ INSERT INTO cbi_peg_rates (iqd_per_usd, effective_from, cbi_circular_ref) VALUES
 -- Iraqi General Tax Board (Hay'at Dharaib al-'Iraqiyya) e-invoicing schema:
 -- requires merchant tax_id + withholding rate when applicable (gov contractor
 -- payments). withholding_pct = 0 for B2C / non-government counterparties.
+-- Fresh installs create invoices in 20260701000001. Apply these fields there via
+-- the forward migration. Earlier deployments can have the table already.
+DO $$ BEGIN
+IF to_regclass('invoices') IS NOT NULL THEN
 ALTER TABLE invoices
     ADD COLUMN IF NOT EXISTS merchant_tax_id TEXT,
     ADD COLUMN IF NOT EXISTS withholding_pct NUMERIC(5,2) NOT NULL DEFAULT 0
@@ -144,3 +148,5 @@ ALTER TABLE invoices
 
 CREATE INDEX IF NOT EXISTS idx_invoices_fiscal ON invoices (fiscal_receipt_ref)
     WHERE fiscal_receipt_ref IS NOT NULL;
+END IF;
+END $$;

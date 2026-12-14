@@ -67,7 +67,7 @@ jobs:
       - run: python3 -B scripts/opening_city.py
       - run: python3 -B national
       - name: Publish the offline national comparison
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: iraq-national-choices
           path: |
@@ -122,14 +122,8 @@ jobs:
           sudo apt-get install -y protobuf-compiler postgresql
           rustup toolchain install 1.100.0 --profile minimal
           rustup default 1.100.0
-      - name: Test seed deactivation on an isolated local socket
-        run: |
-          export PATH="$(pg_config --bindir):$PATH"
-          scratch=$(mktemp -d)
-          initdb -D "$scratch/db" --no-locale --encoding=UTF8 -A trust
-          pg_ctl -D "$scratch/db" -o "-c listen_addresses='' -k $scratch" -l "$scratch/postgres.log" -w start
-          trap 'pg_ctl -D "$scratch/db" -m fast -w stop' EXIT
-          psql -X -v ON_ERROR_STOP=1 -h "$scratch" -d postgres -f crates/cs-tests/tests/payment_defaults.sql
+      - name: Compare a fresh PostgreSQL install and the upgraded operator fixture
+        run: bash scripts/check_migrations.sh
       - name: Verify ordinary payments and the optional historical comparison
         shell: bash
         run: |

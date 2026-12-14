@@ -15,10 +15,7 @@ For programme affordability and household outcomes use the [national study](../n
   ```bash
   brew install xcodegen
   ```
-- `uniffi-bindgen-swift` (generates the Swift bindings from the UDL):
-  ```bash
-  cargo install uniffi-bindgen-swift
-  ```
+- The build script uses the Cargo workspace’s locked UniFFI generator.
 
 ## Build
 

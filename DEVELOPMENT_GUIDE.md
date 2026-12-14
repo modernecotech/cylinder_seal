@@ -4,6 +4,18 @@
 
 The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
 
+## Verification boundaries
+
+- [Research and study replay](national/) use Python. No database, Rust compiler, digital wallet or payment approval enters the national results.
+- [Analytics and civic work](STATUS.md) have separate Rust checks. The general pilot omits rail evidence. Select `PilotWork::RailEnabling` explicitly for that type of proposal.
+- [Dashboard interfaces](API_REFERENCE.md), PostgreSQL, payment fixtures, the common protocol and mobile bindings belong to operational experiments. Do not treat prototype outcomes as household data or policy authorisation. See [disclosure guidance](SECURITY.md).
+
+Run `bash scripts/check_migrations.sh` as an unprivileged user with local PostgreSQL tools and uuid-ossp installed. It creates a disposable cluster on a private Unix socket, applies the ordered chain, checks a fresh schema against an upgrade with a retained operator rule, and exercises the payment fixture. It never connects to your normal database.
+
+**Migration compatibility.** The reviewed chain failed before first install. The 20260417000002 seed now encodes the unit variant as a JSON string. The 20260418000001 extension runs only where invoices already exist. The new 20261214000001 migration applies those fields after invoice creation. Compare any previously patched installation against its recorded SQLx checksums and schema before upgrade. Do not overwrite migration history or assume a locally modified chain matches this test.
+
+Use `bash scripts/check_bindings.sh` with protoc and Cargo. It validates the Android symlink, compiles the shared protocol, generates Kotlin and Swift in a temporary directory and compares the checked-in Kotlin file. CI checks the Cargo workspace, dashboard tests and Android debug package separately. The manual Prototype checks workflow includes the iOS simulator build on macOS. App packaging does not test transfers or device behaviour.
+
 ## Dashboard Runtime
 
 `cbi-dashboard` is currently PostgreSQL-only. The code constructs a `PgPool` and

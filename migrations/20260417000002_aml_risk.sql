@@ -233,7 +233,7 @@ VALUES
     ('NET-001', 'High-risk counterparty', 'Recipient has elevated risk score (>70)', 'Network', 'Medium',
      '{"CounterpartyRiskAbove":{"min_risk_score":70}}', 'EnhancedMonitoring', 55, 'system-default'),
     ('PEP-001', 'PEP transaction', 'Transaction involves a Politically Exposed Person (FATF Rec 12)', 'Pep', 'High',
-     '{"PepInvolved"}', 'EnhancedMonitoring', 60, 'system-default'),
+     '"PepInvolved"', 'EnhancedMonitoring', 60, 'system-default'),
     ('JUR-001', 'High-risk jurisdiction', 'Transaction involves FATF grey/blacklisted jurisdiction', 'CrossBorder', 'High',
      '{"HighRiskJurisdiction":{"country_codes":["KP","IR","MM","SY","YE"]}}', 'HoldForReview', 65, 'system-default')
 ON CONFLICT (code) DO NOTHING;

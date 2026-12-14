@@ -10,7 +10,7 @@
 #   - Xcode command line tools
 #   - Rust with `aarch64-apple-ios` + `aarch64-apple-ios-sim` + `x86_64-apple-ios` targets
 #     (`rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios`)
-#   - `cargo install cargo-swift` OR the manual uniffi-bindgen-swift step below
+#   - UniFFI generation uses the workspace binding tool.
 
 set -euo pipefail
 
@@ -21,9 +21,9 @@ FRAMEWORK_NAME="CylinderSealCore"
 
 echo "--> building cs-mobile-core for iOS targets"
 cd "$CRATE_DIR"
-cargo build --release --target aarch64-apple-ios
-cargo build --release --target aarch64-apple-ios-sim
-cargo build --release --target x86_64-apple-ios
+cargo build --locked --lib --release --target aarch64-apple-ios
+cargo build --locked --lib --release --target aarch64-apple-ios-sim
+cargo build --locked --lib --release --target x86_64-apple-ios
 
 TARGET_DIR="$REPO_ROOT/target"
 DEVICE_LIB="$TARGET_DIR/aarch64-apple-ios/release/libcs_mobile_core.a"
@@ -39,16 +39,8 @@ rm -rf "$OUT_DIR/$FRAMEWORK_NAME.xcframework"
 
 echo "--> generating UniFFI Swift bindings"
 mkdir -p "$OUT_DIR/bindings"
-# cargo-swift writes the bindings alongside the xcframework; adjust paths
-# if you use a different bindgen installation.
-if command -v uniffi-bindgen-swift >/dev/null 2>&1; then
-    uniffi-bindgen-swift \
-        "$CRATE_DIR/src/cs_mobile_core.udl" \
-        --out-dir "$OUT_DIR/bindings"
-else
-    echo "warning: uniffi-bindgen-swift not found — install with 'cargo install uniffi-bindgen-swift'"
-    echo "falling back to stub bindings directory (xcframework link only)"
-fi
+cargo run --locked --bin uniffi-bindgen -- generate \
+    "$CRATE_DIR/src/cs_mobile_core.udl" --language swift --out-dir "$OUT_DIR/bindings" --no-format
 
 echo "--> building xcframework"
 xcodebuild -create-xcframework \

@@ -205,16 +205,30 @@ impl PilotGateResult {
 
 pub struct MinimumViablePilotEngine;
 
+/// Select evidence by the actual work commissioned. No persisted fields change.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PilotWork {
+    Municipal,
+    RailEnabling,
+}
+
 impl MinimumViablePilotEngine {
     pub fn assess(input: &MinimumViablePilotInput) -> MinimumViablePilotAssessment {
+        Self::assess_for(input, PilotWork::Municipal)
+    }
+
+    pub fn assess_for(
+        input: &MinimumViablePilotInput,
+        work: PilotWork,
+    ) -> MinimumViablePilotAssessment {
         let stop_conditions = stop_conditions(input);
         let scope = scope_score(input);
-        let operations = operations_score(input);
+        let operations = operations_score(input, work);
         let evidence = evidence_score(input);
         let integrity = integrity_score(input);
         let readiness = readiness_score(scope, operations, evidence, integrity);
         let decision = decision(input, readiness, &stop_conditions);
-        let required_actions = required_actions(input, decision, &stop_conditions);
+        let required_actions = required_actions(input, decision, &stop_conditions, work);
 
         MinimumViablePilotAssessment {
             period_code: input.period_code.clone(),
@@ -234,7 +248,14 @@ impl MinimumViablePilotEngine {
     }
 
     pub fn evaluate_gates(input: &MinimumViablePilotInput) -> Vec<PilotGateResult> {
-        vec![
+        Self::evaluate_gates_for(input, PilotWork::Municipal)
+    }
+
+    pub fn evaluate_gates_for(
+        input: &MinimumViablePilotInput,
+        work: PilotWork,
+    ) -> Vec<PilotGateResult> {
+        let mut gates = vec![
             scope_gate(input),
             exclusions_gate(input),
             bool_gate(
@@ -305,7 +326,11 @@ impl MinimumViablePilotEngine {
             ),
             safety_gate(input),
             stop_conditions_gate(input),
-        ]
+        ];
+        if work == PilotWork::Municipal {
+            gates.retain(|result| result.gate != PilotGateKind::OpenSourceRailReference);
+        }
+        gates
     }
 }
 
@@ -382,6 +407,7 @@ fn required_actions(
     input: &MinimumViablePilotInput,
     decision: PilotDecision,
     stop_conditions: &[String],
+    work: PilotWork,
 ) -> Vec<String> {
     let mut actions = Vec::new();
     if !stop_conditions.is_empty() {
@@ -419,7 +445,7 @@ fn required_actions(
             "publish privacy-bounded aggregate dashboard before operational claims".to_string(),
         );
     }
-    if !input.opensource_rail_reference_confirmed {
+    if work == PilotWork::RailEnabling && !input.opensource_rail_reference_confirmed {
         actions.push(
             "confirm OpenSourceRail design, simulator, operations, and safety-case references before rail-enabling claims"
                 .to_string(),
@@ -466,8 +492,8 @@ fn scope_score(input: &MinimumViablePilotInput) -> f64 {
     bool_score(&checks)
 }
 
-fn operations_score(input: &MinimumViablePilotInput) -> f64 {
-    let checks = [
+fn operations_score(input: &MinimumViablePilotInput, work: PilotWork) -> f64 {
+    let mut checks = vec![
         input.legal_pilot_authority,
         input.local_compact_signed,
         input.controlled_settlement_accounts_ready,
@@ -481,10 +507,12 @@ fn operations_score(input: &MinimumViablePilotInput) -> f64 {
         input.supervisor_chain_ready,
         input.grievance_channel_ready,
         input.public_aggregate_dashboard_ready,
-        input.opensource_rail_reference_confirmed,
         input.independent_audit_ready,
         input.incident_rollback_runbook_ready,
     ];
+    if work == PilotWork::RailEnabling {
+        checks.push(input.opensource_rail_reference_confirmed);
+    }
     bool_score(&checks)
 }
 
@@ -883,8 +911,9 @@ mod tests {
         let mut scenario = input(PilotStage::Design);
         scenario.opensource_rail_reference_confirmed = false;
 
-        let assessment = MinimumViablePilotEngine::assess(&scenario);
-        let gates = MinimumViablePilotEngine::evaluate_gates(&scenario);
+        let assessment = MinimumViablePilotEngine::assess_for(&scenario, PilotWork::RailEnabling);
+        let gates =
+            MinimumViablePilotEngine::evaluate_gates_for(&scenario, PilotWork::RailEnabling);
 
         assert_eq!(assessment.decision, PilotDecision::Authorize90Day);
         assert!(gates.iter().any(|gate| {
@@ -894,6 +923,28 @@ mod tests {
             .required_actions
             .iter()
             .any(|action| action.contains("confirm OpenSourceRail")));
+    }
+
+    #[test]
+    fn municipal_work_is_independent_of_rail_evidence() {
+        let mut scenario = input(PilotStage::Design);
+        let before = MinimumViablePilotEngine::assess(&scenario);
+        scenario.opensource_rail_reference_confirmed = false;
+        let after = MinimumViablePilotEngine::assess(&scenario);
+        assert_eq!(before.readiness_score, after.readiness_score);
+        assert_eq!(before.required_actions, after.required_actions);
+        assert!(!after
+            .required_actions
+            .iter()
+            .any(|a| a.contains("OpenSourceRail")));
+        assert!(MinimumViablePilotEngine::evaluate_gates(&scenario)
+            .iter()
+            .all(|g| g.gate != PilotGateKind::OpenSourceRailReference));
+        assert!(
+            MinimumViablePilotEngine::assess_for(&scenario, PilotWork::RailEnabling)
+                .operations_score
+                < after.operations_score
+        );
     }
 
     #[test]

@@ -1,5 +1,7 @@
 # Pilot Design
 
+The [Rust pilot screen](crates/cs-analytics/src/minimum_viable_pilot.rs) defaults to municipal work. Use `assess_for` and `evaluate_gates_for` with `PilotWork::RailEnabling` to include railway evidence in scoring, gates and remediation. This preserves the earlier assessment for that scope. No screen grants authority to operate. See [national results](national/) separately.
+
 The starting case uses ordinary IQD payments and voluntary participation. People can decline a new wallet and retain access to wages and services. Run any [merchant or transfer restriction](docs/payment-scenarios.md) separately with synthetic records. A [change of currency or ownership](docs/institutional-choices.md) is optional.
 
 **Which pilot is this?** Samawah / Al-Muthanna is Cylinder Seal’s proposed civic-work and procurement pilot. Baghdad is the reference for the four-project environmental service case. The two proposals require their own local authority, funding and partner records. [Joint programme and Baghdad case](https://github.com/modernecotech/EcoCollect/blob/main/docs/EcoCollect_Consolidation_Plan.md#from-the-public-case-to-an-operating-service)

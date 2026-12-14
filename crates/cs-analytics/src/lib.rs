@@ -51,7 +51,7 @@ pub use fiscal_stress::FiscalStressEngine;
 pub use growth_impact::GrowthImpactModel;
 pub use import_substitution::ImportSubstitutionAnalyzer;
 pub use macro_stability::MacroStabilityEngine;
-pub use minimum_viable_pilot::MinimumViablePilotEngine;
+pub use minimum_viable_pilot::{MinimumViablePilotEngine, PilotWork};
 pub use ministry_transition::MinistryTransitionEngine;
 pub use political_economy::PoliticalEconomyEngine;
 pub use procurement_integrity::ProcurementIntegrityEngine;
