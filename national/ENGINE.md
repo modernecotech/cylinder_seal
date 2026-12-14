@@ -4,6 +4,12 @@ Start with the [domestic economy through 2050](ECONOMY.md). This page describes 
 
 The [economic principles](../docs/economic-principles-and-development-plan.md) define the question. Start with [one comparison](README.md). [Data and coordinator](model.py) combine [validated evidence](engine/validation.py), [opening balances](engine/opening.py), [area and cohort identifiers](inputs/governorates.csv) and [illustrative scenario terms](iraq/design.json). See the [input register](inputs/sources.json) and [companion sources](inputs/COMPANIONS.md).
 
+## Which dollars are these?
+
+This programme keeps its own constant model dollars and a $2,000 reference basket. The [annual price comparison](ECONOMY.md) leaves this ledger alone. Its 4% illustration has no effect on the programme’s financing rules, local prices, exchange rates or physical output. The [financing profile](inputs/profiles.json) sets its own inflation and depreciation assumptions.
+
+The programme now checks all twelve monthly records against each annual result. Opening cash plus flows determines closing cash. A year ends with the last recorded debt, arrears and reserve stocks. The investment table separates new public money from renewal funds and other sources. The reported average purchasing power weights the real income of each group by its population. Dividing average cash by an average price index can give a different result.
+
 ## Reading one year
 
 1. **Choose opportunities.** The seven strategies include independent continuation. The others initially split USD 2 billion of existing annual investment, holding 35% for service contracts. [Priorities](engine/strategy.py) multiply initial weights by one plus last year's unmet fraction for water, electricity, service provision or trade, then renormalise. [Selection](engine/investment.py) screens customers, currency, qualified crews, credit, power, freight, performance and replacement funds. Inspect `applications.csv` for rejected orders. Unused budget returns to ordinary capital.

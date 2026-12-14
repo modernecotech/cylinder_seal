@@ -4,7 +4,9 @@ What could Iraq produce and improve, who could use it and what would people have
 
 From the repository root run `python3 -B national` and open `national/output/iraq/index.html`. Python 3.13 needs no packages, network, database or external projects for this comparison. The full build uses four workers by default. Use `--jobs 1` to reduce memory use.
 
-**Life & production · 2050** begins with a synthetic 2026 opening. Compare ten population paths under ten conditions, including the supplied investment case. Change household size, demand for services, operating capacity and access to markets. Select a buyer to see which of the 75 resource opportunities merit investigation. The [domestic accounts](ECONOMY.md) explain the connections, assumptions and unknowns.
+**Life & production · 2050** begins with a synthetic 2026 opening. Compare ten population paths under thirteen conditions, including the supplied investment case. Change household size, demand for services, operating capacity and access to markets. Select a buyer to see which of the 75 resource opportunities merit investigation. The [domestic accounts](ECONOMY.md) explain the connections, assumptions and unknowns.
+
+The reader uses **constant 2026 US dollars** for the annual economy. The other price settings show the source dollars and the cost in each year at 4% annual inflation. The programme and work experiments have their own units. After a full build, run `python3 -B national --audit` to verify the published files. See [the proposed next study](../docs/next-national-study.md).
 
 Run `python3 -B national --population recent --year 2035` for the supplied investment rules with falling births. Use **Download selected terms** in the reader to repeat a different case with `python3 -B national --economy --terms iraq-terms.json`. The annual economy and monthly programmes use the same population and household path. Keep their accounts separate.
 

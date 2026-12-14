@@ -2,7 +2,9 @@
 
 **What should Iraq build, who benefits today, and what will the next generation be able to do?**
 
-Cylinder Seal investigates how technology and investment can give everyone more material security, time to choose, opportunities to learn and freedom to create. Iraq is the first application. Compare the productive possibilities created by a strategy separately from the rights people have to its gains.
+Cylinder Seal investigates how technology and investment can give everyone more material security, time to choose, opportunities to learn and freedom to create. Iraq is the first application. If a family can keep their home cool for half the cost, do they get a lower bill, a shorter working week or neither? Follow the equipment, money and time to find out.
+
+[Read the review and the plan for the first neighbourhood study](docs/next-national-study.md). It explains what the national figures can tell us, what still needs measuring and when two shared repositories would be useful.
 
 The [national comparison](national/) runs offline with Python 3.13 and its standard library. From the repository root run
 
@@ -10,7 +12,9 @@ The [national comparison](national/) runs offline with Python 3.13 and its stand
 python3 -B national
 ```
 
-Open `national/output/iraq/index.html`. **Life & production · 2050** compares ten population and household paths under ten economic conditions. Start with smaller and larger households. Both have the same population, yet they need different construction programmes. Then try operating only 70% of new facilities. Follow changes in household use, care, learning, culture, production and what Iraq retains from trade. [Inspect the assumptions and run your own case](national/ECONOMY.md).
+Open `national/output/iraq/index.html`. **Life & production · 2050** compares ten population and household paths under thirteen economic conditions. Start with smaller and larger households. Both have the same population, yet they need different construction programmes. Then try operating only 70% of new facilities. Follow changes in household use, care, learning, culture, production and what Iraq retains from trade. [Inspect the assumptions and run your own case](national/ECONOMY.md).
+
+The annual comparison opens in **constant 2026 US dollars**. Change the price setting to see the original 2024 dollars or the amount paid in each year assuming 4% annual inflation. Run `python3 -B national --audit` after the build to check the published results.
 
 **Test the 20% premise** asks who could obtain the essentials if producing them took one fifth of the available work. Try new buyers, fund shared studios, then change ownership and shift allocation while holding equipment and buyers fixed. [Examine time, income and ownership](national/PURPOSE.md).
 

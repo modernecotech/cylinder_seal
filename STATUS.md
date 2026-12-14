@@ -4,13 +4,30 @@ Use the [national comparison](national/) for the current economic experiment. Th
 
 | Scope | Evidence to reproduce | Limit |
 | --- | --- | --- |
-| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 100 paths. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
+| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 130 paths. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
 | Work, ownership and trade | Run `python3 -B national --purpose` and in `national/` run `python3 -B -m unittest test_possibilities`. | [Counterexamples and assumptions](national/PURPOSE.md) for an illustrative community. No national calibration. |
 | Iraq | Run `python3 -B national`. In `national/` run `python3 -B -m unittest test_iraq test_opening test_national test_delivery test_experiments test_fiscal`. | Internal consistency, conditional household and asset outcomes. Income, prices and access remain incomplete. |
 | Reviewed studies | [Restore and replay](archive/). Run `python3 -B scripts/check_review.py --choices` after restoration. | Reproduction of scenarios at a named revision does not establish their realism. |
 | Analytical and civic pilots | `cargo test --locked -p cs-analytics --lib` and `cargo test --locked -p cs-civic-work` | Readiness screens and hypothetical programmes confer no legal authority. |
 | Operational prototypes | `cargo check --locked --workspace` and `cargo test --locked --workspace` | Specifications and fixtures cover only parts of the real handlers. Mobile interoperability needs device testing. |
 | Dashboard | Follow the [development guide](DEVELOPMENT_GUIDE.md) for PostgreSQL and Redis. See the [API](API_REFERENCE.md) and [disclosure instructions](SECURITY.md). | Some routes are skeletal. Browser flows, permission coverage, retention and immutable audit exports remain incomplete. |
+
+## Rechecking the national results
+
+Run `python3 -B national` and then `python3 -B national --audit`. The [checker](national/iraq/audit.py) reads the generated CSVs and dashboard file. It verifies the expected cases and years, checks balances and identities, and compares the published files with the build checksums. In `national/` run `python3 -B -m unittest test_audit test_life` for deliberate errors and source comparisons.
+
+| Active comparison | Coverage of this revision | Checks |
+| --- | ---: | --- |
+| Domestic economy | 3,250 annual records across 130 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
+| Reporting prices | 9,750 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
+| Monthly programme | 7,000 programme years and 240 matched years | Monthly balances, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
+| Investment orders | 36,000 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
+| Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
+| Dashboard | 250 annual records | Every exported field against the supplied investment scenario |
+
+The review found that a report reused the last facility’s staffing rate for all assets. In the 2050 70% case with births falling 1% annually, the implied operating gap falls from $16.49bn to $14.35bn in original 2024 prices. The correction changes 230 annual operating gap entries across the previous 2,500 rows. The other annual fields, including GDP and household use, are unchanged. We also separated funding for installed assets. In the 2033 education case under reference conditions with fixed service funding and zero resident ownership, installations worth $324.62m used $215.63m of public capital and $108.99m of renewal funds in programme dollars.
+
+The [review](docs/next-national-study.md) distinguishes these arithmetic checks from real-world evidence. They cannot establish that a productivity rate, customer pool, operating cost or funding arrangement is feasible. Earlier studies have their own replay checks. This audit does not certify every historical formula, external source, payment implementation or legal assumption.
 
 ## Dashboard verification
 

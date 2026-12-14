@@ -5,6 +5,7 @@
 ## Start Here
 
 - [Cylinder Seal](README.md) introduces national development choices.
+- [What would change life in Iraq?](docs/next-national-study.md) reviews the calculations, proposes the first field study and sets out the repository plan.
 - [Domestic life, population and production](national/ECONOMY.md) traces the 2050 scenario inputs, the resource register, the accounts and the remaining evidence gaps.
 - [Economic principles and development plan](docs/economic-principles-and-development-plan.md) defines the next research cycle and the evidence needed to evaluate it.
 - [Provision without wages](national/provision/) compares paid services, common returns, replacement finance and the Samawah trade constraint.

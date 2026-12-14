@@ -41,8 +41,10 @@ BOOK_STATUS = "Economic experiments and operational prototypes · Illustrative a
 
 BOOK_PARTS = [
     BookPart("Project Overview", ROOT / "README.md"),
+    BookPart("What Would Change Life in Iraq?", ROOT / "docs" / "next-national-study.md"),
     BookPart("Economic Principles", ROOT / "docs/economic-principles-and-development-plan.md"),
     BookPart("Iraq’s National Choices", ROOT / "national/README.md"),
+    BookPart("Domestic Life, Production and Prices", ROOT / "national/ECONOMY.md"),
     BookPart("Calculation Methods", ROOT / "national/ENGINE.md"),
     BookPart("Executive Summary", ROOT / "EXECUTIVE_SUMMARY.md"),
     BookPart("Pilot Design", ROOT / "PILOT_DESIGN.md"),

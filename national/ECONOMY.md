@@ -4,15 +4,29 @@
 
 Run `python3 -B national` from the repository root. Open `national/output/iraq/index.html` in a browser. The reader works offline. **Life & production** opens on a 1% annual decline in birth counts with service demand and factory space linked to the plan. This is one sensitivity among many. **Investment ambition** replays the supplied population examples. Choose a row in either comparison to hold one dimension fixed while varying the other.
 
+## Reading the dollars
+
+The **Life & production** view opens in constant 2026 US dollars. The inputs and calculations retain their supplied 2024 prices. The 4% annual price change is an illustration for comparison, including the two years from 2024 to 2026. We have no measured price index in this exercise.
+
+| Display | Calculation from a 2024 dollar value | Appropriate use |
+| --- | --- | --- |
+| 2024 dollars | Keep the amount unchanged | Reproduce a supplied number |
+| 2026 dollars | Multiply by 1.04², or 1.0816, once for every year shown | Compare real purchasing power across time and plans |
+| Each year’s dollars | Multiply by 1.04 raised to the number of years since 2024 | Illustrate the payment at that year’s prices |
+
+A $100 purchase at 2026 prices would cost about $256.33 in 2050 money after 24 years of 4% inflation. For cumulative payments we convert each year before adding. We compute real growth from quantities valued at the same prices. Switching displays leaves quantities, decisions, shortages and ownership unchanged. The monthly programme keeps its own constant dollars. The physical experiment uses bundles, time and currency units.
+
+The [price calculations](iraq/life/prices.py) produce `prices.csv` and the three price views printed by `--economy`. The detailed source tables, reader download and dashboard retain 2024 dollars. Compare the same year and experiment when reconciling them. The [review and next study](../docs/next-national-study.md) explains why the two growth assumptions matter.
+
 ## Three ways to challenge a result
 
 | Question | Compare | What the illustration shows in 2050 |
 | --- | --- | --- |
 | Can population alone determine housing need? | Investment ambition with 3.5 and 4.5 residents per household | Both reach 64.49 million residents. Cumulative completions change from 13.27 to 8.87 million. Restorations are separate. |
-| Does finishing a project secure its benefits? | Service demand and shared factories at full and 70% operating capacity, with births falling 1% a year | About 17,649 schools are built in both cases. Combined household and public use falls from $37,121 to $34,269 per resident when fewer facilities can operate. |
-| Does greater export success improve current domestic use? | Investment ambition with export investment shares of 35% and 45%, same 1% decline | Receipts beyond crude after imported production inputs and selling costs rise from $1,475bn to $1,692bn. Combined use falls from $38,117 to $33,580 per resident. |
+| Does finishing a project secure its benefits? | Service demand and shared factories at full and 70% operating capacity, with births falling 1% a year | About 17,649 schools are built in both cases. Combined household and public use falls from $40,150 to $37,066 per resident when fewer facilities can operate. |
+| Does greater export success improve current domestic use? | Investment ambition with export investment shares of 35% and 45%, same 1% decline | Receipts beyond crude after imported production inputs and selling costs rise from $1,596bn to $1,830bn. Combined use falls from $41,228 to $36,320 per resident. |
 
-These are consequences of assumed costs, demand and allocation rules in constant 2024 USD. Different assumptions can reverse a comparison. Per-person use measures an average flow of final consumption. It cannot show who gets a home, what a child learns, what people can afford on their income, or how much free time anyone gains.
+These are consequences of assumed costs, demand and allocation rules in constant 2026 USD. Different assumptions can reverse a comparison. Per-person use measures an average flow of final consumption. It cannot show who gets a home, what a child learns, what people can afford on their income, or how much free time anyone gains.
 
 ## Reproduce and vary a case
 
@@ -36,7 +50,7 @@ Use a new directory for each export. The first command uses the supplied investm
 3. **Ages and services.** The [demographic functions](iraq/life/catalogue.py) start with the [programme age mix](inputs/anchors.json), move broad groups forward and allocate deaths by relative weights. Migrants enter working age. Endpoint paths interpolate totals geometrically and rescale a proxy age mix without reporting births or deaths. In the service sensitivity, sizes for 2050 are relative to the medium comparison. Schools use the 2033–44 birth cohorts in flow cases. Care uses older residents, campuses use working ages, utilities and food halls use households, and several local services and venues use total residents. These rules anticipate the chosen path. They omit detailed survival, enrolment, catchments and staffing by occupation.
 4. **Delivery.** [Construction](iraq/life/data/construction.json) separates 18 kinds of works from 14 activity sites. Prices, lead times, annual operating needs and output gains are assumptions. Starts consume capital immediately. Completed assets enter service on delivery. The 70% test limits the output contribution of new non-housing works, available industrial floor and venue places. It leaves completed counts visible. The implied operating gap is a cost estimate. There is no detailed staffing or operating payroll settlement in the annual accounts.
 5. **Domestic life.** The [use accounts](iraq/life/domestic.py) divide final consumption into ten household and five public categories using assumed changing shares. The [activity catalogue](iraq/life/data/activities.json) needs an audience, funded spending and operational sites. Domestic spending stays inside household and public use. Visitors draw on tourism receipts. Earlier participation influences overseas rights within the parent product's sales. These flows cannot be added again to national totals.
-6. **Industry.** In the shared-space test, factory products compete pro rata for annual throughput of $2,500 per operational square metre of delivered industrial space. This is a deliberately adjustable stress assumption. Zero disables the test. Lost orders affect returning sales, foreign receipts and later investment. Other constraints such as industry-specific machinery, local suppliers, energy and water remain incomplete.
+6. **Industry.** In the shared-space test, factory products compete pro rata for annual throughput of $2,500 at source prices ($2,704 in 2026 dollars) per operational square metre of delivered industrial space. This is a deliberately adjustable stress assumption. Zero disables the test. Lost orders affect returning sales, foreign receipts and later investment. Other constraints such as industry-specific machinery, local suppliers, energy and water remain incomplete.
 
 Use roughly **60–67 million** for the main 2050 sensitivity range. The supplied earlier medium endpoint of 73.77 million, net departures and flat population test the edges. None is a mandated target or a calibrated probability. Holding output fixed isolates the denominator. Rerunning the economy also changes what gets built.
 
@@ -62,6 +76,6 @@ The [annual balance](iraq/life/accounts.py) constrains use and investment by dom
 
 The supplied [strategy](../archive/2026-12-14/Iraq_2050_National_Strategy.md), [life and economy prototype](../archive/2026-12-14/Iraq_2050_Life_and_Economy.html) and [population prototype](../archive/2026-12-14/Iraq_2050_Population.html) are preserved. The population prototype supplies the working calculations, products, activities and controls. The two original CSV files are kept with the [inputs](iraq/life/data/). The source ZIP was unavailable. Agreement with these files verifies reproduction only.
 
-Run `python3 -B -m unittest test_life` from `national/`. [Tests](test_life.py) compare the [250 supplied rows](iraq/life/data/Iraq_Population_Scenarios.csv) to reported precision and check conservation, delays, operating constraints, zero buyers, additional markets, replacement, duplicate claims and matched populations. The full report writes `domestic.csv` with 2,500 annual observations including openings, `matched.csv` with 240 annual programme summaries and `national.json` with the ten investment ambition paths for the [optional dashboard](../API_REFERENCE.md).
+Run `python3 -B -m unittest test_life` from `national/`. [Tests](test_life.py) compare the [250 supplied rows](iraq/life/data/Iraq_Population_Scenarios.csv) to reported precision and check conservation, delays, operating constraints, zero buyers, additional markets, replacement, duplicate claims and matched populations. The full report writes `domestic.csv` with 3,250 annual observations including openings, `prices.csv` with 9,750 price comparisons, `matched.csv` with 240 annual programme summaries and `national.json` with the ten investment ambition paths for the [optional dashboard](../API_REFERENCE.md).
 
 The annual calculation still aggregates most domestic producers. A complete national production network would need physical input quantities, competing uses, measured productivity and substitution, regional infrastructure, labour skills, prices, emissions and household-level access. Neither the spending shares nor the market estimates establish an optimal national programme.

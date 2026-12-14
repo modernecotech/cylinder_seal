@@ -127,6 +127,8 @@ For each fund or cooperative specify who may participate, who appoints and remov
 
 ## Current evidence and remaining work
 
+The [next national study](next-national-study.md) sets out the proposed sequence from a household cooling service to competing production and ownership models. It includes the calculation review, the 4% inflation illustration and the point at which shared data should move into separate repositories.
+
 The country comparison now reproduces the supplied population examples and can challenge their construction, service, production and trade assumptions. The monthly model tests funding under those populations. The shared inputs stop at demography. A verified bill of materials, staff schedules, region-specific supply, resource regeneration, service quality and linked records of household access would be needed to establish what each person can actually use. The stages below identify the evidence and institutions still required for those claims.
 
 ## Sequence for the next cycle
