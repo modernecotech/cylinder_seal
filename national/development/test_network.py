@@ -5,7 +5,7 @@ import json
 import unittest
 from copy import deepcopy
 from hashlib import sha256
-from math import fsum
+from math import fsum, ulp
 
 from inputs.transition import RESIDUALS
 from model import Data
@@ -198,6 +198,93 @@ class LinkedEconomy(unittest.TestCase):
         self.assertLess(stressed[-1]["healthy_ha"], full[-1]["healthy_ha"])
         self.assertGreater(stressed[-1]["backlog"], full[-1]["backlog"])
 
+    def test_income_sources_match_receipts_and_jobs(self):
+        bands = ("low", "middle", "high")
+        keys = (
+            "base",
+            "enterprise",
+            "competitors",
+            "tasks",
+            "services",
+            "other",
+            "protection",
+            "ownership",
+        )
+        for result in [*self.runs.values(), self.shock]:
+            for i, row in enumerate(annual(result)):
+                homes = result["households"][4 * i : 4 * i + 3]
+                for band, home in zip(bands, homes, strict=True):
+                    self.assertAlmostEqual(
+                        fsum(row[f"{band}_{key}_usd"] for key in keys), home["income_usd_person"]
+                    )
+                totals = {
+                    key: fsum(
+                        row[f"{band}_{key}_usd"] * home["people"]
+                        for band, home in zip(bands, homes, strict=True)
+                    )
+                    / 1e6
+                    for key in keys
+                }
+                self.assertAlmostEqual(totals["tasks"], row["support"] - row["lost_pay"])
+                self.assertAlmostEqual(totals["enterprise"], row["wages"])
+                self.assertAlmostEqual(totals["competitors"], -row["rival_wages"])
+                self.assertAlmostEqual(totals["protection"], row["compensation"])
+                self.assertAlmostEqual(totals["ownership"], row["payouts"])
+        self.assertEqual(self.rows["machines"][1]["low_ownership_usd"], 0)
+        self.assertGreater(self.rows["shared"][1]["low_ownership_usd"], 0)
+
+    def test_transition_budget_and_inherited_commitments(self):
+        base = self.rows["baseline"]
+        stress = list(annual(self.shock))
+        for rows in [*self.rows.values(), stress]:
+            arrears = 0
+            for i, row in enumerate(rows):
+                self.assertAlmostEqual(
+                    row["obligations"],
+                    sum(
+                        row[k]
+                        for k in ("revenue", "net_borrowing", "draw_buffer", "arrears_change")
+                    ),
+                )
+                self.assertAlmostEqual(row["arrears"], arrears + row["arrears_change"])
+                arrears = row["arrears"]
+                if i:
+                    self.assertAlmostEqual(
+                        row["national_debt"] - rows[i - 1]["national_debt"], row["net_borrowing"]
+                    )
+                for k in ("salaries", "pensions", "rail_capital", "rail_power"):
+                    self.assertAlmostEqual(row[k], base[i][k])
+        self.assertGreater(max(r["arrears"] for r in stress), 0)
+        self.assertGreater(max(r["draw_buffer"] for r in stress), 0)
+        self.assertLess(self.rows["inclusive"][-1]["service_paid"], base[-1]["service_target"])
+        self.assertEqual(self.rows["inclusive"][-1]["service_arrears"], 0)
+
+    def test_task_hours_and_public_walkthrough(self):
+        full = self.rows["inclusive"]
+        base = self.rows["baseline"]
+        for result in [*self.rows.values(), list(annual(self.shock))]:
+            for row in result:
+                self.assertAlmostEqual(
+                    fsum(row[k + "_saved_h"] for k in ("professional", "physical", "care")),
+                    row["saved_hours"],
+                    delta=max(1e-7, 2 * ulp(row["saved_hours"])),
+                )
+                self.assertTrue(0 <= row["security"] <= row["affordable"] <= 1)
+        self.assertEqual(
+            [round(full[1][k + "_saved_h"] / 1e6, 2) for k in ("professional", "physical", "care")],
+            [72.45, 86.58, 13.69],
+        )
+        self.assertEqual(
+            [round(full[1]["low_" + k + "_usd"], 2) for k in ("tasks", "protection", "ownership")],
+            [-25.69, 19.77, 0.67],
+        )
+        self.assertEqual(
+            sum(y["low"] < a["low"] - 0.005 for y, a in zip(full, base, strict=True)), 5
+        )
+        self.assertEqual(
+            sum(y["low"] > a["low"] + 0.005 for y, a in zip(full, base, strict=True)), 20
+        )
+
     def test_published_comparisons(self):
         for name, expected in (
             ("annual.csv", "3ac90081cf1ca05003743779b214890be219bd05be4fe7ca9991a4b4d0a7f4ce"),
@@ -210,7 +297,7 @@ class LinkedEconomy(unittest.TestCase):
         self.assertEqual(bundle["spec"], NETWORK)
         with (ROOT / "national.csv").open() as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 450)
+        self.assertEqual(len(rows), 25 * len(NETWORK["plans"]) * len(NETWORK["futures"]))
         for r in rows:
             series = bundle["scenarios"][r["future"]][r["plan"]]
             y = series["years"][int(r["year"]) - 2027]

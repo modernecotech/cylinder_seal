@@ -58,7 +58,7 @@ class Portfolio:
     def order(self, d, line, stock, args, rows, trial):
         return operate(d, line, stock, *args)
 
-    def request(self, d, age):
+    def request(self, d, age, base_jobs=None, pop=None):
         self.auto = self.automation * min(1, age / self.policy["rollout"])
         power = water = 0
         for key, firm in self.firms.items():
@@ -91,7 +91,11 @@ class Portfolio:
                 - rate * line["plant"] * self.policy["loan"]
             )
             equipment = min(fx, port / recipe["mass_t_m"]) / recipe["import_share"]
-            limits = dict(credit=max(0, credit), equity=self.unused, equipment=max(0, equipment))
+            limits = {
+                "credit": max(0, credit),
+                "equity": self.unused,
+                "equipment": max(0, equipment),
+            }
             book = settle(firm, row, line, self.owner, self.policy, limits, rate, d.p["public_tax"])
             imported = book["investment"] * recipe["import_share"]
             self.unused -= book["paid_in"]

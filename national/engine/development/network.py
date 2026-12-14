@@ -8,6 +8,8 @@ from inputs.habitat import restore
 from inputs.transition import require
 
 from . import Portfolio
+from .acquisition import Acquisition
+from .households import income_sources
 from .production import operate
 from .work import Work
 
@@ -15,12 +17,16 @@ from .work import Work
 class Network(Portfolio):
     def __init__(self, lines, policy, owner, settings, shock, worlds):
         super().__init__(lines, policy, owner, settings["automation"], shock)
+        self.trust = Acquisition(settings, policy)
         self.work = Work(policy, settings, worlds)
-        self.habitat = dict(healthy_ha=policy["healthy"], pending_ha=0)
+        self.habitat = {"healthy_ha": policy["healthy"], "pending_ha": 0}
+        self.local = settings.get("local", False)
+        self.places = 0
         self.heritage = None
         self.trials = {}
 
     def validate(self, d):
+        self.trust.participants(d)
         require(d.p.get("wallets") == ("national", 0, False), "national savings bands required")
         require(
             not set(self.firms).intersection(d.p["packages"]["reference"]),
@@ -30,6 +36,17 @@ class Network(Portfolio):
             0 < self.policy["earnings_share"] <= 1 and self.policy["seed"] >= 0,
             "invalid task financing",
         )
+        if self.local:
+            terms = self.policy["software"]
+            require(
+                self.work.national
+                and "digital" in self.firms
+                and 0 <= terms["import_share"] <= 1
+                and 0 <= terms["input_saving"] <= 1
+                and terms["places"] > 0
+                and terms["usd_per_place"] >= 0,
+                "invalid local supply terms",
+            )
         keys = list(self.firms)
         for line in self.lines:
             require(
@@ -43,9 +60,9 @@ class Network(Portfolio):
                     "freight needs preceding customer orders",
                 )
 
-    def request(self, d, age):
+    def request(self, d, age, base_jobs, pop):
         gwh, water = super().request(d, age)
-        task_gwh, task_water = self.work.request(d, age)
+        task_gwh, task_water = self.work.request(d, age, base_jobs, pop)
         return gwh + task_gwh, water + task_water
 
     def order(self, d, line, stock, args, rows, trial):
@@ -54,7 +71,14 @@ class Network(Portfolio):
             customers = self.trials if trial else {r["id"]: r for r in rows}
             units = fsum(c["haul"] * customers[c["id"]]["units"] for c in self.lines if c["haul"])
             line = line | {"contracts": units}
+        if line["id"] == "digital" and self.local:
+            line = line | {
+                "software_m": self.book["software_order"],
+                "input_cost": line["input_cost"] * (1 - self.book["input_saving"]),
+            }
         result = operate(d, line, stock, *args)
+        fill = result["units"] / result["orders"] if result["orders"] else 0
+        result["local_software"] = line["software_m"] * fill if "software_m" in line else 0
         if trial:
             self.trials[line["id"]] = result
         return result
@@ -73,7 +97,7 @@ class Network(Portfolio):
             change = r["foreign_haul"] - freight * line["imported"]
             r["operating_imports"] += change
             r["imports"] += change
-            r["internal"] = r["sales"] if service else 0
+            r["internal"] = r["sales"] if service else r["local_software"]
             # Compare at the same year's market size and shock, before price/income response.
             response = self.income**0.7 * (line["price"] / r["price"]) ** line["elasticity"]
             contest = r["domestic"] - r["internal"]
@@ -102,8 +126,12 @@ class Network(Portfolio):
                 "market split",
             )
         require(
-            isclose(self.total("internal"), self.total("local_haul"), abs_tol=1e-7),
-            "internal freight mismatch",
+            isclose(
+                self.total("internal"),
+                self.total("local_haul") + self.total("local_software"),
+                abs_tol=1e-7,
+            ),
+            "internal supplier mismatch",
         )
 
     def total(self, key):
@@ -111,38 +139,74 @@ class Network(Portfolio):
 
     def trade(self, d, state, case, plan, power, water, crop):
         age = case["year"] - d.p["start"]
+        self.data = d
         self.inflow = case["inflow"]
         work = self.work.settle(d, age, plan, power, water)
         self.book = work
         # The task supplier gets the first call after existing public orders.
         fx = work["task_imports"]
-        available = plan | dict(
-            free_fx=plan["free_fx"] - fx,
-            free_allowance=plan["free_allowance"] - fx,
-            free_port=plan["free_port"] - fx * self.policy["mass_per_fx"],
+        # Reserve the entire import fallback until the Iraqi supplier has delivered.
+        terms = self.policy["software"]
+        work.update(
+            college_places=plan["college_places"],
+            prior_places=self.places,
+            gross_task_imports=fx,
+            software_order=0,
+            input_saving=0,
         )
+        if self.local:
+            work["software_order"] = min(
+                fx * terms["import_share"], self.places * terms["usd_per_place"] / 1e6
+            )
+            work["input_saving"] = terms["input_saving"] * min(1, self.places / terms["places"])
+        self.places = plan["college_places"]
+        available = plan | {
+            "free_fx": plan["free_fx"] - fx,
+            "free_allowance": plan["free_allowance"] - fx,
+            "free_port": plan["free_port"] - fx * self.policy["mass_per_fx"],
+        }
         if age:
             self.unused = 0  # one subscription round, then retained earnings only
+        if self.trust.route:
+            self.owner = self.trust.weights(self.trust.share)
         totals = super().trade(d, state, case, available, power, water, crop)
         self.markets(d)
-        totals.update(work, integrated=True, subscription=totals["paid_in"] + work["seed"])
+        work["local_software"] = self.total("local_software")
+        if self.local:
+            work["task_imports"] -= work["local_software"]
+        require(0 <= work["local_software"] <= work["software_order"] <= fx, "unfunded software")
+        transfer = self.trust.settle(self.rows, work, totals, age, case, state)
+        self.task_owner = (
+            self.trust.weights(transfer["licence_share"]) if self.trust.route else self.owner
+        )
+        work.update(transfer)
+        totals.update(
+            work,
+            members=self.trust.members,
+            integrated=True,
+            subscription=totals["paid_in"] + work["seed"],
+        )
         totals["power"] += work["task_power"]
         totals["water"] += work["task_water"]
         totals["wages"] += work["support"]
         totals["displaced"] = (
-            (work["lost_pay"] + self.total("rival_wages")) * 1e6 / d.p["wage_usd_y"]
+            (work["lost_pay"] - work["shorter_pay"] + self.total("rival_wages"))
+            * 1e6
+            / d.p["wage_usd_y"]
         )
         totals["tax"] += work["task_tax"] - self.total("rival_tax")
         totals["investment"] += work["task_capital"]
-        totals["imports"] = self.total("imports") + fx - self.total("replaced")
+        totals["imports"] = self.total("imports") + work["task_imports"] - self.total("replaced")
         totals["dividend"] += work["task_return"]
         return totals
 
     def payouts(self):
-        return [
-            cash + weight * self.book["task_return"]
-            for cash, weight in zip(super().payouts(), self.owner, strict=True)
+        cash = [
+            amount + weight * self.book["task_return"]
+            for amount, weight in zip(super().payouts(), self.task_owner, strict=True)
         ]
+        cash[-1] -= self.book["levy"]
+        return cash
 
     def regions(self, d, areas):
         for area in areas:
@@ -184,11 +248,14 @@ class Network(Portfolio):
         additional = care["new_demand"] * 1e6 / care["price"] if care else 0
         work = self.book
         weeks = 52 * adults
-        paid = y["employment"] * p["hours"]
+        paid = y["employment"] * p["hours"] - work["shorter_h"]
+        released = work["saved_hours"] - work["reassigned_h"]
+        require(paid >= 0 and released <= living.PAID * weeks, "time exceeds paid work")
         living_conditions = living.households(
-            dict(
-                incomes=[r["income_usd_person"] * scale for r in groups[:3]], dependents=scale - 1
-            ),
+            {
+                "incomes": [r["income_usd_person"] * scale for r in groups[:3]],
+                "dependents": scale - 1,
+            },
             income_m=income,
             baseline_m=income,
             worker_cash_m=0,
@@ -201,12 +268,17 @@ class Network(Portfolio):
             basket=p["basket"],
             labour_h=paid - living.PAID * weeks,
             care_h=additional * p["care_hours"],
-            automation=work["saved_hours"] / (living.PAID * weeks),
+            automation=released / (living.PAID * weeks),
         )
         return dict(
             **work,
             **self.habitat,
             **self.heritage,
+            **income_sources(
+                self.data, y, groups, work, self.total("wages"), self.total("rival_wages")
+            ),
+            affordable=living_conditions["affordable_pct"] / 100,
+            paid_hours=living_conditions["paid_h"],
             maintenance=maintenance,
             treatment=treatment,
             additional_care=additional,
@@ -218,6 +290,10 @@ class Network(Portfolio):
             care_gap=living_conditions["care_gap_h"],
             secure_time=living_conditions["secure_h"],
             idle=living_conditions["idle_h"],
-            chosen=living.CHOICE * max(0, work["saved_hours"] - work["task_hours"]) / weeks,
-            task_return_low=work["task_return"] * self.owner[0],
+            chosen=living.CHOICE * max(0, released - work["task_hours"]) / weeks,
+            employee_low_usd=work["employee_buy"]
+            * self.trust.members[0]
+            * 1e6
+            / groups[0]["people"],
+            task_return_low=work["task_return"] * self.task_owner[0],
         )

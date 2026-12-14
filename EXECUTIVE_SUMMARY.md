@@ -6,13 +6,15 @@
 
 Consider a date grower who can sell only during the harvest. Refrigeration and grading could help a processor reach new customers. The processor needs willing buyers and dependable electricity. Sales must cover supplies, wages, upkeep, finance and the cost of replacing equipment. If orders fall, lenders and owners can lose money.
 
-The [Iraq comparison](national/development/) links the processor and a milk chiller to a freight hub. Software, childcare, road materials and heritage stays complete the seven proposed businesses. Higher-income households move $801.06 million from savings into equity. Banks lend $354.90 million. The automated plans also set aside $160 million from those savings for equipment across twelve tasks in existing businesses.
+The [Iraq comparison](national/development/) links the processor and a milk chiller to a freight hub. Software, childcare, road materials and heritage stays complete the seven proposed businesses. Higher-income households move $801.06 million from savings into equity. Banks lend $354.90 million. Households set aside a further $160 million for equipment in the automation plans. The broad comparison includes both public and private work.
 
 ## Who benefits?
 
-The model tracks displaced suppliers alongside new sales. In 2028 under the citizen fund with protection and services, the businesses sell $637.28 million outside the group. About $326.49 million comes from customers switching away from other Iraqi suppliers. That reduces their payroll and profits.
+**These are illustrative results with incomplete household income coverage.** New orders can displace existing businesses. In the earlier free-grant scenario with protection and services, about $326 million of the seven businesses’ $637 million in outside sales in 2028 comes from customers leaving Iraqi suppliers. Those suppliers lose wages and profits.
 
-The fund assigns residents equal shares in the new businesses and a share of task returns. A temporary payment absorbs some lost earnings. In this simulation, lower-income residents still earn less than under continuation in 2028. They earn more by 2051 when the government redirects part of construction spending to services. The projected income gap between higher and lower groups also widens.
+The [national comparison](national/development/) asks how residents could acquire rights. Public funds, employee contributions and an investor levy can pay for shares. A temporary contract buys a share of task returns alone. Founders can refuse the modelled offer. Investor behaviour and the institutions needed to carry out these arrangements remain assumptions.
+
+Across the public and private task plans, 90% of baseline hours are eligible. Under reference conditions, equipment saves about 24% of baseline hours in 2051 before support work and reassignment. Public salaries continue, while shorter private hours reduce pay. Public purchases help the lower-income group compared with private ownership. Even with these returns the group receives less than under continuation.
 
 Under the assumed oil, water and demand shock, five of the seven businesses close in 2030. Owners and lenders bear losses. The model cannot establish which businesses would succeed in Iraq.
 

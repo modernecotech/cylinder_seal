@@ -1,13 +1,27 @@
 {
   "plans": {
+    "private": {"name":"Private · limited tasks", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited"},
+    "broad": {"name":"Private · national tasks", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true},
+    "purchase": {"name":"Public purchases", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true, "route":"public"},
+    "employees": {"name":"Employee purchases", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true, "route":"employees"},
+    "levy": {"name":"Tax-funded citizen fund", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true, "route":"levy"},
+    "contract": {"name":"Negotiated task returns", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true, "route":"contract"},
+    "local": {"name":"Tax fund + local software", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited", "national":true, "route":"levy", "local":true},
     "baseline": {"name":"Continuation", "owner":null, "automation":0, "tasks":null, "replacement":0, "services":"fixed"},
     "linked": {"name":"Linked investment", "owner":"private", "automation":0, "tasks":null, "replacement":0, "services":"fixed"},
     "machines": {"name":"Automation · private", "owner":"private", "automation":0.68, "tasks":"near", "replacement":0, "services":"fixed"},
-    "shared": {"name":"Automation · citizen fund", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0, "services":"fixed"},
-    "protected": {"name":"Fund + income protection", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"fixed"},
-    "inclusive": {"name":"Fund + protection + services", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited"}
+    "shared": {"name":"Free grant · citizen fund", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0, "services":"fixed"},
+    "protected": {"name":"Grant + income protection", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"fixed"},
+    "inclusive": {"name":"Grant + protection + services", "owner":"citizen", "automation":0.68, "tasks":"near", "replacement":0.8, "services":"limited"}
   },
   "policy": {
+    "scope": {"coverage":0.90, "private_mix":{"background":0.55,"operating":0.30,"build":0.15},
+              "public_mix":{"service":0.80,"training":0.20}, "shorter_public":0.5,
+              "hour_fee":0.65, "public_cap":400, "retention":0.32, "cash_floor":0.25, "reserve_cap":1100},
+    "transfer": {"annual_max":0.06,"target":0.6,"premium":0.12,"ask":0.10,
+                 "income_years":4,"min_yield":0.025,"public_m":90,"payroll":0.08,
+                 "levy":0.25,"seed_share":0.25,"contract_share":0.25,"contract_years":15},
+    "software": {"import_share":0.25, "usd_per_place":4000, "places":10000, "input_saving":0.08},
     "credit":450, "equity":850, "loan":0.35, "term":6, "buffer":0.14, "retain":0.36, "rollout":10,
     "earnings_share":0.60, "hours":1600, "seed":160, "overlap":5, "mass_per_fx":25,
     "rival_payroll":0.24, "rival_margin":0.10,

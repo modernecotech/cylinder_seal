@@ -2,23 +2,25 @@
 
 [Start with national development](README.md) · [Economic model](docs/unified-economic-model.md) · [What runs in each study](national/ENGINE.md)
 
-The system map lists proposals and prototypes. Each study specifies which mechanisms it uses.
-
 ## How the projects work together
 
-The national model runs offline using [pinned versions and file hashes](national/inputs/snapshots.json). Use the links below to inspect how each calculation is produced. New upstream results enter the study only after review. [Browse the README index across all five projects](national/PROJECT-GUIDES.md).
+Cylinder Seal asks what Iraq could develop and who gains or loses. For example, a proposed dairy needs reliable power and handling capacity. An automated task needs equipment, electricity and support. Both compete with existing commitments. The [national comparison](national/development/) follows these choices through to household income, services and the assets left for the next year.
 
-| Project | What it supplies or checks |
-|---|---|
-| [Cylinder Seal](national/) | Applies the budget once, pays operators, allocates scarce resources and compares household and regional outcomes. |
-| [EcoCollect](https://github.com/modernecotech/EcoCollect/tree/main/national) | Supplies the physical model, technology assumptions and integrated Baghdad account through 2051, including material recovery and power allocation. |
-| [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) | Exports one full metropolitan reference. Rail capital, power and workshop hours enter through the integrated city account. Adding its capital a second time would overstate costs. |
-| [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) | Prices AI workloads and limits service by available power, equipment and renewal funding. The existing city records host is accounted for separately. |
-| [platform-automation](https://github.com/modernecotech/platform-automation) | Supplies the balance and behaviour checks and explains how to verify a five-repository workspace. |
+Four projects share a verification process. The comparison runs offline from [recorded inputs](national/inputs/snapshots.json) and [specialist calculations](national/transition/pinned.json). It makes no live calls to the other repositories.
 
-For a practical example, follow [power available to computing](https://github.com/modernecotech/EcoCollect/tree/main/national#how-shortages-affect-computing) into [subscriptions and equipment replacement](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready#what-happens-after-power-returns). To inspect the economics of public work, see [civic-work evidence](docs/national-civic-work-system.md) and [benefit auditing](docs/benefit-realization-and-claim-audit.md).
+| Project | Role in national development | What runs in the linked comparison |
+| --- | --- | --- |
+| [Cylinder Seal](national/) | Compares investment, financing, ownership, public commitments and their consequences for people. | [One national account](national/model.py) settles the seven enterprises, incumbent suppliers’ estimated losses, task automation and public services. [Household calculations](national/engine/development/households.py) trace cash to three income groups. |
+| [EcoCollect](https://github.com/modernecotech/EcoCollect/tree/main/national) | Develops circular production, material recovery and associated industries. | [Power and water constraints](national/inputs/physical.py), [habitat recovery](national/inputs/habitat.py) and the integrated Baghdad account enter the simulation. Cylinder Seal sets the proposed road-base firm’s prices and customer assumptions. |
+| [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) | Supplies the full Baghdad metropolitan development reference and its transport and engineering requirements. | [The proposed network](national/inputs/rail.json) enters once through the city account. Construction competes for capital and workshop hours. Operation requires electricity. The model assigns no automatic freight or property gains to the seven firms. |
+| [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) | Models computing capacity and the cost of AI services. | [Equipment and workload calculations](national/engine/technology/task_workload.py) price and ration twelve tasks in the automation plans. [Cylinder Seal](national/engine/development/work.py) determines financing and the distribution of savings. |
+| [Shared automation](https://github.com/modernecotech/platform-automation) | Maintains exchange formats and checks across the projects. | [Monthly checks](national/inputs/transition.py) test cash, credit, debt, trade, resources, employment and population. Saved versions keep the calculation reproducible. They do not establish that a buyer or lender has agreed to participate. |
 
-**Try a funding decision in the Baghdad digital twin.** Allocate the same simulated budget to existing service, workshop rehabilitation or additional fleet and receiving capacity. Cut funding by 20%, then inspect the commitments, held invoices, dispute decisions and simulated settlements. The model uses Cylinder Seal’s weekly hours limit and verification requirement. [Run the comparison and inspect an order](https://github.com/modernecotech/EcoCollect/tree/main/twin)
+**Separate experiments** include [material trials and public advances](national/transition/), [regional contracts](national/coupled/) and the earlier three-business cooperative. Their benefits are excluded from the linked accounts. **Proposals** include the national holding company, changes to payment systems and the legal form of a citizen fund. A simulated ownership share only defines how the model allocates receipts and losses.
+
+[Project README index](national/PROJECT-GUIDES.md) · [Study catalogue](national/STUDIES.md) · [Civic-work evidence](docs/national-civic-work-system.md) · [Benefit auditing](docs/benefit-realization-and-claim-audit.md)
+
+**Separate experiment in the Baghdad digital twin.** Allocate the same simulated budget to existing service, workshop rehabilitation or additional fleet and receiving capacity. Cut funding by 20%, then inspect the commitments, held invoices, dispute decisions and simulated settlements. The model uses Cylinder Seal’s weekly hours limit and verification requirement. [Run the comparison and inspect an order](https://github.com/modernecotech/EcoCollect/tree/main/twin)
 
 The local Baghdad public baseline now calls the civic-work intake reviewer to identify the records needed for that trace. [EcoCollect intake review](docs/ecocollect-intake-review.md)
 

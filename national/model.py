@@ -535,6 +535,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         relief = energy_relief + food_relief - user_fees + ai["prices"] * p["wage_usd_y"] / 1e6
         changes = (job_delta + ai["wages"]) * p["wage_usd_y"] / 1e6 + plan["protection"]
         changes += plan.get("wage_premium", 0) + projects.get("compensation", 0)
+        changes -= projects.get("shorter_pay", 0)
         household = payoffs(d, case, people, ages[0], changes, relief, f["worker"], f["citizen"])
         returns = plan.get("projects", {}).get("dividend", 0)
         if portfolio is not None:
@@ -544,7 +545,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         if "wallets" in state:
             state["wallets"].prepare(d, year, output["households"][-len(household) :], pop)
             if projects.get("subscription"):
-                state["wallets"].subscribe(projects["subscription"])
+                state["wallets"].subscribe(projects["subscription"], projects.get("resident_seed", 0))
                 state["hh_savings"] -= projects["subscription"]
         previous = state["employment"]
         exits = previous * 0.025 + max(0, previous * 0.975 - jobs)
@@ -663,6 +664,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             if displaced
             else 1
         )
+        returns -= projects.get("levy", 0)
         income = (d.income * pop + changes + f["worker"] + f["citizen"] + returns) * 1e6 / people
         summary = dict(
             workforce=workforce,

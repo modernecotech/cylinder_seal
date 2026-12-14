@@ -15,6 +15,12 @@ from . import NETWORK, ROOT, SPEC, integrated, run
 
 def annual(result):
     projects_by_year = {}
+    buffer = {}
+    for entry in result["transactions"]:
+        if entry["item"] in ("contingency draw", "contingency deposit"):
+            sign = 1 if entry["item"] == "contingency draw" else -1
+            year = entry["year"]
+            buffer[year] = buffer.get(year, 0) + sign * entry["usd_m"]
     for row in result.get("projects", []):
         projects_by_year.setdefault(row["year"], []).append(row)
     for i, year in enumerate(result["annual"]):
@@ -98,7 +104,7 @@ def annual(result):
                 - row["task_imports"],
                 net_income=row["operating_income"] - row["rival_wages"] - row["rival_profit"],
                 direct_tax=row["tax"] - row["rival_tax"] + row["task_tax"],
-                payouts=row["dividend"] + row["task_return"],
+                payouts=row["dividend"] + row["task_return"] - row["levy"],
                 paid_low=row["distributions_low"] + row["task_return_low"],
                 low_spent=homes[0]["actual_usd_person"],
                 high_spent=homes[2]["actual_usd_person"],
@@ -112,7 +118,23 @@ def annual(result):
                 national_imports=year["fx"],
                 national_exports=year["exports"],
                 total_protection=year["protection"] + row["compensation"],
+                salaries=fsum(m["salary_m"] for m in months),
+                pensions=fsum(m["pensions_m"] for m in months),
+                rail_capital=year["rail"],
+                rail_power=fsum(m["rail_gwh"] for m in months),
+                service_target=year["service_target_m"],
+                service_paid=year["service_paid_m"],
+                service_arrears=months[-1]["service_arrears_m"],
+                interest_public=fsum(m["interest_m"] for m in months),
+                obligations=year["existing"],
+                draw_buffer=buffer[year["year"]],
+                net_borrowing=fsum(m["gross_borrowing_m"] - m["principal_m"] for m in months),
+                arrears_change=fsum(m["delayed_m"] - m["arrears_paid_m"] for m in months),
             )
+            funded = fsum(
+                row[name] for name in ("revenue", "net_borrowing", "draw_buffer", "arrears_change")
+            )
+            require(abs(funded - row["obligations"]) < 1e-6, "unreconciled public budget")
         yield row
 
 
@@ -138,17 +160,26 @@ def comparison(spec, simulate):
             result = simulate(plan, future)
             series = list(annual(result))
             firms = result.get("projects", [])
-            scenarios[future][plan] = dict(years=series, firms=firms)
+            scenarios[future][plan] = {"years": series, "firms": firms}
             for target, rows in ((accounts, series), (enterprises, firms)):
                 target.extend(dict(future=future, plan=plan, **r) for r in rows)
-    return dict(spec=spec, scenarios=scenarios), accounts, enterprises
+    return {"spec": spec, "scenarios": scenarios}, accounts, enterprises
 
 
 def files():
     original, accounts, enterprises = comparison(SPEC, run)
     national, years, operators = comparison(NETWORK, integrated)
     areas = {line["area"] for line in SPEC["lines"] + NETWORK["lines"]}
-    fields = ("residents", "grid_hours_day", "large_establishments", "heritage")
+    fields = (
+        "residents",
+        "grid_hours_day",
+        "large_establishments",
+        "heritage",
+        "agriculture_share",
+        "manufacturing_share",
+        "participation",
+        "wetland",
+    )
     evidence = {r["id"]: {k: r[k] for k in fields} for r in register() if r["id"] in areas}
     bundle = encode(dict(**original, national=national, evidence=evidence))
     bundle = bundle.replace("<", "\\u003c")
@@ -180,13 +211,13 @@ def files():
         *(NATIONAL / "atlas").glob("*.csv"),
         *(NATIONAL / "atlas").glob("*.json"),
     ]
-    receipt = dict(
-        contract="iraq.development/2",
-        national_years=len(years),
-        linked_enterprise_years=len(operators),
-        years=len(accounts),
-        enterprise_years=len(enterprises),
-        sources={
+    receipt = {
+        "contract": "iraq.development/2",
+        "national_years": len(years),
+        "linked_enterprise_years": len(operators),
+        "years": len(accounts),
+        "enterprise_years": len(enterprises),
+        "sources": {
             str(p.relative_to(NATIONAL)): sha256(p.read_bytes()).hexdigest()
             for p in sorted(sources)
             if p.is_file()
@@ -199,7 +230,7 @@ def files():
                 "inventory.csv",
             )
         },
-        outputs={name: sha256(data).hexdigest() for name, data in outputs.items()},
-    )
+        "outputs": {name: sha256(data).hexdigest() for name, data in outputs.items()},
+    }
     outputs["receipt.json"] = (json.dumps(receipt, indent=2) + "\n").encode()
     return outputs

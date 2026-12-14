@@ -17,15 +17,15 @@ class Orders:
     def sell(self, supply):
         volume = min(supply, self.demand)
         abroad = volume * self.foreign / self.demand if self.demand else 0
-        return dict(
-            price=self.price,
-            orders=self.demand,
-            units=volume,
-            domestic=(volume - abroad) * self.price / 1e6,
-            exports=abroad * self.price / 1e6,
-            sales=volume * self.price / 1e6,
-            other_suppliers=self.rival + self.demand - volume,
-        )
+        return {
+            "price": self.price,
+            "orders": self.demand,
+            "units": volume,
+            "domestic": (volume - abroad) * self.price / 1e6,
+            "exports": abroad * self.price / 1e6,
+            "sales": volume * self.price / 1e6,
+            "other_suppliers": self.rival + self.demand - volume,
+        }
 
 
 def quote(line, variable, access, income, market, age):
@@ -41,4 +41,7 @@ def quote(line, variable, access, income, market, age):
     if "elasticity" in line:
         local *= ratio ** line["elasticity"]
     foreign = pool * line["foreign"] * access
-    return Orders(price, local * share, foreign * share, (local + foreign) * (1 - share))
+    domestic = local * share
+    if "software_m" in line:
+        domestic += line["software_m"] * 1e6 / price
+    return Orders(price, domestic, foreign * share, (local + foreign) * (1 - share))

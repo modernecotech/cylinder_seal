@@ -40,23 +40,31 @@ def main(args=None):
         projects = [r for r in result.get("projects", []) if r["year"] == opts.year]
         print(
             json.dumps(
-                dict(plan=opts.plan, future=opts.future, national=row, enterprises=projects),
+                {
+                    "plan": opts.plan,
+                    "future": opts.future,
+                    "national": row,
+                    "enterprises": projects,
+                },
                 allow_nan=False,
                 indent=2,
             )
         )
         return
     print(f"Iraq · {opts.year} · {spec['futures'][opts.future]['name']} · conditional simulation")
+    print("Illustrative model results · Household income coverage is incomplete.")
     if not original:
         print(
-            "Annual USD per lower-income resident. Trade and payouts in millions. Access covers public services."
+            "Annual USD per lower-income resident. Trade and payouts in millions. Hours saved as a share of baseline work."
         )
-        print(f"{'Plan':<31} {'Lower group':>12} {'Trade':>10} {'Payouts':>10} {'Access':>8}")
+        print(
+            f"{'Plan':<31} {'Lower group':>12} {'Trade':>10} {'Payouts':>10} {'Access':>8} {'Saved':>8} {'Trust':>8}"
+        )
         for key, plan in spec["plans"].items():
             row = list(annual(simulate(key, opts.future)))[opts.year - 2027]
             print(
                 f"{plan['name']:<31} {row['low']:12.2f} {row['trade_change']:10.2f}"
-                f" {row['payouts']:10.2f} {row['access']:8.1%}"
+                f" {row['payouts']:10.2f} {row['access']:8.1%} {row['national_rate']:8.1%} {row['trust_share']:8.1%}"
             )
         return
     print("Constant USD. Lower group income per person. Other columns in millions for new firms.")

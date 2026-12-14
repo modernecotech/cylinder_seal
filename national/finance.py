@@ -16,8 +16,11 @@ def treasury(d, state, case, plan, f):
     facility = plan.get("facility")
     if facility:
         revenue -= facility["tax_saved_m"] / 12
+    projects = plan.get("projects", {})
+    revenue += projects.get("levy", 0) / 12
     interest = debt * state["rate"] / 12
     obligations = (g["expense"] - g["interest"]) / 12 + interest
+    obligations += (projects.get("public_buy", 0) + projects.get("public_fee", 0)) / 12
     if facility:
         # External proceeds pay the extra grid invoice directly. Debt service
         # competes with other obligations for treasury cash and domestic credit.
@@ -208,6 +211,12 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
             pay("retained task receipts", "firms", "task reserve", projects["provision"] / 12)
             pay("temporary protection", "firms", "households", projects["compensation"] / 12)
             pay("task distributions", "firms", "households", projects["task_return"] / 12)
+            if projects.get("public_fee"):
+                pay("public task service", "central", "task reserve", projects["public_fee"] / 12)
+            if projects.get("purchase"):
+                pay("investor levy", "households", "central", projects["levy"] / 12)
+                pay("resident equity", "central", "household reserves", projects["public_buy"] / 12)
+                pay("employee equity", "households", "household reserves", projects["employee_buy"] / 12)
         else:
             pay("plant subscriptions", "owner capital", "firms", projects["paid_in"] / 12)
         pay("plant lending", "banks", "firms", projects["loan"] / 12)
@@ -218,6 +227,7 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     wage_delta = (job_delta + ai["wages"]) * p["wage_usd_y"] / 12e6
     earned = (d.private_income + d.income * (pop - 1)) / 12 + wage_delta
     earned += plan.get("wage_premium", 0) / 12
+    earned -= (projects or {}).get("shorter_pay", 0) / 12
     other_earnings = earned - chain.get("wages_m", 0) / 12
     require(
         other_earnings >= -1e-7,
@@ -233,9 +243,10 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     detail = {}
     if "wallets" in state:
         gap_before, saving, hh_gap, deposit, closing, moved = state["wallets"].settle(
-            month, balances["households"], survey
+            month, balances["households"], survey, projects
         )
-        require(abs(state["hh_savings"] - saving + deposit - closing) < 1e-6, "household reserves")
+        sale = (projects or {}).get("purchase", 0) / 12
+        require(abs(state["hh_savings"] - saving + deposit + sale - closing) < 1e-6, "household reserves")
         state["hh_savings"] = closing
         pay("household savings deposit", "households", "household reserves", deposit)
         detail = {"savings_deposit_m": deposit, "redirected_m": moved, "cash_target_m": survey}
@@ -345,6 +356,10 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         gross_invest += additions
         va += additions
     if projects:
+        # The administration service is a current purchase. Equity changes hands
+        # without creating any new plant or output.
+        public += projects.get("public_fee", 0) / 12
+        va += projects.get("public_fee", 0) / 12
         gross_invest += projects["investment"] / 12
         va += (projects["investment"] + projects["exports"]) / 12
     # No sale, wage, transfer or tax is added again as GDP.

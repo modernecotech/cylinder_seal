@@ -2,20 +2,22 @@
 
 [Open the development comparison](development/) · [Save the offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html) · [Economic model](../docs/unified-economic-model.md)
 
-## Start with what Iraq has
+## Follow one transition
 
-The model starts with [people and regional capabilities](atlas/REGISTER.md), [national accounts](inputs/anchors.json), [industrial activities](inputs/industries.csv) and [existing commitments](METHODS.md). The proposed Baghdad railway enters once in all plans. A location identifies an activity or a source of evidence. Outcomes cover Iraq.
+The reader opens on **Private · national tasks** and **Public purchases**. Both include the proposed Baghdad railway, protect public salaries and test the same automation and service rules. Only the second plan buys shares for residents. Use the three questions to explore the differences, then change the year.
 
-## Change one choice at a time
+**Illustrative model results. Household income coverage is incomplete.** Compare scenarios under the same assumptions.
 
-| Question | Compare |
+| Question | Where to look |
 | --- | --- |
-| What could be developed? | Compare continuation and linked investment. Inspect the milk and date orders that support freight handling in Anbar. |
-| Who gains from machines? | Move from linked investment to private automation, then switch to the citizen fund. Check wages, ownership, claims and time. |
-| Who carries the transition? | Add income protection. Compare 2028 with 2033. Then add services and check the public works forgone. |
-| What can fail? | Check closures and arrears after the oil, orders and drought shock. Test equipment disruption separately. |
+| What does Iraq have? | **Starting assets** compares local employment and electricity access across seven potential sites. Check the [regional evidence](atlas/REGISTER.md) before assuming capacity. |
+| What could grow together? | **Buyers & suppliers** follows dates and milk into handling orders. Separate exports and import replacement from sales lost by Iraqi rivals. |
+| How can existing commitments continue? | **Finance & risk** compares household savings, loans, public works, pensions and service payments. Try the oil, orders and drought shock. |
+| How do people benefit or lose? | **Work & income** traces each group’s annual receipts. Compare 2028, 2033 and 2051 as temporary protection expires. |
+| How do people acquire rights? | **Ownership** tracks prices, cash paid to founders, equity, losses and payouts. Try employee purchases, a levy and the temporary contract. |
+| What lasts? | **Living conditions** compares income, security, production, public finances, time, heritage work outstanding and habitat. Change ownership or services separately. |
 
-The [worked example](development/) connects the [national results](development/national.csv) to [each business](development/network.csv). The [methods](development/METHODS.md) explain the assumptions. The same reader also preserves **Three businesses**, the original comparison including cooperatives and the uncosted grid sensitivity. Each comparison has its own baseline.
+The [worked example](development/) connects the [national results](development/national.csv) to [each business](development/network.csv). The [methods](development/METHODS.md) explain the assumptions. The same reader also preserves **Earlier · Three businesses**, the original comparison including cooperatives and the uncosted grid sensitivity. Each comparison has its own baseline.
 
 ## Reproduce the comparison
 
@@ -24,8 +26,8 @@ Use Python 3.13 in this directory. No network or external package is required fo
 ```sh
 python3 -B .
 python3 -B -m development --future chips --year 2036
-python3 -B -m development --plan inclusive --future shock --year 2030
-python3 -B -m unittest development.test_development development.test_network
+python3 -B -m development --plan purchase --future shock --year 2030
+python3 -B -m unittest discover -s development -t .
 python3 -B -m development --check
 ```
 

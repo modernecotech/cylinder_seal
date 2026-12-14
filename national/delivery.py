@@ -88,7 +88,7 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         full["wash"] += chain["water_mm3"]
     portfolio = plan.get("portfolio")
     if portfolio is not None:
-        gwh, mm3 = portfolio.request(d, age)
+        gwh, mm3 = portfolio.request(d, age, base_jobs, pop)
         requests["projects"] = gwh / 12
         full["wash"] += mm3
     base = run(Counter())
@@ -167,6 +167,7 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         ):
             f[field] += chain[name]
     if portfolio is not None:
+        plan["college_places"] = sectors.get("college", {}).get("delivered", 0)
         projects = portfolio.trade(
             d, state, case, plan, mean("projects"), water_cap,
             fsum(r["crop_ratio"] for r in water) / 12,

@@ -120,15 +120,25 @@ class Wallets:
                     self.balances[key] = d.p["household_savings_m"] * base * n / (d.income * pop * 1e6)
                 self.profile.append((key, n, income, target, p))
 
-    def subscribe(self, amount):
-        """Convert opening high-income liquid reserves to investment before spending."""
-        key = ("Iraq", GROUPS[-1])
-        require(self.year == 2027 and key in self.balances and 0 <= amount <= self.balances[key],
-                "subscription exceeds opening household reserves")
-        self.balances[key] -= amount
+    def subscribe(self, amount, resident_seed=0):
+        """The negotiated licence replaces part of the founders' opening subscription."""
+        require(self.year == 2027 and 0 <= resident_seed <= amount, "invalid subscription")
+        people = fsum(r["people"] for r in self.rows.values())
+        for group, row in self.rows.items():
+            key = ("Iraq", group)
+            cost = resident_seed * row["people"] / people
+            if group == GROUPS[-1]:
+                cost += amount - resident_seed
+            require(key in self.balances and cost <= self.balances[key],
+                    "subscription exceeds opening household reserves")
+            self.balances[key] -= cost
 
-    def settle(self, month, receipts, survey):
-        """Ring-fence savings. Only explicit changes in the allocation of transfers cross cells."""
+    def settle(self, month, receipts, survey, trade=None):
+        """Buy shares from wages after income is earned. Sellers receive capital, not pay."""
+        seller = (trade or {}).get("purchase", 0) / 12
+        employee = (trade or {}).get("employee_buy", 0) / 12
+        if seller:
+            require(len(self.profile) == 3 and (0 <= employee <= seller), "invalid equity transfer")
         gap = draw = deposit = unmet = redirect = 0.0
         for j in range(0, len(self.profile), 3):
             low, _, high = self.profile[j : j + 3]
@@ -144,11 +154,15 @@ class Wallets:
                 opening = self.balances[key]
                 income = ordinary + delta
                 require(income >= 0, "insufficient income for redirection")
-                need = max(0, target - income)
+                contribution = employee * trade["members"][GROUPS.index(key[1])] if employee else 0
+                proceeds = seller if key[1] == GROUPS[-1] else 0
+                spendable = income - contribution
+                require(spendable >= 0, "employee purchase exceeds receipts")
+                need = max(0, target - spendable)
                 used = min(need, opening)
-                saved = max(0, income - target)
+                saved = max(0, spendable - target)
                 short = need - used
-                closing = opening - used + saved
+                closing = opening - used + saved + proceeds
                 self.balances[key] = closing
                 area, group = key
                 self.sums[group, "gap"] += short
@@ -161,6 +175,8 @@ class Wallets:
                         "group": group,
                         "people": n,
                         "opening_m": opening,
+                        **({"equity_buy_m": contribution, "sale_proceeds_m": proceeds}
+                           if seller else {}),
                         "receipts_m": ordinary,
                         "redirect_m": delta,
                         "income_m": income,

@@ -6,21 +6,32 @@ Cylinder Seal helps a country explore how its resources, people, knowledge, inst
 
 ## What could Iraq develop?
 
-Imagine growers reaching export markets through refrigerated packing, builders buying certified road base made from debris, and visitors paying for stays that also fund heritage classes. Each activity needs investment, people, equipment and customers. A sale can pay wages, taxes and lenders. What remains can replace equipment, expand the business or reach its owners.
-
 **National assets and capabilities → investment → enterprises and public services → goods, services and public value → household income, public revenue and ownership returns → reinvestment and better living conditions.**
 
-The [national comparison](national/) follows seven businesses in seven governorates. A dairy in Nineveh buys handling in Anbar. When the hub runs out of capacity, the dairy pays a foreign supplier. Follow these orders through national trade, jobs, ownership income and the next year’s investment.
+The [national comparison](national/) starts with seven proposed businesses across Iraq. A milk chiller in Nineveh and a date processor in Basra buy freight handling in Anbar. When the hub runs out of capacity, buyers pay a foreign supplier. Follow those orders into wages, taxes, returns and next year’s investment.
 
-**Who gains when machines take on more work?** In the reference simulation for 2051, annual income per lower-income resident is $680.90 under continuation, $667.02 with private automation and $677.31 with a citizen fund. With temporary protection and a shift from other public works to services, it reaches $684.75. [See the early losses and the costs of that shift](national/development/).
+**Who benefits as work changes?** Compare private ownership with public purchases, employee investment, a tax-funded citizen fund or a temporary share of returns. In the national example, buying shares replaces some lost earnings for lower-income residents. Their income still falls below continuation in 2051. [Follow the payments and the risks](national/development/).
+
+**What must remain secure during the transition?** Check public salaries, pensions, service access and unpaid bills alongside time, heritage and habitat. Household income coverage is incomplete. These are illustrative comparisons.
+
+## How the projects work together
+
+| Project | Contribution to the national comparison |
+| --- | --- |
+| Cylinder Seal | Compares investment, financing, ownership and who benefits. |
+| EcoCollect | Models resource use, material recovery and habitat. |
+| OpenSourceRail | Supplies the full proposed Baghdad metropolitan network and its requirements. |
+| OpenSourceDataCentre | Supplies equipment and operating costs for automated work. |
+
+Shared checks from **platform-automation** help verify the accounts.
+
+The comparison runs offline with saved inputs and calculations. [See which connections run today and which are separate experiments](REFERENCE.md#how-the-projects-work-together).
 
 ## What is being tested?
 
-- **Implemented** — The Python model connects annual investment, physical production, customers, monthly settlements and household income. The same comparison tracks displaced business, task equipment, household time, service access and habitat. [See the calculations](national/ENGINE.md).
-- **Assumed** — Business sizes, customer responses, project prices, technology, funding terms and ownership rights are illustrative. The household survey gap remains unresolved. [Inputs and limitations](national/development/METHODS.md) · [Source register](national/inputs/sources.json).
-- **Proposed** — A national holding company, a citizen fund, cooperatives, alternative taxes and payment systems are choices to assess separately. Ordinary payments remain available. The records and payment prototypes support audit and experimentation. [Institutional choices](docs/institutional-choices.md).
-
-This is independent scenario work. Results establish neither feasibility nor official approval. Public value such as learning, cleaner surroundings or time for care needs its own evidence. It cannot be spent as cash.
+- **Implemented** — One simulation links customers, competing suppliers, monthly payments and investment to household income, time, services and habitat. [Calculation map](national/ENGINE.md).
+- **Assumed** — Business sizes, customer responses, prices, technology, financing and ownership transfers are illustrative. The survey gap between income and spending remains unresolved. [Methods](national/development/METHODS.md) · [Sources](national/inputs/sources.json).
+- **Proposed** — Holding companies, citizen funds, cooperatives, tax changes and payment systems are institutional choices. Modelling a distribution grants no entitlement. [Institutional alternatives](docs/institutional-choices.md).
 
 ## Read or run
 
@@ -28,7 +39,7 @@ Save the linked HTML file and open it locally. With Python 3.13, run these comma
 
 ```sh
 python3 -B national
-python3 -B national development --plan inclusive --future shock --year 2030
+python3 -B national development --plan purchase --future shock --year 2030
 python3 -B national development --check
 ```
 
