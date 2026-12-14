@@ -330,7 +330,19 @@ def audit(folder):
     months = _unique(_read(folder, "settlements.csv"), base + ("month",))
     _expected(months, product(PATHS, TESTS, years[1:], map(str, range(1, 13))), "settlement")
     _expected(matched, product(PATHS, TESTS, years[1:]), "matched programmes")
+    from .overview import DOMESTIC, PROGRAMME, vector
+
+    page = (folder / "index.html").read_text(encoding="utf-8")
+    compact = json.loads(
+        page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
+    )
+    if compact["keys"] != DOMESTIC + PROGRAMME:
+        raise ValueError("Overview columns changed")
     for (path, experiment, year), r in matched.items():
+        if compact["paths"][path + "/" + experiment][int(year) - 2027] != vector(
+            rows[path, experiment, year], r
+        ):
+            raise ValueError("Overview differs from published records")
         _living(r, basket)
         people = float(r["population"])
         equal(
@@ -346,7 +358,19 @@ def audit(folder):
             float(opening["closing_fx_bn"]) * 1000,
             float(previous.get("oil_due_m", 0)),
             float(previous.get("guarantee_arrears_m", 0)),
+            float(previous.get("issue_stock_m", 0)),
         )
+        equal(
+            "owner return brought forward",
+            float(opening.get("owner_due_bn") or 0) * 1000,
+            float(history[0]["lease_m"]) + float(history[0]["common_dividend_m"]),
+        )
+        for last, current in zip(history, history[1:]):
+            equal(
+                "owner payment",
+                float(last["owner_due_m"]),
+                float(current["lease_m"]) + float(current["common_dividend_m"]),
+            )
         equal("ages", people, sum(float(r[k]) for k in ("children", "working_age", "older")))
         target, paid = float(r["service_target_m"]), float(r["service_paid_m"])
         equal("funding", float(r["service_funded"]), min(paid / target, 1))
@@ -425,6 +449,7 @@ def audit(folder):
     manifest = json.loads((folder / "checksums.json").read_bytes())
     for file in (
         "index.html",
+        "full.html",
         "create.html",
         "ventures.csv",
         "annual.csv",
@@ -452,7 +477,7 @@ def audit(folder):
     )
 
 
-def verify_settlement(y, annual, months, fx, payable, unpaid):
+def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0):
     """Independent reconstruction from the monthly records, in memory or from CSV."""
     if [int(m["month"]) for m in months] != list(range(1, 13)):
         raise ValueError("Incomplete settlement")
@@ -461,6 +486,32 @@ def verify_settlement(y, annual, months, fx, payable, unpaid):
         def n(k):
             return _number(m, k)
 
+        equal(
+            "monthly household inputs",
+            n("household_order_m"),
+            n("household_imports_m") + n("household_unmet_m") + n("local_order_m"),
+        )
+        equal("unit saving", n("food_cost_gain_m"), n("automated_m") * 0.10)
+        if (
+            min(
+                n("offered_jobs") - n("accepted_jobs"),
+                n("accepted_jobs") - n("paid_jobs"),
+                n("paid_jobs"),
+                n("food_capacity_m") - n("automated_m"),
+                n("food_orders_m") - n("automated_m"),
+                n("food_cost_gain_m") - n("food_rebate_m"),
+                n("food_rebate_m"),
+                n("free_operating_m") - n("eligible_margin_m"),
+                n("eligible_margin_m") - n("owner_due_m"),
+                n("household_unmet_m"),
+                n("local_order_m"),
+                n("owner_due_m"),
+            )
+            < -1e-6
+        ):
+            raise ValueError("Overcommitted labour, domestic input or owner return")
+        if not n("private_earnings_m") + n("salary_m") and n("paid_jobs"):
+            raise ValueError("Paid employment without payroll")
         equal("opening reserves", n("opening_fx_m"), fx)
         fx += n("exports_m") - n("imports_m") - n("foreign_returns_m")
         equal("foreign balance", n("reserves_m"), fx)
@@ -472,7 +523,57 @@ def verify_settlement(y, annual, months, fx, payable, unpaid):
         equal("oil costs", n("oil_cost_m"), n("crude_m") * 0.08)
         payable += n("oil_allocated_m") - n("oil_m")
         equal("oil payable", n("oil_due_m"), payable)
-        equal("collected revenue", n("revenue_m"), n("oil_m") + n("tax_m"))
+        equal("collected revenue", n("revenue_m"), n("oil_m") + n("tax_m") + n("lease_m"))
+        equal("opening IQD liability", n("issue_open_m"), stock)
+        created, retired = n("issued_m"), n("retired_m")
+        mode, capped = n("production_mode"), n("limit_active")
+        if mode not in (0, 1) or capped not in (0, 1):
+            raise ValueError("Unknown currency rule")
+        if mode and (n("treasury_credit_m") or n("guarantee_catchup_m")):
+            raise ValueError("Mixed Treasury and production credit")
+        if not mode and capped:
+            raise ValueError("Treasury payments cannot create issuer liabilities")
+        ordinary_bills = (
+            n("obligations_m") - retired - n("treasury_credit_m") - n("guarantee_catchup_m")
+        )
+        room = max(0, n("revenue_m") - ordinary_bills - n("opening_arrears_m"))
+        equal("surplus for retirement", n("retirement_room_m"), room)
+        equal("money retired", retired, min(stock, room) * mode)
+        equal("credit sources", n("guarantee_m"), created + n("treasury_credit_m"))
+        equal("single delivery", created, n("additional_local_m"))
+        equal("local sales", n("home_delivered_m"), n("ordinary_local_m") + created)
+        orders = mode * n("guarantee_due_m")
+        matched = n("matched_local_m")
+        equal("physical orders", orders, matched + n("physical_gap_m"))
+        equal("circulation limit", matched, created + n("circulation_gap_m"))
+        expected = min(matched, max(0, n("issue_limit_m") - stock + retired)) if capped else matched
+        equal("issued on delivery", created, expected)
+        if (
+            min(
+                created,
+                retired,
+                n("treasury_credit_m"),
+                n("ordinary_local_m"),
+                n("opening_wallet_m") - n("savings_orders_m"),
+                n("savings_orders_m") - n("savings_spent_m"),
+                n("savings_spent_m"),
+                n("private_use_m") - created - n("savings_spent_m"),
+                n("retirement_room_m"),
+                n("physical_gap_m"),
+                n("circulation_gap_m"),
+                n("ready_local_m") - matched,
+                n("private_use_m") - n("home_delivered_m"),
+                n("idle_m")
+                + n("venture_running_m")
+                + n("venture_capital_m")
+                + created
+                - n("ready_local_m"),
+            )
+            < -1e-6
+        ):
+            raise ValueError("Invalid IQD coverage")
+        stock += created - retired
+        equal("closing IQD liability", n("issue_stock_m"), stock)
         equal("funded income", n("guarantee_due_m"), n("guarantee_m") + n("guarantee_gap_m"))
         unpaid += n("guarantee_gap_m") - n("guarantee_catchup_m")
         equal("income arrears", n("guarantee_arrears_m"), unpaid)
@@ -519,6 +620,12 @@ def verify_settlement(y, annual, months, fx, payable, unpaid):
         return sum(_number(m, key) for m in months)
 
     for field, key in (
+        ("common_dividend_bn", "common_dividend_m"),
+        ("lease_bn", "lease_m"),
+        ("owner_accrual_bn", "owner_due_m"),
+        ("food_rebate_bn", "food_rebate_m"),
+        ("local_order_bn", "local_order_m"),
+        ("household_unmet_bn", "household_unmet_m"),
         ("venture_exports_bn", "venture_exports_m"),
         ("venture_foreign_bn", "venture_foreign_m"),
         ("venture_capital_bn", "venture_capital_m"),
@@ -533,10 +640,14 @@ def verify_settlement(y, annual, months, fx, payable, unpaid):
         ("household_bn", "private_use_m"),
         ("public_bn", "public_use_m"),
         ("investment_bn", "investment_m"),
+        ("issued_bn", "issued_m"),
+        ("retired_bn", "retired_m"),
         ("guarantee_bn", "guarantee_m"),
         ("living_gap_bn", "living_gap_m"),
     ):
         equal(field, _number(y, field), total(key) / 1000)
+    equal("paid jobs", _number(annual, "employment"), total("paid_jobs") / 12)
+    equal("payroll", _number(annual, "payroll_m"), total("private_earnings_m") + total("salary_m"))
     equal("gross sales", _number(y, "exports_bn") + _number(y, "oil_bn"), total("exports_m") / 1000)
     equal("closing foreign balance", _number(y, "closing_fx_bn"), fx / 1000)
     for field, key in (
@@ -547,11 +658,20 @@ def verify_settlement(y, annual, months, fx, payable, unpaid):
         ("denied_m", "denied_m"),
         ("investment_m", "investment_m"),
         ("va", "goods_and_services_va_m"),
+        ("issued_m", "issued_m"),
+        ("savings_orders_m", "savings_orders_m"),
+        ("savings_spent_m", "savings_spent_m"),
+        ("retired_m", "retired_m"),
+        ("physical_gap_m", "physical_gap_m"),
+        ("circulation_gap_m", "circulation_gap_m"),
+        ("treasury_credit_m", "treasury_credit_m"),
         ("guarantee_paid_m", "guarantee_m"),
         ("guarantee_due_m", "guarantee_due_m"),
         ("living_gap_m", "living_gap_m"),
     ):
         equal(field, _number(annual, field), total(key))
+    equal("issuer stock", _number(annual, "issue_stock_m"), stock)
+    equal("domestic issuer stock", _number(y, "issue_stock_bn"), stock / 1000)
     equal("reserves", _number(annual, "reserves"), fx)
     equal(
         "beneficiary population",
@@ -574,7 +694,19 @@ def verify_wallets(result, rate):
     """Reconstruct monthly actor balances and the no-earnings test from separate exports."""
     postings = defaultdict(lambda: defaultdict(float))
     ids = set()
+    transfers = {
+        "digital IQD issue": ("IQD issuer", "households", "issued_m"),
+        "additional local deliveries": ("households", "firms", "additional_local_m"),
+        "retire digital IQD": ("central", "IQD issuer", "retired_m"),
+    }
+    batches = {}
     for t in result["transactions"]:
+        if t["item"] in transfers:
+            sender, recipient, field = transfers[t["item"]]
+            key = (t["year"], t["month"], field)
+            if key in batches or (sender, recipient) != (t["payer"], t["recipient"]):
+                raise ValueError("Repeated or misdirected IQD settlement")
+            batches[key] = t["usd_m"]
         if t["transaction_id"] in ids:
             raise ValueError("Repeated payment")
         ids.add(t["transaction_id"])
@@ -585,6 +717,18 @@ def verify_wallets(result, rate):
     statements = defaultdict(list)
     for r in result["statements"]:
         statements[r["year"], r["month"]].append(r)
+        equal("paid once", r["spent_iqd"], r["ordinary_spent_iqd"] + r["issued_iqd"])
+        if (
+            min(
+                r["ordinary_spent_iqd"],
+                r["issued_iqd"],
+                r["entitlement_iqd"] - r["issued_iqd"],
+                r["opening_iqd"] - r["savings_order_iqd"],
+                r["savings_order_iqd"] - r["savings_spent_iqd"],
+            )
+            < -1e-6
+        ):
+            raise ValueError("Unfunded household spending")
         equal(
             "wallet statement",
             r["closing_iqd"],
@@ -597,19 +741,26 @@ def verify_wallets(result, rate):
         )
     people = {r["year"]: r["population"] for r in result["annual"]}
     firms = 0
-    venture_balance = creators = 0
+    venture_balance = creators = owner_due = 0
     for m in result["monthly"]:
         key = m["year"], m["month"]
         groups = statements[key]
+        for _, _, field in transfers.values():
+            equal(field, batches.get((*key, field), 0), m[field])
         equal("statement weights", sum(h["people"] for h in groups), people[m["year"]])
         for column, amount in (
             ("guaranteed_iqd", "guarantee_m"),
+            ("issued_iqd", "issued_m"),
+            ("savings_order_iqd", "savings_orders_m"),
+            ("savings_spent_iqd", "savings_spent_m"),
+            ("opening_iqd", "opening_wallet_m"),
             ("spent_iqd", "actual_purchases_m"),
             ("no_earnings_gap_iqd", "living_gap_m"),
             ("closing_iqd", "savings_m"),
         ):
             equal(column, sum(h[column] * h["people"] for h in groups) / (rate * 1e6), m[amount])
         balances = postings[key]
+        equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"])
         equal("Treasury postings", balances["central"], 0)
         equal("household postings", balances["households"], m["household_cash_change_m"])
         equal("builder postings", balances["builders"], 0)
@@ -617,6 +768,10 @@ def verify_wallets(result, rate):
         equal("posted venture accounts", venture_balance, m["venture_reserve_m"])
         creators += balances["creator payable"]
         equal("posted creator payable", creators, m["venture_creator_due_m"])
+        equal("common return paid", owner_due, m["lease_m"] + m["common_dividend_m"])
+        owner_due += balances["owner payable"]
+        equal("owner capital payable", owner_due, m["owner_due_m"])
+        equal("shared facility invoices", balances["shared facilities"], 0)
         equal("firm postings", balances["firms"], m["firm_cash_change_m"])
         firms += balances["firms"]
         equal("firm cash roll-forward", firms, m["firm_cash_m"])
@@ -754,3 +909,51 @@ def verify_ventures(rows, months, terms):
         ):
             equal("venture " + field, sums[field], _number(m, "venture_" + col + "_m") * 1e6)
         equal("venture balances", sum(reserve.values()), _number(m, "venture_reserve_m") * 1e6)
+
+
+def verify_claims(result, rate):
+    """Rebuild creditor balances and trace old credits to the receiving wallet."""
+    outstanding = defaultdict(float)
+    receipts = defaultdict(float)
+    flows = defaultdict(float)
+    for event in result["claims"]:
+        when = event["year"], event["month"]
+        key = event["due"], event["group"], event["kind"]
+        period = f"{when[0]}-{when[1]:02}"
+        issued = event["created_m"]
+        paid = event["paid_m"]
+        if (
+            (issued > 0) == (paid > 0)
+            or min(issued, paid) < 0
+            or (issued and key[0] != period)
+            or (paid and key[0] >= period)
+        ):
+            raise ValueError("Invalid claim vintage")
+        if key[2] == "care" and key[1] != "Care or disability example":
+            raise ValueError("Care claim outside eligible cohort")
+        outstanding[key] += issued - paid
+        if outstanding[key] < -1e-7:
+            raise ValueError("Payment to a creditor without an outstanding claim")
+        receipts[when, key[1], key[2]] += paid
+        flows[when, "issued" if key[2] in ("care", "base") else key[2]] += issued
+        flows[when, key[2] + "_paid"] += paid
+    for h in result["statements"]:
+        when = h["year"], h["month"]
+        for kind in ("base", "care", "salary", "pensions", "transfers"):
+            equal(
+                "creditor receipt",
+                receipts.pop((when, h["group"], kind), 0),
+                h[kind + "_catchup_iqd"] * h["people"] / rate / 1e6,
+            )
+    if any(receipts.values()):
+        raise ValueError("Missing creditor wallet")
+    for m in result["monthly"]:
+        when = m["year"], m["month"]
+        equal("guarantee missed", flows[when, "issued"], m["guarantee_gap_m"])
+        equal(
+            "back payments",
+            flows[when, "base_paid"] + flows[when, "care_paid"],
+            m["guarantee_catchup_m"],
+        )
+        equal("salary missed", flows[when, "salary"], m["salary_gap_m"])
+        equal("prior payroll", flows[when, "salary_paid"], m["salary_catchup_m"])

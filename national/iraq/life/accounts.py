@@ -171,6 +171,13 @@ def reconcile(y, flows, items, uses, activity):
         + y.get("programme_capital_bn", 0)
         + y.get("venture_capital_bn", 0),
     )
+    if "owner_accrual_bn" in y:
+        same(y["owner_accrual_bn"], sum(v["owner_accrual_bn"] for v in flows.values()))
+        same(
+            y["export_margin_bn"],
+            y["owner_accrual_bn"] + sum(v["retained_margin_bn"] for v in flows.values()),
+        )
+        same(y["common_export_stock_bn"], sum(v["common_cost_bn"] for v in flows.values()))
     same(y["programmes_bn"], sum(v["investment_bn"] for v in items.values()))
     same(y["export_capital_bn"], sum(v["investment_bn"] for v in flows.values()))
     same(
@@ -213,6 +220,8 @@ def reconcile(y, flows, items, uses, activity):
 def trajectory(p, proposals, plants=None, *, settlement=None):
     trade = Trade(p, proposals)
     processors = Suppliers([] if plants is None else plants)
+    if settlement is not None:
+        settlement.processors = processors
     places = Places(p)
     buffer, plant, supplier, trial, prior = p.fx, DOMESTIC, 0, 0, {}
     failure = None
@@ -226,6 +235,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if live:
             oil = settlement.oil
             legacy = settlement.legacy
+        if live and settlement.portfolio:
+            for item in trade.products.values():
+                if item.get("source"):
+                    item["ready"] = item["source"] in settlement.knowledge
         flows = trade.sell(t, buffer + 0.92 * oil + 0.72 * legacy, trial, limit)
         if live:
             y = demo | settlement.clear(plant, trade, flows, supplier)
@@ -243,6 +256,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         qualify = min(1 - trial, 0.05 * growth) if t and p.lead else 0
         trial += qualify
         tools = (growth - qualify) * p.robot / 100 if t else 0
+        if live:
+            tools = settlement.lines.invest(tools)
         room = growth - qualify - tools
         export = trade.invest(t, flows, room * p.exportFund / 100, trial, coverage)
         home = room - export
@@ -250,8 +265,29 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         assets, works = places.step(t, demo, home - tooling, coverage)
         use = y["annual_real_consumption_bn"]
         family, civic, uses, activities, trade.signals = participation(
-            p, t, demo, use, assets, flows, prior, trade.signals, paid_public=y.get("public_bn")
+            p,
+            t,
+            demo,
+            use,
+            assets,
+            flows,
+            prior,
+            trade.signals,
+            paid_public=y.get("public_bn"),
+            extra_experiences=y.get("experiences_bn", 0),
+            issuer=settlement.issuer if live else None,
         )
+        if live:
+            for label, amount in (
+                ("issued_for_delivery_bn", y["issued_bn"]),
+                ("unavailable_bn", sum(m["physical_gap_m"] for m, _ in settlement.months) / 1000),
+                (
+                    "circulation_gap_bn",
+                    sum(m["circulation_gap_m"] for m, _ in settlement.months) / 1000,
+                ),
+            ):
+                if not isclose(sum(row[label] for row in uses), amount, abs_tol=1e-7):
+                    raise ValueError(f"Unbalanced category totals for {label}")
         prior = activities
         civil = sum(v["civil_bn"] for v in assets.values())
         construction = (
@@ -288,7 +324,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         )
         catalogue, trials = processors.serve(y, assets, flows, uses)
         if live:
-            settlement.close(y, activities)
+            settlement.close(y, activities, uses)
         if t:
             if not isclose(
                 buffer + y["trade_bn"] - y["foreign_returns_bn"], y["closing_fx_bn"], abs_tol=1e-7

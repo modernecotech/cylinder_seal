@@ -1,6 +1,6 @@
 # Documentation index
 
-[National economic study](README.md) · [Explore the results](README.md#exploring-the-results) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
+[National economic study](README.md) · [Explore the results](EARLIER_STUDIES.md#exploring-the-results) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
 
 ## Start here
 

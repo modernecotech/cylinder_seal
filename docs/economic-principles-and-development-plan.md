@@ -1,5 +1,13 @@
 # Cylinder Seal economic principles and development plan
 
+## Production, money and the right to choose
+
+Every resident shares in Iraq’s capacity to produce, regardless of employment or asset ownership. In the [national model](../national/SETTLEMENT.md), additional final deliveries to residents create digital IQD at reference prices. Residents choose their purchases. Suppliers receive a payment they can spend again. Production can lift living standards through more choice, lower prices or greater access even when the amount of new money falls.
+
+The local market gives an industry its first customers. A food processor can support packaging, refrigeration, design and equipment producers. A league can support clubs, clothing, software, performances and publishing. A locally used scientific instrument can win a second market abroad. Domestic orders justify testing and learning. They do not prove overseas demand. Compare recurring foreign receipts with imported machinery, inputs, licences and customer costs.
+
+Keep four records together. Track the additional delivery, the resident’s payment, the issuer’s liability and the supplier’s use of the proceeds. Retiring money reduces the outstanding stock. Respending transfers it. Trace withdrawals of savings, supplier margins, shortages, quality and prices before claiming that any issuance rule is sustainable.
+
 The purpose of the economy under investigation is to expand the material, intellectual, cultural and personal possibilities open to everyone while strengthening the productive capabilities future generations inherit.
 
 Track six questions together. What can people enjoy, learn and create? Which natural, built and institutional assets does Iraq control? Which capabilities can it develop? How much real effort and material does an accepted outcome require over its lifetime? Who holds rights to the gains? Which overseas offers can Iraq improve upon, and which should it buy?
@@ -68,7 +76,10 @@ A domestic allocation rule can reserve water, housing or repair slots. Foreign s
 flowchart LR
   A[National assets and knowledge] --> B[Financed investment]
   B --> C[Operating capacity]
-  C --> D[Funded essential orders]
+  C --> D[Additional domestic deliveries]
+  D --> K[Digital IQD issued to residents]
+  K --> L[Supplier receipts]
+  L --> B
   C --> E[Commercial sales]
   E --> F[Export receipts]
   F --> G[Imported inputs and equipment]

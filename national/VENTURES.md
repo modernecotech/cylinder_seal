@@ -25,13 +25,13 @@ Open `national/output/iraq/create.html`. **Explore ventures** follows the links 
 
 The comparison uses constant 2024 USD and rounds totals independently. Each pilot case spends $300,000 across three launches. With no buyers, the sponsors also lose $108,000 on outreach and overhead. Sales after foreign costs still have to cover domestic bills. Compare the whole national run with the no-pilot case before drawing conclusions about the country. Changes to taxes, household spending, investment and other exports also affect reserves.
 
-**The income promise remains unmet.** In every case above, 2050 average monthly payment is zero against an estimated 214,274 IQD per resident after usable services. Creator earnings never enter the [test of independence](SETTLEMENT.md). A small commercial success cannot establish the viability of a universal income.
+**The income promise remains unmet.** Across the four cases, the 2050 average monthly payment is about 48,248 IQD against an estimated 212,591 IQD per resident after usable services. Creator earnings never enter the [test of independence](SETTLEMENT.md). A small commercial success cannot establish the viability of a universal income.
 
 ## Trace one season
 
-1. In `activities.csv`, find the Confluence league in 2029. The model records about 654,196 visits. Household and public contributions already sit within domestic spending. The pilot uses prior visits as evidence of interest and never charges the wallets again.
-2. In `programme_ventures.csv`, find `river` in 2030. Producers fund a $100,000 trial. The team approaches 180 clubs and wins an expected 28.8 orders at $3,000, collecting $86,400. Foreign costs take $12,960, outreach and overhead take $36,000 and local production costs about $16,925. That leaves $20,515 before export tax and the separate launch outlay.
-3. In December’s `programme_transactions.csv`, follow the entries beginning with `river`. Approximately $7,180 goes to tax payable, $1,667 to creator payable and $5,001 back to producers. The team carries $6,667 for future development. January’s entries settle the combined tax and creator liabilities for all teams. December 2050 liabilities remain outstanding at the boundary.
+1. In `activities.csv`, find the Confluence league in 2029. The model records about 630,517 visits. Household and public contributions already sit within domestic spending. The pilot uses prior visits as evidence of interest and never charges the wallets again.
+2. In `programme_ventures.csv`, find `river` in 2030. Producers fund a $100,000 trial. The team approaches 180 clubs and wins an expected 28.8 orders at $3,000, collecting $86,400. Foreign costs take $12,960, outreach and overhead take $36,000 and local production costs about $18,674. That leaves $18,766 before export tax and the separate launch outlay.
+3. In December’s `programme_transactions.csv`, follow the entries beginning with `river`. Approximately $6,568 goes to tax payable, $1,525 to creator payable and $4,574 back to producers. The team carries $6,099 for future development. January’s entries settle the combined tax and creator liabilities for all teams. December 2050 liabilities remain outstanding at the boundary.
 4. The team pays for kit design in 2032 and the app in 2034. Separate sales start the following years. In 2036, River Lines finances an open performance study through the shared design work. The study spends resources and earns no assumed sales.
 5. Match the year, month and team to the monthly ledger. Venture rows use dollars, `programme_monthly.csv` uses millions and `national.csv` uses billions. A payment carries both the USD equivalent and an IQD value at 1,300 IQD per dollar. The `currency` column identifies the settlement currency.
 
@@ -52,6 +52,16 @@ The [sample terms](iraq/life/pilots.json) give all controls. Omitting `ventures`
 - **Shared facilities.** Each launch, new product or open study needs one of the annual `slots`. Sales of both linked products, a current operating surplus and $100,000 in savings qualify a team to sponsor an open study from the connected proposals. Remaining slots go to the least recently studied destinations, then the sponsor with greater savings. At most one study per sponsor and destination can proceed each season. Set `research` to false to retain the funds instead. Studies, trials and operating work consume local capacity. No automatic expansion or further sales follow a study.
 
 The browser example assumes the local market and facilities already exist. Its eight seasons omit national taxes, competing projects, the renewal requirement for development and the national automation adjustment. Its default cumulative project cash of $867,998 includes the original launch and both development costs. The amount stays outside the national accounts.
+
+## Can the next product keep trading on its own?
+
+Run the [independent customer example](iraq/life/discovery.json) from the repository root.
+
+```sh
+python3 -B national --economy --terms national/iraq/life/discovery.json --out national/output/discovery
+```
+
+The `palm` pilot stops after 2036. Its inspection design can support an independent offer to tile factories. Filter `trade.csv` by `source` equal to `palm/vision` and compare `source_ready`, `won_bn`, `repeat_bn`, `sold_bn`, `inputs_bn` and `fees_bn` before and after closure. The independent offer keeps customers in 2050. A second proposal depends on the `study/stage` research record. Both need explicit qualification, competitive bids, available plant and a customer. The proposals are specified in advance. The study itself earns no automatic revenue. The independent customers are assumed distinct from the three pilots’ customers.
 
 **Evidence still needed.** Activity visits stand in for local interest. They cannot identify individual repeat customers, unpaid attendance, actual willingness to pay or the effect of offering a new product. Slots and spare capacity valued in dollars cannot establish material availability, skilled hours, venue access, environmental impact or the best competing use. There are no verified rights, buyers, prices or permissions. Each concept needs consent from its creators and affected communities, evidence of repeat use, measured inputs and independent settlement records before scale-up.
 

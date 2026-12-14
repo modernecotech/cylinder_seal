@@ -9,7 +9,17 @@ from .prices import price_table, factors, INFLATION
 
 # Compare one change at a time with the supplied case, then combine them.
 TESTS = {
-    "transition": ("Shared ownership and income floor", {}),
+    "transition": ("Digital IQD for domestic goods and services", {}),
+    "treasury": ("Earlier revenue-funded rule", {}),
+    "liquidity": ("Limit outstanding issue to three months of ordinary local sales", {}),
+    "drawdown": ("Spend 2% of available savings monthly from 2040", {}),
+    "limited": ("Only 25% of spare capacity can fill orders", {}),
+    "ordinary": ("Producer ownership of export assets", {}),
+    "lease": ("Public lease of export assets", {}),
+    "manual": ("No dedicated food automation", {"robot": 0}),
+    "export65": ("Export investment at 65%", {"exportFund": 65}),
+    "buyers65": ("65% for exports and twice the buyer pool", {"exportFund": 65, "orders": 200}),
+    "buyers75": ("75% for exports and twice the buyer pool", {"exportFund": 75, "orders": 200}),
     "creation": ("Launch three venture pilots", {}),
     "nosave": ("Pilots without reinvestment", {}),
     "norenew": ("Pilots without renewals", {}),
@@ -18,7 +28,7 @@ TESTS = {
     "oil": ("Stop crude exports after 2026", {"halt": 1}),
     "post": ("End crude sales in 2040", {}),
     "strict": ("Only machinery and approved inputs", {}),
-    "default": ("End crude sales and lose buyers in 2040", {}),
+    "default": ("Buyer default and oil stop in 2040", {}),
     "lower": ("Lower collection rates · 10% and 25%", {}),
     "higher": ("Higher collection rates · 20% and 40%", {}),
     "linked": (
@@ -42,6 +52,12 @@ TESTS = {
 }
 
 OPTIONS = {
+    "ordinary": dict(ownership=0, policy=dict(tenure="private")),
+    "lease": dict(policy=dict(tenure="lease")),
+    "treasury": dict(policy=dict(issue_mode="treasury")),
+    "liquidity": dict(policy=dict(stock_months=3)),
+    "drawdown": dict(policy=dict(savings_rate=0.02, savings_from=2040)),
+    "limited": dict(policy=dict(ready_share=0.25)),
     "creation": dict(ventures={}),
     "nosave": dict(ventures=dict(save=0)),
     "norenew": dict(ventures=dict(renew=0)),
@@ -58,10 +74,17 @@ OPTIONS = {
 }
 
 MONTH_FIELDS = """year month opening_fx_m crude_m oil_cost_m oil_due_m oil_allocated_m oil_retained_m
-oil_m tax_m revenue_m obligations_m debt_m arrears_m exports_m imports_m foreign_returns_m
+oil_m tax_m lease_m revenue_m obligations_m debt_m arrears_m exports_m imports_m foreign_returns_m
 reserves_m import_orders_m denied_m protected_m service_paid_m service_target_m direct_service_m
+offered_jobs accepted_jobs paid_jobs private_earnings_m salary_arrears_m salary_catchup_m
+food_orders_m automated_m food_capacity_m food_cost_gain_m food_rebate_m
+common_dividend_m owner_due_m eligible_margin_m free_operating_m
+local_order_m household_unmet_m household_order_m household_imports_m
 private_use_m public_use_m investment_m goods_and_services_va_m guarantee_due_m guarantee_m
 guarantee_gap_m guarantee_arrears_m guarantee_catchup_m required_m living_gap_m
+issue_open_m issue_stock_m issued_m retired_m retirement_room_m opening_arrears_m treasury_credit_m ready_local_m
+matched_local_m additional_local_m ordinary_local_m physical_gap_m circulation_gap_m
+issue_limit_m limit_active production_mode opening_wallet_m savings_orders_m savings_spent_m
 domestic_capacity_m home_delivered_m idle_m capital_imports_m service_imports_m salary_m
 venture_exports_m venture_foreign_m venture_capital_m venture_trial_m venture_research_m venture_running_m
 venture_creator_paid_m venture_creator_due_m venture_tax_paid_m venture_tax_due_m venture_reserve_m""".split()
@@ -140,6 +163,16 @@ def build(folder, write_csv):
                             for v in assets.values()
                         ],
                         uses=[v["use_bn"] for v in uses],
+                        domestic_orders=[
+                            [
+                                v["resident_order_bn"],
+                                v["issued_for_delivery_bn"],
+                                v["unavailable_bn"],
+                                v["targeted_tooling_bn"],
+                            ]
+                            for v in uses
+                            if v["payer"] == "household"
+                        ],
                         screens=screens,
                         leisure=[
                             [

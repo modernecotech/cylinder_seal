@@ -1,5 +1,7 @@
 # Combined institutional proposal
 
+**Current monetary principle.** The [national settlement](../national/SETTLEMENT.md) issues digital IQD as additional Iraqi goods and services reach residents. The issuer records an outstanding liability and the producer receives payment once. Access does not depend on a job, shareholder status or a Treasury surplus. The holding company, oil fund and dividend rules below represent institutional options. They are separate from issuing money on delivery.
+
 This scenario packages a holding company, earmarked oil receipts and a proposed digital payment system. The [economic model](unified-economic-model.md) also supports ordinary payments and other owners. Compare the [institutional choices](institutional-choices.md) separately.
 
 The roles, restrictions, deadlines and governance rules below are assumptions of the proposal. They have no official force. Some have prototype implementations. Neither national adoption nor the availability of every feature follows from this design.
@@ -65,7 +67,7 @@ These layers interact in the combined example. When omitting a layer, identify w
 
 ## The Integrated Flow
 
-The unified model is a set of mutually reinforcing loops.
+The first decision is what residents want and what Iraqi producers can supply. The issuer settles the two sides together. Producers use the resulting revenue for ordinary purchases, renewal and investment. Foreign exchange remains a separate constraint. The following arrangements could complement that mechanism.
 
 ### 1. Oil-To-Capital Loop
 
@@ -86,8 +88,8 @@ income or ministry budget.
 ### 2. Domestic Production Loop
 
 1. INDHC and private firms invest in domestic capacity.
-2. Digital IQD spend constraints, merchant tiers, procurement rules, and
-   local-content attestations steer demand toward verified Iraqi production.
+2. Residents choose local offers. Additional deliveries release digital IQD.
+   Track imported content, local costs and renewal needs within each order.
 3. Priority sectors include food substitution, raw-material processing,
    electronics, HVAC, desalination, irrigation, and regulated defense supply.
 4. Domestic producers earn revenue and build transaction histories.

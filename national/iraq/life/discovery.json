@@ -1,0 +1,21 @@
+{
+  "ventures": {"close_after": {"palm": 2036}},
+  "proposals": [
+    {
+      "name": "Glaze inspection system",
+      "destination": "Ceramic tile factories",
+      "source": "palm/vision",
+      "discovery": 2030, "year": 2032, "qualified": true,
+      "factory": true, "capital": 1.3, "inputs": 0.22,
+      "pool": 0.003, "reach": 0.45, "cost": 1.05, "gain": 0.025
+    },
+    {
+      "name": "Accessible stage controls",
+      "destination": "Touring companies",
+      "source": "study/stage",
+      "discovery": 2031, "year": 2034, "qualified": true,
+      "factory": true, "capital": 1.1, "inputs": 0.14,
+      "pool": 0.002, "reach": 0.25, "cost": 1.1, "gain": 0.022
+    }
+  ]
+}

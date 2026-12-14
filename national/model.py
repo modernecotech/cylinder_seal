@@ -360,8 +360,10 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         if portfolio is not None:
             portfolio.households(d, people, household)
         if settlement_book:
-            settlement_book.settle(plan, f, ai, physics, household, job_delta)
+            settlement_book.settle(plan, f, ai, physics, household, job_delta, jobs)
+            jobs = sum(m["paid_jobs"] for m, _ in settlement_book.months) / 12
             wallets = settlement_book.residents
+            relief += sum(h["rebate_m"] for h in wallets.groups)
             for i, statement in enumerate(wallets.statements):
                 save("statements", dict(month=1 + i // len(wallets.groups), **statement))
         for r in household:
@@ -371,7 +373,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             if projects.get("subscription"):
                 state["wallets"].subscribe(projects["subscription"], projects.get("resident_seed", 0))
                 state["hh_savings"] -= projects["subscription"]
-        previous = state["employment"]
+        previous = opening_jobs = state["employment"]
         exits = previous * 0.025 + max(0, previous * 0.975 - jobs)
         entrants = jobs - previous + exits
         switches = min(previous - exits, project_jobs, displaced)
@@ -381,6 +383,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             loss = (1 - res["crop_ratio"]) * a["food"]["cereal_2024_t"] / 12
             if settlement_book:
                 money, entries = settlement_book.months[month - 1]
+                funded = money["paid_jobs"]
+                previous = opening_jobs if month == 1 else records[-1]["employment"]
+                exits = max(0, previous - funded)
+                entrants = max(0, funded - previous)
+                state["employment"] = funded
             else:
                 money, entries = accounts(
                     d, state, case, city, plan, f, ai, pop, job_delta, relief, month, loss
@@ -424,12 +431,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
                 recovered_t=recovered,
                 residual_waste_t=waste,
                 stocks_t=state["stock"],
-                employment=jobs,
-                entrants=entrants * first,
-                exits=exits * first,
+                employment=funded if settlement_book else jobs,
+                entrants=entrants if settlement_book else entrants * first,
+                exits=exits if settlement_book else exits * first,
                 switches=switches * first,
                 materials_residual=old + inputs - recovered - waste - state["stock"],
-                workers_residual=(previous + entrants - exits - jobs) * first,
+                workers_residual=(previous + entrants - exits - funded if settlement_book
+                                  else (previous + entrants - exits - jobs) * first),
                 population_residual=demo["population_residual"] * first,
                 budget_residual=p["annual_ceiling_m"] / 12 - sum(amounts.values()),
             )
@@ -582,11 +590,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             food_relief=food_relief,
             fees=user_fees,
             worker=f["worker"],
-            dividend=f["citizen"],
+            dividend=f["citizen"] + (total("common_dividend_m") if settlement_book else 0),
             net_jobs=job_delta,
             displaced=displaced,
-            entrants=entrants,
-            exits=exits,
+            entrants=total("entrants") if settlement_book else entrants,
+            exits=total("exits") if settlement_book else exits,
             switches=switches,
             unsubsidised=f["unsubsidised"],
             operating_gap=f["operating_gap"],

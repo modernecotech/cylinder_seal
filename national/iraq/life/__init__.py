@@ -8,10 +8,14 @@ from .settlement import Policy, Settlement
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
 PROGRAMME_FIELDS = """population children working_age older workforce employment
+offered_jobs accepted_jobs payroll_m salary_arrears_m guarantee_catchup_m
+unmet_essentials_m voluntary_saving_m experiences_m enterprise_saving_m
+common_dividend_m export_claim_m lease_m food_rebate_m
 service_target_m service_paid_m service_unfunded_m service_powered service_funded
 low_cash low_basket low_real low_margin price_index covered joint_access
 distribution_usd reserves denied_m debt reliability water_fulfilled active_capital_m
 capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced
+savings_orders_m savings_spent_m issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m circulation_gap_m
 guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
 living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
 cash_failed_people cash_failed_households access_unknown_people access_unknown_households
@@ -33,7 +37,7 @@ def coupled(
     ventures=None,
 ):
     from iraq import run
-    from iraq.audit import verify_settlement
+    from iraq.audit import verify_settlement, verify_claims
 
     terms = {"monthly_iqd": 0} if plan == "continuation" else {}
     if policy is not None:
@@ -57,10 +61,23 @@ def coupled(
         settlement=book,
     )
     book.stream.close()
+    result["claims"] = book.claims.events
+    verify_claims(result, book.data.fx)
+    result["input_orders"] = []
+    for order in book.processors.orders:
+        for area in book.data.areas:
+            share = area["residents"] / book.data.a["census"]["people"]
+            result["input_orders"].append(
+                dict(
+                    area=area["area"],
+                    **{k: v * share if k.endswith("_m") else v for k, v in order.items()},
+                )
+            )
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
-        verify_settlement(y, annual, months, fx, payable, unpaid)
+        previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
+        verify_settlement(y, annual, months, fx, payable, unpaid, previous)
         fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
     if book.portfolio:
         from iraq.audit import verify_ventures
@@ -85,6 +102,13 @@ def compare(
     ventures=None,
 ):
     p = settings(population, package, changes)
+    inactive = sorted({"recycle", "stockRate"}.intersection(changes or {}))
+    if inactive:
+        import warnings
+
+        warnings.warn(
+            "Annual replay only, unused by monthly settlement: " + ", ".join(inactive), stacklevel=2
+        )
     rows = {
         key: []
         for key in (

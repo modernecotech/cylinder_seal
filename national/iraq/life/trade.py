@@ -24,6 +24,8 @@ def progress(t):
 
 
 def eligible(p, s):
+    if s.get("source") and not s.get("ready"):
+        return 0
     if p.small and s["group"] == "additional":
         return 0
     return {"excluded": 0, "space": p.space, "access": p.access}.get(s["eligibility"], 1)
@@ -115,8 +117,9 @@ def register(proposals):
             "gain",
             "reference",
             "factory",
+            "source",
         }
-        required = fields - {"reference", "factory"}
+        required = fields - {"reference", "factory", "source"}
         if not isinstance(q, dict) or q.keys() - fields or not required <= q.keys():
             raise ValueError("Incomplete or unknown product terms")
         if type(q.get("factory", True)) is not bool:
@@ -139,6 +142,15 @@ def register(proposals):
             ("gain", 0, 0.2),
         ):
             check(q[k], k, lo, hi, integer=k in ("year", "discovery"))
+        if "source" in q:
+            from .ventures import PILOTS, ROUTES
+
+            sources = {
+                key + "/" + prod.route for key, pilot in PILOTS.items() for prod in pilot.products
+            }
+            sources.update("study/" + k for k in ROUTES)
+            if type(q["source"]) is not str or q["source"] not in sources:
+                raise ValueError("Unknown source design or research route")
         products[name] = q | dict(
             name=name,
             reference=check(q.get("reference", 0), "reference"),
@@ -203,6 +215,8 @@ class Trade:
             )
             flows[k] = m | dict(
                 product=k,
+                source=s.get("source", ""),
+                source_ready=s.get("ready", not s.get("source")),
                 capacity_bn=level,
                 sold_bn=sold,
                 new_bn=fresh,

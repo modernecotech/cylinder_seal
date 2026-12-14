@@ -5,7 +5,8 @@ the same lot compete for both plant time and a remaining import bill. Values
 are model USD per lot except the aggregate balances in billions.
 """
 
-from .catalogue import ATLAS, read, check
+from collections import Counter
+from .catalogue import ATLAS, DESIGN, N, mix, read, check
 
 LINKS = read("links")
 INDEX = {row["resource"]: row for row in ATLAS}
@@ -104,6 +105,73 @@ class Suppliers:
         validate(plants)
         self.plants = plants
         self.stock = {}
+        self.orders = []
+        self.lots = Counter()
+        self.screen = Counter()
+        self.use_lines = {channels(p["resource"])["use"] for p in plants if "use" in p["offers"]}
+
+    def dispatch(self, year, month, requested, imported, spare):
+        """Compete for a small explicit input order within each affected category.
+
+        Only the open, unfilled part can be supplied here. Funded import
+        substitution continues to clear against invoices at the year end.
+        """
+        if not self.use_lines:
+            return 0
+        if month == 1:
+            self.lots.clear()
+            self.screen.clear()
+        delivered = 0
+        for category in sorted(self.use_lines):
+            i = DESIGN["householdTypes"].index(category)
+            mixs = DESIGN["shares"]
+            weight = (
+                mix(mixs["household_start"][i], mixs["household_end"][i], (year - 2026) / N) / 100
+            )
+            # One percent is an illustrative line item within this category.
+            order = requested * weight * 0.01
+            cleared = imported * weight * 0.01
+            gap = order - cleared
+            self.screen[category] += gap / 1000
+            bids = []
+            for p in self.plants:
+                name = p["resource"]
+                start = self.stock.get(name)
+                if (
+                    "use" not in p["offers"]
+                    or channels(name)["use"] != category
+                    or not start
+                    or not start <= year < start + p["life"]
+                    or p["imported"]
+                    or p["foreign_share"]
+                ):
+                    continue
+                price = p["offers"]["use"] * p["yield_fraction"]
+                cost = p["local"] + p["repair"]
+                if price > cost:
+                    bids.append((cost / price, name, price, p))
+            supplies = []
+            for _, name, price, p in sorted(bids):
+                available = min(p["capacity"], p["supply_after_reserve"]) / 12
+                paid = min(max(0, spare - delivered), max(0, gap), available * price / 1e6)
+                if paid:
+                    self.lots[name] += paid * 1e6 / price
+                    supplies.append(name)
+                    gap -= paid
+                    delivered += paid
+            self.orders.append(
+                dict(
+                    year=year,
+                    month=month,
+                    category=category,
+                    suppliers=" | ".join(supplies),
+                    requested_m=order,
+                    imported_m=cleared,
+                    delivered_m=order - cleared - gap,
+                    unmet_m=gap,
+                )
+            )
+        return delivered
 
     def serve(self, y, assets, flows, uses):
         limits = budgets(y, assets, flows, uses)
@@ -128,7 +196,10 @@ class Suppliers:
             available = lots
             for k in order:
                 if prices[k] > cost:
-                    amount = min(available, limits[k, by[k]] * 1e9 / prices[k])
+                    market = limits[k, by[k]]
+                    if k == "use" and not plant["imported"] and not plant["foreign_share"]:
+                        market += self.screen[by[k]]
+                    amount = min(available, market * 1e9 / prices[k])
                     potential += amount * (prices[k] - cost) / 1e9
                     available -= amount
             status = "available"
@@ -155,14 +226,17 @@ class Suppliers:
                 status=status,
                 opening_year=active,
                 plant_paid_bn=pay,
-                used_lots=0,
+                used_lots=self.lots[name],
+                unmet_market_bn=self.screen[by["use"]] if "use" in prices else 0,
+                filled_local_bn=self.lots[name] * prices.get("use", 0) / 1e9,
+                blocked_order_lots=self.lots[name],
                 avoided_bn=0,
                 imported_bn=0,
-                local_and_repair_bn=0,
+                local_and_repair_bn=self.lots[name] * (plant["local"] + plant["repair"]) / 1e9,
                 foreign_returns_bn=0,
                 raw_exports_bn=0,
                 asset_lots=0,
-                use_lots=0,
+                use_lots=self.lots[name],
                 export_lots=0,
             )
             if status == "available":
@@ -176,7 +250,7 @@ class Suppliers:
                     imported = qty * plant["imported"] / 1e9
                     local = qty * (plant["local"] + plant["repair"]) / 1e9
                     remitted = max(0, avoided - imported - local) * plant["foreign_share"]
-                    row[k + "_lots"] = qty
+                    row[k + "_lots"] += qty
                     row["used_lots"] += qty
                     row["avoided_bn"] += avoided
                     row["imported_bn"] += imported

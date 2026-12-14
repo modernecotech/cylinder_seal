@@ -1,0 +1,16 @@
+{
+  "group": "Care or disability example",
+  "year": 2027,
+  "month": 3,
+  "currency": "IQD",
+  "issuer": "central",
+  "item": "guaranteed IQD",
+  "credit_micro": 5573174975,
+  "unit_micro": 1500000000,
+  "purchased": 3,
+  "returned": 1,
+  "stock_open": 10,
+  "stock_close": 8,
+  "wallet_close_micro": 2573174975,
+  "merchant_close_micro": 3000000000
+}

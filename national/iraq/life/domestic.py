@@ -154,7 +154,20 @@ class Places:
         )
 
 
-def participation(p, t, demo, consumption, assets, flows, prior, signals, *, paid_public=None):
+def participation(
+    p,
+    t,
+    demo,
+    consumption,
+    assets,
+    flows,
+    prior,
+    signals,
+    *,
+    paid_public=None,
+    extra_experiences=0,
+    issuer=None,
+):
     r = t / N
     public = consumption * mix(1 - FAMILY_SHARE, p.publicShare / 100, r)
     if paid_public is not None:
@@ -169,12 +182,31 @@ def participation(p, t, demo, consumption, assets, flows, prior, signals, *, pai
         for name, a, b in zip(
             categories, shares[payer + "_start"], shares[payer + "_end"], strict=True
         ):
-            value = total * mix(a, b, r) / 100
+            i = len(rows)
+            order = issue = shortage = 0.0
+            if payer == "household" and issuer is not None:
+                order = issuer.ordered[i]
+                issue = issuer.settled[i]
+                shortage = issuer.short[i]
+                ordinary = total - sum(issuer.settled)
+            else:
+                ordinary = total
+            discretionary = extra_experiences if payer == "household" else 0
+            value = (ordinary - discretionary) * mix(a, b, r) / 100 + issue
+            if payer == "household" and name == categories[8]:
+                value += discretionary
             rows.append(
                 dict(
                     payer=payer,
                     category=name,
                     use_bn=value,
+                    resident_order_bn=order,
+                    supply_share=0.0,
+                    next_supply_share=0.0,
+                    targeted_tooling_bn=0.0,
+                    issued_for_delivery_bn=issue,
+                    unavailable_bn=shortage,
+                    circulation_gap_bn=max(0, order - issue - shortage),
                     per_person_usd=value * 1000 / demo["residents_m"],
                 )
             )

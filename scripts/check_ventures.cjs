@@ -143,6 +143,39 @@ const { chromium } = require("playwright"),
       save: 50,
     });
     await p.goto(pathToFileURL(resolve(directory, "index.html")).href, { timeout: 60000 });
+    for (const width of [320, 390, 800, 1280]) {
+      await p.setViewportSize({ width, height: 910 });
+      await p.click('[data-rule="transition"]');
+      assert.equal(await p.innerText("#guarantee"), "48,248");
+      assert.match(await p.innerText("#issuer"), /254\.43 tn/);
+      await p.click('[data-rule="drawdown"]');
+      assert.equal(await p.innerText("#guarantee"), "0");
+      assert.match(await p.innerText("#issuer"), /54\.66 tn/);
+      await p.click('[data-rule="treasury"]');
+      assert.equal(await p.innerText("#guarantee"), "10,554");
+      await p.selectOption("#economicCase", "transition");
+      const before = await p.innerText("#guarantee");
+      await p.click('[data-case="lease"]');
+      assert.notEqual(await p.innerText("#guarantee"), before);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    await p.selectOption("#populationCase", "flat");
+    await p.fill("#lifeYear", "2030");
+    const selected = await p.innerText("#guarantee");
+    await p.goto(pathToFileURL(resolve(directory, "full.html")).href, { timeout: 60000 });
+    await p.selectOption("#populationCase", "flat");
+    await p.selectOption("#economicCase", "lease");
+    await p.fill("#lifeYear", "2030");
+    assert((await p.innerText("#lifeTop")).includes(selected));
+    await p.selectOption("#populationCase", "fall1");
+    await p.selectOption("#economicCase", "transition");
+    await p.fill("#lifeYear", "2050");
+    assert.match(await p.innerText("#purchasingPower"), /254\.431/);
+    assert.match(await p.innerText("#householdUses"), /Tooling/);
+    for (const width of [320, 390, 800, 1280]) {
+      await p.setViewportSize({ width, height: 910 });
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+    }
     await p.selectOption("#economicCase", "creation");
     assert.match(await p.innerText("#offers"), /New venture receipts/);
     await p.click("#offers a");

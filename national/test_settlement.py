@@ -62,7 +62,10 @@ class Society(TestCase):
     def test_funded_claims_and_wallets(self):
         self.assertAlmostEqual(OPEN.pop * 1.2, 57.3788221173, places=6)
         self.assertGreater(max(m["guarantee_m"] for m in self.base["programme_monthly"]), 0)
-        for m in self.stop["programme_monthly"]:
+        # These are the original conditions on the budget-only rule.
+        previous = compare(**OPTIONS["treasury"])
+        stopped = compare(changes={"halt": 1}, **OPTIONS["treasury"])
+        for m in stopped["programme_monthly"]:
             self.assertAlmostEqual(m["guarantee_m"], 0)
             self.assertGreater(m["guarantee_arrears_m"], 0)
         balances = {}
@@ -85,6 +88,7 @@ class Society(TestCase):
                 self.base["programme_annual"][m["year"] - 2027]["population"] * 100000,
                 delta=0.01,
             )
+        for m in previous["programme_monthly"]:
             self.assertLessEqual(
                 m["guarantee_m"],
                 max(0, m["revenue_m"] - m["obligations_m"] + m["guarantee_m"]) + 1e-6,
@@ -192,4 +196,176 @@ class Society(TestCase):
             with self.assertRaises(ValueError):
                 verify_settlement(
                     self.base["national"][1], self.base["programme_annual"][0], months, 40000, 0, 0
+                )
+
+
+class ProductionMoney(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.run_data = compare()
+        cls.months = cls.run_data["programme_monthly"]
+
+    def test_issue_is_the_default_even_in_a_deficit(self):
+        m = self.months[0]
+        self.assertLess(m["revenue_m"], m["obligations_m"])
+        self.assertGreater(m["issued_m"], 0)
+        self.assertEqual(m["treasury_credit_m"], 0)
+        self.assertEqual(m["guarantee_m"], m["issued_m"])
+        self.assertEqual(m["retired_m"], 0)
+        self.assertGreater(max(m["retired_m"] for m in self.months), 0)
+        self.assertTrue(all(m["issued_m"] == m["matched_local_m"] for m in self.months))
+        # Ordinary consumption now responds to income. Its capacity has to
+        # be deducted before making any promise about year-end coverage.
+        end = self.run_data["programme_annual"][-1]
+        self.assertGreater(end["physical_gap_m"], 0)
+        self.assertAlmostEqual(end["guarantee_iqd"], 48247.770164, places=4)
+        self.assertAlmostEqual(end["guarantee_due_m"], end["issued_m"] + end["physical_gap_m"])
+
+    def test_domestic_supply_and_orders_are_both_necessary(self):
+        for policy in ({"ready_share": 0}, {"monthly_iqd": 0}, {"issue_mode": "treasury"}):
+            case = compare(policy=policy)
+            self.assertTrue(all(m["issued_m"] == 0 for m in case["programme_monthly"]))
+            self.assertGreater(case["national"][-1]["exports_bn"], 0)
+        case = compare(policy={"ready_share": 0})
+        # Same FX, imports and investment in the first month. In later months
+        # the additional sales can change earnings, revenues and investment.
+        first, off = self.months[0], case["programme_monthly"][0]
+        for field in ("reserves_m", "investment_m", "imports_m", "exports_m", "debt_m"):
+            self.assertEqual(first[field], off[field])
+        for field in ("private_use_m", "home_delivered_m", "goods_and_services_va_m"):
+            self.assertAlmostEqual(first[field] - off[field], first["issued_m"])
+        self.assertAlmostEqual(off["idle_m"] - first["idle_m"], first["issued_m"])
+
+    def test_circulation_risk_and_invoices(self):
+        case = compare(**OPTIONS["liquidity"])
+        self.assertTrue(any(m["circulation_gap_m"] > 0 for m in case["programme_monthly"]))
+        for result in (case, self.run_data):
+            for y in result["national"][1:]:
+                items = [u for u in result["uses"] if u["year"] == y["year"]]
+                self.assertAlmostEqual(
+                    y["issued_bn"], sum(u["issued_for_delivery_bn"] for u in items)
+                )
+                for u in items:
+                    self.assertAlmostEqual(
+                        u["resident_order_bn"],
+                        u["issued_for_delivery_bn"] + u["unavailable_bn"] + u["circulation_gap_bn"],
+                    )
+                    self.assertLessEqual(u["issued_for_delivery_bn"], u["use_bn"])
+                    if u["payer"] == "public":
+                        self.assertEqual(u["issued_for_delivery_bn"], 0)
+
+    def test_tastes_change_production_and_subsequent_investment(self):
+        from iraq.life.catalogue import DESIGN
+
+        shares = DESIGN["shares"]["household_end"].copy()
+        shares[2] += 5
+        shares[9] -= 5
+        shifted = compare(policy={"order_mix": shares})
+
+        # When all supply is taken, totals can stay the same even though the
+        # composition of orders, deliveries and investment changes.
+        def clothing(result):
+            return [r for r in result["uses"] if r["category"] == DESIGN["householdTypes"][2]]
+
+        original, changed = clothing(self.run_data), clothing(shifted)
+        self.assertEqual(original[1]["supply_share"], changed[1]["supply_share"])
+        self.assertGreater(changed[1]["targeted_tooling_bn"], original[1]["targeted_tooling_bn"])
+        self.assertEqual(changed[2]["supply_share"], changed[1]["next_supply_share"])
+        self.assertGreater(
+            changed[-1]["issued_for_delivery_bn"], original[-1]["issued_for_delivery_bn"]
+        )
+        for y in shifted["national"][1:]:
+            mix = [r for r in shifted["uses"] if r["year"] == y["year"]]
+            self.assertAlmostEqual(sum(r["next_supply_share"] for r in mix), 1)
+            self.assertLessEqual(
+                sum(r["targeted_tooling_bn"] for r in mix),
+                y["tooling_bn"] - y["plant_paid_bn"] + 1e-7,
+            )
+        # With more ready supply, some industries run out of orders. Verify
+        # the resulting effects on aggregate issue and capital spending too.
+        initial = compare(policy={"ready_share": 1})["national"]
+        shifted = compare(policy={"ready_share": 1, "order_mix": shares})["national"]
+        self.assertNotAlmostEqual(initial[-1]["issued_bn"], shifted[-1]["issued_bn"])
+        self.assertNotAlmostEqual(initial[-1]["investment_bn"], shifted[-1]["investment_bn"])
+
+    def test_existing_savings_are_spent_before_new_issue(self):
+        run = compare(**OPTIONS["drawdown"])
+        months = run["programme_monthly"]
+        start = (2040 - 2027) * 12
+        self.assertEqual(months[:start], self.months[:start])
+        self.assertGreater(months[start]["savings_spent_m"], 0)
+        self.assertLess(months[start]["issued_m"], self.months[start]["issued_m"])
+        self.assertLess(
+            run["national"][-1]["resident_savings_bn"],
+            self.run_data["national"][-1]["resident_savings_bn"],
+        )
+        for r in months:
+            self.assertLessEqual(r["savings_spent_m"], r["savings_orders_m"] + 1e-8)
+            self.assertLessEqual(r["savings_orders_m"], 0.02 * r["opening_wallet_m"] + 1e-8)
+            self.assertAlmostEqual(
+                r["issue_stock_m"], r["issue_open_m"] + r["issued_m"] - r["retired_m"]
+            )
+
+    def test_issue_retry_or_stock_overhang_never_creates_a_second_payment(self):
+        from iraq.life.issuance import Issuer
+        from iraq.life.settlement import Policy
+
+        issuer = Issuer()
+        issuer.open_year(1, None)
+        posted = []
+
+        def pay(*entry):
+            posted.append(entry)
+
+        policy = Policy(stock_months=3)
+        first = dict(guarantee_due_m=100, retired_m=0)
+        issuer.clear(1, policy, pay, first, 500, 100)
+        self.assertAlmostEqual(issuer.stock, 100)
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            issuer.clear(1, policy, pay, first, 500, 100)
+        self.assertEqual(len(posted), 2)
+        next_month = dict(guarantee_due_m=100, retired_m=10)
+        issuer.clear(2, policy, pay, next_month, 500, 10)
+        self.assertEqual(next_month["issued_m"], 0)
+        self.assertAlmostEqual(next_month["circulation_gap_m"], 100)
+        self.assertAlmostEqual(issuer.stock, 90)
+
+    def test_issue_reaches_only_eligible_groups(self):
+        case = compare(policy={"monthly_iqd": 0, "supplement_iqd": 100000})
+        self.assertTrue(any(s["issued_iqd"] > 0 for s in case["programme_statements"]))
+        for s in case["programme_statements"]:
+            if s["group"] != "Care or disability example":
+                self.assertEqual(s["issued_iqd"], 0)
+            self.assertLessEqual(s["issued_iqd"], s["spent_iqd"] + 1e-6)
+
+    def test_invalid_issue_rules_or_corrupted_stock(self):
+        for rule in (
+            {"issue_mode": "unknown"},
+            {"stock_months": -1},
+            {"ready_share": 1.2},
+            {"savings_rate": 2},
+            {"order_mix": [100]},
+            {"order_mix": [8] * 10},
+        ):
+            with self.assertRaises(ValueError):
+                compare(policy=rule)
+        for field in (
+            "issued_m",
+            "issue_open_m",
+            "issue_stock_m",
+            "retired_m",
+            "additional_local_m",
+            "ordinary_local_m",
+            "matched_local_m",
+        ):
+            months = [m.copy() for m in self.months[:12]]
+            months[1][field] += 1
+            with self.assertRaises(ValueError):
+                verify_settlement(
+                    self.run_data["national"][1],
+                    self.run_data["programme_annual"][0],
+                    months,
+                    40000,
+                    0,
+                    0,
                 )

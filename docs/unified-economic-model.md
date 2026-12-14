@@ -1,5 +1,7 @@
 # Economic model background
 
+The [national settlement](../national/SETTLEMENT.md) starts with resident choices and additional Iraqi supply. Deliveries create new digital IQD for residents. The same IQD pays the producers. Ordinary sales, public budgets, ownership distributions and foreign receipts are recorded separately.
+
 The [economic principles](economic-principles-and-development-plan.md) define the current research question. See the [Iraq comparison](../national/) and its [methods map](../national/ENGINE.md). The following conceptual background includes earlier conditional studies and proposed institutions.
 
 ## Follow a change through the economy

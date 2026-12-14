@@ -160,6 +160,74 @@ mod tests {
     }
 
     #[test]
+    fn synthetic_iqd_month_matches_national_statement() {
+        use crate::store::{PendingRow, Store};
+        // Synthetic single-merchant clearing. Never connect to a real wallet.
+        let month: serde_json::Value = serde_json::from_str(include_str!(
+            "../../../national/iraq/life/data/receipt.json"
+        ))
+        .unwrap();
+        let units = |key: &str| month[key].as_i64().unwrap();
+        let store = Store::open(":memory:").unwrap();
+        let payer = keypair();
+        let shop = keypair();
+        let currency = month["currency"].as_str().unwrap();
+        assert_eq!(currency, "IQD");
+        let mut wallet = units("credit_micro");
+        let mut stock = units("stock_open");
+        let price = units("unit_micro");
+        let requested = price.checked_mul(units("purchased")).unwrap();
+        let refund = price.checked_mul(units("returned")).unwrap();
+        assert!(0 < refund && refund < requested && requested <= wallet);
+        assert!(units("purchased") <= stock);
+
+        // Identical signed bytes arrive twice before settlement.
+        let request = request_for(shop.0, requested);
+        let sale = signed_tx(payer, shop.0, requested, currency, "food");
+        let payload = serde_cbor::to_vec(&sale).unwrap();
+        for _ in 0..2 {
+            let payment = validate_against_request(&request, &payload).unwrap();
+            store
+                .enqueue(&PendingRow {
+                    entry_hash: payment.entry_hash,
+                    cbor: payment.cbor,
+                    amount_micro_owc: payment.transaction.amount_owc,
+                    transport: "Nfc".into(),
+                    received_at: 1,
+                    last_attempt_at: None,
+                    attempt_count: 0,
+                })
+                .unwrap();
+        }
+        let pending = store.drain().unwrap();
+        assert_eq!(pending.len(), 1);
+        let mut payable = pending[0].amount_micro_owc;
+        wallet -= payable;
+        stock -= units("purchased");
+        // The merchant signs a separate return, referencing the sale hash.
+        let reference = hex::encode(&pending[0].entry_hash);
+        let reversal = signed_tx(shop, payer.0, refund, currency, &reference);
+        let credit = validate_against_request(
+            &request_for(payer.0, refund),
+            &serde_cbor::to_vec(&reversal).unwrap(),
+        )
+        .unwrap()
+        .transaction
+        .amount_owc;
+        payable -= credit;
+        wallet += credit;
+        stock += units("returned");
+        let merchant = payable;
+        store.remove_pending(&pending[0].entry_hash).unwrap();
+        assert_eq!(store.pending_count().unwrap(), 0);
+        assert_eq!(wallet + merchant, units("credit_micro"));
+        assert_eq!(wallet, units("wallet_close_micro"));
+        assert_eq!(stock, units("stock_close"));
+        assert_eq!(merchant, units("merchant_close_micro"));
+        assert_eq!(merchant, (units("stock_open") - stock) * price);
+    }
+
+    #[test]
     fn to_qr_prefixes_with_cs1_req() {
         let (pk, _) = keypair();
         let req = request_for(pk, 1_000_000);

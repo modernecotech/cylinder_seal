@@ -1,5 +1,7 @@
 # What would change life in Iraq?
 
+**Review of 14 December 2026.** This records the earlier annual study. The [current settlement](../national/SETTLEMENT.md) now connects oil receipts, household payments, orders and investment. [Ownership and automation comparisons](../national/PROSPERITY.md) and [venture pilots](../national/VENTURES.md) now follow some benefits to residents and new customers. Local prices, measured service quality, complete household access and commercial demand still need evidence.
+
 Imagine a family in Samawah. Their home stays cool through the afternoon, a relative can reach a clinic without taking a day off, and one parent can work a shorter week without losing the essentials. Which investments made that possible? Who paid for them? Will the equipment still work in ten years?
 
 Cylinder Seal should be able to tell that story with numbers a resident can question. **My recommendation is to follow one household need all the way from a factory order to a change in daily life, then repeat the calculation across Iraq.** Keep trade open to every credible new opportunity. Judge success by what people gain and what later generations inherit.

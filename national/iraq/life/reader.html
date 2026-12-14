@@ -140,7 +140,9 @@
 <main id="life">
   <b>Life without earnings · Iraq, 2027–2050</b>
   <h2>Could a family turn down every paid shift?</h2>
-  <p class="inputs">Select a year and test the income floor against essentials after services and a personal allowance.
+  <p class="inputs">In the main case, Iraq issues digital IQD to residents as additional local orders are filled.
+    Follow the new money into each industry and compare it with the balance still in circulation.
+    Select a year and test the income floor against essentials after services and a personal allowance.
     The test excludes wages, savings, borrowing and investment payouts. All cases start with the same 2026 assets.</p>
   <nav id="nationalSettings" aria-label="Domestic comparison">
     <label>Population and households<select id="populationCase"></select></label>
@@ -330,21 +332,37 @@
         iqd(m.worst_gap_iqd) + " per month. " + people(m.cash_failed_people / 1e6) + " residents in " +
         people(m.cash_failed_households / 1e6) + " households fall short in at least one month under the group assumptions. " +
         people(m.access_unknown_people / 1e6) + " others have unconfirmed access.</p>" +
+        '<h3>How much digital IQD did domestic production support?</h3>' +
+        list(["Issuer account", "Trillion IQD at 2024 prices"], [
+          ["Created for additional local deliveries", m.issued_m],
+          ["Retired from collected surplus", m.retired_m],
+          ["Net issue this year", m.issued_m - m.retired_m],
+          ["Outstanding at year end", m.issue_stock_m],
+          ["Orders unmatched by available supply", m.physical_gap_m],
+          ["Orders held by optional circulation limit", m.circulation_gap_m],
+          ["Paid from the ordinary budget", m.treasury_credit_m],
+          ["Extra orders against old savings", m.savings_orders_m],
+          ["Of those, paid on delivery", m.savings_spent_m],
+        ].map(([label, v]) => [label, (v * 0.0013).toFixed(3)])) +
+        '<p class="sub">New IQD enters resident wallets and pays for the corresponding local goods and services once. Delivery is estimated from category orders and available plant at fixed prices. The outstanding stock requires a separate price and circulation check.</p>' +
         '<h3>How much did the Treasury collect?</h3>' +
         list(["Annual account", usd], [
           ["Gross crude sales", bn(y.oil_bn)], ["Oil costs", bn(m.oil_cost_m / 1000)],
           ["Oil receipts collected by Treasury", bn(m.oil_receipts_m / 1000)],
           ["Oil receipts due next January", bn(m.oil_due_m / 1000)],
           ["Tax collections", bn(m.tax_m / 1000)], ["Continuing pension and transfer payments", bn(m.support_paid_m / 1000)],
+          ["Export equity paid to residents", bn(m.common_dividend_m / 1000)],
+          ["Public lease receipts", bn(m.lease_m / 1000)],
+          ["Savings on food purchases", bn(m.food_rebate_m / 1000)],
           ["Unpaid salaries this year", bn(m.unpaid_salary_m / 1000)],
-          ["Income floor paid this year", bn(m.guarantee_paid_m / 1000)],
+          ["Budget-funded part of the floor", bn(m.treasury_credit_m / 1000)],
           ["Unpaid income claims since 2027", bn(m.guarantee_arrears_m / 1000)],
           ["Investment deferred this year", bn(m.deferred_investment_m / 1000)],
           ["Blocked import orders", bn(m.blocked_m / 1000)], ["Closing foreign reserves", bn(m.reserves / 1000)],
         ]) + '<p class="sub">The Treasury receives 95% of oil sales after 8% costs, one month later. ' +
         'Assumed collections are 15% of local household sales and 35% of net non-oil export receipts after upkeep, unless varied. ' +
         'At 1,300 IQD per 2024 dollar, the lowest monthly amount available per resident from non-oil receipts after commitments is ' + iqd(m.reliable_iqd) +
-        '. The first missed income instalment was ' + (m.first_deficit || "absent through this year") + '.</p>',
+        '. This fiscal measure applies to the earlier comparison. The first missed income instalment was ' + (m.first_deficit || "absent through this year") + '.</p>',
       );
       $("lifeDate").value = y.year;
       const change = experiments[test.value].changes;
@@ -490,7 +508,14 @@
           bn(y.household_bn) +
           " and public services use " +
           bn(y.public_bn) +
-          ". These are settled totals. The category shares below are assumed.</p>" +
+          ". Ordinary purchases use assumed shares. New digital IQD follows the domestic orders matched below, within these totals.</p>" +
+          "<details open><summary>What residents ordered with new digital IQD</summary>" +
+          list(["Household category", "Requested", "Delivered", "Unavailable", "Circulation limit", "Tooling"],
+            record.domestic_orders.map(([requested, issued, unavailable, tools], j) => [
+              esc(design.householdTypes[j]), bn(requested), bn(issued), bn(unavailable),
+              bn(Math.max(0, requested - issued - unavailable)), bn(tools)
+            ])) +
+          "<p class='sub'>These amounts are modelled at reference prices. They include only additional orders. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
           "<details><summary>Explore ten household and five public spending categories</summary>" +
           list(
             ["Payer", "Use", "Annual", "Per resident"],

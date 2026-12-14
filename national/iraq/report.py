@@ -8,7 +8,7 @@ from itertools import product
 from pathlib import Path
 
 from iraq import DESIGN, FUTURES, PLANS
-from iraq import possibilities
+from iraq import possibilities, overview
 from iraq.life import coupled, publish, settings
 
 HERE = Path(__file__).resolve().parent
@@ -25,10 +25,12 @@ FIELDS = """year population service_funded service_powered service_unfunded_m se
  revenue debt fx exports new_net_fx_m recurring_fx_m digital_exports_m substitution_m
  committed lapsed household_gap worst_group group_margin_usd worst_area area_change_usd
  ai_displaced ai_shorter ai_cost employment reliability water_fulfilled
+ common_dividend_m export_claim_m lease_m food_rebate_m offered_jobs accepted_jobs payroll_m
  income price_index real_income low_cash low_basket low_real low_margin distribution_usd joint_access
  equipment_local equipment_price equipment_saving_m equipment_renewal_m equipment_idle
  equipment_rival active_capital_m capital_per_person repaired clearances places
  food_saved cultural_visits paid_care_places bill_relief fees
+issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m circulation_gap_m
 guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
 living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
 cash_failed_people cash_failed_households access_unknown_people access_unknown_households
@@ -81,7 +83,8 @@ def render(folder, cases):
     template = template.replace(
         "__LIFE__", (HERE / "life" / "reader.html").read_text(encoding="utf-8")
     )
-    (folder / "index.html").write_text(
+    overview.render(folder)
+    (folder / "full.html").write_text(
         template.replace("__RESULTS__", content.replace("<", "\\u003c")), encoding="utf-8"
     )
 
@@ -110,6 +113,7 @@ def build(jobs, folder=OUTPUT):
         name: sha256((folder / name).read_bytes()).hexdigest()
         for name in (
             "index.html",
+            "full.html",
             "create.html",
             "ventures.csv",
             "annual.csv",

@@ -10,6 +10,7 @@ class Residents:
         self.groups = [h for h in groups if h["people"]]
         self.people = people
         self.fx = data.fx
+        self.policy = policy
         self.choice = policy.choice_iqd
         self.reference = data.p["national"]["annual_basket_usd_resident"]
         # Keep savings by group. Changing population never creates a new deposit.
@@ -34,6 +35,15 @@ class Residents:
                 earnings_m=0,
                 dividend_m=0,
                 legacy_support_m=0,
+                catchup_m=0,
+                prior_wage_m=0,
+                necessities_m=0,
+                unmet_essentials_m=0,
+                extra_goods_m=0,
+                experiences_m=0,
+                enterprise_saving_m=0,
+                voluntary_saving_m=0,
+                rebate_m=0,
             )
         weights = data.p["cohorts"]
         norm = sum(h["people"] * weights[h["group"]][1] for h in self.groups)
@@ -41,39 +51,118 @@ class Residents:
             (h["people"] / people, h["people"] * weights[h["group"]][1] / norm) for h in self.groups
         ]
 
-    def orders(self, earned, support, guarantee, dividend):
+    def record_shortfall(self, book, period, missed):
+        # Only the residual after the issuer clears actual orders becomes a claim.
+        weights = {}
+        for h in self.groups:
+            key = h["group"]
+            weights[key, "base"] = self.policy.monthly_iqd * h["people"]
+            weights[key, "care"] = (h["due_iqd"] - self.policy.monthly_iqd) * h["people"]
+        book.settle(period, "guarantee", missed, 0, weights)
+
+    def arrears(self, book, period, catchup, bills, paid, prior):
+        credits = book.settle(period, "guarantee", 0, catchup, {})
+        for kind in ("salary", "pensions", "transfers"):
+            index = int(kind == "salary")
+            weights = {
+                (h["group"], kind): rate[index]
+                for h, rate in zip(self.groups, self.rates, strict=True)
+            }
+            credits.update(
+                book.settle(period, kind, bills[kind] - paid[kind], prior[kind], weights)
+            )
+        return credits
+
+    def orders(self, earned, support, guarantee, dividend, backpay, direct, year):
+        self.savings_orders = self.savings_spent = 0
         self.cash_short = 0
         requests = []
         for h, (share, wage) in zip(self.groups, self.rates, strict=True):
+            key = h["group"]
+            old_pay = backpay[key, "salary"]
+            prior = backpay[key, "care"] + backpay[key, "base"]
+            aid = support * share + backpay[key, "pensions"] + backpay[key, "transfers"]
             due = h["due_iqd"] * h["people"] / self.fx / 1e6
-            credit = due * guarantee / self.entitlement if self.entitlement else 0
+            weight = due / self.entitlement if self.entitlement else 0.0
+            credit = weight * guarantee
             h["month_credit_m"] = credit
-            cash = earned * wage + (support + dividend) * share + credit
+            h["backpay"] = {
+                kind + "_catchup_iqd": backpay[key, kind] * self.fx * 1e6 / h["people"]
+                for kind in ("base", "care", "salary", "pensions", "transfers")
+            }
+            cash = earned * wage + old_pay + aid + dividend * share + credit + prior
             h["month_receipts_m"] = cash
             h["received_m"] += cash
             h["balance_m"] += cash
-            h["earnings_m"] += earned * wage
-            h["legacy_support_m"] += support * share
+            h["earnings_m"] += earned * wage + old_pay
+            h["legacy_support_m"] += aid + prior
+            h["prior_wage_m"] += old_pay
+            h["catchup_m"] += prior
             h["guarantee_m"] += credit
             h["dividend_m"] += dividend * share
-            need = max(0, h["spending_usd_person"]) * h["people"] / 12e6
-            self.cash_short += max(0, need - h["balance_m"])
-            h["unmet_m"] += max(0, need - h["balance_m"])
-            requests.append(min(need, h["balance_m"]))
+            # Normal discretionary orders draw on new excess receipts.
+            # The withdrawal stress uses only pre-existing savings left
+            # after allowing for any ordinary needs beyond current income.
+            essentials = max(
+                0,
+                (self.reference - h["bill_relief_usd_person"]) * h["people"] / 12e6
+                - direct * share,
+            )
+            essentials += h["care_cost_iqd"] * h["people"] / self.fx / 1e6
+            need = essentials + self.choice * h["people"] / self.fx / 1e6
+            extra = max(0, cash - need) * self.policy.spend_surplus
+            saving = max(0, cash - need) - extra
+            h["month_essential_m"] = essentials
+            h["month_need_m"] = need
+            h["month_saving_m"] = saving
+            h["voluntary_saving_m"] += saving
+            h["enterprise_saving_m"] += saving * self.policy.enterprise_share
+            h["pre_issue_short_m"] = max(0, need - h["balance_m"])
+            ordinary = min(need + extra, h["balance_m"])
+            opening_free = max(0, h["balance_m"] - max(cash, ordinary))
+            draw = (
+                opening_free * self.policy.savings_rate if year >= self.policy.savings_from else 0
+            )
+            self.savings_orders += draw
+            h["draw_order_m"] = draw
+            requests.append(ordinary + draw)
         return requests
 
-    def deliver(self, requests, paid, direct):
-        ratio = min(1, paid / max(1e-12, sum(requests)))
+    def deliver(self, requests, paid, direct, rebate, issue):
+        ratio = min(1, (paid + rebate) / max(1e-12, sum(requests)))
         required = shortage = 0
         for h, request in zip(self.groups, requests, strict=True):
-            amount = ratio * request
+            gross = ratio * request
+            relief = rebate * gross / (paid + rebate) if paid + rebate else 0
+            h["rebate_m"] += relief
+            # New issue and the corresponding purchase clear together.
+            # Keep its category mix separate from discretionary wallet orders.
+            due = h["due_iqd"] * h["people"] / self.fx / 1e6
+            release = issue * due / self.entitlement if self.entitlement else 0.0
+            h["month_credit_m"] += release
+            h["month_receipts_m"] += release
+            h["received_m"] += release
+            h["guarantee_m"] += release
+            h["balance_m"] += release
+            amount = gross - relief + release
             h["purchases_m"] += amount
             h["balance_m"] -= amount
-            h["unmet_m"] += request - amount
+            shortage_after_issue = max(0, h.pop("pre_issue_short_m") - release)
+            self.cash_short += shortage_after_issue
+            h["unmet_m"] += shortage_after_issue + request - gross
             share = h["people"] / self.people
-            cost = self.reference - h["bill_relief_usd_person"]
-            need = max(0, cost * h["people"] / 12e6 - direct * share)
-            need += (self.choice + h["care_cost_iqd"]) / self.fx * h["people"] / 1e6
+            h_need = h.pop("month_need_m")
+            need = h_need - relief
+            essential = h.pop("month_essential_m") - relief
+            draw = h.pop("draw_order_m")
+            drawn = (gross - relief) * draw / request if request else 0
+            self.savings_spent += drawn
+            extras = max(0, gross - h_need)
+            experiences = extras * self.policy.experience_share
+            h["necessities_m"] += min(essential, amount)
+            h["unmet_essentials_m"] += max(0, essential - amount)
+            h["extra_goods_m"] += extras - experiences
+            h["experiences_m"] += experiences
             # Only this month's unconditional payment counts. Even a fully
             # funded wallet cannot certify access to an appointment.
             gap = max(0, need - h["month_credit_m"])
@@ -88,8 +177,18 @@ class Residents:
                     group=h["group"],
                     people=h["people"],
                     opening_iqd=(h["balance_m"] + amount - receipts) * to_iqd,
+                    **h.pop("backpay"),
+                    essential_iqd=essential * to_iqd,
+                    unmet_essential_iqd=max(0, essential - amount) * to_iqd,
+                    experiences_iqd=experiences * to_iqd,
+                    extra_goods_iqd=(extras - experiences) * to_iqd,
+                    voluntary_saving_iqd=h.pop("month_saving_m") * to_iqd,
                     entitlement_iqd=h["due_iqd"],
                     guaranteed_iqd=h["month_credit_m"] * to_iqd,
+                    issued_iqd=release * to_iqd,
+                    ordinary_spent_iqd=(gross - relief) * to_iqd,
+                    savings_order_iqd=draw * to_iqd,
+                    savings_spent_iqd=drawn * to_iqd,
                     other_income_iqd=(receipts - h["month_credit_m"]) * to_iqd,
                     spent_iqd=amount * to_iqd,
                     closing_iqd=h["balance_m"] * to_iqd,
@@ -98,7 +197,8 @@ class Residents:
                     choice_iqd=self.choice,
                     required_iqd=need * to_iqd,
                     no_earnings_gap_iqd=gap * to_iqd,
-                    unfilled_iqd=(request - amount) * to_iqd,
+                    food_rebate_iqd=relief * to_iqd,
+                    unfilled_iqd=(request - gross) * to_iqd,
                     joint_access=None,
                 )
             )
@@ -113,6 +213,7 @@ class Residents:
                 "resident wallet",
             )
             h.pop("month_credit_m")
+            h["bill_relief_usd_person"] += h["rebate_m"] * scale
             h.update(
                 income_usd_person=h["received_m"] * scale,
                 actual_usd_person=h["purchases_m"] * scale,
@@ -153,9 +254,26 @@ def living_test(y, months, groups, policy, fx, reference):
     direct = total("direct_service_m") * scale
     cash = (total("required_m") - total("living_gap_m")) * scale
     y.update(
+        offered_jobs=months[-1]["offered_jobs"],
+        accepted_jobs=months[-1]["accepted_jobs"],
+        payroll_m=total("salary_m") + total("private_earnings_m"),
+        salary_arrears_m=months[-1]["salary_arrears_m"],
+        guarantee_catchup_m=total("guarantee_catchup_m"),
+        unmet_essentials_m=fsum(h["unmet_essentials_m"] for h in weighted),
+        experiences_m=fsum(h["experiences_m"] for h in weighted),
+        voluntary_saving_m=fsum(h["voluntary_saving_m"] for h in weighted),
+        enterprise_saving_m=fsum(h["enterprise_saving_m"] for h in weighted),
         income=sum(h["received_m"] for h in weighted) * 1e6 / people,
         guarantee_due_m=total("guarantee_due_m"),
         guarantee_paid_m=total("guarantee_m"),
+        issued_m=total("issued_m"),
+        savings_orders_m=total("savings_orders_m"),
+        savings_spent_m=total("savings_spent_m"),
+        retired_m=total("retired_m"),
+        issue_stock_m=months[-1]["issue_stock_m"],
+        treasury_credit_m=total("treasury_credit_m"),
+        physical_gap_m=total("physical_gap_m"),
+        circulation_gap_m=total("circulation_gap_m"),
         guarantee_gap_m=total("guarantee_gap_m"),
         living_gap_m=total("living_gap_m"),
         guarantee_iqd=total("guarantee_m") * scale,

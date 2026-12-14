@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cylinder Seal · What reaches a household?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153e3b;--copper:#944a22;--teal:#167366;--line:#d5dacf;--paper:#f7f5ee}
+body{margin:0;background:var(--paper);color:#1c3634;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123c39;color:white;border-bottom:4px solid #ce8c52}
+main,header>div{width:min(1120px,92%);margin:auto}
+header>div{padding:22px 0 34px}
+nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid #42655f;padding-bottom:16px;font-size:14px}
+nav span{letter-spacing:2px;color:#f5ca99;text-transform:uppercase;font-weight:700;font-size:12px}
+nav div{display:flex;gap:22px;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:4px}
+header a{color:#e8f4e9}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(35px,5.3vw,64px);margin:26px 0 9px;letter-spacing:-1px}
+h2{font-size:29px;color:var(--ink);margin:8px 0 14px}
+header p{max-width:710px;color:#d5e7df}
+main{padding-bottom:44px}
+form,.grid,.amounts{display:grid;gap:20px}
+form{grid-template-columns:1fr 1.3fr .65fr;align-items:end;padding:23px 0}
+form label,.tag{font-weight:700;letter-spacing:1px;font-size:12px;text-transform:uppercase;color:var(--copper)}
+select,input,button{font:inherit;accent-color:var(--teal);cursor:pointer}
+label,section,article,.amounts>*{min-width:0}
+select,input{display:block;width:100%;padding:10px 8px;margin:6px 0 0;color:var(--ink);font-size:15px;font-weight:500;border:1px solid #b9c8bf;border-radius:5px;background:white;height:44px}
+input{padding:0}
+output{float:right;font-size:16px;color:var(--ink);line-height:1}
+.grid{grid-template-columns:1.4fr 1fr}
+section,article{border:1px solid var(--line);border-radius:8px;background:#fffefa;padding:24px}
+article{margin-top:20px}
+.amounts{grid-template-columns:1fr 1fr;padding:8px 0}
+strong{font-size:clamp(25px,3.1vw,38px);display:block;color:var(--ink)}
+small,.sub,footer{font-size:14px;color:#536c66}
+.split{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.bar{display:flex;height:14px;overflow:hidden;border-radius:4px;background:#f2dbc6;margin:18px 0 10px}
+#direct{background:var(--teal)}
+#paid{background:#6ca9bd}
+.legend{display:flex;flex-wrap:wrap;gap:4px 17px;font-size:13px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--teal)}
+.legend span:nth-child(2):before{background:#6ca9bd}
+.legend span:last-child:before{background:#f2dbc6}
+dl{margin:0}
+dl div{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+dd{margin:0;text-align:right;font-weight:650}
+button{border:1px solid #aec6bc;border-radius:5px;background:white;color:var(--ink);padding:7px 12px;font-weight:600;font-size:14px}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:12px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr.selected{background:#e9f2ea}
+summary{cursor:pointer;font-weight:650}
+details{margin-top:16px}
+footer{padding-top:24px}
+#gap{color:var(--copper)}
+@media(max-width:850px){.grid,form{grid-template-columns:100%}form{gap:12px}input{height:26px}section,article{padding:18px}.amounts{gap:8px}nav div{gap:10px 16px}h2{font-size:25px}header>div{padding-bottom:24px}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><div><a href="create.html">Explore ventures</a><a href="full.html">Full national study ↗</a></div></nav>
+<h1>What reaches a household?</h1>
+<p>How much digital IQD can Iraq issue when local producers fill additional orders? Compare what residents receive, what they spend and what remains in circulation.</p>
+</div></header>
+<main>
+<form id="filters">
+<label>Population path<select id="populationCase"></select></label>
+<label>Economic conditions<select id="economicCase"></select></label>
+<label>Year <output for="lifeYear" id="date"></output><input type="range" min="2027" max="2050" value="2050" id="lifeYear"></label>
+</form>
+<div class="grid">
+<section id="lifeTop" aria-live="polite">
+<div class="tag">Living without paid work · monthly IQD</div>
+<h2>What can each resident count on?</h2>
+<div class="amounts">
+<div><strong id="guarantee"></strong><small>Monthly credit delivered</small></div>
+<div><strong id="gap"></strong><small>Cost still uncovered</small></div>
+</div>
+<div class="bar" aria-hidden="true"><span id="direct"></span><span id="paid"></span></div>
+<div class="legend"><span id="serviceText"></span><span id="paidText"></span><span id="gapText"></span></div>
+<p id="needs" class="split"></p>
+<p class="sub" id="access"></p>
+</section>
+<section>
+<div class="tag">Household account · annual per person</div>
+<h2>How much do residents spend?</h2>
+<strong id="purchases"></strong>
+<p class="sub">Actual purchases including income from work</p>
+<dl class="split" id="household"></dl>
+<p class="sub">Variable dividends, savings and back payments are excluded from the guarantee test.</p>
+</section>
+</div>
+<article>
+<div class="tag">Digital IQD · annual flows and closing balance</div>
+<h2>How much can domestic production support?</h2>
+<p class="sub" id="rule"></p>
+<div class="grid split"><dl id="orders"></dl><dl id="issuer"></dl></div>
+<p id="pressure" class="sub split"></p>
+<details open><summary>Compare rules and supply pressures</summary>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Monthly IQD</th><th>Purchases per person</th><th>Outstanding IQD</th><th>Coverage</th></tr></thead><tbody id="rules"></tbody></table></div>
+<p class="sub">The production rule uses half the spare capacity after ordinary household orders, public provision and funded investment. Select a row to open that case for the same year and population.</p>
+</details>
+</article>
+<article>
+<div class="tag">Follow the return</div>
+<h2>Who receives the gains from new exports?</h2>
+<p class="sub">These three cases start with the same assets. Select a row to see its effects across the economy. The table holds population and year fixed.</p>
+<div class="scroll"><table><thead><tr><th>Ownership</th><th>Resident payout</th><th>Public rent</th><th>Monthly credit</th><th>Coverage</th></tr></thead><tbody id="owners"></tbody></table></div>
+<p id="margin" class="split"></p>
+<p id="offers" class="sub"><a href="create.html#national">Trace three venture pilots ↗</a></p>
+</article>
+<article>
+<div class="flex"><div><div class="tag">National accounts · constant 2024 USD</div><h2 id="annual"></h2></div>
+<button id="downloadInputs">Download selected terms</button></div>
+<div class="grid"><dl id="economy"></dl><dl id="balances"></dl></div>
+<details><summary>How to read these figures</summary>
+<p class="sub">These are simulated annual averages. The living test starts with a $2,000 basket, a monthly choice allowance and extra care costs for one group. It credits services up to their estimated usable value. A funded bill cannot establish access to every service. The transfer uses a fixed 1,300 IQD per model dollar. Payroll measures paid job equivalents. Producer cash, household deposits and foreign reserves are separate stocks and cannot be added together as spendable income.</p>
+</details></article>
+<footer>Illustrative scenarios for 2027–2050. All calculations run offline. <a href="full.html">Open the complete comparison, underlying programmes and research.</a></footer>
+</main>
+<script id="totals" type="application/json">__SUMMARY__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($("totals").textContent);
+const path=$("populationCase"), choice=$("economicCase"), year=$("lifeYear");
+for(const [k,v] of Object.entries(data.demography))path.add(new Option(v,k));
+for(const [k,v] of Object.entries(data.cases))choice.add(new Option(v.label,k));
+path.value="fall1";
+const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const bn=v=>"$"+fmt(v,2)+"bn", usd=v=>"$"+fmt(v,2), pct=v=>fmt(v*100,1)+"%";
+function read(c=choice.value){
+ const row=data.paths[path.value+"/"+c][year.value-2027];
+ return Object.fromEntries(data.keys.map((k,i)=>[k,row[i]]));
+}
+function list(id,rows){
+ $(id).innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
+}
+function draw(){
+ const r=read(), shortfall=r.living_gap_m*1.3e9/(12*r.population);
+ $("date").value=year.value;
+ $("guarantee").textContent=fmt(r.guarantee_iqd);
+ $("gap").textContent=fmt(shortfall);
+ $("direct").style.width=pct(r.direct);
+ $("paid").style.width=pct(r.covered-r.direct);
+ $("serviceText").textContent="Services "+pct(r.direct);
+ $("paidText").textContent="Cash "+pct(r.covered-r.direct);
+ $("gapText").textContent="Gap "+pct(1-r.covered);
+ $("needs").textContent="After services, the average resident needs "+fmt(r.required_iqd)+" IQD per month. The group with the largest shortfall lacks "+fmt(r.worst_gap_iqd)+" IQD per person.";
+ $("access").textContent="Coverage measures the share of the basket’s cost met. Complete access remains unverified.";
+ $("purchases").textContent=usd(r.annual_household_use_per_resident_usd);
+ const per=m=>usd(m*1e6/r.population);
+ list("household",[["Ownership dividends",usd(r.distribution_usd)],["Lower food bills",per(r.food_rebate_bn*1000)],["Voluntary savings",per(r.voluntary_saving_m)],["Undelivered essentials",per(r.unmet_essentials_m)]]);
+ const tq=n=>fmt(n*.0013,2)+" tn";
+ const fiscal=data.cases[choice.value].policy?.issue_mode==="treasury";
+ $("rule").textContent=fiscal?"The Treasury pays current credits from collected surplus. This case creates no new IQD.":"Each additional delivery credits the resident and pays the supplier once. Spending passes the money on. Only retirement reduces the issuer’s liability.";
+ list("orders",[["Current claim",tq(r.guarantee_due_m)],["Paid by the Treasury",tq(r.treasury_credit_m)],["Issued for local delivery",tq(r.issued_m)],[fiscal?"Budget shortfall":"Supply shortfall",tq(fiscal?r.guarantee_due_m-r.treasury_credit_m:r.physical_gap_m)],["Held by circulation limit",tq(r.circulation_gap_m)]]);
+ list("issuer",[["Opening balance",tq(r.issue_stock_m-r.issued_m+r.retired_m)],["New issue",tq(r.issued_m)],["Retired from public surplus",tq(r.retired_m)],["Outstanding at year end",tq(r.issue_stock_m)],["Extra purchases from savings",tq(r.savings_spent_m)]]);
+ $("pressure").textContent="Figures in trillions of IQD. "+(r.household_bn?"Outstanding issue equals "+fmt(r.issue_stock_m/(1000*r.household_bn),2)+" times annual household purchases. ":"")+"The calculation holds prices fixed. This comparison cannot establish price stability.";
+ $("rules").innerHTML=[["transition","Production"],["treasury","Treasury"],["liquidity","Three-month ceiling"],["limited","25% ready supply"],["drawdown","Spend savings from 2040"]].map(([key,label])=>{
+ const x=read(key),on=key===choice.value;
+ return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
+ }).join("");
+ $("owners").innerHTML=[["ordinary","Producer retention"],["transition","Resident equity"],["lease","Public lease"]].map(([key,label])=>{
+ const x=read(key),on=key===choice.value;
+ return '<tr class="'+(on?'selected':'')+'"><td><button data-case="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+bn(x.common_dividend_m/1000)+'</td><td>'+bn(x.lease_m/1000)+'</td><td>'+fmt(x.guarantee_iqd)+' IQD</td><td>'+pct(x.covered)+'</td></tr>'
+ }).join("");
+ $("margin").textContent="In the selected case, newly commissioned export assets earn "+bn(r.export_margin_bn)+" after foreign charges and provisions for payroll, upkeep and tax. Payments are limited by available operating cash and settle the following month.";
+ $("annual").textContent="Iraq in "+year.value;
+ list("economy",[["Annual GDP",bn(r.annual_real_gdp_bn)],["Non-crude exports",bn(r.exports_bn)],["Unfilled housing need",fmt(r.remaining_gap)],["Paid jobs / offers",fmt(r.employment/1e6,2)+"m / "+fmt(r.offered_jobs/1e6,2)+"m"]]);
+ list("balances",[["Unpaid guarantee claims",bn(r.guarantee_arrears_m/1000)],["Producer cash",bn(r.producer_cash_bn)],["Household deposits",bn(r.resident_savings_bn)],["Foreign reserves",bn(r.closing_fx_bn)]]);
+}
+$("filters").oninput=draw;
+$("rules").onclick=e=>{if(e.target.dataset.rule){choice.value=e.target.dataset.rule;draw()}};
+$("owners").onclick=e=>{if(e.target.dataset.case){choice.value=e.target.dataset.case;draw()}};
+$("downloadInputs").onclick=()=>{
+ const {label,...terms}=data.cases[choice.value];
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({population:path.value,...terms},null,2)],{type:"application/json"}));
+ a.download="iraq-terms.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+draw();
+</script>
+</body></html>

@@ -1,8 +1,10 @@
 # Institutional Brief
 
+The [national model](national/SETTLEMENT.md) creates digital IQD when additional Iraqi goods and services reach residents. Access is independent of employment, company profits and Treasury surpluses. Suppliers receive payment once. The comparison tracks how much money remains outstanding, which orders go unmet and how imported inputs are financed. Prices are held fixed, so purchasing power under inflation remains an open question.
+
 [Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
-Cylinder Seal asks how a more productive Iraq could expand what residents can afford, learn, create and enjoy while preserving opportunities for future generations. The [national scenarios to 2050](national/ECONOMY.md) test ten population and household paths against thirteen economic conditions. Compare service demand, usable buildings, domestic purchases and foreign earnings after imported inputs and selling costs. The 60–67 million planning range and earlier 73.77 million comparison are assumptions.
+Cylinder Seal asks how a more productive Iraq could expand what residents can afford, learn, create and enjoy while preserving opportunities for future generations. The [national scenarios to 2050](national/ECONOMY.md) test ten population and household paths against twenty-six economic conditions. Compare service demand, usable buildings, domestic purchases and foreign earnings after imported inputs and selling costs. The 60–67 million planning range and earlier 73.77 million comparison are assumptions.
 
 The [next study](docs/next-national-study.md) asks whether people can keep their homes comfortable for less money and effort. The reader compares purchasing power in constant 2026 dollars. A separate view illustrates how payments would look if prices rose by 4% a year.
 

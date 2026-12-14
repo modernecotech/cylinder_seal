@@ -83,6 +83,7 @@ class Terms:
     overlap: float = 0
     slots: int = 2
     trial_budget: int = 200000
+    close_after: dict = field(default_factory=dict)
     research: bool = True
     public_only: bool = False
     reuse: bool = True
@@ -95,6 +96,10 @@ class Terms:
             or len(set(self.teams)) != len(self.teams)
         ):
             raise ValueError("Choose distinct pilot teams")
+        if not isinstance(self.close_after, dict) or self.close_after.keys() - set(self.teams):
+            raise ValueError("Unknown pilot to close")
+        for year in self.close_after.values():
+            check(year, "last trading season", 2027, 2050, integer=True)
         for k in ("save", "renew", "returns", "overlap"):
             check(getattr(self, k), k, 0, 100)
         check(self.wins, "wins", 0, 50)
@@ -215,6 +220,11 @@ class Portfolio:
                 closing_usd=team.reserve,
             )
             self.records.append(row)
+            if year > c.close_after.get(key, 2050):
+                row["status"] = team.status = "closed"
+                row["reason"] = "Original distribution contract ended"
+                team.customers = 0
+                continue
             if team.status in ("failed", "public"):
                 team.customers = 0.0
                 continue

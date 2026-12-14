@@ -1,5 +1,7 @@
 # Can Iraq make paid work a choice?
 
+**Start with domestic orders.** The main national run creates digital IQD for additional local goods and services as they reach residents. Follow the issuer, households and suppliers together in [the monthly accounts](SETTLEMENT.md). The earlier revenue-only rule is a comparison. No financial account or payment service is connected.
+
 [Project and family example](../README.md) · [Monthly accounts and assumptions](SETTLEMENT.md) · [Production catalogues](ECONOMY.md) · [Prior studies](STUDIES.md)
 
 The national comparison measures a resident’s ability to meet essential needs and retain a personal allowance without earnings or dividends. It runs offline with Python 3.13 and the standard library. From the repository root, run
@@ -9,15 +11,15 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, what the Treasury retires and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 34 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
 
 ## Read a household statement first
 
-1. In **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
-2. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
-3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes the claim on programme assets. A claim can yield zero cash.
+1. In **Full national study** → **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
+2. Compare production-linked issue, Treasury funding, the three-month circulation limit, reduced local supply and additional spending from household savings. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
+3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes claims on programme assets and newly commissioned export lines. A claim can yield zero cash.
 4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
 
 ## Reproduce a path
@@ -31,18 +33,18 @@ python3 -B national --population recent --plan production --future oil-price --o
 python3 -B national --economy --terms national/iraq/life/example.json
 ```
 
-The first command exports 288 monthly settlements. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
+The first command exports 288 monthly settlements. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
 
 ## Current checks and historical replay
 
 From the repository root, test the live comparison and its standalone installation with
 
 ```sh
-(cd national && python3 -B -m unittest test_audit test_life test_settlement test_ventures test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal)
+(cd national && python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal)
 python3 -B scripts/standalone.py
 ```
 
-Use `python3 -B national --programme-study --plan integrated --year 2051` to reproduce the older, independent programme assumptions. The optional `--rail 2032` order belongs to that study. The original annual planning calculation remains available through `iraq.life.trajectory`.
+Use `python3 -B national --programme-study --plan integrated --year 2051` to reproduce the older, independent programme assumptions. The optional `--rail 2032` order belongs to that study. The original annual planning calculation remains available through `iraq.life.trajectory`. Only that annual calculation uses `recycle` and `stockRate`. The monthly model warns if a terms file changes either setting. The starting comparison is `transition`. The old identifier `default` still replays buyer default and an oil stop in 2040.
 
 For the historical snapshot tests, [restore the reviewed Git revision](../archive/README.md#restore-the-source-and-outputs) once. The launcher verifies the restored tree and runs the suite there.
 
