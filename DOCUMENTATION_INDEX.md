@@ -1,6 +1,6 @@
 # Documentation index
 
-[Project overview and illustrations](README.md) · [Open the simulator](README.md#try-the-simulator) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
+[National economic study](README.md) · [Explore the results](README.md#exploring-the-results) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
 
 ## Start here
 
