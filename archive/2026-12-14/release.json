@@ -1,0 +1,181 @@
+{
+  "revision": "f4376925d6002bf2d4565d8aedbe00172aaae615",
+  "files": {
+    "national/adaptive/index.html": {
+      "bytes": 4785889,
+      "sha256": "d1edee6da35848584cc0fd3f086d45659828f77a24711cf191a763400b283d4b"
+    },
+    "national/adaptive/output/pdf/iraq-adaptive.pdf": {
+      "bytes": 69434,
+      "sha256": "baca6c72a9fc1f4027b7dd3c4e7a255d8666e6e9a266bb7beee1bf995568e9ef"
+    },
+    "national/adaptive/public.json": {
+      "bytes": 4742323,
+      "sha256": "3206aa134b9cdc97c86c750f62987fd2c38a49b6ec7d4ec71873ec5df2408e7d"
+    },
+    "national/adaptive/results.parquet": {
+      "bytes": 330956,
+      "sha256": "727ad4e5f33d9cf33be11adb13fe4ab69d61fc4f958985e00fd1c5d608b14d61"
+    },
+    "national/atlas/index.html": {
+      "bytes": 3008510,
+      "sha256": "1ccd3e7dd1ece6334fb49f3a5c7943a7fe8131a89f0d047b34d0d4708020ab23"
+    },
+    "national/atlas/output/pdf/iraq-atlas.pdf": {
+      "bytes": 319871,
+      "sha256": "3b7babc61c5cba823d273ea109d1f905509a0440eff8ec6034bcd3cd4e9cd4b9"
+    },
+    "national/atlas/public.json": {
+      "bytes": 2882555,
+      "sha256": "9caee8e1fafca5a9dafd262b2e3b5e2737756ede64764675643c692781c67631"
+    },
+    "national/atlas/results.parquet": {
+      "bytes": 9002418,
+      "sha256": "938160c1e1606fc4ab9b1786da2bbdbe72ec511382fce94fd9e5ed0984d8ceb8"
+    },
+    "national/choices/index.html": {
+      "bytes": 44592,
+      "sha256": "d3e5f330eab41269d2baffc2c68c74c01dd14c63738e3c475c3053252740173c"
+    },
+    "national/coupled/index.html": {
+      "bytes": 3222328,
+      "sha256": "7e4b5ac262a82109044a623082e2c4021f098a10f47304be77a9f66bdf738778"
+    },
+    "national/coupled/output/pdf/iraq-coupled.pdf": {
+      "bytes": 68852,
+      "sha256": "71d393195ab0d075a8ded72757ebdd0dc4f799ebe6620e9e2c7348cc8f97a37a"
+    },
+    "national/coupled/public.json": {
+      "bytes": 9798608,
+      "sha256": "ad044777942f0415f10371aa83c76c218821cadbfa2e6c023d44dbec0a817e25"
+    },
+    "national/coupled/results.parquet": {
+      "bytes": 628223,
+      "sha256": "97fabcf187eedac839ec393b51366c653ac9298bc6d2bde957fbda614d1efefb"
+    },
+    "national/development/annual.csv": {
+      "bytes": 201931,
+      "sha256": "3ac90081cf1ca05003743779b214890be219bd05be4fe7ca9991a4b4d0a7f4ce"
+    },
+    "national/development/enterprises.csv": {
+      "bytes": 607396,
+      "sha256": "c91effea5d90977434453b505d2a6ccea449f9863c1deaa3db6d76245585fb5a"
+    },
+    "national/development/index.html": {
+      "bytes": 15586167,
+      "sha256": "812ea8d7cbf59cc9c4dc3fc2d5d0516a6c891ac3fb42461897056182af831150"
+    },
+    "national/development/national.csv": {
+      "bytes": 2498726,
+      "sha256": "4e181f87ac28e17c9dfcf4eebed8a59daac0eed41c5d819144c516eedaa68e45"
+    },
+    "national/development/network.csv": {
+      "bytes": 4760668,
+      "sha256": "b5295dca2a378b1547a68d7cc38f10186db380bb9e95a334ebbc4fb5c7e914c9"
+    },
+    "national/household/data/runs.csv": {
+      "bytes": 3382878,
+      "sha256": "358430b8dc6dbefa71aa21931afdcbdc5a24931e141ee64c2ae711a1b031f9a7"
+    },
+    "national/household/index.html": {
+      "bytes": 288133,
+      "sha256": "d340ac4ff431ae788094dabbdb4c58d5876daf1835b0a66ef171b4e4181a902f"
+    },
+    "national/household/output/pdf/iraq-household.pdf": {
+      "bytes": 12127,
+      "sha256": "b9cd09b7624cbf340f4fc782cb134d0cf3a14b27f4123b54ae84fc0a09cd4fa6"
+    },
+    "national/provision/index.html": {
+      "bytes": 1673411,
+      "sha256": "f0f4f73ddb55a6b77423e0ccb844b14def67c6881b782e737434619ea629e976"
+    },
+    "national/renewal/data/runs.csv": {
+      "bytes": 9767093,
+      "sha256": "37712c9d49cfbfc9490c0e2951ae18538b7cb62ffc2fc9e0a64ceaa110b8ed57"
+    },
+    "national/renewal/output/pdf/iraq-renewal.pdf": {
+      "bytes": 12503,
+      "sha256": "58a4c274ef0007d130add0f21fa04871e369b6cc03da17f95798f7ba930f534a"
+    },
+    "national/services/data/runs.csv": {
+      "bytes": 4235820,
+      "sha256": "2de1baae21ddfec894180ddad9fcb58a0e8894ae37a290ea599a80c78755468d"
+    },
+    "national/services/index.html": {
+      "bytes": 868366,
+      "sha256": "14b76ce87d933939a779ac308419036666f1e7cefe5bac095769e885ba6cf22e"
+    },
+    "national/services/output/pdf/iraq-services.pdf": {
+      "bytes": 14334,
+      "sha256": "ead97c1d9e38df3d8a6306bdd4c4670f61399d89ff98d89901ef2301bfb13057"
+    },
+    "national/society/index.html": {
+      "bytes": 567488,
+      "sha256": "c4499ba097f303423bcc37f40197add079fdc0e6ec178b72c855905f9158eef3"
+    },
+    "national/society/output/pdf/iraq-society.pdf": {
+      "bytes": 68583,
+      "sha256": "d5d99af5d3fc0757a8383f0cde2b4d5bb4403ef1b8efb02d10cdd05206e6da6e"
+    },
+    "national/society/public.json": {
+      "bytes": 513104,
+      "sha256": "a175b14b9d9a861504722926b088577475166dadaf0f11bf7df6f2fb116987b1"
+    },
+    "national/society/results.parquet": {
+      "bytes": 9238070,
+      "sha256": "b6e8811921d161249ce0ed7b126257e4e3938419b693bdbf8e024c1845a9ff62"
+    },
+    "national/sweep/data/runs.csv": {
+      "bytes": 7159980,
+      "sha256": "2aa9f5f5df3ada2a514667f5e397fa1192c44627762750e19a2173acb1674b3d"
+    },
+    "national/sweep/output/pdf/iraq-transition.pdf": {
+      "bytes": 13699,
+      "sha256": "a8d8ff5afe4caff4cac9073d883f7d9ed7fb8a2bb85d2935022ed3ce4ce624ae"
+    },
+    "national/synergy/data/runs.csv": {
+      "bytes": 13254095,
+      "sha256": "8ea7d12d74612f87bd9903b72e5d9826f878e567cb42054768d4a38fc1609e57"
+    },
+    "national/synergy/index.html": {
+      "bytes": 2047035,
+      "sha256": "8c36939df97776a2d626b9a0a6152f4be1271779b105c45309c76030bdaa5cb2"
+    },
+    "national/synergy/output/pdf/iraq-synergy.pdf": {
+      "bytes": 12434,
+      "sha256": "22b5815949fdaa826fc7d75be86129fa270d2a25cb50da27da493f7b7539598a"
+    },
+    "national/transition/continuity.parquet": {
+      "bytes": 375043,
+      "sha256": "222ff84c1da10a52d4b4a7248371b1d5f27a8a2858f90b01178dc86411f70b98"
+    },
+    "national/transition/index.html": {
+      "bytes": 23036664,
+      "sha256": "fde1e25fc4050a8b6502f0effd82b91faf5b04196806c114813cc8ea673009ee"
+    },
+    "national/transition/output/pdf/iraq-work-and-ownership.pdf": {
+      "bytes": 75564,
+      "sha256": "1829f907dff06256e4d1c229f3bbfdcfbcd0b3c2af6f0ae6c989b0c0812f54cb"
+    },
+    "national/transition/public.json": {
+      "bytes": 13783791,
+      "sha256": "79b86f0e5b04c2dd19e53eb325948ab75af86908333dee377246c692e3bd45e3"
+    },
+    "national/transition/results.parquet": {
+      "bytes": 354306,
+      "sha256": "4a65245848bb12ac26eb6d76127e80d065831c0aaf27f8d73879008d2439b02e"
+    },
+    "national/transition/schedules.json": {
+      "bytes": 10291348,
+      "sha256": "97ee180f2756c38a4980256cbb26b1d6c4ca5c56cc979a14a2327b2142dec91e"
+    },
+    "national/upkeep/data/runs.csv": {
+      "bytes": 14456309,
+      "sha256": "5c09b42984ebd97687d3bbfcc986f0e0bbae51330d2e70d339ee79cc10c63fbb"
+    },
+    "national/upkeep/output/pdf/iraq-upkeep.pdf": {
+      "bytes": 12883,
+      "sha256": "880e1b50486175382f6bc5ef54c27fcd714375408e0610ed88bf60d806a147ee"
+    }
+  }
+}
