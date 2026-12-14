@@ -19,7 +19,8 @@ class Residents:
             care = h["group"] == "Care or disability example"
             h["care_cost_iqd"] = policy.care_cost_iqd if care else 0
             h["spending_usd_person"] += 12 * h["care_cost_iqd"] / self.fx
-            h["due_iqd"] = policy.monthly_iqd + (policy.supplement_iqd if care else 0)
+            h["base_due_iqd"] = policy.monthly_iqd or 0
+            h["due_iqd"] = h["base_due_iqd"] + (policy.supplement_iqd if care else 0)
             self.entitlement += h["due_iqd"] * h["people"] / self.fx / 1e6
             share = h["people"] / people
             opening = prior.get(h["group"], data.p["household_savings_m"] * share)
@@ -56,8 +57,8 @@ class Residents:
         weights = {}
         for h in self.groups:
             key = h["group"]
-            weights[key, "base"] = self.policy.monthly_iqd * h["people"]
-            weights[key, "care"] = (h["due_iqd"] - self.policy.monthly_iqd) * h["people"]
+            weights[key, "base"] = h["base_due_iqd"] * h["people"]
+            weights[key, "care"] = (h["due_iqd"] - h["base_due_iqd"]) * h["people"]
         book.settle(period, "guarantee", missed, 0, weights)
 
     def arrears(self, book, period, catchup, bills, paid, prior):
@@ -127,6 +128,13 @@ class Residents:
             self.savings_orders += draw
             h["draw_order_m"] = draw
             requests.append(ordinary + draw)
+        if self.policy.monthly_iqd is None:
+            # Order the same basket used for the no-earnings test, before
+            # discounts on ordinary purchases. Wages never enter this claim.
+            self.entitlement = fsum(h["month_need_m"] for h in self.groups)
+            for h in self.groups:
+                h["due_iqd"] = h["month_need_m"] * self.fx * 1e6 / h["people"]
+                h["base_due_iqd"] = max(0, h["due_iqd"] - h["care_cost_iqd"] * price)
         return requests
 
     def deliver(self, requests, paid, direct, rebate, issue, price):
@@ -297,10 +305,6 @@ def living_test(y, months, groups, policy, fx, reference):
         retail_index=months[-1]["next_retail_price"],
         inflation=months[-1]["next_retail_price"] / months[0]["retail_price"] - 1,
         ready_fraction=total("ready_fraction") / 12,
-        constrained_months=sum(m["circulation_gap_m"] > 1e-7 for m in months),
-        overhang_months=sum(
-            m["limit_active"] and m["issue_stock_m"] > m["issue_limit_m"] + 1e-7 for m in months
-        ),
         real_credit_iqd=fsum(r["guarantee_m"] / r["retail_price"] for r in months) * scale,
         savings_orders_m=total("savings_orders_m"),
         savings_spent_m=total("savings_spent_m"),
@@ -308,7 +312,7 @@ def living_test(y, months, groups, policy, fx, reference):
         issue_stock_m=months[-1]["issue_stock_m"],
         treasury_credit_m=total("treasury_credit_m"),
         physical_gap_m=total("physical_gap_m"),
-        circulation_gap_m=total("circulation_gap_m"),
+        real_shortage_m=total("real_shortage_m"),
         guarantee_gap_m=total("guarantee_gap_m"),
         living_gap_m=total("living_gap_m"),
         guarantee_iqd=total("guarantee_m") * scale,
@@ -332,6 +336,8 @@ def living_test(y, months, groups, policy, fx, reference):
         tax_m=total("tax_m"),
         unmet_service_m=total("service_gap_m"),
         investment_m=total("investment_m"),
+        sales_investment_m=total("sales_investment_m"),
+        sales_machinery_m=total("sales_machinery_m"),
         deferred_investment_m=total("deferred_investment_m"),
         support_paid_m=total("pensions_m") + total("transfers_m"),
         unpaid_salary_m=total("salary_gap_m"),

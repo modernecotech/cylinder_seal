@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylinder Seal · Investing for households</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183d38;background:#f6f4eb;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{color:white;background:#123c39;border-bottom:4px solid #ce8c52}main,header div{width:min(1050px,92%);margin:auto;padding:22px 0}
+h1,h2,strong{font:400 clamp(28px,4vw,46px)/1.17 Georgia,serif;margin:8px 0}h2{font-size:26px}
+header b{color:#f4ca96;letter-spacing:2px;font-size:12px}p{max-width:80ch;margin:10px 0}
+form,article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+label,output,summary{font-weight:650}output{float:right;color:#974c1e}
+input,select,button{display:block;width:100%;font:inherit;cursor:pointer;accent-color:#17665c;color:inherit;margin:6px 0;padding:6px}
+button{border-radius:6px;border:1px solid #9cbab0;background:#fffefa;width:auto;padding:8px 14px}
+section{background:#fffefa;border:1px solid #d3ded1;border-radius:10px;padding:22px;margin:18px 0}
+strong{display:block;font-size:clamp(28px,3.6vw,42px)}small,footer,.note{color:#536c66;font-size:14px}
+svg{display:block;width:100%;max-height:265px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right}
+th:first-child,td:first-child{text-align:left}td,th{padding:10px 6px;border-bottom:1px solid #d5dacf}
+#verify{font-weight:600}#status{color:#8a4824}i{font-style:normal;color:#934616}
+@media(max-width:690px){form,article{grid-template-columns:1fr;gap:8px}section{padding:14px}strong{margin:3px 0}table{font-size:14px}}
+</style>
+<header><div><b>CYLINDER SEAL &nbsp; / &nbsp; IRAQ</b>
+<h1>What can Iraq provide without wages?</h1>
+<p>Follow the same household orders as investment shifts between export industries and domestic production. Each point uses the national simulation from 2027 onwards.</p>
+</div></header>
+<main>
+<form id="controls">
+<label>Export allocation <output id="shareLabel"></output><input type="range" id="share"></label>
+<label>Year <output id="yearLabel"></output><input type="range" id="year"></label>
+<label>Conditions<select id="conditions">
+<option value="living">Cost of living</option><option value="drawdown">Withdraw savings</option>
+<option value="limited">Tight supply</option><option value="stress">Both pressures</option>
+</select></label>
+</form>
+<section aria-live="polite">
+<article>
+<div>Living costs covered<strong id="cover"></strong><small>Services and current credits</small></div>
+<div>Real monthly credit<strong id="credit"></strong><small>IQD per person at opening prices</small></div>
+<div>Non-crude exports<strong id="sales"></strong><small>Annual · 2024 USD</small></div>
+</article>
+<p id="verify"></p>
+<p class="note" id="status"></p>
+</section>
+<section>
+<h2>How much of the basket can residents afford?</h2>
+<p class="note">The green line shows your allocation. <i>The dashed line shows the reference allocation</i> under the same conditions. Both series exclude wages, savings and dividends from coverage.</p>
+<svg viewBox="0 0 780 244" role="img" aria-label="Living cost coverage over time for selected and reference allocations" id="chart"></svg>
+<div class="scroll"><table><thead><tr><th id="when"></th><th id="selected"></th><th id="base"></th></tr></thead><tbody id="details"></tbody></table></div>
+<p class="note">Figures use 2024 USD except where marked. IQD stocks and earlier unpaid claims are separate. The model cannot verify individual access or long-term price stability.</p>
+</section>
+<h2>How the comparison works</h2>
+<p id="description"></p>
+<p>Every additional local order with matching supply settles. Orders use living costs after services, including care and personal choice. The export allocation applies to expansion funds after renewal, qualification and automation. Actual investment requires customers, plant and foreign inputs.</p>
+<p>In the withdrawal test households offer 2% of available savings each month from 2040. Tight supply makes at most a quarter of spare capacity available for additional household orders. These are illustrative tests.</p>
+<button id="save">Download selected terms</button>
+<footer>Run the downloaded terms with <code>python3 -B national --economy --terms iraq-terms.json</code> from the repository root.</footer>
+</main>
+<script type="application/json" id="grid">__GRID__</script>
+<script>
+const el=id=>document.getElementById(id), grid=JSON.parse(el("grid").textContent);
+const rows=grid.rows.map(row=>Object.fromEntries(grid.keys.map((key,i)=>[key,row[i]])));
+const share=el("share"), year=el("year"), mode=el("conditions");
+const shares=rows.map(r=>r.export_allocation_pct), years=rows.map(r=>r.year);
+Object.assign(share,{min:Math.min(...shares),max:Math.max(...shares),value:grid.reference});
+Object.assign(year,{min:Math.min(...years),max:Math.max(...years),value:Math.max(...years)});
+const fmt=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const bn=x=>"$"+fmt(x,2)+"bn", tn=x=>fmt(x,2)+" tn", iqd=x=>fmt(x)+" IQD";
+const series=s=>rows.filter(r=>r.case===mode.value&&r.export_allocation_pct===s);
+const text=(id,value)=>el(id).textContent=value;
+function update(){
+ const a=series(+share.value), b=series(grid.reference), i=+year.value-year.min, x=a[i], y=b[i];
+ text("yearLabel",year.value);text("shareLabel",share.value+"%");
+ text("cover",x.all_monthly_costs_covered?"100%":x.coverage_pct>=99.995?"≈100%":fmt(x.coverage_pct,2)+"%");
+ text("credit",iqd(x.monthly_at_opening_prices_iqd));text("sales",bn(x.exports_bn));
+ text("verify",x.all_monthly_costs_covered?"All four modelled groups cover their bill every month.":"At least one group falls short in "+year.value+".");
+ text("status",x.all_orders_filled?"All current orders clear. Earlier claims remain on the books.":"Unfilled orders total "+bn(x.real_shortage_bn)+" at opening prices. The bill includes discounts on ordinary purchases.");
+ text("when",year.value+" comparison"); text("selected",share.value+"% selected");text("base",grid.reference+"% reference");
+ const X=k=>69+679*k/(a.length-1), Y=v=>203-1.8*v;
+ const line=(path,color,dash)=>'<polyline points="'+path.map((r,k)=>X(k)+','+Y(r.coverage_pct)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-dasharray="'+dash+'"/>';
+ el("chart").innerHTML=[0,50,100].map(v=>'<path d="M69 '+Y(v)+'h679" stroke="#d5dacf"/><text x="0" y="'+(Y(v)+5)+'">'+v+'%</text>').join("")+
+ line(a,"#147266","none")+line(b,"#a75524","7 6")+
+ '<path d="M'+X(i)+' 23v180" stroke="#244841"/><circle cx="'+X(i)+'" cy="'+Y(x.coverage_pct)+'" r="7" fill="#123c39"/>'+
+ a.map((r,k)=>k%5===0||k===a.length-1?'<text x="'+X(k)+'" y="232" text-anchor="middle">'+r.year+'</text>':"").join("");
+ const metrics=[
+ ["Monthly credit per resident","monthly_iqd",iqd],["Monthly need after services","monthly_need_iqd",iqd],
+ ["Annual purchases per resident","annual_household_use_per_resident_usd",v=>"$"+fmt(v)],
+ ["Missing deliveries","real_shortage_bn",bn],["Housing shortage","remaining_gap",v=>fmt(v)],
+ ["Domestic capacity","domestic_capacity_bn",bn],["Non-crude exports","exports_bn",bn],
+ ["Trade balance","trade_bn",bn],["GDP","annual_real_gdp_bn",bn],
+ ["Retail prices · opening 100","retail_index",v=>fmt(v*100,2)],["Outstanding IQD","outstanding_trillion_iqd",tn],
+ ["Cumulative unpaid claims · IQD","unfilled_claims_trillion_iqd",tn]];
+ el("details").innerHTML=metrics.map(([label,key,f])=>'<tr><td>'+label+'</td><td>'+f(x[key])+'</td><td>'+f(y[key])+'</td></tr>').join("");
+}
+text("description","Population path · "+grid.label+". The reference allocates "+grid.reference+"% to export expansion. Use the sliders to compare any of the model’s "+new Set(shares).size+" allocations.");
+el("controls").oninput=update;
+el("save").onclick=()=>{
+ const file={population:grid.population,policy:grid.terms[mode.value],changes:{exportFund:+share.value}};
+ const link=document.createElement("a");
+ link.download="iraq-terms.json";link.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:"application/json"}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+update();
+</script></html>

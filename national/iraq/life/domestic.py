@@ -202,13 +202,14 @@ def participation(
                     category=name,
                     use_bn=value,
                     resident_order_bn=order,
+                    order_share=0.0,
                     supply_share=0.0,
                     next_supply_share=0.0,
                     targeted_tooling_bn=0.0,
                     issued_for_delivery_bn=issue,
                     real_delivery_bn=real,
                     unavailable_bn=shortage,
-                    circulation_gap_bn=max(0, order - issue - shortage),
+                    real_shortage_bn=issuer.real_short[i] if payer == "household" and issuer else 0,
                     per_person_usd=value * 1000 / demo["residents_m"],
                 )
             )

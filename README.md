@@ -32,17 +32,19 @@ The merchants collectively receive 360,000 IQD. That money can circulate again. 
 
 ### Does the country produce enough, and where does the money go?
 
-The default case starts from resident orders. It estimates matching local supply after existing commitments. A public issuer creates IQD for additional deliveries. The Treasury can retire outstanding IQD out of collected surplus. Oil receipts, taxes and dividends have their own accounts.
+Every additional domestic order that producers can fill releases digital IQD. A saved dinar remains available to its holder. It does not prevent another household buying something that Iraq can supply.
 
-| Births falling 1% annually, monthly IQD | 2030 | 2050 |
+Under the population path with annual births falling by 1%, the simulation compares the original 100,000 IQD monthly order with orders based on the cost of living after usable services. Both use the same opening plant and population.
+
+| 2050 outcome per resident | 100,000 IQD orders | Cost-of-living orders |
 | --- | ---: | ---: |
-| Illustrative monthly claim per resident in IQD | 100,000 | 100,000 |
-| New IQD per resident per month | 13,421 | 24,889 |
-| Purchasing power of new IQD at opening prices | 13,405 | 23,662 |
-| IQD paid under the earlier revenue rule for comparison | 4,802 | 10,554 |
-| Estimated monthly need after usable services in the production model | 208,370 | 222,667 |
+| Average monthly digital IQD received | 100,000 | 173,836 |
+| Purchasing power at opening prices, IQD | 76,186 | 126,265 |
+| Average monthly need after services, IQD | 273,135 | 285,494 |
+| Annual household purchases from all sources, 2024 USD | $3,339 | $3,800 |
+| Living costs covered without wages or dividends | 41.67% | 63.88% |
 
-In 2050 the issuer creates **19.26 trillion IQD** for additional domestic deliveries. The Treasury retires 9.20 trillion IQD and suppliers retire 6.26 trillion from returning local receipts. The year closes with 107.50 trillion IQD outstanding. Services and current credits cover **19.71%** of modelled living costs without earnings or dividends. The circulation limit binds in all twelve months. Removing it increases the payment to 99,064 IQD but buys only 80,155 IQD at opening prices. [Trace the money, prices and delivery limits](national/SETTLEMENT.md#what-changes-the-result).
+**Filling a 100,000 IQD order still leaves most living costs uncovered.** With orders tied to the basket, producers face another $49.12bn of unmet annual demand at opening prices in 2050. The model identifies which goods and services are short and directs available tooling toward them. [Trace deliveries, investment, prices and savings](national/SETTLEMENT.md#what-changes-the-result).
 
 These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) operate separately. The project confers no authority to issue currency or make payments.
 
@@ -53,7 +55,7 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 
 يقترح مشروع «الختم الأسطواني» إصدار دنانير عراقية رقمية جديدة عند تسليم سلع وخدمات محلية إضافية يختارها السكان. يُضاف المبلغ إلى حساب المقيم ويُسدّد للمورّد في العملية نفسها. ولا يُحتسب المنتج المدفوع ثمنه من قبل مرة ثانية. تبقى حصيلة الصادرات بالعملة الأجنبية منفصلة لتمويل الآلات والمدخلات المستوردة.
 
-في المسار الافتراضي، ينخفض عدد الولادات بنسبة ١٪ سنوياً. يبلغ متوسط الإصدار الشهري للفرد ١٣٬٤٢١ ديناراً عام ٢٠٣٠ و٢٤٬٨٨٩ ديناراً عام ٢٠٥٠. وتعادل الدفعة الأخيرة ٢٣٬٦٦٢ ديناراً بأسعار البداية. وتبلغ الحاجة الشهرية بعد الخدمات نحو ٢٢٢٬٦٦٧ ديناراً في عام ٢٠٥٠. وتغطي الخدمات والإصدار معاً نحو ١٩٫٧١٪ من كلفة المعيشة من دون أجور أو أرباح موزّعة. ويبلغ الرصيد القائم من الإصدار الجديد نحو ١٠٧٫٥٠ تريليون دينار بنهاية ذلك العام. تعتمد المحاكاة على افتراضات بشأن الأسعار والادخار وإعادة التداول، ولا تثبت استقرار الأسعار أو وصول الخدمات إلى الجميع.
+في مسار ينخفض فيه عدد الولادات بنسبة ١٪ سنوياً، يستطيع المنتجون عام ٢٠٥٠ تلبية طلبات بقيمة ١٠٠ ألف دينار شهرياً لكل مقيم. ومع الخدمات المتاحة، يغطي هذا المبلغ نحو ٤١٫٦٧٪ من تكاليف المعيشة من دون أجر أو أرباح موزّعة. وعند ربط الطلبات بتكلفة المعيشة بعد احتساب الخدمات، يبلغ متوسط الإصدار الشهري للفرد ١٧٣٬٨٣٦ ديناراً وترتفع التغطية إلى ٦٣٫٨٨٪. تُسجَّل المدّخرات في الحسابات ولا تُعطّل تلبية الطلبات الجديدة التي يستطيع المنتجون توفيرها. هذه نتائج محاكاة تعتمد على افتراضات بشأن الإنتاج والأسعار والادخار، ولا تثبت استقرار الأسعار أو وصول الخدمات إلى الجميع.
 
 [الموجز المؤسسي بالعربية](INSTITUTIONAL_BRIEF_AR.md)
 
@@ -66,6 +68,6 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html` and compare production-linked issue with Treasury funding, fixed prices, alternative circulation limits, tighter supply and withdrawals from savings. Select **Full national study** to trace the orders through ten household categories.
+Open `national/output/iraq/index.html` and select **Order the cost of living** to see the ten household categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
 
 [How gains reach residents](national/PROSPERITY.md) · [Scenario and replay guide](national/README.md) · [Earlier research and books](EARLIER_STUDIES.md)

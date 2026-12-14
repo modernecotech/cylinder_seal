@@ -152,7 +152,19 @@ class VentureSeasons(TestCase):
                     self.assertEqual(payment["recipient"], dest)
             if m["year"] == 2030 and m["month"] == 12:
                 self.assertAlmostEqual(m["exports_m"] - old["exports_m"], m["venture_exports_m"])
-                self.assertAlmostEqual(m["imports_m"] - old["imports_m"], m["venture_foreign_m"])
+                displaced = m["venture_reallocated_m"]
+                self.assertGreater(displaced, 0)
+                self.assertAlmostEqual(
+                    old["other_investment_m"] - m["other_investment_m"], displaced
+                )
+                self.assertAlmostEqual(
+                    m["imports_m"] - old["imports_m"],
+                    m["venture_foreign_m"] - displaced * m["machinery_share"],
+                )
+                self.assertAlmostEqual(
+                    old["idle_m"] + displaced * (1 - m["machinery_share"]),
+                    m["venture_running_m"] + m["venture_capital_m"] + m["idle_m"],
+                )
                 self.assertEqual(m["actual_purchases_m"], old["actual_purchases_m"])
                 self.assertEqual(m["guarantee_m"], old["guarantee_m"])
                 self.assertEqual(

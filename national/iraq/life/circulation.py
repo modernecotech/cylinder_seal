@@ -4,7 +4,6 @@ A tag is an allocation convention for fungible dinars. It never adds a second
 payment to the financial ledger. Only a payment back to the issuer retires IQD.
 """
 
-from collections import deque
 from math import exp, fsum, log
 
 from inputs.transition import require
@@ -14,7 +13,6 @@ class Circulation:
     def __init__(self):
         self.tagged = {}
         self.price = 1.0
-        self.sales = deque(maxlen=12)
         self.maintenance = 1.0
 
     @property
@@ -78,15 +76,6 @@ class Circulation:
             maintained_capacity=self.maintenance,
             ready_fraction=ready,
         )
-
-    def ceiling(self, rule, ordinary):
-        # The initial observation is the current ordinary sale. Subsequently
-        # use completed months only. New issue cannot lift its own ceiling.
-        mean = fsum(self.sales) / len(self.sales) if self.sales else ordinary
-        self.sales.append(ordinary)
-        if rule.stock_months is not None:
-            return ordinary, rule.stock_months
-        return mean, rule.turnover_months if rule.responsive else None
 
     def close(self, row, rule, orders, delivered):
         # Retail quotes for NEXT month respond to funded orders only. An

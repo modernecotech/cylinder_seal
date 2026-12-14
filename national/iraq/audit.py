@@ -289,6 +289,50 @@ def _living(row, basket):
         raise ValueError("Invalid provision measure")
 
 
+def verify_deliveries(rows, months, previous, year):
+    """Rebuild every sale from orders, plant mix and the actual monthly quote."""
+    for key in ("supply_share", "order_share", "next_supply_share"):
+        equal(key, sum(_number(r, key) for r in rows), 1)
+    supply = [_number(r, "supply_share") for r in rows]
+    demand = [_number(r, "order_share") for r in rows]
+    if min(*demand, *supply) < 0:
+        raise ValueError("Negative delivery share")
+    for actual, expected in zip(supply, previous, strict=True):
+        equal("commissioned mix", actual, expected)
+    orders = real_orders = 0
+    nominal = [0.0] * len(rows)
+    real = nominal.copy()
+    for m in months:
+        price = _number(m, "retail_price")
+        if price <= 0:
+            raise ValueError("Invalid delivery quote")
+        due = _number(m, "guarantee_due_m") * _number(m, "production_mode")
+        ready = _number(m, "ready_local_m")
+        orders += due / 1000
+        real_orders += due / (price * 1000)
+        sale = 0
+        for i, share in enumerate(demand):
+            value = min(share * due, supply[i] * ready * price)
+            nominal[i] += value / 1000
+            real[i] += value / (price * 1000)
+            sale += value
+        equal("all matched orders settled", sale, _number(m, "issued_m"))
+    capacity = _number(year, "domestic_capacity_bn")
+    gap = max(0, real_orders - sum(real))
+    tools = min(gap, capacity, max(0, _number(year, "tooling_bn") - _number(year, "plant_paid_bn")))
+    for i, row in enumerate(rows):
+        missing = max(0, real_orders * demand[i] - real[i])
+        equal("household claim", orders * demand[i], _number(row, "resident_order_bn"))
+        equal("single issue", nominal[i], _number(row, "issued_for_delivery_bn"))
+        equal("unmet orders", orders * demand[i] - nominal[i], _number(row, "unavailable_bn"))
+        equal("purchases at opening prices", real[i], _number(row, "real_delivery_bn"))
+        equal("shortage at opening prices", missing, _number(row, "real_shortage_bn"))
+        target = missing / gap if gap else 0
+        equal("paid tooling", tools * target, _number(row, "targeted_tooling_bn"))
+        delta = (target - supply[i]) * tools / capacity if capacity else 0
+        equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
+
+
 def audit(folder):
     """Re-open the generated files. Detect missing cases as well as bad arithmetic."""
     from . import DESIGN, PLANS, FUTURES, possibilities
@@ -334,7 +378,12 @@ def audit(folder):
     months = _unique(_read(folder, "settlements.csv"), base + ("month",))
     _expected(months, product(PATHS, TESTS, years[1:], map(str, range(1, 13))), "settlement")
     _expected(matched, product(PATHS, TESTS, years[1:]), "matched programmes")
-    from .overview import DOMESTIC, PROGRAMME, vector
+    from .overview import DOMESTIC, PROGRAMME, vector, volumes
+    from .life.catalogue import DESIGN as life_design
+
+    items = life_design["householdTypes"]
+    deliveries = _unique(_read(folder, "household_orders.csv"), base + ("category",))
+    _expected(deliveries, product(PATHS, TESTS, years[1:], items), "household orders")
 
     page = (folder / "index.html").read_text(encoding="utf-8")
     compact = json.loads(
@@ -342,6 +391,8 @@ def audit(folder):
     )
     if compact["keys"] != DOMESTIC + PROGRAMME:
         raise ValueError("Overview columns changed")
+    if compact["categories"] != items:
+        raise ValueError("Overview household categories changed")
     for (path, experiment, year), r in matched.items():
         if compact["paths"][path + "/" + experiment][int(year) - 2027] != vector(
             rows[path, experiment, year], r
@@ -353,6 +404,19 @@ def audit(folder):
             "matched population", people, float(rows[path, experiment, year]["residents_m"]) * 1e6
         )
         history = [months[path, experiment, year, str(i)] for i in range(1, 13)]
+        categories = [deliveries[path, experiment, year, k] for k in items]
+        if compact["orders"]["/".join((path, experiment, year))] != [
+            volumes(v) for v in categories
+        ]:
+            raise ValueError("Overview differs from household orders")
+        if year == "2027":
+            mix = [v / 100 for v in life_design["shares"]["household_start"]]
+        else:
+            mix = [
+                float(deliveries[path, experiment, str(int(year) - 1), k]["next_supply_share"])
+                for k in items
+            ]
+        verify_deliveries(categories, history, mix, rows[path, experiment, year])
         previous = matched.get((path, experiment, str(int(year) - 1)), {})
         opening = rows[path, experiment, str(int(year) - 1)]
         verify_settlement(
@@ -465,6 +529,7 @@ def audit(folder):
         "prices.csv",
         "matched.csv",
         "settlements.csv",
+        "household_orders.csv",
         "national.json",
     ):
         if sha256((folder / file).read_bytes()).hexdigest() != manifest[file]:
@@ -476,6 +541,7 @@ def audit(folder):
         infeasible_cases=len(failed),
         matched_years=len(matched),
         settled_months=len(months),
+        household_orders=len(deliveries),
         venture_seasons=len(seasons),
         orders=len(orders),
         physical_years=len(physical),
@@ -533,13 +599,11 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         equal("collected revenue", n("revenue_m"), n("oil_m") + n("tax_m") + n("lease_m"))
         equal("opening IQD liability", n("issue_open_m"), stock)
         created, retired = n("issued_m"), n("retired_m")
-        mode, capped = n("production_mode"), n("limit_active")
-        if mode not in (0, 1) or capped not in (0, 1):
+        mode = n("production_mode")
+        if mode not in (0, 1):
             raise ValueError("Unknown currency rule")
         if mode and (n("treasury_credit_m") or n("guarantee_catchup_m")):
             raise ValueError("Mixed Treasury and production credit")
-        if not mode and capped:
-            raise ValueError("Treasury payments cannot create issuer liabilities")
         ordinary_bills = (
             n("obligations_m")
             - n("public_retired_m")
@@ -620,6 +684,26 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             ):
                 raise ValueError("Unqualified supply")
         equal("next price", price, n("next_retail_price"))
+        extra = n("sales_investment_m")
+        kit = n("machinery_share")
+        rate = n("investment_rate")
+        if not (0 < kit < 1 and 0 <= rate < 1):
+            raise ValueError("Invalid capital terms")
+        equal("machinery on new sales", n("sales_machinery_m"), extra * kit)
+        if (
+            min(
+                extra,
+                n("other_investment_m") - extra,
+                n("venture_reallocated_m"),
+                n("venture_running_m")
+                + n("venture_capital_m")
+                - (1 - kit) * n("venture_reallocated_m"),
+                n("capital_imports_m") + float(m.get("local_capital_saving_m", 0)) - extra * kit,
+                rate * n("additional_local_m") / (1 - rate * (1 - kit)) - extra,
+            )
+            < -1e-6
+        ):
+            raise ValueError("Unfunded investment from resident sales")
         equal(
             "ready supply",
             n("ready_local_m"),
@@ -630,22 +714,15 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
+                + (extra - n("venture_reallocated_m")) * (1 - kit)
             ),
-        )
-        equal(
-            "turnover ceiling",
-            n("issue_limit_m"),
-            n("turnover_base_m") * n("ceiling_months") if capped else 0,
         )
         equal("credit sources", n("guarantee_m"), created + n("treasury_credit_m"))
         equal("single delivery", created, n("additional_local_m") * n("retail_price"))
         equal("local sales", n("home_delivered_m"), n("ordinary_local_m") + n("additional_local_m"))
         orders = mode * n("guarantee_due_m")
-        matched = n("matched_local_m")
-        equal("physical orders", orders, matched + n("physical_gap_m"))
-        equal("circulation limit", matched, created + n("circulation_gap_m"))
-        expected = min(matched, max(0, n("issue_limit_m") - stock + retired)) if capped else matched
-        equal("issued on delivery", created, expected)
+        equal("delivered orders", orders, created + n("physical_gap_m"))
+        equal("unmet volume", n("physical_gap_m"), n("real_shortage_m") * n("retail_price"))
         if (
             min(
                 created,
@@ -658,13 +735,13 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 n("actual_purchases_m") - created - n("savings_spent_m"),
                 n("retirement_room_m"),
                 n("physical_gap_m"),
-                n("circulation_gap_m"),
-                n("ready_local_m") - matched,
+                n("ready_local_m") - n("additional_local_m"),
                 n("private_use_m") - n("home_delivered_m"),
                 n("idle_m")
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
+                + (extra - n("venture_reallocated_m")) * (1 - kit)
                 - n("ready_local_m"),
             )
             < -1e-6
@@ -738,6 +815,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         ("household_bn", "private_use_m"),
         ("public_bn", "public_use_m"),
         ("investment_bn", "investment_m"),
+        ("sales_investment_bn", "sales_investment_m"),
+        ("sales_machinery_bn", "sales_machinery_m"),
         ("issued_bn", "issued_m"),
         ("real_issue_bn", "additional_local_m"),
         ("nominal_purchases_bn", "actual_purchases_m"),
@@ -757,6 +836,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         ("fx", "imports_m"),
         ("denied_m", "denied_m"),
         ("investment_m", "investment_m"),
+        ("sales_investment_m", "sales_investment_m"),
+        ("sales_machinery_m", "sales_machinery_m"),
         ("va", "goods_and_services_va_m"),
         ("issued_m", "issued_m"),
         ("tracked_spent_m", "tracked_spent_m"),
@@ -767,7 +848,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         ("savings_spent_m", "savings_spent_m"),
         ("retired_m", "retired_m"),
         ("physical_gap_m", "physical_gap_m"),
-        ("circulation_gap_m", "circulation_gap_m"),
+        ("real_shortage_m", "real_shortage_m"),
         ("treasury_credit_m", "treasury_credit_m"),
         ("guarantee_paid_m", "guarantee_m"),
         ("guarantee_due_m", "guarantee_due_m"),
@@ -776,20 +857,6 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         equal(field, _number(annual, field), total(key))
     equal("issuer stock", _number(annual, "issue_stock_m"), stock)
     equal("average readiness", _number(annual, "ready_fraction"), total("ready_fraction") / 12)
-    equal(
-        "constrained months",
-        _number(annual, "constrained_months"),
-        sum(_number(r, "circulation_gap_m") > 1e-7 for r in months),
-    )
-    equal(
-        "overhang months",
-        _number(annual, "overhang_months"),
-        sum(
-            _number(r, "limit_active")
-            and _number(r, "issue_stock_m") > _number(r, "issue_limit_m") + 1e-7
-            for r in months
-        ),
-    )
     equal("retail price", _number(annual, "retail_index"), price)
     equal("annual inflation", _number(annual, "inflation"), price / first_price - 1)
     equal("annual savings", _number(annual, "tracked_saved_m"), saved)

@@ -345,14 +345,15 @@
           ["Net issue this year", m.issued_m - m.retired_m],
           ["Outstanding at year end", m.issue_stock_m],
           ["Orders unmatched by available supply", m.physical_gap_m],
-          ["Orders held by optional circulation limit", m.circulation_gap_m],
           ["Paid from the ordinary budget", m.treasury_credit_m],
           ["Extra orders against old savings", m.savings_orders_m],
           ["Of those, paid on delivery", m.savings_spent_m],
         ].map(([label, v]) => [label, (v * 0.0013).toFixed(3)])) +
-        '<p class="sub">New IQD enters resident wallets and pays for the corresponding local goods and services once. Retail prices changed by ' + pct(m.inflation) + ' over the year. The price index closed at ' + m.retail_index.toFixed(3) + ' relative to opening prices of 1. The circulation ceiling constrained ' + m.constrained_months + ' months. Payroll reuse and spending are transfers of existing money. The dollar display setting does not change the retail calculation.</p>' +
-        '<h3>How much did the Treasury collect?</h3>' +
+        '<p class="sub">New IQD enters resident wallets and pays for the corresponding local goods and services once. Retail prices changed by ' + pct(m.inflation) + ' over the year. The price index closed at ' + m.retail_index.toFixed(3) + ' relative to opening prices of 1. Every additional order with matching supply settles at the current quote. Payroll reuse and spending are transfers of existing money. The dollar display setting does not change the retail calculation.</p>' +
+        '<h3>What did producers invest and the Treasury collect?</h3>' +
         list(["Annual account", usd], [
+          ["Investment from additional household sales", bn(m.sales_investment_m / 1000)],
+          ["Of which imported machinery", bn(m.sales_machinery_m / 1000)],
           ["Gross crude sales", bn(y.oil_bn)], ["Oil costs", bn(m.oil_cost_m / 1000)],
           ["Oil receipts collected by Treasury", bn(m.oil_receipts_m / 1000)],
           ["Oil receipts due next January", bn(m.oil_due_m / 1000)],
@@ -516,12 +517,12 @@
           bn(y.public_bn) +
           ". Ordinary purchases use assumed shares. New digital IQD follows the domestic orders matched below, within these totals.</p>" +
           "<details open><summary>What residents ordered with new digital IQD</summary>" +
-          list(["Household category", "Requested", "Issued", "Unavailable", "Circulation limit", "Tooling", "Real delivery"],
-            record.domestic_orders.map(([requested, issued, unavailable, tools, real], j) => [
+          list(["Household category", "Requested", "Issued", "Unfilled", "Real delivery", "Real shortage", "Tooling"],
+            record.domestic_orders.map(([requested, issued, unavailable, tools, real, missing], j) => [
               esc(design.householdTypes[j]), bn(requested), bn(issued), bn(unavailable),
-              bn(Math.max(0, requested - issued - unavailable)), bn(tools), bn(real)
+              bn(real), bn(missing), bn(tools)
             ])) +
-          "<p class='sub'>The first four amounts are order budgets. Real delivery removes the simulated retail price change. All amounts follow the selected reporting basis. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
+          "<p class='sub'>The first three amounts are order budgets. Real delivery and real shortage remove the simulated retail price change. All amounts follow the selected reporting basis. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
           "<details><summary>Explore ten household and five public spending categories</summary>" +
           list(
             ["Payer", "Use", "Annual", "Per resident"],

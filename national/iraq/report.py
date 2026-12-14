@@ -30,9 +30,9 @@ FIELDS = """year population service_funded service_powered service_unfunded_m se
  equipment_local equipment_price equipment_saving_m equipment_renewal_m equipment_idle
  equipment_rival active_capital_m capital_per_person repaired clearances places
  food_saved cultural_visits paid_care_places bill_relief fees
-constrained_months overhang_months retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
+ retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
 tracked_wages_m outside_stock_m merchant_retired_m public_retired_m
-issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m circulation_gap_m
+issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
 guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
 living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
 cash_failed_people cash_failed_households access_unknown_people access_unknown_households
@@ -125,6 +125,8 @@ def build(jobs, folder=OUTPUT):
             "prices.csv",
             "matched.csv",
             "settlements.csv",
+            "household_orders.csv",
+            "household_orders.csv",
             "national.json",
         )
     }

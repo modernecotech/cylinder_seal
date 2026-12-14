@@ -1,7 +1,7 @@
 """Seasonal venture orders. One row per team per December, all prices in 2024 USD.
 
 The order book uses expected numbers of customers. It spends retained producer
-cash and spare capacity after ordinary orders. Only the ledger boundary uses
+cash and available plant after household orders. Only the ledger boundary uses
 millions. A customer's licence and optional products have separate prices.
 """
 
@@ -146,7 +146,7 @@ class Portfolio:
         return amount
 
     def season(self, year, pay, room, funds, fx, parents, collection, levy, quality, strict):
-        """Clear a season against unused USD-equivalent plant and opening liquidity."""
+        """Clear a season against available USD-equivalent plant and opening liquidity."""
         c = self.rule
         slots, budget = c.slots, c.trial_budget
 

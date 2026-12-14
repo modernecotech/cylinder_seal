@@ -146,24 +146,31 @@ const { chromium } = require("playwright"),
     for (const width of [320, 390, 800, 1280]) {
       await p.setViewportSize({ width, height: 910 });
       await p.click('[data-rule="transition"]');
-      assert.equal(await p.innerText("#guarantee"), "24,889");
-      assert.match(await p.innerText("#prices"), /23,662 IQD/);
-      assert.match(await p.innerText("#holders"), /91\.49 tn/);
-      await p.click('[data-rule="uncapped"]');
-      assert.equal(await p.innerText("#guarantee"), "99,064");
-      assert.match(await p.innerText("#prices"), /80,155 IQD/);
+      assert.equal(await p.innerText("#guarantee"), "100,000");
+      assert.match(await p.innerText("#prices"), /76,186 IQD/);
+      assert.match(await p.innerText("#holders"), /90\.03 tn/);
+      assert.match(await p.innerText("#growth"), /28\.15bn/);
+      assert.equal(await p.locator("#categories tr").count(), 10);
+      await p.click("#basketCase");
+      assert.equal(await p.inputValue("#economicCase"), "living");
+      assert.equal(await p.innerText("#guarantee"), "173,836");
+      assert.match(await p.innerText("#prices"), /126,265 IQD/);
+      assert.match(await p.innerText("#shortage"), /culture, outings, sports/);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+      await p.click('[data-rule="prior"]');
+      assert.equal(await p.innerText("#guarantee"), "99,939");
       await p.click('[data-rule="fixed"]');
       assert.equal(await p.innerText("#guarantee"), "48,248");
       assert.match(await p.innerText("#issuer"), /254\.43 tn/);
       await p.click('[data-rule="drawdown"]');
-      assert.equal(await p.innerText("#guarantee"), "56,011");
-      assert.match(await p.innerText("#issuer"), /48\.14 tn/);
+      assert.equal(await p.innerText("#guarantee"), "98,763");
+      assert.match(await p.innerText("#issuer"), /45\.65 tn/);
       await p.click('[data-rule="treasury"]');
       assert.equal(await p.innerText("#guarantee"), "10,554");
       await p.selectOption("#economicCase", "transition");
-      const before = await p.innerText("#guarantee");
+      const before = await p.innerText("#prices");
       await p.click('[data-case="lease"]');
-      assert.notEqual(await p.innerText("#guarantee"), before);
+      assert.notEqual(await p.innerText("#prices"), before);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
     }
     await p.selectOption("#populationCase", "flat");
@@ -177,7 +184,7 @@ const { chromium } = require("playwright"),
     await p.selectOption("#populationCase", "fall1");
     await p.selectOption("#economicCase", "transition");
     await p.fill("#lifeYear", "2050");
-    assert.match(await p.innerText("#purchasingPower"), /107\.505/);
+    assert.match(await p.innerText("#purchasingPower"), /991\.929/);
     assert.match(await p.innerText("#householdUses"), /Tooling/);
     for (const width of [320, 390, 800, 1280]) {
       await p.setViewportSize({ width, height: 910 });

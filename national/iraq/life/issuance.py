@@ -5,7 +5,7 @@ ledger. The transaction writer also records IQD. There is no conversion of
 issuer liabilities into the external settlement account.
 """
 
-from math import fsum
+from math import fsum, isfinite
 
 from .catalogue import DESIGN, N, mix
 
@@ -33,6 +33,7 @@ class Issuer:
         self.real = [0.0] * len(self.wants)
         self.ordered = [0.0] * len(self.wants)
         self.short = [0.0] * len(self.wants)
+        self.real_short = [0.0] * len(self.wants)
 
     def clear(self, month, policy, pay, row, spare, ordinary):
         # One aggregated delivery batch per month. A retry cannot create
@@ -46,31 +47,26 @@ class Issuer:
         # for items deliverable locally with inputs already available this month.
         active = policy.issue_mode == "production"
         orders = row["guarantee_due_m"] if active else 0.0
-        price = row.get("retail_price", 1)
-        fraction = row.get(
-            "ready_fraction", policy.ready_share if policy.ready_share is not None else 0.5
-        )
+        price = row["retail_price"]
+        fraction = row["ready_fraction"]
+        if not isfinite(price) or price <= 0 or not 0 <= fraction <= 1:
+            raise ValueError("Invalid delivery quote or readiness")
         ready = max(0.0, spare) * fraction if active else 0.0
         offers = []
+        # Compare quantities at the same quote. Price changes affect how much
+        # the order buys. They cannot turn an unsold unit into a delivery.
         for i, (weight, supply) in enumerate(zip(self.wants, self.supply, strict=True)):
             wanted = orders * weight
-            offer = min(wanted, ready * supply)
+            offer = min(wanted, ready * supply * price)
             self.ordered[i] += wanted / 1000
             self.short[i] += (wanted - offer) / 1000
+            self.real_short[i] += (wanted - offer) / (1000 * price)
+            self.settled[i] += offer / 1000
+            self.real[i] += offer / (1000 * price)
             offers.append(offer)
-        matched = fsum(offers)
+        issue = fsum(offers)
         opening = self.stock
         returned = row["retired_m"]
-        # An adjustable liquidity assumption, not a measured money multiplier.
-        # Count each ordinary local sale once. A new issue cannot raise its own limit.
-        months = row.get("ceiling_months", policy.stock_months)
-        capped = active and months is not None and months >= 0
-        limit = row.get("turnover_base_m", ordinary) * months if capped else 0.0
-        issue = min(matched, max(0.0, limit - (opening - returned))) if capped else matched
-        scale = issue / matched if matched else 0.0
-        for i, offer in enumerate(offers):
-            self.settled[i] += offer * scale / 1000
-            self.real[i] += offer * scale / (1000 * price)
         # Credit and purchase are simultaneous in the monthly model. An
         # unsuccessful or imported order cannot release a free-standing credit.
         pay("digital IQD issue", "IQD issuer", "households", issue)
@@ -80,31 +76,29 @@ class Issuer:
         row.update(
             issue_open_m=opening,
             issue_stock_m=self.stock,
-            issue_limit_m=limit,
-            limit_active=int(capped),
             production_mode=int(active),
             ready_local_m=ready,
-            matched_local_m=matched,
             issued_m=issue,
             additional_local_m=issue / price,
             ordinary_local_m=ordinary,
-            physical_gap_m=max(0.0, orders - matched),
-            circulation_gap_m=max(0.0, matched - issue),
+            physical_gap_m=max(0.0, orders - issue),
+            real_shortage_m=max(0.0, orders - issue) / price,
         )
         return issue
 
     def close_year(self, tooling, capacity, uses):
         # Only paid, uncommitted tooling can adapt the mix for next year.
         # This redistributes existing capability. It never creates more plant.
-        gap = fsum(self.short)
+        gap = fsum(self.real_short)
         allocated = min(max(0, tooling), gap, capacity)
         fraction = allocated / capacity if capacity > 0 else 0
         categories = [r for r in uses if r["payer"] == "household"]
-        for i, (row, need) in enumerate(zip(categories, self.short, strict=True)):
+        for i, (row, need) in enumerate(zip(categories, self.real_short, strict=True)):
             share = need / gap if gap else 0.0
             old = self.supply[i]
             self.supply[i] = mix(old, share, fraction)
             row.update(
+                order_share=self.wants[i],
                 supply_share=old,
                 targeted_tooling_bn=allocated * share,
                 next_supply_share=self.supply[i],

@@ -12,11 +12,11 @@ TESTS = {
     "transition": ("Digital IQD for domestic goods and services", {}),
     "flatprices": ("Keep retail prices fixed under the new rules", {}),
     "fixed": ("Replay fixed prices and 50% ready supply", {}),
-    "uncapped": ("Responsive prices without a stock ceiling", {}),
+    "living": ("Order the cost of living after services", {}),
     "noreturn": ("No supplier redemption", {}),
     "stress": ("Withdraw savings with tight domestic supply", {}),
     "treasury": ("Earlier revenue-funded rule", {}),
-    "liquidity": ("Limit outstanding issue to three months of ordinary local sales", {}),
+    "prior": ("Exclude new resident sales from investment plans", {}),
     "drawdown": ("Spend 2% of available savings monthly from 2040", {}),
     "limited": ("Only 25% of spare capacity can fill orders", {}),
     "ordinary": ("Producer ownership of export assets", {}),
@@ -61,11 +61,11 @@ OPTIONS = {
     "lease": dict(policy=dict(tenure="lease")),
     "fixed": dict(policy=dict(monetary_rule="fixed")),
     "flatprices": dict(policy=dict(price_response=0)),
-    "uncapped": dict(policy=dict(turnover_months=None)),
+    "living": dict(policy=dict(monthly_iqd=None)),
     "noreturn": dict(policy=dict(return_share=0)),
     "stress": dict(policy=dict(savings_rate=0.02, ready_share=0.25)),
     "treasury": dict(policy=dict(issue_mode="treasury")),
-    "liquidity": dict(policy=dict(stock_months=3)),
+    "prior": dict(policy=dict(invest_sales=False)),
     "drawdown": dict(policy=dict(savings_rate=0.02, savings_from=2040)),
     "limited": dict(policy=dict(ready_share=0.25)),
     "creation": dict(ventures={}),
@@ -94,12 +94,13 @@ private_use_m public_use_m investment_m goods_and_services_va_m guarantee_due_m 
 guarantee_gap_m guarantee_arrears_m guarantee_catchup_m required_m living_gap_m
 retail_price next_retail_price responsive capacity_use rationed_share ordinary_orders_m ordinary_filled_m
 tracked_open_m tracked_wages_m tracked_spent_m tracked_saved_m local_return_m outside_stock_m
-public_retired_m merchant_retired_m turnover_base_m ceiling_months actual_purchases_m savings_m
+public_retired_m merchant_retired_m actual_purchases_m savings_m
 ready_fraction staff_capacity input_capacity maintained_capacity normal_use price_response price_reversion
 payroll_share return_share sales_tax_rate
 issue_open_m issue_stock_m issued_m retired_m retirement_room_m opening_arrears_m treasury_credit_m ready_local_m
-matched_local_m additional_local_m ordinary_local_m physical_gap_m circulation_gap_m
-issue_limit_m limit_active production_mode opening_wallet_m savings_orders_m savings_spent_m
+additional_local_m ordinary_local_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
+production_mode opening_wallet_m savings_orders_m savings_spent_m
+other_investment_m venture_reallocated_m investment_rate machinery_share
 domestic_capacity_m home_delivered_m idle_m capital_imports_m service_imports_m salary_m
 venture_exports_m venture_foreign_m venture_capital_m venture_trial_m venture_research_m venture_running_m
 venture_creator_paid_m venture_creator_due_m venture_tax_paid_m venture_tax_due_m venture_reserve_m""".split()
@@ -115,6 +116,7 @@ def build(folder, write_csv):
     rows = []
     matched = []
     months = []
+    deliveries = []
     output = []
     seasons = []
     comparisons = {}
@@ -157,6 +159,10 @@ def build(folder, write_csv):
                 months.append(labels | {k: m[k] for k in MONTH_FIELDS})
             for y, assets, flows, uses, activities, opportunities, _ in years:
                 rows.append(labels | dict(currency="2024 USD") | y)
+                if y["year"] > 2026:
+                    deliveries.extend(
+                        labels | {"year": y["year"]} | v for v in uses if v["payer"] == "household"
+                    )
                 if test == "transition":
                     records.append({k: y[k] for k in FIELDS})
                 # One exposure per parent product. Atlas rows can share it.
@@ -185,6 +191,7 @@ def build(folder, write_csv):
                                 v["unavailable_bn"],
                                 v["targeted_tooling_bn"],
                                 v["real_delivery_bn"],
+                                v["real_shortage_bn"],
                             ]
                             for v in uses
                             if v["payer"] == "household"
@@ -218,6 +225,7 @@ def build(folder, write_csv):
     write_csv(folder / "prices.csv", price_table(rows))
     write_csv(folder / "matched.csv", matched)
     write_csv(folder / "settlements.csv", months)
+    write_csv(folder / "household_orders.csv", deliveries)
     bridge = dict(
         schema="cylinder-seal/iraq/1", kind="illustrative", currency="2024 USD", cases=output
     )

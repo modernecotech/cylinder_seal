@@ -4,22 +4,26 @@ import csv
 import json
 from pathlib import Path
 
-from .life.publish import TESTS, OPTIONS, PATHS
+from .life.publish import TESTS, OPTIONS, PATHS, DESIGN
 
-DOMESTIC = """exports_bn annual_household_use_per_resident_usd remaining_gap annual_real_gdp_bn
+DOMESTIC = """domestic_capacity_bn exports_bn annual_household_use_per_resident_usd remaining_gap annual_real_gdp_bn
 food_rebate_bn export_margin_bn common_export_stock_bn producer_cash_bn
 closing_fx_bn resident_savings_bn household_bn nominal_purchases_bn""".split()
 PROGRAMME = """guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
-issued_m retired_m issue_stock_m physical_gap_m circulation_gap_m treasury_credit_m
+issued_m retired_m issue_stock_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m treasury_credit_m
 savings_orders_m savings_spent_m guarantee_due_m
 retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
-tracked_wages_m outside_stock_m merchant_retired_m public_retired_m constrained_months overhang_months
+tracked_wages_m outside_stock_m merchant_retired_m public_retired_m
 common_dividend_m lease_m distribution_usd guarantee_arrears_m voluntary_saving_m
 unmet_essentials_m worst_gap_iqd cash_failed_people access_unknown_people""".split()
 
 
 def vector(y, m):
     return [float(y[k]) for k in DOMESTIC] + [float(m[k]) for k in PROGRAMME]
+
+
+def volumes(row):
+    return [float(row[k]) for k in ("real_delivery_bn", "real_shortage_bn", "targeted_tooling_bn")]
 
 
 def render(folder):
@@ -34,7 +38,16 @@ def render(folder):
         if key != key2:
             raise ValueError("Out of order comparison")
         paths.setdefault("/".join(key[:2]), []).append(vector(y, m))
+    categories = DESIGN["householdTypes"]
+    orders = {}
+    for key, row in rows("household_orders.csv"):
+        series = orders.setdefault("/".join(key), [])
+        if row["category"] != categories[len(series)]:
+            raise ValueError("Out of order household categories")
+        series.append(volumes(row))
     data = dict(
+        categories=categories,
+        orders=orders,
         paths=paths,
         keys=DOMESTIC + PROGRAMME,
         demography={k: v["label"] for k, v in PATHS.items()},

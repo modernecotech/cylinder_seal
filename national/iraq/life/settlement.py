@@ -29,7 +29,6 @@ class Policy:
     issue_mode: str = "production"
     monetary_rule: str = "responsive"
     ready_share: float | None = None
-    turnover_months: float | None = 6
     payroll_share: float = 0.25
     return_share: float = 0.25
     input_dependency: float = 0.30
@@ -39,8 +38,8 @@ class Policy:
     order_mix: tuple | None = None
     savings_rate: float = 0
     savings_from: int = 2040
-    stock_months: float | None = None
-    monthly_iqd: int = 100000
+    monthly_iqd: int | None = 100000
+    invest_sales: bool = True
     choice_iqd: int = 20000
     imports: str = "transition"
     approved_markets: tuple = ()
@@ -69,7 +68,13 @@ class Policy:
         return self.monetary_rule == "responsive" and self.issue_mode == "production"
 
     def __post_init__(self):
-        for field in ("monthly_iqd", "choice_iqd", "care_cost_iqd", "supplement_iqd"):
+        require(type(self.invest_sales) is bool, "invalid investment rule")
+        if self.monthly_iqd is None:
+            require(self.issue_mode == "production", "basket orders need domestic delivery")
+            require(not self.supplement_iqd, "basket orders already include care")
+        else:
+            check(self.monthly_iqd, "monthly_iqd", 0, 1e9, integer=True)
+        for field in ("choice_iqd", "care_cost_iqd", "supplement_iqd"):
             check(getattr(self, field), field, 0, 1e9, integer=True)
         for field in ("oil_share", "sales_tax", "export_tax", "collection", "staff"):
             check(getattr(self, field), field, 0, 1)
@@ -95,8 +100,6 @@ class Policy:
             "price_reversion",
         ):
             check(getattr(self, k), k, 0, 1)
-        if self.turnover_months is not None:
-            check(self.turnover_months, "turnover months", 0, 120)
         if self.ready_share is not None:
             check(self.ready_share, "share deliverable locally", 0, 1)
         check(self.savings_rate, "monthly savings withdrawal share", 0, 1)
@@ -109,8 +112,6 @@ class Policy:
             )
             total = fsum(check(v, "order share", 0, 100) for v in self.order_mix)
             require(abs(total - 100) < 1e-9, "order percentages must sum to 100")
-        if self.stock_months is not None:
-            check(self.stock_months, "circulation allowance in months", 0, 120)
         check(self.care_share, "care share", 0, 0.5)
         check(self.remittance_lag, "remittance lag", 0, 1, integer=True)
         check(self.default_year, "default year", 2027, 2051, integer=True)
@@ -318,6 +319,8 @@ class Settlement:
             inventory_bn=0,
             opening_adjustment_bn=0,
             investment_bn=investment,
+            sales_investment_bn=annual("sales_investment_m"),
+            sales_machinery_bn=annual("sales_machinery_m"),
             programme_capital_bn=programme,
             upkeep_bn=self.upkeep / MONTH,
             renewal_paid_bn=renewal,
@@ -652,6 +655,9 @@ class Settlement:
             self.case["year"],
             self.money.price,
         )
+        if rule.monthly_iqd is None:
+            # Production orders are priced after usable services are known.
+            r["guarantee_due_m"] = self.residents.entitlement
         price = self.money.price
         demand = sum(requests) / price
         # Imported finished needs are bounded by orders, never by an automatic
@@ -695,12 +701,7 @@ class Settlement:
         r.update(
             self.money.availability(rule, paid_posts, self.offers, ordinary, cleared, local_order)
         )
-        turnover, months = self.money.ceiling(rule, home)
-        r.update(
-            turnover_base_m=turnover,
-            ceiling_months=months if months is not None else -1,
-            retail_price=price,
-        )
+        r["retail_price"] = price
 
         # Fund investment from actual retained sales. A domestic purchase
         # moves cash to builders, who return it to the consolidated producer
@@ -709,22 +710,18 @@ class Settlement:
         kit = mix(0.5, p.kit / 100, scale)
         value = public + purchases + capital + exports - protected - service_fx - cleared
         rate = mix(0.139, p.invest / 100, min(1, self.t / 6))
-        wanted = max(0, (rate * value - capital) / (1 - rate * (1 - kit)))
+
+        def investment_target(output):
+            return max(0, (rate * output - capital) / (1 - rate * (1 - kit)))
+
+        wanted = investment_target(value)
         # Reserve the tax on ordinary sales before allocating investment.
         # Withhold it once, together with tax on the new delivery below.
         funds = self.firm_cash + balances["firms"] - home * price * rule.sales_tax
         other = max(0, min(wanted, remaining / (1 - kit), (available - cleared) / kit, funds))
-        pay("capital order", "firms", "builders", other)
-        pay("domestic construction", "builders", "firms", other * (1 - kit))
-        pay("machinery imports", "builders", "external", other * kit)
-        capital_fx = machinery + kit * other
-        denied_kit = max(0, min(wanted, remaining / (1 - kit), funds) * kit - (available - cleared))
-        denied += denied_kit
-        use_fx = operations + service_fx + equipment_fx + cleared
-        imports = use_fx + external_cost + capital_fx
         idle = remaining - other * (1 - kit)
-        # Settle additional final consumption in the national accounts, once.
-        # Existing household, provider and investment uses have first claim.
+        # Committed investment has first use of inputs. Only delivered
+        # resident sales can enlarge the plan, after households are served.
         issue = self.issuer.clear(month, rule, pay, r, idle, home)
         real_issue = issue / price
         idle -= real_issue
@@ -757,13 +754,14 @@ class Settlement:
         # Annual customer contracts settle in December. Neither speculative
         # proceeds nor vacant slots can displace existing household orders.
         orders = []
+        flexible = max(0, other - self.upkeep)
         if self.portfolio and month == 12:
             orders = self.portfolio.season(
                 self.case["year"],
                 pay,
-                idle * 1e6,
-                (self.firm_cash + balances["firms"]) * 1e6,
-                (cash.fx + exports - imports) * 1e6,
+                max(0, idle + flexible * (1 - kit)) * 1e6,
+                max(0, self.firm_cash + balances["firms"] - other) * 1e6,
+                max(0, available - cleared - other * kit) * 1e6,
                 self.parent_sales,
                 self.collection,
                 rule.export_tax,
@@ -796,7 +794,38 @@ class Settlement:
         additional = amount("exports")
         foreign = amount("foreign")
         self.venture_tax = amount("tax")
-        imports += foreign
+        # A paid pilot can bid for a slot otherwise used by discretionary
+        # capital orders. Cancel the corresponding machine order as well.
+        # Household deliveries, programme contracts and FX commitments stand.
+        displacement = min(flexible, max(0, running + development - max(0, idle)) / (1 - kit))
+        other -= displacement
+        idle += displacement * (1 - kit) - running - development
+        extra = 0.0
+        if rule.responsive and rule.invest_sales:
+            revised = investment_target(value + real_issue)
+            funds = self.firm_cash + balances["firms"]
+            extra = max(
+                0,
+                min(
+                    revised - wanted,
+                    funds - other,
+                    idle / (1 - kit),
+                    (available - cleared - foreign) / kit - other,
+                ),
+            )
+            wanted = revised
+            other += extra
+            idle -= extra * (1 - kit)
+        pay("capital order", "firms", "builders", other)
+        pay("domestic construction", "builders", "firms", other * (1 - kit))
+        pay("machinery imports", "builders", "external", other * kit)
+        capital_fx = machinery + kit * other
+        room = max(0, remaining - real_issue - running - development)
+        denied += max(
+            0, min(wanted, room / (1 - kit), funds) * kit - (available - cleared - foreign)
+        )
+        use_fx = operations + service_fx + equipment_fx + cleared
+        imports = use_fx + external_cost + capital_fx + foreign
         exports += additional
         s["fx"] = max(0, cash.fx + exports - imports)
         free = balances["firms"] - cash.advance - f["draw"] / 12
@@ -841,6 +870,10 @@ class Settlement:
             household_imports_m=cleared,
             service_imports_m=service_fx,
             other_investment_m=other,
+            sales_investment_m=extra,
+            sales_machinery_m=extra * kit,
+            investment_rate=rate,
+            machinery_share=kit,
             investment_m=investment,
             programme_capital_m=capital,
             deferred_investment_m=wanted - other,
@@ -861,7 +894,8 @@ class Settlement:
             goods_and_services_va_m=va,
             domestic_capacity_m=self.plant,
             home_delivered_m=home,
-            idle_m=idle - running - development,
+            idle_m=idle,
+            venture_reallocated_m=displacement,
             actual_purchases_m=purchases * price,
             unfilled_orders_m=demand - purchases - rebate,
             household_gap_m=self.residents.cash_short + (demand - purchases - rebate) * price,

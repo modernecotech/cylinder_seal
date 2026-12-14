@@ -18,9 +18,19 @@ Open `national/output/iraq/create.html` to explore **What Iraq can create next**
 ## Read a household statement first
 
 1. In **Full national study** → **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
-2. Compare the responsive rule with a fixed-price replay, unchanged prices under the new rules, no ceiling, no supplier redemption, a three-month ceiling, withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
+2. Select **Order the cost of living** to test how much of the household basket can be delivered. Compare the 100,000 IQD example, the investment response, fixed prices, supplier redemption, savings withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
 3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes claims on programme assets and newly commissioned export lines. A claim can yield zero cash.
 4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
+
+## Compare investment with living costs
+
+From the repository root, run
+
+```sh
+python3 -B national/compare_investment.py --out national/output/investment.csv --html national/output/investment.html
+```
+
+Open the HTML file to compare all 66 settings of the existing export allocation control. Each setting runs the national model with cost-of-living orders under four conditions. Move the year slider, test savings withdrawals or tight supply and download any path’s terms. The [results and limitations](PROSPERITY.md#what-if-more-investment-stays-at-home) explain why complete monthly coverage can precede full delivery.
 
 ## Reproduce a path
 
@@ -33,7 +43,7 @@ python3 -B national --population recent --plan production --future oil-price --o
 python3 -B national --economy --terms national/iraq/life/example.json
 ```
 
-The first command exports 288 monthly settlements. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
+The first command exports 288 monthly settlements. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build records all ten categories in `household_orders.csv` and identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
 
 ## Current checks and historical replay
 

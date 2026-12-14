@@ -283,8 +283,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 ("real_delivery_bn", y["real_issue_bn"]),
                 ("unavailable_bn", sum(m["physical_gap_m"] for m, _ in settlement.months) / 1000),
                 (
-                    "circulation_gap_bn",
-                    sum(m["circulation_gap_m"] for m, _ in settlement.months) / 1000,
+                    "real_shortage_bn",
+                    sum(m["real_shortage_m"] for m, _ in settlement.months) / 1000,
                 ),
             ):
                 if not isclose(sum(row[label] for row in uses), amount, abs_tol=1e-7):

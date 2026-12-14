@@ -21,6 +21,7 @@ Run `python3 -B national` and then `python3 -B national --audit`. The [checker](
 | Domestic economy | 9,750 annual records across 390 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
 | Reporting prices | 29,250 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
 | Monthly programme | 6,720 programme years, 9,360 matched years and 112,320 published months | Issue, retirement, outstanding liabilities, household withdrawals, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
+| Household orders | 93,600 annual category records | Rebuild each monthly sale from the order mix, available capacity and retail quote. Trace real shortages into next year’s tooling. |
 | [Venture pilots](national/VENTURES.md) | 2,880 team seasons in four cases across ten populations | Invoices, write-offs, displaced sales, development reserves, research and monthly payment lags |
 | Investment orders | 34,560 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
 | Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
