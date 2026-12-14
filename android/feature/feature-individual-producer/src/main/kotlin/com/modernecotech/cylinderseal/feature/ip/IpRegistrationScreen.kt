@@ -23,6 +23,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Optional
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -49,7 +50,7 @@ data class IpRegistrationState(
 
 @HiltViewModel
 class IpRegistrationViewModel @Inject constructor(
-    private val api: IpRegistrationApi,
+    private val registration: Optional<IpRegistrationApi>,
 ) : ViewModel() {
     private val _state = MutableStateFlow(IpRegistrationState())
     val state: StateFlow<IpRegistrationState> = _state
@@ -82,6 +83,10 @@ class IpRegistrationViewModel @Inject constructor(
      */
     fun submit(userId: String) {
         val s = _state.value
+        if (!registration.isPresent || runCatching { java.util.UUID.fromString(userId) }.isFailure) {
+            _state.value = s.copy(error = "Producer registration requires a connected account.")
+            return
+        }
         val cat = s.category ?: return
         if (!s.attestationChecked) {
             _state.value = s.copy(error = "Attestation required")
@@ -97,7 +102,7 @@ class IpRegistrationViewModel @Inject constructor(
                 display_name = s.displayName,
                 attestation_text = ATTESTATION_TEXT_AR,
             )
-            api.register(req).fold(
+            registration.get().register(req).fold(
                 onSuccess = { resp ->
                     _state.value = _state.value.copy(
                         submitting = false,

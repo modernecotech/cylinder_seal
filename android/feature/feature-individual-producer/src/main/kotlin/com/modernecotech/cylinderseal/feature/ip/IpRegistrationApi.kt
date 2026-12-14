@@ -1,5 +1,9 @@
 package com.modernecotech.cylinderseal.feature.ip
 
+import dagger.BindsOptionalOf
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.Serializable
 
 /**
@@ -27,11 +31,14 @@ data class IpRegisterResponse(
     val ddpb_badge_ref: String,
 )
 
-/**
- * Minimal HTTP surface the ViewModel calls. The concrete implementation is
- * provided by `core-network`'s Ktor client (not included here to keep this
- * feature self-contained; wire-up happens in a DI module).
- */
+/** Registration requires an authenticated deployment and a real user UUID. */
 interface IpRegistrationApi {
     suspend fun register(req: IpRegisterRequest): Result<IpRegisterResponse>
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+interface ProducerApiModule {
+    @BindsOptionalOf
+    fun registrationApi(): IpRegistrationApi
 }
