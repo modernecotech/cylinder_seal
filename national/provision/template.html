@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can a life without wages afford? · Cylinder Seal</title>
+<style>
+:root{--ink:#173a36;--muted:#516760;--bg:#f7f5ec;--paper:#fffef8;--line:#d5dbcf;--green:#096b60;--mint:#68d6bb;--gold:#edb257;--clay:#ad4b32;--dark:#103e38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,.brand,.pair,nav,.keys,.legend,.sub{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font: bold 24px Georgia,serif;letter-spacing:-.7px}
+.eyebrow,th,.label{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}
+.eyebrow{color:var(--green)}
+nav{gap:22px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green);cursor:pointer}
+button{font-size:14px;font-weight:650;padding:9px 0;background:transparent;border:0;border-bottom:3px solid transparent}
+nav button[aria-pressed=true],button:hover{border-color:var(--green);color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.03em}
+h1{font-size:clamp(37px,4.2vw,61px);margin:14px 0 16px;max-width:18em}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:25px}
+p{max-width:72ch;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:4%;padding:36px 0 30px}
+.hero p{font-size:17px}
+.panel{padding:24px 26px;background:var(--dark);color:white;border-radius:14px;min-width:0}
+.panel p,.panel .label{color:#d1e6dc}
+.panel p{font-size:14px}
+.big{font-size:clamp(38px,4.5vw,61px);margin:8px 0 6px}
+.bar{display:flex;border-radius:3px;overflow:hidden;height:14px;background:#ffffff2b;margin:14px 0}
+.bar span{display:block}
+.a{background:var(--mint)}.b{background:var(--gold)}.c{background:#dc856c}.d{background:#f8f1d9}
+.legend{flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;background:#e7ede3;border-radius:12px;padding:18px 22px;margin-bottom:28px}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
+select{background:var(--paper);border:1px solid #b2c6b8;border-radius:6px;width:100%;padding:10px 7px;min-height:43px}
+input[type=range]{margin:0;width:100%;height:43px}
+.pair,.sub{justify-content:space-between;flex-wrap:wrap}
+.sub{margin:25px 0 12px;align-items:baseline}
+.sub p,small,.note,footer{font-size:13px;color:var(--muted)}
+.table{overflow-x:auto;background:var(--paper);border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-spacing:0;white-space:nowrap;text-align:right;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid #e5e6dc}
+th{letter-spacing:.65px;color:var(--muted);background:#f0f1e9}
+td:first-child,th:first-child{text-align:left;font-weight:650;position:sticky;left:0;background:var(--paper)}
+th:first-child{background:#f0f1e9}
+tr:last-child td{border-bottom:0}
+tr.active td{color:#07554d;background:#dff0e7}
+td strong{font-weight:750;color:var(--green)}
+.note{margin-top:10px;max-width:105ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:26px 0 16px}
+.split>div{min-width:0}
+.split p{font-size:15px;margin-top:10px}
+.strip{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 21px}
+.stat{font:32px Georgia,serif;margin:10px 0;color:var(--green)}
+details{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+summary{font-weight:650;cursor:pointer}details p{font-size:15px;margin:12px 0;max-width:96ch}
+footer{margin-top:32px;padding:15px 0 26px;border-top:1px solid var(--line)}
+.chart{width:100%;height:auto;display:block;margin-top:12px}
+#reset{font-size:13px;color:var(--green);padding:3px 0}
+@media(min-width:921px){.controls:has(#age){grid-template-columns:repeat(3,1fr)}}
+@media(max-width:920px){header{flex-direction:column;align-items:flex-start}nav{gap:10px 18px}.hero{grid-template-columns:1fr;gap:18px}h1{max-width:100%}.controls{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:560px){body{font-size:15px}.hero{padding:24px 0 18px}.hero p{font-size:15px}.panel,.controls{padding:16px}.controls{grid-template-columns:1fr;gap:12px}nav{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px 9px}nav button{text-align:left;font-size:13px}th,td{padding:10px;font-size:13px}th{font-size:10px}td:first-child,th:first-child{white-space:normal;min-width:108px;max-width:124px}.panel p{font-size:14px}.split{gap:16px}.sub{gap:8px}header{padding:15px 0}.strip{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 48 48" width="43" height="43" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#103e38"/><g stroke="#f4ca84" stroke-width="2" fill="none" stroke-linecap="round"><path d="M24 30V9m0 9L12 10m12 8 12-8M24 24 11 16m13 8 13-8M24 30 11 22m13 8 13-8M9 34q4-3 8 0t8 0 8 0 6 0M9 39q4-3 8 0t8 0 8 0 6 0"/></g></svg>
+Cylinder Seal</div>
+<nav aria-label="Experiments">
+<button data-view="iraq">01 &nbsp;Iraq</button>
+<button data-view="work">02 &nbsp;Work &amp; ownership</button>
+<button data-view="trade">03 &nbsp;Samawah</button>
+<button data-view="resources">04 &nbsp;Oil &amp; water</button>
+</nav>
+</header>
+<main>
+<noscript>Enable JavaScript to explore these saved comparisons.</noscript>
+<div class="hero">
+<div><div id="chapter" class="eyebrow"></div><h1 id="title"></h1><p id="intro"></p></div>
+<div id="summary" class="panel" aria-live="polite"></div>
+</div>
+<div id="controls" class="controls"></div>
+<div id="results"></div>
+<details><summary>How to read these figures</summary><div id="methods"></div></details>
+</main>
+<footer class="pair"><span>Cylinder Seal &nbsp; / &nbsp; Iraq · Illustrative comparisons · Each experiment has its own accounts</span><button id="reset">Reset this experiment</button></footer>
+<script>
+"use strict";
+const data=@@DATA@@;
+const design=data.design, by=id=>document.getElementById(id);
+const number=(n,digits=0)=>n.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const pct=(x,d=1)=>number(x*100,d)+"%", usd=(x,d=0)=>"$"+number(x,d);
+const million=x=>usd(x/1e6,2)+"m", iqd=x=>number(x/1e6,2)+"m";
+function row(table,...keys){
+  const values=table.data[keys.join("/")];
+  return Object.fromEntries(table.fields.map((f,i)=>[f,values[i]]));
+}
+function select(id,label,items,start){
+  return '<label>'+label+'<select id="'+id+'">'+Object.entries(items).map(([k,v])=>
+    '<option value="'+k+'"'+(k==start?' selected':'')+'>'+(v.name||v)+'</option>').join("")+'</select></label>';
+}
+const choices=(arr,fmt=String)=>Object.fromEntries(arr.map(v=>[v,fmt(v)]));
+function slider(id,label,min,max,step,start){
+  return '<label><span class="pair">'+label+'<output id="'+id+'Out"></output></span><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+start+'"></label>';
+}
+function value(id,fmt=number){
+  const v=+by(id).value;
+  if(by(id+"Out")) by(id+"Out").textContent=fmt(v);
+  return v;
+}
+function table(headers,rows,active){
+  return '<div class="table" tabindex="0"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join("")+
+    '</tr></thead><tbody>'+rows.map(([k,...cells])=>'<tr class="'+(k===active?'active':'')+'">'+
+      cells.map(c=>'<td>'+c+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+const sub=(title,info)=>'<div class="sub"><h2>'+title+'</h2><p>'+info+'</p></div>';
+const note=t=>'<p class="note">'+t+'</p>';
+function panel(label,amount,caption,parts=[]){
+  by("summary").innerHTML='<div class="label">'+label+'</div><div class="big">'+amount+'</div><p>'+caption+'</p>'+
+    (parts.length?'<div class="bar">'+parts.map(([c,s])=>'<span class="'+c+'" style="width:'+100*s+'%"></span>').join("")+
+      '</div><div class="legend">'+parts.map(([c,s,t])=>'<span><i class="'+c+'"></i>'+t+'</span>').join("")+'</div>':'');
+}
+const cover=r=>[['a',r.direct,'Services '+pct(r.direct,2)],['b',r.cash,'Cash '+pct(r.cash,2)]];
+function page(chapter,title,intro,controls,methods){
+  by("chapter").textContent=chapter;
+  by("title").textContent=title;
+  by("intro").textContent=intro;
+  by("controls").innerHTML=controls;
+  by("methods").innerHTML=methods.map(t=>'<p>'+t+'</p>').join("");
+}
+function chart(lines,labels,ceiling,description){
+  const x=i=>47+420*i/(labels.length-1), y=v=>150-130*v/ceiling;
+  const colors=['#086c60','#af4e32'];
+  return '<svg viewBox="0 0 498 184" class="chart" role="img" aria-label="'+description+'">'+
+    [0,ceiling/2,ceiling].map(v=>'<path d="M47 '+y(v)+'h420" stroke="#d1dacf"/><text x="40" y="'+(y(v)+4)+'" fill="#536963" text-anchor="end" font-size="13">'+pct(v,0)+'</text>').join("")+
+    labels.map((l,i)=>l?'<text x="'+x(i)+'" y="174" fill="#536963" text-anchor="middle" font-size="13">'+l+'</text>':'').join("")+
+    lines.map(([name,values],j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="3" points="'+values.map((v,i)=>x(i)+','+y(v)).join(" ")+'"/><circle cx="467" cy="'+y(values.at(-1))+'" r="4" fill="'+colors[j]+'"/>').join("")+
+    '</svg><div class="legend">'+lines.map(([name,values],j)=>'<span><i style="background:'+colors[j]+'"></i>'+name+' '+pct(values.at(-1),2)+'</span>').join("")+'</div>';
+}
+const national=design.national, eco=design.economy;
+function iraq(){
+  page("Iraq   /   National accounts   ·   2027–2051","How much of life can people afford without a job?",
+    "Compare what funded public services and equal cash distributions could cover for a resident with no wages or private assets. Each plan starts with the same technology, population and economic conditions.",
+    select("future","Conditions",national.futures,"central")+slider("year","Year",2027,2051,1,2051)+
+    select("credit","Service value credited",{"100":"Full estimate","50":"Half estimate","0":"Cash only"},100)+
+    select("plan","Focus on",national.plans,"purchase"),
+    ["The annual basket costs "+usd(national.annual_basket_usd_resident)+" per resident by assumption. This is a sensitivity test. Iraq’s household survey does not establish a minimum standard here.",
+     "Services are valued at the 2027 spending target per person multiplied by the model’s access index, capped at actual payments. Access already reflects funding, water and electricity. The estimate assumes equal access. Try half the estimated value or cash alone to see how sensitive the result is. It cannot establish delivery to an individual.",
+     "Cash includes only paid trust returns open to all residents. Employee distributions, wages, temporary wage protection and private holdings do not qualify. Cash can cover the remaining basket only if goods are available. The income column includes employment and uses incomplete household data.",
+     "Debt and arrears are national stocks. Net trade is annual exports less imports, excluding other external flows. Chosen and idle time are model estimates in hours per adult per week. Healthy hectares refer to one illustrative habitat site."]);
+  return ()=>{
+    const f=by("future").value, k=by("plan").value, year=value("year",String);
+    const get=(p,y=year)=>row(data.accounts,value("credit"),f,p,y);
+    const r=get(k), base=get("broad"), list=Object.entries(national.plans);
+    const years=Array.from({length:25},(_,i)=>2027+i), path=years.map(y=>get(k,y));
+    panel(national.plans[k]+" · "+year,pct(r.covered,2),
+      "of an assumed "+usd(national.annual_basket_usd_resident)+" annual basket. "+usd(r.services,2)+" in estimated services and "+usd(r.distribution,2)+" in cash.",cover(r));
+    const delta=r.debt_bn-base.debt_bn;
+    by("results").innerHTML=sub("Who can count on the returns?","Model USD per resident per year · "+year)+
+      table(["Plan","Services","Equal cash","Covered","Fund stake","Lower group income","Debt, $bn"],
+        list.map(([p,n])=>{const a=get(p);return [p,n,usd(a.services,2),usd(a.distribution,2),'<strong>'+pct(a.covered,2)+'</strong>',pct(a.share),usd(a.lower,2),number(a.debt_bn,2)]}),k)+
+      note("This is a proxy for access. Household income is incompletely measured. Employee trust payments reach members only. The temporary contract pays through 2042 and confers no title.")+
+      '<div class="split"><div class="strip"><h3>Coverage through 2051</h3>'+
+      chart([["Including cash",path.map(a=>a.covered)],["Services alone",path.map(a=>a.direct)]], years.map((y,i)=>i%6?"":y),Math.max(.2,Math.ceil(Math.max(...path.map(a=>a.covered))*10)/10),"Assumed basket coverage with and without trust cash, 2027 to 2051")+
+      '</div><div class="strip"><h3>What else changes?</h3><div class="stat">'+(delta<-.005?"−":delta>.005?"+":"")+usd(Math.abs(delta),2)+'bn</div>'+
+      '<p>Difference in outstanding public debt from private ownership in '+year+'. The selected plan has '+usd(r.arrears_bn,2)+'bn in unpaid bills and a net trade balance of '+usd(r.trade_bn,2)+'bn.</p>'+
+      '<p>Machines save '+pct(r.saved,2)+' of baseline hours. Each adult gains an estimated '+number(r.chosen,2)+' hours of chosen time per week. The model records '+number(r.idle,2)+' idle hours and '+number(r.habitat)+' healthy hectares at the habitat site.</p></div></div>';
+  };
+}
+function work(){
+  page("Constant output   /   1,000 workers   ·   2,000 residents","Who gets the hours that machines save?",
+    "Hold output at 6,000 essential bundles a year. Choose how to use the time released, then see who pays for replacement equipment and who receives the returns.",
+    select("rate","Work automated",choices(data.rates,v=>v+"%"),80)+
+    select("response","When tasks disappear",eco.responses,"combined")+
+    select("funds","Annual public funds",choices(eco.budgets_usd,v=>usd(v)),800000)+
+    select("margin","Competition",{"0":"Retain margin","1":"Zero profit"},0)+
+    select("floor","Spending order",{"0":"Invest first","20":"Reserve 20% of each bundle"},0)+
+    select("age","Years elapsed",choices(data.years),25),
+    ["This is a hypothetical organisation. The same 1,000 workers each start with 1,600 hours and $8,000 pay. The production target, workforce, capital stock and public budget are identical across institutions. Reassignment earns the same pay and no additional valued output.",
+     "Combined transition gives 40% of released hours as paid time off and reassigns 20%. The rest loses pay. Half of net savings cuts prices. Half of the remaining gain is shared equally between workers and residents. Zero profit passes the entire margin to customers.",
+     "Opening title is 20% resident and 80% private. Each year 8% of plant retires and returns principal to its owners. Public funds plus returned principal pay for new stakes and direct services. The reserve option first tries to fund a fifth of each resident’s bundle. Workers can add up to 8% of payroll to their returned principal. Private savers buy the balance. New shares pay next year.",
+     "Every resident needs one bundle. Public purchases reserve bundles. Equal cash may buy the remainder at the displayed price. Member returns go only to the founding workforce. Outside buyers absorb residual supply. This partial model assumes those buyers and annual budget funds exist."]);
+  return ()=>{
+    const rate=value("rate"), response=by("response").value, budget=value("funds"), squeeze=value("margin"), age=value("age"), floor=value("floor");
+    const get=(owner,choice=response,y=age)=>row(data.economy,rate,choice,budget,squeeze,floor,y,owner);
+    const r=get("shared"), hours=eco.workers*eco.annual_hours;
+    const owners=Object.entries(eco.institutions);
+    const history=data.histories[[rate,response,budget,squeeze,floor].join("/")];
+    const timePoints=history.shared.map((_,i)=>i===0||(i+1)%5===0?i+1:"");
+    const first=y=>y===null?"no lead in 25 years":"year "+y;
+    panel("Annual hours · all four institutions",number(hours-r.required_h),"hours released from production. "+number(r.required_h)+" hours still required.",
+      [["d",r.required_h/hours,"Production"],["a",r.shorter_h/hours,"Paid time off"],["b",r.redeployed_h/hours,"Reassigned"],["c",r.lost_h/hours,"Lost pay"]]);
+    by("results").innerHTML=sub("A resident without wages or member rights","Year "+age+" · One bundle costs "+usd(r.price,2))+
+      table(["Institution","Fund stake","Worker stake","Fund buys","Services","Equal cash","Covered"],
+        owners.map(([k,n])=>{const a=get(k);return [k,n.name,pct(a.resident,2),pct(a.member,2),usd(a.public_buy),pct(a.direct,2),pct(a.cash,2),'<strong>'+pct(a.covered,2)+'</strong>']}),"shared")+
+      note((floor?"The 20% direct service target went unmet in "+r.years_below_floor+" of "+age+" years under Universal + shared. ":"The fund buys new plant before purchasing services. ")+"The last three columns show shares of one annual bundle. Returns reflect opening ownership. Stakes are measured after replacement.")+
+      '<div class="split"><div class="strip"><h3>Coverage over 25 years</h3>'+
+      chart([["Universal + shared",history.shared],["Private-led",history.private]],timePoints,1,"Annual shares of one essential bundle covered without wages over 25 years")+
+      '</div><div class="strip"><h3>When does the shared plan pull ahead?</h3>'+
+      '<p>First year with greater annual coverage</p><div class="stat">'+first(history.annual)+'</div>'+
+      '<p>First lead after adding up all years so far</p><div class="stat">'+first(history.cumulative)+'</div>'+
+      note("The totals give every year equal weight. Later gains cannot remedy missed care or water today.")+'</div></div>'+
+      sub("Where do the hours go?","Annual hours · Same automation and public funds · Universal + shared")+
+      table(["Response","Paid time off","Reassigned","Hours lost","Payroll","Bundle price","Covered"],
+        Object.entries(eco.responses).map(([k,n])=>{const a=get("shared",k);return [k,n.name,number(a.shorter_h),number(a.redeployed_h),number(a.lost_h),million(a.wages_after_subscription),usd(a.price,2),pct(a.covered,2)]}),response)+
+      sub("Who receives the money?","Annual USD · Year "+age)+
+      table(["Institution","Wages after buy-in","Worker returns","Resident returns","Private returns","Public orders"],
+        owners.map(([k,n])=>{const a=get(k);return [k,n.name,...["wages_after_subscription","member_return","resident_dividend","private_return","public_orders"].map(field=>usd(a[field]))]}),"shared")+
+      note("Workers also receive their share of universal provision. Try zero profit to remove all residual payouts while retaining funded services.")+
+      sub("How ownership changes","Resident share of plant · Fixed stock, 8% replaced annually")+
+      table(["Institution","Opening",...data.years.map(v=>"Year "+v)],owners.map(([k,n])=>[k,n.name,"20%",...data.years.map(y=>pct(get(k,response,y).resident,2))]),"shared")+
+      note("The resident fund aims to buy 10%, 40%, 10% and 70% of replacement plant respectively. Cooperative members aim to buy a further 60%. Funding can limit either purchase.");
+  };
+}
+function trade(){
+  const defaults=design.workshop;
+  page("Samawah   /   Hypothetical pump workshop","When does exporting help local water services?",
+    "The workshop can repair 1,000 pumps a year. Local services need 800. Foreign buyers will prepay for up to 400, but every repair needs imported parts.",
+    slider("fx","Opening dollars",0,100000,5000,defaults.opening_usd)+
+    select("export","Export price",choices([400,500,650],v=>usd(v)),defaults.export_usd)+
+    select("parts","Parts per repair",choices([100,150,200],v=>usd(v)),defaults.parts_usd)+
+    select("imports","Imported replacement",choices([400,600,800],v=>usd(v)),defaults.import_usd),
+    ["The workshop charges IQD 390,000 locally. The public buyer can spend IQD 390m. Fixed costs are IQD 171m. The assumed exchange rate is IQD 1,300 per dollar. These reconstructed assumptions reproduce the example. They are not observed prices or accounts.",
+     "Export advances can finance imported parts first. Local-currency payments cannot expand the dollar pool. The public buyer uses what remains to import complete replacements. Imports do not use workshop capacity or contribute to workshop profit.",
+     "Highest price books 400 exports. Domestic reservation limits them to 200 even if there is no money to use all 800 reserved slots. The adaptive rule tests every integer export count from 0 to 400, maximising local fulfilment, then minimising public cost, then preferring remaining dollars and surplus."]);
+  return ()=>{
+    const fx=value("fx",v=>usd(v)), price=value("export"), parts=value("parts"), imports=value("imports");
+    const get=(k,balance=fx)=>row(data.repairs,balance,price,parts,imports,k);
+    const r=get("adaptive"), need=defaults.need;
+    panel("Adaptive plan · local need",number(r.served)+" / "+need,
+      number(r.exports)+" export orders finance a plan with "+number(need-r.served)+" unmet needs.",
+      [["a",r.domestic/need,"Local "+r.domestic],["b",r.imports/need,"Imported "+r.imports]]);
+    const rules={commercial:"Highest price first",reserved:"Domestic reservation",adaptive:"Adaptive plan"};
+    by("results").innerHTML=sub("Compare the order book","Annual public costs and workshop surplus in IQD millions")+
+      table(["Rule","Exports","Local repairs","Imports","Fulfilled","Public cost","Surplus","USD left"],
+        Object.entries(rules).map(([k,n])=>{const a=get(k);return [k,n,a.exports,a.domestic,a.imports,'<strong>'+a.served+'</strong>',iqd(a.public_iqd),iqd(a.surplus_iqd),usd(a.usd_left)]}),"adaptive")+
+      '<div class="split"><div class="strip"><h3>What if opening dollars fall to zero?</h3><div class="stat">'+get("adaptive",0).exports+' exports</div><p>At these prices the adaptive plan meets '+get("adaptive",0).served+' local needs. Reserving slots meets '+get("reserved",0).served+'. Export prepayment can release the bottleneck even when local demand comes first.</p></div>'+
+      '<div class="strip"><h3>Follow the dollars</h3><p>Opening funds of '+usd(fx)+' plus '+usd(r.exports*price)+' of export advances pay for '+usd((r.domestic+r.exports)*parts)+' of parts and '+usd(r.imports*imports)+' of replacements.</p><p>The adaptive plan closes with '+usd(r.usd_left)+'. Public expenditure and business surplus are separate accounts.</p></div></div>';
+  };
+}
+function resources(){
+  page("Iraq   /   Fiscal and physical constraints","What can revenue and power sustain?",
+    "Test a fall in federal oil and mineral receipts against 2025 investment spending. Separately, limit the electricity available to a hypothetical desalination plant.",
+    slider("oil","Receipts lost",0,50,5,20)+slider("capacity","Nameplate m³/day",0,2000,250,1000)+
+    slider("power","Electricity available",0,3000,250,2000),
+    ["The fiscal calculation uses December cumulative figures in Iraq’s 2025 CBI federal budget bulletin. All other receipts and spending stay fixed. The ratio compares the size of the shock with investment expenditure. It does not assume an automatic investment cut.",
+     "Annual capacity uses 365 days, 90% availability and 4.5 kWh per cubic metre. The plant runs only to the electricity ceiling. Distribution loses 15% of produced water. Available energy must already be net of other uses.",
+     "The two tests do not share a ledger. Changes in oil receipts do not identify changes in physical oil production, associated gas or electricity. No conversion from fiscal money to electricity or import capacity is assumed."]);
+  return ()=>{
+    const loss=value("oil",v=>v+"%"), cap=value("capacity",v=>number(v*1000)), power=value("power",v=>number(v/1000,2)+" TWh");
+    const f=data.fiscal[loss], w=row(data.water,cap,power);
+    panel("Federal receipts lost · 2025 base","IQD "+number(f.loss_trillion,2)+"tn",
+      pct(f.investment_ratio,2)+" of reported annual investment expenditure. Holding spending fixed leaves a deficit of IQD "+number(f.deficit_trillion,2)+"tn.");
+    by("results").innerHTML=sub("From electricity to delivered water","Hypothetical plant · One year")+
+      '<div class="split"><div class="strip"><h3>Energy required at full operation</h3><div class="stat">'+number(w.required_twh,3)+' TWh</div><p>At 90% availability the plant draws '+number(w.used_twh,3)+' TWh from the available '+number(power/1000,2)+' TWh. '+(w.required_twh>w.used_twh?'Power limits production.':'Plant capacity limits production.')+'</p></div>'+
+      '<div class="strip"><h3>Water reaching users</h3><div class="stat">'+number(w.delivered_mm3,2)+' million m³</div><p>Includes 15% distribution losses. The comparison assumes a combined electricity requirement of 4.5 kWh per cubic metre.</p></div></div>'+
+      note("The fiscal test uses 2025 CBI budget data. The water test uses engineering assumptions. A change in oil receipts alone cannot tell us how much electricity a plant will receive.");
+  };
+}
+const views={iraq,work,trade,resources};
+function render(){
+  const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):"iraq";
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===key)));
+  const update=views[key]();
+  by("controls").oninput=update;
+  document.querySelector("details").open=false;
+  update();
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.view});
+by("reset").onclick=()=>{render();window.scrollTo(0,0)};
+window.onhashchange=render;
+render();
+</script>
+</body>
+</html>

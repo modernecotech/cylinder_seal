@@ -2,6 +2,8 @@
 
 **How can productive investment improve daily life as machines take on more work?** Cylinder Seal helps countries explore economic diversification, the distribution of returns and the protection of environmental and cultural assets. Iraq is the first national application. The [economic model](docs/unified-economic-model.md) defines the project.
 
+The [next research cycle](docs/economic-principles-and-development-plan.md) asks how far people could secure a dignified life independently of paid employment. The [provision experiment](national/provision/) compares the effects of buying plant and reserving services today. When prices squeeze profits to zero, a larger ownership stake alone cannot fund a dividend.
+
 ## The investment decision
 
 Consider a date grower who can sell only during the harvest. Refrigeration and grading could help a processor reach new customers. The processor needs willing buyers and dependable electricity. Sales must cover supplies, wages, upkeep, finance and the cost of replacing equipment. If orders fall, lenders and owners can lose money.

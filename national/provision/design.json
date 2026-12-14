@@ -1,0 +1,46 @@
+{
+  "national": {
+    "annual_basket_usd_resident": 2000,
+    "plans": {
+      "broad": "Private owners",
+      "purchase": "Public purchases",
+      "levy": "Levy-funded trust",
+      "employees": "Employee purchases",
+      "contract": "Temporary contract"
+    },
+    "futures": {
+      "central": "Reference",
+      "shock": "Oil, orders and drought shock",
+      "chips": "Equipment disruption"
+    }
+  },
+  "economy": {
+    "residents": 2000, "workers": 1000, "annual_hours": 1600, "wage_usd": 8000,
+    "bundles": 6000, "base_price_usd": 2000, "inputs_usd": 2000000,
+    "automation_cost_usd": 1000000, "plant_usd": 10000000,
+    "opening_resident_share": 0.2, "replacement": 0.08, "payroll_limit": 0.08,
+    "budgets_usd": [800000, 100000],
+    "institutions": {
+      "private":  {"name": "Private-led", "resident": 0.10, "member": 0},
+      "mixed":    {"name": "Mixed ownership", "resident": 0.40, "member": 0},
+      "coop":     {"name": "Worker cooperative", "resident": 0.10, "member": 0.60},
+      "shared":   {"name": "Universal + shared", "resident": 0.70, "member": 0}
+    },
+    "responses": {
+      "cuts":     {"name": "Cost cutting", "shorter": 0, "reassign": 0, "discount": 0, "share": 0},
+      "time":     {"name": "Shorter hours, same pay", "shorter": 1, "reassign": 0, "discount": 0, "share": 0},
+      "redeploy": {"name": "Reassignment", "shorter": 0, "reassign": 1, "discount": 0, "share": 0},
+      "returns":  {"name": "Shared returns", "shorter": 0, "reassign": 0, "discount": 0, "share": 1},
+      "prices":   {"name": "Lower prices", "shorter": 0, "reassign": 0, "discount": 1, "share": 0},
+      "combined": {"name": "Combined transition", "shorter": 0.4, "reassign": 0.2, "discount": 0.5, "share": 0.5}
+    }
+  },
+  "workshop": {
+    "capacity": 1000, "need": 800, "foreign_limit": 400,
+    "local_usd": 300, "fixed_iqd": 171000000, "budget_iqd": 390000000,
+    "opening_usd": 50000, "export_usd": 500, "parts_usd": 150, "import_usd": 600
+  },
+  "water": {
+    "availability": 0.9, "kwh_per_m3": 4.5, "loss": 0.15, "days": 365
+  }
+}

@@ -231,6 +231,8 @@ jobs:
           python-version: "3.13"
       - name: Rebuild the development comparison and verify the public tables
         run: python3 -B -m development --check
+      - name: Reproduce the offline provision and ownership experiments
+        run: python3 -B -m provision --check
       - name: Test national accounts and stress cases
         run: python3 -B -m unittest -v
       - name: Check time, access, ownership and the multilingual society reader

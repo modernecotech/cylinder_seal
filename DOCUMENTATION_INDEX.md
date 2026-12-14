@@ -3,6 +3,8 @@
 ## Start Here
 
 - [Cylinder Seal](README.md) introduces national development choices.
+- [Economic principles and development plan](docs/economic-principles-and-development-plan.md) defines the next research cycle and the evidence needed to evaluate it.
+- [Provision without wages](national/provision/) compares paid services, common returns, replacement finance and the Samawah trade constraint.
 - [The economic model](docs/unified-economic-model.md) defines the six components and their limits.
 - [Iraq comparison](national/development/) traces enterprise, ownership, taxes and wellbeing through 2051.
 - [Concepts and code](national/ENGINE.md) assigns each account to its implementation.

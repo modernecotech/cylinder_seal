@@ -1,6 +1,8 @@
 # Cylinder Seal’s economic model
 
-Cylinder Seal helps a country explore how its resources, people, knowledge, institutions and capital can develop into a diversified economy that improves human wellbeing, shares the benefits of automation and protects its natural and cultural inheritance.
+Cylinder Seal investigates how a society can meet its needs, distribute ownership and give people greater freedom as production requires less human labour. Iraq is the first national application. The [economic principles and development plan](economic-principles-and-development-plan.md) sets out competing hypotheses and how to reject them.
+
+The [provision study](../national/provision/) asks what a resident without employment or private wealth could obtain through services and shared returns. It reads the same national settlements and tests more extreme automation separately at fixed output. Employment, sales and growth are useful diagnostics. The outcomes of interest include security, chosen time, productive wealth per person and the physical conditions passed to future generations.
 
 This is the common definition for the simulations, institutional proposals and supporting software. [Iraq’s development comparison](../national/development/) is a worked application. The [combined institutional proposal](combined-institutional-proposal.md) preserves the full design for a holding company, oil receipts, ministries and Digital IQD as one set of options.
 

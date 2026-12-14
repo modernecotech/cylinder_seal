@@ -2,6 +2,10 @@
 
 [Open the development comparison](development/) · [Save the offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html) · [Economic model](../docs/unified-economic-model.md)
 
+## What could a resident count on without a job?
+
+The [provision comparison](provision/) reads the same national accounts and separates funded services from cash open to every resident. Compare a private firm, mixed ownership, a cooperative and a resident fund at fixed output in a separate experiment. [See the research plan](../docs/economic-principles-and-development-plan.md).
+
 ## Follow one transition
 
 The reader opens on **Private · national tasks** and **Public purchases**. Both include the proposed Baghdad railway, protect public salaries and test the same automation and service rules. Only the second plan buys shares for residents. Use the three questions to explore the differences, then change the year.

@@ -1,6 +1,12 @@
 # Cylinder Seal
 
-Cylinder Seal helps a country explore how its resources, people, knowledge, institutions and capital can develop into a diversified economy that improves human wellbeing, shares the benefits of automation and protects its natural and cultural inheritance.
+**If a society could meet its needs with one fifth of today’s labour, who would own its productive assets, receive the income and choose how to spend the time saved?**
+
+Cylinder Seal investigates how production, ownership and consumption can support human development as less paid work is needed. Iraq is the first national application. Universal provision and shared productive ownership are a hypothesis to test against private, mixed and cooperative arrangements under the same conditions.
+
+**[Explore provision without wages](national/provision/)** · [Open the offline experiment](national/provision/index.html) · [Economic principles and development plan](docs/economic-principles-and-development-plan.md)
+
+Try **Work & ownership** at 80% automation. Compare the first and twenty-fifth years, then set profit to zero. In **Samawah**, cut opening dollars to zero and see when exporting more pumps helps local water services. Both are hypothetical experiments. The Iraq view uses the national accounts below.
 
 **[Explore Iraq’s choices from 2027 to 2051](national/development/)** · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html) · [Read the economic model](docs/unified-economic-model.md)
 
@@ -39,6 +45,7 @@ Save the linked HTML file and open it locally. With Python 3.13, run these comma
 
 ```sh
 python3 -B national
+python3 -B -m national.provision
 python3 -B national development --plan purchase --future shock --year 2030
 python3 -B national development --check
 ```

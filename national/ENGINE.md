@@ -23,6 +23,8 @@ The [companion-project table](../REFERENCE.md#how-the-projects-work-together) id
 
 ## Where the studies fit
 
+The [provision comparison](provision/) reads five matched plans from the [settled development table](development/national.csv) after checking its digest. [Coverage](provision/__init__.py) values access once and includes only employment-independent cash. [Replacement subscriptions](provision/economy.py) and [workshop, fiscal and water tests](provision/constraints.py) have separate accounts. They never change national income, ownership or fiscal balances.
+
 The [national simulation](model.py) coordinates annual investment and monthly settlement. Each project requests operating resources through [delivery](delivery.py) before it can sell. The portfolio reports wages, tax, credit, investment, trade and distributions to the national accounts, then uses group incomes to calculate the following year’s demand. The [linked scenarios](development/network.json) select the operators, public mix and owners. The [earlier assumptions](development/assumptions.json) remain available.
 
 [Task equipment](engine/technology/tasks.py) supplies both the transition experiment and the linked comparison. [Work](engine/development/work.py) orders against cash on hand and divides realised payroll savings. [Network](engine/development/network.py) combines the budgets before settlement. After settlement, [living conditions](engine/contracts/living.py) takes the same income and hours, and the site calculations count funded work. These steps never create a second national payroll.
