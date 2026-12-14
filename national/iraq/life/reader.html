@@ -138,13 +138,10 @@
   }
 </style>
 <main id="life">
-  <b>Population, households and productive capacity</b>
-  <h2>How much more could people in Iraq afford and enjoy?</h2>
-  <p class="inputs">
-    Try smaller households, then larger ones. Both have the same number of people. See how many homes each
-    would need and how much investment is left for schools, businesses and places to spend time together.
-    These are experiments with a shared 2026 starting point.
-  </p>
+  <b>Life without earnings · Iraq, 2027–2050</b>
+  <h2>Could a family turn down every paid shift?</h2>
+  <p class="inputs">Select a year and test the income floor against essentials after services and a personal allowance.
+    The test excludes wages, savings, borrowing and investment payouts. All cases start with the same 2026 assets.</p>
   <nav id="nationalSettings" aria-label="Domestic comparison">
     <label>Population and households<select id="populationCase"></select></label>
     <label>Economic conditions<select id="economicCase"></select></label>
@@ -293,7 +290,7 @@
       const record = current(),
         y = record.annual,
         ref = series("medium")[i()].annual;
-      const m = programmes.find((r) => r.population_case === path.value && r.year === y.year);
+      const m = programmes.find((r) => r.population_case === path.value && r.experiment === test.value && r.year === y.year);
       const input = design.paths[path.value],
         through = series().slice(1, i() + 1);
       const sumKey = (k) => billions(through.reduce((n, r) => n + r.annual[k] * factor(r.annual.year), 0));
@@ -317,36 +314,37 @@
                 ? "We use " + rate + " annual inflation for two years to convert the original 2024 prices."
                 : "These are the prices used in the supplied data."),
       );
-      const budget = y.annual_combined_use_per_resident_usd;
-      const start = series()[0].annual.annual_combined_use_per_resident_usd;
-      const constant = factors[y.year].constant_2026;
-      const changeInUse = budget / start;
-      const annualGain = Math.pow(changeInUse, 1 / i()) - 1;
-      const outputGrowth =
-        Math.pow(y.annual_real_gdp_bn / series()[0].annual.annual_real_gdp_bn, 1 / i()) - 1;
+      const iqd = (v) => number(v) + " IQD";
+      const due = m.guarantee_due_m * 1.3e9 / (12 * m.population);
+      const deficit = m.living_gap_m * 1.3e9 / (12 * m.population);
       make(
         "purchasingPower",
-        y.first_shortfall
-          ? "<h2>What failed first?</h2><p>In " +
-              y.first_shortfall +
-              " the plan could no longer cover all the protected spending and replacement costs. Later amounts show what the calculation does without rescue funding. They cannot tell us how families would live.</p>"
-          : "<b>Buying power</b><h2>How much of the change comes from prices?</h2><p>In 2026 dollars, the average value of household purchases and public services per person goes from <strong style='display:inline;font:inherit;font-weight:700'>$" +
-              number(start * constant) +
-              "</strong> in 2026 to <strong style='display:inline;font:inherit;font-weight:700'>$" +
-              number(budget * constant) +
-              "</strong> in " +
-              y.year +
-              ". That is a real change of " +
-              pct(annualGain) +
-              " a year on average. To reach this outcome the scenario has real GDP growing by " +
-              pct(outputGrowth) +
-              " a year on average from 2026.</p><p>At " +
-              rate +
-              " annual inflation the same goods and services would cost $" +
-              number(budget * factors[y.year].nominal) +
-              " in " +
-              y.year +
-              " money. Higher prices alone buy nothing extra.</p><p class='sub'>This is an average across residents. It includes public services. It cannot tell us what a particular family earns or whether they can get an appointment, find a home or afford the essentials.</p>",
+        '<b>Monthly statement · average per person · constant IQD</b>' +
+        list(["Without a job or dividends", "One resident", "Four residents at the mean"], [
+          ["Entitlement", due], ["Actually paid", m.guarantee_iqd],
+          ["Remaining essentials", m.required_iqd - m.choice_iqd],
+          ["Personal choice", m.choice_iqd], ["Uncovered cost", deficit],
+        ].map(([label, v]) => [label, iqd(v), iqd(4 * v)])) +
+        '<p class="sub">Services count only up to estimated usable value. A four-person illustration cannot establish which families could reach care, housing and other services together. The dollar selector leaves these IQD amounts unchanged.</p>' +
+        '<p class="note">' + esc(m.worst_cash_group) + " has the largest average gap of " +
+        iqd(m.worst_gap_iqd) + " per month. " + people(m.cash_failed_people / 1e6) + " residents in " +
+        people(m.cash_failed_households / 1e6) + " households fall short in at least one month under the group assumptions. " +
+        people(m.access_unknown_people / 1e6) + " others have unconfirmed access.</p>" +
+        '<h3>How much did the Treasury collect?</h3>' +
+        list(["Annual account", usd], [
+          ["Gross crude sales", bn(y.oil_bn)], ["Oil costs", bn(m.oil_cost_m / 1000)],
+          ["Oil receipts collected by Treasury", bn(m.oil_receipts_m / 1000)],
+          ["Oil receipts due next January", bn(m.oil_due_m / 1000)],
+          ["Tax collections", bn(m.tax_m / 1000)], ["Continuing pension and transfer payments", bn(m.support_paid_m / 1000)],
+          ["Unpaid salaries this year", bn(m.unpaid_salary_m / 1000)],
+          ["Income floor paid this year", bn(m.guarantee_paid_m / 1000)],
+          ["Unpaid income claims since 2027", bn(m.guarantee_arrears_m / 1000)],
+          ["Investment deferred this year", bn(m.deferred_investment_m / 1000)],
+          ["Blocked import orders", bn(m.blocked_m / 1000)], ["Closing foreign reserves", bn(m.reserves / 1000)],
+        ]) + '<p class="sub">The Treasury receives 95% of oil sales after 8% costs, one month later. ' +
+        'Assumed collections are 15% of local household sales and 35% of net non-oil export receipts after upkeep, unless varied. ' +
+        'At 1,300 IQD per 2024 dollar, the lowest monthly amount available per resident from non-oil receipts after commitments is ' + iqd(m.reliable_iqd) +
+        '. The first missed income instalment was ' + (m.first_deficit || "absent through this year") + '.</p>',
       );
       $("lifeDate").value = y.year;
       const change = experiments[test.value].changes;
@@ -366,66 +364,37 @@
             bn(y.operations_gap_bn) +
             ". "
           : "") +
-        (test.value === "ambition" ? "This case replays the supplied population tables. " : "");
-      make(
-        "lifeTop",
-        (hint ? '<p class="sub">' + hint + "</p>" : "") +
-          (y.first_shortfall
-            ? '<p class="notice">First shortfall in ' +
-              y.first_shortfall +
-              ". Later figures show a conditional stress path. Renewal or protected consumption fell short. No automatic borrowing is assumed.</p>"
-            : "") +
-          '<div class="grid">' +
-          card(
-            "Residents · " + y.year,
-            people(y.residents_m),
-            people(y.households_m) + " households at " + value(y.household_size) + " people per home.",
-          ) +
-          card(
-            "Household purchases and public services per person",
-            y.first_shortfall ? "Unfunded" : per(y.annual_combined_use_per_resident_usd),
-            y.first_shortfall
-              ? "The plan first fell short in " + y.first_shortfall + "."
-              : "About " +
-                  per(y.annual_household_use_per_resident_usd) +
-                  " in household purchases and " +
-                  per((y.public_bn * 1000) / y.residents_m) +
-                  " in public services, in " +
-                  usd +
-                  ".",
-          ) +
-          card(
-            "New homes completed",
-            people(y.new_homes_completed_cumulative / 1e6),
-            people(y.restored_homes / 1e6) +
-              " restored separately. " +
-              (y.remaining_gap >= 1
-                ? number(y.remaining_gap) + " more adequate homes needed."
-                : "Enough homes in total. Some places may still lack housing."),
-          ) +
-          "</div>",
-      );
+        (test.value === "strict" ? "No raw material has verified approval. The strict case denies unclassified foreign dependencies." : "");
+      make("lifeTop", '<div class="grid">' +
+        card("Monthly IQD paid", number(m.guarantee_iqd), "Average per resident against " + iqd(due) + " due.") +
+        card("Monthly IQD still needed", number(deficit), "After usable public services and the funded income payment.") +
+        card("Basket value covered", pct(m.covered), "Includes personal choice. The share of people with every service is unknown.") +
+        '</div>' + (hint ? '<p class="sub">' + hint + "</p>" : "") +
+        (y.first_shortfall ? '<p class="notice">The national consumption or renewal target was first missed in ' +
+          y.first_shortfall + '. The accounts below show what was delivered.</p>' : ""));
       const effects = Object.entries(experiments).map(([key, scenario]) => {
         const r = paths[path.value + "/" + key][i()].annual;
         const select =
           '<button class="path" data-condition="' + key + '">' + esc(scenario.label) + "</button>";
-        const gap = r.first_shortfall;
+        const accounts = programmes.find((item) => item.population_case === path.value &&
+          item.experiment === key && item.year === y.year);
         return [
           select,
-          gap ? "Shortfall in " + gap : per(r.annual_combined_use_per_resident_usd),
-          gap ? "Conditional" : people(r.remaining_gap / 1e6),
-          gap ? "Conditional" : bn(r.domestic_leisure_bn),
-          gap ? "Conditional" : bn(r.net_exports_bn),
+          iqd(accounts.guarantee_iqd), pct(accounts.covered),
+          per(r.annual_combined_use_per_resident_usd),
+          people(r.remaining_gap / 1e6),
+          bn(r.domestic_leisure_bn),
+          bn(r.net_exports_bn),
         ];
       });
       make(
         "economicEffects",
         "<h2>What changes for the same population?</h2><p>Compare " +
           y.year +
-          " under the same household path. Start with investment ambition, then change one condition. The first two rows combine service demand and factory space. They differ only in operating capacity.</p>" +
+          " under the same household path. Compare the transition with continuation, an abrupt loss of oil or the strict import rule. Click a case to see the monthly statement.</p>" +
           list(
             [
-              "Choose conditions",
+              "Choose conditions", "Paid / month", "Covered",
               "Use / person",
               "Homes missing",
               "Local activities",
@@ -447,7 +416,7 @@
           value(x.household_size),
           people(x.new_homes_completed_cumulative / 1e6),
           value(x.school_buildings_added_cumulative, 0),
-          x.first_shortfall ? "Conditional" : per(x.annual_combined_use_per_resident_usd),
+          per(x.annual_combined_use_per_resident_usd),
         ];
       });
       make(
@@ -521,7 +490,7 @@
           bn(y.household_bn) +
           " and public services use " +
           bn(y.public_bn) +
-          ". These shares are assumed. The separate monthly programme below tests affordability and funding under the same population.</p>" +
+          ". These are settled totals. The category shares below are assumed.</p>" +
           "<details><summary>Explore ten household and five public spending categories</summary>" +
           list(
             ["Payer", "Use", "Annual", "Per resident"],
@@ -533,7 +502,7 @@
             ]),
           ) +
           "</details>" +
-          '<div class="asset"><b>A separate check on the public budget</b><p>' +
+          '<div class="asset"><b>Household income and service funding</b><p>' +
           people(m.children / 1e6) +
           " children and " +
           people(m.older / 1e6) +
@@ -541,8 +510,9 @@
           pct(m.service_funded) +
           " of the model requirement. Cash after the basket in the lower-income group is " +
           money(m.low_margin) +
-          ' per person in the programme’s own constant dollars.</p><p class="sub">The monthly programme shares the population and household assumptions. It has a separate budget. Changing prices or investment above leaves this comparison alone. We do not know which households can use every service.</p></div>' +
-          "<h3>Culture, sport and entertainment</h3><p>Resident spending, visitor spending and licensing receipts are already included in domestic use, tourism and parent exports. Venues need both capital and an audience.</p>" +
+          ' per person in 2024 dollars, including earnings. The no-earnings test above uses the same monthly accounts.</p></div>' +
+          "<h3>Culture, sport and entertainment</h3><p>Resident spending, visitor spending and licensing receipts are already included in domestic use, tourism and parent exports. Venues need both capital and an audience. " +
+          people(y.activity_queue_m) + " requested visits lacked a slot. Another " + people(y.activity_unfunded_m) + " lacked funding.</p>" +
           list(
             [
               "Activity",
@@ -707,7 +677,12 @@
           bn(record.annual.repeat_sales_bn) +
           ". Continuing legacy receipts are " +
           bn(record.annual.legacy_bn) +
-          ". The open case has no national export ceiling.</p><details " +
+          ". The open case has no national export ceiling.</p>" +
+          (experiments[test.value].options.ventures ?
+            "<p>New venture receipts after displaced sales total $" +
+            number((record.annual.venture_exports_bn || 0) * 1e9, 0) +
+            " in constant 2024 dollars this year. <a href='create.html#national'>Follow the three pilots</a> on the path with births falling 1% annually.</p>" : "") +
+          "<details " +
           (q ? "open" : "") +
           "><summary>Examine " +
           rows.length +
@@ -739,7 +714,7 @@
     $("downloadInputs").onclick = () =>
       download(
         "iraq-terms.json",
-        JSON.stringify({ population: path.value, changes: experiments[test.value].changes }, null, 2),
+        JSON.stringify({ population: path.value, changes: experiments[test.value].changes, ...experiments[test.value].options }, null, 2),
         "application/json",
       );
     $("nationalSettings").oninput = draw;

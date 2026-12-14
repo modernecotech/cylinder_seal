@@ -1,77 +1,55 @@
-# Iraq’s national choices
+# Can Iraq make paid work a choice?
 
-[Project overview](../README.md) · [Economic principles](../docs/economic-principles-and-development-plan.md) · [Evidence and limits](../STATUS.md) · [Next study](../docs/next-national-study.md)
+[Project and family example](../README.md) · [Monthly accounts and assumptions](SETTLEMENT.md) · [Production catalogues](ECONOMY.md) · [Prior studies](STUDIES.md)
 
-If you downloaded **iraq-national-choices**, unzip it and open `index.html`. Otherwise, use Python 3.13 to build the comparison from the top folder of this repository.
+The national comparison measures a resident’s ability to meet essential needs and retain a personal allowance without earnings or dividends. It runs offline with Python 3.13 and the standard library. From the repository root, run
 
 ```sh
 python3 -B national
+python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html` in a browser. The comparison runs offline with no extra packages or database. The build uses four workers by default. Use `python3 -B national --jobs 1` if memory is limited.
+Open `national/output/iraq/index.html`. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
-## Life & production · 2050
+Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
 
-**Does building a school mean children can attend it?** Try this first.
+## Read a household statement first
 
-1. Keep **Births fall 1% annually** and **2050** selected.
-2. Compare **Service demand and shared factories** with **Same plan with 70% operating capacity**.
-3. Look at how many schools were built. Then check the value of household purchases and public services per person. The construction totals are similar, but fewer facilities can serve people in the second case.
+1. In **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
+2. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
+3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes the claim on programme assets. A claim can yield zero cash.
+4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
 
-The [annual model](ECONOMY.md) starts from an illustrative 2026 economy. Try ten population and household scenarios under thirteen sets of economic conditions. Open **Which purchases warrant investigation this year?** and select a possible input beside a buyer. The resource list covers 75 potential local supplies.
+## Reproduce a path
 
-The screen opens in **constant 2026 US dollars**. You can also see the original 2024 prices or the amount paid in each year assuming 4% annual inflation. This setting applies only to this tab.
-
-## Test the 20% premise
-
-**Who gets the essentials when there is less paid work?** This [experiment](PURPOSE.md) follows 100 imaginary residents over 25 years. One bundle represents one person’s annual needs.
-
-1. Set **Universal provision** to **No prior claim**. Change **Work allocation** from **Shorter shifts** to **Fewer shifts**.
-2. Check what workers, unpaid carers and owners can claim. Now try **One bundle** under **Universal provision**. What must people give up to cover everyone?
-3. Change **Which orders to take**. See how much work goes into earning the foreign currency needed to keep the machines running. Try funding shared studios as well.
-
-## Iraq programmes · 2027–2051
-
-**Does a longer equipment life leave families better off?** The [programme model](ENGINE.md) starts with Iraq’s [opening accounts](inputs/OPENING.md) and follows production and payments month by month.
-
-1. Choose **Export industries**, **70% of new assets** and **2035**.
-2. Under **Conditions**, switch between **Software offer** and **Offer + longer life**. The overseas price assumptions stay the same while equipment replacement changes.
-3. Compare how much each income group has left after paying for the model’s basic basket. The **Continuation** case shows what happens if the existing programme carries on. Now change only **Resident claim**.
-
-| Question | What to look for |
-| --- | --- |
-| Can families afford more? | Income, prices and the share of the basket covered independently of work |
-| What will the next generation inherit? | Working assets per person, overdue replacements, reserves and debt |
-| What can Iraq do for itself? | Training, repairs, care, food saved and cultural visits |
-| Can it do more with less? | Costs, equipment life and how factories adapt when competitors improve |
-| Who benefits? | Gains and losses when service funding or ownership changes |
-| What does trade pay for? | Foreign earnings, imports that could not be funded and the cost of upkeep |
-
-The programme uses its own constant dollars. A zero can mean that a programme provided nothing that year. A missing measure of service quality, access or environmental damage remains unknown. Each experiment has its own accounts, even when the population assumptions match.
-
-## Save a case and check your results
-
-In **Life & production**, choose **Download selected terms**. Save `iraq-terms.json` in the repository’s top folder, then run the following command there.
+Use **Download selected terms** and pass the file to `--economy --terms`. Use a fresh directory for each export.
 
 ```sh
-python3 -B national --economy --terms iraq-terms.json
+python3 -B national --economy --year 2030 --out national/output/transition
+python3 -B national --economy --terms iraq-terms.json --out national/output/selected
+python3 -B national --population recent --plan production --future oil-price --ownership 0.7
+python3 -B national --economy --terms national/iraq/life/example.json
 ```
 
-| What you want to do | Command from the repository root |
-| --- | --- |
-| Try falling births in 2035 with the supplied investment assumptions | `python3 -B national --population recent --year 2035` |
-| Follow one community through the work experiment | `python3 -B national --purpose` |
-| Check the published files after a full build | `python3 -B national --audit` |
-| See all available settings | `python3 -B national --help` |
+The first command exports 288 monthly settlements. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
 
-The full build saves the work comparisons in `national/output/iraq/possibilities.csv`.
+## Current checks and historical replay
 
-## Inspect one path
+From the repository root, test the live comparison and its standalone installation with
 
 ```sh
-python3 -B national --plan production --future rival --year 2038 --rights limited --ownership 0.7 --out national/output/audit
+(cd national && python3 -B -m unittest test_audit test_life test_settlement test_ventures test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal)
+python3 -B scripts/standalone.py
 ```
 
-Choose a new output directory for each run. The command prints the selected year and exports every year and month. Follow applications, firms, supplies, equipment, transfers, households and regions. Add `--rail 2032` to test a rail order or `--automation 0.5` to make half of the tasks eligible for automation. The [scenario file](iraq/design.json) lists the starting assumptions, costs and timing of shocks.
+Use `python3 -B national --programme-study --plan integrated --year 2051` to reproduce the older, independent programme assumptions. The optional `--rail 2032` order belongs to that study. The original annual planning calculation remains available through `iraq.life.trajectory`.
 
-The [archive](../archive/) preserves the original interactive studies. Their prices, investment rules, income definitions and treatment of foreign finance differ from the current comparison.
+For the historical snapshot tests, [restore the reviewed Git revision](../archive/README.md#restore-the-source-and-outputs) once. The launcher verifies the restored tree and runs the suite there.
+
+```sh
+python3 -B scripts/evidence.py bundle
+python3 -B scripts/evidence.py restore
+python3 -B national archive unittest
+```
+
+After restoration only the last command is needed. Historical output files stay under `.releases/`. The active simulation never requires them.

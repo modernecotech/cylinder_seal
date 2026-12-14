@@ -1,0 +1,526 @@
+[
+  {
+    "key": "palm",
+    "topic": "Food",
+    "title": "The date house",
+    "short": "A new Iraqi food and hospitality format",
+    "origin": "Growers, cooks, food scientists, designers and machine builders start with the same date harvest. The scarce asset is a reliable supply of each grade.",
+    "create": "Try a tasting house where families pair different varieties with sesame crisps, fruit dressings and savoury dishes. Sell the winning recipes as pantry products. Use sound lower visual grades for fillings and test fibre packaging separately.",
+    "home": "Families choose dishes in digital IQD. Local bakers order fillings by performance. A packaging team tests the shelf life, breakage and price of a second batch.",
+    "world": "Pitch a replenishable range to food shops, then offer a small tasting counter to hotel groups. The domestic operator supplies training and packaged bases. An equipment firm can sell its sorter independently.",
+    "repeat": "Recurring ingredient orders, seasonal menus, hotel renewals and machine servicing. Test whether tastings cause later purchases by comparing stores with and without them.",
+    "keep": "Keep recipes, brand, pack designs, machine settings and direct reorder relationships in Iraq. Pay growers by grade and disclose franchise charges.",
+    "prove": "Compare the retained margin per tonne across gift boxes, ingredients and the tasting format. Deduct spoilage, cold handling, certification, returns and displaced sales. Stop if repeat buyers disappear after promotions.",
+    "partner": "Grower cooperative and Iraqi food studio",
+    "links": [
+      "kitchen",
+      "vision",
+      "wear"
+    ],
+    "resources": [
+      "Rock salt",
+      "Dates",
+      "Grapes, pomegranates, citrus and other fruit",
+      "Olives, sesame and oilseeds",
+      "Herbs and aromatic crops",
+      "Honey and beeswax",
+      "Palm fronds, fibre and date pits",
+      "Straw, husks and orchard prunings"
+    ],
+    "formats": [
+      "The Palm Kitchen"
+    ],
+    "parents": [
+      "Branded packaged food",
+      "Industrial machinery",
+      "Packaging & reusable containers",
+      "International retail & franchises",
+      "Hospitality management exports"
+    ]
+  },
+  {
+    "key": "kitchen",
+    "topic": "Food",
+    "title": "A pantry for regional cooking",
+    "short": "Crop science becomes a food brand",
+    "origin": "Potential phosphate supplies, domestic nutrient producers, farms, millers, cooks and packaging engineers. Establish commercial supply and environmental limits before assigning a tonne.",
+    "create": "Start with a finished dish a household wants. Work backwards from rice texture, pulse quality and tomato flavour to crop trials and the nutrient specification. Test a regional meal kit with separately packed sauces.",
+    "home": "Retailers and institutional kitchens compare taste, meal cost, waste and reliability against the alternatives. Adjust the equipment so small farms can supply more than one brand.",
+    "world": "Offer grocery chains reliable shelf-ready dishes and specialist kitchen bases. Sell the dispensing or packing equipment separately when a foreign kitchen actually orders it.",
+    "repeat": "Repeat weekly meal purchases, seasonal recipe versions, catering contracts and maintenance of installed packing lines.",
+    "keep": "Hold the food specification, consumer label, traceability and product development team locally. Pay farmers for verified quality. Never add fertiliser and intermediate crop turnover to the final meal sale.",
+    "prove": "Measure accepted meals per hectare and per unit of scarce inputs. Charge for the best competing use of the mineral. Reject processing steps that destroy value or damage soils.",
+    "partner": "Farm research partnership and retail test kitchen",
+    "links": [
+      "palm",
+      "vision",
+      "marsh"
+    ],
+    "resources": [
+      "Phosphate rock",
+      "Native sulphur",
+      "Natural and associated gas",
+      "Ammonia and urea industry",
+      "Recovered sulphur",
+      "Wheat and barley",
+      "Rice and maize",
+      "Lentils, chickpeas and other pulses",
+      "Tomatoes, peppers, onions and other vegetables",
+      "Sheep, goats, cattle and buffalo",
+      "Milk",
+      "Eggs and poultry",
+      "Fish and aquaculture",
+      "Food residues and organics",
+      "Potassium and other crop nutrients"
+    ],
+    "formats": [
+      "The Palm Kitchen"
+    ],
+    "parents": [
+      "Branded packaged food",
+      "Agricultural technology",
+      "Packaging & reusable containers",
+      "Standards, inspection & certification"
+    ]
+  },
+  {
+    "key": "shade",
+    "topic": "Built environment",
+    "title": "Architecture for the hot season",
+    "short": "An Iraqi building system sold with measured performance",
+    "origin": "Architects, builders, material scientists and residents combine courtyard layouts, locally qualified clay and stone, modular screens and replaceable fittings.",
+    "create": "Build competing full-size rooms. Families can move screens and test daylight, quiet, comfort and privacy. Produce a tested kit of ceramic screens, shade structures, facades and interior fittings.",
+    "home": "Housing cooperatives and hotels commission a whole courtyard or retrofit individual rooms. Test occupied buildings over a full hot season and disclose defects.",
+    "world": "Sell complete assemblies, design files under licence, installer training and measured-performance contracts to developers with comparable climates.",
+    "repeat": "New sites using the specification, replacement modules and independently priced inspection services. A winning geometry can also become a fabric or lighting design.",
+    "keep": "Retain design ownership, tooling, test protocols and a library of measured outcomes. Pay contributing craftspeople and designers, including those whose prototypes were tested and rejected.",
+    "prove": "Compare installed lifespan cost and actual comfort with the best competing offer. Include maintenance, imported fixings and warranty calls. Use local production abroad under licence if freight erodes the advantage.",
+    "partner": "Architects’ cooperative and materials test centre",
+    "links": [
+      "glass",
+      "wear",
+      "vision"
+    ],
+    "resources": [
+      "Bentonite clay",
+      "Flint clay",
+      "Red kaolin",
+      "Porcellanite",
+      "White kaolin",
+      "Dolomite",
+      "Limestone",
+      "Gravel",
+      "Brick and cement clays",
+      "Construction sands",
+      "Gypsum",
+      "Feldspar sands",
+      "Cement",
+      "Barium mineralisation",
+      "Decorative stone and marble",
+      "Glass and ceramic offcuts",
+      "Rubble and demolition material",
+      "Silicones, sealants and specialty glass",
+      "Bitumen and road materials"
+    ],
+    "formats": [
+      "The Builders’ Courtyard",
+      "City of Makers",
+      "River gardens and play streets"
+    ],
+    "parents": [
+      "Modular buildings & interiors",
+      "Engineering & architecture",
+      "International construction contracting",
+      "Standards, inspection & certification"
+    ]
+  },
+  {
+    "key": "vision",
+    "topic": "Science",
+    "title": "Seeing quality",
+    "short": "A scientific instrument business born on a packing line",
+    "origin": "Optical researchers, electronics engineers, software developers and factory operators share a need to measure variable material quality at speed.",
+    "create": "Build a modular imaging station with interchangeable lighting, calibration targets and robot handling. Start with date grading, then test cracked ceramics and textile defects on their own datasets.",
+    "home": "Iraqi packers or tile makers pay against independently measured reductions in rejected orders and false rejects. A second producer tests the same instrument without the inventors present.",
+    "world": "Offer integrators the inspection head, complete cells, licensed software and calibration visits. Win orders by demonstrating lower total cost per correctly inspected item than a rival line.",
+    "repeat": "Service renewals, standards kits, upgrades and separately qualified applications. Each new application can finance another research question.",
+    "keep": "Keep the optical design, calibration expertise, board layouts and software maintenance capability in Iraq. Producers retain agreed rights over their data. Publish reproducible research where appropriate.",
+    "prove": "Blind comparison across multiple sites. Count downtime, drift, electricity, imports and rejected good products. Stop if the result only works at one showcase factory.",
+    "partner": "University metrology group and competing integrators",
+    "links": [
+      "palm",
+      "glass",
+      "rebuild"
+    ],
+    "resources": [
+      "Silica sands",
+      "Copper mineralisation",
+      "Aluminium, copper and other non-ferrous scrap",
+      "Discarded electronics",
+      "Wafers, chips and printed circuit assemblies",
+      "Silicones, sealants and specialty glass"
+    ],
+    "formats": [
+      "City of Makers"
+    ],
+    "parents": [
+      "Robotics & automation",
+      "Photonics & industrial sensing",
+      "Printed circuits & electronic assemblies",
+      "Scientific & laboratory instruments",
+      "Independent research & design labs",
+      "Standards, inspection & certification"
+    ]
+  },
+  {
+    "key": "glass",
+    "topic": "Science",
+    "title": "Glass, light and electronics",
+    "short": "Separate technological steps with independent customers",
+    "origin": "Candidate silica and other mineral inputs, glass processors, power-electronics designers, installers and repair firms. Grade, cost and availability remain open questions.",
+    "create": "Qualify glass for glazing or solar covers, then assemble replaceable frames, controllers and monitoring systems. Design circuit boards in parallel using disclosed sourced parts. Treat electronic-grade silicon and wafer production as independent investments.",
+    "home": "Builders and equipment owners compare service life, installation, repair time and delivered performance. Place orders for tested modules, with a repair service close to the customer.",
+    "world": "Sell modular roof systems, inspection tools, controller designs and monitoring contracts. Package or fabricate chips only after independent qualification and credible volume commitments.",
+    "repeat": "Replacement units, licensed board designs, monitoring and field service. A test method from glass manufacturing can be sold to other producers.",
+    "keep": "Keep design files, diagnostic software, repair documentation, warranties and trained maintainers. Track imported components all the way through the final offer.",
+    "prove": "Run a delivered cost and yield test at each stage. Reject any assumption that sand alone establishes a semiconductor industry. Show where a strict raw-material import policy prevents production.",
+    "partner": "Glass works, electronics design teams and test laboratory",
+    "links": [
+      "shade",
+      "vision",
+      "orbit"
+    ],
+    "resources": [
+      "Sodium sulphate",
+      "Silica sands",
+      "Chloride minerals",
+      "Dolomite",
+      "Feldspar sands",
+      "Copper mineralisation",
+      "Nickel and cobalt indications",
+      "Glass and ceramic offcuts",
+      "Batteries and retired solar modules",
+      "Silicon metal and high-purity silicon",
+      "Photovoltaic glass, cells and modules",
+      "Wafers, chips and printed circuit assemblies",
+      "Silicones, sealants and specialty glass",
+      "Phosphorus for storage materials",
+      "Solar, wind and hydropower services",
+      "Brines, dissolved salts and process water"
+    ],
+    "formats": [],
+    "parents": [
+      "Cooling, drives & power electronics",
+      "Photonics & industrial sensing",
+      "Batteries & storage packs",
+      "Solar cells & panels",
+      "Microchips & semiconductor packaging",
+      "Printed circuits & electronic assemblies"
+    ]
+  },
+  {
+    "key": "river",
+    "topic": "Sport",
+    "title": "River Lines",
+    "short": "An original team sport that can travel",
+    "origin": "A proposed extension to the repository’s Confluence league. Sports designers, local clubs, disabled athletes, garment makers and filmmakers develop it together.",
+    "create": "Two teams guide a rolling ball through branching floor channels using padded hand paddles. The scoring lane changes when both sides touch a marked island. A seated division and a tabletop version share the same branching pattern. Test and revise the rules with players.",
+    "home": "Run neighbourhood rounds, a school-friendly version and family evenings. Keep basic play accessible. Compare voluntary return visits against existing sports on the same courts.",
+    "world": "Offer foreign clubs an optional branded season with coaching, court graphics, tournament software and broadcast packages. Make licensed apparel and equipment available through independent suppliers.",
+    "repeat": "Clubs renew seasons. Families buy tabletop editions. Broadcasters commission a season or a digital tournament. An order for equipment is additional only when it has its own paying customer.",
+    "keep": "Publish basic rules for broad adoption. Agree rights in the brand, commissioned artwork, software, recordings and player appearances. Share commercial proceeds with local clubs and creators.",
+    "prove": "Track voluntary returns after free launch events, affordability and paid renewals by unaffiliated foreign clubs. If a programme displaces another event, subtract the lost contribution.",
+    "partner": "Resident sports association and independent league operators",
+    "links": [
+      "wear",
+      "stage",
+      "play"
+    ],
+    "resources": [],
+    "formats": [
+      "Confluence league",
+      "The Courtyard Circuit",
+      "River gardens and play streets"
+    ],
+    "parents": [
+      "Toys, musical instruments & sports goods",
+      "International sport & live events",
+      "Film, animation & television",
+      "Clothing & footwear",
+      "Games & interactive media"
+    ]
+  },
+  {
+    "key": "ur",
+    "topic": "Heritage",
+    "title": "A night in a living city",
+    "short": "One research effort produces many experiences",
+    "origin": "Ur, Uruk and Tell Eridu are part of the Ahwar World Heritage property. Historians, archaeologists, guides, accessibility designers, local communities and writers shape the interpretation.",
+    "create": "Build an off-site interactive city where families trade replica objects, debate an inscription and change a street plan. Label evidence, reconstruction and fiction separately. Release a different story each season.",
+    "home": "Offer school visits, family evening sessions, local-language audio, tactile models and independent guide bookings. Keep quiet access to the real places and cap use according to custodians’ limits.",
+    "world": "License travelling museum editions, curriculum packs, translated games and documentary material. Reach families who cannot travel. Offer visitors a longer itinerary through independently run local businesses.",
+    "repeat": "New chapters and cities, museum renewals, touring sets and repeat trips. One rights-cleared 3D model can support several independently commissioned products.",
+    "keep": "Stewards retain authority over access and interpretation. Contract rights only in new creative work and authorised reproductions. Pay community contributors, researchers and conservation from agreed receipts.",
+    "prove": "Check scholarly review, accessibility and resident return visits. Track additional local receipts after fees, conservation and displacement. Use replicas and digital editions when a physical site is at capacity.",
+    "partner": "Local heritage council, museum teams and story studios",
+    "links": [
+      "marsh",
+      "play",
+      "stage"
+    ],
+    "resources": [],
+    "formats": [
+      "A Day at Ur",
+      "Nine Cities game studio"
+    ],
+    "parents": [
+      "Tourism & hospitality",
+      "Higher education & learning",
+      "Books, publishing & information",
+      "Film, animation & television",
+      "Games & interactive media",
+      "Licensing & industrial IP"
+    ]
+  },
+  {
+    "key": "marsh",
+    "topic": "Heritage",
+    "title": "The marsh observatory",
+    "short": "Ecology, architecture and community-led experiences",
+    "origin": "Local custodians, boat operators, reed builders, field scientists, teachers and sound artists choose where participation is appropriate. The health of the marsh is a binding constraint.",
+    "create": "Pair limited guided experiences with remote field classrooms. Commission builders to teach structural form and produce small demountable shade or acoustic installations, using approved materials and consent.",
+    "home": "Offer local nature clubs, listening rooms, family observation projects and accessible remote sessions. Pay guides, monitors and maintainers for their expertise.",
+    "world": "Sell school partnerships, sound exhibitions, approved design commissions and habitat monitoring services. An overseas visitor can continue supporting a field classroom after leaving.",
+    "repeat": "Renewed institutional subscriptions, commissioned exhibits, follow-up field courses and monitoring contracts. Continue remote products through closures where permission allows.",
+    "keep": "Give community institutions a say over usage, a retained share and the right to refuse a recording. Keep local guides in the booking relationship and commit restoration funds first.",
+    "prove": "Require an ecological baseline and community approval. Suspend physical visitation if limits are exceeded. Avoid selling sensitive locations or assuming reeds can be harvested commercially.",
+    "partner": "Community cooperative and independent ecological institute",
+    "links": [
+      "ur",
+      "orbit",
+      "shade"
+    ],
+    "resources": [
+      "Reeds and wetland plant materials",
+      "Waste heat and treated water"
+    ],
+    "formats": [
+      "Marsh field clubs",
+      "River gardens and play streets"
+    ],
+    "parents": [
+      "Tourism & hospitality",
+      "Higher education & learning",
+      "Carbon, ecosystem & restoration services",
+      "Engineering & architecture",
+      "Music, visual arts & performance"
+    ]
+  },
+  {
+    "key": "wear",
+    "topic": "Design",
+    "title": "A wardrobe for warm cities",
+    "short": "Fashion, sports and materials research",
+    "origin": "Fashion houses, pattern cutters, sports clubs, fibre specialists, performers, photographers and textile recovery workshops start with everyday wear.",
+    "create": "Design modular garments for walking, festivals, seated sport and evening life. Trial cut, movement, pockets, easy alterations and repair. Invite commissioned artists to make seasonal patterns with explicit rights.",
+    "home": "Local clubs and performers wear-test prototypes. Customers can try, rent, repair and preorder a collection. Small automated cutting runs respond to real demand.",
+    "world": "Offer climate-specific collections, club kits, pattern licences, costume commissions and tailored online orders. Compete through fit, service, repairability and recognisable design.",
+    "repeat": "Repeat sizes and accessories, licensed designs, team seasons and textile technology orders. Returned cloth can supply a tested furnishing line.",
+    "keep": "Retain brand, designs, fitting know-how, customer relationships and production patterns in Iraq. Share royalties with designers and source communities by agreement.",
+    "prove": "Track full-price repeat sales after returns, alterations, imported fibres and unsold inventory. Compare fit and durability with established alternatives. Avoid locking funds into unsold stock.",
+    "partner": "Designer cooperative and flexible production workshops",
+    "links": [
+      "river",
+      "stage",
+      "shade"
+    ],
+    "resources": [
+      "Crude petroleum",
+      "Cotton and plant fibres",
+      "Wool, hair and hides",
+      "Textile offcuts and used clothing",
+      "Petrochemical polymers, resins and synthetic fibres"
+    ],
+    "formats": [
+      "The Courtyard Circuit",
+      "Night of the Two Rivers"
+    ],
+    "parents": [
+      "Clothing & footwear",
+      "Textiles & technical fabrics",
+      "Jewellery, craft & luxury products",
+      "International retail & franchises"
+    ]
+  },
+  {
+    "key": "stage",
+    "topic": "Arts",
+    "title": "The changing performance",
+    "short": "Iraqi music, animation and live participation",
+    "origin": "Musicians including Iraqi Maqam practitioners who choose to participate, writers, puppeteers, animators, translators, instrument makers and theatre technicians.",
+    "create": "Commission original productions in which audiences vote on a story path and a live group rearranges the score. Release a studio edition with artist-approved alternative scenes and a playable score.",
+    "home": "Host neighbourhood premieres and regional exchanges. Reserve affordable family sessions. Run open rehearsal workshops and measure unsolicited repeat attendance.",
+    "world": "Offer touring rights, original recordings, broadcast editions, score licences, instrument collections and festival production tools. Approach festivals and broadcasters with a paid pilot.",
+    "repeat": "Each season adds works to a rights-cleared catalogue. Artists can license specific tracks to games and screen productions and sell educational editions.",
+    "keep": "Keep master recordings, editions and rights administration under negotiated creator control. Consent and payment for any AI use of a voice, likeness or recording are separate decisions.",
+    "prove": "Compare paid renewals with touring, production and distribution cost. Check signed permissions and payments to performers before licensing an additional use.",
+    "partner": "Artist-owned production studio and venue network",
+    "links": [
+      "play",
+      "wear",
+      "river"
+    ],
+    "resources": [],
+    "formats": [
+      "The House of Many Endings",
+      "Night of the Two Rivers"
+    ],
+    "parents": [
+      "Film, animation & television",
+      "Music, visual arts & performance",
+      "Toys, musical instruments & sports goods",
+      "Licensing & industrial IP"
+    ]
+  },
+  {
+    "key": "play",
+    "topic": "Media",
+    "title": "A network for making things together",
+    "short": "An Iraqi social platform with a purpose beyond viewing",
+    "origin": "Developers, independent venues, performers, coaches, families and game designers share an unmet need to discover, book and create neighbourhood activities.",
+    "create": "Offer a common activity calendar, booking, voluntary team formation, short creator stories and cooperative city games. Give creators portable catalogues. Local hosts control what is public.",
+    "home": "Residents try a league, join a maker challenge or book a performance in IQD. Provide assisted booking, private family groups and accessible in-person alternatives.",
+    "world": "Offer other cities a managed events network, multilingual league software, translated games and media syndication. Local partners bring venues and service capacity.",
+    "repeat": "Host subscriptions, new game seasons and venue software renewals. Attribute only the platform commission to the platform when it intermediates someone else’s ticket.",
+    "keep": "Keep core software, distribution agreements and consented creative catalogues locally controlled. Allow data export. Do not make sale of personal histories the business model.",
+    "prove": "Measure groups that actually meet again, independent venue retention, refunds, moderation and hosting costs. Check whether new participation replaces existing bookings.",
+    "partner": "Developer cooperative and local hosts",
+    "links": [
+      "stage",
+      "river",
+      "ur"
+    ],
+    "resources": [],
+    "formats": [
+      "Neighbourhood channels",
+      "The House of Many Endings",
+      "Nine Cities game studio"
+    ],
+    "parents": [
+      "AI & software products",
+      "Cloud platforms & simulation",
+      "Data centres & compute hosting",
+      "Film, animation & television",
+      "Games & interactive media"
+    ]
+  },
+  {
+    "key": "rebuild",
+    "topic": "Industry",
+    "title": "Machines that make more industries",
+    "short": "Circular materials, automation and production equipment",
+    "origin": "Repair technicians, machinists, control engineers, fabricators, recovery firms and industrial buyers pool non-sensitive failure reports and unmet equipment needs.",
+    "create": "Develop a modular drive, inspection station and handling system that can serve different plants. Rebuild equipment with traceable parts. Qualify recovered material for specific applications before using it.",
+    "home": "Food processors, garment workshops and component makers pay for uptime. Share trial bays, robot cells and calibration facilities on transparent terms. Track spare parts and technical dependencies.",
+    "world": "Supply tested equipment, retrofit packages, remote maintenance, engineering licences and technician courses. Win a paid retrofit against the cost of replacement and downtime.",
+    "repeat": "Service on the installed fleet, upgrade orders and sales into new product families. Design each revision so Iraqi workshops can maintain it.",
+    "keep": "Keep drawings, tooling, diagnostic knowledge, certification records and customer support in Iraq. Price public facilities transparently to allow independent firms to bid.",
+    "prove": "Compare lifetime delivered cost after failures and warranty claims, qualification, imported controllers and recovery losses. List every material without proved usable supply as unavailable.",
+    "partner": "Industrial service cooperatives and independent test houses",
+    "links": [
+      "vision",
+      "glass",
+      "kitchen"
+    ],
+    "resources": [
+      "Steel",
+      "Iron minerals and ironstone",
+      "Copper mineralisation",
+      "Zinc minerals",
+      "Lead minerals",
+      "Chromium minerals",
+      "Nickel and cobalt indications",
+      "Manganese occurrences",
+      "Bauxite indications",
+      "Wood, pallets, paper and cardboard",
+      "Rigid and flexible plastics",
+      "Steel scrap and end-of-life machinery",
+      "Aluminium, copper and other non-ferrous scrap",
+      "Tyres and rubber",
+      "Discarded electronics",
+      "Batteries and retired solar modules",
+      "Used oils and industrial residues",
+      "Petrochemical polymers, resins and synthetic fibres"
+    ],
+    "formats": [],
+    "parents": [
+      "Robotics & automation",
+      "Industrial machinery",
+      "Engineered components",
+      "Rebuilt industrial products",
+      "Environmental technology",
+      "Standards, inspection & certification"
+    ]
+  },
+  {
+    "key": "visit",
+    "topic": "Services",
+    "title": "Accessible journeys",
+    "short": "Hospitality, mobility and visitor services",
+    "origin": "Residents, religious custodians, access consultants, hospitality businesses, interpreters, mobility designers and independent care providers define barriers together.",
+    "create": "Build a visitor service that coordinates step-free routes, rest points, wayfinding, luggage, flexible transport and local meals. Religious practice stays independent of commercial booking.",
+    "home": "Residents use the same accessibility services, assisted reservations and equipment hires throughout the year. Test peak demand with local capacity protected.",
+    "world": "International visitors can buy travel services delivered in Iraq. Other destinations can license accessible routing tools, equipment and training. Health travellers require a separately validated care pathway.",
+    "repeat": "Returning tour operators, year-round hire and support, trained hosts and recurring maintenance. A purchased trip and the component hotel bookings must be reconciled once.",
+    "keep": "Keep booking commissions, service design, local operator relationships and accessibility standards with Iraqi providers. Custodians can exclude any sacred activity from the offer.",
+    "prove": "Measure independent journey completion, actual delays, resident access, net receipts after overseas commissions and effects on local rents. Suspend offers that displace necessary care.",
+    "partner": "Accessible travel operators and resident panels",
+    "links": [
+      "shade",
+      "palm",
+      "play"
+    ],
+    "resources": [],
+    "formats": [
+      "Routes of hospitality"
+    ],
+    "parents": [
+      "Tourism & hospitality",
+      "Medical travel",
+      "Assistive technology",
+      "Hospitality management exports",
+      "Logistics & distribution"
+    ]
+  },
+  {
+    "key": "orbit",
+    "topic": "Science",
+    "title": "From rooftop to orbit",
+    "short": "Scientific play grows into applied imaging and data services",
+    "origin": "Teachers, amateur observers, astronomers, sensor designers, mapping researchers, farmers, insurers and conservation teams share questions about changing landscapes.",
+    "create": "Build rooftop sky sessions, a portable optics kit and an open research challenge. Test Earth-observation services using licensed data and local ground observations. Develop instruments only where a buyer needs a better measurement.",
+    "home": "Farms and conservation teams test whether reports improve decisions. Families and schools reserve instruments. Preserve a separate budget for open-ended science with published results.",
+    "world": "Sell calibrated observation products, educational planetarium programmes, crop and habitat analytics, instrument designs and scientific payload services under verified contracts.",
+    "repeat": "Seasonal monitoring renewals, school editions, maintenance and research partnerships. Validate demand for specialist payloads before acquiring costly space infrastructure.",
+    "keep": "Hold calibration archives, research software, instrument design and publication rights under clear agreements. Disclose recurring foreign imagery and compute charges.",
+    "prove": "Compare predictive usefulness with a cheaper existing dataset. Track independent replication, changed decisions, paid renewals and net external receipts. No space revenue is assumed.",
+    "partner": "Open research consortium and applied science firms",
+    "links": [
+      "vision",
+      "marsh",
+      "kitchen"
+    ],
+    "resources": [],
+    "formats": [
+      "Rooftop sky nights"
+    ],
+    "parents": [
+      "Photonics & industrial sensing",
+      "Higher education & learning",
+      "Scientific & laboratory instruments",
+      "Satellite services & Earth observation",
+      "Orbital research & space travel",
+      "Independent research & design labs"
+    ]
+  }
+]

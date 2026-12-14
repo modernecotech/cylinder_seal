@@ -7,9 +7,9 @@ from hashlib import sha256
 from itertools import product
 from pathlib import Path
 
-from iraq import DESIGN, FUTURES, PLANS, run
+from iraq import DESIGN, FUTURES, PLANS
 from iraq import possibilities
-from iraq.life import publish
+from iraq.life import coupled, publish, settings
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output" / "iraq"
@@ -28,19 +28,17 @@ FIELDS = """year population service_funded service_powered service_unfunded_m se
  income price_index real_income low_cash low_basket low_real low_margin distribution_usd joint_access
  equipment_local equipment_price equipment_saving_m equipment_renewal_m equipment_idle
  equipment_rival active_capital_m capital_per_person repaired clearances places
- food_saved cultural_visits paid_care_places bill_relief fees""".split()
+ food_saved cultural_visits paid_care_places bill_relief fees
+guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
+living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
+cash_failed_people cash_failed_households access_unknown_people access_unknown_households
+oil_receipts_m crude_m oil_due_m tax_m investment_m deferred_investment_m
+support_paid_m unpaid_salary_m blocked_m guarantee_arrears_m deferred_programme_m""".split()
 
 
 def evaluate(case):
     plan, future, rights, ownership = case
-    try:
-        result = run(plan, future, rights=rights, ownership=ownership)
-    except ValueError as e:
-        if str(e).startswith(
-            ("unpayable protected obligations", "unfunded protected imports", "rationing exceeds")
-        ):
-            return dict(case=case, error=str(e))
-        raise
+    _, result = coupled(settings(), plan, future, rights, ownership)
     bids = {}
     for row in result["applications"]:
         bids.setdefault(row["year"], []).append([row[k] for k in BID])
@@ -112,12 +110,15 @@ def build(jobs, folder=OUTPUT):
         name: sha256((folder / name).read_bytes()).hexdigest()
         for name in (
             "index.html",
+            "create.html",
+            "ventures.csv",
             "annual.csv",
             "orders.csv",
             "possibilities.csv",
             "domestic.csv",
             "prices.csv",
             "matched.csv",
+            "settlements.csv",
             "national.json",
         )
     }

@@ -8,7 +8,7 @@ from engine.profiles import prepare
 from engine.public_services import configure
 from inputs.transition import require
 from model import Data, simulate
-from .audit import verify_programme
+from .audit import verify_programme, verify_wallets
 
 DESIGN = json.loads(Path(__file__).with_name("design.json").read_bytes())
 PLANS = DESIGN["plans"]
@@ -26,6 +26,7 @@ def run(
     import_cap_m=None,
     opening_reserves_m=None,
     population=None,
+    settlement=None,
 ):
     require(plan in PLANS and future in FUTURES, "unknown plan or future")
     base = Data.independent(rail)
@@ -38,7 +39,7 @@ def run(
     factors = dict(
         oil=shock.get("price", 1) * volume,
         generation=1 - DESIGN["oil_linked_power_share"] * (1 - volume),
-        **{k: shock.get(k, 1) for k in ("heat", "inflow", "visitors", "cost")}
+        **{k: shock.get(k, 1) for k in ("heat", "inflow", "visitors", "cost")},
     )
     paths = {key: [[DESIGN["start"], value]] for key, value in factors.items()}
     changes = dict(
@@ -65,8 +66,12 @@ def run(
         audited=True,
         adults_only=False,
     )
-    result = simulate(data, "reference", "Central", options, paths=paths)
+    result = simulate(
+        data, "reference", "Central", options, paths=paths, settlement_book=settlement
+    )
     verify_programme(result, DESIGN["annual_basket_usd_resident"])
+    if settlement:
+        verify_wallets(result, data.fx)
     for rows in result.values():
         for row in rows:
             row.update(package=plan, scenario=future, rights=rights, ownership=ownership)

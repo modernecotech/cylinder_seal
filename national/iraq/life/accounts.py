@@ -119,7 +119,7 @@ def balance(p, t, oil, pop, plant, buffer, legacy, trade, flows, supplier):
     balance = exports + oil - imports
     closing = buffer + balance if t else buffer
     if closing < -1e-7:
-        raise ValueError(f"Unfunded imports in {2026+t}")
+        raise ValueError(f"Unfunded imports in {2026 + t}")
     return dict(
         annual_real_gdp_bn=result["gdp"],
         annual_real_consumption_bn=final,
@@ -167,12 +167,28 @@ def reconcile(y, flows, items, uses, activity):
         + y["automation_bn"]
         + y["export_capital_bn"]
         + y["renewal_paid_bn"]
-        + y["qualification_bn"],
+        + y["qualification_bn"]
+        + y.get("programme_capital_bn", 0)
+        + y.get("venture_capital_bn", 0),
     )
     same(y["programmes_bn"], sum(v["investment_bn"] for v in items.values()))
     same(y["export_capital_bn"], sum(v["investment_bn"] for v in flows.values()))
-    same(y["exports_bn"], y["new_sales_bn"] + y["repeat_sales_bn"] + y["legacy_bn"])
-    same(y["net_exports_bn"], sum(v["net_bn"] for v in flows.values()) + 0.72 * y["legacy_bn"])
+    same(
+        y["exports_bn"],
+        y["new_sales_bn"]
+        + y["repeat_sales_bn"]
+        + y["legacy_bn"]
+        + y.get("programme_exports_bn", 0)
+        + y.get("venture_exports_bn", 0),
+    )
+    same(
+        y["net_exports_bn"],
+        sum(v["net_bn"] for v in flows.values())
+        + 0.72 * y["legacy_bn"]
+        + y.get("programme_exports_bn", 0)
+        + y.get("venture_exports_bn", 0)
+        - y.get("venture_foreign_bn", 0),
+    )
     same(
         y["imports_bn"],
         y["use_imports_bn"]
@@ -194,7 +210,7 @@ def reconcile(y, flows, items, uses, activity):
             raise ValueError("Licences exceed parent receipts")
 
 
-def trajectory(p, proposals, plants=None):
+def trajectory(p, proposals, plants=None, *, settlement=None):
     trade = Trade(p, proposals)
     processors = Suppliers([] if plants is None else plants)
     places = Places(p)
@@ -206,10 +222,24 @@ def trajectory(p, proposals, plants=None):
         oil = 0 if t and p.halt else mix(OPEN.oil, p.oil, max(0, (t - p.hold) / (N - p.hold)))
         legacy = OPEN.x * max(0, 1 - progress(t))
         limit = places.factory_limit(t)
+        live = t and settlement is not None
+        if live:
+            oil = settlement.oil
+            legacy = settlement.legacy
         flows = trade.sell(t, buffer + 0.92 * oil + 0.72 * legacy, trial, limit)
-        y = demo | balance(p, t, oil, pop, plant, buffer, legacy, trade, flows, supplier)
-        coverage = min(1, y["investment_bn"] / y["upkeep_bn"]) if y["upkeep_bn"] else 1
-        growth = y["investment_bn"] - y["renewal_paid_bn"]
+        if live:
+            y = demo | settlement.clear(plant, trade, flows, supplier)
+        else:
+            y = demo | balance(p, t, oil, pop, plant, buffer, legacy, trade, flows, supplier)
+        coverage = min(1, y["renewal_paid_bn"] / y["upkeep_bn"]) if y["upkeep_bn"] else 1
+        # Programme assets already enter the monthly vintage register.
+        growth = max(
+            0,
+            y["investment_bn"]
+            - y["renewal_paid_bn"]
+            - y.get("programme_capital_bn", 0)
+            - y.get("venture_capital_bn", 0),
+        )
         qualify = min(1 - trial, 0.05 * growth) if t and p.lead else 0
         trial += qualify
         tools = (growth - qualify) * p.robot / 100 if t else 0
@@ -220,7 +250,7 @@ def trajectory(p, proposals, plants=None):
         assets, works = places.step(t, demo, home - tooling, coverage)
         use = y["annual_real_consumption_bn"]
         family, civic, uses, activities, trade.signals = participation(
-            p, t, demo, use, assets, flows, prior, trade.signals
+            p, t, demo, use, assets, flows, prior, trade.signals, paid_public=y.get("public_bn")
         )
         prior = activities
         civil = sum(v["civil_bn"] for v in assets.values())
@@ -257,6 +287,8 @@ def trajectory(p, proposals, plants=None):
             ),
         )
         catalogue, trials = processors.serve(y, assets, flows, uses)
+        if live:
+            settlement.close(y, activities)
         if t:
             if not isclose(
                 buffer + y["trade_bn"] - y["foreign_returns_bn"], y["closing_fx_bn"], abs_tol=1e-7

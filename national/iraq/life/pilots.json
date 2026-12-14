@@ -1,0 +1,18 @@
+{
+  "population": "fall1",
+  "ventures": {
+    "teams": ["palm", "river", "ur"],
+    "slots": 2,
+    "trial_budget": 200000,
+    "leads": 180,
+    "wins": 16,
+    "renew": 75,
+    "abroad": 15,
+    "save": 50,
+    "overlap": 0,
+    "returns": 0,
+    "research": true,
+    "reuse": true,
+    "public_only": false
+  }
+}

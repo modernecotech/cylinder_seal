@@ -134,6 +134,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         if k == "digital" and "national" in d.p:
             # Remote work requires functioning household equipment.
             limits[k] *= state.get("spares", 1)
+        if s["operating_fx"] > 0 and not case.get("spares_available", True):
+            limits[k] = 0
         if state["external_gap"] > 0 and s["operating_fx"] > 0:
             limits[k] = 0
     if state["external_gap"] > 0:

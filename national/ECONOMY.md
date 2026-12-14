@@ -2,7 +2,7 @@
 
 **What can residents use, what can Iraq produce and what will the next generation inherit?** Start with households and the services, goods and experiences they could enjoy. Follow the investment, materials, labour and foreign purchases required. Keep the rights to those gains visible.
 
-Run `python3 -B national` from the repository root. Open `national/output/iraq/index.html` in a browser. The reader works offline. **Life & production** opens on a 1% annual decline in birth counts with service demand and factory space linked to the plan. This is one sensitivity among many. **Investment ambition** replays the supplied population examples. Choose a row in either comparison to hold one dimension fixed while varying the other.
+[Run the comparison](README.md) and [read the settlement assumptions](SETTLEMENT.md). The opening case uses a 1% annual decline in births and the shared ownership and income floor policy. The earlier population examples remain reproducible through the independent annual function `trajectory`. Its investment, income and foreign spending conventions differ from today's national comparison.
 
 ## Reading the dollars
 
@@ -14,11 +14,13 @@ The **Life & production** view opens in constant 2026 US dollars. The inputs and
 | 2026 dollars | Multiply by 1.04², or 1.0816, once for every year shown | Compare real purchasing power across time and plans |
 | Each year’s dollars | Multiply by 1.04 raised to the number of years since 2024 | Illustrate the payment at that year’s prices |
 
-A $100 purchase at 2026 prices would cost about $256.33 in 2050 money after 24 years of 4% inflation. For cumulative payments we convert each year before adding. We compute real growth from quantities valued at the same prices. Switching displays leaves quantities, decisions, shortages and ownership unchanged. The monthly programme keeps its own constant dollars. The physical experiment uses bundles, time and currency units.
+A $100 purchase at 2026 prices would cost about $256.33 in 2050 money after 24 years of 4% inflation. For cumulative payments we convert each year before adding. We compute real growth from quantities valued at the same prices. Switching displays leaves quantities, decisions, shortages and ownership unchanged. The integrated monthly accounts use the original price basis at 1,300 IQD per dollar. The physical experiment uses bundles, time and currency units.
 
 The [price calculations](iraq/life/prices.py) produce `prices.csv` and the three price views printed by `--economy`. The detailed source tables, reader download and dashboard retain 2024 dollars. Compare the same year and experiment when reconciling them. The [review and next study](../docs/next-national-study.md) explains why the two growth assumptions matter.
 
-## Three ways to challenge a result
+## Earlier annual study for comparison
+
+These figures come from the original independent annual planning function. They are historical comparisons. The live monthly simulation constrains purchases by wallet balances and provider payments.
 
 | Question | Compare | What the illustration shows in 2050 |
 | --- | --- | --- |
@@ -36,11 +38,11 @@ python3 -B national --economy --terms national/iraq/life/example.json --out nati
 python3 -B national --population recent --plan production --rights limited --ownership 0.7 --automation 0.5
 ```
 
-Use a new directory for each export. The first command uses the supplied investment rules. To repeat the reader's opening case, use **Download selected terms** and pass the downloaded file to `--economy --terms`. The [example](iraq/life/example.json) also adds a hypothetical control equipment market and a limestone processor. The final command changes the monthly programme for the same demographic path. CLI values override matching top-level settings.
+Use a new directory for each export. The first command uses the current settlement rules. To repeat the reader's opening case, use **Download selected terms** and pass the downloaded file to `--economy --terms`. The [example](iraq/life/example.json) also adds a hypothetical control equipment market and a limestone processor. The final command changes the monthly programme for the same demographic path. CLI values override matching top-level settings.
 
 * `population` selects a named path. `package` selects build, capped, core, launch, steady or pressure. See [the settings and ranges](iraq/life/data/design.json). Package values override build assumptions. A population path overrides the demographic defaults. Use `changes` for final overrides. Switches use 0 or 1. The GDP ambition is a reference and never enters the balance calculation.
 * `proposals` and `plants` are lists of independent offers and facilities. All cost and supply entries in the example are invented to exercise accounting. Remove either list to isolate its effects.
-* `plan`, `future`, `rights`, `ownership` and `automation` apply to the matched monthly programme. Its defaults are integrated investment, reference conditions, limited rights, zero resident share and 32% task eligibility. Annual production has its own investment and automation terms. A change to annual oil receipts does not impose a monthly payment shock.
+* `plan`, `future`, `rights`, `ownership` and `automation` apply to the same population and budget. Defaults are integrated investment, reference conditions, limited service expansion, full resident ownership of programme assets and 32% task eligibility. The annual oil path and price or volume shocks feed each monthly ledger. Use `policy` for the [income, budget and import rules](SETTLEMENT.md). The old `recycle`, `stockRate` and `publicShare` controls apply only to the independent planner.
 * With `--out`, inspect `terms.json`, `national.csv`, `construction.csv`, `trade.csv`, `uses.csv`, `activities.csv`, `opportunities.csv`, any `processors.csv` and the `programme_*.csv` accounts. Each path starts afresh.
 
 ## From residents to productive capacity
@@ -70,12 +72,12 @@ The [annual balance](iraq/life/accounts.py) constrains use and investment by dom
 
 * GDP equals household and public use, investment, inventory change, the opening reconciliation and exports including crude, less all imports. Construction is inside fixed investment. The opening reconciliation applies only in 2026.
 * Remaining export receipts exclude crude and deduct imported production inputs and international selling costs. They precede capital purchases, financing and distributions to foreign owners. The annual foreign currency balance deducts all imports and trial remittances.
-* [Monthly settlement](ENGINE.md) uses the same population, broad ages and household size through 2050. It tests service funding, lower-income purchasing power, time, resident claims, public debt and physical constraints under a separate programme budget. The original 2027–2051 grid and the [100-person work experiment](PURPOSE.md) remain independent. Never sum dollars across these experiments.
+* [Monthly settlement](SETTLEMENT.md) uses one population, age mix, Treasury and foreign balance through 2050. The original 2027–2051 programme study and [100-person work experiment](PURPOSE.md) remain independent.
 
 ## Sources and verification
 
 The supplied [strategy](../archive/2026-12-14/Iraq_2050_National_Strategy.md), [life and economy prototype](../archive/2026-12-14/Iraq_2050_Life_and_Economy.html) and [population prototype](../archive/2026-12-14/Iraq_2050_Population.html) are preserved. The population prototype supplies the working calculations, products, activities and controls. The two original CSV files are kept with the [inputs](iraq/life/data/). The source ZIP was unavailable. Agreement with these files verifies reproduction only.
 
-Run `python3 -B -m unittest test_life` from `national/`. [Tests](test_life.py) compare the [250 supplied rows](iraq/life/data/Iraq_Population_Scenarios.csv) to reported precision and check conservation, delays, operating constraints, zero buyers, additional markets, replacement, duplicate claims and matched populations. The full report writes `domestic.csv` with 3,250 annual observations including openings, `prices.csv` with 9,750 price comparisons, `matched.csv` with 240 annual programme summaries and `national.json` with the ten investment ambition paths for the [optional dashboard](../API_REFERENCE.md).
+Run `python3 -B -m unittest test_life` from `national/`. [Tests](test_life.py) compare the [250 supplied rows](iraq/life/data/Iraq_Population_Scenarios.csv) to reported precision and check conservation, delays, operating constraints, zero buyers, additional markets, replacement, duplicate claims and matched populations. The full report writes `domestic.csv` with 6,000 annual observations including openings, `prices.csv` with 18,000 price comparisons, `matched.csv` with 5,760 annual programme summaries, `settlements.csv` with 69,120 months, `ventures.csv` with 2,880 [venture seasons](VENTURES.md) and `national.json` with the ten transition paths for the [optional dashboard](../API_REFERENCE.md).
 
 The annual calculation still aggregates most domestic producers. A complete national production network would need physical input quantities, competing uses, measured productivity and substitution, regional infrastructure, labour skills, prices, emissions and household-level access. Neither the spending shares nor the market estimates establish an optimal national programme.

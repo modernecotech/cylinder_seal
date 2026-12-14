@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory() as folder:
         copy2(national/(module+".py"), root)
     for proposal in ("city.csv", "city-tail.csv", "rail.json"):
         (root/"inputs"/proposal).unlink()
-    cmd=[sys.executable, "-E", "-s", "-B", ".", "--plan", "integrated","--future","combined"]
+    cmd=[sys.executable, "-E", "-s", "-B", ".", "--programme-study", "--plan", "integrated","--future","combined"]
     row=json.loads(subprocess.check_output(cmd,cwd=root))
     if row["year"]!=2051 or row["rail"] or row["population"]<=0:
         raise SystemExit("unexpected independent run")

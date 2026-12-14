@@ -1,58 +1,69 @@
 Cylinder Seal
 =============
 
-**How could Iraq turn its resources, skills and technological progress into a better life for every generation?**
+**How could Iraq make paid employment a lasting choice while becoming more productive, technologically advanced and competitive abroad?**
 
-*A national economic study for public officials, economists, banks, investors and citizens in Iraq and abroad.*
+Imagine leaving a job to care for a parent. You still have a home, healthcare, education, utilities and a monthly payment in Iraqi dinars. You can use a shared workshop, start a business, accept a paid shift or take time for yourself. Nobody needs your attendance record to decide whether you qualify.
 
-[Guide to the study](#guide-to-the-study) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [The figures to 2050](#one-possible-path-to-2050) · [The proposed first study](#a-neighbourhood-study-in-samawah)
+Cylinder Seal proposes an unconditional income and essential services for every resident. Residents would also share in the gains from nationally financed factories, machinery and technology. **A dividend can fall to zero without changing anyone’s entitlement.** The test is whether the country can still deliver the services and pay the income in full.
 
-**Read the complete books** · [Iraq’s national economic study](Cylinder_Seal_Iraq_Economic_Study.pdf) · [The transition handbook](Cylinder_Seal_Iraq_Transition_Handbook.pdf)
+[Run the national simulation](national/) · [How the accounts work](national/SETTLEMENT.md) · [Combined institutional proposal](docs/combined-institutional-proposal.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار)
 
-[When oil income falls, the population grows and AI changes work](#when-oil-income-falls-and-work-changes)
+### How one Iraqi industry can finance another
 
-![A cylinder seal alongside the impression it leaves](cylinder_seal_diagram.jpeg)
+Local families try a new sport. Overseas clubs buy a season, then order Iraqi equipment and subscribe to an Iraqi league app. The teams can fund open research from their earnings. A failed trial still costs money. [Explore 14 proposals and follow three through the national accounts](national/VENTURES.md), from dates to inspection technology, sport to software and heritage to interactive learning.
 
-Imagine an Iraqi factory that learns to make the same air conditioners in half the working time. Families might pay less to cool their homes. Staff might work shorter weeks on the same pay. The owners might keep the saving, expand production or win orders abroad. Some workers might lose their livelihoods. The invention alone tells us very little about which of these things will happen.
+### One month in a household
 
-Cylinder Seal investigates **who benefits when a country becomes more productive**. Iraq is the first national study. The ambition is to make a good home, reliable care, learning, culture and time for family and personal pursuits increasingly affordable, while handing the next generation a stronger economy and a healthier environment.
+This **invented example** assumes services are accessible and four people each receive 100,000 IQD. It illustrates the proposed right. The simulation measures how far actual funding falls short.
 
-The most demanding question is deliberately hypothetical. If meeting everyone’s needs eventually took only **20% of the available working hours**, how would people obtain the essentials, who would own the machines and what could people choose to do with the hours released?
+| Family statement | IQD |
+| --- | ---: |
+| Unconditional credits | +400,000 |
+| Locally processed food | −180,000 |
+| Household goods and repairs | −60,000 |
+| Other necessities | −40,000 |
+| Activities and personal choices | −80,000 |
+| Closing balance | **40,000** |
 
-One ambitious path reaches **$4.90 trillion of annual production in 2050** at 2026 prices. It requires 12.39% real growth every year on average. With slower investment, weaker productivity, building delays and tougher competition, the [same exercise](#what-changes-when-several-assumptions-fail) gives $1.58 trillion. Neither figure is a forecast.
+At 25% higher prices for necessities, the same month costs 430,000 IQD. The family is short 30,000 IQD even with the full transfer. An inaccessible clinic would be a separate failure.
 
-**Four findings worth a decision maker’s attention**
+**The Iraqi food supplier’s invoice** allocates 180,000 IQD to ingredients and packaging (90,000), staff and distribution (45,000), equipment renewal (20,000), tax (10,000), public machinery rental (5,000) and retained earnings (10,000). Only 15,000 reaches the two public recipients. Automation can lower the price or fund better service and shared returns once its operating and replacement bills are paid.
 
-- Two scenarios with the same 64.49 million residents in 2050 differ by about **4.4 million new homes**. The difference comes from how many people share a home.
-- Directing more investment to exports can raise foreign earnings while **reducing what residents can use**. A large export order has an opportunity cost when factories, skills and finance are scarce.
-- Under one investment programme residents have a claim on 70% of new assets and receive **no cash distribution in the final year**. The same programme can still lower some prices or improve services.
-- In a separate ten-year proposal, two estimates of operating cash in 2036 differ by **$2.30 billion**. That exceeds the entire proposed distribution of $1.65 billion. [The accounts](#what-the-investment-fund-could-distribute) show what needs explaining.
+### Can the country pay?
 
-These are results of experiments. Their purpose is to reveal which decisions matter, where a plan could fail and what evidence would justify taking it further. Cylinder Seal is an independent research project. The proposals carry no claim of government, central bank or lender endorsement.
+At the illustrative 2026 opening population, the same payment costs **57.38 trillion IQD a year** before extra needs or services. In the simulation each month the Treasury pays from collected revenue after continuing commitments. Unpaid claims accumulate. Suppliers compete for capacity, imported machines and inputs. Foreign orders earn currency only when collected. The oil, trade, investment and household figures close in the same accounts.
+
+| Shared ownership and income floor, births falling 1% annually | 2030 | 2050 |
+| --- | ---: | ---: |
+| Monthly claim per resident, IQD at 2024 prices | 100,000 | 100,000 |
+| Average monthly payment actually funded, IQD | 7,742 | 0 |
+| Average monthly cost after usable services, including personal choice, IQD | 210,458 | 214,274 |
+
+**The proposed guarantee fails this test.** Even full payment of the illustrative amount would fall short. The estimates depend on assumed prices, taxes, capacity and foreign customers. Household groups cannot establish who actually had access to every service. [Inspect the assumptions and failure tests](national/SETTLEMENT.md).
+
+These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) operate separately. The project confers no authority to issue currency or make payments.
 
 خلاصة لصناع القرار
 ------------------
 
-**كيف يمكن للعراق أن يحوّل ثروته وطاقات أبنائه والتقدّم التقني إلى حياة أفضل لجميع السكان، اليوم وفي المستقبل؟**
+**كيف يمكن للعراق أن يجعل العمل المأجور خياراً دائماً، مع رفع الإنتاجية وتطوير التكنولوجيا وتعزيز القدرة على المنافسة في الأسواق العالمية؟**
 
-يدرس مشروع «الختم الأسطواني» أثر قرارات الاستثمار والإنتاج والملكية في حياة الأسر. فإذا استطاع مصنع عراقي إنتاج العدد نفسه من أجهزة التبريد بنصف ساعات العمل، فمن يستفيد من الوفر؟ هل تنخفض كلفة التبريد على الأسرة؟ هل يحصل العامل على وقت أطول مع عائلته من دون خسارة دخله؟ أم يُعاد استثمار العائد لتوسيع الإنتاج والتصدير؟
+يقترح مشروع «الختم الأسطواني» أن يحصل كل مقيم على الخدمات الأساسية ودخل شهري بالدينار العراقي، سواء عمل بأجر أم اختار الدراسة أو رعاية أسرته أو تأسيس مشروع أو التفرغ لاهتماماته. ويشترك السكان في عوائد الأصول المموّلة وطنياً. وقد تنخفض الأرباح الموزّعة إلى الصفر من دون أن يتغيّر استحقاق الدخل الأساسي.
 
-يفترض أحد التمارين إمكان تلبية الاحتياجات الأساسية باستخدام خُمس ساعات العمل المتاحة. والغرض منه بحث كيفية ضمان حصول الناس على احتياجاتهم إذا قلّ اعتماد الإنتاج على العمل البشري. ويبقى مدى إمكان تحقيق ذلك في العراق سؤالاً مفتوحاً.
+تربط المحاكاة الشهرية مبيعات النفط وإيرادات الخزينة والاستثمار والإنتاج المحلي والاستيراد والتصدير بما يصل فعلاً إلى الأسر. وتبلغ الكلفة السنوية الافتراضية لدفع ١٠٠ ألف دينار شهرياً لكل مقيم نحو ٥٧٫٣٨ تريليون دينار عند عدد السكان المفترض في بداية عام ٢٠٢٦.
 
-إذا انخفضت عائدات النفط بنسبة ٢٠٪ وارتفع عدد السكان من ٤٧٫٨ إلى ٦٤٫٥ مليون نسمة، فإن نصيب الفرد من هذه العائدات ينخفض بنحو ٤١٪. ويدرس هذا الكتاب كيف يمكن تمويل دخل مؤقت وتدريب مدفوع الأجر عندما تُلغي الأتمتة والذكاء الاصطناعي بعض الوظائف في الوقت نفسه.
+**لا تكفي الموارد في السيناريو الأساسي للوفاء بالوعد.** عند انخفاض عدد الولادات بنسبة ١٪ سنوياً، يبلغ متوسط الدفعة المموّلة للفرد شهرياً ٧٬٧٤٢ ديناراً عام ٢٠٣٠ وينخفض إلى الصفر عام ٢٠٥٠. وتبلغ الكلفة الشهرية المتبقية بعد الخدمات المتاحة، بما فيها مخصّص للاختيار الشخصي، نحو ٢١٤٬٢٧٤ ديناراً عام ٢٠٥٠ بأسعار ٢٠٢٤. ولا تتوفر أدلة تثبت وصول كل الخدمات إلى الأسرة نفسها.
 
-**أربع نتائج تستحق الدراسة**
+هذه افتراضات للاختبار ولا تمنح صلاحية إصدار النقود أو إجراء مدفوعات حقيقية. [الموجز المؤسسي بالعربية](INSTITUTIONAL_BRIEF_AR.md)
 
-- عند ثبات عدد السكان عند نحو ٦٤٫٥ مليون نسمة في عام ٢٠٥٠، يختلف عدد المساكن الجديدة التي يجري بناؤها بنحو ٤٫٤ ملايين مسكن بين افتراضين لمتوسط حجم الأسرة.
-- قد تزيد حصيلة الصادرات من العملات الأجنبية فيما يتراجع نصيب الفرد من السلع والخدمات المتاحة داخلياً، إذا تنافس الإنتاج للتصدير مع الاحتياجات المحلية على التمويل والمعدات والمهارات نفسها.
-- قد تمنح ملكية الأصول السكان حقاً في العائد من دون أن يتوافر فائض نقدي للتوزيع بعد سداد تكاليف التشغيل والصيانة والتجديد والديون.
-- في مقترح استثماري منفصل، يبلغ الفرق بين تقديرين للنقد المتاح في عام ٢٠٣٦ نحو ٢٫٣ مليار دولار، وهو أكبر من المبلغ المقترح توزيعه والبالغ ١٫٦٥ مليار دولار. ينبغي تفسير الفرق قبل الاعتماد على هذا التوزيع.
+### Earlier research and books
 
-**ما القرار المطروح اليوم؟** نقترح البدء بدراسة محدودة في أحد أحياء السماوة. تُقارن كلفة صيانة أجهزة التبريد وتحسين العزل واستبدال المعدات، ويُقاس عدد ساعات الراحة الفعلية وفاتورة الأسرة واستهلاك الكهرباء ووقت الانتظار. ويُبحث أثر كل بديل في المستأجر والمالك والمورّد والجهة المموّلة.
+The chapters below and the two books preserve the **earlier, independent studies**. Their growth, work and budget figures use different assumptions from the monthly simulation above. Use the [current reader](national/README.md) for integrated results.
 
-تعرض المقارنة الاقتصادية السنوية المبالغ بالدولار الأميركي وفق أسعار عام ٢٠٢٦. وافتراض التضخم السنوي البالغ ٤٪ وسيلة للمقارنة بين الأسعار عبر الزمن. أما أرقام الموازنة العراقية فتُعرض بالدينار العراقي وفق سنة صدورها.
+[Guide to the study](#guide-to-the-study) · [National economic study](Cylinder_Seal_Iraq_Economic_Study.pdf) · [Transition handbook](Cylinder_Seal_Iraq_Transition_Handbook.pdf) · [Working time experiment](national/PURPOSE.md)
 
-هذه دراسة مستقلة لا تتنبأ بسياسة الحكومة أو قرارات البنك المركزي العراقي ولا تضمن عائداً للمستثمرين. يستطيع القارئ مراجعة [الموجز المؤسسي بالعربية](INSTITUTIONAL_BRIEF_AR.md) للاطلاع على أدوار المؤسسات والضمانات المقترحة.
+![A cylinder seal alongside the impression it leaves](cylinder_seal_diagram.jpeg)
 
 Guide to the study
 ------------------
@@ -2127,21 +2138,9 @@ Invite an independent review of the figures and a response from the communities 
 Exploring the results
 ---------------------
 
-The national comparison lets readers vary a decision and see what else changes. Its opening screen shows one of the ambitious 2050 cases. The figures are illustrative.
+The [current national comparison](national/) opens on the resident statement. Compare the transition, continuation, abrupt oil loss and the strict import rule. Change the year to inspect missed payments. The [evidence register](STATUS.md) lists the checks on each published table.
 
-![The national comparison showing population, purchases and public services per resident, and homes built by 2050](docs/images/iraq-simulator.png)
-
-**Try three comparisons**
-
-1. In **Life & production**, keep the year at 2050 and the shared factories option selected. Switch between smaller and larger households. Compare the number of homes and the money left for other investments.
-2. In **Test the 20% premise**, keep the machines and buyers unchanged. Compare shorter shifts with fewer shifts. Then give every resident a first claim on one bundle of essentials. Check how the position of unpaid carers changes.
-3. In **Iraq programmes**, choose export industries in 2035. Compare the same foreign contract with equipment that lasts five years and ten years at the same purchase price. Ask how much extra a longer life would be worth and whether a supplier can deliver it.
-
-**What has been checked?** The published comparisons cover 3,250 annual economic records, 9,750 presentations of prices, 7,000 programme years, 36,000 investment applications and 27,000 years of the community experiment. Checks reconcile payments, asset funding, physical quantities, prices and annual totals. They can detect an accounting error. They cannot confirm that a customer will sign a contract or that a factory can achieve its assumed output.
-
-This study also compares eleven sets of economic conditions across ten population paths with the same rules for schools, hospitals and factory space. These 110 comparisons include a repeat of the opening assumptions. Their results appear in [the tests of weaker growth and foreign competition](#what-changes-when-several-assumptions-fail).
-
-Readers wishing to try the choices themselves can use the [guide to the interactive comparison](national/README.md). The [economic review](docs/next-national-study.md) sets out further questions for independent assessment.
+The earlier study also compared eleven sets of economic conditions across ten population paths. Its results appear in [the tests of weaker growth and foreign competition](#what-changes-when-several-assumptions-fail).
 
 Earlier illustrations
 ---------------------

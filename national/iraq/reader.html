@@ -21,25 +21,26 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 @media(max-width:880px){nav{grid-template-columns:repeat(2,1fr)}.two,.grid{grid-template-columns:1fr}section,article,details{padding:15px}nav label:last-child{grid-column:1/-1}strong{margin:.15em 0;font-size:2rem}}
 </style>
 <header><div><small>Cylinder Seal &nbsp; / &nbsp; Iraq</small>
-<h1>What could a better life in Iraq look like?</h1>
-<p>Trace how population, productive capacity and trade affect what residents can use, the time they could gain and what the next generation inherits.</p>
-<div class="views"><button id="lifeView" aria-pressed="true">Life &amp; production · 2050</button><button id="testView" aria-pressed="false">Test the 20% premise</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2051</button></div>
+<h1>Could Iraq make paid work a choice?</h1>
+<p>Follow a resident’s income, public services and the Iraqi production that pays for them. Test the promise when oil sales end.</p>
+<div class="views"><button id="lifeView" aria-pressed="true">Life &amp; production · 2050</button><button id="testView" aria-pressed="false">Research · Working time</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2050</button></div>
+<p><a href="create.html" style="color:#fae3ae">What Iraq can create next ↗</a> &nbsp; Explore 14 proposals and follow three pilots through the accounts.</p>
 </div></header>
 <main id="programmes" hidden>
-<p class="note">This programme uses its own constant model dollars. The annual economy’s price selector does not apply. The accounts test specific investments and monthly payments. Their automation rules set the split of gains in advance. They cannot establish whether everyone could live well on 20% of today's productive work.</p>
+<p class="note">The same monthly settlement runs all 280 cases. Births fall 1% a year and oil exports decline to zero. Continuation keeps existing support. Other plans add a 100,000 IQD monthly claim for each resident. Amounts use 2024 prices.</p>
 <nav aria-label="Comparison settings">
 <label>Investment<select id="plan"></select></label><label>Conditions<select id="future"></select></label>
 <label>Service funding<select id="rights"><option value="fixed">Fixed spending</option><option value="limited">Per person, capped</option></select></label>
 <label>Resident claim<select id="share"><option value="0">No direct claim</option><option value="0.7">70% of new assets</option></select></label>
-<label>Year <output id="date" for="year"></output><input id="year" type="range" min="2027" max="2051" value="2051"></label>
+<label>Year <output id="date" for="year"></output><input id="year" type="range" min="2027" max="2050" value="2050"></label>
 </nav>
 <div id="report" aria-live="polite"></div>
 <details><summary>What the numbers mean</summary>
-<p>National flows are annual constant model USD, with mixed source years and 1,300 IQD per USD. The lower-income group represents 17.5% of residents. Its cash income is incomplete. The $2,000 annual basket is a scenario assumption. Its price moves with equipment, energy, food, fees and AI price changes. Purchasing power equals income divided by this price index. The guarantee estimate counts eligible service value before residual cash.</p>
+<p>National flows are annual constant model USD, at 2024 prices and 1,300 IQD per USD. The lower-income group represents 17.5% of residents. Its cash income is incomplete. The $2,000 annual basket is a scenario assumption. Its price moves with equipment, energy, food, fees and AI price changes. Purchasing power equals income divided by this price index. The guarantee estimate counts eligible service value before residual cash.</p>
 <p>Only active programme assets count towards inheritance here, at original cost. The resident claim applies to these assets and distributable surplus after costs. A claim can yield zero cash. Legal control, joint household access, actual price surveys, habitat quality and much of Iraq’s wealth remain unknown. Programme training, food, care and culture totals cover the selected investments only.</p>
-<p>All paths use the same population and opening commitments. New programmes compete for up to $2bn of existing annual investment. Per-person service protection can divert up to 15% of other capital. The comparison holds this rule and ownership constant across each table. The equipment example assumes equal reliability. A cheaper foreign offer can release domestic capacity. The dollar figures do not value those unused slots.</p>
+<p>All paths use the same population and opening commitments. New programmes compete for up to $2bn of existing annual investment. The service top-up is capped at 15% of the remaining reference capital allocation. The comparison holds this rule and ownership constant across each table. The equipment example assumes equal reliability. A cheaper foreign offer can release domestic capacity. The dollar figures do not value those unused slots.</p>
 <p>Exports and avoided imports less plant and upkeep imports are direct programme flows. The wider national balance includes oil, computing, food and household equipment. Water and electricity are national screens. Geographic and household allocations are estimates. No scenario establishes a national optimum.</p>
-<p>Compare Software offer and Offer + longer life in 2035. The same hypothetical export contract prices up to 496,100 qualified subscriptions against a falling overseas offer. The second case extends the support life of new software assets from five to ten years at unchanged installed cost. It is a sensitivity to durability, with no evidence of a free upgrade.</p>
+<p>Compare Software offer and Offer + longer life in 2035. A contract can fail to start if investment is unfunded. The same hypothetical export contract prices up to 496,100 qualified subscriptions against a falling overseas offer. The second case extends the support life of new software assets from five to ten years at unchanged installed cost. It is a sensitivity to durability, with no evidence of a free upgrade.</p>
 </details>
 <button id="download">Download annual comparison CSV</button>
 <footer id="foot"></footer></main>
@@ -50,18 +51,20 @@ const $=id=>document.getElementById(id);
 const names={continuation:"Continuation",repair:"Repair first",domestic:"Domestic capability",export:"Export industries",integrated:"Integrated",education:"Education & culture",production:"Production & trade"};
 const conditions={reference:"Reference",software:"Software offer",durable:"Offer + longer life",rival:"Rival matches cost","higher-cost":"Capital costs +20%","oil-price":"Oil price −20%","oil-volume":"Oil volume −20%","hot-drought":"Heat & drought","export-loss":"Export disruption",combined:"Combined shock"};
 for(const [id,map] of [["plan",names],["future",conditions]])for(const [k,v] of Object.entries(map))$(id).add(new Option(v,k));
-$("plan").value="education";
+$("plan").value="integrated";
+$("share").value="0.7";
+$("rights").value="limited";
 const number=(x,n=0)=>x.toLocaleString("en-GB",{maximumFractionDigits:n,minimumFractionDigits:n});
 const money=x=>(x<0?"−":"")+"$"+number(Math.abs(x),2),pct=x=>number(x*100,2)+"%",m=x=>money(x)+"m";
 const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===names[$("plan").value]?"chosen":"")+'">'+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
 const card=(k,v,caption)=>'<article><b>'+k+'</b><strong>'+v+'</strong><p>'+caption+'</p></article>';
 function chart(path,ref,i){
  const values=[path,ref].flatMap(a=>a.map(y=>y.low_real)),lo=Math.floor(Math.min(...values)),hi=Math.ceil(Math.max(...values))+1;
- const x=j=>55+j*17.6,y=v=>154-132*(v-lo)/(hi-lo);
+ const x=j=>55+j*18.35,y=v=>154-132*(v-lo)/(hi-lo);
  let svg='<svg viewBox="0 0 510 188" role="img" aria-label="Lower-income purchasing power in USD by year">';
  for(const tick of [lo,Math.round((lo+hi)/2),hi])svg+='<text x="0" y="'+(y(tick)+4)+'">$'+tick+'</text><path stroke="#d6dfdd" d="M54 '+y(tick)+'H485"/>';
  for(const [a,c] of [[ref,"#ba7136"],[path,"#12635f"]])svg+='<polyline stroke="'+c+'" fill="none" stroke-width="3" points="'+a.map((r,j)=>x(j)+","+y(r.low_real)).join(" ")+'"/>';
- return svg+'<circle r="5" cx="'+x(i)+'" cy="'+y(path[i].low_real)+'" fill="#12635f"/><text x="52" y="182">2027</text><text x="245" y="182">2039</text><text x="449" y="182">2051</text></svg>';
+ return svg+'<circle r="5" cx="'+x(i)+'" cy="'+y(path[i].low_real)+'" fill="#12635f"/><text x="52" y="182">2027</text><text x="245" y="182">2039</text><text x="449" y="182">2050</text></svg>';
 }
 function update(){
  const [p,f,r,s]=["plan","future","rights","share"].map(k=>$(k).value),i=+$("year").value-2027;
@@ -86,7 +89,7 @@ function update(){
    return [group,money(effects.at(-1)),effects.filter(v=>v<-.005).length,money(effects[worst]),a.years[worst].year];
  });
  $("report").innerHTML='<div class="grid">'+card("Lower-income purchasing power",money(z.low_real),money(change)+" vs continuation per person at opening basket prices.")+
- card("Training places",number(z.places),number(z.cultural_visits)+" cultural visits and "+number(z.paid_care_places)+" staffed care places.")+
+ card("Guaranteed IQD per month",number(z.guarantee_iqd),"Paid per resident. The remaining basket and personal allowance require "+number(z.required_iqd)+" IQD on average."),
  card("Active programme assets",money(z.capital_per_person),"Per resident. "+m(z.lapsed)+" of assets retired without replacement this year.")+'</div>'+
  ((f==="software"||f==="durable")?'<p class="note">The assumed foreign price falls as rivals improve. '+(f==="durable"?"New assets from 2030 last ten years at the same cost.":"Software assets still last five years.")+' Look at 2035 with export industries and a 70% resident claim.</p>':"")+
  '<section><b>Distribution over the transition</b><h2>Who lost purchasing power along the way?</h2>'+table(["Household group","After-basket change now","Years worse off","Lowest change","First low"],groups)+

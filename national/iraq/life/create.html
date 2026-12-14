@@ -1,0 +1,1758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cylinder Seal • What Iraq can create next</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f3eb;
+        color: #192f30;
+        font:
+          16px/1.53 system-ui,
+          sans-serif;
+        --teal: #095a53;
+        --edge: #d8d9ce;
+        --copper: #99451d;
+        --pale: #f0f4ed;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: none;
+        color: inherit;
+      }
+      button:hover,
+      a:hover {
+        color: var(--copper);
+        text-decoration: underline;
+      }
+      a {
+        color: #0d615b;
+        text-underline-offset: 3px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d18334;
+        outline-offset: 2px;
+      }
+      .wrap {
+        max-width: 1250px;
+        margin: auto;
+        padding: 0 34px;
+      }
+      header {
+        background: #103c3c;
+        color: #f6f1e5;
+        border-bottom: 4px solid #d39351;
+      }
+      .mast {
+        padding: 24px 0 33px;
+        position: relative;
+        overflow: hidden;
+      }
+      .brand,
+      .tag,
+      h4,
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.65px;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .brand {
+        color: #e8c08d;
+      }
+      .mast h1 {
+        font:
+          normal clamp(33px, 5vw, 61px)/1.06 Georgia,
+          serif;
+        margin: 24px 0 12px;
+        max-width: 850px;
+      }
+      .mast p {
+        color: #cde1db;
+        max-width: 710px;
+        margin: 0;
+        font-size: 17px;
+      }
+      .mast svg {
+        position: absolute;
+        right: 1%;
+        top: 9%;
+        width: 200px;
+        opacity: 0.87;
+      }
+      nav {
+        display: flex;
+        gap: 26px;
+        border-bottom: 1px solid #cccdc2;
+        flex-wrap: wrap;
+      }
+      nav button {
+        border-bottom: 3px solid transparent;
+        padding: 17px 0 14px;
+        font-weight: 670;
+        font-size: 15px;
+      }
+      nav button[aria-selected="true"] {
+        border-color: #ac501f;
+        color: #913c13;
+      }
+      .section {
+        margin: 26px 0 42px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 263px minmax(0, 1fr);
+        gap: 26px;
+      }
+      .card {
+        background: #fffefa;
+        border: 1px solid var(--edge);
+        border-radius: 9px;
+        padding: 26px 30px;
+      }
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h2 {
+        font:
+          normal 37px/1.12 Georgia,
+          serif;
+        letter-spacing: -0.6px;
+        margin: 9px 0 14px;
+      }
+      h3 {
+        font:
+          normal 24px/1.18 Georgia,
+          serif;
+        margin: 12px 0;
+      }
+      h4 {
+        margin: 0 0 7px;
+        color: var(--copper);
+      }
+      .tag,
+      .eyebrow {
+        color: var(--copper);
+      }
+      .brief {
+        font-size: 19px;
+        line-height: 1.43;
+        color: var(--teal);
+        max-width: 870px;
+      }
+      .small,
+      small {
+        font-size: 13px;
+        line-height: 1.45;
+        color: #546866;
+      }
+      .lead {
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--edge);
+      }
+      .entry {
+        display: block;
+        text-align: left;
+        width: 100%;
+        border-bottom: 1px solid var(--edge);
+        line-height: 1.3;
+        padding: 11px 9px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .entry span {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        opacity: 0.7;
+        width: 25px;
+        font-weight: 500;
+      }
+      .entry[aria-pressed="true"] {
+        background: var(--teal);
+        color: white;
+        border-radius: 5px;
+      }
+      .box {
+        border: 1px solid #b9c8c2;
+        background: #fffefa;
+        padding: 10px;
+        border-radius: 6px;
+        width: 100%;
+        color: #253d3a;
+        font-size: 14px;
+      }
+      .mini {
+        border: 1px solid #b8c6c0;
+        padding: 7px 12px;
+        font-size: 13px;
+        border-radius: 20px;
+        background: #fffefa;
+        font-weight: 600;
+        margin: 4px 4px 2px 0;
+      }
+      .strong {
+        background: var(--teal);
+        color: white;
+        border-color: var(--teal);
+      }
+      .strong:hover {
+        color: #f6dcac;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 25px;
+      }
+      .block {
+        border-top: 1px solid var(--edge);
+        padding: 17px 0 0;
+      }
+      .block p,
+      .tight {
+        font-size: 15px;
+      }
+      .tint {
+        background: #e8f1eb;
+        border-radius: 6px;
+        padding: 15px 18px;
+        margin: 4px 0 16px;
+      }
+      .tint p:last-child,
+      .card p:last-child,
+      .block p:last-child {
+        margin-bottom: 0;
+      }
+      .block p:last-child {
+        margin-bottom: 17px;
+      }
+      .tint h4 {
+        color: #085854;
+      }
+      .edge {
+        border-left: 3px solid #be6e38;
+        background: #fbf1e2;
+        padding: 14px 19px;
+        margin: 10px 0 20px;
+      }
+      details {
+        border-top: 1px solid var(--edge);
+        padding: 13px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-weight: 650;
+        font-size: 15px;
+      }
+      details p {
+        font-size: 14px;
+        margin: 9px 0 8px;
+      }
+      footer {
+        border-top: 1px solid #c9ccc1;
+        padding: 17px 0 28px;
+        margin-top: 36px;
+      }
+      ul,
+      ol {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      .flows {
+        counter-reset: step;
+      }
+      .flows article {
+        position: relative;
+        padding-left: 48px;
+        border-top: 1px solid var(--edge);
+        padding-top: 5px;
+        counter-increment: step;
+      }
+      .flows article:before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        top: 15px;
+        left: 0;
+        color: #a1481a;
+        font:
+          21px Georgia,
+          serif;
+      }
+      .flows p {
+        font-size: 15px;
+      }
+      .numbers {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+      }
+      .numbers div {
+        background: #eaf1e9;
+        padding: 15px;
+        border-radius: 5px;
+      }
+      .numbers b {
+        color: #0b504d;
+        font:
+          normal 28px Georgia,
+          serif;
+        display: block;
+      }
+      .numbers span {
+        font-size: 13px;
+      }
+      .controls {
+        padding-top: 18px;
+      }
+      .controls label {
+        display: block;
+        margin: 0 0 16px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .controls output {
+        float: right;
+        color: #914018;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #07625b;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        font-size: 13px;
+        width: 100%;
+        border-collapse: collapse;
+        margin: 13px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid var(--edge);
+        padding: 8px 6px;
+        white-space: nowrap;
+      }
+      th {
+        color: #3c605b;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      #chart svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .swatch {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        border-radius: 2px;
+        margin: 0 4px 0 9px;
+      }
+      .note {
+        font-size: 14px;
+        color: #3b5957;
+        margin-bottom: 18px;
+      }
+      code {
+        font-size: 0.9em;
+        overflow-wrap: anywhere;
+      }
+      main {
+        min-height: 64vh;
+      }
+      .material {
+        display: flex;
+        gap: 15px;
+        align-items: end;
+        margin-bottom: 12px;
+      }
+      .material label {
+        flex: 1;
+      }
+      .material input,
+      .material select {
+        margin-top: 7px;
+      }
+      .long {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .new {
+        font-size: 12px;
+        line-height: 1.4;
+        margin: 12px 0;
+      }
+      .charts {
+        align-self: start;
+      }
+      .size {
+        font-variant-numeric: tabular-nums;
+      }
+      .sp {
+        padding-top: 14px;
+      }
+      #routeSel {
+        display: none;
+      }
+      @media (max-width: 970px) {
+        .mast svg {
+          display: none;
+        }
+        .two {
+          grid-template-columns: 216px minmax(0, 1fr);
+          gap: 15px;
+        }
+        .wrap {
+          padding: 0 21px;
+        }
+        .card {
+          padding: 20px;
+        }
+        .grid {
+          gap: 0 18px;
+        }
+        .numbers {
+          gap: 7px;
+        }
+        .numbers b {
+          font-size: 23px;
+        }
+      }
+      @media (max-width: 750px) {
+        .two,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          padding: 0 15px;
+        }
+        .mast {
+          padding: 18px 0 23px;
+        }
+        .mast h1 {
+          margin-top: 14px;
+        }
+        .mast p {
+          font-size: 15px;
+        }
+        nav {
+          gap: 0 16px;
+        }
+        nav button {
+          padding: 12px 0 8px;
+          font-size: 13px;
+        }
+        .section {
+          margin: 17px 0;
+        }
+        .card {
+          padding: 17px 15px;
+        }
+        .numbers {
+          grid-template-columns: 1fr 1fr;
+        }
+        .numbers div {
+          padding: 10px;
+        }
+        .numbers b {
+          font-size: 22px;
+        }
+        .material {
+          display: block;
+        }
+        .material label {
+          display: block;
+          padding-top: 9px;
+        }
+        .flows article {
+          padding-left: 34px;
+        }
+        .flows article:before {
+          font-size: 17px;
+        }
+        #list {
+          display: none;
+        }
+        #routeSel {
+          display: block;
+        }
+        h2 {
+          font-size: 29px;
+        }
+        h3 {
+          font-size: 22px;
+        }
+        .brief {
+          font-size: 17px;
+        }
+        .controls {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 10px;
+        }
+        .controls label {
+          font-size: 13px;
+        }
+        .controls output {
+          float: none;
+          margin-left: 3px;
+        }
+        .side > .small {
+          margin: 8px 0;
+        }
+        .two > .side > .tag {
+          display: block;
+          margin-bottom: 6px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+          font-size: 11pt;
+        }
+        .side,
+        nav,
+        .mini,
+        .mast svg,
+        #routeSel,
+        .controls {
+          display: none;
+        }
+        .two {
+          display: block;
+        }
+        .card {
+          border: none;
+          padding: 0;
+        }
+        .block,
+        article,
+        .tint,
+        .edge {
+          break-inside: avoid;
+        }
+        header,
+        .mast p,
+        .brand {
+          background: none;
+          color: #173f40;
+        }
+        h2 {
+          font-size: 28px;
+        }
+        .mast h1 {
+          font-size: 32px;
+        }
+        .mast {
+          padding: 10px 0;
+        }
+        .wrap {
+          padding: 0;
+        }
+      }
+
+      .two > * {
+        min-width: 0;
+      }
+      .two .box {
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="range"] {
+        margin: 8px 0;
+      }
+      #national .side label {
+        display: block;
+        margin: 20px 0 10px;
+      }
+      #national .side select {
+        margin-top: 6px;
+      }
+      #national output {
+        float: right;
+        color: var(--copper);
+        font-weight: 700;
+      }
+      .pilot {
+        border-top: 1px solid var(--edge);
+        padding: 12px 0 5px;
+      }
+      .pilot .grid {
+        margin-bottom: 15px;
+      }
+      .pilot .block {
+        background: var(--pale);
+        padding: 15px;
+        border-radius: 6px;
+        border: 0;
+      }
+      .pilot .block p {
+        margin-bottom: 8px;
+      }
+      .numbers b {
+        font-size: clamp(18px, 2vw, 28px);
+      }
+      @media (max-width: 1060px) {
+        .numbers {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 750px) {
+        .two,
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .pilot .grid {
+          gap: 10px;
+        }
+        #chart {
+          overflow-x: auto;
+        }
+        #chart svg {
+          min-width: 510px;
+        }
+        pre {
+          overflow-wrap: anywhere;
+        }
+      }
+      @media (max-width: 480px) {
+        .numbers {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .numbers div {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 5px 12px;
+        }
+        .numbers b {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="mast">
+          <div class="brand">
+            Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; • &nbsp; National production study
+          </div>
+          <h1>What Iraq can create next</h1>
+          <p>
+            One harvest can support a food brand, a scientific instrument and a new kind of restaurant. Who
+            could build them, who would buy them again, and what stays in Iraq?
+          </p>
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g fill="none" stroke="#edc18c" stroke-width="1.5">
+              <circle cx="100" cy="100" r="83" />
+              <circle cx="100" cy="100" r="76" />
+              <path id="petal" d="M100 94 Q68 60 100 30 Q132 60 100 94Z" />
+              <use href="#petal" transform="rotate(45 100 100)" />
+              <use href="#petal" transform="rotate(90 100 100)" />
+              <use href="#petal" transform="rotate(135 100 100)" />
+              <use href="#petal" transform="rotate(180 100 100)" />
+              <use href="#petal" transform="rotate(225 100 100)" />
+              <use href="#petal" transform="rotate(270 100 100)" />
+              <use href="#petal" transform="rotate(315 100 100)" />
+              <circle cx="100" cy="100" r="10" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav aria-label="Study sections">
+        <button data-tab="routes">01 &nbsp;Explore ventures</button
+        ><button data-tab="org">02 &nbsp;Organise the economy</button
+        ><button data-tab="income">03 &nbsp;Test income</button
+        ><button data-tab="atlas">04 &nbsp;Find an asset</button
+        ><button data-tab="model">05 &nbsp;Review</button
+        ><button data-tab="national">06 &nbsp;National pilots</button>
+      </nav>
+      <main>
+        <section id="routes" class="section two">
+          <aside class="side">
+            <div class="tag">14 proposals to test</div>
+            <p class="small">Select a venture or follow the connections at the end of each one.</p>
+            <select class="box" id="routeSel" aria-label="Choose a venture"></select>
+            <div id="list"></div>
+          </aside>
+          <article class="card" id="detail"></article>
+        </section>
+        <section id="org" class="section">
+          <div class="card long">
+            <h4>The proposed economy</h4>
+            <h2>Give every resident the means to create</h2>
+            <p class="brief">
+              Paid work is optional. People can build a company, perform, teach, care, study or pursue an idea
+              that will never earn money. Iraq gains when it becomes inexpensive to try an idea and
+              straightforward to take a successful one to the world.
+            </p>
+            <div class="flows">
+              <article>
+                <h3>Make life secure and experimentation affordable</h3>
+                <p>
+                  Keep essential services and an unconditional digital IQD income independent of employment
+                  and commercial success. Price and fund this guarantee in the national budget. Provide venue
+                  access, care, learning and transport. A person can leave a failed project without losing
+                  their livelihood. Keep earnings and royalties additional. Nobody has to be an entrepreneur.
+                </p>
+              </article>
+              <article>
+                <h3>Put inventors, customers and producers together</h3>
+                <p>
+                  Governorates publish underused assets and problems worth solving. A school can ask for an
+                  inclusive game, a factory can ask for fewer rejected batches, and an artist can propose a
+                  form nobody requested. Match teams across governorates. Offer small materials budgets and
+                  open bookings for equipment. Maintain a separate, peer-reviewed fund for open science,
+                  cultural preservation and art whose worth is independent of sales.
+                </p>
+              </article>
+              <article>
+                <h3>Use oil income to build shared capabilities</h3>
+                <p>
+                  After existing commitments and reserves, invest in facilities many teams can use. Examples
+                  include scientific test equipment, pilot production, design libraries, sound stages,
+                  automated cutting, tooling, translation and international customer support. Record the
+                  imported equipment, lead time, operating cost, foreign dependencies and replacement budget.
+                  The same machine cannot serve two orders in the same slot.
+                </p>
+              </article>
+              <article>
+                <h3>Let residents choose the first winners</h3>
+                <p>
+                  Give competing teams access to small production runs and public trial commissions. People
+                  spend ordinary digital IQD locally. Measure repeat use, quality, returns, satisfaction,
+                  access and the price of the displaced alternative. Keep personal payment histories private.
+                  Separate freely chosen repeat orders from subsidised places and compulsory procurement.
+                </p>
+              </article>
+              <article>
+                <h3>Build an export organisation that actually sells</h3>
+                <p>
+                  Local creators choose among competing export teams serving a specific market. Fund samples,
+                  customer visits, qualification, translated materials, overseas distribution and after-sales
+                  support. Pay for customer acquisition against verified collections and repeat orders.
+                  Compare against a rival’s delivered price, quality, cultural appeal, support and
+                  reliability. Publish failed trials as well as wins. A larger catalogue is no substitute for
+                  customers.
+                </p>
+              </article>
+              <article>
+                <h3>Keep control of the parts that earn repeatedly</h3>
+                <p>
+                  Agree who controls the brand, machinery, data, designs, software, publishing rights and
+                  customer relationships. A creator can keep their work and license it narrowly. Shared
+                  facilities collect transparent fees. Reserve a negotiated share for local custodians where
+                  appropriate. Record what goes to foreign distributors, rights holders and investors. Count
+                  domestic payments once when consolidating Iraqi income.
+                </p>
+              </article>
+              <article>
+                <h3>Choose where the next dinar has the most effect</h3>
+                <p>
+                  After operations, replacement, debt and reserves, distribute agreed returns and reinvest
+                  only where a demonstrated bottleneck or new opportunity justifies it. A new skill, an export
+                  relationship, an instrument and a successful fictional world can be reused across several
+                  industries. Record each new offer and run a fresh buyer test. Close losing commercial lines
+                  while keeping reusable skills and equipment available.
+                </p>
+              </article>
+            </div>
+            <div class="tint">
+              <h4>Who benefits when automation succeeds?</h4>
+              <p>
+                Compare equal-quality units before and after the change. Deduct imported software, financing,
+                maintenance and failures. Share verified gains among lower prices, better access, creator or
+                operator rewards, common income and research. Publish the actual split. When no surplus
+                exists, the base income and basic services still need a separately funded budget.
+              </p>
+            </div>
+            <h3>Judge the whole economy by what grows together</h3>
+            <p>
+              Track what residents can afford without wages, the quality and variety they can access, newly
+              earned foreign receipts after foreign costs, net income retained in Iraq, productive capacity
+              after wear, and independent reuse of Iraqi research, brands and designs. Keep ecological
+              condition and cultural consent as constraints. Count scholarship, free recreation and family
+              life on their own terms.
+            </p>
+            <button class="mini strong" data-tab="income">Try the income calculation →</button>
+          </div>
+        </section>
+        <section id="income" class="section two">
+          <aside class="side">
+            <div class="tag">Adjust the assumptions</div>
+            <p class="small">A fictional export trial in constant USD. All inputs are illustrative.</p>
+            <button class="mini" id="reset">Reset</button><button class="mini" id="weak">Few renewals</button
+            ><button class="mini" id="stop">No new products</button>
+            <div class="controls" id="controls"></div>
+            <p class="small">Customer counts represent expected averages. The table rounds for display.</p>
+          </aside>
+          <div class="card charts">
+            <h4>Worked example • River Lines</h4>
+            <h2>Can one sport finance other products?</h2>
+            <p class="note">
+              Suppose Iraqi families already play a new game. An Iraqi team sells optional branded seasons to
+              overseas clubs. It can develop separate kits and a league app. Change renewals, acquisition,
+              costs and reinvestment to see which products actually launch.
+            </p>
+            <p class="small">
+              The eight-year example runs independently.
+              <button class="mini" data-tab="national">See the national pilots →</button>
+            </p>
+            <div id="incomeOut" aria-live="polite"></div>
+            <details>
+              <summary>How the eight-year calculation works</summary>
+              <p>
+                The opening trial budget is $100,000. It pays for the original export launch before year one.
+                The model assumes this is spent in Iraq. Local family participation and domestic production
+                facilities already exist. Their establishment costs and local benefits sit outside this
+                incremental export example.
+              </p>
+              <p>
+                Every year the team contacts the selected number of new clubs. It wins the chosen share and
+                retains a fraction of the previous season’s active clubs. Up to 400 clubs can be served, with
+                renewals first. The paid season costs $3,000 per club. Sales outreach costs $100 per lead in
+                addition to $18,000 of annual overhead including routine replacement. Customer support costs
+                $700 per active club.
+              </p>
+              <p>
+                Retained surplus can fund a $45,000 kit design and then a $75,000 league app. Only one
+                development starts each year, paid from savings to date. Each enters service the following
+                year. With development on, 40% of active clubs place a separate annual $1,800 equipment order
+                costing $850 in Iraqi inputs. Another 55% buy a $900 app subscription costing $200 in Iraqi
+                support. These are independent add-on purchases. The original licence excludes them. The
+                selected foreign cost share applies to every sale.
+              </p>
+              <p>
+                Foreign receipts less foreign bills give the net foreign contribution. Subtract all specified
+                Iraqi costs to get operating surplus. Positive surplus is split between development savings
+                and unallocated returns. Operating losses use savings first. An uncovered loss ends the trial
+                and is shown as a funding gap. Savings do not earn interest. The model assumes domestic costs
+                contain no further foreign inputs, payment on delivery, no displacement of existing sales and
+                no foreign equity claims. Adjust the interpretation if these assumptions fail.
+              </p>
+              <p>
+                Cumulative project cash deducts the initial launch outlay and every new product investment. It
+                includes any remaining unspent reserve. It excludes tax, financing and discounting. Domestic
+                supplier payments are costs to the venture but can be incomes elsewhere in Iraq. This result
+                cannot be added to GDP or to the existing repository sales totals.
+              </p>
+            </details>
+            <button id="sportTerms" class="mini strong">Save these assumptions for a national run</button>
+            <p class="small">
+              Use this file with <code>--economy --terms</code> for a River Lines pilot subject to national
+              taxes, commissioning rules and capacity.
+            </p>
+            <button class="mini" data-route="river">Read the sport proposal</button>
+          </div>
+        </section>
+        <section id="atlas" class="section">
+          <div class="card long">
+            <h4>Source index • 75 materials and 14 activities</h4>
+            <h2>Start with an asset Iraq could develop</h2>
+            <p class="note">
+              Search the repository’s material register and activity ideas. The related ventures are proposals
+              for investigation. Some entries are recovered resources or capabilities Iraq would have to
+              build. None is credited as verified supply here.
+            </p>
+            <div class="material">
+              <label class="small"
+                >Search by name, use or product<input
+                  id="query"
+                  class="box"
+                  placeholder="Try silica, dates, sport or ceramics" /></label
+              ><label class="small"
+                >Filter the index<select id="kind" class="box">
+                  <option value="">All entries</option>
+                  <option>Material</option>
+                  <option>Activity</option>
+                </select></label
+              >
+            </div>
+            <div id="find"></div>
+          </div>
+        </section>
+        <section id="national" class="section two">
+          <aside class="side">
+            <div class="tag">National accounts</div>
+            <p class="small">
+              Compare annual contracts in the same Iraqi economy from 2027 to 2050. Births fall 1% each year.
+            </p>
+            <label class="small"
+              >Economic conditions
+              <select class="box" id="comparison"></select>
+            </label>
+            <label class="small"
+              >Through <output id="throughYear" for="through">2050</output>
+              <input id="through" type="range" min="2027" max="2050" value="2050" />
+            </label>
+            <button class="mini" id="pilotTerms">Download national terms</button>
+            <p class="small">
+              Use the terms with <code>--economy --terms</code> to reproduce this run. The income sliders
+              change only the eight-year example.
+            </p>
+            <a class="small" href="index.html">Open the national comparison ↗</a>
+          </aside>
+          <div class="card charts">
+            <h4>Three pilots • constant 2024 USD</h4>
+            <h2>Which sales pay for the next idea?</h2>
+            <p class="note">
+              Each team needs evidence of local use, producer finance and spare capacity. Two shared
+              development slots are available each year. A repeat customer and enough savings can unlock a new
+              product for the following season.
+            </p>
+            <div id="portfolio" aria-live="polite"></div>
+            <details>
+              <summary>How an order reaches a household</summary>
+              <p>
+                These are hypothetical contracts. Domestic use comes from the previous year’s activity
+                accounts. Household payments for those visits are counted once. Teams approach up to 180
+                overseas buyers each season. In the main trial 16% sign up and 75% of last season’s paying
+                customers renew. The pilots assume immediate settlement and no overlapping customers or
+                returns. Foreign costs take 15% of receipts.
+              </p>
+              <p>
+                Each launch costs $100,000 from retained producer cash. The first season also charges
+                outreach, upkeep and production. The Treasury receives tax the following month. The pilot
+                saves half the positive surplus after tax and pays creators a quarter of the remainder as
+                earned income the following month. The balance returns to producers. The unconditional claim
+                never depends on taking part.
+              </p>
+              <p>
+                The national comparison includes changes elsewhere in the economy. Its cumulative export
+                change can differ from the pilot receipts. AI and prior investment in automation can lower
+                local production costs. Shared facilities use a common monetary measure of spare capacity. No
+                physical throughput, cultural permissions or market demand has been verified.
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="model" class="section">
+          <div class="card long">
+            <h4>Original review • 3c78ad6 • 14 December 2026</h4>
+            <h2>When is a new sale really additional?</h2>
+            <p class="brief">
+              Cylinder Seal has 60 export categories, 75 material entries, 14 domestic activity formats and a
+              way to register new offers. The missing step is to follow the creation of a new product through
+              to a new customer, cash received and the capability it pays for next.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>2050 simulation · 2024 USD bn</th>
+                    <th>Licence receipts</th>
+                    <th>Non-crude exports</th>
+                    <th>After inputs & selling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Service demand and shared factories</td>
+                    <td>1.714</td>
+                    <td>1,961.446</td>
+                    <td>1,396.866</td>
+                  </tr>
+                  <tr>
+                    <td>Overseas licensing off</td>
+                    <td>0.000</td>
+                    <td>1,961.446</td>
+                    <td>1,396.866</td>
+                  </tr>
+                  <tr>
+                    <td>Resident attendance off</td>
+                    <td>0.000</td>
+                    <td>1,904.049</td>
+                    <td>1,352.703</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tight">
+              I compared three annual runs using the falling-births path. Switching off licensing leaves all
+              annual trade rows unchanged. The licensing calculation assigns some existing parent sales to
+              rights. This avoids counting the same invoice twice. Resident participation, by contrast,
+              already feeds back into overseas demand. These are scenario sensitivities, not forecasts or a
+              measured causal impact. A new deal needs its own order and a record of any other sale it
+              displaces.
+            </p>
+            <h3>Recommendations at the reviewed revision</h3>
+            <ol class="tight">
+              <li>
+                Register a concept, the people and institutions behind it, rights, intended domestic use,
+                scarce inputs, competing products and a funded trial. Allow an open research or public-use
+                path without assumed sales.
+              </li>
+              <li>
+                Record each paid trial, unpaid attendance, order, repeat purchase and return separately.
+                Distinguish a new customer, a replacement order and a bundled entitlement. Link different uses
+                of the same design to its source.
+              </li>
+              <li>
+                Let an accepted design, instrument, customer channel or trained team lower the cost or lead
+                time of a specific next product where evidence supports it. Charge development, marketing,
+                production, maintenance, ecological obligations and unsuccessful trials to the portfolio.
+              </li>
+              <li>
+                Clear competing uses of each lot, machine, venue and funding source. Compare the best
+                alternative use per scarce resource. Preserve guaranteed supply and permit production abroad
+                under licence where that retains more value than shipping.
+              </li>
+              <li>
+                Send collected foreign income, imported costs, liabilities and domestic payments to the same
+                national monthly accounts. Reconcile foreign sales to receipts and receivables. Pay creators
+                and replenish capital once. Trace lower resident prices separately from distributed cash.
+              </li>
+              <li>
+                Re-run the economy without each intervention. A renamed invoice should leave exports
+                unchanged. A new paid foreign licence should increase receipts net of the business it
+                displaced. Lost renewals should reduce future sales. A project that fails must still consume
+                its trial budget.
+              </li>
+            </ol>
+            <h3>What to do first</h3>
+            <p class="tight">
+              Invite proposals nationally. Start with a food and inspection pairing, an original sport and
+              media pairing, and a heritage and interactive learning pairing. Offer competing teams the same
+              shared facilities and limited trial budgets. Compare paid repeat orders, resident access,
+              learning, environmental cost and external income. Publish unsuccessful results. Expand the
+              shared facility only when unmet demand or a clear public purpose warrants it.
+            </p>
+            <details>
+              <summary>Reproduce the licensing test on the reviewed revision</summary>
+              <p>
+                Run Python in the repository’s <code>national/</code> directory. The comparison is independent
+                of the fictional club calculation.
+              </p>
+              <pre style="font-size: 12px; overflow: auto; padding: 12px; background: #eef0ea">
+from iraq.life import compare
+from iraq.life.publish import TESTS
+for change in ({}, {"reachRights": 0}, {"attend": 0}):
+    r = compare(population="fall1",
+                changes=TESTS["linked"][1] | change)
+    y = r["national"][-1]
+    print(change, y["year"], y["licences_bn"],
+          y["exports_bn"], y["net_exports_bn"])</pre>
+            </details>
+            <p class="small sp">
+              Reviewed code and inputs ·
+              <a
+                href="https://github.com/modernecotech/cylinder_seal/blob/3c78ad6f9ddf9017271bbe0789ac89b6947c1774/national/iraq/life/domestic.py#L157-L225"
+                >Domestic participation and rights</a
+              >
+              ·
+              <a
+                href="https://github.com/modernecotech/cylinder_seal/blob/3c78ad6f9ddf9017271bbe0789ac89b6947c1774/national/iraq/life/trade.py"
+                >Market entry and orders</a
+              >
+              ·
+              <a
+                href="https://github.com/modernecotech/cylinder_seal/blob/3c78ad6f9ddf9017271bbe0789ac89b6947c1774/national/iraq/life/resources.py"
+                >Input processing</a
+              >
+              ·
+              <a
+                href="https://github.com/modernecotech/cylinder_seal/tree/3c78ad6f9ddf9017271bbe0789ac89b6947c1774/national/iraq/life/data"
+                >Catalogues</a
+              >
+              ·
+              <a
+                href="https://github.com/modernecotech/cylinder_seal/blob/3c78ad6f9ddf9017271bbe0789ac89b6947c1774/national/iraq/life/publish.py"
+                >Comparison settings</a
+              >
+            </p>
+            <p class="small">
+              Heritage context · UNESCO on
+              <a href="https://whc.unesco.org/en/list/1481/">the Ahwar and its cities</a>,
+              <a
+                href="https://ich.unesco.org/en/RL/traditional-craft-skills-and-arts-of-al-mudhif-building-01950"
+                >Al-Mudhif craftsmanship</a
+              >, <a href="https://ich.unesco.org/en/RL/iraqi-maqam-00076">Iraqi Maqam</a> and
+              <a href="https://ich.unesco.org/en/RL/date-palm-knowledge-skills-traditions-and-practices-01902"
+                >date palm knowledge</a
+              >. The new ventures, terms and prices are illustrative proposals. No endorsement, actual
+              customer or right to commercialise is implied.
+            </p>
+          </div>
+        </section>
+      </main>
+      <footer class="small">
+        CYLINDER SEAL &nbsp; / &nbsp; Independent proposal &nbsp; · &nbsp; 14 December 2026 &nbsp; · &nbsp;
+        All calculations run locally. External links open the original sources.<br />Selected research inputs
+        from
+        <a href="https://github.com/modernecotech/cylinder_seal/tree/3c78ad6f9ddf9017271bbe0789ac89b6947c1774"
+          >modernecotech/cylinder_seal</a
+        >. Adapted for the local national comparison. The eight-year example and original review retain their
+        own assumptions. The National pilots tab uses the current settlement.
+        <details>
+          <summary>Source data and licence</summary>
+          <p>
+            Material and activity descriptions and market names are selected from the national study from the
+            current national catalogues. The records have been shortened and grouped into new proposals. These
+            groupings do not constitute supply or demand evidence.
+          </p>
+          <pre style="white-space: pre-wrap">
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+&quot;License&quot; shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+
+&quot;Licensor&quot; shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+
+&quot;Legal Entity&quot; shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, &quot;control&quot; means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+&quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity exercising permissions granted by this License.
+
+&quot;Source&quot; form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+
+&quot;Object&quot; form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+
+&quot;Work&quot; shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+
+&quot;Derivative Works&quot; shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+
+&quot;Contribution&quot; shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, &quot;submitted&quot; means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+&quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+     (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+     (b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+     (c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+     (d) If the Work includes a &quot;NOTICE&quot; text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+
+     You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+To apply the Apache License to your work, attach the following boilerplate notice, with the fields enclosed by brackets &quot;[]&quot; replaced with your own identifying information. (Don&#x27;t include the brackets!)  The text should be enclosed in the appropriate comment syntax for the file format. We also recommend that a file or class name and description of purpose be included on the same &quot;printed page&quot; as the copyright notice for easier identification within third-party archives.
+
+Copyright [yyyy] [name of copyright owner]
+
+Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+</pre>
+        </details>
+      </footer>
+    </div>
+    <script>
+      const data = __VENTURES__,
+        byId = (id) => document.getElementById(id),
+        money = (n) =>
+          new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 0,
+          }).format(n),
+        fmt = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      const esc = (t) =>
+        String(t)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      const R = data.routes;
+      let selected = "palm";
+      function routeButton(k) {
+        let r = R.find((v) => v.key === k);
+        return '<button class="mini" data-route="' + k + '">' + esc(r.title) + " ↗</button>";
+      }
+      function tab(t, scroll = true) {
+        document.querySelectorAll(".section").forEach((el) => (el.style.display = el.id === t ? "" : "none"));
+        document
+          .querySelectorAll("nav button")
+          .forEach((el) => el.setAttribute("aria-selected", el.dataset.tab === t));
+        if (scroll) document.querySelector("nav").scrollIntoView({ block: "start" });
+      }
+      function show(key, scroll = true) {
+        selected = key;
+        let r = R.find((a) => a.key === key);
+        byId("routeSel").value = key;
+        document
+          .querySelectorAll("#list button")
+          .forEach((el) => el.setAttribute("aria-pressed", el.dataset.route === key));
+        let block = (l, v) => '<div class="block"><h4>' + l + "</h4><p>" + esc(v) + "</p></div>";
+        let names = (rows, items) => rows.map((i) => esc(items[i - 1].name || items[i - 1])).join(" • ");
+        byId("detail").innerHTML =
+          '<div class="tag">' +
+          r.topic +
+          " &nbsp; / &nbsp; " +
+          String(R.indexOf(r) + 1).padStart(2, "0") +
+          "</div><h2>" +
+          r.title +
+          '</h2><p class="brief">' +
+          r.short +
+          '</p><p class="tight">' +
+          r.origin +
+          '</p><div class="tint"><h4>What to create</h4><p>' +
+          esc(r.create) +
+          '</p></div><div class="grid">' +
+          block("First customers in Iraq", r.home) +
+          block("Route to foreign buyers", r.world) +
+          block("Why income could recur", r.repeat) +
+          block("What Iraq retains", r.keep) +
+          '</div><div class="edge tight"><h4>Evidence before expansion</h4>' +
+          esc(r.prove) +
+          '</div><p class="tight"><b>Proposed organisers</b> &nbsp; ' +
+          esc(r.partner) +
+          "</p><h4>What could this help create next?</h4>" +
+          r.links.map(routeButton).join("") +
+          (r.key === "river"
+            ? '<button class="mini strong" data-tab="income">Test the income →</button>'
+            : "") +
+          (data.pilots[r.key]
+            ? '<button class="mini strong" data-tab="national">Trace the national pilots →</button>'
+            : "") +
+          '<details style="margin-top:20px"><summary>Related national entries</summary><p><b>Potential inputs</b> &nbsp; ' +
+          (r.resources.map((i) => esc(data.materials[i - 1].resource)).join(" • ") ||
+            "Human expertise and existing facilities") +
+          "</p><p><b>Activity ideas</b> &nbsp; " +
+          (names(r.formats, data.existing) || "New application") +
+          "</p><p><b>Markets</b> &nbsp; " +
+          names(r.parents, data.markets) +
+          "</p><p>These proposed links do not certify production or market readiness.</p></details>";
+        tab("routes", scroll);
+      }
+      byId("list").innerHTML = R.map(
+        (r, i) =>
+          '<button class="entry" data-route="' +
+          r.key +
+          '"><span>' +
+          String(i + 1).padStart(2, "0") +
+          "</span>" +
+          esc(r.title) +
+          "</button>",
+      ).join("");
+      byId("routeSel").innerHTML = R.map(
+        (r) => '<option value="' + r.key + '">' + esc(r.title) + "</option>",
+      ).join("");
+      byId("routeSel").onchange = (e) => show(e.target.value);
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.route) show(b.dataset.route);
+        else if (b.dataset.tab) tab(b.dataset.tab);
+      });
+      const entries = [
+        ...data.materials.map((a, i) => ({
+          name: a.resource,
+          kind: "Material",
+          intro: a.evidence,
+          notes: [
+            a.local_processing,
+            a.domestic_use,
+            a.finished_foreign_offer,
+            "Evidence needed — " + a.proof_required,
+          ],
+          links: R.filter((v) => v.resources.includes(i + 1)),
+        })),
+        ...data.existing.map((a, i) => ({
+          name: a.name,
+          kind: "Activity",
+          intro: "Repository idea",
+          notes: [a.description],
+          links: R.filter((v) => v.formats.includes(i + 1)),
+        })),
+      ];
+      function find() {
+        let q = byId("query").value.trim().toLowerCase(),
+          kind = byId("kind").value,
+          results = entries.filter(
+            (e) =>
+              (!kind || kind === e.kind) &&
+              [e.name, e.intro, ...e.notes, ...e.links.map((r) => r.title)]
+                .join(" ")
+                .toLowerCase()
+                .includes(q),
+          );
+        byId("find").innerHTML =
+          '<p class="small">' +
+          results.length +
+          " matches. Open a row for the source idea and connected ventures.</p>" +
+          results
+            .map(
+              (e) =>
+                "<details " +
+                (results.length <= 3 ? "open" : "") +
+                "><summary>" +
+                esc(e.name) +
+                " &nbsp; <small>" +
+                esc(e.intro) +
+                "</small></summary><p>" +
+                e.notes.map(esc).join(" · ") +
+                "</p>" +
+                e.links.map((v) => routeButton(v.key)).join("") +
+                "</details>",
+            )
+            .join("");
+      }
+      byId("query").oninput = find;
+      byId("kind").onchange = find;
+      const controls = [
+        ["leads", "Clubs approached", 0, 600, 20, 180, ""],
+        ["wins", "First sales", 0, 50, 1, 16, "%"],
+        ["renew", "Clubs renewing", 0, 100, 5, 75, "%"],
+        ["abroad", "Foreign costs", 0, 60, 5, 15, "%"],
+        ["save", "Reinvest surplus", 0, 100, 5, 50, "%"],
+      ];
+      byId("controls").innerHTML = controls
+        .map(
+          ([id, label, lo, hi, step, n, u]) =>
+            "<label>" +
+            label +
+            ' <output id="' +
+            id +
+            'Out"></output><input id="' +
+            id +
+            '" type="range" min="' +
+            lo +
+            '" max="' +
+            hi +
+            '" step="' +
+            step +
+            '" value="' +
+            n +
+            '"></label>',
+        )
+        .join("");
+      function run(c) {
+        let prev = 0,
+          reserve = 0,
+          kit = false,
+          app = false,
+          total = -100000,
+          result = [];
+        for (let y = 1; y <= 8; y++) {
+          let renew = (prev * c.renew) / 100,
+            won = Math.min(400 - renew, (c.leads * c.wins) / 100),
+            active = won + renew,
+            base = active * 3000,
+            kits = kit ? active * 0.4 : 0,
+            subs = app ? active * 0.55 : 0;
+          let extra = 1800 * kits + subs * 900,
+            gross = base + extra,
+            fx = gross * (1 - c.abroad / 100),
+            local = c.leads * 100 + 18000 + active * 700 + 850 * kits + 200 * subs,
+            profit = fx - local;
+          reserve += profit > 0 ? (profit * c.save) / 100 : profit;
+          let dev = 0,
+            order = "",
+            gap = Math.max(0, -reserve);
+          if (y < 8 && !gap) {
+            if (!kit && reserve >= 45000) {
+              dev = 45000;
+              kit = true;
+              order = "Kits";
+            } else if (kit && !app && reserve >= 75000) {
+              dev = 75000;
+              app = true;
+              order = "App";
+            }
+          }
+          reserve -= dev;
+          total += profit - dev;
+          result.push({
+            y,
+            renew,
+            won,
+            active,
+            base,
+            extra,
+            gross,
+            fx,
+            profit,
+            dev,
+            order,
+            gap,
+            reserve,
+            total,
+          });
+          if (gap > 0) break;
+          prev = active;
+        }
+        return result;
+      }
+      function render() {
+        let c = {};
+        controls.forEach(([id, l, lo, hi, s, n, u]) => {
+          c[id] = +byId(id).value;
+          byId(id + "Out").textContent = c[id] + u;
+        });
+        let z = run(c),
+          last = z.at(-1),
+          sum = (k, rows = z) => rows.reduce((a, b) => a + b[k], 0),
+          no = run({ ...c, save: 0 });
+        let max = Math.max(1, ...z.map((r) => r.gross)),
+          bars = z
+            .map((r, i) => {
+              let a = (r.base / max) * 145,
+                b = (r.extra / max) * 145,
+                x = i * 80 + 24;
+              return (
+                '<rect x="' +
+                x +
+                '" width="48" y="' +
+                (174 - a) +
+                '" height="' +
+                a +
+                '" fill="#126257"/><rect x="' +
+                x +
+                '" width="48" y="' +
+                (174 - a - b) +
+                '" height="' +
+                b +
+                '" fill="#d68c44"/><text x="' +
+                (x + 24) +
+                '" y="' +
+                (164 - a - b) +
+                '" text-anchor="middle" font-size="13" fill="#183a37">' +
+                money(r.gross / 1000) +
+                'k</text><text x="' +
+                (x + 24) +
+                '" y="194" text-anchor="middle" font-size="13" fill="#526960">Y' +
+                r.y +
+                "</text>"
+              );
+            })
+            .join("");
+        let messages = z
+          .filter((r) => r.dev)
+          .map((r) => r.order + " funded in year " + r.y + ", available in year " + (r.y + 1) + ".")
+          .join(" ");
+        if (!messages) messages = "No additional product is financed in time to launch.";
+        let result = last.gap
+          ? "The trial stops in year " +
+            last.y +
+            " with " +
+            money(last.gap) +
+            " of uncovered operating cost. The initial launch money was already spent."
+          : "Through year eight, cumulative project cash is " +
+            money(last.total - no.at(-1).total) +
+            " relative to keeping the original licence alone, after new development costs.";
+        function card(n, l) {
+          return "<div><b>" + money(n) + "</b><span>" + l + "</span></div>";
+        }
+        byId("incomeOut").innerHTML =
+          '<div class="numbers">' +
+          card(sum("gross"), "Export sales collected") +
+          card(sum("fx"), "After foreign costs") +
+          card(last.total, "Project cash after investment") +
+          '</div><div class="tint tight"><b>' +
+          messages +
+          "</b> " +
+          result +
+          '</div><h3>Overseas receipts each year</h3><div class="small"><span class="swatch" style="background:#126257"></span>Season licences <span class="swatch" style="background:#d68c44"></span>New products · USD thousands</div><div id="chart"><svg viewBox="0 0 650 202" role="img" aria-label="Sales by year. Exact amounts follow in the table."><path d="M10 174H642" stroke="#bec9be"/>' +
+          bars +
+          '</svg></div><div class="scroll"><table><thead><tr><th>Year</th><th>Active clubs</th><th>Renewals</th><th>Licences</th><th>New products</th><th>Surplus</th><th>Invested</th></tr></thead><tbody>' +
+          z
+            .map(
+              (r) =>
+                "<tr><td>" +
+                r.y +
+                "</td><td>" +
+                fmt(r.active) +
+                "</td><td>" +
+                fmt(r.renew) +
+                "</td><td>" +
+                money(r.base) +
+                "</td><td>" +
+                money(r.extra) +
+                "</td><td>" +
+                money(r.profit) +
+                "</td><td>" +
+                money(r.dev) +
+                "</td></tr>",
+            )
+            .join("") +
+          '</tbody></table></div><p class="small">Collected through year ' +
+          last.y +
+          ". Foreign bills total " +
+          money(sum("gross") - sum("fx")) +
+          ". Iraqi running costs total " +
+          money(sum("fx") - sum("profit")) +
+          ". The initial $100,000 and " +
+          money(sum("dev")) +
+          " of development costs are deducted from project cash. Unspent development savings are " +
+          money(Math.max(0, last.reserve)) +
+          ".</p>";
+      }
+      function setCase(changes) {
+        controls.forEach(([id, l, lo, hi, step, n]) => (byId(id).value = changes[id] ?? n));
+        render();
+      }
+      byId("reset").onclick = () => setCase({});
+      byId("weak").onclick = () => setCase({ renew: 10 });
+      byId("stop").onclick = () => setCase({ save: 0 });
+      byId("controls").oninput = render;
+      render();
+      find();
+      show("palm", false);
+      function saveTerms(terms) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(terms, null, 2)], { type: "application/json" }),
+        );
+        a.download = "iraq-venture-terms.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      byId("sportTerms").onclick = () =>
+        saveTerms({
+          ventures: {
+            teams: ["river"],
+            ...Object.fromEntries(controls.map(([name]) => [name, +byId(name).value])),
+          },
+        });
+      const comparison = byId("comparison"),
+        through = byId("through");
+      for (const [key, record] of Object.entries(data.results)) {
+        comparison.add(new Option(key === "transition" ? "No pilots" : record.label, key));
+      }
+      comparison.value = "creation";
+      byId("pilotTerms").onclick = () => saveTerms(data.results[comparison.value].terms);
+      function showPortfolio() {
+        const year = +through.value,
+          scenario = data.results[comparison.value],
+          base = data.results.transition;
+        byId("throughYear").value = year;
+        const years = scenario.years.filter((r) => r.year <= year),
+          end = years.at(-1),
+          start = base.years[years.length - 1];
+        const rows = scenario.seasons.filter((r) => r.year <= year);
+        const sum = (k, subset = rows) => subset.reduce((a, r) => a + r[k], 0);
+        const delta = years.reduce((a, r, i) => a + (r.exports - base.years[i].exports) * 1e6, 0);
+        const signed = (n) => (n >= 0.5 ? "+" : "") + money(n);
+        function stat(n, label) {
+          return "<div><b>" + money(n) + "</b><span>" + label + "</span></div>";
+        }
+        let out =
+          '<div class="numbers">' +
+          stat(sum("exports_usd"), "New pilot receipts") +
+          stat(sum("exports_usd") - sum("foreign_usd"), "After foreign costs") +
+          stat(sum("development_usd"), "New products financed") +
+          "</div>";
+        out +=
+          '<div class="edge tight"><h4>Can people live without earnings in ' +
+          year +
+          "?</h4>Residents need an average of <b>" +
+          fmt(Math.round(end.required_iqd)) +
+          " IQD</b> per month after usable services. The Treasury pays <b>" +
+          fmt(Math.round(end.guarantee_iqd)) +
+          " IQD</b> of the 100,000 IQD claim. Without pilots it pays " +
+          fmt(Math.round(start.guarantee_iqd)) +
+          " IQD. Creator earnings are excluded.</div>";
+        out +=
+          '<p class="tight">From 2027 through ' +
+          year +
+          ", national exports change by <b>" +
+          signed(delta) +
+          "</b> compared with the same economy without pilots. Closing foreign reserves change by <b>" +
+          signed((end.reserves - start.reserves) * 1e6) +
+          "</b>.</p>";
+        if (!rows.length) {
+          byId("portfolio").innerHTML =
+            out +
+            '<p class="tint">This is the comparison without pilots. Choose a launch case to trace the orders.</p>';
+          return;
+        }
+        out +=
+          '<p class="small">Launches cost ' +
+          money(sum("trial_usd")) +
+          ". Producers cover " +
+          money(sum("loss_funding_usd")) +
+          " of first-season losses. The Treasury collects " +
+          money(
+            sum("tax_usd") -
+              sum(
+                "tax_usd",
+                rows.filter((r) => r.year === year),
+              ),
+          ) +
+          " in pilot tax and creators receive " +
+          money(
+            sum("creator_usd") -
+              sum(
+                "creator_usd",
+                rows.filter((r) => r.year === year),
+              ),
+          ) +
+          ". December commitments settle in January.</p>";
+        const studies = rows.filter((r) => r.research_usd);
+        if (studies.length) {
+          out +=
+            "<details><summary>" +
+            money(sum("research_usd")) +
+            " for " +
+            studies.length +
+            ' open studies</summary><p>When both follow-on products have customers, the team can use spare slots and its own savings to commission research on a related idea. No sales are assumed. Each study costs $100,000.</p><div class="scroll"><table><thead><tr><th>Season</th><th>Paying team</th><th>Source activity</th><th>New study</th></tr></thead><tbody>' +
+            studies
+              .map(
+                (r) =>
+                  "<tr><td>" +
+                  r.year +
+                  "</td><td>" +
+                  esc(r.offer) +
+                  "</td><td>" +
+                  esc(R.find((v) => v.key === r.research_from).title) +
+                  "</td><td>" +
+                  routeButton(r.research_route) +
+                  "</td></tr>",
+              )
+              .join("") +
+            "</tbody></table></div></details>";
+        }
+        for (const [key, pilot] of Object.entries(data.pilots)) {
+          const team = rows.filter((r) => r.team === key),
+            last = team.at(-1),
+            first = team.find((r) => r.trial_usd);
+          let title = R.find((r) => r.key === key).title;
+          let products = pilot.products
+            .map((product, i) => {
+              const funded = team.find((r) => r.next_product === product.name);
+              const sales = sum(i ? "second_usd" : "first_usd", team);
+              return (
+                '<div class="block"><h4>' +
+                esc(product.name) +
+                '</h4><p class="tight">' +
+                (funded
+                  ? money(funded.development_usd) +
+                    " invested in " +
+                    funded.year +
+                    ". " +
+                    money(sales) +
+                    " invoiced " +
+                    (funded.year === year ? "so far." : "since " + (funded.year + 1) + ".")
+                  : "Awaiting development funding.") +
+                "</p>" +
+                routeButton(product.route) +
+                "</div>"
+              );
+            })
+            .join("");
+          out +=
+            '<article class="pilot"><h3>' +
+            esc(title) +
+            '</h3><p class="tight">' +
+            (first
+              ? "Launched in " +
+                first.year +
+                " after " +
+                fmt(Math.round(first.prior_uses)) +
+                " local visits to " +
+                esc(first.activity) +
+                ". "
+              : "") +
+            (last.status === "failed"
+              ? "The trial failed. "
+              : last.status === "waiting"
+                ? esc(last.reason) + ". "
+                : fmt(last.paid) + " paying overseas customers in " + year + ". ") +
+            money(sum("exports_usd", team)) +
+            ' collected since launch.</p><div class="grid">' +
+            products +
+            "</div>";
+          out +=
+            "<details><summary>Inspect " +
+            esc(pilot.customer.toLowerCase()) +
+            ' orders and savings</summary><p>Expected customer counts can be fractional. Savings are the cash left after development and open research.</p><div class="scroll"><table><thead><tr><th>Year</th><th>New</th><th>Renewed</th><th>Sales collected</th><th>Surplus</th><th>Development</th><th>Studies</th><th>Savings</th></tr></thead><tbody>' +
+            team
+              .filter((r) => r.trial_usd || r.status === "trading")
+              .map(
+                (r) =>
+                  "<tr><td>" +
+                  r.year +
+                  "</td><td>" +
+                  fmt(r.won) +
+                  "</td><td>" +
+                  fmt(r.renewed) +
+                  "</td><td>" +
+                  money(r.received_usd) +
+                  "</td><td>" +
+                  money(r.profit_usd) +
+                  "</td><td>" +
+                  money(r.development_usd) +
+                  "</td><td>" +
+                  money(r.research_usd) +
+                  "</td><td>" +
+                  money(r.closing_usd) +
+                  "</td></tr>",
+              )
+              .join("") +
+            "</tbody></table></div>" +
+            routeButton(key) +
+            "</details></article>";
+        }
+        byId("portfolio").innerHTML = out;
+      }
+      comparison.onchange = through.oninput = showPortfolio;
+      showPortfolio();
+      if (location.hash === "#national") tab("national", false);
+    </script>
+  </body>
+</html>

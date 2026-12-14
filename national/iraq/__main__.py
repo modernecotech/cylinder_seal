@@ -35,6 +35,12 @@ def main(args=None):
     parser.add_argument(
         "--population", choices=life.PATHS, help="population and household path for --economy"
     )
+    parser.add_argument(
+        "--programme-study",
+        action="store_true",
+        default=None,
+        help="run the original independent programme through 2051",
+    )
     parser.add_argument("--plan", choices=PLANS)
     parser.add_argument("--future", choices=FUTURES)
     parser.add_argument("--year", type=int, choices=range(2027, 2052), metavar="2027–2051")
@@ -61,9 +67,17 @@ def main(args=None):
         parser.error("jobs must be positive")
     if a.out and a.out.exists():
         parser.error("--out must name a new directory")
-    if a.economy or a.population:
+    single = any(
+        getattr(a, key) is not None
+        for key in ("plan", "future", "year", "rights", "ownership", "automation", "out")
+    )
+    if a.purpose and a.programme_study:
+        parser.error("choose a single study")
+    if a.economy or a.population or (single and not (a.purpose or a.programme_study)):
+        if a.programme_study:
+            parser.error("choose either the independent study or the integrated economy")
         if a.purpose or a.rail is not None or a.year == 2051:
-            parser.error("the economy comparison uses 2027–2050, with no compulsory rail order")
+            parser.error("use --programme-study for 2051 or an independent rail order")
         try:
             terms = json.loads(a.terms.read_text()) if a.terms else {}
             if not isinstance(terms, dict):
@@ -87,7 +101,7 @@ def main(args=None):
                 {
                     "domestic": result["national"][i],
                     "prices": [row for row in result["prices"] if row["year"] == 2026 + i],
-                    "programme_currency": "Separate constant model USD, unchanged by the annual price comparison",
+                    "programme_currency": "Constant 2024 USD million, 1,300 IQD per USD. Per-resident IQD amounts are monthly.",
                     "programme": {k: matched[k] for k in life.PROGRAMME_FIELDS},
                 },
                 allow_nan=False,
@@ -95,6 +109,8 @@ def main(args=None):
             )
         )
         return
+    if a.rail is not None and not a.programme_study:
+        parser.error("use --programme-study for an independent rail order")
     if a.purpose or a.terms:
         if any(
             x is not None

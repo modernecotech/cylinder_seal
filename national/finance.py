@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from inputs.transition import require
 
 
-def treasury(d, state, case, plan, f):
+def treasury(d, state, case, plan, f, *, appropriation=None):
     """Advance only treasury and bank stocks. A trial on a copy can price funded shifts before hiring."""
     p, g = d.p, d.g
     debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
@@ -28,6 +28,10 @@ def treasury(d, state, case, plan, f):
     if "service_plan" in state:
         approval = state["service_plan"]
         obligations += approval["service_order_m"] - approval["cancelled_m"]
+    if appropriation is not None:
+        # The integrated case supplies collected receipts and approved purchases.
+        # Reuse the same debt, credit, bank liquidity and contingency constraints.
+        oil, revenue, obligations = appropriation
     gap = obligations - revenue
     due = debt * 0.06 / 12
     # Bank funding is finite. Existing deposits and wholesale funding are scenario inputs.

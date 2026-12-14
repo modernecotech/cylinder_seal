@@ -1,8 +1,9 @@
-"""One population path for national demand and the monthly programme model."""
+"""One monthly settlement for national production and household provision."""
 
-from .accounts import trajectory
-from .catalogue import PATHS, settings
+from .accounts import trajectory as trajectory
+from .catalogue import PATHS as PATHS, settings
 from .prices import price_table
+from .settlement import Policy, Settlement
 
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
@@ -10,18 +11,63 @@ PROGRAMME_FIELDS = """population children working_age older workforce employment
 service_target_m service_paid_m service_unfunded_m service_powered service_funded
 low_cash low_basket low_real low_margin price_index covered joint_access
 distribution_usd reserves denied_m debt reliability water_fulfilled active_capital_m
-capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced""".split()
+capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced
+guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
+living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
+cash_failed_people cash_failed_households access_unknown_people access_unknown_households
+oil_receipts_m crude_m oil_due_m oil_cost_m tax_m investment_m deferred_investment_m
+support_paid_m unpaid_salary_m blocked_m guarantee_arrears_m deferred_programme_m
+revenue arrears va fx exports direct cash dividend beneficial_m overlap lapsed""".split()
 
 
-def programme(
-    p, plan="integrated", future="reference", rights="limited", ownership=0, automation=0.32
+def coupled(
+    p,
+    plan="integrated",
+    future="reference",
+    rights="limited",
+    ownership=1.0,
+    automation=0.32,
+    policy=None,
+    proposals=None,
+    plants=None,
+    ventures=None,
 ):
     from iraq import run
+    from iraq.audit import verify_settlement
 
-    result = run(
-        plan, future, rights=rights, ownership=ownership, automation=automation, population=p
+    terms = {"monthly_iqd": 0} if plan == "continuation" else {}
+    if policy is not None:
+        if not isinstance(policy, dict) or set(policy) - Policy.__dataclass_fields__.keys():
+            raise ValueError("Unknown settlement policy")
+        terms.update(policy)
+    book = Settlement(
+        p,
+        Policy(**terms),
+        [] if proposals is None else proposals,
+        [] if plants is None else plants,
+        ventures,
     )
-    return result
+    result = run(
+        plan,
+        future,
+        rights=rights,
+        ownership=ownership,
+        automation=automation,
+        population=p,
+        settlement=book,
+    )
+    book.stream.close()
+    fx, payable, unpaid = p.fx * 1000, 0, 0
+    for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
+        months = result["monthly"][12 * i : 12 * (i + 1)]
+        verify_settlement(y, annual, months, fx, payable, unpaid)
+        fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
+    if book.portfolio:
+        from iraq.audit import verify_ventures
+
+        result["ventures"] = book.portfolio.records
+        verify_ventures(result["ventures"], result["monthly"], book.portfolio.rule)
+    return book.years, result
 
 
 def compare(
@@ -33,8 +79,10 @@ def compare(
     plan="integrated",
     future="reference",
     rights="limited",
-    ownership=0,
+    ownership=1.0,
+    policy=None,
     automation=0.32,
+    ventures=None,
 ):
     p = settings(population, package, changes)
     rows = {
@@ -49,9 +97,10 @@ def compare(
             "processors",
         )
     }
-    for year, assets, trade, uses, activities, opportunities, processors in trajectory(
-        p, [] if proposals is None else proposals, [] if plants is None else plants
-    ):
+    years, settled = coupled(
+        p, plan, future, rights, ownership, automation, policy, proposals, plants, ventures
+    )
+    for year, assets, trade, uses, activities, opportunities, processors in years:
         label = dict(
             population_case=population, package=package, year=year["year"], currency="2024 USD"
         )
@@ -66,7 +115,6 @@ def compare(
         ):
             rows[key].extend(label | r for r in data)
     rows["prices"] = price_table(rows["national"])
-    settled = programme(p, plan, future, rights, ownership, automation)
     for actual, annual in zip(rows["national"][1:], settled["annual"], strict=True):
         if (
             actual["year"] != annual["year"]

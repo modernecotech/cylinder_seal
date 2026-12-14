@@ -105,7 +105,7 @@ class Data:
         validate(self)
 
 
-def simulate(d, package, scenario, override=None, *, paths=None, windows=None, portfolio=None):
+def simulate(d, package, scenario, override=None, *, paths=None, windows=None, portfolio=None, settlement_book=None):
     if portfolio is not None:
         require(package == "reference" and "choice" in d.p and not d.p["choice"]["chain_scale"],
                 "commercial portfolio requires reference settlement")
@@ -146,6 +146,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
     output = tables()
     if "national" in p:
         output.update(equipment=[], supply=[])
+        if settlement_book:
+            output["statements"] = []
     if "wallets" in p:
         from engine.wallets import Wallets
 
@@ -212,6 +214,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         pop = people / a["census"]["people"]
         workforce = sum(ages[1:]) * h["participation"]
         base_jobs = min(workforce, state["employment0"] * 1.013**age)
+        if settlement_book:
+            d = settlement_book.open(d, state, case, people)
+            p = d.p
         settlement(d, state, case)
         if state["external_gap"] > 0:
             case["ai"] = 0
@@ -235,7 +240,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         case["settled"] = (
             state["arrears"] < 1e-6
             and state["external_gap"] < 1e-6
-            and case["oil"] >= 1
+            and (settlement_book is not None or case["oil"] >= 1)
             and case["remittance"] == 1
         )
         sectors, f, tasks, ai, physics, retired = deliver(
@@ -307,7 +312,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         displaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_jobs_m"]
         displaced += supplier_loss + outage_jobs
         project_jobs = f["jobs"] + plan["build_jobs"]
-        if "service_rule" in p:
+        if settlement_book:
+            service = dict(funded_extra_m=0, service_jobs=0, lost_build_jobs=0)
+        elif "service_rule" in p:
             from engine.public_services import authorise
 
             service = authorise(d, state, case, city, pop, plan, f, essential)
@@ -340,6 +347,8 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             from engine.living_costs import living_standard, order, supply_use
 
             equipment = plan["equipment"] = order(config, state, year, people)
+            if settlement_book:
+                settlement_book.equipment(equipment)
             save("equipment", equipment)
             supply_use(d, sectors, equipment, save)
             relief += equipment["saved_m"]
@@ -350,6 +359,11 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         returns = plan.get("projects", {}).get("dividend", 0)
         if portfolio is not None:
             portfolio.households(d, people, household)
+        if settlement_book:
+            settlement_book.settle(plan, f, ai, physics, household, job_delta)
+            wallets = settlement_book.residents
+            for i, statement in enumerate(wallets.statements):
+                save("statements", dict(month=1 + i // len(wallets.groups), **statement))
         for r in household:
             save("households", r)
         if "wallets" in state:
@@ -365,13 +379,20 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         records = []
         for month, res in enumerate(physics, 1):
             loss = (1 - res["crop_ratio"]) * a["food"]["cereal_2024_t"] / 12
-            money, entries = accounts(
-                d, state, case, city, plan, f, ai, pop, job_delta, relief, month, loss
-            )
+            if settlement_book:
+                money, entries = settlement_book.months[month - 1]
+            else:
+                money, entries = accounts(
+                    d, state, case, city, plan, f, ai, pop, job_delta, relief, month, loss
+                )
             for label, (source, to, v) in entries.items():
+                units = {}
+                if settlement_book:
+                    units = dict(iqd_m=v * d.fx, transaction_id=f"{year}-{month:02d}/{label}",
+                                 currency="USD" if "external" in (source, to) else "IQD")
                 save(
                     "transactions",
-                    {"month": month, "item": label, "payer": source, "recipient": to, "usd_m": v},
+                    {"month": month, "item": label, "payer": source, "recipient": to, "usd_m": v, **units},
                 )
             old = state["stock"]
             state["stock"] += (plan["products"] - plan["retired"]) / 12
@@ -445,13 +466,19 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             r["service_usd_person"] = (
                 (r["service_transfer_m"] + r["regional_own_m"]) * 1e6 / (r["residents_2024"] * pop)
             )
+            if settlement_book:
+                share = r["residents_2024"] / a["census"]["people"]
+                r.update(model_people=people * share, model_households=demo["households_m"] * 1e6 * share,
+                         guarantee_paid_m=total("guarantee_m") * share, joint_access=None)
             save("regions", r)
         access = min(
             h["water_connection"] + f["leaks"] / max(1, total("water_need_mm3")),
             h["grid_connection"],
             1,
         ) * (1 - total("water_short_mm3") / total("water_need_mm3"))
-        if "service_rule" in p:
+        if settlement_book:
+            access = total("direct_service_m") / total("service_target_m")
+        elif "service_rule" in p:
             require(
                 abs(total("extra_paid_m") - service["funded_extra_m"]) < 1e-6,
                 "unfunded service jobs",
@@ -459,11 +486,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             access *= min(pop, total("service_paid_m") / d.g["services"])
         else:
             access *= 1 - total("service_gap_m") / d.g["services"]
-        access *= essential * min(1, 1 / pop)
+        if not settlement_book:
+            access *= essential * min(1, 1 / pop)
         state["consumption_ratio"] = total("actual_purchases_m") / max(1, d.spending * pop - relief)
-        for row in output["households"][-len(household) :]:
-            row["actual_usd_person"] = row["spending_usd_person"] * state["consumption_ratio"]
-            row["unmet_usd_person"] = row["spending_usd_person"] - row["actual_usd_person"]
+        if not settlement_book:
+            for row in output["households"][-len(household) :]:
+                row["actual_usd_person"] = row["spending_usd_person"] * state["consumption_ratio"]
+                row["unmet_usd_person"] = row["spending_usd_person"] - row["actual_usd_person"]
         if "wallets" in state:
             state["wallets"].finish()
         state["access"] = access
@@ -644,7 +673,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
                            repaired=delivered("repair"), clearances=delivered("customs"))
             # Survey cash and final goods are different boundaries. Reduced physical
             # availability limits exposed purchases next year, without a second posting.
-            availability = total("private_use_m") / (total("private_use_m") + total("denied_m"))
+            if settlement_book:
+                settlement_book.summary(summary, records, output["households"][-len(household):])
+            availability = total("private_use_m") / max(1e-9, total("private_use_m") + total("denied_m"))
             state["consumption_ratio"] *= availability
             state["spares"] = availability
             summary["private_availability"] = availability

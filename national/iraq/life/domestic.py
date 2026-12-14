@@ -154,9 +154,11 @@ class Places:
         )
 
 
-def participation(p, t, demo, consumption, assets, flows, prior, signals):
+def participation(p, t, demo, consumption, assets, flows, prior, signals, *, paid_public=None):
     r = t / N
     public = consumption * mix(1 - FAMILY_SHARE, p.publicShare / 100, r)
+    if paid_public is not None:
+        public = paid_public
     family = consumption - public
     rows = []
     shares = DESIGN["shares"]
@@ -212,6 +214,9 @@ def participation(p, t, demo, consumption, assets, flows, prior, signals):
             activity=name,
             parent=key,
             capacity_m=capacity,
+            requested_m=people * p.attend / 100,
+            capacity_queue_m=people * p.attend / 100 - home,
+            unfunded_m=home - local,
             resident_uses_m=local,
             visitor_uses_m=foreign,
             households_bn=local * f["price"] * 0.75 / 1000,

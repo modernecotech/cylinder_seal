@@ -232,7 +232,7 @@ class NationalLife(unittest.TestCase):
         self.assertAlmostEqual(sum(t["avoided_bn"] for t in trials), bill)
         self.assertGreaterEqual(y["use_imports_bn"], 0)
 
-    def test_programme_uses_same_demography_and_independent_budget(self):
+    def test_programme_uses_same_demography_and_settlement(self):
         case = compare(**EXAMPLE)
         self.assertEqual(288, len(case["programme_monthly"]))
         for y, m in zip(case["national"][1:], case["programme_annual"], strict=True):
