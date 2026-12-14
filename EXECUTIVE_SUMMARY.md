@@ -1,5 +1,9 @@
 # Cylinder Seal executive summary
 
+[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+
+The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under eight futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
+
 **How can productive investment improve daily life as machines take on more work?** Cylinder Seal helps countries explore economic diversification, the distribution of returns and the protection of environmental and cultural assets. Iraq is the first national application. The [economic model](docs/unified-economic-model.md) defines the project.
 
 The [next research cycle](docs/economic-principles-and-development-plan.md) asks how far people could secure a dignified life independently of paid employment. The [provision experiment](national/provision/) compares the effects of buying plant and reserving services today. When prices squeeze profits to zero, a larger ownership stake alone cannot fund a dividend.
@@ -8,13 +12,13 @@ The [next research cycle](docs/economic-principles-and-development-plan.md) asks
 
 Consider a date grower who can sell only during the harvest. Refrigeration and grading could help a processor reach new customers. The processor needs willing buyers and dependable electricity. Sales must cover supplies, wages, upkeep, finance and the cost of replacing equipment. If orders fall, lenders and owners can lose money.
 
-The [Iraq comparison](national/development/) links the processor and a milk chiller to a freight hub. Software, childcare, road materials and heritage stays complete the seven proposed businesses. Higher-income households move $801.06 million from savings into equity. Banks lend $354.90 million. Households set aside a further $160 million for equipment in the automation plans. The broad comparison includes both public and private work.
+The [Previous seven-business comparison](national/development/) links the processor and a milk chiller to a freight hub. Software, childcare, road materials and heritage stays complete the seven proposed businesses. Higher-income households move $801.06 million from savings into equity. Banks lend $354.90 million. Households set aside a further $160 million for equipment in the automation plans. The broad comparison includes both public and private work.
 
 ## Who benefits?
 
 **These are illustrative results with incomplete household income coverage.** New orders can displace existing businesses. In the earlier free-grant scenario with protection and services, about $326 million of the seven businesses’ $637 million in outside sales in 2028 comes from customers leaving Iraqi suppliers. Those suppliers lose wages and profits.
 
-The [national comparison](national/development/) asks how residents could acquire rights. Public funds, employee contributions and an investor levy can pay for shares. A temporary contract buys a share of task returns alone. Founders can refuse the modelled offer. Investor behaviour and the institutions needed to carry out these arrangements remain assumptions.
+The [earlier comparison](national/development/) asks how residents could acquire rights. Public funds, employee contributions and an investor levy can pay for shares. A temporary contract buys a share of task returns alone. Founders can refuse the modelled offer. Investor behaviour and the institutions needed to carry out these arrangements remain assumptions.
 
 Across the public and private task plans, 90% of baseline hours are eligible. Under reference conditions, equipment saves about 24% of baseline hours in 2051 before support work and reassignment. Public salaries continue, while shorter private hours reduce pay. Public purchases help the lower-income group compared with private ownership. Even with these returns the group receives less than under continuation.
 

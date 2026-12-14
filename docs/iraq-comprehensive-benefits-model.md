@@ -1,5 +1,7 @@
 # Iraq Comprehensive Benefits Model
 
+**Separate policy illustration.** Treat its totals as unverified outside their stated assumptions. Do not combine them with other proposals or the [settled national comparison](../national/). Price years, coverage and counterparty reconciliation must be established before any transfer.
+
 This document reworks the Cylinder Seal, Digital IQD, INDHC, open-source rail,
 green power, food/water, tourism, domestic data/cloud/AI infrastructure,
 civic-work, and ministry-transition proposal into one long-horizon national

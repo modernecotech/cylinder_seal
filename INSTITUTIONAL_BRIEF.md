@@ -1,10 +1,14 @@
 # Institutional Brief
 
+[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+
+The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under eight futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
+
 [العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](national/README.md) · [Institutional choices and sources](docs/institutional-choices.md)
 
 **How can Iraq diversify production, improve living conditions and share the gains from automation while protecting its heritage?** Cylinder Seal helps public institutions and residents compare ways to invest, operate and own productive assets. The [economic model](docs/unified-economic-model.md) links customers and operating costs to wages, taxes, services and reinvestment.
 
-In the [national comparison](national/development/), a date processor and a milk chiller share a freight hub. Banks lend and savers give up spending power to finance plant. A fund can buy shares with public money, an investor levy or employee contributions. A separate contract offers temporary returns. The earlier free grant remains a benchmark. Compare lost earnings with temporary payments, ownership returns and the public works displaced by better services. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
+In the [earlier comparison](national/development/), a date processor and a milk chiller share a freight hub. Banks lend and savers give up spending power to finance plant. A fund can buy shares with public money, an investor levy or employee contributions. A separate contract offers temporary returns. The earlier free grant remains a benchmark. Compare lost earnings with temporary payments, ownership returns and the public works displaced by better services. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
 
 ## What a service pilot can test
 

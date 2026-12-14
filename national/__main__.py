@@ -1,13 +1,22 @@
-"""Open the development comparison, retaining the original profile arguments."""
+"""National choices, with compatibility for earlier command lines."""
 
 import sys
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1 or sys.argv[1] == "development":
+    args = sys.argv[1:]
+    if args[:1] == ["development"]:
         from development.__main__ import main
 
-        main(sys.argv[2:])
-    else:
+        main(args[1:])
+    elif any(
+        arg.split("=")[0]
+        in {"--profile", "--drivers", "--paths", "--changes", "--condition", "--mix"}
+        for arg in args
+    ):
         from choices.__main__ import main
 
         main()
+    else:
+        from iraq.__main__ import main
+
+        main(args)

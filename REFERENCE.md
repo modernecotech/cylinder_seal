@@ -4,17 +4,7 @@
 
 ## How the projects work together
 
-Cylinder Seal asks what Iraq could develop and who gains or loses. For example, a proposed dairy needs reliable power and handling capacity. An automated task needs equipment, electricity and support. Both compete with existing commitments. The [national comparison](national/development/) follows these choices through to household income, services and the assets left for the next year.
-
-Four projects share a verification process. The comparison runs offline from [recorded inputs](national/inputs/snapshots.json) and [specialist calculations](national/transition/pinned.json). It makes no live calls to the other repositories.
-
-| Project | Role in national development | What runs in the linked comparison |
-| --- | --- | --- |
-| [Cylinder Seal](national/) | Compares investment, financing, ownership, public commitments and their consequences for people. | [One national account](national/model.py) settles the seven enterprises, incumbent suppliers’ estimated losses, task automation and public services. [Household calculations](national/engine/development/households.py) trace cash to three income groups. |
-| [EcoCollect](https://github.com/modernecotech/EcoCollect/tree/main/national) | Develops circular production, material recovery and associated industries. | [Power and water constraints](national/inputs/physical.py), [habitat recovery](national/inputs/habitat.py) and the integrated Baghdad account enter the simulation. Cylinder Seal sets the proposed road-base firm’s prices and customer assumptions. |
-| [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail/tree/main/cities/Baghdad) | Supplies the full Baghdad metropolitan development reference and its transport and engineering requirements. | [The proposed network](national/inputs/rail.json) enters once through the city account. Construction competes for capital and workshop hours. Operation requires electricity. The model assigns no automatic freight or property gains to the seven firms. |
-| [OpenSourceDataCentre](https://github.com/modernecotech/OpenSourceDataCentre/tree/main/data/ai-ready) | Models computing capacity and the cost of AI services. | [Equipment and workload calculations](national/engine/technology/task_workload.py) price and ration twelve tasks in the automation plans. [Cylinder Seal](national/engine/development/work.py) determines financing and the distribution of savings. |
-| [Shared automation](https://github.com/modernecotech/platform-automation) | Maintains exchange formats and checks across the projects. | [Monthly checks](national/inputs/transition.py) test cash, credit, debt, trade, resources, employment and population. Saved versions keep the calculation reproducible. They do not establish that a buyer or lender has agreed to participate. |
+Use the [current national comparison](national/) for economic results. The [companion register](national/inputs/COMPANIONS.md) identifies inputs and algorithms retained from the earlier studies.
 
 **Separate experiments** include [material trials and public advances](national/transition/), [regional contracts](national/coupled/) and the earlier three-business cooperative. Their benefits are excluded from the linked accounts. **Proposals** include the national holding company, changes to payment systems and the legal form of a citizen fund. A simulated ownership share only defines how the model allocates receipts and losses.
 

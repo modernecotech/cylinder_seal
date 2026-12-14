@@ -1,4 +1,18 @@
-# Reproduce the 14 December 2026 review
+# Comparison catalogue
+
+[Current Iraq comparison](../national/) · [Research principles](../docs/economic-principles-and-development-plan.md) · [Evidence and limits](../STATUS.md)
+
+| Identifier | Contents | Offline verification after restoration |
+| --- | --- | --- |
+| choices-154 | [Revised reader](2026-12-14/Cylinder_Seal_Iraq_National_Choices.html) and [economic design review](2026-12-14/Cylinder_Seal_National_Economic_Design_Review.md). Includes the original three allocations and four return rules. | `python3 -B scripts/check_review.py --choices` compares 85 fields in 3,850 rows and writes a mobile layout copy to `national/output/review/index.html`. |
+| stress-78 | [First reader](2026-12-14/Cylinder_Seal_Iraq_National_Stress_Tests.html) | `python3 -B scripts/check_review.py` compares 25 fields in 1,950 rows. |
+| development | Three-business and seven-business comparisons with a compulsory rail schedule | `python3 -B national development --check` |
+| provision | Earlier service guarantees, the fixed-output firm and the Samawah workshop | In `national/` run `python3 -B -m provision --check`. |
+| book | [Reviewed PDF](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/cylinder-seal-ebook.pdf), Markdown and illustrations in the pinned revision | Build the current edition with `python3 scripts/build_ebook.py` using Markdown, CairoSVG and WeasyPrint. Keep `national/output/book/` together with its revision file. |
+
+[Earlier studies and commands](../national/STUDIES.md) use the restored revision. Historical checks confirm source or numeric agreement only. Both supplied HTML reports are preserved as review evidence. Their fixed price and trade credit assumptions differ from the live model.
+
+## Restore the source and outputs
 
 Generated reports live in the pinned revision. Old HTML addresses have small landing pages. For a direct reader, CSV, Parquet, JSON or PDF link replace the `main` component of the raw URL with the revision below. Existing downloaded readers continue to work. The original public path list is in the release manifest. Use the original checkout for historical publication commands and snapshot tests. Current development and provision builds write to `national/output/`. Their checks read verified release bytes, first from the restored directory, otherwise from local Git objects. The provision API also accepts in-memory settled rows.
 

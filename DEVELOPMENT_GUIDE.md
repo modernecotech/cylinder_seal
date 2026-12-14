@@ -1,5 +1,9 @@
 # Development Guide
 
+[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+
+The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
+
 ## Dashboard Runtime
 
 `cbi-dashboard` is currently PostgreSQL-only. The code constructs a `PgPool` and

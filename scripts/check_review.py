@@ -120,3 +120,11 @@ if __name__ == "__main__":
         len(data["measures"]),
         "fields each",
     )
+
+    if options.choices:
+        source = ROOT / "archive/2026-12-14/Cylinder_Seal_Iraq_National_Choices.html"
+        output = ROOT / "national/output/review/index.html"
+        output.parent.mkdir(parents=True,exist_ok=True)
+        css = ".columns>*{min-width:0}.controls>*{min-width:0}main{overflow-wrap:anywhere}"
+        output.write_text(source.read_text().replace("</style>",css+"</style>",1))
+        print(output)

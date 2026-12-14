@@ -1,5 +1,9 @@
 # CBI Dashboard API Reference
 
+[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+
+The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
+
 ## Quick Start
 
 ```bash

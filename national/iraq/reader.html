@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylinder Seal · Iraq’s national choices</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#142f33;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1180px,92%);margin:auto}header{background:#11383b;color:white;padding:28px 0 36px}
+header p{max-width:740px;color:#d1e6e1;margin:12px 0 0}h1,h2,strong{font:normal 2rem/1.14 Georgia,serif;letter-spacing:-.025em;margin:.4em 0}
+h1{font-size:clamp(2rem,4vw,3.6rem)}h2{font-size:1.7rem}small,b,label,button{font:600 12px/1.5 system-ui;letter-spacing:.055em;text-transform:uppercase}
+small{color:#f9c079}b{color:#216965}nav,.grid{display:grid;gap:15px;grid-template-columns:repeat(5,1fr)}nav{margin:24px auto}label{min-width:0}
+select,input,button{display:block;width:100%;padding:10px 7px;border:1px solid #abbdb6;border-radius:5px;background:white;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;margin-top:5px}
+select{font-size:14px}input{accent-color:#95602a}output{float:right;font-size:16px;color:#8a4d20}button{background:#12635f;color:white;width:auto;cursor:pointer;padding:9px 15px}
+.grid{grid-template-columns:repeat(3,1fr)}section,article,details{min-width:0;border:1px solid #d2dbd5;background:white;padding:22px;border-radius:9px;margin:16px 0}
+article{margin:0;border-top:4px solid #16716b}article:last-child{border-top-color:#c48143}strong{display:block;font-size:2.4rem}
+p{margin:.5em 0}article p,.sub,footer{font-size:14px;color:#47605f}footer{padding:15px 0 48px}.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{text-align:right;padding:10px 9px;border-bottom:1px solid #dde5df}
+th{font-weight:600;color:#486360;font-size:13px}tr>*:first-child{text-align:left}tr.chosen{background:#e1f1ec;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two section{margin:0}.note{padding:12px 16px;background:#fff1da;border-left:4px solid #b87432}
+summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;max-height:220px}#chart{min-height:140px}
+@media(max-width:880px){nav{grid-template-columns:repeat(2,1fr)}.two,.grid{grid-template-columns:1fr}section,article,details{padding:15px}nav label:last-child{grid-column:1/-1}strong{margin:.15em 0;font-size:2rem}}
+</style>
+<header><div><small>Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; · &nbsp; 2027–2051</small>
+<h1>What should Iraq build, and who benefits?</h1>
+<p>Compare how investment changes what people can afford, what they can create and what the next generation inherits. All figures are illustrative.</p></div></header>
+<main>
+<nav aria-label="Comparison settings">
+<label>Investment<select id="plan"></select></label><label>Conditions<select id="future"></select></label>
+<label>Service funding<select id="rights"><option value="fixed">Fixed spending</option><option value="limited">Per person, capped</option></select></label>
+<label>Resident claim<select id="share"><option value="0">No direct claim</option><option value="0.7">70% of new assets</option></select></label>
+<label>Year <output id="date" for="year"></output><input id="year" type="range" min="2027" max="2051" value="2051"></label>
+</nav>
+<div id="report" aria-live="polite"></div>
+<details><summary>What the numbers mean</summary>
+<p>National flows are annual constant model USD, with mixed source years and 1,300 IQD per USD. The lower-income group represents 17.5% of residents. Its cash income is incomplete. The $2,000 annual basket is a scenario assumption. Its price moves with equipment, energy, food, fees and AI price changes. Purchasing power equals income divided by this price index. The guarantee estimate counts eligible service value before residual cash.</p>
+<p>Only active programme assets count towards inheritance here, at original cost. The resident claim applies to these assets and distributable surplus after costs. A claim can yield zero cash. Legal control, joint household access, actual price surveys, habitat quality and much of Iraq’s wealth remain unknown. Programme training, food, care and culture totals cover the selected investments only.</p>
+<p>All paths use the same population and opening commitments. New programmes compete for up to $2bn of existing annual investment. Per-person service protection can divert up to 15% of other capital. The comparison holds this rule and ownership constant across each table. The equipment example assumes equal reliability. A cheaper foreign offer can release domestic capacity. The dollar figures do not value those unused slots.</p>
+<p>Exports and avoided imports less plant and upkeep imports are direct programme flows. The wider national balance includes oil, computing, food and household equipment. Water and electricity are national screens. Geographic and household allocations are estimates. No scenario establishes a national optimum.</p>
+</details>
+<button id="download">Download annual comparison CSV</button>
+<footer id="foot"></footer></main>
+<script>
+"use strict";
+const model=__RESULTS__;
+const $=id=>document.getElementById(id);
+const names={continuation:"Continuation",repair:"Repair first",domestic:"Domestic capability",export:"Export industries",integrated:"Integrated",education:"Education & culture",production:"Production & trade"};
+const conditions={reference:"Reference",rival:"Rival matches cost","higher-cost":"Capital costs +20%","oil-price":"Oil price −20%","oil-volume":"Oil volume −20%","hot-drought":"Heat & drought","export-loss":"Export disruption",combined:"Combined shock"};
+for(const [id,map] of [["plan",names],["future",conditions]])for(const [k,v] of Object.entries(map))$(id).add(new Option(v,k));
+$("plan").value="education";
+const number=(x,n=0)=>x.toLocaleString("en-GB",{maximumFractionDigits:n,minimumFractionDigits:n});
+const money=x=>(x<0?"−":"")+"$"+number(Math.abs(x),2),pct=x=>number(x*100,2)+"%",m=x=>money(x)+"m";
+const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===names[$("plan").value]?"chosen":"")+'">'+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
+const card=(k,v,caption)=>'<article><b>'+k+'</b><strong>'+v+'</strong><p>'+caption+'</p></article>';
+function chart(path,ref,i){
+ const values=[path,ref].flatMap(a=>a.map(y=>y.low_real)),lo=Math.floor(Math.min(...values)),hi=Math.ceil(Math.max(...values))+1;
+ const x=j=>55+j*17.6,y=v=>154-132*(v-lo)/(hi-lo);
+ let svg='<svg viewBox="0 0 510 188" role="img" aria-label="Lower-income purchasing power in USD by year">';
+ for(const tick of [lo,Math.round((lo+hi)/2),hi])svg+='<text x="0" y="'+(y(tick)+4)+'">$'+tick+'</text><path stroke="#d6dfdd" d="M54 '+y(tick)+'H485"/>';
+ for(const [a,c] of [[ref,"#ba7136"],[path,"#12635f"]])svg+='<polyline stroke="'+c+'" fill="none" stroke-width="3" points="'+a.map((r,j)=>x(j)+","+y(r.low_real)).join(" ")+'"/>';
+ return svg+'<circle r="5" cx="'+x(i)+'" cy="'+y(path[i].low_real)+'" fill="#12635f"/><text x="52" y="182">2027</text><text x="245" y="182">2039</text><text x="449" y="182">2051</text></svg>';
+}
+function update(){
+ const [p,f,r,s]=["plan","future","rights","share"].map(k=>$(k).value),i=+$("year").value-2027;
+ $("date").value=2027+i;
+ const paths=model.runs.filter(a=>a.case[1]===f&&a.case[2]===r&&a.case[3]===+s);
+ const get=k=>paths.find(a=>a.case[0]===k);
+ const a=get(p),base=get("continuation");
+ if(a.error||base.error){$("report").textContent="Infeasible · "+(a.error||base.error);return}
+ const z=a.years[i],b=base.years[i];
+ const change=z.low_real-b.low_real;
+ const rows=paths.map(path=>{
+   const k=names[path.case[0]];
+   if(path.error)return [k,"Infeasible",path.error];
+   const u=path.years[i];
+   return [k,money(u.low_real),money(u.low_cash),money(u.distribution_usd),number(u.places),number(u.food_saved),number(u.cultural_visits),number(u.paid_care_places)];
+ });
+ const bids=z.bids.map(([id,want,got,why,missing,expiry])=>[id,m(want),m(got),m(missing),why,m(expiry)]);
+ const shortage=a.years.find(t=>t.denied_m>0.0001||t.service_gap>0.0001);
+ $("report").innerHTML='<div class="grid">'+card("Lower-income purchasing power",money(z.low_real),money(change)+" vs continuation per person at opening basket prices.")+
+ card("Training places",number(z.places),number(z.cultural_visits)+" cultural visits and "+number(z.paid_care_places)+" staffed care places.")+
+ card("Active programme assets",money(z.capital_per_person),"Per resident. "+m(z.lapsed)+" of assets retired without replacement this year.")+'</div>'+
+ '<section><b>'+conditions[f]+' · '+z.year+'</b><h2>What does the same investment ceiling buy?</h2>'+table(["Investment","Real income¹","Cash¹","Dividend²","Training","Food saved, t","Cultural visits","Care places"],rows)+
+ '<p class="sub">¹ Annual USD per lower-income resident. ² Programme payout per resident. These are partial measures. A grant of rights can yield no cash.</p></section>'+
+ '<div class="two"><section><b>Households</b><h2>Can a smaller income buy more?</h2><div id="chart">'+chart(a.years,base.years,i)+'</div><p class="sub">Teal shows '+names[p]+'. Ochre shows continuation under the same conditions.</p>'+
+ table(["Per person","Selected","Continuation"],[["Lower-income cash",money(z.low_cash),money(b.low_cash)],["Delivered basket",money(z.low_basket),money(b.low_basket)],["Cash after basket",money(z.low_margin),money(b.low_margin)],["National mean real income",money(z.real_income),money(b.real_income)],["Independent provision¹",pct(z.covered),pct(b.covered)]])+
+ '<p class="sub">¹ Share of assumed basket value. How many households receive every essential is unknown.</p></section>'+
+ '<section><b>Productivity & ownership</b><h2>Who keeps the saving?</h2><p>Trained teams enable a lower-cost equipment service from 2031. Equal quality and no extra jobs are assumed. Households keep the reduction in charges. An overseas match frees local slots.</p>'+
+ table(["Equipment service","Annual result"],[["Average charge",money(z.equipment_price)],["Overseas offer",money(z.equipment_rival)],["Locally enabled units",number(z.equipment_local)],["Unused slots",number(z.equipment_idle)],["Bills avoided",m(z.equipment_saving_m)],["Replacement prepaid",m(z.equipment_renewal_m)],["Resident asset claim",m(z.beneficial_m)],["Cash distribution",m(z.dividend)]])+
+ '<p class="sub">The saving enters purchasing power once. It creates no distributable profit. Try “Rival matches cost” in 2038.</p></section></div>'+
+ '<section><b>Capabilities & renewal</b><h2>Which investments were held back?</h2>'+(bids.length?table(["Activity","Proposed","Installed","Unfilled","Reason","Expiring"],bids):"<p>No new programme orders in continuation.</p>")+
+ '<p class="sub">USD millions including renewals. '+number(z.repaired)+' repairs and '+number(z.clearances)+' customs clearances delivered. The lowest modelled household cash change per 2024 resident was in '+z.worst_area+' ('+money(z.area_change_usd)+').</p></section>'+
+ '<div class="two"><section><b>International exchange</b><h2>Can the strategy pay its way?</h2>'+
+ table(["Annual flows and closing stocks","USD million"],[["Direct programme balance",m(z.new_net_fx_m)],["Programme upkeep imports",m(z.recurring_fx_m)],["Digital exports",m(z.digital_exports_m)],["Repair substitution",m(z.substitution_m)],["National exports less imports",m(z.exports-z.fx)],["Unfilled import orders",m(z.denied_m)],["Currency reserves",m(z.reserves)],["Public debt",m(z.debt)]])+'</section>'+
+ '<section><b>Delivery constraints</b><h2>Where does provision fall short?</h2><p class="note">'+(shortage?"First rejected import or late service payment in "+shortage.year+".":"No imports refused or service payments missed along this path.")+'</p>'+
+ table(["National measure","Selected"],[["Service target unfunded",m(z.service_unfunded_m)],["Service bills unpaid",m(z.service_gap)],["Public arrears",m(z.arrears)],["Peak shortage, month "+z.peak_month,number(z.peak_short_gwh)+" GWh"],["Water short that month",number(z.peak_water_short_mm3)+" million m³"],["Desalination delivered",number(z.desal_mm3,1)+" million m³"],["Desalination energy",number(z.desal_gwh,1)+" GWh"]])+'</section></div>';
+}
+function csv(){
+ const fields=Object.keys(model.runs.find(r=>r.years).years[0]).filter(k=>k!=="bids");
+ const data=[["plan","future","rights","ownership","error",...fields]];
+ for(const r of model.runs)for(const y of r.years||[{}])data.push([...r.case,r.error||"",...fields.map(k=>y[k])]);
+ return data.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+}
+$("download").onclick=()=>{const a=document.createElement("a");a.download="iraq-national-choices.csv";a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$("foot").textContent=model.runs.length+" national paths · "+model.runs.reduce((s,r)=>s+(r.years?.length||0),0)+" annual observations · Offline reader";
+document.querySelector("nav").addEventListener("input",update);update();
+</script>
+</html>

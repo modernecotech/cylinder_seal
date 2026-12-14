@@ -1,0 +1,95 @@
+"""Render reports from settled rows. Broken identities always fail the build."""
+
+import csv
+import json
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+from itertools import product
+from pathlib import Path
+
+from iraq import DESIGN, FUTURES, PLANS, run
+
+HERE = Path(__file__).resolve().parent
+OUTPUT = HERE.parent / "output" / "iraq"
+RIGHTS = ("fixed", "limited")
+SHARES = (0, 0.7)
+BID = "id proposed_m delivered_m detail unfilled_m expiring_m".split()
+FIELDS = """year population service_funded service_powered service_unfunded_m service_gap
+ covered direct cash beneficial_m dividend water_short unserved_gwh peak_month peak_short_gwh
+ peak_water_short_mm3 gas_gwh desal_mm3 desal_gwh brine_mm3 reserves denied_m arrears
+ revenue debt fx exports new_net_fx_m recurring_fx_m digital_exports_m substitution_m
+ committed lapsed household_gap worst_group group_margin_usd worst_area area_change_usd
+ ai_displaced ai_shorter ai_cost employment reliability water_fulfilled
+ income price_index real_income low_cash low_basket low_real low_margin distribution_usd
+ equipment_local equipment_price equipment_saving_m equipment_renewal_m equipment_idle
+ equipment_rival active_capital_m capital_per_person repaired clearances places
+ food_saved cultural_visits paid_care_places bill_relief fees""".split()
+
+
+def evaluate(case):
+    plan, future, rights, ownership = case
+    try:
+        result = run(plan, future, rights=rights, ownership=ownership)
+    except ValueError as e:
+        if str(e).startswith(
+            ("unpayable protected obligations", "unfunded protected imports", "rationing exceeds")
+        ):
+            return dict(case=case, error=str(e))
+        raise
+    bids = {}
+    for row in result["applications"]:
+        bids.setdefault(row["year"], []).append([row[k] for k in BID])
+    years = [
+        {k: row[k] for k in FIELDS} | dict(bids=bids.get(row["year"], []))
+        for row in result["annual"]
+    ]
+    return dict(case=case, years=years)
+
+
+def write_csv(path, rows):
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def render(folder, cases):
+    content = json.dumps(
+        {"design": DESIGN, "runs": cases},
+        ensure_ascii=False,
+        separators=(",", ":"),
+        allow_nan=False,
+    )
+    template = (HERE / "reader.html").read_text(encoding="utf-8")
+    (folder / "index.html").write_text(
+        template.replace("__RESULTS__", content.replace("<", "\\u003c")), encoding="utf-8"
+    )
+
+
+def build(jobs, folder=OUTPUT):
+    folder.mkdir(parents=True, exist_ok=True)
+    grid = list(product(PLANS, FUTURES, RIGHTS, SHARES))
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        cases = list(pool.map(evaluate, grid))
+    annual = []
+    orders = []
+    for case in cases:
+        labels = dict(zip(("plan", "future", "rights", "ownership"), case["case"], strict=True))
+        if "error" in case:
+            annual.append(labels | dict(error=case["error"]))
+            continue
+        for year in case["years"]:
+            annual.append(labels | {k: year[k] for k in FIELDS})
+            for bid in year["bids"]:
+                orders.append(labels | dict(year=year["year"]) | dict(zip(BID, bid, strict=True)))
+    write_csv(folder / "annual.csv", annual)
+    write_csv(folder / "orders.csv", orders)
+    (folder / "paths.json").write_text(json.dumps(cases, allow_nan=False))
+    render(folder, cases)
+    manifest = {
+        name: sha256((folder / name).read_bytes()).hexdigest()
+        for name in ("index.html", "annual.csv", "orders.csv")
+    }
+    (folder / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(f"{len(grid)} paths, {len(annual)} annual or infeasible records, {len(orders)} bids")
+    print(folder / "index.html")

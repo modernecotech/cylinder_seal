@@ -1,5 +1,7 @@
 # Iraq Quantified Affordability And Cashflow Model
 
+**Separate policy illustration.** Treat its totals as unverified outside their stated assumptions. Do not combine them with other proposals or the [settled national comparison](../national/). Price years, coverage and counterparty reconciliation must be established before any transfer.
+
 This document adds a quantified affordability layer to the INDHC, citizen
 dividend, industrial-champion, and civic-work architecture.
 

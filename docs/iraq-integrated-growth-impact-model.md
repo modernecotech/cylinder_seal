@@ -1,5 +1,7 @@
 # Iraq Integrated Growth Impact Model
 
+**Separate policy illustration.** Treat its totals as unverified outside their stated assumptions. Do not combine them with other proposals or the [settled national comparison](../national/). Price years, coverage and counterparty reconciliation must be established before any transfer.
+
 This document quantifies how the Cylinder Seal, INDHC, open-source rail,
 industrial, infrastructure, tourism, green, food/water, domestic data/cloud/AI,
 Digital IQD, and civic work model could affect Iraq's non-oil growth path over

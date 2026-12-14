@@ -1,8 +1,16 @@
 # Cylinder Seal economic principles and development plan
 
+The purpose of the economy under investigation is to expand the material, intellectual, cultural and personal possibilities open to everyone while strengthening the productive capabilities future generations inherit.
+
+Track six questions together. What can people enjoy, learn and create? Which natural, built and institutional assets does Iraq control? Which capabilities can it develop? How much real effort and material does an accepted outcome require over its lifetime? Who holds rights to the gains? Which overseas offers can Iraq improve upon, and which should it buy?
+
+A falling price can raise living standards even when cash receipts and profit decline. Compare like quality, reliability and reach. Count a lower charge once. Trace the released money, hours and materials separately. Retain evidence of who loses income, who can appeal, and who can use or improve a shared asset. Replace overseas offers at each investment cycle. Resource constraints matter when they change feasible choices.
+
+The [design review](../archive/2026-12-14/Cylinder_Seal_National_Economic_Design_Review.md) motivates this test. The [methods map](../national/ENGINE.md) distinguishes measured effects, assumptions and missing evidence.
+
 **If Iraq could sustain a dignified life for everyone with 20% of available human labour, who would control production, how would people secure what they need and who could choose what to do with the other 80%?**
 
-[Run the comparison](../national/provision/) · [Trace the country accounts](../national/ENGINE.md) · [Review institutional alternatives](institutional-choices.md)
+[Run the national comparison](../national/) · [Trace the country accounts](../national/ENGINE.md) · [Review institutional alternatives](institutional-choices.md)
 
 The research question is whether technology can support greater freedom and durable prosperity without continual growth in jobs, consumption or extraction. Iraq is the first comprehensive application. The 20% premise is a stress test. The existing [Iraq simulation](../national/development/) saves about 24% of baseline work hours by 2051 in its reference public-purchase case, before support and reassignment. Neither number predicts employment.
 

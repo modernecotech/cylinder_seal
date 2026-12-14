@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import html
+import os
+import subprocess
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -15,8 +17,8 @@ from weasyprint import HTML
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EBOOK_OUT_DIR = ROOT
-ASSET_DIR = ROOT / "docs" / "ebook" / "assets"
+EBOOK_OUT_DIR = ROOT / "national/output/book"
+ASSET_DIR = EBOOK_OUT_DIR / "assets"
 PDF_PATH = EBOOK_OUT_DIR / "cylinder-seal-ebook.pdf"
 HTML_PATH = EBOOK_OUT_DIR / "cylinder-seal-ebook.html"
 MD_PATH = EBOOK_OUT_DIR / "cylinder-seal-ebook.md"
@@ -33,15 +35,17 @@ class BookPart:
 
 
 BOOK_TITLE = "Cylinder Seal"
-BOOK_SUBTITLE = "Digital IQD, Industrial Dividends, Civic Work, and Iraq's Unified Economic Model"
-BOOK_STATUS = "Prototype and policy-design ebook. Not production CBDC infrastructure."
+BOOK_SUBTITLE = "Iraq’s national choices, living standards and productive inheritance"
+BOOK_STATUS = "Economic experiments and operational prototypes · Illustrative assumptions"
 
 
 BOOK_PARTS = [
     BookPart("Project Overview", ROOT / "README.md"),
-    BookPart("Pilot Design", ROOT / "PILOT_DESIGN.md"),
+    BookPart("Economic Principles", ROOT / "docs/economic-principles-and-development-plan.md"),
+    BookPart("Iraq’s National Choices", ROOT / "national/README.md"),
+    BookPart("Calculation Methods", ROOT / "national/ENGINE.md"),
     BookPart("Executive Summary", ROOT / "EXECUTIVE_SUMMARY.md"),
-    BookPart("Final Summary", ROOT / "FINAL_SUMMARY.md"),
+    BookPart("Pilot Design", ROOT / "PILOT_DESIGN.md"),
     BookPart("Economic Assumptions And Source Discipline", ROOT / "docs" / "economic-assumptions.md"),
     BookPart("National Economic Operating Logic", ROOT / "docs" / "national-economic-operating-logic.md"),
     BookPart("National Data Centre, Cloud, Social Media, And AI Sovereignty System", ROOT / "docs" / "national-data-centre-cloud-ai-sovereignty.md"),
@@ -71,7 +75,7 @@ BOOK_PARTS = [
     BookPart("National Civic Work System", ROOT / "docs" / "national-civic-work-system.md"),
     BookPart("Ministry Transition Roadmap", ROOT / "docs" / "ministry-transition-roadmap.md"),
     BookPart("Security Model", ROOT / "SECURITY.md"),
-    BookPart("Current Implementation Status", ROOT / "IMPLEMENTATION_STATUS.md"),
+    BookPart("Current Implementation Status", ROOT / "STATUS.md"),
     BookPart("Technical Primitives", ROOT / "docs" / "technical-primitives.md"),
 ]
 
@@ -113,7 +117,7 @@ def slug(text: str) -> str:
 
 
 def rel_url(path: Path) -> str:
-    return path.resolve().relative_to(ROOT).as_posix()
+    return Path(os.path.relpath(path.resolve(), EBOOK_OUT_DIR)).as_posix()
 
 
 def rasterize_diagrams() -> None:
@@ -436,12 +440,15 @@ def build_html(markdown_text: str) -> str:
 
 def main() -> None:
     EBOOK_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    revision = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    dirty = subprocess.check_output(["git","status","--porcelain"],cwd=ROOT)
+    (EBOOK_OUT_DIR/"revision.txt").write_text(revision + (" + local edits" if dirty else "") + "\n")
     rasterize_diagrams()
     markdown_text = build_markdown()
     html_text = build_html(markdown_text)
     MD_PATH.write_text(markdown_text, encoding="utf-8")
     HTML_PATH.write_text(html_text, encoding="utf-8")
-    HTML(filename=str(HTML_PATH), base_url=str(ROOT)).write_pdf(str(PDF_PATH))
+    HTML(filename=str(HTML_PATH), base_url=str(EBOOK_OUT_DIR)).write_pdf(str(PDF_PATH))
     print(PDF_PATH)
 
 
