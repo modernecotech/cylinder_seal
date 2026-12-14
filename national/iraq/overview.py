@@ -8,7 +8,8 @@ from .life.publish import TESTS, OPTIONS, PATHS, DESIGN
 
 DOMESTIC = """domestic_capacity_bn exports_bn annual_household_use_per_resident_usd remaining_gap annual_real_gdp_bn
 food_rebate_bn export_margin_bn common_export_stock_bn producer_cash_bn
-closing_fx_bn resident_savings_bn household_bn nominal_purchases_bn""".split()
+closing_fx_bn resident_savings_bn household_bn nominal_purchases_bn net_exports_bn repeat_sales_bn
+export_share_pct works_share_pct housing_priority_pct school_buildings_added_cumulative trade_bn""".split()
 PROGRAMME = """guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
 issued_m retired_m issue_stock_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m treasury_credit_m
 savings_orders_m savings_spent_m guarantee_due_m

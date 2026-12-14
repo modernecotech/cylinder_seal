@@ -165,6 +165,22 @@ def register(proposals):
     return products
 
 
+def imported_share(product):
+    return product["inputs"] + 0.08
+
+
+def support_cost(p, product):
+    return (
+        0.012 * p.channel + 0.008 * p.service + (0.002 * p.terms if product["terms"] else 0)
+    ) / 100
+
+
+def selling_cost(offer, fresh, total):
+    return 0.03 * offer["channels"] * fresh + total * (
+        0.01 * offer["service"] + 0.015 * offer["terms"]
+    )
+
+
 class Trade:
     def __init__(self, p, proposals):
         self.p = p
@@ -183,11 +199,7 @@ class Trade:
         lead = p.lead if trial >= 1 - 1e-8 else 0
         for k, s in self.products.items():
             self.level[k] += self.queue[k, t]
-            fixed[k] = (
-                self.level[k]
-                * (0.012 * p.channel + 0.008 * p.service + (0.002 * p.terms if s["terms"] else 0))
-                / 100
-            )
+            fixed[k] = self.level[k] * support_cost(p, s)
             if self.level[k]:
                 ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k])
                 backing += min(self.level[k], ordinary["repeat_bn"])
@@ -208,11 +220,7 @@ class Trade:
             sold = requested[k] * (share if s.get("factory") else 1)
             repeat = min(sold, m["repeat_bn"])
             fresh = sold - repeat
-            fees = (
-                fixed[k] * self.scale
-                + 0.03 * m["channels"] * fresh
-                + sold * (0.01 * m["service"] + 0.015 * m["terms"])
-            )
+            fees = fixed[k] * self.scale + selling_cost(m, fresh, sold)
             flows[k] = m | dict(
                 product=k,
                 source=s.get("source", ""),
@@ -229,7 +237,9 @@ class Trade:
             self.previous[k] = sold
         return flows
 
-    def invest(self, t, flows, funds, trial, coverage):
+    def invest(
+        self, t, flows, funds, trial, coverage, *, net_priority=False, collection=1, take_up=1
+    ):
         p = self.p
         asks = {}
         score = {}
@@ -239,7 +249,7 @@ class Trade:
             if t and eligible(p, s) and t + 2026 >= s.get("discovery", 2027):
                 for j in range(1, p.lag + 1):
                     capacity += self.queue[k, t + j]
-                    forecast = market(
+                    prospect = market(
                         p,
                         s,
                         t + j,
@@ -247,21 +257,36 @@ class Trade:
                         prior,
                         self.scale,
                         self.signals[k],
-                    )["demand_bn"]
+                    )
+                    forecast = prospect["demand_bn"]
                     prior = min(forecast, capacity)
             asks[k] = max(0, forecast - capacity) * s["capital"]
             score[k] = (
                 1 - s["inputs"] - 0.02 * v["channels"] - 0.018 * v["service"] - 0.017 * v["terms"]
             ) / s["capital"]
+            if net_priority and asks[k]:
+                # The extra unit must win a new buyer. Use the terms at commissioning
+                # and the collection rate observed now, without anticipating shocks.
+                margin = (
+                    collection
+                    - imported_share(s)
+                    - support_cost(p, s) * self.scale
+                    - selling_cost(prospect, 1, 1)
+                )
+                score[k] = margin / s["capital"]
+                if not v["input_permission"] or not take_up or margin <= 0:
+                    asks[k] = 0
+            v["net_fx_per_capital"] = score[k] if net_priority and asks[k] else None
             v["requested_bn"] = asks[k]
             self.level[k] *= 1 - 0.05 * (1 - coverage)
         requested = sum(asks.values())
         limit = min(funds, requested)
         if not limit:
             return 0
-        paid = {k: x * limit / requested * (0.5 if p.rank else 1) for k, x in asks.items()}
-        if p.rank:
-            left = limit / 2
+        proportional = 0 if net_priority else 0.5 if p.rank else 1
+        paid = {k: x * limit / requested * proportional for k, x in asks.items()}
+        if proportional < 1:
+            left = limit * (1 - proportional)
             for k in sorted(asks, key=score.get, reverse=True):
                 part = min(left, asks[k] - paid[k])
                 paid[k] += part

@@ -11,7 +11,7 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 39 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 49 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
 
@@ -21,6 +21,10 @@ Open `national/output/iraq/create.html` to explore **What Iraq can create next**
 2. Select **Order the cost of living** to test how much of the household basket can be delivered. Compare the 100,000 IQD example, the investment response, fixed prices, supplier redemption, savings withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
 3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes claims on programme assets and newly commissioned export lines. A claim can yield zero cash.
 4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
+
+## Supplying households and winning repeat orders
+
+Choose **Explore the combined plan** in `index.html`. Select a population, move the year and compare the investment rows. The first six rows show how domestic orders, supplier investments, machinery imports and paid customer support interact. The other five test savings withdrawals, delivery problems and overseas competition. [Read the results and limitations](PROSPERITY.md#supplying-households-and-winning-repeat-orders). **Download selected terms** reproduces any row using the command below.
 
 ## Compare investment with living costs
 

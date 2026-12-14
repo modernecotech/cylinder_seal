@@ -126,7 +126,6 @@ def build(jobs, folder=OUTPUT):
             "matched.csv",
             "settlements.csv",
             "household_orders.csv",
-            "household_orders.csv",
             "national.json",
         )
     }

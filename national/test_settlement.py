@@ -560,3 +560,113 @@ class MonetaryCirculation(TestCase):
         self.assertGreater(price, 1)
         c.close(dict(bad, idle_m=8), rule, 2, 2)
         self.assertLess(c.price, price)
+
+
+class ProductiveInvestment(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from iraq.life.publish import TESTS
+
+        cls.changes = TESTS["competitive"][1]
+        cls.policy = OPTIONS["competitive"]["policy"]
+        cls.plan = compare(changes=cls.changes, policy=cls.policy)
+
+    def test_coverage_and_capacity_against_both_allocations(self):
+        years = self.plan["programme_annual"]
+        final = self.plan["national"][-1]
+        self.assertTrue(all(a["cash_failed_people"] == 0 for a in years[-9:]))
+        self.assertTrue(all(a["physical_gap_m"] < 1e-6 for a in years[-3:]))
+        self.assertGreater(years[-1]["guarantee_arrears_m"], 0)
+        self.assertEqual(final["remaining_gap"], 0)
+        for share in (20, 35):
+            rows = compare(changes={"exportFund": share}, policy={"monthly_iqd": None})["national"]
+            for field in (
+                "exports_bn",
+                "net_exports_bn",
+                "repeat_sales_bn",
+                "domestic_capacity_bn",
+                "annual_household_use_per_resident_usd",
+                "school_buildings_added_cumulative",
+            ):
+                self.assertGreater(final[field], rows[-1][field], (share, field))
+            self.assertLess(
+                sum(r["remaining_gap"] for r in self.plan["national"]),
+                sum(r["remaining_gap"] for r in rows),
+            )
+            # The transition still delays schools despite catching up by 2050.
+            self.assertLess(
+                self.plan["national"][16]["school_buildings_added_cumulative"],
+                rows[16]["school_buildings_added_cumulative"],
+            )
+
+    def test_unfilled_orders_redirect_only_subsequent_investment(self):
+        from iraq.audit import verify_allocation
+        from iraq.life.catalogue import settings
+
+        inputs = settings(changes=self.changes)
+        rows = self.plan["national"][1:]
+        years = self.plan["programme_annual"]
+        for y, a in zip(rows, years, strict=True):
+            verify_allocation(y, a, inputs, self.policy)
+        # A renewed shortage switches the shares back even after a full year.
+        self.assertEqual([40, 20, 40], [r["export_share_pct"] for r in rows[16:19]])
+        self.assertEqual([80, 60], [r["works_share_pct"] for r in rows[6:8]])
+        with self.assertRaisesRegex(ValueError, "export share"):
+            verify_allocation(rows[-1] | dict(export_share_pct=20), years[-1], inputs, self.policy)
+        same = compare(changes=self.changes, policy=self.policy | dict(shortage_export_share=30))
+        self.assertEqual(self.plan["programme_monthly"][:12], same["programme_monthly"][:12])
+        self.assertNotEqual(rows[-1]["exports_bn"], same["national"][-1]["exports_bn"])
+
+    def test_rank_only_unmet_buyer_demand_and_pay_for_capacity_once(self):
+        from iraq.life.catalogue import PRODUCTS
+
+        capital = {p["name"]: p["capital"] for p in PRODUCTS}
+        sales = defaultdict(list)
+        for line in self.plan["trade"]:
+            sales[line["year"]].append(line)
+        rationed = False
+        commissioned = defaultdict(float)
+        for year, lines in sales.items():
+            unpaid = False
+            for line in sorted(lines, key=lambda r: r["net_fx_per_capital"] or 0, reverse=True):
+                name = line["product"]
+                paid, asked = line["investment_bn"], line["requested_bn"]
+                self.assertLessEqual(paid, asked + 1e-9)
+                self.assertAlmostEqual(line["commissioned_bn"], commissioned[year, name])
+                if paid > 1e-9:
+                    self.assertGreater(line["net_fx_per_capital"], 0)
+                    self.assertFalse(unpaid)
+                    commissioned[year + 1, name] = paid / capital[name]
+                if asked > paid + 1e-9:
+                    unpaid = rationed = True
+        self.assertTrue(rationed)
+
+    def test_no_viable_export_orders_release_capital(self):
+        for limits in (dict(collection=0), dict(imports="strict"), dict(take_up=0)):
+            r = compare(changes=self.changes, policy=self.policy | limits)
+            self.assertFalse(any(x["export_capital_bn"] for x in r["national"]))
+            self.assertGreater(sum(x["home_bn"] for x in r["national"]), 0)
+
+    def test_supply_and_savings_stress_expose_failures(self):
+        stress = compare(changes=self.changes, **OPTIONS["competitiveBoth"])
+        self.assertLess(stress["programme_annual"][-1]["covered"], 0.6)
+        self.assertGreater(stress["programme_annual"][-1]["physical_gap_m"], 0)
+        self.assertGreater(stress["programme_annual"][-1]["savings_spent_m"], 0)
+        self.assertEqual(stress["national"][-1]["export_share_pct"], 20)
+
+    def test_investment_input_contract(self):
+        from iraq.life.settlement import Policy
+
+        plan = self.policy["works_plan"]
+        for change in (
+            dict(shortage_export_share=101),
+            dict(net_priority=1),
+            dict(works_plan={}),
+            dict(works_plan=plan | dict(from_year=2027.5)),
+            dict(works_plan=plan | dict(shortage_share=True)),
+            dict(works_plan=plan | dict(fulfilled_share=-1)),
+            dict(works_plan=plan | dict(housing_priority=101)),
+            dict(works_plan=plan, issue_mode="treasury"),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(**change)

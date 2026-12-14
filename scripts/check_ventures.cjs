@@ -157,6 +157,18 @@ const { chromium } = require("playwright"),
       assert.match(await p.innerText("#prices"), /126,265 IQD/);
       assert.match(await p.innerText("#shortage"), /culture, outings, sports/);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+      await p.click('#plans [data-invest="competitive"]');
+      assert.equal(await p.inputValue("#economicCase"), "competitive");
+      assert.match(await p.innerText("#plans .selected"), /442\.98bn/);
+      assert.match(await p.innerText("#planStatus"), /Every current order clears/);
+      assert.match(await p.innerText("#allocation"), /40%/);
+      assert.equal(await p.innerText("#basketCase"), "Test 100,000 IQD orders");
+      await p.click('#plans [data-invest="competitiveTight"]');
+      assert.match(await p.innerText("#plans .selected"), /58\.7%/);
+      assert.match(await p.innerText("#planStatus"), /falls short/);
+      assert.match(await p.innerText("#allocation"), /20%/);
+      await p.click("#basketCase");
+      assert.equal(await p.inputValue("#economicCase"), "transition");
       await p.click('[data-rule="prior"]');
       assert.equal(await p.innerText("#guarantee"), "99,939");
       await p.click('[data-rule="fixed"]');

@@ -130,6 +130,20 @@ footer{padding-top:24px}
 <p class="sub">The main case tests orders of 100,000 IQD per resident. The cost-of-living case uses the modelled basket, care costs and a choice allowance after services. The fixed replay uses half of spare capacity. Select a row to compare the same year and population.</p>
 </details>
 </article>
+<article id="investment">
+<div class="tag">Household supply and export markets · 2024 prices</div>
+<div class="flex"><h2>Can Iraq supply residents and win repeat orders?</h2>
+<button data-invest="competitive">Explore the combined plan</button></div>
+<p class="sub">Every row orders the cost of living after services. Read down the first six rows to see what each investment change adds. Select a row and move the year to see when households, schools and housing benefit.</p>
+<div class="scroll"><table><thead><tr><th>Investment plan</th><th>Cost covered</th><th>Purchases per person</th><th>Domestic capacity</th><th>Non-crude exports</th><th>After costs</th><th>Repeat sales</th></tr></thead><tbody id="plans"></tbody></table></div>
+<p class="sub">Export proceeds after inputs and selling costs differ from the national trade balance. Repeat sales count returning customers in named markets. The last five rows test the combined plan under pressure.</p>
+<div class="grid split"><div><h3 id="planYear"></h3><dl id="allocation"></dl></div><div><h3>Households and public works</h3><dl id="provision"></dl></div></div>
+<p id="planStatus" class="sub split"></p>
+<details><summary>What changes in the combined plan?</summary>
+<p class="sub">Unfilled orders direct more of the next investment towards domestic production. Export projects compete on expected foreign earnings per dollar of capital. The plan offers them 20% of expansion funds during shortages and 40% otherwise. From 2034, named works receive up to 60% or 95% of domestic expansion after supplier tooling. Housing has 95% priority after repairs.</p>
+<p class="sub">The plan also raises the minimum imported share of investment from 23% to 40% and pays for more after-sales support. The buyer pool is unchanged. Earlier schools can be delayed and projected sales can fail. A year of full coverage leaves past claims outstanding. Physical access remains unverified.</p>
+</details>
+</article>
 <article>
 <div class="tag">Follow the return</div>
 <h2>Who receives the gains from new exports?</h2>
@@ -179,7 +193,7 @@ function draw(){
  const per=m=>usd(m*1e6/r.population);
  list("household",[["Ownership dividends",usd(r.distribution_usd)],["Lower food bills",per(r.food_rebate_bn*1000)],["Voluntary savings",per(r.voluntary_saving_m)],["Undelivered essentials",per(r.unmet_essentials_m)]]);
  const tq=n=>fmt(n*.0013,2)+" tn";
- const basket=choice.value==="living";
+ const basket=data.cases[choice.value].policy?.monthly_iqd===null;
  const rows=data.orders[[path.value,choice.value,year.value].join("/")].map(([sold,missing,tools],i)=>({
    name:data.categories[i],sold:sold*1e9/r.population,missing:missing*1e9/r.population,tools
  }));
@@ -208,6 +222,16 @@ function draw(){
  const x=read(key),on=key===choice.value;
  return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd)+'</td><td>'+fmt(x.real_credit_iqd)+'</td><td>'+pct(x.inflation)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
  }).join("");
+ const comparisons=[["living","35% for exports"],["domestic20","20% for exports"],["ranked20","Rank by net earnings"],["responsive20","Respond to shortages"],["machinery","Import more machinery"],["competitive","Add after-sales support"],["competitiveDraw","Spend savings"],["competitiveTight","Tight supply"],["competitiveBoth","Both pressures"],["competitiveRival","Rivals cut prices"],["competitiveFlat","Support wins no extra buyers"]];
+ $("plans").innerHTML=comparisons.map(([key,label])=>{
+ const x=read(key),on=key===choice.value;
+ const cover=x.cash_failed_people>0&&x.covered>=.9995?"&gt;99.9%":pct(x.covered);
+ return '<tr class="'+(on?'selected':'')+'"><td><button data-invest="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+cover+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+bn(x.domestic_capacity_bn)+'</td><td>'+bn(x.exports_bn)+'</td><td>'+bn(x.net_exports_bn)+'</td><td>'+bn(x.repeat_sales_bn)+'</td></tr>';
+ }).join("");
+ $("planYear").textContent="Selected investment · "+year.value;
+ list("allocation",[["Offered to exports",fmt(r.export_share_pct)+"%"],["Works after tooling",fmt(r.works_share_pct)+"%"],["Housing priority after repairs",fmt(r.housing_priority_pct)+"%"],["Trade balance",bn(r.trade_bn)]]);
+ list("provision",[["Unfilled orders at opening prices",bn(r.real_shortage_m/1000)],["Housing shortage",fmt(r.remaining_gap)],["School buildings added to date",fmt(r.school_buildings_added_cumulative)],["Outstanding claims",tq(r.guarantee_arrears_m)]]);
+ $("planStatus").textContent=data.cases[choice.value].label+" · "+(r.cash_failed_people>0?"At least one group falls short during this year.":"Every group can cover its bill each month.")+" "+(r.real_shortage_m>1e-6?"Some orders remain unfilled before discounts.":active?"Every current order clears.":"No domestic issue in this case.");
  $("owners").innerHTML=[["ordinary","Producer retention"],["transition","Resident equity"],["lease","Public lease"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;
  return '<tr class="'+(on?'selected':'')+'"><td><button data-case="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+bn(x.common_dividend_m/1000)+'</td><td>'+bn(x.lease_m/1000)+'</td><td>'+fmt(x.guarantee_iqd)+' IQD</td><td>'+pct(x.covered)+'</td></tr>'
@@ -218,8 +242,9 @@ function draw(){
  list("balances",[["Unpaid guarantee claims",bn(r.guarantee_arrears_m/1000)],["Producer cash",bn(r.producer_cash_bn)],["Household deposits",bn(r.resident_savings_bn)],["Foreign reserves",bn(r.closing_fx_bn)]]);
 }
 $("filters").oninput=draw;
-$("basketCase").onclick=()=>{choice.value=choice.value==="living"?"transition":"living";draw()};
+$("basketCase").onclick=()=>{choice.value=data.cases[choice.value].policy?.monthly_iqd===null?"transition":"living";draw()};
 $("rules").onclick=e=>{if(e.target.dataset.rule){choice.value=e.target.dataset.rule;draw()}};
+$("investment").onclick=e=>{if(e.target.dataset.invest){choice.value=e.target.dataset.invest;draw()}};
 $("owners").onclick=e=>{if(e.target.dataset.case){choice.value=e.target.dataset.case;draw()}};
 $("downloadInputs").onclick=()=>{
  const {label,...terms}=data.cases[choice.value];

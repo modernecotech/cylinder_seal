@@ -60,6 +60,37 @@ A monetary authority in the model would then need to observe supplier cash use, 
 8. **Reinvest after delivery.** In the responsive model, producers recompute their existing investment plan using the additional real sales. Only the increase can enter `sales_investment_m`. It needs producer cash after taxes, domestic slots left after deliveries and foreign currency for `sales_machinery_m`. The latter is included in the former. Neither amount is another credit. These purchases join the existing capital budget and follow its normal allocation, commissioning and wear rules. The comparison `{"policy":{"invest_sales":false}}` leaves the initial plan unchanged.
 9. **Close the year.** The monthly totals determine household and public use, GDP, imports, investment and closing stocks. Programme capital already tracked by vintage is taken out before allocating other capital to renewal, qualification, automation, export plants and domestic works. Construction lead times, expiry and repair still apply. An approved input processor can reduce its customer’s actual invoice before close. Savings reduce outgoing payments. They create no new deposit. The [audit](iraq/audit.py) reconstructs balances from postings and statements and checks the CSVs independently.
 
+## How are new investments chosen?
+
+The optional [combined plan](PROSPERITY.md#supplying-households-and-winning-repeat-orders) uses the following downloadable terms. Each number is a scenario choice that can be varied. The rule for creating IQD on delivery is unchanged.
+
+```json
+{
+  "population": "fall1",
+  "changes": {
+    "exportFund": 40,
+    "kit": 40,
+    "service": 200
+  },
+  "policy": {
+    "monthly_iqd": null,
+    "net_priority": true,
+    "shortage_export_share": 20,
+    "works_plan": {
+      "from_year": 2034,
+      "shortage_share": 60,
+      "fulfilled_share": 95,
+      "housing_priority": 95
+    }
+  }
+}
+```
+
+* Each December, add up unfilled household credit orders at opening prices. The test uses a one-dollar numerical tolerance across the country. Any larger shortage offers 20% of remaining expansion funds to export lines, otherwise 40%. This leaves more capital for domestic suppliers and plant when households face shortages. Unused offers return to domestic investment. The shares apply after committed projects, renewal, qualification and automation.
+* The original works shares apply through 2033. From 2034 the share available to named works after supplier tooling is 60% when orders are short and 95% when they clear. Housing has 95% priority after repairs, subject to requests and construction limits. Uncommitted funds go to productive plant. The next year can reverse the switch. Read `export_share_pct`, `works_share_pct` and `housing_priority_pct` alongside actual `export_capital_bn`, `tooling_bn` and `programmes_bn`.
+* With `net_priority`, [export projects](iraq/life/trade.py) request only forecast demand beyond installed capacity and projects already in the queue. A new sale must cover imported inputs, ongoing support, acquisition, service and payment terms at the observed collection rate. Projects compete on the remaining foreign earnings per dollar of capital. The best positive proposals receive funding first. The score assumes a new customer uses the incremental unit. It is a ranking estimate before domestic wages, taxes and upkeep. Check `net_fx_per_capital`, `requested_bn`, `investment_bn` and later `commissioned_bn` in `trade.csv`. Only actual collected sales enter receipts.
+* `kit` raises the minimum imported share of investment from 23% to 40%. `service` raises after-sales support from 130% to 200% of the model package. Firms pay its fixed and variable charges even when buyer response disappoints. These alternatives retain the existing market size, competition and operating constraints. The investment schedule never draws foreign currency from digital IQD.
+
 ## What counts as freedom from paid work?
 
 The model starts with a $2,000 annual basket per person. It applies programme bill changes once, deducts estimated usable services and adds a protected 20,000 IQD per month for choice. Each month the independence test sets earnings, voluntary distributions, savings drawdowns, back pay and borrowing to zero. Existing pension and transfer receipts enter the actual wallet but are excluded from the universal claim. A positive actual spending margin can coexist with an unmet guarantee.
@@ -100,7 +131,7 @@ The economy still quotes construction, trade orders, technology and programme ca
 
 Run `python3 -B national --economy --out national/output/current` for the 100,000 IQD example. For the cost-of-living case, save `{"policy":{"monthly_iqd":null}}` in a terms file, add `--terms FILE` and use a different output directory. The earlier revenue rule uses `{"policy":{"issue_mode":"treasury"}}`.
 
-In `uses.csv`, `resident_order_bn` equals `issued_for_delivery_bn + unavailable_bn`. At opening prices the quantities are `real_delivery_bn` and `real_shortage_bn`. Reconcile the issue with the household statements, supplier postings and `programme_monthly.csv`. The full publication includes `household_orders.csv` for all 390 paths. The audit reconstructs each monthly purchase from the category shares, quote and ready supply. It also checks how paid tooling changes next year’s production mix.
+In `uses.csv`, `resident_order_bn` equals `issued_for_delivery_bn + unavailable_bn`. At opening prices the quantities are `real_delivery_bn` and `real_shortage_bn`. Reconcile the issue with the household statements, supplier postings and `programme_monthly.csv`. The full publication includes `household_orders.csv` for all 490 paths. The audit reconstructs each monthly purchase from the category shares, quote and ready supply. It also checks how paid tooling changes next year’s production mix.
 
 ### What changes the result?
 

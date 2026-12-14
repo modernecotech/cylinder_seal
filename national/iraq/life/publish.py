@@ -7,12 +7,34 @@ from .resources import LINKS
 from . import ventures
 from .prices import price_table, factors, INFLATION
 
+# Visible scenario terms, shared across population paths and downloadable as JSON.
+EXPANSION = dict(exportFund=40, kit=40, service=200)
+RESPONSE = dict(
+    monthly_iqd=None,
+    net_priority=True,
+    shortage_export_share=20,
+    works_plan=dict(from_year=2034, shortage_share=60, fulfilled_share=95, housing_priority=95),
+)
+
 # Compare one change at a time with the supplied case, then combine them.
 TESTS = {
     "transition": ("Digital IQD for domestic goods and services", {}),
     "flatprices": ("Keep retail prices fixed under the new rules", {}),
     "fixed": ("Replay fixed prices and 50% ready supply", {}),
     "living": ("Order the cost of living after services", {}),
+    "domestic20": ("Cost of living · 20% for exports", {"exportFund": 20}),
+    "ranked20": ("20% ranked by net foreign earnings", {"exportFund": 20}),
+    "responsive20": ("Shift investment with household shortages", {"exportFund": 40}),
+    "machinery": ("Shift investment and import more machinery", {"exportFund": 40, "kit": 40}),
+    "competitive": ("Household supply and export support", EXPANSION),
+    "competitiveDraw": ("Export support with savings withdrawals", EXPANSION),
+    "competitiveTight": ("Export support with tight supply", EXPANSION),
+    "competitiveBoth": ("Export support with both pressures", EXPANSION),
+    "competitiveRival": (
+        "Export support with a 10% rival price cut",
+        EXPANSION | dict(reaction=10),
+    ),
+    "competitiveFlat": ("Export support with no customer benefit", EXPANSION | dict(uplift=0)),
     "noreturn": ("No supplier redemption", {}),
     "stress": ("Withdraw savings with tight domestic supply", {}),
     "treasury": ("Earlier revenue-funded rule", {}),
@@ -62,6 +84,16 @@ OPTIONS = {
     "fixed": dict(policy=dict(monetary_rule="fixed")),
     "flatprices": dict(policy=dict(price_response=0)),
     "living": dict(policy=dict(monthly_iqd=None)),
+    "domestic20": dict(policy=dict(monthly_iqd=None)),
+    "ranked20": dict(policy=dict(monthly_iqd=None, net_priority=True)),
+    "responsive20": dict(policy=RESPONSE),
+    "machinery": dict(policy=RESPONSE),
+    "competitive": dict(policy=RESPONSE),
+    "competitiveDraw": dict(policy=RESPONSE | dict(savings_rate=0.02)),
+    "competitiveTight": dict(policy=RESPONSE | dict(ready_share=0.25)),
+    "competitiveBoth": dict(policy=RESPONSE | dict(savings_rate=0.02, ready_share=0.25)),
+    "competitiveRival": dict(policy=RESPONSE),
+    "competitiveFlat": dict(policy=RESPONSE),
     "noreturn": dict(policy=dict(return_share=0)),
     "stress": dict(policy=dict(savings_rate=0.02, ready_share=0.25)),
     "treasury": dict(policy=dict(issue_mode="treasury")),

@@ -46,6 +46,8 @@ Under the population path with annual births falling by 1%, the simulation compa
 
 **Filling a 100,000 IQD order still leaves most living costs uncovered.** With orders tied to the basket, producers face another $49.12bn of unmet annual demand at opening prices in 2050. The model identifies which goods and services are short and directs available tooling toward them. [Trace deliveries, investment, prices and savings](national/SETTLEMENT.md#what-changes-the-result).
 
+**Can Iraq also win more overseas orders?** In the [combined investment experiment](national/PROSPERITY.md#supplying-households-and-winning-repeat-orders), services and unconditional credit cover all four groups’ bills from 2042. Every current order clears from 2048. In 2050, annual purchases reach $4,974 per resident and non-crude exports reach $443bn at 2024 prices. This path delays school construction and depends on imported equipment and repeat customers. Restricting deliveries to a quarter of spare capacity cuts coverage to 58.74%.
+
 These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) operate separately. The project confers no authority to issue currency or make payments.
 
 خلاصة لصناع القرار

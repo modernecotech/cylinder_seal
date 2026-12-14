@@ -1,6 +1,6 @@
 """Annual national uses, production and trade in billions of constant 2024 USD."""
 
-from math import isclose
+from math import fsum, isclose
 from .catalogue import OPEN, N, mix, residents
 from .domestic import Places, participation
 from .trade import Trade, progress
@@ -259,10 +259,28 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if live:
             tools = settlement.lines.invest(tools)
         room = growth - qualify - tools
-        export = trade.invest(t, flows, room * p.exportFund / 100, trial, coverage)
+        # Settle the year before allocating expansion capital. A shortage above
+        # one 2024 dollar can redirect future plant, never this year's deliveries.
+        export_share, works_share, priority = p.exportFund, p.buildShare, p.priority
+        if live:
+            export_share, works_share, priority = settlement.policy.allocation(
+                p, y["year"], fsum(settlement.issuer.real_short) > 1e-9
+            )
+        export = trade.invest(
+            t,
+            flows,
+            room * export_share / 100,
+            trial,
+            coverage,
+            net_priority=bool(live and settlement.policy.net_priority),
+            collection=settlement.collection if live else 1,
+            take_up=settlement.policy.take_up if live else 1,
+        )
         home = room - export
         tooling = home * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
-        assets, works = places.step(t, demo, home - tooling, coverage)
+        assets, works = places.step(
+            t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority
+        )
         use = y["annual_real_consumption_bn"]
         family, civic, uses, activities, trade.signals = participation(
             p,
@@ -309,6 +327,9 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             blocked_by_space_bn=sum(v["blocked_by_space_bn"] for v in flows.values()),
             factory_limit_bn=limit if p.outputPerMetre else None,
             export_capital_bn=export,
+            export_share_pct=export_share,
+            works_share_pct=works_share,
+            housing_priority_pct=priority,
             annual_building_works_bn=construction if t else None,
             household_bn=family,
             public_bn=civic,

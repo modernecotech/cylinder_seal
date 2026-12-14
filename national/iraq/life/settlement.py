@@ -18,7 +18,7 @@ from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
 from .households import Residents, living_test
 from .issuance import Issuer
-from .trade import progress
+from .trade import imported_share, progress
 from .ventures import Portfolio
 
 MONTH = 1000 / 12  # annual bn -> monthly million
@@ -40,6 +40,9 @@ class Policy:
     savings_from: int = 2040
     monthly_iqd: int | None = 100000
     invest_sales: bool = True
+    net_priority: bool = False
+    shortage_export_share: float | None = None
+    works_plan: dict | None = None
     choice_iqd: int = 20000
     imports: str = "transition"
     approved_markets: tuple = ()
@@ -67,7 +70,30 @@ class Policy:
     def responsive(self):
         return self.monetary_rule == "responsive" and self.issue_mode == "production"
 
+    def allocation(self, p, year, shortage):
+        export, works, priority = p.exportFund, p.buildShare, p.priority
+        if shortage and self.shortage_export_share is not None:
+            export = self.shortage_export_share
+        plan = self.works_plan
+        if plan and year >= plan["from_year"]:
+            works = plan["shortage_share" if shortage else "fulfilled_share"]
+            priority = plan["housing_priority"]
+        return export, works, priority
+
     def __post_init__(self):
+        if self.shortage_export_share is not None or self.works_plan is not None:
+            require(self.issue_mode == "production", "shortage response needs household orders")
+        if self.shortage_export_share is not None:
+            bounds = DESIGN["controls"]["exportFund"]
+            check(self.shortage_export_share, "shortage_export_share", bounds["min"], bounds["max"])
+        plan = self.works_plan
+        if plan is not None:
+            fields = {"from_year", "shortage_share", "fulfilled_share", "housing_priority"}
+            require(isinstance(plan, dict) and plan.keys() == fields, "invalid works plan")
+            check(plan["from_year"], "from_year", 2027, 2026 + N, integer=True)
+            for field in fields - {"from_year"}:
+                check(plan[field], field, 0, 100)
+        require(type(self.net_priority) is bool, "invalid export priority")
         require(type(self.invest_sales) is bool, "invalid investment rule")
         if self.monthly_iqd is None:
             require(self.issue_mode == "production", "basket orders need domestic delivery")
@@ -268,7 +294,7 @@ class Settlement:
         require(not approved - flows.keys(), "unknown approved market")
         permitted = {k: v for k, v in flows.items() if not self.strict or k in approved}
         cost = sum(
-            v["fees_bn"] + v["sold_bn"] * (trade.products[k]["inputs"] + 0.08)
+            v["fees_bn"] + v["sold_bn"] * imported_share(trade.products[k])
             for k, v in permitted.items()
         )
         loss = cost - self.collection * sum(v["sold_bn"] for v in permitted.values())
@@ -288,7 +314,7 @@ class Settlement:
             v["sold_bn"] = delivered * self.collection
             v["repeat_bn"] = min(v["repeat_bn"], v["sold_bn"])
             v["new_bn"] = v["sold_bn"] - v["repeat_bn"]
-            v["inputs_bn"] = delivered * (trade.products[k]["inputs"] + 0.08)
+            v["inputs_bn"] = delivered * imported_share(trade.products[k])
             v["net_bn"] = v["sold_bn"] - v["inputs_bn"] - v["fees_bn"]
             trade.previous[k] = v["sold_bn"]
         self.programme_exports = (self.f["visitor_exports"] + self.f["digital_exports"]) / 12

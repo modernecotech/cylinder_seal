@@ -72,7 +72,7 @@ class Places:
         ready = self.active["factories"] + self.queue["factories", t]
         return ready * self.p.operatingCoverage / 100 * self.p.outputPerMetre / 1e9
 
-    def step(self, t, demo, capital, coverage):
+    def step(self, t, demo, capital, coverage, *, works_share=None, housing_priority=None):
         p = self.p
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
         self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
@@ -108,11 +108,13 @@ class Places:
                 qty = min(qty, 300000, gap)
             requests[k] = qty * price / 1e9 if t else 0
 
-        available = capital * p.buildShare / 100 if t else 0
+        share = p.buildShare if works_share is None else works_share
+        priority = p.priority if housing_priority is None else housing_priority
+        available = capital * share / 100 if t else 0
         repairs = min(requests["repairs"], available * 0.26)
         left = available - repairs
         needed = sum(v for k, v in requests.items() if k not in ("homes", "repairs"))
-        homes = min(requests["homes"], max(left * p.priority / 100, left - needed))
+        homes = min(requests["homes"], max(left * priority / 100, left - needed))
         other = min(needed, max(0, left - homes))
         items = {}
         for w in WORKS:

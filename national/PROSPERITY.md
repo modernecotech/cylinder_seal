@@ -44,6 +44,37 @@ At 20%, each of the four groups covers its remaining monthly bill in 2048–2050
 
 Under the supplied conditions all 14 settings from 10% through 23% deliver every current order in 2050. With the savings withdrawal test only settings through 18% deliver all orders, though 19% covers all monthly bills after discounts. Neither tight-supply run achieves full coverage at any allocation. The test checks each group and month before rounding. These results establish no optimal allocation. They depend on aggregate plant, assumed customer demand, price responses, and the future spending of balances held outside household wallets. Individual access and outcomes after 2050 remain unknown.
 
+## Supplying households and winning repeat orders
+
+Can domestic capacity and foreign earnings both grow while households cover their costs without employment? The combined plan tests one investment mix chosen after comparing alternatives. It uses the same opening assets, buyer pool, aggregate investment rule and productivity assumptions as the fixed shares above. Actual spending responds to sales. The 100,000 IQD illustration remains the initial dashboard view.
+
+| 2050 at opening prices | Costs covered | Purchases per resident | Domestic capacity | Non-crude exports | After foreign costs | Repeat sales |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 35% for exports | 63.88% | $3,800 | $469bn | $431bn | $272bn | $343bn |
+| 20% for exports | 100% | $4,417 | $503bn | $253bn | $165bn | $206bn |
+| Rank the 20% by expected net foreign earnings | 100% | $4,553 | $522bn | $303bn | $203bn | $239bn |
+| Respond to shortages and change the works schedule | 100% | $4,668 | $562bn | $367bn | $240bn | $273bn |
+| Also import more machinery | 100% | $4,880 | $541bn | $405bn | $262bn | $308bn |
+| Also pay for more after-sales support | 100% | $4,974 | $552bn | $443bn | $287bn | $367bn |
+
+These rows use the 1% annual fall in births. Purchases include all income sources. Coverage excludes wages, savings, dividends and catch-up payments. Domestic capacity is annual plant output adjusted for utilities. The export figures after costs deduct imported production inputs and selling costs. Repeat sales are the portion of named markets already served. The investment steps interact, so each change is conditional on the preceding choices.
+
+**When do households benefit?** In the combined plan every group can cover its bill every month from 2042, including ordinary purchase discounts. Some orders before discounts still go unfilled in 2042, 2044 and 2047. All current orders clear in 2048–2050. The monthly credit averages 264,925 IQD in 2050. Outstanding issued money reaches 2,725.6 trillion IQD and earlier unpaid claims total another 1,019.4 trillion IQD. A cleared current bill leaves those liabilities intact.
+
+**What does the transition cost?** By 2042 the combined plan has added about 2,450 school buildings, against 4,543 at 20% and 3,515 at 35%. By 2050 it has added 15,316, against 15,207 and 13,503. All three end with zero modelled housing shortage. Summing the annual housing gaps including the opening gives 27.63 million home-years, against 27.90 and 31.37 million. The combined plan earns less from non-crude exports over the full period than the 35% path. Its 2050 trade surplus is $116bn against $180bn. Higher final sales alone give an incomplete picture.
+
+| Pressure on the combined plan | 2050 cost coverage | Non-crude exports | After foreign costs |
+| --- | ---: | ---: | ---: |
+| Spend 2% of available savings monthly from 2040 | 100% | $399bn | $261bn |
+| Only a quarter of spare supply can deliver | 58.74% | $342bn | $228bn |
+| Both pressures | 51.94% | $355bn | $236bn |
+| Foreign competitors cut prices by 10% | 100% | $394bn | $258bn |
+| All paid market support loses its effect on buyers | 99.57% | $114bn | $65bn |
+
+In the last case firms still incur costs and foreign reserves run out. These sensitivities expose dependence on physical delivery and customer retention. The study covers four groups and ends in 2050. It cannot establish individual access, the feasibility of the assumed industries or the long-run stability of money balances.
+
+Select **Explore the combined plan** and **Download selected terms** in the [reader](README.md#reproduce-a-path). The [allocation rules](SETTLEMENT.md#how-are-new-investments-chosen) describe what each control does.
+
 ## What changes a family’s bill?
 
 The [wallet calculation](iraq/life/households.py) preserves balances by household group. Savings can fund necessities. Ordinary orders precede additional issuer-backed purchases. After necessities and a 20,000 IQD choice allowance, groups offer 60% of new excess receipts for additional purchases. Experiences take 30% of delivered extras. The remaining 40% of excess receipts stays in savings, with 15% of that amount earmarked for enterprise. This earmark creates no new investment or separate account. A denied order leaves money in the wallet. The statements report unmet essentials separately.

@@ -333,6 +333,28 @@ def verify_deliveries(rows, months, previous, year):
         equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
 
 
+def verify_allocation(row, annual, settings, policy):
+    """Reconstruct the investment offer from settled shortages and the dated plan."""
+    shortage = _number(annual, "real_shortage_m") > 1e-6
+    export = settings.exportFund
+    if shortage and policy.get("shortage_export_share") is not None:
+        export = policy["shortage_export_share"]
+    works, priority = settings.buildShare, settings.priority
+    plan = policy.get("works_plan")
+    if plan and int(row["year"]) >= plan["from_year"]:
+        works = plan["shortage_share"] if shortage else plan["fulfilled_share"]
+        priority = plan["housing_priority"]
+    equal("export share", _number(row, "export_share_pct"), export)
+    equal("works share", _number(row, "works_share_pct"), works)
+    equal("housing priority", _number(row, "housing_priority_pct"), priority)
+    home = _number(row, "home_bn")
+    exports = _number(row, "export_capital_bn")
+    if exports > (exports + home) * export / 100 + 1e-7:
+        raise ValueError("Export projects exceed allocated funds")
+    if _number(row, "programmes_bn") > (home - _number(row, "tooling_bn")) * works / 100 + 1e-7:
+        raise ValueError("Works exceed funds after supplier investment")
+
+
 def audit(folder):
     """Re-open the generated files. Detect missing cases as well as bad arithmetic."""
     from . import DESIGN, PLANS, FUTURES, possibilities
@@ -379,7 +401,9 @@ def audit(folder):
     _expected(months, product(PATHS, TESTS, years[1:], map(str, range(1, 13))), "settlement")
     _expected(matched, product(PATHS, TESTS, years[1:]), "matched programmes")
     from .overview import DOMESTIC, PROGRAMME, vector, volumes
-    from .life.catalogue import DESIGN as life_design
+    from .life.catalogue import DESIGN as life_design, settings
+
+    plans = {(p, k): settings(p, changes=v[1]) for p in PATHS for k, v in TESTS.items()}
 
     items = life_design["householdTypes"]
     deliveries = _unique(_read(folder, "household_orders.csv"), base + ("category",))
@@ -417,6 +441,12 @@ def audit(folder):
                 for k in items
             ]
         verify_deliveries(categories, history, mix, rows[path, experiment, year])
+        verify_allocation(
+            rows[path, experiment, year],
+            r,
+            plans[path, experiment],
+            OPTIONS.get(experiment, {}).get("policy", {}),
+        )
         previous = matched.get((path, experiment, str(int(year) - 1)), {})
         opening = rows[path, experiment, str(int(year) - 1)]
         verify_settlement(
