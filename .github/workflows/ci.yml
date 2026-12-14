@@ -48,7 +48,7 @@ jobs:
           python-version: "3.13"
       - name: Exercise live national balances and settlement contracts
         working-directory: national
-        run: python3 -B -m unittest test_national test_delivery test_experiments test_fiscal
+        run: python3 -B -m unittest test_opening test_national test_delivery test_experiments test_fiscal
 
   civic-work-and-analytics:
     runs-on: ubuntu-24.04

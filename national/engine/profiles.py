@@ -7,6 +7,7 @@ from math import fsum, isfinite
 from engine import NATIONAL
 from industry import locations
 from inputs.transition import require
+from engine.opening import headroom
 
 ROOT = NATIONAL / "choices"
 DESIGN = json.loads((ROOT / "design.json").read_bytes())
@@ -50,9 +51,7 @@ def configure(base, profile="reference", **overrides):
         type(policy["infra_years"]) is int and policy["infra_years"] > 0,
         "invalid grid maturity",
     )
-    space = base.g["investment"] - max(
-        r["rail_capital_usd"] / 1e6 for r in base.city.values()
-    )
+    space = headroom(base)
     require(policy["public_m"] <= space, "reallocation exceeds unprotected investment")
     d = copy(base)
     weights = DESIGN["public_mix"].copy() if policy["public_m"] else {}

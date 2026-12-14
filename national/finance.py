@@ -141,10 +141,13 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
     )
     # The R2 integrated cost already contains rail, host and district. Carve it out once.
     rail = city["rail_capital_usd"] / 12e6
-    municipal = city["integrated_public_cash_usd"] / 12e6 - rail
+    renewal = city.get("rail_renewal_usd", 0) / 12e6 if not d.historical else 0
+    municipal = city["integrated_public_cash_usd"] / 12e6 - rail - renewal
     pay("Baghdad service", "central", "firms", municipal)
     pay("rail capital", "central", "firms", rail)
-    ordinary = (g["investment"] - p["annual_ceiling_m"]) / 12 - rail
+    if renewal:
+        pay("rail renewal", "central", "firms", renewal)
+    ordinary = (g["investment"] - p["annual_ceiling_m"]) / 12 - rail - renewal
     approvals = state.get("service_plan")
     if approvals:
         ordinary -= approvals["cancelled_m"]
@@ -265,7 +268,10 @@ def accounts(d, state, case, city, plan, f, ai, pop, job_delta, relief, month, f
         "AI equipment replacement", "host renewal fund", "firms", ai["renewal"] if month == 1 else 0
     )
     legacy_replaced = (p["annual_ceiling_m"] - plan["legacy"]) * p["legacy_import_share"]
+    if not d.historical:
+        legacy_replaced += (rail + renewal) * 12 * p["legacy_import_share"]
     added_fx = plan["imports"] - legacy_replaced + f["operating_fx"] + ai["fx"]
+    added_fx += city.get("rail_imports_usd", 0) / 1e6
     if projects:
         added_fx += projects["imports"]
     if approvals:

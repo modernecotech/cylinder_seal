@@ -11,6 +11,7 @@ import drivers
 import fiscal
 from delivery import deliver, settlement
 from finance import accounts
+from engine.opening import opening_city, headroom
 from industry import invest, locations
 from inputs.transition import check, require, validate_inputs
 from people import advance, payoffs
@@ -35,7 +36,13 @@ def table(name):
 
 
 class Data:
-    def __init__(self):
+    @classmethod
+    def independent(cls, order=None, supplier=None):
+        return cls(historical=False, order=order, supplier=supplier)
+
+    def __init__(self, *, historical=True, order=None, supplier=None):
+        self.historical = historical
+        require(not historical or (order is None and supplier is None), "unexpected historical override")
         self.p, self.a, self.t, self.host, self.site, self.sources = map(
             read_json, ("policy", "anchors", "technology", "workload", "site", "sources")
         )
@@ -44,7 +51,9 @@ class Data:
         oil = [row["oil_mineral_m_iqd"] for row in self.fiscal_history]
         self.receipt_factor = sum(oil[12:]) / sum(oil[:12])
         require(0 < self.receipt_factor < 1, "expected decline in CBI oil and mineral receipts")
-        self.rail = read_json("rail")
+        self.rail = None
+        if historical or order is not None:
+            self.rail = read_json("rail") if supplier is None else supplier
         self.areas = table("governorates")
         self.climate = table("climate")
         require(
@@ -56,7 +65,10 @@ class Data:
             area["vulnerability"] = max(r["cvi"] for r in self.climate if r["area"] == area["area"])
         self.industries = {r["id"]: r for r in table("industries")}
         self.weights = {k: locations(self, x) for k, x in self.industries.items()}
-        rows = table("city") + table("city-tail")
+        if historical:
+            rows = table("city") + table("city-tail")
+        else:
+            rows = opening_city(table("existing-city"), order, self.rail)
         self.city = {x["year"]: x for x in rows}
         require(
             len(rows) == len(self.city) == 25 and set(self.city) == set(range(2027, 2052)),
@@ -92,7 +104,7 @@ class Data:
         require(p["paths"].keys() <= p["scenarios"].keys(), "unknown scenario path")
         for paths in p["paths"].values():
             drivers.schedule(self, paths)
-        validate_inputs(self.sources, p, t, self.host, self.rail)
+        validate_inputs(self.sources, p, t, self.host, *([self.rail] if self.rail else []))
         require(
             set(self.sources)
             >= {
@@ -127,7 +139,7 @@ class Data:
         require(
             0
             <= p["annual_ceiling_m"]
-            <= self.g["investment"] - max(x["rail_capital_usd"] / 1e6 for x in self.city.values()),
+            <= headroom(self),
             "capital ceiling",
         )
         require(
@@ -170,6 +182,10 @@ class Data:
                 and (r["life_y"] > 0 or r["id"] in ("roof", "pet", "hdpe", "battery")),
                 r["id"] + " industry inputs",
             )
+        if not self.historical:
+            require(all(row["municipal_usd"] + row["rail_operations_usd"] <= self.g["services"] * 1e6
+                        for row in self.city.values()), "city service commitments exceed budget")
+            return
         for year in range(2047, 2052):
             row = self.city[year]
             due = sum(

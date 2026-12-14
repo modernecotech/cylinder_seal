@@ -8,6 +8,7 @@ from math import isfinite
 from engine import NATIONAL
 from finance import treasury
 from inputs.transition import require
+from engine.opening import headroom
 from people import advance
 
 ROOT = NATIONAL / "services"
@@ -65,7 +66,7 @@ def configure(base, population, rule, **changes):
 def authorise(d, state, case, city, pop, plan, firm, essential):
     """Tender once. Price paid staffing using this year's twelve bank settlements on copied stocks."""
     rule = d.p["service_rule"]
-    ordinary = (d.g["investment"] - d.p["annual_ceiling_m"] - city["rail_capital_usd"] / 1e6) / 12
+    ordinary = (headroom(d, city["year"]) - d.p["annual_ceiling_m"]) / 12
     cap = ordinary * rule["cap"]
     target = d.g["services"] * pop / 12
     order = min(cap, max(0, target - d.g["services"] / 12) * rule["cover"])

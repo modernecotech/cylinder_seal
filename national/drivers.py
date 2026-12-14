@@ -4,6 +4,7 @@ from copy import copy
 from math import isfinite
 
 from inputs.transition import require
+from engine.opening import headroom
 
 # The JSON file holds suggested exploration ranges. List every domain explicitly
 # so that a new control needs a deliberate decision before it can be scheduled.
@@ -63,8 +64,7 @@ def domain(data, key):
     if key == "grid_growth":
         return -1, None  # no negative generation stock
     if key == "annual_ceiling_m":
-        rail = max(r["rail_capital_usd"] / 1e6 for r in data.city.values())
-        return 0, data.g["investment"] - rail
+        return 0, headroom(data)
     raise ValueError(f"missing domain for {key}")
 
 
