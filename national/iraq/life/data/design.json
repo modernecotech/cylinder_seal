@@ -1,0 +1,675 @@
+{
+  "opening": {
+    "year": 2026,
+    "gdp": 274.6,
+    "oil": 98.4,
+    "imp": 107.9,
+    "x": 12.9,
+    "i": 38.1694,
+    "pop": 47.815685097763925
+  },
+  "paths": {
+    "medium": {
+      "label": "Earlier medium endpoint",
+      "flow": 0,
+      "pop": 73.77
+    },
+    "constant": {
+      "label": "Constant annual births",
+      "flow": 1,
+      "birthChange": 0
+    },
+    "fall1": {
+      "label": "Births fall 1% annually",
+      "flow": 1,
+      "birthChange": -1
+    },
+    "fall2": {
+      "label": "Births fall 2% annually",
+      "flow": 1,
+      "birthChange": -2
+    },
+    "recent": {
+      "label": "Repeat 2023–24 fall¹",
+      "flow": 1,
+      "birthChange": -2.7026975411792775
+    },
+    "departures": {
+      "label": "Fast slowdown, net departures of 100k a year",
+      "flow": 1,
+      "birthChange": -2,
+      "migration": -100
+    },
+    "flat": {
+      "label": "Flat population stress",
+      "flow": 0,
+      "pop": 47.815685097763925
+    },
+    "smaller": {
+      "label": "Smaller households",
+      "flow": 1,
+      "birthChange": -1,
+      "size": 3.5
+    },
+    "larger": {
+      "label": "Larger households",
+      "flow": 1,
+      "birthChange": -1,
+      "size": 4.5
+    },
+    "schools": {
+      "label": "Fewer school starts",
+      "flow": 1,
+      "birthChange": -1,
+      "resize": 1
+    }
+  },
+  "build": {
+    "flow": 1,
+    "birthChange": -1,
+    "deathChange": 2.5,
+    "migration": 0,
+    "resize": 0,
+    "halt": 0,
+    "reachRights": 100,
+    "recover": 1.35,
+    "gap": 2.3,
+    "size": 4,
+    "retire": 0.55,
+    "buildShare": 80,
+    "price": 55,
+    "learning": 3,
+    "ramp": 320,
+    "priority": 62,
+    "delay": 0,
+    "publicShare": 29,
+    "attend": 100,
+    "venues": 100,
+    "recycle": 75,
+    "stockRate": 3,
+    "gdp": 3000,
+    "sales": 1000,
+    "oil": 0,
+    "pop": 73.77,
+    "invest": 42,
+    "eff": 4,
+    "ratio": 1.9,
+    "orders": 100,
+    "rival": 2,
+    "domestic": 12,
+    "kit": 23,
+    "ai": 0,
+    "lag": 1,
+    "fx": 40,
+    "early": 2,
+    "edge": 0.6,
+    "tooling": 45,
+    "lead": 2,
+    "robot": 15,
+    "visitor": 96,
+    "medical": 4,
+    "food": 20,
+    "access": 1,
+    "floorGain": 3,
+    "hold": 4,
+    "plus": 500,
+    "space": 0,
+    "rank": 1,
+    "open": 1,
+    "small": 0,
+    "channel": 130,
+    "service": 130,
+    "terms": 100,
+    "contest": 40,
+    "reaction": 0,
+    "exportFund": 35,
+    "marketGrowth": 3,
+    "uplift": 100,
+    "resizeServices": 0,
+    "outputPerMetre": 0,
+    "operatingCoverage": 100
+  },
+  "packages": {
+    "capped": {
+      "open": 0
+    },
+    "core": {
+      "learning": 2,
+      "priority": 55,
+      "invest": 40,
+      "eff": 3.5,
+      "ratio": 2.15,
+      "lag": 2,
+      "plus": 0,
+      "rank": 0,
+      "small": 1,
+      "channel": 100,
+      "service": 100,
+      "exportFund": 45
+    },
+    "launch": {
+      "learning": 2,
+      "priority": 55,
+      "invest": 32,
+      "eff": 2.2,
+      "ratio": 3,
+      "domestic": 15,
+      "kit": 28,
+      "lag": 2,
+      "early": 1.7,
+      "edge": 0.4,
+      "tooling": 40,
+      "robot": 10,
+      "floorGain": 0,
+      "hold": 0,
+      "rank": 0,
+      "channel": 100,
+      "service": 100,
+      "exportFund": 45
+    },
+    "steady": {
+      "learning": 2,
+      "priority": 55,
+      "invest": 40,
+      "eff": 3.5,
+      "ratio": 2.15,
+      "lag": 2,
+      "channel": 100,
+      "service": 100
+    },
+    "pressure": {
+      "learning": 2,
+      "priority": 55,
+      "invest": 32,
+      "eff": 2.2,
+      "ratio": 3,
+      "orders": 75,
+      "rival": 3,
+      "domestic": 15,
+      "kit": 28,
+      "ai": 40,
+      "lag": 3,
+      "early": 1.7,
+      "edge": 0.4,
+      "tooling": 40,
+      "robot": 10,
+      "floorGain": 0,
+      "hold": 0,
+      "rank": 0,
+      "channel": 100,
+      "service": 100,
+      "exportFund": 45
+    }
+  },
+  "controls": {
+    "flow": {
+      "label": "Population · 1 annual flows, 0 endpoint",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "birthChange": {
+      "label": "Yearly change in birth count · %",
+      "min": -6,
+      "max": 3,
+      "step": 0.05
+    },
+    "deathChange": {
+      "label": "Yearly change in death count · %",
+      "min": -1,
+      "max": 5,
+      "step": 0.1
+    },
+    "migration": {
+      "label": "Net migration each year · thousands",
+      "min": -300,
+      "max": 300,
+      "step": 10
+    },
+    "pop": {
+      "label": "Manual 2050 endpoint (mode 0) · millions",
+      "min": 35,
+      "max": 95,
+      "step": 0.01
+    },
+    "resize": {
+      "label": "Scale school programme by birth cohorts · 1 yes",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "halt": {
+      "label": "Stop crude receipts after opening · 1 = yes",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "reachRights": {
+      "label": "Foreign paying audience · % of test",
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    "size": {
+      "label": "2050 people per household",
+      "min": 3,
+      "max": 6,
+      "step": 0.1
+    },
+    "gap": {
+      "label": "Opening inadequacy proxy · million homes",
+      "min": 0,
+      "max": 4,
+      "step": 0.05
+    },
+    "recover": {
+      "label": "Repairable homes · million",
+      "min": 0,
+      "max": 3,
+      "step": 0.05
+    },
+    "retire": {
+      "label": "Housing stock retired annually · %",
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "price": {
+      "label": "Serviced home · thousands of dollars",
+      "min": 30,
+      "max": 115,
+      "step": 1
+    },
+    "learning": {
+      "label": "Annual project cost improvement · %",
+      "min": 0,
+      "max": 4,
+      "step": 0.25
+    },
+    "buildShare": {
+      "label": "Named works · % of non-supplier home expansion",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "priority": {
+      "label": "Housing priority after recovery · %",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "ramp": {
+      "label": "Initial capacity for new homes · thousands",
+      "min": 80,
+      "max": 750,
+      "step": 10
+    },
+    "delay": {
+      "label": "Extra years for domestic project delivery",
+      "min": 0,
+      "max": 3,
+      "step": 1
+    },
+    "venues": {
+      "label": "Venue network · % of programme",
+      "min": 0,
+      "max": 180,
+      "step": 5
+    },
+    "attend": {
+      "label": "Resident take-up · % of assumption",
+      "min": 0,
+      "max": 160,
+      "step": 5
+    },
+    "publicShare": {
+      "label": "Public share of final consumption in 2050 · %",
+      "min": 15,
+      "max": 45,
+      "step": 1
+    },
+    "stockRate": {
+      "label": "Inventory share of current uses after 2035 · %",
+      "min": 0,
+      "max": 15,
+      "step": 1
+    },
+    "recycle": {
+      "label": "Spare foreign receipts used for purchases · %",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "channel": {
+      "label": "Foreign distribution & buyer search · % of package",
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    "service": {
+      "label": "After-sales & local support · % of package",
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    "terms": {
+      "label": "Buyer payment terms · % of package",
+      "min": 0,
+      "max": 200,
+      "step": 5
+    },
+    "uplift": {
+      "label": "Commercial effect of support · % of assumption",
+      "min": 0,
+      "max": 150,
+      "step": 5
+    },
+    "contest": {
+      "label": "Buyer spend open to new bids · %",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "reaction": {
+      "label": "Further rival price cut · %",
+      "min": 0,
+      "max": 25,
+      "step": 1
+    },
+    "marketGrowth": {
+      "label": "Real growth of foreign markets · % annually",
+      "min": 0,
+      "max": 7,
+      "step": 0.25
+    },
+    "exportFund": {
+      "label": "Expansion funds available to exports · %",
+      "min": 10,
+      "max": 75,
+      "step": 1
+    },
+    "open": {
+      "label": "Allow sales above references · 1 = yes",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "sales": {
+      "label": "Reference for first 22 · $bn",
+      "min": 0,
+      "max": 3000,
+      "step": 50
+    },
+    "plus": {
+      "label": "Reference for further 38 · $bn",
+      "min": 0,
+      "max": 3000,
+      "step": 25
+    },
+    "rank": {
+      "label": "Prioritise half by net sales per dollar · 1 = yes",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "space": {
+      "label": "Civil space demand test · 1 = enabled",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "gdp": {
+      "label": "2050 GDP ambition · $bn",
+      "min": 2000,
+      "max": 4000,
+      "step": 100
+    },
+    "invest": {
+      "label": "Investment ceiling · % of GDP",
+      "min": 20,
+      "max": 42,
+      "step": 1
+    },
+    "robot": {
+      "label": "Automation · % of expansion funds",
+      "min": 0,
+      "max": 25,
+      "step": 1
+    },
+    "eff": {
+      "label": "Productivity growth ceiling · %",
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1
+    },
+    "ratio": {
+      "label": "Capital per $1 of new domestic output",
+      "min": 1.5,
+      "max": 4,
+      "step": 0.05
+    },
+    "tooling": {
+      "label": "Supplier share of domestic expansion · %",
+      "min": 0,
+      "max": 65,
+      "step": 5
+    },
+    "orders": {
+      "label": "Foreign buyer pool · % of case",
+      "min": 0,
+      "max": 300,
+      "step": 5
+    },
+    "rival": {
+      "label": "Rival cost reduction · % per year",
+      "min": 0,
+      "max": 5,
+      "step": 0.25
+    },
+    "lag": {
+      "label": "Export commissioning lag · years",
+      "min": 1,
+      "max": 4,
+      "step": 1
+    },
+    "ai": {
+      "label": "AI price pressure on selected services · %",
+      "min": 0,
+      "max": 70,
+      "step": 5
+    },
+    "visitor": {
+      "label": "General foreign trips · million capacity",
+      "min": 40,
+      "max": 130,
+      "step": 1
+    },
+    "medical": {
+      "label": "Medical trips · million capacity",
+      "min": 0,
+      "max": 6,
+      "step": 0.25
+    },
+    "food": {
+      "label": "Food packs · billion capacity",
+      "min": 5,
+      "max": 30,
+      "step": 1
+    },
+    "access": {
+      "label": "Patient capacity cleared for visitors · %",
+      "min": 0,
+      "max": 1,
+      "step": 0.1
+    },
+    "fx": {
+      "label": "Opening trade buffer · $bn",
+      "min": 0,
+      "max": 90,
+      "step": 5
+    },
+    "hold": {
+      "label": "Years before crude receipts fall",
+      "min": 0,
+      "max": 8,
+      "step": 1
+    },
+    "oil": {
+      "label": "2050 crude receipts · $bn",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "floorGain": {
+      "label": "Protected consumption growth · % per year",
+      "min": 0,
+      "max": 5,
+      "step": 0.25
+    },
+    "domestic": {
+      "label": "Minimum import share of consumption · %",
+      "min": 10,
+      "max": 30,
+      "step": 1
+    },
+    "kit": {
+      "label": "Minimum import share of investment · %",
+      "min": 18,
+      "max": 50,
+      "step": 1
+    },
+    "edge": {
+      "label": "Automation cost advantage · points annually",
+      "min": 0,
+      "max": 1,
+      "step": 0.1
+    },
+    "lead": {
+      "label": "Earlier buyer approval · years",
+      "min": 0,
+      "max": 2,
+      "step": 1
+    },
+    "small": {
+      "label": "First 22 products only",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "early": {
+      "label": "Timing of supplier development",
+      "min": 1,
+      "max": 3,
+      "step": 0.1
+    },
+    "resizeServices": {
+      "label": "Scale selected service additions by demand proxies",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "operatingCoverage": {
+      "label": "Percentage of new non-housing capacity that can be staffed and operated",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "outputPerMetre": {
+      "label": "Annual export throughput per commissioned industrial square metre in USD, zero disables this test",
+      "min": 0,
+      "max": 100000,
+      "step": 100
+    }
+  },
+  "householdTypes": [
+    "Food and eating at home",
+    "Housing services and regular repairs",
+    "Clothing and footwear",
+    "Appliances, furniture and home systems",
+    "Personal care, childcare and household help",
+    "Transport and travel within Iraq",
+    "Health and learning paid by families",
+    "Digital access and subscriptions",
+    "Culture, outings, sports and eating out",
+    "Other goods, finance and local services"
+  ],
+  "civicTypes": [
+    "Health and social care",
+    "Education and research",
+    "Neighbourhoods, mobility and sanitation",
+    "Culture, recreation, sport and nature",
+    "Administration and shared public services"
+  ],
+  "population": {
+    "census": 46118793,
+    "households": 8054385,
+    "births": 1018946,
+    "deaths": 149066,
+    "start": 2026,
+    "end": 2050,
+    "working_range_m": [
+      60,
+      67
+    ]
+  },
+  "shares": {
+    "household_start": [
+      29,
+      24,
+      5,
+      5,
+      4,
+      10,
+      7,
+      4,
+      5,
+      7
+    ],
+    "household_end": [
+      13,
+      18,
+      5,
+      8,
+      8,
+      11,
+      6,
+      6,
+      15,
+      10
+    ],
+    "public_start": [
+      25,
+      29,
+      17,
+      4,
+      25
+    ],
+    "public_end": [
+      30,
+      27,
+      17,
+      10,
+      16
+    ]
+  },
+  "demand_links": {
+    "residents": [
+      "transit",
+      "clinics",
+      "parks",
+      "offices"
+    ],
+    "working": [
+      "campuses"
+    ],
+    "older": [
+      "beds",
+      "centres"
+    ],
+    "households": [
+      "sanitation",
+      "digital",
+      "food"
+    ]
+  }
+}

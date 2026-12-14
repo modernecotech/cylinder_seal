@@ -1,0 +1,2 @@
+# Keep supplied CSV records intact.
+Iraq_*.csv -text -whitespace

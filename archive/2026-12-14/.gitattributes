@@ -1,2 +1,3 @@
 # Preserve supplied records byte-for-byte, including CRLF and Markdown breaks.
 Cylinder_Seal_* -text -whitespace
+Iraq_2050_* -text -whitespace
