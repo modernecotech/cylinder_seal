@@ -1,6 +1,7 @@
 """Check what a fund pays, when it receives returns and how work reaches households."""
 
 import csv
+from releases import artifact
 import io
 import unittest
 from copy import deepcopy
@@ -238,7 +239,7 @@ class Transition(unittest.TestCase):
                 "47ba3f7d67e2fe61a962e3c5bada5c06c7097da2e88d7e939800eee37ab9bb0a",
             ),
         ):
-            with (ROOT / name).open() as source:
+            with io.StringIO(artifact("development/" + name).decode()) as source:
                 stream = io.StringIO()
                 writer = csv.DictWriter(
                     stream, columns.split(), lineterminator="\n", extrasaction="ignore"

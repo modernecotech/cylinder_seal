@@ -6,7 +6,7 @@ import json
 import sys
 from itertools import product
 
-from . import DESIGN, ROOT, accounts
+from . import DESIGN, ROOT, OUTPUT, artifact, accounts
 from .constraints import desalination, fiscal, workshop
 from .economy import transition
 
@@ -139,12 +139,13 @@ def main():
     )
     args = parser.parse_args()
     if args.build or args.check:
-        path = ROOT / "index.html"
+        path = OUTPUT / "provision/index.html"
         data = reader()
         if args.build:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-        elif not path.exists() or path.read_bytes() != data:
-            parser.error("Stale provision reader. Rebuild with --build")
+        elif artifact("provision/index.html") != data:
+            parser.error("Provision comparison differs from the reviewed release")
         print("Built provision reader" if args.build else "Verified provision reader")
     elif args.csv:
         rows = (

@@ -2,15 +2,15 @@
 
 [Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
-**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
+**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
 
-**[Download the interactive comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html)** and open the file offline. Compare two or three arrangements in English, العربية or کوردیی سۆرانی. Choose a future, inspect households and areas, then save a brief. Arabic and Sorani need local review.
+**[Download the interactive comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/index.html)** and open the file offline. Compare two or three arrangements in English, العربية or کوردیی سۆرانی. Choose a future, inspect households and areas, then save a brief. Arabic and Sorani need local review.
 
 **In one rapid automation experiment, two hypothetical Iraqs deliver the same amount of market work by 2051. People have 19.79 secure hours a week in one and 31.17 in the other.** Shared returns help lower-income adults, but the change costs owners income and the service programme uses more water. The two economies deliver different amounts during the transition.
 
 These are **simulated** results from deliberately contrasting assumptions. They describe the people and rules in the experiment. Iraq’s actual level of security, the size of an appropriate service budget and the voluntary nature of unpaid work remain **unknown**.
 
-[Four-page illustrated report](output/pdf/iraq-society.pdf) · [How the model works](METHODS.md) · [96 activity templates](CATALOGUE.md) · [25-year records for both Iraqs](two-iraqs.json) · [3,072 designs and their trade-offs](comparison.csv) · [36,864 cases in Parquet](results.parquet) · [Source and result hashes](receipt.json)
+[Four-page illustrated report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/output/pdf/iraq-society.pdf) · [How the model works](METHODS.md) · [96 activity templates](CATALOGUE.md) · [25-year records for both Iraqs](two-iraqs.json) · [3,072 designs and their trade-offs](comparison.csv) · [36,864 cases in Parquet](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/results.parquet) · [Source and result hashes](receipt.json)
 
 ## Two Iraqs under rapid automation
 
@@ -55,7 +55,7 @@ Changing **only ownership** in the private case raises secure hours to **27.39**
 
 A zero here means nobody in that synthetic income band clears the assumed security test. It says nothing about the worth or experience of an individual. Caregivers still carry **12 imposed hours per week** in both examples. The shared arrangement leaves the equivalent of **$408.98bn** of requested care outside its earmark over 25 years, even with **$25.56bn** of funded work undelivered. Raising a target creates neither willing helpers nor money. The gap is priced at illustrative service rates. It is neither actual debt nor an Iraqi needs estimate.
 
-The [area view](public.json) shows how an assumed rural and climate exposure gradient changes incidence. Under shared returns it gives 36.01% secure access in Qadisiyah and 43.77% in the combined Sulaymaniyah reporting area. These two endpoints depend on the allocation rule. No independent local security observations enter that calculation.
+The [area view](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/public.json) shows how an assumed rural and climate exposure gradient changes incidence. Under shared returns it gives 36.01% secure access in Qadisiyah and 43.77% in the combined Sulaymaniyah reporting area. These two endpoints depend on the allocation rule. No independent local security observations enter that calculation.
 
 ### The result changes with the future
 
@@ -119,7 +119,7 @@ python3 -B -m unittest discover -s society
 
 For a new publication, omit `--check` on the generators. Rebuild campaign, public rows, reader, analysis, sensitivity and receipt in that order. Review the written results separately when assumptions change. The released analysis checks for 384 designs per family. The campaign generator accepts other counts.
 
-A DuckDB query against the [local archive](results.parquet) can isolate cases that retain services under the compound shock.
+A DuckDB query against the [local archive](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/results.parquet) can isolate cases that retain services under the compound shock.
 
 ```sql
 SELECT design, secure_h, care_gap_h, imports_m, grants_m, transition_m

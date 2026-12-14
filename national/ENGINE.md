@@ -23,7 +23,7 @@ The [companion-project table](../REFERENCE.md#how-the-projects-work-together) id
 
 ## Where the studies fit
 
-The [provision comparison](provision/) reads five matched plans from the [settled development table](development/national.csv) after checking its digest. [Coverage](provision/__init__.py) values access once and includes only employment-independent cash. [Replacement subscriptions](provision/economy.py) and [workshop, fiscal and water tests](provision/constraints.py) have separate accounts. They never change national income, ownership or fiscal balances.
+The [provision comparison](provision/) reads five matched plans from the [settled development table](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/national.csv) after checking its digest. [Coverage](provision/__init__.py) values access once and includes only employment-independent cash. [Replacement subscriptions](provision/economy.py) and [workshop, fiscal and water tests](provision/constraints.py) have separate accounts. They never change national income, ownership or fiscal balances.
 
 The [national simulation](model.py) coordinates annual investment and monthly settlement. Each project requests operating resources through [delivery](delivery.py) before it can sell. The portfolio reports wages, tax, credit, investment, trade and distributions to the national accounts, then uses group incomes to calculate the following year’s demand. The [linked scenarios](development/network.json) select the operators, public mix and owners. The [earlier assumptions](development/assumptions.json) remain available.
 

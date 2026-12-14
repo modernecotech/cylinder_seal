@@ -1,6 +1,6 @@
 # What the Iraq atlas knows about a place
 
-[Open the atlas](index.html) · [Download the inventory](inventory.csv) · [Household survey guide](LABOUR.md) · [Production guide](PRODUCTION.md)
+[Open the atlas](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/atlas/index.html) · [Download the inventory](inventory.csv) · [Household survey guide](LABOUR.md) · [Production guide](PRODUCTION.md)
 
 **Start by filtering `kind` to `area`.** Each of the 18 census areas has 106 fields. Read the year, unit and status before comparing values. A blank value with status `unknown` means the register has no figure for that place and period. For example, Basra has **zero** reported barley production in 2023 and **no reported figure** in 2024. [The crop tables explain the difference](PRODUCTION.md#winter-crops).
 

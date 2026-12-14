@@ -2,7 +2,7 @@
 
 [National development choices](../development/) · [Where this experiment fits](../ENGINE.md)
 
-[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html) and open it offline. [Read the six-page report](output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)
+[Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/index.html) and open it offline. [Read the six-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)
 
 **The income transition can fail years before the new system pays a dividend.** In the opening citizen-fund experiment, the model assigns 96.5% of conventional paid hours to machines by 2051. Adults have more secure time on average, yet the lower-income group loses over half its starting secure time in 2028. Repaying public capital more slowly helps under ordinary trade. A sustained import shock can leave that advance unpaid.
 
@@ -10,7 +10,7 @@ This is a conditional experiment for Iraq, covering 2027–2051. Simulated outco
 
 ## What if we protect incomes first?
 
-[Follow the payment and power experiments](CONTINUITY.md) · [Compare 720 schedules](continuity.csv) · [Inspect 4,320 cases](continuity.parquet) · [Power and payout controls](power.csv)
+[Follow the payment and power experiments](CONTINUITY.md) · [Compare 720 schedules](continuity.csv) · [Inspect 4,320 cases](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/continuity.parquet) · [Power and payout controls](power.csv)
 
 Of the 4,320 paths, 1,850 meet the income target and recover public advances. Only **1,340** of those still automate work in 2051. No design meets all three conditions in every future. These scenarios overlap the earlier search. The [explorer](READER.md) includes 540 distinct paths, with seven schedules for near-total technical potential and domestic learning.
 
@@ -69,7 +69,7 @@ With exceptionally cheap imports, partnership trials qualify but domestic cells 
 
 ## How resilient are the gains?
 
-[480 designs](comparison.csv) face [six common futures](settings.json). All [2,880 paths](results.parquet) completed. National secure time improved over its starting level in 1,360 paths. Lower-income and national secure time both improved in 1,076. The original 360 explorer paths are a subset. The new schedules add 180 paths. Replays and controls are separate checks.
+[480 designs](comparison.csv) face [six common futures](settings.json). All [2,880 paths](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/results.parquet) completed. National secure time improved over its starting level in 1,360 paths. Lower-income and national secure time both improved in 1,076. The original 360 explorer paths are a subset. The new schedules add 180 paths. Replays and controls are separate checks.
 
 | Future | National gain | National and lower-income gains | Cases with a financing gap |
 |---|---:|---:|---:|
@@ -86,4 +86,4 @@ In the ordinary citizen-fund example, 2051 still leaves $478.76bn of total publi
 
 **Evidence still needed.** Measure task quality, operating hours, field failures, care preferences, material yields and the real cost of service access across households. Much of the wider economy, employer response and financial system still follows inherited paths. Changing ownership here changes claims on funded savings. It does not simulate changes in market power, legal rights, land prices or the full ownership of existing wealth.
 
-[Annual evidence for the explorer](public.json) · [Model structure and replication](METHODS.md) · [Inherited accounts](../coupled/) · [Equipment and power](../adaptive/) · [Spatial evidence](../atlas/) · [Research history](../README.md)
+[Annual evidence for the explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/public.json) · [Model structure and replication](METHODS.md) · [Inherited accounts](../coupled/) · [Equipment and power](../adaptive/) · [Spatial evidence](../atlas/) · [Research history](../README.md)

@@ -2,7 +2,7 @@
 
 For the wider [national development comparison](../development/), start with investment and ownership. This study isolates compensation and repayment schedules.
 
-**[Save the work and ownership comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/transition/index.html)** and open the saved HTML in a browser. The charts, tables and downloads work offline. Evidence links open online. [Read the results](README.md) or [inspect the calculations](METHODS.md).
+**[Save the work and ownership comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/index.html)** and open the saved HTML in a browser. The charts, tables and downloads work offline. Evidence links open online. [Read the results](README.md) or [inspect the calculations](METHODS.md).
 
 ## Take one question through the model
 
@@ -16,7 +16,7 @@ For the wider [national development comparison](../development/), start with inv
 
 With ordinary conditions selected, compare the 2028 **Compensation shortfall** and **Unrecovered advances** charts. The shortfall falls from $7.41bn to zero in plan B. Public advances awaiting repayment rise from zero to $8.42bn. Use **Lower income** and **Carers** to see how secure time changes for each group. A fully paid target can still leave households worse off than they were in 2027.
 
-**Income protection** above the controls sets both plans to B’s distribution, near-total automation and domestic learning. These are the technology and research settings used for the seven [schedules](schedules.json). Selecting a different schedule sets those assumptions for that plan. Changing the technology or research away from this pair resets its schedule to capital first.
+**Income protection** above the controls sets both plans to B’s distribution, near-total automation and domestic learning. These are the technology and research settings used for the seven [schedules](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/schedules.json). Selecting a different schedule sets those assumptions for that plan. Changing the technology or research away from this pair resets its schedule to capital first.
 
 The **Can households get through the transition?** table compares all seven schedules using the chosen future and B’s distribution. Select a schedule to compare it with capital first, or its low point to see the year with the least secure time for lower-income adults. The table shows the cumulative protection target and shortfall alongside peak and closing advances. “Years behind” compares each year with the same future without new automation spending. Both paths retain earlier AI use. The chart menu adds fifteen measures when both plans use near-total automation and domestic learning, including the lower-income and carer reference paths, disposable incomes, bridge funding, payments and balances.
 
@@ -38,7 +38,7 @@ For instance, applying `{"tasks":{"potential":1}}` to the modest plan lets all t
 
 ## Rebuild the page
 
-From `national/`, with the published [annual data](public.json) and [schedules](schedules.json) in place, run
+From `national/`, with the published [annual data](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/public.json) and [schedules](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/schedules.json) in place, run
 
 ```sh
 python3 -B -m unittest transition.test_explore

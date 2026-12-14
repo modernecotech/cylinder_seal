@@ -4,11 +4,11 @@
 
 Cylinder Seal investigates how production, ownership and consumption can support human development as less paid work is needed. Iraq is the first national application. Universal provision and shared productive ownership are a hypothesis to test against private, mixed and cooperative arrangements under the same conditions.
 
-**[Explore provision without wages](national/provision/)** · [Open the offline experiment](national/provision/index.html) · [Economic principles and development plan](docs/economic-principles-and-development-plan.md)
+**[Explore provision without wages](national/provision/)** · [Open the offline experiment](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/provision/index.html) · [Economic principles and development plan](docs/economic-principles-and-development-plan.md)
 
 Try **Work & ownership** at 80% automation. Compare the first and twenty-fifth years, then set profit to zero. In **Samawah**, cut opening dollars to zero and see when exporting more pumps helps local water services. Both are hypothetical experiments. The Iraq view uses the national accounts below.
 
-**[Explore Iraq’s choices from 2027 to 2051](national/development/)** · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html) · [Read the economic model](docs/unified-economic-model.md)
+**[Explore Iraq’s choices from 2027 to 2051](national/development/)** · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html) · [Read the economic model](docs/unified-economic-model.md)
 
 ## What could Iraq develop?
 

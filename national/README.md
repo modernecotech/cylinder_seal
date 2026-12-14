@@ -1,6 +1,6 @@
 # Iraq’s development choices
 
-[Open the development comparison](development/) · [Save the offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html) · [Economic model](../docs/unified-economic-model.md)
+[Open the development comparison](development/) · [Save the offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html) · [Economic model](../docs/unified-economic-model.md)
 
 ## What could a resident count on without a job?
 
@@ -21,7 +21,7 @@ The reader opens on **Private · national tasks** and **Public purchases**. Both
 | How do people acquire rights? | **Ownership** tracks prices, cash paid to founders, equity, losses and payouts. Try employee purchases, a levy and the temporary contract. |
 | What lasts? | **Living conditions** compares income, security, production, public finances, time, heritage work outstanding and habitat. Change ownership or services separately. |
 
-The [worked example](development/) connects the [national results](development/national.csv) to [each business](development/network.csv). The [methods](development/METHODS.md) explain the assumptions. The same reader also preserves **Earlier · Three businesses**, the original comparison including cooperatives and the uncosted grid sensitivity. Each comparison has its own baseline.
+The [worked example](development/) connects the [national results](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/national.csv) to [each business](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/network.csv). The [methods](development/METHODS.md) explain the assumptions. The same reader also preserves **Earlier · Three businesses**, the original comparison including cooperatives and the uncosted grid sensitivity. Each comparison has its own baseline.
 
 ## Reproduce the comparison
 

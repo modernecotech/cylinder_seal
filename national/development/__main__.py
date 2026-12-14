@@ -5,6 +5,7 @@ import json
 
 from . import NETWORK, ROOT, SPEC, integrated, run
 from .publish import annual, files
+from releases import artifact, OUTPUT
 
 
 def main(args=None):
@@ -20,11 +21,15 @@ def main(args=None):
     opts = parser.parse_args(args)
     if opts.check or opts.build:
         for name, data in files().items():
-            path = ROOT / name
+            path = OUTPUT / "development" / name
             if opts.check:
-                if path.read_bytes() != data:
+                # Source digests evolve. The frozen receipt remains in the reviewed tree.
+                if name == "receipt.json":
+                    continue
+                if artifact("development/" + name) != data:
                     parser.error("stale development output " + name)
             else:
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
         print("Verified development comparison" if opts.check else "Built development comparison")
         return

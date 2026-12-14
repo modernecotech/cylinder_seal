@@ -4,11 +4,11 @@
 
 [National study guide](../README.md) · [Previous maintenance comparison](../upkeep/) · [Model assumptions](../METHODS.md)
 
-[Four-page brief](output/pdf/iraq-synergy.pdf) · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/synergy/index.html) · [Programme results](data/summary.csv) · [All 12,900 runs](data/runs.csv) · [Reproduce the study](#reproduce-the-study)
+[Four-page brief](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/output/pdf/iraq-synergy.pdf) · [Download the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/index.html) · [Programme results](data/summary.csv) · [All 12,900 runs](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/data/runs.csv) · [Reproduce the study](#reproduce-the-study)
 
 **Combining programmes sometimes kept services running. No pair beat both standalone programmes on job-years and household bill relief together.** The strongest reason to test smaller projects is that the larger versions can promise more equipment than operators can maintain and replace.
 
-Save [index.html](index.html) and open it in a browser. The three examples separate the effects of smaller investments, competition for shared resources and the assumed contribution of freight hubs. The page works offline. Choose English, العربية or کوردیی سۆرانی to compare the same figures, funding conditions and protection tests. Changing language preserves your selections. Arabic and Sorani Kurdish text needs local review. The [original national workbench](../STUDIES.md#open-the-original-workbench) uses a separate set of scenarios.
+Save [index.html](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/index.html) and open it in a browser. The three examples separate the effects of smaller investments, competition for shared resources and the assumed contribution of freight hubs. The page works offline. Choose English, العربية or کوردیی سۆرانی to compare the same figures, funding conditions and protection tests. Changing language preserves your selections. Arabic and Sorani Kurdish text needs local review. The [original national workbench](../STUDIES.md#open-the-original-workbench) uses a separate set of scenarios.
 
 The [household study](../household/) reuses 645 cases here to test who can pay when each area and income group retains its own savings.
 
@@ -72,7 +72,7 @@ The [study design](../sweep/design.json) crosses seven two-level assumptions. Oi
 
 Nine packages form 36 unique pairs. Each receives a 50/50 split of proposed weights. Every one of 129 settings contains one Continuation, 18 standalone cases, 72 joint cases and nine additional $130m freight controls. This gives **12,900 runs, 322,500 simulated years and 3,870,000 monthly accounts**. The 2,451 matching controls also appear in the maintenance comparison. Freight controls include Trade and reuse alone plus all eight pairs containing it.
 
-The [source register](../inputs/sources.json) distinguishes reported values and assumptions. Rules for splitting, funding, protection and freight are assumptions. The [reported outcomes](data/runs.csv) are simulated. Household financing, supplier performance and future capacity remain uncertain. The comparison cannot establish fiscal sustainability or predict real-world gains.
+The [source register](../inputs/sources.json) distinguishes reported values and assumptions. Rules for splitting, funding, protection and freight are assumptions. The [reported outcomes](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/data/runs.csv) are simulated. Household financing, supplier performance and future capacity remain uncertain. The comparison cannot establish fiscal sustainability or predict real-world gains.
 
 ## Reproduce the study
 

@@ -1,6 +1,8 @@
 """Match national stocks, flows and public claims to the same 300 months."""
 
 import csv
+import io
+from releases import artifact
 import json
 import unittest
 from copy import deepcopy
@@ -290,12 +292,12 @@ class LinkedEconomy(unittest.TestCase):
             ("annual.csv", "3ac90081cf1ca05003743779b214890be219bd05be4fe7ca9991a4b4d0a7f4ce"),
             ("enterprises.csv", "c91effea5d90977434453b505d2a6ccea449f9863c1deaa3db6d76245585fb5a"),
         ):
-            self.assertEqual(sha256((ROOT / name).read_bytes()).hexdigest(), expected)
+            self.assertEqual(sha256(artifact("development/" + name)).hexdigest(), expected)
         bundle = json.loads(
-            (ROOT / "index.html").read_text().split('id="data">')[1].split("</script>")[0]
+            artifact("development/index.html").decode().split('id="data">')[1].split("</script>")[0]
         )["national"]
         self.assertEqual(bundle["spec"], NETWORK)
-        with (ROOT / "national.csv").open() as f:
+        with io.StringIO(artifact("development/national.csv").decode()) as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 25 * len(NETWORK["plans"]) * len(NETWORK["futures"]))
         for r in rows:

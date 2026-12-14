@@ -1,6 +1,6 @@
 # Who benefits as Iraq develops and work changes?
 
-**[Save the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/development/index.html)** and open the saved file in a browser. With a checkout, open [index.html](index.html). The first comparison holds automation, early income protection and service rules fixed. Plan A leaves the new businesses and task equipment with private investors. Plan B lets the treasury buy shares over time for residents.
+**[Save the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html)** and open the saved file in a browser. With a checkout, open [index.html](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html). The first comparison holds automation, early income protection and service rules fixed. Plan A leaves the new businesses and task equipment with private investors. Plan B lets the treasury buy shares over time for residents.
 
 **Illustrative model results with incomplete household income coverage.** Reported income is much lower than survey spending. Use the comparison to see how the assumptions shift gains and losses. The dollar amounts cannot establish actual living standards or the affordability of a policy.
 
@@ -34,7 +34,7 @@ Amounts use constant model USD. Payments for rights exclude the founders’ orig
 
 Select **Oil, orders and drought shock**. In 2030, five businesses close. The fund pauses purchases and residents bear $74.97m in plant losses on their existing stake. By 2051 the fund holds 17.69%, roughly half its reference stake. Under **Living conditions**, compare security, chosen time, service access, habitat and the heritage backlog alongside earnings.
 
-[Methods and limits](METHODS.md) · [National results](national.csv) · [Business accounts](network.csv) · [Assumptions](network.json) · [Reproduction record](receipt.json)
+[Methods and limits](METHODS.md) · [National results](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/national.csv) · [Business accounts](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/network.csv) · [Assumptions](network.json) · [Reproduction record](receipt.json)
 
 ## Earlier free-grant comparison
 
@@ -109,7 +109,7 @@ In the last plan, $3,263.08m of other public works gives way to extra services i
 
 Heritage stays pay for maintenance in Babil. Revenue from road material funds habitat work. Under the combined shock five firms close in 2030, including both of these businesses. Banks lose $23.10m of principal that year and the lower-income group bears $109.34m in equity losses. By 2051 the hypothetical site has about 3,413 healthy hectares against 6,545 under reference conditions.
 
-[How the accounts work](METHODS.md) · [National results](national.csv) · [Business accounts](network.csv) · [Assumptions](network.json) · [Reproduction record](receipt.json)
+[How the accounts work](METHODS.md) · [National results](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/national.csv) · [Business accounts](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/network.csv) · [Assumptions](network.json) · [Reproduction record](receipt.json)
 
 </details>
 
@@ -157,6 +157,6 @@ Compare **Lower grid losses** with reference conditions for the same diversified
 
 A useful reading ends with an explanation of the proposed change, its customers or public purpose, the source of capital, the recipients of income and losses, the commitments still at risk and the capacity left for the next year. These are conditional examples. No actual buyer, funding agreement or entitlement is implied.
 
-[Assumptions and equations](METHODS.md) · [Annual table](annual.csv) · [Enterprise table](enterprises.csv) · [Reproduction record](receipt.json) · [Economic model](../../docs/unified-economic-model.md)
+[Assumptions and equations](METHODS.md) · [Annual table](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/annual.csv) · [Enterprise table](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/enterprises.csv) · [Reproduction record](receipt.json) · [Economic model](../../docs/unified-economic-model.md)
 
 </details>

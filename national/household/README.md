@@ -4,11 +4,11 @@
 
 [National study](../README.md) · [Evidence and coverage](EVIDENCE.md) · [Earlier programme comparisons](../synergy/)
 
-[Four-page report](output/pdf/iraq-household.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/household/index.html) · [All cases](data/runs.csv) · [Reproduce the study](#reproduce-the-study)
+[Four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/household/output/pdf/iraq-household.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/household/index.html) · [All cases](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/household/data/runs.csv) · [Reproduce the study](#reproduce-the-study)
 
 **Two ways of reallocating transfers cut the national shortfall by almost the same amount. Their consequences for individual groups were very different.** In this experiment, preserving the paying group's spending target reduced the amount that could move. A fixed shift gave the lower income group more help, while leaving a substantial share of the higher group's spending unfunded.
 
-Save [index.html](index.html) and open it in a browser. Choose English, العربية or کوردیی سۆرانی, an investment programme and an economic setting. Figures come from the same records in all three languages. The area breakdown always uses the reference economy. Translations need local review.
+Save [index.html](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/household/index.html) and open it in a browser. Choose English, العربية or کوردیی سۆرانی, an investment programme and an economic setting. Figures come from the same records in all three languages. The area breakdown always uses the reference economy. Translations need local review.
 
 The [service funding study](../services/) carries these household balances into a wider budget decision. It tests how employment and fee demand change when proposed public works give way to service purchases. Its 516 matched controls use the conditional transfer rule below.
 
@@ -48,7 +48,7 @@ The [source review](EVIDENCE.md) compares the earlier ministry figures with deta
 
 | Rule in the [design](design.json) | What changes | Compare with |
 |---|---|---|
-| `release` | Reuse the earlier survey figures, pool and commitments | [Earlier published cases](../synergy/data/runs.csv) |
+| `release` | Reuse the earlier survey figures, pool and commitments | [Earlier published cases](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/synergy/data/runs.csv) |
 | `one_side` | Use the detailed table figures and deduct imputed rent from spending alone | release |
 | `matched` | Deduct the same amount from income too. Assign 40% of central transfers to household cash | one_side |
 | `bands` | Give each of three synthetic national income groups its own savings balance | matched |

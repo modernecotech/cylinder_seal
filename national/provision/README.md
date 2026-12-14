@@ -1,6 +1,6 @@
 # What can people count on without wages?
 
-**[Open the offline comparison](index.html)** · [Economic principles and development plan](../../docs/economic-principles-and-development-plan.md) · [Change assumptions](design.json) · [National accounts](../development/)
+**[Open the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/provision/index.html)** · [Economic principles and development plan](../../docs/economic-principles-and-development-plan.md) · [Change assumptions](design.json) · [National accounts](../development/)
 
 Start in **Work & ownership**. Imagine 1,000 people producing the same output with 20% of their original hours. Who gets the other 80%? Does a bigger stake in the machines help someone without a job? Change the year, reserve service funding, then set profit to zero.
 
@@ -37,7 +37,7 @@ The cooperative also builds a 52.46% worker stake. Its members receive more than
 
 ## What can a resident count on?
 
-[Coverage](./__init__.py) checks the [development receipt](../development/receipt.json) and reads 375 observations from [national.csv](../development/national.csv). The five plans use the same service rules, starting technology, treatment of work and protection. Only financing and ownership arrangements change. Match the same future and year, including the two shocks. Later conditions can diverge.
+[Coverage](./__init__.py) checks the [development receipt](../development/receipt.json) and reads 375 observations from [national.csv](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/national.csv). The five plans use the same service rules, starting technology, treatment of work and protection. Only financing and ownership arrangements change. Match the same future and year, including the two shocks. Later conditions can diverge.
 
 The national basket is an **assumed $2,000 per resident per year** in constant model USD, separate from the development study’s per-adult basket. It represents needs, including public services. It is neither a poverty line nor a measured cost of living.
 

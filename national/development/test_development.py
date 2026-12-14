@@ -2,6 +2,8 @@
 
 import ast
 import csv
+import io
+from releases import artifact
 import json
 import unittest
 from copy import deepcopy
@@ -177,10 +179,10 @@ class Development(unittest.TestCase):
             self.assertEqual(round(y["low"], 2), income)
 
     def test_reader_has_one_record_for_every_selection(self):
-        html = (ROOT / "index.html").read_text()
+        html = artifact("development/index.html").decode()
         bundle = json.loads(html.split('id="data">')[1].split("</script>")[0])
         self.assertEqual(bundle["spec"], SPEC)
-        with (ROOT / "annual.csv").open() as f:
+        with io.StringIO(artifact("development/annual.csv").decode()) as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 375)
         for row in rows:

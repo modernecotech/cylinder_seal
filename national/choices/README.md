@@ -2,9 +2,9 @@
 
 [Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
-**Who gets the time saved by automation?** [Compare two hypothetical Iraqs](../society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
+**Who gets the time saved by automation?** [Compare two hypothetical Iraqs](../society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
 
-**[Save the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Select one of 15 comparisons to see which assumption changed, who gains or loses, and how the result changes over time. The numbers come from the same national accounts in each language. Translations await local review.
+**[Save the comparison page](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/choices/index.html)** and open it offline in English, العربية or کوردیی سۆرانی. Select one of 15 comparisons to see which assumption changed, who gains or loses, and how the result changes over time. The numbers come from the same national accounts in each language. Translations await local review.
 
 **The workshop could buy the equipment. It could not keep up with repayments.** With opening national reserves at an assumed $22bn and a $22bn procurement floor, a committed foreign loan pays for a $55m order in 2027. The workshop needs no national currency for the imported portion. By 2051 it owes $194.45m in overdue debt. A first purchase and a sustainable business are separate tests.
 

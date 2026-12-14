@@ -1,6 +1,6 @@
 # Can households get through the transition?
 
-[Open the comparison guide](READER.md) · [Six-page report](output/pdf/iraq-work-and-ownership.pdf) · [Edit inputs](METHODS.md) · [Compare all schedules](continuity.csv) · [Power sensitivity](power.csv)
+[Open the comparison guide](READER.md) · [Six-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/output/pdf/iraq-work-and-ownership.pdf) · [Edit inputs](METHODS.md) · [Compare all schedules](continuity.csv) · [Power sensitivity](power.csv)
 
 In the ordinary citizen-fund example the government can collect advances immediately or wait while people receive income support. Waiting closes a simulated **$7.41bn shortfall**. Lower-income adults still fall behind the comparison without new task equipment for **seven years**. The allocation of payments between households matters as much as the order in which bills are paid.
 
@@ -18,7 +18,7 @@ These are matched examples for near-total technical eligibility, domestic learni
 | $8bn set aside with protection | 3.91 | 6 | 497 | $6.00bn | $0 |
 | Targeted protection | 27.72 | 1 | 12 | $8.42bn | $0 |
 
-A secure hour is a weekly hour of free time weighted by affordability, service access and care coverage. The cumulative figure sums annual weekly deficits multiplied by 52. A later gain cannot cancel a previous loss. The [case file](continuity.parquet) stores gains, losses, years behind, minima, the year of the minimum, final differences and accumulated disposable income deficits separately for lower-income adults, carers, the middle group and owners. These are comparisons of representative adults. Their membership can change. The figures do not trace a particular family over its life.
+A secure hour is a weekly hour of free time weighted by affordability, service access and care coverage. The cumulative figure sums annual weekly deficits multiplied by 52. A later gain cannot cancel a previous loss. The [case file](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/continuity.parquet) stores gains, losses, years behind, minima, the year of the minimum, final differences and accumulated disposable income deficits separately for lower-income adults, carers, the middle group and owners. These are comparisons of representative adults. Their membership can change. The figures do not trace a particular family over its life.
 
 ### What the payment changes do
 

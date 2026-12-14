@@ -5,6 +5,11 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
+if __package__ == "national.provision":
+    from ..releases import artifact, OUTPUT
+else:
+    from releases import artifact, OUTPUT
+
 ROOT = Path(__file__).resolve().parent
 NATIONAL = ROOT.parent
 DESIGN = json.loads((ROOT / "design.json").read_bytes())
@@ -17,7 +22,7 @@ def checked(path):
         expected = receipt["outputs"]["national.csv"]
     else:
         expected = receipt["sources"][path]
-    data = (NATIONAL / path).read_bytes()
+    data = artifact(path) if path == "development/national.csv" else (NATIONAL / path).read_bytes()
     if sha256(data).hexdigest() != expected:
         raise ValueError(f"Input differs from development receipt: {path}")
     return data.decode()
@@ -32,7 +37,7 @@ def coverage(basket, services, cash):
     return dict(direct=direct / basket, cash=extra / basket, covered=(direct + extra) / basket)
 
 
-def accounts(service_credit=1):
+def accounts(service_credit=1, *, settled=None):
     """One conservative eligibility rule for the five matched national policies."""
     spec = DESIGN["national"]
     if not 0 <= service_credit <= 1:
@@ -48,7 +53,9 @@ def accounts(service_credit=1):
         if plan.get("route") in ("public", "levy", "contract"):
             universal.add(key)
     rows = {}
-    for r in csv.DictReader(checked("development/national.csv").splitlines()):
+    if settled is None:
+        settled = csv.DictReader(checked("development/national.csv").splitlines())
+    for r in settled:
         plan, future, year = r["plan"], r["future"], int(r["year"])
         if plan not in spec["plans"] or future not in spec["futures"]:
             continue

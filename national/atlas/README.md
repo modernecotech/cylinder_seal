@@ -2,11 +2,11 @@
 
 [Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
-**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](../coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
+**[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
 
-**[Save the interactive atlas and open it offline](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/atlas/index.html)** in English, العربية or کوردیی سۆرانی. Choose a place on the map, compare two programmes, then change the year or the external conditions. The reader works without a server. It includes a text download of the comparison. Arabic and Sorani translations await local review.
+**[Save the interactive atlas and open it offline](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/atlas/index.html)** in English, العربية or کوردیی سۆرانی. Choose a place on the map, compare two programmes, then change the year or the external conditions. The reader works without a server. It includes a text download of the comparison. Arabic and Sorani translations await local review.
 
-[Four-page illustrated report](output/pdf/iraq-atlas.pdf) · [Local evidence](REGISTER.md) · [Programme requirements](opportunities.csv) · [Change one assumption](experiments.csv) · [3,072 designs](comparison.csv) · [Model and replay](METHODS.md)
+[Four-page illustrated report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/atlas/output/pdf/iraq-atlas.pdf) · [Local evidence](REGISTER.md) · [Programme requirements](opportunities.csv) · [Change one assumption](experiments.csv) · [3,072 designs](comparison.csv) · [Model and replay](METHODS.md)
 
 **Where should the next investment go?** In the central simulation, Dhi Qar’s 2051 service access index reaches 63.7 under restoration and 63.0 under industry. Their environmental consequences differ sharply. The restoration case reaches 79.0 on the habitat index and withdraws 298 million m³ over 25 years. Industry reaches 28.6 and withdraws 1.8 million m³. Those numbers describe programme activity. Actual marsh condition and locally available water require field measurements.
 
@@ -39,7 +39,7 @@ These eight **simulated** pathways share the same national accounts. Activity be
 | Combined | 65.38 | 55.58 | 48.66 | 105.8 | 192 | 31.14 |
 | Conservation | 60.06 | 84.22 | 100.00 | 0 | 1,817 | 21.60 |
 
-[All 5,472 place and national snapshots](public.json) cover 2031, 2040 and 2051 in [twelve common futures](../society/futures.json). The conservation package also restores land, which accounts for much of its water requirement. Zero grain savings means the programme provides no new grain handling. Existing production continues.
+[All 5,472 place and national snapshots](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/atlas/public.json) cover 2031, 2040 and 2051 in [twelve common futures](../society/futures.json). The conservation package also restores land, which accounts for much of its water requirement. Zero grain savings means the programme provides no new grain handling. Existing production continues.
 
 **Stress changes the picture.** Under the joint shock, the combined programme’s 2051 access index falls from 65.38 to 13.85 and grain saved falls from 105,780 to 8,281 tonnes. Lower national service, lower oil receipts, heat, water scarcity and more costly purchases occur together. Use a single-change comparison to investigate a particular cause.
 
@@ -58,7 +58,7 @@ Each row changes one assumption relative to the same combined pathway. The [matc
 
 ## Searching across different priorities
 
-The [full archive](results.parquet) contains **36,864 deterministic results**. The [society experiment](../society/) supplies the 3,072 design IDs. This study translates selected institutional choices into the location, timing, ownership, skills and financing of regional orders. The two experiments answer different questions. Adding their budgets, care hours or benefits would double count overlapping programmes.
+The [full archive](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/atlas/results.parquet) contains **36,864 deterministic results**. The [society experiment](../society/) supplies the 3,072 design IDs. This study translates selected institutional choices into the location, timing, ownership, skills and financing of regional orders. The two experiments answer different questions. Adding their budgets, care hours or benefits would double count overlapping programmes.
 
 Across twelve futures, **1,188 designs** are on the [five-objective frontier](comparison.csv). For each such design no other design matches or improves all five outcomes and strictly improves one. There is no universal winner. The five objectives are the lowest national access across futures in 2051, mean grain saved, mean habitat, mean culture and the highest discounted programme cost including first renewal. The means describe this set of futures. They carry no real-world probability interpretation.
 

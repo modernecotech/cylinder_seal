@@ -2,13 +2,13 @@
 
 [Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
-[Four-page report](output/pdf/iraq-services.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/services/index.html) · [Sources and coverage](EVIDENCE.md) · [Run a case](#reproduce-a-decision) · [National guide](../README.md)
+[Four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/output/pdf/iraq-services.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/index.html) · [Sources and coverage](EVIDENCE.md) · [Run a case](#reproduce-a-decision) · [National guide](../README.md)
 
 In the reference simulation, **keeping central service payments at $298.56 per resident costs $84.27bn in proposed public works over 25 years**. That requires a decision about the wider capital budget. The annual $1bn development programme stays intact. Salaries, pensions, transfers and the full integrated Baghdad plan retain priority.
 
 This is a test of a spending target. More funding raises the access index by design. Actual service quality, the availability of workers and the value of lost infrastructure remain uncertain. None of the 6,192 simulations held government debt at or below its opening balance.
 
-Save [index.html](index.html) and open it offline. Select **Local livelihoods**, the reference setting and the original model population to reproduce the report. The table shows additional settings for Continuation, Maintenance and Storage + Trade and reuse. All figures below are simulated, in constant model USD without discounting.
+Save [index.html](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/index.html) and open it offline. Select **Local livelihoods**, the reference setting and the original model population to reproduce the report. The table shows additional settings for Continuation, Maintenance and Storage + Trade and reuse. All figures below are simulated, in constant model USD without discounting.
 
 - العربية — قارن تكلفة الخدمات لكل فرد، والمشاريع التي تُلغى قبل التعاقد، والفواتير المستحقة التي تأخّر دفعها.
 - کوردیی سۆرانی — تێچووی خزمەتگوزاری بۆ هەر تاکێک، پرۆژە هەڵوەشاوەکان و پارەی دواکەوتووی پسووڵەکان بەراورد بکە.
@@ -93,5 +93,5 @@ The [independent checker](https://github.com/modernecotech/platform-automation#c
 ### Audit trail
 
 - [Design](design.json) and [stress windows](../sweep/design.json) cover six policies, two population paths, four programmes and 129 settings. The reference is separate from the 128 combinations of oil, inflows, power losses, ports, bank funding, technicians and costs. Heat, AI and the contract share stay at their earlier reference levels.
-- [All 6,192 runs](data/runs.csv) include 516 controls matched to the earlier household experiment. [5,160 differences from fixed](data/changes.csv) and [1,032 interactions](data/interactions.csv) reuse those cases. [Counts and medians](data/summary.csv) exclude the reference setting. No probabilities or welfare weights are attached.
+- [All 6,192 runs](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/data/runs.csv) include 516 controls matched to the earlier household experiment. [5,160 differences from fixed](data/changes.csv) and [1,032 interactions](data/interactions.csv) reuse those cases. [Counts and medians](data/summary.csv) exclude the reference setting. No probabilities or welfare weights are attached.
 - Two complete local batches with nine and eight workers produced identical records. [Balance checks](data/residuals.json) · [File hashes](data/receipt.json) · [Behavioural tests](test_services.py). Continuous integration verifies stored comparisons and replays selected cases.

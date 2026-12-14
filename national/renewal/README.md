@@ -4,7 +4,7 @@
 
 [National study guide](../README.md) · The [maintenance study](../upkeep/) tests what happens when operators can pay separate crews for the upkeep missed here.
 
-[Four-page decision brief](output/pdf/iraq-renewal.pdf) · [14,061 run records](data/runs.csv) · [Results by portfolio](data/summary.csv) · [Reproduce the study](#reproduce-the-study)
+[Four-page decision brief](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/renewal/output/pdf/iraq-renewal.pdf) · [14,061 run records](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/renewal/data/runs.csv) · [Results by portfolio](data/summary.csv) · [Reproduce the study](#reproduce-the-study)
 
 **Paying for the first replacement proved much easier than sustaining the programme.** Of 13,824 intervention cases under stress, 6,444 covered the first year of retirements. Only 449 replaced everything due through 2051. Of those, 223 also covered all annual deposits and passed the service and payment tests. Just 89 of those 223 increased job-years and lowered household bills relative to continuing existing work.
 
@@ -72,7 +72,7 @@ Food & water cut cumulative water demand by 5.93 billion cubic metres while rais
 
 All 223 stress passes occurred in 16 settings with reference oil sales and receipts, $1.8bn monthly bank funding and reference renewable water inflow. The other conditions still matter. Of the 223, 194 occurred with 18% grid losses and 29 with 32% losses.
 
-Filter the [run records](data/runs.csv) to Maintenance, limit 130 and rule `half`. The three cases below share 18% grid losses, an annual programme import allowance of 4,500 tonnes through 2035, 18,000 technicians, reference capital costs and the higher bank inflow.
+Filter the [run records](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/renewal/data/runs.csv) to Maintenance, limit 130 and rule `half`. The three cases below share 18% grid losses, an annual programme import allowance of 4,500 tonnes through 2035, 18,000 technicians, reference capital costs and the higher bank inflow.
 
 | Cell | Change from cell 786 | Peak year-end arrears | Missing deposits | Unreplaced | Extra job-years |
 |---|---|---:|---:|---:|---:|

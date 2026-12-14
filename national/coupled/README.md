@@ -2,9 +2,9 @@
 
 [Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
 
-**[Save the development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/national/coupled/index.html)** and open the HTML file offline. Choose a place, change the proposal, year or future, inspect local evidence and compare the national consequences. The same numbers appear in English, العربية and کوردیی سۆرانی. The translations need local review.
+**[Save the development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/index.html)** and open the HTML file offline. Choose a place, change the proposal, year or future, inspect local evidence and compare the national consequences. The same numbers appear in English, العربية and کوردیی سۆرانی. The translations need local review.
 
-[Four-page report](output/pdf/iraq-coupled.pdf) · [Follow Baghdad year by year](baghdad.csv) · [National trajectories](trajectory.csv) · [Change a single assumption](sensitivity.csv) · [Calculation and replay](METHODS.md) · [Source and result hashes](receipt.json)
+[Four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/output/pdf/iraq-coupled.pdf) · [Follow Baghdad year by year](baghdad.csv) · [National trajectories](trajectory.csv) · [Change a single assumption](sensitivity.csv) · [Calculation and replay](METHODS.md) · [Source and result hashes](receipt.json)
 
 **Under the central assumptions, only the largest of three service targets improves secure time between 2027 and 2051.** That plan redirects $187.28bn of investment over 25 years. It falls short if each dollar buys only 65% of the assumed service. No design improves secure time in all twelve futures. The figures are simulations in constant model dollars. There is no validated national spending target here.
 
@@ -55,4 +55,4 @@ A gain can start from a low base. The named expansion rises from 16.89 to 19.33 
 
 Across 192 otherwise matched pairs in the central future, sharing all additional surplus raises the change in secure time by 0.13 hours a week on average. More automation helps 96 pairs and hurts 96. [See the paired changes](contrasts.csv). Sixty designs lie on the [five-objective frontier](METHODS.md#matched-decisions). None dominates on every measure.
 
-The [4,608 run records](results.parquet) and [replay instructions](METHODS.md) support independent checks. The [atlas](../atlas/) and [society study](../society/) remain separate historical experiments. This release combines three specific local systems with funded national services. It leaves background prices, credit supply and population paths conditional. It does not solve every market or integrate all earlier templates.
+The [4,608 run records](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/results.parquet) and [replay instructions](METHODS.md) support independent checks. The [atlas](../atlas/) and [society study](../society/) remain separate historical experiments. This release combines three specific local systems with funded national services. It leaves background prices, credit supply and population paths conditional. It does not solve every market or integrate all earlier templates.
