@@ -1,0 +1,222 @@
+"""Paid projects enter service only at delivery. Activity revenue is a subset of use."""
+
+from collections import defaultdict
+from .catalogue import (
+    WORKS,
+    FORMATS,
+    OPEN,
+    DESIGN,
+    HH,
+    N,
+    POP,
+    mix,
+    counts,
+    residents,
+    cohorts,
+    settings,
+)
+import json
+from pathlib import Path
+
+FAMILY_SHARE = 171813982599982 / 247052733225465
+AGES = json.loads((Path(__file__).resolve().parents[2] / "inputs" / "anchors.json").read_bytes())[
+    "census"
+]["ages"]
+
+
+def requirements(p):
+    end = cohorts(p, AGES)[POP["end"]]
+    return dict(
+        residents=end["residents_m"],
+        households=end["households_m"],
+        children=end["ages"][0],
+        working=end["ages"][1],
+        older=end["ages"][2],
+    )
+
+
+class Places:
+    def __init__(self, p):
+        self.p = p
+        self.stock = (OPEN.pop / HH - p.gap) * 1e6
+        self.started = defaultdict(float)
+        self.active = defaultdict(float)
+        self.value = defaultdict(float)
+        self.queue = defaultdict(float)
+        self.costs = defaultdict(float)
+        self.targets = {w["id"]: w["quantity"] for w in WORKS}
+        self.targets["repairs"] = min(p.recover, p.gap) * 1e6
+        if p.resizeServices:
+            needs, base = requirements(p), requirements(settings("medium"))
+            for key, assets in DESIGN["demand_links"].items():
+                for asset in assets:
+                    self.targets[asset] *= needs[key] / base[key]
+            for f in FORMATS:
+                self.targets[f["site"]] *= needs["residents"] / base["residents"]
+            if not p.flow:
+                self.targets["schools"] *= needs["children"] / base["children"]
+        if p.flow and (p.resize or p.resizeServices):
+            # The 2050 ages 6–17 sensitivity uses 2033–44 births.
+            self.targets["schools"] *= sum(counts(p, t)[0] for t in range(7, 19)) / (
+                12 * POP["births"]
+            )
+        for f in FORMATS:
+            self.targets[f["site"]] *= p.venues / 100
+
+    def goal(self, t):
+        return residents(self.p, t)["households_m"] * 1.04e6
+
+    def factory_limit(self, t):
+        if not self.p.outputPerMetre:
+            return float("inf")
+        ready = self.active["factories"] + self.queue["factories", t]
+        return ready * self.p.operatingCoverage / 100 * self.p.outputPerMetre / 1e9
+
+    def step(self, t, demo, capital, coverage):
+        p = self.p
+        retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
+        self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
+        gap = max(0, demo["households_m"] * 1e6 - self.stock)
+        requests = {}
+        prices = {}
+        income = 0
+        for w in WORKS:
+            k = w["id"]
+            self.active[k] += self.queue[k, t]
+            self.value[k] += self.costs[k, t]
+            available_share = (
+                1 if k in ("homes", "repairs", "upgrades") else p.operatingCoverage / 100
+            )
+            income += self.costs[k, t] * w["output"] * available_share
+            price = (p.price * 1000 if k == "homes" else w["cost"]) * (
+                1 - p.learning / 100 * min(1, p.robot / 12)
+            ) ** max(0, t - 1)
+            prices[k] = price
+            end = t + w["lag"] + p.delay
+            stretch = 1 if k in ("upgrades", "repairs") else 1 + 0.025 * max(0, end - N)
+            qty = max(0, self.targets[k] * stretch - self.started[k])
+            if k == "homes":
+                future = self.stock
+                for j in range(t + 1, end + 1):
+                    future = (
+                        future * (1 - p.retire / 100) + self.queue[k, j] + self.queue["repairs", j]
+                    )
+                qty = min(max(0, self.goal(end) - future), p.ramp * 1000 * 1.135 ** max(0, t - 1))
+            elif k == "repairs":
+                qty = min(qty, 300000, gap)
+            requests[k] = qty * price / 1e9 if t else 0
+
+        available = capital * p.buildShare / 100 if t else 0
+        repairs = min(requests["repairs"], available * 0.26)
+        left = available - repairs
+        needed = sum(v for k, v in requests.items() if k not in ("homes", "repairs"))
+        homes = min(requests["homes"], max(left * p.priority / 100, left - needed))
+        other = min(needed, max(0, left - homes))
+        items = {}
+        for w in WORKS:
+            k = w["id"]
+            spend = other * requests[k] / needed if needed else 0
+            spend = {"homes": homes, "repairs": repairs}.get(k, spend)
+            starts = spend * 1e9 / prices[k]
+            end = t + w["lag"] + p.delay
+            self.started[k] += starts
+            self.queue[k, end] += starts
+            self.costs[k, end] += spend
+            items[k] = dict(
+                id=k,
+                asset=w["name"],
+                unit=w["unit"],
+                price_usd=prices[k],
+                starts=starts,
+                due_year=POP["start"] + end,
+                ready=self.queue[k, t],
+                cumulative=self.active[k],
+                operational=self.active[k] * available_share,
+                investment_bn=spend,
+                civil_bn=spend * w["civil"],
+                operating_screen_bn=self.value[k] * w["operations"],
+                uncovered_bn=self.value[k] * w["operations"] * (1 - available_share),
+            )
+        return items, dict(
+            adequate_homes_stock=self.stock,
+            retired_homes=retired,
+            remaining_gap=gap,
+            new_homes_completed_cumulative=self.active["homes"],
+            restored_homes=self.active["repairs"],
+            school_buildings_added_cumulative=self.active["schools"],
+            programmes_bn=homes + other + repairs,
+            commissioned_output_bn=income,
+            operations_gap_bn=sum(x["uncovered_bn"] for x in items.values()),
+            operations_screen_bn=sum(x["operating_screen_bn"] for x in items.values()),
+        )
+
+
+def participation(p, t, demo, consumption, assets, flows, prior, signals):
+    r = t / N
+    public = consumption * mix(1 - FAMILY_SHARE, p.publicShare / 100, r)
+    family = consumption - public
+    rows = []
+    shares = DESIGN["shares"]
+    for payer, categories, total in (
+        ("household", DESIGN["householdTypes"], family),
+        ("public", DESIGN["civicTypes"], public),
+    ):
+        for name, a, b in zip(
+            categories, shares[payer + "_start"], shares[payer + "_end"], strict=True
+        ):
+            value = total * mix(a, b, r) / 100
+            rows.append(
+                dict(
+                    payer=payer,
+                    category=name,
+                    use_bn=value,
+                    per_person_usd=value * 1000 / demo["residents_m"],
+                )
+            )
+
+    visits = flows["Tourism & hospitality"]["sold_bn"]
+    trials = []
+    for f in FORMATS:
+        capacity = assets[f["site"]]["operational"] * f["slots"] / 1e6
+        people = demo["residents_m"] * f["local"]
+        home = min(capacity, people * p.attend / 100)
+        guest = min(capacity - home, visits / 1.5 * f["trips"])
+        trials.append((f, capacity, people, home, guest))
+    bill = sum(home * f["price"] / 1000 for f, _, _, home, _ in trials)
+    guest_bill = sum(guest * f["visitor"] / 1000 for f, _, _, _, guest in trials)
+    fund = min(
+        1,
+        rows[8]["use_bn"] * 0.30 / max(bill * 0.75, 1e-12),
+        rows[len(DESIGN["householdTypes"]) + 3]["use_bn"] * 0.55 / max(bill * 0.25, 1e-12),
+    )
+    visitors = min(1, visits * 0.12 / max(guest_bill, 1e-12))
+    activities = {}
+    next_signals = defaultdict(lambda: 1.0)
+    for f, capacity, people, home, guest in trials:
+        name, key = f["name"], f["parent"]
+        local, foreign = home * fund, guest * visitors
+        prior_row = prior.get(name, {})
+        parent = flows[key]
+        carried = parent["repeat_bn"] * prior_row.get("rights_ratio", 0)
+        available = carried + parent["new_bn"] * f["share"] * prior_row.get("signal", 0) / max(
+            0.0001, signals[key]
+        )
+        orders = prior_row.get("resident_uses_m", 0) * f["licences"] * p.reachRights / 100
+        rights = min(available, orders * f["royalty"] / 1e9)
+        signal = min(1, local / max(0.001, people * 0.75))
+        next_signals[key] -= f["share"] * (1 - signal)
+        activities[name] = dict(
+            activity=name,
+            parent=key,
+            capacity_m=capacity,
+            resident_uses_m=local,
+            visitor_uses_m=foreign,
+            households_bn=local * f["price"] * 0.75 / 1000,
+            public_bn=local * f["price"] * 0.25 / 1000,
+            visitor_bn=foreign * f["visitor"] / 1000,
+            rights_bn=rights,
+            overseas_units=rights * 1e9 / f["royalty"],
+            signal=signal,
+            rights_ratio=rights / parent["sold_bn"] if parent["sold_bn"] else 0,
+        )
+    return family, public, rows, activities, next_signals

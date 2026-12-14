@@ -23,7 +23,8 @@ def run(
     automation=0.32,
     rail=None,
     import_cap_m=None,
-    opening_reserves_m=None
+    opening_reserves_m=None,
+    population=None,
 ):
     require(plan in PLANS and future in FUTURES, "unknown plan or future")
     base = Data.independent(rail)
@@ -49,6 +50,11 @@ def run(
     )
     data = configure(prepare(base, "reference", changes, paths, mix), "model", rights)
     data.p["national"] = DESIGN | {"shock": shock}
+    if population is not None:
+        from iraq.life.catalogue import cohorts
+
+        series = cohorts(population, data.a["census"]["ages"])
+        data.p["national"]["cohorts"] = series
     data.validate()
     options = dict(
         funded=True,

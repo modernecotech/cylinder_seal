@@ -9,6 +9,7 @@ from pathlib import Path
 
 from iraq import DESIGN, FUTURES, PLANS, run
 from iraq import possibilities
+from iraq.life import publish
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output" / "iraq"
@@ -62,7 +63,12 @@ def write_csv(path, rows):
 def render(folder, cases):
     experiment = possibilities.report(folder, write_csv)
     content = json.dumps(
-        {"design": DESIGN, "runs": cases, "experiment": experiment},
+        {
+            "design": DESIGN,
+            "runs": cases,
+            "experiment": experiment,
+            "life": publish.build(folder, write_csv),
+        },
         ensure_ascii=False,
         separators=(",", ":"),
         allow_nan=False,
@@ -70,6 +76,9 @@ def render(folder, cases):
     template = (HERE / "reader.html").read_text(encoding="utf-8")
     template = template.replace(
         "__EXPERIMENT__", (HERE / "purpose.html").read_text(encoding="utf-8")
+    )
+    template = template.replace(
+        "__LIFE__", (HERE / "life" / "reader.html").read_text(encoding="utf-8")
     )
     (folder / "index.html").write_text(
         template.replace("__RESULTS__", content.replace("<", "\\u003c")), encoding="utf-8"
@@ -98,7 +107,15 @@ def build(jobs, folder=OUTPUT):
     render(folder, cases)
     manifest = {
         name: sha256((folder / name).read_bytes()).hexdigest()
-        for name in ("index.html", "annual.csv", "orders.csv", "possibilities.csv")
+        for name in (
+            "index.html",
+            "annual.csv",
+            "orders.csv",
+            "possibilities.csv",
+            "domestic.csv",
+            "matched.csv",
+            "national.json",
+        )
     }
     (folder / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{len(grid)} paths, {len(annual)} annual or infeasible records, {len(orders)} bids")

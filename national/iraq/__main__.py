@@ -6,7 +6,7 @@ from pathlib import Path
 
 from iraq import PLANS, FUTURES, run
 from iraq.report import build, write_csv
-from iraq import possibilities
+from iraq import possibilities, life
 from engine.opening import RailOrder
 
 
@@ -21,7 +21,16 @@ def main(args=None):
         default=None,
         help="trace a 25-year test of work, trade and claims on output",
     )
-    parser.add_argument("--terms", type=Path, help="JSON parameters for --purpose")
+    parser.add_argument("--terms", type=Path, help="JSON parameters for --economy or --purpose")
+    parser.add_argument(
+        "--economy",
+        action="store_true",
+        default=None,
+        help="trace national uses, industries, foreign costs and matched monthly services",
+    )
+    parser.add_argument(
+        "--population", choices=life.PATHS, help="population and household path for --economy"
+    )
     parser.add_argument("--plan", choices=PLANS)
     parser.add_argument("--future", choices=FUTURES)
     parser.add_argument("--year", type=int, choices=range(2027, 2052), metavar="2027–2051")
@@ -38,6 +47,40 @@ def main(args=None):
     a = parser.parse_args(args)
     if a.jobs < 1:
         parser.error("jobs must be positive")
+    if a.out and a.out.exists():
+        parser.error("--out must name a new directory")
+    if a.economy or a.population:
+        if a.purpose or a.rail is not None or a.year == 2051:
+            parser.error("the economy comparison uses 2027–2050, with no compulsory rail order")
+        try:
+            terms = json.loads(a.terms.read_text()) if a.terms else {}
+            if not isinstance(terms, dict):
+                parser.error("expected a national terms object")
+            for key in ("population", "plan", "future", "rights", "ownership", "automation"):
+                if getattr(a, key) is not None:
+                    terms[key] = getattr(a, key)
+            result = life.compare(**terms)
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            parser.error(str(e))
+        if a.out:
+            a.out.mkdir(parents=True, exist_ok=False)
+            for table, rows in result.items():
+                if rows:
+                    write_csv(a.out / (table + ".csv"), rows)
+            (a.out / "terms.json").write_text(json.dumps(terms, allow_nan=False, indent=2) + "\n")
+        i = (a.year or 2050) - 2026
+        matched = result["programme_annual"][i - 1]
+        print(
+            json.dumps(
+                {
+                    "domestic": result["national"][i],
+                    "programme": {k: matched[k] for k in life.PROGRAMME_FIELDS},
+                },
+                allow_nan=False,
+                indent=2,
+            )
+        )
+        return
     if a.purpose or a.terms:
         if any(
             x is not None

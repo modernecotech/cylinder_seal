@@ -101,7 +101,7 @@
     }
   }
 </style>
-<main id="purpose">
+<main id="purpose" hidden>
   <div class="intro">
     <b>One community · 100 people · 25 years</b>
     <h2>Could everyone secure the essentials with 20% of the work?</h2>
@@ -198,14 +198,13 @@
       for (const [key, item] of Object.entries(data)) $(id).add(new Option(item.label, key));
     }
     $("subscription").value = "common";
-    function choose(show) {
-      $("testView").setAttribute("aria-pressed", show);
-      $("iraqView").setAttribute("aria-pressed", !show);
-      $("purpose").hidden = !show;
-      $("programmes").hidden = show;
-    }
-    $("testView").onclick = () => choose(true);
-    $("iraqView").onclick = () => choose(false);
+    const views={testView:"purpose",iraqView:"programmes",lifeView:"life"};
+    for(const key in views) $(key).onclick=()=>{
+      for(const [button,content] of Object.entries(views)){
+        $(button).setAttribute("aria-pressed",button===key);
+        $(content).hidden=button!==key;
+      }
+    };
     function grid(head, rows, selected) {
       return (
         '<div class="scroll"><table><thead><tr>' +

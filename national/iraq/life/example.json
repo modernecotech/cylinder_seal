@@ -1,0 +1,45 @@
+{
+  "population": "fall1",
+  "changes": {
+    "resizeServices": 1,
+    "outputPerMetre": 2500
+  },
+  "proposals": [
+    {
+      "name": "Precision irrigation controls",
+      "destination": "Trial market",
+      "factory": true,
+      "discovery": 2030,
+      "year": 2033,
+      "qualified": true,
+      "capital": 1.8,
+      "inputs": 0.22,
+      "pool": 4,
+      "reach": 0.45,
+      "cost": 1.05,
+      "gain": 0.035
+    }
+  ],
+  "plants": [
+    {
+      "resource": "Limestone",
+      "year": 2029,
+      "lead": 2,
+      "life": 10,
+      "capital_bn": 0.01,
+      "capacity": 100000,
+      "supply_after_reserve": 80000,
+      "yield_fraction": 0.8,
+      "qualified": true,
+      "imported": 100,
+      "local": 200,
+      "repair": 50,
+      "foreign_share": 0.25,
+      "offers": {
+        "asset": 1200,
+        "use": 1300,
+        "export": 1400
+      }
+    }
+  ]
+}

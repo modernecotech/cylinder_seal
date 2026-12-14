@@ -97,6 +97,8 @@ def payoffs(d, case, pop, young, changes, benefits, worker, citizen):
     p = d.p
     h = d.a["household"]
     size = h["people_per_household"]
+    if "cohorts" in p.get("national", {}):
+        size = p["national"]["cohorts"][case["year"]]["household_size"]
     annual = h["monthly_income_iqd_person"] * 12 / d.fx
     outlay = h["monthly_spending_iqd_person"] * 12 / d.fx
 

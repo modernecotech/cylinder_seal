@@ -167,7 +167,9 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             state["chain"] = Chain(rule)
             output["chain"] = []
         output["funding"] = []
-    for age in range(p["years"]):
+    # Matched demographic runs stop at the last supplied population year.
+    cohorts = p.get("national", {}).get("cohorts")
+    for age in range(len(cohorts) if cohorts else p["years"]):
         year = age + p["start"]
 
         def save(name, row, year=year):
@@ -195,7 +197,13 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         # Scale public remittances separately from national crude sales. Apply once to the level.
         case["remittance"] = d.receipt_factor if shock and case["receipt_test"] else 1
         ages = state["ages"]
-        if age:
+        if cohorts:
+            entry = cohorts[year]
+            ages = state["ages"] = entry["ages"]
+            demo = dict(births=entry["births_proxy"], deaths=entry["deaths_proxy"],
+                        migration=entry["net_migration"], population_residual=entry["residual"],
+                        households_m=entry["households_m"], household_size=entry["household_size"])
+        elif age:
             ages, demo = advance(ages, case)
             state["ages"] = ages
         else:

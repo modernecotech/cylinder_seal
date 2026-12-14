@@ -1,0 +1,258 @@
+"""Product markets with distinct orders, repeat sales and paid capacity."""
+
+from collections import defaultdict
+from math import inf
+from .catalogue import PRODUCTS, FORMATS, check, mix, N
+
+
+def progress(t):
+    # Retirement of legacy receipts and the old comparison paths only.
+    milestones = [
+        (0, 12.9),
+        (1, 12.9),
+        (4, 40),
+        (9, 130),
+        (14, 325),
+        (19, 620),
+        (24, 1000),
+        (28, 1304),
+    ]
+    for (start, x), (end, y) in zip(milestones, milestones[1:]):
+        if t <= end:
+            return (mix(x, y, (t - start) / (end - start)) - 12.9) / (1000 - 12.9)
+    raise ValueError("Outside planning horizon")
+
+
+def eligible(p, s):
+    if p.small and s["group"] == "additional":
+        return 0
+    return {"excluded": 0, "space": p.space, "access": p.access}.get(s["eligibility"], 1)
+
+
+def market(p, s, t, lead, previous, support, signal):
+    year = 2026 + t
+    start = max(2029, s["year"] - lead, s.get("discovery", 2027))
+    reach = max(0, min(1, (year - start + 1) / (2051 - start)))
+    ratio = (
+        s["cost"]
+        * ((1 - s["gain"] - p.edge / 100 * min(1, p.robot / 10)) / (1 - p.rival / 100)) ** t
+    )
+    adjustment = 1 - min(t / N, 1) * p.ai / 100 if s["ai"] else 1
+    pool = (
+        s["pool"]
+        * p.orders
+        / 100
+        * (1 + p.marketGrowth / 100) ** (year - 2050)
+        * adjustment
+        * eligible(p, s)
+    )
+    physical = {
+        "visitors": p.visitor * 1.5,
+        "patients": p.medical * 6.5 * p.access if year >= 2035 else 0,
+        "food": p.food * 4,
+    }.get(s.get("limit"), inf)
+    usable = pool if reach and physical > 0 else 0
+    channels = support * p.channel / 100
+    service = support * p.service / 100
+    terms = support * p.terms / 100 if s["terms"] else 0
+    effective = ratio / (1 - p.reaction / 100)
+    competitive = min(1, max(0, (1.18 - effective) / 0.28))
+    effect = p.uplift / 100
+    loyalty = max(
+        0,
+        min(0.95, s["loyalty"] + effect * (0.16 * service + 0.035 * terms) + 0.2 * (1 - effective)),
+    ) * (0.35 + 0.65 * competitive)
+    repeat = min(previous * loyalty, usable, physical)
+    contested = (usable - repeat) * p.contest / 100
+    reached = contested * min(1, reach * s["reach"] * signal * (1 + 1.75 * channels * effect))
+    bid = reached * min(1, 0.6 + effect * (0.12 * service + 0.08 * channels))
+    win = (
+        max(0, min(0.85, 0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1 - effective)))
+        * competitive
+    )
+    won = bid * win
+    demand = min(physical, repeat + won)
+    if not p.open:
+        phase = progress(t)
+        weight = {"initial": p.sales / 1000, "additional": p.plus / 500}.get(s["group"], 1)
+        ceiling = mix(
+            s["initial"],
+            s["reference"] * weight,
+            phase * (1 if s["group"] == "initial" else 0.85 + 0.15 * min(1, phase)),
+        )
+        demand = min(ceiling, demand)
+    return dict(
+        demand_bn=demand,
+        repeat_bn=min(demand, repeat),
+        contested_bn=contested,
+        reached_bn=reached,
+        bids_bn=bid,
+        won_bn=won,
+        relative_cost=effective,
+        channels=channels,
+        service=service,
+        terms=terms,
+    )
+
+
+def register(proposals):
+    products = {s["name"]: s for s in PRODUCTS}
+    if not isinstance(proposals, list):
+        raise ValueError("Expected a list of markets")
+    names = {n.casefold() for n in products}
+    for q in proposals:
+        fields = {
+            "name",
+            "destination",
+            "discovery",
+            "year",
+            "qualified",
+            "capital",
+            "inputs",
+            "pool",
+            "reach",
+            "cost",
+            "gain",
+            "reference",
+            "factory",
+        }
+        required = fields - {"reference", "factory"}
+        if not isinstance(q, dict) or q.keys() - fields or not required <= q.keys():
+            raise ValueError("Incomplete or unknown product terms")
+        if type(q.get("factory", True)) is not bool:
+            raise ValueError("Specify whether the offer uses shared factory space")
+        for key in ("name", "destination"):
+            if not isinstance(q[key], str) or not q[key].strip() or q[key].strip()[0] in "=+-@":
+                raise ValueError("Expected a product and destination")
+        name = q["name"].strip() + " · " + q["destination"].strip()
+        if name.casefold() in names or type(q["qualified"]) is not bool:
+            raise ValueError("Repeated market or missing qualification")
+        names.add(name.casefold())
+        for k, lo, hi in (
+            ("year", 2029, 2050),
+            ("discovery", 2027, 2050),
+            ("capital", 0.01, 50),
+            ("inputs", 0, 0.9),
+            ("reach", 0, 1),
+            ("pool", 0, 1e8),
+            ("cost", 0.1, 5),
+            ("gain", 0, 0.2),
+        ):
+            check(q[k], k, lo, hi, integer=k in ("year", "discovery"))
+        products[name] = q | dict(
+            name=name,
+            reference=check(q.get("reference", 0), "reference"),
+            initial=0,
+            group="proposal",
+            factory=q.get("factory", True),
+            eligibility="ordinary" if q["qualified"] else "excluded",
+            loyalty=0.58,
+            ai=False,
+            terms=True,
+        )
+    return products
+
+
+class Trade:
+    def __init__(self, p, proposals):
+        self.p = p
+        self.products = register(proposals)
+        self.level = {k: s["initial"] for k, s in self.products.items()}
+        self.previous = defaultdict(float)
+        self.queue = defaultdict(float)
+        self.signals = defaultdict(lambda: 1.0)
+        for f in FORMATS:
+            self.signals[f["parent"]] -= f["share"]
+
+    def sell(self, t, available, trial, factory_limit):
+        p = self.p
+        fixed = {}
+        backing = 0
+        lead = p.lead if trial >= 1 - 1e-8 else 0
+        for k, s in self.products.items():
+            self.level[k] += self.queue[k, t]
+            fixed[k] = (
+                self.level[k]
+                * (0.012 * p.channel + 0.008 * p.service + (0.002 * p.terms if s["terms"] else 0))
+                / 100
+            )
+            if self.level[k]:
+                ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k])
+                backing += min(self.level[k], ordinary["repeat_bn"])
+        charge = sum(fixed.values())
+        self.scale = min(1, (available + 0.10 * backing) / charge) if charge else 1
+        flows = {}
+        requested = {}
+        for k, s in self.products.items():
+            level = self.level[k]
+            m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k])
+            requested[k] = min(level, m["demand_bn"])
+            flows[k] = m
+        combined = sum(v for k, v in requested.items() if self.products[k].get("factory"))
+        share = min(1, factory_limit / combined) if combined else 1
+        for k, s in self.products.items():
+            level = self.level[k]
+            m = flows[k]
+            sold = requested[k] * (share if s.get("factory") else 1)
+            repeat = min(sold, m["repeat_bn"])
+            fresh = sold - repeat
+            fees = (
+                fixed[k] * self.scale
+                + 0.03 * m["channels"] * fresh
+                + sold * (0.01 * m["service"] + 0.015 * m["terms"])
+            )
+            flows[k] = m | dict(
+                product=k,
+                capacity_bn=level,
+                sold_bn=sold,
+                new_bn=fresh,
+                repeat_bn=repeat,
+                blocked_by_space_bn=requested[k] - sold,
+                fees_bn=fees,
+                commissioned_bn=self.queue[k, t],
+                investment_bn=0,
+            )
+            self.previous[k] = sold
+        return flows
+
+    def invest(self, t, flows, funds, trial, coverage):
+        p = self.p
+        asks = {}
+        score = {}
+        for k, s in self.products.items():
+            v = flows[k]
+            prior, capacity, forecast = v["sold_bn"], self.level[k], 0
+            if t and eligible(p, s) and t + 2026 >= s.get("discovery", 2027):
+                for j in range(1, p.lag + 1):
+                    capacity += self.queue[k, t + j]
+                    forecast = market(
+                        p,
+                        s,
+                        t + j,
+                        p.lead if trial >= 1 - 1e-8 else 0,
+                        prior,
+                        self.scale,
+                        self.signals[k],
+                    )["demand_bn"]
+                    prior = min(forecast, capacity)
+            asks[k] = max(0, forecast - capacity) * s["capital"]
+            score[k] = (
+                1 - s["inputs"] - 0.02 * v["channels"] - 0.018 * v["service"] - 0.017 * v["terms"]
+            ) / s["capital"]
+            v["requested_bn"] = asks[k]
+            self.level[k] *= 1 - 0.05 * (1 - coverage)
+        requested = sum(asks.values())
+        limit = min(funds, requested)
+        if not limit:
+            return 0
+        paid = {k: x * limit / requested * (0.5 if p.rank else 1) for k, x in asks.items()}
+        if p.rank:
+            left = limit / 2
+            for k in sorted(asks, key=score.get, reverse=True):
+                part = min(left, asks[k] - paid[k])
+                paid[k] += part
+                left -= part
+        for k, value in paid.items():
+            flows[k]["investment_bn"] = value
+            self.queue[k, t + p.lag] += value / self.products[k]["capital"]
+        return limit

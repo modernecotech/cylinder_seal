@@ -1,0 +1,690 @@
+<style>
+  #life {
+    padding: 24px 0 60px;
+  }
+  #life nav {
+    grid-template-columns: 1.5fr 1.4fr 1fr;
+    margin: 16px 0;
+    align-items: end;
+  }
+  #life select {
+    font-weight: 500;
+  }
+  #life h2 {
+    margin: 0.2em 0 0.45em;
+  }
+  #life .scroll table {
+    min-width: 580px;
+  }
+  #life .scroll td:first-child {
+    white-space: normal;
+    min-width: 140px;
+  }
+  #life .chosen {
+    font-weight: 600;
+  }
+  #life .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  #life .legend span:before {
+    display: inline-block;
+    content: "";
+    width: 20px;
+    height: 3px;
+    background: #0d746b;
+    vertical-align: middle;
+    margin: 0 6px 2px 0;
+  }
+  #life .legend span + span:before {
+    background: #ad6a2c;
+  }
+  #life .grid article {
+    margin: 0;
+  }
+  #life .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 18px 0;
+  }
+  #life a {
+    color: #11564f;
+    text-underline-offset: 3px;
+  }
+  #life .jump a {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  #life .two {
+    margin: 16px 0;
+  }
+  #life .two section {
+    min-width: 0;
+  }
+  #life .two table {
+    min-width: 360px;
+  }
+  #life .eyeline {
+    font-size: 14px;
+    color: #76511e;
+  }
+  #life .cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #life .cap label {
+    min-width: min(285px, 100%);
+  }
+  #life .asset {
+    border-left: 3px solid #16635d;
+    background: #f0f6f3;
+    padding: 14px 16px;
+    margin: 15px 0 0;
+  }
+  #life .asset p {
+    max-width: 900px;
+  }
+  #life label input[type="search"] {
+    font: 400 15px system-ui;
+    line-height: 1.3;
+  }
+  #life button {
+    font-size: 14px;
+  }
+  #life h3 {
+    font-size: 16px;
+    margin: 15px 0 4px;
+  }
+  #life .path {
+    border: 0;
+    margin: 0;
+    padding: 6px 2px;
+    background: none;
+    color: #12635f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 14px;
+    text-align: left;
+  }
+  #life .notice {
+    color: #76370b;
+    background: #ffebd7;
+    padding: 14px;
+    border-left: 4px solid #c06415;
+  }
+  #life .inputs {
+    max-width: 880px;
+  }
+  @media (max-width: 880px) {
+    #life nav {
+      grid-template-columns: 1fr 1fr;
+    }
+    #life nav label:last-child {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 580px) {
+    #life nav {
+      grid-template-columns: 1fr;
+    }
+    #life strong {
+      font-size: 1.85rem;
+    }
+    #life .two table {
+      min-width: 300px;
+    }
+  }
+</style>
+<main id="life">
+  <b>Population, households and productive capacity</b>
+  <h2>How do household choices shape what Iraq needs to build?</h2>
+  <p class="inputs">
+    Compare demand for homes, schools and care with what investment can deliver. Follow the money into
+    production, household use and cultural life. All paths start with the same synthetic 2026 economy. They
+    are planning sensitivities.
+  </p>
+  <nav id="nationalSettings" aria-label="Domestic comparison">
+    <label>Population and households<select id="populationCase"></select></label>
+    <label>Economic conditions<select id="economicCase"></select></label>
+    <label
+      >Year <output id="lifeDate" for="lifeYear"></output
+      ><input type="range" min="2027" max="2050" value="2050" id="lifeYear"
+    /></label>
+  </nav>
+  <div id="lifeTop" aria-live="polite"></div>
+  <div class="jump">
+    <a href="#demog">People &amp; homes</a><a href="#buildings">Investment</a
+    ><a href="#householdUses">Domestic life</a><a href="#materials">Resource atlas</a
+    ><a href="#markets">Trade</a><a href="#balance">Accounts</a>
+  </div>
+  <div id="demog"></div>
+  <section id="economicEffects"></section>
+  <section id="buildings"></section>
+  <section id="householdUses"></section>
+  <section id="materials">
+    <div class="cap">
+      <div>
+        <b>04 / Local suppliers</b>
+        <h2>What could Iraq make locally?</h2>
+      </div>
+      <label
+        >Search materials and uses<input
+          id="materialSearch"
+          type="search"
+          placeholder="Try silica or packaging"
+      /></label>
+    </div>
+    <p>
+      All 75 entries need evidence of usable supply, finished yield and demand. Select one to see where it
+      could enter production. The three bills can overlap with other material proposals. Never add them across
+      entries.
+    </p>
+    <details>
+      <summary>Which purchases warrant investigation this year?</summary>
+      <p class="sub">
+        Each buyer appears once. Select a possible input to check the evidence. The largest bills may have
+        little potential for local production.
+      </p>
+      <div id="candidates"></div>
+    </details>
+    <label>Resource<select id="materialChoice"></select></label>
+    <div id="route" aria-live="polite"></div>
+  </section>
+  <section id="markets">
+    <div class="cap">
+      <div>
+        <b>05 / Markets abroad</b>
+        <h2>Which products earn foreign currency?</h2>
+      </div>
+      <label
+        >Find a product<input id="productSearch" type="search" placeholder="Try cooling or film"
+      /></label>
+    </div>
+    <div id="offers"></div>
+  </section>
+  <section id="balance"></section>
+  <div class="cap">
+    <button id="downloadInputs">Download selected terms</button
+    ><button id="lifeExport">Download annual accounts CSV</button>
+  </div>
+  <p class="sub">
+    Reproduce these inputs with <code>python3 -B national --economy --terms iraq-terms.json</code>. Household
+    size and annual birth counts are separate assumptions. Complete settings are available in the national
+    input catalogue.
+  </p>
+</main>
+<script>
+  (() => {
+    const { paths, design, experiments, works, formats, products, atlas, links, programmes } = model.life;
+    const path = $("populationCase"),
+      test = $("economicCase"),
+      year = $("lifeYear");
+    for (const [k, s] of Object.entries(design.paths)) path.add(new Option(s.label.replace("¹", ""), k));
+    for (const [k, s] of Object.entries(experiments)) test.add(new Option(s.label, k));
+    path.value = "fall1";
+    const value = (v, d = 2) => (v == null ? "Unknown" : number(v, d));
+    const bn = (v) => (v == null ? "—" : "$" + number(v, 2) + "bn");
+    const per = (v) => "$" + number(v, 0);
+    const people = (v) => number(v, 2) + "m";
+    const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const list = (heads, rows, cls = "") =>
+      '<div class="scroll"><table class="' +
+      cls +
+      '"><thead><tr>' +
+      heads.map((h) => '<th scope="col">' + h + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      rows.map((r) => "<tr>" + r.map((x) => "<td>" + x + "</td>").join("") + "</tr>").join("") +
+      "</tbody></table></div>";
+    const make = (id, v) => ($(id).innerHTML = v);
+    const i = () => +year.value - 2026;
+    const series = (k = path.value) => paths[k + "/" + test.value];
+    const current = () => series()[i()];
+    function plot(key, mult = 1) {
+      const sets = [series(), series("medium")];
+      const high = Math.max(1, ...sets.flatMap((rows) => rows.map((r) => r.annual[key] * mult))) * 1.06;
+      const X = (j) => 40 + 18 * j,
+        Y = (n) => 154 - (135 * n) / high;
+      let svg = '<svg viewBox="0 0 501 188" role="img" aria-label="' + key + ' by year">';
+      for (const n of [0, high / 2, high])
+        svg +=
+          '<path stroke="#cfdad8" d="M40 ' +
+          Y(n) +
+          ' H472"/><text x="32" y="' +
+          (Y(n) + 4) +
+          '" text-anchor="end" font-size="12">' +
+          value(n, 1) +
+          "</text>";
+      for (const j of [0, 4, 9, 14, 19, 24])
+        svg += '<text x="' + X(j) + '" y="178" text-anchor="middle" font-size="12">' + (2026 + j) + "</text>";
+      for (const [idx, set] of sets.entries())
+        svg +=
+          '<polyline fill="none" stroke="' +
+          (idx ? "#ad6a2c" : "#0d746b") +
+          '" stroke-dasharray="' +
+          (idx ? "6 4" : "none") +
+          '" stroke-width="3" points="' +
+          set.map((x, j) => X(j) + "," + Y(x.annual[key] * mult)).join(" ") +
+          '"/>';
+      return (
+        svg +
+        '<circle fill="#11383b" r="4" cx="' +
+        X(i()) +
+        '" cy="' +
+        Y(current().annual[key] * mult) +
+        '"/></svg>'
+      );
+    }
+    function draw() {
+      const record = current(),
+        y = record.annual,
+        ref = series("medium")[i()].annual;
+      const m = programmes.find((r) => r.population_case === path.value && r.year === y.year);
+      const input = design.paths[path.value],
+        through = series().slice(1, i() + 1);
+      const sumKey = (k) => through.reduce((n, r) => n + r.annual[k], 0);
+      $("lifeDate").value = y.year;
+      const change = experiments[test.value].changes;
+      const hint =
+        (change.resizeServices
+          ? "Service targets follow assumed age groups, population and household counts. "
+          : "") +
+        (change.outputPerMetre
+          ? "Factories share a test limit of $2,500 a year per operational square metre. This year " +
+            bn(y.blocked_by_space_bn) +
+            " of potential orders lack space. "
+          : "") +
+        (change.operatingCoverage
+          ? "Only 70% of new non-housing assets can operate. The implied operating gap is " +
+            bn(y.operations_gap_bn) +
+            ". "
+          : "") +
+        (test.value === "ambition" ? "This case replays the supplied population tables. " : "");
+      make(
+        "lifeTop",
+        (hint ? '<p class="sub">' + hint + "</p>" : "") +
+          (y.first_shortfall
+            ? '<p class="notice">First shortfall in ' +
+              y.first_shortfall +
+              ". Later figures show a conditional stress path. Renewal or protected consumption fell short. No automatic borrowing is assumed.</p>"
+            : "") +
+          '<div class="grid">' +
+          card(
+            "Residents · " + y.year,
+            people(y.residents_m),
+            people(y.households_m) + " households at " + value(y.household_size) + " people per home.",
+          ) +
+          card(
+            "Combined use per resident",
+            per(y.annual_combined_use_per_resident_usd),
+            per(y.annual_household_use_per_resident_usd) +
+              " in household use and " +
+              per((y.public_bn * 1000) / y.residents_m) +
+              " in public services. Annual 2024 USD.",
+          ) +
+          card(
+            "New homes completed",
+            people(y.new_homes_completed_cumulative / 1e6),
+            people(y.restored_homes / 1e6) +
+              " restored separately. " +
+              people(y.remaining_gap / 1e6) +
+              " adequate homes still missing.",
+          ) +
+          "</div>",
+      );
+      const effects = Object.entries(experiments).map(([key, scenario]) => {
+        const r = paths[path.value + "/" + key][i()].annual;
+        const select =
+          '<button class="path" data-condition="' + key + '">' + esc(scenario.label) + "</button>";
+        const gap = r.first_shortfall;
+        return [
+          select,
+          gap ? "Shortfall in " + gap : per(r.annual_combined_use_per_resident_usd),
+          gap ? "Conditional" : people(r.remaining_gap / 1e6),
+          gap ? "Conditional" : bn(r.domestic_leisure_bn),
+          gap ? "Conditional" : bn(r.net_exports_bn),
+        ];
+      });
+      make(
+        "economicEffects",
+        "<h2>What changes for the same population?</h2><p>Compare " +
+          y.year +
+          " under the same household path. Start with investment ambition, then change one condition. The first two rows combine service demand and factory space. They differ only in operating capacity.</p>" +
+          list(
+            [
+              "Choose conditions",
+              "Use / person",
+              "Homes missing",
+              "Local activities",
+              "Exports after costs¹",
+            ],
+            effects,
+          ) +
+          '<p class="sub">¹ Excludes crude. Imported production inputs and selling costs have been deducted. Activity spending is part of household and public use.</p>',
+      );
+      $("economicEffects")
+        .querySelector('[data-condition="' + test.value + '"]')
+        .closest("tr")
+        .classList.add("chosen");
+      const choices = Object.entries(design.paths).map(([k, v]) => {
+        const x = series(k)[i()].annual;
+        return [
+          '<button class="path" data-select="' + k + '">' + esc(v.label.replace("¹", "")) + "</button>",
+          people(x.residents_m),
+          value(x.household_size),
+          people(x.new_homes_completed_cumulative / 1e6),
+          value(x.school_buildings_added_cumulative, 0),
+          x.first_shortfall ? "Conditional" : per(x.annual_combined_use_per_resident_usd),
+        ];
+      });
+      make(
+        "demog",
+        "<section><b>01 / Population sensitivity</b><h2>Population and housing need can move in different directions</h2>" +
+          '<div class="legend sub"><span>Selected path</span><span>Earlier medium endpoint</span></div><div class="two"><div><h3>Residents · millions</h3>' +
+          plot("residents_m") +
+          "</div><div><h3>New homes completed · millions</h3>" +
+          plot("new_homes_completed_cumulative", 1e-6) +
+          "</div></div>" +
+          "<p>" +
+          (input.flow
+            ? "Births " +
+              value(y.births_proxy, 0) +
+              " · deaths " +
+              value(y.deaths_proxy, 0) +
+              " · net migration " +
+              value(y.net_migration, 0) +
+              ". Annual counts are scenarios starting from 2024 registration proxies."
+            : "This path interpolates a population endpoint. Births, deaths and migration are unspecified.") +
+          "</p>" +
+          '<p class="sub">Use roughly 60–67 million as a 2050 planning range. The earlier medium endpoint of 73.77 million is retained for comparison. To isolate household formation, compare smaller and larger households. Both have births falling 1% a year.</p>' +
+          list(
+            ["Select a case", "Residents", "People / home", "New homes", "New schools", "Use / person"],
+            choices,
+          ) +
+          '<div class="asset"><b>Holding output for use constant</b><p>If the economy supplied the earlier medium case’s ' +
+          bn(ref.annual_real_consumption_bn) +
+          " of combined use, this population would receive an average of " +
+          per((ref.annual_real_consumption_bn * 1000) / y.residents_m) +
+          " per resident. The selected path also changes investment and production. Neither average establishes household access.</p></div></section>",
+      );
+      $("demog")
+        .querySelector('[data-select="' + path.value + '"]')
+        .closest("tr")
+        .classList.add("chosen");
+      make(
+        "buildings",
+        "<b>02 / Building and maintaining assets</b><h2>Which investments are already in service?</h2><p>Through " +
+          y.year +
+          ", " +
+          bn(sumKey("annual_building_works_bn")) +
+          " of construction sits inside " +
+          bn(sumKey("investment_bn")) +
+          " of fixed investment. These are cumulative flows. This year’s operating cost estimate for named assets is " +
+          bn(y.operations_screen_bn) +
+          ". Staffing and operating funds still require evidence.</p>" +
+          list(
+            [
+              "Asset",
+              "Unit",
+              "Paid this year",
+              "Starts",
+              "Ready this year",
+              "Built since 2027",
+              "Operational",
+            ],
+            works.slice(0, 18).map((w, j) => {
+              const [s, d, c, b, o] = record.assets[j];
+              return [esc(w.name), esc(w.unit), bn(b), value(s, 0), value(d, 0), value(c, 0), value(o, 0)];
+            }),
+          ) +
+          '<p class="sub">A site contributes only after commissioning. Housing stock loses ' +
+          number(y.retired_homes, 0) +
+          " homes this year. Restorations count once. Occupied home upgrades add no homes. Schools follow an age proxy when services scale to needs or when you select fewer school starts.</p>",
+      );
+      make(
+        "householdUses",
+        "<b>03 / Household and public use</b><h2>What could residents afford and enjoy?</h2>" +
+          "<p>Households use " +
+          bn(y.household_bn) +
+          " and public services use " +
+          bn(y.public_bn) +
+          ". These shares are assumed. The separate monthly programme below tests affordability and funding under the same population.</p>" +
+          "<details><summary>Explore ten household and five public spending categories</summary>" +
+          list(
+            ["Payer", "Use", "Annual", "Per resident"],
+            [...design.householdTypes, ...design.civicTypes].map((name, j) => [
+              j < design.householdTypes.length ? "Household" : "Public",
+              esc(name),
+              bn(record.uses[j]),
+              per((record.uses[j] * 1000) / y.residents_m),
+            ]),
+          ) +
+          "</details>" +
+          '<div class="asset"><b>Matched monthly programme · integrated investment</b><p>' +
+          people(m.children / 1e6) +
+          " children and " +
+          people(m.older / 1e6) +
+          " older residents under a broad age proxy. Public service payments cover " +
+          pct(m.service_funded) +
+          " of the model requirement. Cash after the basket in the lower-income group is " +
+          money(m.low_margin) +
+          ' per person.</p><p class="sub">The programme uses its own budget, price base and employment rules. Only demographic assumptions are shared. Joint service access is unknown. Changing annual investment conditions leaves this comparator fixed.</p></div>' +
+          "<h3>Culture, sport and entertainment</h3><p>Resident spending, visitor spending and licensing receipts are already included in domestic use, tourism and parent exports. Venues need both capital and an audience.</p>" +
+          list(
+            [
+              "Activity",
+              "Resident uses, m",
+              "Visitor uses, m",
+              "Local use",
+              "Visitor receipts",
+              "Overseas rights",
+            ],
+            formats.map((f, j) => {
+              const [home, guests, h, p, v, r] = record.leisure[j];
+              return [
+                '<details style="padding:6px;margin:0;border:0"><summary>' +
+                  esc(f.name) +
+                  "</summary><p>" +
+                  esc(f.description) +
+                  "</p><p>" +
+                  esc(f.offer) +
+                  "</p></details>",
+                value(home),
+                value(guests),
+                bn(h + p),
+                bn(v),
+                bn(r),
+              ];
+            }),
+          ),
+      );
+      make(
+        "balance",
+        "<b>06 / Annual accounts · " +
+          y.year +
+          '</b><h2>Where does the value come from?</h2><div class="two">' +
+          list(
+            ["Final uses", "Annual"],
+            [
+              ["Households", bn(y.household_bn)],
+              ["Public services", bn(y.public_bn)],
+              ["Inventories", bn(y.inventory_bn)],
+              ["Fixed investment", bn(y.investment_bn)],
+              ["Net trade", bn(y.trade_bn)],
+              ["Real GDP", bn(y.annual_real_gdp_bn)],
+            ],
+          ) +
+          list(
+            ["Trade", "Annual"],
+            [
+              ["Beyond crude", bn(y.exports_bn)],
+              ["Imported inputs", bn(y.inputs_bn)],
+              ["Selling & support", bn(y.fees_bn)],
+              ["After foreign costs", bn(y.net_exports_bn)],
+              ["Crude receipts", bn(y.oil_bn)],
+              ["All imports", bn(y.imports_bn)],
+            ],
+          ) +
+          "</div>" +
+          '<p class="sub">Construction is a component of capital spending. The operating remainder excludes equipment purchases, finance and payments to owners abroad. It cannot be distributed automatically. No result certifies geological supply, full fiscal feasibility or individual enjoyment.</p>',
+      );
+      material();
+      candidates();
+      offers();
+    }
+    function candidates() {
+      const buyers = new Map();
+      atlas.forEach((r, index) => {
+        const parent = r.existing_export_parent;
+        const { asset, use } = links[parent];
+        const names = [works.find((w) => w.id === asset).name, use, parent];
+        current().screens[parent].forEach((bill, j) => {
+          if (bill <= 0) return;
+          const key = j + "/" + names[j];
+          if (!buyers.has(key)) buyers.set(key, { name: names[j], bill, inputs: [] });
+          buyers
+            .get(key)
+            .inputs.push(
+              '<button class="path" data-resource="' + index + '">' + esc(r.resource) + "</button>",
+            );
+        });
+      });
+      const rows = [...buyers.values()].sort((a, b) => b.bill - a.bill);
+      make(
+        "candidates",
+        rows.length
+          ? list(
+              ["Buyer", "Import bill", "Possible inputs"],
+              rows.map((row) => [esc(row.name), bn(row.bill), row.inputs.join("")]),
+            )
+          : "<p>No purchases observed.</p>",
+      );
+    }
+    $("candidates").onclick = (event) => {
+      const index = event.target.dataset.resource;
+      if (index === undefined) return;
+      $("materialSearch").value = "";
+      filter();
+      $("materialChoice").value = index;
+      material();
+      $("materialChoice").focus();
+      $("route").scrollIntoView({ block: "center" });
+    };
+    function material() {
+      const r = atlas[+$("materialChoice").value];
+      if (!r || !$("materialChoice").options.length) {
+        make("route", "<p>No material matches this search.</p>");
+        return;
+      }
+      const k = r.existing_export_parent,
+        [a, h, e] = current().screens[k],
+        target = links[k];
+      make(
+        "route",
+        '<div class="asset"><b>' +
+          esc(r.evidence) +
+          "</b><h3>" +
+          esc(r.resource) +
+          " · " +
+          esc(r.location_or_audit) +
+          "</h3><p>" +
+          esc(r.local_processing) +
+          ". " +
+          esc(r.domestic_use) +
+          ".</p><p>Possible finished offer · " +
+          esc(r.finished_foreign_offer) +
+          "</p>" +
+          list(
+            ["Potential customer", "Annual import bill to investigate"],
+            [
+              [esc(works.find((w) => w.id === target.asset).name), bn(a)],
+              [esc(target.use), bn(h)],
+              [esc(k), bn(e)],
+            ],
+          ) +
+          "<p>Required evidence · " +
+          esc(r.proof_required) +
+          ". " +
+          esc(r.interpretation) +
+          '</p><p class="sub">These are upper bounds for the whole customer category. The eligible fraction is unknown. Raw resource export credit and assumed substitution from this record are both zero.</p></div>',
+      );
+    }
+    function filter() {
+      const chooser = $("materialChoice"),
+        needle = $("materialSearch").value.toLowerCase().trim();
+      chooser.replaceChildren();
+      atlas.forEach((r, j) => {
+        if (Object.values(r).join(" ").toLowerCase().includes(needle)) chooser.add(new Option(r.resource, j));
+      });
+      material();
+    }
+    function offers() {
+      const record = current(),
+        q = $("productSearch").value.toLowerCase();
+      const rows = products.flatMap((s, j) => {
+        if (![s.name, s.offer, s.proof].join(" ").toLowerCase().includes(q)) return [];
+        const [capacity, sold, net, investment] = record.trade[j];
+        return [[esc(s.name), bn(capacity), bn(sold), bn(net), bn(investment)]];
+      });
+      make(
+        "offers",
+        "<p>New buyers account for " +
+          bn(record.annual.new_sales_bn) +
+          " and returning buyers for " +
+          bn(record.annual.repeat_sales_bn) +
+          ". Continuing legacy receipts are " +
+          bn(record.annual.legacy_bn) +
+          ". The open case has no national export ceiling.</p><details " +
+          (q ? "open" : "") +
+          "><summary>Examine " +
+          rows.length +
+          " products and services</summary>" +
+          list(["Market", "Capacity", "Sales", "After inputs & support", "New investment"], rows) +
+          "</details>",
+      );
+    }
+    function download(name, data, type) {
+      const a = document.createElement("a");
+      a.download = name;
+      a.href = URL.createObjectURL(new Blob([data], { type }));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    $("lifeExport").onclick = () => {
+      const keys = Object.keys(current().annual);
+      download(
+        "iraq-annual.csv",
+        [keys.join(","), ...series().map((r) => keys.map((k) => r.annual[k] ?? "").join(","))].join("\r\n"),
+        "text/csv",
+      );
+    };
+    $("downloadInputs").onclick = () =>
+      download(
+        "iraq-terms.json",
+        JSON.stringify({ population: path.value, changes: experiments[test.value].changes }, null, 2),
+        "application/json",
+      );
+    $("nationalSettings").oninput = draw;
+    $("economicEffects").onclick = (event) => {
+      if (event.target.dataset.condition) {
+        test.value = event.target.dataset.condition;
+        draw();
+      }
+    };
+    $("demog").onclick = (e) => {
+      if (e.target.dataset.select) {
+        path.value = e.target.dataset.select;
+        draw();
+      }
+    };
+    $("materialSearch").oninput = filter;
+    $("materialChoice").onchange = material;
+    $("productSearch").oninput = offers;
+    filter();
+    draw();
+  })();
+</script>

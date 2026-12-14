@@ -25,3 +25,7 @@ with tempfile.TemporaryDirectory() as folder:
     test=json.loads(subprocess.check_output(cmd[:5]+["--purpose"],cwd=root))
     if test["year"]!=25 or not test["orders"]:
         raise SystemExit("missing work and trade comparison")
+    life=json.loads(subprocess.check_output(cmd[:5]+["--population","recent"],cwd=root))
+    if abs(life["domestic"]["residents_m"]*1e6-life["programme"]["population"])>0.01:
+        raise SystemExit("unmatched domestic path")
+    print("Standalone demographic and domestic accounts completed through 2050")

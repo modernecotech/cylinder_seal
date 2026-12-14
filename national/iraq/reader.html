@@ -21,9 +21,9 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 @media(max-width:880px){nav{grid-template-columns:repeat(2,1fr)}.two,.grid{grid-template-columns:1fr}section,article,details{padding:15px}nav label:last-child{grid-column:1/-1}strong{margin:.15em 0;font-size:2rem}}
 </style>
 <header><div><small>Cylinder Seal &nbsp; / &nbsp; Iraq</small>
-<h1>Who gains when production takes less work?</h1>
-<p>Follow what people can use, the time they could gain and the productive assets they inherit. Both experiments use illustrative assumptions.</p>
-<div class="views"><button id="testView" aria-pressed="true">Test the 20% premise</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2051</button></div>
+<h1>What could a better life in Iraq look like?</h1>
+<p>Trace how population, productive capacity and trade affect what residents can use, the time they could gain and what the next generation inherits.</p>
+<div class="views"><button id="lifeView" aria-pressed="true">Life &amp; production · 2050</button><button id="testView" aria-pressed="false">Test the 20% premise</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2051</button></div>
 </div></header>
 <main id="programmes" hidden>
 <p class="note">The Iraq accounts test specific investments and monthly payments. Their automation rules set the split of gains in advance. They cannot establish whether everyone could live well on 20% of today's productive work.</p>
@@ -117,4 +117,5 @@ $("foot").textContent=model.runs.length+" national paths · "+model.runs.reduce(
 document.querySelector("nav").addEventListener("input",update);update();
 </script>
 __EXPERIMENT__
+__LIFE__
 </html>
