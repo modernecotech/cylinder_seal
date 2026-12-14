@@ -2,6 +2,7 @@
 
 from .accounts import trajectory
 from .catalogue import PATHS, settings
+from .prices import price_table
 
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
@@ -51,7 +52,9 @@ def compare(
     for year, assets, trade, uses, activities, opportunities, processors in trajectory(
         p, [] if proposals is None else proposals, [] if plants is None else plants
     ):
-        label = dict(population_case=population, package=package, year=year["year"])
+        label = dict(
+            population_case=population, package=package, year=year["year"], currency="2024 USD"
+        )
         rows["national"].append(label | year)
         for key, data in (
             ("construction", assets.values()),
@@ -62,6 +65,7 @@ def compare(
             ("processors", processors),
         ):
             rows[key].extend(label | r for r in data)
+    rows["prices"] = price_table(rows["national"])
     settled = programme(p, plan, future, rights, ownership, automation)
     for actual, annual in zip(rows["national"][1:], settled["annual"], strict=True):
         if (

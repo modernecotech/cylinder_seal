@@ -15,7 +15,10 @@ HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parent / "output" / "iraq"
 RIGHTS = ("fixed", "limited")
 SHARES = (0, 0.7)
-BID = "id proposed_m delivered_m detail unfilled_m expiring_m".split()
+BID = (
+    "id proposed_m delivered_m detail unfilled_m expiring_m "
+    "capital_m renewal_cash_m infrastructure_m private_m"
+).split()
 FIELDS = """year population service_funded service_powered service_unfunded_m service_gap
  covered direct cash beneficial_m dividend water_short unserved_gwh peak_month peak_short_gwh
  peak_water_short_mm3 gas_gwh desal_mm3 desal_gwh brine_mm3 reserves denied_m arrears
@@ -113,6 +116,7 @@ def build(jobs, folder=OUTPUT):
             "orders.csv",
             "possibilities.csv",
             "domestic.csv",
+            "prices.csv",
             "matched.csv",
             "national.json",
         )

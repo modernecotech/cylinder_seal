@@ -6,6 +6,7 @@ from . import programme, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .accounts import trajectory
 from .resources import LINKS
+from .prices import price_table, factors, INFLATION
 
 # Compare one change at a time with the supplied case, then combine them.
 TESTS = {
@@ -23,7 +24,10 @@ TESTS = {
     "costs": ("No construction cost gains", {"learning": 0}),
     "delay": ("Two extra years to open", {"delay": 2}),
     "rival": ("Rivals cut prices 10%", {"reaction": 10}),
-    "trade": ("Higher export investment share", {"exportFund": 45}),
+    "trade": ("Direct 45% of expansion funds to exports", {"exportFund": 45}),
+    "investment": ("Limit investment to 30% of GDP", {"invest": 30}),
+    "productivity": ("Limit productivity gains to 2% a year", {"eff": 2}),
+    "both": ("Apply both the 30% and 2% limits", {"invest": 30, "eff": 2}),
     "oil": ("Stop crude exports", {"halt": 1}),
 }
 
@@ -52,7 +56,7 @@ def build(folder, write_csv):
             for j, (y, assets, flows, uses, activities, opportunities, _) in enumerate(
                 trajectory(settings(name, changes=changes), [])
             ):
-                rows.append(dict(population_case=name, experiment=test) | y)
+                rows.append(dict(population_case=name, experiment=test, currency="2024 USD") | y)
                 if test == "ambition":
                     records.append({k: y[k] for k in FIELDS})
                     if j and not isclose(
@@ -102,6 +106,7 @@ def build(folder, write_csv):
             paths[name + "/" + test] = path
         output.append(dict(id=name, label=label, years=records))
     write_csv(folder / "domestic.csv", rows)
+    write_csv(folder / "prices.csv", price_table(rows))
     write_csv(folder / "matched.csv", matched)
     bridge = dict(
         schema="cylinder-seal/iraq/1", kind="illustrative", currency="2024 USD", cases=output
@@ -111,6 +116,8 @@ def build(folder, write_csv):
     )
     return dict(
         paths=paths,
+        inflation=INFLATION,
+        factors={year: factors(year) for year in range(2026, 2051)},
         programmes=matched,
         design=DESIGN,
         experiments={k: dict(label=v[0], changes=v[1]) for k, v in TESTS.items()},

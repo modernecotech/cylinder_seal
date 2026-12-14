@@ -26,7 +26,7 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 <div class="views"><button id="lifeView" aria-pressed="true">Life &amp; production · 2050</button><button id="testView" aria-pressed="false">Test the 20% premise</button><button id="iraqView" aria-pressed="false">Iraq programmes · 2027–2051</button></div>
 </div></header>
 <main id="programmes" hidden>
-<p class="note">The Iraq accounts test specific investments and monthly payments. Their automation rules set the split of gains in advance. They cannot establish whether everyone could live well on 20% of today's productive work.</p>
+<p class="note">This programme uses its own constant model dollars. The annual economy’s price selector does not apply. The accounts test specific investments and monthly payments. Their automation rules set the split of gains in advance. They cannot establish whether everyone could live well on 20% of today's productive work.</p>
 <nav aria-label="Comparison settings">
 <label>Investment<select id="plan"></select></label><label>Conditions<select id="future"></select></label>
 <label>Service funding<select id="rights"><option value="fixed">Fixed spending</option><option value="limited">Per person, capped</option></select></label>
@@ -78,7 +78,7 @@ function update(){
    const u=path.years[i];
    return [k,money(u.low_real),money(u.low_cash),money(u.distribution_usd),number(u.places),number(u.food_saved),number(u.cultural_visits),number(u.paid_care_places)];
  });
- const bids=z.bids.map(([id,want,got,why,missing,expiry])=>[id,m(want),m(got),m(missing),why,m(expiry)]);
+ const bids=z.bids.map(([id,want,got,why,missing,expiry,publicFunds,renewal,infra,other])=>[id,m(want),m(got),m(publicFunds),m(renewal),m(infra+other),m(missing),why,m(expiry)]);
  const shortage=a.years.find(t=>t.denied_m>0.0001||t.service_gap>0.0001);
  const groups=Object.keys(z.groups).map(group=>{
    const effects=a.years.slice(0,i+1).map((y,j)=>y.groups[group]-base.years[j].groups[group]);
@@ -99,8 +99,8 @@ function update(){
  '<section><b>Productivity & ownership</b><h2>Who keeps the saving?</h2><p>Trained teams enable a lower-cost equipment service from 2031. Equal quality and no extra jobs are assumed. Households keep the reduction in charges. An overseas match frees local slots.</p>'+
  table(["Equipment service","Annual result"],[["Average charge",money(z.equipment_price)],["Overseas offer",money(z.equipment_rival)],["Locally enabled units",number(z.equipment_local)],["Unused slots",number(z.equipment_idle)],["Bills avoided",m(z.equipment_saving_m)],["Replacement prepaid",m(z.equipment_renewal_m)],["Resident asset claim",m(z.beneficial_m)],["Cash distribution",m(z.dividend)]])+
  '<p class="sub">The saving enters purchasing power once. It creates no distributable profit. Try “Rival matches cost” in 2038.</p></section></div>'+
- '<section><b>Capabilities & renewal</b><h2>Which investments were held back?</h2>'+(bids.length?table(["Activity","Proposed","Installed","Unfilled","Reason","Expiring"],bids):"<p>No new programme orders in continuation.</p>")+
- '<p class="sub">USD millions including renewals. '+number(z.repaired)+' repairs and '+number(z.clearances)+' customs clearances delivered. The lowest modelled household cash change per 2024 resident was in '+z.worst_area+' ('+money(z.area_change_usd)+').</p></section>'+
+ '<section><b>Capabilities & renewal</b><h2>Which investments were held back?</h2>'+(bids.length?table(["Activity","Proposed","Installed","Public funds","Renewal fund","Other funds","Unfilled","Reason","Expiring"],bids):"<p>No new programme orders in continuation.</p>")+
+ '<p class="sub">The funding columns explain how each installation was paid for, in millions of programme dollars. They are already included in the installed total. '+number(z.repaired)+' repairs and '+number(z.clearances)+' customs clearances delivered. The lowest modelled household cash change per 2024 resident was in '+z.worst_area+' ('+money(z.area_change_usd)+').</p></section>'+
  '<div class="two"><section><b>International exchange</b><h2>Can the strategy pay its way?</h2>'+
  table(["Annual flows and closing stocks","USD million"],[["Direct programme balance",m(z.new_net_fx_m)],["Programme upkeep imports",m(z.recurring_fx_m)],["Digital exports",m(z.digital_exports_m)],["Repair substitution",m(z.substitution_m)],["National exports less imports",m(z.exports-z.fx)],["Unfilled import orders",m(z.denied_m)],["Currency reserves",m(z.reserves)],["Public debt",m(z.debt)]])+'</section>'+
  '<section><b>Delivery constraints</b><h2>Where does provision fall short?</h2><p class="note">'+(shortage?"First rejected import or late service payment in "+shortage.year+".":"No imports refused or service payments missed along this path.")+'</p>'+

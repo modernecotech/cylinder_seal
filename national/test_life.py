@@ -40,6 +40,20 @@ class NationalLife(unittest.TestCase):
             p = settings(key)
             for (y, *_), record in zip(trajectory(p, []), records, strict=True):
                 with self.subTest(case=key, year=y["year"]):
+                    self.assertEqual(
+                        record["mode"], "illustrative flows" if p.flow else "interpolated endpoint"
+                    )
+                    for field, rate in (
+                        ("annual_birth_count_change_pct", p.birthChange),
+                        ("annual_death_count_change_pct", p.deathChange),
+                    ):
+                        if p.flow:
+                            self.assertAlmostEqual(float(record[field]), rate, delta=1e-6)
+                        else:
+                            self.assertEqual(record[field], "")
+                    self.assertEqual(
+                        record["school_target_tracks_births"], "yes" if p.resize else "no"
+                    )
                     for field, v in list(record.items())[6:]:
                         if not v:
                             self.assertIsNone(y[field])
@@ -134,6 +148,12 @@ class NationalLife(unittest.TestCase):
         ]
         self.assertGreater(full["blocked_by_space_bn"], 0)
         self.assertGreater(unfilled["operations_gap_bn"], 0)
+        for k, asset in limited.items():
+            fraction = 1 if k in ("homes", "repairs", "upgrades") else 0.7
+            self.assertAlmostEqual(asset["operational"], asset["cumulative"] * fraction)
+            self.assertAlmostEqual(
+                asset["uncovered_bn"], asset["operating_screen_bn"] * (1 - fraction)
+            )
         self.assertAlmostEqual(works["schools"]["cumulative"], limited["schools"]["cumulative"])
         self.assertGreater(works["schools"]["operational"], limited["schools"]["operational"])
         self.assertGreater(

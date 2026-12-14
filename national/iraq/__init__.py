@@ -8,6 +8,7 @@ from engine.profiles import prepare
 from engine.public_services import configure
 from inputs.transition import require
 from model import Data, simulate
+from .audit import verify_programme
 
 DESIGN = json.loads(Path(__file__).with_name("design.json").read_bytes())
 PLANS = DESIGN["plans"]
@@ -65,6 +66,7 @@ def run(
         adults_only=False,
     )
     result = simulate(data, "reference", "Central", options, paths=paths)
+    verify_programme(result, DESIGN["annual_basket_usd_resident"])
     for rows in result.values():
         for row in rows:
             row.update(package=plan, scenario=future, rights=rights, ownership=ownership)

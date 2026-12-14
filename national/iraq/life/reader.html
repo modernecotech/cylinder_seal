@@ -3,7 +3,7 @@
     padding: 24px 0 60px;
   }
   #life nav {
-    grid-template-columns: 1.5fr 1.4fr 1fr;
+    grid-template-columns: 1.3fr 1.4fr 1fr 0.9fr;
     margin: 16px 0;
     align-items: end;
   }
@@ -124,9 +124,6 @@
     #life nav {
       grid-template-columns: 1fr 1fr;
     }
-    #life nav label:last-child {
-      grid-column: 1/-1;
-    }
   }
   @media (max-width: 580px) {
     #life nav {
@@ -142,26 +139,35 @@
 </style>
 <main id="life">
   <b>Population, households and productive capacity</b>
-  <h2>How do household choices shape what Iraq needs to build?</h2>
+  <h2>How much more could people in Iraq afford and enjoy?</h2>
   <p class="inputs">
-    Compare demand for homes, schools and care with what investment can deliver. Follow the money into
-    production, household use and cultural life. All paths start with the same synthetic 2026 economy. They
-    are planning sensitivities.
+    Try smaller households, then larger ones. Both have the same number of people. See how many homes each
+    would need and how much investment is left for schools, businesses and places to spend time together.
+    These are experiments with a shared 2026 starting point.
   </p>
   <nav id="nationalSettings" aria-label="Domestic comparison">
     <label>Population and households<select id="populationCase"></select></label>
     <label>Economic conditions<select id="economicCase"></select></label>
     <label
+      >Show prices in<select id="priceBasis">
+        <option value="constant_2026">2026 dollars</option>
+        <option value="constant_2024">2024 dollars · source</option>
+        <option value="nominal">Each year's dollars</option>
+      </select></label
+    >
+    <label
       >Year <output id="lifeDate" for="lifeYear"></output
       ><input type="range" min="2027" max="2050" value="2050" id="lifeYear"
     /></label>
   </nav>
+  <p class="sub" id="basisExplanation" aria-live="polite"></p>
   <div id="lifeTop" aria-live="polite"></div>
   <div class="jump">
     <a href="#demog">People &amp; homes</a><a href="#buildings">Investment</a
     ><a href="#householdUses">Domestic life</a><a href="#materials">Resource atlas</a
     ><a href="#markets">Trade</a><a href="#balance">Accounts</a>
   </div>
+  <section id="purchasingPower"></section>
   <div id="demog"></div>
   <section id="economicEffects"></section>
   <section id="buildings"></section>
@@ -210,12 +216,12 @@
   <section id="balance"></section>
   <div class="cap">
     <button id="downloadInputs">Download selected terms</button
-    ><button id="lifeExport">Download annual accounts CSV</button>
+    ><button id="lifeExport">Download accounts in 2024 dollars</button>
   </div>
   <p class="sub">
-    Reproduce these inputs with <code>python3 -B national --economy --terms iraq-terms.json</code>. Household
-    size and annual birth counts are separate assumptions. Complete settings are available in the national
-    input catalogue.
+    The price selector changes how amounts are shown here. The CSV keeps the original values. Reproduce these
+    inputs with <code>python3 -B national --economy --terms iraq-terms.json</code>. Household size and annual
+    birth counts are separate assumptions. Complete settings are available in the national input catalogue.
   </p>
 </main>
 <script>
@@ -228,8 +234,12 @@
     for (const [k, s] of Object.entries(experiments)) test.add(new Option(s.label, k));
     path.value = "fall1";
     const value = (v, d = 2) => (v == null ? "Unknown" : number(v, d));
-    const bn = (v) => (v == null ? "—" : "$" + number(v, 2) + "bn");
-    const per = (v) => "$" + number(v, 0);
+    const { factors, inflation } = model.life;
+    const basis = $("priceBasis");
+    const factor = (y = year.value) => factors[y][basis.value];
+    const billions = (v) => (v == null ? "—" : "$" + number(v, 2) + "bn");
+    const bn = (v) => billions(v == null ? null : v * factor());
+    const per = (v) => "$" + number(v * factor(), 0);
     const people = (v) => number(v, 2) + "m";
     const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     const list = (heads, rows, cls = "") =>
@@ -286,7 +296,58 @@
       const m = programmes.find((r) => r.population_case === path.value && r.year === y.year);
       const input = design.paths[path.value],
         through = series().slice(1, i() + 1);
-      const sumKey = (k) => through.reduce((n, r) => n + r.annual[k], 0);
+      const sumKey = (k) => billions(through.reduce((n, r) => n + r.annual[k] * factor(r.annual.year), 0));
+      const rate = number(inflation * 100) + "%";
+      const nominal = basis.value === "nominal";
+      const usd = nominal
+        ? y.year + " dollars"
+        : basis.value === "constant_2026"
+          ? "constant 2026 dollars"
+          : "constant 2024 dollars";
+      make(
+        "basisExplanation",
+        nominal
+          ? "Annual figures use each year’s prices, assuming " +
+              rate +
+              " inflation a year from 2024. Totals add up each year’s payments. Switch to constant dollars to compare buying power."
+          : "Annual economy in " +
+              usd +
+              ". " +
+              (basis.value === "constant_2026"
+                ? "We use " + rate + " annual inflation for two years to convert the original 2024 prices."
+                : "These are the prices used in the supplied data."),
+      );
+      const budget = y.annual_combined_use_per_resident_usd;
+      const start = series()[0].annual.annual_combined_use_per_resident_usd;
+      const constant = factors[y.year].constant_2026;
+      const changeInUse = budget / start;
+      const annualGain = Math.pow(changeInUse, 1 / i()) - 1;
+      const outputGrowth =
+        Math.pow(y.annual_real_gdp_bn / series()[0].annual.annual_real_gdp_bn, 1 / i()) - 1;
+      make(
+        "purchasingPower",
+        y.first_shortfall
+          ? "<h2>What failed first?</h2><p>In " +
+              y.first_shortfall +
+              " the plan could no longer cover all the protected spending and replacement costs. Later amounts show what the calculation does without rescue funding. They cannot tell us how families would live.</p>"
+          : "<b>Buying power</b><h2>How much of the change comes from prices?</h2><p>In 2026 dollars, the average value of household purchases and public services per person goes from <strong style='display:inline;font:inherit;font-weight:700'>$" +
+              number(start * constant) +
+              "</strong> in 2026 to <strong style='display:inline;font:inherit;font-weight:700'>$" +
+              number(budget * constant) +
+              "</strong> in " +
+              y.year +
+              ". That is a real change of " +
+              pct(annualGain) +
+              " a year on average. To reach this outcome the scenario has real GDP growing by " +
+              pct(outputGrowth) +
+              " a year on average from 2026.</p><p>At " +
+              rate +
+              " annual inflation the same goods and services would cost $" +
+              number(budget * factors[y.year].nominal) +
+              " in " +
+              y.year +
+              " money. Higher prices alone buy nothing extra.</p><p class='sub'>This is an average across residents. It includes public services. It cannot tell us what a particular family earns or whether they can get an appointment, find a home or afford the essentials.</p>",
+      );
       $("lifeDate").value = y.year;
       const change = experiments[test.value].changes;
       const hint =
@@ -294,7 +355,9 @@
           ? "Service targets follow assumed age groups, population and household counts. "
           : "") +
         (change.outputPerMetre
-          ? "Factories share a test limit of $2,500 a year per operational square metre. This year " +
+          ? "The model allows " +
+            per(change.outputPerMetre) +
+            " of exports a year per working square metre of factory space. This year " +
             bn(y.blocked_by_space_bn) +
             " of potential orders lack space. "
           : "") +
@@ -319,20 +382,26 @@
             people(y.households_m) + " households at " + value(y.household_size) + " people per home.",
           ) +
           card(
-            "Combined use per resident",
-            per(y.annual_combined_use_per_resident_usd),
-            per(y.annual_household_use_per_resident_usd) +
-              " in household use and " +
-              per((y.public_bn * 1000) / y.residents_m) +
-              " in public services. Annual 2024 USD.",
+            "Household purchases and public services per person",
+            y.first_shortfall ? "Unfunded" : per(y.annual_combined_use_per_resident_usd),
+            y.first_shortfall
+              ? "The plan first fell short in " + y.first_shortfall + "."
+              : "About " +
+                  per(y.annual_household_use_per_resident_usd) +
+                  " in household purchases and " +
+                  per((y.public_bn * 1000) / y.residents_m) +
+                  " in public services, in " +
+                  usd +
+                  ".",
           ) +
           card(
             "New homes completed",
             people(y.new_homes_completed_cumulative / 1e6),
             people(y.restored_homes / 1e6) +
               " restored separately. " +
-              people(y.remaining_gap / 1e6) +
-              " adequate homes still missing.",
+              (y.remaining_gap >= 1
+                ? number(y.remaining_gap) + " more adequate homes needed."
+                : "Enough homes in total. Some places may still lack housing."),
           ) +
           "</div>",
       );
@@ -420,9 +489,9 @@
         "<b>02 / Building and maintaining assets</b><h2>Which investments are already in service?</h2><p>Through " +
           y.year +
           ", " +
-          bn(sumKey("annual_building_works_bn")) +
+          sumKey("annual_building_works_bn") +
           " of construction sits inside " +
-          bn(sumKey("investment_bn")) +
+          sumKey("investment_bn") +
           " of fixed investment. These are cumulative flows. This year’s operating cost estimate for named assets is " +
           bn(y.operations_screen_bn) +
           ". Staffing and operating funds still require evidence.</p>" +
@@ -434,7 +503,7 @@
               "Starts",
               "Ready this year",
               "Built since 2027",
-              "Operational",
+              "At assumed staffing",
             ],
             works.slice(0, 18).map((w, j) => {
               const [s, d, c, b, o] = record.assets[j];
@@ -443,7 +512,7 @@
           ) +
           '<p class="sub">A site contributes only after commissioning. Housing stock loses ' +
           number(y.retired_homes, 0) +
-          " homes this year. Restorations count once. Occupied home upgrades add no homes. Schools follow an age proxy when services scale to needs or when you select fewer school starts.</p>",
+          " homes this year. The staffing assumption applies to new facilities. For housing, the last column shows completions before retirements. Restorations count once. Occupied home upgrades add no homes. Schools follow an age proxy when services scale to needs or when you select fewer school starts.</p>",
       );
       make(
         "householdUses",
@@ -464,7 +533,7 @@
             ]),
           ) +
           "</details>" +
-          '<div class="asset"><b>Matched monthly programme · integrated investment</b><p>' +
+          '<div class="asset"><b>A separate check on the public budget</b><p>' +
           people(m.children / 1e6) +
           " children and " +
           people(m.older / 1e6) +
@@ -472,7 +541,7 @@
           pct(m.service_funded) +
           " of the model requirement. Cash after the basket in the lower-income group is " +
           money(m.low_margin) +
-          ' per person.</p><p class="sub">The programme uses its own budget, price base and employment rules. Only demographic assumptions are shared. Joint service access is unknown. Changing annual investment conditions leaves this comparator fixed.</p></div>' +
+          ' per person in the programme’s own constant dollars.</p><p class="sub">The monthly programme shares the population and household assumptions. It has a separate budget. Changing prices or investment above leaves this comparison alone. We do not know which households can use every service.</p></div>' +
           "<h3>Culture, sport and entertainment</h3><p>Resident spending, visitor spending and licensing receipts are already included in domestic use, tourism and parent exports. Venues need both capital and an audience.</p>" +
           list(
             [
@@ -515,7 +584,7 @@
               ["Inventories", bn(y.inventory_bn)],
               ["Fixed investment", bn(y.investment_bn)],
               ["Net trade", bn(y.trade_bn)],
-              ["Real GDP", bn(y.annual_real_gdp_bn)],
+              [nominal ? "GDP at assumed prices" : "Real GDP", bn(y.annual_real_gdp_bn)],
             ],
           ) +
           list(
@@ -658,7 +727,12 @@
       const keys = Object.keys(current().annual);
       download(
         "iraq-annual.csv",
-        [keys.join(","), ...series().map((r) => keys.map((k) => r.annual[k] ?? "").join(","))].join("\r\n"),
+        [
+          ["population_case", "experiment", "currency", ...keys].join(","),
+          ...series().map((r) =>
+            [path.value, test.value, "2024 USD", ...keys.map((k) => r.annual[k] ?? "")].join(","),
+          ),
+        ].join("\r\n"),
         "text/csv",
       );
     };

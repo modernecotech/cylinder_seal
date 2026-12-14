@@ -79,6 +79,7 @@ class Places:
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
         requests = {}
         prices = {}
+        operating_shares = {}
         income = 0
         for w in WORKS:
             k = w["id"]
@@ -87,6 +88,7 @@ class Places:
             available_share = (
                 1 if k in ("homes", "repairs", "upgrades") else p.operatingCoverage / 100
             )
+            operating_shares[k] = available_share
             income += self.costs[k, t] * w["output"] * available_share
             price = (p.price * 1000 if k == "homes" else w["cost"]) * (
                 1 - p.learning / 100 * min(1, p.robot / 12)
@@ -122,6 +124,7 @@ class Places:
             self.started[k] += starts
             self.queue[k, end] += starts
             self.costs[k, end] += spend
+            available_share = operating_shares[k]
             items[k] = dict(
                 id=k,
                 asset=w["name"],

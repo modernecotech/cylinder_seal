@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from iraq import PLANS, FUTURES, run
-from iraq.report import build, write_csv
+from iraq.report import OUTPUT, build, write_csv
+from iraq.audit import audit
 from iraq import possibilities, life
 from engine.opening import RailOrder
 
@@ -20,6 +21,9 @@ def main(args=None):
         action="store_true",
         default=None,
         help="trace a 25-year test of work, trade and claims on output",
+    )
+    parser.add_argument(
+        "--audit", action="store_true", default=None, help="check the last full offline report"
     )
     parser.add_argument("--terms", type=Path, help="JSON parameters for --economy or --purpose")
     parser.add_argument(
@@ -45,6 +49,14 @@ def main(args=None):
     parser.add_argument("--out", type=Path, help="new directory for all tables of one path")
     parser.add_argument("--jobs", type=int, default=4, help="workers for full report")
     a = parser.parse_args(args)
+    if a.audit:
+        if any(v is not None for k, v in vars(a).items() if k not in ("audit", "jobs")):
+            parser.error("use --audit alone after building the full comparison")
+        try:
+            print(json.dumps(audit(OUTPUT), indent=2))
+        except (ValueError, OSError, KeyError, TypeError, ArithmeticError) as e:
+            parser.error(f"Report check failed. {e}")
+        return
     if a.jobs < 1:
         parser.error("jobs must be positive")
     if a.out and a.out.exists():
@@ -74,6 +86,8 @@ def main(args=None):
             json.dumps(
                 {
                     "domestic": result["national"][i],
+                    "prices": [row for row in result["prices"] if row["year"] == 2026 + i],
+                    "programme_currency": "Separate constant model USD, unchanged by the annual price comparison",
                     "programme": {k: matched[k] for k in life.PROGRAMME_FIELDS},
                 },
                 allow_nan=False,
