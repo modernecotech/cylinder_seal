@@ -2,7 +2,9 @@
 
 [Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
-The national comparison asks which investments expand people’s opportunities and what the next generation inherits. It tests seven strategies under ten futures. Read purchasing power alongside cash, funded services and claims on productive assets. The examples below describe earlier conditional studies.
+Cylinder Seal asks how a more productive Iraq could expand what residents can afford, learn, create and enjoy while preserving opportunities for future generations. The [national scenarios to 2050](national/ECONOMY.md) test ten population and household paths against ten economic conditions. Compare service demand, usable buildings, domestic purchases and foreign earnings after imported inputs and selling costs. The 60–67 million planning range and earlier 73.77 million comparison are assumptions.
+
+The monthly programme comparison tests seven investment strategies under ten futures. Read purchasing power alongside cash, funded services and ownership. The examples below describe earlier conditional studies.
 
 [العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](national/README.md) · [Institutional choices and sources](docs/institutional-choices.md)
 

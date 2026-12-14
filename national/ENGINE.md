@@ -1,6 +1,6 @@
 # Iraq comparison methods
 
-The reader starts with a [physical test of work, ownership and trade](PURPOSE.md). This page describes the separate Iraq programme accounts. The 20% premise, assumed foreign offers and 100-person example never enter these accounts.
+Start with the [domestic economy through 2050](ECONOMY.md). This page describes the monthly Iraq programme accounts. The matched comparison uses the same population and household assumptions as the domestic economy through 2050. The full programme grid retains its own demography through 2051. The [physical test of work, ownership and trade](PURPOSE.md) uses a hypothetical community of 100 people.
 
 The [economic principles](../docs/economic-principles-and-development-plan.md) define the question. Start with [one comparison](README.md). [Data and coordinator](model.py) combine [validated evidence](engine/validation.py), [opening balances](engine/opening.py), [area and cohort identifiers](inputs/governorates.csv) and [illustrative scenario terms](iraq/design.json). See the [input register](inputs/sources.json) and [companion sources](inputs/COMPANIONS.md).
 

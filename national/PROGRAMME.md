@@ -1,5 +1,7 @@
 # National programme and evidence priorities
 
+Start with the improvement people could experience. Use the [national demand study](ECONOMY.md) to identify a customer, examine the purchase it would replace and estimate the service capacity needed under different household and age assumptions. An entry in the resource register still needs a dated supply audit, a tested process, full costs and willing buyers.
+
 A development proposal should answer three questions together. Can the country pay its existing obligations while building it? Can a supplier keep providing it when support falls? Which residents gain or lose income, time, reliable service or environmental quality?
 
 The demonstration treats demand from better living conditions as a hypothesis. A paid order can train suppliers and improve production. It can also shift imports, displace a workshop or consume scarce water. Record who pays, what the order replaces and what happens after the first asset retires. A wage, a tax payment and the selling price can refer to the same output.

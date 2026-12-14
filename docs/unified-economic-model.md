@@ -2,6 +2,12 @@
 
 The [economic principles](economic-principles-and-development-plan.md) define the current research question. See the [Iraq comparison](../national/) and its [methods map](../national/ENGINE.md). The following conceptual background includes earlier conditional studies and proposed institutions.
 
+## Follow a change through the economy
+
+In the [2050 accounts](../national/ECONOMY.md), smaller households can require more homes even if births fall. Housing competes with other building projects. Delayed factory space can postpone sales, reduce foreign earnings and limit the next round of equipment purchases. A venue without staff has fewer places to offer. Local audiences can help an Iraqi creator sell rights abroad. Test each link separately and in combination.
+
+Use the monthly programme to ask whether a lower-income group can buy its basket and whether the public service bill clears. Use the controlled work experiment to ask who gains time and control over production. Each comparison has an explicit opening state. The channels below describe the wider research programme, including the earlier enterprise studies.
+
 ## How development creates value
 
 **National assets and capabilities → investment → enterprises and public services → goods, services and public value → household income, public revenue and ownership returns → reinvestment and better living conditions.**

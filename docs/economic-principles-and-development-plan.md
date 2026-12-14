@@ -6,7 +6,9 @@ Track six questions together. What can people enjoy, learn and create? Which nat
 
 A falling price can raise living standards even when cash receipts and profit decline. Compare like quality, reliability and reach. Count a lower charge once. Trace the released money, hours and materials separately. Retain evidence of who loses income, who can appeal, and who can use or improve a shared asset. Replace overseas offers at each investment cycle. Resource constraints matter when they change feasible choices.
 
-The [design review](../archive/2026-12-14/Cylinder_Seal_National_Economic_Design_Review.md) motivates this test. The [methods map](../national/ENGINE.md) distinguishes measured effects, assumptions and missing evidence.
+The [design review](../archive/2026-12-14/Cylinder_Seal_National_Economic_Design_Review.md) and [Iraq 2050 proposal](../archive/2026-12-14/Iraq_2050_National_Strategy.md) motivate the [domestic economy tests](../national/ECONOMY.md). Start from multiple population and household paths. Ask which improvements reach residents, what has to open and operate first, which imports are still necessary and who can buy the finished output. Keep the national export opportunity open. Every additional proposal needs customers and funded capacity.
+
+The [methods map](../national/ENGINE.md) distinguishes measured effects, assumptions and missing evidence.
 
 **If Iraq could sustain a dignified life for everyone with 20% of available human labour, who would control production, how would people secure what they need and who could choose what to do with the other 80%?**
 
@@ -122,6 +124,10 @@ Existing owners keep claims on surviving assets. Model negotiated public investm
 Keep separate books for (1) essential services delivered, (2) actual common distributions, (3) earned income including pay for difficult work, and (4) entrepreneurial returns net of capital at risk. Principal returned, paper gains, control rights and promised payouts cannot fund repeated consumption. Track private wealth accumulation alongside the minimum. If competitive prices remove the surplus, test whether direct entitlements still deliver.
 
 For each fund or cooperative specify who may participate, who appoints and removes managers, who can veto asset disposals, how a loss is shared, what happens on exit, and how a resident challenges exclusion. Compare professional stewardship with accountable local and worker governance. Test procurement capture, founder incentives, minority rights and regional concentration. Legal authority for property, taxation, public capital and delivery obligations needs independent review under the [institutional roadmap](national-legal-institutional-roadmap.md).
+
+## Current evidence and remaining work
+
+The country comparison now reproduces the supplied population examples and can challenge their construction, service, production and trade assumptions. The monthly model tests funding under those populations. The shared inputs stop at demography. A verified bill of materials, staff schedules, region-specific supply, resource regeneration, service quality and linked records of household access would be needed to establish what each person can actually use. The stages below identify the evidence and institutions still required for those claims.
 
 ## Sequence for the next cycle
 

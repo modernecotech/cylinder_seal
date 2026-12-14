@@ -4,6 +4,10 @@ What could Iraq produce and improve, who could use it and what would people have
 
 From the repository root run `python3 -B national` and open `national/output/iraq/index.html`. Python 3.13 needs no packages, network, database or external projects for this comparison. The full build uses four workers by default. Use `--jobs 1` to reduce memory use.
 
+**Life & production · 2050** begins with a synthetic 2026 opening. Compare ten population paths under ten conditions, including the supplied investment case. Change household size, demand for services, operating capacity and access to markets. Select a buyer to see which of the 75 resource opportunities merit investigation. The [domestic accounts](ECONOMY.md) explain the connections, assumptions and unknowns.
+
+Run `python3 -B national --population recent --year 2035` for the supplied investment rules with falling births. Use **Download selected terms** in the reader to repeat a different case with `python3 -B national --economy --terms iraq-terms.json`. The annual economy and monthly programmes use the same population and household path. Keep their accounts separate.
+
 **Test the 20% premise** compares the same productive capability under different ownership, provision and work rules. The [physical experiment](PURPOSE.md) tests whether competitive orders can pay for replacement, how much effort remains and what new opportunities the proceeds could fund. Its 100 people are hypothetical. Use `python3 -B national --purpose` for one path. The full grid is in `possibilities.csv`.
 
 **Iraq programmes** starts with the [opening accounts](inputs/OPENING.md) and follows monthly production and settlement for 25 years. The [programme model](ENGINE.md) tracks partial cash and service outcomes separately from the physical experiment. The reader also compares each group's cash after the basket with continuation through the selected year.
@@ -29,4 +33,4 @@ python3 -B national --plan production --future rival --year 2038 --rights limite
 
 Use a new output directory. All years and months of the selected path are exported, with the requested annual record printed. Trace applications, firms, supply, equipment, transfers, household groups and regions by year. Use `--rail 2032` for an optional order. Use `--automation` to vary task eligibility. `--help` lists all values. No candidate is mandatory. The [scenario file](iraq/design.json) gives initial weights, costs and shock timing.
 
-The [archive](../archive/) preserves both supplied readers and the earlier seven-business and provision studies. Their prices, mandatory rail schedule, income definitions and external financing treatment differ. Their results are separate comparisons.
+The [archive](../archive/) preserves the original interactive studies and earlier comparisons. Their prices, investment rules, income definitions and external financing treatment differ.

@@ -1,5 +1,7 @@
 # How much freedom can productivity buy?
 
+The [national demand comparison](ECONOMY.md) asks how many residents and households a development plan could serve. Use this separate controlled experiment to ask what happens to people’s freedom when a community can produce more with less labour. Keep its time and ownership results separate from Iraq’s dollar accounts.
+
 Test the proposition in three steps. Could producers maintain the required quality and quantity with one fifth of the available work? Could they finance the equipment that makes that possible? Who could use the result without having to keep a job?
 
 The [physical experiment](iraq/possibilities.py) deliberately strips out national GDP targets. Its [assumptions](iraq/possibilities.json) describe a hypothetical community. The [Iraq programme accounts](ENGINE.md) are the place to check particular investments against national evidence. The two sets of figures have different units and cannot be added.

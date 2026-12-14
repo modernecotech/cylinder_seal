@@ -4,6 +4,7 @@
 
 | Identifier | Contents | Offline verification after restoration |
 | --- | --- | --- |
+| iraq-2050 | [Life and economy](2026-12-14/Iraq_2050_Life_and_Economy.html), [population](2026-12-14/Iraq_2050_Population.html) and [strategy](2026-12-14/Iraq_2050_National_Strategy.md). [CSV inputs and derived catalogues](../national/iraq/life/data/) | In `national/` run `python3 -B -m unittest test_life` for the [live comparison](../national/ECONOMY.md). The original interactive files are independent examples. |
 | choices-154 | [Revised reader](2026-12-14/Cylinder_Seal_Iraq_National_Choices.html) and [economic design review](2026-12-14/Cylinder_Seal_National_Economic_Design_Review.md). Includes the original three allocations and four return rules. | `python3 -B scripts/check_review.py --choices` compares 85 fields in 3,850 rows and writes a mobile layout copy to `national/output/review/index.html`. |
 | stress-78 | [First reader](2026-12-14/Cylinder_Seal_Iraq_National_Stress_Tests.html) | `python3 -B scripts/check_review.py` compares 25 fields in 1,950 rows. |
 | development | Three-business and seven-business comparisons with a compulsory rail schedule | `python3 -B national development --check` |

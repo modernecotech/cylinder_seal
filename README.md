@@ -10,7 +10,9 @@ The [national comparison](national/) runs offline with Python 3.13 and its stand
 python3 -B national
 ```
 
-Open `national/output/iraq/index.html`. Start with **Test the 20% premise**. If producing the essentials took one fifth of the available work, who could obtain them and what would it take to sustain that capacity? Compare opening markets with new buyers, then try funding shared studios. Change ownership and shift allocation while keeping the equipment and buyers fixed. [Read the assumptions and counterexamples](national/PURPOSE.md).
+Open `national/output/iraq/index.html`. **Life & production · 2050** compares ten population and household paths under ten economic conditions. Start with smaller and larger households. Both have the same population, yet they need different construction programmes. Then try operating only 70% of new facilities. Follow changes in household use, care, learning, culture, production and what Iraq retains from trade. [Inspect the assumptions and run your own case](national/ECONOMY.md).
+
+**Test the 20% premise** asks who could obtain the essentials if producing them took one fifth of the available work. Try new buyers, fund shared studios, then change ownership and shift allocation while holding equipment and buyers fixed. [Examine time, income and ownership](national/PURPOSE.md).
 
 **Iraq programmes** compares seven investment strategies, ten futures, two service rules and two resident ownership shares over 2027–2051. Try **Production & trade → Rival matches cost**. Compare each household group's purchasing power with continuation across the transition.
 
