@@ -51,7 +51,7 @@ def financing(key, years):
 def supplier_finance(opening):
     """Vary only financing or oil price. Each case retains domestic suppliers."""
     variants = (
-        ("makeCash", "Available FX only", dict(line_bn=0)),
+        ("sharedCash", "Available FX only", dict(line_bn=0)),
         ("makeShort", "Draw at shortfall", dict(cover_months=0)),
         (DEFAULT_CASE, "Six months (default)", {}),
         ("makeYear", "Twelve months", dict(cover_months=12)),
@@ -93,6 +93,83 @@ def supplier_finance(opening):
     )
 
 
+def shared_accounts(opening, baseline):
+    rows = []
+    display = []
+    alternatives = {
+        case: replay(changes=TESTS[case][1], **OPTIONS[case])
+        for case in ("matchedSaving", "sharedSaving", "higherPayout")
+    }
+    for i, y in enumerate(opening["national"][1:]):
+        year = y["year"]
+        actual = y["annual_household_use_per_resident_usd"]
+        old = baseline[year]["annual_household_use_per_resident_usd"]
+        a = opening["programme_annual"][i]
+        paid = a["distribution_usd"]
+        comparisons = {}
+        for key, run in alternatives.items():
+            other = run["national"][i + 1]
+            comparisons[key + "_purchases_usd"] = other["annual_household_use_per_resident_usd"]
+            comparisons[key + "_distribution_usd"] = run["programme_annual"][i]["distribution_usd"]
+            for field in ("annual_real_gdp_bn", "closing_fx_bn", "partnership_bn"):
+                comparisons[key + "_" + field] = other.get(field, 0)
+        rows.append(
+            dict(
+                year=year,
+                reference_purchases_usd=old,
+                purchases_usd=actual,
+                distribution_per_resident_usd=paid,
+                producer_payment_bn=y["resident_distribution_bn"],
+                export_dividend_bn=y["common_dividend_bn"],
+                domestic_only_bn=y["partnership_domestic_bn"],
+                projects_bn=y["partnership_bn"],
+                iraqi_work_bn=y["partnership_local_bn"],
+                overseas_bills_bn=y["partnership_foreign_bn"],
+                environment_bn=y["environment_bn"],
+                science_bn=y["science_bn"],
+                technology_bn=y["technology_bn"],
+                culture_bn=y["culture_bn"],
+                reference_cash_bn=baseline[year]["closing_fx_bn"],
+                cash_bn=y["closing_fx_bn"],
+                reference_gdp_bn=baseline[year]["annual_real_gdp_bn"],
+                gdp_bn=y["annual_real_gdp_bn"],
+                unmet_essentials_bn=a["unmet_essentials_m"] / 1000,
+                withdrawals_spent_bn=a["savings_spent_m"] / 1000,
+                **comparisons,
+            )
+        )
+        display.append(
+            [
+                year,
+                value(old, 0),
+                value(comparisons["matchedSaving_purchases_usd"], 0),
+                value(actual, 0),
+                value(comparisons["higherPayout_purchases_usd"], 0),
+                value(paid),
+                *(
+                    value(y[k + "_bn"])
+                    for k in ("environment", "science", "technology", "culture", "closing_fx")
+                ),
+            ]
+        )
+    return table(rows), grid(
+        [
+            "Year",
+            "Earlier",
+            "Same saving rule",
+            "Shared",
+            "Higher payment",
+            "Cash paid",
+            "Environment",
+            "Science",
+            "Technology",
+            "Culture",
+            "Foreign cash",
+        ],
+        display,
+    )
+
+
 def experiments():
     """Keep the compared paths separate. Every series uses one population assumption."""
     growth, finance, cities = [], [], []
@@ -108,6 +185,7 @@ def experiments():
         "yearBuild",
         "oilBridge",
         "hybrid",
+        "makeBuild",
         DEFAULT_CASE,
     ):
         run = (
@@ -115,6 +193,8 @@ def experiments():
             if key == DEFAULT_CASE
             else compare(population="fall1", changes=TESTS[key][1], **OPTIONS[key])
         )
+        if key == "makeBuild":
+            previous = {y["year"]: y for y in run["national"][1:]}
         if key == "hybrid":
             baseline = {y["year"]: y for y in run["national"][1:]}
         if key == DEFAULT_CASE:
@@ -189,7 +269,7 @@ def experiments():
             for k in ("annual_real_gdp", "closing_fx", "household"):
                 row["change_" + k + "_m"] = (y[k + "_bn"] - baseline[year][k + "_bn"]) * 1000
             cities.append(row)
-    return growth, finance, opening, cities
+    return growth, finance, opening, cities, previous
 
 
 class Figure:
@@ -259,7 +339,7 @@ def money(rows):
     f.key(310, 115, "Returned to issuer", GOLD)
     f.key(570, 115, "Outstanding at year end", BLUE, "line")
     x, y = f.axes(
-        [r["year"] for r in rows], 151, 244, 1200, 300, [*range(2027, 2051, 3), 2050], True
+        [r["year"] for r in rows], 151, 244, 2000, 500, [*range(2027, 2051, 3), 2050], True
     )
     for i, r in enumerate(rows):
         for offset, field, col in ((-13, "issued", TEAL), (1, "retired", GOLD)):
@@ -343,7 +423,7 @@ def balances(rows):
         744,
         "FOREIGN CASH ACCOUNT    /    YEAR-END BALANCES AT 2024 PRICES",
         "Cash during construction and after repayment",
-        "Cash remains positive. Loan principal exceeds cash at the end of 2031 and 2032. The lower chart shows the full period in trillions.",
+        "Cash remains positive. Loan principal exceeds cash at the end of 2031 and 2032. The lower chart shows the full period in billions.",
     )
     f.key(60, 116, "Foreign cash", TEAL, "line")
     f.key(299, 116, "Outstanding loan principal", RUST, "dash")
@@ -362,16 +442,16 @@ def balances(rows):
     )
     f.line([(32, 406), (928, 406)], GRID, 1)
     f.text(32, 449, "Foreign cash through 2050", 24, NAVY, 700)
-    f.text(927, 449, "Trillion USD", 18, MUTED, 400, "end")
+    f.text(927, 449, "Billion USD", 18, MUTED, 400, "end")
     years = [r["year"] for r in rows]
-    x, y = f.axes(years, 477, 165, 18, 6, years[::3] + [2050], True)
+    x, y = f.axes(years, 477, 165, 1000, 250, years[::3] + [2050], True)
     for i, r in enumerate(rows):
-        top = y(r["closing_fx_bn"] / 1000)
+        top = y(r["closing_fx_bn"])
         f.rect(x(i) - 12, top, 24, y(0) - top, TEAL)
     f.text(
         100,
         508,
-        f"2050 balance   /   ${rows[-1]['closing_fx_bn'] / 1000:.2f} trillion",
+        f"2050 balance   /   ${rows[-1]['closing_fx_bn']:.2f} billion",
         20,
         NAVY,
         700,
@@ -379,7 +459,7 @@ def balances(rows):
     f.text(
         32,
         713,
-        "The model retains export surpluses. It has no automatic rule to spend them on residents.",
+        "International projects draw on surplus cash after allowing for imports and equipment debt.",
         18,
         MUTED,
     )
@@ -603,15 +683,17 @@ def main():
         "--check", action="store_true", help="check the committed figures against fresh runs"
     )
     args = parser.parse_args()
-    growth, finance, opening, cities = experiments()
+    growth, finance, opening, cities, previous = experiments()
+    shared, journey = shared_accounts(opening, previous)
     series = annual_accounts(opening)
     scenarios, sensitivity = supplier_finance(opening)
     finance.extend(scenarios)
     readme = ROOT / "README.md"
-    tables = schedules(series) | {"financing": sensitivity}
+    tables = schedules(series) | {"financing": sensitivity, "shared": journey}
     markdown = replace_tables(readme.read_text(), tables)
     sourcing = procurement()
     outputs = {
+        "data/iraq-shared-prosperity.csv": shared,
         "data/iraq-sourcing.csv": table(sourcing),
         "data/iraq-fx-monthly.csv": table(opening["programme_foreign_account"]),
         "data/iraq-domestic-monthly.csv": table(opening["programme_domestic_account"]),

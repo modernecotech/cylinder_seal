@@ -1,11 +1,11 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, default_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
-from . import ventures, sourcing
+from . import ventures, sourcing, prosperity
 from .prices import price_table, factors, INFLATION
 
 # Visible scenario terms, shared across population paths and downloadable as JSON.
@@ -53,11 +53,40 @@ PROCUREMENT = {
         dict(industry=PROGRAMME | dict(line_bn=0), sourcing=SOURCING),
     ),
 }
+OPENING = default_terms()
+SHARED = {
+    DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
+    "higherPayout": (
+        "Higher resident payment · 25%",
+        OPENING["policy"]
+        | dict(prosperity=OPENING["policy"]["prosperity"] | dict(resident_share=0.25)),
+    ),
+    "sharedCash": (
+        "Shared prosperity without credit",
+        OPENING["policy"] | dict(industry=OPENING["policy"]["industry"] | dict(line_bn=0)),
+    ),
+    "sharedSaving": (
+        "Shared prosperity without extra withdrawals",
+        OPENING["policy"] | dict(savings_rate=0),
+    ),
+}
 AUTOMATION = {
+    **{key: (name, OPENING["automation"], policy) for key, (name, policy) in SHARED.items()},
     **{
         k: (label, 0.90, dict(plan_equipment=True, **changes))
         for k, (label, changes) in PROCUREMENT.items()
     },
+    "matchedSaving": (
+        "Earlier plan with the same savings withdrawals",
+        0.90,
+        dict(
+            plan_equipment=True,
+            industry=PROGRAMME,
+            sourcing=SOURCING,
+            savings_from=OPENING["policy"]["savings_from"],
+            savings_rate=OPENING["policy"]["savings_rate"],
+        ),
+    ),
     "autonomy": ("National automation and services", 0.90, {}),
     "noTasks": ("Same grid and investment without task machines", 0, {}),
     "allShort": (
@@ -110,7 +139,10 @@ TESTS = {
         EXPANSION | dict(reaction=10),
     ),
     "competitiveFlat": ("Export support with no customer benefit", EXPANSION | dict(uplift=0)),
-    **{key: (label, EXPANSION) for key, (label, _, _) in AUTOMATION.items()},
+    **{
+        key: (label, OPENING["changes"] if key in SHARED else EXPANSION)
+        for key, (label, _, _) in AUTOMATION.items()
+    },
     "noreturn": ("No supplier redemption", {}),
     "stress": ("Withdraw savings with tight domestic supply", {}),
     "treasury": ("Earlier revenue-funded rule", {}),
@@ -236,6 +268,7 @@ MONTH_EXTRA += ["source_" + k + "_m" for k in sourcing.FLOWS] + [
     "source_factor",
     "replaced_m",
 ]
+MONTH_EXTRA += prosperity.MONTHLY
 MONTH_EXTRA += CREDIT_FIELDS + ["local_capital_saving_m"]
 MONTH_FIELDS += [k + "_m" for k in HOME_FLOWS if k + "_m" not in MONTH_FIELDS]
 
@@ -425,6 +458,7 @@ def publish(folder, write_csv, append, runs):
         factors={year: factors(year) for year in range(2026, 2051)},
         programmes=matched,
         design=DESIGN,
+        purposes=list(prosperity.PURPOSES.values()),
         experiments={
             k: dict(label=v[0], changes=v[1], options=OPTIONS.get(k, {})) for k, v in TESTS.items()
         },

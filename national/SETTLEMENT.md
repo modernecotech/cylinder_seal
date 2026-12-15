@@ -4,6 +4,19 @@
 
 The [settlement](iraq/life/settlement.py) and [resident accounts](iraq/life/households.py) are illustrative. They have no connection to real accounts. All monetary assumptions below are scenario inputs. Production, imports and GDP use 2024 prices. Wallets, firm receipts, Treasury payments and issuer balances use nominal amounts. Annual planning tables report billions of model dollars and monthly accounts report millions. One model dollar equals 1,300 IQD, the [opening conversion](inputs/anchors.json). The fixed conversion treats mixed-year programme inputs as 2024 equivalents for this exercise. It is an assumption about relative prices. The reader’s separate 4% conversion changes only the display of dollar values. The monthly retail price mechanism below changes what households actually receive.
 
+## What the shared plan pays for
+
+The [shared plan](iraq/life/prosperity.json) retains the [supplier comparison](iraq/life/sourcing.json) for reference. The two cash distributions and the delivery credit have separate sources.
+
+1. Export operators reserve 75% of the eligible resident share after their costs and renewal provisions. Operators cannot distribute more than the available operating cash.
+2. After that reservation, producers set aside 14% of the remaining positive operating cash. The higher-payment case reserves 25%. The calculation removes credit advances and releases of operating reserves. Each person receives the same share the following month. A December accrual is payable in January. Neither this payment nor the export return reduces the cost of the guaranteed basket.
+3. When additional household orders exceed the room left for them, up to 20% of flexible expansion orders can wait. Maintenance and contracted installation stand. Only a delivery creates new IQD.
+4. For comparison, the shared plan permits spending 2% of uncommitted old savings a month from 2034. One experiment removes that permission and another gives it to the earlier supplier plan. Changing this setting changes orders, future production and the ability to finance investment.
+
+The [public contracts](iraq/life/prosperity.py) draw on opening producer cash still available after commitments. The contribution pays Iraqi suppliers and international partners through a separate account that clears monthly. Up to 2% of discretionary installation work can support local-only contracts. Available staffed capacity and six months of gross ordinary import commitments plus outstanding equipment principal constrain international work. The calculation uses invoices before optional sourcing savings and preserves later contracted input costs. A loan draw, arrears on the facility or an unfilled essential import blocks new overseas work. This threshold governs discretionary contracts. It cannot prevent an essential purchase from reducing foreign cash further.
+
+The share of staffed capacity accessible for joint contracts rises with each month of paid international work over 60 months. All projects together may use up to 9% of staffed capacity. The foreign share applies only to the joint work. Overseas invoices enter both service consumption and imports. Local service purchases occupy real domestic capacity. These orders confer no automatic return, improvement in the living-cost test or additional visitors. [Compare annual spending and the proposed public tests](../README.md#what-can-iraq-build-for-the-world).
+
 ## How an order becomes purchasing power
 
 Consider 1,000 meals at a reference price of 5,000 IQD. Ordinary purchases have already funded 400 of the 1,000 meals. Residents request the remaining 600. The kitchen can deliver 450 more with the inputs it has. The issuer credits 2.25 million IQD across resident wallets, which pay the supplier the same amount. The other 150 orders remain unfilled. The issuer records 2.25 million IQD outstanding. The supplier can use that money again. A resale, a higher menu price or the purchase of ingredients cannot create a second credit for that meal.
@@ -133,9 +146,9 @@ The [two monthly statements](FOREIGN_EXCHANGE.md) reconcile domestic uses and fo
 
 ## Reproduce the main comparison
 
-Run `python3 -B national --economy --out national/output/current` for [Iraqi suppliers with credit](SOURCING.md). Add `--terms national/iraq/life/productivity.json` to isolate [national automation and services](PRODUCTIVITY.md). Add `--terms national/iraq/life/transition.json` for the 100,000 IQD example. For the cost-of-living case, save `{"policy":{"monthly_iqd":null}}` in a terms file, add `--terms FILE` and use a different output directory. The earlier revenue rule uses `{"policy":{"issue_mode":"treasury"}}`.
+Run `python3 -B national --economy --out national/output/current` for [Shared prosperity](iraq/life/prosperity.json). Add `--terms national/iraq/life/productivity.json` to isolate [national automation and services](PRODUCTIVITY.md). Add `--terms national/iraq/life/transition.json` for the 100,000 IQD example. For the cost-of-living case, save `{"policy":{"monthly_iqd":null}}` in a terms file, add `--terms FILE` and use a different output directory. The earlier revenue rule uses `{"policy":{"issue_mode":"treasury"}}`.
 
-In `uses.csv`, `resident_order_bn` equals `issued_for_delivery_bn + unavailable_bn`. At opening prices the quantities are `real_delivery_bn` and `real_shortage_bn`. Reconcile the issue with the household statements, supplier postings and `programme_monthly.csv`. The full publication includes `household_orders.csv` for all 730 paths. The audit reconstructs each monthly purchase from the category shares, quote and ready supply. It also checks how paid tooling changes next year’s production mix.
+In `uses.csv`, `resident_order_bn` equals `issued_for_delivery_bn + unavailable_bn`. At opening prices the quantities are `real_delivery_bn` and `real_shortage_bn`. Reconcile the issue with the household statements, supplier postings and `programme_monthly.csv`. The full publication includes `household_orders.csv` for all 780 paths. The audit reconstructs each monthly purchase from the category shares, quote and ready supply. It also checks how paid tooling changes next year’s production mix.
 
 ### What changes the result?
 

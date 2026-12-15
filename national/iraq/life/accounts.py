@@ -3,6 +3,7 @@
 from math import fsum, isclose
 from .catalogue import OPEN, N, mix, residents
 from .domestic import Places, participation
+from .prosperity import PURPOSES
 from .trade import Trade, progress
 from .resources import Suppliers
 
@@ -349,19 +350,27 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority
         )
         use = y["annual_real_consumption_bn"]
+        projects = y.get("partnership_bn", 0)
         family, civic, uses, activities, trade.signals = participation(
             p,
             t,
             demo,
-            use,
+            use - projects,
             assets,
             flows,
             prior,
             trade.signals,
-            paid_public=y.get("public_bn"),
+            paid_public=y["public_bn"] - projects if "public_bn" in y else None,
             extra_experiences=y.get("experiences_bn", 0),
             issuer=settlement.issuer if live else None,
         )
+        if "partnership_bn" in y:
+            civic += projects
+            for name, label in PURPOSES.items():
+                cost = y[name + "_bn"]
+                uses.append(
+                    uses[-1] | dict(category=label, use_bn=cost, per_person_usd=cost * 1000 / pop)
+                )
         if live:
             for label, amount in (
                 ("issued_for_delivery_bn", y["issued_bn"]),

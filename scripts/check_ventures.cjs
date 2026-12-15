@@ -144,13 +144,17 @@ const { chromium } = require("playwright"),
     });
     await p.goto(pathToFileURL(resolve(directory, "index.html")).href, { timeout: 60000 });
     async function checkOpening() {
-      assert.equal(await p.inputValue("#economicCase"), "makeBuild");
+      assert.equal(await p.inputValue("#economicCase"), "sharedProsperity");
       const [download] = await Promise.all([p.waitForEvent("download"), p.click("#downloadInputs")]);
       const { readFileSync } = require("node:fs");
-      const expected = JSON.parse(readFileSync(resolve(__dirname, "../national/iraq/life/sourcing.json")));
+      const expected = JSON.parse(readFileSync(resolve(__dirname, "../national/iraq/life/prosperity.json")));
       assert.deepEqual(JSON.parse(readFileSync(await download.path())), expected);
     }
     await checkOpening();
+    assert.match(await p.innerText("#growthRate"), /11\.19%/);
+    assert.match(await p.innerText("#projectCosts"), /537\.19bn/);
+    assert.match(await p.innerText("#journey .selected"), /15,667\.66/);
+    await p.click('#journey [data-growth="makeBuild"]');
     assert.match(await p.innerText("#growthRate"), /13\.38%/);
     assert.match(await p.innerText("#procurementCases .selected"), /2,185\.12bn/);
     for (const width of [320, 390, 800, 1280]) {

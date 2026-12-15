@@ -4,17 +4,17 @@ An Iraqi household can buy locally supplied food, care or software with digital 
 
 The [monthly settlement](iraq/life/settlement.py) now produces separate domestic and foreign statements. The [construction and credit model](iraq/life/external.py) tests whether an international buyer credit can cover this timing gap. The experiment leaves ordinary household entitlements independent of employment, export sales and borrowing.
 
-## Follow the default supplier case
+## Follow the Shared prosperity case
 
 The [front page](../README.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.
 
-The default borrows $64.54bn, pays $14.16bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $17.98bn and −$46.21bn respectively. Only the actual monthly payment is due that month.
+The default borrows $45.36bn, pays $9.92bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $19.14bn and −$25.69bn respectively. Only the actual monthly payment is due that month.
 
-The [financing data](../docs/data/iraq-credit.csv) contain two groups. The seven names starting with `make` use Iraqi suppliers. They vary the credit terms or oil price with procurement held constant. The other rows reproduce the earlier imported equipment comparison below. Run `python3 -B scripts/render_readme.py --check` to reconcile the ledgers and verify the generated tables, figures and CSVs against new simulations.
+The [financing data](../docs/data/iraq-credit.csv) contain two groups. The last seven rows use Shared prosperity with domestic suppliers. They vary the credit terms or oil price with procurement held constant. The other rows reproduce the earlier imported equipment comparison below. Run `python3 -B scripts/render_readme.py --check` to reconcile the ledgers and verify the generated tables, figures and CSVs against new simulations.
 
 ## Earlier construction and loan comparison
 
-Open **Imports & credit** in the national reader. Set the population to births falling by 1% annually. Select **Test bridge credit** and move the year from 2027 to 2033. This selects the earlier financing comparison shown below. The reader opens on [Iraqi suppliers with credit](SOURCING.md), which keeps the same launch contracts and changes ordinary procurement and automation orders.
+Open **Imports & credit** in the national reader. Set the population to births falling by 1% annually. Select **Test bridge credit** and move the year from 2027 to 2033. This selects the earlier financing comparison shown below. The reader opens on [Shared prosperity](iraq/life/prosperity.json), which brings orders forward and shares producer earnings. [Iraqi suppliers with credit](SOURCING.md) retains the earlier schedule.
 
 Each construction comparison requests $50bn in real additional production lines annually from 2027 through 2031. The illustrative imported equipment share is 85%. Iraqi installation takes the remaining 15%. The example credit line is $100bn over the entire programme. It charges 4% annual real interest on outstanding principal. The examples below vary only the stated terms. All dollar values use constant 2024 prices.
 

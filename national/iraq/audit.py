@@ -348,6 +348,84 @@ def verify_deliveries(rows, months, previous, year):
         equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
 
 
+def verify_prosperity(y, months, terms, due=0, experience=0):
+    """Check the two funding sources, timing, staff limits and sector totals."""
+    for m in months:
+
+        def n(key, row=m):
+            return _number(row, key)
+
+        equal("resident cash paid once", n("resident_distribution_m"), due)
+        due = max(0, n("free_operating_m") - n("owner_due_m")) * terms["resident_share"]
+        equal("resident return reserved", n("resident_due_m"), due)
+        equal("prior delivery experience", n("partnership_experience"), experience)
+        paid = n("partnership_m")
+        domestic = n("partnership_domestic_m")
+        local = n("partnership_local_m")
+        fx = n("partnership_foreign_m")
+        floor = n("partnership_bills_m") * terms["cover_months"] + float(m.get("bridge_debt_m", 0))
+        equal("protected foreign cash", n("partnership_floor_m"), floor)
+        equal("paired invoices", paid, local + fx)
+        equal("foreign share of joint work", fx, (paid - domestic) * terms["foreign_share"])
+        ramp = min(1, (experience + 1) / terms["ramp_months"])
+        capacity = n("domestic_capacity_m") * terms["capacity_share"]
+        room = max(0, n("partnership_fx_m") - floor)
+        expected = (
+            min(
+                n("partnership_cash_m") - domestic,
+                room / terms["foreign_share"],
+                n("partnership_ready_m") / (1 - terms["foreign_share"]),
+            )
+            if n("partnership_open")
+            else 0
+        )
+        equal("funded international work", paid - domestic, expected)
+        if (
+            min(
+                local - domestic,
+                fx,
+                domestic,
+                n("partnership_displaced_m"),
+                n("household_priority_m"),
+                n("partnership_cash_m") - paid,
+                room - fx,
+                (capacity - domestic) * ramp - n("partnership_ready_m"),
+                n("service_imports_m") - fx,
+                n("public_use_m") - paid,
+            )
+            < -1e-6
+        ):
+            raise ValueError("Unfunded public partnership")
+        if fx > 1e-7:
+            experience += 1
+            if n("reserves_m") + 1e-6 < floor or any(
+                float(m.get(k, 0)) > 1e-6
+                for k in (
+                    "bridge_draw_m",
+                    "bridge_interest_arrears_m",
+                    "bridge_principal_arrears_m",
+                    "essential_gap_m",
+                )
+            ):
+                raise ValueError("International programme used protected funds")
+        for key, share in terms["weights"].items():
+            equal("public spending on " + key, n(key + "_m"), share * paid)
+    for key in (
+        "resident_distribution",
+        "partnership",
+        "partnership_domestic",
+        "partnership_local",
+        "partnership_foreign",
+        *terms["weights"],
+    ):
+        equal(
+            "annual " + key,
+            _number(y, key + "_bn") * 1000,
+            sum(_number(m, key + "_m") for m in months),
+        )
+    return due, experience
+
+
 def verify_allocation(row, annual, settings, policy):
     """Reconstruct the investment offer from settled shortages and the dated plan."""
     shortage = _number(annual, "real_shortage_m") > 1e-6
@@ -497,13 +575,20 @@ def verify_external(y, months, terms, prior):
                 "import cover",
                 cover,
                 terms["cover_months"]
-                * (protected + n("household_order_m") + n("service_import_order_m")),
+                * (
+                    protected
+                    + n("household_order_m")
+                    + n("service_import_order_m")
+                    - float(m.get("partnership_foreign_m", 0))
+                ),
             )
             receipts = n("exports_m") - n("venture_exports_m") - float(m.get("city_exports_m", 0))
             normal = (
                 n("other_investment_m")
                 - n("sales_investment_m")
                 + n("venture_reallocated_m")
+                + float(m.get("household_priority_m", 0))
+                + float(m.get("partnership_displaced_m", 0))
                 - float(m.get("source_extra_capital_m", 0))
             )
             cash = (
@@ -519,6 +604,7 @@ def verify_external(y, months, terms, prior):
                     0,
                     cash
                     - n("service_imports_m")
+                    + float(m.get("partnership_foreign_m", 0))
                     - n("household_imports_m")
                     - float(m.get("source_household_saving_m", 0))
                     - paid
@@ -767,6 +853,7 @@ def audit(folder):
     if compact["categories"] != items:
         raise ValueError("Overview household categories changed")
     learning = {}
+    partnerships = {}
     for (path, experiment, year), r in matched.items():
         if compact["paths"][path + "/" + experiment][int(year) - 2027] != vector(
             rows[path, experiment, year], r
@@ -797,7 +884,15 @@ def audit(folder):
             plans[path, experiment],
             OPTIONS.get(experiment, {}).get("policy", {}),
         )
-        sourcing = OPTIONS.get(experiment, {}).get("policy", {}).get("sourcing")
+        policy = OPTIONS.get(experiment, {}).get("policy", {})
+        if policy.get("prosperity"):
+            partnerships[path, experiment] = verify_prosperity(
+                rows[path, experiment, year],
+                history,
+                policy["prosperity"],
+                *partnerships.get((path, experiment), (0, 0)),
+            )
+        sourcing = policy.get("sourcing")
         if sourcing:
             learning[path, experiment] = verify_sourcing(
                 rows[path, experiment, year],
@@ -1128,6 +1223,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 + float(m.get("source_saved_m", 0))
                 + float(m.get("source_extra_capital_m", 0)) * (1 - kit)
                 + float(m.get("city_suppliers_m", 0))
+                + float(m.get("partnership_local_m", 0))
+                - float(m.get("partnership_displaced_m", 0)) * (1 - kit)
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
@@ -1158,6 +1255,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 + float(m.get("source_saved_m", 0))
                 + float(m.get("source_extra_capital_m", 0)) * (1 - kit)
                 + float(m.get("city_suppliers_m", 0))
+                + float(m.get("partnership_local_m", 0))
+                - float(m.get("partnership_displaced_m", 0)) * (1 - kit)
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
@@ -1321,6 +1420,24 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "resident_due_m" in result["monthly"][0]:
+        transfers.update(
+            {
+                "earmark resident distribution": ("firms", "resident payable", "resident_due_m"),
+                "resident distribution": (
+                    "resident payable",
+                    "households",
+                    "resident_distribution_m",
+                ),
+                "public programme contribution": ("firms", "public programme", "partnership_m"),
+                "Iraqi public contracts": ("public programme", "firms", "partnership_local_m"),
+                "international public contracts": (
+                    "public programme",
+                    "external",
+                    "partnership_foreign_m",
+                ),
+            }
+        )
     if "source_machines_m" in result["monthly"][0]:
         transfers.update(
             {
@@ -1435,6 +1552,7 @@ def verify_wallets(result, rate):
         equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"])
         equal("Treasury postings", balances["central"], 0)
         equal("household postings", balances["households"], m["household_cash_change_m"])
+        equal("public programme postings", balances["public programme"], 0)
         equal("city postings", balances["city"], 0)
         equal("builder postings", balances["builders"], 0)
         venture_balance += sum(v for k, v in balances.items() if k.startswith("venture "))

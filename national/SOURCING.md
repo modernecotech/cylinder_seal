@@ -2,7 +2,7 @@
 
 The [front-page comparison](../README.md#making-machinery-in-iraq) tests whether orders from residents, Iraqi businesses and foreign customers could sustain a network of domestic suppliers. Its results are conditional on the [technology assumptions](PRODUCTIVITY.md), available customers, actual payment and supplier capability. The simulation does not establish the size of Iraq’s future market.
 
-**Iraqi suppliers with credit is the default** in both readers, the dashboard export, the command line and Python. Existing launch contracts remain in place. For ordinary orders the model buys as much as qualified Iraqi suppliers can deliver, importing the remaining finished equipment when funds allow.
+**Iraqi suppliers with credit** is the earlier comparison. The [shared prosperity plan](../README.md#what-changes-for-residents) retains the same domestic sourcing rules. Existing launch contracts remain in place. For ordinary orders the model buys as much as qualified Iraqi suppliers can deliver, importing the remaining finished equipment when funds allow.
 
 ## Two procurement choices with the same initial investment
 
@@ -68,7 +68,7 @@ python3 -B national --economy --out national/output/supplier-run
 python3 -B scripts/render_readme.py --check
 ```
 
-Passing `--terms national/iraq/life/sourcing.json` reproduces the default explicitly. A different terms file replaces the default. In Python, `iraq.life.compare()` uses the same supplier case. Use `iraq.life.replay(**terms)` to run an explicit scenario without inheriting those defaults.
+Passing `--terms national/iraq/life/sourcing.json` reproduces this earlier supplier comparison. A different terms file replaces the default. In Python, `iraq.life.compare()` now opens [Shared prosperity](iraq/life/prosperity.json). Use `iraq.life.replay(**terms)` to run an explicit scenario without inheriting those defaults.
 
 [Editable terms](iraq/life/sourcing.json) · [Supplier calculation](iraq/life/sourcing.py) · [Monthly settlement](iraq/life/settlement.py) · [Annual comparisons](../docs/data/iraq-sourcing.csv) · [Checks](test_settlement.py)
 

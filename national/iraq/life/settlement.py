@@ -13,7 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
-from . import external, free_city, sourcing
+from . import external, free_city, prosperity, sourcing
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -66,6 +66,7 @@ class Policy:
     industry: dict | None = None
     free_city: dict | None = None
     sourcing: dict | None = None
+    prosperity: dict | None = None
     plan_equipment: bool = False
     restart_share: float = 0
     spend_surplus: float = 0.60
@@ -93,6 +94,9 @@ class Policy:
         external.validate(self.industry)
         free_city.validate(self.free_city)
         sourcing.validate(self.sourcing)
+        prosperity.validate(self.prosperity)
+        if self.prosperity:
+            require(self.issue_mode == "production", "household priority needs local orders")
         require(
             type(self.plan_equipment) is bool and (not self.plan_equipment or self.task_profile),
             "planning needs a task profile",
@@ -210,6 +214,8 @@ class Settlement:
         self.industry = external.IndustrialCredit(policy.industry) if policy.industry else None
         self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
+        self.resident_due = 0
+        self.partnership_months = 0
         self.previous_sales = START_USE * 0.69 * MONTH
         self.first_deficit = None
 
@@ -488,6 +494,21 @@ class Settlement:
             issue_stock_bn=self.issuer.stock / 1000,
             living_gap_bn=annual("living_gap_m"),
             denied_bn=annual("denied_m"),
+            **(
+                {
+                    k + "_bn": annual(k + "_m")
+                    for k in (
+                        "resident_distribution",
+                        "partnership",
+                        "partnership_local",
+                        "partnership_foreign",
+                        "partnership_domestic",
+                        *prosperity.PURPOSES,
+                    )
+                }
+                if self.policy.prosperity
+                else {}
+            ),
             uncollected_bn=sum(v["uncollected_bn"] for v in flows.values()),
         )
 
@@ -601,6 +622,7 @@ class Settlement:
             revenue_m=revenue,
             lease_m=lease,
             common_dividend_m=distribution,
+            resident_distribution_m=0,
             obligations_m=cash.obligations,
             interest_m=paid["interest"],
             salary_m=paid["salary"],
@@ -777,11 +799,14 @@ class Settlement:
         pay("private earnings", "firms", "households", earned)
         support = r["pensions_m"] + r["transfers_m"] + plan["protection"] / 12
         creators = self.portfolio.pay_creators(pay) if self.portfolio else 0
+        if rule.prosperity:
+            pay("resident distribution", "resident payable", "households", self.resident_due)
+            r["resident_distribution_m"] = self.resident_due
         requests = self.residents.orders(
             creators + earned + r["salary_m"] + f["worker"] / 12,
             support,
             r["guarantee_m"],
-            f["citizen"] / 12 + r["common_dividend_m"],
+            f["citizen"] / 12 + r["common_dividend_m"] + self.resident_due,
             self.backpay,
             direct,
             self.case["year"],
@@ -905,8 +930,16 @@ class Settlement:
                 ),
             )
         idle = remaining - other * (1 - kit)
-        # Committed investment has first use of inputs. Only delivered
-        # resident sales can enlarge the plan, after households are served.
+        if rule.prosperity:
+            # Defer only uncommitted expansion, never maintenance or a launch contract.
+            need = max(0, r["guarantee_due_m"] / price - idle)
+            deferred = min(
+                max(0, other - self.upkeep) * rule.prosperity["priority_share"], need / (1 - kit)
+            )
+            r["household_priority_m"] = deferred
+            other -= deferred
+            idle += deferred * (1 - kit)
+        # Only delivered resident sales can enlarge the plan.
         issue = self.issuer.clear(month, rule, pay, r, idle, home)
         real_issue = issue / price
         idle -= real_issue
@@ -1004,6 +1037,35 @@ class Settlement:
         if self.city:
             self.city.settle(self, month, physics, idle, earned, pay, r)
             idle -= r["city_suppliers_m"]
+        partner_fx = 0
+        if rule.prosperity:
+            # Use opening savings only. No expected savings on optional
+            # import substitution or future customer receipts finance this work.
+            local_work, partner_fx, reassigned = prosperity.commission(
+                rule.prosperity,
+                r,
+                pay,
+                cash=min(self.firm_cash, self.firm_cash + balances["firms"] - other),
+                fx=available - cleared - foreign - other * kit,
+                bills=protected + service_order + cleared + other * kit + imported + foreign,
+                idle=idle,
+                flexible=max(0, other - self.upkeep - extra),
+                experience=self.partnership_months,
+                kit=kit,
+                capacity=self.plant - missing_shifts,
+                permitted=not self.strict
+                and draw == 0
+                and denied < 1e-7
+                and r.get("bridge_interest_arrears_m", 0) + r.get("bridge_principal_arrears_m", 0)
+                < 1e-7,
+            )
+            if partner_fx > 1e-7:
+                self.partnership_months += 1
+            other -= reassigned
+            idle += reassigned * (1 - kit) - local_work
+            public += local_work + partner_fx
+            service_order += partner_fx
+            service_fx += partner_fx
         # Keep protected orders and signed import contracts intact. Price
         # further production against the actual FX content of a local machine.
         if self.sourcing:
@@ -1017,7 +1079,7 @@ class Settlement:
                 not self.strict,
                 kit=kit,
                 unfunded=min(wanted, funds) - other - displacement,
-                foreign_cash=available - cleared - foreign - other * kit,
+                foreign_cash=available - cleared - foreign - other * kit - partner_fx,
             )
             other += added
             idle -= r["source_saved_m"] + added * (1 - kit)
@@ -1068,8 +1130,14 @@ class Settlement:
         closing = cash.fx + exports - imports + financing
         require(closing >= -1e-6, "foreign currency overdrawn")
         s["fx"] = max(0, closing)
-        free = balances["firms"] - cash.advance - f["draw"] / 12
+        free = balances["firms"] + partner_fx - cash.advance - f["draw"] / 12
         eligible = self.pool.reserve(pay, free)
+        if rule.prosperity:
+            # Reserve only current operating cash left after the export
+            # owners' claim. Pay it next month, equally per resident.
+            self.resident_due = rule.prosperity["resident_share"] * max(0, free - self.pool.due)
+            pay("earmark resident distribution", "firms", "resident payable", self.resident_due)
+            r["resident_due_m"] = self.resident_due
         closing_wallet = sum(h["balance_m"] for h in self.residents.groups)
         require(
             abs(closing_wallet - opening_wallet - balances["households"]) < 1e-6,

@@ -10,6 +10,7 @@ from engine import NATIONAL
 from engine.technology import energy
 
 from ..life import default_terms
+from ..life.prosperity import PURPOSES
 from ..life.catalogue import PRODUCTS
 from ..life.productivity import terms
 
@@ -304,7 +305,17 @@ def annual_lines(y, data, launches, packages, policy, catalogue):
             unit=c["unit"],
             reference=c["activity"],
         )
-    public = 1000 * y["public_bn"]
+    for key, name in PURPOSES.items():
+        add(
+            "Public partnerships",
+            name,
+            1000 * y[key + "_bn"],
+            1000 * y["partnership_foreign_bn"] * policy["prosperity"]["weights"][key],
+            "Producer contributions",
+            account="Public services",
+            note="Spending on services. Outcomes require independent evidence.",
+        )
+    public = 1000 * (y["public_bn"] - y["partnership_bn"])
     service = fsum(r["services_m"] for r in data["programme_monthly"])
     salaries = fsum(r["salary_m"] for r in data["programme_monthly"])
     for label, cost, fx in [
@@ -312,7 +323,7 @@ def annual_lines(y, data, launches, packages, policy, catalogue):
         (
             "Other service provision",
             service - y["contract_cost_bn"] * 1000,
-            1000 * (y["service_imports_bn"] - y["contract_fx_bn"]),
+            1000 * (y["service_imports_bn"] - y["contract_fx_bn"] - y["partnership_foreign_bn"]),
         ),
         ("Programme contracts and training", public - service - salaries, 0),
     ]:

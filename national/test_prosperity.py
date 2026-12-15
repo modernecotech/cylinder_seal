@@ -4,12 +4,119 @@ import json
 from collections import Counter
 from unittest import TestCase
 
-from iraq.audit import verify_claims
-from iraq.life import compare, replay
+from iraq.audit import verify_claims, verify_prosperity
+from iraq.life import compare, default_terms, replay
+from iraq.life.prosperity import commission, PURPOSES
 from iraq.life.benefits import FoodLines
 from iraq.life.catalogue import DATA
 from iraq.life.claims import Claims
 from iraq.life.settlement import Policy
+
+
+class SharedProsperity(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.terms = default_terms()
+        cls.rule = cls.terms["policy"]["prosperity"]
+        cls.results = compare()
+        cls.months = cls.results["programme_monthly"]
+        cls.years = cls.results["national"][1:]
+
+    def test_readers_and_command_match(self):
+        from iraq.life import DEFAULT_CASE
+        from iraq.life.publish import TESTS, OPTIONS
+
+        self.assertEqual(
+            self.terms,
+            dict(population="fall1", changes=TESTS[DEFAULT_CASE][1], **OPTIONS[DEFAULT_CASE]),
+        )
+        request = self.terms["policy"]["industry"]["orders_bn"]
+        self.assertEqual(sum(request), 250)
+        self.assertGreater(sum(y["industrial_order_bn"] for y in self.years[:2]), 100)
+        self.assertGreater(self.years[0]["partnership_local_bn"], 0)
+        self.assertEqual(self.years[0]["partnership_foreign_bn"], 0)
+        self.assertGreater(self.years[-1]["partnership_foreign_bn"], 0)
+
+    def test_same_payment_per_person_and_no_double_counting(self):
+        self.assertEqual(self.months[0]["resident_distribution_m"], 0)
+        self.assertGreater(sum(m["resident_distribution_m"] for m in self.months[:12]), 0)
+        for prior, current in zip(self.months, self.months[1:]):
+            self.assertAlmostEqual(
+                current["resident_distribution_m"],
+                self.rule["resident_share"] * (prior["free_operating_m"] - prior["owner_due_m"]),
+            )
+        for a in self.results["programme_annual"]:
+            amounts = [
+                h["dividend_m"] * 1e6 / h["people"]
+                for h in self.results["programme_households"]
+                if h["year"] == a["year"] and h["people"]
+            ]
+            self.assertEqual(len(amounts), 4)
+            for amount in amounts:
+                self.assertAlmostEqual(amount, a["distribution_usd"])
+
+    def test_independent_audit_rejects_relabelled_or_unfunded_work(self):
+        due = experience = 0
+        for i, y in enumerate(self.years):
+            months = self.months[12 * i : 12 * i + 12]
+            if y["partnership_foreign_bn"] > 0:
+                j = next(j for j, m in enumerate(months) if m["partnership_foreign_m"] > 0)
+                for k in (
+                    "environment_m",
+                    "partnership_foreign_m",
+                    "resident_distribution_m",
+                    "partnership_floor_m",
+                    "partnership_experience",
+                ):
+                    bad = months.copy()
+                    bad[j] = months[j] | {k: months[j][k] + 1}
+                    with self.assertRaises(ValueError):
+                        verify_prosperity(y, bad, self.rule, due, experience)
+                return
+            due, experience = verify_prosperity(y, months, self.rule, due, experience)
+        self.fail("No foreign work tested")
+
+    def test_projects_fit_the_import_buffer_and_available_capacity(self):
+        def quote(**changes):
+            args = dict(
+                cash=1000,
+                fx=1000,
+                bills=100,
+                idle=1000,
+                capacity=1000,
+                permitted=True,
+                flexible=0,
+                kit=0.4,
+                experience=60,
+            )
+            r = dict(bridge_debt_m=100)
+            commission(self.rule, r, lambda *entry: None, **(args | changes))
+            return r
+
+        self.assertAlmostEqual(quote(fx=711)["partnership_foreign_m"], 11)
+        self.assertAlmostEqual(quote(cash=10)["partnership_m"], 10)
+        self.assertAlmostEqual(quote(idle=1)["partnership_local_m"], 1)
+        self.assertAlmostEqual(quote(experience=0)["partnership_m"] * 60, quote()["partnership_m"])
+        for terms in (dict(fx=700), dict(cash=0), dict(idle=0), dict(permitted=False)):
+            self.assertEqual(quote(**terms)["partnership_m"], 0)
+        local = quote(fx=0, idle=0, flexible=100)
+        self.assertGreater(local["partnership_domestic_m"], 0)
+        self.assertAlmostEqual(local["partnership_displaced_m"] * 0.6, local["partnership_local_m"])
+        self.assertAlmostEqual(sum(local[k + "_m"] for k in PURPOSES), local["partnership_m"])
+
+    def test_invalid_programmes(self):
+        for bad in (
+            dict(weights={}),
+            dict(weights=dict.fromkeys(PURPOSES, 0.3)),
+            dict(foreign_share=1),
+            dict(cover_months=0),
+            dict(ramp_months=0),
+            dict(priority_share=-0.1),
+            dict(resident_share=1.01),
+            dict(capacity_share=True),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(prosperity=self.rule | bad)
 
 
 class ResidentOutcomes(TestCase):

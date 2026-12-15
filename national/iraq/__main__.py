@@ -30,7 +30,7 @@ def main(args=None):
         "--economy",
         action="store_true",
         default=None,
-        help="run Iraqi sourcing with industrial credit, or supply a comparison with --terms",
+        help="run shared prosperity with Iraqi suppliers, or supply a comparison with --terms",
     )
     parser.add_argument(
         "--population", choices=life.PATHS, help="population and household path for --economy"

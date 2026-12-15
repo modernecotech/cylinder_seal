@@ -591,7 +591,10 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
             food_relief=food_relief,
             fees=user_fees,
             worker=f["worker"],
-            dividend=f["citizen"] + (total("common_dividend_m") if settlement_book else 0),
+            dividend=f["citizen"] + (
+                total("common_dividend_m") + total("resident_distribution_m")
+                if settlement_book else 0
+            ),
             net_jobs=job_delta,
             displaced=displaced,
             entrants=total("entrants") if settlement_book else entrants,

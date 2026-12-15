@@ -39,9 +39,9 @@ with tempfile.TemporaryDirectory() as folder:
     if not run["domestic"]["grid_online_mw"]:
         raise SystemExit("missing commissioned grid")
     sourced = json.loads(subprocess.check_output(
-        cmd[:5]+["--economy","--terms","iraq/life/sourcing.json"],cwd=root))
+        cmd[:5]+["--economy","--terms","iraq/life/prosperity.json"],cwd=root))
     if run != sourced or not run["domestic"]["source_machines_bn"]:
-        raise SystemExit("default economy differs from Iraqi supplier case")
+        raise SystemExit("default economy differs from shared prosperity")
     if not life["domestic"]["source_machines_bn"]:
         raise SystemExit("population override disabled domestic procurement")
     replay = json.loads(subprocess.check_output(

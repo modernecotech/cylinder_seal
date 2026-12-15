@@ -81,8 +81,8 @@ footer{padding-top:24px}
 <body>
 <header><div>
 <nav><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><div><a href="#procurement">Iraqi suppliers</a><a href="#foreign">Imports &amp; credit</a><a href="create.html">Explore ventures</a><a href="full.html">Full national study ↗</a></div></nav>
-<h1>Can Iraq grow while people work less?</h1>
-<p>Compare household purchasing power, paid hours, public services and export earnings. The opening case uses early foreign credit and shifts machinery orders to Iraqi suppliers as production grows. Move the year to follow the change.</p>
+<h1>Can Iraq improve everyday life as paid work changes?</h1>
+<p>Compare household purchasing power, paid hours, public services and export earnings. Shared prosperity brings factory orders forward and pays a share of earnings to residents. Move the year to see what Iraq can afford along the way.</p>
 </div></header>
 <main>
 <form id="filters">
@@ -112,6 +112,18 @@ footer{padding-top:24px}
 <p class="sub">Variable dividends, savings and back payments are excluded from the guarantee test.</p>
 </section>
 </div>
+<article id="shared">
+<div class="tag">Shared prosperity · constant 2024 USD</div>
+<div class="flex"><h2>What reaches people this year?</h2><button data-growth="sharedProsperity">Show shared prosperity</button></div>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Compare the same population</th><th>Purchases per person</th><th>Cash paid per person</th><th>Public projects</th><th>Foreign cash left</th><th>GDP</th></tr></thead>
+<tbody id="journey"></tbody></table></div>
+<p class="sub">Purchases include spending from wages and savings. Cash payments include profit distributions and exclude wages and delivery credits. Shared prosperity pays 14% of remaining operating cash to residents. The higher option pays 25%. For a fair comparison, compare the first two rows with the third. All three let households order from 2% of available past savings each month from 2034. The last two have no extra withdrawals.</p>
+<div id="projects"><div class="grid split">
+<div><h3>Public work commissioned in Iraq</h3><dl id="projectCosts"></dl></div>
+<div><h3>Who provides the work?</h3><dl id="projectSources"></dl></div>
+</div><p class="sub">Iraqi teams can start with local contracts. International work requires retained producer cash, staffed Iraqi capacity and enough foreign currency after protecting import cover and equipment debt. Spending alone cannot establish ecological recovery, new discoveries or greater access to culture.</p></div>
+</article>
 <article id="productivity">
 <div class="tag">Production and paid time · constant 2024 USD</div>
 <div class="flex"><h2 id="growthTitle"></h2><button data-growth="autonomy">National automation</button></div>
@@ -176,12 +188,12 @@ footer{padding-top:24px}
 <div><h3>Foreign bills still payable</h3><dl id="residualFX"></dl></div>
 </div>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Equipment sourcing</th><th>Imports</th><th>Investment supplied in Iraq</th><th>Net export earnings</th><th>Real GDP</th><th>Purchases per resident</th></tr></thead><tbody id="procurementCases"></tbody></table></div>
-<p class="sub">All four comparisons size next year’s automation orders using the latest completed production. The same five-year industrial contracts remain in place. Iraqi suppliers bid for ordinary machinery, factory inputs and household goods first, then inputs for services sold abroad. Equipment assembled in Iraq still needs imported parts.</p>
+<p class="sub">All four comparisons size next year’s automation orders using the latest completed production. Each keeps the earlier schedule of $50bn a year. Iraqi suppliers bid for ordinary machinery, factory inputs and household goods first, then inputs for services sold abroad. Equipment assembled in Iraq still needs imported parts.</p>
 </section>
 <details open><summary id="compareCredit"></summary>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Construction and financing</th><th>Orders paid</th><th>Borrowed</th><th>Interest paid</th><th>Lowest FX</th><th>Months at zero</th><th>Imports denied</th><th>GDP</th></tr></thead>
 <tbody id="creditCases"></tbody></table></div>
-<p class="sub">The first row keeps the original investment programme. The second uses Iraqi suppliers and updated automation orders. The remaining financing comparisons use the earlier equipment plan. All rows after the first request $50bn a year of additional production lines from 2027 to 2031. Totals run through the selected year. Lowest FX is the smallest month-end balance. Denied imports include equipment. GDP is the selected year's output. All commercial and lending terms are illustrative.</p>
+<p class="sub">The first row keeps the original investment programme. The second brings orders forward and shares earnings with residents. The remaining comparisons request $50bn a year. Both schedules request $250bn over 2027–31. Totals run through the selected year. Lowest FX is the smallest month-end balance. Denied imports include equipment. GDP is the selected year's output. All commercial and lending terms are illustrative.</p>
 </details></article>
 <article id="production">
 <div class="tag">Orders and investment · annual · 2024 prices</div>
@@ -325,10 +337,10 @@ function drawForeign(r){
    (terms.line_bn?"The "+bn(terms.line_bn)+" credit line costs "+pct(terms.rate)+" annually. Principal falls due over "+terms.term+" years from commissioning. The draw considers "+terms.cover_months+" months of upcoming import needs. All reserves remain spendable.":"All machinery is paid from current earnings and reserves.") :
    "This case uses the existing investment programme. Select a construction plan below to inspect additional machinery orders and repayments.";
  const weak=data.cases[key].future==="oil-price", local=data.cases[key].policy?.sourcing;
- const planned=data.procurement.includes(key);
- const cashKey=planned?(local?"makeCash":"planCash"):weak?"oilBuild":"cashBuild";
- const loanKey=planned?(local?"makeBuild":"planBuild"):terms?.line_bn?key:weak?"oilBridge":"hybrid";
- const example=planned?key:data.default_case,v=read(example),sourcing=data.cases[example].policy.sourcing;
+ const planned=data.procurement.includes(key), shared=data.cases[key].policy?.prosperity;
+ const cashKey=shared?"sharedCash":planned?(local?"makeCash":"planCash"):weak?"oilBuild":"cashBuild";
+ const loanKey=shared?data.default_case:planned?(local?"makeBuild":"planBuild"):terms?.line_bn?key:weak?"oilBridge":"hybrid";
+ const example=planned||shared?key:"makeBuild",v=read(example),sourcing=data.cases[example].policy.sourcing;
  const share=k=>!sourcing?"Imported":v["source_"+k+"_orders_bn"]>1e-8?pct(v["source_"+k+"_bn"]/v["source_"+k+"_orders_bn"]):"No orders";
  $("procurementIntro").textContent=data.cases[example].label+" · "+year.value+". "+(sourcing?
   "Imported raw materials cost "+pct(sourcing.raw_share)+" of the local invoice and specialist components cost "+pct(sourcing.advanced_share)+". Paid tooling and spare staffed capacity determine how many orders can switch.":
@@ -357,7 +369,7 @@ function drawForeign(r){
  $("cashTrend").innerHTML=[0,peak/2,peak].map(v=>'<path d="M47 '+y(v)+'H497" stroke="#ddd8cd"/><text x="39" y="'+(y(v)+4)+'" text-anchor="end" fill="#536c66" font-size="13">'+fmt(v)+'</text>').join("")+
  [0,3,6,9].map(i=>'<text x="'+x(i)+'" y="178" text-anchor="middle" fill="#536c66" font-size="13">'+(2027+i)+'</text>').join("")+
  line(without,"#994b23","5 4")+line(low,"#12665c","none");
- $("cashLegend").textContent="Lowest monthly foreign cash each year in $bn. Solid green shows "+data.cases[loanKey].label.toLowerCase()+". Dashed brown shows the same oil price without credit.";
+ $("cashLegend").textContent="Lowest monthly foreign cash each year in $bn. Solid green shows "+data.cases[loanKey].label.toLowerCase()+". Dashed brown shows "+data.cases[cashKey].label.toLowerCase()+" without borrowing.";
  const firstSum=(k,f)=>first(k,f).reduce((a,b)=>a+b,0);
  list("exposure",[
   ["Lowest FX without credit",bn(Math.min(...without))],["Lowest FX with credit",bn(Math.min(...low))],
@@ -373,6 +385,17 @@ function drawForeign(r){
  }).join("");
 }
 $("foreign").onclick=e=>{if(e.target.dataset.credit){choice.value=e.target.dataset.credit;draw()}};
+$("shared").onclick=e=>{if(e.target.dataset.growth){choice.value=e.target.dataset.growth;draw()}};
+function drawJourney(r){
+ $("journey").innerHTML=[data.default_case,"higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
+  const row=read(key), on=choice.value===key;
+  const values=[usd(row.annual_household_use_per_resident_usd),usd(row.distribution_usd),bn(row.partnership_bn),bn(row.closing_fx_bn),bn(row.annual_real_gdp_bn)];
+  return '<tr class="'+(on?'selected':'')+'"><td><button data-growth="'+key+'" aria-pressed="'+on+'">'+data.cases[key].label+'</button></td>'+values.map(v=>"<td>"+v+"</td>").join("")+'</tr>';
+ }).join("");
+ $("projects").hidden=!data.cases[choice.value].policy?.prosperity;
+ list("projectCosts",[["Restoration and stewardship",bn(r.environment_bn)],["Open science",bn(r.science_bn)],["Shared technology",bn(r.technology_bn)],["Culture and exchange",bn(r.culture_bn)]]);
+ list("projectSources",[["Iraqi suppliers",bn(r.partnership_local_bn)],["International partners",bn(r.partnership_foreign_bn)],["Total services purchased",bn(r.partnership_bn)]]);
+}
 function drawGrowth(r){
  const key=choice.value, i=year.value-2026,terms=data.cases[key], profile=terms.policy?.task_profile;
  const series=[data.opening,...data.paths[path.value+"/"+key].map(a=>a[data.keys.indexOf("annual_real_gdp_bn")])];
@@ -396,7 +419,7 @@ function drawGrowth(r){
  const work=[["Paid job equivalents",millions(r.employment)],["Unfilled shifts · equivalents",millions(Math.max(0,r.offered_jobs-r.employment))]];
  if(profile) work.unshift(["Conventional workload",fmt(r.task_work_h/1e9,2)+"bn h"],["After automation and support",fmt(r.required_work_h/1e9,2)+"bn h"]);
  list("work",work);
- $("growthCases").innerHTML=[data.default_case,"competitive",...data.automation].map(k=>{
+ $("growthCases").innerHTML=[data.default_case,"makeBuild","competitive",...data.automation].map(k=>{
   const v=read(k),active=k===key;
   return '<tr class="'+(active?'selected':'')+'"><td><button data-growth="'+k+'" aria-pressed="'+active+'">'+data.cases[k].label+'</button></td><td>'+bn(v.annual_real_gdp_bn)+'</td><td>'+rate(growth(v))+'</td><td>'+millions(v.employment)+'</td><td>'+usd(v.annual_household_use_per_resident_usd)+'</td><td>'+(v.covered>.9995&&v.cash_failed_people?'&gt;99.9%':pct(v.covered))+'</td></tr>'
  }).join("");
@@ -429,6 +452,7 @@ $("families").onchange=serviceTable;
 function draw(){
  const r=read(), shortfall=r.living_gap_m*1.3e9/(12*r.population);
  $("date").value=year.value;
+ drawJourney(r);
  drawGrowth(r);
  drawForeign(r);
  $("guarantee").textContent=fmt(r.guarantee_iqd);
@@ -442,7 +466,7 @@ function draw(){
  $("access").textContent="Coverage measures the share of the basket’s cost met. Complete access remains unverified.";
  $("purchases").textContent=usd(r.annual_household_use_per_resident_usd);
  const per=m=>usd(m*1e6/r.population);
- list("household",[["Ownership dividends",usd(r.distribution_usd)],["Lower food bills",per(r.food_rebate_bn*1000)],["Voluntary savings",per(r.voluntary_saving_m)],["Undelivered essentials",per(r.unmet_essentials_m)]]);
+ list("household",[["Total cash distributions",usd(r.distribution_usd)],["Of which from retained producer earnings",per(r.resident_distribution_bn*1000)],["Lower food bills",per(r.food_rebate_bn*1000)],["Voluntary savings",per(r.voluntary_saving_m)],["Undelivered essentials",per(r.unmet_essentials_m)]]);
  const tq=n=>fmt(n*.0013,2)+" tn";
  const basket=data.cases[choice.value].policy?.monthly_iqd===null;
  const rows=data.orders[[path.value,choice.value,year.value].join("/")].map(([sold,missing,tools],i)=>({

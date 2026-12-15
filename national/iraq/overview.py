@@ -16,6 +16,8 @@ export_share_pct works_share_pct housing_priority_pct school_buildings_added_cum
 task_capital_bn grid_capital_bn task_work_h required_work_h task_saved_h task_support_h
 grid_online_mw grid_started_mw grid_completed_mw grid_requested_mw grid_pipeline_mw task_grid_upkeep_bn
 task_service_rate contract_paid_h contract_voluntary_h contract_cost_bn task_grid_gwh utilisation_limit""".split()
+DOMESTIC += """resident_distribution_bn partnership_bn partnership_foreign_bn partnership_local_bn
+environment_bn science_bn technology_bn culture_bn""".split()
 DOMESTIC += ["source_"+k+"_bn" for k in FLOWS]
 DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
 DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn
@@ -79,7 +81,7 @@ def render(folder):
         service_names=names,
         task_names=descriptions,
         categories=categories,
-        automation=[k for k in AUTOMATION if k not in INDUSTRY and k not in PROCUREMENT],
+        automation=[k for k in AUTOMATION if k not in INDUSTRY and k not in PROCUREMENT and k != DEFAULT_CASE],
         procurement=list(PROCUREMENT),
         industry=list(INDUSTRY),
         opening=DESIGN["opening"]["gdp"],

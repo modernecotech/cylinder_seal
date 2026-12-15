@@ -63,7 +63,7 @@ class AnnualProgramme(TestCase):
         self.assertAlmostEqual(fsum(p["pilot_usd_m"] for p in self.lots), 435)
         self.assertAlmostEqual(
             fsum(p["deferred_usd_m"] for p in self.lots),
-            self.national[2027]["industrial_deferred_bn"] * 1000,
+            fsum(self.national[y]["industrial_deferred_bn"] for y in range(2027, 2032)) * 1000,
         )
 
     def test_proposed_order_change_is_not_new_money(self):

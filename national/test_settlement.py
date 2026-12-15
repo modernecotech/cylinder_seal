@@ -1064,10 +1064,11 @@ class IraqiSuppliers(TestCase):
 
     def test_default_selects_domestic_sourcing(self):
         from iraq.life import DEFAULT_CASE, default_terms
+        from iraq.life.publish import TESTS
 
-        self.assertEqual(DEFAULT_CASE, "makeBuild")
-        self.assertEqual(default_terms(), self.terms)
-        current = compare()
+        self.assertEqual(DEFAULT_CASE, "sharedProsperity")
+        self.assertEqual(default_terms()["policy"]["sourcing"], self.terms["policy"]["sourcing"])
+        current = compare(changes=TESTS["makeBuild"][1], **OPTIONS["makeBuild"])
         for key in (
             "national",
             "programme_sourcing",
@@ -1085,7 +1086,9 @@ class IraqiSuppliers(TestCase):
 
     def test_population_overrides_retain_supplier_policy(self):
         current = compare(population="recent", ownership=0)
-        explicit = replay(**(self.terms | {"population": "recent", "ownership": 0}))
+        from iraq.life import default_terms
+
+        explicit = replay(**(default_terms() | {"population": "recent", "ownership": 0}))
         self.assertEqual(current["national"], explicit["national"])
         self.assertEqual(current["programme_sourcing"], explicit["programme_sourcing"])
 

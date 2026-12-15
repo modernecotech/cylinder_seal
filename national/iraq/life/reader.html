@@ -360,6 +360,9 @@
           ["Oil receipts due next January", bn(m.oil_due_m / 1000)],
           ["Tax collections", bn(m.tax_m / 1000)], ["Continuing pension and transfer payments", bn(m.support_paid_m / 1000)],
           ["Export equity paid to residents", bn(m.common_dividend_m / 1000)],
+          ["Additional producer payments to residents", bn(y.resident_distribution_bn || 0)],
+          ["Public projects supplied in Iraq", bn(y.partnership_local_bn || 0)],
+          ["International project invoices", bn(y.partnership_foreign_bn || 0)],
           ["Public lease receipts", bn(m.lease_m / 1000)],
           ["Savings on food purchases", bn(m.food_rebate_m / 1000)],
           ["Unpaid salaries this year", bn(m.unpaid_salary_m / 1000)],
@@ -524,10 +527,10 @@
               bn(real), bn(missing), bn(tools)
             ])) +
           "<p class='sub'>The first three amounts are order budgets. Real delivery and real shortage remove the simulated retail price change. All amounts follow the selected reporting basis. Tooling shows the part of paid investment directed by physical shortages for next year. The budget-only comparison has no new issue.</p></details>" +
-          "<details><summary>Explore ten household and five public spending categories</summary>" +
+          "<details><summary>Explore household purchases, services and public projects</summary>" +
           list(
             ["Payer", "Use", "Annual", "Per resident"],
-            [...design.householdTypes, ...design.civicTypes].map((name, j) => [
+            [...design.householdTypes, ...design.civicTypes, ...model.life.purposes].slice(0,record.uses.length).map((name, j) => [
               j < design.householdTypes.length ? "Household" : "Public",
               esc(name),
               bn(record.uses[j]),

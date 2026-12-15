@@ -8,12 +8,12 @@ from .catalogue import PATHS as PATHS, settings
 from .prices import price_table
 from .settlement import Policy, Settlement
 
-DEFAULT_CASE = "makeBuild"
+DEFAULT_CASE = "sharedProsperity"
 
 
 def default_terms():
     """Fresh national assumptions for a run without an explicit scenario."""
-    return json.loads(Path(__file__).with_name("sourcing.json").read_bytes())
+    return json.loads(Path(__file__).with_name("prosperity.json").read_bytes())
 
 
 # Only match values with common definitions. Programme money is in USD
@@ -52,7 +52,7 @@ def coupled(
     include_statements=False,
 ):
     from iraq import run
-    from iraq.audit import verify_settlement, verify_claims, verify_external
+    from iraq.audit import verify_settlement, verify_claims, verify_external, verify_prosperity
 
     terms = {"monthly_iqd": 0} if plan == "continuation" else {}
     if policy is not None:
@@ -88,12 +88,15 @@ def coupled(
                     **{k: v * share if k.endswith("_m") else v for k, v in order.items()},
                 )
             )
+    partnership = (0, 0)
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
         verify_external(
             y, months, book.policy.industry, {v["year"]: v for v, *_ in book.years[1 : i + 1]}
         )
+        if book.policy.prosperity:
+            partnership = verify_prosperity(y, months, book.policy.prosperity, *partnership)
         previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
         before = result["annual"][i - 1] if i else {}
         verify_settlement(
@@ -168,7 +171,7 @@ def compare(
     automation=None,
     ventures=None,
 ):
-    """Start from domestic sourcing. Explicit policies and other plans select their own rules."""
+    """Start from shared prosperity with domestic sourcing. Explicit policies and other plans select their own rules."""
     if plan == "integrated" and policy is None:
         terms = default_terms()
         policy = terms["policy"]
