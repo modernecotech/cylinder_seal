@@ -288,3 +288,107 @@ class ResidentOutcomes(TestCase):
         self.assertEqual(txn["payer"], fixture["issuer"])
         self.assertEqual(round(statement["guaranteed_iqd"] * 1e6), fixture["credit_micro"])
         self.assertLess(fixture["credit_micro"], statement["entitlement_iqd"] * 1e6)
+
+
+class ResidentDemand(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        terms = json.loads((DATA.parent / "resident_demand.json").read_text())
+        cls.policy = terms["policy"]
+        cls.run_data = replay(**terms)
+        cls.years = {y["year"]: y for y in cls.run_data["national"][1:]}
+        cls.months = cls.run_data["programme_monthly"]
+
+    def test_staging_uses_only_the_last_completed_year(self):
+        from iraq.life.prosperity import resident_share
+
+        rule = self.policy["prosperity"]
+        first = next(year for year, y in self.years.items() if y["resident_share"] == 0.35)
+        self.assertEqual(first, 2034)
+        prior = self.years[first - 1]
+        self.assertEqual(resident_share(rule, prior), 0.35)
+        for shortfall in (dict(source_machines_bn=0), dict(bridge_draw_bn=1), dict(essential_gap_bn=1)):
+            self.assertEqual(resident_share(rule, prior | shortfall), 0.14)
+        for before, after in zip(self.months, self.months[1:]):
+            share = self.years[before["year"]]["resident_share"]
+            payable = share * max(0, before["free_operating_m"] - before["owner_due_m"])
+            self.assertAlmostEqual(after["resident_distribution_m"], payable)
+
+    def test_repeat_visits_fit_cash_and_capacity(self):
+        from iraq.life.catalogue import FORMATS
+
+        offers = {f["name"]: f for f in FORMATS}
+        leisure = {
+            row["year"]: row["use_bn"] for row in self.run_data["uses"]
+            if row["payer"] == "household" and row["category"] == "Culture, outings, sports and eating out"
+        }
+        for year, y in self.years.items():
+            rows = [r for r in self.run_data["activities"] if r["year"] == year]
+            self.assertEqual(len(rows), 14)
+            self.assertLessEqual(sum(r["households_bn"] for r in rows), 0.30 * leisure[year] + 1e-8)
+            budget = y["experiences_bn"] * self.policy["repeat_booking_share"]
+            self.assertLessEqual(sum(r["repeat_requests_bn"] for r in rows), budget + 1e-8)
+            for r in rows:
+                f = offers[r["activity"]]
+                first = r["resident_uses_m"] - r["repeat_uses_m"]
+                self.assertLessEqual(r["repeat_uses_m"], first + 1e-8)
+                self.assertLessEqual(r["repeat_bookings_bn"], r["repeat_requests_bn"] + 1e-8)
+                if f["unit"] in ("game purchases", "account-years"):
+                    self.assertEqual(r["repeat_uses_m"], 0)
+                self.assertAlmostEqual(r["public_bn"], first * f["price"] * 0.25 / 1000)
+                self.assertAlmostEqual(r["repeat_bookings_bn"], r["repeat_uses_m"] * f["price"] / 1000)
+                self.assertAlmostEqual(r["households_bn"], 3 * r["public_bn"] + r["repeat_bookings_bn"])
+                self.assertLessEqual(r["resident_uses_m"] + r["visitor_uses_m"], r["capacity_m"] + 1e-8)
+                self.assertAlmostEqual(
+                    r["requested_m"], r["resident_uses_m"] + r["unfunded_m"] + r["capacity_queue_m"]
+                )
+        self.assertGreater(sum(r["repeat_bookings_bn"] for r in rows), 2)
+        self.assertTrue(any(r["repeat_requests_bn"] > r["repeat_bookings_bn"] for r in rows))
+
+    def test_foreign_cash_waits_for_prior_investment_and_domestic_replacement(self):
+        bought = [year for year, y in self.years.items() if y["outward_purchase_bn"]]
+        self.assertEqual(bought, list(range(2041, 2047)))
+        self.assertLess(self.years[2047]["producer_cash_bn"], self.years[2047]["upkeep_bn"])
+        for year, y in self.years.items():
+            mature = sum(self.years[k]["outward_purchase_bn"] for k in bought if k <= year - 2)
+            self.assertAlmostEqual(y["outward_income_bn"], 0.06 * mature)
+            if year in bought:
+                self.assertEqual(y["bridge_debt_bn"], 0)
+                self.assertGreaterEqual(y["closing_fx_bn"], y["outward_floor_bn"])
+                self.assertGreaterEqual(y["producer_cash_bn"], y["upkeep_bn"])
+            self.assertAlmostEqual(
+                y["annual_real_gdp_bn"], y["domestic_value_bn"] + y["net_export_fx_bn"]
+            )
+            self.assertAlmostEqual(y["household_bn"], y["local_household_bn"] + y["consumer_imports_bn"])
+        self.assertGreater(self.years[2050]["outward_income_bn"], 1)
+
+    def test_reject_early_income_inflated_stocks_and_unfunded_equity(self):
+        from iraq.audit import verify_outward
+
+        year = 2043
+        y = self.years[year]
+        prior = {k: v for k, v in self.years.items() if k < year}
+        months = [m for m in self.months if m["year"] == year]
+        rule = self.policy["outward"]
+        verify_outward(y, months, rule, prior)
+        for key in ("outward_stock_bn", "outward_income_bn", "outward_purchase_bn", "outward_floor_bn"):
+            with self.assertRaises(ValueError):
+                verify_outward(y | {key: y[key] + 1}, months, rule, prior)
+        for bad in (dict(outward_income_m=1), dict(outward_purchase_m=1), dict(living_gap_m=1)):
+            with self.assertRaises(ValueError):
+                verify_outward(y, [months[0] | bad, *months[1:]], rule, prior)
+        with self.assertRaises(ValueError):
+            verify_outward(y, months, None, prior)
+
+    def test_invalid_allocation_terms(self):
+        policy = self.policy
+        for bad in (
+            dict(repeat_booking_share=1.1),
+            dict(prosperity=policy["prosperity"] | dict(mature_share=-1)),
+            dict(outward=policy["outward"] | dict(lag_years=0)),
+            dict(outward=policy["outward"] | dict(net_yield=1.1)),
+            dict(outward=policy["outward"] | dict(cover_months=0)),
+            dict(sourcing=None),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(**(policy | bad))

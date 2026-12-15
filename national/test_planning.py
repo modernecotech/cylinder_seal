@@ -15,6 +15,7 @@ from iraq.planning import (
     records,
     service_register,
 )
+from iraq.planning.projects import project_register, service_accounts
 
 
 class AnnualProgramme(TestCase):
@@ -119,3 +120,67 @@ class AnnualProgramme(TestCase):
                 r["sales_usd_m"] - r["selling_fx_usd_m"] - r["total_input_fx_usd_m"],
                 r["retained_fx_usd_m"],
             )
+
+    def test_regional_proposals_share_invoices_and_lags(self):
+        rows = project_register(self.lines)
+        self.assertEqual(len(rows), len(YEARS) * 18)
+        invoices = {(r["year"], r["group"], r["project"]): r for r in self.lines}
+        for year, group in by_year(rows).items():
+            self.assertEqual(len({(r["group"], r["source"]) for r in group}), 18)
+            for r in group:
+                with self.subTest(year=year, project=r["project"]):
+                    original = invoices.get((year, r["group"], r["source"]))
+                    if original is None:
+                        self.assertEqual(r["cost_usd_m"], 0)
+                        self.assertIsNone(r["quantity"])
+                        self.assertIsNone(r["due_year"])
+                        continue
+                    cost = original["cost_usd_m"]
+                    proposal = min(float(r["share_pct"]) * cost / 100, float(r["limit_usd_m"]))
+                    self.assertAlmostEqual(r["cost_usd_m"], proposal)
+                    self.assertAlmostEqual(proposal + r["remaining_usd_m"], cost)
+                    self.assertGreaterEqual(r["remaining_usd_m"], 0)
+                    self.assertEqual(r["loan_usd_m"], 0)
+                    for k in ("local_iqd_bn", "fx_usd_m", "quantity"):
+                        if original[k] is not None:
+                            self.assertAlmostEqual(r[k], original[k] * (proposal / cost))
+                    self.assertEqual(r["due_year"], original["due_year"])
+        site = {(r["year"], r["project"]): r for r in rows}
+        self.assertEqual(site[2029, "Food"]["cost_usd_m"], 90)
+        self.assertEqual(site[2028, "Roads"]["cost_usd_m"], 0)
+        self.assertEqual(site[2050, "Rail"]["due_year"], 2054)
+
+    def test_reject_duplicate_missing_and_invalid_regional_sources(self):
+        proposals = records("projects.csv")
+        with self.assertRaises(ValueError):
+            project_register(self.lines, proposals + [proposals[0] | {"project": "Second bid"}])
+        for key, value in [
+            ("source", "No such invoice"), ("share_pct", "101"),
+            ("limit_usd_m", "-1"), ("area", ""), ("project", proposals[1]["project"]),
+        ]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                project_register(self.lines, [proposals[0] | {key: value}, *proposals[1:]])
+
+    def test_service_exports_exclude_goods_and_keep_costs_separate(self):
+        trade = export_register(self.run_data, self.lines)
+        totals = service_accounts(self.annual, self.lines, trade, [])
+        for r in totals:
+            year = r["year"]
+            self.assertAlmostEqual(r["contracts_usd_bn"], self.national[year]["contract_cost_bn"])
+            self.assertAlmostEqual(
+                r["service_sales_usd_bn"], self.national[year]["service_exports_bn"]
+            )
+            self.assertAlmostEqual(
+                r["service_sales_usd_bn"],
+                r["service_input_fx_usd_bn"] + r["selling_fx_usd_bn"] + r["retained_fx_usd_bn"],
+            )
+            self.assertAlmostEqual(
+                r["service_export_capital_usd_bn"],
+                fsum(
+                    t["investment_iqd_bn"] / RATE + t["investment_fx_usd_m"] / 1000
+                    for t in trade if t["year"] == year and t["sector"] == "Services"
+                ),
+            )
+        self.assertGreater(totals[2]["service_export_capital_usd_bn"], 0)
+        self.assertEqual(totals[2]["service_sales_usd_bn"], 0)
+        self.assertGreater(totals[3]["retained_fx_usd_bn"], 0)

@@ -4,6 +4,36 @@
 
 A household can spend more and still depend on wages. The comparison therefore asks two questions. What did households buy from all sources? How much of the cost of living could residents cover with usable services and the current unconditional credit alone?
 
+## How the staged case works
+
+The [front-page comparison](../README.md#how-higher-payments-reach-iraqi-businesses) keeps [Shared prosperity](iraq/life/prosperity.json) as the 14% reference. The [staged case](iraq/life/resident_demand.json) changes how firms share surplus, how residents use part of their leisure budget and when firms can buy stakes abroad. The percentages, timing and markets are assumptions for testing. The model has no estimate of an optimal payment rate or measured household response to a change in income.
+
+Run from the repository root. The first command needs a new output directory. The second checks the [annual data](../docs/data/iraq-resident-demand.csv) and three README tables against nine fresh settlements.
+
+```sh
+python3 -B national --economy --terms national/iraq/life/resident_demand.json --out national/output/resident-demand
+python3 -B scripts/resident_demand.py --check
+```
+
+### From operating cash to a repeat customer
+
+1. Each January [the payment rule](iraq/life/prosperity.py) uses the previous calendar year’s ordinary machinery orders. If orders were positive, at least half their value was supplied in Iraq, no new industrial loan was drawn and essential import demand was met, the rate is 35%. Otherwise it is 14%. Existing equipment debt can still be in repayment.
+2. Each month the firm reserves that share of positive operating cash left after the owner’s accrual. The next month every resident receives the same amount per person. January payments therefore use December’s accrual. In `programme_monthly.csv` follow `free_operating_m`, `owner_due_m`, `resident_due_m` and the following month’s `resident_distribution_m`. The common export dividend is a separate claim.
+3. [Household orders](iraq/life/households.py) use 60% of new receipts above essentials and the choice allowance, plus eligible withdrawals of up to 2% of earlier savings each month from 2034. Only filled purchases enter real consumption. The model sets aside 30% of discretionary deliveries for experiences. Compare the last two rows of the front-page table to see the effect of withdrawals with all three changes active.
+4. [Local activities](iraq/life/domestic.py) can receive repeat orders worth up to 1% of the experience budget. Household payments across the 14 activities stay within 30% of the broader leisure category. The repeat budget is apportioned by each eligible activity’s participation weight times its full ticket price. One funded first use can support at most one additional visit. Account subscriptions and game purchases are excluded. First visits and reserved visitor slots have priority. Only the first resident use receives 25% public support.
+5. In `activities.csv`, `repeat_requests_bn` less `repeat_bookings_bn` is the value of repeat orders that lack space. Unfilled requests create no receipt. A fulfilled repeat replaces another use of the same budget and contributes to subsequent audience and licence demand. No ticket sale adds a second copy of consumption. Aggregate domestic purchases equal real household purchases less consumer imports. The model cannot identify the domestic content of every individual service.
+
+### From repeat exports to foreign holdings
+
+[Overseas investment](iraq/life/outward.py) uses cash at December close. In `national.csv`, `outward_ready` indicates that domestic operating conditions permit considering a purchase. The following cash tests can still reduce the purchase to zero.
+
+* At least one industrial construction cohort must have opened in an earlier year, with no unfinished launch orders left. Current maintenance must be paid and Iraq must supply at least half of positive ordinary machinery orders.
+* All twelve months must be clear of opening equipment debt, fresh draws, interest or principal arrears, essential import gaps, unfilled real production orders and gaps in the living-cost test.
+* The annual purchase ceiling is 1% of the smaller of commissioned export capital and repeat export sales. Deduct one year of current upkeep from the smaller of last December’s producer cash and this December’s cash before new earnings from abroad. Also retain the larger of six months of this year’s gross imports and the December foreign cash reserve required for public programmes. Exclude new overseas income from both cash tests. The purchase is the smallest of the ceiling, available producer cash and available foreign cash, with a minimum of zero.
+* Each acquisition moves cash from firms to overseas sellers and reduces foreign reserves once. Record a financial asset at cost. Each December, a stake at least two years old pays a hypothetical 6% of cost after local expenses and taxes. Remittances enter producer cash and the foreign account as income. The zero-return case applies the same rules with no receipts. Both cases exclude sales of holdings, valuation changes, defaults and borrowing for acquisitions.
+
+Use `programme_foreign_account.csv` to follow `outward_purchase_m` and `outward_income_m`. Net financing already deducts purchases. Closing foreign cash equals opening cash plus the trade balance and net financing, plus investment income received, less returns sent to foreign owners. Use `outward_stock_bn` for cumulative acquisition cost. The [independent checks](iraq/audit.py) rebuild the timing, cash ceilings and mature investment base. Dollar flow columns ending in `_m` and `_bn` use millions and billions respectively. Physical visits ending in `_m` count millions of visits.
+
 ## Three ways to share the same starting assets
 
 The examples use falling births of 1% a year, 2050 purchases at 2024 prices, current IQD amounts and 1,300 IQD per model dollar. Choose a row in the ownership table in `index.html` to change the calculation. Each run starts from the same opening balance sheet. Future investment, demand and receipts respond to the policy.

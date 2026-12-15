@@ -10,26 +10,35 @@ header{background:#103438;color:#fff;border-top:5px solid #e5ac50}main,header>di
 button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #b8cac8;border-radius:5px;padding:8px 12px;min-height:42px;max-width:100%}button,select{cursor:pointer}button:hover{background:#f8e8bb;color:#183838}button:disabled{opacity:.35;cursor:default}
 .year{display:flex;align-items:center;gap:7px;color:#153d3e}.year button,.year select{font-size:21px;font-weight:bold;border:0;background:#f3cf82;height:48px}.year button{min-width:48px}
 nav{background:white;border-bottom:1px solid #ccd8d5}nav>div{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:13px 14px;font-size:15px}nav button[aria-pressed=true]{border-color:#127065;font-weight:bold;color:#0b5a51}
-main{padding:20px 0 65px}.box,details{background:white;border:1px solid #d9dfd7;border-radius:9px;padding:20px;margin:0 0 16px}h2{font:normal 27px/1.22 Georgia,serif;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}small,.note{font-size:14px;color:#425e61}.numbers,.actions,.split{display:grid;gap:14px;margin-bottom:16px}.numbers{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1.05fr 1fr}.numbers>div,.actions>div,.split>.box{margin:0}
+main{padding:20px 0 65px}.box,details{background:white;border:1px solid #d9dfd7;border-radius:9px;padding:20px;margin:0 0 16px}h2{font:normal 27px/1.22 Georgia,serif;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}small,.note{font-size:14px;color:#425e61}.numbers,.actions,.split{display:grid;gap:14px;margin-bottom:16px}.numbers{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.05fr 1fr}.numbers>div,.actions>div,.split>.box{margin:0}
 .numbers .box{border-top:4px solid #107269;padding:16px 18px}.numbers .box:nth-child(2){border-color:#bc6c34}.numbers .box:nth-child(3){border-color:#516d91}.numbers .box:nth-child(4){border-color:#957240}
 .big{display:block;font-size:clamp(24px,2.45vw,34px);font-weight:700;letter-spacing:-1px;white-space:nowrap}section{min-width:0}p+p{margin-top:10px}
 .scroll{overflow:auto;margin:14px 0 8px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;vertical-align:top;padding:9px 10px;border-bottom:1px solid #dae2df}th{background:#edf4ef;font-size:13px;vertical-align:bottom;color:#234e4c}td:first-child,th:first-child,.left{text-align:left}td:not(:first-child):not(.left){white-space:nowrap}tfoot{font-weight:700;background:#eef1ea}
 .actions h3{color:#08645d}.actions b{color:#8a5a1e;margin-right:12px;font-size:13px}.actions p{font-size:15px}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}.tools input{flex:1;min-width:185px}.tools button,.download{background:#0e625b;color:white;border-color:#0e625b}.tools button:hover,.download:hover{background:#174141}
 .ledger{padding:12px 0 0}.ledger div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #dce3dc;padding:5px 0}.ledger div:last-child{background:#ebf4ee;padding:8px;font-weight:bold}.ledger b{white-space:nowrap}
 small{display:block}.bargrid{display:flex;align-items:stretch;gap:4px;height:154px;margin:18px 0 10px}.bargrid button{flex:1;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:end;align-items:center;border:none;background:#eef1eb;font-size:12px;color:#1c4545}.bargrid button[aria-pressed=true]{outline:3px solid #b56a2c;outline-offset:1px}.bargrid button:hover{background:#f2dfb3}.bargrid i{width:100%;background:#0b7267;display:block}.bargrid span{height:23px;background:#fff;width:100%}
+#regional td:first-child{min-width:155px}#regional td:nth-child(5),#regional td:last-child{white-space:normal;text-align:left;min-width:210px}#regional th:nth-child(n+5){text-align:left}
 summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] summary{margin-bottom:12px}
 .caption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.tag{font-size:13px;background:#e5eee8;color:#174f47;padding:5px 9px;border-radius:4px}a{color:#0d645c}footer{padding:14px 0}#lines .scroll{max-height:64vh}#lines th{position:sticky;top:0}#lines td:first-child{min-width:190px}#lines td:last-child{min-width:200px;white-space:normal}.soft{background:#f9f4e5;padding:12px;border-radius:6px;color:#624c2e;font-size:14px}
 @media(max-width:920px){.numbers{grid-template-columns:repeat(2,1fr)}.split,.actions{grid-template-columns:1fr}header>div{display:block}.year{margin-top:14px}.bargrid{gap:2px}.bargrid button:nth-child(even) span{color:transparent}nav button{flex:1;padding:9px 4px}.box{padding:15px}}
 @media(max-width:560px){body{font-size:15px}.numbers,.actions{gap:8px}.numbers .box{padding:10px}.big{font-size:21px}.numbers small{font-size:12px}.bargrid span{font-size:10px}.bargrid button:nth-child(odd):not(:nth-child(4n + 1)) span{color:transparent}nav button{flex:1 0 45%;font-size:14px}h2{font-size:24px}.bargrid{height:115px}.ledger{font-size:14px}th,td{padding:7px}}
+#demand .bargrid b{display:flex;align-items:end;justify-content:center;width:100%;height:calc(100% - 23px);gap:1px}
+#demand .bargrid i{width:46%}#demand .bargrid i:first-child{background:#657e9e}
+#demand .key{display:inline-block;width:12px;height:12px;background:#657e9e;margin-right:5px}#demand .key.active{background:#0b7267;margin-left:14px}
+#demand .split>.box{min-width:0}#demand .tools select{min-width:0}#demand .tools{margin:10px 0}
 </style>
 <header><div><section><div class="eyebrow">CYLINDER SEAL &nbsp; / &nbsp; IRAQ &nbsp; 2027 – 2050</div>
 <h1>Industry and everyday services</h1><p>Annual delivery plan · Proposed allocations at constant 2024 prices</p></section>
 <div class="year"><button id="prev" aria-label="Previous year">←</button><select id="year" aria-label="Budget year"></select><button id="next" aria-label="Next year">→</button></div></div></header>
-<nav><div><button data-tab="overview">Annual plan</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
+<nav><div><button data-tab="overview">Annual plan</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
 <main>
 <div id="metrics" class="numbers" aria-live="polite"></div>
 <section id="overview">
 <div class="actions" id="actions"></div>
+<details><summary id="regionalSummary">Regional investment proposals</summary>
+<p class="note">Within the national invoices below, each proposal uses the smaller of a share and an annual limit. Figures use the same domestic and foreign proportions as the original invoice. A zero leaves earlier work in place. These estimates require local bids and signed orders.</p>
+<div id="regional"></div>
+<button class="download" id="downloadProjects">Download regional proposals</button></details>
 <div class="split">
 <div class="box"><h2>Where the budget goes</h2><p class="note">Local work in trillions of digital IQD · Imports in billions of USD</p><div id="budget"></div><p class="note" id="issue"></p></div>
 <div class="box"><h2>Foreign cash flow</h2><p class="note">Billions of USD · Export costs already deducted</p><div class="ledger" id="cash"></div></div>
@@ -52,6 +61,20 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 <section id="exports" class="box" hidden><h2>Export businesses</h2>
 <p>Investment is included in capital spending. Foreign inputs and selling costs have already been deducted from export receipts. Net FX excludes domestic costs and is not profit. These businesses exclude pre-existing and separate programme exports.</p>
 <div class="tools"><button id="downloadExports">Download export account</button></div><div id="exportTable"></div></section>
+<section id="demand" hidden>
+<div class="box">
+<h2>What can households buy?</h2>
+<p>Compare the 14% reference with another payment rule. Staged cases reserve 35% of surplus after Iraqi firms supply half the machinery orders without new equipment borrowing or an essential import gap in the previous year. Other tabs keep the 14% budget.</p>
+<div class="tools"><label for="variant">Compare with</label><select id="variant"></select><button id="downloadDemand">Download 24 years</button></div>
+<p class="note"><span class="key"></span>14% reference<span class="key active"></span>Selected case · Annual purchases per person in 2024 dollars</p>
+<div id="purchaseBars" class="bargrid"></div>
+<p id="difference" class="soft" aria-live="polite"></p>
+</div>
+<div class="split">
+<div class="box"><h2>Where families spend</h2><p class="note">Selected categories in $bn including imports. Repeat visits use part of the leisure budget.</p><div id="demandTable"></div></div>
+<div class="box"><h2>Can firms expand abroad?</h2><p class="note">Purchases of overseas stakes and cash received in $bn. The annual income assumption applies after two years.</p><div id="overseas" class="ledger"></div><p id="investmentNote" class="soft"></p></div>
+</div>
+</section>
 <footer class="note">The national accounts set the spending totals. Site choices, tender allocations and acceptance tests are proposals. Local budgets use 1,300 IQD per dollar. These invoices create no additional resident credits.</footer>
 </main>
 <script id="data" type="application/json">__PLAN_DATA__</script>
@@ -100,12 +123,67 @@ const serviceRows=()=>db["service-orders"].filter(a=>a.year===year&&(!$("family"
 const exportRows=()=>db["export-orders"].filter(a=>a.year===year);
 $("family").add(new Option("All families",""));
 for(const g of [...new Set(db["service-orders"].map(r=>r.family))].sort())$("family").add(new Option(g,g));
+const projectRows=()=>db.projects.filter(r=>r.year===year);
+function regional(){
+ const rows=projectRows();
+ $("regionalSummary").textContent=year+" · "+rows.length+" regional proposals within the budget · $"+f(sum(rows,"cost_usd_m"))+"m";
+ $("regional").innerHTML=table(["Project","Total $m","IQD bn","FX $m","Work and annual limit","Buyer and expansion test"],rows.map(r=>[
+  "<b>"+esc(r.project)+"</b><small>"+esc(r.area)+"</small>"+(r.due_year?"<small>Due "+esc(r.due_year)+"</small>":""),
+  num(r.cost_usd_m),num(r.local_iqd_bn),num(r.fx_usd_m),
+  esc(r.work)+"<small>"+esc(r.share_pct)+"% of "+esc(r.source)+", up to $"+esc(r.limit_usd_m)+"m</small>",
+  esc(r.buyer)+"<small>"+esc(r.release_test)+"</small>"
+ ]));
+}
+const reference="14% reference";
+const variants=[...new Set(db.demand.map(r=>r.case))];
+for(const v of variants){
+ const label=v==="Same without extra withdrawals"?"Staged, visits, 6% abroad, no extra withdrawals":v;
+ $("variant").add(new Option(label,v));
+}
+$("variant").value="Staged with visits and 6% abroad";
+const demandRows=v=>db.demand.filter(r=>r.case===v);
+const signed=(v,d=2)=>(v<0?"−":v>0?"+":"")+"$"+f(Math.abs(v),d);
+function demand(){
+ const base=demandRows(reference), rows=demandRows($("variant").value);
+ const index=years.indexOf(year), a=base[index], b=rows[index];
+ const price=r=>Number(r.purchases_per_person_usd);
+ const peak=Math.max(...base.map(price),...rows.map(price));
+ $("metrics").innerHTML=[
+  [year+" · Resident share",f(100*b.resident_share,0)+"%","Of available surplus"],
+  ["Per person","$"+f(price(b),0),"Annual purchases"],
+  ["Iraqi purchases","$"+f(b.local_household_bn)+"bn","Excludes consumer imports"],
+  ["Public programmes","$"+f(b.public_programmes_bn)+"bn","Four shared purposes"]
+ ].map(([title,n,u])=>'<div class="box"><small>'+title+'</small><span class="big">'+n+'</span><small>'+u+'</small></div>').join("");
+ $("purchaseBars").innerHTML=rows.map((r,i)=>{
+  const title=r.year+" · Reference $"+f(price(base[i]),0)+" · Selected $"+f(price(r),0);
+  return '<button data-year="'+r.year+'" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(r.year===year)+'"><b>'+
+   [base[i],r].map(item=>'<i style="height:'+100*price(item)/peak+'%"></i>').join("")+'</b><span>'+r.year.slice(2)+'</span></button>';
+ }).join("");
+ $("difference").textContent=year+" compared with 14% · "+signed(price(b)-price(a),0)+" per person · "+
+  signed(b.local_household_bn-a.local_household_bn)+"bn in domestic household purchases · "+
+  signed(b.public_programmes_bn-a.public_programmes_bn)+"bn for public programmes";
+ const sectors=[["Food at home","food_at_home"],["Clothing and shoes","clothing"],["Care and help","care_help"],["Domestic travel","travel"],["Digital services","digital"],["Leisure and dining","culture_leisure_dining"],["Of which repeat visits","repeat_bookings"]];
+ $("demandTable").innerHTML=table(["Household use","14%","Selected","Change"],sectors.map(([label,key])=>{
+  const k=key+"_bn";return [label,num(a[k]),num(b[k]),signed(b[k]-a[k])];
+ }));
+ const entries=[["Producer cash at year end","producer_cash"],["One year of upkeep","upkeep"],["Foreign cash at year end","closing_fx"],
+  ["Foreign cash to protect","outward_floor"],["Bought this year","outward_purchase"],["Earnings sent home","outward_income"],["Total stakes at cost","outward_stock"]];
+ const enabled=Number(b.outward_floor_bn)>0;
+ $("overseas").innerHTML=entries.filter(([,k])=>enabled||k!=="outward_floor").map(([label,key])=>'<div><span>'+label+'</span><b>'+num(b[key+"_bn"])+'</b></div>').join("");
+ $("investmentNote").textContent=!enabled?"This case keeps all new investment in Iraq.":
+  Number(b.outward_purchase_bn)>0?"New purchases clear the domestic investment and foreign cash tests. Earnings on mature holdings assume a "+f(100*b.overseas_yield,0)+"% net return.":
+  Number(b.outward_ready)===0?"Wait for industrial completion, repayment of equipment loans and fulfilment of domestic needs.":
+  Number(b.producer_cash_bn)<Number(b.upkeep_bn)?"Pause new purchases. Producer cash is below one year of upkeep.":"Pause new purchases until firms have enough cash and repeat sales.";
+}
+$("variant").onchange=demand;
+$("downloadDemand").onclick=()=>csv(demandRows($("variant").value),"resident-demand");
 function render(){
  const r=annual.find(a=>a.year===year);
  $("year").value=year;$("prev").disabled=year===years[0];$("next").disabled=year===years.at(-1);
  for(const b of document.querySelectorAll("nav button")){
   b.setAttribute("aria-pressed",b.dataset.tab===tab);$(b.dataset.tab).hidden=b.dataset.tab!==tab;
  }
+ if(tab==="demand"){demand();return}
  $("metrics").innerHTML=[
  [year+" · Local invoices",f(r.programme_iqd_tn)+"tn","Digital IQD"],
  ["Foreign invoices","$"+f(r.programme_fx_bn)+"bn","Programme FX"],
@@ -127,7 +205,8 @@ function render(){
  if(tab==="markets"){
   $("marketTable").innerHTML=table(["Enterprise","Site IQD bn","Site FX $m","Resident uses m","Household IQD bn","Public IQD bn","Visitors $m","Rights $m"],db["local-markets"].filter(a=>a.year===year).map(a=>[esc(a.activity),...[a.site_local_iqd_bn,a.site_fx_usd_m,a.resident_uses_m,a.household_sales_iqd_bn,a.public_purchases_iqd_bn,a.visitor_sales_usd_m,a.rights_usd_m].map(num)]));return;
  }
- $("actions").innerHTML=[["Industrial work",r.industry],["Community and enterprise",r.community],["Before the next order",r.customer_test]].map(([h,t],i)=>'<div class="box"><h3><b>0'+(i+1)+'</b>'+h+'</h3><p>'+esc(t)+'</p></div>').join("");
+ regional();
+ $("actions").innerHTML=[["Industrial work",r.industry],["Infrastructure",r.works],["Services and enterprise",r.community],["Before the next order",r.customer_test]].map(([h,t],i)=>'<div class="box"><h3><b>0'+(i+1)+'</b>'+h+'</h3><p>'+esc(t)+'</p></div>').join("");
  $("budget").innerHTML=table(["Uses","IQD tn","FX $bn"],[["Capital","capital"],["Public provision","public"],["Technology upkeep","upkeep"],["Total","programme"]].map(([title,k])=>[title,num(r[k+"_iqd_tn"]),num(r[k+"_fx_bn"])]));
  $("issue").textContent="Within capital, launch contracts use "+f(r.launch_iqd_tn)+"tn IQD and $"+f(r.launch_fx_bn)+"bn. Newly issued resident credits total "+f(r.resident_issue_nominal_iqd_tn)+"tn nominal IQD separately.";
  $("cash").innerHTML=[["Opening cash",r.opening_fx_bn],["+ Collected export earnings",r.net_export_fx_bn],["+ Equipment loans",r.loan_draw_bn],["− Programme FX",r.programme_fx_bn],["− Other domestic imports",r.other_domestic_fx_bn],["− Interest and principal",r.debt_service_bn],["Closing cash",r.closing_fx_bn]].map(([k,v])=>'<div><span>'+k+'</span><b>'+f(v)+'</b></div>').join("");
@@ -138,7 +217,7 @@ function render(){
 function choose(y){year=String(y);$("cohort").value=String(Math.min(Number(year),2031));render()}
 $("prev").onclick=()=>choose(+year-1);$("next").onclick=()=>choose(+year+1);
 $("year").onchange=()=>choose($("year").value);
-$("bars").onclick=e=>{const b=e.target.closest("button");if(b)choose(b.dataset.year)};
+$("purchaseBars").onclick=$("bars").onclick=e=>{const b=e.target.closest("button");if(b)choose(b.dataset.year)};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 $("family").onchange=render;
 $("downloadService").onclick=()=>csv(serviceRows(),"services-"+year);
@@ -146,6 +225,7 @@ $("downloadExports").onclick=()=>csv(exportRows(),"exports-"+year);
 $("cohort").onchange=lots;$("query").oninput=invoices;$("group").onchange=invoices;
 $("downloadLines").onclick=()=>csv(selected(),"projects-"+year);
 $("downloadLaunch").onclick=()=>csv(db["industrial-orders"].filter(r=>r.year===$("cohort").value),"orders-"+$("cohort").value);
+$("downloadProjects").onclick=()=>csv(projectRows(),"projects-by-area-"+year);
 $("downloadAnnual").onclick=()=>csv(annual,"annual");
 $("downloadMarkets").onclick=()=>csv(db["local-markets"].filter(r=>r.year===year),"enterprises-"+year);
 render();

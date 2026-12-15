@@ -23,6 +23,8 @@ Run `python3 -B scripts/industrial_plan.py` from the repository root and open `n
 
 To verify the schedules, run `python3 -B scripts/industrial_plan.py --check` and run `python3 -B -m unittest test_planning` from `national/`. With Playwright and Chromium installed, run `node scripts/check_industrial_plan.cjs` from the root for the interactive views.
 
+Open **Shared prosperity** in the annual reader to change the comparison and select a year. The [staged resident payment](PROSPERITY.md#how-the-staged-case-works) tests a rise from 14% to 35%, repeat orders for local services and the point at which Iraqi suppliers could invest abroad. [Compare nine runs by year](../docs/data/iraq-resident-demand.csv) or run `python3 -B scripts/resident_demand.py --check` to verify the results.
+
 ## Compare domestic consumption with foreign cash
 
 Choose **Imports & credit** in the reader. The default follows the [full FX cash flow](../README.md#annual-fx-cash-flow) and [repayment schedule](../README.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.

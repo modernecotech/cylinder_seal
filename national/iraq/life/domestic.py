@@ -168,6 +168,7 @@ def participation(
     *,
     paid_public=None,
     extra_experiences=0,
+    repeat_booking_share=0,
     issuer=None,
 ):
     r = t / N
@@ -232,11 +233,23 @@ def participation(
         rows[len(DESIGN["householdTypes"]) + 3]["use_bn"] * 0.55 / max(bill * 0.25, 1e-12),
     )
     visitors = min(1, visits * 0.12 / max(guest_bill, 1e-12))
+    # Existing household purchases can pay for another local visit at full
+    # price. Preserve first bookings, public support and overseas reservations.
+    eligible = [f for f in FORMATS if f["unit"] not in ("account-years", "game purchases")]
+    weight = sum(f["price"] * f["local"] for f in eligible)
+    budget = min(
+        extra_experiences * repeat_booking_share,
+        max(0, rows[8]["use_bn"] * 0.30 - bill * 0.75 * fund),
+    )
     activities = {}
     next_signals = defaultdict(lambda: 1.0)
     for f, capacity, people, home, guest in trials:
         name, key = f["name"], f["parent"]
         local, foreign = home * fund, guest * visitors
+        wanted = min(local, budget * 1000 * f["local"] / weight) if f in eligible else 0
+        repeat = min(wanted, max(0, capacity - home - guest))
+        first = local
+        local += repeat
         prior_row = prior.get(name, {})
         parent = flows[key]
         carried = parent["repeat_bn"] * prior_row.get("rights_ratio", 0)
@@ -251,17 +264,23 @@ def participation(
             activity=name,
             parent=key,
             capacity_m=capacity,
-            requested_m=people * p.attend / 100,
-            capacity_queue_m=people * p.attend / 100 - home,
-            unfunded_m=home - local,
+            requested_m=people * p.attend / 100 + wanted,
+            capacity_queue_m=people * p.attend / 100 - home + (wanted - repeat),
+            unfunded_m=home - first,
             resident_uses_m=local,
             visitor_uses_m=foreign,
-            households_bn=local * f["price"] * 0.75 / 1000,
-            public_bn=local * f["price"] * 0.25 / 1000,
+            households_bn=first * f["price"] * 0.75 / 1000 + repeat * f["price"] / 1000,
+            public_bn=first * f["price"] * 0.25 / 1000,
             visitor_bn=foreign * f["visitor"] / 1000,
             rights_bn=rights,
             overseas_units=rights * 1e9 / f["royalty"],
             signal=signal,
             rights_ratio=rights / parent["sold_bn"] if parent["sold_bn"] else 0,
         )
+        if repeat_booking_share:
+            activities[name].update(
+                repeat_requests_bn=wanted * f["price"] / 1000,
+                repeat_bookings_bn=repeat * f["price"] / 1000,
+                repeat_uses_m=repeat,
+            )
     return family, public, rows, activities, next_signals

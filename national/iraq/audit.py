@@ -196,7 +196,8 @@ def verify_domestic(row, previous):
             + receipts
             - n("imports_bn")
             - n("foreign_returns_bn")
-            + float(row.get("net_financing_bn") or 0),
+            + float(row.get("net_financing_bn") or 0)
+            + float(row.get("outward_income_bn") or 0),
         )
         check(
             "homes",
@@ -348,15 +349,26 @@ def verify_deliveries(rows, months, previous, year):
         equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
 
 
-def verify_prosperity(y, months, terms, due=0, experience=0):
+def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None):
     """Check the two funding sources, timing, staff limits and sector totals."""
+    rate = terms["resident_share"]
+    if "mature_share" in terms:
+        prior = previous or {}
+        orders = float(prior.get("source_machines_orders_bn") or 0)
+        if (
+            orders > 0 and _number(prior, "source_machines_bn") / orders >= 0.5
+            and _number(prior, "bridge_draw_bn") <= 1e-9
+            and _number(prior, "essential_gap_bn") <= 1e-9
+        ):
+            rate = terms["mature_share"]
+        equal("staged resident share", rate, _number(y, "resident_share"))
     for m in months:
 
         def n(key, row=m):
             return _number(row, key)
 
         equal("resident cash paid once", n("resident_distribution_m"), due)
-        due = max(0, n("free_operating_m") - n("owner_due_m")) * terms["resident_share"]
+        due = max(0, n("free_operating_m") - n("owner_due_m")) * rate
         equal("resident return reserved", n("resident_due_m"), due)
         equal("prior delivery experience", n("partnership_experience"), experience)
         paid = n("partnership_m")
@@ -448,9 +460,68 @@ def verify_allocation(row, annual, settings, policy):
         raise ValueError("Works exceed funds after supplier investment")
 
 
-def verify_external(y, months, terms, prior):
+def verify_outward(y, months, rule, prior):
+    """Reconstruct December investment limits and earnings from settled history in $bn."""
+    if not rule:
+        for row, unit in [(y, "bn"), *((m, "m") for m in months)]:
+            for flow in ("purchase", "income"):
+                equal("unexpected overseas flow", float(row.get(f"outward_{flow}_{unit}") or 0), 0)
+        return
+
+    year = int(y["year"])
+
+    def n(field):
+        return _number(y, field + "_bn")
+
+    mature = sum(
+        _number(row, "outward_purchase_bn")
+        for date, row in prior.items() if year - date >= rule["lag_years"]
+    )
+    earnings = mature * rule["net_yield"]
+    equal("income on mature foreign stakes", n("outward_income"), earnings)
+    stock = sum(_number(row, "outward_purchase_bn") for row in prior.values())
+    paid = n("outward_purchase")
+    equal("overseas holdings at cost", n("outward_stock"), stock + paid)
+    for m in months:
+        december = int(m["month"]) == 12
+        equal("December equity", _number(m, "outward_purchase_m"), paid * 1000 if december else 0)
+        equal("December income", _number(m, "outward_income_m"), earnings * 1000 if december else 0)
+    floor = max(
+        n("imports") * rule["cover_months"] / 12,
+        _number(months[-1], "partnership_floor_m") / 1000,
+    )
+    equal("overseas reserve floor", n("outward_floor"), floor)
+    eligible = (
+        any(_number(row, "industrial_opened_bn") > 0 for row in prior.values())
+        and n("industrial_pipeline") <= 1e-9
+        and n("upkeep") - n("renewal_paid") <= 1e-9
+        and n("source_machines_orders") > 0
+        and n("source_machines") / n("source_machines_orders") >= 0.5
+        and all(
+            _number(m, key + "_m") <= 1e-6
+            for key in ("bridge_open", "bridge_draw", "bridge_interest_arrears",
+                        "bridge_principal_arrears", "essential_gap", "real_shortage", "living_gap")
+            for m in months
+        )
+    )
+    equal("domestic obligations before buying abroad", _number(y, "outward_ready"), int(eligible))
+    allowed = 0
+    if eligible:
+        allowed = min(
+            n("export_stock") * rule["share"],
+            n("repeat_sales") * rule["share"],
+            _number(prior[year - 1], "producer_cash_bn") - n("upkeep"),
+            n("producer_cash") + paid - earnings - n("upkeep"),
+            n("closing_fx") + paid - earnings - floor,
+        )
+    equal("overseas investment ceiling", paid, max(0, allowed))
+
+
+def verify_external(y, months, terms, prior, *, outward=None):
     """Rebuild domestic use, external cash, and each construction cohort's debt schedule."""
     from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS, CREDIT_FIELDS
+
+    verify_outward(y, months, outward, prior)
 
     year = int(y["year"])
 
@@ -623,7 +694,8 @@ def verify_external(y, months, terms, prior):
         equal(
             "cash financing",
             n("net_financing_m"),
-            draw - paid - cost + float(m.get("city_equity_m", 0)),
+            draw - paid - cost + float(m.get("city_equity_m", 0))
+            - float(m.get("outward_purchase_m", 0)),
         )
     equal(
         "minimum foreign cash",
@@ -891,6 +963,7 @@ def audit(folder):
                 history,
                 policy["prosperity"],
                 *partnerships.get((path, experiment), (0, 0)),
+                previous=rows.get((path, experiment, str(int(year) - 1))),
             )
         sourcing = policy.get("sourcing")
         if sourcing:
@@ -905,6 +978,7 @@ def audit(folder):
             history,
             OPTIONS.get(experiment, {}).get("policy", {}).get("industry"),
             {i: rows[path, experiment, str(i)] for i in range(2027, int(year))},
+            outward=policy.get("outward"),
         )
         previous = matched.get((path, experiment, str(int(year) - 1)), {})
         opening = rows[path, experiment, str(int(year) - 1)]
@@ -1089,6 +1163,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             - n("imports_m")
             - n("foreign_returns_m")
             + float(m.get("net_financing_m", 0))
+            + float(m.get("outward_income_m", 0))
         )
         equal("foreign balance", n("reserves_m"), fx)
         equal(
@@ -1464,6 +1539,9 @@ def verify_wallets(result, rate):
                 "city upkeep": ("city", "firms", "city_upkeep_m"),
             }
         )
+    if "outward_purchase_m" in result["monthly"][0]:
+        transfers["equity investment abroad"] = ("firms", "external", "outward_purchase_m")
+        transfers["income from overseas holdings"] = ("external", "firms", "outward_income_m")
     if "bridge_draw_m" in result["monthly"][0]:
         transfers.update(
             {

@@ -37,6 +37,8 @@ def check_months(foreign, domestic):
             - m["bridge_interest_m"]
             - m["bridge_principal_m"]
             - m["foreign_returns_m"]
+            + m.get("outward_income_m", 0)
+            - m.get("outward_purchase_m", 0)
         )
         reconcile("Closing FX", period, m["reserves_m"], last_cash)
         stock += home["issued_nominal_iqd_m"] - home["retired_nominal_iqd_m"]
@@ -101,6 +103,10 @@ def annual_accounts(run):
             common_dividend_bn=a["common_dividend_m"] / 1000,
         )
         year = row["year"]
+        if "outward_purchase_bn" in y:
+            for key in ("outward_purchase", "outward_income"):
+                row[key + "_bn"] = y[key + "_bn"]
+                reconcile(key, year, row[key + "_bn"], dollars(key))
         reconcile(
             "Gross FX uses",
             year,
@@ -120,7 +126,9 @@ def annual_accounts(run):
             row["trade_balance_bn"]
             + row["bridge_draw_bn"]
             - row["debt_service_bn"]
-            - row["foreign_returns_bn"],
+            - row["foreign_returns_bn"]
+            + row.get("outward_income_bn", 0)
+            - row.get("outward_purchase_bn", 0),
         )
         reconcile("Closing cash", year, row["closing_fx_bn"], fx[-1]["reserves_m"] / 1000)
         reconcile("Closing debt", year, row["bridge_debt_bn"], fx[-1]["bridge_debt_m"] / 1000)

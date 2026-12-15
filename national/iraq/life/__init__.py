@@ -93,10 +93,14 @@ def coupled(
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
         verify_external(
-            y, months, book.policy.industry, {v["year"]: v for v, *_ in book.years[1 : i + 1]}
+            y, months, book.policy.industry,
+            {v["year"]: v for v, *_ in book.years[1 : i + 1]},
+            outward=book.policy.outward,
         )
         if book.policy.prosperity:
-            partnership = verify_prosperity(y, months, book.policy.prosperity, *partnership)
+            partnership = verify_prosperity(
+                y, months, book.policy.prosperity, *partnership, previous=book.years[i][0]
+            )
         previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
         before = result["annual"][i - 1] if i else {}
         verify_settlement(

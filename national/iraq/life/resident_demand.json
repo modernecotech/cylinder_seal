@@ -1,0 +1,70 @@
+{
+  "population": "fall1",
+  "changes": {
+    "exportFund": 10,
+    "kit": 40,
+    "service": 200
+  },
+  "automation": 0.9,
+  "policy": {
+    "monthly_iqd": null,
+    "net_priority": true,
+    "shortage_export_share": 15,
+    "works_plan": {
+      "from_year": 2034,
+      "shortage_share": 60,
+      "fulfilled_share": 95,
+      "housing_priority": 95
+    },
+    "task_profile": "near",
+    "industry": {
+      "start": 2027,
+      "orders_bn": [
+        62,
+        56,
+        50,
+        44,
+        38
+      ],
+      "import_share": 0.85,
+      "build_years": 2,
+      "line_bn": 100,
+      "rate": 0.04,
+      "term": 8,
+      "cover_months": 6
+    },
+    "plan_equipment": true,
+    "sourcing": {
+      "raw_share": 0.12,
+      "advanced_share": 0.05,
+      "experience_bn": 50,
+      "elasticity": 0.12
+    },
+    "payout": 0.75,
+    "savings_from": 2034,
+    "savings_rate": 0.02,
+    "prosperity": {
+      "priority_share": 0.2,
+      "local_share": 0.02,
+      "ramp_months": 60,
+      "resident_share": 0.14,
+      "mature_share": 0.35,
+      "cover_months": 6,
+      "capacity_share": 0.09,
+      "foreign_share": 0.67,
+      "weights": {
+        "environment": 0.5,
+        "science": 0.2,
+        "technology": 0.15,
+        "culture": 0.15
+      }
+    },
+    "repeat_booking_share": 0.01,
+    "outward": {
+      "share": 0.01,
+      "cover_months": 6,
+      "lag_years": 2,
+      "net_yield": 0.06
+    }
+  }
+}

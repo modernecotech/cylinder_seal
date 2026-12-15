@@ -8,6 +8,7 @@
 | --- | --- |
 | What could life in Iraq look like in 2050? | [Life & production](national/ECONOMY.md) covers households, prices, building, industry and trade. |
 | Could people have a secure living with less paid work? | [Test the 20% premise](national/PURPOSE.md) explains the community experiment and the assumptions that could change its results. |
+| How much could households spend and when could Iraqi firms invest abroad? | [Annual comparison](README.md#how-higher-payments-reach-iraqi-businesses) and [funding checks](national/PROSPERITY.md#how-the-staged-case-works) |
 | Who gains from a particular investment? | [Iraq programmes](national/ENGINE.md) traces monthly payments, services, ownership and household purchasing power. |
 | Why compare these choices? | [Economic principles and alternatives](docs/economic-principles-and-development-plan.md) sets out the ideas being tested. |
 | What should we measure next? | [What would change life in Iraq?](docs/next-national-study.md) reviews the calculations and proposes a neighbourhood study in Samawah. |
@@ -27,6 +28,7 @@ The studies below use different assumptions and definitions. Use the [study cata
 
 ## Investment, production and trade
 
+- [Industrialisation and tertiary industry](README.md#industrialisation-and-tertiary-industry) sets out annual Iraqi investments, locations, buyers and tests through 2050. The [procurement guide](docs/iraq-industrial-plan.md) and [regional project register](docs/data/iraq-projects.csv) show the corresponding domestic and foreign costs.
 - [How money moves through a business](docs/business-value-chain-charts.md) and [how payments move through the system](docs/system-and-financial-flow-diagrams.md) illustrate the proposed arrangements.
 - [Choosing projects](docs/project-pipeline-and-investment-gates.md), [deciding when to start](docs/national-program-sequencing-and-dependency-control.md) and [tracking costs and benefits](docs/national-economic-operating-logic.md) explain the investment process.
 - [How much Iraq could afford](docs/iraq-quantified-affordability-model.md), [risks to public finances](docs/fiscal-stress-and-contingent-liability-model.md) and [inflation, trade and foreign currency](docs/macro-monetary-fx-stability.md) examine funding constraints.

@@ -13,7 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
-from . import external, free_city, prosperity, sourcing
+from . import external, free_city, outward, prosperity, sourcing
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -67,6 +67,8 @@ class Policy:
     free_city: dict | None = None
     sourcing: dict | None = None
     prosperity: dict | None = None
+    outward: dict | None = None
+    repeat_booking_share: float = 0
     plan_equipment: bool = False
     restart_share: float = 0
     spend_surplus: float = 0.60
@@ -95,6 +97,12 @@ class Policy:
         free_city.validate(self.free_city)
         sourcing.validate(self.sourcing)
         prosperity.validate(self.prosperity)
+        outward.validate(self.outward)
+        if self.outward:
+            require(
+                self.prosperity and self.industry and self.sourcing,
+                "overseas stakes need domestic supplier, loan and protected spending accounts",
+            )
         if self.prosperity:
             require(self.issue_mode == "production", "household priority needs local orders")
         require(
@@ -142,6 +150,7 @@ class Policy:
             "take_up",
             "restart_share",
             "spend_surplus",
+            "repeat_booking_share",
             "experience_share",
             "enterprise_share",
         ):
@@ -314,6 +323,8 @@ class Settlement:
         self.physics, self.job_delta = physics, job_delta
         self.residents = Residents(self.data, self.people, groups, self.wallets, self.policy)
         self.months = []
+        if self.policy.prosperity:
+            self.resident_rate = prosperity.resident_share(self.policy.prosperity, self.years[-1][0])
         # Resume the planner only when this year's bids and service capacities
         # are known. It calls clear(), then commissions only paid investment.
         self.years.append(next(self.stream))
@@ -1127,7 +1138,13 @@ class Settlement:
         imports = use_fx + external_cost + capital_fx + selling_cost
         exports += additional + r.get("city_exports_m", 0)
         financing = draw - debt_service + city_capital - remitted
-        closing = cash.fx + exports - imports + financing
+        income = 0
+        if rule.outward:
+            if month == 12:
+                income = outward.income(rule.outward, self.case["year"], self.years)
+            pay("income from overseas holdings", "external", "firms", income)
+            r.update(outward_income_m=income, outward_purchase_m=0)
+        closing = cash.fx + exports - imports + financing + income
         require(closing >= -1e-6, "foreign currency overdrawn")
         s["fx"] = max(0, closing)
         free = balances["firms"] + partner_fx - cash.advance - f["draw"] / 12
@@ -1135,7 +1152,7 @@ class Settlement:
         if rule.prosperity:
             # Reserve only current operating cash left after the export
             # owners' claim. Pay it next month, equally per resident.
-            self.resident_due = rule.prosperity["resident_share"] * max(0, free - self.pool.due)
+            self.resident_due = self.resident_rate * max(0, free - self.pool.due)
             pay("earmark resident distribution", "firms", "resident payable", self.resident_due)
             r["resident_due_m"] = self.resident_due
         closing_wallet = sum(h["balance_m"] for h in self.residents.groups)
@@ -1247,7 +1264,7 @@ class Settlement:
             government_residual=balances["central"],
             credit_residual=s["loans"] - loans - cash.advance + cash.repayment,
             goods_residual=va + imports - purchases - public - investment - exports,
-            fx_residual=s["fx"] - cash.fx + imports - exports - financing,
+            fx_residual=s["fx"] - cash.fx + imports - exports - financing - income,
         )
         self.firm_cash += balances["firms"]
         require(self.firm_cash >= -1e-6, "producer liquidity exhausted")
@@ -1321,6 +1338,10 @@ class Settlement:
             self.state["fx"] += released
             self.firm_cash += released
         y["foreign_returns_bn"] += y.get("city_returns_bn", 0)
+        if self.policy.prosperity and "mature_share" in self.policy.prosperity:
+            y["resident_share"] = self.resident_rate
+        if self.policy.outward:
+            outward.close(self, y)
         external.separate(y, [m for m, _ in self.months])
         y.update(producer_cash_bn=self.firm_cash / 1000)
         y.update(

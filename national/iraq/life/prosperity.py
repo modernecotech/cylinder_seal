@@ -38,7 +38,12 @@ def validate(terms):
         "capacity_share",
         "weights",
     }
-    require(isinstance(terms, dict) and terms.keys() == fields, "invalid public programme")
+    require(
+        isinstance(terms, dict) and terms.keys() in (fields, fields | {"mature_share"}),
+        "invalid public programme",
+    )
+    if "mature_share" in terms:
+        check(terms["mature_share"], "mature resident share", 0, 1)
     for k in fields - {"cover_months", "ramp_months", "weights"}:
         check(terms[k], k, 0, 1)
     check(terms["ramp_months"], "months to full scale", 1, 288, integer=True)
@@ -47,6 +52,17 @@ def validate(terms):
     w = terms["weights"]
     require(isinstance(w, dict) and w.keys() == PURPOSES.keys(), "missing public purpose")
     require(abs(fsum(check(v, "weight", 0, 1) for v in w.values()) - 1) < 1e-10, "invalid shares")
+
+
+def resident_share(terms, prior):
+    """Use the last completed year's supplier record, before taking new orders."""
+    if "mature_share" in terms and (
+        0 < prior.get("source_machines_orders_bn", 0) <= 2 * prior.get("source_machines_bn", 0)
+        and prior["bridge_draw_bn"] <= 1e-9
+        and prior["essential_gap_bn"] <= 1e-9
+    ):
+        return terms["mature_share"]
+    return terms["resident_share"]
 
 
 def commission(t, r, pay, *, cash, fx, bills, idle, capacity, permitted, flexible, kit, experience):

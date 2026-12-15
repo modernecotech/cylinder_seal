@@ -362,6 +362,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             trade.signals,
             paid_public=y["public_bn"] - projects if "public_bn" in y else None,
             extra_experiences=y.get("experiences_bn", 0),
+            repeat_booking_share=settlement.policy.repeat_booking_share if live else 0,
             issuer=settlement.issuer if live else None,
         )
         if "partnership_bn" in y:
@@ -437,7 +438,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             settlement.close(y, activities, uses)
         if t:
             if not isclose(
-                buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0),
+                buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0)
+                + y.get("outward_income_bn", 0),
                 y["closing_fx_bn"],
                 abs_tol=1e-7,
             ):

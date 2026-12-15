@@ -6,6 +6,8 @@ This is a **proposed delivery plan for the national simulation**. Costs use cons
 
 [Annual budgets](#annual-budgets) · [Calendar](#yearly-delivery-calendar) · [First ten tenders](#first-ten-tenders) · [Factory orders](#factory-orders) · [Other activities](#services-and-other-economic-activities) · [Machinery](#which-imports-remain) · [Sources](#evidence-and-estimates)
 
+The [front-page investment calendar](../README.md#annual-investment-plan) identifies 18 proposed regional bids. The [project register](data/iraq-projects.csv) gives each year’s limit, Iraqi invoices, imports, physical equivalents, buyer and release test. Each proposal uses the smaller of its share of the source invoice and its dollar limit. No source is used twice. A zero means no new allocation that year. The [service accounts](data/iraq-tertiary.csv) separate investment from receipts. The [rollout tests](data/iraq-rollout-tests.csv) compare the five launch orders with the pilots alone and test both against a smaller foreign market.
+
 ## The first 90 days
 
 1. **Days 1–30.** The proposed programme office asks the ten buying groups to document current import invoices, existing local capacity, service failures, annual volume and the price that would win the next order. Municipal engineers visit candidate sites. Record ownership, access to a feeder, water availability, maintenance skills and environmental requirements. Prefer usable workshops.
@@ -15,7 +17,7 @@ This is a **proposed delivery plan for the national simulation**. Costs use cons
 
 ## First ten tenders
 
-The proposed first tenders are **inside the 2027 launch budget**. Their combined planning value is $435m, comprising **84.825bn digital IQD** of Iraqi work and **$369.75m FX**. The amounts are test budgets for production cells and associated works. The remaining $53.39bn of paid launch work in 2027 depends on replication far beyond those pilots. Seek supplier quotes, site surveys and buyer commitments before treating that spending as deliverable. If only the pilots proceed, the national output and debt projections must be rerun. No loan is drawn in 2027.
+The proposed first tenders are **inside the 2027 launch budget**. Their combined planning value is $435m, comprising **84.825bn digital IQD** of Iraqi work and **$369.75m FX**. The amounts are test budgets for production cells and associated works. The remaining $53.39bn of paid launch work in 2027 depends on replication far beyond those pilots. Seek supplier quotes, site surveys and buyer commitments before treating that spending as deliverable. The [pilots-only comparison](../README.md#can-the-plan-pay-its-way) recalculates output and debt without the wider launch. No loan is drawn in 2027.
 
 @startup
 
@@ -98,6 +100,6 @@ All figures here are **billions of US dollars at 2024 prices**. For ordinary mac
 
 ### Reproduce or revise
 
-From the root run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` offline. Run `python3 -B scripts/industrial_plan.py --check` to verify the published schedules. Change the [launch mix](../national/iraq/planning/launch.csv) or [delivery calendar](../national/iraq/planning/calendar.csv) to test another allocation within the same national budgets. Annual request columns in the launch file use billions of dollars. Pilot amounts use millions. Changing construction scale, timing or loan terms requires a new simulation and reconciliation.
+From the root run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` offline. Run `python3 -B scripts/industrial_plan.py --check` to verify the published schedules. Change the [launch mix](../national/iraq/planning/launch.csv), [regional shares and limits](../national/iraq/planning/projects.csv) or [delivery calendar](../national/iraq/planning/calendar.csv) to test another allocation within the same national budgets. Annual request columns in the launch file use billions of dollars. Pilot amounts use millions. Changing construction scale, timing or loan terms requires a new simulation and reconciliation.
 
 [Back to the national comparison](../README.md)

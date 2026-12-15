@@ -182,7 +182,8 @@ def separate(y, months):
             net_financing_m=m.get("city_equity_m", 0)
             + m.get("bridge_draw_m", 0)
             - m.get("bridge_principal_m", 0)
-            - m.get("bridge_interest_m", 0),
+            - m.get("bridge_interest_m", 0)
+            - m.get("outward_purchase_m", 0),
         )
     for key in HOME_FLOWS + CREDIT_FLOWS:
         y[key + "_bn"] = fsum(m.get(key + "_m", 0) for m in months) / 1000
@@ -228,7 +229,7 @@ def statements(months, rate):
             | {
                 k: v
                 for k, v in m.items()
-                if k.startswith(("source_", "partnership_"))
+                if k.startswith(("source_", "partnership_", "outward_"))
                 or k
                 in (
                     "city_equity_m",
