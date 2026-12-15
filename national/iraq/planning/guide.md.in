@@ -1,0 +1,103 @@
+# Iraq’s industrial and service programme, 2027–2050
+
+The first procurement decision is whether an Iraqi workshop can make an interchangeable part that a paying customer will accept. Start with pump housings, motor drives, food sorters and the instruments to check them. Use the next order to teach another supplier, improve local maintenance and offer the product to outside buyers.
+
+This is a **proposed delivery plan for the national simulation**. Costs use constant 2024 prices. There are no approved sites, signed customer orders, supplier quotations or loan commitments behind these allocations. The [national accounts](../README.md#annual-fx-cash-flow) determine how much spending is available. The workshops, first customers, imported components and tests below are proposals for using it. They add no sales or growth to the simulation.
+
+[Annual budgets](#annual-budgets) · [Calendar](#yearly-delivery-calendar) · [First ten tenders](#first-ten-tenders) · [Factory orders](#factory-orders) · [Other activities](#services-and-other-economic-activities) · [Machinery](#which-imports-remain) · [Sources](#evidence-and-estimates)
+
+## The first 90 days
+
+1. **Days 1–30.** The proposed programme office asks the ten buying groups to document current import invoices, existing local capacity, service failures, annual volume and the price that would win the next order. Municipal engineers visit candidate sites. Record ownership, access to a feeder, water availability, maintenance skills and environmental requirements. Prefer usable workshops.
+2. **Days 31–60.** Each operator seeks comparable bids from Iraqi workshops and foreign equipment suppliers. Separate on-site IQD work, delivered USD equipment, consumables, software rights, technician training, installation support, warranty and disposal. Seek a second source for parts that can stop a production line. Record the local value inside every Iraqi bid.
+3. **Days 61–90.** A named buyer, independent inspector and operator agree a test batch, commissioning date, published acceptance test and remedy for failure. Require a costed operating plan and a verifiable buyer commitment before award. Reserve scarce FX against dated invoices. Reprice, reduce or defer bids that fail. Publish the decision and the remaining budget.
+4. **After delivery.** Pay accepted local work in digital IQD, pay foreign vendors in FX, and record both against one purchase order. Register the asset and its public ownership share. Publish measured output, utility use, defects, orders, replacement provision, fees and any dividend. Review quarterly before releasing repeat orders.
+
+## First ten tenders
+
+The proposed first tenders are **inside the 2027 launch budget**. Their combined planning value is $435m, comprising **84.825bn digital IQD** of Iraqi work and **$369.75m FX**. The amounts are test budgets for production cells and associated works. The remaining $46.15bn of paid launch work in 2027 depends on replication far beyond those pilots. Seek supplier quotes, site surveys and buyer commitments before treating that spending as deliverable. If only the pilots proceed, the national output and debt projections must be rerun. No loan is drawn in 2027.
+
+@startup
+
+### A first order for date processors
+
+The proposed $25m pilot reserves 4.875bn IQD for local works, conveyors, cold rooms and commissioning. The $21.25m FX bill consists of $14.875m for sorting and filling equipment, $4.25m for controls and inspection, and $2.125m for parts. Include freight and installation support in bids. Keep the pricing comparable by specifying throughput, local operating conditions, support term and the same delivery point.
+
+- **Before tender**, weigh incoming and rejected fruit on three matched harvest lots. Record energy per tonne, labour time, saleable yield and margin from each grade. Obtain provisional purchase orders from a packer and a retailer.
+- **During installation**, pair a local fabricator with the packer. Build conveyor frames, guards, crates and cleaning stations locally. Require training, drawings usable for authorised repairs and a replenishment schedule for wear parts.
+- **Before replication**, repeat the matched trial, publish changes in waste and delivered cost and collect a repeat payment. If local assembly is viable, procure the next conveyor from an Iraqi workshop and commission a camera integration trial. Only new accepted orders justify a second line.
+- **Beyond processing**, offer graded dates to the Palm Kitchen, supply ingredients to other brands and test an overseas retailer. A restaurant franchise, packing machine and inspection service each need their own customer and margin calculation. None receives a second credit for the original fruit.
+
+### Who makes what
+
+@remit
+
+## Annual budgets
+
+**IQD columns are trillions of digital IQD for domestic invoices. FX columns are billions of US dollars paid abroad.** These are separate payment requirements. Dividing an IQD figure in trillions by 1.3 gives its value in billions of dollars at the model’s accounting conversion. Use constant prices to compare years. Actual invoice values would need pricing at the time of tender.
+
+@budget
+
+Capital covers all investment, including replacement. Public covers services, salaries, training and other government purchases. Upkeep is the separate operating bill for grid and task equipment. The totals measure procurement and payroll across public and producer accounts. They are neither a Treasury appropriation nor an addition to GDP. Household spending and firms’ remaining operating expenses stay outside these totals.
+
+In 2027, capital requires **41.77tn IQD and $63.94bn FX**. Within that, the industrial launch absorbs **9.08tn IQD and $39.60bn FX**. Public purchases including payroll require **74.14tn IQD and $2.33bn FX**. New resident issue is a separate **29.58tn nominal IQD** for delivered domestic purchases. Existing producer funds, local spending and the programme accounts settle investment. The plan creates no second issue at the factory.
+
+[Annual budget, cash flow and calendar CSV](data/iraq-programme.csv) · [Project and service lines CSV](data/iraq-invoices.csv) · [Monthly FX statement](data/iraq-fx-monthly.csv) · [Monthly domestic statement](data/iraq-domestic-monthly.csv)
+
+## Yearly delivery calendar
+
+These are proposed decisions and tests for each year. The simulation can finance an order without proving that a particular site is ready or the buyer will sign. The years after 2031 should be rebid against delivered performance. If a test fails, revise the orders and rerun the economy before relying on the projected cash flows.
+
+@calendar
+
+## Factory orders
+
+The national launch requests $50bn annually over five years. In 2027 it pays $46.59bn and defers $3.41bn. The four subsequent requests clear. The ten proposed annual percentages are calculated from the sector requests in the [order schedule](../national/iraq/planning/launch.csv). Each receives the same paid fraction in a given year. Existing national terms reserve 15% for local installation and 85% for imported equipment during launch. The three FX columns split that foreign bill. The loan column is **part of** the FX bill. Each project receives the same fraction of that year’s machinery loan as its share of launch imports. All orders in a given calendar year are modelled as entering service two calendar years later.
+
+@lots
+
+[Full order register](data/iraq-industrial-orders.csv) includes deferred amounts, own FX, proposed first tenders and buyer tests. Totals use unrounded rows. Control and spare shares differ by package and require quotations. The first production cells sit within the programme. The balance is a conditional replication budget. The current simulation assumes the paid orders proceed, even though evidence for replicating at that scale is unavailable.
+
+### Financing
+
+The national account pays $209.60bn for foreign launch equipment, including $64.54bn drawn during 2029–31. Interest is 4% a year on outstanding balances. Principal payments run from 2031 through 2040. [Follow every draw and payment](../README.md#loan-repayments-and-cash-after-debt). No dedicated project-level repayment stream has been verified. In particular, cash falls below the outstanding equipment principal in 2031 and 2032.
+
+Each annual row in the budget CSV reconciles opening FX plus net export receipts, less programme FX funded from existing cash, remaining consumer and operating imports, interest and principal, to closing FX. Programme FX paid directly by loans has already been removed from the existing cash requirement. Foreign costs of exporting have already been deducted from net receipts.
+
+## Services and other economic activities
+
+**Each IQD column below uses billions of digital IQD. Each FX column uses millions of US dollars.** Select any year in the offline reader or filter the [invoice register](data/iraq-invoices.csv) to see local payments, component spending, quantities and who needs to accept the work. A zero means no expenditure in the year, including years when earlier equipment is still working.
+
+@breakdown
+
+- **Care, learning and municipal work.** Each of the [94 contracts](data/iraq-service-orders.csv) carries a service unit, delivered quantity, cost and imported input amount. Fund local providers per accepted service. Compare ordered and delivered work before adding capacity. Record voluntary time separately. Paid staff remain necessary for continuity.
+- **Housing and neighbourhood facilities.** Compare starts to due years. Fractional homes, schools and venues are national planning equivalents. Combine them into buildable contracts only after site surveys, service connections and staffing are agreed. Opening facilities without maintenance or operators cannot deliver the service.
+- **Sport, hospitality, culture and media.** Track all [14 local activities](data/iraq-local-markets.csv). Venue budgets repeat the community facilities lines for reference. Household purchases, public bookings, visitor payments and licences are demand, already inside national accounts. For Confluence league, test paid local sessions, obtain a club renewal, then tender uniforms and scorekeeping software separately. For A Day at Ur, require heritage permission, guide training and visitor capacity checks before selling tours.
+- **Export businesses.** The [export business register](data/iraq-export-orders.csv) matches product investment with local supplier orders, imported materials, specialist parts, foreign fees and collected sales. It excludes pre-existing exports and the separate programme sales. The IQD supplier invoice includes its foreign content. Subtracting that content twice would overstate cost. Each funded product has an offer and a commercial test. A design licence, software subscription, technical repair contract or laboratory service earns FX only on collection. Future trade depends on repeat sales and the foreign costs of reaching customers.
+- **Foreign-funded city.** The optional [airport and free city](../national/FREE_CITY.md) remains a separate comparison. Its construction funding, foreign ownership and remittances cannot be added to this default ledger.
+
+### An operating decision for home care
+
+In 2027 the companionship service receives orders for 178.21 million visit hours and delivers 90.69 million. The delivered work uses 319.92bn IQD locally and $13.33m abroad. Each delivered hour therefore uses about 3,528 IQD and $0.147 in foreign inputs. At unchanged unit costs the missing 87.52 million hours would require roughly 308.73bn IQD and $12.87m in additional inputs. This estimate is outside the funded totals. It does not establish that workers, volunteers or transport are available.
+
+Have district coordinators first consolidate visits by route and measure travel time, missed visits and paid cover. Test a second provider on the waiting list. Expand only where delivered hours increase without reducing continuity elsewhere. Compare paid and voluntary hours separately and arrange paid backup for essential appointments.
+
+## Which imports remain?
+
+All figures here are **billions of US dollars at 2024 prices**. For ordinary machinery, orders equal gross Iraqi supplier invoices plus imported finished machines. Raw materials and specialist parts are the FX embedded in those Iraqi invoices. Early launch equipment and dedicated public programme purchases have separate invoices. The last two columns show national equipment financing and payments on earlier borrowings for context.
+
+@supply
+
+### Evidence and estimates
+
+- **Sector selection.** Iraq’s [National Development Plan 2024–2028](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=61) identifies food, building materials, mechanical, electrical and other manufacturing priorities. The [UNIDO date palm evaluation](https://www.unido.org/sites/default/files/2012-03/Iraq%20dates%20evaluation%20report%20final_120214_0.pdf) provides a historical starting point for processing. [UNESCO’s work in Mosul](https://www.unesco.org/en/revive-mosul/heritage) provides a local heritage reference.
+- **Scale check.** Published financing examples include the World Bank’s [$930m Umm Qasr–Mosul railway project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth), [$200m Basra electricity project](https://documents1.worldbank.org/curated/en/965051610695071953/pdf/Disclosable-Version-of-the-ISR-IQ-Basra-Electricity-Dissemination-and-Development-Project-EDDP-P162454-Sequence-No-03.pdf#page=1) and [$210m Baghdad water project](https://documents1.worldbank.org/curated/en/099102324063019950/pdf/P162094-e255d7a2-3594-4a28-92b1-ad9b5d254bfc.pdf#page=2). These are original financing amounts, from different dates and scopes. None supplies money or unit costs to this model. A $50bn annual industrial order is extremely ambitious relative to these examples.
+- **Direct model amounts.** Annual investment, local government purchasing, contract inputs, renewal, paid construction and export project costs come from a fresh [default simulation](../national/iraq/life/sourcing.json). The plan uses the model’s 1,300 IQD per dollar. Digital settlement is proposed. No money moves.
+- **Estimated allocations.** The machinery quote for electricity uses the existing grid cost model. Automation receives the balance of the technology quote, allocated by task cost. Other ordinary equipment purchases share the remaining quote in proportion to cost. The national share supplied by Iraqi firms applies to each pooled line. For every $100 locally sourced, $12 of raw materials and $5 of specialist parts still use FX. This is a scenario assumption, not a verified parts list. The invoice register identifies estimates. The residual FX column includes complete equipment and any foreign spending without an itemised breakdown.
+- **Domestic expansion.** The model directs some tooling to household shortages. The plan allocates remaining shared tooling according to the five-year sector requests, and flexible domestic plant by next year’s household supply shares. These proposed uses do not create extra budget. No regional location or sector split is an entitlement.
+
+### Reproduce or revise
+
+From the root run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` offline. Run `python3 -B scripts/industrial_plan.py --check` to verify the published schedules. Change the [launch mix](../national/iraq/planning/launch.csv) or [delivery calendar](../national/iraq/planning/calendar.csv) to test another allocation within the same national budgets. Annual request columns in the launch file use billions of dollars. Pilot amounts use millions. Changing construction scale, timing or loan terms requires a new simulation and reconciliation.
+
+[Back to the national comparison](../README.md)

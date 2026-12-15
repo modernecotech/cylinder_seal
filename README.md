@@ -11,7 +11,7 @@ A family orders food from an Iraqi kitchen. The family can pay for an additional
 
 ![Domestic orders create digital IQD at delivery. Collected export earnings and temporary foreign credit pay for imports. New capacity serves both markets.](docs/diagrams/iraq-accounts.svg)
 
-[Digital IQD](#digital-iqd-for-domestic-purchases) · [Annual FX cash flow](#annual-fx-cash-flow) · [Loan repayments](#loan-repayments-and-cash-after-debt) · [Construction](#from-orders-to-working-factories) · [Iraqi machinery](#making-machinery-in-iraq) · [AI, power and services](#growth-and-the-choice-to-work) · [Free city](#a-free-city-with-its-own-airport) · [Run the comparison](#run-the-comparison) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار)
+[Annual industrial plan](#industrial-and-service-budgets) · [Digital IQD](#digital-iqd-for-domestic-purchases) · [Annual FX cash flow](#annual-fx-cash-flow) · [Loan repayments](#loan-repayments-and-cash-after-debt) · [Construction](#from-orders-to-working-factories) · [Iraqi machinery](#making-machinery-in-iraq) · [AI, power and services](#growth-and-the-choice-to-work) · [Free city](#a-free-city-with-its-own-airport) · [Run the comparison](#run-the-comparison) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار)
 
 [Combined institutional proposal](docs/combined-institutional-proposal.md) · [Full guide to the earlier studies](EARLIER_STUDIES.md#guide-to-the-study) · [Economic study (PDF)](Cylinder_Seal_Iraq_Economic_Study.pdf) · [Transition handbook (PDF)](Cylinder_Seal_Iraq_Transition_Handbook.pdf)
 
@@ -124,6 +124,52 @@ That decline depends on public surpluses and suppliers returning a share of repe
 ² Coverage combines delivered public services and purchasing power towards the current living basket. It excludes wages and investment dividends. The [monthly IQD statement](docs/data/iraq-domestic-monthly.csv) separates household, service, investment and issuer accounts.
 
 </details>
+
+## Industrial and service budgets
+
+[Open the year-by-year delivery plan](docs/iraq-industrial-plan.md) for the first 90 days, candidate sites, bills for imported parts, first customers and acceptance tests. Each year links a manufacturing task to work in the service economy. In 2029, for example, processors test date sorting and cooling on matched harvest lots. Restaurants test demand through the Palm Kitchen. Repeat orders can support an Iraqi equipment supplier.
+
+**Start with ten pilot tenders inside the 2027 orders.** They would cost 84.825 billion digital IQD locally and $369.75m abroad. The proposed date processing pilot alone reserves 4.875bn IQD locally, $14.875m for plant, $4.25m for controls and $2.125m for parts. These are planning estimates. Buyers would need comparable supplier quotations, a ready site and a successful delivery test before replication.
+
+<details>
+<summary><strong>Local digital IQD and imported requirements by year, 2027–2050</strong></summary>
+
+IQD columns are trillions of digital IQD for domestic invoices. FX columns are billions of dollars paid abroad. Both use 2024 prices. The launch contracts are **within** capital. Public spending includes service contracts and payroll. Technology upkeep covers operating grid and automation equipment. Local invoices are separate from newly issued resident credits.
+
+<!-- begin industrial-plan -->
+
+| Year | Capital IQD | Capital FX | Launch IQD | Launch FX | Public IQD | Public FX | Upkeep IQD | Upkeep FX |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 41.77 | 63.94 | 9.08 | 39.60 | 74.14 | 2.33 | 0 | 0 |
+| 2028 | 49.87 | 71.38 | 9.75 | 42.50 | 77.14 | 2.37 | 0.26 | 0.14 |
+| 2029 | 62.20 | 79.18 | 9.75 | 42.50 | 77.45 | 2.40 | 1.46 | 0.43 |
+| 2030 | 76.38 | 87.79 | 9.75 | 42.50 | 77.75 | 2.44 | 1.86 | 0.55 |
+| 2031 | 122.22 | 116.94 | 9.75 | 42.50 | 78.03 | 2.48 | 2.34 | 0.68 |
+| 2032 | 187.28 | 75.34 | 0 | 0 | 78.32 | 2.52 | 2.50 | 0.73 |
+| 2033 | 251.55 | 66.59 | 0 | 0 | 78.60 | 2.56 | 2.63 | 0.79 |
+| 2034 | 298.15 | 68.27 | 0 | 0 | 78.86 | 2.59 | 2.79 | 0.85 |
+| 2035 | 345.84 | 72.65 | 0 | 0 | 79.13 | 2.63 | 2.93 | 0.91 |
+| 2036 | 401.07 | 77.87 | 0 | 0 | 79.41 | 2.66 | 3.07 | 0.97 |
+| 2037 | 450.90 | 89.27 | 0 | 0 | 79.58 | 2.69 | 3.22 | 1.03 |
+| 2038 | 507.98 | 102.27 | 0 | 0 | 79.57 | 2.69 | 3.37 | 1.10 |
+| 2039 | 575.41 | 116.17 | 0 | 0 | 79.57 | 2.69 | 3.53 | 1.17 |
+| 2040 | 652.32 | 131.35 | 0 | 0 | 79.53 | 2.69 | 3.70 | 1.24 |
+| 2041 | 741.75 | 148.31 | 0 | 0 | 79.50 | 2.69 | 3.87 | 1.32 |
+| 2042 | 880.23 | 154.81 | 0 | 0 | 79.48 | 2.69 | 4.07 | 1.41 |
+| 2043 | 1,109.52 | 137.47 | 0 | 0 | 79.46 | 2.69 | 4.30 | 1.52 |
+| 2044 | 1,368.03 | 122.55 | 0 | 0 | 79.45 | 2.69 | 4.62 | 1.68 |
+| 2045 | 1,663.87 | 109.23 | 0 | 0 | 79.45 | 2.69 | 4.96 | 1.85 |
+| 2046 | 1,981.81 | 113.95 | 0 | 0 | 79.43 | 2.69 | 5.34 | 2.04 |
+| 2047 | 2,252.30 | 127.16 | 0 | 0 | 79.43 | 2.69 | 5.75 | 2.25 |
+| 2048 | 2,442.68 | 137.55 | 0 | 0 | 79.42 | 2.69 | 6.08 | 2.42 |
+| 2049 | 2,668.58 | 150.04 | 0 | 0 | 79.43 | 2.69 | 6.28 | 2.51 |
+| 2050 | 2,840.65 | 159.63 | 0 | 0 | 79.43 | 2.69 | 6.51 | 2.62 |
+
+<!-- end industrial-plan -->
+
+</details>
+
+[All annual budgets](docs/data/iraq-programme.csv) · [Project invoices](docs/data/iraq-invoices.csv) · [Factory orders](docs/data/iraq-industrial-orders.csv) · [Service quantities and costs](docs/data/iraq-service-orders.csv) · [Local enterprises](docs/data/iraq-local-markets.csv) · [Export receipts and inputs](docs/data/iraq-export-orders.csv)
 
 ## Imports and FX loans
 
@@ -510,6 +556,8 @@ python3 -B national --audit
 ```
 
 Open `national/output/iraq/index.html`. Both readers start on **Iraqi suppliers with credit**. Run `python3 -B national --economy` for this case alone. Choose **National automation** to isolate the earlier technology experiment. Scroll to household orders to see the ten spending categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
+
+Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, search invoices and download a sector. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 
 To regenerate the ten detailed tables, charts and CSVs on this page, run the first command below. The second exports the optional city case, including monthly accounts, to a fresh directory.
 
