@@ -1,9 +1,20 @@
 """One monthly settlement for national production and household provision."""
 
+import json
+from pathlib import Path
+
 from .accounts import trajectory as trajectory
 from .catalogue import PATHS as PATHS, settings
 from .prices import price_table
 from .settlement import Policy, Settlement
+
+DEFAULT_CASE = "makeBuild"
+
+
+def default_terms():
+    """Fresh national assumptions for a run without an explicit scenario."""
+    return json.loads(Path(__file__).with_name("sourcing.json").read_bytes())
+
 
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
@@ -37,9 +48,11 @@ def coupled(
     proposals=None,
     plants=None,
     ventures=None,
+    *,
+    include_statements=False,
 ):
     from iraq import run
-    from iraq.audit import verify_settlement, verify_claims
+    from iraq.audit import verify_settlement, verify_claims, verify_external
 
     terms = {"monthly_iqd": 0} if plan == "continuation" else {}
     if policy is not None:
@@ -78,6 +91,9 @@ def coupled(
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
+        verify_external(
+            y, months, book.policy.industry, {v["year"]: v for v, *_ in book.years[1 : i + 1]}
+        )
         previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
         before = result["annual"][i - 1] if i else {}
         verify_settlement(
@@ -92,11 +108,49 @@ def coupled(
             before.get("retail_index", 1),
         )
         fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
+    if book.production:
+        from iraq.audit import verify_productivity
+
+        previous, prior_tasks = None, None
+        n, m = len(book.production.config), len(book.contracts.lines)
+        for i, (y, *_) in enumerate(book.years[1:]):
+            tasks = book.production.records[i * n : (i + 1) * n]
+            services = book.contracts.records[i * m : (i + 1) * m]
+            verify_productivity(
+                y, result["monthly"][i * 12 : (i + 1) * 12], tasks, services, previous, prior_tasks
+            )
+            previous, prior_tasks = y, tasks
+        result["automation"] = book.production.records
+        result["services"] = book.contracts.records
+    if book.sourcing:
+        from iraq.audit import verify_sourcing
+
+        experience = sales = 0
+        for i, (y, *_) in enumerate(book.years[1:]):
+            experience, sales = verify_sourcing(
+                y, result["monthly"][12 * i : 12 * i + 12], book.policy.sourcing, experience, sales
+            )
+        result["sourcing"] = [
+            {k: v for k, v in m.items() if k in ("year", "month") or k.startswith("source_")}
+            for m in result["monthly"]
+        ]
+    if book.city:
+        from iraq.audit import verify_city
+
+        verify_city(result["monthly"], book.policy.free_city)
+        result["free_city"] = [
+            {k: v for k, v in m.items() if k in ("year", "month") or k.startswith("city_")}
+            for m in result["monthly"]
+        ]
     if book.portfolio:
         from iraq.audit import verify_ventures
 
         result["ventures"] = book.portfolio.records
         verify_ventures(result["ventures"], result["monthly"], book.portfolio.rule)
+    if include_statements:
+        from .external import statements
+
+        result.update(statements(result["monthly"], book.data.fx))
     return book.years, result
 
 
@@ -111,9 +165,49 @@ def compare(
     rights="limited",
     ownership=1.0,
     policy=None,
+    automation=None,
+    ventures=None,
+):
+    """Start from domestic sourcing. Explicit policies and other plans select their own rules."""
+    if plan == "integrated" and policy is None:
+        terms = default_terms()
+        policy = terms["policy"]
+        if changes is not None and not isinstance(changes, dict):
+            raise ValueError("Unknown national controls")
+        changes = terms["changes"] | (changes or {})
+        if automation is None:
+            automation = terms["automation"]
+    return replay(
+        population,
+        package,
+        changes,
+        proposals,
+        plants,
+        plan,
+        future,
+        rights,
+        ownership,
+        policy,
+        0.32 if automation is None else automation,
+        ventures,
+    )
+
+
+def replay(
+    population="fall1",
+    package="build",
+    changes=None,
+    proposals=None,
+    plants=None,
+    plan="integrated",
+    future="reference",
+    rights="limited",
+    ownership=1.0,
+    policy=None,
     automation=0.32,
     ventures=None,
 ):
+    """Run a complete scenario without inheriting the opening national assumptions."""
     p = settings(population, package, changes)
     inactive = sorted({"recycle", "stockRate"}.intersection(changes or {}))
     if inactive:
@@ -135,7 +229,17 @@ def compare(
         )
     }
     years, settled = coupled(
-        p, plan, future, rights, ownership, automation, policy, proposals, plants, ventures
+        p,
+        plan,
+        future,
+        rights,
+        ownership,
+        automation,
+        policy,
+        proposals,
+        plants,
+        ventures,
+        include_statements=True,
     )
     for year, assets, trade, uses, activities, opportunities, processors in years:
         label = dict(

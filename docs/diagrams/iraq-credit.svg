@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">From imported machinery to repayment</title><desc id="desc">Six-month credit scenario. Net export receipts compared with capital and other import bills. Draws pay equipment invoices. Debt falls as principal is repaid.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="760.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">FOREIGN CASH ACCOUNT    /    BILLION 2024 USD</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">From imported machinery to repayment</text>
+<rect x="52.00" y="100.00" width="17.00" height="14.00" fill="#225594" rx="2"/>
+<text x="81.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Capital imports</text>
+<rect x="275.00" y="100.00" width="17.00" height="14.00" fill="#95c8e5" rx="2"/>
+<text x="304.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Other import bills</text>
+<polyline points="557.00,107.00 578.00,107.00" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="586.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Export receipts after costs</text>
+<polyline points="80.00,313.00 920.00,313.00" fill="none" stroke="#415e70" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="319.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<polyline points="80.00,270.00 920.00,270.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="276.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">60</text>
+<polyline points="80.00,227.00 920.00,227.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="233.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">120</text>
+<polyline points="80.00,184.00 920.00,184.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="190.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">180</text>
+<polyline points="80.00,141.00 920.00,141.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="147.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">240</text>
+<text x="126.67" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2027</text>
+<text x="220.00" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2028</text>
+<text x="313.33" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2029</text>
+<text x="406.67" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2030</text>
+<text x="500.00" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2031</text>
+<text x="593.33" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2032</text>
+<text x="686.67" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2033</text>
+<text x="780.00" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2034</text>
+<text x="873.33" y="339.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<rect x="100.67" y="267.18" width="52.00" height="45.82" fill="#225594" rx="0"/>
+<rect x="100.67" y="240.68" width="52.00" height="26.49" fill="#95c8e5" rx="0"/>
+<rect x="194.00" y="261.85" width="52.00" height="51.15" fill="#225594" rx="0"/>
+<rect x="194.00" y="236.63" width="52.00" height="25.21" fill="#95c8e5" rx="0"/>
+<rect x="287.33" y="256.26" width="52.00" height="56.74" fill="#225594" rx="0"/>
+<rect x="287.33" y="232.60" width="52.00" height="23.66" fill="#95c8e5" rx="0"/>
+<rect x="380.67" y="250.08" width="52.00" height="62.92" fill="#225594" rx="0"/>
+<rect x="380.67" y="226.16" width="52.00" height="23.92" fill="#95c8e5" rx="0"/>
+<rect x="474.00" y="229.19" width="52.00" height="83.81" fill="#225594" rx="0"/>
+<rect x="474.00" y="205.56" width="52.00" height="23.64" fill="#95c8e5" rx="0"/>
+<rect x="567.33" y="259.01" width="52.00" height="53.99" fill="#225594" rx="0"/>
+<rect x="567.33" y="240.42" width="52.00" height="18.59" fill="#95c8e5" rx="0"/>
+<rect x="660.67" y="265.28" width="52.00" height="47.72" fill="#225594" rx="0"/>
+<rect x="660.67" y="250.07" width="52.00" height="15.21" fill="#95c8e5" rx="0"/>
+<rect x="754.00" y="264.07" width="52.00" height="48.93" fill="#225594" rx="0"/>
+<rect x="754.00" y="249.60" width="52.00" height="14.47" fill="#95c8e5" rx="0"/>
+<rect x="847.33" y="260.94" width="52.00" height="52.06" fill="#225594" rx="0"/>
+<rect x="847.33" y="246.70" width="52.00" height="14.23" fill="#95c8e5" rx="0"/>
+<polyline points="126.67,241.47 220.00,241.52 313.33,241.58 406.67,239.11 500.00,238.20 593.33,231.68 686.67,210.59 780.00,183.43 873.33,150.27" fill="none" stroke="#006c63" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.00" y="379.00" fill="#415e70" font-size="17" font-weight="400" text-anchor="start">Foreign costs of making and selling exports are deducted once, before the comparison.</text>
+<polyline points="32.00,404.00 928.00,404.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="52.00" y="430.00" width="17.00" height="14.00" fill="#006c63" rx="2"/>
+<text x="81.00" y="444.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Loan draws</text>
+<rect x="245.00" y="430.00" width="17.00" height="14.00" fill="#b34727" rx="2"/>
+<text x="274.00" y="444.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Principal repaid</text>
+<rect x="482.00" y="430.00" width="17.00" height="14.00" fill="#f2b85e" rx="2"/>
+<text x="511.00" y="444.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Interest paid</text>
+<polyline points="706.00,437.00 727.00,437.00" fill="none" stroke="#102f44" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="735.00" y="444.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Debt at year end</text>
+<polyline points="80.00,657.00 920.00,657.00" fill="none" stroke="#415e70" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="663.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<polyline points="80.00,620.00 920.00,620.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="626.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">14</text>
+<polyline points="80.00,583.00 920.00,583.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="589.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">28</text>
+<polyline points="80.00,546.00 920.00,546.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="552.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">42</text>
+<polyline points="80.00,509.00 920.00,509.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="515.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">56</text>
+<polyline points="80.00,472.00 920.00,472.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="478.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">70</text>
+<text x="110.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2027</text>
+<text x="170.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2028</text>
+<text x="230.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2029</text>
+<text x="290.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2030</text>
+<text x="350.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2031</text>
+<text x="410.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2032</text>
+<text x="470.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2033</text>
+<text x="530.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2034</text>
+<text x="590.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<text x="650.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2036</text>
+<text x="710.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2037</text>
+<text x="770.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2038</text>
+<text x="830.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2039</text>
+<text x="890.00" y="683.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2040</text>
+<rect x="91.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="111.00" y="657.00" width="18.00" height="0.00" fill="#b34727" rx="0"/>
+<rect x="111.00" y="657.00" width="18.00" height="0.00" fill="#f2b85e" rx="0"/>
+<rect x="151.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="171.00" y="657.00" width="18.00" height="0.00" fill="#b34727" rx="0"/>
+<rect x="171.00" y="657.00" width="18.00" height="0.00" fill="#f2b85e" rx="0"/>
+<rect x="211.00" y="649.59" width="18.00" height="7.41" fill="#006c63" rx="0"/>
+<rect x="231.00" y="657.00" width="18.00" height="0.00" fill="#b34727" rx="0"/>
+<rect x="231.00" y="656.98" width="18.00" height="0.02" fill="#f2b85e" rx="0"/>
+<rect x="271.00" y="604.66" width="18.00" height="52.34" fill="#006c63" rx="0"/>
+<rect x="291.00" y="657.00" width="18.00" height="0.00" fill="#b34727" rx="0"/>
+<rect x="291.00" y="655.69" width="18.00" height="1.31" fill="#f2b85e" rx="0"/>
+<rect x="331.00" y="546.18" width="18.00" height="110.82" fill="#006c63" rx="0"/>
+<rect x="351.00" y="656.07" width="18.00" height="0.93" fill="#b34727" rx="0"/>
+<rect x="351.00" y="651.70" width="18.00" height="4.38" fill="#f2b85e" rx="0"/>
+<rect x="391.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="411.00" y="649.53" width="18.00" height="7.47" fill="#b34727" rx="0"/>
+<rect x="411.00" y="642.88" width="18.00" height="6.65" fill="#f2b85e" rx="0"/>
+<rect x="451.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="471.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="471.00" y="629.58" width="18.00" height="6.10" fill="#f2b85e" rx="0"/>
+<rect x="511.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="531.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="531.00" y="630.44" width="18.00" height="5.24" fill="#f2b85e" rx="0"/>
+<rect x="571.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="591.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="591.00" y="631.29" width="18.00" height="4.39" fill="#f2b85e" rx="0"/>
+<rect x="631.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="651.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="651.00" y="632.14" width="18.00" height="3.54" fill="#f2b85e" rx="0"/>
+<rect x="691.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="711.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="711.00" y="632.99" width="18.00" height="2.68" fill="#f2b85e" rx="0"/>
+<rect x="751.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="771.00" y="635.68" width="18.00" height="21.32" fill="#b34727" rx="0"/>
+<rect x="771.00" y="633.85" width="18.00" height="1.83" fill="#f2b85e" rx="0"/>
+<rect x="811.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="831.00" y="636.60" width="18.00" height="20.40" fill="#b34727" rx="0"/>
+<rect x="831.00" y="635.61" width="18.00" height="1.00" fill="#f2b85e" rx="0"/>
+<rect x="871.00" y="657.00" width="18.00" height="0.00" fill="#006c63" rx="0"/>
+<rect x="891.00" y="643.15" width="18.00" height="13.85" fill="#b34727" rx="0"/>
+<rect x="891.00" y="642.85" width="18.00" height="0.30" fill="#f2b85e" rx="0"/>
+<polyline points="110.00,657.00 170.00,657.00 230.00,649.59 290.00,597.25 350.00,487.36 410.00,494.82 470.00,516.15 530.00,537.47 590.00,558.79 650.00,580.11 710.00,601.43 770.00,622.75 830.00,643.15 890.00,657.00" fill="none" stroke="#102f44" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.00" y="729.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">The last draw is in 2031. Interest starts during construction. Principal payments end in 2040.</text>
+</svg>

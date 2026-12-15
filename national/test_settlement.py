@@ -5,7 +5,7 @@ import json
 from unittest import TestCase
 
 from iraq.audit import verify_deliveries, verify_settlement
-from iraq.life import compare
+from iraq.life import compare, replay
 from iraq.life.catalogue import DATA, OPEN
 from iraq.life.publish import OPTIONS
 
@@ -13,9 +13,9 @@ from iraq.life.publish import OPTIONS
 class Society(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.base = compare()
-        cls.stop = compare(changes={"halt": 1})
-        cls.steady = compare(changes={"oil": OPEN.oil})
+        cls.base = replay()
+        cls.stop = replay(changes={"halt": 1})
+        cls.steady = replay(changes={"oil": OPEN.oil})
 
     def test_receipts_follow_sales_and_expire(self):
         self.assertFalse(any(m["oil_m"] or m["crude_m"] for m in self.stop["programme_monthly"]))
@@ -38,7 +38,7 @@ class Society(TestCase):
             self.assertEqual(m["oil_due_m"], 0)
 
     def test_price_shock_reaches_capital_and_households(self):
-        price = compare(future="oil-price")
+        price = replay(future="oil-price")
         self.assertEqual(price["national"][:4], self.base["national"][:4])
         self.assertAlmostEqual(price["national"][4]["oil_bn"], OPEN.oil * 0.8)
         for key in ("investment_bn", "annual_real_gdp_bn", "closing_fx_bn"):
@@ -100,7 +100,7 @@ class Society(TestCase):
         for y in inaccessible["programme_annual"]:
             self.assertEqual(y["direct"], 0)
             self.assertIsNone(y["joint_access"])
-        private = compare(ownership=0)
+        private = replay(ownership=0)
         self.assertTrue(any(y["beneficial_m"] for y in self.base["programme_annual"]))
         for y, other in zip(
             self.base["programme_annual"], private["programme_annual"], strict=True
@@ -126,7 +126,7 @@ class Society(TestCase):
             self.assertAlmostEqual(
                 r["requested_m"], r["resident_uses_m"] + r["unfunded_m"] + r["capacity_queue_m"]
             )
-        no_activity = compare(changes={"attend": 0})
+        no_activity = replay(changes={"attend": 0})
         self.assertFalse(any(a["requested_m"] for a in no_activity["activities"]))
         self.assertEqual(
             [y["guarantee_due_m"] for y in self.base["programme_annual"]],
@@ -134,7 +134,7 @@ class Society(TestCase):
         )
 
     def test_ledgers_with_local_input_replacement(self):
-        result = compare(**json.loads((DATA.parent / "example.json").read_bytes()))
+        result = replay(**json.loads((DATA.parent / "example.json").read_bytes()))
         self.assertTrue(any(y["foreign_returns_bn"] for y in result["national"]))
         ledger = defaultdict(Counter)
         ids = set()
@@ -203,7 +203,7 @@ class Society(TestCase):
 class ProductionMoney(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.run_data = compare()
+        cls.run_data = replay()
         cls.months = cls.run_data["programme_monthly"]
 
     def test_issue_is_the_default_even_in_a_deficit(self):
@@ -435,7 +435,7 @@ class ProductionMoney(TestCase):
 class MonetaryCirculation(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.run_data = compare()
+        cls.run_data = replay()
         cls.months = cls.run_data["programme_monthly"]
 
     def test_saved_stock_and_respending_by_cohort(self):
@@ -670,3 +670,506 @@ class ProductiveInvestment(TestCase):
         ):
             with self.assertRaises(ValueError):
                 Policy(**change)
+
+
+class TaskEconomy(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from iraq.life.publish import TESTS
+
+        def run(key):
+            return compare(changes=TESTS[key][1], **OPTIONS[key])
+
+        cls.base = run("autonomy")
+        cls.manual = run("noTasks")
+        cls.short = run("allTasks")
+        cls.unavailable = run("noVolunteers")
+
+    def test_automation_comparison_terms_match_reader(self):
+        from iraq.life.publish import TESTS
+
+        terms = json.loads((DATA.parent / "productivity.json").read_text())
+        self.assertEqual(
+            terms, dict(population="fall1", changes=TESTS["autonomy"][1], **OPTIONS["autonomy"])
+        )
+
+    def test_orders_precede_output_and_service(self):
+        rows = self.base["national"]
+        self.assertGreater(rows[1]["task_capital_bn"], 0)
+        self.assertEqual(rows[1]["task_saved_h"], 0)
+        self.assertGreater(rows[2]["task_saved_h"], 0)
+        self.assertGreater(rows[1]["grid_started_mw"], 18000)
+        self.assertEqual(rows[1]["grid_online_mw"], 0)
+        self.assertEqual(rows[2]["grid_online_mw"], 0)
+        self.assertAlmostEqual(rows[3]["grid_online_mw"], rows[2]["grid_completed_mw"])
+        self.assertGreater(rows[3]["task_grid_gwh"], 0)
+        self.assertTrue(any(y["grid_requested_mw"] > y["grid_started_mw"] + 1 for y in rows[1:]))
+        for y in rows[1:]:
+            self.assertLessEqual(y["grid_started_mw"], y["grid_requested_mw"] + 1e-6)
+            self.assertLessEqual(y["task_setup_h"], y["task_build_pool_h"] + 1e-6)
+        self.assertTrue(any(m["task_surplus_gwh"] > 0 for m in self.base["programme_monthly"]))
+
+    def test_time_savings_and_demand_change_real_output(self):
+        fast, slow = self.base["national"], self.manual["national"]
+        self.assertEqual(slow[-1]["task_saved_h"], 0)
+        self.assertGreater(slow[-1]["grid_online_mw"], 0)
+        benchmark = fast[0]["annual_real_gdp_bn"] * 1.10**24
+        self.assertLess(slow[-1]["annual_real_gdp_bn"], benchmark)
+        self.assertGreater(fast[-1]["annual_real_gdp_bn"], benchmark)
+        for k in ("household_bn", "service_exports_bn", "annual_household_use_per_resident_usd"):
+            self.assertGreater(fast[-1][k], slow[-1][k])
+        self.assertLess(fast[-1]["required_work_h"], fast[-1]["task_work_h"] / 2)
+        self.assertLess(
+            self.short["programme_annual"][-1]["employment"],
+            self.base["programme_annual"][-1]["employment"],
+        )
+        self.assertTrue(
+            all(
+                y["cash_failed_people"] == 0
+                for y in self.short["programme_annual"]
+                if y["year"] >= 2034
+            )
+        )
+
+    def test_service_delivery_uses_consent_and_public_payments(self):
+        lines = self.base["programme_services"]
+        self.assertEqual(len(lines), 94 * 24)
+        self.assertEqual(len(set(r["family"] for r in lines)), 12)
+        self.assertTrue(all(0 <= r["delivered"] <= r["ordered"] + 1e-5 for r in lines))
+        self.assertTrue(any(r["voluntary_h"] > 0 for r in lines))
+        self.assertTrue(all(r["voluntary_h"] == 0 for r in self.unavailable["programme_services"]))
+        self.assertLess(
+            self.unavailable["national"][-1]["contract_cost_bn"],
+            self.base["national"][-1]["contract_cost_bn"],
+        )
+        for m in self.base["programme_monthly"]:
+            self.assertLessEqual(m["contract_cost_m"], m["service_paid_m"] + 1e-6)
+            self.assertLessEqual(m["contract_fx_m"], m["service_imports_m"] + 1e-6)
+            self.assertAlmostEqual(m["direct_service_m"], m["contract_cost_m"])
+
+    def test_invented_hours_power_and_services_fail_the_audit(self):
+        from iraq.audit import verify_productivity
+
+        r = self.base
+        tasks, services = r["programme_automation"][:12], r["programme_services"][:94]
+        year, months = r["national"][1], r["programme_monthly"][:12]
+        verify_productivity(year, months, tasks, services, None, None)
+        for record, key in (
+            (tasks[0], "saved_h"),
+            (tasks[0], "installed_h"),
+            (months[0], "task_gwh"),
+            (services[0], "cost_m"),
+            (year, "grid_online_mw"),
+        ):
+            original = record[key]
+            try:
+                record[key] += 1
+                with self.assertRaises(ValueError):
+                    verify_productivity(year, months, tasks, services, None, None)
+            finally:
+                record[key] = original
+
+    def test_invalid_technology_assumptions_fail(self):
+        from iraq.life.settlement import Policy
+
+        for invalid in (
+            dict(task_profile="perfect"),
+            dict(technology_path="unknown"),
+            dict(volunteer_hours=-1),
+            dict(take_up_from=2025),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(**invalid)
+
+    def test_unserved_power_is_ordered_even_if_legacy_electricity_is_cheaper(self):
+        from engine.technology import energy
+        from iraq.life.productivity import terms
+
+        _, worlds, default = terms()
+        world = worlds["defaults"] | dict(year=2027, kwh=0.001)
+        policy = default | dict(energy="grid", power_m=1e8)
+        funds = dict(cash_m=1e8, fx_m=1e8, hours=1e12, gwh=1e6, mm3=1e6)
+
+        def order(state, load, year=2027, **limits):
+            return energy.step(
+                state, world | dict(year=year), policy, funds | limits, grid_demand_gwh=load
+            )
+
+        state = energy.opening()
+        first = order(state, 150000)
+        self.assertGreater(first["started_mw"], 0)
+        self.assertEqual(first["supply_gwh"], 0)
+        self.assertAlmostEqual(
+            order(energy.opening(), 300000)["started_mw"], 2 * first["started_mw"]
+        )
+        self.assertAlmostEqual(order(state, 150000, 2028)["started_mw"], 0)
+        self.assertGreater(order(state, 150000, 2029)["supply_gwh"], 0)
+        self.assertEqual(order(energy.opening(), 0)["started_mw"], 0)
+        for constraint in ("cash_m", "hours", "fx_m", "gwh", "mm3"):
+            with self.subTest(constraint=constraint):
+                self.assertEqual(
+                    order(energy.opening(), 150000, **{constraint: 0})["started_mw"], 0
+                )
+        with self.assertRaises(ValueError):
+            order(energy.opening(), -1)
+
+
+class IndustrialFinancing(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from iraq.life.publish import TESTS
+
+        cls.terms = json.loads((DATA.parent / "hybrid.json").read_text())
+        cls.hybrid = compare(**cls.terms)
+        cls.cash = compare(changes=TESTS["cashBuild"][1], **OPTIONS["cashBuild"])
+
+    def test_demand_and_credit_are_separate(self):
+        from iraq.life.publish import TESTS
+
+        self.assertEqual(
+            self.terms, dict(population="fall1", changes=TESTS["hybrid"][1], **OPTIONS["hybrid"])
+        )
+        h, c = self.hybrid["national"][1:], self.cash["national"][1:]
+        self.assertEqual(h[0]["annual_real_gdp_bn"], c[0]["annual_real_gdp_bn"])
+        self.assertEqual(sum(y["bridge_draw_bn"] for y in c), 0)
+        self.assertEqual(sum(y["industrial_requested_bn"] for y in h), 250)
+        self.assertLess(
+            sum(y["industrial_order_bn"] for y in c), sum(y["industrial_order_bn"] for y in h)
+        )
+        self.assertLess(sum(y["empty_fx_months"] for y in h), sum(y["empty_fx_months"] for y in c))
+        self.assertTrue(all(y["bridge_unused_bn"] >= 0 for y in h))
+
+    def test_physical_production_is_separate_from_financing(self):
+        for y in self.hybrid["national"][1:]:
+            self.assertAlmostEqual(
+                y["annual_real_gdp_bn"], y["domestic_value_bn"] + y["net_export_fx_bn"]
+            )
+            self.assertAlmostEqual(
+                y["household_bn"], y["local_household_bn"] + y["consumer_imports_bn"]
+            )
+            self.assertAlmostEqual(y["net_export_fx_bn"], 0.92 * y["oil_bn"] + y["net_exports_bn"])
+        for m in self.hybrid["programme_monthly"]:
+            self.assertLessEqual(m["bridge_draw_m"], m["industrial_imports_m"] + 1e-6)
+            self.assertAlmostEqual(m["industrial_order_m"] * 0.85, m["industrial_imports_m"])
+            self.assertAlmostEqual(
+                m["opening_fx_m"]
+                + m["net_export_fx_m"]
+                + m["net_financing_m"]
+                - m["consumer_imports_m"]
+                - m["operating_imports_m"]
+                - m["service_imports_m"]
+                - m["capital_imports_m"]
+                - m["foreign_returns_m"],
+                m["reserves_m"],
+            )
+            if int(m["year"]) > 2031:
+                self.assertEqual(m["bridge_draw_m"], 0)
+
+    def test_service_and_commissioning_schedule(self):
+        rows = self.hybrid["national"][1:]
+        first = next(y["year"] for y in rows if y["bridge_draw_bn"] > 0)
+        self.assertEqual(rows[0]["industrial_opened_bn"], 0)
+        self.assertAlmostEqual(rows[2]["industrial_opened_bn"], rows[0]["industrial_order_bn"])
+        self.assertEqual(next(y["year"] for y in rows if y["bridge_principal_bn"] > 0), first + 2)
+        self.assertTrue(any(y["bridge_interest_bn"] > 0 and y["year"] < first + 2 for y in rows))
+        self.assertAlmostEqual(
+            sum(y["bridge_principal_bn"] for y in rows), sum(y["bridge_draw_bn"] for y in rows)
+        )
+        self.assertAlmostEqual(rows[-1]["bridge_debt_bn"], 0)
+        self.assertAlmostEqual(rows[-1]["industrial_pipeline_bn"], 0)
+
+    def test_loss_of_receipts_carries_arrears_and_never_creates_cash(self):
+        terms = self.terms | dict(
+            policy=self.terms["policy"] | dict(stop_year=2031, collection=0, default_year=2031)
+        )
+        rows = compare(**terms)["national"]
+        self.assertGreater(rows[-1]["bridge_principal_arrears_bn"], 0)
+        self.assertGreater(rows[-1]["bridge_interest_arrears_bn"], 0)
+        self.assertAlmostEqual(rows[-1]["bridge_debt_bn"], rows[-1]["bridge_principal_arrears_bn"])
+        self.assertLess(rows[-1]["net_reserves_bn"], 0)
+        self.assertGreaterEqual(min(r["closing_fx_bn"] for r in rows), 0)
+
+    def test_unused_and_exhausted_facilities(self):
+        policy = self.terms["policy"]
+        for limit, imports in [(5, "transition"), (100, "strict")]:
+            terms = self.terms | dict(
+                policy=policy
+                | dict(industry=policy["industry"] | dict(line_bn=limit), imports=imports)
+            )
+            rows = compare(**terms)["national"][1:]
+            self.assertAlmostEqual(
+                sum(y["bridge_draw_bn"] for y in rows), 5 if imports == "transition" else 0
+            )
+            if imports == "strict":
+                self.assertEqual(sum(y["industrial_order_bn"] for y in rows), 0)
+
+    def test_unmatched_claims_fail_reconstruction(self):
+        from iraq.audit import verify_external
+
+        rows = self.hybrid["national"]
+        prior = {r["year"]: r for r in rows[1:] if r["year"] < 2031}
+        selected = next(r for r in rows if r["year"] == 2031)
+        terms = self.terms["policy"]["industry"]
+        months = [m.copy() for m in self.hybrid["programme_monthly"] if m["year"] == 2031]
+        verify_external(selected, months, terms, prior)
+        for field in (
+            "bridge_draw_m",
+            "bridge_principal_m",
+            "bridge_interest_due_m",
+            "local_public_m",
+            "industrial_imports_m",
+            "net_export_fx_m",
+        ):
+            with self.assertRaises(ValueError):
+                verify_external(
+                    selected, [months[0] | {field: months[0][field] + 1}] + months[1:], terms, prior
+                )
+        with self.assertRaises(ValueError):
+            verify_external(selected | dict(industrial_opened_bn=0), months, terms, prior)
+
+    def test_invalid_industrial_contracts_fail(self):
+        from iraq.life.settlement import Policy
+
+        for field, bad in (
+            ("orders_bn", []),
+            ("rate", -1),
+            ("line_bn", -1),
+            ("term", 0),
+            ("cover_months", -1),
+            ("build_years", 0),
+            ("import_share", 1),
+            ("unknown", 1),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(industry=self.terms["policy"]["industry"] | {field: bad})
+
+    def test_separate_monthly_statements_reconcile_without_double_counting(self):
+        h = self.hybrid
+        for home, fx, m in zip(
+            h["programme_domestic_account"],
+            h["programme_foreign_account"],
+            h["programme_monthly"],
+            strict=True,
+        ):
+            self.assertEqual((home["year"], home["month"]), (fx["year"], fx["month"]))
+            self.assertAlmostEqual(
+                home["local_household_real_iqd_m"] + home["consumer_imports_real_iqd_m"],
+                home["private_use_real_iqd_m"],
+            )
+            self.assertAlmostEqual(
+                home["domestic_value_real_iqd_m"] / 1300 + fx["net_export_fx_m"],
+                m["goods_and_services_va_m"],
+            )
+            self.assertAlmostEqual(
+                fx["reserves_m"],
+                fx["opening_fx_m"]
+                + fx["net_export_fx_m"]
+                + fx["net_financing_m"]
+                - sum(
+                    fx[k]
+                    for k in (
+                        "consumer_imports_m",
+                        "service_imports_m",
+                        "operating_imports_m",
+                        "capital_imports_m",
+                        "foreign_returns_m",
+                    )
+                ),
+            )
+
+
+class FreeCity(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.terms = json.loads((DATA.parent / "free_city.json").read_text())
+        cls.rule = cls.terms["policy"]["free_city"]
+        cls.city = compare(**cls.terms)
+        cls.months = cls.city["programme_monthly"]
+
+    def alternative(self, **terms):
+        policy = self.terms["policy"] | {"free_city": self.rule | terms}
+        return compare(**(self.terms | {"policy": policy}))
+
+    def test_only_funded_construction_and_actual_sales_reach_gdp(self):
+        from iraq.audit import verify_domestic
+
+        previous = None
+        for y in self.city["national"]:
+            verify_domestic(y | dict(experiment="free city"), previous)
+            previous = y
+        for m in self.months:
+            self.assertAlmostEqual(
+                m["city_equity_m"], m["city_builders_m"] + m["city_build_imports_m"]
+            )
+            self.assertAlmostEqual(m["city_value_m"], m["city_suppliers_m"] + m["city_returns_m"])
+            self.assertAlmostEqual(m["city_net_fx_m"], m["city_suppliers_m"])
+            self.assertAlmostEqual(m["issued_m"], m["additional_local_m"] * m["retail_price"])
+            self.assertGreaterEqual(m["idle_m"], -1e-6)
+            self.assertLessEqual(m["withdrawn_mm3"], 4500 + 1e-6)
+            self.assertGreaterEqual(m["curtailed_gwh"], -1e-6)
+            if m["year"] < 2035:
+                self.assertFalse(m["city_exports_m"])
+            if m["year"] >= 2040:
+                self.assertFalse(m["city_equity_m"])
+                self.assertGreater(m["city_exports_m"], 0)
+        self.assertAlmostEqual(sum(m["city_equity_m"] for m in self.months), 4812)
+        self.assertAlmostEqual(self.months[-1]["city_units"], 16000)
+        self.assertAlmostEqual(self.months[-1]["city_sites"], 1200)
+
+    def test_water_storage_must_be_funded_before_use(self):
+        dry = self.alternative(storage_mm3=0, storage_cost_m=0)["programme_free_city"]
+        self.assertGreater(next(m["year"] for m in dry if m["city_open"]), 2035)
+        self.assertTrue(any(m["city_suspended"] for m in dry))
+        self.assertTrue(any(m["city_mm3"] > m["city_withdrawal_mm3"] for m in self.months))
+        self.assertLess(dry[-1]["city_units"], self.months[-1]["city_units"])
+
+    def test_customers_must_cover_upkeep_and_imports(self):
+        weak = self.alternative(visitor_usd=162.5, overseas_usd_per_firm=62500)
+        self.assertFalse(
+            any(m["city_exports_m"] or m["city_returns_m"] for m in weak["programme_free_city"])
+        )
+        self.assertTrue(weak["programme_free_city"][-1]["city_suspended"])
+
+    def test_invalid_terms_and_invented_receipts_fail(self):
+        from iraq.audit import verify_city
+        from iraq.life.settlement import Policy
+
+        for key, v in (
+            ("storage_cost_m", 0),
+            ("service_import_share", 0.65),
+            ("airport_months", 0),
+        ):
+            with self.assertRaises(ValueError):
+                Policy(task_profile="near", free_city=self.rule | {key: v})
+        for key in (
+            "city_exports_m",
+            "city_stored_mm3",
+            "city_payroll_m",
+            "city_equity_m",
+            "city_returns_m",
+        ):
+            rows = self.months[:-1] + [self.months[-1] | {key: self.months[-1][key] + 1}]
+            with self.assertRaises(ValueError):
+                verify_city(rows, self.rule)
+
+
+class IraqiSuppliers(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from iraq.life.publish import TESTS
+
+        cls.terms = json.loads((DATA.parent / "sourcing.json").read_text())
+        cls.local = compare(**cls.terms)
+        cls.imported = compare(changes=TESTS["planBuild"][1], **OPTIONS["planBuild"])
+
+    def test_default_selects_domestic_sourcing(self):
+        from iraq.life import DEFAULT_CASE, default_terms
+
+        self.assertEqual(DEFAULT_CASE, "makeBuild")
+        self.assertEqual(default_terms(), self.terms)
+        current = compare()
+        for key in (
+            "national",
+            "programme_sourcing",
+            "programme_foreign_account",
+            "programme_monthly",
+        ):
+            self.assertEqual(current[key], self.local[key])
+        self.assertLess(
+            current["national"][-1]["imports_bn"], self.imported["national"][-1]["imports_bn"]
+        )
+        self.assertGreater(
+            current["national"][-1]["local_investment_bn"],
+            self.imported["national"][-1]["local_investment_bn"],
+        )
+
+    def test_population_overrides_retain_supplier_policy(self):
+        current = compare(population="recent", ownership=0)
+        explicit = replay(**(self.terms | {"population": "recent", "ownership": 0}))
+        self.assertEqual(current["national"], explicit["national"])
+        self.assertEqual(current["programme_sourcing"], explicit["programme_sourcing"])
+
+    def test_matched_plans_and_first_delivery(self):
+        from iraq.life.publish import TESTS
+
+        self.assertEqual(
+            self.terms,
+            dict(population="fall1", changes=TESTS["makeBuild"][1], **OPTIONS["makeBuild"]),
+        )
+        self.assertEqual(
+            OPTIONS["planBuild"]["policy"] | {"sourcing": self.terms["policy"]["sourcing"]},
+            self.terms["policy"],
+        )
+        for a, b in zip(
+            self.local["programme_monthly"], self.imported["programme_monthly"], strict=True
+        ):
+            if a["source_delivered_m"] > 1e-6:
+                self.assertAlmostEqual(a["issued_m"], b["issued_m"])
+                self.assertAlmostEqual(a["imports_m"] + a["source_saved_m"], b["imports_m"])
+                self.assertAlmostEqual(a["reserves_m"] - a["source_saved_m"], b["reserves_m"])
+                self.assertAlmostEqual(
+                    a["goods_and_services_va_m"] - a["source_saved_m"], b["goods_and_services_va_m"]
+                )
+                break
+            self.assertAlmostEqual(a["reserves_m"], b["reserves_m"])
+        else:
+            self.fail("No domestic deliveries")
+
+    def test_equipment_and_foreign_content(self):
+        local = self.local["national"][1:]
+        self.assertFalse(any(y["source_delivered_bn"] for y in local if not y["supplier_bn"]))
+        self.assertTrue(
+            any(
+                y["source_machines_bn"] > 0.5 * y["source_machines_orders_bn"]
+                for y in local
+                if y["year"] <= 2035
+            )
+        )
+        self.assertLess(local[-1]["imports_bn"], self.imported["national"][-1]["imports_bn"])
+        for y in local:
+            delivered = y["source_delivered_bn"]
+            self.assertAlmostEqual(y["source_raw_bn"], 0.12 * delivered)
+            self.assertAlmostEqual(y["source_advanced_bn"], 0.05 * delivered)
+            self.assertLessEqual(y["source_saved_bn"], y["source_spare_bn"] + 1e-6)
+            self.assertLessEqual(y["task_grid_imports_bn"], y["task_grid_equipment_bn"] + 1e-6)
+            self.assertAlmostEqual(
+                y["inputs_bn"],
+                sum(v["inputs_bn"] for v in self.local["trade"] if v["year"] == y["year"])
+                + 0.28 * y["legacy_bn"],
+            )
+            self.assertAlmostEqual(
+                y["source_factory_bn"] + y["source_business_bn"],
+                sum(v["iraqi_inputs_bn"] for v in self.local["trade"] if v["year"] == y["year"]),
+            )
+
+    def test_short_fx_can_still_buy_local_machines(self):
+        terms = self.terms | {"changes": self.terms["changes"] | {"halt": 1}}
+        rows = compare(**terms)["programme_monthly"]
+        added = [m for m in rows if m["source_extra_capital_m"] > 1e-6]
+        self.assertTrue(added)
+        for m in added:
+            self.assertGreaterEqual(m["reserves_m"], 0)
+            self.assertGreaterEqual(
+                m["source_machines_m"] + 1e-6, m["source_extra_capital_m"] * m["machinery_share"]
+            )
+
+    def test_reject_double_use_and_unpaid_inputs(self):
+        from iraq.audit import verify_sourcing
+        from iraq.life.settlement import Policy
+
+        rules = self.terms["policy"]["sourcing"]
+        for change in (dict(raw_share=0.95), dict(advanced_share=-0.1), dict(experience_bn=0)):
+            with self.assertRaises(ValueError):
+                Policy(sourcing=rules | change)
+        year = self.local["national"][1]
+        months = self.local["programme_monthly"][:12]
+        for field in (
+            "source_raw_m",
+            "source_spare_m",
+            "source_machines_m",
+            "source_prior_sales_m",
+            "source_qualified_m",
+        ):
+            altered = [months[0] | {field: months[0][field] + 1}] + months[1:]
+            with self.assertRaises(ValueError):
+                verify_sourcing(year, altered, rules, 0, 0)

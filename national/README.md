@@ -11,14 +11,24 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 49 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Open `national/output/iraq/index.html`. Both readers open on **Iraqi suppliers with credit**. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
+
+Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 73 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
+
+## Compare domestic consumption with foreign cash
+
+Choose **Imports & credit** in the reader. The default follows the [full FX cash flow](../README.md#annual-fx-cash-flow) and [repayment schedule](../README.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.
+
+Use **What can Iraqi suppliers make?** to compare [domestic machinery production](SOURCING.md) with buying the finished equipment abroad. Select a year and a population path to see how much still goes to raw materials, specialist parts and foreign selling costs. Each pair has the same automation planning rule and loan terms.
+
+The [optional free city](FREE_CITY.md) adds a foreign-funded airport, homes and businesses to the six-month loan case. Compare new construction with recurring overseas sales and trace receipts to Iraqi builders, growers and service companies. Its [annual comparisons](../docs/data/iraq-free-city.csv) include seasonal water shortages and weak demand.
 
 ## Read a household statement first
 
 1. In **Full national study** → **Life & production** compare 2030 with 2050. Read the illustrative entitlement, the credit actually paid and the remaining need. The four-person example uses national averages. Compare the worst group and the number of residents whose service access remains unknown.
-2. Select **Order the cost of living** to test how much of the household basket can be delivered. Compare the 100,000 IQD example, the investment response, fixed prices, supplier redemption, savings withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
+2. Select **National automation** to test how much of the household basket can be delivered. Compare the 100,000 IQD example, the investment response, fixed prices, supplier redemption, savings withdrawals and tight supply. Compare monthly IQD with the same payment at opening prices. Change **Economic conditions** to continuation, the 2027 oil stop, a 2040 stop with and without customer losses, or the strict import rule. Trace each change through the same case’s investment, foreign balances, missed payments and activity queues. Keep the population fixed to isolate the change.
 3. In **Iraq programmes**, compare seven allocations, ten futures, two service rules and two ownership shares. All 280 paths use the same 2027–2050 horizon and births falling 1% annually. Continuation has no new income promise. Changing ownership changes claims on programme assets and newly commissioned export lines. A claim can yield zero cash.
 4. **Research · Working time** opens a [separate experiment](PURPOSE.md) with 100 imaginary residents. It tests the 20% working-hours premise independently of the national settlement.
 
@@ -41,13 +51,13 @@ Open the HTML file to compare all 66 settings of the existing export allocation 
 Use **Download selected terms** and pass the file to `--economy --terms`. Use a fresh directory for each export.
 
 ```sh
-python3 -B national --economy --year 2030 --out national/output/transition
+python3 -B national --economy --year 2030 --out national/output/suppliers
 python3 -B national --economy --terms iraq-terms.json --out national/output/selected
 python3 -B national --population recent --plan production --future oil-price --ownership 0.7
 python3 -B national --economy --terms national/iraq/life/example.json
 ```
 
-The first command exports 288 monthly settlements. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build records all ten categories in `household_orders.csv` and identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
+The first command exports 288 monthly settlements for [Iraqi suppliers with credit](iraq/life/sourcing.json). Supply [productivity.json](iraq/life/productivity.json) for automation and services alone. Supply [transition.json](iraq/life/transition.json) with `--terms` to replay the 100,000 IQD comparison. An explicit file replaces the opening assumptions. Other programme plans retain their own rules. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build records all ten categories in `household_orders.csv` and identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
 
 ## Current checks and historical replay
 

@@ -65,14 +65,14 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def render(folder, cases):
+def render(folder, cases, jobs=1):
     experiment = possibilities.report(folder, write_csv)
     content = json.dumps(
         {
             "design": DESIGN,
             "runs": cases,
             "experiment": experiment,
-            "life": publish.build(folder, write_csv),
+            "life": publish.build(folder, write_csv, jobs),
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -110,7 +110,7 @@ def build(jobs, folder=OUTPUT):
     write_csv(folder / "annual.csv", annual)
     write_csv(folder / "orders.csv", orders)
     (folder / "paths.json").write_text(json.dumps(cases, allow_nan=False))
-    render(folder, cases)
+    render(folder, cases, jobs)
     manifest = {
         name: sha256((folder / name).read_bytes()).hexdigest()
         for name in (
@@ -127,6 +127,8 @@ def build(jobs, folder=OUTPUT):
             "settlements.csv",
             "household_orders.csv",
             "national.json",
+            "automation.csv",
+            "services.csv",
         )
     }
     (folder / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")

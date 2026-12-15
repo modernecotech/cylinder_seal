@@ -4,7 +4,7 @@ Use the [national comparison](national/) for the current economic experiment. Th
 
 | Scope | Evidence to reproduce | Limit |
 | --- | --- | --- |
-| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 490 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
+| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 730 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
 | Work, ownership and trade | Run `python3 -B national --purpose` and in `national/` run `python3 -B -m unittest test_possibilities`. | [Counterexamples and assumptions](national/PURPOSE.md) for an illustrative community. No national calibration. |
 | Iraq | Run `python3 -B national`. In `national/` run `python3 -B -m unittest test_iraq test_opening test_national test_delivery test_experiments test_fiscal`. | Internal consistency, conditional household and asset outcomes. Income, prices and access remain incomplete. |
 | Reviewed studies | [Restore and replay](archive/). Run `python3 -B scripts/check_review.py --choices` after restoration. | Reproduction of scenarios at a named revision does not establish their realism. |
@@ -18,16 +18,19 @@ Run `python3 -B national` and then `python3 -B national --audit`. The [checker](
 
 | Active comparison | Coverage of this revision | Checks |
 | --- | ---: | --- |
-| Domestic economy | 12,250 annual records across 490 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
-| Reporting prices | 36,750 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
-| Monthly programme | 6,720 programme years, 11,760 matched years and 141,120 published months | Issue, retirement, outstanding liabilities, household withdrawals, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
-| Household orders | 117,600 annual category records | Rebuild each monthly sale from the order mix, available capacity and retail quote. Trace real shortages into next year’s tooling. |
+| Domestic economy | 18,250 annual records across 730 paths | Household counts, housing stocks, consumption, investment, imports, trade, GDP and foreign currency |
+| Reporting prices | 54,750 rows in three price bases | Independent annual compounding, reversibility, GDP identity and unchanged funding flags |
+| Monthly programme | 6,720 programme years, 17,520 matched years and 210,240 published months | Issue, retirement, outstanding liabilities, household withdrawals, water, power, work, supplies, group purchasing power, annual sums and closing stocks |
+| Household orders | 175,200 annual category records | Rebuild each monthly sale from the order mix, available capacity and retail quote. Trace real shortages into next year’s tooling. |
+| [Foreign cash and industrial credit](national/FOREIGN_EXCHANGE.md) | 90 construction cases and 25,920 settlement months | Separate domestic and export contributions, foreign supplier payments, credit draws, unpaid debt service, commissioning and remaining principal |
+| [Iraqi suppliers](national/SOURCING.md) | 40 matched paths with and without industrial credit | Paid tooling, spare capacity, supplier receipts, raw materials, specialist imports and repeat orders |
+| [Automation and public services](national/PRODUCTIVITY.md) | 5,760 technology years, 69,120 task rows and 541,440 service rows | Commissioning, retirement, energy, spending and staff time, delivered services and reader detail |
 | [Venture pilots](national/VENTURES.md) | 2,880 team seasons in four cases across ten populations | Invoices, write-offs, displaced sales, development reserves, research and monthly payment lags |
 | Investment orders | 34,560 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
 | Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
-| Dashboard | 250 annual records | Every exported field against the shared ownership and income floor scenario |
+| Dashboard | 250 annual records | Every exported field against the default [Iraqi suppliers with credit](national/SOURCING.md) scenario |
 
-The [resident comparison](national/PROSPERITY.md) explains the ownership cases and traces unpaid claims to the original group. The [current settlement](national/SETTLEMENT.md) covers 2027–2050. The 280-case grid varies programme, future, service rule and ownership. The second grid varies 49 conditions across ten populations. Their common scenarios overlap. Each case has its own monthly settlement. The old 2051 results remain available with `--programme-study`.
+The [resident comparison](national/PROSPERITY.md) explains the ownership cases and traces unpaid claims to the original group. The [current settlement](national/SETTLEMENT.md) covers 2027–2050. The 280-case grid varies programme, future, service rule and ownership. The second grid varies 73 conditions across ten populations. Their common scenarios overlap. Each case has its own monthly settlement. The old 2051 results remain available with `--programme-study`.
 
 **Earlier study corrections.** The review found that a report reused the last facility’s staffing rate for all assets. In the 2050 70% case with births falling 1% annually, the implied operating gap falls from $16.49bn to $14.35bn in original 2024 prices. The correction changes 230 annual operating gap entries across the previous 2,500 rows. The other annual fields, including GDP and household use, are unchanged. We also separated funding for installed assets. In the 2033 education case under reference conditions with fixed service funding and zero resident ownership, installations worth $324.62m used $215.63m of public capital and $108.99m of renewal funds in programme dollars.
 

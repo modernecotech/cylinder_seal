@@ -5,7 +5,7 @@ import json
 import unittest
 from math import isclose
 
-from iraq.life import compare, trajectory
+from iraq.life import replay, trajectory
 from iraq.life.catalogue import DATA, PATHS, PRODUCTS, settings
 from iraq.life.publish import TESTS
 
@@ -233,7 +233,7 @@ class NationalLife(unittest.TestCase):
         self.assertGreaterEqual(y["use_imports_bn"], 0)
 
     def test_programme_uses_same_demography_and_settlement(self):
-        case = compare(**EXAMPLE)
+        case = replay(**EXAMPLE)
         self.assertEqual(288, len(case["programme_monthly"]))
         for y, m in zip(case["national"][1:], case["programme_annual"], strict=True):
             self.assertAlmostEqual(y["residents_m"] * 1e6, m["population"], delta=1e-5)

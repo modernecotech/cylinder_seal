@@ -1,10 +1,11 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import coupled, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
-from . import ventures
+from .external import CREDIT_FIELDS, HOME_FLOWS
+from . import ventures, sourcing
 from .prices import price_table, factors, INFLATION
 
 # Visible scenario terms, shared across population paths and downloadable as JSON.
@@ -15,6 +16,80 @@ RESPONSE = dict(
     shortage_export_share=20,
     works_plan=dict(from_year=2034, shortage_share=60, fulfilled_share=95, housing_priority=95),
 )
+
+# All terms are illustrative. The same five-year purchase orders run with
+# no credit, payment on shortage and different advance cover for imports.
+PROGRAMME = dict(
+    start=2027,
+    orders_bn=[50] * 5,
+    import_share=0.85,
+    build_years=2,
+    line_bn=100,
+    rate=0.04,
+    term=8,
+    cover_months=6,
+)
+INDUSTRY = {
+    "cashBuild": ("Construction from available FX", dict(line_bn=0)),
+    "shortBuild": ("Borrow only on a cash shortfall", dict(cover_months=0)),
+    "hybrid": ("Bridge credit · six months of imports", {}),
+    "yearBuild": ("Bridge credit · twelve months of imports", dict(cover_months=12)),
+    "slowBuild": ("Four years to commission", dict(build_years=4)),
+    "dearBuild": ("9% annual interest", dict(rate=0.09)),
+    "oilBuild": ("Lower oil price · available FX", dict(line_bn=0)),
+    "oilBridge": ("Lower oil price · six months of imports", {}),
+    "oilYear": ("Lower oil price · twelve months of imports", dict(cover_months=12)),
+}
+
+# Alternatives use existing national workload and technology scenarios.
+# The final three columns vary scope, voluntary participation and input access.
+SOURCING = dict(raw_share=0.12, advanced_share=0.05, experience_bn=50, elasticity=0.12)
+PROCUREMENT = {
+    "planBuild": ("Imported equipment with credit", dict(industry=PROGRAMME)),
+    "makeBuild": ("Iraqi suppliers with credit", dict(industry=PROGRAMME, sourcing=SOURCING)),
+    "planCash": ("Imported equipment without credit", dict(industry=PROGRAMME | dict(line_bn=0))),
+    "makeCash": (
+        "Iraqi suppliers without credit",
+        dict(industry=PROGRAMME | dict(line_bn=0), sourcing=SOURCING),
+    ),
+}
+AUTOMATION = {
+    **{
+        k: (label, 0.90, dict(plan_equipment=True, **changes))
+        for k, (label, changes) in PROCUREMENT.items()
+    },
+    "autonomy": ("National automation and services", 0.90, {}),
+    "noTasks": ("Same grid and investment without task machines", 0, {}),
+    "allShort": (
+        "All tasks eligible with 20% of private shifts from 2035",
+        1,
+        dict(take_up=0.2, take_up_from=2035),
+    ),
+    "modestTasks": ("Modest task automation", 0.90, dict(task_profile="modest")),
+    "extensiveTasks": ("Extensive task automation", 0.90, dict(task_profile="extensive")),
+    "shortShifts": (
+        "Half of private shifts available from 2035",
+        0.90,
+        dict(take_up=0.5, take_up_from=2035),
+    ),
+    "allTasks": (
+        "All tasks eligible with half of private shifts from 2035",
+        1,
+        dict(take_up=0.5, take_up_from=2035),
+    ),
+    "chipShock": ("Chip and software disruption", 0.90, dict(technology_path="chips")),
+    "noVolunteers": ("No volunteer shifts for services", 0.90, dict(volunteer_hours=0)),
+    "taskSavings": (
+        "National automation with withdrawals from 2040",
+        0.90,
+        dict(savings_rate=0.02),
+    ),
+    "taskTight": ("National automation with tight supply", 0.90, dict(ready_share=0.25)),
+    **{
+        key: (label, 0.90, dict(industry=PROGRAMME | changes))
+        for key, (label, changes) in INDUSTRY.items()
+    },
+}
 
 # Compare one change at a time with the supplied case, then combine them.
 TESTS = {
@@ -35,6 +110,7 @@ TESTS = {
         EXPANSION | dict(reaction=10),
     ),
     "competitiveFlat": ("Export support with no customer benefit", EXPANSION | dict(uplift=0)),
+    **{key: (label, EXPANSION) for key, (label, _, _) in AUTOMATION.items()},
     "noreturn": ("No supplier redemption", {}),
     "stress": ("Withdraw savings with tight domestic supply", {}),
     "treasury": ("Earlier revenue-funded rule", {}),
@@ -94,6 +170,11 @@ OPTIONS = {
     "competitiveBoth": dict(policy=RESPONSE | dict(savings_rate=0.02, ready_share=0.25)),
     "competitiveRival": dict(policy=RESPONSE),
     "competitiveFlat": dict(policy=RESPONSE),
+    **{
+        key: dict(automation=share, policy=RESPONSE | dict(task_profile="near") | extra)
+        | (dict(future="oil-price") if key in ("oilBuild", "oilBridge", "oilYear") else {})
+        for key, (_, share, extra) in AUTOMATION.items()
+    },
     "noreturn": dict(policy=dict(return_share=0)),
     "stress": dict(policy=dict(savings_rate=0.02, ready_share=0.25)),
     "treasury": dict(policy=dict(issue_mode="treasury")),
@@ -115,7 +196,8 @@ OPTIONS = {
     "staff": dict(policy=dict(staff=0.7)),
 }
 
-MONTH_FIELDS = """year month opening_fx_m crude_m oil_cost_m oil_due_m oil_allocated_m oil_retained_m
+MONTH_FIELDS = """equipment_imports_m service_import_order_m equipment_gap_m fees_m imported_inputs_m machinery_m
+year month opening_fx_m crude_m oil_cost_m oil_due_m oil_allocated_m oil_retained_m
 oil_m tax_m lease_m revenue_m obligations_m debt_m arrears_m exports_m imports_m foreign_returns_m
 reserves_m import_orders_m denied_m protected_m service_paid_m service_target_m direct_service_m
 offered_jobs accepted_jobs paid_jobs private_earnings_m salary_arrears_m salary_catchup_m
@@ -131,6 +213,7 @@ ready_fraction staff_capacity input_capacity maintained_capacity normal_use pric
 payroll_share return_share sales_tax_rate
 issue_open_m issue_stock_m issued_m retired_m retirement_room_m opening_arrears_m treasury_credit_m ready_local_m
 additional_local_m ordinary_local_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
+labour_dispatch conventional_jobs unstaffed_capacity_m task_upkeep_m task_imports_m
 production_mode opening_wallet_m savings_orders_m savings_spent_m
 other_investment_m venture_reallocated_m investment_rate machinery_share
 domestic_capacity_m home_delivered_m idle_m capital_imports_m service_imports_m salary_m
@@ -144,7 +227,76 @@ FIELDS = """year residents_m households_m household_size adequate_homes_stock re
  first_shortfall""".split()
 
 
-def build(folder, write_csv):
+MONTH_EXTRA = """task_grid_gwh task_gwh task_build_gwh task_water_mm3 contract_cost_m
+contract_fx_m contract_paid_h contract_voluntary_h contract_gwh contract_mm3""".split()
+
+
+MONTH_EXTRA += ["source_" + k + "_m" for k in sourcing.FLOWS] + [
+    "source_prior_sales_m",
+    "source_factor",
+    "replaced_m",
+]
+MONTH_EXTRA += CREDIT_FIELDS + ["local_capital_saving_m"]
+MONTH_FIELDS += [k + "_m" for k in HOME_FLOWS if k + "_m" not in MONTH_FIELDS]
+
+
+def evaluate(pair):
+    """Return only published fields after the monthly accounts pass their checks."""
+    name, test = pair
+    years, result = coupled(settings(name, changes=TESTS[test][1]), **OPTIONS.get(test, {}))
+    report = {k: result[k] for k in ("annual", "ventures", "automation", "services") if k in result}
+    report["monthly"] = [
+        {k: m[k] for k in MONTH_FIELDS} | {k: m.get(k, 0) for k in MONTH_EXTRA}
+        for m in result["monthly"]
+    ]
+    return years, report
+
+
+def results(jobs):
+    # Bound outstanding results even on Python versions without map buffers.
+    from concurrent.futures import ProcessPoolExecutor
+    from collections import deque
+
+    pairs = iter(
+        (name, test) for name in ("fall1", *(k for k in PATHS if k != "fall1")) for test in TESTS
+    )
+    if jobs == 1:
+        yield from map(evaluate, pairs)
+        return
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        ready = deque()
+        for pair in pairs:
+            ready.append(pool.submit(evaluate, pair))
+            if len(ready) >= 2 * jobs:
+                yield ready.popleft().result()
+        while ready:
+            yield ready.popleft().result()
+
+
+def build(folder, write_csv, jobs=1):
+    from contextlib import ExitStack
+    import csv
+
+    # Only task scenarios have these ledgers. Stream the detailed service
+    # contracts so the national build can run on a laptop.
+    with ExitStack() as files:
+        writers = {}
+
+        def append(name, labels, records):
+            if not records:
+                return
+            if name not in writers:
+                handle = files.enter_context(
+                    (folder / name).open("w", encoding="utf-8", newline="")
+                )
+                writers[name] = csv.DictWriter(handle, fieldnames=[*labels, *records[0]])
+                writers[name].writeheader()
+            writers[name].writerows(labels | r for r in records)
+
+        return publish(folder, write_csv, append, results(jobs))
+
+
+def publish(folder, write_csv, append, runs):
     rows = []
     matched = []
     months = []
@@ -156,10 +308,13 @@ def build(folder, write_csv):
     for name in ("fall1", *(key for key in PATHS if key != "fall1")):
         label = PATHS[name]["label"]
         records = []
-        for test, (_, changes) in TESTS.items():
+        for test in TESTS:
             path = []
             labels = dict(population_case=name, experiment=test)
-            years, result = coupled(settings(name, changes=changes), **OPTIONS.get(test, {}))
+            years, result = next(runs)
+            if test in AUTOMATION:
+                append("automation.csv", labels, result["automation"])
+                append("services.csv", labels, result["services"])
             if "ventures" in result:
                 seasons.extend(labels | row for row in result["ventures"])
             if name == "fall1" and (test == "transition" or "ventures" in result):
@@ -187,15 +342,14 @@ def build(folder, write_csv):
                 matched.append(
                     labels | dict(year=row["year"]) | {f: row[f] for f in PROGRAMME_FIELDS}
                 )
-            for m in result["monthly"]:
-                months.append(labels | {k: m[k] for k in MONTH_FIELDS})
+            months.extend(labels | m for m in result["monthly"])
             for y, assets, flows, uses, activities, opportunities, _ in years:
                 rows.append(labels | dict(currency="2024 USD") | y)
                 if y["year"] > 2026:
                     deliveries.extend(
                         labels | {"year": y["year"]} | v for v in uses if v["payer"] == "household"
                     )
-                if test == "transition":
+                if test == DEFAULT_CASE:
                     records.append({k: y[k] for k in FIELDS})
                 # One exposure per parent product. Atlas rows can share it.
                 screens = {
@@ -266,6 +420,7 @@ def build(folder, write_csv):
     )
     return dict(
         paths=paths,
+        default_case=DEFAULT_CASE,
         inflation=INFLATION,
         factors={year: factors(year) for year in range(2026, 2051)},
         programmes=matched,

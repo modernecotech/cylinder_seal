@@ -5,7 +5,7 @@ from collections import Counter
 from unittest import TestCase
 
 from iraq.audit import verify_claims
-from iraq.life import compare
+from iraq.life import compare, replay
 from iraq.life.benefits import FoodLines
 from iraq.life.catalogue import DATA
 from iraq.life.claims import Claims
@@ -15,7 +15,7 @@ from iraq.life.settlement import Policy
 class ResidentOutcomes(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.equity = compare()
+        cls.equity = replay()
 
     def test_care_only_repayments_follow_the_creditor(self):
         data = compare(
@@ -47,7 +47,7 @@ class ResidentOutcomes(TestCase):
         self.assertEqual(bills.events[-1]["due"], "2027-12")
 
     def test_payroll_not_positions_and_no_work_condition(self):
-        stop = compare(changes={"halt": 1})
+        stop = replay(changes={"halt": 1})
         refusal = compare(changes={"halt": 1}, policy={"take_up": 0})
         restart = compare(changes={"halt": 1}, policy={"restart_share": 0.001})
         self.assertGreater(sum(m["restart_m"] for m in restart["programme_monthly"]), 0)
@@ -65,7 +65,7 @@ class ResidentOutcomes(TestCase):
         )
 
     def test_shared_assets_pay_only_from_new_operating_surplus(self):
-        retained = compare(ownership=0)
+        retained = replay(ownership=0)
         leased = compare(policy={"tenure": "lease"})
         self.assertEqual(retained["national"][0], self.equity["national"][0])
         self.assertEqual(leased["national"][0], self.equity["national"][0])
@@ -124,7 +124,7 @@ class ResidentOutcomes(TestCase):
         tools.open(3)
         self.assertEqual(tools.charge(500, 0, Policy())["food_cost_gain_m"], 0)
         self.assertGreater(tools.charge(500, 1, Policy())["food_rebate_m"], 0)
-        conventional = compare(changes={"robot": 0})
+        conventional = replay(changes={"robot": 0})
         self.assertEqual(conventional["national"][-1]["food_rebate_bn"], 0)
         self.assertLess(
             self.equity["programme_annual"][-1]["required_iqd"],
@@ -146,7 +146,7 @@ class ResidentOutcomes(TestCase):
 
     def test_new_buyer_survives_original_distributor_and_requires_source(self):
         args = json.loads((DATA.parent / "discovery.json").read_bytes())
-        result = compare(**args)
+        result = replay(**args)
         self.assertTrue(
             all(
                 r["status"] == "closed" and r["exports_usd"] == 0
@@ -157,7 +157,7 @@ class ResidentOutcomes(TestCase):
         product, study = result["trade"][-2:]
         self.assertGreater(product["repeat_bn"], 0)
         self.assertGreater(study["repeat_bn"], 0)
-        disabled = compare(proposals=args["proposals"], ventures={"research": False})
+        disabled = replay(proposals=args["proposals"], ventures={"research": False})
         self.assertEqual(disabled["trade"][-1]["sold_bn"], 0)
         for r in result["trade"]:
             if not r["source_ready"]:

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="492" viewBox="0 0 960 492" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">How much growth depends on automation?</title><desc id="desc">All three paths can expand electricity and industry. The dashed line is a ten percent annual growth comparison, independent of the simulation.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="492.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">PRODUCTIVITY    /    REAL GDP IN BILLION 2024 USD</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">How much growth depends on automation?</text>
+<polyline points="52.00,107.00 73.00,107.00" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="81.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">High automation</text>
+<polyline points="297.00,107.00 318.00,107.00" fill="none" stroke="#225594" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="326.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Extensive</text>
+<polyline points="489.00,107.00 510.00,107.00" fill="none" stroke="#b34727" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="518.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">No task machines</text>
+<polyline points="746.00,107.00 767.00,107.00" fill="none" stroke="#415e70" stroke-width="4" stroke-dasharray="5 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775.00" y="114.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">10% reference</text>
+<polyline points="80.00,402.00 920.00,402.00" fill="none" stroke="#415e70" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="408.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<polyline points="80.00,349.80 920.00,349.80" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="355.80" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">700</text>
+<polyline points="80.00,297.60 920.00,297.60" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="303.60" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">1,400</text>
+<polyline points="80.00,245.40 920.00,245.40" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="251.40" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">2,100</text>
+<polyline points="80.00,193.20 920.00,193.20" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="199.20" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">2,800</text>
+<polyline points="80.00,141.00 920.00,141.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="147.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">3,500</text>
+<text x="80.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2026</text>
+<text x="185.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2029</text>
+<text x="290.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2032</text>
+<text x="395.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<text x="500.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2038</text>
+<text x="605.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2041</text>
+<text x="710.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2044</text>
+<text x="815.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2047</text>
+<text x="920.00" y="428.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2050</text>
+<polyline points="80.00,381.52 115.00,379.47 150.00,377.22 185.00,374.74 220.00,372.02 255.00,369.02 290.00,365.72 325.00,362.10 360.00,358.11 395.00,353.72 430.00,348.89 465.00,343.58 500.00,337.73 535.00,331.31 570.00,324.24 605.00,316.46 640.00,307.91 675.00,298.50 710.00,288.15 745.00,276.76 780.00,264.24 815.00,250.46 850.00,235.31 885.00,218.64 920.00,200.30" fill="none" stroke="#415e70" stroke-width="3" stroke-dasharray="6 7" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,381.52 115.00,381.08 150.00,380.83 185.00,377.97 220.00,376.30 255.00,374.32 290.00,371.81 325.00,368.55 360.00,364.86 395.00,360.87 430.00,355.88 465.00,349.96 500.00,343.21 535.00,335.55 570.00,327.00 605.00,317.20 640.00,306.14 675.00,294.04 710.00,280.64 745.00,265.32 780.00,249.31 815.00,231.80 850.00,212.73 885.00,192.22 920.00,170.24" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,381.52 115.00,381.08 150.00,380.79 185.00,377.89 220.00,376.29 255.00,374.29 290.00,371.79 325.00,368.55 360.00,364.86 395.00,360.91 430.00,356.12 465.00,353.09 500.00,347.08 535.00,344.03 570.00,339.12 605.00,334.10 640.00,328.77 675.00,323.61 710.00,318.45 745.00,312.29 780.00,308.43 815.00,299.49 850.00,298.96 885.00,281.05 920.00,294.72" fill="none" stroke="#225594" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,381.52 115.00,381.08 150.00,380.93 185.00,377.70 220.00,378.78 255.00,374.39 290.00,375.85 325.00,369.59 360.00,372.64 395.00,363.27 430.00,369.05 465.00,357.74 500.00,364.21 535.00,352.58 570.00,357.94 605.00,348.38 640.00,349.76 675.00,343.83 710.00,342.59 745.00,337.20 780.00,334.71 815.00,329.86 850.00,326.73 885.00,321.74 920.00,318.19" fill="none" stroke="#b34727" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.00" y="466.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">All three paths can add electricity and plant. The 10% reference is a target for comparison.</text>
+</svg>

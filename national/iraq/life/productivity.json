@@ -1,0 +1,21 @@
+{
+  "population": "fall1",
+  "changes": {
+    "exportFund": 40,
+    "kit": 40,
+    "service": 200
+  },
+  "automation": 0.9,
+  "policy": {
+    "monthly_iqd": null,
+    "net_priority": true,
+    "shortage_export_share": 20,
+    "works_plan": {
+      "from_year": 2034,
+      "shortage_share": 60,
+      "fulfilled_share": 95,
+      "housing_priority": 95
+    },
+    "task_profile": "near"
+  }
+}

@@ -93,8 +93,19 @@ def _quote(kind, w, autonomy):
     return cap, op, flow, price
 
 
-def step(state, world, policy, limits):
-    """Clear maintenance, ongoing stages and at most one new cohort, in that order."""
+def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits=None):
+    """Maintain the fleet, finish existing stages, then place this year's orders.
+
+    A national shortfall procures net supply for an unmet load. The separate
+    investment study uses a cost comparison against available power instead.
+    """
+    if grid_demand_gwh is not None:
+        require(
+            policy["energy"] == "grid"
+            and isfinite(grid_demand_gwh)
+            and grid_demand_gwh >= 0,
+            "invalid grid demand",
+        )
     w = world
     year = w["year"]
     require(
@@ -105,6 +116,16 @@ def step(state, world, policy, limits):
     require(route in ("none", "grid", "firm", "flexible"), "unknown energy option")
     hurdle = policy["energy_hurdle"] if "energy_hurdle" in policy else policy["hurdle"]
     left = {k: limits[k] for k in RESOURCES}
+    # Later capital orders cannot restore an outage earlier in the year.
+    withheld = {}
+    if operating_limits is not None:
+        for k in RESOURCES:
+            require(
+                isfinite(operating_limits[k]) and operating_limits[k] >= 0,
+                "operating budget",
+            )
+            withheld[k] = max(0, left[k] - operating_limits[k])
+            left[k] = min(left[k], operating_limits[k])
     terms = (hurdle, policy["power_m"], policy["autonomy"], *left.values())
     drivers = (
         w[k]
@@ -187,7 +208,7 @@ def step(state, world, policy, limits):
             decisions.append("Firm supply unavailable locally")
         elif not w["parts"]:
             decisions.append(k + " lacks parts")
-        elif price is None or price * hurdle > w["kwh"]:
+        elif price is None or (grid_demand_gwh is None and price * hurdle > w["kwh"]):
             decisions.append(k + " fails delivered cost test")
         else:
             eligible.append(k)
@@ -215,6 +236,9 @@ def step(state, world, policy, limits):
     if result["offline_mw"] > 1e-7:
         decisions.append("Part of the fleet is offline")
 
+    for k, amount in withheld.items():
+        left[k] += amount
+    left["cash_m"] = min(left["cash_m"], max(0, policy["power_m"] - result["upkeep_m"]))
     # Existing works keep priority. A partial invoice cannot complete a stage.
     orders = []
 
@@ -256,14 +280,31 @@ def step(state, world, policy, limits):
 
     for order in state["orders"]:
         advance(order)
+    if grid_demand_gwh is not None:
+        result["requested_mw"] = 0
     if eligible:
         kind = min(eligible, key=lambda k: quotes[k][3])
         t = PROFILE[kind]
         cap, op, _, _ = quotes[kind]
-        q = min(
-            [t["start_mw"] * w["parts"]]
-            + [left[k] / max(v, op[k]) for k, v in cap.items() if max(v, op[k]) > 0]
-        )
+        if grid_demand_gwh is None:
+            q = min(
+                [t["start_mw"] * w["parts"]]
+                + [left[k] / max(v, op[k]) for k, v in cap.items() if max(v, op[k]) > 0]
+            )
+        else:
+            # National expansion procures the residual MW needed when the
+            # new cohort opens. Count live and already ordered capacity once.
+            opens = year + len(t["stages"])
+            committed = sum(v["mw"] for v in fleet if v["retire"] > opens)
+            committed += sum(v["mw"] for v in orders)
+            delivered = quotes[kind][2]["supply_gwh"] * w["parts"]
+            request = max(0, grid_demand_gwh / delivered - committed)
+            result["requested_mw"] = request
+            # Stage payments, on-site resources and parts still have to clear.
+            q = min(
+                [request * w["parts"]]
+                + [left[k] / (v * t["stages"][0]) for k, v in cap.items() if v]
+            )
         if q > 1e-8:
             result["started_mw"] = q
             decisions.append("Start " + kind)
@@ -277,7 +318,10 @@ def step(state, world, policy, limits):
                 }
             )
         else:
-            decisions.append("Resources prevent new starts")
+            if grid_demand_gwh is not None and not result["requested_mw"]:
+                decisions.append("Existing or committed supply covers demand")
+            else:
+                decisions.append("Resources prevent new starts")
     if result["paused_m"]:
         decisions.append("Unfinished works paused")
     for plant in fleet:

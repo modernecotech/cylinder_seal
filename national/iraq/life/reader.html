@@ -232,6 +232,7 @@
     for (const [k, s] of Object.entries(design.paths)) path.add(new Option(s.label.replace("¹", ""), k));
     for (const [k, s] of Object.entries(experiments)) test.add(new Option(s.label, k));
     path.value = "fall1";
+    test.value = model.life.default_case;
     const value = (v, d = 2) => (v == null ? "Unknown" : number(v, d));
     const { factors, inflation } = model.life;
     const basis = $("priceBasis");

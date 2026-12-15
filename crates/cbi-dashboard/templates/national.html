@@ -1,6 +1,6 @@
 <section class="bg-white border-l-4 border-amber-600 p-5 mb-8 rounded" aria-labelledby="planning-title">
   <h2 class="text-xl font-semibold" id="planning-title">Iraq 2050 · Illustrative planning scenarios</h2>
-  <p class="text-gray-600 my-2">Investment ambition scenario in constant 2024 USD. Compare the effect of changing population and household size. The sector figures below have separate accounts.</p>
+  <p class="text-gray-600 my-2">The default model uses Iraqi machinery suppliers and early foreign credit. Compare population and household assumptions in constant 2024 USD. The sector figures below have separate accounts.</p>
   <div id="planning-controls" hidden>
     <label>Population and household assumptions <select class="border p-2" id="population-case"></select></label>
     <label>Year <select class="border p-2" id="planning-year"></select></label>
@@ -23,12 +23,14 @@
     for (let y=2050; y>=2026; --y) year.add(new Option(y, y));
     const show = () => {
       const r = cases[path.selectedIndex].years[Number(year.value)-2026];
-      result.textContent = r.first_shortfall
-        ? "Funding or protected use first fell short in " + r.first_shortfall + ". Later outcomes are conditional."
-        : r.residents_m.toFixed(2) + "m residents · " + r.households_m.toFixed(2) + "m households · " +
+      const warning = r.first_shortfall
+        ? "Funding or protected use first fell short in " + r.first_shortfall + ". Later outcomes are conditional. "
+        : "";
+      result.textContent = warning + r.residents_m.toFixed(2) + "m residents · " + r.households_m.toFixed(2) + "m households · " +
           (r.remaining_gap/1e6).toFixed(2) + "m adequate homes missing · $" +
           Math.round(r.annual_combined_use_per_resident_usd).toLocaleString("en") +
-          " combined household and public use per resident · $" + r.net_exports_bn.toFixed(1) +
+          " combined household and public use per resident · $" + r.annual_real_gdp_bn.toFixed(1) +
+          "bn real GDP · $" + r.imports_bn.toFixed(1) + "bn imports · $" + r.net_exports_bn.toFixed(1) +
           "bn beyond crude after imported inputs and selling costs.";
     };
     path.onchange = year.onchange = show;

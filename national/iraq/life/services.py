@@ -1,0 +1,137 @@
+"""Identify delivered public services inside existing spending and utility reservations."""
+
+from collections import Counter
+from functools import lru_cache
+from math import fsum
+
+from engine.social import catalogue, policy, services
+from engine.social.economy import mean
+from inputs.transition import require
+
+
+@lru_cache
+def contracts():
+    # Use all executable offers. The two municipal reference activities
+    # already have their own accounts and cannot bid for a second payment.
+    book = catalogue.load()
+    active = [k for k, r in book.items() if not r["reference_only"]]
+    p = policy.resolve(
+        "mixed", {"portfolio": dict.fromkeys(active, 1 / len(active)), "delivery": "independent"}
+    )
+    return p, policy.bundle(p, book)
+
+
+class PublicServices:
+    def __init__(self):
+        self.p, self.lines = contracts()
+        self.records = []
+
+    def open(self, book):
+        self.year = book.case["year"]
+        ages = book.data.p["national"]["cohorts"][self.year]["ages"]
+        self.adults = sum(ages[1:]) / 1e6
+        dependents = ages[0] / (self.adults * 1e6)
+        self.needs = mean([6, 20, 5, 4]) * (0.75 + 0.5 * dependents) * self.p["formation"]
+        self.by_id = {r["id"]: Counter() for r, _ in self.lines}
+
+    def deliver(self, book, physics, row, accessible, fx):
+        """Annualise each month's funded offer per adult for the service engine."""
+        p = self.p
+        tech = book.production
+        factor = self.adults / 12
+        price = accessible / factor
+        # These are subsets of protected public bills, hours and basic utility
+        # deliveries. No new sale, import or utility output is posted.
+        power = min(p["energy"], physics["essential_gwh"] / factor)
+        wet = 1 - physics["water_short_mm3"] / physics["water_need_mm3"]
+        a = dict(wet=wet, cost=tech.world["imports"])
+        consent = book.policy.volunteer_hours
+        if consent is None:
+            consent = p["volunteering"]
+        if not consent:
+            # No delegated volunteer shifts. Services intrinsically needing
+            # voluntary time may still be unavailable.
+            p = p | dict(local=0)
+        assisted = tech.service["rates"]["service"] * book.eligibility
+        order = services.operate(
+            self.lines, p, a, assisted, price, self.needs, consent, power, True
+        )
+        # Annual salary divided by an hourly price yields hours. The salary
+        # entry here is already monthly, so use the entire paid allocation.
+        labour = row["salary_m"] * 1e6 / tech.wage * (1 - tech.public)
+        local = order["cost"] - order["imports"]
+        scale = min(
+            1,
+            services.coverage(fx, order["imports"] * factor),
+            services.coverage(max(0, row["services_m"] - fx), local * factor),
+            services.coverage(labour, order["work"] * 52 * factor * 1e6),
+        )
+        actual = factor * scale
+        for line in order["lines"]:
+            totals = self.by_id[line["id"]]
+            for key in (
+                "delivered",
+                "paid_h",
+                "voluntary_h",
+                "cash",
+                "imports",
+                "power_kwh",
+                "water_m3",
+                "material_kg",
+                "upkeep",
+                "lease",
+            ):
+                totals[key] += line[key] * actual
+            totals["ordered"] += line["ordered"] * factor
+        row.update(
+            contract_cost_m=order["cost"] * actual,
+            contract_fx_m=order["imports"] * actual,
+            contract_paid_h=order["work"] * 52 * actual * 1e6,
+            contract_voluntary_h=order["voluntary"] * 52 * actual * 1e6,
+            contract_gwh=order["energy"] * actual,
+            contract_mm3=order["water"] * actual,
+        )
+        require(
+            row["contract_cost_m"] <= accessible + 1e-6
+            and row["contract_fx_m"] <= fx + 1e-6
+            and row["contract_paid_h"] <= labour + 1e-5
+            and row["contract_gwh"] <= physics["essential_gwh"] + 1e-6,
+            "service delivery exceeds public commitments",
+        )
+        return row["contract_cost_m"]
+
+    def close(self, y):
+        for r, _ in self.lines:
+            line = self.by_id[r["id"]]
+            self.records.append(
+                dict(
+                    year=self.year,
+                    activity=r["id"],
+                    family=r["family"],
+                    title=r["title"],
+                    unit=r["unit"],
+                    ordered=line["ordered"] * 1e6,
+                    delivered=line["delivered"] * 1e6,
+                    paid_h=line["paid_h"] * 1e6,
+                    voluntary_h=line["voluntary_h"] * 1e6,
+                    cost_m=line["cash"],
+                    imports_m=line["imports"],
+                    power_gwh=line["power_kwh"],
+                    water_mm3=line["water_m3"],
+                    material_t=line["material_kg"] * 1000,
+                    upkeep_m=line["upkeep"],
+                    lease_m=line["lease"],
+                )
+            )
+
+        def total(field):
+            return fsum(r[field] for r in self.by_id.values())
+
+        y.update(
+            contract_cost_bn=total("cash") / 1000,
+            contract_fx_bn=total("imports") / 1000,
+            contract_paid_h=total("paid_h") * 1e6,
+            contract_voluntary_h=total("voluntary_h") * 1e6,
+            contract_gwh=total("power_kwh"),
+            contract_mm3=total("water_m3"),
+        )

@@ -4,12 +4,23 @@ import csv
 import json
 from pathlib import Path
 
-from .life.publish import TESTS, OPTIONS, PATHS, DESIGN
+from .life import DEFAULT_CASE
+from .life.publish import TESTS, OPTIONS, PATHS, DESIGN, AUTOMATION, INDUSTRY, PROCUREMENT
+from .life.sourcing import FLOWS
+from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS
 
 DOMESTIC = """domestic_capacity_bn exports_bn annual_household_use_per_resident_usd remaining_gap annual_real_gdp_bn
 food_rebate_bn export_margin_bn common_export_stock_bn producer_cash_bn
 closing_fx_bn resident_savings_bn household_bn nominal_purchases_bn net_exports_bn repeat_sales_bn
-export_share_pct works_share_pct housing_priority_pct school_buildings_added_cumulative trade_bn""".split()
+export_share_pct works_share_pct housing_priority_pct school_buildings_added_cumulative trade_bn service_exports_bn domestic_leisure_bn
+task_capital_bn grid_capital_bn task_work_h required_work_h task_saved_h task_support_h
+grid_online_mw grid_started_mw grid_completed_mw grid_requested_mw grid_pipeline_mw task_grid_upkeep_bn
+task_service_rate contract_paid_h contract_voluntary_h contract_cost_bn task_grid_gwh utilisation_limit""".split()
+DOMESTIC += ["source_"+k+"_bn" for k in FLOWS]
+DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
+DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn
+investment_bn public_bn oil_bn imports_bn inputs_bn fees_bn capital_imports_bn foreign_returns_bn
+empty_fx_months denied_bn uncollected_bn""".split()
 PROGRAMME = """guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
 issued_m retired_m issue_stock_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m treasury_credit_m
 savings_orders_m savings_spent_m guarantee_due_m
@@ -20,11 +31,19 @@ unmet_essentials_m worst_gap_iqd cash_failed_people access_unknown_people""".spl
 
 
 def vector(y, m):
-    return [float(y[k]) for k in DOMESTIC] + [float(m[k]) for k in PROGRAMME]
+    return [float(y.get(k) or 0) for k in DOMESTIC] + [float(m[k]) for k in PROGRAMME]
 
 
 def volumes(row):
     return [float(row[k]) for k in ("real_delivery_bn", "real_shortage_bn", "targeted_tooling_bn")]
+
+
+SERVICE_FIELDS = ("ordered", "delivered", "paid_h", "voluntary_h", "cost_m")
+WORK_FIELDS = ("gross_h", "saved_h", "orders_h", "retired_h")
+
+
+def detail(row, fields):
+    return [round(float(row[k]), 4 if k == "cost_m" else 1) for k in fields]
 
 
 def render(folder):
@@ -46,8 +65,24 @@ def render(folder):
         if row["category"] != categories[len(series)]:
             raise ValueError("Out of order household categories")
         series.append(volumes(row))
+    services, tasks, names, descriptions = {}, {}, {}, {}
+    for key, r in rows("services.csv"):
+        names.setdefault(r["activity"], [r["title"], r["family"], r["unit"]])
+        services.setdefault("/".join(key), []).append(detail(r, SERVICE_FIELDS))
+    for key, r in rows("automation.csv"):
+        descriptions.setdefault(r["task"], r["unit"])
+        tasks.setdefault("/".join(key), []).append(detail(r, WORK_FIELDS))
     data = dict(
+        default_case=DEFAULT_CASE,
+        services=services,
+        tasks=tasks,
+        service_names=names,
+        task_names=descriptions,
         categories=categories,
+        automation=[k for k in AUTOMATION if k not in INDUSTRY and k not in PROCUREMENT],
+        procurement=list(PROCUREMENT),
+        industry=list(INDUSTRY),
+        opening=DESIGN["opening"]["gdp"],
         orders=orders,
         paths=paths,
         keys=DOMESTIC + PROGRAMME,

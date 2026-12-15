@@ -68,14 +68,21 @@ footer{padding-top:24px}
 #production table{width:100%}
 #production .scroll{margin-top:12px}
 #production .legend{margin-top:14px}
+#trend{display:block;width:100%;min-width:355px}
+#productivity .scroll{margin-top:14px}
+#services td:first-child{white-space:normal;min-width:145px}
+#families{width:auto;max-width:100%}
+#productivity .scroll:focus{outline:2px solid var(--teal)}
+#productivity th button{text-align:left}
+.metric{font-size:clamp(25px,3vw,35px);margin-bottom:4px}
 @media(max-width:850px){.grid,form{grid-template-columns:100%}form{gap:12px}input{height:26px}section,article{padding:18px}.amounts{gap:8px}nav div{gap:10px 16px}h2{font-size:25px}header>div{padding-bottom:24px}}
 </style>
 </head>
 <body>
 <header><div>
-<nav><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><div><a href="create.html">Explore ventures</a><a href="full.html">Full national study ↗</a></div></nav>
-<h1>What reaches a household?</h1>
-<p>Could residents live well without wages? Follow their orders through local production, investment and the household budget.</p>
+<nav><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><div><a href="#procurement">Iraqi suppliers</a><a href="#foreign">Imports &amp; credit</a><a href="create.html">Explore ventures</a><a href="full.html">Full national study ↗</a></div></nav>
+<h1>Can Iraq grow while people work less?</h1>
+<p>Compare household purchasing power, paid hours, public services and export earnings. The opening case uses early foreign credit and shifts machinery orders to Iraqi suppliers as production grows. Move the year to follow the change.</p>
 </div></header>
 <main>
 <form id="filters">
@@ -105,6 +112,77 @@ footer{padding-top:24px}
 <p class="sub">Variable dividends, savings and back payments are excluded from the guarantee test.</p>
 </section>
 </div>
+<article id="productivity">
+<div class="tag">Production and paid time · constant 2024 USD</div>
+<div class="flex"><h2 id="growthTitle"></h2><button data-growth="autonomy">National automation</button></div>
+<p class="sub" id="assumptions"></p>
+<div class="grid split">
+<div>
+<strong class="metric" id="output"></strong><small id="growthRate"></small>
+<div class="scroll"><svg id="trend" viewBox="0 0 515 205" role="img" aria-label="Real GDP by year in billions of 2024 dollars. The dashed line shows a 10 percent annual growth reference."></svg></div>
+<p class="sub" id="yearsAbove"></p>
+</div>
+<div><h3>How much human work remains?</h3>
+<strong id="human" class="metric"></strong><small id="hoursLabel"></small>
+<dl id="work" class="split"></dl></div>
+</div>
+<details open><summary>Compare growth, paid work and living costs</summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Scenario</th><th>Real GDP</th><th>Growth¹</th><th>Paid work²</th><th>Real purchases / person</th><th>Coverage</th></tr></thead>
+<tbody id="growthCases"></tbody></table></div>
+<p class="sub">¹ Compound real growth since 2026. The 10% path is a reference. ² Annual paid work in millions of full-time equivalents. Fewer paid hours can also reflect unfilled shifts or a loss of output. Check purchases and coverage alongside them.</p>
+</details>
+<div id="resources">
+<div class="grid split">
+<div><h3>Electricity for expansion</h3><dl id="gridPower"></dl></div>
+<div><h3>Services and customers</h3><dl id="serviceSummary"></dl></div></div>
+<p class="sub" id="gridStatus"></p>
+<details><summary>Inspect AI and robotics across twelve kinds of work</summary>
+<p class="sub">Millions of hours per year. Eligible work is the share considered for automation. Savings exclude errors and human review. New orders can first save time next year.</p>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Eligible hours</th><th>Saved hours</th><th>New capacity</th><th>Retired capacity</th></tr></thead><tbody id="workDetail"></tbody></table></div></details>
+<div class="flex split"><h3>Which public services can people use?</h3>
+<label>Service family<select id="families"></select></label></div>
+<p class="sub">Each line uses part of the public service budget. Delivered quantities reflect staff, voluntary time, imported inputs and utility access. They do not establish who received a place.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Service</th><th>Unit</th><th>Requested</th><th>Delivered</th><th>Paid hours</th><th>Volunteer hours</th><th>Cost · $m</th></tr></thead><tbody id="services"></tbody></table></div>
+</div></article>
+<article id="foreign">
+<div class="tag">Domestic production and foreign cash · constant 2024 prices</div>
+<div class="flex"><h2 id="tradeTitle"></h2><button data-credit="hybrid">Test bridge credit</button></div>
+<p class="sub">Digital IQD pays Iraqi suppliers. Imports need foreign receipts, reserves or external finance. Each account below uses its own unit. One billion dollars equals 1.3 trillion IQD at the model conversion.</p>
+<div class="grid split">
+<div><h3>Goods and services used in Iraq</h3>
+<strong class="metric" id="localTotal"></strong><small>Household and public consumption supplied locally</small>
+<dl id="localFlows" class="split"></dl>
+<p class="sub" id="localNote"></p></div>
+<div><h3>Foreign cash available for imports</h3>
+<strong class="metric" id="earnedTotal"></strong><small>Collected exports after foreign inputs and sales costs</small>
+<dl id="fxFlows" class="split"></dl></div>
+</div>
+<div class="grid split"><div><h3>What enters production?</h3><dl id="newPlant"></dl></div>
+<div><h3>What does Iraq owe?</h3><dl id="foreignDebt"></dl></div></div>
+<p class="sub" id="loanTerms"></p>
+<div class="grid split">
+<div><h3>Can Iraq keep paying for imports?</h3>
+<svg id="cashTrend" width="100%" viewBox="0 0 530 192" role="img" aria-label="Lowest month-end foreign cash each year from 2027 through 2036, billions of 2024 dollars"></svg>
+<p id="cashLegend" class="sub"></p></div>
+<div><h3>First ten years of construction and operation</h3>
+<dl id="exposure"></dl>
+<p class="sub">A zero balance leaves no cushion for the next payment. A positive balance alone cannot guarantee future deliveries.</p></div>
+</div>
+<section id="procurement">
+<div class="flex"><h2>What can Iraqi suppliers make?</h2><button data-credit="makeBuild">Use Iraqi suppliers</button></div>
+<p class="sub" id="procurementIntro"></p>
+<div class="grid split">
+<div><h3>Share of eligible orders made in Iraq</h3><dl id="localSupply"></dl></div>
+<div><h3>Foreign bills still payable</h3><dl id="residualFX"></dl></div>
+</div>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Equipment sourcing</th><th>Imports</th><th>Investment supplied in Iraq</th><th>Net export earnings</th><th>Real GDP</th><th>Purchases per resident</th></tr></thead><tbody id="procurementCases"></tbody></table></div>
+<p class="sub">All four comparisons size next year’s automation orders using the latest completed production. The same five-year industrial contracts remain in place. Iraqi suppliers bid for ordinary machinery, factory inputs and household goods first, then inputs for services sold abroad. Equipment assembled in Iraq still needs imported parts.</p>
+</section>
+<details open><summary id="compareCredit"></summary>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Construction and financing</th><th>Orders paid</th><th>Borrowed</th><th>Interest paid</th><th>Lowest FX</th><th>Months at zero</th><th>Imports denied</th><th>GDP</th></tr></thead>
+<tbody id="creditCases"></tbody></table></div>
+<p class="sub">The first row keeps the original investment programme. The second uses Iraqi suppliers and updated automation orders. The remaining financing comparisons use the earlier equipment plan. All rows after the first request $50bn a year of additional production lines from 2027 to 2031. Totals run through the selected year. Lowest FX is the smallest month-end balance. Denied imports include equipment. GDP is the selected year's output. All commercial and lending terms are illustrative.</p>
+</details></article>
 <article id="production">
 <div class="tag">Orders and investment · annual · 2024 prices</div>
 <div class="flex"><h2>What do households still need?</h2>
@@ -127,7 +205,7 @@ footer{padding-top:24px}
 <p id="pressure" class="sub split"></p>
 <details open><summary>Compare rules and supply pressures</summary>
 <div class="scroll"><table><thead><tr><th>Scenario</th><th>Monthly IQD</th><th>At opening prices</th><th>Inflation</th><th>Real purchases</th><th>Outstanding IQD</th><th>Coverage</th></tr></thead><tbody id="rules"></tbody></table></div>
-<p class="sub">The main case tests orders of 100,000 IQD per resident. The cost-of-living case uses the modelled basket, care costs and a choice allowance after services. The fixed replay uses half of spare capacity. Select a row to compare the same year and population.</p>
+<p class="sub">The fixed order comparison tests 100,000 IQD per resident. The cost-of-living case uses the modelled basket, care costs and a choice allowance after services. The fixed replay uses half of spare capacity. Select a row to compare the same year and population.</p>
 </details>
 </article>
 <article id="investment">
@@ -168,6 +246,7 @@ const path=$("populationCase"), choice=$("economicCase"), year=$("lifeYear");
 for(const [k,v] of Object.entries(data.demography))path.add(new Option(v,k));
 for(const [k,v] of Object.entries(data.cases))choice.add(new Option(v.label,k));
 path.value="fall1";
+choice.value=data.default_case;
 const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const bn=v=>"$"+fmt(v,2)+"bn", usd=v=>"$"+fmt(v,2), pct=v=>fmt(v*100,1)+"%";
 function read(c=choice.value){
@@ -177,9 +256,181 @@ function read(c=choice.value){
 function list(id,rows){
  $(id).innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("");
 }
+const serviceNames=Object.values(data.service_names), tasks=Object.keys(data.task_names);
+const title=s=>s.charAt(0).toUpperCase()+s.slice(1);
+for(const family of new Set(serviceNames.map(a=>a[1])))$("families").add(new Option(title(family),family));
+const growth=x=>(x.annual_real_gdp_bn/data.opening)**(1/(+year.value-2026))-1;
+function serviceTable(){
+ const values=data.services[[path.value,choice.value,year.value].join("/")];
+ if(!values)return;
+ const body=$("services");body.replaceChildren();
+ serviceNames.forEach(([name,family,unit],i)=>{
+  if(family!==$("families").value)return;
+  const [ordered,delivered,paid,vol,cost]=values[i];
+  const tr=body.insertRow();
+  for(const display of [name,unit,fmt(ordered),fmt(delivered),fmt(paid),fmt(vol),fmt(cost,2)])tr.insertCell().textContent=display;
+ });
+}
+function drawForeign(r){
+ const key=choice.value,terms=data.cases[key].policy?.industry,period=+year.value-2026;
+ const iq=v=>fmt(v*1.3,2)+" tn IQD",debit=v=>v>1e-8?"−"+bn(v):bn(0);
+ $("tradeTitle").textContent="What can Iraq pay for in "+year.value+"?";
+ $("localTotal").textContent=iq(r.local_household_bn+r.local_public_bn);
+ list("localFlows",[
+  ["Household purchases from all sources",iq(r.household_bn)],
+  ["Of which imported",iq(r.consumer_imports_bn)],
+  ["Local household purchases",iq(r.local_household_bn)],
+  ["Local public consumption",iq(r.local_public_bn)],
+  ["Local capital formation",iq(r.local_investment_bn)],
+  ["Less imported operating inputs",iq(r.operating_imports_bn)],
+  ["Domestic contribution to GDP",bn(r.domestic_value_bn)],
+  ["Export contribution to GDP",bn(r.net_export_fx_bn)],
+  ["Real GDP",bn(r.annual_real_gdp_bn)]
+ ]);
+ $("localNote").textContent="Local investment includes construction. Export receipts enter GDP once after foreign costs. Loan proceeds and repayments change financial balances. They do not create output.";
+ $("earnedTotal").textContent=bn(r.net_export_fx_bn);
+ list("fxFlows",[
+  ["Opening foreign cash",bn(r.opening_fx_bn)],
+  ["Crude receipts after costs",bn(.92*r.oil_bn)],
+  ["Other exports collected",bn(r.exports_bn)],
+  ["Their imported inputs and selling costs",debit(r.inputs_bn+r.fees_bn)],
+  ["Imports for households",debit(r.consumer_imports_bn)],
+  ["Services and operations",debit(r.service_imports_bn+r.operating_imports_bn)],
+  ["Capital imports",debit(r.capital_imports_bn)],
+  ["Foreign owners’ returns",debit(r.foreign_returns_bn)],
+  ["Loan proceeds",bn(r.bridge_draw_bn)],
+  ["Principal and interest paid",debit(r.bridge_principal_bn+r.bridge_interest_bn)],
+  ["Closing foreign cash",bn(r.closing_fx_bn)],["Unfilled household and service imports",bn(r.essential_gap_bn)]
+ ]);
+ list("newPlant",[
+  ["Additional lines requested",bn(r.industrial_requested_bn)],
+  ["New orders paid",bn(r.industrial_order_bn)],
+  ["Of which imported equipment",bn(r.industrial_imports_bn)],
+  ["Of which local installation",bn(r.industrial_order_bn-r.industrial_imports_bn)],
+  ["Orders deferred",bn(r.industrial_deferred_bn)],
+  ["Still under construction",bn(r.industrial_pipeline_bn)],
+  ["Entered service at cost",bn(r.industrial_opened_bn)]
+ ]);
+ list("foreignDebt",[
+  ["Principal repaid",bn(r.bridge_principal_bn)],
+  ["Interest paid",bn(r.bridge_interest_bn)],
+  ["Outstanding principal",bn(r.bridge_debt_bn)],
+  ["Overdue principal and interest",bn(r.bridge_principal_arrears_bn+r.bridge_interest_arrears_bn)],
+  ["Unused credit",bn(r.bridge_unused_bn)],
+  ["Lowest monthly balance",bn(r.minimum_fx_bn)],
+  ["Closing FX less bridge liabilities",bn(r.net_reserves_bn)]
+ ]);
+ $("loanTerms").textContent=terms?
+   "The equipment share is "+pct(terms.import_share)+". Production starts "+terms.build_years+" years after ordering. "+
+   (terms.line_bn?"The "+bn(terms.line_bn)+" credit line costs "+pct(terms.rate)+" annually. Principal falls due over "+terms.term+" years from commissioning. The draw considers "+terms.cover_months+" months of upcoming import needs. All reserves remain spendable.":"All machinery is paid from current earnings and reserves.") :
+   "This case uses the existing investment programme. Select a construction plan below to inspect additional machinery orders and repayments.";
+ const weak=data.cases[key].future==="oil-price", local=data.cases[key].policy?.sourcing;
+ const planned=data.procurement.includes(key);
+ const cashKey=planned?(local?"makeCash":"planCash"):weak?"oilBuild":"cashBuild";
+ const loanKey=planned?(local?"makeBuild":"planBuild"):terms?.line_bn?key:weak?"oilBridge":"hybrid";
+ const example=planned?key:data.default_case,v=read(example),sourcing=data.cases[example].policy.sourcing;
+ const share=k=>!sourcing?"Imported":v["source_"+k+"_orders_bn"]>1e-8?pct(v["source_"+k+"_bn"]/v["source_"+k+"_orders_bn"]):"No orders";
+ $("procurementIntro").textContent=data.cases[example].label+" · "+year.value+". "+(sourcing?
+  "Imported raw materials cost "+pct(sourcing.raw_share)+" of the local invoice and specialist components cost "+pct(sourcing.advanced_share)+". Paid tooling and spare staffed capacity determine how many orders can switch.":
+  "The comparison keeps eligible invoices abroad. Select the corresponding Iraqi supplier case to test local production.");
+ list("localSupply",[
+  ["Machinery for regular investment",share("machines")],["Inputs for factory exports",share("factory")],
+  ["Household goods",share("household")],["Inputs for other exports",share("business")],
+  ["Iraqi supplier invoices",bn(v.source_delivered_bn)],["Local value after imports",bn(v.source_saved_bn)]
+ ]);
+ const unmatched=["machines","factory","household","business"].reduce((a,k)=>a+v["source_"+k+"_orders_bn"]-v["source_"+k+"_bn"],0);
+ list("residualFX",[
+  ["Imported raw materials",bn(v.source_raw_bn)],["Specialist components",bn(v.source_advanced_bn)],
+  ...(sourcing?[["Orders still sourced abroad",bn(Math.max(0,unmatched))]]:[]),["Overseas selling costs",bn(v.fees_bn)],
+  [sourcing?"Other imports":"Imports excluding selling costs",bn(v.imports_bn-v.fees_bn-v.source_raw_bn-v.source_advanced_bn-unmatched)],
+  ["Total imports",bn(v.imports_bn)]
+ ]);
+ $("procurementCases").innerHTML=data.procurement.map(k=>{
+   const u=read(k),on=k===key;
+   return '<tr class="'+(on?'selected':'')+'"><td><button data-credit="'+k+'" aria-pressed="'+on+'">'+data.cases[k].label+'</button></td><td>'+bn(u.imports_bn)+'</td><td>'+bn(u.local_investment_bn)+'</td><td>'+bn(u.net_export_fx_bn)+'</td><td>'+bn(u.annual_real_gdp_bn)+'</td><td>'+usd(u.annual_household_use_per_resident_usd)+'</td></tr>';
+ }).join("");
+ const first=(k,f)=>data.paths[path.value+"/"+k].slice(0,10).map(v=>v[data.keys.indexOf(f)]);
+ const low=first(loanKey,"minimum_fx_bn"),without=first(cashKey,"minimum_fx_bn");
+ const peak=Math.ceil(Math.max(...low,...without,1)/10)*10;
+ const x=i=>47+i*50,y=v=>155-136*v/peak;
+ const line=(vals,color,dash)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+vals.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ $("cashTrend").innerHTML=[0,peak/2,peak].map(v=>'<path d="M47 '+y(v)+'H497" stroke="#ddd8cd"/><text x="39" y="'+(y(v)+4)+'" text-anchor="end" fill="#536c66" font-size="13">'+fmt(v)+'</text>').join("")+
+ [0,3,6,9].map(i=>'<text x="'+x(i)+'" y="178" text-anchor="middle" fill="#536c66" font-size="13">'+(2027+i)+'</text>').join("")+
+ line(without,"#994b23","5 4")+line(low,"#12665c","none");
+ $("cashLegend").textContent="Lowest monthly foreign cash each year in $bn. Solid green shows "+data.cases[loanKey].label.toLowerCase()+". Dashed brown shows the same oil price without credit.";
+ const firstSum=(k,f)=>first(k,f).reduce((a,b)=>a+b,0);
+ list("exposure",[
+  ["Lowest FX without credit",bn(Math.min(...without))],["Lowest FX with credit",bn(Math.min(...low))],
+  ["Months at zero without credit",firstSum(cashKey,"empty_fx_months")],["Months at zero with credit",firstSum(loanKey,"empty_fx_months")],
+  ["Imports denied without credit",bn(firstSum(cashKey,"denied_bn"))],["Imports denied with credit",bn(firstSum(loanKey,"denied_bn"))]
+ ]);
+ $("compareCredit").textContent="Compare construction and foreign cash · 2027 to "+year.value;
+ $("creditCases").innerHTML=["autonomy",data.default_case,...data.industry].map(k=>{
+   const series=data.paths[path.value+"/"+k].slice(0,period),col=f=>series.map(v=>v[data.keys.indexOf(f)]);
+   const sum=f=>col(f).reduce((x,y)=>x+y,0),on=k===key;
+   const values=[...["industrial_order_bn","bridge_draw_bn","bridge_interest_bn"].map(f=>bn(sum(f))),bn(Math.min(...col("minimum_fx_bn"))),sum("empty_fx_months"),bn(sum("denied_bn")),bn(read(k).annual_real_gdp_bn)];
+   return '<tr class="'+(on?'selected':'')+'"><td><button data-credit="'+k+'" aria-pressed="'+on+'">'+(k==="autonomy"?"Original programme":data.cases[k].label)+'</button></td>'+values.map(v=>"<td>"+v+"</td>").join("")+'</tr>';
+ }).join("");
+}
+$("foreign").onclick=e=>{if(e.target.dataset.credit){choice.value=e.target.dataset.credit;draw()}};
+function drawGrowth(r){
+ const key=choice.value, i=year.value-2026,terms=data.cases[key], profile=terms.policy?.task_profile;
+ const series=[data.opening,...data.paths[path.value+"/"+key].map(a=>a[data.keys.indexOf("annual_real_gdp_bn")])];
+ const ref=series.map((_,n)=>data.opening*1.1**n);
+ const top=Math.ceil(Math.max(...series,...ref)/500)*500;
+ const x=n=>54+18*n, y=g=>166-g/top*147;
+ const points=a=>a.map((v,n)=>x(n)+","+y(v)).join(" ");
+ const rate=v=>fmt(100*v,2)+"%",millions=v=>fmt(v/1e6,2)+"m";
+ $("growthTitle").textContent=terms.label+" · "+year.value;
+ $("assumptions").textContent=profile?({near:"Near-total technical potential",extensive:"Extensive technical potential",modest:"Modest technical potential"}[profile])+" · "+fmt(terms.automation*100)+"% of work eligible. Equipment orders, errors, review and maintenance determine what is achieved. The model uses last year’s output to estimate workload."+(terms.policy.plan_equipment?" Equipment orders also reflect this year’s production.":""):"This earlier comparison has no detailed task or service contracts. Select National automation to inspect them.";
+ $("output").textContent=bn(series[i])+" GDP";
+ $("growthRate").textContent=rate(series[i]/series[i-1]-1)+" this year · "+rate(growth(r))+" average annual growth";
+ $("trend").innerHTML=[0,top/2,top].map(n=>'<path d="M54 '+y(n)+'H486" stroke="#ddd8cd"/><text x="46" y="'+(y(n)+4)+'" text-anchor="end" fill="#536c66" font-size="12">'+fmt(n)+'</text>').join("")+
+ [0,6,12,18,24].map(n=>'<text x="'+x(n)+'" y="185" text-anchor="middle" fill="#536c66" font-size="12">'+(2026+n)+'</text>').join("")+
+ '<polyline fill="none" stroke="#af622b" stroke-dasharray="5 4" stroke-width="2" points="'+points(ref)+'"/><polyline fill="none" stroke="#12665c" stroke-width="3" points="'+points(series)+'"/><circle cx="'+x(i)+'" cy="'+y(series[i])+'" r="5" fill="#12665c"/>';
+ const ten=series.slice(1,i+1).filter((v,k)=>v>=series[k]*1.1).length;
+ $("yearsAbove").textContent="Real growth reached 10% in "+ten+" of "+i+" years. The dashed line shows 10% every year, or "+bn(ref[i])+" in "+year.value+".";
+ $("resources").hidden=!profile;
+ $("human").textContent=profile?pct(r.required_work_h/r.task_work_h):millions(r.employment);
+ $("hoursLabel").textContent=profile?"of conventional hours still required, including equipment support":"paid job equivalents";
+ const work=[["Paid job equivalents",millions(r.employment)],["Unfilled shifts · equivalents",millions(Math.max(0,r.offered_jobs-r.employment))]];
+ if(profile) work.unshift(["Conventional workload",fmt(r.task_work_h/1e9,2)+"bn h"],["After automation and support",fmt(r.required_work_h/1e9,2)+"bn h"]);
+ list("work",work);
+ $("growthCases").innerHTML=[data.default_case,"competitive",...data.automation].map(k=>{
+  const v=read(k),active=k===key;
+  return '<tr class="'+(active?'selected':'')+'"><td><button data-growth="'+k+'" aria-pressed="'+active+'">'+data.cases[k].label+'</button></td><td>'+bn(v.annual_real_gdp_bn)+'</td><td>'+rate(growth(v))+'</td><td>'+millions(v.employment)+'</td><td>'+usd(v.annual_household_use_per_resident_usd)+'</td><td>'+(v.covered>.9995&&v.cash_failed_people?'&gt;99.9%':pct(v.covered))+'</td></tr>'
+ }).join("");
+ if(!profile)return;
+ const gw=mw=>fmt(mw/1000,2)+" GW";
+ const waiting=Math.max(0,r.grid_requested_mw-r.grid_started_mw);
+ list("gridPower",[
+  ["Investment",bn(r.grid_capital_bn)],["New capacity needed",gw(r.grid_requested_mw)],
+  ["Started this year",gw(r.grid_started_mw)],["Under construction",gw(r.grid_pipeline_mw)],
+  ["Completed for next year",gw(r.grid_completed_mw)],["New capacity online",gw(r.grid_online_mw)],
+  ["Additional net generation",fmt(r.task_grid_gwh/1000,2)+" TWh"]
+ ]);
+ $("gridStatus").textContent="Electricity orders reflect projected peak demand after operating plants, construction in progress and retirements. "+
+   (waiting>1e-5?gw(waiting)+" of this year's requirement still awaits funding, crews or inputs.":
+    r.grid_started_mw>0?"All additional capacity requested this year has started construction.":"Existing and committed supply covers the projected requirement.")+
+   " Completed capacity can supply power from the following year.";
+ const activity=data.services[[path.value,key,year.value].join("/")];
+ list("serviceSummary",[
+  ["Non-factory exports",bn(r.service_exports_bn)],["Domestic leisure",bn(r.domestic_leisure_bn)],
+  ["Public contracts delivered",bn(r.contract_cost_bn)],["Paid service hours",millions(r.contract_paid_h)],
+  ["Volunteer hours",millions(r.contract_voluntary_h)],
+  ["Activities with deliveries",activity.filter(v=>v[1]>0).length+" of "+activity.length],
+  ["Activities with unmet requests",activity.filter(v=>v[0]>v[1]).length+" of "+activity.length]
+ ]);
+ $("workDetail").innerHTML=data.tasks[[path.value,key,year.value].join("/")].map((values,k)=>"<tr><td>"+title(tasks[k])+"</td>"+values.map(v=>"<td>"+fmt(v/1e6,2)+"</td>").join("")+"</tr>").join("");
+ serviceTable();
+}
+$("productivity").onclick=e=>{if(e.target.dataset.growth){choice.value=e.target.dataset.growth;draw()}};
+$("families").onchange=serviceTable;
 function draw(){
  const r=read(), shortfall=r.living_gap_m*1.3e9/(12*r.population);
  $("date").value=year.value;
+ drawGrowth(r);
+ drawForeign(r);
  $("guarantee").textContent=fmt(r.guarantee_iqd);
  $("gap").textContent=fmt(shortfall);
  $("direct").style.width=pct(r.direct);
@@ -205,7 +456,7 @@ function draw(){
  $("basketCase").textContent=basket?"Test 100,000 IQD orders":"Order the cost of living";
  $("basis").textContent=!active?"This comparison places no orders through the domestic issuer.":basket?"Orders cover the modelled cost of living after services, including care and personal choice, before discounts on ordinary purchases.":"The illustrative order is "+fmt(r.guarantee_due_m*1.3e9/(12*r.population))+" IQD per person each month. A complete delivery can still leave living costs uncovered.";
  list("supply",[["Requested per resident",usd(total+lost)],["Delivered per resident",usd(total)],["Still missing per resident",usd(lost)]]);
- list("growth",[["Investment from new sales",bn(r.sales_investment_m/1000)],["Of which imported machinery",bn(r.sales_machinery_m/1000)],["Domestic production capacity",bn(r.domestic_capacity_bn)]]);
+ list("growth",[["Investment from new sales",bn(r.sales_investment_m/1000)],["Of which machinery orders",bn(r.sales_machinery_m/1000)],["Domestic production capacity",bn(r.domestic_capacity_bn)]]);
  $("shortage").textContent=!active?"Compare household orders using the cost-of-living case.":lost<0.005?"Producers filled the additional orders. Check the remaining living cost above.":"The largest shortage is in "+largest.name.toLowerCase()+". Its annual value averages "+usd(largest.missing)+" per resident.";
  $("categories").innerHTML=rows.map(x=>'<tr><td>'+x.name+'</td><td><div class="meter" aria-hidden="true"><i style="width:'+pct(x.sold/scale)+'"></i><b style="width:'+pct(x.missing/scale)+'"></b></div></td><td>'+usd(x.sold)+'</td><td>'+usd(x.missing)+'</td><td>'+bn(x.tools)+'</td></tr>').join("");
  const replay=choice.value==="fixed";

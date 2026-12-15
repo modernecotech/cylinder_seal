@@ -102,7 +102,7 @@ def _terms(p, w):
     }
 
 
-def step(state, cfg, w, left, demand, wage):
+def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1):
     """Order, operate and retire independent annual capacity for each task.
 
     Only conventional hours remaining after any legacy AI activity are eligible.
@@ -126,10 +126,12 @@ def step(state, cfg, w, left, demand, wage):
             gross[k] += demand[use] * share / 100
     terms = {k: _terms(p, w) for k, p in cfg.items()}
     offers = {
-        k: quote(p, gross[k] * p["potential"], state["stock"][k], year, w, wage)
+        k: quote(p, gross[k] * p["potential"], state["stock"][k], year, w, wage, order_scale=order_scale)
         for k, p in terms.items()
     }
     bill = ration(offers, left)
+    if payments is not None:
+        payments.update(bill)
     bought, paid = bill["investment"], bill["operation"]
     items, stock = {}, {}
     for k, o in offers.items():

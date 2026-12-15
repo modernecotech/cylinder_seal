@@ -12,6 +12,10 @@ with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
     for package in ("iraq", "inputs", "engine"):
         copytree(national/package,root/package)
+    for file in ("development/network.json","adaptive/worlds.json","adaptive/plans.json",
+                 "adaptive/energy.json","society/activities.csv","society/design.json","society/futures.json"):
+        (root/file).parent.mkdir(exist_ok=True)
+        copy2(national/file,root/file)
     for module in ("__main__", "model", "industry", "drivers", "continuity", "delivery", "finance",
                    "fiscal", "people"):
         copy2(national/(module+".py"), root)
@@ -29,3 +33,19 @@ with tempfile.TemporaryDirectory() as folder:
     if abs(life["domestic"]["residents_m"]*1e6-life["programme"]["population"])>0.01:
         raise SystemExit("unmatched domestic path")
     print("Standalone demographic and domestic accounts completed through 2050")
+    run=json.loads(subprocess.check_output(cmd[:5]+["--economy"],cwd=root))
+    if not run["domestic"]["task_saved_h"] or not run["domestic"]["contract_cost_bn"]:
+        raise SystemExit("missing automation or service delivery")
+    if not run["domestic"]["grid_online_mw"]:
+        raise SystemExit("missing commissioned grid")
+    sourced = json.loads(subprocess.check_output(
+        cmd[:5]+["--economy","--terms","iraq/life/sourcing.json"],cwd=root))
+    if run != sourced or not run["domestic"]["source_machines_bn"]:
+        raise SystemExit("default economy differs from Iraqi supplier case")
+    if not life["domestic"]["source_machines_bn"]:
+        raise SystemExit("population override disabled domestic procurement")
+    replay = json.loads(subprocess.check_output(
+        cmd[:5]+["--economy","--terms","iraq/life/transition.json"],cwd=root))
+    if round(replay["programme"]["guarantee_iqd"]) != 100000:
+        raise SystemExit("fixed-order comparison changed")
+    print("Standalone task, power, service and fixed-order accounts completed through 2050")

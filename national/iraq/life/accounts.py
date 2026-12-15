@@ -165,6 +165,9 @@ def reconcile(y, flows, items, uses, activity):
         y["investment_bn"],
         y["home_bn"]
         + y["automation_bn"]
+        + y.get("grid_capital_bn", 0)
+        + y.get("industrial_order_bn", 0)
+        + y.get("city_equity_bn", 0)
         + y["export_capital_bn"]
         + y["renewal_paid_bn"]
         + y["qualification_bn"]
@@ -186,6 +189,7 @@ def reconcile(y, flows, items, uses, activity):
         + y["repeat_sales_bn"]
         + y["legacy_bn"]
         + y.get("programme_exports_bn", 0)
+        + y.get("city_exports_bn", 0)
         + y.get("venture_exports_bn", 0),
     )
     same(
@@ -193,7 +197,9 @@ def reconcile(y, flows, items, uses, activity):
         sum(v["net_bn"] for v in flows.values())
         + 0.72 * y["legacy_bn"]
         + y.get("programme_exports_bn", 0)
+        + y.get("city_exports_bn", 0)
         + y.get("venture_exports_bn", 0)
+        - y.get("city_service_imports_bn", 0)
         - y.get("venture_foreign_bn", 0),
     )
     same(
@@ -241,7 +247,21 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     item["ready"] = item["source"] in settlement.knowledge
         flows = trade.sell(t, buffer + 0.92 * oil + 0.72 * legacy, trial, limit)
         if live:
+            # Only paid cohorts that have completed construction enter plant.
+            opened = (
+                settlement.industry.construction.pop(demo["year"], 0) / 1000
+                if settlement.industry
+                else 0
+            )
+            plant += opened / p.ratio
+            supplier += opened * p.tooling / 100 / 1.5
             y = demo | settlement.clear(plant, trade, flows, supplier)
+            y.update(
+                industrial_opened_bn=opened,
+                industrial_pipeline_bn=fsum(settlement.industry.construction.values()) / 1000
+                if settlement.industry
+                else 0,
+            )
         else:
             y = demo | balance(p, t, oil, pop, plant, buffer, legacy, trade, flows, supplier)
         coverage = min(1, y["renewal_paid_bn"] / y["upkeep_bn"]) if y["upkeep_bn"] else 1
@@ -251,14 +271,62 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             y["investment_bn"]
             - y["renewal_paid_bn"]
             - y.get("programme_capital_bn", 0)
-            - y.get("venture_capital_bn", 0),
+            - y.get("venture_capital_bn", 0)
+            - y.get("industrial_order_bn", 0)
+            - y.get("city_equity_bn", 0),
         )
         qualify = min(1 - trial, 0.05 * growth) if t and p.lead else 0
         trial += qualify
         tools = (growth - qualify) * p.robot / 100 if t else 0
+        equipment = 0
         if live:
-            tools = settlement.lines.invest(tools)
-        room = growth - qualify - tools
+            if settlement.production:
+                # Reconcile both halves against the machinery and domestic
+                # invoices already paid this year. No second import charge.
+                fx = fsum(
+                    m["capital_imports_m"]
+                    - m["machinery_m"]
+                    - m.get("industrial_imports_m", 0)
+                    - m.get("city_build_imports_m", 0)
+                    + m.get("source_machine_saving_m", 0)
+                    for m, _ in settlement.months
+                )
+                invoices = (
+                    y["investment_bn"]
+                    - y["programme_capital_bn"]
+                    - y["venture_capital_bn"]
+                    - y["industrial_order_bn"]
+                    - y.get("city_equity_bn", 0)
+                ) * 1000
+                expansion = min(1, (growth - qualify) * 1000 / invoices) if invoices else 0
+                equipment = settlement.production.invest(
+                    settlement,
+                    y,
+                    tools * 1000,
+                    (growth - qualify) * 1000,
+                    max(0, fx) * expansion,
+                    max(0, invoices - fx) * expansion,
+                )
+                if settlement.sourcing:
+                    # The task engine quotes a machine package. The procurement
+                    # mix determines its actual imported content.
+                    y["task_grid_equipment_bn"] = y["task_grid_imports_bn"]
+                    if fx > 0:
+                        y["task_grid_imports_bn"] *= max(
+                            0, 1 - y["source_machine_saving_bn"] * 1000 / fx
+                        )
+                left = max(0, min(tools, growth - qualify - y["grid_capital_bn"]) - equipment)
+                food = settlement.lines.invest(left)
+                # Restore the national study's paid plant improvements. Extra
+                # capacity has to fit the existing plant and actual paid orders.
+                retrofit = min(
+                    max(0, left - food), max(0, plant * (p.eff / 100 - 0.005) * coverage / 1.2)
+                )
+                y.update(food_tools_bn=food, retrofit_bn=retrofit)
+                tools = equipment + food + retrofit
+            else:
+                tools = settlement.lines.invest(tools)
+        room = max(0, growth - qualify - tools - y.get("grid_capital_bn", 0))
         # Settle the year before allocating expansion capital. A shortage above
         # one 2024 dollar can redirect future plant, never this year's deliveries.
         export_share, works_share, priority = p.exportFund, p.buildShare, p.priority
@@ -274,7 +342,6 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             coverage,
             net_priority=bool(live and settlement.policy.net_priority),
             collection=settlement.collection if live else 1,
-            take_up=settlement.policy.take_up if live else 1,
         )
         home = room - export
         tooling = home * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
@@ -311,10 +378,20 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         civil = sum(v["civil_bn"] for v in assets.values())
         construction = (
             civil
+            + y.get("city_builders_bn", 0)
             + 0.35 * tooling
             + 0.2 * (home - works["programmes_bn"] - tooling)
             + 0.25 * export
             + 0.2 * y["renewal_paid_bn"]
+            + (
+                fsum(
+                    m["industrial_order_m"] - m["industrial_imports_m"]
+                    for m, _ in settlement.months
+                )
+                / 1000
+                if live and settlement.industry
+                else 0
+            )
         )
         if not failure and (coverage < 0.999999 or use < y["protected_use_bn"] - 1e-5):
             failure = y["year"]
@@ -337,6 +414,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             annual_household_use_per_resident_usd=family * 1000 / pop,
             first_shortfall=failure,
             new_sales_bn=sum(v["new_bn"] for v in flows.values()),
+            service_exports_bn=y.get("city_exports_bn", 0)
+            + fsum(v["sold_bn"] for k, v in flows.items() if not trade.products[k].get("factory")),
             repeat_sales_bn=sum(v["repeat_bn"] for v in flows.values()),
             visitor_bn=sum(v["visitor_bn"] for v in activities.values()),
             licences_bn=sum(v["rights_bn"] for v in activities.values()),
@@ -349,17 +428,21 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             settlement.close(y, activities, uses)
         if t:
             if not isclose(
-                buffer + y["trade_bn"] - y["foreign_returns_bn"], y["closing_fx_bn"], abs_tol=1e-7
+                buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0),
+                y["closing_fx_bn"],
+                abs_tol=1e-7,
             ):
                 raise ValueError("Foreign balance discrepancy")
         buffer = y["closing_fx_bn"]
         reconcile(y, flows, assets, uses, activities)
         yield y, assets, flows, uses, activities, catalogue, trials
         wear = 1 - 0.05 * (1 - coverage)
+        if live and settlement.production:
+            settlement.production.hour_yield *= 1 + 0.005 * coverage + 1.2 * retrofit / plant
         plant = (
             plant * (1 + 0.005 * coverage) * wear
             + (home - works["programmes_bn"]) / (p.ratio if t else 3)
             + works["commissioned_output_bn"]
-            + min(plant * (p.eff / 100 - 0.005) * coverage, tools * 1.2)
+            + min(plant * (p.eff / 100 - 0.005) * coverage, (tools - equipment) * 1.2)
         )
         supplier = supplier * wear + (tooling - y["plant_paid_bn"]) / 1.5

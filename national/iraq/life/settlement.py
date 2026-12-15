@@ -13,6 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
+from . import external, free_city, sourcing
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -41,6 +42,9 @@ class Policy:
     monthly_iqd: int | None = 100000
     invest_sales: bool = True
     net_priority: bool = False
+    task_profile: str | None = None
+    volunteer_hours: float | None = None
+    technology_path: str = "normal"
     shortage_export_share: float | None = None
     works_plan: dict | None = None
     choice_iqd: int = 20000
@@ -58,6 +62,11 @@ class Policy:
     payout: float = 0.40
     price_share: float = 0.75
     take_up: float = 1
+    take_up_from: int = 2027
+    industry: dict | None = None
+    free_city: dict | None = None
+    sourcing: dict | None = None
+    plan_equipment: bool = False
     restart_share: float = 0
     spend_surplus: float = 0.60
     experience_share: float = 0.30
@@ -81,6 +90,24 @@ class Policy:
         return export, works, priority
 
     def __post_init__(self):
+        external.validate(self.industry)
+        free_city.validate(self.free_city)
+        sourcing.validate(self.sourcing)
+        require(
+            type(self.plan_equipment) is bool and (not self.plan_equipment or self.task_profile),
+            "planning needs a task profile",
+        )
+        require(not self.free_city or self.task_profile, "free city needs grid and labour accounts")
+        if self.volunteer_hours is not None:
+            check(self.volunteer_hours, "volunteer_hours", 0, 168)
+            require(self.task_profile is not None, "voluntary time needs service contracts")
+        check(self.take_up_from, "take_up_from", 2027, 2050, integer=True)
+        require(self.task_profile in (None, "modest", "extensive", "near"), "unknown task profile")
+        require(
+            self.technology_path in ("normal", "chips", "research", "embargo"),
+            "unknown technology path",
+        )
+        require(self.task_profile or (self.technology_path == "normal"), "select a task profile")
         if self.shortage_export_share is not None or self.works_plan is not None:
             require(self.issue_mode == "production", "shortage response needs household orders")
         if self.shortage_export_share is not None:
@@ -170,6 +197,18 @@ class Settlement:
         self.claims = Claims()
         self.pool = ExportPool()
         self.lines = FoodLines()
+        self.production = None
+        if policy.task_profile:
+            from .productivity import Production
+            from .services import PublicServices
+
+            self.production = Production(policy)
+            self.contracts = PublicServices()
+        self.supplier_sales = 0
+        self.sourcing = sourcing.Sourcing(policy.sourcing) if policy.sourcing else None
+        self.city = free_city.City(policy.free_city) if policy.free_city else None
+        self.industry = external.IndustrialCredit(policy.industry) if policy.industry else None
+        self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
         self.previous_sales = START_USE * 0.69 * MONTH
         self.first_deficit = None
@@ -182,6 +221,10 @@ class Settlement:
             "choice": data.p["choice"] | {"sovereign_cap_m": data.p["bank_net_limit_m"]}
         }
         self.t = t = case["year"] - OPEN.year
+        self.take_up = self.policy.take_up if case["year"] >= self.policy.take_up_from else 1
+        if self.production:
+            self.eligibility = case["ai"]
+            case["ai"] = 0
         p, rule = self.p, self.policy
         # Illustrative, mutually exclusive group, drawn from the middle group.
         d.p["cohorts"] = {k: v.copy() for k, v in data.p["cohorts"].items()}
@@ -273,11 +316,21 @@ class Settlement:
     def clear(self, plant, trade, flows, supplier):
         """Settle 12 months before advancing any construction or export queue."""
         t, p = self.t, self.p
+        if self.production:
+            self.production.operate(self)
+            self.contracts.open(self)
+            self.operating_cost = self.production.cost / 12
+            self.operating_fx = self.production.imports / 12
         # Conditional utilisation screen for producers without metered inputs.
         # The detailed programme has its own dispatch, so do not apply it twice.
         uptime = (
             fsum(
-                min(m["served_gwh"] / m["load_gwh"], m["process_water_ratio"]) for m in self.physics
+                min(
+                    (m["served_gwh"] - m.get("task_gwh", 0))
+                    / (m["load_gwh"] - m.get("task_surplus_gwh", 0)),
+                    m["process_water_ratio"],
+                )
+                for m in self.physics
             )
             / 12
         )
@@ -303,7 +356,20 @@ class Settlement:
         risk = max(0, min(self.state["fx"], self.firm_cash) - 3000) / 1000
         operable = min(uptime, risk / loss) if loss > 0 else uptime
         for k, v in flows.items():
-            shipped = operable * self.policy.take_up if k in permitted else 0
+            # Labour availability is separate from buyer demand. Only verified
+            # operations can stand in for missing shifts.
+            hours_filled = self.take_up
+            if self.production:
+                relief = (
+                    self.production.operating
+                    if trade.products[k].get("factory")
+                    else self.production.background
+                )
+                hours_filled = min(
+                    1, self.take_up / max(1e-9, self.production.private_scale * (1 - relief))
+                )
+            shipped = operable * hours_filled if k in permitted else 0
+            v["work_coverage"] = hours_filled
             v["input_permission"] = k in permitted
             v["restricted_sale_bn"] = 0 if k in permitted else v["sold_bn"]
             delivered = v["sold_bn"] * shipped
@@ -321,6 +387,8 @@ class Settlement:
         self.exports = (self.legacy + fsum(v["sold_bn"] for v in flows.values())) * MONTH
         self.inputs = (0.28 * self.legacy + fsum(v["inputs_bn"] for v in flows.values())) * MONTH
         self.fees = fsum(v["fees_bn"] for v in flows.values()) * MONTH
+        if self.sourcing:
+            self.sourcing.open(trade, flows)
         self.pool.open(trade, flows, self.policy, self.case["dividend_share"])
         self.lines.open(t)
         self.parent_sales = {k: v["sold_bn"] * MONTH * 1e6 for k, v in flows.items()}
@@ -330,10 +398,18 @@ class Settlement:
         def annual(k):
             return fsum(m[k] for m, _ in self.months) / 1000
 
+        sourced = self.sourcing.close(self.months) if self.sourcing else {}
+        city = free_city.annual(self.months) if self.city else {}
         investment = annual("investment_m")
         programme = annual("programme_capital_m")
         development = annual("venture_capital_m")
-        renewal = min(max(0, investment - programme - development), self.upkeep / MONTH)
+        industrial = annual("industrial_order_m") if self.industry else 0
+        renewal = min(
+            max(
+                0, investment - programme - development - industrial - city.get("city_equity_bn", 0)
+            ),
+            self.upkeep / MONTH,
+        )
         self.money.maintenance = renewal / (self.upkeep / MONTH) if self.upkeep else 1
         self.pool.close(self.money.maintenance)
         additional = annual("venture_exports_m")
@@ -345,6 +421,7 @@ class Settlement:
             inventory_bn=0,
             opening_adjustment_bn=0,
             investment_bn=investment,
+            industrial_order_bn=industrial,
             sales_investment_bn=annual("sales_investment_m"),
             sales_machinery_bn=annual("sales_machinery_m"),
             programme_capital_bn=programme,
@@ -375,7 +452,8 @@ class Settlement:
             legacy_bn=self.legacy,
             oil_bn=self.oil,
             programme_exports_bn=self.programme_exports / MONTH,
-            inputs_bn=self.inputs / MONTH,
+            **sourced,
+            inputs_bn=annual("imported_inputs_m"),
             venture_exports_bn=additional,
             venture_foreign_bn=foreign,
             venture_tax_bn=annual("venture_tax_paid_m"),
@@ -383,10 +461,14 @@ class Settlement:
             venture_trial_bn=annual("venture_trial_m"),
             venture_research_bn=annual("venture_research_m"),
             venture_creators_bn=annual("venture_creator_paid_m"),
-            fees_bn=self.fees / MONTH + foreign,
+            **city,
+            fees_bn=self.fees / MONTH + foreign + city.get("city_service_imports_bn", 0),
             net_exports_bn=(self.exports + self.programme_exports - self.inputs - self.fees) / MONTH
             + additional
-            - foreign,
+            - foreign
+            + city.get("city_exports_bn", 0)
+            - city.get("city_service_imports_bn", 0)
+            + sourced.get("source_export_saving_bn", 0),
             imports_bn=annual("imports_m"),
             trade_bn=annual("exports_m") - annual("imports_m"),
             capital_imports_bn=annual("capital_imports_m"),
@@ -394,7 +476,8 @@ class Settlement:
             closing_fx_bn=self.state["fx"] / 1000,
             supplier_bn=supplier,
             replaced_bn=annual("replaced_m"),
-            domestic_capacity_bn=self.plant / MONTH,
+            domestic_capacity_bn=annual("domestic_capacity_m"),
+            unstaffed_capacity_bn=annual("unstaffed_capacity_m"),
             utilisation_limit=uptime,
             treasury_oil_bn=annual("oil_m"),
             guarantee_bn=annual("guarantee_m"),
@@ -612,7 +695,14 @@ class Settlement:
         # Reserve contracted imports before clearing household and capital bids.
         capital = (plan["capital"] + plan["renewal"] + ai["renewal"]) / 12
         machinery = (plan["imports"] + ai["renewal"]) / 12
-        operations = (ai["fx"] + f["operating_fx"]) / 12
+        operations = (ai["fx"] + f["operating_fx"]) / 12 + self.operating_fx
+        if self.production:
+            pay(
+                "grid and task service",
+                "firms",
+                "technology providers",
+                self.operating_cost - self.operating_fx,
+            )
         equipment = plan["equipment"]
         equipment_fx = equipment["imported"] * equipment["rival_usd"] / 12e6
         external_cost = r["oil_cost_m"] + self.inputs + self.fees
@@ -633,6 +723,8 @@ class Settlement:
             * (1 - physics["water_short_mm3"] / physics["water_need_mm3"])
             * min(d.a["household"]["water_connection"], d.a["household"]["grid_connection"])
         )
+        if self.production:
+            direct = self.contracts.deliver(self, physics, r, direct, service_fx)
         public = (
             r["services_m"]
             + r["salary_m"]
@@ -642,6 +734,10 @@ class Settlement:
         # and provider purchases compete with other uses of fitted plant.
         local = self.plant - (capital - machinery) - (public - r["salary_m"] - service_fx)
         require(local >= -1e-6, "insufficient plant for contracted work")
+        # Contracted services already have their own payroll. Only the
+        # residual plant competes for unfilled private shifts.
+        missing_shifts = local * (1 - self.production.work_cover) if self.production else 0
+        local -= missing_shifts
         pay("export costs", "firms", "external", external_cost)
         pay("programme machinery", "firms", "external", machinery)
         pay("provider imports", "firms", "external", operations + equipment_fx + service_fx)
@@ -650,6 +746,7 @@ class Settlement:
         private = max(
             max(0, self.exports - self.fees - self.inputs) * 0.25,
             self.previous_sales * 0.32
+            + self.supplier_sales * 0.25
             + max(0, self.exports - self.fees - self.inputs) * 0.25
             + (self.job_delta + ai["wages"]) * d.p["wage_usd_y"] / 12e6,
         )
@@ -657,9 +754,18 @@ class Settlement:
         # opening firm cash for otherwise unfunded maintenance work.
         wage = d.p["wage_usd_y"] / 12e6
         public_posts = min(self.offers, (r["salary_m"] + r["salary_gap_m"]) / wage)
-        willing = (self.offers - public_posts) * rule.take_up
+        private_posts = self.offers - public_posts
+        offered = self.offers
+        if self.production:
+            # Pay is shared across shorter shifts. Required and supplied
+            # positions are annual full-time equivalents, not people.
+            public_posts *= 1 - self.production.public
+            offered = public_posts + private_posts * self.production.required_ratio
+        willing = min(offered - public_posts, private_posts * self.take_up)
         available_pay = max(0, self.firm_cash + balances["firms"])
-        private *= rule.take_up
+        private *= (
+            min(1, willing / max(1e-9, offered - public_posts)) if self.production else self.take_up
+        )
         restart = min(
             rule.restart_share * self.firm_cash,
             max(0, willing * wage - private),
@@ -725,7 +831,14 @@ class Settlement:
             self.issuer.stock,
         )
         r.update(
-            self.money.availability(rule, paid_posts, self.offers, ordinary, cleared, local_order)
+            self.money.availability(
+                rule,
+                paid_posts,
+                public_posts + willing if self.production else offered,
+                ordinary,
+                cleared,
+                local_order,
+            )
         )
         r["retail_price"] = price
 
@@ -734,7 +847,18 @@ class Settlement:
         # as receipts for construction. The imported share leaves the economy.
         remaining = max(0, local - home)
         kit = mix(0.5, p.kit / 100, scale)
-        value = public + purchases + capital + exports - protected - service_fx - cleared
+        # Domestic supplier value retained in the preceding month grows
+        # the investment base once. No expenditure or output is booked here.
+        value = (
+            public
+            + purchases
+            + capital
+            + exports
+            - protected
+            - service_fx
+            - cleared
+            + self.supplier_sales
+        )
         rate = mix(0.139, p.invest / 100, min(1, self.t / 6))
 
         def investment_target(output):
@@ -744,7 +868,42 @@ class Settlement:
         # Reserve the tax on ordinary sales before allocating investment.
         # Withhold it once, together with tax on the new delivery below.
         funds = self.firm_cash + balances["firms"] - home * price * rule.sales_tax
+        debt_service = industrial = imported = draw = 0
+        if self.industry:
+            # Pay contractual service from cash and collected net earnings
+            # after protecting operations and ordinary household imports.
+            debt_service = self.industry.service(
+                self.case["year"], min(exports - external_cost, available - cleared, funds), pay, r
+            )
+            funds -= debt_service
+            available -= debt_service
         other = max(0, min(wanted, remaining / (1 - kit), (available - cleared) / kit, funds))
+        if self.industry:
+            other, industrial, imported, draw = self.industry.order(
+                self.case["year"],
+                not self.strict,
+                other,
+                self.upkeep,
+                kit,
+                remaining,
+                available - cleared,
+                funds,
+                protected + ordinary + service_order,
+                pay,
+                r,
+            )
+            available -= imported - draw
+            remaining -= industrial - imported
+            funds -= industrial - draw
+            denied += min(
+                r["industrial_deferred_m"] * self.policy.industry["import_share"],
+                max(
+                    0,
+                    r["industrial_requested_m"] * self.policy.industry["import_share"]
+                    - r["industrial_available_m"]
+                    - draw,
+                ),
+            )
         idle = remaining - other * (1 - kit)
         # Committed investment has first use of inputs. Only delivered
         # resident sales can enlarge the plan, after households are served.
@@ -829,7 +988,7 @@ class Settlement:
         extra = 0.0
         if rule.responsive and rule.invest_sales:
             revised = investment_target(value + real_issue)
-            funds = self.firm_cash + balances["firms"]
+            funds = self.firm_cash + balances["firms"] - (industrial - imported)
             extra = max(
                 0,
                 min(
@@ -842,18 +1001,73 @@ class Settlement:
             wanted = revised
             other += extra
             idle -= extra * (1 - kit)
+        if self.city:
+            self.city.settle(self, month, physics, idle, earned, pay, r)
+            idle -= r["city_suppliers_m"]
+        # Keep protected orders and signed import contracts intact. Price
+        # further production against the actual FX content of a local machine.
+        if self.sourcing:
+            added = self.sourcing.clear(
+                r,
+                idle,
+                self.supplier,
+                replacement,
+                other * kit,
+                cleared,
+                not self.strict,
+                kit=kit,
+                unfunded=min(wanted, funds) - other - displacement,
+                foreign_cash=available - cleared - foreign - other * kit,
+            )
+            other += added
+            idle -= r["source_saved_m"] + added * (1 - kit)
+            r["source_prior_sales_m"] = self.supplier_sales
+            self.supplier_sales = r["source_saved_m"]
+            for item, redirected in (
+                ("export costs", r["source_factory_m"] + r["source_business_m"]),
+                ("household imports", r["source_household_m"]),
+            ):
+                payer, recipient, original = ledger[item]
+                require(redirected <= original + 1e-6, "sourcing exceeded invoice")
+                ledger[item] = payer, recipient, original - redirected
+                balances[payer] += redirected
+                balances[recipient] -= redirected
         pay("capital order", "firms", "builders", other)
         pay("domestic construction", "builders", "firms", other * (1 - kit))
-        pay("machinery imports", "builders", "external", other * kit)
-        capital_fx = machinery + kit * other
+        if self.sourcing:
+            pay("Iraqi machinery", "builders", "firms", r["source_machines_m"])
+            pay("raw materials for local orders", "firms", "external", r["source_raw_m"])
+            pay(
+                "specialist components for local orders",
+                "firms",
+                "external",
+                r["source_advanced_m"],
+            )
+        pay(
+            "machinery imports", "builders", "external", other * kit - r.get("source_machines_m", 0)
+        )
+        city_capital = r.get("city_equity_m", 0)
+        remitted = r.get("city_returns_m", 0)
+        capital_fx = machinery + kit * other + imported + r.get("city_build_imports_m", 0)
+        capital_fx -= r.get("source_machine_saving_m", 0)
         room = max(0, remaining - real_issue - running - development)
         denied += max(
-            0, min(wanted, room / (1 - kit), funds) * kit - (available - cleared - foreign)
+            0,
+            min(wanted, room / (1 - kit), funds) * kit
+            - (available - cleared - foreign)
+            - r.get("source_extra_capital_m", 0) * kit,
         )
+        cleared -= r.get("source_household_saving_m", 0)
+        external_cost -= r.get("source_export_saving_m", 0)
+        protected -= r.get("source_export_saving_m", 0)
         use_fx = operations + service_fx + equipment_fx + cleared
-        imports = use_fx + external_cost + capital_fx + foreign
-        exports += additional
-        s["fx"] = max(0, cash.fx + exports - imports)
+        selling_cost = foreign + r.get("city_service_imports_m", 0)
+        imports = use_fx + external_cost + capital_fx + selling_cost
+        exports += additional + r.get("city_exports_m", 0)
+        financing = draw - debt_service + city_capital - remitted
+        closing = cash.fx + exports - imports + financing
+        require(closing >= -1e-6, "foreign currency overdrawn")
+        s["fx"] = max(0, closing)
         free = balances["firms"] - cash.advance - f["draw"] / 12
         eligible = self.pool.reserve(pay, free)
         closing_wallet = sum(h["balance_m"] for h in self.residents.groups)
@@ -862,19 +1076,19 @@ class Settlement:
             "wallet cash discrepancy",
         )
         s["hh_savings"] = closing_wallet
-        investment = capital + other + development
+        investment = capital + other + development + industrial + city_capital
         va = public + purchases + investment + exports - imports
         r.update(
             **production,
             free_operating_m=max(0, free),
             eligible_margin_m=eligible,
             owner_due_m=self.pool.due,
-            foreign_returns_m=0,
+            foreign_returns_m=remitted,
             exports_m=exports,
             imports_m=imports,
             reserves_m=s["fx"],
             opening_fx_m=cash.fx,
-            fees_m=self.fees + foreign,
+            fees_m=self.fees + selling_cost,
             venture_exports_m=additional,
             venture_foreign_m=foreign,
             venture_capital_m=development,
@@ -887,13 +1101,22 @@ class Settlement:
             venture_reserve_m=fsum(team.reserve for team in self.portfolio.teams.values()) / 1e6
             if self.portfolio
             else 0,
-            imported_inputs_m=self.inputs,
+            imported_inputs_m=self.inputs - r.get("source_export_saving_m", 0),
             machinery_m=machinery,
             operating_imports_m=operations,
             equipment_imports_m=equipment_fx,
             capital_imports_m=capital_fx,
             use_imports_m=use_fx,
             household_imports_m=cleared,
+            service_import_order_m=service_order,
+            equipment_gap_m=missing,
+            essential_gap_m=ordinary
+            - cleared
+            - local_order
+            - r.get("source_household_saving_m", 0)
+            + service_order
+            - service_fx
+            + missing,
             service_imports_m=service_fx,
             other_investment_m=other,
             sales_investment_m=extra,
@@ -909,7 +1132,10 @@ class Settlement:
             blocked_m=ordinary - local_order + service_order + missing if self.strict else 0,
             household_order_m=ordinary,
             local_order_m=local_order,
-            household_unmet_m=ordinary - cleared - local_order,
+            household_unmet_m=ordinary
+            - cleared
+            - local_order
+            - r.get("source_household_saving_m", 0),
             substitution_m=repair,
             replaced_m=replacement,
             digital_exports_m=f["digital_exports"] / 12,
@@ -918,7 +1144,8 @@ class Settlement:
             private_use_m=purchases,
             public_use_m=public,
             goods_and_services_va_m=va,
-            domestic_capacity_m=self.plant,
+            domestic_capacity_m=self.plant - missing_shifts,
+            unstaffed_capacity_m=missing_shifts,
             home_delivered_m=home,
             idle_m=idle,
             venture_reallocated_m=displacement,
@@ -938,7 +1165,11 @@ class Settlement:
             direct_service_m=direct,
             missed_service_m=self.service_target - direct,
             contract_paid_m=plan["contract"] / 12,
-            offered_jobs=self.offers,
+            offered_jobs=offered,
+            conventional_jobs=self.offers,
+            labour_dispatch=int(self.production is not None),
+            task_upkeep_m=self.operating_cost,
+            task_imports_m=self.operating_fx,
             accepted_jobs=public_posts + willing,
             paid_jobs=paid_posts,
             restart_m=restart,
@@ -948,7 +1179,7 @@ class Settlement:
             government_residual=balances["central"],
             credit_residual=s["loans"] - loans - cash.advance + cash.repayment,
             goods_residual=va + imports - purchases - public - investment - exports,
-            fx_residual=s["fx"] - cash.fx + imports - exports,
+            fx_residual=s["fx"] - cash.fx + imports - exports - financing,
         )
         self.firm_cash += balances["firms"]
         require(self.firm_cash >= -1e-6, "producer liquidity exhausted")
@@ -957,6 +1188,8 @@ class Settlement:
         return r, ledger
 
     def close(self, y, activities, uses):
+        if self.production:
+            self.contracts.close(y)
         self.issuer.close_year(
             y["tooling_bn"] - y["plant_paid_bn"], y["domestic_capacity_bn"], uses
         )
@@ -1014,11 +1247,13 @@ class Settlement:
                 released += saved - returns
                 m["reserves_m"] += released
                 m["firm_cash_m"] += released
-                m["foreign_returns_m"] = returns
+                m["foreign_returns_m"] += returns
                 m["firm_cash_change_m"] += saved - returns
                 entries["foreign returns"] = ("firms", "external", returns)
             self.state["fx"] += released
             self.firm_cash += released
+        y["foreign_returns_bn"] += y.get("city_returns_bn", 0)
+        external.separate(y, [m for m, _ in self.months])
         y.update(producer_cash_bn=self.firm_cash / 1000)
         y.update(
             activity_queue_m=sum(v["capacity_queue_m"] for v in activities.values()),

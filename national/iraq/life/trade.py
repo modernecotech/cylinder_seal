@@ -237,9 +237,7 @@ class Trade:
             self.previous[k] = sold
         return flows
 
-    def invest(
-        self, t, flows, funds, trial, coverage, *, net_priority=False, collection=1, take_up=1
-    ):
+    def invest(self, t, flows, funds, trial, coverage, *, net_priority=False, collection=1):
         p = self.p
         asks = {}
         score = {}
@@ -274,7 +272,7 @@ class Trade:
                     - selling_cost(prospect, 1, 1)
                 )
                 score[k] = margin / s["capital"]
-                if not v["input_permission"] or not take_up or margin <= 0:
+                if not v["input_permission"] or not v.get("work_coverage", 1) or margin <= 0:
                     asks[k] = 0
             v["net_fx_per_capital"] = score[k] if net_priority and asks[k] else None
             v["requested_bn"] = asks[k]

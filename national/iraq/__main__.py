@@ -30,7 +30,7 @@ def main(args=None):
         "--economy",
         action="store_true",
         default=None,
-        help="trace national uses, industries, foreign costs and matched monthly services",
+        help="run Iraqi sourcing with industrial credit, or supply a comparison with --terms",
     )
     parser.add_argument(
         "--population", choices=life.PATHS, help="population and household path for --economy"
@@ -79,13 +79,18 @@ def main(args=None):
         if a.purpose or a.rail is not None or a.year == 2051:
             parser.error("use --programme-study for 2051 or an independent rail order")
         try:
-            terms = json.loads(a.terms.read_text()) if a.terms else {}
+            # Explicit terms fully specify a replay. Independent plan comparisons
+            # keep their own service and income rules, including continuation.
+            if a.terms:
+                terms = json.loads(a.terms.read_text(encoding="utf-8"))
+            else:
+                terms = life.default_terms() if a.plan in (None, "integrated") else {}
             if not isinstance(terms, dict):
                 parser.error("expected a national terms object")
             for key in ("population", "plan", "future", "rights", "ownership", "automation"):
                 if getattr(a, key) is not None:
                     terms[key] = getattr(a, key)
-            result = life.compare(**terms)
+            result = life.replay(**terms)
         except (OSError, ValueError, TypeError, KeyError) as e:
             parser.error(str(e))
         if a.out:

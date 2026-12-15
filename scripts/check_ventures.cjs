@@ -143,8 +143,50 @@ const { chromium } = require("playwright"),
       save: 50,
     });
     await p.goto(pathToFileURL(resolve(directory, "index.html")).href, { timeout: 60000 });
+    async function checkOpening() {
+      assert.equal(await p.inputValue("#economicCase"), "makeBuild");
+      const [download] = await Promise.all([p.waitForEvent("download"), p.click("#downloadInputs")]);
+      const { readFileSync } = require("node:fs");
+      const expected = JSON.parse(readFileSync(resolve(__dirname, "../national/iraq/life/sourcing.json")));
+      assert.deepEqual(JSON.parse(readFileSync(await download.path())), expected);
+    }
+    await checkOpening();
+    assert.match(await p.innerText("#growthRate"), /13\.38%/);
+    assert.match(await p.innerText("#procurementCases .selected"), /2,185\.12bn/);
     for (const width of [320, 390, 800, 1280]) {
       await p.setViewportSize({ width, height: 910 });
+      await p.click('#growthCases [data-growth="autonomy"]');
+      assert.match(await p.innerText("#growthRate"), /10\.64%/);
+      assert.match(await p.innerText("#gridPower"), /119\.95 GW/);
+      assert.equal(await p.locator("#workDetail tr").count(), 12);
+      assert.equal(await p.locator("#families option").count(), 12);
+      await p.selectOption("#families", "learning");
+      assert.ok((await p.locator("#services tr").count()) > 0);
+      await p.click('#growthCases [data-growth="allTasks"]');
+      assert.match(await p.innerText("#growthRate"), /10\.67%/);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+      await p.fill("#lifeYear", "2027");
+      assert.match(await p.innerText("#gridPower"), /43\.88 GW/);
+      await p.fill("#lifeYear", "2050");
+      await p.click('#creditCases [data-credit="hybrid"]');
+      assert.equal(await p.locator("#creditCases tr").count(), 11);
+      assert.match(await p.innerText("#creditCases .selected"), /64\.51bn/);
+      assert.equal(await p.locator("#cashTrend polyline").count(), 2);
+      assert.match(await p.innerText("#exposure"), /33/);
+      await p.fill("#lifeYear", "2031");
+      assert.match(await p.innerText("#fxFlows"), /41\.98bn/);
+      assert.match(await p.innerText("#foreignDebt"), /64\.16bn/);
+      await p.fill("#lifeYear", "2050");
+      await p.click('#procurementCases [data-credit="makeBuild"]');
+      assert.match(await p.innerText("#localSupply"), /100\.0%/);
+      assert.match(await p.innerText("#residualFX"), /564\.63bn/);
+      assert.equal(await p.locator("#procurementCases tr").count(), 4);
+      await p.fill("#lifeYear", "2033");
+      assert.match(await p.innerText("#localSupply"), /52\.1%/);
+      await p.fill("#lifeYear", "2050");
+      await p.click('#creditCases [data-credit="oilBridge"]');
+      assert.match(await p.innerText("#cashLegend"), /lower oil price/);
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
       await p.click('[data-rule="transition"]');
       assert.equal(await p.innerText("#guarantee"), "100,000");
       assert.match(await p.innerText("#prices"), /76,186 IQD/);
@@ -189,6 +231,7 @@ const { chromium } = require("playwright"),
     await p.fill("#lifeYear", "2030");
     const selected = await p.innerText("#guarantee");
     await p.goto(pathToFileURL(resolve(directory, "full.html")).href, { timeout: 60000 });
+    await checkOpening();
     await p.selectOption("#populationCase", "flat");
     await p.selectOption("#economicCase", "lease");
     await p.fill("#lifeYear", "2030");
@@ -209,7 +252,7 @@ const { chromium } = require("playwright"),
     assert.deepEqual(errors, []);
     console.log(
       test.n +
-        " calculator cases, four viewport widths, national scenarios and both terms downloads passed.",
+        " calculator cases, four viewport widths, national scenarios and terms downloads passed.",
     );
   } finally {
     await b.close();

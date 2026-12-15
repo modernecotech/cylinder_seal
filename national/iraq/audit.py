@@ -127,6 +127,7 @@ def verify_domestic(row, previous):
         + n("new_sales_bn")
         + n("repeat_sales_bn")
         + float(row.get("programme_exports_bn") or 0)
+        + float(row.get("city_exports_bn") or 0)
         + float(row.get("venture_exports_bn") or 0),
     )
     check("retained", n("net_exports_bn"), n("exports_bn") - n("inputs_bn") - n("fees_bn"))
@@ -154,6 +155,9 @@ def verify_domestic(row, previous):
         n("investment_bn"),
         programme
         + float(row.get("venture_capital_bn") or 0)
+        + float(row.get("grid_capital_bn") or 0)
+        + float(row.get("industrial_order_bn") or 0)
+        + float(row.get("city_equity_bn") or 0)
         + sum(
             n(k)
             for k in (
@@ -169,7 +173,14 @@ def verify_domestic(row, previous):
         "renewal",
         n("renewal_paid_bn"),
         min(
-            max(0, n("investment_bn") - programme - float(row.get("venture_capital_bn") or 0)),
+            max(
+                0,
+                n("investment_bn")
+                - programme
+                - float(row.get("venture_capital_bn") or 0)
+                - float(row.get("industrial_order_bn") or 0)
+                - float(row.get("city_equity_bn") or 0),
+            ),
             n("upkeep_bn"),
         ),
     )
@@ -181,7 +192,11 @@ def verify_domestic(row, previous):
         check(
             "currency",
             n("closing_fx_bn"),
-            before("closing_fx_bn") + receipts - n("imports_bn") - n("foreign_returns_bn"),
+            before("closing_fx_bn")
+            + receipts
+            - n("imports_bn")
+            - n("foreign_returns_bn")
+            + float(row.get("net_financing_bn") or 0),
         )
         check(
             "homes",
@@ -355,11 +370,339 @@ def verify_allocation(row, annual, settings, policy):
         raise ValueError("Works exceed funds after supplier investment")
 
 
+def verify_external(y, months, terms, prior):
+    """Rebuild domestic use, external cash, and each construction cohort's debt schedule."""
+    from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS, CREDIT_FIELDS
+
+    year = int(y["year"])
+
+    def previous(field):
+        return _number(prior[year - 1], field) if year > 2027 else 0
+
+    debt = previous("bridge_debt_bn") * 1000
+    owed = previous("bridge_interest_arrears_bn") * 1000
+    arrears = previous("bridge_principal_arrears_bn") * 1000
+    remaining = previous("bridge_unused_bn") * 1000
+    opened = scheduled = request = 0
+    if terms:
+        if year == 2027:
+            remaining = terms["line_bn"] * 1000
+        index = year - terms["start"]
+        if 0 <= index < len(terms["orders_bn"]):
+            request = terms["orders_bn"][index] * 1000 / 12
+        cohort = year - terms["build_years"]
+        if cohort in prior:
+            opened = _number(prior[cohort], "industrial_order_bn")
+        scheduled = (
+            sum(
+                _number(r, "bridge_draw_bn")
+                for k, r in prior.items()
+                if cohort - terms["term"] < k <= cohort
+            )
+            * 1000
+            / (12 * terms["term"])
+        )
+    equal("commissioned industrial works", _number(y, "industrial_opened_bn"), opened)
+    equal(
+        "works in progress",
+        _number(y, "industrial_pipeline_bn"),
+        previous("industrial_pipeline_bn") + _number(y, "industrial_order_bn") - opened,
+    )
+    for m in months:
+
+        def n(k):
+            return _number(m, k)
+
+        equal(
+            "household imports",
+            n("consumer_imports_m"),
+            n("equipment_imports_m") + n("household_imports_m"),
+        )
+        equal(
+            "local purchases", n("local_household_m"), n("private_use_m") - n("consumer_imports_m")
+        )
+        equal(
+            "local public provision",
+            n("local_public_m"),
+            n("public_use_m") - n("service_imports_m"),
+        )
+        equal(
+            "local investment", n("local_investment_m"), n("investment_m") - n("capital_imports_m")
+        )
+        equal(
+            "domestic production",
+            n("domestic_value_m"),
+            n("local_household_m")
+            + n("local_public_m")
+            + n("local_investment_m")
+            - n("operating_imports_m"),
+        )
+        equal(
+            "cash earned",
+            n("net_export_fx_m"),
+            n("exports_m") - n("oil_cost_m") - n("imported_inputs_m") - n("fees_m"),
+        )
+        equal(
+            "production split",
+            n("goods_and_services_va_m"),
+            n("domestic_value_m") + n("net_export_fx_m"),
+        )
+        equal(
+            "unfilled needs",
+            n("essential_gap_m"),
+            n("household_unmet_m")
+            + n("service_import_order_m")
+            - n("service_imports_m")
+            + n("equipment_gap_m"),
+        )
+        if not terms:
+            if any(abs(float(m.get(k, 0))) > 1e-6 for k in CREDIT_FIELDS):
+                raise ValueError("Unexpected industrial financing")
+            equal("unfunded receipt", n("net_financing_m"), float(m.get("city_equity_m", 0)))
+            continue
+        if any(n(k) < -1e-6 for k in CREDIT_FIELDS):
+            raise ValueError("Negative industrial ledger")
+        equal("orders requested", n("industrial_requested_m"), request)
+        order = n("industrial_order_m")
+        equal("orders accounted", order + n("industrial_deferred_m"), request)
+        invoice = n("industrial_imports_m")
+        equal("invoice", invoice, order * terms["import_share"])
+        equal(
+            "capital invoices",
+            n("capital_imports_m")
+            + float(m.get("local_capital_saving_m", 0))
+            + float(m.get("source_machine_saving_m", 0)),
+            n("machinery_m")
+            + invoice
+            + n("other_investment_m") * n("machinery_share")
+            + float(m.get("city_build_imports_m", 0)),
+        )
+        equal("opening debt", n("bridge_open_m"), debt)
+        equal("principal schedule", n("bridge_scheduled_m"), scheduled)
+        interest = debt * terms["rate"] / 12
+        equal("interest due", n("bridge_interest_due_m"), interest)
+        paid = n("bridge_principal_m")
+        cost = n("bridge_interest_m")
+        owed += interest - cost
+        arrears += scheduled - paid
+        equal("overdue principal", n("bridge_principal_arrears_m"), arrears)
+        equal("unpaid interest", n("bridge_interest_arrears_m"), owed)
+        if min(debt - paid, owed, arrears) < -1e-6 or (owed > 1e-6 and paid > 1e-6):
+            raise ValueError("Unscheduled debt payment")
+        cover = n("industrial_cover_m")
+        own = n("industrial_available_m")
+        if not _number(y, "local_input_saving_bn"):
+            protected = n("protected_m") + float(m.get("source_export_saving_m", 0))
+            equal(
+                "import cover",
+                cover,
+                terms["cover_months"]
+                * (protected + n("household_order_m") + n("service_import_order_m")),
+            )
+            receipts = n("exports_m") - n("venture_exports_m") - float(m.get("city_exports_m", 0))
+            normal = (
+                n("other_investment_m")
+                - n("sales_investment_m")
+                + n("venture_reallocated_m")
+                - float(m.get("source_extra_capital_m", 0))
+            )
+            cash = (
+                n("opening_fx_m")
+                + receipts
+                - protected
+                - max(0, protected - receipts) * (12 - int(m["month"]))
+            )
+            equal(
+                "available FX before loan",
+                own,
+                max(
+                    0,
+                    cash
+                    - n("service_imports_m")
+                    - n("household_imports_m")
+                    - float(m.get("source_household_saving_m", 0))
+                    - paid
+                    - cost
+                    - normal * n("machinery_share"),
+                ),
+            )
+        draw = n("bridge_draw_m")
+        equal("equipment credit", draw, min(remaining, max(0, invoice - max(0, own - cover))))
+        if invoice > own + draw + 1e-6 or draw > invoice + 1e-6:
+            raise ValueError("Unfunded machinery order")
+        debt += draw - paid
+        remaining -= draw
+        equal("line balance", n("bridge_unused_m"), remaining)
+        equal("principal", n("bridge_debt_m"), debt)
+        equal(
+            "cash financing",
+            n("net_financing_m"),
+            draw - paid - cost + float(m.get("city_equity_m", 0)),
+        )
+    equal(
+        "minimum foreign cash",
+        _number(y, "minimum_fx_bn"),
+        min(_number(m, "reserves_m") for m in months) / 1000,
+    )
+    equal(
+        "empty cash months",
+        _number(y, "empty_fx_months"),
+        sum(_number(m, "reserves_m") <= 1e-6 for m in months),
+    )
+    equal(
+        "net of external obligations",
+        _number(y, "net_reserves_bn"),
+        _number(y, "closing_fx_bn") - (debt + owed) / 1000,
+    )
+    equal("opening cash", _number(y, "opening_fx_bn"), _number(months[0], "opening_fx_m") / 1000)
+    for field in HOME_FLOWS + CREDIT_FLOWS:
+        equal(
+            field,
+            _number(y, field + "_bn"),
+            sum(float(m.get(field + "_m", 0)) for m in months) / 1000,
+        )
+    for field in CREDIT_STOCKS:
+        equal(field, _number(y, field + "_bn"), float(months[-1].get(field + "_m", 0)) / 1000)
+
+
+def verify_productivity(y, history, tasks, services, previous, prior_tasks):
+    """Reconcile installed equipment and the subset of public bills actually delivered."""
+    from math import fsum
+    from engine.technology.tasks import TASKS
+    from .life.services import contracts
+
+    def annual(name):
+        return _number(y, name)
+
+    def total(records, name):
+        return fsum(_number(r, name) for r in records)
+
+    def within(a, b, context):
+        if a < -1e-6 or a > b + max(1e-6, abs(b) * 1e-10):
+            raise ValueError(context)
+
+    if [r["task"] for r in tasks] != list(TASKS):
+        raise ValueError("Unexpected work schedule")
+    if [r["activity"] for r in services] != [r["id"] for r, _ in contracts()[1]]:
+        raise ValueError("Unexpected service schedule")
+    for r in tasks + services:
+        if r["year"] != y["year"]:
+            raise ValueError("Wrong year of service")
+    for i, r in enumerate(tasks):
+        last = prior_tasks[i] if prior_tasks else None
+        opening = _number(last, "installed_h") + _number(last, "orders_h") if last else 0
+        equal("installed work", _number(r, "installed_h") + _number(r, "retired_h"), opening)
+        within(
+            _number(r, "attempt_h"),
+            min(_number(r, "installed_h"), _number(r, "gross_h")),
+            "task overload",
+        )
+        equal(
+            "net time",
+            _number(r, "attempt_h"),
+            sum(_number(r, k) for k in ("saved_h", "review_h", "error_h")),
+        )
+    for field, key, factor in (
+        ("gross_h", "task_eligible_h", 1),
+        ("saved_h", "task_saved_h", 1),
+        ("capital_m", "task_capital_bn", 1000),
+        ("gwh", "task_gwh", 1),
+    ):
+        equal(field, total(tasks, field), annual(key) * factor)
+    equal(
+        "required work",
+        annual("task_work_h") - annual("task_saved_h") + annual("task_support_h"),
+        annual("required_work_h"),
+    )
+    within(annual("task_setup_h"), annual("task_build_pool_h"), "unpaid installation")
+    equal(
+        "machinery",
+        annual("automation_bn"),
+        sum(annual(k) for k in ("task_capital_bn", "food_tools_bn", "retrofit_bn")),
+    )
+    within(
+        annual("task_grid_imports_bn"),
+        annual("grid_capital_bn") + annual("task_capital_bn"),
+        "capital imports",
+    )
+    within(annual("grid_started_mw"), annual("grid_requested_mw"), "grid overbuild")
+
+    def prior(name):
+        return _number(previous, name) if previous else 0
+
+    equal(
+        "running grid",
+        annual("grid_online_mw") + annual("grid_retired_mw"),
+        prior("grid_online_mw") + prior("grid_completed_mw"),
+    )
+    equal(
+        "grid under construction",
+        annual("grid_pipeline_mw") + annual("grid_completed_mw"),
+        prior("grid_pipeline_mw") + annual("grid_started_mw"),
+    )
+    for name in ("task_grid_gwh", "task_gwh", "task_build_gwh", "task_water_mm3"):
+        equal(name, annual(name), total(history, name))
+    equal("upkeep", annual("task_grid_upkeep_bn") * 1000, total(history, "task_upkeep_m"))
+    equal(
+        "operating imports",
+        annual("task_grid_service_fx_bn") * 1000,
+        total(history, "task_imports_m"),
+    )
+    for r in services:
+        within(_number(r, "delivered"), _number(r, "ordered"), "excess service delivery")
+        within(_number(r, "imports_m"), _number(r, "cost_m"), "unfunded service imports")
+    for m in history:
+        equal("service benefit", _number(m, "direct_service_m"), _number(m, "contract_cost_m"))
+    for line, month, year, factor in (
+        ("cost_m", "cost_m", "cost_bn", 1000),
+        ("imports_m", "fx_m", "fx_bn", 1000),
+        ("paid_h", "paid_h", "paid_h", 1),
+        ("voluntary_h", "voluntary_h", "voluntary_h", 1),
+        ("power_gwh", "gwh", "gwh", 1),
+        ("water_mm3", "mm3", "mm3", 1),
+    ):
+        value = total(services, line)
+        equal(line, value, total(history, "contract_" + month))
+        equal(year, value, annual("contract_" + year) * factor)
+
+
+def verify_schedules(folder, base, rows, months, compact, expected):
+    from itertools import groupby
+    from .overview import WORK_FIELDS, SERVICE_FIELDS, detail
+
+    def groups(file):
+        for key, lines in groupby(_read(folder, file), key=lambda r: tuple(r[k] for k in base)):
+            yield key, list(lines)
+
+    seen = {}
+    last = {}
+    for (key, tasks), (other, services) in zip(
+        groups("automation.csv"), groups("services.csv"), strict=True
+    ):
+        if key != other or key in seen:
+            raise ValueError("Unmatched schedule")
+        seen[key] = None
+        path, case, year = key
+        previous = rows[path, case, str(int(year) - 1)] if year != "2027" else None
+        history = [months[(*key, str(m))] for m in range(1, 13)]
+        verify_productivity(rows[key], history, tasks, services, previous, last.get(key[:2]))
+        last[key[:2]] = tasks
+        for label, lines, fields in (
+            ("tasks", tasks, WORK_FIELDS),
+            ("services", services, SERVICE_FIELDS),
+        ):
+            if compact[label]["/".join(key)] != [detail(r, fields) for r in lines]:
+                raise ValueError("Overview differs from " + label)
+    _expected(seen, expected, "technology schedules")
+    return len(seen)
+
+
 def audit(folder):
     """Re-open the generated files. Detect missing cases as well as bad arithmetic."""
     from . import DESIGN, PLANS, FUTURES, possibilities
     from .life.catalogue import PATHS
-    from .life.publish import TESTS, FIELDS, OPTIONS
+    from .life import DEFAULT_CASE, default_terms
+    from .life.publish import TESTS, FIELDS, OPTIONS, AUTOMATION
     from .life.ventures import Terms
     from .report import SHARES, RIGHTS
 
@@ -389,7 +732,7 @@ def audit(folder):
     _expected(cases, product(PATHS), "dashboard")
     for (path,), case in cases.items():
         for year, r in zip(years, case["years"], strict=True):
-            original = rows[path, "transition", year]
+            original = rows[path, DEFAULT_CASE, year]
             for field in FIELDS:
                 if r[field] is None and original[field] == "":
                     continue
@@ -413,10 +756,17 @@ def audit(folder):
     compact = json.loads(
         page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
     )
+    if compact.get("default_case") != DEFAULT_CASE:
+        raise ValueError("Wrong opening economic case")
+    opening_terms = compact["cases"][DEFAULT_CASE].copy()
+    opening_terms.pop("label")
+    if dict(population="fall1", **opening_terms) != default_terms():
+        raise ValueError("Reader and national command use different opening terms")
     if compact["keys"] != DOMESTIC + PROGRAMME:
         raise ValueError("Overview columns changed")
     if compact["categories"] != items:
         raise ValueError("Overview household categories changed")
+    learning = {}
     for (path, experiment, year), r in matched.items():
         if compact["paths"][path + "/" + experiment][int(year) - 2027] != vector(
             rows[path, experiment, year], r
@@ -447,6 +797,20 @@ def audit(folder):
             plans[path, experiment],
             OPTIONS.get(experiment, {}).get("policy", {}),
         )
+        sourcing = OPTIONS.get(experiment, {}).get("policy", {}).get("sourcing")
+        if sourcing:
+            learning[path, experiment] = verify_sourcing(
+                rows[path, experiment, year],
+                history,
+                sourcing,
+                *learning.get((path, experiment), (0, 0)),
+            )
+        verify_external(
+            rows[path, experiment, year],
+            history,
+            OPTIONS.get(experiment, {}).get("policy", {}).get("industry"),
+            {i: rows[path, experiment, str(i)] for i in range(2027, int(year))},
+        )
         previous = matched.get((path, experiment, str(int(year) - 1)), {})
         opening = rows[path, experiment, str(int(year) - 1)]
         verify_settlement(
@@ -476,6 +840,9 @@ def audit(folder):
         equal("funding", float(r["service_funded"]), min(paid / target, 1))
         equal("unfunded", float(r["service_unfunded_m"]), max(0, target - paid))
 
+    schedules = verify_schedules(
+        folder, base, rows, months, compact, product(PATHS, AUTOMATION, years[1:])
+    )
     seasons = list(_read(folder, "ventures.csv"))
     venture_cases = [k for k, v in OPTIONS.items() if "ventures" in v]
     portfolios = defaultdict(list)
@@ -560,6 +927,8 @@ def audit(folder):
         "matched.csv",
         "settlements.csv",
         "household_orders.csv",
+        "automation.csv",
+        "services.csv",
         "national.json",
     ):
         if sha256((folder / file).read_bytes()).hexdigest() != manifest[file]:
@@ -569,6 +938,7 @@ def audit(folder):
         price_views=len(views),
         programme_years=len(expected),
         infeasible_cases=len(failed),
+        technology_years=schedules,
         matched_years=len(matched),
         settled_months=len(months),
         household_orders=len(deliveries),
@@ -592,7 +962,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         equal(
             "monthly household inputs",
             n("household_order_m"),
-            n("household_imports_m") + n("household_unmet_m") + n("local_order_m"),
+            n("household_imports_m")
+            + n("household_unmet_m")
+            + n("local_order_m")
+            + float(m.get("source_household_saving_m", 0)),
         )
         equal("unit saving", n("food_cost_gain_m"), n("automated_m") * 0.10)
         if (
@@ -616,7 +989,12 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         if not n("private_earnings_m") + n("salary_m") and n("paid_jobs"):
             raise ValueError("Paid employment without payroll")
         equal("opening reserves", n("opening_fx_m"), fx)
-        fx += n("exports_m") - n("imports_m") - n("foreign_returns_m")
+        fx += (
+            n("exports_m")
+            - n("imports_m")
+            - n("foreign_returns_m")
+            + float(m.get("net_financing_m", 0))
+        )
         equal("foreign balance", n("reserves_m"), fx)
         equal(
             "oil allocation",
@@ -644,10 +1022,13 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         equal("surplus for retirement", n("retirement_room_m"), room)
         equal("opening tracked savings", saved, n("tracked_open_m"))
         equal("opening retail price", price, n("retail_price"))
+        # The task plan has already removed plant with missing shifts. Check
+        # payroll against accepted work only, without rationing it twice.
+        staff = n("accepted_jobs") if float(m.get("labour_dispatch", 0)) else n("offered_jobs")
         equal(
             "staff capacity",
             n("staff_capacity"),
-            min(1, n("paid_jobs") / n("offered_jobs")) if n("offered_jobs") else 0,
+            min(1, n("paid_jobs") / staff) if staff else 0,
         )
         if n("responsive") not in (0, 1) or not 0 <= n("ready_fraction") <= 1:
             raise ValueError("Invalid monetary rule or supply")
@@ -728,7 +1109,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 n("venture_running_m")
                 + n("venture_capital_m")
                 - (1 - kit) * n("venture_reallocated_m"),
-                n("capital_imports_m") + float(m.get("local_capital_saving_m", 0)) - extra * kit,
+                n("capital_imports_m")
+                + float(m.get("local_capital_saving_m", 0))
+                + float(m.get("source_machine_saving_m", 0))
+                - extra * kit,
                 rate * n("additional_local_m") / (1 - rate * (1 - kit)) - extra,
             )
             < -1e-6
@@ -741,6 +1125,9 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             * n("ready_fraction")
             * (
                 n("idle_m")
+                + float(m.get("source_saved_m", 0))
+                + float(m.get("source_extra_capital_m", 0)) * (1 - kit)
+                + float(m.get("city_suppliers_m", 0))
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
@@ -768,6 +1155,9 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 n("ready_local_m") - n("additional_local_m"),
                 n("private_use_m") - n("home_delivered_m"),
                 n("idle_m")
+                + float(m.get("source_saved_m", 0))
+                + float(m.get("source_extra_capital_m", 0)) * (1 - kit)
+                + float(m.get("city_suppliers_m", 0))
                 + n("venture_running_m")
                 + n("venture_capital_m")
                 + n("additional_local_m")
@@ -796,6 +1186,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             "local capacity",
             n("domestic_capacity_m"),
             n("idle_m")
+            + float(m.get("city_suppliers_m", 0))
+            + float(m.get("source_export_saving_m", 0))
+            + float(m.get("source_household_saving_m", 0))
+            - float(m.get("city_builders_m", 0))
             + n("venture_running_m")
             + n("home_delivered_m")
             + n("public_use_m")
@@ -927,13 +1321,49 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "source_machines_m" in result["monthly"][0]:
+        transfers.update(
+            {
+                "Iraqi machinery": ("builders", "firms", "source_machines_m"),
+                "raw materials for local orders": ("firms", "external", "source_raw_m"),
+                "specialist components for local orders": (
+                    "firms",
+                    "external",
+                    "source_advanced_m",
+                ),
+            }
+        )
+    if "city_equity_m" in result["monthly"][0]:
+        transfers.update(
+            {
+                "city equity": ("external", "city", "city_equity_m"),
+                "city customers": ("external", "city", "city_exports_m"),
+                "city imported equipment": ("city", "external", "city_build_imports_m"),
+                "city imported supplies": ("city", "external", "city_service_imports_m"),
+                "city remittances": ("city", "external", "city_returns_m"),
+                "city construction": ("city", "firms", "city_builders_m"),
+                "city produce": ("city", "firms", "city_produce_m"),
+                "city services": ("city", "firms", "city_services_m"),
+                "city upkeep": ("city", "firms", "city_upkeep_m"),
+            }
+        )
+    if "bridge_draw_m" in result["monthly"][0]:
+        transfers.update(
+            {
+                "foreign equipment credit": ("external", "firms", "bridge_draw_m"),
+                "foreign loan principal": ("firms", "external", "bridge_principal_m"),
+                "foreign loan interest": ("firms", "external", "bridge_interest_m"),
+                "industrial order": ("firms", "builders", "industrial_order_m"),
+                "industrial machinery": ("builders", "external", "industrial_imports_m"),
+            }
+        )
     batches = {}
     for t in result["transactions"]:
         if t["item"] in transfers:
             sender, recipient, field = transfers[t["item"]]
             key = (t["year"], t["month"], field)
             if key in batches or (sender, recipient) != (t["payer"], t["recipient"]):
-                raise ValueError("Repeated or misdirected IQD settlement")
+                raise ValueError("Repeated or misdirected settlement")
             batches[key] = t["usd_m"]
         if t["transaction_id"] in ids:
             raise ValueError("Repeated payment")
@@ -1005,6 +1435,7 @@ def verify_wallets(result, rate):
         equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"])
         equal("Treasury postings", balances["central"], 0)
         equal("household postings", balances["households"], m["household_cash_change_m"])
+        equal("city postings", balances["city"], 0)
         equal("builder postings", balances["builders"], 0)
         venture_balance += sum(v for k, v in balances.items() if k.startswith("venture "))
         equal("posted venture accounts", venture_balance, m["venture_reserve_m"])
@@ -1199,3 +1630,152 @@ def verify_claims(result, rate):
         )
         equal("salary missed", flows[when, "salary"], m["salary_gap_m"])
         equal("prior payroll", flows[when, "salary_paid"], m["salary_catchup_m"])
+
+
+def verify_city(months, terms):
+    """Reconstruct funded assets and the separate source of each foreign inflow."""
+    from .life.free_city import FLOWS
+
+    airport = sites = homes = stored = cost = 0
+    for row in months:
+
+        def n(k):
+            return _number(row, "city_" + k + "_m")
+
+        if int(row["month"]) == 1:
+            opened = int(airport >= terms["airport_m"] - 1e-8)
+            active = sites if opened else 0
+        equal("airport commissioned", _number(row, "city_open"), opened)
+        equal("available business sites", _number(row, "city_active"), active)
+        if (
+            min(n(k) for k in FLOWS) < -1e-7
+            or n("payroll") > _number(row, "private_earnings_m") + 1e-6
+        ):
+            raise ValueError("Unfunded city supplier")
+        capacity = terms["storage_mm3"] if cost >= terms["storage_cost_m"] - 1e-8 else 0
+        stored += _number(row, "city_withdrawal_mm3") - _number(row, "city_mm3")
+        equal("city water", _number(row, "city_stored_mm3"), stored)
+        cost += n("storage")
+        if stored < -1e-7 or stored > capacity + 1e-7 or cost > terms["storage_cost_m"] + 1e-7:
+            raise ValueError("Unfunded water storage")
+        airport += n("airport")
+        homes += n("homes") * 1e6 / terms["home_usd"]
+        sites += n("premises") * 1e6 / terms["premises_usd"]
+        equal("funded units", _number(row, "city_units"), homes)
+        equal("funded sites", _number(row, "city_sites"), sites)
+        if airport > terms["airport_m"] + 1e-6 or (not active and n("exports")):
+            raise ValueError("Invalid airport or service sale")
+        equal(
+            "construction equity",
+            n("equity"),
+            n("homes") + n("premises") + n("airport") + n("storage"),
+        )
+        equal("imported cost", n("build_imports"), n("equity") * terms["build_import_share"])
+        equal("construction payment", n("builders"), n("equity") - n("build_imports"))
+        equal("external customers", n("exports"), n("visitors") + n("business"))
+        equal(
+            "airport running costs", n("upkeep"), terms["upkeep_m_year"] / 12 if n("exports") else 0
+        )
+        equal(
+            "local variable invoices",
+            n("services") + n("produce"),
+            n("exports") * terms["local_variable_share"],
+        )
+        equal(
+            "produce orders", n("produce"), (n("services") + n("produce")) * terms["produce_share"]
+        )
+        if (
+            n("visitors")
+            > min(terms["seats_per_year"], active * terms["arrivals_per_firm"])
+            * terms["visitor_usd"]
+            / 12e6
+            + 1e-6
+            or n("business") > active * terms["overseas_usd_per_firm"] / 12e6 + 1e-6
+        ):
+            raise ValueError("Excess overseas sales")
+        equal(
+            "operating imports", n("service_imports"), n("exports") * terms["service_import_share"]
+        )
+        equal(
+            "service fees",
+            n("exports"),
+            n("service_imports") + n("returns") + n("upkeep") + n("services") + n("produce"),
+        )
+        equal(
+            "Iraqi suppliers",
+            n("suppliers"),
+            n("builders") + n("upkeep") + n("services") + n("produce"),
+        )
+        equal("payroll within invoices", n("payroll"), n("suppliers") * terms["payroll_share"])
+        equal("city GDP", n("value"), n("builders") + n("exports") - n("service_imports"))
+        equal("city FX", n("net_fx"), n("value") - n("returns"))
+        for key in ("gwh", "mm3"):
+            equal(key, _number(row, "city_" + key), n("suppliers") * terms[key + "_per_local_m"])
+
+
+def verify_sourcing(y, months, terms, experience, sales):
+    """Check installation, qualification, remaining foreign content and annual learning."""
+    from .life.sourcing import FLOWS, ORDERS
+
+    scale = (1 + experience / terms["experience_bn"]) ** terms["elasticity"]
+    equal("sourcing experience", _number(y, "source_experience_bn"), experience)
+    equal("sourcing productivity", _number(y, "source_factor"), scale)
+    local = 1 - terms["raw_share"] - terms["advanced_share"]
+    for m in months:
+
+        def n(k):
+            return _number(m, k)
+
+        def source(k):
+            return n("source_" + k + "_m")
+
+        equal("supplier turnover", n("source_prior_sales_m"), sales)
+        equal("tool productivity", n("source_factor"), scale)
+        equal(
+            "qualified suppliers",
+            source("qualified"),
+            max(0, _number(y, "supplier_bn") * 1000 / 12 * scale - n("replaced_m")),
+        )
+        for k in ORDERS:
+            if source(k) > source(k + "_orders") + 1e-6:
+                raise ValueError("Domestic delivery exceeded " + k + " orders")
+        if (
+            min(source(k) for k in FLOWS) < -1e-6
+            or source("delivered") > source("qualified") + 1e-6
+        ):
+            raise ValueError("Unqualified or negative local supply")
+        equal(
+            "equipment orders",
+            source("machines_orders"),
+            n("other_investment_m") * n("machinery_share"),
+        )
+        equal(
+            "equipment on extra projects",
+            source("spare"),
+            n("idle_m") + source("saved") + (1 - n("machinery_share")) * source("extra_capital"),
+        )
+        equal("supplier deliveries", source("delivered"), sum(source(k) for k in ORDERS))
+        for k in ("raw", "advanced"):
+            equal(k + " imports", source(k), source("delivered") * terms[k + "_share"])
+        equal("local content", source("saved"), source("delivered") * local)
+        equal("machinery bill", source("machine_saving"), source("machines") * local)
+        equal("consumer bill", source("household_saving"), source("household") * local)
+        equal(
+            "export bill", source("export_saving"), (source("factory") + source("business")) * local
+        )
+        if source("raw") + source("advanced") > n("imports_m") + 1e-6:
+            raise ValueError("Unpaid foreign content")
+        sales = source("saved")
+    for key in FLOWS:
+        equal(
+            key,
+            _number(y, "source_" + key + "_bn"),
+            sum(_number(m, "source_" + key + "_m") for m in months) / 1000,
+        )
+    return (
+        experience
+        + _number(y, "source_factory_exports_bn")
+        + _number(y, "source_machines_bn")
+        + _number(y, "source_household_bn"),
+        sales,
+    )

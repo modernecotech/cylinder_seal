@@ -6,7 +6,7 @@ import json
 from unittest import TestCase
 
 from iraq.audit import verify_ventures
-from iraq.life import compare
+from iraq.life import replay
 from iraq.life.catalogue import ATLAS, DATA, FORMATS, PRODUCTS
 from iraq.life.ventures import PILOTS, ROUTES, Portfolio, Terms
 
@@ -18,9 +18,9 @@ def total(data, field):
 class VentureSeasons(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.path = compare(**json.loads((DATA.parent / "pilots.json").read_bytes()))
+        cls.path = replay(**json.loads((DATA.parent / "pilots.json").read_bytes()))
         cls.seasons = cls.path["programme_ventures"]
-        cls.base = compare()
+        cls.base = replay()
 
     def test_register_resolves_live_catalogues(self):
         self.assertEqual(len(ROUTES), 14)
@@ -53,10 +53,10 @@ class VentureSeasons(TestCase):
         self.assertEqual(max(slots.values()), 2)
         self.assertTrue(any(r["reason"] == "Trial queue" for r in self.seasons))
         for case in (
-            compare(ventures={"slots": 0}),
-            compare(ventures={"trial_budget": 99999}),
-            compare(ventures={}, changes={"attend": 0}),
-            compare(ventures={}, policy={"imports": "strict"}),
+            replay(ventures={"slots": 0}),
+            replay(ventures={"trial_budget": 99999}),
+            replay(ventures={}, changes={"attend": 0}),
+            replay(ventures={}, policy={"imports": "strict"}),
         ):
             self.assertEqual(total(case, "trial"), 0)
             self.assertEqual(total(case, "exports"), 0)
@@ -80,11 +80,11 @@ class VentureSeasons(TestCase):
         self.assertEqual(before["products"], 2)
         self.assertEqual(total(self.path, "development"), 400000)
         self.assertEqual(total(self.path, "reuse"), 80000)
-        self.assertGreater(total(compare(ventures={"reuse": False}), "development"), 400000)
+        self.assertGreater(total(replay(ventures={"reuse": False}), "development"), 400000)
 
     def test_reinvest_and_renew_are_independent(self):
-        no_save = compare(ventures={"save": 0})
-        no_renew = compare(ventures={"renew": 0})
+        no_save = replay(ventures={"save": 0})
+        no_renew = replay(ventures={"renew": 0})
         self.assertGreater(total(self.path, "exports"), total(no_save, "exports"))
         self.assertGreater(total(no_save, "exports"), total(no_renew, "exports"))
         for case in (no_save, no_renew):
@@ -93,19 +93,19 @@ class VentureSeasons(TestCase):
         self.assertTrue(all(r["renewed"] == 0 for r in no_renew["programme_ventures"]))
 
     def test_no_buyers_still_pay_for_trials_and_support(self):
-        failed = compare(ventures={"wins": 0})
+        failed = replay(ventures={"wins": 0})
         self.assertEqual(total(failed, "exports"), 0)
         self.assertEqual(total(failed, "trial"), 300000)
         self.assertEqual(total(failed, "loss_funding"), 108000)
         self.assertEqual(total(failed, "creator"), 0)
         self.assertEqual(total(failed, "development"), 0)
         self.assertTrue(all(r["status"] == "failed" for r in failed["programme_ventures"][-3:]))
-        open_path = compare(ventures={"public_only": True})
+        open_path = replay(ventures={"public_only": True})
         self.assertEqual(total(open_path, "trial"), 300000)
         self.assertEqual(total(open_path, "loss_funding") + total(open_path, "exports"), 0)
 
     def test_study_spends_savings_without_sales_credit(self):
-        without = compare(ventures={"research": False})
+        without = replay(ventures={"research": False})
         self.assertGreater(total(self.path, "research"), 0)
         self.assertAlmostEqual(total(without, "exports"), total(self.path, "exports"))
         seen = set()
@@ -128,11 +128,11 @@ class VentureSeasons(TestCase):
             )
 
     def test_no_second_credit_for_displaced_money(self):
-        overlap = compare(ventures={"overlap": 100})
+        overlap = replay(ventures={"overlap": 100})
         self.assertGreater(total(overlap, "displaced"), 0)
         self.assertEqual(total(overlap, "exports"), 0)
         self.assertTrue(all(not m["venture_exports_m"] for m in overlap["programme_monthly"]))
-        self.assertEqual(self.base["trade"], compare(changes={"reachRights": 0})["trade"])
+        self.assertEqual(self.base["trade"], replay(changes={"reachRights": 0})["trade"])
 
     def test_cash_ledger_creator_income_and_tax(self):
         entries = {
@@ -172,7 +172,7 @@ class VentureSeasons(TestCase):
                 )
 
     def test_returns_and_uncollected_orders_do_not_renew(self):
-        bad = compare(
+        bad = replay(
             ventures={"teams": ["river"], "returns": 10},
             policy={"default_year": 2030, "collection": 0.5},
         )

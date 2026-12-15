@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+  <title id="title">How Iraq can pay for domestic purchases and industrial imports</title>
+  <desc id="desc">Residents order Iraqi goods and services. Verified additional deliveries create digital IQD for immediate purchase. Firms earn foreign currency from exports and use temporary foreign loans for imported machinery. Working equipment expands domestic supply. Export earnings service the debt.</desc>
+  <rect width="960" height="540" rx="16" fill="#f7faf9"/>
+  <rect x="18" y="18" width="453" height="401" rx="12" fill="#e0f2ed"/>
+  <rect x="489" y="18" width="453" height="401" rx="12" fill="#e6eef9"/>
+  <g font-weight="700" font-size="16">
+    <text x="43" y="55" fill="#006c63">01   /   DIGITAL IQD</text>
+    <text x="514" y="55" fill="#225594">02   /   FOREIGN CURRENCY</text>
+  </g>
+  <g fill="#102f44" font-size="27" font-weight="700">
+    <text x="43" y="92">What residents can buy</text>
+    <text x="514" y="92">What Iraq can import</text>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#006c63">
+      <path d="M45 148l21-18 21 18m-36-4v22h30v-22m-20 22v-14h10v14"/>
+      <path d="M44 242h44l-6 24H50zM53 242l9-15m17 15-9-15m-11 23v8m14-8v8"/>
+      <path d="M84 332H50a5 5 0 0 1 0-10h28v10m-33-5v31h39v-26M84 340H70v10h14"/>
+      <path d="M66 183v23m-6-6 6 6 6-6m-6 79v23m-6-6 6 6 6-6"/>
+    </g>
+    <g stroke="#225594">
+      <circle cx="537" cy="147" r="20"/>
+      <path d="M517 147h40m-20-20q-20 20 0 40q20-20 0-40m-16 8q16 8 32 0m-32 24q16-8 32 0"/>
+      <path d="M516 238l21-12 21 12zm1 28h40m-37-5h34m-31-18v13m9-13v13m10-13v13m9-13v13"/>
+      <path d="M516 359v-25l14 8v-8l14 8 3-21h7l4 38zm8-8h4m6 0h4m6 0h4"/>
+      <path d="M537 183v23m-6-6 6 6 6-6m-6 79v23m-6-6 6 6 6-6"/>
+    </g>
+  </g>
+  <g fill="#102f44" font-weight="700" font-size="21">
+    <text x="108" y="142">Residents choose</text>
+    <text x="108" y="238">Iraqi suppliers deliver</text>
+    <text x="108" y="334">Credit and payment settle</text>
+    <text x="579" y="142">Export customers pay</text>
+    <text x="579" y="238">Loans cover the timing gap</text>
+    <text x="579" y="334">Equipment enters service</text>
+  </g>
+  <g fill="#304f62" font-size="18">
+    <text x="108" y="168">Food, care, repairs, leisure or software</text>
+    <text x="108" y="191">without a paid work requirement.</text>
+    <text x="108" y="264">Only additional local deliveries qualify.</text>
+    <text x="108" y="287">Shortfalls guide future investment.</text>
+    <text x="108" y="360">New IQD pays the supplier once.</text>
+    <text x="108" y="383">Dinars circulate, return or stay saved.</text>
+    <text x="579" y="168">Foreign costs come out first.</text>
+    <text x="579" y="191">Net earnings help pay import bills.</text>
+    <text x="579" y="264">Foreign lenders fund machinery</text>
+    <text x="579" y="287">invoices during construction.</text>
+    <text x="579" y="360">Iraqi firms install and run the plant.</text>
+    <text x="579" y="383">Export income services the loans.</text>
+  </g>
+  <rect x="18" y="432" width="924" height="90" rx="12" fill="#102f44"/>
+  <g fill="none" stroke="#f2b85e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 477a21 21 0 0 1 39-11m0-11v12H73m15 10a21 21 0 0 1-39 11m0 11v-12h12"/>
+  </g>
+  <text x="108" y="470" fill="white" font-size="22" font-weight="700">Shared factories, power, laboratories and skills</text>
+  <text x="108" y="498" fill="#d3e4f3" font-size="18">New capacity can fill more Iraqi orders and help producers win customers abroad.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="542" viewBox="0 0 960 542" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">Where a year of overseas customer spending goes</title><desc id="desc">Foreign visitors and business customers pay the city. It pays Iraqi suppliers, foreign input suppliers and foreign owners. Pay is already included in supplier bills.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="542.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">FREE CITY    /    2050    /    MILLION 2024 USD</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">Where a year of overseas customer spending goes</text>
+<rect x="32.00" y="108.00" width="293.00" height="322.00" fill="#102f44" rx="12"/>
+<text x="56.00" y="150.00" fill="white" font-size="22" font-weight="700" text-anchor="start">Overseas customers</text>
+<text x="56.00" y="212.00" fill="white" font-size="54" font-weight="700" text-anchor="start">$690m</text>
+<text x="56.00" y="268.00" fill="#d3e4f3" font-size="18" font-weight="400" text-anchor="start">Visitors</text>
+<text x="301.00" y="268.00" fill="white" font-size="20" font-weight="700" text-anchor="end">$390m</text>
+<text x="56.00" y="310.00" fill="#d3e4f3" font-size="18" font-weight="400" text-anchor="start">Business clients</text>
+<text x="301.00" y="310.00" fill="white" font-size="20" font-weight="700" text-anchor="end">$300m</text>
+<polyline points="56.00,337.00 300.00,337.00" fill="none" stroke="#7796a6" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56.00" y="374.00" fill="#d3e4f3" font-size="18" font-weight="400" text-anchor="start">New property funding</text>
+<text x="56.00" y="405.00" fill="white" font-size="22" font-weight="700" text-anchor="start">$0m</text>
+<polyline points="325.00,270.00 366.00,270.00" fill="none" stroke="#102f44" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="356.00,261.00 366.00,270.00 356.00,279.00" fill="none" stroke="#102f44" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="386.00" y="108.00" width="542.00" height="46.00" fill="#006c63" rx="6"/>
+<text x="407.00" y="138.00" fill="white" font-size="21" font-weight="700" text-anchor="start">Iraqi companies</text>
+<text x="903.00" y="138.00" fill="white" font-size="22" font-weight="700" text-anchor="end">$462m</text>
+<rect x="386.00" y="328.00" width="542.00" height="46.00" fill="#225594" rx="6"/>
+<text x="407.00" y="358.00" fill="white" font-size="21" font-weight="700" text-anchor="start">Imported inputs</text>
+<text x="903.00" y="358.00" fill="white" font-size="22" font-weight="700" text-anchor="end">$138m</text>
+<rect x="386.00" y="384.00" width="542.00" height="46.00" fill="#b34727" rx="6"/>
+<text x="407.00" y="414.00" fill="white" font-size="21" font-weight="700" text-anchor="start">Foreign owners</text>
+<text x="903.00" y="414.00" fill="white" font-size="22" font-weight="700" text-anchor="end">$90m</text>
+<text x="407.00" y="192.00" fill="#102f44" font-size="18" font-weight="400" text-anchor="start">Services</text>
+<rect x="590.00" y="178.00" width="196.00" height="14.00" fill="#4caaa0" rx="2"/>
+<text x="903.00" y="192.00" fill="#102f44" font-size="19" font-weight="700" text-anchor="end">$331.2m</text>
+<text x="407.00" y="239.00" fill="#102f44" font-size="18" font-weight="400" text-anchor="start">Food and produce</text>
+<rect x="590.00" y="225.00" width="49.00" height="14.00" fill="#4caaa0" rx="2"/>
+<text x="903.00" y="239.00" fill="#102f44" font-size="19" font-weight="700" text-anchor="end">$82.8m</text>
+<text x="407.00" y="286.00" fill="#102f44" font-size="18" font-weight="400" text-anchor="start">Airport and utilities</text>
+<rect x="590.00" y="272.00" width="28.41" height="14.00" fill="#4caaa0" rx="2"/>
+<text x="903.00" y="286.00" fill="#102f44" font-size="19" font-weight="700" text-anchor="end">$48.0m</text>
+<text x="32.00" y="479.00" fill="#102f44" font-size="20" font-weight="700" text-anchor="start">Estimated Iraqi payroll of $138.6m is part of supplier invoices.</text>
+<text x="32.00" y="515.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">Foreign owners receive the remaining operating profit after customer-funded costs.</text>
+</svg>
