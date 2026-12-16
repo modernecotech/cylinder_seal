@@ -13,9 +13,13 @@ python3 -B national --audit
 
 Open `national/output/iraq/index.html`. Both readers open on **Plan 054 · Iraqi technology, care and living standards**. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
 
-Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 88 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 89 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
+
+## Can the basket be covered from the start?
+
+Select **Basket first** or **First claim on Iraqi production** and set the year to 2027. Check months short, unfilled wallet orders, invoice payroll and the foreign equipment account against Plan 054. The [transition comparison](../docs/transition-income.md) tests earlier access to essentials alongside investment, take-up of private shifts and foreign borrowing.
 
 ## Which budget improves everyday life?
 

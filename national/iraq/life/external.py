@@ -76,6 +76,11 @@ class IndustrialCredit:
         self.debt -= principal
         return interest + principal
 
+    def request(self, year):
+        index = year - self.terms["start"]
+        orders = self.terms["orders_bn"]
+        return orders[index] * 1000 / 12 if 0 <= index < len(orders) else 0
+
     def order(self, year, permitted, ordinary, renewal, kit, room, fx, cash, basket, pay, r):
         """Keep maintenance and the domestic part of existing work in the budget.
 
@@ -83,8 +88,7 @@ class IndustrialCredit:
         the associated imported kit before measuring the remaining FX gap.
         """
         t = self.terms
-        index = year - t["start"]
-        request = t["orders_bn"][index] * 1000 / 12 if 0 <= index < len(t["orders_bn"]) else 0
+        request = self.request(year)
         share = t["import_share"]
         # Cover is a reason to use available credit earlier, never a ban
         # on spending reserves. Even without credit every dollar can be used.

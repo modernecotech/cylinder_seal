@@ -305,7 +305,59 @@ def _living(row, basket):
         raise ValueError("Invalid provision measure")
 
 
-def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False):
+def verify_reservation(m, year, demand, supply, policy):
+    """Reconstruct the first offer before wallet, installation and optional orders."""
+    from .life.accounts import USE_IMPORTS
+
+    def n(key):
+        return _number(m, key)
+
+    due, price = n("guarantee_due_m"), n("retail_price")
+    room = max(0, n("domestic_capacity_m") - n("programme_capital_m") + n("machinery_m")
+               - n("public_use_m") + n("salary_m") + n("service_imports_m")
+               + float(m.get("partnership_local_m", 0))
+               - _number(year, "upkeep_bn") * 1000 / 12 * (1 - n("machinery_share")))
+    equal("basket after contracts and renewal", n("basket_pool_m"), room)
+
+    def quote(fraction):
+        return sum(min(due * w, room * fraction * s * price)
+                   for w, s in zip(demand, supply, strict=True))
+
+    ready = n("basket_ready")
+    booked = quote(ready)
+    if not 0 <= ready <= n("ready_fraction") + 1e-9 or booked > n("current_issue_m") + 1e-6:
+        raise ValueError("Unfunded priority order")
+    equal("matched basket", n("basket_booked_m"), booked)
+    equal("plant withheld", n("basket_reserved_m"), booked / (ready * price) if ready else 0)
+    # Only displaced ordinary orders can switch to imports.
+    demand_volume = n("ordinary_orders_m")
+    imported = max(n("equipment_imports_m"), demand_volume * USE_IMPORTS
+                   - n("replaced_m") - n("substitution_m"))
+    home = n("ordinary_local_m") + n("food_rebate_m") - n("local_order_m")
+    fallback = max(0, demand_volume - imported - home) * policy.import_fallback
+    equal("wallet substitution", n("basket_fallback_m"), fallback)
+    equal("wallet import order", n("household_order_m"), imported - n("equipment_imports_m") + fallback)
+    if not policy.invoice_payroll:
+        equal("no early payroll", n("payroll_topup_m"), 0)
+        equal("no payroll netting", n("payroll_netted_m"), 0)
+        return
+    topup, initial = n("payroll_topup_m"), n("payroll_initial_jobs")
+    wage, accepted = n("payroll_unit_m"), n("accepted_jobs")
+    if min(wage, initial, topup, n("private_earnings_m") - topup) < -1e-6 or wage <= 0:
+        raise ValueError("Invalid invoice payroll")
+    equal("initial paid positions", initial, n("paid_jobs") - topup / wage)
+    fraction = min(initial / accepted if accepted else 0, n("maintained_capacity"),
+                   1 - policy.input_dependency, 1 if policy.ready_share is None else policy.ready_share)
+    equal("initial delivery fraction", n("payroll_initial_ready"), fraction)
+    certified = quote(fraction)
+    equal("payroll invoice", n("payroll_certified_m"), certified)
+    netted = max(0, n("private_earnings_m") - n("payroll_open_cash_m"))
+    equal("payroll netting", n("payroll_netted_m"), netted)
+    if netted > min(topup, min(certified, booked) * (1 - n("sales_tax_rate"))) + 1e-6:
+        raise ValueError("Payroll exceeds certified proceeds")
+
+
+def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False, policy=None):
     """Rebuild every sale from orders, plant mix and the actual monthly quote."""
     for key in ("supply_share", "order_share", "next_supply_share"):
         equal(key, sum(_number(r, key) for r in rows), 1)
@@ -327,12 +379,18 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
             raise ValueError("Invalid delivery quote")
         due = _number(m, "guarantee_due_m") * _number(m, "production_mode")
         ready = _number(m, "ready_local_m")
+        first = bool(policy and policy.basket_first)
+        equal("basket priority", float(m.get("basket_first", 0)), int(first))
+        matching = ready
+        if first:
+            verify_reservation(m, year, demand, supply, policy)
+            matching = max(ready, _number(m, "basket_pool_m") * _number(m, "basket_ready"))
         orders += due / 1000
         real_orders += due / (price * 1000)
         sale = 0
         residual = []
         for i, share in enumerate(demand):
-            value = min(share * due, supply[i] * ready * price)
+            value = min(share * due, supply[i] * matching * price)
             nominal[i] += value / 1000
             real[i] += value / (price * 1000)
             sale += value
@@ -345,7 +403,10 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
         # Rebuild spare capacity and the opening stock of missed claims
         # independently, including other uses between the two clearings.
         spare = _number(m, "idle_m") * price + _number(m, "further_issue_m")
-        fraction = min(1, max(0, spare) * _number(m, "ready_fraction") / max(1e-12, sum(residual)))
+        available = max(0, spare) * _number(m, "ready_fraction")
+        if float(m.get("basket_first", 0)):
+            available = min(available, max(0, ready * price - sale))
+        fraction = min(1, available / max(1e-12, sum(residual)))
         opening = max(0, _number(m, "guarantee_arrears_m") - _number(m, "guarantee_gap_m")
                       + _number(m, "claim_issue_m"))
         lots = [a * fraction for a in residual]
@@ -401,7 +462,9 @@ def verify_family(months, people, demand, redemption, previous):
                        - _number(m, "resident_due_m") - float(m.get("partnership_foreign_m", 0))
                        - float(m.get("bridge_draw_m", 0)))
         equal("uncommitted supplier cash", _number(m, "family_retained_m"), retained)
-    current = sum(_number(m, "ordinary_local_m") for m in months) / people
+    current = sum(_number(m, "ordinary_local_m") + (
+        _number(m, "current_issue_m") / _number(m, "retail_price")
+        if float(m.get("basket_first", 0)) else 0) for m in months) / people
     return (current if int(months[0]["year"]) == 2027 else opening, current)
 
 
@@ -1149,13 +1212,17 @@ def audit(folder):
     compact = json.loads(
         page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
     )
-    from .life import care_terms
+    from .life import care_terms, transition_terms, Policy
     from .life.publish import FEATURED
 
     featured = compact["cases"][FEATURED].copy()
     featured.pop("label")
     if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != care_terms():
         raise ValueError("Reader and care investment plan differ")
+    transition = compact["cases"]["basketFirst"].copy()
+    transition.pop("label")
+    if dict(population="fall1", **transition) != transition_terms():
+        raise ValueError("Reader and transition plan differ")
     if compact.get("default_case") != DEFAULT_CASE:
         raise ValueError("Wrong opening economic case")
     opening_terms = compact["cases"][DEFAULT_CASE].copy()
@@ -1195,7 +1262,8 @@ def audit(folder):
         policy = OPTIONS.get(experiment, {}).get("policy", {})
         family = policy.get("family_orders") is not None
         verify_deliveries(categories, history, mix, rows[path, experiment, year], family=family,
-                          adapt=policy.get("family_tooling", False))
+                          adapt=policy.get("family_tooling", False),
+                          policy=Policy(**policy) if policy.get("basket_first") else None)
         if family:
             family_sales[path, experiment] = verify_family(
                 history, people, policy["family_orders"], policy.get("family_return", 0),
@@ -1662,6 +1730,14 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
     def total(key):
         return sum(_number(m, key) for m in months)
 
+    equal("months short of basic provision", _number(y, "basket_short_months"),
+          sum(_number(m, "guarantee_gap_m") > 1e-7 for m in months))
+    equal("ordinary wallet demand", _number(y, "wallet_orders_bn"), total("ordinary_orders_m") / 1000)
+    equal("unfilled wallet orders", _number(y, "wallet_unfilled_bn"),
+          (total("ordinary_orders_m") - total("ordinary_filled_m")) / 1000)
+    for field, key in (("fallback_orders_bn", "basket_fallback_m"),
+                       ("payroll_netted_bn", "payroll_netted_m")):
+        equal(field, _number(y, field), sum(float(m.get(key, 0)) for m in months) / 1000)
     for field, key in (
         ("common_dividend_bn", "common_dividend_m"),
         ("lease_bn", "lease_m"),

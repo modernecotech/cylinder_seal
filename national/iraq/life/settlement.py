@@ -48,6 +48,9 @@ class Policy:
     family_orders: float | None = None
     family_return: float = 0.0
     family_tooling: bool = False
+    basket_first: bool = False
+    invoice_payroll: bool = False
+    import_fallback: float = 0.0
     invest_sales: bool = True
     net_priority: bool = False
     task_profile: str | None = None
@@ -204,6 +207,13 @@ class Policy:
         check(self.family_return, "supplier return on additional orders", 0, 1)
         require(not self.family_return or self.family_orders is not None,
                 "supplier return needs family orders")
+        require(all(type(v) is bool for v in (self.basket_first, self.invoice_payroll)),
+                "invalid basket priority")
+        check(self.import_fallback, "tradable share", 0, 1)
+        require(self.basket_first or not (self.invoice_payroll or self.import_fallback),
+                "early payroll and import fallback need a reserved basket")
+        require(not self.basket_first or (self.family_orders is not None and self.task_profile),
+                "basket priority needs delivery-backed family accounts and working capacity")
         if self.family_orders is not None:
             check(self.family_orders, "additional family demand")
             require(self.monthly_iqd is None and self.responsive,
@@ -441,8 +451,9 @@ class Settlement:
         self.plant = plant * MONTH * uptime
         self.supplier = supplier * MONTH
         self.issuer.open_year(t, self.policy.order_mix)
-        # Per-person growth in actual ordinary local purchases since the
-        # first settled year. No payroll, export receipt or new issue is a bid.
+        # Growth in local purchases since the first settled year. When the
+        # basket replaces wallet orders, keep both in the same base. Old
+        # claims and optional issues never generate their own future bids.
         self.family_orders = (
             (self.policy.family_orders or 0) * max(0, self.last_orders - self.initial_orders)
             * self.people / 12
@@ -511,6 +522,9 @@ class Settlement:
             return fsum(m[k] for m, _ in self.months) / 1000
 
         self.last_orders = annual("ordinary_local_m") * 1000 / self.people
+        if self.policy.basket_first:
+            self.last_orders += fsum(m["current_issue_m"] / m["retail_price"]
+                                     for m, _ in self.months) / self.people
         if t == 1:
             self.initial_orders = self.last_orders
         sourced = self.sourcing.close(self.months) if self.sourcing else {}
@@ -540,6 +554,11 @@ class Settlement:
             sales_investment_bn=annual("sales_investment_m"),
             sales_machinery_bn=annual("sales_machinery_m"),
             programme_capital_bn=programme,
+            basket_short_months=sum(m["guarantee_gap_m"] > 1e-7 for m, _ in self.months),
+            wallet_unfilled_bn=annual("ordinary_orders_m") - annual("ordinary_filled_m"),
+            wallet_orders_bn=annual("ordinary_orders_m"),
+            fallback_orders_bn=fsum(m.get("basket_fallback_m", 0) for m, _ in self.months) / 1000,
+            payroll_netted_bn=fsum(m.get("payroll_netted_m", 0) for m, _ in self.months) / 1000,
             upkeep_bn=self.upkeep / MONTH,
             renewal_paid_bn=renewal,
             export_stock_bn=self.pool.cost,
@@ -916,6 +935,40 @@ class Settlement:
             max(0, local) * 0.05,
         )
         earned = min(private, available_pay) + restart
+        scale = 1 - (1 - self.t / N) ** p.early
+        kit = mix(0.5, p.kit / 100, scale)
+        price = self.money.price
+        rate = mix(0.139, p.invest / 100, min(1, self.t / 6))
+        # Move a fraction of the six-year ramp towards its mean. The sum of
+        # target rates is unchanged. Actual orders still need cash and plant.
+        if rule.front_load and self.t <= 6:
+            rate = mix(rate, mix(0.139, p.invest / 100, 3.5 / 6), rule.front_load["advance"])
+
+        if self.t > 6 and rule.later_investment_pct is not None:
+            rate = rule.later_investment_pct / 100
+
+        def investment_target(output):
+            return max(0, (rate * output - capital) / (1 - rate * (1 - kit)))
+
+        reserved = booked = netted = wage_topup = 0.0
+        if rule.basket_first:
+            # Hold operating renewals first. The resident order is independent
+            # of wages. A quote cannot authorise payment until it is delivered.
+            due = self.residents.basket(direct, price)
+            room = max(0, local - self.upkeep * (1 - kit))
+            if rule.invoice_payroll:
+                # Only work already funded can back payroll netting. Assume
+                # no complementary imports for this conservative first quote.
+                staffed = public_posts * payroll_cover + min(willing, earned / wage)
+                ratios = self.money.availability(rule, staffed, public_posts + willing, 1, 0, 0)
+                certified = self.issuer.quote(due, room, ratios["ready_fraction"], price)
+                wage_topup = min(max(0, willing * wage - earned),
+                                 max(0, available_pay - earned) + certified * (1 - rule.sales_tax))
+                earned += wage_topup
+                netted = max(0, earned - available_pay)
+                r.update(payroll_certified_m=certified, payroll_initial_ready=ratios["ready_fraction"],
+                         payroll_initial_jobs=staffed, payroll_unit_m=wage,
+                         payroll_open_cash_m=available_pay)
         paid_posts = public_posts * payroll_cover + min(willing, earned / wage)
         pay("private earnings", "firms", "households", earned)
         support = r["pensions_m"] + r["transfers_m"] + plan["protection"] / 12
@@ -930,6 +983,25 @@ class Settlement:
         if benefit:
             require(benefit <= balances["technology providers"] + 1e-7, "unfunded technology return")
             pay("Iraqi technology return", "technology providers", "households", benefit)
+        if rule.basket_first:
+            # Bound actual orders, not the entire stock of long-term savings.
+            # A household cannot draw more than its balance or order more
+            # than the basket plus discretionary spending and withdrawals.
+            draws = rule.savings_rate if self.case["year"] >= rule.savings_from else 0
+            receipts = max(0, balances["households"])
+            max_orders = min(opening_wallet + receipts,
+                             due + rule.spend_surplus * receipts + draws * opening_wallet) / price
+            max_orders *= USE_IMPORTS + (1 - USE_IMPORTS) * rule.import_fallback
+            possible = 0 if self.strict else min(max_orders, max(0, available))
+            ratios = self.money.availability(rule, paid_posts, public_posts + willing, max_orders, possible, 0)
+            readiness = ratios["ready_fraction"]
+            booked = self.issuer.quote(due, room, readiness, price)
+            reserved = booked / (price * readiness) if readiness else 0
+            r.update(
+                basket_first=1, basket_pool_m=room, basket_reserved_m=reserved,
+                basket_booked_m=booked, basket_ready=readiness, payroll_netted_m=netted,
+                payroll_topup_m=wage_topup,
+            )
         requests = self.residents.orders(
             creators + earned + r["salary_m"] + f["worker"] / 12,
             support,
@@ -939,6 +1011,7 @@ class Settlement:
             direct,
             self.case["year"],
             self.money.price,
+            booked_share=booked / due if rule.basket_first and due else 0,
         )
         if rule.monthly_iqd is None:
             # Production orders are priced after usable services are known.
@@ -947,15 +1020,27 @@ class Settlement:
         demand = sum(requests) / price
         # Imported finished needs are bounded by orders, never by an automatic
         # share of surplus FX. Domestic capacity substitutes only where installed.
-        scale = 1 - (1 - self.t / N) ** p.early
         replacement = min(self.supplier, max(0, USE_IMPORTS - p.domestic / 100) * demand * scale)
         repair = min(f["substitution"] / 12, max(0, demand * USE_IMPORTS - replacement))
         imported_need = max(equipment_fx, demand * USE_IMPORTS - replacement - repair)
-        home = min(max(0, local), max(0, demand - imported_need))
-        ordinary = max(0, imported_need - equipment_fx)
+        limit = max(0, local - reserved)
+        if rule.basket_first:
+            # During factory installation, keep the domestic part of the
+            # scheduled bids and the investment implied by confirmed sales.
+            # The later cash, FX and commissioning tests still apply.
+            launch = (self.industry.request(self.case["year"]) * (1 - rule.industry["import_share"])
+                      if self.industry and not self.strict else 0)
+            planned = investment_target(public + booked / price + capital + exports
+                                        - protected - service_fx + self.supplier_sales) if launch else 0
+            limit = max(0, limit - max(self.upkeep, planned) * (1 - kit) - launch)
+        home = min(limit, max(0, demand - imported_need))
+        fallback = max(0, demand - imported_need - home) * rule.import_fallback
+        ordinary = max(0, imported_need - equipment_fx) + fallback
+        if rule.basket_first:
+            r["basket_fallback_m"] = fallback
         cleared = 0 if self.strict else min(ordinary, max(0, available))
         local_order = self.processors.dispatch(
-            self.case["year"], month, ordinary, cleared, local - home
+            self.case["year"], month, ordinary, cleared, limit - home if rule.basket_first else local - home
         )
         home += local_order
         denied = ordinary - cleared - local_order + service_order - service_fx
@@ -998,8 +1083,7 @@ class Settlement:
         # Fund investment from actual retained sales. A domestic purchase
         # moves cash to builders, who return it to the consolidated producer
         # as receipts for construction. The imported share leaves the economy.
-        remaining = max(0, local - home)
-        kit = mix(0.5, p.kit / 100, scale)
+        remaining = max(0, local - home - reserved)
         # Domestic supplier value retained in the preceding month grows
         # the investment base once. No expenditure or output is booked here.
         value = (
@@ -1012,22 +1096,13 @@ class Settlement:
             - cleared
             + self.supplier_sales
         )
-        rate = mix(0.139, p.invest / 100, min(1, self.t / 6))
-        # Move a fraction of the six-year ramp towards its mean. The sum of
-        # target rates is unchanged. Actual orders still need cash and plant.
-        if rule.front_load and self.t <= 6:
-            rate = mix(rate, mix(0.139, p.invest / 100, 3.5 / 6), rule.front_load["advance"])
-
-        if self.t > 6 and rule.later_investment_pct is not None:
-            rate = rule.later_investment_pct / 100
-
-        def investment_target(output):
-            return max(0, (rate * output - capital) / (1 - rate * (1 - kit)))
-
         wanted = investment_target(value)
         # Reserve the tax on ordinary sales before allocating investment.
         # Withhold it once, together with tax on the new delivery below.
         funds = self.firm_cash + balances["firms"] - home * price * rule.sales_tax
+        if rule.basket_first:
+            # Net proceeds are included once in the monthly cash test.
+            funds += booked * (1 - rule.sales_tax)
         debt_service = industrial = imported = draw = 0
         if self.industry:
             # Pay contractual service from cash and collected net earnings
@@ -1064,7 +1139,7 @@ class Settlement:
                     - draw,
                 ),
             )
-        idle = remaining - other * (1 - kit)
+        idle = remaining - other * (1 - kit) + reserved
         if rule.prosperity:
             # Defer only uncommitted expansion, never maintenance or a launch contract.
             need = max(0, r["guarantee_due_m"] / price - idle)
@@ -1079,6 +1154,9 @@ class Settlement:
             idle += deferred * (1 - kit)
         # Only delivered resident sales can enlarge the plan.
         issue = self.issuer.clear(month, rule, pay, r, idle, home)
+        if rule.basket_first:
+            require(issue + 1e-6 >= booked and netted <= booked * (1 - rule.sales_tax) + 1e-6,
+                    "reserved basket was not delivered")
         real_issue = issue / price
         idle -= real_issue
         home += real_issue
@@ -1271,7 +1349,7 @@ class Settlement:
         remitted = r.get("city_returns_m", 0)
         capital_fx = machinery + kit * other + imported + r.get("city_build_imports_m", 0)
         capital_fx -= r.get("source_machine_saving_m", 0)
-        room = max(0, remaining - real_issue - running - development)
+        room = max(0, remaining + reserved - real_issue - running - development)
         denied += max(
             0,
             min(wanted, room / (1 - kit), funds) * kit

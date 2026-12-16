@@ -17,6 +17,14 @@ The [public contracts](iraq/life/prosperity.py) draw on opening producer cash st
 
 The share of staffed capacity accessible for joint contracts rises with each month of paid international work over 60 months. All projects together may use up to 9% of staffed capacity. The foreign share applies only to the joint work. Overseas invoices enter both service consumption and imports. Local service purchases occupy real domestic capacity. These orders confer no automatic return, improvement in the living-cost test or additional visitors. [Compare annual spending and the proposed public tests](../README.md#what-can-iraq-build-for-the-world).
 
+## An alternative clearing order
+
+The [Basket first comparison](../docs/transition-income.md) uses the same ten household categories with a different sequence. Protected contracts and renewal take priority. The issuer quotes a basket from the remaining pool, holding only the plant needed for matched lines. The household orders the uncovered share from existing funds and can spend some of its freed cash on other purchases. Only current matched domestic sales issue IQD. An unfilled order remains a claim.
+
+With invoice settlement enabled, an initial quote uses already paid staff, maintained capacity and zero prospective complementary imports. Only the after-tax proceeds of that quote and existing cash can bring accepted payroll up to the offered wage. Actual settlement must cover every reserved invoice. The tax and sale post once. A second check reconstructs the payroll limit, held plant, category matches and displaced wallet imports from the published monthly records.
+
+During installation, the model protects the local portion of scheduled factory bids and the investment target supported by confirmed deliveries before allocating discretionary domestic capacity. Additional import requests compete for foreign cash. The optional family order base includes ordinary local purchases and delivered current baskets at opening prices, so moving an order between the two channels cannot lower the starting point artificially. Old claims and optional purchases are excluded.
+
 ## How an order becomes purchasing power
 
 Consider 1,000 meals at a reference price of 5,000 IQD. Ordinary purchases have already funded 400 of the 1,000 meals. Residents request the remaining 600. The kitchen can deliver 450 more with the inputs it has. The issuer credits 2.25 million IQD across resident wallets, which pay the supplier the same amount. The other 150 orders remain unfilled. The issuer records 2.25 million IQD outstanding. The supplier can use that money again. A resale, a higher menu price or the purchase of ingredients cannot create a second credit for that meal.

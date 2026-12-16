@@ -75,7 +75,15 @@ class Residents:
             )
         return credits
 
-    def orders(self, earned, support, guarantee, dividend, backpay, direct, year, price):
+    def essentials(self, h, share, direct, price):
+        amount = max(0, (self.reference - h["bill_relief_usd_person"]) * h["people"] / 12e6 - direct * share)
+        return (amount + h["care_cost_iqd"] * h["people"] / self.fx / 1e6) * price
+
+    def basket(self, direct, price):
+        return fsum(self.essentials(h, share, direct, price) + self.choice * h["people"] / self.fx / 1e6
+                    for h, (share, _) in zip(self.groups, self.rates, strict=True))
+
+    def orders(self, earned, support, guarantee, dividend, backpay, direct, year, price, booked_share=0):
         self.savings_orders = self.savings_spent = 0
         self.cash_short = 0
         requests = []
@@ -105,23 +113,22 @@ class Residents:
             # Normal discretionary orders draw on new excess receipts.
             # The withdrawal stress uses only pre-existing savings left
             # after allowing for any ordinary needs beyond current income.
-            essentials = max(
-                0,
-                (self.reference - h["bill_relief_usd_person"]) * h["people"] / 12e6
-                - direct * share,
-            )
-            essentials += h["care_cost_iqd"] * h["people"] / self.fx / 1e6
-            essentials *= price
+            essentials = self.essentials(h, share, direct, price)
             need = essentials + self.choice * h["people"] / self.fx / 1e6
-            extra = max(0, cash - need) * self.policy.spend_surplus
-            saving = max(0, cash - need) - extra
+            # The public and private channels serve the same household.
+            # Only the part already matched to domestic supply reduces the
+            # ordinary order. No wallet credit enters until delivery.
+            wallet_need = need * (1 - booked_share)
+            h["wallet_need_m"] = wallet_need
+            extra = max(0, cash - wallet_need) * self.policy.spend_surplus
+            saving = max(0, cash - wallet_need) - extra
             h["month_essential_m"] = essentials
             h["month_need_m"] = need
             h["month_saving_m"] = saving
             h["voluntary_saving_m"] += saving
             h["enterprise_saving_m"] += saving * self.policy.enterprise_share
             h["pre_issue_short_m"] = max(0, need - h["balance_m"])
-            ordinary = min(need + extra, h["balance_m"])
+            ordinary = min(wallet_need + extra, h["balance_m"])
             opening_free = max(0, h["balance_m"] - max(cash, ordinary))
             draw = (
                 opening_free * self.policy.savings_rate if year >= self.policy.savings_from else 0
@@ -184,7 +191,7 @@ class Residents:
             draw = h.pop("draw_order_m")
             drawn = (gross - relief) * draw / request if request else 0
             self.savings_spent += drawn
-            extras = max(0, gross - h_need)
+            extras = max(0, gross - h.pop("wallet_need_m"))
             experiences = extras * self.policy.experience_share
             h["necessities_m"] += min(essential, amount)
             h["unmet_essentials_m"] += max(0, essential - amount)

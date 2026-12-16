@@ -38,6 +38,14 @@ class Issuer:
         self.short = [0.0] * len(self.wants)
         self.real_short = [0.0] * len(self.wants)
 
+    def quote(self, due, capacity, readiness, price):
+        """Price only matching lines in the available pool."""
+        if readiness <= 0 or capacity <= 0:
+            return 0.0
+        amount = fsum(min(due * w, capacity * readiness * price * s)
+                      for w, s in zip(self.wants, self.supply, strict=True))
+        return min(due, amount)
+
     def clear(self, month, policy, pay, row, spare, ordinary):
         # One aggregated delivery batch per month. A retry cannot create
         # another credit even with a fresh transaction writer.
@@ -55,12 +63,15 @@ class Issuer:
         if not isfinite(price) or price <= 0 or not 0 <= fraction <= 1:
             raise ValueError("Invalid delivery quote or readiness")
         ready = max(0.0, spare) * fraction if active else 0.0
+        # The initial pool is offered by category before ordinary purchases.
+        # Only matched lines were held back from other uses.
+        matching = max(ready, row.get("basket_pool_m", 0) * row.get("basket_ready", 0))
         offers = []
         # Compare quantities at the same quote. Price changes affect how much
         # the order buys. They cannot turn an unsold unit into a delivery.
         for i, (weight, supply) in enumerate(zip(self.wants, self.supply, strict=True)):
             wanted = orders * weight
-            offer = min(wanted, ready * supply * price)
+            offer = min(wanted, matching * supply * price)
             self.ordered[i] += wanted / 1000
             self.short[i] += (wanted - offer) / 1000
             self.real_short[i] += (wanted - offer) / (1000 * price)
@@ -114,6 +125,8 @@ class Issuer:
         residual = [max(0, ready * share - used)
                     for share, used in zip(self.supply, self.current, strict=True)]
         available = max(0, idle) * row["ready_fraction"] * price
+        if row.get("basket_first"):
+            available = min(available, max(0, ready - row["current_issue_m"]))
         scale = min(1, available / max(1e-12, fsum(residual)))
         room = [cap * scale for cap in residual]
         # Priority goes to the current basket, then the oldest claims. Only

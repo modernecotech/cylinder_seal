@@ -26,6 +26,8 @@ task_service_bn task_service_fx_bn design_contracts_bn technology_return_bn serv
 DOMESTIC += """care_target_share care_need_share care_provided_h care_target_h learning_provided_h
 cultural_provided_h civic_provided_h paid_h_per_adult voluntary_h_per_adult housing_gap_share
 hdi_care_target life_years_target""".split()
+DOMESTIC += """basket_short_months wallet_unfilled_bn wallet_orders_bn fallback_orders_bn
+payroll_netted_bn""".split()
 DOMESTIC += ["source_"+k+"_bn" for k in FLOWS]
 DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
 DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn

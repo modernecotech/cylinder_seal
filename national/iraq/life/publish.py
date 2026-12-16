@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, wellbeing_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, transition_terms, wellbeing_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -61,6 +61,7 @@ FAMILY = family_terms()
 HUMAN = development_terms()
 WELLBEING = wellbeing_terms()
 CARE = care_terms()
+TRANSITION = transition_terms()
 FEATURED = "careInvestment"
 SHARED = {
     DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
@@ -70,6 +71,7 @@ SHARED = {
     "familyIncome": ("Family income from additional Iraqi deliveries", FAMILY["policy"]),
     "humanDevelopment": ("Iraqi AI, robotics and human development", HUMAN["policy"]),
     "serviceCosts": ("Services at actual input cost", WELLBEING["policy"]),
+    "basketFirst": ("First claim on Iraqi production · transition", TRANSITION["policy"]),
     FEATURED: ("Plan 054 · Iraqi technology, care and living standards", CARE["policy"]),
     "immediateDevelopment": ("Full equipment tenders from year one", HUMAN["policy"] | dict(
         local_technology=HUMAN["policy"]["local_technology"] | dict(ramp_years=1))),
@@ -95,6 +97,7 @@ SHARED = {
 SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
     "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"],
     "domesticAllowance": COMPETITIVE["changes"], "familyIncome": FAMILY["changes"],
+    "basketFirst": TRANSITION["changes"],
     FEATURED: CARE["changes"], "serviceCosts": WELLBEING["changes"],
     "humanDevelopment": HUMAN["changes"], "slowerDevelopment": HUMAN["changes"],
     "immediateDevelopment": HUMAN["changes"],
@@ -300,6 +303,9 @@ MONTH_EXTRA += ["source_" + k + "_m" for k in sourcing.FLOWS] + [
     "source_factor",
     "replaced_m",
 ]
+MONTH_EXTRA += """basket_first basket_pool_m basket_reserved_m basket_booked_m basket_ready
+basket_fallback_m payroll_certified_m payroll_initial_ready payroll_initial_jobs payroll_unit_m
+payroll_open_cash_m payroll_netted_m payroll_topup_m programme_capital_m substitution_m""".split()
 MONTH_EXTRA += prosperity.MONTHLY
 MONTH_EXTRA += [
     "dedicated_machines_m", "dedicated_machines_orders_m",

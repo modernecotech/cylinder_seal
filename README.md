@@ -1,9 +1,32 @@
 Cylinder Seal
 =============
 
-**How can people in Iraq live better as oil income falls, the population grows and machines take on more of the work?**
+**How can Iraq make paid work a choice while becoming more productive and internationally competitive?**
 
-Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent life even if fewer paid jobs are available. A young person should be able to study, start a business, make music or care for a relative. And a country that can afford to restore a marsh or support a laboratory should be able to do so even when nobody can charge for the benefits.
+Imagine an Iraqi date processor installs a packing line that doubles output with half the labour. What happens to the family whose shifts disappear? Cylinder Seal proposes that every resident retain access to essentials, share in the returns from publicly financed production and gain time to study, care for relatives, start a business or simply enjoy life.
+
+[Government policy and Cylinder Seal](#how-cylinder-seal-differs-from-iraqs-current-approach) · [Household results](#covering-the-basket-from-january-2027) · [AI and robotics](#iraqi-ai-robotics-and-human-development) · [Investment calendar](#annual-investment-plan) · [Foreign cash and loans](#imports-and-fx-loans) · [بالعربية](#خلاصة-لصناع-القرار)
+
+## How Cylinder Seal differs from Iraq’s current approach
+
+**Iraq’s conventional approach prioritises creating good jobs and strengthening social protection. Cylinder Seal proposes guaranteeing essentials to everyone, including people who choose to live without a paid job.** Both approaches seek a more diverse economy, stronger Iraqi producers and better public services. The comparison below draws on public policy documents available in December 2026.
+
+| Question | Iraq’s published policy and existing programmes | What Cylinder Seal proposes |
+| --- | --- | --- |
+| How does a household meet its needs? | Iraq combines broad food provision through the Public Distribution System with [targeted cash assistance in federal Iraq](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40arabstates/%40ro-beirut/documents/publication/wcms_916523.pdf#page=53). | Reserve a basic basket for every resident, including children. Count usable public services first and cover the balance through domestic purchases. Wages and investment dividends are additional. |
+| What happens when machines save work? | The [2026–2029 Decent Work Country Programme](https://www.ilo.org/resource/news/iraq-launches-four-year-programme-better-jobs-skills-and-social-protection) emphasises skills, private enterprise and better jobs. [Iraq’s AI strategy](https://ai.gov.iq/) also promotes local expertise and applications in farming, health and tourism. | Build and maintain AI and robotics in Iraq. Measure whether households can consume more with fewer paid hours. Share returns from publicly financed assets with residents and reinvest in new industries. |
+| What changes when payments go digital? | The [Central Bank’s electronic payments programme](https://cbi.iq/news/view/3270) aims to expand financial access and card acceptance. | Create new digital IQD when a producer delivers a qualifying Iraqi order. The credit and purchase settle together. A missed delivery leaves a claim. The same sale cannot generate a second credit. |
+| What finances industrial growth? | The [2024–2028 National Development Plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) promotes domestic substitutes for imports, competitive exports and borrowing for productive investment. | Use unmet domestic orders to guide investment. Give qualified Iraqi machinery suppliers first consideration. Use export receipts and temporary foreign loans for imported equipment and parts, and track repayment separately from IQD issuance. |
+
+**Why separate the two accounts?** Oil and mineral receipts supplied **87.3% of Iraq’s public revenue in 2025**, according to [preliminary Finance Ministry figures published by the Central Bank, table 19](https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=42). In the packing-line example, delivery of an additional Iraqi food order can support a resident’s digital IQD purchase. An imported sensor for that line still needs foreign currency. If the line stops producing, undelivered orders generate no new money.
+
+**How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
+
+## What the simulation shows
+
+The scenarios below compare different **Cylinder Seal designs**. Plan 054 is an internal benchmark. The model does not estimate what Iraq’s current government programme will deliver.
+
+**Can families count on the basics from the first month?** The [Basket first experiment](#covering-the-basket-from-january-2027) gives households first claim on matched Iraqi production after contracts and maintenance. It closes **48 months of shortfalls** in the model. Ordinary shopping still faces shortages. A larger equipment credit line helps factories open while the country imports more goods.
 
 **Iraqi technology should improve everyday life.** Both national readers open on [Plan 054](#which-plan-improves-everyday-life), one of four budgets that improve several measures of living standards while protecting the previous plan’s minimum foreign cash balance. In 2050 it delivers **$53,234 of annual household purchases per person**, more than doubles public care from 26.8 to 56.2 equivalent hours per adult and supports **9.85 million IQD per month for four residents** at opening prices, including additional delivery-backed purchases. It also takes about 38 more hours of paid and voluntary work per adult that year.
 
@@ -917,6 +940,33 @@ The first four figures are **annual household purchases per person in dollars**.
 
 <!-- end shared -->
 
+## Covering the basket from January 2027
+
+In Plan 054, households try to buy necessities from their wallets before Iraq checks whether it can guarantee those same necessities independently of employment. **Basket first** reserves the matching Iraqi goods and services first. A resident pays from their wallet only for the uncovered balance and other purchases. Every new digital IQD still requires a delivery. The model credits no imports.
+
+![Basic coverage reaches 100% in 2027. Compared with Plan 054, real purchases rise in 2027 and 2028 and fall in 2029 and 2030.](docs/diagrams/transition-income.svg)
+
+| Measure | Plan 054 | Basket first |
+| --- | ---: | ---: |
+| Months short of the basic entitlement, 2027–2050 | 48 | 0 |
+| Peak unpaid basic claims, trillion IQD | 251.44 | 0 |
+| Average annual household purchases per person, 2027–2030 | $3,154 | $3,128 |
+| Unfilled ordinary wallet orders, 2027–2030 | $0 | $16.14bn |
+| Investment, 2027–2030 | $513.08bn | $567.75bn |
+| Lowest month-end foreign cash balance | $14.67bn | $15.82bn |
+| Real GDP in 2050 | $8.63tn | $11.52tn |
+| Annual household purchases per person in 2050 | $53,234 | $67,939 |
+| Paid hours per adult in 2050 | 97.6 | 113.7 |
+| Conditional HDI using the full care target in 2050 | 0.8553 | 0.8566 |
+
+**What closes the gap?** Priority alone leaves two short months. Letting firms settle payroll against verified receipts and passing collected oil revenue to the Treasury in the same month closes both at the original budget. In Plan 054 wages and savings already covered modelled necessities. The change removes households’ dependence on that income for the basket.
+
+**What pays for growth?** The comparison raises the investment offer from 48% to 52% and assumes that importers can source 85% of displaced ordinary orders abroad. The equipment loan facility rises from $100bn to $150bn. Iraq draws $150bn for industrial machinery, repays principal by 2040 and pays $32.82bn in interest. Household imports still require separate foreign cash. The original two-year construction period applies.
+
+**Where it can fail.** With only 20% of conventional private hours available from 2027, 287 months fall short. With the faster automation assumptions, 2031 is the first tested start year that keeps all 288 months covered. The [2034 trial](docs/data/transition-hours-2034.json) also preserves the previous plan’s minimum foreign cash balance. In 2050, purchases reach **$54,511 per person** on **91.9 paid hours per adult**, compared with $53,234 and 97.6 hours in Plan 054. Public care still meets only 16.9% of estimated need in 2050. The projected output, prices and purchasing power depend on hypothetical productivity, demand and currency circulation.
+
+[Read the transition analysis](docs/transition-income.md) · [Compare budgets and shocks](docs/data/transition-income.csv) · [Annual flows](docs/data/transition-income-years.csv) · [Private hours and automation](docs/data/transition-hours.csv) · [Replay inputs](docs/data/transition-terms.json)
+
 ## Which plan improves everyday life?
 
 **Plan 054** phases in a 48% investment offer, keeps the domestic tooling allocation after 2035, sets the export investment floor at 15% after the early programme and offers up to 60% of the service budget for care. Iraqi suppliers can bid for additional materials. Public employers can offer paid shifts when volunteers are unavailable. The simulation charges the actual labour, materials and foreign inputs each month. The [previous technology plan](#iraqi-ai-robotics-and-human-development) remains available.
@@ -1509,6 +1559,10 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 ------------------
 
 **كيف تتحوّل زيادة الإنتاج في العراق إلى قدرة شرائية لكلّ مقيم، حتى من دون وظيفة؟**
+
+**ما الفرق بين نهج الحكومة العراقية ومقترح «الختم الأسطواني»؟** تسعى [خطة التنمية الوطنية ٢٠٢٤–٢٠٢٨](https://www.mop.gov.iq/documents/economic-policies/development-plans/خلاصة%20خطة%20التنمية%20الوطنية%202024-2028.pdf) إلى تنويع الاقتصاد وتوفير فرص عمل. وتقدّم الدولة مواد غذائية عبر البطاقة التموينية وإعانات نقدية للفئات المستحقّة. ويقترح المشروع ضمان احتياجات كلّ مقيم حتى لو اختار ألّا يعمل بأجر، مع إبقاء حصّته من أرباح الأصول المموّلة من المال العام منفصلة عن هذا الضمان.
+
+إذا خفّضت الأتمتة ساعات العمل في مصنع للتمور، فهل تستطيع أسر العاملين الحفاظ على مستوى معيشتها؟ يقيس المشروع ما تستطيع الأسر شراءه والوقت الذي توفّره الآلات ومدى توافر الرعاية والتعليم. وتقارن [نتائج المحاكاة](#covering-the-basket-from-january-2027) بين بدائل داخل المشروع نفسه، ولا تتنبّأ بنتائج برنامج الحكومة العراقية.
 
 يقترح مشروع «الختم الأسطواني» إصدار دنانير عراقية رقمية جديدة عند تسليم سلع وخدمات محلية إضافية يختارها السكان. يُضاف المبلغ إلى حساب المقيم ويُسدّد للمورّد في العملية نفسها. ولا يُحتسب المنتج المدفوع ثمنه من قبل مرة ثانية. تبقى حصيلة الصادرات بالعملة الأجنبية منفصلة لتمويل الآلات والمدخلات المستوردة.
 

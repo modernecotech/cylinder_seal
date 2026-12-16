@@ -373,10 +373,17 @@
           ["Savings on food purchases", bn(m.food_rebate_m / 1000)],
           ["Unpaid salaries this year", bn(m.unpaid_salary_m / 1000)],
           ["Budget-funded part of the floor", bn(m.treasury_credit_m / 1000)],
+          ["Months short of the basic entitlement this year", number(y.basket_short_months)],
+          ["Ordinary wallet orders", bn(y.wallet_orders_bn)],
+          ["Unfilled wallet orders", bn(y.wallet_unfilled_bn)],
+          ["Extra import requests", bn(y.fallback_orders_bn)],
+          ["Payroll against invoices", bn(y.payroll_netted_bn)],
           ["Unpaid income claims since 2027", bn(m.guarantee_arrears_m / 1000)],
           ["Investment deferred this year", bn(m.deferred_investment_m / 1000)],
           ["Blocked import orders", bn(m.blocked_m / 1000)], ["Closing foreign reserves", bn(m.reserves / 1000)],
-        ]) + '<p class="sub">The Treasury receives 95% of oil sales after 8% costs, one month later. ' +
+        ]) + '<p class="sub">' + (test.value === "basketFirst"
+          ? 'Matched Iraqi output goes to the basket first. The Treasury receives oil proceeds in the same month. The $150bn line pays for machinery. Up to 85% of displaced wallet orders can seek imports. '
+          : 'The Treasury receives 95% of oil sales after 8% costs, one month later. ') +
         'Assumed collections are 15% of local household sales and 35% of net non-oil export receipts after upkeep, unless varied. ' +
         'At 1,300 IQD per 2024 dollar, the lowest monthly amount available per resident from non-oil receipts after commitments is ' + iqd(m.reliable_iqd) +
         '. This fiscal measure applies to the earlier comparison. The first missed income instalment was ' + (m.first_deficit || "absent through this year") + '.</p>',

@@ -4,6 +4,8 @@
 
 **Plan 054 is a candidate for further testing.** With the same population, prices of equipment and technical assumptions as the [previous technology plan](iraq-human-development.md), it improves average household purchases, care, learning and culture. Its cost is about 34 more hours of paid and voluntary work per adult each year on average over the transition. The model cannot tell us who enjoys more free time. It also leaves 48 early months of basic shortfalls. This is a material failure against the goal of secure living without compulsory work.
 
+The [transition comparison](transition-income.md) revisits the early shortages under a different order of settlement. Its budget and timing tests are separate from the 168 budgets here.
+
 ## How the search works
 
 The [search](../scripts/wellbeing.py) settles the national economy month by month. It uses births falling by 1% annually, the same buyer pool and the same eight-year equipment rollout for the budget comparisons. All money amounts use 2024 dollars unless marked otherwise. The model compares offers, then pays only what can be funded and supplied.

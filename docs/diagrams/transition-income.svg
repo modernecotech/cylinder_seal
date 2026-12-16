@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 434" role="img" aria-labelledby="title desc">
+<title id="title">Iraq, the first four years of the transition</title>
+<desc id="desc">Bars compare basic living costs covered without earnings and total real purchases per resident, including wallet spending. The second measure falls below Plan 054 in 2029 and 2030.</desc>
+<style>text{font-family:system-ui,sans-serif;font-size:16px;fill:#16354a}.head{font-size:21px;font-weight:700}.muted{fill:#466172;font-size:15px}.bold{font-weight:650}</style>
+<rect width="1040" height="434" fill="#f6f9f8" rx="18"/>
+<text x="28" y="41" class="head">Iraq · First four years</text>
+<rect x="684" y="26" width="20" height="14" rx="2" fill="#526d93"/>
+<text x="714" y="39">Plan 054</text>
+<rect x="852" y="26" width="20" height="14" rx="2" fill="#007366"/>
+<text x="882" y="39">Basket first</text>
+<path d="M28 61H1012 M514 83V397" stroke="#c9d9dd"/>
+<text x="28" y="100" class="head">Basic living costs covered</text>
+<text x="28" y="126" class="muted">Current entitlement and usable services, without wages</text>
+<text x="546" y="100" class="head">Annual purchases per resident</text>
+<text x="546" y="126" class="muted">All household purchases, in constant 2024 US dollars</text>
+<text x="28" y="176" class="bold">2027</text>
+<text x="546" y="176" class="bold">2027</text>
+<rect x="92" y="149" width="90.63" height="16" rx="2" fill="#526d93"/>
+<text x="191.63" y="163">29.4%</text>
+<rect x="610" y="149" width="173.12" height="16" rx="2" fill="#526d93"/>
+<text x="792.12" y="163">$2,513</text>
+<rect x="92" y="173" width="308.00" height="16" rx="2" fill="#007366"/>
+<text x="409.00" y="187">100.0%</text>
+<rect x="610" y="173" width="222.14" height="16" rx="2" fill="#007366"/>
+<text x="841.14" y="187">$3,225</text>
+<text x="28" y="241" class="bold">2028</text>
+<text x="546" y="241" class="bold">2028</text>
+<rect x="92" y="214" width="105.33" height="16" rx="2" fill="#526d93"/>
+<text x="206.33" y="228">34.2%</text>
+<rect x="610" y="214" width="170.66" height="16" rx="2" fill="#526d93"/>
+<text x="789.66" y="228">$2,477</text>
+<rect x="92" y="238" width="308.00" height="16" rx="2" fill="#007366"/>
+<text x="409.00" y="252">100.0%</text>
+<rect x="610" y="238" width="209.04" height="16" rx="2" fill="#007366"/>
+<text x="828.04" y="252">$3,034</text>
+<text x="28" y="306" class="bold">2029</text>
+<text x="546" y="306" class="bold">2029</text>
+<rect x="92" y="279" width="225.26" height="16" rx="2" fill="#526d93"/>
+<text x="326.26" y="293">73.1%</text>
+<rect x="610" y="279" width="241.02" height="16" rx="2" fill="#526d93"/>
+<text x="860.02" y="293">$3,499</text>
+<rect x="92" y="303" width="308.00" height="16" rx="2" fill="#007366"/>
+<text x="409.00" y="317">100.0%</text>
+<rect x="610" y="303" width="211.23" height="16" rx="2" fill="#007366"/>
+<text x="830.23" y="317">$3,066</text>
+<text x="28" y="371" class="bold">2030</text>
+<text x="546" y="371" class="bold">2030</text>
+<rect x="92" y="344" width="299.48" height="16" rx="2" fill="#526d93"/>
+<text x="400.48" y="358">97.2%</text>
+<rect x="610" y="344" width="284.25" height="16" rx="2" fill="#526d93"/>
+<text x="903.25" y="358">$4,126</text>
+<rect x="92" y="368" width="308.00" height="16" rx="2" fill="#007366"/>
+<text x="409.00" y="382">100.0%</text>
+<rect x="610" y="368" width="219.44" height="16" rx="2" fill="#007366"/>
+<text x="838.44" y="382">$3,185</text>
+</svg>

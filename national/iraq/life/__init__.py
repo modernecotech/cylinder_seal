@@ -69,6 +69,17 @@ def competitive_terms(*, allowance_pct=None):
     return terms
 
 
+def transition_terms():
+    """Reserve the current basket during the industrial build-out."""
+    terms = care_terms()
+    terms["changes"]["invest"] = 52
+    terms["policy"].update(
+        basket_first=True, invoice_payroll=True, remittance_lag=0, import_fallback=0.85,
+    )
+    terms["policy"]["industry"]["line_bn"] = 150
+    return terms
+
+
 def care_terms():
     """One candidate from the multi-objective search, available in both readers."""
     terms = wellbeing_terms()
@@ -198,7 +209,7 @@ def coupled(
                       [r["next_supply_share"] for r in book.years[i][3] if r["payer"] == "household"])
             categories = [r for r in book.years[i+1][3] if r["payer"] == "household"]
             verify_deliveries(categories, months, supply, y, family=True,
-                              adapt=book.policy.family_tooling)
+                              adapt=book.policy.family_tooling, policy=book.policy)
         if book.policy.front_load or book.policy.service_push:
             from iraq.audit import verify_allocation
 
