@@ -14,6 +14,17 @@ env:
 jobs:
   workspace-and-dashboard:
     runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18-bookworm
+        env:
+          POSTGRES_PASSWORD: dashboard-fixture
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=12
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,6 +36,12 @@ jobs:
             libfontconfig1-dev libdbus-1-dev libpcsclite-dev libudev-dev libinput-dev libgbm-dev libclang-dev
       - run: cargo check --locked --workspace
       - run: cargo test --locked -p cbi-dashboard --test fixture_inventory --test integration_dashboard --test route_integration
+      - name: Check dashboard reads and writes against the migrated database
+        env:
+          CBI_DASHBOARD_LIVE_TESTS: "1"
+          DATABASE_URL: postgresql://postgres:dashboard-fixture@localhost:5432/postgres
+          REDIS_URL: redis://localhost:6379
+        run: cargo test --locked -p cbi-dashboard --test live_postgres_redis
   android-and-bindings:
     runs-on: ubuntu-24.04
     steps:

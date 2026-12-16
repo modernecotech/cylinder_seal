@@ -220,6 +220,12 @@ def statements(months, rate):
             }
             | dict(
                 issued_nominal_iqd_m=m["issued_m"] * rate,
+                **({
+                    "current_issue_iqd_m": m["current_issue_m"] * rate,
+                    "claim_issue_iqd_m": m["claim_issue_m"] * rate,
+                    "family_issue_iqd_m": m["family_issue_m"] * rate,
+                    "family_retired_iqd_m": m["family_retired_m"] * rate,
+                } if m["family_enabled"] else {}),
                 retired_nominal_iqd_m=m["retired_m"] * rate,
                 outstanding_nominal_iqd_m=m["issue_stock_m"] * rate,
             )

@@ -40,6 +40,10 @@ class Policy:
     savings_rate: float = 0
     savings_from: int = 2040
     monthly_iqd: int | None = 100000
+    # None retains the basket-only comparison. Zero replays only prior claims.
+    family_orders: float | None = None
+    family_return: float = 0.0
+    family_tooling: bool = False
     invest_sales: bool = True
     net_priority: bool = False
     task_profile: str | None = None
@@ -170,6 +174,16 @@ class Policy:
                 check(plan[field], field, 0, 100)
         require(type(self.net_priority) is bool, "invalid export priority")
         require(type(self.invest_sales) is bool, "invalid investment rule")
+        require(type(self.family_tooling) is bool and
+                (not self.family_tooling or self.family_orders is not None),
+                "adaptive tooling needs family orders")
+        check(self.family_return, "supplier return on additional orders", 0, 1)
+        require(not self.family_return or self.family_orders is not None,
+                "supplier return needs family orders")
+        if self.family_orders is not None:
+            check(self.family_orders, "additional family demand")
+            require(self.monthly_iqd is None and self.responsive,
+                    "family orders require the responsive domestic basket")
         if self.monthly_iqd is None:
             require(self.issue_mode == "production", "basket orders need domestic delivery")
             require(not self.supplement_iqd, "basket orders already include care")
@@ -263,6 +277,7 @@ class Settlement:
         self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
         self.resident_due = 0
+        self.initial_orders = self.last_orders = 0.0
         self.partnership_months = 0
         self.previous_sales = START_USE * 0.69 * MONTH
         self.first_deficit = None
@@ -399,6 +414,12 @@ class Settlement:
         self.plant = plant * MONTH * uptime
         self.supplier = supplier * MONTH
         self.issuer.open_year(t, self.policy.order_mix)
+        # Per-person growth in actual ordinary local purchases since the
+        # first settled year. No payroll, export receipt or new issue is a bid.
+        self.family_orders = (
+            (self.policy.family_orders or 0) * max(0, self.last_orders - self.initial_orders)
+            * self.people / 12
+        )
         self.export_upkeep = sum(
             0.05 * trade.products[k]["capital"] * v["capacity_bn"] for k, v in flows.items()
         )
@@ -462,6 +483,9 @@ class Settlement:
         def annual(k):
             return fsum(m[k] for m, _ in self.months) / 1000
 
+        self.last_orders = annual("ordinary_local_m") * 1000 / self.people
+        if t == 1:
+            self.initial_orders = self.last_orders
         sourced = self.sourcing.close(self.months) if self.sourcing else {}
         city = free_city.annual(self.months) if self.city else {}
         investment = annual("investment_m")
@@ -1012,28 +1036,13 @@ class Settlement:
         self.previous_sales = home * price
         self.tax_due = self.previous_sales * rule.sales_tax
         pay("sales tax withheld", "firms", "tax payable", self.tax_due)
-        required, gap = self.residents.deliver(
-            requests, purchases * price, direct, rebate * price, issue, price
-        )
         ordinary_orders = demand
+        ordinary_paid = purchases * price
         ordinary_filled = purchases + rebate
         purchases += real_issue
         demand += real_issue
         r["guarantee_m"] += issue
         r["guarantee_gap_m"] = max(0, r["guarantee_due_m"] - r["guarantee_m"])
-        self.unpaid += r["guarantee_gap_m"] - r["guarantee_catchup_m"]
-        self.residents.record_shortfall(
-            self.claims, (self.case["year"], month), r["guarantee_gap_m"]
-        )
-        require(
-            abs(self.claims.balance["guarantee"] - self.unpaid) < 1e-6, "unmatched resident claims"
-        )
-        r["guarantee_arrears_m"] = self.unpaid
-        if r["guarantee_gap_m"] > 1e-7 and self.first_deficit is None:
-            self.first_deficit = f"{self.case['year']}-{month:02}"
-        require(
-            abs(balances["IQD issuer"] + issue - r["retired_m"]) < 1e-6, "issuer liability mismatch"
-        )
         # Annual customer contracts settle in December. Neither speculative
         # proceeds nor vacant slots can displace existing household orders.
         orders = []
@@ -1160,6 +1169,41 @@ class Settlement:
                 ledger[item] = payer, recipient, original - redirected
                 balances[payer] += redirected
                 balances[recipient] -= redirected
+        caught = Counter()
+        if rule.family_orders is not None:
+            further = self.issuer.expand(
+                month, pay, r, idle, max(0, self.unpaid), self.family_orders
+            )
+            caught = self.claims.settle(
+                (self.case["year"], month), "guarantee", 0, r["claim_issue_m"], {}
+            )
+            volume = further / price
+            idle -= volume
+            home += volume
+            purchases += volume
+            demand += volume
+            self.previous_sales += further
+            tax = further * rule.sales_tax
+            r["family_sales_tax_m"] = tax
+            self.tax_due += tax
+            pay("family sales tax withheld", "firms", "tax payable", tax)
+        required, gap = self.residents.deliver(
+            requests, ordinary_paid, direct, rebate * price,
+            issue, price, caught, r["family_issue_m"]
+        )
+        self.unpaid += r["guarantee_gap_m"] - r["guarantee_catchup_m"]
+        self.residents.record_shortfall(
+            self.claims, (self.case["year"], month), r["guarantee_gap_m"]
+        )
+        require(
+            abs(self.claims.balance["guarantee"] - self.unpaid) < 1e-6, "unmatched resident claims"
+        )
+        r["guarantee_arrears_m"] = self.unpaid
+        if r["guarantee_gap_m"] > 1e-7 and self.first_deficit is None:
+            self.first_deficit = f"{self.case['year']}-{month:02}"
+        require(
+            abs(balances["IQD issuer"] + r["issued_m"] - r["retired_m"]) < 1e-6, "issuer liability mismatch"
+        )
         pay("capital order", "firms", "builders", other)
         pay("domestic construction", "builders", "firms", other * (1 - kit))
         if self.sourcing:
@@ -1210,6 +1254,20 @@ class Settlement:
             self.resident_due = self.resident_rate * max(0, free - self.pool.due)
             pay("earmark resident distribution", "firms", "resident payable", self.resident_due)
             r["resident_due_m"] = self.resident_due
+        # Contracted sellers can redeem previously circulating IQD. Protect
+        # opening working cash, household savings, payroll, all commitments
+        # and owner allocations. Do not redeem a loan or this month's issue.
+        retained = max(0, balances["firms"] - cash.advance - f["draw"] / 12 - draw)
+        untagged = max(0, r["issue_open_m"] - r["tracked_open_m"]
+                       - r["public_retired_m"] - r["tracked_wages_m"])
+        redeemed = min(untagged, retained, r["further_issue_m"] * (1 - rule.sales_tax) * rule.family_return)
+        if rule.family_return:
+            pay("family supplier redemption", "firms", "IQD issuer", redeemed)
+        self.issuer.stock -= redeemed
+        r.update(family_enabled=int(rule.family_orders is not None),
+                 family_retired_m=redeemed, family_return=rule.family_return,
+                 family_retained_m=retained, issue_stock_m=self.issuer.stock,
+                 retired_m=r["retired_m"] + redeemed)
         closing_wallet = sum(h["balance_m"] for h in self.residents.groups)
         require(
             abs(closing_wallet - opening_wallet - balances["households"]) < 1e-6,
@@ -1332,7 +1390,7 @@ class Settlement:
             self.contracts.close(y)
         self.issuer.close_year(
             y["tooling_bn"] - y["plant_paid_bn"] - y.get("dedicated_bn", 0),
-            y["domestic_capacity_bn"], uses
+            y["domestic_capacity_bn"], uses, adapt=self.policy.family_tooling
         )
         if self.portfolio:
             self.portfolio.observe(activities, y["automation_bn"])

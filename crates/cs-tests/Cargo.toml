@@ -9,27 +9,25 @@ publish = false
 
 [dependencies]
 cs-core = { path = "../cs-core" }
-cs-storage = { path = "../cs-storage" }
 cs-sync = { path = "../cs-sync", optional = true }
-cs-consensus = { path = "../cs-consensus" }
-cs-policy = { path = "../cs-policy" }
-cs-exchange = { path = "../cs-exchange" }
-cs-credit = { path = "../cs-credit" }
-cs-api = { path = "../cs-api" }
-cs-feeds = { path = "../cs-feeds" }
 
-tokio.workspace = true
-async-trait.workspace = true
-anyhow.workspace = true
-tracing.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-serde_cbor.workspace = true
 uuid.workspace = true
 chrono.workspace = true
 rust_decimal.workspace = true
-hex.workspace = true
-rand.workspace = true
 
 [dev-dependencies]
+cs-api = { path = "../cs-api" }
+cs-consensus = { path = "../cs-consensus" }
+cs-credit = { path = "../cs-credit" }
+cs-exchange = { path = "../cs-exchange" }
+cs-feeds = { path = "../cs-feeds" }
+cs-policy = { path = "../cs-policy" }
+cs-storage = { path = "../cs-storage" }
+
+tokio.workspace = true
+async-trait.workspace = true
+serde_json.workspace = true
+serde_cbor.workspace = true
+hex.workspace = true
+rand.workspace = true
 tokio-test.workspace = true

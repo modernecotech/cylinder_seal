@@ -28,7 +28,7 @@ pub async fn list_producers(
     State(app): State<Arc<AppState>>,
 ) -> Result<Json<Vec<ProducerRow>>, StatusCode> {
     let rows = sqlx::query(
-        "SELECT producer_id, legal_name, tier, verification_status, governorate, employment_count
+        "SELECT producer_id, legal_name, current_tier AS tier, verification_status, governorate
          FROM producer_registry
          ORDER BY created_at DESC
          LIMIT 200",
@@ -48,7 +48,7 @@ pub async fn list_producers(
                 tier: r.try_get("tier").unwrap_or_default(),
                 verification_status: r.try_get("verification_status").unwrap_or_default(),
                 governorate: r.try_get("governorate").unwrap_or_default(),
-                employment_count: r.try_get("employment_count").ok(),
+                employment_count: None, // The registry does not collect employment totals.
             })
             .collect(),
     ))
@@ -66,9 +66,14 @@ pub struct DocRow {
 
 pub async fn list_docs(State(app): State<Arc<AppState>>) -> Result<Json<Vec<DocRow>>, StatusCode> {
     let rows = sqlx::query(
-        "SELECT doc_id, producer_id, sku, product_name, iraqi_content_pct, status
+        "SELECT doc_id, producer_id, product_sku AS sku, product_name,
+                COALESCE(verified_domestic_pct, declared_domestic_pct) AS iraqi_content_pct,
+                CASE WHEN valid_until < CURRENT_DATE THEN 'expired'
+                     WHEN issued_date > CURRENT_DATE THEN 'pending'
+                     WHEN verified_domestic_pct IS NULL THEN 'declared'
+                     ELSE 'verified' END AS status
          FROM domestic_origin_certificates
-         ORDER BY issued_at DESC
+         ORDER BY issued_date DESC, created_at DESC
          LIMIT 200",
     )
     .fetch_all(&app.db_pool)
@@ -108,10 +113,10 @@ pub struct IpRow {
 
 pub async fn list_ip(State(app): State<Arc<AppState>>) -> Result<Json<Vec<IpRow>>, StatusCode> {
     let rows = sqlx::query(
-        "SELECT ip_id, user_id, category, governorate, display_name, monthly_cap_iqd,
-                registered_at
-         FROM individual_producers
-         ORDER BY registered_at DESC
+        "SELECT ip.individual_producer_id AS ip_id, ip.user_id, ip.category, ip.governorate,
+                u.display_name, ip.monthly_cap_iqd, ip.registered_at
+         FROM individual_producers ip JOIN users u ON u.user_id = ip.user_id
+         ORDER BY ip.registered_at DESC
          LIMIT 200",
     )
     .fetch_all(&app.db_pool)

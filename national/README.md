@@ -17,6 +17,10 @@ Select any row under **Compare rules and supply pressures** to trace what backs 
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
 
+## Family income from Iraqi deliveries
+
+Select **Family income from additional Iraqi deliveries** under **Economic conditions**. Compare 2028, 2032, 2044 and 2050 with **Competitive exports and domestic self-sufficiency**. Both the [monthly wallet records](../docs/data/iraq-family-wallets.csv) and [annual comparison](../docs/data/iraq-family-income.csv) use the same national settlement. Run `python3 -B scripts/family_income.py --check` at the repository root to reproduce the [investment screen and demand tests](../docs/iraq-family-income.md). The opening scenario remains Shared prosperity.
+
 ## Plan annual production and services
 
 Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.

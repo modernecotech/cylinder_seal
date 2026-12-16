@@ -74,6 +74,44 @@ async fn live_postgres_redis_auth_sessions_audit_and_role_gates(
         .await?;
     assert_eq!(response.status(), StatusCode::OK);
 
+    let response = harness
+        .router
+        .clone()
+        .oneshot(bearer_request("GET", "/api/overview", &supervisor_token)?)
+        .await?;
+    assert_eq!(response.status(), StatusCode::OK);
+    let overview = json_body(response).await?;
+    // The migration seed has newer price data than GDP data. Verify their
+    // different reporting dates and the conversion of billions of IQD.
+    let (year, nominal, rate): (i16, f64, f64) = sqlx::query_as(
+        "SELECT year, gdp_nominal_iqd::float8, avg_exchange_rate::float8
+         FROM cbi_macro_indicators WHERE gdp_nominal_iqd IS NOT NULL AND avg_exchange_rate > 0
+         ORDER BY year DESC LIMIT 1",
+    )
+    .fetch_one(&harness.db_pool)
+    .await?;
+    assert_eq!(overview["gdp_year"], year);
+    assert!((overview["gdp_estimate_usd"].as_f64().unwrap() - nominal * 1e9 / rate).abs() < 0.01);
+    let year = overview["m2_year"].as_i64().unwrap();
+    let mut levels = Vec::new();
+    for end in [year - 1, year] {
+        let level: f64 =
+            sqlx::query_scalar("SELECT m2::float8 FROM cbi_monetary_snapshots WHERE period = $1")
+                .bind(format!("Dec {end}"))
+                .fetch_one(&harness.db_pool)
+                .await?;
+        levels.push(level);
+    }
+    let growth = 100.0 * (levels[1] - levels[0]) / levels[0];
+    assert!((overview["m2_growth_pct"].as_f64().unwrap() - growth).abs() < 1e-8);
+    let (year, inflation): (i16, f64) = sqlx::query_as(
+        "SELECT year, inflation_pct::float8 FROM cbi_macro_indicators ORDER BY year DESC LIMIT 1",
+    )
+    .fetch_one(&harness.db_pool)
+    .await?;
+    assert_eq!(overview["inflation_year"], year);
+    assert_eq!(overview["inflation_rate_pct"], inflation);
+
     assert_live_get_endpoints(
         &harness,
         &supervisor_token,
@@ -83,7 +121,7 @@ async fn live_postgres_redis_auth_sessions_audit_and_role_gates(
             ("/analytics", StatusCode::OK),
             ("/compliance", StatusCode::OK),
             ("/accounts", StatusCode::OK),
-            ("/api/overview", StatusCode::OK),
+            ("/api/monetary/broad-money-budget", StatusCode::OK),
             ("/api/projects", StatusCode::OK),
             (
                 "/api/analytics/import-substitution",

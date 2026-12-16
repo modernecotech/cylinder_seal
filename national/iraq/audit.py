@@ -305,7 +305,7 @@ def _living(row, basket):
         raise ValueError("Invalid provision measure")
 
 
-def verify_deliveries(rows, months, previous, year):
+def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False):
     """Rebuild every sale from orders, plant mix and the actual monthly quote."""
     for key in ("supply_share", "order_share", "next_supply_share"):
         equal(key, sum(_number(r, key) for r in rows), 1)
@@ -318,6 +318,9 @@ def verify_deliveries(rows, months, previous, year):
     orders = real_orders = 0
     nominal = [0.0] * len(rows)
     real = nominal.copy()
+    family_short = nominal.copy()
+    further = nominal.copy()
+    real_further = nominal.copy()
     for m in months:
         price = _number(m, "retail_price")
         if price <= 0:
@@ -327,27 +330,79 @@ def verify_deliveries(rows, months, previous, year):
         orders += due / 1000
         real_orders += due / (price * 1000)
         sale = 0
+        residual = []
         for i, share in enumerate(demand):
             value = min(share * due, supply[i] * ready * price)
             nominal[i] += value / 1000
             real[i] += value / (price * 1000)
             sale += value
+            residual.append(max(0, supply[i] * ready * price - value))
+        equal("current matched orders settled", sale, _number(m, "current_issue_m"))
+        if not family:
+            equal("no family batch", _number(m, "further_issue_m"), 0)
+            equal("all matched orders settled", sale, _number(m, "issued_m"))
+            continue
+        # Rebuild spare capacity and the opening stock of missed claims
+        # independently, including other uses between the two clearings.
+        spare = _number(m, "idle_m") * price + _number(m, "further_issue_m")
+        fraction = min(1, max(0, spare) * _number(m, "ready_fraction") / max(1e-12, sum(residual)))
+        opening = max(0, _number(m, "guarantee_arrears_m") - _number(m, "guarantee_gap_m")
+                      + _number(m, "claim_issue_m"))
+        lots = [a * fraction for a in residual]
+        old = [min(v, opening * w) for v, w in zip(lots, demand, strict=True)]
+        equal("old claims delivered", sum(old), _number(m, "claim_issue_m"))
+        requested = _number(m, "family_orders_m")
+        if opening - sum(old) > 1e-7 or due - sale > 1e-7:
+            requested = 0
+        for i, w in enumerate(demand):
+            accepted = old[i] + min(requested * w, max(0, lots[i] - old[i]))
+            family_short[i] += max(0, requested * w + old[i] - accepted) / (1000 * price)
+            further[i] += accepted / 1000
+            real_further[i] += accepted / (price * 1000)
+            sale += accepted
         equal("all matched orders settled", sale, _number(m, "issued_m"))
     capacity = _number(year, "domestic_capacity_bn")
     gap = max(0, real_orders - sum(real))
     tools = min(gap, capacity, max(0, _number(year, "tooling_bn") - _number(year, "plant_paid_bn")
                                   - float(year.get("dedicated_bn") or 0)))
+    available = max(0, _number(year, "tooling_bn") - _number(year, "plant_paid_bn")
+                    - float(year.get("dedicated_bn") or 0) - tools)
+    voluntary = sum(family_short)
+    flexible = 0
+    if adapt and int(year["year"]) < 2050 and voluntary > 1e-9:
+        flexible = min(available, max(0, capacity - tools), voluntary)
     for i, row in enumerate(rows):
         missing = max(0, real_orders * demand[i] - real[i])
-        equal("household claim", orders * demand[i], _number(row, "resident_order_bn"))
-        equal("single issue", nominal[i], _number(row, "issued_for_delivery_bn"))
+        equal("additional deliveries", further[i], _number(row, "further_issue_bn"))
+        equal("household claim", orders * demand[i] + further[i], _number(row, "resident_order_bn"))
+        equal("single issue", nominal[i] + further[i], _number(row, "issued_for_delivery_bn"))
         equal("unmet orders", orders * demand[i] - nominal[i], _number(row, "unavailable_bn"))
-        equal("purchases at opening prices", real[i], _number(row, "real_delivery_bn"))
+        equal("purchases at opening prices", real[i] + real_further[i], _number(row, "real_delivery_bn"))
         equal("shortage at opening prices", missing, _number(row, "real_shortage_bn"))
         target = missing / gap if gap else 0
-        equal("paid tooling", tools * target, _number(row, "targeted_tooling_bn"))
-        delta = (target - supply[i]) * tools / capacity if capacity else 0
+        extra = flexible * family_short[i] / voluntary if flexible else 0
+        equal("unfilled voluntary orders", family_short[i], _number(row, "family_short_bn"))
+        equal("family tooling", extra, _number(row, "family_tooling_bn"))
+        equal("paid tooling", tools * target + extra, _number(row, "targeted_tooling_bn"))
+        delta = (target * tools + extra - supply[i] * (tools + flexible)) / capacity if capacity else 0
         equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
+
+
+def verify_family(months, people, demand, redemption, previous):
+    """The order proxy uses settled ordinary volume per person, one year in arrears."""
+    opening, last = previous
+    requested = demand * max(0, last - opening) * people / 12
+    for m in months:
+        equal("family demand from past sales", _number(m, "family_orders_m"), requested)
+        equal("contracted redemption", _number(m, "family_return"), redemption)
+        equal("basket before ordinary discounts", _number(m, "required_m"), _number(m, "guarantee_due_m"))
+        equal("uncovered current basket", _number(m, "living_gap_m"), _number(m, "physical_gap_m"))
+        retained = max(0, _number(m, "free_operating_m") - _number(m, "owner_due_m")
+                       - _number(m, "resident_due_m") - float(m.get("partnership_foreign_m", 0))
+                       - float(m.get("bridge_draw_m", 0)))
+        equal("uncommitted supplier cash", _number(m, "family_retained_m"), retained)
+    current = sum(_number(m, "ordinary_local_m") for m in months) / people
+    return (current if int(months[0]["year"]) == 2027 else opening, current)
 
 
 def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None):
@@ -1013,6 +1068,7 @@ def audit(folder):
         raise ValueError("Overview household categories changed")
     learning = {}
     partnerships = {}
+    family_sales = {}
     for (path, experiment, year), r in matched.items():
         if compact["paths"][path + "/" + experiment][int(year) - 2027] != vector(
             rows[path, experiment, year], r
@@ -1036,7 +1092,15 @@ def audit(folder):
                 float(deliveries[path, experiment, str(int(year) - 1), k]["next_supply_share"])
                 for k in items
             ]
-        verify_deliveries(categories, history, mix, rows[path, experiment, year])
+        policy = OPTIONS.get(experiment, {}).get("policy", {})
+        family = policy.get("family_orders") is not None
+        verify_deliveries(categories, history, mix, rows[path, experiment, year], family=family,
+                          adapt=policy.get("family_tooling", False))
+        if family:
+            family_sales[path, experiment] = verify_family(
+                history, people, policy["family_orders"], policy.get("family_return", 0),
+                family_sales.get((path, experiment), (0, 0)),
+            )
         verify_allocation(
             rows[path, experiment, year],
             r,
@@ -1044,7 +1108,6 @@ def audit(folder):
             OPTIONS.get(experiment, {}).get("policy", {}),
             history,
         )
-        policy = OPTIONS.get(experiment, {}).get("policy", {})
         if policy.get("prosperity"):
             partnerships[path, experiment] = verify_prosperity(
                 rows[path, experiment, year],
@@ -1270,13 +1333,24 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         mode = n("production_mode")
         if mode not in (0, 1):
             raise ValueError("Unknown currency rule")
-        if mode and (n("treasury_credit_m") or n("guarantee_catchup_m")):
+        claim = n("claim_issue_m")
+        family = n("family_issue_m")
+        further = n("further_issue_m")
+        equal("supplementary deliveries", further, claim + family)
+        equal("issue components", created, n("current_issue_m") + further)
+        equal("additional tax", n("family_sales_tax_m"), further * n("sales_tax_rate"))
+        if min(n("current_issue_m"), claim, family, unpaid - claim,
+               n("family_orders_m") - family) < -1e-6:
+            raise ValueError("Invalid family issue or old claim")
+        if family > 1e-7 and max(unpaid - claim, n("physical_gap_m")) > 1e-7:
+            raise ValueError("Optional purchases before current or overdue baskets")
+        if mode and (n("treasury_credit_m") or n("guarantee_catchup_m") != claim):
             raise ValueError("Mixed Treasury and production credit")
         ordinary_bills = (
             n("obligations_m")
             - n("public_retired_m")
             - n("treasury_credit_m")
-            - n("guarantee_catchup_m")
+            - n("guarantee_catchup_m") + claim
         )
         room = max(0, n("revenue_m") - ordinary_bills - n("opening_arrears_m"))
         equal("surplus for retirement", n("retirement_room_m"), room)
@@ -1304,7 +1378,13 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             n("merchant_retired_m"),
             n("local_return_m") * (1 - n("sales_tax_rate")) * n("return_share"),
         )
-        equal("retirement sources", retired, n("public_retired_m") + n("merchant_retired_m"))
+        equal("retirement sources", retired, n("public_retired_m") + n("merchant_retired_m")
+              + n("family_retired_m"))
+        if not 0 <= n("family_return") <= 1 or n("family_retained_m") < 0:
+            raise ValueError("Invalid family supplier return")
+        equal("family supplier redemption", n("family_retired_m"),
+              min(max(0, stock - saved - n("public_retired_m") - n("tracked_wages_m")),
+                  n("family_retained_m"), further * (1 - n("sales_tax_rate")) * n("family_return")))
         outside = max(0, stock - saved - n("public_retired_m"))
         equal(
             "old issue used on payroll",
@@ -1396,11 +1476,11 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
                 + (extra - n("venture_reallocated_m")) * (1 - kit)
             ),
         )
-        equal("credit sources", n("guarantee_m"), created + n("treasury_credit_m"))
+        equal("credit sources", n("guarantee_m"), n("current_issue_m") + n("treasury_credit_m"))
         equal("single delivery", created, n("additional_local_m") * n("retail_price"))
         equal("local sales", n("home_delivered_m"), n("ordinary_local_m") + n("additional_local_m"))
         orders = mode * n("guarantee_due_m")
-        equal("delivered orders", orders, created + n("physical_gap_m"))
+        equal("delivered orders", orders, n("current_issue_m") + n("physical_gap_m"))
         equal("unmet volume", n("physical_gap_m"), n("real_shortage_m") * n("retail_price"))
         if (
             min(
@@ -1528,6 +1608,11 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         ("sales_machinery_m", "sales_machinery_m"),
         ("va", "goods_and_services_va_m"),
         ("issued_m", "issued_m"),
+        ("family_issue_m", "family_issue_m"),
+        ("family_orders_m", "family_orders_m"),
+        ("family_retired_m", "family_retired_m"),
+        ("claim_issue_m", "claim_issue_m"),
+        ("guarantee_catchup_m", "guarantee_catchup_m"),
         ("tracked_spent_m", "tracked_spent_m"),
         ("tracked_wages_m", "tracked_wages_m"),
         ("merchant_retired_m", "merchant_retired_m"),
@@ -1556,6 +1641,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         * 1.3e9
         / (12 * _number(annual, "population")),
     )
+    scale = 1.3e9 / (12 * _number(annual, "population"))
+    equal("family payment", _number(annual, "family_iqd"), total("family_issue_m") * scale)
+    equal("real family payment", _number(annual, "real_family_iqd"),
+          sum(_number(r, "family_issue_m") / _number(r, "retail_price") for r in months) * scale)
     equal("domestic issuer stock", _number(y, "issue_stock_bn"), stock / 1000)
     equal("reserves", _number(annual, "reserves"), fx)
     equal(
@@ -1580,8 +1669,12 @@ def verify_wallets(result, rate):
     postings = defaultdict(lambda: defaultdict(float))
     ids = set()
     transfers = {
-        "digital IQD issue": ("IQD issuer", "households", "issued_m"),
+        "digital IQD issue": ("IQD issuer", "households", "current_issue_m"),
+        "additional family issue": ("IQD issuer", "households", "further_issue_m"),
+        "additional family purchases": ("households", "firms", "family_sales_m"),
         "additional local deliveries": ("households", "firms", "additional_local_m"),
+        "family sales tax withheld": ("firms", "tax payable", "family_sales_tax_m"),
+        "family supplier redemption": ("firms", "IQD issuer", "family_retired_m"),
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
@@ -1660,6 +1753,8 @@ def verify_wallets(result, rate):
     statements = defaultdict(list)
     for r in result["statements"]:
         statements[r["year"], r["month"]].append(r)
+        equal("family issue components", r["issued_iqd"],
+              r["current_issue_iqd"] + r["claim_issue_iqd"] + r["family_iqd"])
         equal("paid once", r["spent_iqd"], r["ordinary_spent_iqd"] + r["issued_iqd"])
         equal("real resident purchases", r["spent_iqd"], r["real_purchase_iqd"] * r["retail_price"])
         equal(
@@ -1671,7 +1766,8 @@ def verify_wallets(result, rate):
             min(
                 r["ordinary_spent_iqd"],
                 r["issued_iqd"],
-                r["entitlement_iqd"] - r["issued_iqd"],
+                r["entitlement_iqd"] - r["current_issue_iqd"],
+                r["current_issue_iqd"], r["claim_issue_iqd"], r["family_iqd"],
                 r["opening_iqd"] - r["savings_order_iqd"],
                 r["savings_order_iqd"] - r["savings_spent_iqd"],
             )
@@ -1681,7 +1777,8 @@ def verify_wallets(result, rate):
         equal(
             "wallet statement",
             r["closing_iqd"],
-            r["opening_iqd"] + r["guaranteed_iqd"] + r["other_income_iqd"] - r["spent_iqd"],
+            r["opening_iqd"] + r["guaranteed_iqd"] + r["other_income_iqd"]
+            + r["family_iqd"] + r["claim_issue_iqd"] - r["spent_iqd"],
         )
         equal(
             "without earnings",
@@ -1698,12 +1795,22 @@ def verify_wallets(result, rate):
             equal(
                 field,
                 batches.get((*key, field), 0),
-                m["issued_m"] if field == "additional_local_m" else m[field],
+                m[{"additional_local_m": "current_issue_m",
+                   "family_sales_m": "further_issue_m"}.get(field, field)],
             )
         equal("statement weights", sum(h["people"] for h in groups), people[m["year"]])
+        if m["further_issue_m"]:
+            for h in groups:
+                equal("universal family payment", h["family_iqd"],
+                      m["family_issue_m"] * rate * 1e6 / people[m["year"]])
+                equal("delivered to prior creditor", h["claim_issue_iqd"],
+                      h["base_catchup_iqd"] + h["care_catchup_iqd"])
         for column, amount in (
             ("guaranteed_iqd", "guarantee_m"),
             ("issued_iqd", "issued_m"),
+            ("current_issue_iqd", "current_issue_m"),
+            ("family_iqd", "family_issue_m"),
+            ("claim_issue_iqd", "claim_issue_m"),
             ("tracked_saved_iqd", "tracked_saved_m"),
             ("tracked_wages_iqd", "tracked_wages_m"),
             ("tracked_spent_iqd", "tracked_spent_m"),
@@ -2039,7 +2146,8 @@ def verify_sourcing(y, months, terms, experience, sales):
         equal(
             "equipment on extra projects",
             source("spare"),
-            n("idle_m") + source("saved") + (1 - n("machinery_share")) * source("extra_capital"),
+            n("idle_m") + n("further_issue_m") / n("retail_price")
+            + source("saved") + (1 - n("machinery_share")) * source("extra_capital"),
         )
         equal("supplier deliveries", source("delivered"), sum(source(k) for k in ORDERS))
         for k in ("raw", "advanced"):

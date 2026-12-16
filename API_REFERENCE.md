@@ -102,12 +102,17 @@ Headers:
 Authorization: Bearer [TOKEN]
 ```
 
+GDP uses the latest reported nominal GDP in billions of IQD and that year's mean exchange rate. Annual M2 growth compares two consecutive December observations. Inflation comes from the latest annual macroeconomic record. Each series carries its own year and returns null when data is missing. These figures are independent of the illustrative national simulation.
+
 Response:
 ```json
 {
-  "gdp_estimate_usd": 265000000000,
-  "m2_growth_pct": 2.5,
-  "inflation_rate_pct": 1.8,
+  "gdp_estimate_usd": 279641538461.53845,
+  "gdp_year": 2024,
+  "m2_growth_pct": -3.874200536710665,
+  "m2_year": 2025,
+  "inflation_rate_pct": 0.3,
+  "inflation_year": 2025,
   "active_users": 6,
   "transaction_volume_7day_owc": 500000000000,
   "pending_compliance_items": 1,

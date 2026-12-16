@@ -37,6 +37,7 @@ class Residents:
                 dividend_m=0,
                 legacy_support_m=0,
                 catchup_m=0,
+                family_m=0,
                 prior_wage_m=0,
                 necessities_m=0,
                 unmet_essentials_m=0,
@@ -137,7 +138,7 @@ class Residents:
                 h["base_due_iqd"] = max(0, h["due_iqd"] - h["care_cost_iqd"] * price)
         return requests
 
-    def deliver(self, requests, paid, direct, rebate, issue, price):
+    def deliver(self, requests, paid, direct, rebate, issue, price, caught, family):
         ratio = min(1, (paid + rebate) / max(1e-12, sum(requests)))
         required = shortage = 0
         for h, request in zip(self.groups, requests, strict=True):
@@ -152,8 +153,23 @@ class Residents:
             h["month_receipts_m"] += release
             h["received_m"] += release
             h["guarantee_m"] += release
-            h["balance_m"] += release
-            amount = gross - relief + release
+            # Each old claim keeps its original group and kind. New optional
+            # purchases have an equal per-resident share, including children.
+            to_iqd = self.fx * 1e6 / h["people"]
+            old = 0.0
+            for kind in ("base", "care"):
+                credit = caught[h["group"], kind]
+                h["backpay"][kind + "_catchup_iqd"] += credit * to_iqd
+                old += credit
+            extra = family * h["people"] / self.people
+            h["family_m"] += extra
+            h["catchup_m"] += old
+            h["legacy_support_m"] += old
+            h["month_receipts_m"] += old + extra
+            h["received_m"] += old + extra
+            delivered = release + old + extra
+            h["balance_m"] += delivered
+            amount = gross - relief + delivered
             h["purchases_m"] += amount
             h["balance_m"] -= amount
             shortage_after_issue = max(0, h.pop("pre_issue_short_m") - release)
@@ -161,7 +177,9 @@ class Residents:
             h["unmet_m"] += shortage_after_issue + request - gross
             share = h["people"] / self.people
             h_need = h.pop("month_need_m")
-            need = h_need - relief
+            # The ordinary shopping discount only exists after that purchase.
+            # Test the public basket independently in the family strategy.
+            need = h_need if self.policy.family_orders is not None else h_need - relief
             essential = h.pop("month_essential_m") - relief
             draw = h.pop("draw_order_m")
             drawn = (gross - relief) * draw / request if request else 0
@@ -179,7 +197,6 @@ class Residents:
             shortage += gap
             h["losses_m"] += gap
             h["months_short"] += int(gap > 1e-8)
-            to_iqd = self.fx * 1e6 / h["people"]
             receipts = h.pop("month_receipts_m")
             before, wages, returned, saved = h.pop("tracked")
             self.statements.append(
@@ -195,7 +212,10 @@ class Residents:
                     voluntary_saving_iqd=h.pop("month_saving_m") * to_iqd,
                     entitlement_iqd=h["due_iqd"],
                     guaranteed_iqd=h["month_credit_m"] * to_iqd,
-                    issued_iqd=release * to_iqd,
+                    issued_iqd=delivered * to_iqd,
+                    current_issue_iqd=release * to_iqd,
+                    claim_issue_iqd=old * to_iqd,
+                    family_iqd=extra * to_iqd,
                     retail_price=price,
                     real_purchase_iqd=amount * to_iqd / price,
                     tracked_open_iqd=before * to_iqd,
@@ -205,7 +225,7 @@ class Residents:
                     ordinary_spent_iqd=(gross - relief) * to_iqd,
                     savings_order_iqd=draw * to_iqd,
                     savings_spent_iqd=drawn * to_iqd,
-                    other_income_iqd=(receipts - h["month_credit_m"]) * to_iqd,
+                    other_income_iqd=(receipts - h["month_credit_m"] - extra - old) * to_iqd,
                     spent_iqd=amount * to_iqd,
                     closing_iqd=h["balance_m"] * to_iqd,
                     direct_iqd=direct * share * to_iqd,
@@ -296,6 +316,12 @@ def living_test(y, months, groups, policy, fx, reference):
         guarantee_due_m=total("guarantee_due_m"),
         guarantee_paid_m=total("guarantee_m"),
         issued_m=total("issued_m"),
+        claim_issue_m=total("claim_issue_m"),
+        family_retired_m=total("family_retired_m"),
+        family_issue_m=total("family_issue_m"),
+        family_orders_m=total("family_orders_m"),
+        family_iqd=total("family_issue_m") * scale,
+        real_family_iqd=fsum(r["family_issue_m"] / r["retail_price"] for r in months) * scale,
         public_retired_m=total("public_retired_m"),
         merchant_retired_m=total("merchant_retired_m"),
         tracked_wages_m=total("tracked_wages_m"),

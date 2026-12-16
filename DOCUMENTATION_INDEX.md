@@ -6,6 +6,7 @@
 
 | What would you like to know? | Where to look |
 | --- | --- |
+| Can new digital dinars improve family life without a paid job? | [Family income, settlement and the repository review](docs/iraq-family-income.md) traces delivery, arrears, circulation and risks. |
 | What could life in Iraq look like in 2050? | [Life & production](national/ECONOMY.md) covers households, prices, building, industry and trade. |
 | Could people have a secure living with less paid work? | [Test the 20% premise](national/PURPOSE.md) explains the community experiment and the assumptions that could change its results. |
 | How much could households spend and when could Iraqi firms invest abroad? | [Annual comparison](README.md#how-higher-payments-reach-iraqi-businesses) and [funding checks](national/PROSPERITY.md#how-the-staged-case-works) |

@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -57,11 +57,13 @@ OPENING = default_terms()
 EARLY = early_terms()
 SERVICES = service_terms()
 COMPETITIVE = competitive_terms()
+FAMILY = family_terms()
 SHARED = {
     DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
     "frontLoad": ("Earlier infrastructure, factories and automation", EARLY["policy"]),
     "servicePush": ("Iraqi products, culture and visitor routes", SERVICES["policy"]),
     "domesticAllowance": ("Competitive exports and domestic self-sufficiency", COMPETITIVE["policy"]),
+    "familyIncome": ("Family income from additional Iraqi deliveries", FAMILY["policy"]),
     "residualWorks": (
         "Earlier allocation · construction after grid orders",
         OPENING["policy"] | dict(civil_hours_per_m=None, utility_bids=False),
@@ -82,7 +84,7 @@ SHARED = {
 }
 SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
     "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"],
-    "domesticAllowance": COMPETITIVE["changes"],
+    "domesticAllowance": COMPETITIVE["changes"], "familyIncome": FAMILY["changes"],
 }
 AUTOMATION = {
     **{key: (name, OPENING["automation"], policy) for key, (name, policy) in SHARED.items()},
@@ -257,6 +259,8 @@ tracked_open_m tracked_wages_m tracked_spent_m tracked_saved_m local_return_m ou
 public_retired_m merchant_retired_m actual_purchases_m savings_m
 ready_fraction staff_capacity input_capacity maintained_capacity normal_use price_response price_reversion
 payroll_share return_share sales_tax_rate
+current_issue_m claim_issue_m family_orders_m family_issue_m further_issue_m
+family_retired_m family_return family_retained_m family_sales_tax_m
 issue_open_m issue_stock_m issued_m retired_m retirement_room_m opening_arrears_m treasury_credit_m ready_local_m
 additional_local_m ordinary_local_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
 labour_dispatch conventional_jobs unstaffed_capacity_m task_upkeep_m task_imports_m

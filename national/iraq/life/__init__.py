@@ -69,6 +69,14 @@ def competitive_terms(*, allowance_pct=None):
     return terms
 
 
+def family_terms(demand=1.0, redemption=1.0, export_pct=21, *, adapt=True):
+    """Reopen old claims, then clear new resident orders against residual supply."""
+    terms = competitive_terms()
+    terms["policy"].update(family_orders=demand, family_return=redemption, family_tooling=adapt)
+    terms["policy"]["service_push"]["export_pct"] = export_pct
+    return terms
+
+
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
 PROGRAMME_FIELDS = """population children working_age older workforce employment
@@ -81,7 +89,7 @@ distribution_usd reserves denied_m debt reliability water_fulfilled active_capit
 capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced
 savings_orders_m savings_spent_m  retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
 tracked_wages_m outside_stock_m merchant_retired_m public_retired_m
-issued_m retired_m issue_stock_m treasury_credit_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
+issued_m claim_issue_m family_orders_m family_issue_m family_retired_m family_iqd real_family_iqd retired_m issue_stock_m treasury_credit_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m
 guarantee_due_m guarantee_paid_m guarantee_gap_m guarantee_iqd required_iqd reliable_iqd
 living_gap_m choice_iqd first_deficit first_gap_month worst_cash_group worst_gap_iqd
 cash_failed_people cash_failed_households access_unknown_people access_unknown_households
@@ -142,9 +150,23 @@ def coupled(
                 )
             )
     partnership = (0, 0)
+    prior_sales = (0, 0)
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
+        if book.policy.family_orders is not None:
+            from iraq.audit import verify_family, verify_deliveries
+            from .catalogue import DESIGN
+
+            prior_sales = verify_family(
+                months, annual["population"], book.policy.family_orders,
+                book.policy.family_return, prior_sales,
+            )
+            supply = ([v / 100 for v in DESIGN["shares"]["household_start"]] if not i else
+                      [r["next_supply_share"] for r in book.years[i][3] if r["payer"] == "household"])
+            categories = [r for r in book.years[i+1][3] if r["payer"] == "household"]
+            verify_deliveries(categories, months, supply, y, family=True,
+                              adapt=book.policy.family_tooling)
         if book.policy.front_load or book.policy.service_push:
             from iraq.audit import verify_allocation
 

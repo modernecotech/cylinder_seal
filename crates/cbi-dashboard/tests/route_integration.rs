@@ -24,6 +24,9 @@ async fn app_with_role(role: &str) -> TestApp {
         .max_connections(1)
         .connect_lazy("postgresql://postgres:postgres@localhost/cylinder_seal")
         .expect("lazy PostgreSQL pool");
+    // In-memory route fixtures must never query a developer database.
+    // The separate live_postgres_redis suite exercises connected reads.
+    db_pool.close().await;
 
     let session_store = Arc::new(MemorySessionStore::new());
     let session_json = json!({

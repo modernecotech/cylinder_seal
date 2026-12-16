@@ -72,40 +72,28 @@ pub async fn login_page() -> Html<&'static str> {
     Html(include_str!("../../templates/login.html"))
 }
 
-pub async fn overview_page(State(app_state): State<Arc<AppState>>) -> Html<String> {
-    let user_count =
-        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM users WHERE balance_owc > 0")
-            .fetch_one(&app_state.db_pool)
-            .await
-            .unwrap_or(0);
-
-    let gdp = user_count as f64 * 5500.0 / 1_000_000_000.0;
-
-    let project_count = sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM industrial_projects")
-        .fetch_one(&app_state.db_pool)
-        .await
-        .unwrap_or(0);
-
-    let report_count = sqlx::query_scalar::<_, i64>(
-        "SELECT COUNT(*) FROM regulatory_reports WHERE status IN ('Draft', 'UnderReview')",
-    )
-    .fetch_one(&app_state.db_pool)
-    .await
-    .unwrap_or(0);
+pub async fn overview_page(
+    State(app_state): State<Arc<AppState>>,
+) -> Result<Html<String>, axum::http::StatusCode> {
+    let axum::Json(data) = super::overview::overview_data(State(app_state)).await?;
+    let gdp = match (data.gdp_estimate_usd, data.gdp_year) {
+        (Some(value), Some(year)) => format!("${:.2}B · {year}", value / 1e9),
+        _ => "Unavailable".to_string(),
+    };
 
     let html = format!(
         r#"{}<h1 class="text-3xl font-bold mb-6">Economic Command Center</h1>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
             <div class="bg-white p-6 rounded-lg shadow">
-                <h3 class="text-gray-600 text-sm font-medium">GDP Estimate</h3>
-                <p class="text-3xl font-bold text-blue-900 mt-2">${:.2}B</p>
+                <h3 class="text-gray-600 text-sm font-medium">Recorded nominal GDP</h3>
+                <p class="text-3xl font-bold text-blue-900 mt-2">{}</p>
             </div>
             <div class="bg-white p-6 rounded-lg shadow">
                 <h3 class="text-gray-600 text-sm font-medium">Active Users</h3>
                 <p class="text-3xl font-bold text-green-600 mt-2">{}</p>
             </div>
             <div class="bg-white p-6 rounded-lg shadow">
-                <h3 class="text-gray-600 text-sm font-medium">Industrial Projects</h3>
+                <h3 class="text-gray-600 text-sm font-medium">Operational projects</h3>
                 <p class="text-3xl font-bold text-orange-600 mt-2">{}</p>
             </div>
             <div class="bg-white p-6 rounded-lg shadow">
@@ -113,9 +101,14 @@ pub async fn overview_page(State(app_state): State<Arc<AppState>>) -> Html<Strin
                 <p class="text-3xl font-bold text-red-600 mt-2">{}</p>
             </div>
         </div>{}"#,
-        HTML_HEADER, gdp, user_count, project_count, report_count, HTML_FOOTER
+        HTML_HEADER,
+        gdp,
+        data.active_users,
+        data.operational_projects_count,
+        data.pending_compliance_items,
+        HTML_FOOTER
     );
-    Html(html)
+    Ok(Html(html))
 }
 
 pub async fn monetary_page() -> Html<String> {
@@ -455,7 +448,10 @@ pub async fn analytics_page(State(app_state): State<Arc<AppState>>) -> Html<Stri
 
     let html = format!(
         r#"{}<h1 class="text-3xl font-bold mb-6">Analytics & Trade Data</h1>{}{}{}"#,
-        HTML_HEADER, include_str!("../../templates/national.html"), table, HTML_FOOTER
+        HTML_HEADER,
+        include_str!("../../templates/national.html"),
+        table,
+        HTML_FOOTER
     );
     Html(html)
 }

@@ -12,7 +12,6 @@ path = "src/main.rs"
 axum = { version = "0.8", features = ["macros"] }
 tokio = { version = "1", features = ["full"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["fs", "trace", "cors"] }
 
 # Database - PostgreSQL
 sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono"] }
@@ -40,11 +39,10 @@ hex = { workspace = true }
 
 # Async utilities
 async-trait = "0.1"
-futures = "0.3"
 
 # Internal crates
 cs-analytics = { path = "../cs-analytics" }
-cs-storage = { path = "../cs-storage" }
-cs-policy = { path = "../cs-policy" }
-cs-exchange = { path = "../cs-exchange" }
 cs-core = { path = "../cs-core" }
+
+[dev-dependencies]
+sqlx = { version = "0.8.6", default-features = false, features = ["macros", "migrate"] }

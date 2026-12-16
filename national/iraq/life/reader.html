@@ -324,12 +324,14 @@
         "purchasingPower",
         '<b>Monthly statement · average per person · IQD</b>' +
         list(["Without a job or dividends", "One resident", "Four residents at the mean"], [
-          ["Entitlement", due], ["Actually paid", m.guarantee_iqd],
-          ["Payment at opening retail prices",m.real_credit_iqd],
+          ["Basic entitlement", due], ["Basic credit delivered", m.guarantee_iqd],
+          ["Additional family credit delivered", m.family_iqd],
+          ["Total at opening retail prices",m.real_credit_iqd+m.real_family_iqd],
+          ["Basic credit at opening retail prices",m.real_credit_iqd],
           ["Remaining essentials", m.required_iqd - m.choice_iqd],
           ["Personal choice", m.choice_iqd], ["Uncovered cost", deficit],
         ].map(([label, v]) => [label, iqd(v), iqd(4 * v)])) +
-        '<p class="sub">Services count only up to estimated usable value. A four-person illustration cannot establish which families could reach care, housing and other services together. The dollar selector leaves these IQD amounts unchanged.</p>' +
+        '<p class="sub">Old claims and optional orders are excluded from basic coverage. Services count only up to estimated usable value. A four-person illustration cannot establish which families could reach care, housing and other services together. The dollar selector leaves these IQD amounts unchanged.</p>' +
         '<p class="note">' + esc(m.worst_cash_group) + " has the largest average gap of " +
         iqd(m.worst_gap_iqd) + " per month. " + people(m.cash_failed_people / 1e6) + " residents in " +
         people(m.cash_failed_households / 1e6) + " households fall short in at least one month under the group assumptions. " +
@@ -337,6 +339,9 @@
         '<h3>How much digital IQD did domestic production support?</h3>' +
         list(["Issuer account", "Trillion IQD"], [
           ["Created for additional local deliveries", m.issued_m],
+          ["Of which, older resident claims", m.claim_issue_m],
+          ["Of which, additional family orders", m.family_issue_m],
+          ["Retired by family suppliers", m.family_retired_m],
           ["Retired from collected surplus", m.public_retired_m],
           ["Retired by suppliers on repeat purchases", m.merchant_retired_m],
           ["Reused for payroll", m.tracked_wages_m],
@@ -395,7 +400,7 @@
           : "") +
         (test.value === "strict" ? "No raw material has verified approval. The strict case denies unclassified foreign dependencies." : "");
       make("lifeTop", '<div class="grid">' +
-        card("Monthly IQD paid", number(m.guarantee_iqd), "Average per resident against " + iqd(due) + " due.") +
+        card("Monthly basic IQD paid", number(m.guarantee_iqd), "Average per resident against " + iqd(due) + " due.") +
         card("Monthly IQD still needed", number(deficit), "After usable public services and the funded income payment.") +
         card("Basket value covered", pct(m.covered), "Includes personal choice. The share of people with every service is unknown.") +
         '</div>' + (hint ? '<p class="sub">' + hint + "</p>" : "") +

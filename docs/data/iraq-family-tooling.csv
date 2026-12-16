@@ -1,0 +1,481 @@
+scenario,year,category,order_share,opening_supply_share,basic_short_bn,extra_short_bn,redirected_tooling_bn,total_targeted_tooling_bn,next_supply_share
+No optional retooling,2027,Food and eating at home,0.283333,0.29,22.751884,0.0,0,0.759708,0.289837
+No optional retooling,2027,Housing services and regular repairs,0.2375,0.24,19.132594,0.0,0,0.638856,0.239939
+No optional retooling,2027,Clothing and footwear,0.05,0.05,4.038338,0.0,0,0.134844,0.05
+No optional retooling,2027,"Appliances, furniture and home systems",0.05125,0.05,4.164053,0.0,0,0.139042,0.050031
+No optional retooling,2027,"Personal care, childcare and household help",0.041667,0.04,3.39829,0.0,0,0.113472,0.040041
+No optional retooling,2027,Transport and travel within Iraq,0.100417,0.1,8.118582,0.0,0,0.271087,0.10001
+No optional retooling,2027,Health and learning paid by families,0.069583,0.07,5.611769,0.0,0,0.187383,0.06999
+No optional retooling,2027,Digital access and subscriptions,0.040833,0.04,3.31448,0.0,0,0.110674,0.04002
+No optional retooling,2027,"Culture, outings, sports and eating out",0.054167,0.05,4.457387,0.0,0,0.148837,0.050102
+No optional retooling,2027,"Other goods, finance and local services",0.07125,0.07,5.779388,0.0,0,0.19298,0.070031
+No optional retooling,2028,Food and eating at home,0.276667,0.289837,22.87794,0.0,0,1.01887,0.289406
+No optional retooling,2028,Housing services and regular repairs,0.235,0.239939,19.546984,0.0,0,0.870526,0.239777
+No optional retooling,2028,Clothing and footwear,0.05,0.05,4.178193,0.0,0,0.186076,0.05
+No optional retooling,2028,"Appliances, furniture and home systems",0.0525,0.050031,4.432364,0.0,0,0.197396,0.050111
+No optional retooling,2028,"Personal care, childcare and household help",0.043333,0.040041,3.681449,0.0,0,0.163954,0.040149
+No optional retooling,2028,Transport and travel within Iraq,0.100833,0.10001,8.441109,0.0,0,0.375925,0.100037
+No optional retooling,2028,Health and learning paid by families,0.069167,0.06999,5.764746,0.0,0,0.256733,0.069963
+No optional retooling,2028,Digital access and subscriptions,0.041667,0.04002,3.512002,0.0,0,0.156407,0.040074
+No optional retooling,2028,"Culture, outings, sports and eating out",0.058333,0.050102,5.02543,0.0,0,0.223808,0.050371
+No optional retooling,2028,"Other goods, finance and local services",0.0725,0.070031,6.103641,0.0,0,0.271826,0.070111
+No optional retooling,2029,Food and eating at home,0.27,0.289406,10.107238,0.0,0,1.15022,0.288254
+No optional retooling,2029,Housing services and regular repairs,0.2325,0.239777,9.281135,0.0,0,1.056208,0.239345
+No optional retooling,2029,Clothing and footwear,0.05,0.05,2.09178,0.0,0,0.238048,0.05
+No optional retooling,2029,"Appliances, furniture and home systems",0.05375,0.050111,2.471483,0.0,0,0.281259,0.050327
+No optional retooling,2029,"Personal care, childcare and household help",0.045,0.040149,2.179695,0.0,0,0.248053,0.040437
+No optional retooling,2029,Transport and travel within Iraq,0.10125,0.100037,4.310127,0.0,0,0.4905,0.100109
+No optional retooling,2029,Health and learning paid by families,0.06875,0.069963,2.801924,0.0,0,0.318864,0.069891
+No optional retooling,2029,Digital access and subscriptions,0.0425,0.040074,1.926559,0.0,0,0.219246,0.040218
+No optional retooling,2029,"Culture, outings, sports and eating out",0.0625,0.050371,3.357457,0.0,0,0.382084,0.051092
+No optional retooling,2029,"Other goods, finance and local services",0.07375,0.070111,3.308194,0.0,0,0.376478,0.070327
+No optional retooling,2030,Food and eating at home,0.263333,0.288254,0.541319,0.0,0,0.235041,0.283766
+No optional retooling,2030,Housing services and regular repairs,0.23,0.239345,1.534745,0.0,0,0.666387,0.237569
+No optional retooling,2030,Clothing and footwear,0.05,0.05,0.517644,0.0,0,0.224761,0.049983
+No optional retooling,2030,"Appliances, furniture and home systems",0.055,0.050327,1.008622,0.0,0,0.437944,0.051186
+No optional retooling,2030,"Personal care, childcare and household help",0.046667,0.040437,1.068752,0.0,0,0.464053,0.041591
+No optional retooling,2030,Transport and travel within Iraq,0.101667,0.100109,1.198948,0.0,0,0.520584,0.100367
+No optional retooling,2030,Health and learning paid by families,0.068333,0.069891,0.561043,0.0,0,0.243605,0.069575
+No optional retooling,2030,Digital access and subscriptions,0.043333,0.040218,0.741434,0.0,0,0.321931,0.040789
+No optional retooling,2030,"Culture, outings, sports and eating out",0.066667,0.051092,2.154237,0.0,0,0.935371,0.053994
+No optional retooling,2030,"Other goods, finance and local services",0.075,0.070327,1.21568,0.0,0,0.527849,0.07118
+No optional retooling,2031,Food and eating at home,0.256667,0.283766,0.0,0.0,0,0.0,0.283532
+No optional retooling,2031,Housing services and regular repairs,0.2275,0.237569,0.0,0.0,0,0.0,0.237373
+No optional retooling,2031,Clothing and footwear,0.05,0.049983,0.0,0.0,0,0.0,0.049942
+No optional retooling,2031,"Appliances, furniture and home systems",0.05625,0.051186,0.0,0.0,0,0.0,0.051144
+No optional retooling,2031,"Personal care, childcare and household help",0.048333,0.041591,0.0,0.0,0,0.0,0.041557
+No optional retooling,2031,Transport and travel within Iraq,0.102083,0.100367,0.0,0.0,0,0.0,0.100284
+No optional retooling,2031,Health and learning paid by families,0.067917,0.069575,0.0,0.0,0,0.0,0.069517
+No optional retooling,2031,Digital access and subscriptions,0.044167,0.040789,0.0,0.0,0,0.0,0.040755
+No optional retooling,2031,"Culture, outings, sports and eating out",0.070833,0.053994,0.248218,0.0,0,0.248218,0.054777
+No optional retooling,2031,"Other goods, finance and local services",0.07625,0.07118,0.0,0.0,0,0.0,0.071121
+No optional retooling,2032,Food and eating at home,0.25,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2032,Housing services and regular repairs,0.225,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2032,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2032,"Appliances, furniture and home systems",0.0575,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2032,"Personal care, childcare and household help",0.05,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2032,Transport and travel within Iraq,0.1025,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2032,Health and learning paid by families,0.0675,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2032,Digital access and subscriptions,0.045,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2032,"Culture, outings, sports and eating out",0.075,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2032,"Other goods, finance and local services",0.0775,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2033,Food and eating at home,0.243333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2033,Housing services and regular repairs,0.2225,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2033,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2033,"Appliances, furniture and home systems",0.05875,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2033,"Personal care, childcare and household help",0.051667,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2033,Transport and travel within Iraq,0.102917,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2033,Health and learning paid by families,0.067083,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2033,Digital access and subscriptions,0.045833,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2033,"Culture, outings, sports and eating out",0.079167,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2033,"Other goods, finance and local services",0.07875,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2034,Food and eating at home,0.236667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2034,Housing services and regular repairs,0.22,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2034,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2034,"Appliances, furniture and home systems",0.06,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2034,"Personal care, childcare and household help",0.053333,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2034,Transport and travel within Iraq,0.103333,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2034,Health and learning paid by families,0.066667,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2034,Digital access and subscriptions,0.046667,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2034,"Culture, outings, sports and eating out",0.083333,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2034,"Other goods, finance and local services",0.08,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2035,Food and eating at home,0.23,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2035,Housing services and regular repairs,0.2175,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2035,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2035,"Appliances, furniture and home systems",0.06125,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2035,"Personal care, childcare and household help",0.055,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2035,Transport and travel within Iraq,0.10375,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2035,Health and learning paid by families,0.06625,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2035,Digital access and subscriptions,0.0475,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2035,"Culture, outings, sports and eating out",0.0875,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2035,"Other goods, finance and local services",0.08125,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2036,Food and eating at home,0.223333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2036,Housing services and regular repairs,0.215,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2036,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2036,"Appliances, furniture and home systems",0.0625,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2036,"Personal care, childcare and household help",0.056667,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2036,Transport and travel within Iraq,0.104167,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2036,Health and learning paid by families,0.065833,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2036,Digital access and subscriptions,0.048333,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2036,"Culture, outings, sports and eating out",0.091667,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2036,"Other goods, finance and local services",0.0825,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2037,Food and eating at home,0.216667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2037,Housing services and regular repairs,0.2125,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2037,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2037,"Appliances, furniture and home systems",0.06375,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2037,"Personal care, childcare and household help",0.058333,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2037,Transport and travel within Iraq,0.104583,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2037,Health and learning paid by families,0.065417,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2037,Digital access and subscriptions,0.049167,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2037,"Culture, outings, sports and eating out",0.095833,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2037,"Other goods, finance and local services",0.08375,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2038,Food and eating at home,0.21,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2038,Housing services and regular repairs,0.21,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2038,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2038,"Appliances, furniture and home systems",0.065,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2038,"Personal care, childcare and household help",0.06,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2038,Transport and travel within Iraq,0.105,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2038,Health and learning paid by families,0.065,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2038,Digital access and subscriptions,0.05,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2038,"Culture, outings, sports and eating out",0.1,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2038,"Other goods, finance and local services",0.085,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2039,Food and eating at home,0.203333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2039,Housing services and regular repairs,0.2075,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2039,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2039,"Appliances, furniture and home systems",0.06625,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2039,"Personal care, childcare and household help",0.061667,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2039,Transport and travel within Iraq,0.105417,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2039,Health and learning paid by families,0.064583,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2039,Digital access and subscriptions,0.050833,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2039,"Culture, outings, sports and eating out",0.104167,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2039,"Other goods, finance and local services",0.08625,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2040,Food and eating at home,0.196667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2040,Housing services and regular repairs,0.205,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2040,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2040,"Appliances, furniture and home systems",0.0675,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2040,"Personal care, childcare and household help",0.063333,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2040,Transport and travel within Iraq,0.105833,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2040,Health and learning paid by families,0.064167,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2040,Digital access and subscriptions,0.051667,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2040,"Culture, outings, sports and eating out",0.108333,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2040,"Other goods, finance and local services",0.0875,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2041,Food and eating at home,0.19,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2041,Housing services and regular repairs,0.2025,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2041,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2041,"Appliances, furniture and home systems",0.06875,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2041,"Personal care, childcare and household help",0.065,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2041,Transport and travel within Iraq,0.10625,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2041,Health and learning paid by families,0.06375,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2041,Digital access and subscriptions,0.0525,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2041,"Culture, outings, sports and eating out",0.1125,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2041,"Other goods, finance and local services",0.08875,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2042,Food and eating at home,0.183333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2042,Housing services and regular repairs,0.2,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2042,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2042,"Appliances, furniture and home systems",0.07,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2042,"Personal care, childcare and household help",0.066667,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2042,Transport and travel within Iraq,0.106667,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2042,Health and learning paid by families,0.063333,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2042,Digital access and subscriptions,0.053333,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2042,"Culture, outings, sports and eating out",0.116667,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2042,"Other goods, finance and local services",0.09,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2043,Food and eating at home,0.176667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2043,Housing services and regular repairs,0.1975,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2043,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2043,"Appliances, furniture and home systems",0.07125,0.051144,0.0,0.0,0,0.0,0.051144
+No optional retooling,2043,"Personal care, childcare and household help",0.068333,0.041557,0.0,0.0,0,0.0,0.041557
+No optional retooling,2043,Transport and travel within Iraq,0.107083,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2043,Health and learning paid by families,0.062917,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2043,Digital access and subscriptions,0.054167,0.040755,0.0,0.0,0,0.0,0.040755
+No optional retooling,2043,"Culture, outings, sports and eating out",0.120833,0.054777,0.0,0.0,0,0.0,0.054777
+No optional retooling,2043,"Other goods, finance and local services",0.09125,0.071121,0.0,0.0,0,0.0,0.071121
+No optional retooling,2044,Food and eating at home,0.17,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2044,Housing services and regular repairs,0.195,0.237373,0.0,8.948565,0,0.0,0.237373
+No optional retooling,2044,Clothing and footwear,0.05,0.049942,0.0,3.961431,0,0.0,0.049942
+No optional retooling,2044,"Appliances, furniture and home systems",0.0725,0.051144,0.0,8.990199,0,0.0,0.051144
+No optional retooling,2044,"Personal care, childcare and household help",0.07,0.041557,0.0,9.874169,0,0.0,0.041557
+No optional retooling,2044,Transport and travel within Iraq,0.1075,0.100284,0.0,9.599118,0,0.0,0.100284
+No optional retooling,2044,Health and learning paid by families,0.0625,0.069517,0.0,3.869748,0,0.0,0.069517
+No optional retooling,2044,Digital access and subscriptions,0.055,0.040755,0.0,6.521657,0,0.0,0.040755
+No optional retooling,2044,"Culture, outings, sports and eating out",0.125,0.054777,0.0,20.597795,0,0.0,0.054777
+No optional retooling,2044,"Other goods, finance and local services",0.0925,0.071121,0.0,10.574771,0,0.0,0.071121
+No optional retooling,2045,Food and eating at home,0.163333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2045,Housing services and regular repairs,0.1925,0.237373,0.0,2.441048,0,0.0,0.237373
+No optional retooling,2045,Clothing and footwear,0.05,0.049942,0.0,3.099919,0,0.0,0.049942
+No optional retooling,2045,"Appliances, furniture and home systems",0.07375,0.051144,0.0,9.876946,0,0.0,0.051144
+No optional retooling,2045,"Personal care, childcare and household help",0.071667,0.041557,0.0,11.651161,0,0.0,0.041557
+No optional retooling,2045,Transport and travel within Iraq,0.107917,0.100284,0.0,8.346334,0,0.0,0.100284
+No optional retooling,2045,Health and learning paid by families,0.062083,0.069517,0.0,2.193391,0,0.0,0.069517
+No optional retooling,2045,Digital access and subscriptions,0.055833,0.040755,0.0,6.964156,0,0.0,0.040755
+No optional retooling,2045,"Culture, outings, sports and eating out",0.129167,0.054777,0.0,26.072948,0,0.0,0.054777
+No optional retooling,2045,"Other goods, finance and local services",0.09375,0.071121,0.0,11.015522,0,0.0,0.071121
+No optional retooling,2046,Food and eating at home,0.156667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2046,Housing services and regular repairs,0.19,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2046,Clothing and footwear,0.05,0.049942,0.0,2.238511,0,0.0,0.049942
+No optional retooling,2046,"Appliances, furniture and home systems",0.075,0.051144,0.0,10.810485,0,0.0,0.051144
+No optional retooling,2046,"Personal care, childcare and household help",0.073333,0.041557,0.0,13.440063,0,0.0,0.041557
+No optional retooling,2046,Transport and travel within Iraq,0.108333,0.100284,0.0,7.222006,0,0.0,0.100284
+No optional retooling,2046,Health and learning paid by families,0.061667,0.069517,0.0,0.686435,0,0.0,0.069517
+No optional retooling,2046,Digital access and subscriptions,0.056667,0.040755,0.0,7.45047,0,0.0,0.040755
+No optional retooling,2046,"Culture, outings, sports and eating out",0.133333,0.054777,0.0,31.493249,0,0.0,0.054777
+No optional retooling,2046,"Other goods, finance and local services",0.095,0.071121,0.0,11.540924,0,0.0,0.071121
+No optional retooling,2047,Food and eating at home,0.15,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2047,Housing services and regular repairs,0.1875,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2047,Clothing and footwear,0.05,0.049942,0.0,1.203709,0,0.0,0.049942
+No optional retooling,2047,"Appliances, furniture and home systems",0.07625,0.051144,0.0,11.898376,0,0.0,0.051144
+No optional retooling,2047,"Personal care, childcare and household help",0.075,0.041557,0.0,15.589526,0,0.0,0.041557
+No optional retooling,2047,Transport and travel within Iraq,0.10875,0.100284,0.0,5.727116,0,0.0,0.100284
+No optional retooling,2047,Health and learning paid by families,0.06125,0.069517,0.0,0.001147,0,0.0,0.069517
+No optional retooling,2047,Digital access and subscriptions,0.0575,0.040755,0.0,8.000995,0,0.0,0.040755
+No optional retooling,2047,"Culture, outings, sports and eating out",0.1375,0.054777,0.0,38.090925,0,0.0,0.054777
+No optional retooling,2047,"Other goods, finance and local services",0.09625,0.071121,0.0,12.104608,0,0.0,0.071121
+No optional retooling,2048,Food and eating at home,0.143333,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2048,Housing services and regular repairs,0.185,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2048,Clothing and footwear,0.05,0.049942,0.0,0.5899,0,0.0,0.049942
+No optional retooling,2048,"Appliances, furniture and home systems",0.0775,0.051144,0.0,13.799181,0,0.0,0.051144
+No optional retooling,2048,"Personal care, childcare and household help",0.076667,0.041557,0.0,18.695416,0,0.0,0.041557
+No optional retooling,2048,Transport and travel within Iraq,0.109167,0.100284,0.0,4.787961,0,0.0,0.100284
+No optional retooling,2048,Health and learning paid by families,0.060833,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2048,Digital access and subscriptions,0.058333,0.040755,0.0,9.125327,0,0.0,0.040755
+No optional retooling,2048,"Culture, outings, sports and eating out",0.141667,0.054777,0.0,46.832914,0,0.0,0.054777
+No optional retooling,2048,"Other goods, finance and local services",0.0975,0.071121,0.0,13.576799,0,0.0,0.071121
+No optional retooling,2049,Food and eating at home,0.136667,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2049,Housing services and regular repairs,0.1825,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2049,Clothing and footwear,0.05,0.049942,0.0,1.532107,0,0.0,0.049942
+No optional retooling,2049,"Appliances, furniture and home systems",0.07875,0.051144,0.0,18.897727,0,0.0,0.051144
+No optional retooling,2049,"Personal care, childcare and household help",0.078333,0.041557,0.0,24.584449,0,0.0,0.041557
+No optional retooling,2049,Transport and travel within Iraq,0.109583,0.100284,0.0,8.457747,0,0.0,0.100284
+No optional retooling,2049,Health and learning paid by families,0.060417,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2049,Digital access and subscriptions,0.059167,0.040755,0.0,12.751614,0,0.0,0.040755
+No optional retooling,2049,"Culture, outings, sports and eating out",0.145833,0.054777,0.0,59.799041,0,0.0,0.054777
+No optional retooling,2049,"Other goods, finance and local services",0.09875,0.071121,0.0,19.357116,0,0.0,0.071121
+No optional retooling,2050,Food and eating at home,0.13,0.283532,0.0,0.0,0,0.0,0.283532
+No optional retooling,2050,Housing services and regular repairs,0.18,0.237373,0.0,0.0,0,0.0,0.237373
+No optional retooling,2050,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+No optional retooling,2050,"Appliances, furniture and home systems",0.08,0.051144,0.0,13.59449,0,0.0,0.051144
+No optional retooling,2050,"Personal care, childcare and household help",0.08,0.041557,0.0,21.623668,0,0.0,0.041557
+No optional retooling,2050,Transport and travel within Iraq,0.11,0.100284,0.0,0.0,0,0.0,0.100284
+No optional retooling,2050,Health and learning paid by families,0.06,0.069517,0.0,0.0,0,0.0,0.069517
+No optional retooling,2050,Digital access and subscriptions,0.06,0.040755,0.0,8.188572,0,0.0,0.040755
+No optional retooling,2050,"Culture, outings, sports and eating out",0.15,0.054777,0.0,59.924799,0,0.0,0.054777
+No optional retooling,2050,"Other goods, finance and local services",0.1,0.071121,0.0,11.05533,0,0.0,0.071121
+Family orders,2027,Food and eating at home,0.283333,0.29,22.751884,0.0,0,0.759708,0.289837
+Family orders,2027,Housing services and regular repairs,0.2375,0.24,19.132594,0.0,0,0.638856,0.239939
+Family orders,2027,Clothing and footwear,0.05,0.05,4.038338,0.0,0,0.134844,0.05
+Family orders,2027,"Appliances, furniture and home systems",0.05125,0.05,4.164053,0.0,0,0.139042,0.050031
+Family orders,2027,"Personal care, childcare and household help",0.041667,0.04,3.39829,0.0,0,0.113472,0.040041
+Family orders,2027,Transport and travel within Iraq,0.100417,0.1,8.118582,0.0,0,0.271087,0.10001
+Family orders,2027,Health and learning paid by families,0.069583,0.07,5.611769,0.0,0,0.187383,0.06999
+Family orders,2027,Digital access and subscriptions,0.040833,0.04,3.31448,0.0,0,0.110674,0.04002
+Family orders,2027,"Culture, outings, sports and eating out",0.054167,0.05,4.457387,0.0,0,0.148837,0.050102
+Family orders,2027,"Other goods, finance and local services",0.07125,0.07,5.779388,0.0,0,0.19298,0.070031
+Family orders,2028,Food and eating at home,0.276667,0.289837,22.87794,0.0,0,1.01887,0.289406
+Family orders,2028,Housing services and regular repairs,0.235,0.239939,19.546984,0.0,0,0.870526,0.239777
+Family orders,2028,Clothing and footwear,0.05,0.05,4.178193,0.0,0,0.186076,0.05
+Family orders,2028,"Appliances, furniture and home systems",0.0525,0.050031,4.432364,0.0,0,0.197396,0.050111
+Family orders,2028,"Personal care, childcare and household help",0.043333,0.040041,3.681449,0.0,0,0.163954,0.040149
+Family orders,2028,Transport and travel within Iraq,0.100833,0.10001,8.441109,0.0,0,0.375925,0.100037
+Family orders,2028,Health and learning paid by families,0.069167,0.06999,5.764746,0.0,0,0.256733,0.069963
+Family orders,2028,Digital access and subscriptions,0.041667,0.04002,3.512002,0.0,0,0.156407,0.040074
+Family orders,2028,"Culture, outings, sports and eating out",0.058333,0.050102,5.02543,0.0,0,0.223808,0.050371
+Family orders,2028,"Other goods, finance and local services",0.0725,0.070031,6.103641,0.0,0,0.271826,0.070111
+Family orders,2029,Food and eating at home,0.27,0.289406,10.107238,0.0,0,1.15022,0.288254
+Family orders,2029,Housing services and regular repairs,0.2325,0.239777,9.281135,0.0,0,1.056208,0.239345
+Family orders,2029,Clothing and footwear,0.05,0.05,2.09178,0.0,0,0.238048,0.05
+Family orders,2029,"Appliances, furniture and home systems",0.05375,0.050111,2.471483,0.0,0,0.281259,0.050327
+Family orders,2029,"Personal care, childcare and household help",0.045,0.040149,2.179695,0.0,0,0.248053,0.040437
+Family orders,2029,Transport and travel within Iraq,0.10125,0.100037,4.310127,0.0,0,0.4905,0.100109
+Family orders,2029,Health and learning paid by families,0.06875,0.069963,2.801924,0.0,0,0.318864,0.069891
+Family orders,2029,Digital access and subscriptions,0.0425,0.040074,1.926559,0.0,0,0.219246,0.040218
+Family orders,2029,"Culture, outings, sports and eating out",0.0625,0.050371,3.357457,0.0,0,0.382084,0.051092
+Family orders,2029,"Other goods, finance and local services",0.07375,0.070111,3.308194,0.0,0,0.376478,0.070327
+Family orders,2030,Food and eating at home,0.263333,0.288254,0.541319,0.0,0,0.235041,0.283766
+Family orders,2030,Housing services and regular repairs,0.23,0.239345,1.534745,0.0,0,0.666387,0.237569
+Family orders,2030,Clothing and footwear,0.05,0.05,0.517644,0.0,0,0.224761,0.049983
+Family orders,2030,"Appliances, furniture and home systems",0.055,0.050327,1.008622,0.0,0,0.437944,0.051186
+Family orders,2030,"Personal care, childcare and household help",0.046667,0.040437,1.068752,0.0,0,0.464053,0.041591
+Family orders,2030,Transport and travel within Iraq,0.101667,0.100109,1.198948,0.0,0,0.520584,0.100367
+Family orders,2030,Health and learning paid by families,0.068333,0.069891,0.561043,0.0,0,0.243605,0.069575
+Family orders,2030,Digital access and subscriptions,0.043333,0.040218,0.741434,0.0,0,0.321931,0.040789
+Family orders,2030,"Culture, outings, sports and eating out",0.066667,0.051092,2.154237,0.0,0,0.935371,0.053994
+Family orders,2030,"Other goods, finance and local services",0.075,0.070327,1.21568,0.0,0,0.527849,0.07118
+Family orders,2031,Food and eating at home,0.256667,0.283766,0.0,0.0,0,0.0,0.283532
+Family orders,2031,Housing services and regular repairs,0.2275,0.237569,0.0,0.0,0,0.0,0.237373
+Family orders,2031,Clothing and footwear,0.05,0.049983,0.0,0.0,0,0.0,0.049942
+Family orders,2031,"Appliances, furniture and home systems",0.05625,0.051186,0.0,0.0,0,0.0,0.051144
+Family orders,2031,"Personal care, childcare and household help",0.048333,0.041591,0.0,0.0,0,0.0,0.041557
+Family orders,2031,Transport and travel within Iraq,0.102083,0.100367,0.0,0.0,0,0.0,0.100284
+Family orders,2031,Health and learning paid by families,0.067917,0.069575,0.0,0.0,0,0.0,0.069517
+Family orders,2031,Digital access and subscriptions,0.044167,0.040789,0.0,0.0,0,0.0,0.040755
+Family orders,2031,"Culture, outings, sports and eating out",0.070833,0.053994,0.248218,0.0,0,0.248218,0.054777
+Family orders,2031,"Other goods, finance and local services",0.07625,0.07118,0.0,0.0,0,0.0,0.071121
+Family orders,2032,Food and eating at home,0.25,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2032,Housing services and regular repairs,0.225,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2032,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2032,"Appliances, furniture and home systems",0.0575,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2032,"Personal care, childcare and household help",0.05,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2032,Transport and travel within Iraq,0.1025,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2032,Health and learning paid by families,0.0675,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2032,Digital access and subscriptions,0.045,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2032,"Culture, outings, sports and eating out",0.075,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2032,"Other goods, finance and local services",0.0775,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2033,Food and eating at home,0.243333,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2033,Housing services and regular repairs,0.2225,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2033,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2033,"Appliances, furniture and home systems",0.05875,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2033,"Personal care, childcare and household help",0.051667,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2033,Transport and travel within Iraq,0.102917,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2033,Health and learning paid by families,0.067083,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2033,Digital access and subscriptions,0.045833,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2033,"Culture, outings, sports and eating out",0.079167,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2033,"Other goods, finance and local services",0.07875,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2034,Food and eating at home,0.236667,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2034,Housing services and regular repairs,0.22,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2034,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2034,"Appliances, furniture and home systems",0.06,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2034,"Personal care, childcare and household help",0.053333,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2034,Transport and travel within Iraq,0.103333,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2034,Health and learning paid by families,0.066667,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2034,Digital access and subscriptions,0.046667,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2034,"Culture, outings, sports and eating out",0.083333,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2034,"Other goods, finance and local services",0.08,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2035,Food and eating at home,0.23,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2035,Housing services and regular repairs,0.2175,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2035,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2035,"Appliances, furniture and home systems",0.06125,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2035,"Personal care, childcare and household help",0.055,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2035,Transport and travel within Iraq,0.10375,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2035,Health and learning paid by families,0.06625,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2035,Digital access and subscriptions,0.0475,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2035,"Culture, outings, sports and eating out",0.0875,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2035,"Other goods, finance and local services",0.08125,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2036,Food and eating at home,0.223333,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2036,Housing services and regular repairs,0.215,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2036,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2036,"Appliances, furniture and home systems",0.0625,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2036,"Personal care, childcare and household help",0.056667,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2036,Transport and travel within Iraq,0.104167,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2036,Health and learning paid by families,0.065833,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2036,Digital access and subscriptions,0.048333,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2036,"Culture, outings, sports and eating out",0.091667,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2036,"Other goods, finance and local services",0.0825,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2037,Food and eating at home,0.216667,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2037,Housing services and regular repairs,0.2125,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2037,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2037,"Appliances, furniture and home systems",0.06375,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2037,"Personal care, childcare and household help",0.058333,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2037,Transport and travel within Iraq,0.104583,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2037,Health and learning paid by families,0.065417,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2037,Digital access and subscriptions,0.049167,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2037,"Culture, outings, sports and eating out",0.095833,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2037,"Other goods, finance and local services",0.08375,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2038,Food and eating at home,0.21,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2038,Housing services and regular repairs,0.21,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2038,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2038,"Appliances, furniture and home systems",0.065,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2038,"Personal care, childcare and household help",0.06,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2038,Transport and travel within Iraq,0.105,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2038,Health and learning paid by families,0.065,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2038,Digital access and subscriptions,0.05,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2038,"Culture, outings, sports and eating out",0.1,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2038,"Other goods, finance and local services",0.085,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2039,Food and eating at home,0.203333,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2039,Housing services and regular repairs,0.2075,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2039,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2039,"Appliances, furniture and home systems",0.06625,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2039,"Personal care, childcare and household help",0.061667,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2039,Transport and travel within Iraq,0.105417,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2039,Health and learning paid by families,0.064583,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2039,Digital access and subscriptions,0.050833,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2039,"Culture, outings, sports and eating out",0.104167,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2039,"Other goods, finance and local services",0.08625,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2040,Food and eating at home,0.196667,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2040,Housing services and regular repairs,0.205,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2040,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2040,"Appliances, furniture and home systems",0.0675,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2040,"Personal care, childcare and household help",0.063333,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2040,Transport and travel within Iraq,0.105833,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2040,Health and learning paid by families,0.064167,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2040,Digital access and subscriptions,0.051667,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2040,"Culture, outings, sports and eating out",0.108333,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2040,"Other goods, finance and local services",0.0875,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2041,Food and eating at home,0.19,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2041,Housing services and regular repairs,0.2025,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2041,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2041,"Appliances, furniture and home systems",0.06875,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2041,"Personal care, childcare and household help",0.065,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2041,Transport and travel within Iraq,0.10625,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2041,Health and learning paid by families,0.06375,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2041,Digital access and subscriptions,0.0525,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2041,"Culture, outings, sports and eating out",0.1125,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2041,"Other goods, finance and local services",0.08875,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2042,Food and eating at home,0.183333,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2042,Housing services and regular repairs,0.2,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2042,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2042,"Appliances, furniture and home systems",0.07,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2042,"Personal care, childcare and household help",0.066667,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2042,Transport and travel within Iraq,0.106667,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2042,Health and learning paid by families,0.063333,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2042,Digital access and subscriptions,0.053333,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2042,"Culture, outings, sports and eating out",0.116667,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2042,"Other goods, finance and local services",0.09,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2043,Food and eating at home,0.176667,0.283532,0.0,0.0,0,0.0,0.283532
+Family orders,2043,Housing services and regular repairs,0.1975,0.237373,0.0,0.0,0,0.0,0.237373
+Family orders,2043,Clothing and footwear,0.05,0.049942,0.0,0.0,0,0.0,0.049942
+Family orders,2043,"Appliances, furniture and home systems",0.07125,0.051144,0.0,0.0,0,0.0,0.051144
+Family orders,2043,"Personal care, childcare and household help",0.068333,0.041557,0.0,0.0,0,0.0,0.041557
+Family orders,2043,Transport and travel within Iraq,0.107083,0.100284,0.0,0.0,0,0.0,0.100284
+Family orders,2043,Health and learning paid by families,0.062917,0.069517,0.0,0.0,0,0.0,0.069517
+Family orders,2043,Digital access and subscriptions,0.054167,0.040755,0.0,0.0,0,0.0,0.040755
+Family orders,2043,"Culture, outings, sports and eating out",0.120833,0.054777,0.0,0.0,0,0.0,0.054777
+Family orders,2043,"Other goods, finance and local services",0.09125,0.071121,0.0,0.0,0,0.0,0.071121
+Family orders,2044,Food and eating at home,0.17,0.283532,0.0,0.0,0.0,0.0,0.271771
+Family orders,2044,Housing services and regular repairs,0.195,0.237373,0.0,8.948565,8.948565,8.948565,0.232002
+Family orders,2044,Clothing and footwear,0.05,0.049942,0.0,3.961431,3.961431,3.961431,0.049851
+Family orders,2044,"Appliances, furniture and home systems",0.0725,0.051144,0.0,8.990199,8.990199,8.990199,0.053519
+Family orders,2044,"Personal care, childcare and household help",0.07,0.041557,0.0,9.874169,9.874169,9.874169,0.044771
+Family orders,2044,Transport and travel within Iraq,0.1075,0.100284,0.0,9.599118,9.599118,9.599118,0.100925
+Family orders,2044,Health and learning paid by families,0.0625,0.069517,0.0,3.869748,3.869748,3.869748,0.068569
+Family orders,2044,Digital access and subscriptions,0.055,0.040755,0.0,6.521657,6.521657,6.521657,0.042326
+Family orders,2044,"Culture, outings, sports and eating out",0.125,0.054777,0.0,20.597795,20.597795,20.597795,0.062806
+Family orders,2044,"Other goods, finance and local services",0.0925,0.071121,0.0,10.574771,10.574771,10.574771,0.073459
+Family orders,2045,Food and eating at home,0.163333,0.271771,0.0,0.0,0.0,0.0,0.262682
+Family orders,2045,Housing services and regular repairs,0.1925,0.232002,0.0,3.477322,3.477322,3.477322,0.225723
+Family orders,2045,Clothing and footwear,0.05,0.049851,0.0,3.144924,3.144924,3.144924,0.049523
+Family orders,2045,"Appliances, furniture and home systems",0.07375,0.053519,0.0,9.299544,9.299544,9.299544,0.055687
+Family orders,2045,"Personal care, childcare and household help",0.071667,0.044771,0.0,10.855766,10.855766,10.855766,0.047894
+Family orders,2045,Transport and travel within Iraq,0.107917,0.100925,0.0,8.253882,8.253882,8.253882,0.101063
+Family orders,2045,Health and learning paid by families,0.062083,0.068569,0.0,2.43886,2.43886,2.43886,0.067314
+Family orders,2045,Digital access and subscriptions,0.055833,0.042326,0.0,6.585602,6.585602,6.585602,0.043714
+Family orders,2045,"Culture, outings, sports and eating out",0.129167,0.062806,0.0,24.061734,24.061734,24.061734,0.070947
+Family orders,2045,"Other goods, finance and local services",0.09375,0.073459,0.0,10.457263,10.457263,10.457263,0.075454
+Family orders,2046,Food and eating at home,0.156667,0.262682,0.0,0.0,0.0,0.0,0.25556
+Family orders,2046,Housing services and regular repairs,0.19,0.225723,0.0,0.513248,0.513248,0.513248,0.21979
+Family orders,2046,Clothing and footwear,0.05,0.049523,0.0,2.42447,2.42447,2.42447,0.049061
+Family orders,2046,"Appliances, furniture and home systems",0.075,0.055687,0.0,9.319989,9.319989,9.319989,0.057566
+Family orders,2046,"Personal care, childcare and household help",0.073333,0.047894,0.0,11.32506,11.32506,11.32506,0.050713
+Family orders,2046,Transport and travel within Iraq,0.108333,0.101063,0.0,7.106909,7.106909,7.106909,0.100907
+Family orders,2046,Health and learning paid by families,0.061667,0.067314,0.0,1.21008,1.21008,1.21008,0.065929
+Family orders,2046,Digital access and subscriptions,0.056667,0.043714,0.0,6.488724,6.488724,6.488724,0.044887
+Family orders,2046,"Culture, outings, sports and eating out",0.133333,0.070947,0.0,26.035551,26.035551,26.035551,0.078489
+Family orders,2046,"Other goods, finance and local services",0.095,0.075454,0.0,10.147633,10.147633,10.147633,0.077097
+Family orders,2047,Food and eating at home,0.15,0.25556,0.0,0.0,0.0,0.0,0.24989
+Family orders,2047,Housing services and regular repairs,0.1875,0.21979,0.0,0.0,0.0,0.0,0.214913
+Family orders,2047,Clothing and footwear,0.05,0.049061,0.0,1.539065,1.539065,1.539065,0.048451
+Family orders,2047,"Appliances, furniture and home systems",0.07625,0.057566,0.0,9.054227,9.054227,9.054227,0.059102
+Family orders,2047,"Personal care, childcare and household help",0.075,0.050713,0.0,11.512924,11.512924,11.512924,0.053166
+Family orders,2047,Transport and travel within Iraq,0.10875,0.100907,0.0,5.55933,5.55933,5.55933,0.100396
+Family orders,2047,Health and learning paid by families,0.06125,0.065929,0.0,0.29352,0.29352,0.29352,0.064557
+Family orders,2047,Digital access and subscriptions,0.0575,0.044887,0.0,6.246996,6.246996,6.246996,0.045833
+Family orders,2047,"Culture, outings, sports and eating out",0.1375,0.078489,0.0,27.498246,27.498246,27.498246,0.085293
+Family orders,2047,"Other goods, finance and local services",0.09625,0.077097,0.0,9.691349,9.691349,9.691349,0.078398
+Family orders,2048,Food and eating at home,0.143333,0.24989,0.0,0.0,0.0,0.0,0.244879
+Family orders,2048,Housing services and regular repairs,0.185,0.214913,0.0,0.0,0.0,0.0,0.210603
+Family orders,2048,Clothing and footwear,0.05,0.048451,0.0,1.142732,1.142732,1.142732,0.047789
+Family orders,2048,"Appliances, furniture and home systems",0.0775,0.059102,0.0,9.483352,9.483352,9.483352,0.060482
+Family orders,2048,"Personal care, childcare and household help",0.076667,0.053166,0.0,12.278364,12.278364,12.278364,0.055421
+Family orders,2048,Transport and travel within Iraq,0.109167,0.100396,0.0,4.962594,4.962594,4.962594,0.099725
+Family orders,2048,Health and learning paid by families,0.060833,0.064557,0.0,0.035062,0.035062,0.035062,0.063272
+Family orders,2048,Digital access and subscriptions,0.058333,0.045833,0.0,6.478211,6.478211,6.478211,0.046666
+Family orders,2048,"Culture, outings, sports and eating out",0.141667,0.085293,0.0,29.805736,29.805736,29.805736,0.091645
+Family orders,2048,"Other goods, finance and local services",0.0975,0.078398,0.0,9.95033,9.95033,9.95033,0.079518
+Family orders,2049,Food and eating at home,0.136667,0.244879,0.0,0.0,0.0,0.0,0.239206
+Family orders,2049,Housing services and regular repairs,0.1825,0.210603,0.0,0.0,0.0,0.0,0.205725
+Family orders,2049,Clothing and footwear,0.05,0.047789,0.0,2.073952,2.073952,2.073952,0.047202
+Family orders,2049,"Appliances, furniture and home systems",0.07875,0.060482,0.0,11.998531,11.998531,11.998531,0.06209
+Family orders,2049,"Personal care, childcare and household help",0.078333,0.055421,0.0,14.885899,14.885899,14.885899,0.05787
+Family orders,2049,Transport and travel within Iraq,0.109583,0.099725,0.0,7.357012,7.357012,7.357012,0.099259
+Family orders,2049,Health and learning paid by families,0.060417,0.063272,0.0,0.167388,0.167388,0.167388,0.061849
+Family orders,2049,Digital access and subscriptions,0.059167,0.046666,0.0,8.252748,8.252748,8.252748,0.047654
+Family orders,2049,"Culture, outings, sports and eating out",0.145833,0.091645,0.0,34.890425,34.890425,34.890425,0.098271
+Family orders,2049,"Other goods, finance and local services",0.09875,0.079518,0.0,12.758691,12.758691,12.758691,0.080875
+Family orders,2050,Food and eating at home,0.13,0.239206,0.0,0.0,0,0.0,0.239206
+Family orders,2050,Housing services and regular repairs,0.18,0.205725,0.0,0.0,0,0.0,0.205725
+Family orders,2050,Clothing and footwear,0.05,0.047202,0.0,0.0,0,0.0,0.047202
+Family orders,2050,"Appliances, furniture and home systems",0.08,0.06209,0.0,3.9656,0,0.0,0.06209
+Family orders,2050,"Personal care, childcare and household help",0.08,0.05787,0.0,7.127001,0,0.0,0.05787
+Family orders,2050,Transport and travel within Iraq,0.11,0.099259,0.0,0.0,0,0.0,0.099259
+Family orders,2050,Health and learning paid by families,0.06,0.061849,0.0,0.0,0,0.0,0.061849
+Family orders,2050,Digital access and subscriptions,0.06,0.047654,0.0,2.193552,0,0.0,0.047654
+Family orders,2050,"Culture, outings, sports and eating out",0.15,0.098271,0.0,21.466188,0,0.0,0.098271
+Family orders,2050,"Other goods, finance and local services",0.1,0.080875,0.0,2.674349,0,0.0,0.080875

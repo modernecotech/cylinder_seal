@@ -19,10 +19,8 @@ hmac.workspace = true
 hex.workspace = true
 serde-big-array.workspace = true
 thiserror.workspace = true
-anyhow.workspace = true
 rust_decimal.workspace = true
 tracing.workspace = true
-prost.workspace = true
 
 [dev-dependencies]
 tokio-test.workspace = true

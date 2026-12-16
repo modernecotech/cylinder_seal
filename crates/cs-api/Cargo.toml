@@ -12,13 +12,10 @@ cs-policy = { path = "../cs-policy" }
 cs-storage = { path = "../cs-storage" }
 tokio.workspace = true
 axum.workspace = true
-tower.workspace = true
 tower-http.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
-anyhow.workspace = true
-jsonwebtoken.workspace = true
 uuid.workspace = true
 chrono.workspace = true
 async-trait.workspace = true

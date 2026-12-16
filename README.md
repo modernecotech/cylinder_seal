@@ -7,6 +7,8 @@ Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent
 
 **Shared prosperity is the starting point.** The proposal brings factory orders forward, pays residents a share of current earnings and funds work on nature, science, technology and culture. Iraq keeps trading internationally. We judge the transition by how people live along the way and what they leave to the next generation. The annual industrial budgets below use the original 14% resident share as a reference.
 
+**How much public income can Iraqi production support?** The [family income scenario](#family-income-from-iraqi-production) uses completed Iraqi deliveries to pay the basic basket, settle overdue claims and then fund extra orders equally per resident. Compared with competitive investment alone, annual real purchases rise from **$20,954 to $29,474 per person** in 2050. Families still face serious shortages in the first five years. This is a simulated purchasing right at delivery, separate from employment and investment dividends.
+
 **What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
 
 [Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [Where Iraq can compete](#where-iraq-can-compete) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
@@ -910,6 +912,42 @@ The first four figures are **annual household purchases per person in dollars**.
 | 2050 | 11,963 | 15,742 | 14,063 | 15,803 | 3,449.61 | 441.03 | 176.41 | 132.31 | 132.31 | 458.25 |
 
 <!-- end shared -->
+
+## Family income from Iraqi production
+
+A household can place an order even if nobody has a paid job. Ordinary purchases and contracted services already use part of Iraqi production. The issuer pays for the basic basket against matching deliveries. After remaining investment, public work and supplier commitments clear, it checks the same ten categories again. It settles prior unpaid claims with their original recipients first. Only then can additional orders receive an equal amount per resident. A shortfall on those voluntary orders creates no debt.
+
+**In this simulation the basic basket falls short every month in 2027–31.** Current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
+
+![Monthly purchasing power for four residents through 2050, including early unfilled basic orders and later extra deliveries](docs/diagrams/iraq-family-income.svg)
+
+The first two IQD columns are monthly per resident at the retail quote. Real IQD for four uses each month's opening-price equivalent and excludes old claims. Annual purchases include all income sources. Dollar amounts use constant 2024 prices. Outstanding IQD is the closing stock of new money.
+
+<!-- begin family-income -->
+
+| 2050 scenario | Basic IQD | Extra IQD | Real IQD for four | Purchases per person $ | Non-crude exports $bn | Outstanding IQD tn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Competitive investment | 225,113 | 0 | 900,453 | 20,954 | 1,636 | 151 |
+| Export change only | 225,128 | 0 | 900,512 | 21,337 | 1,752 | 92 |
+| Old claims only | 225,128 | 0 | 900,513 | 21,358 | 1,748 | 96 |
+| Half demand | 258,160 | 718,139 | 3,364,101 | 26,364 | 1,698 | 421 |
+| No optional retooling | 280,503 | 1,163,899 | 4,550,024 | 28,651 | 1,670 | 516 |
+| Family orders | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 533 |
+| No family redemption | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 3,510 |
+| Without extra withdrawals | 237,031 | 1,066,618 | 4,929,074 | 25,545 | 1,676 | 2,167 |
+| Quarter of spare supply ready | 244,772 | 0 | 893,619 | 23,535 | 1,767 | 39 |
+
+<!-- end family-income -->
+
+**Investment and exports.** Of 17 export investment offers between 18% and 26%, 11 preserved the competitive case’s 2050 non-crude exports, repaid the equipment loans, cleared old claims and closed the modelled housing gap by 2050. The **21% offer** yielded the highest cumulative real purchases per resident among those 11. At that same offer, adding the family scheme raises 2050 purchases by **38.1%** and reduces non-crude exports by **$95bn** compared with changing investment alone.
+
+**What changes on the factory floor.** After funding essential shortages and existing commitments, the model redirects **$474bn** of already paid equipment over 2044–49 to categories where families could not get what they ordered. This changes next year’s supply mix. At the same 21% offer it cuts the 2050 shortfall on eligible extra orders from **$114bn to $37bn** and adds **$823** in annual purchases per resident. Non-crude exports fall by $13bn against the same scheme without this adjustment.
+
+**Early shortages.** Food, housing services and repairs, and domestic transport account for $128bn of the first five years’ $217bn shortfall at opening prices. [Giving households first call on all discretionary expansion before the first factory opens](docs/iraq-family-income.md#why-the-first-five-years-are-different) improves 2027 but leaves families owed 391 trillion IQD by the end of 2031.
+
+**What could go wrong.** Households request extra deliveries equal to the previous year’s growth in ordinary Iraqi purchases per resident relative to 2027. Real demand is unknown. When only a quarter of spare capacity is ready, the model still owes families **383 trillion IQD** in 2050 and pays no optional credit. Without additional supplier returns to the issuer, outstanding digital IQD rises from **533 trillion to 3,510 trillion**. The simulation cannot establish price stability.
+
+[Settlement rules and review](docs/iraq-family-income.md) · [32 scenarios by year](docs/data/iraq-family-income.csv) · [Annual equipment by household category](docs/data/iraq-family-tooling.csv) · [Monthly group statements](docs/data/iraq-family-wallets.csv) · [Reproduce the comparison](scripts/family_income.py)
 
 ## Digital IQD for domestic purchases
 

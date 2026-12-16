@@ -14,6 +14,7 @@ class Issuer:
     def __init__(self):
         self.stock = 0.0
         self.period = 0
+        self.expanded = 0
         self.supply = [v / 100 for v in DESIGN["shares"]["household_start"]]
 
     def open_year(self, t, order_mix):
@@ -30,6 +31,8 @@ class Issuer:
             )
         ]
         self.settled = [0.0] * len(self.wants)
+        self.family_short = [0.0] * len(self.wants)
+        self.supplement = [0.0] * len(self.wants)
         self.real = [0.0] * len(self.wants)
         self.ordered = [0.0] * len(self.wants)
         self.short = [0.0] * len(self.wants)
@@ -64,6 +67,7 @@ class Issuer:
             self.settled[i] += offer / 1000
             self.real[i] += offer / (1000 * price)
             offers.append(offer)
+        self.current = offers
         issue = fsum(offers)
         opening = self.stock
         returned = row["retired_m"]
@@ -79,6 +83,12 @@ class Issuer:
             production_mode=int(active),
             ready_local_m=ready,
             issued_m=issue,
+            current_issue_m=issue,
+            claim_issue_m=0.0,
+            family_orders_m=0.0,
+            family_issue_m=0.0,
+            further_issue_m=0.0,
+            family_sales_tax_m=0.0,
             additional_local_m=issue / price,
             ordinary_local_m=ordinary,
             physical_gap_m=max(0.0, orders - issue),
@@ -86,21 +96,83 @@ class Issuer:
         )
         return issue
 
-    def close_year(self, tooling, capacity, uses):
+    def expand(self, month, pay, row, idle, prior, orders):
+        """Clear residual Iraqi orders once, after supply contracts and capital bills.
+
+        Use the existing category quotes. An old claim is nominal and stays with
+        its original creditor. Unfilled optional orders never become arrears.
+        """
+        if (self.year - 1) * 12 + month != self.period or self.expanded == self.period:
+            raise ValueError("Duplicate or out-of-order family batch")
+        if not row["production_mode"] or not all(isfinite(x) and x >= 0 for x in (prior, orders)):
+            raise ValueError("Invalid family order")
+        self.expanded = self.period
+        price = row["retail_price"]
+        # Remove later commitments before offering a category again. Neither
+        # aggregate spare capacity nor a surplus of a different good qualifies.
+        ready = row["ready_local_m"] * price
+        residual = [max(0, ready * share - used)
+                    for share, used in zip(self.supply, self.current, strict=True)]
+        available = max(0, idle) * row["ready_fraction"] * price
+        scale = min(1, available / max(1e-12, fsum(residual)))
+        room = [cap * scale for cap in residual]
+        # Priority goes to the current basket, then the oldest claims. Only
+        # matching lines can clear. Families may decline all new orders.
+        claims = [min(w * prior, cap) for w, cap in zip(self.wants, room, strict=True)]
+        catchup = min(prior, fsum(claims))
+        extra = []
+        for i, weight in enumerate(self.wants):
+            amount = min(weight * orders, max(0, room[i] - claims[i]))
+            if prior - catchup > 1e-7 or row["physical_gap_m"] > 1e-7:
+                amount = 0
+            else:
+                self.family_short[i] += (weight * orders - amount) / (1000 * price)
+            extra.append(amount)
+            accepted = (claims[i] + amount) / 1000
+            self.supplement[i] += accepted
+            self.ordered[i] += accepted
+            self.settled[i] += accepted
+            self.real[i] += accepted / price
+        family = fsum(extra)
+        total = catchup + family
+        pay("additional family issue", "IQD issuer", "households", total)
+        pay("additional family purchases", "households", "firms", total)
+        self.stock += total
+        row.update(
+            claim_issue_m=catchup, guarantee_catchup_m=catchup,
+            family_orders_m=orders, family_issue_m=family, further_issue_m=total,
+            issued_m=row["current_issue_m"] + total, issue_stock_m=self.stock,
+            additional_local_m=row["additional_local_m"] + total / price,
+        )
+        return total
+
+    def close_year(self, tooling, capacity, uses, *, adapt=False):
         # Only paid, uncommitted tooling can adapt the mix for next year.
         # This redistributes existing capability. It never creates more plant.
         gap = fsum(self.real_short)
         allocated = min(max(0, tooling), gap, capacity)
+        # Allocate the residual only after protected shortages, paid plants
+        # and named supplier orders. Nothing opens beyond the study horizon.
+        requests = fsum(self.family_short)
+        flexible = 0.0
+        if adapt and self.year < N and requests > 1e-9:
+            flexible = max(0, min(tooling - allocated, capacity - allocated, requests))
         fraction = allocated / capacity if capacity > 0 else 0
         categories = [r for r in uses if r["payer"] == "household"]
         for i, (row, need) in enumerate(zip(categories, self.real_short, strict=True)):
             share = need / gap if gap else 0.0
             old = self.supply[i]
+            extra = flexible * self.family_short[i] / requests if flexible else 0
             self.supply[i] = mix(old, share, fraction)
+            if flexible:
+                self.supply[i] += (extra - old * flexible) / capacity
             row.update(
                 order_share=self.wants[i],
+                further_issue_bn=self.supplement[i],
                 supply_share=old,
-                targeted_tooling_bn=allocated * share,
+                family_short_bn=self.family_short[i],
+                family_tooling_bn=extra,
+                targeted_tooling_bn=allocated * share + extra,
                 next_supply_share=self.supply[i],
             )
         if abs(fsum(self.supply) - 1) > 1e-9:

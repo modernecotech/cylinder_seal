@@ -8,9 +8,12 @@ use std::sync::Arc;
 
 #[derive(Serialize, Deserialize)]
 pub struct EconomicOverviewResponse {
-    pub gdp_estimate_usd: f64,
-    pub m2_growth_pct: f64,
-    pub inflation_rate_pct: f64,
+    pub gdp_estimate_usd: Option<f64>,
+    pub gdp_year: Option<i16>,
+    pub m2_growth_pct: Option<f64>,
+    pub m2_year: Option<i32>,
+    pub inflation_rate_pct: Option<f64>,
+    pub inflation_year: Option<i16>,
     pub active_users: i32,
     pub transaction_volume_7day_owc: i64,
     pub pending_compliance_items: i32,
@@ -24,35 +27,41 @@ pub struct EconomicOverviewResponse {
 pub async fn overview_data(
     State(app_state): State<Arc<AppState>>,
 ) -> Result<Json<EconomicOverviewResponse>, StatusCode> {
-    // Query CBI monetary snapshots (latest)
-    let monetary_row = sqlx::query(
-        r#"
-        SELECT m2, inflation_pct FROM cbi_monetary_snapshots
-        WHERE cpi_index IS NOT NULL
-        ORDER BY period DESC LIMIT 1
-        "#,
+    // GDP is stored in billions of IQD. Use that year's own conversion
+    // and label each series independently because publication dates differ.
+    let gdp: Option<(i16, f64)> = sqlx::query_as(
+        "SELECT year, (gdp_nominal_iqd * 1000000000 / avg_exchange_rate)::float8
+         FROM cbi_macro_indicators WHERE gdp_nominal_iqd IS NOT NULL AND avg_exchange_rate > 0
+         ORDER BY year DESC LIMIT 1",
+    )
+    .fetch_optional(&app_state.db_pool)
+    .await
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    let inflation: Option<(i16, f64)> = sqlx::query_as(
+        "SELECT year, inflation_pct::float8 FROM cbi_macro_indicators ORDER BY year DESC LIMIT 1",
+    )
+    .fetch_optional(&app_state.db_pool)
+    .await
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    // Compare reported December levels one year apart. Never label the
+    // stock itself or a multi-year change as annual growth.
+    let growth: Option<(i32, f64)> = sqlx::query_as(
+        "WITH annual AS (
+             SELECT right(period, 4)::int AS year, m2 FROM cbi_monetary_snapshots
+             WHERE period ~ '^Dec [0-9]{4}$' AND m2 IS NOT NULL
+         )
+         SELECT a.year, ((a.m2 / b.m2 - 1) * 100)::float8
+         FROM annual a JOIN annual b ON b.year = a.year - 1
+         WHERE b.m2 > 0 ORDER BY a.year DESC LIMIT 1",
     )
     .fetch_optional(&app_state.db_pool)
     .await
     .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
-    let (m2_growth, inflation) = monetary_row
-        .map(|r| {
-            (
-                r.get::<Option<f64>, _>("m2")
-                    .map(|v| v.to_string().parse::<f64>().unwrap_or(0.0))
-                    .unwrap_or(2.5),
-                r.get::<Option<f64>, _>("inflation_pct")
-                    .map(|v| v.to_string().parse::<f64>().unwrap_or(0.0))
-                    .unwrap_or(1.5),
-            )
-        })
-        .unwrap_or((2.5, 1.5));
-
     // Count active users (balance > 0)
     let user_row = sqlx::query(
         r#"
-        SELECT COUNT(*) as active_count, COALESCE(SUM(balance_owc), 0) as total_balance
+        SELECT COUNT(*) as active_count
         FROM users WHERE balance_owc > 0 AND kyc_tier != 'anonymous'
         "#,
     )
@@ -65,8 +74,12 @@ pub async fn overview_data(
     // Sum 7-day transaction volume
     let tx_row = sqlx::query(
         r#"
-        SELECT COALESCE(SUM((entry_data->'amount_owc')::BIGINT), 0) as total_owc
+        SELECT COALESCE(SUM((tx->>'amount_owc')::BIGINT), 0)::bigint as total_owc
         FROM ledger_entries
+        CROSS JOIN LATERAL jsonb_array_elements(
+            CASE WHEN jsonb_typeof(entry_data->'transactions') = 'array'
+                 THEN entry_data->'transactions' ELSE jsonb_build_array(entry_data) END
+        ) tx
         WHERE confirmed_at >= NOW() - INTERVAL '7 days'
         "#,
     )
@@ -95,7 +108,7 @@ pub async fn overview_data(
     let directives_row = sqlx::query(
         r#"
         SELECT COUNT(*) as active_count FROM emergency_directives
-        WHERE revoked_at IS NULL AND expires_at > NOW()
+        WHERE revoked_at IS NULL AND effective_from <= NOW() AND expires_at > NOW()
         "#,
     )
     .fetch_one(&app_state.db_pool)
@@ -126,13 +139,13 @@ pub async fn overview_data(
         .get::<Option<i64>, _>("total_employment")
         .unwrap_or(0) as i32;
 
-    // Estimate GDP (sum of operational project revenues + transaction-based activity)
-    let gdp_estimate = active_users as f64 * 5500.0; // Rough: active users × per-capita
-
     Ok(Json(EconomicOverviewResponse {
-        gdp_estimate_usd: gdp_estimate,
-        m2_growth_pct: m2_growth,
-        inflation_rate_pct: inflation,
+        gdp_estimate_usd: gdp.map(|v| v.1),
+        gdp_year: gdp.map(|v| v.0),
+        m2_growth_pct: growth.map(|v| v.1),
+        m2_year: growth.map(|v| v.0),
+        inflation_rate_pct: inflation.map(|v| v.1),
+        inflation_year: inflation.map(|v| v.0),
         active_users,
         transaction_volume_7day_owc: tx_volume,
         pending_compliance_items: pending_reports,
