@@ -12,10 +12,16 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid
     # public shifts. Hours still enter the physical staffing test.
     wage = 0 if prepaid_staff else 4
     prices = []
+    routines = p.get("routine_rates", {})
+    assisted = {}
     care = other = green = 0
     for r, w in bundle:
         original = r["paid_h"] + r["volunteer_h"]
         machine = r["paid_h"] * r["automation"] * auto
+        original_machine = machine
+        specialist = routines.get(r["id"], 0)
+        if specialist > auto:
+            machine = r["paid_h"] * r["automation"] * specialist
         paid = r["paid_h"] - machine
         voluntary = r["volunteer_h"] + paid * p["local"] * 0.45
         paid *= 1 - p["local"] * 0.45
@@ -25,6 +31,15 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid
             cover = voluntary * p["paid_cover"]
             paid += cover
             voluntary -= cover
+            # Newly contracted routine time can use the same equipment.
+            # Exclude paid hours temporarily delegated to volunteers, which
+            # have already been adjusted once above.
+            if specialist:
+                additional = r["volunteer_h"] * p["paid_cover"] * r["automation"] * specialist
+                paid -= additional
+                machine += additional
+        if specialist:
+            assisted[r["id"]] = machine - original_machine
         kwh = r["power_kwh"] + machine * 0.25
         material = r["material_kg"]
         upkeep = r["maintenance_usd"] * p["maintenance"]
@@ -150,6 +165,9 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid
                     "imports": n * fx,
                     "upkeep": n * upkeep,
                     "lease": n * rental,
+                    **(dict(machine_h=n * (r["paid_h"] * r["automation"] * auto
+                                           + assisted.get(r["id"], 0)),
+                            routine_h=n * assisted.get(r["id"], 0)) if "routine_rates" in p else {}),
                 }
             )
     if not independent:

@@ -23,11 +23,12 @@ income_index life_years expected_school_years mean_school_years gni_ppp_proxy
 care_delivery learning_delivery open_schools open_clinics open_beds open_campuses
 managed_share eligible_share ai_capital_bn robotics_capital_bn equipment_iraqi_bn equipment_fx_bn
 task_service_bn task_service_fx_bn design_contracts_bn technology_return_bn service_reassigned_h""".split()
-DOMESTIC += """care_target_share care_need_share care_provided_h care_target_h learning_provided_h
+DOMESTIC += """care_target_share care_need_share care_need_h care_provided_h care_target_h learning_provided_h
 cultural_provided_h civic_provided_h paid_h_per_adult voluntary_h_per_adult housing_gap_share
 hdi_care_target life_years_target""".split()
 DOMESTIC += """basket_short_months wallet_unfilled_bn wallet_orders_bn fallback_orders_bn
 payroll_netted_bn""".split()
+DOMESTIC += "service_tools_bn service_tool_bid_bn service_routine_h service_automation_bn contract_fx_bn".split()
 DOMESTIC += ["source_"+k+"_bn" for k in FLOWS]
 DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
 DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn

@@ -53,6 +53,10 @@ class PublicServices:
         self.adults = sum(ages[1:]) / 1e6
         self.needs = care_need(ages[0], self.adults * 1e6)
         self.by_id = {r["id"]: Counter() for r, _ in self.lines}
+        self.tools = None
+        if book.policy.routine_tools or book.policy.local_service_tools:
+            from .service_tools import Tools
+            self.tools = Tools(book, self.lines)
 
     def deliver(self, book, physics, row, accessible, fx, *, preview=False):
         """Annualise each month's funded offer per adult for the service engine."""
@@ -78,6 +82,8 @@ class PublicServices:
             # No delegated volunteer shifts. Services intrinsically needing
             # voluntary time may still be unavailable.
             p = p | dict(local=0)
+        if self.tools:
+            p = p | dict(routine_rates=self.tools.rates)
         assisted = tech.service["rates"]["service"] * book.eligibility
         order = services.operate(
             self.lines, p, a, assisted, price, self.needs, consent, power, True
@@ -156,13 +162,15 @@ class PublicServices:
             row["contract_material_t"] += row["extra_care_material_t"]
             row["contract_material_fx_m"] = row["contract_material_t"] * 0.30 * a["cost"] / 1000
         require(
-            row["contract_cost_m"] <= accessible + row.get("extra_care_m",0) + 1e-6
+            row["contract_cost_m"] <= accessible + row.get("extra_care_m", 0) + 1e-6
             and row["contract_fx_m"] <= fx + 1e-6
             and row["contract_material_fx_m"] <= row["contract_fx_m"] + 1e-6
             and row["contract_paid_h"] <= labour + 1e-5
             and row["contract_gwh"] <= physics["essential_gwh"] + 1e-6,
             "service delivery exceeds public commitments",
         )
+        if self.tools:
+            self.tools.order(row, order["lines"], actual, self.by_id)
         # Extra care is a separate benefit. It cannot reduce a household's
         # ordinary basket just because its neighbours received more visits.
         return direct
@@ -178,10 +186,12 @@ class PublicServices:
         )
         if not preview:
             require(abs(limits["extra_care_m"] - row["extra_care_m"]) < 1e-6, "care invoice changed")
+            if self.tools:
+                self.tools.extra = {v["id"]: v for v in lines}
             for line in lines:
                 target = self.by_id[line["id"]]
                 for k, v in line.items():
-                    if k != "id":
+                    if k not in ("id", "routine_h", "machine_h"):
                         target[k] += v
         row.update(limits)
 
@@ -206,6 +216,12 @@ class PublicServices:
                     material_t=line["material_kg"] * 1000,
                     upkeep_m=line["upkeep"],
                     lease_m=line["lease"],
+                    tool_order_m=line["tool_order"],
+                    tool_bid_m=line["tool_bid"],
+                    tool_local_m=line["tool_local"],
+                    automation_m=line["automation"],
+                    machine_h=line["machine_h"] * 1e6,
+                    routine_h=line["routine_h"] * 1e6,
                 )
             )
 
@@ -213,6 +229,10 @@ class PublicServices:
             return fsum(r[field] for r in self.by_id.values())
 
         y.update(
+            service_tools_bn=total("tool_order") / 1000,
+            service_tool_bid_bn=total("tool_bid") / 1000,
+            service_routine_h=total("routine_h") * 1e6,
+            service_automation_bn=total("automation") / 1000,
             contract_cost_bn=total("cash") / 1000,
             contract_fx_bn=total("imports") / 1000,
             contract_paid_h=total("paid_h") * 1e6,

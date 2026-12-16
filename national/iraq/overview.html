@@ -122,6 +122,7 @@ footer{padding-top:24px}
 <div class="flex"><h2>What can the next generation expect?</h2>
 <button data-growth="basketFirst">Basket first</button>
 <button data-growth="physicalProvision">Physical provision</button>
+<button data-growth="serviceEquipment">Iraqi service equipment</button>
 <button data-growth="careInvestment">Plan 054</button>
 <button data-growth="serviceCosts">Fund service inputs</button>
 <button data-growth="humanDevelopment">Earlier rollout</button>
@@ -140,7 +141,12 @@ footer{padding-top:24px}
 <h3>Time, care and life satisfaction</h3>
 <p class="sub">The World Happiness Report puts Iraq’s 2023–2025 life evaluation at 5.212 out of 10. Future scores require surveys. The figures below describe access and time commitments.</p>
 <div class="grid split"><dl id="serviceNeed"></dl><dl id="personalTime"></dl></div>
-<p class="sub split">Public care targets 18% of estimated need before the budget is applied. The alternative HDI uses progress against that target. Service hours measure equivalent contact at conventional delivery rates. Paid and voluntary hours exclude unpaid care at home.</p>
+<section id="toolReport" hidden>
+<h3>What can Iraqi service suppliers deliver?</h3>
+<div class="grid split"><dl id="toolBids"></dl><dl id="toolOutcome"></dl></div>
+<p class="sub">Domestic awards replace part of an existing equipment invoice. Imported components still use FX. Routine hours are hours of work avoided at the delivered volume. Staff can use that time for additional service.</p>
+</section>
+<p class="sub split"><span id="careBasis"></span> Service hours measure equivalent contact at conventional delivery rates. Paid and voluntary hours exclude unpaid care at home.</p>
 </section>
 <p class="sub split">The income proxy scales Iraq’s 2025 GNI per person with real output per resident after recorded foreign income flows. HDI stops rewarding income above 75,000 international dollars. This scoring rule never limits output or digital IQD. Health and education gains assume that operating sites and completed services improve outcomes. No delivery survey verifies this response.</p>
 </div>
@@ -428,6 +434,25 @@ function drawDevelopment(r){
  $("developmentRows").hidden=!active;
  $("noDevelopment").hidden=active;
  if(!active)return;
+ $("careBasis").textContent=r.care_need_h>0?"The care target is "+pct(r.care_target_h/r.care_need_h)+" of estimated need. The alternative HDI uses progress against that target.":"The care target is unavailable.";
+ $("toolReport").hidden=!policy.local_service_tools;
+ if(policy.local_service_tools){
+  const base=read("physicalProvision");
+  list("toolBids",[
+   ["Equipment at import prices",bn(r.service_tools_bn)],
+   ["Eligible for Iraqi assembly",bn(r.service_tool_bid_bn)],
+   ["Iraqi awards",bn(r.source_service_bn)],
+   ["Imported parts and materials in awards",bn(r.source_service_bn-r.source_service_saving_bn)],
+   ["FX saved on these invoices",bn(r.source_service_saving_bn)]
+  ]);
+  list("toolOutcome",[
+   ["All service contracts · FX",bn(r.contract_fx_bn)],
+   ["FX under physical provision",bn(base.contract_fx_bn)],
+   ["Additional routine hours avoided",fmt(r.service_routine_h/1e6,1)+"m"],
+   ["Care now / previous",pct(r.care_need_share)+" / "+pct(base.care_need_share)],
+   ["Paid hours per adult now / previous",fmt(r.paid_h_per_adult,1)+" / "+fmt(base.paid_h_per_adult,1)]
+  ]);
+ }
  $("hdiScore").textContent=fmt(r.hdi_conditional,3);
  $("incomeOnly").textContent=fmt(r.hdi_income_only,3);
  list("humanIndicators",[
@@ -467,7 +492,7 @@ function drawDevelopment(r){
  ]);
 }
 function drawJourney(r){
- $("journey").innerHTML=[data.default_case,"physicalProvision","sharedProsperity","higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
+ $("journey").innerHTML=[data.default_case,"physicalProvision","serviceEquipment","sharedProsperity","higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
   const row=read(key), on=choice.value===key;
   const values=[usd(row.annual_household_use_per_resident_usd),usd(row.distribution_usd),bn(row.partnership_bn),bn(row.closing_fx_bn),bn(row.annual_real_gdp_bn)];
   return '<tr class="'+(on?'selected':'')+'"><td><button data-growth="'+key+'" aria-pressed="'+on+'">'+data.cases[key].label+'</button></td>'+values.map(v=>"<td>"+v+"</td>").join("")+'</tr>';
@@ -572,7 +597,7 @@ async function draw(){
  $("basketCase").textContent=basket?"Test 100,000 IQD orders":"Order the cost of living";
  $("basis").textContent=!active?"This comparison places no orders through the domestic issuer.":basket?"Orders cover the modelled cost of living after services, including care and personal choice, before discounts on ordinary purchases.":"The illustrative order is "+fmt(r.guarantee_due_m*1.3e9/(12*r.population))+" IQD per person each month. A complete delivery can still leave living costs uncovered.";
  if(choice.value==="basketFirst") $("basis").textContent="The basket has first claim on matched Iraqi production after contracts and maintenance. Wages can settle against verified sales. Oil proceeds settle in the same month. Up to 85% of displaced wallet orders may switch to imports. The $150bn credit line funds industrial machinery.";
- if(choice.value==="physicalProvision") $("basis").textContent="Physical provision · "+fmt(r.remaining_gap)+" homes short, "+fmt(r.unserved_gwh,1)+" GWh unserved across all loads, "+fmt(r.water_short,1)+" million m³ of unmet demand and "+pct(r.care_need_share)+" of estimated care delivered. Assumes all released public hours are available for paid care. National totals cannot confirm access in each home.";
+ if(["physicalProvision","serviceEquipment"].includes(choice.value)) $("basis").textContent="Physical provision · "+fmt(r.remaining_gap)+" homes short, "+fmt(r.unserved_gwh,1)+" GWh unserved across all loads, "+fmt(r.water_short,1)+" million m³ of unmet demand and "+pct(r.care_need_share)+" of estimated care delivered. Assumes all released public hours are available for paid care. National totals cannot confirm access in each home.";
  list("supply",[["Months short this year",fmt(r.basket_short_months)],["Requested per resident",usd(total+lost)],["Delivered per resident",usd(total)],["Still missing per resident",usd(lost)]]);
  list("growth",[["Ordinary wallet orders",bn(r.wallet_orders_bn)],["Unfilled wallet orders",bn(r.wallet_unfilled_bn)],["Extra import requests",bn(r.fallback_orders_bn)],["Payroll against invoices",bn(r.payroll_netted_bn)],["Investment from new sales",bn(r.sales_investment_m/1000)],["Of which machinery orders",bn(r.sales_machinery_m/1000)],["Domestic production capacity",bn(r.domestic_capacity_bn)]]);
  $("shortage").textContent=!active?"Compare household orders using the cost-of-living case.":lost<0.005?"Producers filled the additional orders. Check the remaining living cost above.":"The largest shortage is in "+largest.name.toLowerCase()+". Its annual value averages "+usd(largest.missing)+" per resident.";
@@ -587,7 +612,7 @@ async function draw(){
  const exposure=r.nominal_purchases_bn?r.issue_stock_m/(1000*r.nominal_purchases_bn):null;
  $("pressure").textContent="Annual flows and closing balances in trillions of IQD. "+(exposure===null?"":"Outstanding issue equals "+fmt(exposure,2)+" times annual nominal purchases. ")+(replay||fiscal?"This replay keeps prices fixed and does not trace subsequent holders.":"Payroll reuse and repeat spending transfer existing IQD. They do not create or retire it. Price changes and savings behaviour remain illustrative.");
  if(replay||fiscal) $("holders").innerHTML="<div><dt>Holder tracking is off for this comparison.</dt></div>";
- $("rules").innerHTML=[["basketFirst","Basket first"],["physicalProvision","Physical provision"],["careInvestment","Technology and care"],["humanDevelopment","Iraqi AI and robotics"],["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
+ $("rules").innerHTML=[["basketFirst","Basket first"],["physicalProvision","Physical provision"],["serviceEquipment","Iraqi service equipment"],["careInvestment","Technology and care"],["humanDevelopment","Iraqi AI and robotics"],["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;
  return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd+x.family_iqd)+'</td><td>'+fmt(x.real_credit_iqd+x.real_family_iqd)+'</td><td>'+pct(x.inflation)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
  }).join("");

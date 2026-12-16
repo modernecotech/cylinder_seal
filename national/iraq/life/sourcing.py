@@ -18,7 +18,7 @@ def validate(terms):
     require(terms["experience_bn"] > 0, "missing experience scale")
 
 
-ORDERS = ("machines", "factory", "household", "business")
+ORDERS = ("machines", "factory", "household", "service", "business")
 FLOWS = (
     "extra_capital",
     "raw",
@@ -26,6 +26,7 @@ FLOWS = (
     "saved",
     "export_saving",
     "machine_saving",
+    "service_saving",
     "household_saving",
     "delivered",
     "qualified",
@@ -68,13 +69,14 @@ class Sourcing:
         unfunded,
         foreign_cash,
         water=0,
+        service=0,
     ):
         """The same tooling handles incumbent supply first, then additional orders."""
         t = self.terms
         share = 1 - t["raw_share"] - t["advanced_share"]
         qualified = max(0, supplier * self.factor - replacement)
         available = min(qualified, max(0, idle) / share) if permitted else 0
-        orders = dict(machines=machines, household=household, **self.inputs)
+        orders = dict(machines=machines, household=household, service=service, **self.inputs)
         dedicated = {}
         general = orders.copy()
         if self.competition:
@@ -86,7 +88,7 @@ class Sourcing:
                 r["dedicated_" + k + "_orders_m"] = orders[k] * fraction
             r["dedicated_water_mm3"] = used
             available = min(available, max(0, idle / share - fsum(dedicated.values())))
-        goods = general["machines"] + general["household"] + self.inputs["factory"]
+        goods = general["machines"] + general["household"] + self.inputs["factory"] + service
         ration = min(1, available / goods) if goods else 0
         for name in ORDERS:
             requested = general[name]
@@ -124,6 +126,7 @@ class Sourcing:
             source_saved_m=filled * share,
             source_export_saving_m=(r["source_factory_m"] + r["source_business_m"]) * share,
             source_machine_saving_m=r["source_machines_m"] * share,
+            source_service_saving_m=r["source_service_m"] * share,
             source_household_saving_m=r["source_household_m"] * share,
         )
 
@@ -151,5 +154,5 @@ class Sourcing:
         )
         # Exclude domestically supplied intermediates in exports from the
         # experience count so the same finished goods cannot teach twice.
-        self.experience += exports + sums["source_machines_bn"] + sums["source_household_bn"]
+        self.experience += exports + sums["source_machines_bn"] + sums["source_household_bn"] + sums["source_service_bn"]
         return sums

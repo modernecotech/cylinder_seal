@@ -28,10 +28,15 @@ def care_offer(
     args = (gap / (52 * factor), 0, power, True)
     quote = services.operate(*inputs, 0, *args, prepaid_staff=True)
     proposal = services.operate(*inputs, quote["requested"], *args, prepaid_staff=True)
+    # Staff can opt to take a share of the work avoided on *delivered*
+    # additional services as time off. Quote both hours per unit, then
+    # scale both by the same fill, including when a non-labour input binds.
+    choice = book.policy.routine_time_off
+    rest = choice * fsum(line.get("routine_h", 0) for line in proposal["lines"]) * factor
     staff = spare / 1e6
     available = dict(
         treasury=(row["care_room_m"], proposal["cost"] * factor),
-        staff=(staff, proposal["work"] * 52 * factor),
+        staff=(staff, proposal["work"] * 52 * factor + rest),
         imports=(max(0, fx - order["imports"] * actual), proposal["imports"] * factor),
         energy=(max(0, power * factor - order["energy"] * actual), proposal["energy"] * factor),
         water=(
@@ -63,6 +68,8 @@ def care_offer(
     require(extra <= gap + 1e-6 and total("voluntary_h") < 1e-6, "invalid extra care")
     deferred = book.policy.care_after_opening and not book.factory_open
     return rows, dict(
+        **(dict(extra_care_routine_h=total("routine_h") * 1e6,
+                care_time_off_h=rest * fill * 1e6) if choice else {}),
         care_need_h=need * 1e6,
         base_care_h=base * 1e6,
         extra_care_h=extra * 1e6,

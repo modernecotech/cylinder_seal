@@ -69,6 +69,9 @@ class Policy:
     feedback: bool = False
     provision: tuple = ()
     care_after_opening: bool = False
+    routine_tools: bool = False
+    routine_time_off: float = 0
+    local_service_tools: bool = False
     support_orders: str = "both"
     retained_payout: float | None = 0
     front_load: dict | None = None
@@ -184,6 +187,11 @@ class Policy:
             and (not self.care_after_opening or "care" in self.provision and self.industry),
             "deferred care needs a factory opening",
         )
+        require(type(self.routine_tools) is bool and type(self.local_service_tools) is bool
+                and (not (self.routine_tools or self.local_service_tools) or "care" in self.provision),
+                "service equipment needs physical care provision")
+        check(self.routine_time_off, "share of routine savings taken as shorter shifts", 0, 1)
+        require(not self.routine_time_off or self.routine_tools, "shorter shifts need measured routine savings")
         if self.provision:
             require(
                 self.feedback
@@ -1458,7 +1466,12 @@ class Settlement:
                 unfunded=min(wanted, funds) - other - displacement,
                 foreign_cash=available - cleared - foreign - other * kit - partner_fx,
                 water=physics["farm_mm3"],
+                service=r.get("service_tool_bid_m", 0),
             )
+            if rule.local_service_tools or rule.routine_tools:
+                self.contracts.tools.settle(r, self.contracts.by_id, rule.sourcing)
+                service_fx -= r["source_service_saving_m"]
+                service_order -= r["source_service_saving_m"]
             other += added
             idle -= r["source_saved_m"] + added * (1 - kit)
             r["source_prior_sales_m"] = self.supplier_sales
@@ -1466,6 +1479,7 @@ class Settlement:
             for item, redirected in (
                 ("export costs", r["source_factory_m"] + r["source_business_m"]),
                 ("household imports", r["source_household_m"]),
+                ("provider imports", r["source_service_m"]),
             ):
                 payer, recipient, original = ledger[item]
                 require(redirected <= original + 1e-6, "sourcing exceeded invoice")

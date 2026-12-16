@@ -315,6 +315,7 @@ def verify_reservation(m, year, demand, supply, policy):
     due, price = n("guarantee_due_m"), n("retail_price")
     room = max(0, n("domestic_capacity_m") - n("programme_capital_m") + n("machinery_m")
                - n("public_use_m") + n("salary_m") + n("service_imports_m")
+               + float(m.get("source_service_saving_m", 0))
                + float(m.get("partnership_local_m", 0))
                - _number(year, "upkeep_bn") * 1000 / 12 * (1 - n("machinery_share")))
     equal("basket after contracts and renewal", n("basket_pool_m"), room)
@@ -825,6 +826,7 @@ def verify_external(y, months, terms, prior, *, outward=None):
                     protected
                     + n("household_order_m")
                     + n("service_import_order_m")
+                    + float(m.get("source_service_saving_m", 0))
                     - float(m.get("partnership_foreign_m", 0))
                 ),
             )
@@ -850,6 +852,7 @@ def verify_external(y, months, terms, prior, *, outward=None):
                     0,
                     cash
                     - n("service_imports_m")
+                    - float(m.get("source_service_saving_m", 0))
                     + float(m.get("partnership_foreign_m", 0))
                     - n("household_imports_m")
                     - float(m.get("source_household_saving_m", 0))
@@ -1115,6 +1118,101 @@ def verify_provision(y, programme, months, care):
         )
 
 
+def verify_service_tools(y, months, tasks, services, policy):
+    """Rebuild service invoices and check against the opening fleet and the shared factory queue."""
+    from math import fsum
+    from .life.service_tools import ROUTINES, equipment
+    from .life.services import contracts
+
+    base, catalogue = contracts()
+    specs = {r["id"]: r for r, _ in catalogue}
+    fleet = {r["task"]: r for r in tasks}
+    share = 1 - policy["sourcing"]["raw_share"] - policy["sourcing"]["advanced_share"]
+    for row in services:
+        spec = specs[row["activity"]]
+        line = fleet[equipment(spec)[0]]
+        installed = _number(line, "installed_h")
+        eligible = (
+            _number(line, "managed_h") / installed
+            if installed and policy.get("local_service_tools")
+            else 0
+        )
+
+        def amount(k):
+            return _number(row, k)
+
+        equal(
+            "lease and metered service tools",
+            amount("tool_order_m"),
+            0.6 * amount("lease_m") + amount("automation_m"),
+        )
+        equal(
+            "metered service hours",
+            amount("automation_m"),
+            amount("machine_h") * base["equipment_cost"] / 1e6,
+        )
+        equal("service supplier qualification", amount("tool_bid_m"), amount("tool_order_m") * eligible)
+        quality = 0.5 + 0.5 * base["maintenance"] if spec["maintenance_usd"] else 1
+        units = amount("delivered") / quality
+        equal(
+            "service work balance",
+            amount("paid_h") + amount("voluntary_h") + amount("machine_h"),
+            units * (spec["paid_h"] + spec["volunteer_h"]),
+        )
+        equal(
+            "service equipment power",
+            amount("power_gwh"),
+            (units * spec["power_kwh"] + 0.25 * amount("machine_h")) / 1e6,
+        )
+        if spec["id"] not in ROUTINES or not policy.get("routine_tools"):
+            equal("protected service time", amount("routine_h"), 0)
+        if not (
+            -1e-6 <= amount("routine_h") <= amount("machine_h") + 1e-6
+            and -1e-6 <= amount("tool_local_m") <= amount("tool_bid_m") + 1e-6
+            and amount("tool_order_m") - amount("tool_local_m") * share <= amount("imports_m") + 1e-6
+        ):
+            raise ValueError("Invalid service hours or equipment award")
+
+    for row in months:
+
+        def get(k):
+            return _number(row, k)
+
+        choice = policy.get("routine_time_off", 0)
+        if choice:
+            equal("time returned to care staff", get("care_time_off_h"), choice * get("extra_care_routine_h"))
+            if (not 0 <= get("extra_care_routine_h") <= get("service_routine_h") + 1e-5
+                    or get("reassigned_h") + get("care_time_off_h") > get("available_service_h") + 1e-5):
+                raise ValueError("Time off exceeds realised service hours")
+
+        equal(
+            "FX for service contracts",
+            get("contract_fx_m"),
+            get("contract_material_fx_m") + get("service_tools_m") - get("source_service_saving_m"),
+        )
+        if (
+            not -1e-6
+            <= get("source_service_m")
+            <= get("service_tool_bid_m") + 1e-6
+            <= get("service_tools_m") + 2e-6
+        ):
+            raise ValueError("Excess service equipment")
+    for line, month, annual, scale in (
+        ("tool_order_m", "service_tools_m", "service_tools_bn", 1000),
+        ("tool_bid_m", "service_tool_bid_m", "service_tool_bid_bn", 1000),
+        ("tool_local_m", "source_service_m", "source_service_bn", 1000),
+        ("routine_h", "service_routine_h", "service_routine_h", 1),
+    ):
+        total = fsum(_number(row, line) for row in services)
+        equal("monthly " + line, total, fsum(_number(m, month) for m in months))
+        equal("annual " + line, total, _number(y, annual) * scale)
+    equal(
+        "annual automation fees",
+        fsum(_number(r, "automation_m") for r in services),
+        _number(y, "service_automation_bn") * 1000,
+    )
+
+
 def verify_development(y, programme, months, tasks, services, previous, policy, vintages):
     """Reconstruct the Iraqi fleet, procurement shares, supplier return and social indicators."""
     from math import fsum
@@ -1127,6 +1225,8 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     def total(key):
         return fsum(_number(r, key) for r in tasks) / 1000
 
+    if policy.get("routine_tools") or policy.get("local_service_tools"):
+        verify_service_tools(y, months, tasks, services, policy)
     if policy.get("provision"):
         verify_provision(y, programme, months, "care" in policy["provision"])
     target = (
@@ -2464,6 +2564,8 @@ def verify_sourcing(y, months, terms, experience, sales):
         equal("local content", source("saved"), source("delivered") * local)
         equal("machinery bill", source("machine_saving"), source("machines") * local)
         equal("consumer bill", source("household_saving"), source("household") * local)
+        equal("service orders", source("service_orders"), float(m.get("service_tool_bid_m") or 0))
+        equal("service equipment", source("service_saving"), source("service") * local)
         equal(
             "export bill", source("export_saving"), (source("factory") + source("business")) * local
         )
@@ -2480,7 +2582,8 @@ def verify_sourcing(y, months, terms, experience, sales):
         experience
         + _number(y, "source_factory_exports_bn")
         + _number(y, "source_machines_bn")
-        + _number(y, "source_household_bn"),
+        + _number(y, "source_household_bn")
+        + _number(y, "source_service_bn"),
         sales,
     )
 

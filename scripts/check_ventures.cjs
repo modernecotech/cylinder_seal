@@ -157,7 +157,17 @@ const { chromium } = require("playwright"),
     await checkInputs("physicalProvision", "iraq-provision-terms.json");
     assert.match(await p.innerText("#basis"), /59\.7% of estimated care delivered/);
     assert.match(await p.innerText("#journey .selected"), /73,021\.61/);
+    await p.click('#development button[data-growth="serviceEquipment"]');
+    await checkInputs("serviceEquipment", "iraq-service-equipment-terms.json");
+    assert(await p.locator("#toolReport").isVisible());
+    assert.match(await p.innerText("#toolBids"), /6\.35bn/);
+    assert.match(await p.innerText("#toolOutcome"), /2\.69bn/);
+    assert.match(await p.innerText("#careBasis"), /100\.0%/);
+    await p.fill("#lifeYear", "2027");
+    assert.match(await p.innerText("#toolBids"), /Iraqi awards\s+\$0\.00bn/);
+    await p.fill("#lifeYear", "2050");
     await p.click('#journey [data-growth="sharedProsperity"]');
+    assert(await p.locator("#toolReport").isHidden());
     assert.match(await p.innerText("#growthRate"), /10\.54%/);
     assert.match(await p.innerText("#projectCosts"), /441\.03bn/);
     assert.match(await p.innerText("#journey .selected"), /14,062\.62/);
@@ -246,6 +256,8 @@ const { chromium } = require("playwright"),
     await checkInputs();
     await p.selectOption("#economicCase", "physicalProvision");
     await checkInputs("physicalProvision", "iraq-provision-terms.json");
+    await p.selectOption("#economicCase", "serviceEquipment");
+    await checkInputs("serviceEquipment", "iraq-service-equipment-terms.json");
     await p.selectOption("#populationCase", "flat");
     await p.selectOption("#economicCase", "lease");
     await p.fill("#lifeYear", "2030");

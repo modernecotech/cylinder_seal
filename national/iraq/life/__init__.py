@@ -97,6 +97,13 @@ def provision_terms():
     return terms
 
 
+def equipped_terms():
+    """Pair the physical plan with metered service equipment and domestic suppliers."""
+    terms = provision_terms()
+    terms["policy"].update(routine_tools=True, local_service_tools=True)
+    return terms
+
+
 def care_terms():
     """One candidate from the multi-objective search, available in both readers."""
     terms = wellbeing_terms()

@@ -45,7 +45,11 @@ The $150bn equipment line, loan term and draw rules are hypothetical financing t
 
 ## Physical provision and the basket
 
-`--economy --protect-basics` starts from [these terms](../docs/data/iraq-provision-terms.json) unless a terms file is supplied. The `provision` list activates separate responses for `housing`, `power`, `water` and `care`. The first three compete for investment. Additional care uses paid time released by automation, utility capacity and a separate invoice for operating inputs. It cannot reduce the basket due to a family. The [annual budgets and stress tests](../docs/iraq-provision.md) show the trade-offs.
+`--economy --protect-basics` starts from [these terms](../docs/data/iraq-service-equipment-terms.json) unless a terms file is supplied. The `provision` list activates separate responses for `housing`, `power`, `water` and `care`. The first three compete for investment. Additional care uses paid time released by automation, utility capacity and a separate invoice for operating inputs. It cannot reduce the basket due to a family. The [annual budgets and stress tests](../docs/iraq-provision.md) show the trade-offs.
+
+The [equipment schedule](../docs/iraq-service-equipment.md) uses `routine_tools` to price additional routine work and `local_service_tools` to allow Iraqi tenders. Both require physical care provision. An optional `routine_time_off` between zero and one gives staff that fraction of the extra routine hours avoided in supplementary care back as shorter shifts. It defaults to zero. No leave is earned from an undelivered unit.
+
+The Treasury reserves the gross staffed quote before ordinary orders. Qualified service bids share real production capacity with capital machinery, household goods and factory inputs. A successful bid redirects a provider payment, consumes domestic plant and keeps its raw materials and advanced components on the FX bill. The original reservation stays in the timing test. The later saving enters closing cash. A local award cannot create a second purchase, a second equipment vintage or a new issue of IQD.
 
 The security report separates current household coverage (`covered`), payment of bills and bridge loans (`settled`), and exposure if imports must be paid before receipts (`timing_test_passed`). A successful financial replay can have `universal_access_verified` false. Each household would need evidence of simultaneous access. Public care is measured against total estimated need even when the regular service contract targets only part of it.
 

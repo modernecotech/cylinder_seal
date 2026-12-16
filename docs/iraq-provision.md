@@ -140,12 +140,12 @@ These [29 independent replays](data/iraq-provision.csv) expose the trade between
 From the repository root, choose an unused output directory.
 
 ```sh
-python3 -B national --economy --protect-basics --out /tmp/iraq-physical
+python3 -B national --economy --terms docs/data/iraq-provision-terms.json --protect-basics --out /tmp/iraq-physical
 python3 -B national --economy --terms docs/data/iraq-provision-terms.json
 python3 -B scripts/physical_provision.py --check
 (cd national && python3 -B -m unittest test_provision)
 ```
 
-The first command tries the plan and, if necessary, alternative financing and schedules. It records the selected terms and attempted offers in the output directory. The second replays the physical terms unchanged. Use the **Physical provision** button in the offline comparison to change year or population path. The [settlement rules](../national/SETTLEMENT.md#physical-provision-and-the-basket) explain the distinct coverage and access checks.
+Without explicit terms, the protected command now starts with [Iraqi service equipment](iraq-service-equipment.md). The first command above tries the physical plan and, if necessary, alternative financing and schedules. It records the selected terms and attempted offers in the output directory. The second replays the physical terms unchanged. Use the **Physical provision** button in the offline comparison to change year or population path. The [settlement rules](../national/SETTLEMENT.md#physical-provision-and-the-basket) explain the distinct coverage and access checks.
 
 Before relying on the results, verify household-level joint access, asset condition, actual commissioning times and labour availability. Reconcile water deficits by basin and season, test care rosters by district, and obtain contracted export customers and lender terms. The search compares specific policies with knowledge of the simulated future. It cannot establish that any lender, foreign buyer or potential worker will participate.

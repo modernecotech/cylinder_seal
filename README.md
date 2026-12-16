@@ -52,7 +52,34 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 [Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [29 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
 
-Select **Physical provision** in the national reader or run `python3 -B national --economy --protect-basics`. The ordinary Basket first run remains the reference for the other tables on this page.
+Select **Physical provision** in the national reader to reproduce this comparison. The ordinary Basket first run remains the reference for the wider economy tables on this page.
+
+## Can Iraqi service equipment give people more time?
+
+**The [new protected plan](docs/iraq-service-equipment.md) brings equipment for 94 public services into the Iraqi factory order book.** A workshop can supply mobility aid test benches, for example. A meal service can use routing software and packing equipment. The model prices each use, charges for power and imported parts, and checks how much work the equipment actually saves.
+
+In the **Both changes** run, those savings support more services. The time-off options let staff take back a share of the additional routine hours saved on delivered care. All eight cases below meet the basic basket in all 288 months. They assume all public hours released from previous tasks are available for reassignment.
+
+<!-- begin equipment -->
+
+| 2050 scenario | Care need met, % | Paid h/adult | Service FX $bn | Iraqi equipment $bn | Purchases per resident $ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Physical provision | 59.71 | 261.1 | 7.65 | 0 | 73,022 |
+| Routine automation only | 60.96 | 260.6 | 7.96 | 0 | 72,695 |
+| Iraqi suppliers only | 59.71 | 261.7 | 2.60 | 6.08 | 73,323 |
+| Both changes | 60.96 | 261.5 | 2.69 | 6.35 | 73,173 |
+| 25% of routine savings as time off | 60.66 | 260.7 | 2.68 | 6.32 | 73,216 |
+| 50% of routine savings as time off | 60.35 | 259.8 | 2.67 | 6.30 | 73,221 |
+| 75% of routine savings as time off | 60.05 | 258.9 | 2.66 | 6.27 | 73,223 |
+| 100% of routine savings as time off | 59.76 | 258.1 | 2.65 | 6.25 | 73,244 |
+
+<!-- end equipment -->
+
+**The trade-off is visible in the hours.** Using all the savings for service expansion raises care coverage but leaves average paid hours slightly higher. Returning half the savings on extra care gives staff **88.7 million hours back in 2050**. That option keeps care coverage at least as high as the earlier physical plan in every simulated year. With only half of released staff time available in the first place, the expansion case meets just **32.26%** of estimated care need.
+
+**Foreign purchasing falls most when Iraqi suppliers can deliver.** The combined plan spends $94.94bn in FX on the named service contracts over 2027–50, down from $157.41bn. The narrowest opening FX margin is still only $0.78bn in January 2032. No equipment loan or saving on imports counts as new household income.
+
+Run `python3 -B national --economy --protect-basics` or choose **Iraqi service equipment** in the national reader. [Annual IQD and FX budgets](docs/iraq-service-equipment.md#annual-budgets) · [All equipment invoices](docs/data/iraq-service-equipment-orders.csv) · [26 comparisons](docs/iraq-service-equipment.md#when-the-plan-falls-short) · [Shorter-shift inputs](docs/data/iraq-service-time-off.json)
 
 ## Can households rely on the plan through a shock?
 
