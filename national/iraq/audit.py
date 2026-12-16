@@ -305,7 +305,7 @@ def _living(row, basket):
         raise ValueError("Invalid provision measure")
 
 
-def verify_reservation(m, year, demand, supply, policy):
+def verify_reservation(m, year, demand, supply, policy, stocked):
     """Reconstruct the first offer before wallet, installation and optional orders."""
     from .life.accounts import USE_IMPORTS
 
@@ -321,8 +321,8 @@ def verify_reservation(m, year, demand, supply, policy):
     equal("basket after contracts and renewal", n("basket_pool_m"), room)
 
     def quote(fraction):
-        return sum(min(due * w, room * fraction * s * price)
-                   for w, s in zip(demand, supply, strict=True))
+        return sum(min(due * w, room * fraction * s * price, stocked.get(i, float("inf")) * price)
+                   for i, (w, s) in enumerate(zip(demand, supply, strict=True)))
 
     ready = n("basket_ready")
     booked = quote(ready)
@@ -364,6 +364,15 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
         equal(key, sum(_number(r, key) for r in rows), 1)
     supply = [_number(r, "supply_share") for r in rows]
     demand = [_number(r, "order_share") for r in rows]
+    basic = demand
+    if policy and policy.basket_first:
+        from .life.issuance import order_shares
+        from .life.necessities import stock_value
+
+        t = int(year["year"]) - 2026
+        basic = order_shares(t)
+        for seen, wanted in zip(demand, order_shares(t, policy.order_mix), strict=True):
+            equal("optional preference", seen, wanted)
     if min(*demand, *supply) < 0:
         raise ValueError("Negative delivery share")
     for actual, expected in zip(supply, previous, strict=True):
@@ -383,19 +392,22 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
         first = bool(policy and policy.basket_first)
         equal("basket priority", float(m.get("basket_first", 0)), int(first))
         matching = ready
+        stocked = {}
         if first:
-            verify_reservation(m, year, demand, supply, policy)
+            stocked = stock_value(policy.basket_stock, year["year"], m["month"])
+            verify_reservation(m, year, basic, supply, policy, stocked)
             matching = max(ready, _number(m, "basket_pool_m") * _number(m, "basket_ready"))
         orders += due / 1000
         real_orders += due / (price * 1000)
         sale = 0
         residual = []
-        for i, share in enumerate(demand):
-            value = min(share * due, supply[i] * matching * price)
+        for i, share in enumerate(basic):
+            available = stocked.get(i, float("inf")) * price
+            value = min(share * due, supply[i] * matching * price, available)
             nominal[i] += value / 1000
             real[i] += value / (price * 1000)
             sale += value
-            residual.append(max(0, supply[i] * ready * price - value))
+            residual.append(max(0, min(supply[i] * ready * price, available) - value))
         equal("current matched orders settled", sale, _number(m, "current_issue_m"))
         if not family:
             equal("no family batch", _number(m, "further_issue_m"), 0)
@@ -411,7 +423,7 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
         opening = max(0, _number(m, "guarantee_arrears_m") - _number(m, "guarantee_gap_m")
                       + _number(m, "claim_issue_m"))
         lots = [a * fraction for a in residual]
-        old = [min(v, opening * w) for v, w in zip(lots, demand, strict=True)]
+        old = [min(v, opening * w) for v, w in zip(lots, basic, strict=True)]
         equal("old claims delivered", sum(old), _number(m, "claim_issue_m"))
         requested = _number(m, "family_orders_m")
         if opening - sum(old) > 1e-7 or due - sale > 1e-7:
@@ -434,11 +446,13 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
     if adapt and int(year["year"]) < 2050 and voluntary > 1e-9:
         flexible = min(available, max(0, capacity - tools), voluntary)
     for i, row in enumerate(rows):
-        missing = max(0, real_orders * demand[i] - real[i])
+        missing = max(0, real_orders * basic[i] - real[i])
+        equal("basic schedule", basic[i], _number(row, "basic_share"))
+        equal("basic deliveries", real[i], _number(row, "basic_delivery_bn"))
         equal("additional deliveries", further[i], _number(row, "further_issue_bn"))
-        equal("household claim", orders * demand[i] + further[i], _number(row, "resident_order_bn"))
+        equal("household claim", orders * basic[i] + further[i], _number(row, "resident_order_bn"))
         equal("single issue", nominal[i] + further[i], _number(row, "issued_for_delivery_bn"))
-        equal("unmet orders", orders * demand[i] - nominal[i], _number(row, "unavailable_bn"))
+        equal("unmet orders", orders * basic[i] - nominal[i], _number(row, "unavailable_bn"))
         equal("purchases at opening prices", real[i] + real_further[i], _number(row, "real_delivery_bn"))
         equal("shortage at opening prices", missing, _number(row, "real_shortage_bn"))
         target = missing / gap if gap else 0
@@ -495,10 +509,13 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
                 raise ValueError("New sale or borrowing treated as retained cash")
             from .life.accounts import USE_IMPORTS
             liquid = max(0, n("producer_available_m") - n("producer_reserve_m"))
-            room = max(0, n("reserves_m") - n("producer_fx_cover_m")) / USE_IMPORTS
+            saving = sum(float(m.get("local_" + k + "_saving_m", 0))
+                         for k in ("use", "capital", "export"))
+            pending = float(m.get("processor_pending_m", 0)) + saving - float(m.get("processor_returns_m", 0))
+            room = max(0, n("reserves_m") - pending - n("producer_fx_cover_m")) / USE_IMPORTS
             if retained_payout is None:
                 equal("release FX commitments", n("producer_fx_cover_m"),
-                      n("imports_m") + n("bridge_debt_m") + n("bridge_interest_arrears_m"))
+                      n("imports_m") + saving + n("bridge_debt_m") + n("bridge_interest_arrears_m"))
                 space = max(0, min(n("idle_m") * n("ready_fraction") * n("retail_price"),
                                  n("ready_local_m") * n("retail_price") - n("issued_m")))
                 queue = max(0, n("ordinary_orders_m") - n("ordinary_filled_m")) * n("retail_price")
@@ -693,6 +710,91 @@ def verify_outward(y, months, rule, prior):
     equal("overseas investment ceiling", paid, max(0, allowed))
 
 
+def verify_processors(years, months, invoices, plants):
+    """Match physical lots to surviving invoices and to the cash released next year."""
+    from .life.resources import channels
+
+    specs = {p["resource"]: p for p in plants}
+    bills, opening, seen = {}, {}, set()
+    totals, savings, returns = defaultdict(float), defaultdict(float), defaultdict(float)
+    for line in invoices:
+        year, month, name, k = (line[key] for key in ("year", "month", "resource", "channel"))
+        key = year, month, k
+        p = specs[name]
+        if ((key, name) in seen or not 1 <= month <= 12 or not 2027 <= year <= 2050
+                or line["buyer"] != channels(name)[k]):
+            raise ValueError("Invalid processor invoice")
+        seen.add((key, name))
+        lots = line["ordered_lots"]
+        rejected = lots * p.get("return_fraction", 0)
+        units = (lots - rejected) * p["yield_fraction"]
+        paid = units * p["offers"][k] / 1e6
+        parts = lots * p["imported"] / 1e6
+        cost = lots * (p["local"] + p["repair"]) / 1e6
+        remitted = (paid - parts - cost) * p["foreign_share"]
+        if min(lots, paid - parts - cost, line["remaining_bill_m"]) < -1e-7:
+            raise ValueError("Unfunded processor invoice")
+        equal("returned lots", line["returned_lots"], rejected)
+        equal("processed units", line["accepted_units"], units)
+        equal("delivered price", line["unit_usd"], p["offers"][k])
+        equal("displaced bill", line["displaced_m"], paid)
+        equal("imported processor inputs", line["imported_parts_m"], parts)
+        equal("processor costs", line["local_and_repair_m"], cost)
+        equal("processor remittance", line["remitted_m"], remitted)
+        equal("net processor saving", line["saving_m"], paid - parts)
+        if key in bills:
+            equal("remaining invoice", bills[key], line["opening_bill_m"])
+        opening.setdefault(key, line["opening_bill_m"])
+        bills[key] = line["remaining_bill_m"]
+        equal("processor bill", line["opening_bill_m"], bills[key] + paid)
+        totals[year, name, k] += lots
+        savings[key] += paid - parts
+        returns[year, month] += remitted
+
+    for y, *_, rows in years[1:]:
+        year = y["year"]
+        for row in rows:
+            name = row["resource"]
+            p = specs[name]
+            used = row["used_lots"]
+            if used > min(p["capacity"], p["supply_after_reserve"]) + 1e-6:
+                raise ValueError("Processor exceeded reserved supply")
+            equal("used lots", used, row["asset_lots"] + row["use_lots"] + row["export_lots"])
+            equal("rejected lots", row["returned_lots"], used * p.get("return_fraction", 0))
+            for k in ("asset", "use", "export"):
+                blocked = row["blocked_order_lots"] if k == "use" else 0
+                equal("lots paid once", row[k + "_lots"], totals[year, name, k] + blocked)
+        equal("processor value added", y["local_input_saving_bn"],
+              sum(row["avoided_bn"] - row["imported_bn"] for row in rows))
+    for m in months:
+        year, month = m["year"], m["month"]
+        if month == 1:
+            pending = total = 0
+        equal("processor credit timing", m.get("processor_pending_m", 0), pending)
+        # Rebuild the pre-processor invoice from the signed monthly order,
+        # excluding replacement parts that upstream suppliers already bought.
+        gross = {
+            "asset": m["other_investment_m"] * m["machinery_share"] - m.get("source_machines_m", 0),
+            "use": (m["household_order_m"] - m["household_unmet_m"] - m["local_order_m"]
+                    - m.get("source_household_m", 0)),
+            "export": (m["imported_inputs_m"] + savings[year, month, "export"]
+                       + m.get("source_export_saving_m", 0)
+                       - m.get("source_factory_m", 0) - m.get("source_business_m", 0)),
+        }
+        for k, field in (("asset", "capital"), ("use", "use"), ("export", "export")):
+            key = year, month, k
+            if key in bills:
+                equal("processor opening invoice", opening[key], gross[k])
+            saving = savings[key]
+            equal("invoice saving", m.get("local_" + field + "_saving_m", 0), saving)
+            pending += saving
+            total += saving
+        equal("foreign processor share", m.get("processor_returns_m", 0), returns[year, month])
+        pending -= returns[year, month]
+        if month == 12:
+            equal("annual processor saving", years[year - 2026][0]["local_input_saving_bn"], total / 1000)
+
+
 def verify_external(y, months, terms, prior, *, outward=None):
     """Rebuild domestic use, external cash, and each construction cohort's debt schedule."""
     from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS, CREDIT_FIELDS
@@ -816,51 +918,54 @@ def verify_external(y, months, terms, prior, *, outward=None):
             raise ValueError("Unscheduled debt payment")
         cover = n("industrial_cover_m")
         own = n("industrial_available_m")
-        if not _number(y, "local_input_saving_bn"):
-            protected = n("protected_m") + float(m.get("source_export_saving_m", 0))
-            equal(
-                "import cover",
-                cover,
-                terms["cover_months"]
-                * (
-                    protected
-                    + n("household_order_m")
-                    + n("service_import_order_m")
-                    + float(m.get("source_service_saving_m", 0))
-                    - float(m.get("partnership_foreign_m", 0))
-                ),
-            )
-            receipts = n("exports_m") - n("venture_exports_m") - float(m.get("city_exports_m", 0))
-            normal = (
-                n("other_investment_m")
-                - n("sales_investment_m")
-                + n("venture_reallocated_m")
-                + float(m.get("household_priority_m", 0))
-                + float(m.get("partnership_displaced_m", 0))
-                - float(m.get("source_extra_capital_m", 0))
-            )
-            cash = (
-                n("opening_fx_m")
-                + receipts
-                - protected
-                - max(0, protected - receipts) * (12 - int(m["month"]))
-            )
-            equal(
-                "available FX before loan",
-                own,
-                max(
-                    0,
-                    cash
-                    - n("service_imports_m")
-                    - float(m.get("source_service_saving_m", 0))
-                    + float(m.get("partnership_foreign_m", 0))
-                    - n("household_imports_m")
-                    - float(m.get("source_household_saving_m", 0))
-                    - paid
-                    - cost
-                    - normal * n("machinery_share"),
-                ),
-            )
+        # Processor invoices settle at year end. Recreate the actual credit
+        # decision without spending any of those savings in advance.
+        protected = (n("protected_m") + float(m.get("source_export_saving_m", 0))
+                     + float(m.get("local_export_saving_m", 0)))
+        equal(
+            "import cover",
+            cover,
+            terms["cover_months"]
+            * (
+                protected
+                + n("household_order_m")
+                + n("service_import_order_m")
+                + float(m.get("source_service_saving_m", 0))
+                - float(m.get("partnership_foreign_m", 0))
+            ),
+        )
+        receipts = n("exports_m") - n("venture_exports_m") - float(m.get("city_exports_m", 0))
+        normal = (
+            n("other_investment_m")
+            - n("sales_investment_m")
+            + n("venture_reallocated_m")
+            + float(m.get("household_priority_m", 0))
+            + float(m.get("partnership_displaced_m", 0))
+            - float(m.get("source_extra_capital_m", 0))
+        )
+        cash = (
+            n("opening_fx_m") - float(m.get("processor_pending_m", 0))
+            + receipts
+            - protected
+            - max(0, protected - receipts) * (12 - int(m["month"]))
+        )
+        equal(
+            "available FX before loan",
+            own,
+            max(
+                0,
+                cash
+                - n("service_imports_m")
+                - float(m.get("source_service_saving_m", 0))
+                + float(m.get("partnership_foreign_m", 0))
+                - n("household_imports_m")
+                - float(m.get("local_use_saving_m", 0))
+                - float(m.get("source_household_saving_m", 0))
+                - paid
+                - cost
+                - normal * n("machinery_share"),
+            ),
+        )
         draw = n("bridge_draw_m")
         equal("equipment credit", draw, min(remaining, max(0, invoice - max(0, own - cover))))
         if invoice > own + draw + 1e-6 or draw > invoice + 1e-6:
@@ -1680,6 +1785,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             n("household_imports_m")
             + n("household_unmet_m")
             + n("local_order_m")
+            + float(m.get("local_use_saving_m", 0))
             + float(m.get("source_household_saving_m", 0)),
         )
         equal("unit saving", n("food_cost_gain_m"), n("automated_m") * 0.10)

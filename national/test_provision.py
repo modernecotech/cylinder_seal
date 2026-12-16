@@ -109,7 +109,12 @@ class PhysicalProvision(TestCase):
         deferred = offers["No extra wallet imports / extra care after opening"]
         self.assertGreater(assess(replay(**first))["short_months"], 0)
         run = replay(**deferred)
-        self.assertTrue(assess(run)["timing_test_passed"])
+        score = assess(run)
+        self.assertEqual(score["financial_short_months"], 0)
+        self.assertEqual(score["exposed_months"], 0)
+        self.assertEqual(score["goods_short_months"], 32)
+        self.assertEqual(score["first_missing_goods"], "Clothing and footwear")
+        self.assertFalse(score["timing_test_passed"])
         opening = next(y["year"] for y in run["national"][1:] if y["industrial_opened_bn"] > 0)
         for m in run["programme_monthly"]:
             if m["year"] < opening:

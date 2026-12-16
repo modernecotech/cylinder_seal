@@ -1,0 +1,14 @@
+[
+  {
+    "category": "Food and eating at home",
+    "unit": "kg of staple mix",
+    "monthly_units": 20,
+    "unit_usd_2024": 1
+  },
+  {
+    "category": "Clothing and footwear",
+    "unit": "month of clothing and footwear upkeep",
+    "monthly_units": 1,
+    "unit_usd_2024": 7.5
+  }
+]

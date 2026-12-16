@@ -4,11 +4,13 @@
 
 [National plan](../README.md) · [74 results](data/iraq-security.csv) · [Annual accounts](data/iraq-security-years.csv) · [Monthly cash flows](data/iraq-security-months.csv) · [Exact cases](data/iraq-security-cases.json)
 
-Of the 74 tests, **38 clear the basket, debt and timing checks**, 18 remain exposed to payment timing, seven leave late or outstanding obligations, nine miss the basket and two cannot finish. Some financing offers lead to identical outcomes when no extra credit is drawn. The counts describe the cases tested and give no estimate of the likelihood of success. None establishes universal access to the physical services below.
+Of the 74 tests, **30 clear the basket, debt and timing checks**, 18 remain exposed to payment timing, seven leave late or outstanding obligations, 17 miss the basket and two cannot finish. Some financing offers lead to identical outcomes when no extra credit is drawn. The counts describe the cases tested and give no estimate of the likelihood of success. None establishes universal access to the physical services below.
 
 ## What counts as success?
 
 The [test](../national/iraq/life/security.py) checks the represented population and every household group in each month from January 2027 through December 2050. Current matched provision must cover the requirement after credited services. Any unmet essential, gap without earnings or missing current credit counts, even if old claims clear later. The central run covers four groups over 288 months. These are representative households. The model cannot establish that each individual in each district obtained each item.
+
+The [two illustrative goods checks](iraq-basic-orders.md) rule out eight cases that would clear on money alone. The CSV separates months short of funding (`financial_short_months`) from months short of goods (`goods_short_months`). The combined measure counts each affected month once. A paid clothing order can buy too little upkeep at that month's price.
 
 1. **Missed** means the household test failed. Basic provision takes precedence over discretionary spending, investment returns and terminal GDP.
 2. **Unsettled** means the basket cleared but public bills or equipment payments fell into arrears, or a bridge balance remained at the end. A late payment still counts after it is made.
@@ -218,25 +220,25 @@ Closing foreign cash reaches $7.72tn. Producers hold $3.49tn equivalent and resi
 | Oil 2035 / Staged investment | Unsettled | 0 | 1 | 0 | 0 | 64.78 | 57,072 |
 | Oil 2031 / No extra wallet imports | Unsettled | 0 | 110 | 56 | 32 | 64.86 | 47,632 |
 | Oil 2031 / Staged investment | Unsettled | 0 | 108 | 48 | 29 | 64.78 | 43,837 |
-| Fewer hours and slow automation / No extra wallet imports | Missed | 12 | 50 | 0 | 5 | 64.80 | 5,513 |
-| Fewer hours and slow automation / Staged investment | Missed | 12 | 61 | 0 | 0 | 64.78 | 5,264 |
+| Fewer hours and slow automation / No extra wallet imports | Missed | 13 | 50 | 0 | 5 | 64.80 | 5,513 |
+| Fewer hours and slow automation / Staged investment | Missed | 14 | 61 | 0 | 0 | 64.78 | 5,264 |
 | Four years / Staging alone | Cleared | 0 | 0 | 0 | 0 | 21.47 | 58,917 |
 | Delay at 9% / As proposed | Exposed | 0 | 0 | 0 | 15 | 22.39 | 65,624 |
 | Delay at 9% / Invoice standby | Exposed | 0 | 0 | 0 | 1 | 22.47 | 69,123 |
 | Delay at 9% / Staging alone | Exposed | 0 | 0 | 0 | 15 | 21.36 | 55,366 |
 | Delay at 9% / Invoice standby + staging | Cleared | 0 | 0 | 0 | 0 | 21.49 | 58,042 |
-| Delay at 9% / No extra wallet imports | Cleared | 0 | 0 | 0 | 0 | 82.44 | 75,536 |
-| Delay at 9% / Invoice standby + no extra wallet imports | Cleared | 0 | 0 | 0 | 0 | 82.44 | 75,536 |
-| Delay at 9% / Staged investment | Cleared | 0 | 0 | 0 | 0 | 78.39 | 59,518 |
-| Delay at 9% / Invoice standby + staged investment | Cleared | 0 | 0 | 0 | 0 | 78.39 | 59,518 |
+| Delay at 9% / No extra wallet imports | Missed | 11 | 0 | 0 | 0 | 82.44 | 75,536 |
+| Delay at 9% / Invoice standby + no extra wallet imports | Missed | 11 | 0 | 0 | 0 | 82.44 | 75,536 |
+| Delay at 9% / Staged investment | Missed | 5 | 0 | 0 | 0 | 78.39 | 59,518 |
+| Delay at 9% / Invoice standby + staged investment | Missed | 5 | 0 | 0 | 0 | 78.39 | 59,518 |
 | Delay and low FX at 9% / As proposed | Exposed | 0 | 0 | 0 | 35 | 23.84 | 61,350 |
 | Delay and low FX at 9% / Invoice standby | Exposed | 0 | 0 | 0 | 26 | 22.52 | 65,896 |
 | Delay and low FX at 9% / Staging alone | Exposed | 0 | 0 | 0 | 33 | 22.49 | 52,375 |
 | Delay and low FX at 9% / Invoice standby + staging | Exposed | 0 | 0 | 0 | 14 | 21.55 | 55,712 |
-| Delay and low FX at 9% / No extra wallet imports | Cleared | 0 | 0 | 0 | 0 | 83.66 | 76,134 |
-| Delay and low FX at 9% / Invoice standby + no extra wallet imports | Cleared | 0 | 0 | 0 | 0 | 83.66 | 76,134 |
-| Delay and low FX at 9% / Staged investment | Cleared | 0 | 0 | 0 | 0 | 78.98 | 60,263 |
-| Delay and low FX at 9% / Invoice standby + staged investment | Cleared | 0 | 0 | 0 | 0 | 78.98 | 60,263 |
+| Delay and low FX at 9% / No extra wallet imports | Missed | 11 | 0 | 0 | 0 | 83.66 | 76,134 |
+| Delay and low FX at 9% / Invoice standby + no extra wallet imports | Missed | 11 | 0 | 0 | 0 | 83.66 | 76,134 |
+| Delay and low FX at 9% / Staged investment | Missed | 6 | 0 | 0 | 0 | 78.98 | 60,263 |
+| Delay and low FX at 9% / Invoice standby + staged investment | Missed | 6 | 0 | 0 | 0 | 78.98 | 60,263 |
 | Trade at 9% / As proposed | Exposed | 0 | 0 | 0 | 59 | 15.93 | 53,458 |
 | Trade at 9% / Invoice standby | Unsettled | 0 | 0 | 33 | 67 | 15.93 | 50,596 |
 | Trade at 9% / Staging alone | Exposed | 0 | 0 | 0 | 51 | 15.42 | 47,098 |
@@ -279,7 +281,7 @@ python3 -B scripts/sustainability.py --check --jobs 4
 
 Without an explicit terms file, `--economy --protect-basics` starts with [physical provision and Iraqi service equipment](iraq-service-equipment.md). The 74 comparisons here retain the original Basket first inputs. The physical plan also tests delaying additional care until the first financed plant opens if earlier offers fail. Its monthly delivery report shows what households may still lack after payments clear.
 
-The ordinary Basket first replay reports the checks for the requested terms. With `--protect-basics`, the planner reruns the proposal, standard equipment credit if reduced, and standby credit against eligible invoices. It tries each available credit offer again with staged investment before testing the same combinations without extra imports for displaced wallet orders. This prioritises keeping household options available. It accepts the first offer meeting the timing test. It never lowers the basket. The comparison uses the full simulated future and a finite set of offers. It cannot find a global minimum loan or respond to surprises without updated terms and a fresh replay.
+The ordinary Basket first replay reports the checks for the requested terms. With `--protect-basics`, the planner reruns the proposal, standard equipment credit if reduced, and standby credit against eligible invoices. It tries each available credit offer again with staged investment before testing the same combinations without extra imports for displaced wallet orders. This prioritises keeping household options available. If those offers fail, it [tests the construction catalogue and nearby investment settings](iraq-basic-orders.md#why-nearby-investment-plans-diverge), including a partial import fallback. It accepts the first offer meeting the funding, quantity and timing tests. It never lowers the basket. The comparison uses the full simulated future and a finite set of offers. It cannot find a global minimum loan or respond to surprises without updated terms and a fresh replay.
 
 If none passes, inspect `security.json` and the attempted offers. A run with missed basics, late bills or unrepaid bridges exits unsuccessfully even if it can write diagnostic accounts. Timing exposure alone remains visible as a warning. A physical or financial interruption can prevent a complete replay. To repeat a stress, save the named object from [the case file](data/iraq-security-cases.json) and pass it with `--terms`.
 

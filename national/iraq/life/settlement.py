@@ -19,6 +19,7 @@ from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
 from .households import Residents, living_test
 from .issuance import Issuer
+from .necessities import LINES, stock_value
 from .trade import imported_share, progress
 from .ventures import Portfolio
 
@@ -49,6 +50,7 @@ class Policy:
     family_return: float = 0.0
     family_tooling: bool = False
     basket_first: bool = False
+    basket_stock: dict | None = None
     invoice_payroll: bool = False
     import_fallback: float = 0.0
     invest_sales: bool = True
@@ -256,6 +258,15 @@ class Policy:
                 "supplier return needs family orders")
         require(all(type(v) is bool for v in (self.basket_first, self.invoice_payroll)),
                 "invalid basket priority")
+        if self.basket_stock is not None:
+            valid = {f"{year}-{month:02d}" for year in range(2027, 2051) for month in range(1, 13)}
+            require(self.basket_first and isinstance(self.basket_stock, dict)
+                    and self.basket_stock.keys() <= valid, "invalid basket stock")
+            for lines in self.basket_stock.values():
+                require(isinstance(lines, dict) and lines and lines.keys() <= LINES.keys(),
+                        "invalid basket stock")
+                for units in lines.values():
+                    check(units, "basket stock")
         check(self.import_fallback, "tradable share", 0, 1)
         require(self.basket_first or not (self.invoice_payroll or self.import_fallback),
                 "early payroll and import fallback need a reserved basket")
@@ -577,7 +588,7 @@ class Settlement:
         )
         self.plant = plant * MONTH * uptime
         self.supplier = supplier * MONTH
-        self.issuer.open_year(t, self.policy.order_mix)
+        self.issuer.open_year(t, self.policy.order_mix, protected=self.policy.basket_first)
         if self.policy.demand_led and self.competition:
             self.competition.allocate(self.issuer.wants)
         # Growth in local purchases since the first settled year. When the
@@ -1136,6 +1147,9 @@ class Settlement:
 
         reserved = booked = netted = wage_topup = 0.0
         if rule.basket_first:
+            self.issuer.stocked = stock_value(
+                rule.basket_stock, self.case["year"], month
+            )
             # Hold operating renewals first. The resident order is independent
             # of wages. A quote cannot authorise payment until it is delivered.
             due = self.residents.basket(direct, price)
@@ -1752,51 +1766,44 @@ class Settlement:
         # A commissioned processor reduces a specific foreign bill. Adjust
         # those invoices before posting. Never create a receipt for a saving.
         if y["local_input_saving_bn"]:
-            old = {
-                key: fsum(m[key] for m, _ in self.months)
-                for key in ("capital_imports_m", "use_imports_m", "imported_inputs_m")
-            }
-            reductions = {
-                "capital_imports_m": (
-                    old["capital_imports_m"] - 1000 * y["capital_imports_bn"],
-                    "machinery imports",
-                ),
-                "use_imports_m": (
-                    old["use_imports_m"] - 1000 * y["use_imports_bn"],
-                    "household imports",
-                ),
-                "imported_inputs_m": (
-                    old["imported_inputs_m"] - 1000 * y["inputs_bn"],
-                    "export costs",
-                ),
-            }
-            bases = {
-                label: sum(entries[label][2] for _, entries in self.months)
-                for _, label in reductions.values()
-            }
+            from .resources import BILLS
+
             released = 0
-            for m, entries in self.months:
-                saved = 0
-                for key, (total, label) in reductions.items():
+            for month, (m, entries) in enumerate(self.months, 1):
+                saved = parts = returns = 0
+                for line in self.processors.current:
+                    if line["month"] != month:
+                        continue
+                    channel = line["channel"]
+                    label = BILLS[channel]
                     src, dest, amount = entries[label]
-                    change = max(0, total) * amount / max(1e-9, bases[label])
-                    require(change <= amount + 1e-7, "processor exceeded foreign invoice")
-                    m[key] -= change
-                    entries[label] = (src, dest, amount - change)
-                    if key == "capital_imports_m":
-                        m["local_capital_saving_m"] = change
-                        src, dest, bill = entries["domestic construction"]
-                        entries["domestic construction"] = (src, dest, bill + change)
-                    elif key == "use_imports_m":
-                        m["household_imports_m"] -= change
-                        m["household_order_m"] -= change
-                    else:
-                        m["protected_m"] -= change
+                    gross = line["displaced_m"]
+                    require(gross <= amount + 1e-7, "processor exceeded foreign invoice")
+                    entries[label] = (src, dest, max(0, amount - gross))
+                    change = line["saving_m"]
+                    parts += line["imported_parts_m"]
+                    returns += line["remitted_m"]
                     saved += change
-                returns = saved * y["foreign_returns_bn"] / y["local_input_saving_bn"]
+                    if channel == "asset":
+                        key = "local_capital_saving_m"
+                        m["capital_imports_m"] -= change
+                        src, dest, bill = entries["domestic construction"]
+                        entries["domestic construction"] = (src, dest, bill + gross)
+                    elif channel == "use":
+                        key = "local_use_saving_m"
+                        m["use_imports_m"] -= change
+                        m["household_imports_m"] -= change
+                    else:
+                        key = "local_export_saving_m"
+                        m["imported_inputs_m"] -= change
+                        m["protected_m"] -= change
+                    m[key] = m.get(key, 0) + change
+                entries["processor parts"] = ("firms", "external", parts)
                 m["imports_m"] -= saved
                 m["import_orders_m"] -= saved
                 m["goods_and_services_va_m"] += saved
+                m["processor_pending_m"] = released
+                m["processor_returns_m"] = returns
                 m["opening_fx_m"] += released
                 released += saved - returns
                 m["reserves_m"] += released

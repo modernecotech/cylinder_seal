@@ -5,7 +5,11 @@ Cylinder Seal
 
 Imagine an Iraqi date processor installs a packing line that doubles output with half the labour. What happens to the family whose shifts disappear? Cylinder Seal proposes that every resident retain access to essentials, share in the returns from publicly financed production and gain time to study, care for relatives, start a business or simply enjoy life.
 
-**[Basket first](docs/data/transition-terms.json) is the main simulation.** It covers the modelled essentials in all 288 months. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
+**[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
+
+**What can a family obtain without wages?** When optional food and clothing orders fall to zero, the [protected orders](docs/iraq-basic-orders.md) still deliver $16.46bn of food and $6.33bn of clothing nationally in 2050. The simulation estimates quantities from domestic sales at assumed unit prices. Blocking a food delivery in June 2035 now flags that month for all four household groups. Savings and later payments cannot erase it.
+
+**What happens when an Iraqi factory replaces an import?** In the [limestone trial](docs/iraq-basic-orders.md#one-limestone-plant), $83.2m of displaced imports still requires $8m of foreign inputs. After $13.8m in foreign profit payments, $61.4m remains for the next year. No additional IQD is issued for replacing the input.
 
 **When an order stalls, what should Iraq build next?** The model [checks why work stopped](#how-investment-responds-when-delivery-falls-short), prices the capacity that could release it and checks again after delivery. In the [offline simulation](docs/iraq-scenarios.html), move from 2032 to 2039 to see why extra laboratory bids stop. Then try 2047 to see what happens when port space runs short.
 
@@ -48,7 +52,7 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **The largest uncertainty is staffing.** The 59.7% result assumes every released public hour is available and qualified for reassignment. At half availability, care reaches 31.8%. National municipal water and priority power allocations clear every month, but farms run short of water in 57 months. The model still lacks evidence that each household has working connections.
 
-**Financing gets tighter.** The physical plan repays $150bn of equipment credit by 2039 and pays $33.05bn in interest. In January 2032 only $0.81bn remains after priority foreign bills before that month’s receipts. A four-year factory delay causes 12 missed baskets even with more credit. [Rescheduling extra care and limiting replacement imports](docs/iraq-provision.md#what-happens-under-stress) protects basics in that test at the cost of more unfilled family orders.
+**Financing gets tighter.** The physical plan repays $150bn of equipment credit by 2039 and pays $33.05bn in interest. In January 2032 only $0.81bn remains after priority foreign bills before that month’s receipts. A four-year factory delay causes 12 missed baskets even with more credit. [Rescheduling extra care and limiting replacement imports](docs/iraq-provision.md#what-happens-under-stress) funds every payment in that test, yet clothing falls short in 32 months.
 
 [Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [29 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
 
@@ -103,7 +107,7 @@ Draws and interest cover equipment loans over 2027–50. “Exposed” counts mo
 
 **If credit also costs 9% during a four-year build**, extra credit alone leaves one month exposed. [Combining it with staged investment](docs/iraq-sustainability.md#what-happens-when-construction-delays-coincide-with-expensive-credit) removes the exposure and saves $8.08bn in interest. Both options cover the basic basket. Staging lowers projected 2050 purchases from $69,123 to $58,042 per person.
 
-**A paid basket still leaves risks to daily life.** The central case has 12 years with a housing deficit and 24 with water shortages. The [development and borrowing review](docs/iraq-sustainability.md) compares repayment schedules, care, homes, water, power, trade and voluntary hours across [74 tests](docs/data/iraq-security.csv). It identifies where extra lending fails and which investments to revisit.
+**A paid basket still leaves risks to daily life.** The central case has 12 years with a housing deficit and 24 with water shortages. The [development and borrowing review](docs/iraq-sustainability.md) compares repayment schedules, care, homes, water, power, trade and voluntary hours across [74 tests](docs/data/iraq-security.csv). Only 30 pass the combined tests. A [separate transition study](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge) follows the same investment policy through changes in voluntary participation and automation.
 
 <!-- begin sector-guide -->
 

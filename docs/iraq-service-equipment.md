@@ -95,7 +95,7 @@ All programme amounts below are subsets of the existing public account. Local IQ
 
 The combined plan repays $150bn in equipment credit by 2039 and pays $33.05bn interest. Before January 2032 receipts arrive, the margin after priority bills is only $0.78bn. The standby offer increases that minimum to $3.33bn, draws $178.18bn and costs $39.18bn interest. Higher borrowing is an option with a price.
 
-If factories take four years to open, the proposed schedule misses 12 basic payments. Delaying supplementary care and removing fallback imports for displaced orders clears the basket but leaves a negative timing margin. Staging investment as well restores a positive margin in that test. Normal household imports and ordinary care continue. Ending oil exports in 2031 still causes missed provision under the proposed terms.
+If factories take four years to open, the proposed schedule misses 12 basic payments. Delaying supplementary care and removing fallback imports for displaced orders funds every payment. The [clothing test](iraq-basic-orders.md) still fails in 32 months and the opening FX margin falls below zero. Staging investment restores a positive margin but leaves 27 months of inadequate clothing provision. Normal household imports and ordinary care continue. Ending oil exports in 2031 still causes missed provision under the proposed terms.
 
 The [26 cases](data/iraq-service-equipment.csv) use the [same monthly checks](iraq-sustainability.md) as the earlier financing review. **Cleared** requires the basket, obligations, bridge repayment and opening FX test to pass. **Exposed** means import commitments may require receipts later in the month. **Missed** means a household group lacks its current entitlement at least once. Years below prior care counts annual care shares below the physical reference at unrounded precision. A difference can be very small.
 
@@ -126,8 +126,8 @@ The [26 cases](data/iraq-service-equipment.csv) use the [same monthly checks](ir
 | No equipment credit | 9 | -1.29 | 60.96 | 1 | 247.1 | 100.45 | Missed |
 | Invoice standby | 0 | 3.33 | 60.96 | 0 | 262.7 | 94.86 | Cleared |
 | Four years to open | 12 | -1.60 | 60.96 | 3 | 245.8 | 99.50 | Missed |
-| Delay with staged care and imports | 0 | -0.03 | 60.96 | 9 | 255.9 | 91.07 | Exposed |
-| Delay with staged care, imports and investment | 0 | 25.63 | 60.97 | 7 | 234.6 | 91.45 | Cleared |
+| Delay with staged care and imports | 32 | -0.03 | 60.96 | 9 | 255.9 | 91.07 | Missed |
+| Delay with staged care, imports and investment | 27 | 25.63 | 60.97 | 7 | 234.6 | 91.45 | Missed |
 | Oil exports end in 2031 | 16 | -2.67 | 60.17 | 14 | 198.7 | 93.09 | Missed |
 
 <!-- end choices -->

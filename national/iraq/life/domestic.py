@@ -268,6 +268,8 @@ def participation(
                     use_bn=value,
                     resident_order_bn=order,
                     order_share=0.0,
+                    basic_share=0.0,
+                    basic_delivery_bn=0.0,
                     supply_share=0.0,
                     next_supply_share=0.0,
                     targeted_tooling_bn=0.0,

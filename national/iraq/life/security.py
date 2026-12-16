@@ -3,9 +3,11 @@
 from collections import defaultdict
 from copy import deepcopy
 from math import fsum, isfinite
+from itertools import chain
 
 from inputs.transition import require
 from .settlement import InputShortfall
+from .necessities import check_goods
 
 EPS = 1e-6  # one dollar in the monthly accounts
 
@@ -14,6 +16,8 @@ def timing_margin(m):
     """Opening cash after immediate input, service and equipment payments, in $m."""
     return (
         m["opening_fx_m"]
+        - m.get("processor_pending_m", 0)
+        - m.get("local_export_saving_m", 0)
         - m["protected_m"]
         - m["contract_bid_fx_m"]
         - m["bridge_scheduled_m"]
@@ -36,7 +40,11 @@ def assess(run):
         [a["year"] for a in annual] == [y["year"] for y in national] == list(range(2027, 2051)),
         "missing annual access evidence",
     )
+    require(all(groups.keys() == people[(2027, 1)].keys() for groups in people.values()),
+            "unrepresented residents in a household group")
+    missing, goods = check_goods(run, people)
     failures = []
+    financial_short = 0
     groups_short = unpaid = overdue = exposed = 0
     worst = float("inf")
     worst_date = ""
@@ -44,10 +52,6 @@ def assess(run):
         key = (2027 + i // 12, i % 12 + 1)
         require(key == (m["year"], m["month"]), "out of sequence security assessment")
         date = "%d-%02d" % key
-        require(
-            people[key].keys() == people[(2027, 1)].keys(),
-            "unrepresented residents in a household group",
-        )
         residents = people[key].values()
         population = run["national"][i // 12 + 1]["residents_m"] * 1e6
         require(abs(fsum(h["people"] for h in residents) - population) < 1e-4, "unrepresented residents")
@@ -72,7 +76,10 @@ def assess(run):
                 or h["unmet_essential_iqd"] > EPS
             ):
                 short.append(h["group"])
-        if short or m["guarantee_gap_m"] > 1e-7 or m["guarantee_due_m"] - m["current_issue_m"] > EPS:
+        unpaid_order = m["guarantee_gap_m"] > 1e-7 or m["guarantee_due_m"] - m["current_issue_m"] > EPS
+        financial_short += bool(short or unpaid_order)
+        short.extend(group for group in people[key] if (key, group) in missing and group not in short)
+        if short or unpaid_order:
             failures.append((date, short))
             groups_short += len(short)
         unpaid += m["arrears_m"] > EPS
@@ -88,7 +95,7 @@ def assess(run):
     remaining = last["bridge_debt_m"] + last["bridge_interest_arrears_m"] + last.get("receipt_draw_m", 0)
     covered = not failures
     settled = covered and not (overdue or unpaid) and remaining <= EPS
-    physical = {}
+    physical = {"universal_access_verified": False}
     if "municipal_short_mm3" in months[0]:
         physical = dict(
             months_short_municipal=sum(m["municipal_short_mm3"] > EPS for m in months),
@@ -113,6 +120,8 @@ def assess(run):
         )
     return dict(
         **physical,
+        **goods,
+        financial_short_months=financial_short,
         covered=covered,
         years_with_housing_gap=sum(y["remaining_gap"] > EPS for y in national),
         years_with_unserved_power=sum(a["unserved_gwh"] > EPS for a in annual),
@@ -195,12 +204,38 @@ def alternatives(terms):
             yield name + " / extra care after opening", offer
 
 
+def refinements(terms):
+    """If standard offers fail, revisit the construction catalogue and adjacent bids.
+
+    Use the published investment increment and fractions of the proposed
+    import fallback. Preserve participation, technology, loan and care terms.
+    This is a reproducible local search, not an estimate of the optimum.
+    """
+    from .catalogue import DESIGN
+
+    control = DESIGN["controls"]["invest"]
+    anchor, step = DESIGN["build"]["invest"], control["step"]
+    current = terms.get("changes", {}).get("invest", anchor)
+    fallback = terms["policy"].get("import_fallback", 0)
+    for delta in (0, -step, step, -2 * step, 2 * step):
+        rate = anchor + delta
+        if not control["min"] <= rate <= min(current, control["max"]):
+            continue
+        for share in dict.fromkeys((fallback, fallback / 2, 0)):
+            if rate == current and share in (0, fallback):
+                continue
+            option = deepcopy(terms)
+            option.setdefault("changes", {})["invest"] = rate
+            option["policy"]["import_fallback"] = share
+            yield f"Construction sensitivity / {rate:g}% investment / {100 * share:g}% fallback", option
+
+
 def plan(terms):
-    """Keep the first offer that passes every check. Report failures separately."""
+    """Select the first funded offer meeting the goods tests. Keep access separate."""
     from . import replay
 
     trials, best, rank = [], None, None
-    for name, offer in alternatives(terms):
+    for name, offer in chain(alternatives(terms), refinements(terms)):
         trial = dict(
             offer=name,
             line_bn=offer["policy"]["industry"]["line_bn"],

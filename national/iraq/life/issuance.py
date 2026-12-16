@@ -10,26 +10,36 @@ from math import fsum, isfinite
 from .catalogue import DESIGN, N, mix
 
 
+def order_shares(t, target=None):
+    shares = DESIGN["shares"]
+    return [
+        mix(a, b, t / N) / 100
+        for a, b in zip(shares["household_start"], target or shares["household_end"], strict=True)
+    ]
+
+
 class Issuer:
     def __init__(self):
         self.stock = 0.0
         self.period = 0
+        self.batches = []
+        self.reserved_mix = None
+        self.stocked = {}
         self.expanded = 0
         self.supply = [v / 100 for v in DESIGN["shares"]["household_start"]]
 
-    def open_year(self, t, order_mix):
+    def open_year(self, t, order_mix, *, protected=False):
         if (t - 1) * 12 != self.period:
             raise ValueError("Unexpected issuer year")
         self.year = t
+        self.stocked = {}
         # Households place orders before the delivery decision. Installed supply
         # has its own mix, so a change in tastes need not be met immediately.
-        shares = DESIGN["shares"]
-        self.wants = [
-            mix(a, b, t / N) / 100
-            for a, b in zip(
-                shares["household_start"], order_mix or shares["household_end"], strict=True
-            )
-        ]
+        self.wants = order_shares(t, order_mix)
+        # Changing preferences affects wallet and optional family orders. The
+        # protected claim and its arrears retain the reference schedule.
+        self.reserved_mix = order_shares(t) if protected else None
+        self.current_real = [0.0] * len(self.basic)
         self.settled = [0.0] * len(self.wants)
         self.family_short = [0.0] * len(self.wants)
         self.supplement = [0.0] * len(self.wants)
@@ -38,12 +48,18 @@ class Issuer:
         self.short = [0.0] * len(self.wants)
         self.real_short = [0.0] * len(self.wants)
 
+    @property
+    def basic(self):
+        return self.reserved_mix if self.reserved_mix is not None else self.wants
+
     def quote(self, due, capacity, readiness, price):
         """Price only matching lines in the available pool."""
         if readiness <= 0 or capacity <= 0:
             return 0.0
-        amount = fsum(min(due * w, capacity * readiness * price * s)
-                      for w, s in zip(self.wants, self.supply, strict=True))
+        amount = fsum(
+            min(due * w, capacity * readiness * price * s, self.stocked.get(i, float("inf")) * price)
+            for i, (w, s) in enumerate(zip(self.basic, self.supply, strict=True))
+        )
         return min(due, amount)
 
     def clear(self, month, policy, pay, row, spare, ordinary):
@@ -69,16 +85,19 @@ class Issuer:
         offers = []
         # Compare quantities at the same quote. Price changes affect how much
         # the order buys. They cannot turn an unsold unit into a delivery.
-        for i, (weight, supply) in enumerate(zip(self.wants, self.supply, strict=True)):
+        for i, (weight, supply) in enumerate(zip(self.basic, self.supply, strict=True)):
             wanted = orders * weight
-            offer = min(wanted, matching * supply * price)
+            offer = min(wanted, matching * supply * price, self.stocked.get(i, float("inf")) * price)
             self.ordered[i] += wanted / 1000
             self.short[i] += (wanted - offer) / 1000
             self.real_short[i] += (wanted - offer) / (1000 * price)
             self.settled[i] += offer / 1000
             self.real[i] += offer / (1000 * price)
+            self.current_real[i] += offer / (1000 * price)
             offers.append(offer)
         self.current = offers
+        if row.get("basket_first"):
+            self.batches.append(offers)
         issue = fsum(offers)
         opening = self.stock
         returned = row["retired_m"]
@@ -122,8 +141,10 @@ class Issuer:
         # Remove later commitments before offering a category again. Neither
         # aggregate spare capacity nor a surplus of a different good qualifies.
         ready = row["ready_local_m"] * price
-        residual = [max(0, ready * share - used)
-                    for share, used in zip(self.supply, self.current, strict=True)]
+        residual = [
+            max(0, min(ready * share, self.stocked.get(i, float("inf")) * price) - used)
+            for i, (share, used) in enumerate(zip(self.supply, self.current, strict=True))
+        ]
         available = max(0, idle) * row["ready_fraction"] * price
         if row.get("basket_first"):
             available = min(available, max(0, ready - row["current_issue_m"]))
@@ -131,7 +152,7 @@ class Issuer:
         room = [cap * scale for cap in residual]
         # Priority goes to the current basket, then the oldest claims. Only
         # matching lines can clear. Families may decline all new orders.
-        claims = [min(w * prior, cap) for w, cap in zip(self.wants, room, strict=True)]
+        claims = [min(w * prior, cap) for w, cap in zip(self.basic, room, strict=True)]
         catchup = min(prior, fsum(claims))
         extra = []
         for i, weight in enumerate(self.wants):
@@ -181,6 +202,8 @@ class Issuer:
                 self.supply[i] += (extra - old * flexible) / capacity
             row.update(
                 order_share=self.wants[i],
+                basic_share=self.basic[i],
+                basic_delivery_bn=self.current_real[i],
                 further_issue_bn=self.supplement[i],
                 supply_share=old,
                 family_short_bn=self.family_short[i],

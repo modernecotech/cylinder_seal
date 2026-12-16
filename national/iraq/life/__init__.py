@@ -210,6 +210,11 @@ def coupled(
         from iraq.audit import verify_receipts
 
         verify_receipts(result["monthly"])
+    if plants:
+        from iraq.audit import verify_processors
+
+        result["processor_invoices"] = book.processors.invoices
+        verify_processors(book.years, result["monthly"], book.processors.invoices, plants)
     result["input_orders"] = []
     for order in book.processors.orders:
         for area in book.data.areas:
@@ -327,6 +332,12 @@ def coupled(
         from .external import statements
 
         result.update(statements(result["monthly"], book.data.fx))
+        if book.policy.basket_first:
+            from .necessities import deliveries
+
+            result["necessities"] = list(deliveries(
+                result["monthly"], result["statements"], book.issuer.batches, book.data.fx, book.policy.basket_stock
+            ))
     return book.years, result
 
 

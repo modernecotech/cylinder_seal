@@ -96,7 +96,7 @@ These [29 independent replays](data/iraq-provision.csv) expose the trade between
 **Cleared** means each household group met the basic claim each month, public and bridge obligations settled, the bridges closed and the timing margin stayed nonnegative. **Exposed** means receipts may have to arrive before priority bills. **Unsettled** means arrears or bridge balances remain or a payment was late. **Missed** means at least one basic claim was short. These tests do not certify universal physical access.
 
 * With slower automation, staging investment from 52% to 48% removes the timing exposure in this scenario.
-* A four-year factory delay causes 12 months of inadequate provision. Standby borrowing alone still misses 12 months. Removing extra import requests for displaced household orders alone leaves five misses. **Both changes** means removing that fallback and starting extra care when the first financed plant actually opens. Normal imports and existing care continue. All basic claims clear, but unfilled wallet orders over 2027–30 rise from $24.69bn to $105.09bn. Less foreign spending also removes the need to draw equipment credit in that replay.
+* A four-year factory delay causes 12 months of inadequate provision. Standby borrowing alone still misses 12 months. Removing extra import requests for displaced household orders alone leaves five funding misses and 34 further months below the [illustrative clothing minimum](iraq-basic-orders.md). **Both changes** means removing that fallback and starting extra care when the first financed plant actually opens. Normal imports and existing care continue. Both changes together fund the basic claims, yet clothing still falls short in 32 months from March 2029. Unfilled wallet orders over 2027–30 rise from $24.69bn to $105.09bn. Less foreign spending also removes the need to draw equipment credit in that replay.
 * Stopping oil exports in 2031 or reducing private work participation to 20% from 2034 still causes missed basics under the proposed terms. The planner reruns alternative schedules and reports failure if none settles. It cannot resolve a shortage by declaring it financed.
 
 <!-- begin tests -->
@@ -123,15 +123,15 @@ These [29 independent replays](data/iraq-provision.csv) expose the trade between
 | Invoice standby | 0 | 3.26 | 177.9 | 59.7 | 262 | Cleared |
 | Four years to open | 12 | -1.71 | 150.0 | 59.7 | 246 | Missed |
 | Four years to open with standby | 12 | -1.56 | 168.6 | 59.7 | 247 | Missed |
-| Four years to open without extra imports | 5 | -1.47 | 0 | 59.7 | 255 | Missed |
-| Four years to open with both changes | 0 | 0.88 | 0 | 59.7 | 256 | Cleared |
+| Four years to open without extra imports | 39 | -1.47 | 0 | 59.7 | 255 | Missed |
+| Four years to open with both changes | 32 | 0.88 | 0 | 59.7 | 256 | Missed |
 | Four years at 9% | 12 | -2.52 | 150.0 | 59.7 | 240 | Missed |
 | Four years at 9% with standby | 12 | -1.93 | 183.8 | 59.7 | 243 | Missed |
-| Four years at 9% without extra imports | 5 | -1.47 | 0 | 59.7 | 255 | Missed |
-| Four years at 9% with both changes | 0 | 0.88 | 0 | 59.7 | 256 | Cleared |
+| Four years at 9% without extra imports | 39 | -1.47 | 0 | 59.7 | 255 | Missed |
+| Four years at 9% with both changes | 32 | 0.88 | 0 | 59.7 | 256 | Missed |
 | Lower foreign demand | 0 | -3.28 | 150.0 | 59.8 | 226 | Exposed |
 | Lower foreign demand with standby | 0 | -3.67 | 177.9 | 59.8 | 224 | Unsettled |
-| Lower foreign demand with staging and no extra imports | 0 | 0.91 | 0 | 59.7 | 223 | Cleared |
+| Lower foreign demand with staging and no extra imports | 17 | 0.91 | 0 | 59.7 | 223 | Missed |
 
 <!-- end tests -->
 

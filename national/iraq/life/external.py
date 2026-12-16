@@ -239,7 +239,8 @@ def statements(months, rate):
             | {
                 k: v
                 for k, v in m.items()
-                if k.startswith(("source_", "partnership_", "outward_"))
+                if k.startswith(("source_", "partnership_", "outward_", "processor_"))
+                or k in ("local_use_saving_m", "local_capital_saving_m", "local_export_saving_m")
                 or k
                 in (
                     "city_equity_m",

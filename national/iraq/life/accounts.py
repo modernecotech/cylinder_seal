@@ -502,7 +502,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 v["households_bn"] + v["public_bn"] for v in activities.values()
             ),
         )
-        catalogue, trials = processors.serve(y, assets, flows, uses)
+        catalogue, trials = processors.serve(y, assets, flows, uses, settlement.months if live else ())
         if live and settlement.competition:
             # The first claim on tooling is adaptation to outstanding household orders.
             available_tools = max(0, tooling - y["plant_paid_bn"])
