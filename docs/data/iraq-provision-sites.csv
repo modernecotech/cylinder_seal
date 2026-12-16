@@ -1,0 +1,625 @@
+case,year,id,asset,investment_bn,civil_bn,due_year,starts,unit
+Physical provision,2027,homes,New serviced homes,0.0,0.0,2029,0.0,homes
+Physical provision,2027,schools,Single-shift schools,0.017639,0.013405,2029,2.939766,900-place schools
+Physical provision,2027,campuses,Higher education and technical institutes,0.005198,0.003378,2030,0.061147,campuses
+Physical provision,2027,beds,Resident hospital capacity,0.006379,0.003764,2030,20.57836,equipped beds
+Physical provision,2027,clinics,Neighbourhood care and primary clinics,0.00355,0.002307,2029,1.543377,centres
+Physical provision,2027,rail,Intercity and freight rail,0.005071,0.003753,2031,0.440965,route km
+Physical provision,2027,transit,Urban rapid transit,0.004819,0.003325,2031,0.141739,route km
+Physical provision,2027,roads,Complete streets and safe local routes,0.005159,0.004747,2029,3.968684,km
+Physical provision,2027,factories,"Factory, workshop and logistics space",0.008632,0.007337,2029,15984.976131,m²
+Physical provision,2027,sanitation,"District sanitation, utilities and reuse",0.004798,0.003358,2030,0.094073,district equivalents
+Physical provision,2027,food,Local produce halls and cold chains,0.001676,0.000871,2029,0.176386,networks
+Physical provision,2027,digital,Local digital access and shared computing,0.00167,0.000585,2028,0.363148,hubs
+Physical provision,2027,repairs,Repairs restoring inadequate homes,0.219189,0.197271,2028,12893.497258,restored homes
+Physical provision,2028,homes,New serviced homes,0.0,0.0,2030,0.0,homes
+Physical provision,2028,schools,Single-shift schools,0.035591,0.027049,2030,6.115356,900-place schools
+Physical provision,2028,campuses,Higher education and technical institutes,0.010925,0.007101,2031,0.132503,campuses
+Physical provision,2028,beds,Resident hospital capacity,0.013409,0.007911,2031,44.592449,equipped beds
+Physical provision,2028,clinics,Neighbourhood care and primary clinics,0.007163,0.004656,2030,3.210562,centres
+Physical provision,2028,rail,Intercity and freight rail,0.009184,0.006796,2032,0.823316,route km
+Physical provision,2028,transit,Urban rapid transit,0.008728,0.006022,2032,0.264637,route km
+Physical provision,2028,roads,Complete streets and safe local routes,0.009255,0.008514,2030,7.339102,km
+Physical provision,2028,factories,"Factory, workshop and logistics space",0.015484,0.013161,2030,29560.270143,m²
+Physical provision,2028,sanitation,"District sanitation, utilities and reuse",0.008645,0.006051,2031,0.174743,district equivalents
+Physical provision,2028,food,Local produce halls and cold chains,0.003006,0.001563,2030,0.326182,networks
+Physical provision,2028,digital,Local digital access and shared computing,0.001492,0.000522,2029,0.334448,hubs
+Physical provision,2028,repairs,Repairs restoring inadequate homes,0.208732,0.187859,2029,12658.097033,restored homes
+Physical provision,2029,homes,New serviced homes,0.0,0.0,2031,0.0,homes
+Physical provision,2029,schools,Single-shift schools,1.581288,1.201779,2031,280.102032,900-place schools
+Physical provision,2029,campuses,Higher education and technical institutes,0.776651,0.504823,2032,9.710984,campuses
+Physical provision,2029,beds,Resident hospital capacity,0.953242,0.562413,2032,3268.119739,equipped beds
+Physical provision,2029,clinics,Neighbourhood care and primary clinics,0.318234,0.206852,2031,147.053567,centres
+Physical provision,2029,rail,Intercity and freight rail,0.530583,0.392631,2033,49.03563,route km
+Physical provision,2029,transit,Urban rapid transit,0.504218,0.347911,2033,15.761453,route km
+Physical provision,2029,roads,Complete streets and safe local routes,0.352506,0.324305,2031,288.19018,km
+Physical provision,2029,factories,"Factory, workshop and logistics space",0.589769,0.501304,2031,1160766.00167,m²
+Physical provision,2029,sanitation,"District sanitation, utilities and reuse",0.49645,0.347515,2032,10.345755,district equivalents
+Physical provision,2029,food,Local produce halls and cold chains,0.114489,0.059534,2031,12.808452,networks
+Physical provision,2029,digital,Local digital access and shared computing,0.056589,0.019806,2030,13.074743,hubs
+Physical provision,2029,repairs,Repairs restoring inadequate homes,8.302913,7.472622,2030,519084.566534,restored homes
+Physical provision,2030,homes,New serviced homes,8.518845,8.007714,2032,169708.196912,homes
+Physical provision,2030,schools,Single-shift schools,4.991313,3.793398,2032,911.48248,900-place schools
+Physical provision,2030,campuses,Higher education and technical institutes,2.744858,1.784158,2033,35.382276,campuses
+Physical provision,2030,beds,Resident hospital capacity,3.368972,1.987693,2033,11907.496747,equipped beds
+Physical provision,2030,clinics,Neighbourhood care and primary clinics,1.004502,0.652926,2032,478.528302,centres
+Physical provision,2030,rail,Intercity and freight rail,1.846501,1.366411,2034,175.92865,route km
+Physical provision,2030,transit,Urban rapid transit,1.75475,1.210777,2034,56.548495,route km
+Physical provision,2030,roads,Complete streets and safe local routes,0.907824,0.835198,2032,765.144091,km
+Physical provision,2030,factories,"Factory, workshop and logistics space",1.51886,1.291031,2032,3081830.36811,m²
+Physical provision,2030,sanitation,"District sanitation, utilities and reuse",1.285745,0.900021,2033,27.622905,district equivalents
+Physical provision,2030,food,Local produce halls and cold chains,0.294849,0.153321,2032,34.006404,networks
+Physical provision,2030,digital,Local digital access and shared computing,0.145032,0.050761,2031,34.545549,hubs
+Physical provision,2030,repairs,Repairs restoring inadequate homes,12.495575,11.246018,2031,805363.839176,restored homes
+Physical provision,2031,homes,New serviced homes,28.704532,26.98226,2033,589523.121461,homes
+Physical provision,2031,schools,Single-shift schools,10.064183,7.648779,2033,1894.699446,900-place schools
+Physical provision,2031,campuses,Higher education and technical institutes,7.200528,4.680343,2034,95.688216,campuses
+Physical provision,2031,beds,Resident hospital capacity,8.837752,5.214273,2034,32202.764978,equipped beds
+Physical provision,2031,clinics,Neighbourhood care and primary clinics,2.025417,1.316521,2033,994.717209,centres
+Physical provision,2031,rail,Intercity and freight rail,2.826604,2.091687,2035,277.638777,route km
+Physical provision,2031,transit,Urban rapid transit,2.686151,1.853444,2035,89.241036,route km
+Physical provision,2031,roads,Complete streets and safe local routes,1.371321,1.261615,2033,1191.540393,km
+Physical provision,2031,factories,"Factory, workshop and logistics space",2.294325,1.950176,2033,4799259.914917,m²
+Physical provision,2031,sanitation,"District sanitation, utilities and reuse",1.954015,1.367811,2034,43.27836,district equivalents
+Physical provision,2031,food,Local produce halls and cold chains,0.445386,0.231601,2033,52.957351,networks
+Physical provision,2031,digital,Local digital access and shared computing,0.217951,0.076283,2032,53.519826,hubs
+Physical provision,2031,repairs,Repairs restoring inadequate homes,0.0,0.0,2032,0.0,restored homes
+Physical provision,2032,homes,New serviced homes,34.771942,32.685626,2034,736219.963041,homes
+Physical provision,2032,schools,Single-shift schools,24.02571,18.25954,2034,4663.009687,900-place schools
+Physical provision,2032,campuses,Higher education and technical institutes,7.631417,4.960421,2035,104.550849,campuses
+Physical provision,2032,beds,Resident hospital capacity,9.366614,5.526302,2035,35185.381961,equipped beds
+Physical provision,2032,clinics,Neighbourhood care and primary clinics,4.835174,3.142863,2034,2448.080086,centres
+Physical provision,2032,rail,Intercity and freight rail,2.45095,1.813703,2036,248.186374,route km
+Physical provision,2032,transit,Urban rapid transit,2.329164,1.607123,2036,79.774191,route km
+Physical provision,2032,roads,Complete streets and safe local routes,1.263335,1.162269,2034,1131.661778,km
+Physical provision,2032,factories,"Factory, workshop and logistics space",2.113657,1.796609,2034,4558082.162565,m²
+Physical provision,2032,sanitation,"District sanitation, utilities and reuse",1.750543,1.22538,2035,39.970907,district equivalents
+Physical provision,2032,food,Local produce halls and cold chains,0.410314,0.213363,2034,50.296079,networks
+Physical provision,2032,digital,Local digital access and shared computing,0.205706,0.071997,2033,52.075262,hubs
+Physical provision,2032,repairs,Repairs restoring inadequate homes,0.0,0.0,2033,0.0,restored homes
+Physical provision,2033,homes,New serviced homes,46.383543,43.60053,2035,1012443.55598,homes
+Physical provision,2033,schools,Single-shift schools,27.216556,20.684582,2035,5445.672317,900-place schools
+Physical provision,2033,campuses,Higher education and technical institutes,8.644942,5.619212,2036,122.099181,campuses
+Physical provision,2033,beds,Resident hospital capacity,10.610591,6.260248,2036,41091.070652,equipped beds
+Physical provision,2033,clinics,Neighbourhood care and primary clinics,5.477332,3.560266,2035,2858.977966,centres
+Physical provision,2033,rail,Intercity and freight rail,4.032369,2.983953,2037,420.951465,route km
+Physical provision,2033,transit,Urban rapid transit,3.832003,2.644082,2037,135.305828,route km
+Physical provision,2033,roads,Complete streets and safe local routes,2.065696,1.90044,2035,1907.623154,km
+Physical provision,2033,factories,"Factory, workshop and logistics space",3.456068,2.937658,2035,7683482.146424,m²
+Physical provision,2033,sanitation,"District sanitation, utilities and reuse",2.870598,2.009419,2036,67.572783,district equivalents
+Physical provision,2033,food,Local produce halls and cold chains,0.67091,0.348873,2035,84.783251,networks
+Physical provision,2033,digital,Local digital access and shared computing,0.335497,0.117424,2034,87.558803,hubs
+Physical provision,2033,repairs,Repairs restoring inadequate homes,0.0,0.0,2034,0.0,restored homes
+Physical provision,2034,homes,New serviced homes,51.414043,48.329201,2036,1156956.233681,homes
+Physical provision,2034,schools,Single-shift schools,23.563193,17.908026,2036,4860.49772,900-place schools
+Physical provision,2034,campuses,Higher education and technical institutes,7.484505,4.864928,2037,108.978792,campuses
+Physical provision,2034,beds,Resident hospital capacity,9.186298,5.419916,2037,36675.555116,equipped beds
+Physical provision,2034,clinics,Neighbourhood care and primary clinics,4.742093,3.08236,2036,2551.761303,centres
+Physical provision,2034,rail,Intercity and freight rail,6.557077,4.852237,2038,705.684028,route km
+Physical provision,2034,transit,Urban rapid transit,6.231259,4.299569,2038,226.827009,route km
+Physical provision,2034,roads,Complete streets and safe local routes,3.340706,3.07345,2036,3180.481014,km
+Physical provision,2034,factories,"Factory, workshop and logistics space",5.589259,4.75087,2036,12810270.749194,m²
+Physical provision,2034,sanitation,"District sanitation, utilities and reuse",4.654254,3.257978,2037,112.947789,district equivalents
+Physical provision,2034,food,Local produce halls and cold chains,1.085016,0.564208,2036,141.354712,networks
+Physical provision,2034,digital,Local digital access and shared computing,0.541365,0.189478,2035,145.656619,hubs
+Physical provision,2034,repairs,Repairs restoring inadequate homes,0.0,0.0,2035,0.0,restored homes
+Physical provision,2035,homes,New serviced homes,35.644708,33.506025,2037,826910.476972,homes
+Physical provision,2035,schools,Single-shift schools,9.101523,6.917158,2037,1935.481197,900-place schools
+Physical provision,2035,campuses,Higher education and technical institutes,2.890966,1.879128,2038,43.39605,campuses
+Physical provision,2035,beds,Resident hospital capacity,3.548301,2.093498,2038,14604.439998,equipped beds
+Physical provision,2035,clinics,Neighbourhood care and primary clinics,1.831682,1.190593,2037,1016.127628,centres
+Physical provision,2035,rail,Intercity and freight rail,9.104164,6.737081,2039,1010.109233,route km
+Physical provision,2035,transit,Urban rapid transit,8.651783,5.96973,2039,324.677968,route km
+Physical provision,2035,roads,Complete streets and safe local routes,4.623037,4.253194,2037,4537.432258,km
+Physical provision,2035,factories,"Factory, workshop and logistics space",7.734697,6.574492,2037,18275768.815061,m²
+Physical provision,2035,sanitation,"District sanitation, utilities and reuse",6.450668,4.515467,2038,161.384053,district equivalents
+Physical provision,2035,food,Local produce halls and cold chains,1.501499,0.78078,2037,201.663656,networks
+Physical provision,2035,digital,Local digital access and shared computing,0.748172,0.26186,2036,207.524774,hubs
+Physical provision,2035,repairs,Repairs restoring inadequate homes,0.0,0.0,2036,0.0,restored homes
+Physical provision,2036,homes,New serviced homes,15.74839,14.803486,2038,376641.22283,homes
+Physical provision,2036,schools,Single-shift schools,0.0,0.0,2038,0.0,900-place schools
+Physical provision,2036,campuses,Higher education and technical institutes,0.0,0.0,2039,0.0,campuses
+Physical provision,2036,beds,Resident hospital capacity,0.0,0.0,2039,0.0,equipped beds
+Physical provision,2036,clinics,Neighbourhood care and primary clinics,0.0,0.0,2038,0.0,centres
+Physical provision,2036,rail,Intercity and freight rail,8.831039,6.534969,2040,1010.109233,route km
+Physical provision,2036,transit,Urban rapid transit,8.392229,5.790638,2040,324.677968,route km
+Physical provision,2036,roads,Complete streets and safe local routes,4.484346,4.125598,2038,4537.432258,km
+Physical provision,2036,factories,"Factory, workshop and logistics space",7.502656,6.377257,2038,18275768.815061,m²
+Physical provision,2036,sanitation,"District sanitation, utilities and reuse",6.257148,4.380003,2039,161.384053,district equivalents
+Physical provision,2036,food,Local produce halls and cold chains,1.456454,0.757356,2038,201.663656,networks
+Physical provision,2036,digital,Local digital access and shared computing,0.725727,0.254005,2037,207.524774,hubs
+Physical provision,2036,repairs,Repairs restoring inadequate homes,0.0,0.0,2037,0.0,restored homes
+Physical provision,2037,homes,New serviced homes,15.60899,14.67245,2039,384852.899055,homes
+Physical provision,2037,schools,Single-shift schools,0.0,0.0,2039,0.0,900-place schools
+Physical provision,2037,campuses,Higher education and technical institutes,0.0,0.0,2040,0.0,campuses
+Physical provision,2037,beds,Resident hospital capacity,0.0,0.0,2040,0.0,equipped beds
+Physical provision,2037,clinics,Neighbourhood care and primary clinics,0.0,0.0,2039,0.0,centres
+Physical provision,2037,rail,Intercity and freight rail,8.566108,6.33892,2041,1010.109233,route km
+Physical provision,2037,transit,Urban rapid transit,8.140462,5.616919,2041,324.677968,route km
+Physical provision,2037,roads,Complete streets and safe local routes,4.349816,4.00183,2039,4537.432258,km
+Physical provision,2037,factories,"Factory, workshop and logistics space",7.277576,6.18594,2039,18275768.815061,m²
+Physical provision,2037,sanitation,"District sanitation, utilities and reuse",6.069433,4.248603,2040,161.384053,district equivalents
+Physical provision,2037,food,Local produce halls and cold chains,1.412761,0.734636,2039,201.663656,networks
+Physical provision,2037,digital,Local digital access and shared computing,0.703955,0.246384,2038,207.524774,hubs
+Physical provision,2037,repairs,Repairs restoring inadequate homes,0.0,0.0,2038,0.0,restored homes
+Physical provision,2038,homes,New serviced homes,15.476558,14.547965,2040,393389.364682,homes
+Physical provision,2038,schools,Single-shift schools,0.0,0.0,2040,0.0,900-place schools
+Physical provision,2038,campuses,Higher education and technical institutes,0.0,0.0,2041,0.0,campuses
+Physical provision,2038,beds,Resident hospital capacity,0.0,0.0,2041,0.0,equipped beds
+Physical provision,2038,clinics,Neighbourhood care and primary clinics,0.0,0.0,2040,0.0,centres
+Physical provision,2038,rail,Intercity and freight rail,8.309124,6.148752,2042,1010.109233,route km
+Physical provision,2038,transit,Urban rapid transit,7.896249,5.448412,2042,324.677968,route km
+Physical provision,2038,roads,Complete streets and safe local routes,4.219321,3.881775,2040,4537.432258,km
+Physical provision,2038,factories,"Factory, workshop and logistics space",7.059249,6.000362,2040,18275768.815061,m²
+Physical provision,2038,sanitation,"District sanitation, utilities and reuse",5.88735,4.121145,2041,161.384053,district equivalents
+Physical provision,2038,food,Local produce halls and cold chains,1.370378,0.712596,2040,201.663656,networks
+Physical provision,2038,digital,Local digital access and shared computing,0.682837,0.238993,2039,207.524774,hubs
+Physical provision,2038,repairs,Repairs restoring inadequate homes,0.0,0.0,2039,0.0,restored homes
+Physical provision,2039,homes,New serviced homes,15.351129,14.430061,2041,402269.237093,homes
+Physical provision,2039,schools,Single-shift schools,0.0,0.0,2041,0.0,900-place schools
+Physical provision,2039,campuses,Higher education and technical institutes,0.0,0.0,2042,0.0,campuses
+Physical provision,2039,beds,Resident hospital capacity,0.0,0.0,2042,0.0,equipped beds
+Physical provision,2039,clinics,Neighbourhood care and primary clinics,0.0,0.0,2041,0.0,centres
+Physical provision,2039,rail,Intercity and freight rail,8.059851,5.964289,2043,1010.109233,route km
+Physical provision,2039,transit,Urban rapid transit,7.659361,5.284959,2043,324.677968,route km
+Physical provision,2039,roads,Complete streets and safe local routes,4.092742,3.765322,2041,4537.432258,km
+Physical provision,2039,factories,"Factory, workshop and logistics space",6.847471,5.820351,2041,18275768.815061,m²
+Physical provision,2039,sanitation,"District sanitation, utilities and reuse",5.71073,3.997511,2042,161.384053,district equivalents
+Physical provision,2039,food,Local produce halls and cold chains,1.329266,0.691219,2041,201.663656,networks
+Physical provision,2039,digital,Local digital access and shared computing,0.662352,0.231823,2040,207.524774,hubs
+Physical provision,2039,repairs,Repairs restoring inadequate homes,0.0,0.0,2040,0.0,restored homes
+Physical provision,2040,homes,New serviced homes,15.23275,14.318785,2042,411512.550325,homes
+Physical provision,2040,schools,Single-shift schools,0.0,0.0,2042,0.0,900-place schools
+Physical provision,2040,campuses,Higher education and technical institutes,0.0,0.0,2043,0.0,campuses
+Physical provision,2040,beds,Resident hospital capacity,0.0,0.0,2043,0.0,equipped beds
+Physical provision,2040,clinics,Neighbourhood care and primary clinics,0.0,0.0,2042,0.0,centres
+Physical provision,2040,rail,Intercity and freight rail,7.818055,5.785361,2044,1010.109233,route km
+Physical provision,2040,transit,Urban rapid transit,7.42958,5.12641,2044,324.677968,route km
+Physical provision,2040,roads,Complete streets and safe local routes,3.969959,3.652363,2042,4537.432258,km
+Physical provision,2040,factories,"Factory, workshop and logistics space",6.642047,5.64574,2042,18275768.815061,m²
+Physical provision,2040,sanitation,"District sanitation, utilities and reuse",5.539408,3.877585,2043,161.384053,district equivalents
+Physical provision,2040,food,Local produce halls and cold chains,1.289388,0.670482,2042,201.663656,networks
+Physical provision,2040,digital,Local digital access and shared computing,0.642481,0.224868,2041,207.524774,hubs
+Physical provision,2040,repairs,Repairs restoring inadequate homes,0.0,0.0,2041,0.0,restored homes
+Physical provision,2041,homes,New serviced homes,15.121483,14.214194,2043,421140.888655,homes
+Physical provision,2041,schools,Single-shift schools,0.0,0.0,2043,0.0,900-place schools
+Physical provision,2041,campuses,Higher education and technical institutes,0.0,0.0,2044,0.0,campuses
+Physical provision,2041,beds,Resident hospital capacity,0.0,0.0,2044,0.0,equipped beds
+Physical provision,2041,clinics,Neighbourhood care and primary clinics,0.0,0.0,2043,0.0,centres
+Physical provision,2041,rail,Intercity and freight rail,7.583513,5.6118,2045,1010.109233,route km
+Physical provision,2041,transit,Urban rapid transit,7.206693,4.972618,2045,324.677968,route km
+Physical provision,2041,roads,Complete streets and safe local routes,3.85086,3.542792,2043,4537.432258,km
+Physical provision,2041,factories,"Factory, workshop and logistics space",6.442786,5.476368,2043,18275768.815061,m²
+Physical provision,2041,sanitation,"District sanitation, utilities and reuse",5.373226,3.761258,2044,161.384053,district equivalents
+Physical provision,2041,food,Local produce halls and cold chains,1.250707,0.650368,2043,201.663656,networks
+Physical provision,2041,digital,Local digital access and shared computing,0.623207,0.218122,2042,207.524774,hubs
+Physical provision,2041,repairs,Repairs restoring inadequate homes,0.0,0.0,2042,0.0,restored homes
+Physical provision,2042,homes,New serviced homes,15.017403,14.116359,2044,431177.535213,homes
+Physical provision,2042,schools,Single-shift schools,0.0,0.0,2044,0.0,900-place schools
+Physical provision,2042,campuses,Higher education and technical institutes,0.0,0.0,2045,0.0,campuses
+Physical provision,2042,beds,Resident hospital capacity,0.0,0.0,2045,0.0,equipped beds
+Physical provision,2042,clinics,Neighbourhood care and primary clinics,0.0,0.0,2044,0.0,centres
+Physical provision,2042,rail,Intercity and freight rail,7.356008,5.443446,2046,1010.109233,route km
+Physical provision,2042,transit,Urban rapid transit,6.990492,4.82344,2046,324.677968,route km
+Physical provision,2042,roads,Complete streets and safe local routes,3.735335,3.436508,2044,4537.432258,km
+Physical provision,2042,factories,"Factory, workshop and logistics space",6.249502,5.312077,2044,18275768.815061,m²
+Physical provision,2042,sanitation,"District sanitation, utilities and reuse",5.212029,3.64842,2045,161.384053,district equivalents
+Physical provision,2042,food,Local produce halls and cold chains,1.213186,0.630857,2044,201.663656,networks
+Physical provision,2042,digital,Local digital access and shared computing,0.60451,0.211579,2043,207.524774,hubs
+Physical provision,2042,repairs,Repairs restoring inadequate homes,0.0,0.0,2043,0.0,restored homes
+Physical provision,2043,homes,New serviced homes,14.920602,14.025366,2045,441647.637597,homes
+Physical provision,2043,schools,Single-shift schools,0.0,0.0,2045,0.0,900-place schools
+Physical provision,2043,campuses,Higher education and technical institutes,0.0,0.0,2046,0.0,campuses
+Physical provision,2043,beds,Resident hospital capacity,0.0,0.0,2046,0.0,equipped beds
+Physical provision,2043,clinics,Neighbourhood care and primary clinics,0.0,0.0,2045,0.0,centres
+Physical provision,2043,rail,Intercity and freight rail,5.535717,4.096431,2047,783.661161,route km
+Physical provision,2043,transit,Urban rapid transit,5.260651,3.629849,2047,251.891087,route km
+Physical provision,2043,roads,Complete streets and safe local routes,2.811003,2.586122,2045,3520.222678,km
+Physical provision,2043,factories,"Factory, workshop and logistics space",4.703023,3.99757,2045,14178674.676394,m²
+Physical provision,2043,sanitation,"District sanitation, utilities and reuse",3.922279,2.745596,2046,125.204691,district equivalents
+Physical provision,2043,food,Local produce halls and cold chains,0.912975,0.474747,2045,156.454341,networks
+Physical provision,2043,digital,Local digital access and shared computing,0.454921,0.159222,2044,161.001503,hubs
+Physical provision,2043,repairs,Repairs restoring inadequate homes,0.0,0.0,2044,0.0,restored homes
+Physical provision,2044,homes,New serviced homes,14.83119,13.941318,2046,452578.392757,homes
+Physical provision,2044,schools,Single-shift schools,0.0,0.0,2046,0.0,900-place schools
+Physical provision,2044,campuses,Higher education and technical institutes,0.0,0.0,2047,0.0,campuses
+Physical provision,2044,beds,Resident hospital capacity,0.0,0.0,2047,0.0,equipped beds
+Physical provision,2044,clinics,Neighbourhood care and primary clinics,0.0,0.0,2046,0.0,centres
+Physical provision,2044,rail,Intercity and freight rail,5.495066,4.066349,2048,801.965279,route km
+Physical provision,2044,transit,Urban rapid transit,5.222019,3.603193,2048,257.774554,route km
+Physical provision,2044,roads,Complete streets and safe local routes,2.712753,2.495733,2046,3502.251993,km
+Physical provision,2044,factories,"Factory, workshop and logistics space",4.538644,3.857848,2046,14106292.749249,m²
+Physical provision,2044,sanitation,"District sanitation, utilities and reuse",3.825796,2.678057,2047,125.901872,district equivalents
+Physical provision,2044,food,Local produce halls and cold chains,0.881065,0.458154,2046,155.655644,networks
+Physical provision,2044,digital,Local digital access and shared computing,0.43588,0.152558,2045,159.03398,hubs
+Physical provision,2044,repairs,Repairs restoring inadequate homes,0.0,0.0,2045,0.0,restored homes
+Physical provision,2045,homes,New serviced homes,14.749292,13.864335,2047,463999.253764,homes
+Physical provision,2045,schools,Single-shift schools,0.0,0.0,2047,0.0,900-place schools
+Physical provision,2045,campuses,Higher education and technical institutes,0.0,0.0,2048,0.0,campuses
+Physical provision,2045,beds,Resident hospital capacity,0.0,0.0,2048,0.0,equipped beds
+Physical provision,2045,clinics,Neighbourhood care and primary clinics,0.0,0.0,2047,0.0,centres
+Physical provision,2045,rail,Intercity and freight rail,8.157875,6.036827,2049,1227.405246,route km
+Physical provision,2045,transit,Urban rapid transit,7.752514,5.349235,2049,394.523115,route km
+Physical provision,2045,roads,Complete streets and safe local routes,3.794648,3.491076,2047,5050.529718,km
+Physical provision,2045,factories,"Factory, workshop and logistics space",6.348738,5.396427,2047,20342411.36618,m²
+Physical provision,2045,sanitation,"District sanitation, utilities and reuse",5.460965,3.822675,2048,185.271234,district equivalents
+Physical provision,2045,food,Local produce halls and cold chains,1.23245,0.640874,2047,224.467987,networks
+Physical provision,2045,digital,Local digital access and shared computing,0.602241,0.210784,2046,226.527586,hubs
+Physical provision,2045,repairs,Repairs restoring inadequate homes,0.0,0.0,2046,0.0,restored homes
+Physical provision,2046,homes,New serviced homes,14.675058,13.794554,2048,475942.16147,homes
+Physical provision,2046,schools,Single-shift schools,0.0,0.0,2048,0.0,900-place schools
+Physical provision,2046,campuses,Higher education and technical institutes,0.0,0.0,2049,0.0,campuses
+Physical provision,2046,beds,Resident hospital capacity,0.0,0.0,2049,0.0,equipped beds
+Physical provision,2046,clinics,Neighbourhood care and primary clinics,0.0,0.0,2048,0.0,centres
+Physical provision,2046,rail,Intercity and freight rail,7.913138,5.855722,2050,1227.405246,route km
+Physical provision,2046,transit,Urban rapid transit,7.519939,5.188758,2050,394.523115,route km
+Physical provision,2046,roads,Complete streets and safe local routes,3.680809,3.386344,2048,5050.529718,km
+Physical provision,2046,factories,"Factory, workshop and logistics space",6.158276,5.234535,2048,20342411.36618,m²
+Physical provision,2046,sanitation,"District sanitation, utilities and reuse",5.297136,3.707995,2049,185.271234,district equivalents
+Physical provision,2046,food,Local produce halls and cold chains,1.195476,0.621648,2048,224.467987,networks
+Physical provision,2046,digital,Local digital access and shared computing,0.584174,0.204461,2047,226.527586,hubs
+Physical provision,2046,repairs,Repairs restoring inadequate homes,0.0,0.0,2047,0.0,restored homes
+Physical provision,2047,homes,New serviced homes,14.608654,13.732135,2049,488441.804574,homes
+Physical provision,2047,schools,Single-shift schools,0.0,0.0,2049,0.0,900-place schools
+Physical provision,2047,campuses,Higher education and technical institutes,0.0,0.0,2050,0.0,campuses
+Physical provision,2047,beds,Resident hospital capacity,0.0,0.0,2050,0.0,equipped beds
+Physical provision,2047,clinics,Neighbourhood care and primary clinics,0.0,0.0,2049,0.0,centres
+Physical provision,2047,rail,Intercity and freight rail,0.0,0.0,2051,0.0,route km
+Physical provision,2047,transit,Urban rapid transit,0.0,0.0,2051,0.0,route km
+Physical provision,2047,roads,Complete streets and safe local routes,3.570384,3.284754,2049,5050.529718,km
+Physical provision,2047,factories,"Factory, workshop and logistics space",5.973528,5.077498,2049,20342411.36618,m²
+Physical provision,2047,sanitation,"District sanitation, utilities and reuse",5.138222,3.596755,2050,185.271234,district equivalents
+Physical provision,2047,food,Local produce halls and cold chains,1.159612,0.602998,2049,224.467987,networks
+Physical provision,2047,digital,Local digital access and shared computing,0.566648,0.198327,2048,226.527586,hubs
+Physical provision,2047,repairs,Repairs restoring inadequate homes,0.0,0.0,2048,0.0,restored homes
+Physical provision,2048,homes,New serviced homes,14.550273,13.677257,2050,501535.91214,homes
+Physical provision,2048,schools,Single-shift schools,0.0,0.0,2050,0.0,900-place schools
+Physical provision,2048,campuses,Higher education and technical institutes,0.0,0.0,2051,0.0,campuses
+Physical provision,2048,beds,Resident hospital capacity,0.0,0.0,2051,0.0,equipped beds
+Physical provision,2048,clinics,Neighbourhood care and primary clinics,0.0,0.0,2050,0.0,centres
+Physical provision,2048,rail,Intercity and freight rail,0.0,0.0,2052,0.0,route km
+Physical provision,2048,transit,Urban rapid transit,0.0,0.0,2052,0.0,route km
+Physical provision,2048,roads,Complete streets and safe local routes,3.463273,3.186211,2050,5050.529718,km
+Physical provision,2048,factories,"Factory, workshop and logistics space",5.794322,4.925174,2050,20342411.36618,m²
+Physical provision,2048,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2051,0.0,district equivalents
+Physical provision,2048,food,Local produce halls and cold chains,1.124824,0.584908,2050,224.467987,networks
+Physical provision,2048,digital,Local digital access and shared computing,0.549649,0.192377,2049,226.527586,hubs
+Physical provision,2048,repairs,Repairs restoring inadequate homes,0.0,0.0,2049,0.0,restored homes
+Physical provision,2049,homes,New serviced homes,6.127078,5.759454,2051,217727.14839,homes
+Physical provision,2049,schools,Single-shift schools,0.0,0.0,2051,0.0,900-place schools
+Physical provision,2049,campuses,Higher education and technical institutes,0.0,0.0,2052,0.0,campuses
+Physical provision,2049,beds,Resident hospital capacity,0.0,0.0,2052,0.0,equipped beds
+Physical provision,2049,clinics,Neighbourhood care and primary clinics,0.0,0.0,2051,0.0,centres
+Physical provision,2049,rail,Intercity and freight rail,0.0,0.0,2053,0.0,route km
+Physical provision,2049,transit,Urban rapid transit,0.0,0.0,2053,0.0,route km
+Physical provision,2049,roads,Complete streets and safe local routes,0.0,0.0,2051,0.0,km
+Physical provision,2049,factories,"Factory, workshop and logistics space",0.0,0.0,2051,0.0,m²
+Physical provision,2049,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2052,0.0,district equivalents
+Physical provision,2049,food,Local produce halls and cold chains,0.0,0.0,2051,0.0,networks
+Physical provision,2049,digital,Local digital access and shared computing,0.533159,0.186606,2050,226.527586,hubs
+Physical provision,2049,repairs,Repairs restoring inadequate homes,0.0,0.0,2050,0.0,restored homes
+Physical provision,2050,homes,New serviced homes,5.861406,5.509722,2052,214728.275446,homes
+Physical provision,2050,schools,Single-shift schools,0.0,0.0,2052,0.0,900-place schools
+Physical provision,2050,campuses,Higher education and technical institutes,0.0,0.0,2053,0.0,campuses
+Physical provision,2050,beds,Resident hospital capacity,0.0,0.0,2053,0.0,equipped beds
+Physical provision,2050,clinics,Neighbourhood care and primary clinics,0.0,0.0,2052,0.0,centres
+Physical provision,2050,rail,Intercity and freight rail,0.0,0.0,2054,0.0,route km
+Physical provision,2050,transit,Urban rapid transit,0.0,0.0,2054,0.0,route km
+Physical provision,2050,roads,Complete streets and safe local routes,0.0,0.0,2052,0.0,km
+Physical provision,2050,factories,"Factory, workshop and logistics space",0.0,0.0,2052,0.0,m²
+Physical provision,2050,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2053,0.0,district equivalents
+Physical provision,2050,food,Local produce halls and cold chains,0.0,0.0,2052,0.0,networks
+Physical provision,2050,digital,Local digital access and shared computing,0.0,0.0,2051,0.0,hubs
+Physical provision,2050,repairs,Repairs restoring inadequate homes,0.0,0.0,2051,0.0,restored homes
+No housing continuity,2027,homes,New serviced homes,0.0,0.0,2029,0.0,homes
+No housing continuity,2027,schools,Single-shift schools,0.017639,0.013405,2029,2.939766,900-place schools
+No housing continuity,2027,campuses,Higher education and technical institutes,0.005198,0.003378,2030,0.061147,campuses
+No housing continuity,2027,beds,Resident hospital capacity,0.006379,0.003764,2030,20.57836,equipped beds
+No housing continuity,2027,clinics,Neighbourhood care and primary clinics,0.00355,0.002307,2029,1.543377,centres
+No housing continuity,2027,rail,Intercity and freight rail,0.005071,0.003753,2031,0.440965,route km
+No housing continuity,2027,transit,Urban rapid transit,0.004819,0.003325,2031,0.141739,route km
+No housing continuity,2027,roads,Complete streets and safe local routes,0.005159,0.004747,2029,3.968684,km
+No housing continuity,2027,factories,"Factory, workshop and logistics space",0.008632,0.007337,2029,15984.976131,m²
+No housing continuity,2027,sanitation,"District sanitation, utilities and reuse",0.004798,0.003358,2030,0.094073,district equivalents
+No housing continuity,2027,food,Local produce halls and cold chains,0.001676,0.000871,2029,0.176386,networks
+No housing continuity,2027,digital,Local digital access and shared computing,0.00167,0.000585,2028,0.363148,hubs
+No housing continuity,2027,repairs,Repairs restoring inadequate homes,0.219189,0.197271,2028,12893.497258,restored homes
+No housing continuity,2028,homes,New serviced homes,0.0,0.0,2030,0.0,homes
+No housing continuity,2028,schools,Single-shift schools,0.035591,0.027049,2030,6.115356,900-place schools
+No housing continuity,2028,campuses,Higher education and technical institutes,0.010925,0.007101,2031,0.132503,campuses
+No housing continuity,2028,beds,Resident hospital capacity,0.013409,0.007911,2031,44.592449,equipped beds
+No housing continuity,2028,clinics,Neighbourhood care and primary clinics,0.007163,0.004656,2030,3.210562,centres
+No housing continuity,2028,rail,Intercity and freight rail,0.009184,0.006796,2032,0.823316,route km
+No housing continuity,2028,transit,Urban rapid transit,0.008728,0.006022,2032,0.264637,route km
+No housing continuity,2028,roads,Complete streets and safe local routes,0.009255,0.008514,2030,7.339102,km
+No housing continuity,2028,factories,"Factory, workshop and logistics space",0.015484,0.013161,2030,29560.270143,m²
+No housing continuity,2028,sanitation,"District sanitation, utilities and reuse",0.008645,0.006051,2031,0.174743,district equivalents
+No housing continuity,2028,food,Local produce halls and cold chains,0.003006,0.001563,2030,0.326182,networks
+No housing continuity,2028,digital,Local digital access and shared computing,0.001492,0.000522,2029,0.334448,hubs
+No housing continuity,2028,repairs,Repairs restoring inadequate homes,0.208732,0.187859,2029,12658.097033,restored homes
+No housing continuity,2029,homes,New serviced homes,0.0,0.0,2031,0.0,homes
+No housing continuity,2029,schools,Single-shift schools,1.581288,1.201779,2031,280.102032,900-place schools
+No housing continuity,2029,campuses,Higher education and technical institutes,0.776651,0.504823,2032,9.710984,campuses
+No housing continuity,2029,beds,Resident hospital capacity,0.953242,0.562413,2032,3268.119739,equipped beds
+No housing continuity,2029,clinics,Neighbourhood care and primary clinics,0.318234,0.206852,2031,147.053567,centres
+No housing continuity,2029,rail,Intercity and freight rail,0.530583,0.392631,2033,49.03563,route km
+No housing continuity,2029,transit,Urban rapid transit,0.504218,0.347911,2033,15.761453,route km
+No housing continuity,2029,roads,Complete streets and safe local routes,0.352506,0.324305,2031,288.19018,km
+No housing continuity,2029,factories,"Factory, workshop and logistics space",0.589769,0.501304,2031,1160766.00167,m²
+No housing continuity,2029,sanitation,"District sanitation, utilities and reuse",0.49645,0.347515,2032,10.345755,district equivalents
+No housing continuity,2029,food,Local produce halls and cold chains,0.114489,0.059534,2031,12.808452,networks
+No housing continuity,2029,digital,Local digital access and shared computing,0.056589,0.019806,2030,13.074743,hubs
+No housing continuity,2029,repairs,Repairs restoring inadequate homes,8.302913,7.472622,2030,519084.566534,restored homes
+No housing continuity,2030,homes,New serviced homes,8.518845,8.007714,2032,169708.196912,homes
+No housing continuity,2030,schools,Single-shift schools,4.991313,3.793398,2032,911.48248,900-place schools
+No housing continuity,2030,campuses,Higher education and technical institutes,2.744858,1.784158,2033,35.382276,campuses
+No housing continuity,2030,beds,Resident hospital capacity,3.368972,1.987693,2033,11907.496747,equipped beds
+No housing continuity,2030,clinics,Neighbourhood care and primary clinics,1.004502,0.652926,2032,478.528302,centres
+No housing continuity,2030,rail,Intercity and freight rail,1.846501,1.366411,2034,175.92865,route km
+No housing continuity,2030,transit,Urban rapid transit,1.75475,1.210777,2034,56.548495,route km
+No housing continuity,2030,roads,Complete streets and safe local routes,0.907824,0.835198,2032,765.144091,km
+No housing continuity,2030,factories,"Factory, workshop and logistics space",1.51886,1.291031,2032,3081830.36811,m²
+No housing continuity,2030,sanitation,"District sanitation, utilities and reuse",1.285745,0.900021,2033,27.622905,district equivalents
+No housing continuity,2030,food,Local produce halls and cold chains,0.294849,0.153321,2032,34.006404,networks
+No housing continuity,2030,digital,Local digital access and shared computing,0.145032,0.050761,2031,34.545549,hubs
+No housing continuity,2030,repairs,Repairs restoring inadequate homes,12.495575,11.246018,2031,805363.839176,restored homes
+No housing continuity,2031,homes,New serviced homes,28.704532,26.98226,2033,589523.121461,homes
+No housing continuity,2031,schools,Single-shift schools,10.064183,7.648779,2033,1894.699446,900-place schools
+No housing continuity,2031,campuses,Higher education and technical institutes,7.200528,4.680343,2034,95.688216,campuses
+No housing continuity,2031,beds,Resident hospital capacity,8.837752,5.214273,2034,32202.764978,equipped beds
+No housing continuity,2031,clinics,Neighbourhood care and primary clinics,2.025417,1.316521,2033,994.717209,centres
+No housing continuity,2031,rail,Intercity and freight rail,2.826604,2.091687,2035,277.638777,route km
+No housing continuity,2031,transit,Urban rapid transit,2.686151,1.853444,2035,89.241036,route km
+No housing continuity,2031,roads,Complete streets and safe local routes,1.371321,1.261615,2033,1191.540393,km
+No housing continuity,2031,factories,"Factory, workshop and logistics space",2.294325,1.950176,2033,4799259.914917,m²
+No housing continuity,2031,sanitation,"District sanitation, utilities and reuse",1.954015,1.367811,2034,43.27836,district equivalents
+No housing continuity,2031,food,Local produce halls and cold chains,0.445386,0.231601,2033,52.957351,networks
+No housing continuity,2031,digital,Local digital access and shared computing,0.217951,0.076283,2032,53.519826,hubs
+No housing continuity,2031,repairs,Repairs restoring inadequate homes,0.0,0.0,2032,0.0,restored homes
+No housing continuity,2032,homes,New serviced homes,34.771942,32.685626,2034,736219.963041,homes
+No housing continuity,2032,schools,Single-shift schools,24.02571,18.25954,2034,4663.009687,900-place schools
+No housing continuity,2032,campuses,Higher education and technical institutes,7.631417,4.960421,2035,104.550849,campuses
+No housing continuity,2032,beds,Resident hospital capacity,9.366614,5.526302,2035,35185.381961,equipped beds
+No housing continuity,2032,clinics,Neighbourhood care and primary clinics,4.835174,3.142863,2034,2448.080086,centres
+No housing continuity,2032,rail,Intercity and freight rail,2.45095,1.813703,2036,248.186374,route km
+No housing continuity,2032,transit,Urban rapid transit,2.329164,1.607123,2036,79.774191,route km
+No housing continuity,2032,roads,Complete streets and safe local routes,1.263335,1.162269,2034,1131.661778,km
+No housing continuity,2032,factories,"Factory, workshop and logistics space",2.113657,1.796609,2034,4558082.162565,m²
+No housing continuity,2032,sanitation,"District sanitation, utilities and reuse",1.750543,1.22538,2035,39.970907,district equivalents
+No housing continuity,2032,food,Local produce halls and cold chains,0.410314,0.213363,2034,50.296079,networks
+No housing continuity,2032,digital,Local digital access and shared computing,0.205706,0.071997,2033,52.075262,hubs
+No housing continuity,2032,repairs,Repairs restoring inadequate homes,0.0,0.0,2033,0.0,restored homes
+No housing continuity,2033,homes,New serviced homes,46.383543,43.60053,2035,1012443.55598,homes
+No housing continuity,2033,schools,Single-shift schools,27.216556,20.684582,2035,5445.672317,900-place schools
+No housing continuity,2033,campuses,Higher education and technical institutes,8.644942,5.619212,2036,122.099181,campuses
+No housing continuity,2033,beds,Resident hospital capacity,10.610591,6.260248,2036,41091.070652,equipped beds
+No housing continuity,2033,clinics,Neighbourhood care and primary clinics,5.477332,3.560266,2035,2858.977966,centres
+No housing continuity,2033,rail,Intercity and freight rail,4.032369,2.983953,2037,420.951465,route km
+No housing continuity,2033,transit,Urban rapid transit,3.832003,2.644082,2037,135.305828,route km
+No housing continuity,2033,roads,Complete streets and safe local routes,2.065696,1.90044,2035,1907.623154,km
+No housing continuity,2033,factories,"Factory, workshop and logistics space",3.456068,2.937658,2035,7683482.146424,m²
+No housing continuity,2033,sanitation,"District sanitation, utilities and reuse",2.870598,2.009419,2036,67.572783,district equivalents
+No housing continuity,2033,food,Local produce halls and cold chains,0.67091,0.348873,2035,84.783251,networks
+No housing continuity,2033,digital,Local digital access and shared computing,0.335497,0.117424,2034,87.558803,hubs
+No housing continuity,2033,repairs,Repairs restoring inadequate homes,0.0,0.0,2034,0.0,restored homes
+No housing continuity,2034,homes,New serviced homes,51.414043,48.329201,2036,1156956.233681,homes
+No housing continuity,2034,schools,Single-shift schools,23.563193,17.908026,2036,4860.49772,900-place schools
+No housing continuity,2034,campuses,Higher education and technical institutes,7.484505,4.864928,2037,108.978792,campuses
+No housing continuity,2034,beds,Resident hospital capacity,9.186298,5.419916,2037,36675.555116,equipped beds
+No housing continuity,2034,clinics,Neighbourhood care and primary clinics,4.742093,3.08236,2036,2551.761303,centres
+No housing continuity,2034,rail,Intercity and freight rail,6.557077,4.852237,2038,705.684028,route km
+No housing continuity,2034,transit,Urban rapid transit,6.231259,4.299569,2038,226.827009,route km
+No housing continuity,2034,roads,Complete streets and safe local routes,3.340706,3.07345,2036,3180.481014,km
+No housing continuity,2034,factories,"Factory, workshop and logistics space",5.589259,4.75087,2036,12810270.749194,m²
+No housing continuity,2034,sanitation,"District sanitation, utilities and reuse",4.654254,3.257978,2037,112.947789,district equivalents
+No housing continuity,2034,food,Local produce halls and cold chains,1.085016,0.564208,2036,141.354712,networks
+No housing continuity,2034,digital,Local digital access and shared computing,0.541365,0.189478,2035,145.656619,hubs
+No housing continuity,2034,repairs,Repairs restoring inadequate homes,0.0,0.0,2035,0.0,restored homes
+No housing continuity,2035,homes,New serviced homes,35.644708,33.506025,2037,826910.476972,homes
+No housing continuity,2035,schools,Single-shift schools,9.101523,6.917158,2037,1935.481197,900-place schools
+No housing continuity,2035,campuses,Higher education and technical institutes,2.890966,1.879128,2038,43.39605,campuses
+No housing continuity,2035,beds,Resident hospital capacity,3.548301,2.093498,2038,14604.439998,equipped beds
+No housing continuity,2035,clinics,Neighbourhood care and primary clinics,1.831682,1.190593,2037,1016.127628,centres
+No housing continuity,2035,rail,Intercity and freight rail,9.104164,6.737081,2039,1010.109233,route km
+No housing continuity,2035,transit,Urban rapid transit,8.651783,5.96973,2039,324.677968,route km
+No housing continuity,2035,roads,Complete streets and safe local routes,4.623037,4.253194,2037,4537.432258,km
+No housing continuity,2035,factories,"Factory, workshop and logistics space",7.734697,6.574492,2037,18275768.815061,m²
+No housing continuity,2035,sanitation,"District sanitation, utilities and reuse",6.450668,4.515467,2038,161.384053,district equivalents
+No housing continuity,2035,food,Local produce halls and cold chains,1.501499,0.78078,2037,201.663656,networks
+No housing continuity,2035,digital,Local digital access and shared computing,0.748172,0.26186,2036,207.524774,hubs
+No housing continuity,2035,repairs,Repairs restoring inadequate homes,0.0,0.0,2036,0.0,restored homes
+No housing continuity,2036,homes,New serviced homes,15.74839,14.803486,2038,376641.22283,homes
+No housing continuity,2036,schools,Single-shift schools,0.0,0.0,2038,0.0,900-place schools
+No housing continuity,2036,campuses,Higher education and technical institutes,0.0,0.0,2039,0.0,campuses
+No housing continuity,2036,beds,Resident hospital capacity,0.0,0.0,2039,0.0,equipped beds
+No housing continuity,2036,clinics,Neighbourhood care and primary clinics,0.0,0.0,2038,0.0,centres
+No housing continuity,2036,rail,Intercity and freight rail,8.831039,6.534969,2040,1010.109233,route km
+No housing continuity,2036,transit,Urban rapid transit,8.392229,5.790638,2040,324.677968,route km
+No housing continuity,2036,roads,Complete streets and safe local routes,4.484346,4.125598,2038,4537.432258,km
+No housing continuity,2036,factories,"Factory, workshop and logistics space",7.502656,6.377257,2038,18275768.815061,m²
+No housing continuity,2036,sanitation,"District sanitation, utilities and reuse",6.257148,4.380003,2039,161.384053,district equivalents
+No housing continuity,2036,food,Local produce halls and cold chains,1.456454,0.757356,2038,201.663656,networks
+No housing continuity,2036,digital,Local digital access and shared computing,0.725727,0.254005,2037,207.524774,hubs
+No housing continuity,2036,repairs,Repairs restoring inadequate homes,0.0,0.0,2037,0.0,restored homes
+No housing continuity,2037,homes,New serviced homes,15.60899,14.67245,2039,384852.899055,homes
+No housing continuity,2037,schools,Single-shift schools,0.0,0.0,2039,0.0,900-place schools
+No housing continuity,2037,campuses,Higher education and technical institutes,0.0,0.0,2040,0.0,campuses
+No housing continuity,2037,beds,Resident hospital capacity,0.0,0.0,2040,0.0,equipped beds
+No housing continuity,2037,clinics,Neighbourhood care and primary clinics,0.0,0.0,2039,0.0,centres
+No housing continuity,2037,rail,Intercity and freight rail,8.566108,6.33892,2041,1010.109233,route km
+No housing continuity,2037,transit,Urban rapid transit,8.140462,5.616919,2041,324.677968,route km
+No housing continuity,2037,roads,Complete streets and safe local routes,4.349816,4.00183,2039,4537.432258,km
+No housing continuity,2037,factories,"Factory, workshop and logistics space",7.277576,6.18594,2039,18275768.815061,m²
+No housing continuity,2037,sanitation,"District sanitation, utilities and reuse",6.069433,4.248603,2040,161.384053,district equivalents
+No housing continuity,2037,food,Local produce halls and cold chains,1.412761,0.734636,2039,201.663656,networks
+No housing continuity,2037,digital,Local digital access and shared computing,0.703955,0.246384,2038,207.524774,hubs
+No housing continuity,2037,repairs,Repairs restoring inadequate homes,0.0,0.0,2038,0.0,restored homes
+No housing continuity,2038,homes,New serviced homes,15.476558,14.547965,2040,393389.364682,homes
+No housing continuity,2038,schools,Single-shift schools,0.0,0.0,2040,0.0,900-place schools
+No housing continuity,2038,campuses,Higher education and technical institutes,0.0,0.0,2041,0.0,campuses
+No housing continuity,2038,beds,Resident hospital capacity,0.0,0.0,2041,0.0,equipped beds
+No housing continuity,2038,clinics,Neighbourhood care and primary clinics,0.0,0.0,2040,0.0,centres
+No housing continuity,2038,rail,Intercity and freight rail,8.309124,6.148752,2042,1010.109233,route km
+No housing continuity,2038,transit,Urban rapid transit,7.896249,5.448412,2042,324.677968,route km
+No housing continuity,2038,roads,Complete streets and safe local routes,4.219321,3.881775,2040,4537.432258,km
+No housing continuity,2038,factories,"Factory, workshop and logistics space",7.059249,6.000362,2040,18275768.815061,m²
+No housing continuity,2038,sanitation,"District sanitation, utilities and reuse",5.88735,4.121145,2041,161.384053,district equivalents
+No housing continuity,2038,food,Local produce halls and cold chains,1.370378,0.712596,2040,201.663656,networks
+No housing continuity,2038,digital,Local digital access and shared computing,0.682837,0.238993,2039,207.524774,hubs
+No housing continuity,2038,repairs,Repairs restoring inadequate homes,0.0,0.0,2039,0.0,restored homes
+No housing continuity,2039,homes,New serviced homes,15.351129,14.430061,2041,402269.237093,homes
+No housing continuity,2039,schools,Single-shift schools,0.0,0.0,2041,0.0,900-place schools
+No housing continuity,2039,campuses,Higher education and technical institutes,0.0,0.0,2042,0.0,campuses
+No housing continuity,2039,beds,Resident hospital capacity,0.0,0.0,2042,0.0,equipped beds
+No housing continuity,2039,clinics,Neighbourhood care and primary clinics,0.0,0.0,2041,0.0,centres
+No housing continuity,2039,rail,Intercity and freight rail,8.059851,5.964289,2043,1010.109233,route km
+No housing continuity,2039,transit,Urban rapid transit,7.659361,5.284959,2043,324.677968,route km
+No housing continuity,2039,roads,Complete streets and safe local routes,4.092742,3.765322,2041,4537.432258,km
+No housing continuity,2039,factories,"Factory, workshop and logistics space",6.847471,5.820351,2041,18275768.815061,m²
+No housing continuity,2039,sanitation,"District sanitation, utilities and reuse",5.71073,3.997511,2042,161.384053,district equivalents
+No housing continuity,2039,food,Local produce halls and cold chains,1.329266,0.691219,2041,201.663656,networks
+No housing continuity,2039,digital,Local digital access and shared computing,0.662352,0.231823,2040,207.524774,hubs
+No housing continuity,2039,repairs,Repairs restoring inadequate homes,0.0,0.0,2040,0.0,restored homes
+No housing continuity,2040,homes,New serviced homes,15.23275,14.318785,2042,411512.550325,homes
+No housing continuity,2040,schools,Single-shift schools,0.0,0.0,2042,0.0,900-place schools
+No housing continuity,2040,campuses,Higher education and technical institutes,0.0,0.0,2043,0.0,campuses
+No housing continuity,2040,beds,Resident hospital capacity,0.0,0.0,2043,0.0,equipped beds
+No housing continuity,2040,clinics,Neighbourhood care and primary clinics,0.0,0.0,2042,0.0,centres
+No housing continuity,2040,rail,Intercity and freight rail,7.818055,5.785361,2044,1010.109233,route km
+No housing continuity,2040,transit,Urban rapid transit,7.42958,5.12641,2044,324.677968,route km
+No housing continuity,2040,roads,Complete streets and safe local routes,3.969959,3.652363,2042,4537.432258,km
+No housing continuity,2040,factories,"Factory, workshop and logistics space",6.642047,5.64574,2042,18275768.815061,m²
+No housing continuity,2040,sanitation,"District sanitation, utilities and reuse",5.539408,3.877585,2043,161.384053,district equivalents
+No housing continuity,2040,food,Local produce halls and cold chains,1.289388,0.670482,2042,201.663656,networks
+No housing continuity,2040,digital,Local digital access and shared computing,0.642481,0.224868,2041,207.524774,hubs
+No housing continuity,2040,repairs,Repairs restoring inadequate homes,0.0,0.0,2041,0.0,restored homes
+No housing continuity,2041,homes,New serviced homes,15.121483,14.214194,2043,421140.888655,homes
+No housing continuity,2041,schools,Single-shift schools,0.0,0.0,2043,0.0,900-place schools
+No housing continuity,2041,campuses,Higher education and technical institutes,0.0,0.0,2044,0.0,campuses
+No housing continuity,2041,beds,Resident hospital capacity,0.0,0.0,2044,0.0,equipped beds
+No housing continuity,2041,clinics,Neighbourhood care and primary clinics,0.0,0.0,2043,0.0,centres
+No housing continuity,2041,rail,Intercity and freight rail,7.583513,5.6118,2045,1010.109233,route km
+No housing continuity,2041,transit,Urban rapid transit,7.206693,4.972618,2045,324.677968,route km
+No housing continuity,2041,roads,Complete streets and safe local routes,3.85086,3.542792,2043,4537.432258,km
+No housing continuity,2041,factories,"Factory, workshop and logistics space",6.442786,5.476368,2043,18275768.815061,m²
+No housing continuity,2041,sanitation,"District sanitation, utilities and reuse",5.373226,3.761258,2044,161.384053,district equivalents
+No housing continuity,2041,food,Local produce halls and cold chains,1.250707,0.650368,2043,201.663656,networks
+No housing continuity,2041,digital,Local digital access and shared computing,0.623207,0.218122,2042,207.524774,hubs
+No housing continuity,2041,repairs,Repairs restoring inadequate homes,0.0,0.0,2042,0.0,restored homes
+No housing continuity,2042,homes,New serviced homes,15.017403,14.116359,2044,431177.535213,homes
+No housing continuity,2042,schools,Single-shift schools,0.0,0.0,2044,0.0,900-place schools
+No housing continuity,2042,campuses,Higher education and technical institutes,0.0,0.0,2045,0.0,campuses
+No housing continuity,2042,beds,Resident hospital capacity,0.0,0.0,2045,0.0,equipped beds
+No housing continuity,2042,clinics,Neighbourhood care and primary clinics,0.0,0.0,2044,0.0,centres
+No housing continuity,2042,rail,Intercity and freight rail,7.356008,5.443446,2046,1010.109233,route km
+No housing continuity,2042,transit,Urban rapid transit,6.990492,4.82344,2046,324.677968,route km
+No housing continuity,2042,roads,Complete streets and safe local routes,3.735335,3.436508,2044,4537.432258,km
+No housing continuity,2042,factories,"Factory, workshop and logistics space",6.249502,5.312077,2044,18275768.815061,m²
+No housing continuity,2042,sanitation,"District sanitation, utilities and reuse",5.212029,3.64842,2045,161.384053,district equivalents
+No housing continuity,2042,food,Local produce halls and cold chains,1.213186,0.630857,2044,201.663656,networks
+No housing continuity,2042,digital,Local digital access and shared computing,0.60451,0.211579,2043,207.524774,hubs
+No housing continuity,2042,repairs,Repairs restoring inadequate homes,0.0,0.0,2043,0.0,restored homes
+No housing continuity,2043,homes,New serviced homes,12.84959,12.078615,2045,380345.980525,homes
+No housing continuity,2043,schools,Single-shift schools,0.0,0.0,2045,0.0,900-place schools
+No housing continuity,2043,campuses,Higher education and technical institutes,0.0,0.0,2046,0.0,campuses
+No housing continuity,2043,beds,Resident hospital capacity,0.0,0.0,2046,0.0,equipped beds
+No housing continuity,2043,clinics,Neighbourhood care and primary clinics,0.0,0.0,2045,0.0,centres
+No housing continuity,2043,rail,Intercity and freight rail,6.144929,4.547247,2047,869.903864,route km
+No housing continuity,2043,transit,Urban rapid transit,5.839591,4.029318,2047,279.611956,route km
+No housing continuity,2043,roads,Complete streets and safe local routes,3.120356,2.870728,2045,3907.626746,km
+No housing continuity,2043,factories,"Factory, workshop and logistics space",5.220596,4.437507,2045,15739052.172064,m²
+No housing continuity,2043,sanitation,"District sanitation, utilities and reuse",4.35393,3.047751,2046,138.983594,district equivalents
+No housing continuity,2043,food,Local produce halls and cold chains,1.013449,0.526993,2045,173.6723,networks
+No housing continuity,2043,digital,Local digital access and shared computing,0.504985,0.176745,2044,178.719882,hubs
+No housing continuity,2043,repairs,Repairs restoring inadequate homes,0.0,0.0,2044,0.0,restored homes
+No housing continuity,2044,homes,New serviced homes,13.992801,13.153233,2046,426994.701613,homes
+No housing continuity,2044,schools,Single-shift schools,0.0,0.0,2046,0.0,900-place schools
+No housing continuity,2044,campuses,Higher education and technical institutes,0.0,0.0,2047,0.0,campuses
+No housing continuity,2044,beds,Resident hospital capacity,0.0,0.0,2047,0.0,equipped beds
+No housing continuity,2044,clinics,Neighbourhood care and primary clinics,0.0,0.0,2046,0.0,centres
+No housing continuity,2044,rail,Intercity and freight rail,6.021076,4.455596,2048,878.732718,route km
+No housing continuity,2044,transit,Urban rapid transit,5.721892,3.948106,2048,282.449802,route km
+No housing continuity,2044,roads,Complete streets and safe local routes,3.003383,2.763112,2046,3877.46436,km
+No housing continuity,2044,factories,"Factory, workshop and logistics space",5.02489,4.271156,2046,15617564.784062,m²
+No housing continuity,2044,sanitation,"District sanitation, utilities and reuse",4.219012,2.953308,2047,138.842064,district equivalents
+No housing continuity,2044,food,Local produce halls and cold chains,0.975458,0.507238,2046,172.331749,networks
+No housing continuity,2044,digital,Local digital access and shared computing,0.483866,0.169353,2045,176.542024,hubs
+No housing continuity,2044,repairs,Repairs restoring inadequate homes,0.0,0.0,2045,0.0,restored homes
+No housing continuity,2045,homes,New serviced homes,17.485296,16.436178,2047,550071.427826,homes
+No housing continuity,2045,schools,Single-shift schools,0.0,0.0,2047,0.0,900-place schools
+No housing continuity,2045,campuses,Higher education and technical institutes,0.0,0.0,2048,0.0,campuses
+No housing continuity,2045,beds,Resident hospital capacity,0.0,0.0,2048,0.0,equipped beds
+No housing continuity,2045,clinics,Neighbourhood care and primary clinics,0.0,0.0,2047,0.0,centres
+No housing continuity,2045,rail,Intercity and freight rail,7.616156,5.635956,2049,1145.900174,route km
+No housing continuity,2045,transit,Urban rapid transit,7.237714,4.994022,2049,368.325056,route km
+No housing continuity,2045,roads,Complete streets and safe local routes,3.651403,3.35929,2047,4859.87561,km
+No housing continuity,2045,factories,"Factory, workshop and logistics space",6.109077,5.192716,2047,19574498.983559,m²
+No housing continuity,2045,sanitation,"District sanitation, utilities and reuse",5.198445,3.638912,2048,176.364869,district equivalents
+No housing continuity,2045,food,Local produce halls and cold chains,1.185926,0.616681,2047,215.994472,networks
+No housing continuity,2045,digital,Local digital access and shared computing,0.58351,0.204229,2046,219.482302,hubs
+No housing continuity,2045,repairs,Repairs restoring inadequate homes,0.0,0.0,2046,0.0,restored homes
+No housing continuity,2046,homes,New serviced homes,14.675058,13.794554,2048,475942.16147,homes
+No housing continuity,2046,schools,Single-shift schools,0.0,0.0,2048,0.0,900-place schools
+No housing continuity,2046,campuses,Higher education and technical institutes,0.0,0.0,2049,0.0,campuses
+No housing continuity,2046,beds,Resident hospital capacity,0.0,0.0,2049,0.0,equipped beds
+No housing continuity,2046,clinics,Neighbourhood care and primary clinics,0.0,0.0,2048,0.0,centres
+No housing continuity,2046,rail,Intercity and freight rail,7.387672,5.466877,2050,1145.900174,route km
+No housing continuity,2046,transit,Urban rapid transit,7.020582,4.844202,2050,368.325056,route km
+No housing continuity,2046,roads,Complete streets and safe local routes,3.541861,3.258512,2048,4859.87561,km
+No housing continuity,2046,factories,"Factory, workshop and logistics space",5.925805,5.036934,2048,19574498.983559,m²
+No housing continuity,2046,sanitation,"District sanitation, utilities and reuse",5.042492,3.529744,2049,176.364869,district equivalents
+No housing continuity,2046,food,Local produce halls and cold chains,1.150348,0.598181,2048,215.994472,networks
+No housing continuity,2046,digital,Local digital access and shared computing,0.566005,0.198102,2047,219.482302,hubs
+No housing continuity,2046,repairs,Repairs restoring inadequate homes,0.0,0.0,2047,0.0,restored homes
+No housing continuity,2047,homes,New serviced homes,14.608654,13.732135,2049,488441.804574,homes
+No housing continuity,2047,schools,Single-shift schools,0.0,0.0,2049,0.0,900-place schools
+No housing continuity,2047,campuses,Higher education and technical institutes,0.0,0.0,2050,0.0,campuses
+No housing continuity,2047,beds,Resident hospital capacity,0.0,0.0,2050,0.0,equipped beds
+No housing continuity,2047,clinics,Neighbourhood care and primary clinics,0.0,0.0,2049,0.0,centres
+No housing continuity,2047,rail,Intercity and freight rail,0.0,0.0,2051,0.0,route km
+No housing continuity,2047,transit,Urban rapid transit,0.0,0.0,2051,0.0,route km
+No housing continuity,2047,roads,Complete streets and safe local routes,3.435605,3.160756,2049,4859.87561,km
+No housing continuity,2047,factories,"Factory, workshop and logistics space",5.748031,4.885826,2049,19574498.983559,m²
+No housing continuity,2047,sanitation,"District sanitation, utilities and reuse",4.891217,3.423852,2050,176.364869,district equivalents
+No housing continuity,2047,food,Local produce halls and cold chains,1.115837,0.580235,2049,215.994472,networks
+No housing continuity,2047,digital,Local digital access and shared computing,0.549025,0.192159,2048,219.482302,hubs
+No housing continuity,2047,repairs,Repairs restoring inadequate homes,0.0,0.0,2048,0.0,restored homes
+No housing continuity,2048,homes,New serviced homes,14.550273,13.677257,2050,501535.91214,homes
+No housing continuity,2048,schools,Single-shift schools,0.0,0.0,2050,0.0,900-place schools
+No housing continuity,2048,campuses,Higher education and technical institutes,0.0,0.0,2051,0.0,campuses
+No housing continuity,2048,beds,Resident hospital capacity,0.0,0.0,2051,0.0,equipped beds
+No housing continuity,2048,clinics,Neighbourhood care and primary clinics,0.0,0.0,2050,0.0,centres
+No housing continuity,2048,rail,Intercity and freight rail,0.0,0.0,2052,0.0,route km
+No housing continuity,2048,transit,Urban rapid transit,0.0,0.0,2052,0.0,route km
+No housing continuity,2048,roads,Complete streets and safe local routes,3.332537,3.065934,2050,4859.87561,km
+No housing continuity,2048,factories,"Factory, workshop and logistics space",5.57559,4.739252,2050,19574498.983559,m²
+No housing continuity,2048,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2051,0.0,district equivalents
+No housing continuity,2048,food,Local produce halls and cold chains,1.082362,0.562828,2050,215.994472,networks
+No housing continuity,2048,digital,Local digital access and shared computing,0.532554,0.186394,2049,219.482302,hubs
+No housing continuity,2048,repairs,Repairs restoring inadequate homes,0.0,0.0,2049,0.0,restored homes
+No housing continuity,2049,homes,New serviced homes,6.127078,5.759454,2051,217727.14839,homes
+No housing continuity,2049,schools,Single-shift schools,0.0,0.0,2051,0.0,900-place schools
+No housing continuity,2049,campuses,Higher education and technical institutes,0.0,0.0,2052,0.0,campuses
+No housing continuity,2049,beds,Resident hospital capacity,0.0,0.0,2052,0.0,equipped beds
+No housing continuity,2049,clinics,Neighbourhood care and primary clinics,0.0,0.0,2051,0.0,centres
+No housing continuity,2049,rail,Intercity and freight rail,0.0,0.0,2053,0.0,route km
+No housing continuity,2049,transit,Urban rapid transit,0.0,0.0,2053,0.0,route km
+No housing continuity,2049,roads,Complete streets and safe local routes,0.0,0.0,2051,0.0,km
+No housing continuity,2049,factories,"Factory, workshop and logistics space",0.0,0.0,2051,0.0,m²
+No housing continuity,2049,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2052,0.0,district equivalents
+No housing continuity,2049,food,Local produce halls and cold chains,0.0,0.0,2051,0.0,networks
+No housing continuity,2049,digital,Local digital access and shared computing,0.516578,0.180802,2050,219.482302,hubs
+No housing continuity,2049,repairs,Repairs restoring inadequate homes,0.0,0.0,2050,0.0,restored homes
+No housing continuity,2050,homes,New serviced homes,5.861406,5.509722,2052,214728.275446,homes
+No housing continuity,2050,schools,Single-shift schools,0.0,0.0,2052,0.0,900-place schools
+No housing continuity,2050,campuses,Higher education and technical institutes,0.0,0.0,2053,0.0,campuses
+No housing continuity,2050,beds,Resident hospital capacity,0.0,0.0,2053,0.0,equipped beds
+No housing continuity,2050,clinics,Neighbourhood care and primary clinics,0.0,0.0,2052,0.0,centres
+No housing continuity,2050,rail,Intercity and freight rail,0.0,0.0,2054,0.0,route km
+No housing continuity,2050,transit,Urban rapid transit,0.0,0.0,2054,0.0,route km
+No housing continuity,2050,roads,Complete streets and safe local routes,0.0,0.0,2052,0.0,km
+No housing continuity,2050,factories,"Factory, workshop and logistics space",0.0,0.0,2052,0.0,m²
+No housing continuity,2050,sanitation,"District sanitation, utilities and reuse",0.0,0.0,2053,0.0,district equivalents
+No housing continuity,2050,food,Local produce halls and cold chains,0.0,0.0,2052,0.0,networks
+No housing continuity,2050,digital,Local digital access and shared computing,0.0,0.0,2051,0.0,hubs
+No housing continuity,2050,repairs,Repairs restoring inadequate homes,0.0,0.0,2051,0.0,restored homes

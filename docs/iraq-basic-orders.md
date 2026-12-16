@@ -45,27 +45,44 @@ The [processor ledger](../national/iraq/life/resources.py) matches the annual aw
 
 ## Why nearby investment plans diverge
 
-The [grid](data/iraq-transition-grid.csv) repeats the review's 100 distinct settings and adds ten sensitivities. **21 of the 100** meet the financial, goods and opening FX checks. None verifies universal access. The settings overlap and do not estimate the probability of success.
+**What changed when we matched production to available hours?** The [paired study](data/iraq-transition-grid.csv) replays the same 100 settings under both rules. The earlier rule reproduces the previous published results. The revised rule applies to Basket first and its physical plans. The 100 settings overlap, so these counts cannot predict the probability of success.
 
-The following five runs allow half of released public hours to move into other activities. Private participation falls to 20% in 2034. Imports can replace half of displaced wallet orders. The investment percentage is an offer. Actual orders compete for finance, equipment and staffed capacity.
+| Outcome in the 100 settings | Earlier rule | Revised schedule |
+| --- | ---: | ---: |
+| Full basic entitlement and both goods tests in every month | 29 | 72 |
+| Also clear the debt, arrears and opening FX tests | 21 | 65 |
+| No annual fall in real GDP from 2034 through 2050 | 5 | 83 |
+| Annual GDP declines across the 1,700 annual comparisons | 615 | 71 |
+| Worst annual GDP change | −86.9% | −54.5% |
+| Verified universal access | 0 | 0 |
 
-| Investment offer | Months short | First miss | Years short of homes | 2050 purchases per resident | 2050 non-crude exports, $bn |
-| ---: | ---: | --- | ---: | ---: | ---: |
-| 40% | 9 | Apr 2047 | 17 | $4,920 | 67.6 |
-| 41% | 0 | — | 16 | $26,233 | 598.4 |
-| 42% | 0 | — | 15 | $9,255 | 220.5 |
-| 43% | 11 | Jan 2050 | 17 | $4,656 | 63.9 |
-| 44% | 11 | Jan 2048 | 17 | $6,885 | 93.2 |
+The revised schedule preserves all 21 previous financing passes. The number of months with inadequate basics falls in 70 settings and stays unchanged in 30. **Some outcomes get worse.** In 18 settings the final share of care need met declines. Two see more years of falling GDP and two see more months of insufficient farm water. The model still assumes one national pool of private skills and a rapid pace of equipment adoption. No growth rate is imposed.
 
-The [monthly accounts](data/iraq-transition-months.csv) show three stages of the divergence between 41% and 42%.
+### The five neighbouring offers
 
-1. **February 2027.** January investment is identical. February's other investment is $3,423.99m and $3,423.08m respectively. The difference reaches producer balances and ordinary purchases in March. April's equipment draws are $3,463.62m and $3,485.26m.
-2. **January 2043.** Both paths first lose capacity to unfilled shifts. The monthly value unavailable is $53.53bn at 41% and $4.66bn at 42%. Optional family issuance falls to zero in the former and reaches $30.98bn equivalent in the latter. Both still fill the basic order.
-3. **January 2044.** The pattern reverses. The 41% path loses no capacity to staffing, while 42% loses $92.70bn. The [workload calculation](../national/iraq/life/productivity.py) uses last year's realised output and the productivity of operating equipment to size this year's hours. When required private hours exceed those offered, both local production and export shipments fall. Lower realised output can then reduce the following year's workload. These swings warrant testing the annual timing rule before treating either outcome as durable.
+Half of released public hours can move to other activities. From 2034 people offer 20% of conventional private hours. Imports can replace half of displaced wallet orders. All five runs use the faster automation profile. Actual investment still needs finance, equipment and crews. Purchases include ordinary spending and savings.
 
-**The wider search finds an alternative, with substantial remaining risk.** When the standard offers fail, the [planner](../national/iraq/life/security.py) retries the construction catalogue setting and nearby increments with the proposed, half and zero extra import fallback. It preserves participation and care terms. At 20% participation, the first passing option has a 42% investment offer and 42.5% fallback. Its lowest FX margin is $28.82bn. Housing is short in 16 years and public care falls short every month.
+| Investment offer | Earlier months short | Revised months short | Earlier worst annual GDP change | Revised worst annual GDP change | 2050 purchases per resident | 2050 non-crude exports, $bn |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 40% | 9 | 0 | −78.3% | +6.1% | $32,437 | 825.4 |
+| 41% | 0 | 0 | −69.1% | +7.3% | $35,653 | 955.8 |
+| 42% | 0 | 0 | −69.9% | +9.5% | $38,651 | 1,099.6 |
+| 43% | 11 | 0 | −85.2% | +1.2% | $40,729 | 1,184.7 |
+| 44% | 11 | 0 | −85.0% | +6.0% | $43,412 | 1,287.8 |
 
-That option clears only **five of ten** further checks across five participation levels and two automation profiles. At 18% participation with standard automation it misses 11 months of basics. At 20% with slower automation it misses 158. The first passing offer is a candidate for further investigation. It cannot establish an optimal investment rate.
+![Annual GDP and household purchases in the 42% offer from 2033 to 2050 under both staffing rules](diagrams/iraq-transition-work.svg)
+
+1. **Separate manual work from machine output.** Previously, a shortage of manual hours reduced the whole production line. A weak year then reduced the following year's estimated workload, even when customers still wanted the goods. The [new calculation](../national/SETTLEMENT.md#how-much-can-the-available-crews-produce) tests the actual workload against installed machines and available people. Review, rework and support still require time. It uses unfilled orders to size future bids. They earn no income or digital IQD.
+2. **Allow time to complete a grid replacement.** At 42% investment in 2043, the grid could start 43.70 GW before competing site work and the next stage are considered. It starts 12.14 GW. The larger construction stage needs 54.04 million hours, the available estimate for that stage. Outstanding power needs return in later tenders. See the [annual comparison](data/iraq-transition-work.csv) and [monthly settlements](data/iraq-transition-months.csv).
+3. **Check what families receive.** All five still have housing shortages in 11 years. Public care covers only about 32.2% of estimated need in 2050. None demonstrates independence from work for every household.
+
+### When more credit does not fix the shortage
+
+At 42% investment with the **slower automation** profile and the same 50% import fallback, the first miss is January 2034. There are 1.70 billion private hours available for a workload that would need 8.45 billion. Equipment and workers together can serve 26.7% of the requested private workload. Opening FX is $170.17bn, yet the basic claim falls short by $814m equivalent.
+
+The [equipment credit comparison](data/iraq-transition-credit.csv) increases the line from $150bn to $212.5bn. Both runs draw $50.20bn, miss 65 months and record 72 months of Treasury arrears. The larger unused line cannot operate equipment or supply a missing shift. The planning question is which capabilities can be commissioned before 2034 and which services need qualified cover.
+
+The [planner](../national/iraq/life/security.py) can now accept the original 52% investment and 85% fallback offer with faster automation and 20% private availability. Its lowest opening FX margin is $2.84bn. The earlier planner’s alternative of 42% investment and 42.5% fallback clears seven of ten additional sensitivities. At 20% private availability it misses 67 months with slower automation. A passing offer establishes neither an optimum nor universal access.
 
 ## Reproduce the checks
 

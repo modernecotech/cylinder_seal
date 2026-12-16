@@ -156,9 +156,10 @@ const { chromium } = require("playwright"),
     await p.click('#development button[data-growth="physicalProvision"]');
     await checkInputs("physicalProvision", "iraq-provision-terms.json");
     assert.match(await p.innerText("#basis"), /59\.7% of estimated care delivered/);
-    assert.match(await p.innerText("#journey .selected"), /73,021\.61/);
+    assert.match(await p.innerText("#journey .selected"), /73,455\.78/);
     await p.click('#development button[data-growth="serviceEquipment"]');
     await checkInputs("serviceEquipment", "iraq-service-equipment-terms.json");
+    assert.match(await p.innerText("#journey .selected"), /73,579\.83/);
     assert(await p.locator("#toolReport").isVisible());
     assert.match(await p.innerText("#toolBids"), /6\.35bn/);
     assert.match(await p.innerText("#toolOutcome"), /2\.69bn/);

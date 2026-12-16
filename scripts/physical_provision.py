@@ -9,6 +9,7 @@ from render_readme import ROOT, table
 from national_statements import grid, reconcile, replace_tables, value
 from sustainability import accounts
 from iraq.life import provision_terms, transition_terms, replay, investment_schedule
+from iraq.life.domestic import NETWORK_WORKS
 from iraq.life.security import alternatives, standby
 from iraq.life.settlement import InputShortfall
 from iraq.planning import build
@@ -34,6 +35,7 @@ def experiments():
             terms["policy"]["local_technology"]["public_redeployment"] = transition_terms()["policy"][
                 "local_technology"
             ]["public_redeployment"]
+    case("No housing continuity", maintain_housing=False)
     case("No volunteering", volunteer_hours=0)
     case("Chip disruption", technology_path="chips")
     slower = case("Slower automation", task_profile="extensive")
@@ -97,8 +99,17 @@ def evaluate(pair):
     try:
         run = replay(**terms)
     except InputShortfall as exc:
-        return dict(case=name, status="Incomplete", failure=str(exc)), [], []
+        return dict(case=name, status="Incomplete", failure=str(exc)), [], [], []
     score, years, months = accounts(name, terms, run)
+    sites = []
+    if name in (PLAN, "No housing continuity"):
+        groups = NETWORK_WORKS | {"homes", "repairs", "schools", "clinics", "campuses", "beds"}
+        fields = "year id asset investment_bn civil_bn due_year starts unit".split()
+        sites = [
+            dict(case=name, **{key: row[key] for key in fields})
+            for row in run["construction"]
+            if row["year"] > 2026 and row["id"] in groups
+        ]
     end = years[-1]
     score.update(
         homes_clear_from=1 + max((y["year"] for y in years if y["housing_gap"] > 1e-6), default=2026)
@@ -110,7 +121,7 @@ def evaluate(pair):
         culture_h=end["culture_h"],
     )
     if name != PLAN:
-        return score, [], []
+        return score, [], [], sites
     if not score["timing_test_passed"]:
         raise ValueError("Physical plan fails financing or basket tests")
     _, orders, _ = build(run, policy=terms["policy"], transfer=investment_schedule()["launch_transfer"])
@@ -161,14 +172,14 @@ def evaluate(pair):
             }
         )
         row["care_limited_by_staff_months"] = sum(m["extra_care_limit"] == "staff" for m in ms)
-    return score, years, months
+    return score, years, months, sites
 
 
 def publication(cases, runs):
-    summary = [s for s, _, _ in runs]
+    summary = [s for s, _, _, _ in runs]
     fields = dict.fromkeys((k for s in summary for k in s), "")
-    years = [r for _, annual, _ in runs for r in annual]
-    months = [r for _, _, monthly in runs for r in monthly]
+    years = [r for _, annual, _, _ in runs for r in annual]
+    months = [r for _, _, monthly, _ in runs for r in monthly]
     opening = grid(
         ["2027–50 test", "Basket first", "Physical provision"],
         [
@@ -278,6 +289,7 @@ def publication(cases, runs):
         data / "iraq-provision.csv": table([fields | s for s in summary]),
         data / "iraq-provision-years.csv": table(years),
         data / "iraq-provision-months.csv": table(months),
+        data / "iraq-provision-sites.csv": table([s for _, _, _, sites in runs for s in sites]),
     }
 
 

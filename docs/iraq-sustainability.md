@@ -193,11 +193,11 @@ Closing foreign cash reaches $7.72tn. Producers hold $3.49tn equivalent and resi
 | No funded payroll netting | Missed | 1 | 0 | 0 | 0 | 15.96 | 79,759 |
 | No ready supply | Missed | 288 | 0 | 0 | 0 | 0 | 23,083 |
 | One quarter ready | Incomplete | — | — | — | — | — | — |
-| Slow automation | Cleared | 0 | 0 | 0 | 0 | 15.92 | 16,991 |
-| 20% private hours from 2027 | Missed | 287 | 189 | 0 | 58 | 31.11 | 43 |
-| 20% private hours from 2034 | Cleared | 0 | 0 | 0 | 0 | 15.95 | 56,906 |
-| Same hours with slow automation | Missed | 74 | 77 | 4 | 70 | 15.92 | 3,813 |
-| Chip disruption | Cleared | 0 | 0 | 0 | 0 | 15.95 | 49,499 |
+| Slow automation | Cleared | 0 | 0 | 0 | 0 | 15.92 | 27,379 |
+| 20% private hours from 2027 | Missed | 288 | 189 | 0 | 62 | 31.11 | 290 |
+| 20% private hours from 2034 | Cleared | 0 | 0 | 0 | 0 | 15.95 | 55,119 |
+| Same hours with slow automation | Missed | 12 | 0 | 0 | 37 | 15.92 | 7,683 |
+| Chip disruption | Cleared | 0 | 0 | 0 | 0 | 15.95 | 54,906 |
 | No volunteer hours | Cleared | 0 | 0 | 0 | 0 | 16.20 | 80,111 |
 | No optional issue or extra savings | Cleared | 0 | 0 | 0 | 0 | 15.95 | 41,592 |
 | Oil ends in 2031 | Incomplete | — | — | — | — | — | — |
@@ -220,8 +220,8 @@ Closing foreign cash reaches $7.72tn. Producers hold $3.49tn equivalent and resi
 | Oil 2035 / Staged investment | Unsettled | 0 | 1 | 0 | 0 | 64.78 | 57,072 |
 | Oil 2031 / No extra wallet imports | Unsettled | 0 | 110 | 56 | 32 | 64.86 | 47,632 |
 | Oil 2031 / Staged investment | Unsettled | 0 | 108 | 48 | 29 | 64.78 | 43,837 |
-| Fewer hours and slow automation / No extra wallet imports | Missed | 13 | 50 | 0 | 5 | 64.80 | 5,513 |
-| Fewer hours and slow automation / Staged investment | Missed | 14 | 61 | 0 | 0 | 64.78 | 5,264 |
+| Fewer hours and slow automation / No extra wallet imports | Missed | 12 | 0 | 0 | 2 | 64.80 | 8,026 |
+| Fewer hours and slow automation / Staged investment | Missed | 12 | 0 | 0 | 0 | 64.78 | 8,104 |
 | Four years / Staging alone | Cleared | 0 | 0 | 0 | 0 | 21.47 | 58,917 |
 | Delay at 9% / As proposed | Exposed | 0 | 0 | 0 | 15 | 22.39 | 65,624 |
 | Delay at 9% / Invoice standby | Exposed | 0 | 0 | 0 | 1 | 22.47 | 69,123 |
@@ -266,7 +266,7 @@ Closing foreign cash reaches $7.72tn. Producers hold $3.49tn equivalent and resi
 
 - **Trade.** The shock combines 60% potential orders, a 10% rival price response, the AI control at 40 and raw and advanced import shares of 24% and 10%. Larger credit increases exposure from 59 to 64 months. Removing extra imports that replace displaced wallet purchases and returning the investment offer from 52% to 48% clears the timing test. Ordinary unfilled orders rise from $15.95bn to $64.78bn during 2027–30. Publish that sacrifice alongside the protected basket.
 - **Oil.** Ending oil exports in 2035 leaves 22 months with public arrears and 11 with late equipment payments despite an intact basket. Removing extra wallet imports clears this case. Ending oil exports in 2031 leaves a $354.58m protected input shortfall in January 2050 on ordinary terms. The larger facility still misses 59 months. Removing the extra wallet imports protects the basket but leaves overdue obligations. Secure substitute receipts or reduce imported requirements before committing to that exit.
-- **Physical readiness.** With no ready supply the basket fails throughout. With a quarter ready, producer cash falls $228.99m equivalent short in May 2027. When private hours fall to 20% from 2034, rapid automation protects provision but slower automation misses 74 months. Removing extra wallet imports reduces those misses to 12 but still fails the household test. Verify delivered capacity before relying on lower paid hours. Voluntary participation remains a right.
+- **Physical readiness.** With no ready supply the basket fails throughout. With a quarter ready, producer cash falls $228.99m equivalent short in May 2027. When private hours fall to 20% from 2034, rapid automation protects provision. Slower automation misses 12 months. Removing extra wallet imports leaves all 12 misses in place. Verify delivered capacity before relying on lower paid hours. Voluntary participation remains a right.
 - **Population.** The central package passes under all ten supplied demographic paths. That exercise varies population separately from the other stresses. Household group averages can hide local shortages and unequal access.
 
 ## Reproduce or challenge this plan

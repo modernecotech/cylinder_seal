@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 442" role="img" aria-labelledby="title desc">
+<title id="title">When only one fifth of private hours are available</title>
+<desc id="desc">The earlier model alternates between large contractions and rebounds. Matching hours to installed equipment and planning for grid renewals reduces the swings in GDP and household purchases. These are hypothetical paths.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#193850}.h{font-weight:700;font-size:21px}.m{fill:#476173;font-size:15px}</style>
+<rect width="1040" height="442" fill="#f5f9f8" rx="16"/>
+<text class="h" x="24" y="36">Iraq · 20% of private hours available from 2034</text>
+<path d="M608 30h36" stroke="#9c512e" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="652" y="36">Earlier rule</text>
+<path d="M785 30h36" stroke="#007264" stroke-width="4"/>
+<text x="829" y="36">Revised schedule</text>
+<path d="M24 58H1016M520 78V385M24 395H1016" stroke="#c7d6db"/>
+<text x="24" y="424" class="m">42% investment offer · 50% import fallback · Faster automation · All values in 2024 US dollars · Illustrative simulation</text>
+<text x="24" y="96" class="h">National GDP</text>
+<text class="m" text-anchor="end" x="92" y="353">$0tn</text>
+<path d="M100 348h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="92" y="299">$1.5tn</text>
+<path d="M100 294h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="92" y="245">$3tn</text>
+<path d="M100 240h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="92" y="191">$4.5tn</text>
+<path d="M100 186h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="92" y="137">$6tn</text>
+<path d="M100 132h391" stroke="#c7d6db"/>
+<text text-anchor="middle" class="m" x="100" y="375">2033</text>
+<text text-anchor="middle" class="m" x="192" y="375">2037</text>
+<text text-anchor="middle" class="m" x="284" y="375">2041</text>
+<text text-anchor="middle" class="m" x="376" y="375">2045</text>
+<text text-anchor="middle" class="m" x="491" y="375">2050</text>
+<polyline points="100,327.47 123,325.39 146,323.24 169,320.72 192,317.48 215,312.67 238,306.35 261,299.63 284,292.31 307,283.79 330,275.86 353,306.56 376,268.47 399,324.08 422,261.83 445,306.41 468,243.79 491,297.76" fill="none" stroke-linejoin="round" stroke="#9c512e" stroke-width="3" stroke-dasharray="7 4"/>
+<polyline points="100,327.47 123,325.39 146,323.24 169,320.71 192,317.47 215,312.65 238,306.33 261,299.62 284,292.29 307,283.84 330,273.90 353,262.67 376,250.39 399,239.98 422,222.88 445,202.02 468,177.78 491,150.24" fill="none" stroke-linejoin="round" stroke="#007264" stroke-width="4"/>
+<text x="544" y="96" class="h">Purchases per resident</text>
+<text class="m" text-anchor="end" x="612" y="353">$0</text>
+<path d="M620 348h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="612" y="299">$10,000</text>
+<path d="M620 294h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="612" y="245">$20,000</text>
+<path d="M620 240h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="612" y="191">$30,000</text>
+<path d="M620 186h391" stroke="#c7d6db"/>
+<text class="m" text-anchor="end" x="612" y="137">$40,000</text>
+<path d="M620 132h391" stroke="#c7d6db"/>
+<text text-anchor="middle" class="m" x="620" y="375">2033</text>
+<text text-anchor="middle" class="m" x="712" y="375">2037</text>
+<text text-anchor="middle" class="m" x="804" y="375">2041</text>
+<text text-anchor="middle" class="m" x="896" y="375">2045</text>
+<text text-anchor="middle" class="m" x="1011" y="375">2050</text>
+<polyline points="620,326.44 643,319.22 666,319.01 689,318.50 712,317.46 735,312.90 758,304.39 781,296.19 804,288.08 827,278.82 850,270.66 873,310.17 896,260.11 919,313.46 942,249.27 965,304.78 988,229.97 1011,298.02" fill="none" stroke-linejoin="round" stroke="#9c512e" stroke-width="3" stroke-dasharray="7 4"/>
+<polyline points="620,326.44 643,319.20 666,318.99 689,318.49 712,317.45 735,312.86 758,304.37 781,296.17 804,288.05 827,278.86 850,268.20 873,256.17 896,243.26 919,232.50 942,214.59 965,192.78 988,167.54 1011,139.28" fill="none" stroke-linejoin="round" stroke="#007264" stroke-width="4"/>
+</svg>

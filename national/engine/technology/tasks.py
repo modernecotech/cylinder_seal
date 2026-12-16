@@ -102,7 +102,7 @@ def _terms(p, w):
     }
 
 
-def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1):
+def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1, order_demand=None):
     """Order, operate and retire independent annual capacity for each task.
 
     Only conventional hours remaining after any legacy AI activity are eligible.
@@ -118,15 +118,22 @@ def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1):
     if not w["ai"]:
         raise ValueError("positive computing efficiency required")
     gross = dict.fromkeys(TASKS, 0.0)
+    requested = gross.copy()
+    if order_demand is not None and order_demand.keys() != USES.keys():
+        raise ValueError("provide ordered hours for each use")
     for use, mix in USES.items():
         _check(demand[use], use)
         if not 99.999999 < sum(mix.values()) < 100.000001 or min(mix.values()) < 0:
             raise ValueError("invalid use shares")
+        target = demand[use] if order_demand is None else order_demand[use]
+        _check(target, use)
         for k, share in mix.items():
             gross[k] += demand[use] * share / 100
+            requested[k] += target * share / 100
     terms = {k: _terms(p, w) for k, p in cfg.items()}
     offers = {
-        k: quote(p, gross[k] * p["potential"], state["stock"][k], year, w, wage, order_scale=order_scale)
+        k: quote(p, gross[k] * p["potential"], state["stock"][k], year, w, wage,
+                 order_scale=order_scale, order_demand=requested[k] * p["potential"])
         for k, p in terms.items()
     }
     bill = ration(offers, left)

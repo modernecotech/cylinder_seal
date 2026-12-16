@@ -70,6 +70,7 @@ class Policy:
     demand_led: bool = False
     feedback: bool = False
     provision: tuple = ()
+    maintain_housing: bool = True
     care_after_opening: bool = False
     routine_tools: bool = False
     routine_time_off: float = 0
@@ -104,6 +105,7 @@ class Policy:
     outward: dict | None = None
     repeat_booking_share: float = 0
     plan_equipment: bool = False
+    staffing: str | None = None
     restart_share: float = 0
     spend_surplus: float = 0.60
     experience_share: float = 0.30
@@ -111,6 +113,10 @@ class Policy:
     care_share: float = 0.05
     care_cost_iqd: int = 25000
     supplement_iqd: int = 0
+
+    @property
+    def dispatch_work(self):
+        return self.feedback if self.staffing is None else self.staffing == "dispatch"
 
     @property
     def responsive(self):
@@ -169,10 +175,13 @@ class Policy:
             type(self.plan_equipment) is bool and (not self.plan_equipment or self.task_profile),
             "planning needs a task profile",
         )
+        require(self.staffing in (None, "legacy", "dispatch") and
+                (self.staffing is None or self.feedback), "invalid staffing rule")
         require(not self.free_city or self.task_profile, "free city needs grid and labour accounts")
         if self.civil_hours_per_m is not None:
             require(self.task_profile, "coordinated construction needs the grid and labour accounts")
             check(self.civil_hours_per_m, "site hours per million dollars of civil work", 1)
+        require(type(self.maintain_housing) is bool, "invalid housing continuity rule")
         require(type(self.utility_bids) is bool, "invalid utility procurement rule")
         require(type(self.demand_led) is bool, "invalid demand rule")
         require(type(self.receipt_bridge) is bool, "invalid receipt bridge")
@@ -620,11 +629,20 @@ class Settlement:
         else:
             risk = max(0, min(self.state["fx"], self.firm_cash) - 3000) / 1000
         operable = min(uptime, risk / loss) if loss > 0 else uptime
+        staff_export_gap = 0
         for k, v in flows.items():
             # Labour availability is separate from buyer demand. Only verified
             # operations can stand in for missing shifts.
             hours_filled = self.take_up
-            if self.production:
+            if self.policy.dispatch_work:
+                # The private mix is one shared labour pool. Operating and
+                # background hours were already weighted in the dispatch.
+                hours_filled = self.production.work_cover
+                if k in permitted:
+                    staff_export_gap += operable * (1 - hours_filled) * max(
+                        0, v["sold_bn"] * (1 - imported_share(trade.products[k])) - v["fees_bn"]
+                    )
+            elif self.production:
                 relief = (
                     self.production.operating
                     if trade.products[k].get("factory")
@@ -694,7 +712,21 @@ class Settlement:
         self.pool.close(self.money.maintenance)
         additional = annual("venture_exports_m")
         foreign = annual("venture_foreign_m")
+        labour = {}
+        if self.policy.dispatch_work:
+            # The order signal has no cash value. Do not treat unused capacity
+            # or pending purchases as deliveries, especially through an FX shock.
+            home_gap = fsum(
+                min(m["unstaffed_capacity_m"],
+                    max(0, m["ordinary_orders_m"] - m["ordinary_filled_m"])
+                    + m["real_shortage_m"]
+                    + max(0, m["family_orders_m"] - m["family_issue_m"]) / m["retail_price"])
+                for m, _ in self.months
+            ) / 1000
+            labour = dict(staff_home_gap_bn=home_gap, staff_export_gap_bn=staff_export_gap,
+                          staffing_gap_bn=home_gap + staff_export_gap)
         return dict(
+            **labour,
             annual_real_gdp_bn=annual("goods_and_services_va_m"),
             annual_real_consumption_bn=annual("private_use_m") + annual("public_use_m"),
             public_bn=annual("public_use_m"),

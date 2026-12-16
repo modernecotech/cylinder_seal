@@ -14,7 +14,7 @@ def _check(x, name, fraction=False):
         raise ValueError(f"Invalid workload {name}")
 
 
-def quote(spec, demand, stock, year, world, wage, *, order_scale=1):
+def quote(spec, demand, stock, year, world, wage, *, order_scale=1, order_demand=None):
     """Price operation first and a one-year delivery order separately.
 
     A vintage stores its last usable year, standard and substitute capacity.
@@ -63,7 +63,9 @@ def quote(spec, demand, stock, year, world, wage, *, order_scale=1):
 
     # A revised order book affects installation after this period only.
     _check(order_scale, "order scale")
-    gap = max(0.0, demand * order_scale - total + expiring)
+    target = demand if order_demand is None else order_demand
+    _check(target, "order demand")
+    gap = max(0.0, target * order_scale - total + expiring)
     wanted = spec["adoption"] * gap
     standard = wanted * world["chips"]
     alternative = (wanted - standard) * spec["substitute"]

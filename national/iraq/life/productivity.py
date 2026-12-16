@@ -83,11 +83,11 @@ class Production:
             self.opening_output_per_hour = book.years[0][0]["annual_real_gdp_bn"] / (
                 book.offers * self.hours
             )
-        # Size the workload from observed production, not a GDP target. Paid
-        # modernisation reduces conventional hours per unit before task savings.
+        # Include last year's constrained orders once. No cumulative queue,
+        # future sales or GDP target. Paid modernisation improves hour yield.
         self.gross = max(
             book.offers * self.hours,
-            book.years[-1][0]["annual_real_gdp_bn"]
+            (book.years[-1][0]["annual_real_gdp_bn"] + book.years[-1][0].get("staffing_gap_bn", 0))
             / (self.opening_output_per_hour * self.hour_yield),
         )
 
@@ -149,17 +149,42 @@ class Production:
             gwh=fsum(self.gwh),
             mm3=max(0, fsum(self.water) - grid["mm3"]),
         )
-        bills = {}
-        self.service = tasks.step(
-            self.tasks.copy(),
-            self.config,
-            self.world,
-            limits,
-            self.demand,
-            self.wage,
-            payments=bills,
-        )
-        self.ops = bills["operation"]
+        self.requested = self.gross
+        self.public_hours = public
+        self.order_demand = self.demand
+
+        def preview(fraction):
+            demand = self.order_demand.copy()
+            for use in scope["private_mix"]:
+                demand[use] *= fraction
+            bills = {}
+            service = tasks.step(
+                self.tasks.copy(), self.config, self.world, limits, demand, self.wage, payments=bills
+            )
+            private = fsum(w * service["rates"][k] for k, w in scope["private_mix"].items())
+            manual = (self.requested - public) * fraction * (1 - private * book.eligibility)
+            hours = manual + grid["hours"] + bills["operation"]["hours"]
+            return hours, service, bills["operation"], demand
+
+        full = preview(1.0)
+        self.private_need = full[0]
+        fraction, selected = 1.0, full
+        if book.policy.dispatch_work and self.private_need > self.available:
+            # Reprice the actual bundle against the same installed fleet.
+            # Public contracts retain their hours. Smaller private runs can
+            # still use the machines already installed, up to their task limits.
+            fraction, high = 0.0, 1.0
+            selected = preview(0)
+            # Round toward the feasible side to floating-point precision.
+            while high - fraction > 1e-15:
+                trial = (fraction + high) / 2
+                result = preview(trial)
+                if result[0] <= self.available:
+                    fraction, selected = trial, result
+                else:
+                    high = trial
+            self.gross = public + (self.requested - public) * fraction
+        self.assigned, self.service, self.ops, self.demand = selected
         self.return_m = (self.service["repair_local_m"] * self.fleet.terms["resident_return"]
                          if self.fleet else 0)
         self.cost = grid["upkeep_m"] + self.ops["cash_m"]
@@ -179,12 +204,16 @@ class Production:
         self.relief = self.private - self.support / max(1, self.gross - public)
         self.required_ratio = self.private_scale * (1 - self.relief)
         self.work_cover = min(1, book.take_up / max(1e-9, self.required_ratio))
+        if book.policy.dispatch_work:
+            self.work_cover = fraction
+            if fraction < 1:
+                self.required_ratio = self.private_need / max(1, book.offers * self.hours - public)
         # Installation is a subset of construction work already offered and
         # paid. Unavailable technicians delay orders, never today's service.
         self.build_hours = (
             (self.gross - public)
             * scope["private_mix"]["build"]
-            * self.work_cover
+            * (1 if book.policy.dispatch_work else self.work_cover)
             * (1 - self.service["rates"]["build"] * book.eligibility)
         )
         self.operating = self.service["rates"]["operating"] * book.eligibility
@@ -233,12 +262,21 @@ class Production:
             # Start replacing a large retiring cohort over the preceding
             # construction cycle. The grid ledger nets off committed MW.
             opens = year + lead
+            cap, _, unit, _ = energy._quote("grid", self.world, self.power["autonomy"])
+
+            def advance(plant):
+                # A retiring cohort can need more crew-years than the
+                # minimum stage calendar, even with every installer on it.
+                window = lead
+                if book.policy.dispatch_work and self.build_hours:
+                    window = max(lead, plant["mw"] * cap["hours"] / self.build_hours)
+                return max(0, 1 - (plant["retire"] - opens) / window)
+
             self.replacement = fsum(
-                plant["mw"] * (1 - (plant["retire"] - opens) / lead)
+                plant["mw"] * advance(plant)
                 for plant in self.grid["fleet"]
-                if opens < plant["retire"] < opens + lead
+                if opens < plant["retire"]
             )
-            unit = energy._quote("grid", self.world, self.power["autonomy"])[2]
             self.demand_gwh += self.decline + self.replacement * unit["supply_gwh"] * self.world["parts"]
 
     def site_hours(self, book, bids):
@@ -247,6 +285,40 @@ class Production:
         civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
         manual = 1 - self.service["rates"]["build"] * book.eligibility
         return civil * 1000 * book.policy.civil_hours_per_m * manual
+
+    def shelter_award(self, book, y, bids):
+        """Reorder the paid site package without drawing another dinar or installer."""
+        balance = y["network_paid_bn"]
+        hours = max(0, y["task_build_pool_h"] - y["task_setup_h"])
+        awards = {}
+        other = bids.copy()
+        for key in ("repairs", "homes"):
+            amount = other.pop(key)
+            unit = self.site_hours(book, {key: 1})
+            paid = min(balance, amount, hours / unit if unit else amount)
+            awards[key] = paid
+            balance = max(0, balance - paid)
+            hours = max(0, hours - unit * paid)
+        work = self.site_hours(book, other)
+        cost = fsum(other.values())
+        share = min(1, balance / cost if cost else 1, hours / work if work else 1)
+        awards.update({k: v * share for k, v in other.items()})
+        total = fsum(awards.values())
+        # Sum both sides in billions. A round trip through millions can
+        # make a fully awarded package appear larger than its tender.
+        bid = fsum(bids.values())
+        y.update(network_paid_bn=total, network_site_h=self.site_hours(book, awards),
+                 network_fill=total / bid if bid else 0)
+        return awards
+
+    def grid_commitment(self, preview, unit):
+        """Separate old invoices from this year's feasible new grid starts."""
+        from engine.technology import energy
+
+        starts = preview["started_mw"] * energy.PROFILE["grid"]["stages"][0]
+        prior = max(0, preview["capital_m"] - starts * unit["cash_m"])
+        prior_h = max(0, preview["hours"] - self.supply["hours"] - starts * unit["hours"])
+        return starts, prior, prior_h
 
     def schedule_works(self, book, y, bids, limits, remaining, unit):
         """Share paid expansion and installation hours with new grid orders.
@@ -258,9 +330,7 @@ class Production:
 
         preview = self.grid_order(deepcopy(self.grid), limits, True)
         stage = energy.PROFILE["grid"]["stages"][0]
-        starts = preview["started_mw"] * stage
-        prior = max(0, preview["capital_m"] - starts * unit["cash_m"])
-        prior_h = max(0, preview["hours"] - self.supply["hours"] - starts * unit["hours"])
+        starts, prior, prior_h = self.grid_commitment(preview, unit)
         available = max(0, remaining - prior)
         hours = max(0, limits["hours"] - self.supply["hours"] - prior_h)
         request = 1000 * fsum(bids.values())
@@ -292,9 +362,29 @@ class Production:
             # to serve those homes. Reserve only feasible grid stages.
             after_grid = max(0, remaining - preview["capital_m"])
             after_crews = max(0, limits["hours"] - preview["hours"])
-            fraction = min(
-                1, share * after_grid / request if request else 1, after_crews / crew if crew else 1
-            )
+            affordable = min(1, share * after_grid / request) if request else 1
+            fraction = min(affordable, after_crews / crew) if crew else affordable
+            if book.policy.dispatch_work:
+                # Share remaining installer time between affordable site
+                # work and new starts. Check the largest follow-up stage
+                # against crews observed throughout the construction cycle.
+                total = crew * affordable + starts * unit["hours"]
+                fraction = affordable * min(1, hours / total) if total else 0
+                phases = energy.PROFILE["grid"]["stages"]
+                past = book.years[max(1, book.t + 1 - len(phases)):]
+                sustained = min([self.build_hours] + [r[0]["task_build_pool_h"] for r in past])
+                current = limits["hours"] - self.supply["hours"] - crew * fraction
+                followup = max(0, current - (self.build_hours - sustained))
+                start_h = followup * stage / max(phases)
+                # Unbuilt MW remain in the next tender. Release surplus
+                # hours to affordable one-year civil orders straight away.
+                spare = max(0, hours - crew * fraction - start_h)
+                extra = min(spare, crew * (affordable - fraction))
+                if crew:
+                    fraction += extra / crew
+                limits["hours"] -= spare - extra
+                y.update(grid_followup_pool_h=followup, grid_stage_h_per_mw=unit["hours"],
+                         grid_start_offer_mw=preview["started_mw"])
             joint = request * fraction
         # A fully allocated joint bid can exceed the available float by one ULP.
         require(joint <= remaining + 1e-7, "civil work exceeded spendable capital")
@@ -322,18 +412,44 @@ class Production:
         # orders against it without changing operation or this year's work.
         scale = 1
         if book.policy.plan_equipment:
-            volume = y["annual_real_gdp_bn"] / (self.opening_output_per_hour * self.hour_yield)
-            scale = max(1, volume / self.gross)
+            volume = (y["annual_real_gdp_bn"] + y.get("staffing_gap_bn", 0)) / (
+                self.opening_output_per_hour * self.hour_yield
+            )
+            scale = max(1, volume / self.requested)
             y["task_order_scale"] = scale
 
-        installers = left
+        def order(stock, cap, foreign, installers):
+            bills = {}
+            limits = ops | dict(
+                cash_m=ops["cash_m"] + cap, fx_m=ops["fx_m"] + foreign, hours=ops["hours"] + installers
+            )
+            result = tasks.step(
+                stock,
+                self.config,
+                self.world,
+                limits,
+                self.demand,
+                self.wage,
+                payments=bills,
+                order_scale=scale,
+                order_demand=self.order_demand,
+            )
+            return result, bills["investment"]
+
+        # Grid stages have the same import fraction for each MW.
+        from engine.technology import energy
+
+        unit = energy._quote("grid", self.world, self.power["autonomy"])[0]
+        share = unit["fx_m"] / unit["cash_m"]
+        installers, competing, prior = left, 0, 0
         if network and "homes" in network:
             # Protect paid civil work from the rush to replace an ageing
             # grid cohort. Use a copy so no order or equipment is paid twice.
+            budget = min(expansion, local / (1 - share)) if book.policy.dispatch_work else expansion
             preview = self.grid_order(
                 deepcopy(self.grid),
                 dict(
-                    cash_m=self.supply["upkeep_m"] + expansion,
+                    cash_m=self.supply["upkeep_m"] + budget,
                     fx_m=self.supply["input_m"] + fx,
                     hours=self.supply["hours"] + left,
                     gwh=fsum(self.gwh),
@@ -346,38 +462,29 @@ class Production:
             # equipment bid. Unused hours revert to the task programme.
             room = max(0, expansion - limit - preview["capital_m"])
             fraction = min(1, room / (fsum(network.values()) * 1000)) if any(network.values()) else 0
-            installers = max(0, left - (preview["hours"] - self.supply["hours"]) - hours * fraction)
+            if book.policy.dispatch_work:
+                # Reserve prior stage labour, domestic cash and imported
+                # components before pricing a competing machinery order.
+                starts, prior, prior_h = self.grid_commitment(preview, unit)
+                installers = max(0, left - prior_h)
+                limit = min(limit, max(0, expansion - prior))
+                competing = starts * unit["hours"] + hours * fraction
+            else:
+                installers = max(0, left - (preview["hours"] - self.supply["hours"]) - hours * fraction)
 
-        def order(stock, cap):
-            bills = {}
-            limits = ops | dict(
-                cash_m=ops["cash_m"] + cap, fx_m=ops["fx_m"] + fx, hours=ops["hours"] + installers
-            )
-            result = tasks.step(
-                stock,
-                self.config,
-                self.world,
-                limits,
-                self.demand,
-                self.wage,
-                payments=bills,
-                order_scale=scale,
-            )
-            return result, bills["investment"]
-
-        _, quote = order(self.tasks.copy(), limit)
-        domestic = quote["cash_m"] - quote["fx_m"]
-        cap = quote["cash_m"] * min(1, local / domestic) if domestic else quote["cash_m"]
-        work, bill = order(self.tasks, cap)
+        foreign = max(0, fx - prior * share)
+        domestic = max(0, local - prior * (1 - share))
+        _, quote = order(self.tasks.copy(), limit, foreign, installers)
+        local_cost = quote["cash_m"] - quote["fx_m"]
+        fraction = min(1, domestic / local_cost) if local_cost else 1
+        crew = quote["hours"] * fraction + competing
+        if competing and crew > installers:
+            fraction *= installers / crew
+        work, bill = order(self.tasks, quote["cash_m"] * fraction, foreign, installers)
         check_same(work["saved_h"], self.saved, "new machines changed past work")
         check_same(work["upkeep_m"], ops["cash_m"], "changed service bill")
         check_same(work["input_m"] - bill["fx_m"], ops["fx_m"], "changed service imports")
         grid = self.supply
-        # Grid stages have the same import fraction for each MW.
-        from engine.technology import energy
-
-        unit = energy._quote("grid", self.world, self.power["autonomy"])[0]
-        share = unit["fx_m"] / unit["cash_m"]
         grid_limit = max(
             0,
             min(expansion - bill["cash_m"], (local - bill["cash_m"] + bill["fx_m"]) / (1 - share)),
@@ -454,6 +561,16 @@ class Production:
             task_build_pool_h=self.build_hours,
             required_work_h=self.gross - self.saved + self.support + reassigned,
         )
+        if book.policy.dispatch_work:
+            y.update(task_requested_h=self.requested, task_public_h=self.public_hours,
+                     private_available_h=self.available, private_needed_h=self.private_need,
+                     private_assigned_h=self.assigned, private_work_share=self.work_cover,
+                     task_unserved_h=self.requested - self.gross,
+                     output_usd_h=self.opening_output_per_hour * self.hour_yield * 1e9)
+            if "grid_followup_pool_h" in y:
+                y["grid_peak_stage_h"] = build["started_mw"] * unit["hours"] * max(
+                    energy.PROFILE["grid"]["stages"]
+                )
         if "power" in book.policy.provision:
             y.update(grid_advance_replacement_mw=self.replacement, grid_decline_gwh=self.decline)
         return work["capital_m"] / 1000

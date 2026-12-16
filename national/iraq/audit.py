@@ -642,7 +642,9 @@ def verify_allocation(row, annual, settings, policy, months=None):
         bid = _number(row, "network_bid_bn")
         fill = _number(row, "network_fill")
         if bid < 0 or not 0 <= fill <= 1 or paid > _number(row, "programmes_bn") + 1e-7:
-            raise ValueError("Unfunded infrastructure orders")
+            raise ValueError(
+                f"Unfunded infrastructure orders in {row['year']}: {paid=} {bid=} {fill=}"
+            )
         equal("paid infrastructure", paid, bid * fill)
         ratio = settings.tooling / 100 * (1 if int(row["year"]) <= 2035 else policy.get("tooling_retention", 0.6))
         equal("uncommitted domestic tooling", _number(row, "tooling_bn"), (home - paid) * ratio)
@@ -1318,6 +1320,74 @@ def verify_service_tools(y, months, tasks, services, policy):
     )
 
 
+def verify_staffing(y, months, previous, policy):
+    """Reconcile physical work separately from the signal used for future orders."""
+    from math import fsum
+    from engine.technology import energy
+    from .life.catalogue import OPEN
+    from .life.productivity import terms
+
+    def n(key):
+        return _number(y, key)
+
+    hours = terms()[0]["hours"]
+    jobs = _number(months[0], "conventional_jobs")
+    public = n("task_public_h")
+    requested = n("task_requested_h")
+    assigned = n("private_assigned_h")
+    willing = n("private_available_h")
+    share = n("private_work_share")
+    value = n("output_usd_h")
+    need = n("private_needed_h")
+    if not (0 <= share <= 1 and 0 <= public <= jobs * hours and value > 0):
+        raise ValueError("invalid staffing quantities")
+    if min(assigned, willing, need, n("task_unserved_h"), n("staff_export_gap_bn")) < -1e-6:
+        raise ValueError("negative staffing quantities")
+    take = policy.get("take_up", 1) if int(y["year"]) >= policy.get("take_up_from", 2027) else 1
+    equal("available hours", willing, (jobs * hours - public) * take)
+    if previous:
+        signal = _number(previous, "annual_real_gdp_bn") + _number(previous, "staffing_gap_bn")
+    else:
+        signal = OPEN.gdp
+        equal("opening output per hour", value, signal * 1e9 / (jobs * hours))
+    equal("requested work", requested, max(jobs * hours, signal * 1e9 / value))
+    work = n("task_work_h")
+    equal("served work", work, public + share * (requested - public))
+    equal("unserved work", n("task_unserved_h"), requested - work)
+    manual = (work - public) * (1 - n("task_private_rate"))
+    equal("assigned hours", assigned, manual + n("task_support_h"))
+    # The dispatch search rounds down by at most one numerical interval.
+    equal("willing hours used", assigned / hours, min(willing, need) / hours)
+    if n("task_build_pool_h") > manual + 1e-5 or (share < 1 and need <= willing):
+        raise ValueError("invalid private crew allocation")
+    for m in months:
+        equal("conventional offers", _number(m, "conventional_jobs"), jobs)
+        equal("unfilled posts", _number(m, "offered_jobs") - _number(m, "accepted_jobs"),
+              max(0, need - willing) / hours)
+    unpaid = fsum(
+        min(_number(m, "unstaffed_capacity_m"),
+            max(0, _number(m, "ordinary_orders_m") - _number(m, "ordinary_filled_m"))
+            + _number(m, "real_shortage_m")
+            + max(0, _number(m, "family_orders_m") - _number(m, "family_issue_m"))
+            / _number(m, "retail_price"))
+        for m in months
+    ) / 1000
+    equal("domestic work signal", n("staff_home_gap_bn"), unpaid)
+    equal("unfilled work signal", n("staffing_gap_bn"), unpaid + n("staff_export_gap_bn"))
+    if share == 1:
+        equal("fully staffed orders", n("staffing_gap_bn"), 0)
+    if policy.get("plan_equipment"):
+        # The processor settles displaced inputs after machinery orders.
+        next_orders = n("annual_real_gdp_bn") - n("local_input_saving_bn") + n("staffing_gap_bn")
+        equal("equipment order volume", n("task_order_scale"), max(1, next_orders * 1e9 / value / requested))
+    if "housing" in policy.get("provision", ()):
+        peak = n("grid_started_mw") * n("grid_stage_h_per_mw") * max(energy.PROFILE["grid"]["stages"])
+        equal("grid stage crew", n("grid_peak_stage_h"), peak)
+        if (peak > n("grid_followup_pool_h") + 1e-5
+                or n("grid_started_mw") > n("grid_start_offer_mw") + 1e-6):
+            raise ValueError("unfunded grid start")
+
+
 def verify_development(y, programme, months, tasks, services, previous, policy, vintages):
     """Reconstruct the Iraqi fleet, procurement shares, supplier return and social indicators."""
     from math import fsum
@@ -1330,6 +1400,8 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     def total(key):
         return fsum(_number(r, key) for r in tasks) / 1000
 
+    if policy.get("feedback") and policy.get("staffing") != "legacy":
+        verify_staffing(y, months, previous, policy)
     if policy.get("routine_tools") or policy.get("local_service_tools"):
         verify_service_tools(y, months, tasks, services, policy)
     if policy.get("provision"):

@@ -120,24 +120,24 @@ The equipment line finances machinery at 4% a year with eight-year principal sch
 
 ## When can private hours fall?
 
-The [96 timing tests](data/transition-hours.csv) reduce available conventional private hours before automation, with each possible start date from 2027 through 2050. The [task model](../national/iraq/life/productivity.py) subtracts work saved by equipment and adds support work. Availability can fall without changing production if enough hours remain. Public work and volunteering are separate.
+The [96 timing tests](data/transition-hours.csv) reduce available conventional private hours before automation, with each possible start date from 2027 through 2050. The [task model](../national/iraq/life/productivity.py) subtracts work saved by equipment and adds support work. Availability can fall without changing production if enough hours remain. Public work and volunteering are separate. The [paired transition study](iraq-basic-orders.md#why-nearby-investment-plans-diverge) adds service equipment and tests how a large grid replacement affects other construction. Its staffing and care assumptions differ from this table.
 
 | Technology | Private hours available | Start year | Minimum FX | 2050 purchases per person | 2050 paid hours per adult |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Faster | 80% | 2029 | $18.78bn | $80,135 | 134.7 |
-| Faster | 50% | 2030 | $18.78bn | $80,135 | 134.7 |
-| Faster | 20% | 2032 | $0.70bn | $51,167 | 92.8 |
-| Faster | 20% | 2034 | $18.78bn | $56,906 | 92.8 |
-| Slower | 20% | 2039 | $21.76bn | $10,336 | 121.5 |
+| Faster | 50% | 2029 | $9.19bn | $78,230 | 133.0 |
+| Faster | 20% | 2030 | $8.15bn | $53,900 | 92.9 |
+| Faster | 20% | 2034 | $18.78bn | $55,119 | 92.8 |
+| Slower | 20% | 2038 | $21.88bn | $8,892 | 120.6 |
 
-With faster automation the first tested start date that covers all months using 20% of the conventional private hours is 2032. Foreign cash falls to $0.70bn. Waiting until [2034](data/transition-hours-2034.json) raises that minimum to $18.78bn. Starting in 2027 leaves 287 short months. Three of the 96 timing trials cannot finance protected imports. These trials test aggregate labour availability. They cannot determine whether a specific person can freely decline work.
+With faster automation the first tested start date that covers all months using 20% of the conventional private hours is 2030. Foreign cash falls to $8.15bn. Waiting until [2034](data/transition-hours-2034.json) raises that minimum to $18.78bn. Starting in 2027 leaves 288 short months. Six of the 96 timing trials cannot finance protected imports. These trials test aggregate labour availability. They cannot determine whether a specific person can freely decline work.
 
 ## What remains uncertain?
 
 - **Access.** The housing deficit peaks at 3.37 million homes in 2031. Public care delivers 17.2% of estimated need in 2050. The HDI proxy is 0.8579 against a care target of 18% of estimated need. Actual access needs local records of appointments, travel, attendance, housing conditions and time use.
-- **Trade.** A slower automation path reduces annual purchases to $16,991 per person. The combined trade shock leaves less than $1m of foreign reserves in 48 months even though the basket clears. A balanced annual account can hide these shortages.
+- **Trade.** A slower automation path reduces annual purchases to $27,379 per person. The combined trade shock leaves less than $1m of foreign reserves in 48 months even though the basket clears. A balanced annual account can hide these shortages.
 - **Timing and finance.** Removing equipment credit causes six short months. Without the [receivable advance](iraq-sustainability.md), a one-month oil delay causes one short month. Removing invoice payroll also costs one. A four-year build leaves only $1.26bn at the lowest point.
-- **Missing outcomes.** The financing and settlement comparison completes 69 of 71 runs. When only a quarter of spare output is ready, firms need $229m equivalent in domestic cash in May 2027. With four fifths of private shifts available from 2027, protected imports lack $337m of FX in January 2050. The [shortfalls](data/transition-income-infeasible.csv) use separate accounts. The [38 review scenarios](data/iraq-review-stresses.csv) include the original 31 experiments, five fixed payout rates and two additional tests of redemption at low demand.
+- **Missing outcomes.** The financing and settlement comparison completes 69 of 71 runs. When only a quarter of spare output is ready, firms need $229m equivalent in domestic cash in May 2027. With four fifths of private shifts available from 2027, protected imports lack $332m of FX in January 2050. The [shortfalls](data/transition-income-infeasible.csv) use separate accounts. The [38 review scenarios](data/iraq-review-stresses.csv) include the original 31 experiments, five fixed payout rates and two additional tests of redemption at low demand.
 
 ## Reproduce the results
 

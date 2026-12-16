@@ -345,7 +345,15 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     max(0, invoices - fx) * expansion,
                     network=network,
                 )
-                if network:
+                # Once there is enough stock, protect the replacement and
+                # household formation orders within the paid civil package.
+                if (
+                    network and "homes" in network and settlement.policy.dispatch_work
+                    and settlement.policy.maintain_housing
+                    and settlement.years[-1][0]["remaining_gap"] <= 1e-6
+                ):
+                    network = settlement.production.shelter_award(settlement, y, network)
+                elif network:
                     network = {k: cost * y["network_fill"] for k, cost in network.items()}
                     if "homes" in network:
                         # Keep the funded housing total. Repair the existing

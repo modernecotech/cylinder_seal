@@ -30,6 +30,16 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
 
+## Can people choose shorter hours without losing essentials?
+
+**In 65 of the [100 transition settings](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge), families receive the full basic order every month and the plan clears its debt and opening FX checks.** The earlier rule passed 21. None establishes that every resident can obtain housing, water, care and other services together.
+
+The simulation now checks how much work willing people and installed machines can complete together. It includes repairs, supervision and rework. Orders left unfilled for lack of staff inform the next equipment bid. They generate no sales or new IQD. Grid renewals and machinery share available crews. Once there are enough homes, [repairs and new households take priority](docs/iraq-provision.md#which-projects-wait-when-homes-take-priority) within the funded site work.
+
+![In a 42% investment scenario, the earlier model alternates between large GDP falls and rebounds. The revised schedule sustains output and household purchases.](docs/diagrams/iraq-transition-work.svg)
+
+**The pace of automation matters.** At 42% investment with 20% of private hours available from 2034, faster automation covers all 288 months. Slower automation misses 65. [Raising equipment credit](docs/data/iraq-transition-credit.csv) from $150bn to $212.5bn leaves actual borrowing at $50.2bn and all 65 misses in place. Even in the faster case public care meets only 32.2% of estimated need in 2050. This comparison assumes half the released public hours are available for other work. The service plans below test full availability.
+
 ## Can every household actually use the essentials?
 
 **A family can receive the full basket and still lack a home or a carer.** [Physical provision](docs/iraq-provision.md) makes those gaps a reason to place orders. It pays for repairs before new homes, sizes water and power bids for the hardest month, schedules grid replacements before retirement and offers paid care shifts to public staff whose former tasks have been automated. Only completed work and delivered services count.
@@ -40,21 +50,21 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 | --- | ---: | ---: |
 | Months short of the basic basket | 0 | 0 |
 | First year the housing deficit clears and stays closed | 2039 | 2037 |
-| Years with unmet power demand across all uses | 24 | 6 |
-| Unmet water demand in 2050, million m³ | 378.52 | 6.24 |
+| Years with unmet power demand across all uses | 24 | 7 |
+| Unmet water demand in 2050, million m³ | 378.52 | 6.12 |
 | Public care delivered in 2050, % of estimated need | 17.2 | 59.7 |
-| Paid hours per adult in 2050 | 135 | 261 |
-| Annual household purchases per resident in 2050, $ | 80,135 | 73,022 |
-| Non-crude exports in 2050, $bn | 2,617.7 | 2,450.7 |
-| Lowest opening FX margin after priority bills, $bn | 15.50 | 0.81 |
+| Paid hours per adult in 2050 | 135 | 262 |
+| Annual household purchases per resident in 2050, $ | 80,135 | 73,456 |
+| Non-crude exports in 2050, $bn | 2,617.7 | 2,458.0 |
+| Lowest opening FX margin after priority bills, $bn | 15.50 | 0.39 |
 
 <!-- end provision -->
 
 **The largest uncertainty is staffing.** The 59.7% result assumes every released public hour is available and qualified for reassignment. At half availability, care reaches 31.8%. National municipal water and priority power allocations clear every month, but farms run short of water in 57 months. The model still lacks evidence that each household has working connections.
 
-**Financing gets tighter.** The physical plan repays $150bn of equipment credit by 2039 and pays $33.05bn in interest. In January 2032 only $0.81bn remains after priority foreign bills before that month’s receipts. A four-year factory delay causes 12 missed baskets even with more credit. [Rescheduling extra care and limiting replacement imports](docs/iraq-provision.md#what-happens-under-stress) funds every payment in that test, yet clothing falls short in 32 months.
+**Financing gets tighter.** The physical plan repays $150bn of equipment credit by 2039 and pays $33.01bn in interest. In November 2031 only $0.39bn remains after priority foreign bills before that month’s receipts. A four-year factory delay causes 12 missed baskets even with more credit. [Rescheduling extra care and limiting replacement imports](docs/iraq-provision.md#what-happens-under-stress) funds every payment in that test, yet clothing falls short in 32 months.
 
-[Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [29 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
+[Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [30 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
 
 Select **Physical provision** in the national reader to reproduce this comparison. The ordinary Basket first run remains the reference for the wider economy tables on this page.
 
@@ -68,20 +78,20 @@ In the **Both changes** run, those savings support more services. The time-off o
 
 | 2050 scenario | Care need met, % | Paid h/adult | Service FX $bn | Iraqi equipment $bn | Purchases per resident $ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Physical provision | 59.71 | 261.1 | 7.65 | 0 | 73,022 |
-| Routine automation only | 60.96 | 260.6 | 7.96 | 0 | 72,695 |
-| Iraqi suppliers only | 59.71 | 261.7 | 2.60 | 6.08 | 73,323 |
-| Both changes | 60.96 | 261.5 | 2.69 | 6.35 | 73,173 |
-| 25% of routine savings as time off | 60.66 | 260.7 | 2.68 | 6.32 | 73,216 |
-| 50% of routine savings as time off | 60.35 | 259.8 | 2.67 | 6.30 | 73,221 |
-| 75% of routine savings as time off | 60.05 | 258.9 | 2.66 | 6.27 | 73,223 |
-| 100% of routine savings as time off | 59.76 | 258.1 | 2.65 | 6.25 | 73,244 |
+| Physical provision | 59.71 | 261.7 | 7.65 | 0 | 73,456 |
+| Routine automation only | 60.96 | 261.7 | 7.96 | 0 | 73,381 |
+| Iraqi suppliers only | 59.71 | 262.1 | 2.60 | 6.08 | 73,653 |
+| Both changes | 60.96 | 262.0 | 2.69 | 6.35 | 73,580 |
+| 25% of routine savings as time off | 60.65 | 261.1 | 2.68 | 6.32 | 73,586 |
+| 50% of routine savings as time off | 60.35 | 260.3 | 2.67 | 6.29 | 73,610 |
+| 75% of routine savings as time off | 60.05 | 259.4 | 2.66 | 6.27 | 73,599 |
+| 100% of routine savings as time off | 59.76 | 258.6 | 2.65 | 6.25 | 73,607 |
 
 <!-- end equipment -->
 
 **The trade-off is visible in the hours.** Using all the savings for service expansion raises care coverage but leaves average paid hours slightly higher. Returning half the savings on extra care gives staff **88.7 million hours back in 2050**. That option keeps care coverage at least as high as the earlier physical plan in every simulated year. With only half of released staff time available in the first place, the expansion case meets just **32.26%** of estimated care need.
 
-**Foreign purchasing falls most when Iraqi suppliers can deliver.** The combined plan spends $94.94bn in FX on the named service contracts over 2027–50, down from $157.41bn. The narrowest opening FX margin is still only $0.78bn in January 2032. No equipment loan or saving on imports counts as new household income.
+**Foreign purchasing falls most when Iraqi suppliers can deliver.** The combined plan spends $92.44bn in FX on the named service contracts over 2027–50, down from $155.66bn. The narrowest opening FX margin is still only $0.58bn in November 2031. No equipment loan or saving on imports counts as new household income.
 
 Run `python3 -B national --economy --protect-basics` or choose **Iraqi service equipment** in the national reader. [Annual IQD and FX budgets](docs/iraq-service-equipment.md#annual-budgets) · [All equipment invoices](docs/data/iraq-service-equipment-orders.csv) · [26 comparisons](docs/iraq-service-equipment.md#when-the-plan-falls-short) · [Shorter-shift inputs](docs/data/iraq-service-time-off.json)
 
@@ -2044,7 +2054,7 @@ In Plan 054, households try to buy necessities from their wallets before Iraq ch
 
 **What pays for growth?** The comparison raises the investment offer from 48% to 52% and assumes that importers can source 85% of displaced ordinary orders abroad. The equipment loan facility rises from $100bn to $150bn. Iraq draws $150bn for industrial machinery, repays principal by 2040 and pays $32.81bn in interest. Household imports still require separate foreign cash. The original two-year construction period applies.
 
-**Where it can fail.** With only 20% of conventional private hours available from 2027, the model fails to cover the basket in 287 months. With faster automation, 2032 is the earliest tested start that covers all 288 months. Foreign cash falls to $0.70bn. The [2034 trial](docs/data/transition-hours-2034.json) keeps $18.78bn available at the low point and delivers **$56,906 of annual purchases per person on 92.8 paid hours per adult** in 2050. Slower automation, limited overseas demand and lower willingness to spend all change the results materially.
+**Where it can fail.** With only 20% of conventional private hours available from 2027, the model fails to cover the basket in all 288 months. With faster automation, 2030 is the earliest tested start that covers every month. Foreign cash falls to $8.15bn. The [2034 trial](docs/data/transition-hours-2034.json) keeps $18.78bn available at the low point and delivers **$55,119 of annual purchases per person on 92.8 paid hours per adult** in 2050. Slower automation, limited overseas demand and lower willingness to spend all change the results materially.
 
 [Read the transition analysis](docs/transition-income.md) · [Compare budgets and shocks](docs/data/transition-income.csv) · [Annual flows](docs/data/transition-income-years.csv) · [Private hours and automation](docs/data/transition-hours.csv) · [Replay inputs](docs/data/transition-terms.json)
 

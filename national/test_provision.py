@@ -57,6 +57,28 @@ class PhysicalProvision(TestCase):
                 )
         self.assertTrue(all(y["remaining_gap"] < 1e-6 for y in self.years if y["year"] >= 2037))
 
+    def test_housing_continuity_uses_existing_site_resources(self):
+        case = provision_terms()
+        case["policy"]["maintain_housing"] = False
+        other = replay(**case)
+        shared = other["national"][1:]
+        self.assertTrue(any(y["remaining_gap"] > 1 for y in shared if y["year"] >= 2037))
+        # Check the first year when the two strategies actually diverge.
+        def housing(result):
+            return {
+                r["year"]: r["investment_bn"]
+                for r in result["construction"] if r["id"] == "homes"
+            }
+
+        keep, plain = housing(self.result), housing(other)
+        y, old = next(
+            (a, b) for a, b in zip(self.years, shared, strict=True)
+            if keep[a["year"]] > plain[a["year"]] + 1e-6
+        )
+        self.assertAlmostEqual(y["task_build_pool_h"], old["task_build_pool_h"], places=4)
+        self.assertLessEqual(y["network_paid_bn"], old["network_paid_bn"] + 1e-6)
+        self.assertLessEqual(y["network_site_h"] + y["task_setup_h"], old["task_build_pool_h"] + 1e-5)
+
     def test_replacement_and_civil_orders_share_installers(self):
         self.assertGreater(max(y["grid_advance_replacement_mw"] for y in self.years), 0)
         for y in self.years:
