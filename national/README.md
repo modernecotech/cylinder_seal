@@ -23,7 +23,19 @@ Run `python3 -B scripts/industrial_plan.py` from the repository root and open `n
 
 Open **Visitor economy** in the same reader for the [tourism and export programme](../docs/iraq-visitor-economy.md). Choose a year, a route or a product. The two investment offers use the earlier construction calendar. The [full set of comparisons](../docs/data/iraq-service-comparison.csv) includes the current calendar and adverse conditions. The larger investment offer is also available as **Iraqi products, culture and visitor routes** in the national comparison. Its [assumptions](iraq/life/data/visitor_economy.json) cover destination limits, costs, selling effort and investment priority.
 
-To verify the schedules, run `python3 -B scripts/industrial_plan.py --check` and run `python3 -B -m unittest test_planning test_visitors` from `national/`. With Playwright and Chromium installed, run `node scripts/check_industrial_plan.cjs` from the root for the interactive views.
+Open **Competition** to compare the [domestic supplier and export rules](../docs/iraq-competitive-investment.md). Select **Competitive exports and domestic self-sufficiency** in the national reader. The 20% domestic allowance can be changed independently of export parity. The [input file](iraq/life/data/competition.json) contains product groups, regional opportunities and the unit costs of named domestic bids.
+
+From `national/`, run a separate national case with any tested allowance. The following example sets it to 10%.
+
+```python
+from iraq.life import competitive_terms, replay
+
+run = replay(**competitive_terms(allowance_pct=10))
+print(run["national"][-1]["annual_household_use_per_resident_usd"])
+print(run["programme_domestic_bids"][-1])
+```
+
+To verify the schedules, run `python3 -B scripts/industrial_plan.py --check` and run `python3 -B -m unittest test_planning test_visitors test_competition` from `national/`. With Playwright and Chromium installed, run `node scripts/check_industrial_plan.cjs` from the root for the interactive views.
 
 Open **Shared prosperity** in the annual reader to change the comparison and select a year. The [staged resident payment](PROSPERITY.md#how-the-staged-case-works) tests a rise from 14% to 35%, repeat orders for local services and the point at which Iraqi suppliers could invest abroad. [Compare nine runs by year](../docs/data/iraq-resident-demand.csv) or run `python3 -B scripts/resident_demand.py --check` to verify the results.
 

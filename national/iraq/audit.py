@@ -335,7 +335,8 @@ def verify_deliveries(rows, months, previous, year):
         equal("all matched orders settled", sale, _number(m, "issued_m"))
     capacity = _number(year, "domestic_capacity_bn")
     gap = max(0, real_orders - sum(real))
-    tools = min(gap, capacity, max(0, _number(year, "tooling_bn") - _number(year, "plant_paid_bn")))
+    tools = min(gap, capacity, max(0, _number(year, "tooling_bn") - _number(year, "plant_paid_bn")
+                                  - float(year.get("dedicated_bn") or 0)))
     for i, row in enumerate(rows):
         missing = max(0, real_orders * demand[i] - real[i])
         equal("household claim", orders * demand[i], _number(row, "resident_order_bn"))
@@ -1060,6 +1061,8 @@ def audit(folder):
                 sourcing,
                 *learning.get((path, experiment), (0, 0)),
             )
+        if policy.get("competition"):
+            verify_domestic_invoices(rows[path, experiment, year], history, policy["competition"], sourcing)
         verify_external(
             rows[path, experiment, year],
             history,
@@ -2017,7 +2020,8 @@ def verify_sourcing(y, months, terms, experience, sales):
         equal(
             "qualified suppliers",
             source("qualified"),
-            max(0, _number(y, "supplier_bn") * 1000 / 12 * scale - n("replaced_m")),
+            max(0, _number(y, "supplier_bn") * 1000 / 12 * scale - n("replaced_m"))
+            + sum(float(m.get("dedicated_" + k + "_m") or 0) for k in ("machines", "household")),
         )
         for k in ORDERS:
             if source(k) > source(k + "_orders") + 1e-6:
@@ -2062,3 +2066,89 @@ def verify_sourcing(y, months, terms, experience, sales):
         + _number(y, "source_household_bn"),
         sales,
     )
+
+
+def verify_competition(years, records, months, policy):
+    """Reconstruct competitive awards, domestic commissioning, purchases and farm water."""
+    from math import fsum
+    from .life.competition import LINES, SHARES
+
+    rule = policy.competition
+    allowed = 1 + rule["allowance_pct"] / 100
+    specs = {line.name: line for line in LINES}
+    live = defaultdict(float)
+    local = 1 - policy.sourcing["raw_share"] - policy.sourcing["advanced_share"]
+    if len(records) != len(years) * len(specs) or len(months) != 12 * len(years):
+        raise ValueError("Missing investment comparisons")
+    for i, (y, _, trade, uses, *_) in enumerate(years):
+        rows = records[i * len(specs):(i + 1) * len(specs)]
+        bills = months[i * 12:(i + 1) * 12]
+        if {r["line"] for r in rows} != specs.keys():
+            raise ValueError("Duplicate or missing domestic bid")
+        for v in trade.values():
+            if v["investment_bn"] > 0 and rule["screen_exports"]:
+                if (not v.get("commissioning_ratio") or v["commissioning_ratio"] > 1
+                        or not v.get("net_fx_per_capital") or v["net_fx_per_capital"] <= 0
+                        or v["investment_bn"] > v["requested_bn"] + 1e-8):
+                    raise ValueError("Uncompetitive export investment")
+        coverage = min(1, y["renewal_paid_bn"] / y["upkeep_bn"]) if y["upkeep_bn"] else 1
+        for r in rows:
+            line = specs[r["line"]]
+            if (r["year"] != y["year"] or r["due_year"] != y["year"] + 1
+                    or r["channel"] != line.order or r["parent"] != line.parent):
+                raise ValueError("Misassigned supplier investment")
+            equal("opening domestic tools", r["open_bn"], live[line])
+            equal("tooling quote", r["capital_bn"], 1.5 * r["ratio"] * r["installed_next_bn"])
+            equal("domestic premium", r["premium_bn"], max(0, r["capital_bn"] - 1.5 * r["installed_next_bn"]))
+            equal("water for delivered lots", r["water_mm3"], 1000 * r["filled_bn"] * line.water)
+            equal("net FX saved", r["saved_fx_bn"], r["filled_bn"] * local)
+            live[line] *= 1 - 0.05 * (1 - coverage)
+            if (r["filled_bn"] > min(r["requested_bn"], r["open_bn"]) + 1e-7
+                    or r["capital_bn"] > 0 and r["ratio"] > allowed
+                    or r["installed_next_bn"] > max(0, r["requested_bn"] - live[line]) + 1e-7
+                    or min(r["filled_bn"], r["requested_bn"], r["capital_bn"], r["ratio"]) < 0):
+                raise ValueError("Unfunded or ineligible domestic bid")
+            live[line] += r["installed_next_bn"]
+        equal("paid supplier bids", y["dedicated_bn"], fsum(r["capital_bn"] for r in rows))
+        equal("capital premium", y["dedicated_premium_bn"], fsum(r["premium_bn"] for r in rows))
+        equal("supplier FX saved", y["dedicated_fx_bn"], fsum(r["saved_fx_bn"] for r in rows))
+        equal("annual crop water", y["dedicated_water_mm3"], fsum(r["water_mm3"] for r in rows))
+        reserved = fsum(u.get("targeted_tooling_bn", 0) for u in uses if u["payer"] == "household")
+        if y["dedicated_bn"] + y["plant_paid_bn"] + reserved > y["tooling_bn"] + 1e-7:
+            raise ValueError("Supplier tooling spent twice")
+        for channel in SHARES:
+            named = [r for r in rows if r["channel"] == channel]
+            for k, field in (("_orders", "requested_bn"), ("", "filled_bn")):
+                equal("supplier invoices", fsum(r[field] for r in named),
+                      fsum(m["dedicated_" + channel + k + "_m"] for m in bills) / 1000)
+        verify_domestic_invoices(y, bills, rule, policy.sourcing)
+
+
+def verify_domestic_invoices(y, bills, rule, source):
+    """Apply the same checks to the published monthly report and the live ledger."""
+    from math import fsum
+    from .life.competition import SHARES
+
+    delivered = 0
+    for m in bills:
+        extra = _number(m, "source_extra_capital_m") * _number(m, "machinery_share")
+        for channel, fraction in SHARES.items():
+            orders = _number(m, "source_" + channel + "_orders_m")
+            covered = _number(m, "dedicated_" + channel + "_orders_m")
+            paid = _number(m, "dedicated_" + channel + "_m")
+            total = _number(m, "source_" + channel + "_m")
+            general = total - paid
+            extra_kit = extra if channel == "machines" else 0
+            equal("domestic market share", covered, (orders - extra_kit) * fraction)
+            if min(paid, general, covered - paid, orders - covered - general) < -1e-6:
+                raise ValueError("Supplier invoice reused")
+            delivered += paid
+        water = _number(m, "dedicated_water_mm3")
+        if not 0 <= water <= _number(m, "farm_mm3") * rule["irrigation_share"] + 1e-7:
+            raise ValueError("Crop water exceeds delivered irrigation")
+    equal("domestic invoice savings", _number(y, "dedicated_fx_bn"),
+          delivered * (1 - source["raw_share"] - source["advanced_share"]) / 1000)
+    equal("delivered crop water", _number(y, "dedicated_water_mm3"),
+          fsum(_number(m, "dedicated_water_mm3") for m in bills))
+    equal("farm allocation", _number(y, "water_allocation_mm3"),
+          fsum(_number(m, "farm_mm3") for m in bills) * rule["irrigation_share"])

@@ -4,6 +4,7 @@ from math import fsum
 
 from inputs.transition import require
 from .catalogue import check
+from .competition import SHARES
 
 
 def validate(terms):
@@ -35,8 +36,9 @@ FLOWS = (
 
 
 class Sourcing:
-    def __init__(self, terms):
+    def __init__(self, terms, competition=None):
         self.terms = terms
+        self.competition = competition
         self.experience = 0
 
     def open(self, trade, flows):
@@ -65,6 +67,7 @@ class Sourcing:
         kit,
         unfunded,
         foreign_cash,
+        water=0,
     ):
         """The same tooling handles incumbent supply first, then additional orders."""
         t = self.terms
@@ -72,13 +75,24 @@ class Sourcing:
         qualified = max(0, supplier * self.factor - replacement)
         available = min(qualified, max(0, idle) / share) if permitted else 0
         orders = dict(machines=machines, household=household, **self.inputs)
-        goods = machines + household + self.inputs["factory"]
+        dedicated = {}
+        general = orders.copy()
+        if self.competition:
+            # A screened lot cannot be re-awarded through the generic supplier queue.
+            dedicated, used = self.competition.fill(orders, max(0, idle) / share if permitted else 0, water)
+            for k, fraction in SHARES.items():
+                general[k] *= 1 - fraction
+                r["dedicated_" + k + "_m"] = dedicated[k]
+                r["dedicated_" + k + "_orders_m"] = orders[k] * fraction
+            r["dedicated_water_mm3"] = used
+            available = min(available, max(0, idle / share - fsum(dedicated.values())))
+        goods = general["machines"] + general["household"] + self.inputs["factory"]
         ration = min(1, available / goods) if goods else 0
         for name in ORDERS:
-            requested = orders[name]
+            requested = general[name]
             filled = min(requested, max(0, available)) if name == "business" else requested * ration
-            r["source_" + name + "_orders_m"] = requested
-            r["source_" + name + "_m"] = filled
+            r["source_" + name + "_orders_m"] = orders[name]
+            r["source_" + name + "_m"] = filled + dedicated.get(name, 0)
             available -= filled
         filled = fsum(r["source_" + k + "_m"] for k in ORDERS)
         # A new line that could not afford a fully imported machine may
@@ -87,7 +101,7 @@ class Sourcing:
         extra = (
             min(
                 max(0, unfunded),
-                max(0, qualified - filled) / kit,
+                max(0, qualified - filled + fsum(dedicated.values())) / kit,
                 max(0, idle - filled * share) / (1 - kit * imported),
                 max(0, foreign_cash + filled * share) / (kit * imported)
                 if imported
@@ -102,7 +116,7 @@ class Sourcing:
         r.update(
             source_extra_capital_m=extra,
             source_factor=self.factor,
-            source_qualified_m=qualified,
+            source_qualified_m=qualified + fsum(dedicated.values()) if dedicated else qualified,
             source_spare_m=max(0, idle),
             source_delivered_m=filled,
             source_raw_m=filled * t["raw_share"],

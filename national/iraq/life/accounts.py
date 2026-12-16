@@ -242,6 +242,11 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if live:
             oil = settlement.oil
             legacy = settlement.legacy
+            # Include the operating grid after last year's productivity carry-over.
+            if settlement.production:
+                settlement.production.operate(settlement)
+            if settlement.competition:
+                settlement.competition.open(t, trade, places, settlement.physics)
             if settlement.policy.service_push:
                 from .visitors import Visitors
 
@@ -368,7 +373,9 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             coverage,
             net_priority=bool(live and settlement.policy.net_priority),
             collection=settlement.collection if live else 1,
-            goods_share=early["goods_share"] if early else 0,
+            goods_share=early["goods_share"] if early else (
+                settlement.competition.rule["factory_first_share"] if live and settlement.competition else 0
+            ),
         )
         home = room - export + reserved
         if live and settlement.visitors:
@@ -472,6 +479,15 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             ),
         )
         catalogue, trials = processors.serve(y, assets, flows, uses)
+        if live and settlement.competition:
+            # The first claim on tooling is adaptation to outstanding household orders.
+            available_tools = max(0, tooling - y["plant_paid_bn"])
+            first = min(available_tools, fsum(settlement.issuer.real_short), y["domestic_capacity_bn"])
+            source = settlement.policy.sourcing
+            settlement.competition.invest(
+                y, 0 if settlement.strict else available_tools - first, 1 - 0.05 * (1 - coverage),
+                1 - source["raw_share"] - source["advanced_share"], flows,
+            )
         if live:
             settlement.close(y, activities, uses)
         if t:
@@ -494,4 +510,4 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             + works["commissioned_output_bn"]
             + min(plant * (p.eff / 100 - 0.005) * coverage, (tools - equipment) * 1.2)
         )
-        supplier = supplier * wear + (tooling - y["plant_paid_bn"]) / 1.5
+        supplier = supplier * wear + (tooling - y["plant_paid_bn"] - y.get("dedicated_bn", 0)) / 1.5

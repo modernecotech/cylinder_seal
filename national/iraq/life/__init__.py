@@ -57,6 +57,18 @@ def service_terms(*, early=True):
     return terms
 
 
+def competitive_terms(*, allowance_pct=None):
+    """Use the gradual visitor schedule, delivered export bids and domestic supplier quotes."""
+    from .competition import DATA
+
+    terms = service_terms()
+    terms["policy"]["service_push"].update(visitor_share=0.02, product_share=0.05)
+    terms["policy"]["competition"] = DATA["policy"].copy()
+    if allowance_pct is not None:
+        terms["policy"]["competition"]["allowance_pct"] = allowance_pct
+    return terms
+
+
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
 PROGRAMME_FIELDS = """population children working_age older workforce employment
@@ -165,6 +177,11 @@ def coupled(
 
         verify_visitors(book.years[1:], book.visitors.records, book.visitors)
         result["visitor_routes"] = book.visitors.records
+    if book.competition:
+        from iraq.audit import verify_competition
+
+        result["domestic_bids"] = book.competition.records
+        verify_competition(book.years[1:], result["domestic_bids"], result["monthly"], book.policy)
     if book.production:
         from iraq.audit import verify_productivity
 

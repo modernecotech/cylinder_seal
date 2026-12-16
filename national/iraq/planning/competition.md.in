@@ -1,0 +1,65 @@
+# Where Iraq can compete
+
+[Return to the national plan](../README.md#where-iraq-can-compete) · [Annual scenarios](data/iraq-competition.csv) · [Export decisions](data/iraq-competitive-exports.csv) · [Domestic orders](data/iraq-domestic-bids.csv) · [Editable assumptions](../national/iraq/life/data/competition.json)
+
+Consider two bids from Wasit. A workshop proposes to assemble panels and inverters for Iraqi installations using imported cells and controls. Another proposal would manufacture complete solar products for foreign buyers. The first can justify a modest premium for domestic supply. The second needs a delivered offer that wins against an overseas competitor. A local order cannot count as a foreign customer.
+
+## Choosing the next contract
+
+1. **Establish the alternative.** Obtain equivalent delivered quotes for the same quality, warranty, delivery date and destination. Collect actual freight, cooling, input, certification, licence and maintenance costs. A mineral occurrence needs grade, recovery, water and supply evidence. Creative exports need cleared rights and paid territories.
+2. **Test overseas demand.** The national model compares a new line at its commissioning date. Only bids at or below the rival cost, with customers, operating permission, staffing and positive expected foreign earnings after inputs, selling and renewal, enter the investment ranking. Existing capacity can still compete for sales. Reconsider unsuccessful bids each year.
+3. **Use a separate domestic tender.** Test the installed cost of tools to supply Iraqi buyers. The reference allows up to **$allowance%** above parity for these lots, including the installation premium in the actual capital bill. Do not raise the selling price or issue extra digital IQD to make an order qualify. Protect household shortage orders first.
+4. **Verify delivery.** Compare actual yields, customer renewals, water per lot, uptime and net foreign savings before enlarging the commitment. A lower bid from abroad can end new awards. Continue using serviceable equipment already paid for.
+
+## What the allowance changes
+
+The strategy retains the earlier investment calendar and gradual visitor programme. Each row reruns the national accounts. Tooling, premium and FX displaced accumulate from 2027 to 2050. The premium is already in tooling. FX displaced is the value of delivered lots less their imported inputs, before capital and maintenance costs. It is part of national import substitution. The remaining measures are for 2050. Amounts are billions of constant 2024 dollars unless marked.
+
+$comparison
+
+![Domestic machinery sourcing and extra tooling costs](diagrams/iraq-competition.svg)
+
+## Domestic suppliers
+
+The 15 named lines divide **33% of ordinary household import invoices and 40% of ordinary machinery orders** into separate purchase lots. These are assumed demand shares. They exclude the initial imported factory contracts, supplemental machine orders enabled by supplier savings and export input contracts. Other orders use the existing pooled sourcing rules. No named lot can pass to the generic queue if its quote fails. Unfilled lots remain imports.
+
+The table shows cumulative local payments in trillions of digital IQD and imported capital in billions of dollars. The annual files use billions of IQD and millions of dollars for individual invoices. The last three columns show the installed-cost ratio to a delivered comparator, fulfilled orders at the reference price and water used in 2050. Ratio 1 means parity. A dash indicates no paid order.
+
+$lots
+
+For every dollar of annual capacity the model charges 1.50 dollars times the installed-cost ratio. The least costly bids use the available tooling first, up to observed orders less surviving capacity. Paid tools open next year. Their output is limited by available plant, remaining imports and actual orders. Retired capacity follows the national maintenance rule. The model places no final-year domestic orders opening outside the study. The premium is a use of capital, with no claim on household income or the export budget.
+
+The farm example reallocates at most **2% of irrigation water already delivered** each month to named lots. This is a planning assumption within the national water balance. Prior capacity claims water before new commitments. Lower realised water can reduce a later harvest. The calculation does not establish land titles, sustainable basin yields, monthly crop calendars or the opportunity cost of displaced crops.
+
+## International customers
+
+The 59 civilian entries share 13 cost profiles. Export capital covers 2027–50. Sales and net FX cover 2050 only. Net FX deducts foreign input and selling costs. Payroll, maintenance and local capital still have to be paid. Each figure represents a whole market group. No raw mineral receipt, confirmed reserve or buyer contract follows from appearing in the atlas.
+
+$segments
+
+The supplier and export files distinguish rejection on price, insufficient demand, operating failure and a qualified offer losing the budget to another project. Available capital goes first to eligible offers within the existing manufacturing, visitor and product priorities. Remaining bids compete by expected net foreign earnings per unit of capital, after a 5% annual renewal provision. The comparison also tests continuing a manufacturing first offer after 2031. Unclaimed offers return to general ranking. Investment timing, priority fractions and uncertain forecasts make this a comparison of feasible allocations, without a claim of a global optimum.
+
+## What enters a quote
+
+- **Price and learning.** Start with the existing catalogue cost path relative to competitors, including automation, competitor learning and reaction. Keep the externally priced fraction separate so domestic learning cannot automatically reduce all imported or licensed costs. Apply the observed site conditions to a prospective bid without assuming future infrastructure is ready.
+- **Transport and power.** The corridor index averages the shares of planned road and rail capacity already commissioned. The freight advantage cannot reduce export freight below zero. Outages add backup cost. Net solar output after curtailment reduces the assumed power bill by up to a quarter of its energy component. Neither a route announcement nor untapped gas earns a credit.
+- **Water and processing.** Water pressure rises from zero at a stress ratio of 0.75 to its full weight at 1. Cold-chain commissioning can save up to six points on food costs. The farm allocation is separately enforced on both investment and deliveries.
+- **Sourcing and skills.** Local-input savings use the preceding year's actual Iraqi input share on that same export, or the fulfilled share of that same domestic lot. Digital links can reduce delivery costs as the network opens. Cultural demand still has to come through the existing reach, sales and renewal calculations.
+- **Scope.** These tests apply to new commercial export capacity and the domestic lots above. They leave general industrial launch packages, public services, restoration, research, household entitlements and existing legacy receipts under their own rules. The model has national infrastructure proxies, without site-specific engineering or signed customer quotes.
+
+For reproducibility, each profile's eight terms in [the inputs](../national/iraq/life/data/competition.json) are the externally priced fraction, relative price of that fraction, international freight burden, energy exposure, water exposure, maximum supplier saving, maximum corridor saving and maximum digital saving. Domestic rows list the project, invoice class, percentage of that invoice, linked market, resource, proposed site, initial installed-cost ratio and incremental m³ per dollar of delivered output. Domestic quotes include local delivery, so only half the corridor adjustment and half the freight shock apply. The export test never includes the domestic allowance.
+
+## What could overturn a decision
+
+The first four shocks change one assumption at a time. The final controls remove the investment parity and renewal screen, or reserve a first offer for eligible industrial exports after 2031. Unscreened exports retain the same cost profiles, domestic bids and other operating restrictions. Amounts and years follow the first comparison.
+
+$stress
+
+## Evidence to take to a tender
+
+- [FAO's Iraqi date programme](https://www.fao.org/one-country-one-priority-product/near-east-and-north-africa/iraq/) supports testing quality, post-harvest processing and packaging. [Iraq's climate and development assessment](https://www.worldbank.org/en/country/iraq/publication/iraq-country-climate-and-development-report) motivates explicit water constraints.
+- [The World Bank's railway project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth) identifies the Umm Qasr–Baghdad–Mosul corridor. Measure freight time and backhaul before promising savings.
+- [The IEA's Iraq assessment](https://www.iea.org/reports/national-climate-resilience-assessment-for-iraq) describes summer demand and reliability risks. Compare firm delivered power including backup at each proposed plant.
+- [UNESCO's Mosul programme](https://www.unesco.org/en/revive-mosul/architectural-renaissance) documents skills in conservation and craft. Test licensed design and interpretation services with clients who can renew their orders.
+
+These sources identify opportunities and constraints. The model's coefficients, area assignments, water intensities, customer volumes and contract prices are illustrative. Rebuild the tables with `python3 -B scripts/industrial_plan.py`, then select **Competition** in `national/output/industrial-plan.html`. The national comparison calls this case **Competitive exports and domestic self-sufficiency**.

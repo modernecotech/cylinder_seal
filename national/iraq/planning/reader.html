@@ -9,7 +9,7 @@ header{background:#103438;color:#fff;border-top:5px solid #e5ac50}main,header>di
 .eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:750;color:#f6c974}h1,h2,h3,p{margin:0}h1{font:normal clamp(28px,3.1vw,45px)/1.14 Georgia,serif;margin:5px 0 10px}header p{color:#d2e4e1;font-size:14px}
 button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #b8cac8;border-radius:5px;padding:8px 12px;min-height:42px;max-width:100%}button,select{cursor:pointer}button:hover{background:#f8e8bb;color:#183838}button:disabled{opacity:.35;cursor:default}
 .year{display:flex;align-items:center;gap:7px;color:#153d3e}.year button,.year select{font-size:21px;font-weight:bold;border:0;background:#f3cf82;height:48px}.year button{min-width:48px}
-nav{background:white;border-bottom:1px solid #ccd8d5}nav>div{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:13px 8px;font-size:15px}nav button[aria-pressed=true]{border-color:#127065;font-weight:bold;color:#0b5a51}
+nav{background:white;border-bottom:1px solid #ccd8d5}nav>div{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:13px 6px;font-size:14px}nav button[aria-pressed=true]{border-color:#127065;font-weight:bold;color:#0b5a51}
 main{padding:20px 0 65px}.box,details{background:white;border:1px solid #d9dfd7;border-radius:9px;padding:20px;margin:0 0 16px}h2{font:normal 27px/1.22 Georgia,serif;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}small,.note{font-size:14px;color:#425e61}.numbers,.actions,.split{display:grid;gap:14px;margin-bottom:16px}.numbers{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.05fr 1fr}.numbers>div,.actions>div,.split>.box{margin:0}
 .numbers .box{border-top:4px solid #107269;padding:16px 18px}.numbers .box:nth-child(2){border-color:#bc6c34}.numbers .box:nth-child(3){border-color:#516d91}.numbers .box:nth-child(4){border-color:#957240}
 .big{display:block;font-size:clamp(24px,2.45vw,34px);font-weight:700;letter-spacing:-1px;white-space:nowrap}section{min-width:0}p+p{margin-top:10px}
@@ -24,15 +24,16 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 .caption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.tag{font-size:13px;background:#e5eee8;color:#174f47;padding:5px 9px;border-radius:4px}a{color:#0d645c}footer{padding:14px 0}#lines .scroll{max-height:64vh}#lines th{position:sticky;top:0}#lines td:first-child{min-width:190px}#lines td:last-child{min-width:200px;white-space:normal}.soft{background:#f9f4e5;padding:12px;border-radius:6px;color:#624c2e;font-size:14px}
 @media(max-width:920px){.numbers{grid-template-columns:repeat(2,1fr)}.split,.actions{grid-template-columns:1fr}header>div{display:block}.year{margin-top:14px}.bargrid{gap:2px}.bargrid button:nth-child(even) span{color:transparent}nav button{flex:1;padding:9px 4px}.box{padding:15px}}
 @media(max-width:560px){body{font-size:15px}.numbers,.actions{gap:8px}.numbers .box{padding:10px}.big{font-size:21px}.numbers small{font-size:12px}.bargrid span{font-size:10px}.bargrid button:nth-child(odd):not(:nth-child(4n + 1)) span{color:transparent}nav button{flex:1 0 45%;font-size:14px}h2{font-size:24px}.bargrid{height:115px}.ledger{font-size:14px}th,td{padding:7px}}
-:is(#demand,#timing,#visits) .bargrid b{display:flex;align-items:end;justify-content:center;width:100%;height:calc(100% - 23px);gap:1px}
-:is(#demand,#timing,#visits) .bargrid i{width:46%}:is(#demand,#timing,#visits) .bargrid i:first-child{background:#657e9e}
-:is(#demand,#timing,#visits) .key{display:inline-block;width:12px;height:12px;background:#657e9e;margin-right:5px}:is(#demand,#timing,#visits) .key.active{background:#0b7267;margin-left:14px}
-:is(#demand,#timing,#visits) .split>.box{min-width:0}:is(#demand,#timing,#visits) .tools select{min-width:0}:is(#demand,#timing,#visits) .tools{margin:10px 0}
+:is(#demand,#timing,#visits,#competition) .bargrid b{display:flex;align-items:end;justify-content:center;width:100%;height:calc(100% - 23px);gap:1px}
+:is(#demand,#timing,#visits,#competition) .bargrid i{width:46%}:is(#demand,#timing,#visits,#competition) .bargrid i:first-child{background:#657e9e}
+:is(#demand,#timing,#visits,#competition) .key{display:inline-block;width:12px;height:12px;background:#657e9e;margin-right:5px}:is(#demand,#timing,#visits,#competition) .key.active{background:#0b7267;margin-left:14px}
+:is(#demand,#timing,#visits,#competition) .split>.box{min-width:0}:is(#demand,#timing,#visits,#competition) .tools select{min-width:0}:is(#demand,#timing,#visits,#competition) .tools{margin:10px 0}
+#foreignBids .scroll{max-height:380px}#foreignBids th{position:sticky;top:0}#competition td:first-child{min-width:185px}
 </style>
 <header><div><section><div class="eyebrow">CYLINDER SEAL &nbsp; / &nbsp; IRAQ &nbsp; 2027 – 2050</div>
 <h1>Industry and everyday services</h1><p>Annual delivery plan · Proposed allocations at constant 2024 prices</p></section>
 <div class="year"><button id="prev" aria-label="Previous year">←</button><select id="year" aria-label="Budget year"></select><button id="next" aria-label="Next year">→</button></div></div></header>
-<nav><div><button data-tab="overview">Annual plan</button><button data-tab="timing">Investment timing</button><button data-tab="visits">Visitor economy</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
+<nav><div><button data-tab="overview">Annual plan</button><button data-tab="timing">Investment timing</button><button data-tab="visits">Visitor economy</button><button data-tab="competition">Competition</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
 <main>
 <div id="metrics" class="numbers" aria-live="polite"></div>
 <section id="overview">
@@ -117,6 +118,32 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 <p class="note">Paid work uses full-time equivalents. The housing gap counts missing homes. Trips exclude existing tourism and medical travel. The downloads cover both investment offers and all years. The comparison also includes the current calendar and six stress tests.</p>
 <div class="tools"><button id="downloadRoutes">Visitor routes CSV</button><button id="downloadMarkets">Product markets CSV</button><button id="downloadStrategies">All comparisons CSV</button></div></div>
 </section>
+<section id="competition" hidden>
+<div class="box">
+<div class="caption"><h2>How much extra should Iraq pay to supply itself?</h2><span class="tag">Annual outcomes · 2024 prices</span></div>
+<p class="note">An allowance admits a higher tooling quote only for Iraqi orders. The premium uses part of the same investment budget. Export bids still have to match the foreign competitor at opening.</p>
+<div class="tools"><label for="conditions">Market conditions</label><select id="conditions"></select>
+<label for="allowance">Domestic allowance</label><select id="allowance"></select></div>
+<p class="note">Tooling, its premium and displaced FX accumulate from 2027. Machinery sourcing, GDP and purchases refer to the selected year.</p>
+<div id="bidComparison"></div><p class="soft" id="bidChange"></p>
+</div>
+<div class="box">
+<div class="caption"><h2>Domestic purchases</h2><span class="tag bidLabel"></span></div>
+<p class="note">These detailed bids always use the reference assumptions shown here. Select a year before 2050 to inspect new tooling orders. A ratio of 1.10 means a bid costs 10% more than the comparable alternative. Cumulative capital includes local bills in billions of IQD and foreign bills in millions of USD since 2027. Deliveries and water refer to the selected year.</p>
+<div id="homeBids"></div>
+<p class="note" id="waterNote"></p>
+</div>
+<div class="box">
+<div class="caption"><h2>Which export lines qualify?</h2><span class="tag bidLabel"></span></div>
+<p class="note">This year’s local capital is in billions of IQD and imported equipment in millions of USD. Current sales come from earlier investment. A competitive bid can still lose out to another project with stronger expected net foreign earnings.</p>
+<div class="tools"><label for="bidFilter">Decision</label><select id="bidFilter"><option value="">All decisions</option></select>
+<label for="bidSearch">Search</label><input type="search" id="bidSearch" placeholder="Product, location or resource"></div>
+<div id="foreignBids"></div>
+<div class="tools"><label for="productQuote">Proposed contract</label><select id="productQuote"></select></div>
+<h3 id="bidRegion"></h3><p id="proof"></p><p class="soft" id="terms"></p>
+<div class="tools"><button id="downloadBidCases">National comparisons CSV</button><button id="downloadHome">Domestic bids CSV</button><button id="downloadForeign">Export bids CSV</button></div>
+</div>
+</section>
 <section id="lines" class="box" hidden><h2>Project and service invoices</h2><p class="note">Local payments in billions of digital IQD · Foreign payments in millions of USD. The loan is included in FX. Select a sector or search by project.</p>
 <div class="tools"><select aria-label="Sector" id="group"></select><input type="search" id="query" placeholder="Search a project or activity" aria-label="Search invoices"><button id="downloadLines">Download selection</button></div>
 <div id="total" class="soft" aria-live="polite"></div><div id="invoices"></div>
@@ -163,7 +190,7 @@ function csv(rows,name){
  a.href=URL.createObjectURL(new Blob([[line(fields),...rows.map(r=>line(fields.map(k=>r[k])))].join("\r\n")],{type:"text/csv;charset=utf-8"}));
  a.download="iraq-"+name+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
-let tab=["#timing","#visits"].includes(location.hash)?location.hash.slice(1):"overview",year=tab==="visits"?"2035":"2027";
+let tab=["#timing","#visits","#competition"].includes(location.hash)?location.hash.slice(1):"overview",year=tab==="competition"?"2050":tab==="visits"?"2035":"2027";
 for(const y of years)$("year").add(new Option(y,y));
 for(const y of years.slice(0,5))$("cohort").add(new Option("Ordered in "+y,y));
 $("group").add(new Option("All sectors",""));
@@ -390,6 +417,58 @@ $("downloadRoutes").onclick=()=>csv(db["visitor-routes"],"visitor-routes");
 $("downloadMarkets").onclick=()=>csv(db["product-markets"],"product-markets");
 $("downloadStrategies").onclick=()=>csv(db["service-comparison"],"service-comparison");
 
+const comparisons=db.competition,bidReference=db.bidAllowance;
+for(const c of new Set(comparisons.filter(r=>r.allowance_pct==="0").map(r=>r.case)))$("conditions").add(new Option(c,c));
+for(const a of new Set(comparisons.filter(r=>r.case==="Reference bids").map(r=>r.allowance_pct)))$("allowance").add(new Option(a+"%",a));
+$("allowance").value=bidReference;
+for(const d of new Set(db["competitive-exports"].map(r=>r.decision)))$("bidFilter").add(new Option(d,d));
+function competition(){
+ const current=comparisons.filter(r=>r.year===year&&r.case===$("conditions").value);
+ const q=current.find(r=>r.allowance_pct===$("allowance").value),base=current.find(r=>r.allowance_pct==="0");
+ const total=(r,key)=>sum(comparisons.filter(t=>t.case===r.case&&t.allowance_pct===r.allowance_pct&&t.year<=year),key);
+ $("metrics").innerHTML=[
+  [year+" · Iraqi machinery",f(q.share_pct,1)+"%","Of ordinary machine orders"],
+  ["Domestic premium","$"+f(total(q,"premium_bn"))+"bn","Included in tools since 2027"],
+  ["Non-crude exports","$"+f(q.non_crude_bn,0)+"bn","Collected sales"],
+  ["Purchases per person","$"+f(q.purchases_usd,0),"Annual household purchases"]
+ ].map(([title,n,u])=>'<div class="box"><small>'+title+'</small><span class="big">'+n+'</span><small>'+u+'</small></div>').join("");
+ $("bidComparison").innerHTML=table(["Allowance","Domestic tools $bn","Premium $bn","FX displaced $bn","Iraqi machinery","GDP $bn","Purchases per person $"],
+  current.map(r=>[r===q?"<strong>"+r.allowance_pct+"%</strong>":r.allowance_pct+"%",num(total(r,"domestic_capital_bn")),num(total(r,"premium_bn")),num(total(r,"avoided_fx_bn")),f(r.share_pct,1)+"%",f(r.gdp_bn,0),f(r.purchases_usd,0)]));
+ $("bidChange").textContent="Against domestic parity in "+year+", local machinery sourcing changes by "+(q===base?"0":f(q.share_pct-base.share_pct,2))+
+  " percentage points and household purchases by "+signed(q.purchases_usd-base.purchases_usd,0)+" per person. FX displaced excludes the capital and upkeep bills.";
+ const home=db["domestic-bids"].filter(r=>r.year===year);
+ for(const el of document.querySelectorAll(".bidLabel"))el.textContent=year+" · Reference bids · "+bidReference+"% domestic allowance";
+ const lineTotal=(r,key)=>sum(db["domestic-bids"].filter(t=>t.line===r.line&&t.year<=year),key);
+ $("homeBids").innerHTML=table(["Order","Cost ratio","New investment","Local to date IQD bn","FX to date $m","Delivered $bn","Water million m³"],
+  home.map(r=>[esc(r.line)+"<small>"+esc(r.area)+"</small>",f(r.ratio,3),esc(r.decision),num(lineTotal(r,"local_iqd_bn")),num(lineTotal(r,"fx_usd_m")),num(r.filled_bn),num(r.water_mm3)]));
+ const plan=comparisons.find(r=>r.year===year&&r.case==="Reference bids"&&r.allowance_pct===bidReference);
+ $("waterNote").textContent="The farms use "+f(plan.farm_water_mm3)+" million m³ from an allocation of "+f(plan.water_allocation_mm3)+" million m³ within delivered irrigation water.";
+ quotes();
+}
+function quotes(){
+ const query=$("bidSearch").value.trim().toLowerCase(),decision=$("bidFilter").value;
+ const lines=db["competitive-exports"].filter(r=>r.year===year&&(!decision||r.decision===decision)&&
+  [r.product,r.group,r.area,r.resource].some(v=>v.toLowerCase().includes(query)));
+ const choice=$("productQuote"),prior=choice.value;
+ choice.replaceChildren(...lines.map(r=>new Option(r.product,r.product)));
+ if(lines.some(r=>r.product===prior))choice.value=prior;
+ choice.disabled=!lines.length;
+ $("foreignBids").innerHTML=!lines.length?"<p>No matching bids for this year.</p>":
+  table(["Market","Opening ratio","New investment","Local IQD bn","FX $m","Sales $bn","Net FX $bn"],
+   lines.map(r=>[esc(r.product),r.commissioning_ratio?f(r.commissioning_ratio,3):"—",esc(r.decision),num(r.local_iqd_bn),num(r.fx_usd_m),num(r.sales_bn),f(r.net_fx_bn)]));
+ const r=lines.find(r=>r.product===choice.value);
+ $("bidRegion").textContent=r?r.area+" · "+r.group:"";
+ $("proof").textContent=r?r.evidence:"";
+ $("terms").hidden=!r;
+ if(r)$("terms").textContent="Proposed opening in "+r.due_year+". "+(r.commissioning_ratio?"The quote is "+f(100*r.commissioning_ratio,1)+"% of the rival's delivered cost. ":"No active quote. ")+
+   "The model assigns "+f(r.capital_bn)+" billion USD to this market in "+year+".";
+}
+$("conditions").onchange=$("allowance").onchange=competition;
+$("productQuote").onchange=$("bidFilter").onchange=$("bidSearch").oninput=quotes;
+$("downloadBidCases").onclick=()=>csv(db.competition,"competition");
+$("downloadHome").onclick=()=>csv(db["domestic-bids"],"domestic-bids");
+$("downloadForeign").onclick=()=>csv(db["competitive-exports"],"competitive-exports");
+
 function render(){
  const r=annual.find(a=>a.year===year);
  $("year").value=year;$("prev").disabled=year===years[0];$("next").disabled=year===years.at(-1);
@@ -397,6 +476,7 @@ function render(){
   b.setAttribute("aria-pressed",b.dataset.tab===tab);$(b.dataset.tab).hidden=b.dataset.tab!==tab;
  }
  if(tab==="demand"){demand();return}
+ if(tab==="competition"){competition();return}
  if(tab==="visits"){visits();return}
  if(tab==="timing"){timing();return}
  $("metrics").innerHTML=[

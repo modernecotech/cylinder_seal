@@ -13,7 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
-from . import external, free_city, outward, prosperity, sourcing, visitors
+from . import competition, external, free_city, outward, prosperity, sourcing, visitors
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -51,6 +51,7 @@ class Policy:
     utility_bids: bool = False
     front_load: dict | None = None
     service_push: dict | None = None
+    competition: dict | None = None
     preopening_priority: float | None = None
     choice_iqd: int = 20000
     imports: str = "transition"
@@ -107,6 +108,10 @@ class Policy:
         sourcing.validate(self.sourcing)
         prosperity.validate(self.prosperity)
         visitors.validate(self.service_push)
+        competition.validate(self.competition)
+        if self.competition:
+            require(self.net_priority and self.sourcing and self.task_profile,
+                    "competitive bids need sourcing, staffed capacity and ranked investment")
         if self.service_push:
             require(self.net_priority and self.task_profile, "services need ranked bids and staffed capacity")
         outward.validate(self.outward)
@@ -250,7 +255,8 @@ class Settlement:
             self.production = Production(policy)
             self.contracts = PublicServices()
         self.supplier_sales = 0
-        self.sourcing = sourcing.Sourcing(policy.sourcing) if policy.sourcing else None
+        self.competition = competition.Competition(policy.competition) if policy.competition else None
+        self.sourcing = sourcing.Sourcing(policy.sourcing, self.competition) if policy.sourcing else None
         self.city = free_city.City(policy.free_city) if policy.free_city else None
         self.industry = external.IndustrialCredit(policy.industry) if policy.industry else None
         self.factory_open = False
@@ -374,7 +380,6 @@ class Settlement:
         """Settle 12 months before advancing any construction or export queue."""
         t, p = self.t, self.p
         if self.production:
-            self.production.operate(self)
             self.contracts.open(self)
             self.operating_cost = self.production.cost / 12
             self.operating_fx = self.production.imports / 12
@@ -1140,6 +1145,7 @@ class Settlement:
                 kit=kit,
                 unfunded=min(wanted, funds) - other - displacement,
                 foreign_cash=available - cleared - foreign - other * kit - partner_fx,
+                water=physics["farm_mm3"],
             )
             other += added
             idle -= r["source_saved_m"] + added * (1 - kit)
@@ -1325,7 +1331,8 @@ class Settlement:
         if self.production:
             self.contracts.close(y)
         self.issuer.close_year(
-            y["tooling_bn"] - y["plant_paid_bn"], y["domestic_capacity_bn"], uses
+            y["tooling_bn"] - y["plant_paid_bn"] - y.get("dedicated_bn", 0),
+            y["domestic_capacity_bn"], uses
         )
         if self.portfolio:
             self.portfolio.observe(activities, y["automation_bn"])

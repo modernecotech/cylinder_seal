@@ -1,0 +1,361 @@
+year,line,area,resource,channel,parent,ratio,decision,requested_bn,open_bn,filled_bn,saved_fx_bn,water_mm3,capital_bn,premium_bn,installed_next_bn,due_year,local_iqd_bn,fx_usd_m
+2027,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",1.001842,Budget committed,1.716277,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,1.011842,Budget committed,1.973592,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,1.024641,Budget committed,1.029766,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Business software and support,Baghdad,,household,AI & software products,1.070921,Budget committed,1.029766,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.08323,Budget committed,1.029766,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,1.115835,Budget committed,1.716277,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.131189,Budget committed,1.716277,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.141842,Budget committed,1.480194,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.144641,Budget committed,1.373022,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.161842,Budget committed,2.220291,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.221842,Above allowance,1.973592,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.224641,Above allowance,1.029766,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.364826,Above allowance,1.480194,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.434641,Above allowance,0.686511,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2027,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.780249,Above allowance,0.740097,0,0.0,0.0,0.0,0.0,0,0,2028,0,0
+2028,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",1.002374,Budget committed,1.545508,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,1.012374,Budget committed,2.116512,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,1.025741,Budget committed,0.927305,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Business software and support,Baghdad,,household,AI & software products,1.070112,Budget committed,0.927305,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.081822,Budget committed,0.927305,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,1.11705,Budget committed,1.545508,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.130884,Budget committed,1.545508,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.142374,Budget committed,1.587384,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.145741,Budget committed,1.236407,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.162374,Budget committed,2.381076,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.222374,Above allowance,2.116512,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.225741,Above allowance,0.927305,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.36682,Above allowance,1.587384,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.435741,Above allowance,0.618203,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2028,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.781788,Above allowance,0.793692,0.0,0.0,0.0,0.0,0.0,0,0,2029,0,0
+2029,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.963975,Budget committed,1.536917,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.973975,Budget committed,2.538797,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.990684,Budget committed,0.92215,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,1.04047,Budget committed,1.536917,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Business software and support,Baghdad,,household,AI & software products,1.050535,Budget committed,0.92215,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.06837,Budget committed,0.92215,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.103975,Budget committed,1.904098,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.110684,Budget committed,1.229533,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.114683,Budget committed,1.536917,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.123975,Budget committed,2.856147,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.183975,Budget committed,2.538797,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.190684,Budget committed,0.92215,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.265152,Above allowance,1.904098,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.400684,Above allowance,0.614767,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2029,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.702553,Above allowance,0.952049,0.0,0.0,0.0,0.0,0.0,0,0,2030,0,0
+2030,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.960639,Budget committed,1.579351,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.970639,Budget committed,2.988413,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.98785,Budget committed,0.94761,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,1.034006,Budget committed,1.579351,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Business software and support,Baghdad,,household,AI & software products,1.047586,Budget committed,0.94761,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.065326,Budget committed,0.94761,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.100639,Budget committed,2.24131,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.10785,Budget committed,1.26348,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.112588,Budget committed,1.579351,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.120639,Budget committed,3.361965,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.180639,Budget committed,2.988413,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.18785,Budget committed,0.94761,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.25696,Above allowance,2.24131,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.39785,Above allowance,0.63174,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2030,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.696086,Above allowance,1.120655,0.0,0.0,0.0,0.0,0.0,0,0,2031,0,0
+2031,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.94053,At or below parity,1.532159,0.0,0.0,0.0,0.0,2.161563,0,1.532159,2032,1562.576044,959.580992
+2031,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.95053,At or below parity,5.711225,0.0,0.0,0.0,0.0,8.143037,0,5.711225,2032,5886.53526,3614.932768
+2031,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.968982,At or below parity,0.919295,0.0,0.0,0.0,0.0,1.336172,0,0.919295,2032,965.90776,593.165837
+2031,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.99418,At or below parity,1.532159,0.0,0.0,0.0,0.0,2.284864,0,1.532159,2032,1651.709651,1014.318114
+2031,Business software and support,Baghdad,,household,AI & software products,1.036532,Domestic allowance,0.919295,0.0,0.0,0.0,0.0,1.429318,0.050375,0.919295,2032,1033.242693,634.51635
+2031,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.056941,Domestic allowance,0.919295,0.0,0.0,0.0,0.0,1.457462,0.078518,0.919295,2032,1053.587179,647.009939
+2031,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.08053,Domestic allowance,4.283419,0.0,0.0,0.0,0.0,5.725393,0.426704,3.53246,2032,4138.8403,2541.669889
+2031,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.088982,Budget committed,1.225727,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.10053,Budget committed,6.425128,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.103518,Budget committed,1.532159,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.16053,Budget committed,5.711225,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.168982,Budget committed,0.919295,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.204507,Above allowance,4.283419,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.378982,Above allowance,0.612864,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2031,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.655208,Above allowance,2.141709,0.0,0.0,0.0,0.0,0.0,0,0,2032,0,0
+2032,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.930096,No uncovered order,1.517231,1.532159,1.514974,1.257429,0.0,0.0,0,0,2033,0,0
+2032,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.940096,At or below parity,6.931469,5.711225,5.711225,4.740317,0.0,1.72072,0,1.220244,2033,1491.173075,573.664029
+2032,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.959107,No uncovered order,0.910338,0.919295,0.908985,0.754457,145.437546,0.0,0,0,2033,0,0
+2032,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.973682,No uncovered order,1.517231,1.532159,1.514974,1.257429,0.0,0.0,0,0,2033,0,0
+2032,Business software and support,Baghdad,,household,AI & software products,1.027239,No uncovered order,0.910338,0.919295,0.908985,0.754457,0.0,0.0,0,0,2033,0,0
+2032,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.047409,No uncovered order,0.910338,0.919295,0.908985,0.754457,0.0,0.0,0,0,2033,0,0
+2032,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.070096,Domestic allowance,5.198602,3.53246,3.53246,2.931941,0.0,2.674399,0.175186,1.666142,2033,2317.629504,891.607219
+2032,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.079107,Domestic allowance,1.213785,0.0,0.0,0.0,0.0,1.964705,0.144028,1.213785,2033,1702.609995,655.005194
+2032,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.090096,Domestic allowance,7.797903,0.0,0.0,0.0,0.0,12.750699,1.053845,7.797903,2033,11049.733109,4250.904552
+2032,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.096748,Domestic allowance,1.517231,0.0,0.0,0.0,0.0,2.496031,0.220184,1.517231,2033,2163.055613,832.141633
+2032,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.150096,Domestic allowance,6.931469,0.0,0.0,0.0,0.0,11.957787,1.560584,6.931469,2033,10362.596852,3986.558742
+2032,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.159107,Domestic allowance,0.910338,0.0,0.0,0.0,0.0,0.317214,0.043543,0.182447,2033,274.896824,105.754605
+2032,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.177801,Domestic allowance,5.198602,0.0,0.0,0.0,0.0,8.789061,1.326798,4.974842,2033,7616.584651,2930.1499
+2032,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.369107,Above allowance,0.606892,0.0,0.0,0.0,0.0,0.0,0,0,2033,0,0
+2032,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.633562,Above allowance,2.599301,0.0,0.0,0.0,0.0,0.0,0,0,2033,0,0
+2033,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.842872,No uncovered order,1.520001,1.532159,1.517136,1.259223,0.0,0.0,0,0,2034,0,0
+2033,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.866837,At or below parity,8.347736,6.931469,6.931469,5.753119,0.0,1.841508,0,1.416267,2034,1841.552097,424.929466
+2033,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.869875,No uncovered order,0.912001,0.919295,0.910281,0.755534,145.645033,0.0,0,0,2034,0,0
+2033,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.870117,No uncovered order,1.520001,1.532159,1.517136,1.259223,0.0,0.0,0,0,2034,0,0
+2033,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,1.008393,Domestic allowance,6.260802,5.198602,5.198602,4.314839,0.0,1.606673,0.013373,1.0622,2034,1606.711167,370.741029
+2033,Business software and support,Baghdad,,household,AI & software products,1.020769,No uncovered order,0.912001,0.919295,0.910281,0.755534,0.0,0.0,0,0,2034,0,0
+2033,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.040223,No uncovered order,0.912001,0.919295,0.910281,0.755534,0.0,0.0,0,0,2034,0,0
+2033,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.069756,Water committed,1.216001,1.213785,1.208622,1.003156,410.931454,0.0,0,0,2034,0,0
+2033,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.082753,Domestic allowance,9.391202,7.797903,7.797903,6.472259,0.0,2.587726,0.197776,1.5933,2034,2587.788047,597.119895
+2033,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.0915,Domestic allowance,1.520001,1.517231,1.510777,1.253945,0.0,0.004536,0.00038,0.00277,2034,4.535821,1.046619
+2033,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.142753,Domestic allowance,8.347736,6.931469,6.931469,5.753119,0.0,2.427665,0.303265,1.416267,2034,2427.723093,560.185661
+2033,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.149756,Water committed,0.912001,0.182447,0.131715,0.109324,115.909543,0.0,0,0,2034,0,0
+2033,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.160884,Domestic allowance,6.260802,4.974842,4.974842,4.129119,0.0,2.239275,0.310335,1.28596,2034,2239.328261,516.714441
+2033,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.359756,Above allowance,0.608,0.0,0.0,0.0,0.0,0.0,0,0,2034,0,0
+2033,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.620214,Above allowance,3.130401,0.0,0.0,0.0,0.0,0.0,0,0,2034,0,0
+2034,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.841644,At or below parity,1.784474,1.532159,1.532159,1.271692,0.0,0.318538,0,0.252314,2035,329.442103,65.121309
+2034,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.865066,At or below parity,9.189147,8.347736,8.347736,6.928621,0.0,1.091815,0,0.841412,2035,1129.188586,223.208381
+2034,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.866917,Water committed,1.070684,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2035,0,0
+2034,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.868523,At or below parity,1.784474,1.532159,1.532159,1.271692,0.0,0.328711,0,0.252314,2035,339.963324,67.201054
+2034,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.987252,Water committed,1.427579,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2035,0,0
+2034,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.995066,At or below parity,6.891861,6.260802,6.260802,5.196465,0.0,0.941918,0,0.631059,2035,974.160238,192.563698
+2034,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.015066,Domestic allowance,10.337791,9.391202,9.391202,7.794698,0.0,1.441274,0.021392,0.946588,2035,1490.61008,294.651103
+2034,Business software and support,Baghdad,,household,AI & software products,1.017262,Domestic allowance,1.070684,0.919295,0.919295,0.763015,0.0,0.231003,0.00392,0.151389,2035,238.910296,47.225752
+2034,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.035038,Domestic allowance,1.070684,0.919295,0.919295,0.763015,0.0,0.235039,0.007956,0.151389,2035,243.085,48.050972
+2034,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.049072,Domestic allowance,1.784474,1.520001,1.520001,1.261601,0.0,0.416176,0.019467,0.264472,2035,430.421612,85.082078
+2034,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.075066,Domestic allowance,9.189147,8.347736,8.347736,6.928621,0.0,1.35686,0.094742,0.841412,2035,1403.305999,277.393576
+2034,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.135213,Water committed,1.070684,0.182447,0.128528,0.106679,113.10501,0.0,0,0,2035,0,0
+2034,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.144063,Domestic allowance,6.891861,6.260802,6.260802,5.196465,0.0,1.082957,0.136368,0.631059,2035,1120.026937,221.397384
+2034,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.356767,Above allowance,0.713789,0.0,0.0,0.0,0.0,0.0,0,0,2035,0,0
+2034,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.619298,Above allowance,3.44593,0.0,0.0,0.0,0.0,0.0,0,0,2035,0,0
+2035,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.85068,At or below parity,1.811384,1.784474,1.778874,1.476465,0.0,0.034338,0,0.02691,2036,38.499353,4.722923
+2035,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.856694,At or below parity,10.052641,9.189147,9.189147,7.626992,0.0,1.109625,0,0.863494,2036,1244.104579,152.620995
+2035,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.874803,Water committed,1.08683,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2036,0,0
+2035,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.878297,At or below parity,1.811384,1.784474,1.778874,1.476465,0.0,0.035453,0,0.02691,2036,39.749231,4.876252
+2035,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.986694,At or below parity,7.539481,6.891861,6.891861,5.720244,0.0,0.958504,0,0.64762,2036,1074.669543,131.835489
+2035,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.995473,Water committed,1.449107,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2036,0,0
+2035,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.006694,Domestic allowance,11.309221,10.337791,10.337791,8.580366,0.0,1.466899,0.009754,0.971431,2036,1644.679185,201.761635
+2035,Business software and support,Baghdad,,household,AI & software products,1.013756,Domestic allowance,1.08683,1.070684,1.067324,0.885879,0.0,0.024552,0.000333,0.016146,2036,27.527822,3.376986
+2035,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.029708,Domestic allowance,1.08683,1.070684,1.067324,0.885879,0.0,0.024939,0.000719,0.016146,2036,27.960987,3.430125
+2035,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.05151,Domestic allowance,1.811384,1.784474,1.778874,1.476465,0.0,0.042444,0.002079,0.02691,2036,47.588347,5.837918
+2035,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.066694,Domestic allowance,10.052641,9.189147,9.189147,7.626992,0.0,1.381625,0.086384,0.863494,2036,1549.070044,190.032748
+2035,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.133888,Water committed,1.08683,0.182447,0.128508,0.106662,113.086995,0.0,0,0,2036,0,0
+2035,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.139995,Domestic allowance,7.539481,6.891861,6.891861,5.720244,0.0,1.107426,0.135996,0.64762,2036,1241.640104,152.318665
+2035,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.353492,Above allowance,0.724553,0.0,0.0,0.0,0.0,0.0,0,0,2036,0,0
+2035,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.618099,Above allowance,3.76974,0.0,0.0,0.0,0.0,0.0,0,0,2036,0,0
+2036,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.838989,At or below parity,1.883552,1.811384,1.807645,1.500346,0.0,0.090822,0,0.072168,2037,106.345482,9.018228
+2036,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.854425,At or below parity,11.328921,10.052641,10.052641,8.343692,0.0,1.635729,0,1.27628,2037,1915.30141,162.419922
+2036,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.864809,At or below parity,1.883552,1.811384,1.807645,1.500346,0.0,0.093617,0,0.072168,2037,109.618243,9.295762
+2036,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.872639,Water committed,1.130131,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2037,0,0
+2036,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.984425,At or below parity,8.496691,7.539481,7.539481,6.257769,0.0,1.413452,0,0.95721,2037,1655.034524,140.348969
+2036,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.993298,Water committed,1.506841,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2037,0,0
+2036,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.004425,Domestic allowance,12.745036,11.309221,11.309221,9.386654,0.0,2.163253,0.009531,1.435815,2037,2532.988354,214.800537
+2036,Business software and support,Baghdad,,household,AI & software products,1.010244,Domestic allowance,1.130131,1.08683,1.084587,0.900207,0.0,0.065617,0.000665,0.043301,2037,76.831612,6.515415
+2036,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.024428,Domestic allowance,1.130131,1.08683,1.084587,0.900207,0.0,0.066538,0.001587,0.043301,2037,77.910372,6.606896
+2036,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.043261,Domestic allowance,1.883552,1.811384,1.807645,1.500346,0.0,0.112935,0.004683,0.072168,2037,132.237754,11.213925
+2036,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.064425,Domestic allowance,11.328921,10.052641,10.052641,8.343692,0.0,2.037757,0.123337,1.27628,2037,2386.042722,202.339366
+2036,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.130847,Water committed,1.130131,0.182447,0.128489,0.106645,113.069917,0.0,0,0,2037,0,0
+2036,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.138376,Domestic allowance,8.496691,7.539481,7.539481,6.257769,0.0,1.634497,0.198682,0.95721,2037,1913.858649,162.297574
+2036,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.350307,Above allowance,0.753421,0.0,0.0,0.0,0.0,0.0,0,0,2037,0,0
+2036,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.616974,Above allowance,4.248345,0.0,0.0,0.0,0.0,0.0,0,0,2037,0,0
+2037,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.838982,At or below parity,1.957188,1.883552,1.88059,1.56089,0.0,0.092669,0,0.073636,2038,108.921763,8.88313
+2037,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.854771,At or below parity,12.512044,11.328921,11.328921,9.403005,0.0,1.516948,0,1.183123,2038,1782.996112,145.412507
+2037,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.864489,At or below parity,1.957188,1.883552,1.88059,1.56089,0.0,0.095486,0,0.073636,2038,112.233168,9.153192
+2037,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.872092,Water committed,1.174313,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2038,0,0
+2037,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.984771,At or below parity,9.384033,8.496691,8.496691,7.052253,0.0,1.310743,0,0.887342,2038,1540.625747,125.645956
+2037,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.992726,Water committed,1.56575,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2038,0,0
+2037,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.004771,Domestic allowance,14.076049,12.745036,12.745036,10.57838,0.0,2.006044,0.009525,1.331013,2038,2357.872158,192.296606
+2037,Business software and support,Baghdad,,household,AI & software products,1.006741,Domestic allowance,1.174313,1.130131,1.128354,0.936534,0.0,0.066719,0.000447,0.044182,2038,78.420754,6.395616
+2037,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.019152,Domestic allowance,1.174313,1.130131,1.128354,0.936534,0.0,0.067542,0.001269,0.044182,2038,79.387542,6.474462
+2037,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.041128,Domestic allowance,1.957188,1.883552,1.88059,1.56089,0.0,0.114997,0.004543,0.073636,2038,135.165599,11.02345
+2037,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.064771,Domestic allowance,12.512044,11.328921,11.328921,9.403005,0.0,1.889632,0.114948,1.183123,2038,2221.042464,181.137441
+2037,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.128072,Water committed,1.174313,0.182447,0.128488,0.106645,113.069433,0.0,0,0,2038,0,0
+2037,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.137482,Domestic allowance,9.384033,8.496691,8.496691,7.052253,0.0,1.514004,0.182991,0.887342,2038,1779.535671,145.13029
+2037,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.347167,Above allowance,0.782875,0.0,0.0,0.0,0.0,0.0,0,0,2038,0,0
+2037,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.615923,Above allowance,4.692016,0.0,0.0,0.0,0.0,0.0,0,0,2038,0,0
+2038,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.837138,At or below parity,2.035516,1.957188,1.953991,1.621812,0.0,0.098357,0,0.078328,2039,115.868166,9.227311
+2038,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.851572,At or below parity,13.697636,12.512044,12.512044,10.384996,0.0,1.514425,0,1.185592,2039,1784.053953,142.075438
+2038,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.862167,At or below parity,2.035516,1.957188,1.953991,1.621812,0.0,0.101297,0,0.078328,2039,119.332388,9.503189
+2038,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.871549,Water committed,1.221309,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2039,0,0
+2038,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.981572,At or below parity,10.273227,9.384033,9.384033,7.788747,0.0,1.309211,0,0.889194,2039,1542.304221,122.823386
+2038,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.992159,Water committed,1.628412,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2039,0,0
+2038,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",1.001572,Domestic allowance,15.40984,14.076049,14.076049,11.683121,0.0,2.003831,0.003145,1.333791,2039,2360.594122,187.988958
+2038,Business software and support,Baghdad,,household,AI & software products,1.003261,Domestic allowance,1.221309,1.174313,1.172394,0.973087,0.0,0.070725,0.00023,0.046997,2039,83.316718,6.635034
+2038,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.013883,Domestic allowance,1.221309,1.174313,1.172394,0.973087,0.0,0.071474,0.000979,0.046997,2039,84.198837,6.705283
+2038,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.038089,Domestic allowance,2.035516,1.957188,1.953991,1.621812,0.0,0.121967,0.004475,0.078328,2039,143.681743,11.442281
+2038,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.061572,Domestic allowance,13.697636,12.512044,12.512044,10.384996,0.0,1.887886,0.109499,1.185592,2039,2224.006659,177.111639
+2038,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.125423,Water committed,1.221309,0.182447,0.12849,0.106647,113.071288,0.0,0,0,2039,0,0
+2038,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.135911,Domestic allowance,10.273227,9.384033,9.384033,7.788747,0.0,1.515067,0.181277,0.889194,2039,1784.811201,142.135743
+2038,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.344176,Above allowance,0.814206,0.0,0.0,0.0,0.0,0.0,0,0,2039,0,0
+2038,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.615094,Above allowance,5.136613,0.0,0.0,0.0,0.0,0.0,0,0,2039,0,0
+2039,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.835431,At or below parity,2.127507,2.035516,2.03267,1.687116,0.0,0.115278,0,0.091991,2040,135.896982,10.742229
+2039,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.849151,At or below parity,15.039482,13.697636,13.697636,11.369037,0.0,1.709146,0,1.341847,2040,2014.842413,159.266962
+2039,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.859959,At or below parity,2.127507,2.035516,2.03267,1.687116,0.0,0.118663,0,0.091991,2040,139.886857,11.057617
+2039,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.870881,Water committed,1.276504,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2040,0,0
+2039,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.979151,At or below parity,11.279612,10.273227,10.273227,8.526778,0.0,1.478104,0,1.006385,2040,1742.477142,137.737343
+2039,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.991468,Water committed,1.702005,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2040,0,0
+2039,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.999151,At or below parity,16.919417,15.40984,15.40984,12.790167,0.0,2.262444,0,1.509577,2040,2667.103097,210.82612
+2039,Business software and support,Baghdad,,household,AI & software products,0.999766,At or below parity,1.276504,1.221309,1.219602,1.012269,0.0,0.082773,0,0.055195,2040,97.577317,7.71318
+2039,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.008608,Domestic allowance,1.276504,1.221309,1.219602,1.012269,0.0,0.083505,0.000713,0.055195,2040,98.440351,7.7814
+2039,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.035112,Domestic allowance,2.127507,2.035516,2.03267,1.687116,0.0,0.142832,0.004845,0.091991,2040,168.37851,13.309792
+2039,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.059151,Domestic allowance,15.039482,13.697636,13.697636,11.369037,0.0,2.131827,0.119057,1.341847,2040,2513.124667,198.654609
+2039,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.122682,Water committed,1.276504,0.182447,0.128497,0.106652,113.077021,0.0,0,0,2040,0,0
+2039,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.134408,Domestic allowance,11.279612,10.273227,10.273227,8.526778,0.0,1.712476,0.202899,1.006385,2040,2018.76874,159.577326
+2039,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.341098,Above allowance,0.851003,0.0,0.0,0.0,0.0,0.0,0,0,2040,0,0
+2039,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.614133,Above allowance,5.639806,0.0,0.0,0.0,0.0,0.0,0,0,2040,0,0
+2040,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.834016,At or below parity,2.30244,2.127507,2.125208,1.763923,0.0,0.218845,0,0.174933,2041,256.581713,21.474803
+2040,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.847587,At or below parity,17.363658,15.039482,15.039482,12.48277,0.0,2.954914,0,2.324176,2041,3464.441535,289.959088
+2040,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.858088,At or below parity,2.30244,2.127507,2.125208,1.763923,0.0,0.225162,0,0.174933,2041,263.987539,22.094639
+2040,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.870435,Water committed,1.381464,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2041,0,0
+2040,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.977587,At or below parity,13.022744,11.279612,11.279612,9.362078,0.0,2.556096,0,1.743132,2041,2996.854084,250.823998
+2040,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.990996,Water committed,1.841952,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2041,0,0
+2040,Business software and support,Baghdad,,household,AI & software products,0.996273,At or below parity,1.381464,1.276504,1.275125,1.058354,0.0,0.156853,0,0.10496,2041,183.899613,15.391619
+2040,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.997587,At or below parity,19.534116,16.919417,16.919417,14.043116,0.0,3.912586,0,2.614698,2041,4587.247957,383.933232
+2040,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",1.003333,Domestic allowance,1.381464,1.276504,1.275125,1.058354,0.0,0.157964,0.000525,0.10496,2041,185.202889,15.500698
+2040,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.032284,Domestic allowance,2.30244,2.127507,2.125208,1.763923,0.0,0.270871,0.008471,0.174933,2041,317.578248,26.579955
+2040,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.057587,Domestic allowance,17.363658,15.039482,15.039482,12.48277,0.0,3.68703,0.200765,2.324176,2041,4322.798622,361.799942
+2040,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.119995,Water committed,1.381464,0.182447,0.128513,0.106666,113.091238,0.0,0,0,2041,0,0
+2040,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.13315,Domestic allowance,13.022744,11.279612,11.279612,9.362078,0.0,2.962845,0.348147,1.743132,2041,3473.740106,290.737339
+2040,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.338048,Above allowance,0.920976,0.0,0.0,0.0,0.0,0.0,0,0,2041,0,0
+2040,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.613208,Above allowance,6.511372,0.0,0.0,0.0,0.0,0.0,0,0,2041,0,0
+2041,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.834831,At or below parity,2.514161,2.30244,2.302211,1.910835,0.0,0.265127,0,0.211721,2042,311.882036,25.217573
+2041,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.849381,At or below parity,19.659269,17.363658,17.363658,14.411837,0.0,2.924773,0,2.295611,2042,3440.558226,278.190206
+2041,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.858724,At or below parity,2.514161,2.30244,2.302211,1.910835,0.0,0.272715,0,0.211721,2042,320.808084,25.939299
+2041,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.871749,Water committed,1.508496,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2042,0,0
+2041,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.979381,At or below parity,14.744452,13.022744,13.022744,10.808877,0.0,2.529313,0,1.721708,2042,2975.358398,240.575951
+2041,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.992267,Water committed,2.011329,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2042,0,0
+2041,Business software and support,Baghdad,,household,AI & software products,0.992779,At or below parity,1.508496,1.381464,1.381327,1.146501,0.0,0.189173,0,0.127033,2042,222.533695,17.993212
+2041,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.998059,At or below parity,1.508496,1.381464,1.381327,1.146501,0.0,0.190179,0,0.127033,2042,223.717104,18.088898
+2041,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.999381,At or below parity,22.116678,19.534116,19.534116,16.213316,0.0,3.871447,0,2.582562,2042,4554.177535,368.233148
+2041,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.03057,Domestic allowance,2.514161,2.30244,2.302211,1.910835,0.0,0.32729,0.009708,0.211721,2042,385.007501,31.130215
+2041,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.059381,Domestic allowance,19.659269,17.363658,17.363658,14.411837,0.0,3.647891,0.204475,2.295611,2042,4291.197642,346.969613
+2041,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.117542,Water committed,1.508496,0.182447,0.128527,0.106678,113.104007,0.0,0,0,2042,0,0
+2041,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.132719,Domestic allowance,14.744452,13.022744,13.022744,10.808877,0.0,2.925317,0.342755,1.721708,2042,3441.19787,278.241925
+2041,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.334985,Above allowance,1.005664,0.0,0.0,0.0,0.0,0.0,0,0,2042,0,0
+2041,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.612267,Above allowance,7.372226,0.0,0.0,0.0,0.0,0.0,0,0,2042,0,0
+2042,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.833638,At or below parity,2.795508,2.514161,2.514161,2.086753,0.0,0.351813,0,0.281348,2043,414.247884,33.160836
+2042,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.846235,At or below parity,22.286836,19.659269,19.659269,16.317194,0.0,3.33531,0,2.627567,2043,3927.213399,314.376205
+2042,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.857089,At or below parity,2.795508,2.514161,2.514161,2.086753,0.0,0.36171,0,0.281348,2043,425.901367,34.093705
+2042,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.873133,Water committed,1.677305,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2043,0,0
+2042,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.976235,At or below parity,16.715127,14.744452,14.744452,12.237895,0.0,2.885764,0,1.970675,2043,3397.888617,272.003382
+2042,Business software and support,Baghdad,,household,AI & software products,0.989285,At or below parity,1.677305,1.508496,1.508496,1.252052,0.0,0.2505,0,0.168809,2043,294.954864,23.611345
+2042,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.992787,At or below parity,1.677305,1.508496,1.508496,1.252052,0.0,0.251386,0,0.168809,2043,295.998873,23.694919
+2042,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.993608,Water committed,2.236407,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2043,0,0
+2042,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.996235,At or below parity,25.072691,22.116678,22.116678,18.356843,0.0,4.417326,0,2.956013,2043,5201.251057,416.363819
+2042,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.027847,Domestic allowance,2.795508,2.514161,2.514161,2.086753,0.0,0.433773,0.011752,0.281348,2043,510.753369,40.886168
+2042,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.056235,Domestic allowance,22.286836,19.659269,19.659269,16.317194,0.0,4.162993,0.221643,2.627567,2043,4901.782623,392.391159
+2042,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.11507,Water committed,1.677305,0.182447,0.12854,0.106689,113.115624,0.0,0,0,2043,0,0
+2042,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.131016,Domestic allowance,16.715127,14.744452,14.744452,12.237895,0.0,3.343297,0.387284,1.970675,2043,3936.618428,315.129084
+2042,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.331886,Above allowance,1.118203,0.0,0.0,0.0,0.0,0.0,0,0,2043,0,0
+2042,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.611281,Above allowance,8.357564,0.0,0.0,0.0,0.0,0.0,0,0,2043,0,0
+2043,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.833155,At or below parity,3.150046,2.795508,2.795508,2.320272,0.0,0.443077,0,0.354538,2044,521.982251,41.552427
+2043,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.844536,At or below parity,25.330927,22.286836,22.286836,18.498074,0.0,3.856265,0,3.044091,2044,4543.004674,361.646146
+2043,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.856243,At or below parity,3.150046,2.795508,2.795508,2.320272,0.0,0.455356,0,0.354538,2044,536.447318,42.703919
+2043,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.874923,Water committed,1.890028,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2044,0,0
+2043,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.974536,At or below parity,18.998196,16.715127,16.715127,13.873556,0.0,3.337397,0,2.283068,2044,3931.734583,312.985956
+2043,Business software and support,Baghdad,,household,AI & software products,0.985785,At or below parity,1.890028,1.677305,1.677305,1.392163,0.0,0.314548,0,0.212723,2044,370.564152,29.49878
+2043,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.987511,At or below parity,1.890028,1.677305,1.677305,1.392163,0.0,0.315099,0,0.212723,2044,371.213022,29.550434
+2043,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.994536,At or below parity,28.497293,25.072691,25.072691,20.810333,0.0,5.108834,0,3.424603,2044,6018.63597,479.11386
+2043,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.99535,Water committed,2.520037,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2044,0,0
+2043,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.025479,Domestic allowance,3.150046,2.795508,2.795508,2.320272,0.0,0.545356,0.01355,0.354538,2044,642.47527,51.144281
+2043,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.054536,Domestic allowance,25.330927,22.286836,22.286836,18.498074,0.0,4.815154,0.249017,3.044091,2044,5672.656226,451.572123
+2043,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.112639,Water committed,1.890028,0.182447,0.12855,0.106697,113.124316,0.0,0,0,2044,0,0
+2043,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.129642,Domestic allowance,18.998196,16.715127,16.715127,13.873556,0.0,3.868574,0.443971,2.283068,2044,4557.50521,362.800462
+2043,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.32877,Above allowance,1.260018,0.0,0.0,0.0,0.0,0.0,0,0,2044,0,0
+2043,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.610264,Above allowance,9.499098,0.0,0.0,0.0,0.0,0.0,0,0,2044,0,0
+2044,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.832315,At or below parity,3.580615,3.150046,3.150046,2.614538,0.0,0.537554,0,0.430569,2045,633.219284,50.462099
+2044,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.842925,At or below parity,28.879178,25.330927,25.330927,21.02467,0.0,4.486364,0,3.548251,2045,5284.776342,421.150956
+2044,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.854981,At or below parity,3.580615,3.150046,3.150046,2.614538,0.0,0.552193,0,0.430569,2045,650.463613,51.836323
+2044,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.876693,Water committed,2.148369,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2045,0,0
+2044,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.972925,At or below parity,21.659384,18.998196,18.998196,15.768502,0.0,3.883704,0,2.661188,2045,4574.865323,364.577189
+2044,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.982239,At or below parity,2.148369,1.890028,1.890028,1.568723,0.0,0.38063,0,0.258342,2045,448.368249,35.731071
+2044,Business software and support,Baghdad,,household,AI & software products,0.982284,At or below parity,2.148369,1.890028,1.890028,1.568723,0.0,0.380647,0,0.258342,2045,448.388828,35.732711
+2044,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.992925,At or below parity,32.489076,28.497293,28.497293,23.652753,0.0,5.94531,0,3.991782,2045,7003.363307,558.107469
+2044,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.997072,Water committed,2.864492,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2045,0,0
+2044,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.022925,Domestic allowance,3.580615,3.150046,3.150046,2.614538,0.0,0.66066,0.014806,0.430569,2045,778.234248,62.018537
+2044,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.052925,Domestic allowance,28.879178,25.330927,25.330927,21.02467,0.0,5.604063,0.281686,3.548251,2045,6601.386024,526.073357
+2044,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.110163,Water committed,2.148369,0.182447,0.128559,0.106704,113.131942,0.0,0,0,2045,0,0
+2044,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.128239,Domestic allowance,21.659384,18.998196,18.998196,15.768502,0.0,4.503686,0.511904,2.661188,2045,5305.181562,422.777075
+2044,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.325604,Above allowance,1.432246,0.0,0.0,0.0,0.0,0.0,0,0,2045,0,0
+2044,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.609185,Above allowance,10.829692,0.0,0.0,0.0,0.0,0.0,0,0,2045,0,0
+2045,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.831134,At or below parity,4.093606,3.580615,3.580615,2.971911,0.0,0.639547,0,0.512991,2046,753.730153,59.754097
+2045,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.841343,At or below parity,33.015415,28.879178,28.879178,23.969718,0.0,5.21999,0,4.136236,2046,6151.959065,487.714017
+2045,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.853325,At or below parity,4.093606,3.580615,3.580615,2.971911,0.0,0.656622,0,0.512991,2046,773.854697,61.349528
+2045,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.878176,Water committed,2.456164,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2046,0,0
+2045,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.971343,At or below parity,24.761561,21.659384,21.659384,17.977289,0.0,4.519917,0,3.102177,2046,5326.896149,422.304812
+2045,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.976967,At or below parity,2.456164,2.148369,2.148369,1.783146,0.0,0.451058,0,0.307795,2046,531.58934,42.143254
+2045,Business software and support,Baghdad,,household,AI & software products,0.978781,At or below parity,2.456164,2.148369,2.148369,1.783146,0.0,0.451895,0,0.307795,2046,532.576045,42.221478
+2045,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.991343,At or below parity,37.142342,32.489076,32.489076,26.965933,0.0,6.919474,0,4.653266,2046,8154.865805,646.500134
+2045,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.99851,Water committed,3.274885,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2046,0,0
+2045,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.020198,Domestic allowance,4.093606,3.580615,3.580615,2.971911,0.0,0.785029,0.015542,0.512991,2046,925.186928,73.34682
+2045,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.051343,Domestic allowance,33.015415,28.879178,28.879178,23.969718,0.0,6.522905,0.31855,4.136236,2046,7687.49382,609.447893
+2045,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.107621,Water committed,2.456164,0.182447,0.128565,0.106709,113.136916,0.0,0,0,2046,0,0
+2045,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.126808,Domestic allowance,24.761561,21.659384,21.659384,17.977289,0.0,5.243339,0.590073,3.102177,2046,6179.47668,489.895554
+2045,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.322409,Above allowance,1.637443,0.0,0.0,0.0,0.0,0.0,0,0,2046,0,0
+2045,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.608064,Above allowance,12.380781,0.0,0.0,0.0,0.0,0.0,0,0,2046,0,0
+2046,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.829762,At or below parity,4.693472,4.093606,4.093606,3.397693,0.0,0.746619,0,0.599866,2047,880.019144,69.681343
+2046,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.839759,At or below parity,37.734684,33.015415,33.015415,27.402794,0.0,5.944577,0,4.71927,2047,7006.70682,554.802413
+2046,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.851476,At or below parity,4.693472,4.093606,4.093606,3.397693,0.0,0.766158,0,0.599866,2047,903.048552,71.504849
+2046,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.879305,Water committed,2.816083,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2047,0,0
+2046,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.969759,At or below parity,28.301013,24.761561,24.761561,20.552096,0.0,5.148626,0,3.539452,2047,6068.541549,480.516965
+2046,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.971701,At or below parity,2.816083,2.456164,2.456164,2.038616,0.0,0.524601,0,0.35992,2047,618.333059,48.960615
+2046,Business software and support,Baghdad,,household,AI & software products,0.975288,At or below parity,2.816083,2.456164,2.456164,2.038616,0.0,0.526538,0,0.35992,2047,620.61525,49.141322
+2046,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.989759,At or below parity,42.45152,37.142342,37.142342,30.828144,0.0,7.882214,0,5.309178,2047,9290.545731,735.640483
+2046,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.999597,Water committed,3.754778,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2047,0,0
+2046,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.017376,Domestic allowance,4.693472,4.093606,4.093606,3.397693,0.0,0.915434,0.015635,0.599866,2047,1078.99681,85.436718
+2046,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.049759,Domestic allowance,37.734684,33.015415,33.015415,27.402794,0.0,7.431147,0.352242,4.71927,2047,8758.885292,693.542747
+2046,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.10506,Water committed,2.816083,0.182447,0.12859,0.106729,113.15887,0.0,0,0,2047,0,0
+2046,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.125442,Domestic allowance,28.301013,24.761561,24.761561,20.552096,0.0,5.975171,0.665992,3.539452,2047,7042.766801,557.657701
+2046,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.319248,Above allowance,1.877389,0.0,0.0,0.0,0.0,0.0,0,0,2047,0,0
+2046,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.607006,Above allowance,14.150507,0.0,0.0,0.0,0.0,0.0,0,0,2047,0,0
+2047,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.828168,At or below parity,5.289255,4.693472,4.693472,3.895582,0.0,0.740113,0,0.595783,2048,873.169126,68.444133
+2047,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.837948,At or below parity,42.827943,37.734684,37.734684,31.319788,0.0,6.401832,0,5.093258,2048,7552.744087,592.028515
+2047,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.849353,At or below parity,5.289255,4.693472,4.693472,3.895582,0.0,0.759045,0,0.595783,2048,895.504979,70.194949
+2047,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.879915,Water committed,3.173553,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2048,0,0
+2047,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.966433,At or below parity,3.173553,2.816083,2.816083,2.337349,0.0,0.518206,0,0.35747,2048,611.368098,47.922628
+2047,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.967948,At or below parity,32.120957,28.301013,28.301013,23.489841,0.0,5.546263,0,3.819944,2048,6543.362173,512.907222
+2047,Business software and support,Baghdad,,household,AI & software products,0.971786,At or below parity,3.173553,2.816083,2.816083,2.337349,0.0,0.521076,0,0.35747,2048,614.754628,48.188084
+2047,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.987948,At or below parity,48.181435,42.45152,42.45152,35.234762,0.0,8.491292,0,5.729915,2048,10017.844207,785.257565
+2047,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,1.000169,Water committed,4.231404,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2048,0,0
+2047,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.014439,Domestic allowance,5.289255,4.693472,4.693472,3.895582,0.0,0.906578,0.012904,0.595783,2048,1069.561627,83.838533
+2047,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.047948,Domestic allowance,42.827943,37.734684,37.734684,31.319788,0.0,8.006208,0.366321,5.093258,2048,9445.552934,740.398008
+2047,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.102378,Water committed,3.173553,0.182447,0.128596,0.106734,113.164288,0.0,0,0,2048,0,0
+2047,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.123939,Domestic allowance,32.120957,28.301013,28.301013,23.489841,0.0,6.440076,0.710161,3.819944,2048,7597.863814,595.565265
+2047,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.316031,Above allowance,2.115702,0.0,0.0,0.0,0.0,0.0,0,0,2048,0,0
+2047,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.605863,Above allowance,16.060478,0.0,0.0,0.0,0.0,0.0,0,0,2048,0,0
+2048,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.825161,At or below parity,5.873104,5.289255,5.289255,4.390082,0.0,0.722654,0,0.583849,2049,853.395166,66.196083
+2048,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.835664,At or below parity,48.251212,42.827943,42.827943,35.547192,0.0,6.798048,0,5.42327,2049,8027.93868,622.710456
+2048,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.84565,At or below parity,5.873104,5.289255,5.289255,4.390082,0.0,0.740597,0,0.583849,2049,874.584366,67.839685
+2048,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.879677,Water committed,3.523862,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2049,0,0
+2048,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.961161,At or below parity,3.523862,3.173553,3.173553,2.634049,0.0,0.505055,0,0.350309,2049,596.429062,46.263758
+2048,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.965664,At or below parity,36.188409,32.120957,32.120957,26.660394,0.0,5.891689,0,4.067452,2049,6957.603118,539.686759
+2048,Business software and support,Baghdad,,household,AI & software products,0.968285,At or below parity,3.523862,3.173553,3.173553,2.634049,0.0,0.508798,0,0.350309,2049,600.849304,46.606627
+2048,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.985664,At or below parity,54.282614,48.181435,48.181435,39.990591,0.0,9.020569,0,6.101179,2049,10652.554472,826.296427
+2048,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.999903,Water committed,4.698483,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2049,0,0
+2048,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.0108,Domestic allowance,5.873104,5.289255,5.289255,4.390082,0.0,0.885231,0.009459,0.583849,2049,1045.386005,81.088412
+2048,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.045664,Domestic allowance,48.251212,42.827943,42.827943,35.547192,0.0,8.506378,0.371473,5.42327,2049,10045.336759,779.195816
+2048,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.099609,Water committed,3.523862,0.182447,0.128606,0.106743,113.173652,0.0,0,0,2049,0,0
+2048,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.122354,Domestic allowance,36.188409,32.120957,32.120957,26.660394,0.0,6.847684,0.746505,4.067452,2049,8086.554416,627.257156
+2048,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.312851,Above allowance,2.349242,0.0,0.0,0.0,0.0,0.0,0,0,2049,0,0
+2048,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.604767,Above allowance,18.094205,0.0,0.0,0.0,0.0,0.0,0,0,2049,0,0
+2049,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.8223,At or below parity,6.546281,5.873104,5.873104,4.874676,0.0,0.83033,0,0.673177,2050,980.795677,75.871295
+2049,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.833338,At or below parity,54.272841,48.251212,48.251212,40.048506,0.0,7.527082,0,6.021629,2050,8891.083886,687.786526
+2049,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.842083,At or below parity,6.546281,5.873104,5.873104,4.874676,0.0,0.850307,0,0.673177,2050,1004.392965,77.696708
+2049,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.878724,Water committed,3.927768,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2050,0,0
+2049,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.955892,At or below parity,3.927768,3.523862,3.523862,2.924806,0.0,0.579136,0,0.403906,2050,684.082694,52.918504
+2049,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.963338,At or below parity,40.704631,36.188409,36.188409,30.03638,0.0,6.525975,0,4.516222,2050,7708.563409,596.310429
+2049,Business software and support,Baghdad,,household,AI & software products,0.964778,At or below parity,3.927768,3.523862,3.523862,2.924806,0.0,0.58452,0,0.403906,2050,690.441995,53.41044
+2049,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.983338,At or below parity,61.056946,54.282614,54.282614,45.05457,0.0,9.992192,0,6.774332,2050,11802.902919,913.035767
+2049,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.998927,Water committed,5.237025,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2050,0,0
+2049,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.007225,Domestic allowance,6.546281,5.873104,5.873104,4.874676,0.0,1.017061,0.007296,0.673177,2050,1201.365642,92.9339
+2049,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.043338,Domestic allowance,54.272841,48.251212,48.251212,40.048506,0.0,9.423895,0.391452,6.021629,2050,11131.623412,861.107677
+2049,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.096674,Water committed,3.927768,0.182447,0.128611,0.106747,113.177453,0.0,0,0,2050,0,0
+2049,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.12067,Domestic allowance,40.704631,36.188409,36.188409,30.03638,0.0,7.591792,0.817459,4.516222,2050,8967.519933,693.69938
+2049,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.309594,Above allowance,2.618512,0.0,0.0,0.0,0.0,0.0,0,0,2050,0,0
+2049,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.603566,Above allowance,20.352315,0.0,0.0,0.0,0.0,0.0,0,0,2050,0,0
+2050,Cooling and appliance repair,Basra,Steel scrap and end-of-life machinery,household,"Cooling, drives & power electronics",0.820752,Beyond horizon,7.332819,6.546281,6.546281,5.433413,0.0,0.0,0,0,2051,0,0
+2050,Pumps and irrigation controls,Maysan,Waste heat and treated water,machines,Environmental technology,0.831402,Beyond horizon,60.969785,54.272841,54.272841,45.046458,0.0,0.0,0,0,2051,0,0
+2050,Insulating glass and interiors,Anbar and Najaf,Silica sands,household,Modular buildings & interiors,0.839965,Beyond horizon,7.332819,6.546281,6.546281,5.433413,0.0,0.0,0,0,2051,0,0
+2050,Dates and cold storage,Basra and Najaf,Dates,household,Branded packaged food,0.87753,Beyond horizon,4.399691,0.919295,0.919295,0.763015,147.087276,0.0,0,0,2051,0,0
+2050,Learning media in local languages,Baghdad and Erbil,,household,"Books, publishing & information",0.950622,Beyond horizon,4.399691,3.927768,3.927768,3.260048,0.0,0.0,0,0,2051,0,0
+2050,Business software and support,Baghdad,,household,AI & software products,0.961263,Beyond horizon,4.399691,3.927768,3.927768,3.260048,0.0,0.0,0,0,2051,0,0
+2050,Food sorting and packing lines,Babil,Dates,machines,Industrial machinery,0.961402,Beyond horizon,45.727338,40.704631,40.704631,33.784844,0.0,0.0,0,0,2051,0,0
+2050,Electrical drives and cooling,Wasit,Steel,machines,"Cooling, drives & power electronics",0.981402,Beyond horizon,68.591008,61.056946,61.056946,50.677266,0.0,0.0,0,0,2051,0,0
+2050,Protected vegetables,Basra and Babil,"Tomatoes, peppers, onions and other vegetables",household,Agricultural technology,0.997712,Beyond horizon,5.866255,1.213785,1.213785,1.007441,412.686786,0.0,0,0,2051,0,0
+2050,Locally designed garments,Mosul and Hilla,"Wool, hair and hides",household,Clothing & footwear,1.0043,Beyond horizon,7.332819,6.546281,6.546281,5.433413,0.0,0.0,0,0,2051,0,0
+2050,Precision machine tools,Baghdad and Mosul,Steel,machines,Engineered components,1.041402,Beyond horizon,60.969785,54.272841,54.272841,45.046458,0.0,0.0,0,0,2051,0,0
+2050,Pulses and flour,Nineveh,"Lentils, chickpeas and other pulses",household,Branded packaged food,1.093634,Beyond horizon,4.399691,0.182447,0.128611,0.106747,113.177907,0.0,0,0,2051,0,0
+2050,Panel assembly and inverters,Wasit,"Photovoltaic glass, cells and modules",machines,Solar cells & panels,1.118978,Beyond horizon,45.727338,40.704631,40.704631,33.784844,0.0,0.0,0,0,2051,0,0
+2050,Irrigated rice,Najaf,Rice and maize,household,Branded packaged food,1.306254,Above allowance,2.933128,0.0,0.0,0.0,0.0,0.0,0,0,2051,0,0
+2050,Advanced processor fabrication,Baghdad,"Wafers, chips and printed circuit assemblies",machines,Microchips & semiconductor packaging,1.602249,Above allowance,22.863669,0.0,0.0,0.0,0.0,0.0,0,0,2051,0,0

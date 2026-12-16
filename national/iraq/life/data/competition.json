@@ -1,0 +1,108 @@
+{
+  "policy": {
+    "allowance_pct": 20,
+    "irrigation_share": 0.02,
+    "factory_first_share": 0,
+    "power_cost": 1,
+    "freight_cost": 1,
+    "rival_price": 1,
+    "screen_exports": true
+  },
+  "profiles": [
+    {
+      "name":"Food and growing systems", "area":"Basra, Babil and Najaf", "resource":"Dates",
+      "test":"Verify water per accepted lot, cold-chain losses and grocery reorders.",
+      "terms":[0.16,1.00,0.09,0.11,0.10,0.08,0.02,0],
+      "products":["Branded packaged food","Agricultural technology","Packaging & reusable containers","Beauty, fragrances & personal care"]
+    },
+    {
+      "name":"Thermal and water equipment", "area":"Basra, Wasit and Maysan", "resource":"Waste heat and treated water",
+      "test":"Meter energy per cooling hour, pump uptime and lifetime service cost in Gulf conditions.",
+      "terms":[0.24,1.03,0.10,0.12,0.02,0.08,0.06,0],
+      "products":["Cooling, drives & power electronics","Environmental technology","Industrial machinery","Rebuilt industrial products","Engineered components","Consumer brands & appliances"]
+    },
+    {
+      "name":"Regional building systems", "area":"Anbar and Najaf", "resource":"Silica sands",
+      "test":"Require tested grade, breakage and a landed bid before regional dispatch.",
+      "terms":[0.25,1.09,0.18,0.24,0.06,0.09,0.08,0],
+      "products":["Modular buildings & interiors","Specialty finished chemical products"]
+    },
+    {
+      "name":"Precision workshops", "area":"Baghdad and Mosul", "resource":"Steel scrap and end-of-life machinery",
+      "test":"Get a calibrated batch accepted and price failure, servicing and parts against incumbents.",
+      "terms":[0.32,1.13,0.07,0.09,0.02,0.04,0.07,0.02],
+      "products":["Robotics & automation","Photonics & industrial sensing","Health products & devices","Assistive technology","Scientific & laboratory instruments","Printed circuits & electronic assemblies","Batteries & storage packs"]
+    },
+    {
+      "name":"Transport manufacturing", "area":"Umm Qasr and Mosul", "resource":"Steel",
+      "test":"Secure certified orders large enough to cover tooling, parts and maintenance abroad.",
+      "terms":[0.44,1.25,0.17,0.15,0.04,0.03,0.07,0],
+      "products":["Road vehicles & mobility","Railways & rolling stock","Shipbuilding & marine equipment"]
+    },
+    {
+      "name":"Licensed complex systems", "area":"Baghdad and Basra", "resource":"Wafers, chips and printed circuit assemblies",
+      "test":"Demonstrate certified yield, rights, reliable utilities and a delivered quote. Separate assembly from complete systems.",
+      "terms":[0.62,1.32,0.09,0.25,0.14,0,0.02,0.02],
+      "products":["Microchips & semiconductor packaging","Civil aviation manufacturing","Commercial space launch services","Orbital research & space travel"]
+    },
+    {
+      "name":"Power and material intensive goods", "area":"Wasit and Hilla", "resource":"Solar, wind and hydropower services",
+      "test":"Bid measured firm power, water treatment and imported materials against an equivalent landed unit.",
+      "terms":[0.47,1.23,0.14,0.32,0.13,0.02,0.06,0],
+      "products":["Solar cells & panels","Textiles & technical fabrics"]
+    },
+    {
+      "name":"Design and craft", "area":"Mosul, Erbil and Hilla", "resource":"Wool, hair and hides",
+      "test":"Require rights clearance, retained retail orders after returns and repeat buyers.",
+      "terms":[0.15,1.02,0.08,0.05,0.02,0.04,0.04,0.04],
+      "products":["Clothing & footwear","Jewellery, craft & luxury products","Toys, musical instruments & sports goods"]
+    },
+    {
+      "name":"Port and corridor services", "area":"Umm Qasr, Baghdad, Baiji and Mosul", "resource":"Bitumen and road materials",
+      "test":"Benchmark door-to-door freight and border time on paid two-way consignments.",
+      "terms":[0.20,1.04,0.06,0.07,0.01,0.01,0.13,0.02],
+      "products":["Logistics & distribution","Aviation, marine & industrial repair","International construction contracting","Engineering & architecture","Rail operations & lifecycle services"]
+    },
+    {
+      "name":"Travel and Iraqi brands", "area":"Baghdad, Najaf, Karbala and regional hosts", "resource":"Dates",
+      "test":"Check nights, licences, visitor access, resident capacity and wholesale reorders.",
+      "terms":[0.13,1.03,0.05,0.06,0.03,0.02,0.07,0.04],
+      "products":["Tourism & hospitality","International retail & franchises","Hospitality management exports","International sport & live events"]
+    },
+    {
+      "name":"Creative exports", "area":"Baghdad and Mosul", "resource":null,
+      "test":"Clear original rights and secure paid renewals from distributors, museums or schools.",
+      "terms":[0.14,1.03,0.02,0.04,0,0,0.01,0.10],
+      "products":["Books, publishing & information","Film, animation & television","Music, visual arts & performance","Games & interactive media"]
+    },
+    {
+      "name":"Compute and connectivity", "area":"Baghdad and Basra", "resource":"Solar, wind and hydropower services",
+      "test":"Compare contracted uptime, cooling, fibre transit, backup and imported hardware per useful compute hour.",
+      "terms":[0.42,1.20,0.02,0.36,0.14,0,0,0.09],
+      "products":["Cloud platforms & simulation","Data centres & compute hosting","International telecommunications","Satellite services & Earth observation"]
+    },
+    {
+      "name":"Knowledge and professional services", "area":"Baghdad, Erbil and university centres", "resource":null,
+      "test":"Check accreditation, renewal income, customer retention and delivery costs in each destination.",
+      "terms":[0.20,1.11,0.02,0.06,0.01,0,0,0.07],
+      "products":["Medical travel","AI & software products","Licensing & industrial IP","Higher education & learning","Finance & insurance services","Professional & business services","Independent research & design labs","Standards, inspection & certification","Legal, translation & arbitration","Remote health services","Carbon, ecosystem & restoration services"]
+    }
+  ],
+  "domestic": [
+    ["Dates and cold storage","household",3,"Branded packaged food","Dates","Basra and Najaf",0.90,0.16],
+    ["Protected vegetables","household",4,"Agricultural technology","Tomatoes, peppers, onions and other vegetables","Basra and Babil",1.02,0.34],
+    ["Pulses and flour","household",3,"Branded packaged food","Lentils, chickpeas and other pulses","Nineveh",1.10,0.88],
+    ["Irrigated rice","household",2,"Branded packaged food","Rice and maize","Najaf",1.31,2.40],
+    ["Insulating glass and interiors","household",5,"Modular buildings & interiors","Silica sands","Anbar and Najaf",0.94,0],
+    ["Locally designed garments","household",5,"Clothing & footwear","Wool, hair and hides","Mosul and Hilla",1.09,0],
+    ["Learning media in local languages","household",3,"Books, publishing & information",null,"Baghdad and Erbil",1.06,0],
+    ["Business software and support","household",3,"AI & software products",null,"Baghdad",1.03,0],
+    ["Cooling and appliance repair","household",5,"Cooling, drives & power electronics","Steel scrap and end-of-life machinery","Basra",0.92,0],
+    ["Pumps and irrigation controls","machines",8,"Environmental technology","Waste heat and treated water","Maysan",0.93,0],
+    ["Food sorting and packing lines","machines",6,"Industrial machinery","Dates","Babil",1.06,0],
+    ["Electrical drives and cooling","machines",9,"Cooling, drives & power electronics","Steel","Wasit",1.08,0],
+    ["Panel assembly and inverters","machines",6,"Solar cells & panels","Photovoltaic glass, cells and modules","Wasit",1.10,0],
+    ["Precision machine tools","machines",8,"Engineered components","Steel","Baghdad and Mosul",1.14,0],
+    ["Advanced processor fabrication","machines",3,"Microchips & semiconductor packaging","Wafers, chips and printed circuit assemblies","Baghdad",1.55,0]
+  ]
+}

@@ -3,6 +3,7 @@
 from collections import defaultdict
 from math import inf
 from .catalogue import PRODUCTS, FORMATS, check, mix, N
+from .competition import delivered
 from .visitors import CHANNELS, TRAVEL, allocate
 
 
@@ -59,7 +60,7 @@ def market(p, s, t, lead, previous, support, signal):
     effective_channels = mix(support * p.channel / 100, channels, s.get("response", 1))
     service = support * p.service / 100
     terms = support * p.terms / 100 if s["terms"] else 0
-    effective = ratio / (1 - p.reaction / 100)
+    effective = delivered(ratio / (1 - p.reaction / 100), s.get("quote"))
     competitive = min(1, max(0, (1.18 - effective) / 0.28))
     effect = p.uplift / 100
     loyalty = max(
@@ -189,6 +190,7 @@ class Trade:
         self.p = p
         self.products = register(proposals)
         self.visitors = None
+        self.screen = False
         self.level = {k: s["initial"] for k, s in self.products.items()}
         self.previous = defaultdict(float)
         self.queue = defaultdict(float)
@@ -263,6 +265,7 @@ class Trade:
         for k, s in self.products.items():
             v = flows[k]
             prior, capacity, forecast = v["sold_bn"], self.level[k], 0
+            prospect = None
             travel = self.visitors and k == TRAVEL
             lag = self.visitors.rule["build_years"] if travel else p.lag
             if t and eligible(p, s) and t + 2026 >= s.get("discovery", 2027):
@@ -282,6 +285,15 @@ class Trade:
                         forecast *= self.visit_factor
                     prior = min(forecast, capacity)
             asks[k] = max(0, forecast - capacity) * s["capital"]
+            if self.screen or "quote" in s:
+                # Test a bid at commissioning against the same-quality foreign offer.
+                # Current contracts keep their operating costs and collection risk.
+                quote = prospect["relative_cost"] if prospect else None
+                v.update(commissioning_ratio=quote, prospective_bn=asks[k], due_year=2026 + t + lag)
+                for field, amount in s.get("quote", {}).items():
+                    v["quote_" + field] = amount
+                if self.screen and quote is not None and quote > 1:
+                    asks[k] = 0
             score[k] = (
                 1 - s["inputs"] - 0.02 * v["channels"] - 0.018 * v["service"] - 0.017 * v["terms"]
             ) / s["capital"]
@@ -295,7 +307,10 @@ class Trade:
                     - selling_cost(prospect, 1, 1)
                 )
                 score[k] = margin / s["capital"]
-                if not v["input_permission"] or not v.get("work_coverage", 1) or margin <= 0:
+                if self.screen:
+                    # Charge the export pool's annual renewal provision on a new line.
+                    score[k] -= 0.05
+                if not v["input_permission"] or not v.get("work_coverage", 1) or score[k] <= 0:
                     asks[k] = 0
             v["net_fx_per_capital"] = score[k] if net_priority and asks[k] else None
             v["requested_bn"] = asks[k]

@@ -10,6 +10,7 @@ from national_statements import annual_accounts, grid, value, replace_tables
 from render_readme import ROOT, table  # also locates the national package
 from investment_timing import publish_timing
 from visitor_economy import publication as visitor_publication
+from competitive_investment import STANDARD, publication as competitive_publication
 from iraq.life import compare, default_terms, replay
 from iraq.life.publish import OPTIONS, TESTS
 from iraq.planning import (
@@ -554,6 +555,7 @@ def publication(run):
     infrastructure, comparison = infrastructure_cases(run)
     timing_files, timing_tables, timing_calendar = publish_timing(run, capital)
     visitor_files, service_table = visitor_publication(run)
+    bid_files, bid_table = competitive_publication()
     outputs = {
         "data/iraq-infrastructure.csv": table(infrastructure),
         "data/iraq-capital.csv": table(capital),
@@ -570,6 +572,7 @@ def publication(run):
     }
     outputs.update(timing_files)
     outputs.update(visitor_files)
+    outputs.update(bid_files)
     # Use the same rounded CSV values in both the HTML and the published downloads.
     data = {
         k: list(csv.DictReader(outputs["data/iraq-" + k + ".csv"].splitlines()))
@@ -578,6 +581,9 @@ def publication(run):
             "capital",
             "early-capital",
             "timing",
+            "competition",
+            "domestic-bids",
+            "competitive-exports",
             "visitor-routes",
             "product-markets",
             "service-comparison",
@@ -590,6 +596,7 @@ def publication(run):
             "export-orders",
         )
     }
+    data["bidAllowance"] = str(STANDARD)
     with (DOCS / "data/iraq-resident-demand.csv").open(newline="", encoding="utf-8") as file:
         data["demand"] = list(csv.DictReader(file))
     cases = list(dict.fromkeys(row["case"] for row in data["demand"]))
@@ -607,6 +614,7 @@ def publication(run):
     front = front_tables(annual, projects, launch, services, capital)
     front.update(timing_tables)
     front["visitor-strategies"] = service_table
+    front["competitive-investment"] = bid_table
     front["rollout-tests"] = scenarios
     front["works-ramp"] = construction_comparison(tests)
     front["construction-cases"] = comparison

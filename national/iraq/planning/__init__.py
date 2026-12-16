@@ -266,7 +266,10 @@ def annual_lines(y, data, launches, packages, policy, catalogue):
     # untargeted stock and unassigned domestic expansion using disclosed weights.
     households = [u for u in data["uses"] if u["payer"] == "household"]
     targeted = fsum(u["targeted_tooling_bn"] for u in households)
-    open_tools = positive(y["tooling_bn"] - targeted)
+    open_tools = positive(y["tooling_bn"] - targeted - y.get("dedicated_bn", 0))
+    for bid in data.get("programme_domestic_bids", []):
+        plan("Domestic supplier bids", bid["line"], bid["capital_bn"], due=bid["due_year"],
+             note=bid["area"] + " · " + bid["decision"], reference=bid["parent"])
     flex = positive(y["home_bn"] - y["tooling_bn"] - y["programmes_bn"])
     for item in households:
         plan("Shortage response", item["category"], item["targeted_tooling_bn"])
@@ -460,6 +463,8 @@ def build(run, *, policy=None, transfer=0):
             "trade",
         )
     }
+    if "programme_domestic_bids" in run:
+        inputs["programme_domestic_bids"] = by_year(run["programme_domestic_bids"])
     for yr in YEARS:
         rows = annual_lines(
             years[yr],

@@ -9,7 +9,9 @@ Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent
 
 **What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
 
-[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [Where Iraq can compete](#where-iraq-can-compete) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+
+**Which investments should Iraq make?** [The competitiveness test](#where-iraq-can-compete) requires new export lines to match a foreign rival’s delivered cost. For domestic supply, Iraq can accept up to **20% more for tooling** when an Iraqi customer has an order. In this scenario the extra flexibility raises the 2050 Iraqi share of ordinary machinery purchases from **67.17% to 92.94%**. The national reference accounts remain available for comparison.
 
 **What could a broader service economy deliver?** The [visitor and export programme](#iraqi-products-and-visitor-routes) tests food, fashion, heritage, digital products and nine ways to visit Iraq. With earlier investment, the gradual programme reaches **11.65 million trips and $8.98bn in travel sales in 2050**. Most of the improvement in household purchases comes from opening up investment across the export economy. A larger tourism build brings visitors sooner but displaces other exports.
 
@@ -462,6 +464,47 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 - **Freight.** Start with short connections from farms to cold rooms, then onward to inland terminals. Put maintenance yards at Umm Qasr and Mosul. Require signed volumes in both directions and compare the whole journey with direct trucking, including handling, delays and spoilage. The regional estimates cover about **2,984 km of road starts and 750 route km of rail starts** across the period. The last planned sections in this run fall due in 2050. Check for overlap with the [World Bank's separate 1,047 km railway modernisation project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth) before tender. Its financing is outside this plan.
 - **Solar made in Iraq.** Start with frames, cable harnesses, enclosures, installation and servicing. Use the Wasit tooling budget from 2031 to laminate modules from purchased cells and test insulation, heat, dust and degradation. Qualify Anbar glass and Iraqi inverter assemblies on field performance. Keep cells and power electronics on the import list until local alternatives pass. The 2028 Nineveh proposal represents about **15.10 MW**. Compare metered output with daytime loads and price grid backup or storage for night shifts. [UNDP describes a local solar installation business in Al-Baaj](https://www.undp.org/iraq/stories/lighting-way-displacement-empowerment).
 - **Desalination made in Iraq.** Compare leak repair and reuse with new coastal capacity. Have Iraqi firms build civil works, pipework and tanks, integrate reverse osmosis units, then qualify Maysan pump assemblies. Budget foreign membranes, instruments and specialist recovery equipment. For the 2028 Basra proposal, start with **3.40m m³** of model capacity. At 90% availability, 15% distribution loss and 4.5 kWh per m³ produced, about **2.34m m³** could reach users and the plant would need **13.78 GWh** before additional constraints. Verify intake, brine disposal, power, tariffs and household water access before replication. [Water assumptions](national/iraq/design.json) · [UNICEF's Basra water programme](https://www.unicef.org/iraq/reports/provision-clean-drinking-water-population-basra-city)
+
+### Where Iraq can compete
+
+**Two decisions for every proposed supplier.** New export capacity must have potential customers, compete on delivered cost when it opens and offer positive net foreign earnings after inputs, distribution and a renewal provision. Domestic tenders compare the installed cost of tools for equivalent output. The tested allowance pays for extra tooling from the same investment budget. It gives foreign buyers no discount and changes no household entitlement.
+
+| Opportunity | Investment to test | Evidence before expanding |
+| --- | --- | --- |
+| Farms and food | Date storage in Basra and Najaf, protected vegetables in Babil, pumps in Maysan, sorting and packing machinery in Babil | Accepted yield per cubic metre, avoided spoilage and grocery reorders. Named crops share at most 2% of water already delivered for irrigation. |
+| Industry and energy | Electrical drives and panel assembly in Wasit, cooling and service in Basra, toolrooms in Baghdad and Mosul | Meter reliable power, test failure rates and compare installed prices including imported parts. Domestic assembly can qualify while complete panels fail the export test. |
+| Geography and services | Test freight and repair contracts along the Umm Qasr–Baghdad–Mosul corridor | Require two-way loads, measured border and port delays and a competitive door-to-door price. A route on a map earns nothing. |
+| Culture, design and digital products | Mosul design and craft, language software, licensed media and games, original architecture and engineering services | Confirm rights, paid orders, distributor costs and renewals. Restoration, public education and research retain their own purposes and budgets. |
+
+![Domestic allowance compared with local machinery sourcing and extra tooling costs](docs/diagrams/iraq-competition.svg)
+
+**Reading the figures.** These cases use the gradual visitor strategy with the same delivered-cost assumptions. Tooling, its included premium and displaced FX cover the 15 domestic lines over 2027–50. FX displaced deducts imported inputs and excludes capital and maintenance. It is already counted in national import savings. Other columns show 2050 results. Monetary amounts are billions of constant 2024 dollars unless marked.
+
+<!-- begin competitive-investment -->
+
+| Domestic allowance | Tooling | Premium | FX displaced | Iraqi machinery | Non-crude exports | GDP | Purchases per person $ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0% | 90.99 | 0 | 480.15 | 67.17% | 1,510.12 | 4,332.63 | 18,805 |
+| 5% | 157.21 | 1.80 | 696.91 | 72.53% | 1,533.42 | 4,461.81 | 19,217 |
+| 10% | 250.36 | 2.58 | 1,201.80 | 80.54% | 1,584.06 | 4,691.79 | 19,980 |
+| 15% | 420.12 | 16.36 | 1,751.56 | 92.93% | 1,632.04 | 4,984.75 | 20,910 |
+| 18% | 421.05 | 16.34 | 1,839.07 | 92.94% | 1,636.03 | 4,996.26 | 20,954 |
+| 20% | 421.05 | 16.34 | 1,839.07 | 92.94% | 1,636.03 | 4,996.26 | 20,954 |
+| 25% | 421.05 | 16.34 | 1,839.07 | 92.94% | 1,636.03 | 4,996.26 | 20,954 |
+
+<!-- end competitive-investment -->
+
+**Why test 20%?** In the reference run, household purchases and machinery sourcing level off from 18% through 25%. At 20%, household purchases hold up better than at 18% when power or freight costs rise by half. A 25% allowance helps more if competitors become 10% cheaper, but the cumulative premium then rises from $15.69bn to $28.35bn. The 20% setting is a judgement about resilience, open to revision as actual bids arrive.
+
+**What gets built.** Through 2035 the named supplier bids require **78.61tn digital IQD locally and $29.07bn in foreign equipment**. By 2050 those cumulative invoices reach **469.29tn IQD and $60.06bn**. Wasit panel assembly for Iraqi orders gets its first tools in 2032. No export plant for complete solar panels wins a bid. The model also leaves additional irrigated rice and advanced processor fabrication unfunded. Of 59 civilian export markets, 26 win investment at least once. Some, including logistics, eventually meet the cost test but lose to stronger bids.
+
+**Did the bids still qualify at opening?** Of the 333 funded annual export bids, 308 reach their commissioning date by 2050. All 308 still match or beat rival costs in the reference simulation. The other 25 open beyond the comparison. Prices, energy costs and market sizes need independent verification before an actual contract.
+
+**The cost of stricter export selection.** Removing the export parity and renewal tests while keeping the 20% domestic allowance raises 2050 purchases from **$20,954 to $21,141 per person** in the simulation. Some buyers will pay more for differentiated products. The stricter strategy forgoes those opportunities until suppliers can demonstrate comparable value. Under the older gradual visitor case, pooled suppliers could fill **100%** of ordinary machinery orders by 2050. Testing specific product categories leaves **7.06%** of those orders abroad.
+
+**What this covers.** The screen applies to 59 civilian export markets and 15 named domestic lots. These lots represent 40% of ordinary machinery orders and 33% of ordinary household import invoices. The initial factory programme, the remaining pooled orders and non-commercial provision retain their existing rules. Proposed sites and cost differences are assumptions to test locally. In particular, a mineral listing supplies no verified tonnage.
+
+[Investment decisions and stress tests](docs/iraq-competitive-investment.md) · [Export bids and rejection reasons](docs/data/iraq-competitive-exports.csv) · [Domestic IQD and FX bills](docs/data/iraq-domestic-bids.csv) · [All 38 scenarios by year](docs/data/iraq-competition.csv) · [Cost assumptions](national/iraq/life/data/competition.json)
 
 ### Iraqi products and visitor routes
 
@@ -1391,7 +1434,7 @@ python3 -B national --audit
 
 Open `national/output/iraq/index.html`. Both readers start on **Shared prosperity**. Select **Higher resident payment** or the earlier investment plan with matched saving behaviour to compare purchasing power. Run `python3 -B national --economy` for this case alone. Choose **National automation** to isolate the earlier technology experiment. Scroll to household orders to see the ten spending categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
 
-Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
+Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Competition** to change the domestic allowance, compare market conditions and inspect investment decisions. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 
 Run `python3 -B scripts/resident_demand.py` to regenerate the nine resident payment and overseas investment comparisons. Add `--check` to verify the tables and annual CSV.
 
