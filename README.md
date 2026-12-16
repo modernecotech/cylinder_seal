@@ -7,9 +7,9 @@ Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent
 
 **Shared prosperity is the starting point.** The proposal brings factory orders forward, pays residents a share of current earnings and funds work on nature, science, technology and culture. Iraq keeps trading internationally. We judge the transition by how people live along the way and what they leave to the next generation. The annual industrial budgets below use the original 14% resident share as a reference.
 
-**What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$15,668 to $19,574 per person**. Iraqi firms receive an extra **$247bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$405bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
+**What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
 
-[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
 
 **Iraqi suppliers are the default for new machinery orders.** The national simulation combines domestic manufacturing, automation and early foreign credit. Existing launch contracts still buy equipment abroad. As Iraqi factories build up their skills and tooling, they take on more of the next orders.
 
@@ -23,13 +23,136 @@ A family orders food from an Iraqi kitchen. The family can pay for an additional
 
 ## Industrialisation and tertiary industry
 
+**The simulation pays for $611.08bn of capital in 2027–31.** Factory orders, tooling and upgrades account for $276.43bn. [Transport, power and water](#roads-rail-solar-and-desalination) receive $140.66bn, including $90.67bn for utility-scale solar, storage and grid connections. Replacing worn productive assets takes $111.35bn.
+
+<!-- begin national-scale -->
+
+| National capital | 2027 $bn | 2027–31 $bn | 2027–31 IQD tn | 2027–31 FX $bn | 2027–50 $bn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Factory orders, tooling and upgrades | 54.83 | 276.43 | 71.69 | 221.28 | 3,058.87 |
+| Transport, power and water | 14.02 | 140.66 | 93.37 | 68.83 | 631.06 |
+| Housing | 1.51 | 18.04 | 12.72 | 8.26 | 507.21 |
+| Other construction and venues | 1.85 | 24.41 | 17.20 | 11.17 | 528.80 |
+| Domestic supply | 2.54 | 22.20 | 15.82 | 10.03 | 3,703.90 |
+| Automation | 3.51 | 9.23 | 5.16 | 5.27 | 74.17 |
+| Export goods | 0 | 0 | 0 | 0 | 0 |
+| Export services | 0 | 8.76 | 6.20 | 3.99 | 715.90 |
+| Asset renewal | 19.09 | 111.35 | 78.02 | 51.34 | 2,592.99 |
+| **Total** | 97.35 | 611.08 | 300.18 | 380.17 | 11,812.90 |
+
+<!-- end national-scale -->
+
+**How to read the figures.** Each row counts a different set of national invoices at 2024 prices. For 2027–31 the model pays **300.18tn digital IQD** for Iraqi work and **$380.17bn FX** for imports. Converting the IQD at 1,300 per dollar and adding the FX gives the five-year total. The FX already includes **$39.91bn of [loan draws](#loan-repayments-and-cash-after-debt)**. The opening year sits inside the five years, and both sit inside the full period. [Download all 24 years by purpose, component, currency and loan funding](docs/data/iraq-capital.csv).
+
+### Front-loading the transition
+
+**Can Iraq open more factories sooner without making families wait for essentials?** The earlier schedule puts **$180.99bn of launch factories into service by 2031** against $159.67bn on the current dates. These values measure the cost of opened plants. The additional output still needs workers or working machines, power, materials and customers.
+
+The [alternative schedule](national/iraq/life/front_load.json) moves $20.5bn of the same $250bn in factory bids from 2030–31 into 2028–29. It brings forward roads, freight connections, cold storage, digital infrastructure and automation. It also lets manufacturers compete for a first share of the export budget. Public services, housing, upkeep, domestic suppliers and the remaining export bids still compete for resources. The current plan remains the reference for the rest of this page.
+
+![First five years of investment and household living costs covered under the current, earlier and household priority schedules](docs/diagrams/iraq-investment-timing.svg)
+
+**The first two years matter.** Faster investment takes capacity away from household orders. Annual purchases per person fall from $2,635 to $2,562 in 2027 and from $2,473 to $2,391 in 2028. They overtake the current schedule in 2029. The earlier schedule covers the full current basket without wages or dividends in 2031, a year sooner, but still owes **$244.20bn** on earlier claims.
+
+**A household safeguard is worth testing first.** Until the first paid factory opens, let household deliveries displace up to 45% of uncommitted expansion, then restore the original 20% rule. This version raises 2027 and 2028 purchases to $2,652 and $2,517 per person. It opens $184.08bn of factories by 2031 but has 40.55 GW of new grid capacity online, compared with 50.46 GW under the earlier schedule without the safeguard. Full current coverage waits until 2032.
+
+#### Where the earlier money goes
+
+The earlier plan raises paid investment by **$40.06bn** over five years. The additional orders depend on actual sales, available crews, domestic capacity and FX. Changing dates alone does not guarantee those funds. Each change below uses unrounded accounts.
+
+<!-- begin earlier-capital -->
+
+| 2027–31 | Current $bn | Earlier $bn | Change $bn | Earlier IQD tn | Earlier FX $bn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Factory orders, tooling and upgrades | 276.43 | 284.45 | 8.03 | 76.78 | 225.39 |
+| Transport, power and water | 140.66 | 147.88 | 7.22 | 98.63 | 72.00 |
+| Housing | 18.04 | 19.11 | 1.06 | 13.41 | 8.79 |
+| Other construction and venues | 24.41 | 28.21 | 3.81 | 19.82 | 12.97 |
+| Domestic supply | 22.20 | 19.98 | -2.22 | 14.18 | 9.08 |
+| Automation | 9.23 | 9.58 | 0.34 | 5.35 | 5.46 |
+| Export goods | 0 | 10.66 | 10.66 | 7.50 | 4.89 |
+| Export services | 8.76 | 17.01 | 8.25 | 11.98 | 7.80 |
+| Asset renewal | 111.35 | 114.25 | 2.90 | 79.78 | 52.88 |
+| **All capital** | 611.08 | 651.13 | 40.06 | 327.43 | 399.27 |
+
+<!-- end earlier-capital -->
+
+**What does that buy?** By 2031 the earlier plan opens about 2,567 km of roads and 65 km of rail against 2,280 km and 48 km. In 2031 new export businesses collect $2.71bn for goods and $7.68bn for services. In 2050 those receipts reach $8.37bn and $848.05bn respectively. The export business still depends heavily on services.
+
+**Automation is the largest uncertainty.** Task equipment orders rise from $3.51bn to $6.01bn in 2027. The optimistic technology profile then saves 88.06% of conventional hours in 2028 after review, rework and support. The slower profile saves 23.36%. Under slower automation, earlier investment leaves 2050 purchases almost unchanged at $7,816 versus $7,824 per resident. Even the optimistic case requires 8.77 billion hours in 2050 against 8.51 billion on the current schedule because the economy produces more. Hours saved on a given workload and the total work society needs are different measures.
+
+#### Borrowing and delivery risks
+
+The same **$100bn equipment facility** draws earlier when available cash falls below ten months of protected import bills instead of six. The early plan draws **$72.43bn**, pays **$15.94bn** in interest and finishes repaying principal in 2040. Draws are inside the import bill. They cannot finance resident digital IQD. The [annual schedule](docs/iraq-industrial-plan.md#earlier-schedule-in-the-accounts) shows Iraqi work, capital imports, draws, interest, repayments and cash after debt service.
+
+**More cash also brings more debt.** At the end of 2031, foreign cash less equipment loan principal falls from −$16.57bn to −$34.49bn. The earlier schedule has $28.08bn of cash and $62.57bn of principal outstanding. [Monthly FX statements](docs/data/iraq-early-fx-monthly.csv) · [Monthly domestic statements](docs/data/iraq-early-domestic-monthly.csv)
+
+Amounts below use **billions of 2024 dollars** except the last two columns, which measure annual household purchases in dollars per person. Loans, interest, unfilled import orders and the lowest month-end cash balance cover 2027–50. The first two columns of figures cover 2027–31. The oil test cuts prices by 20% from 2030. The combined test also halves potential buyers, delays factories, domestic works and export projects two years, uses slower automation and raises loan interest to 9%.
+
+<!-- begin investment-timing -->
+
+| Schedule | Capital to 2031 | Factories open by 2031 | Drawn | Interest | Lowest FX | Unfilled imports | 2031 per person $ | 2050 per person $ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current | 611.08 | 159.67 | 39.91 | 8.73 | 5.01 | 0 | 4,317 | 14,063 |
+| Front-loaded | 651.13 | 180.99 | 72.43 | 15.94 | 24.45 | 0 | 4,385 | 14,525 |
+| Factory dates only | 616.73 | 173.63 | 37.69 | 8.25 | 2.46 | 0.03 | 4,355 | 14,118 |
+| Credit timing only | 619.21 | 164.19 | 67.74 | 14.89 | 15.49 | 0 | 4,328 | 14,107 |
+| Early with original credit timing | 619.27 | 164.44 | 33.29 | 7.22 | 19.87 | 0 | 4,381 | 14,343 |
+| Household priority until opening | 613.29 | 184.08 | 62.06 | 13.65 | 27.41 | 0 | 4,365 | 14,260 |
+| Current · Lower oil price | 601.98 | 159.67 | 59.07 | 12.94 | 0.17 | 32.08 | 4,346 | 13,709 |
+| Front-loaded · Lower oil price | 642.21 | 180.99 | 89.11 | 19.61 | 1.74 | 12.83 | 4,398 | 14,256 |
+| Household priority · Lower oil price | 605.78 | 184.08 | 78.63 | 17.29 | 2.23 | 18.27 | 4,378 | 13,945 |
+| Current · Half the buyers | 611.02 | 159.67 | 40.26 | 8.81 | 4.60 | 0 | 4,316 | 12,673 |
+| Front-loaded · Half the buyers | 651.20 | 180.99 | 72.86 | 16.03 | 21.69 | 0 | 4,378 | 12,954 |
+| Household priority · Half the buyers | 613.33 | 184.08 | 62.48 | 13.74 | 25.12 | 0 | 4,359 | 12,794 |
+| Current · Slower automation | 618.43 | 159.67 | 42.21 | 9.22 | 3.24 | 0 | 4,334 | 7,824 |
+| Front-loaded · Slower automation | 653.59 | 180.99 | 74.06 | 16.30 | 17.59 | 0 | 4,378 | 7,816 |
+| Household priority · Slower automation | 621.94 | 184.08 | 61.80 | 13.59 | 15.92 | 0 | 4,360 | 7,799 |
+| Current · Delayed openings | 568.63 | 53.83 | 22.97 | 6.82 | 0.18 | 18.52 | 3,579 | 11,003 |
+| Front-loaded · Delayed openings | 576.27 | 54.49 | 42.23 | 12.70 | 7.24 | 0 | 3,497 | 11,486 |
+| Household priority · Delayed openings | 527.47 | 57.58 | 34.76 | 10.48 | 2.92 | 5.11 | 3,489 | 10,870 |
+| Current · Costlier credit | 611.08 | 159.67 | 41.55 | 20.45 | 3.03 | 0 | 4,317 | 14,078 |
+| Front-loaded · Costlier credit | 651.28 | 180.87 | 78.24 | 38.73 | 17.37 | 0 | 4,380 | 14,543 |
+| Household priority · Costlier credit | 613.55 | 184.08 | 66.92 | 33.10 | 21.44 | 0 | 4,361 | 14,284 |
+| Current · Combined stress | 556.42 | 53.83 | 59.06 | 39.61 | 0.36 | 76.53 | 3,739 | 8,072 |
+| Front-loaded · Combined stress | 564.37 | 54.37 | 91.78 | 61.84 | 1.00 | 73.45 | 3,850 | 8,212 |
+| Household priority · Combined stress | 516.66 | 57.58 | 62.40 | 42.02 | 0.29 | 71.07 | 3,497 | 8,025 |
+
+<!-- end investment-timing -->
+
+The combined test leaves **$73.45bn of import orders unfilled** on the earlier schedule. Household priority reduces this to $71.07bn, but under the same stress, 2031 purchases fall to $3,497 per person against $3,739 on the current schedule. A late factory keeps the higher priority in force longer, leaving less money for construction. Before expanding, verify site readiness, connection dates, machine reliability, import quotations, signed credit terms and repeat orders. The simulation tests proposed schedules. It cannot establish that these delivery rates or loan terms are available in Iraq.
+
+[All 24 schedules and stress tests](docs/data/iraq-timing.csv) · [Earlier capital by component](docs/data/iraq-early-capital.csv) · [Earlier factory packages](docs/data/iraq-early-orders.csv) · [Earlier invoices including services and upkeep](docs/data/iraq-early-invoices.csv) · [Procurement decisions and assumptions](docs/iraq-industrial-plan.md#bringing-investment-forward)
+
+### What earlier construction changes
+
+**The default now schedules roads, rail, transit, sanitation and factory connections alongside new grid work.** Previously, the model spent what was left after grid orders. That left no new road or rail orders in 2028. The revised schedule buys $1.14bn of road and rail work in 2027 and $1.38bn in 2028. The first road sections open in 2029 and the first rail sections in 2031.
+
+The grid column measures added capacity in service. The housing gap counts households without adequate homes, in millions. The last three columns show the lowest month-end foreign cash balance, cumulative unfilled imports and annual household purchases in 2050. The oil test cuts the price by 20% from 2030. [Compare all five runs year by year](docs/data/iraq-infrastructure.csv).
+
+<!-- begin construction-cases -->
+
+| Simulation | Roads + rail 2027–31 $bn | Grid online 2031 GW | Housing gap 2031 m | Lowest FX $bn | Unfilled imports $bn | 2050 purchases per person $ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier allocation | 3.41 | 67.31 | 3.43 | 12.30 | 0 | 15,668 |
+| Coordinated orders | 23.17 | 47.84 | 3.56 | 5.01 | 0 | 14,063 |
+| Twice the site hours | 19.24 | 44.52 | 3.54 | 6.80 | 0 | 14,082 |
+| Two extra years to build | 22.37 | 52.64 | 3.75 | 4.11 | 0 | 13,826 |
+| Lower oil price | 22.53 | 47.84 | 3.56 | 0.17 | 32.08 | 13,709 |
+
+<!-- end construction-cases -->
+
+**The trade-off matters.** Compared with the earlier allocation, the default puts $19.76bn more into roads and rail over five years. New grid capacity comes online more slowly and more households lack adequate housing in 2031. By 2050 annual purchases per resident are $1,605 lower. Earlier connections need to reduce real costs or open new markets to justify that difference. The simulation assigns no extra export sales merely because a route opens.
+
+**What would make the schedule credible?** Iraq would need sites, qualified crews, grid connections, equipment deliveries and buyers. The ten industrial pilots cover 0.81% of first-year launch orders. The model assumes much wider replication. Treat the paid orders as a scenario to test against bids and site surveys.
+
 **Start with a customer in Iraq.** A Babil packer needs fruit collected before it spoils. An Iraqi road contractor improves the route to the shed. A Hilla workshop supplies uniforms, a Baghdad firm supplies cleaning products and a Mosul team fits cameras to the sorting line. A kitchen buys the dates. Its booking software, recipes and training can reach overseas customers even when the fruit stays in Iraq.
 
-| Decision | First commitment to test | What would justify the next order? |
+| Decision | Selected pilot or regional bid within the national budget | What would justify the next order? |
 | --- | --- | --- |
-| [Build Iraqi industry](#what-iraqi-factories-would-make) | Invite bids for ten pilot production lines worth **$435m** in 2027. | Buyers accept the output and reorder at a delivered price that covers repairs and replacement. |
-| [Connect producers](#roads-rail-solar-and-desalination) | Start with farm roads and freight access. In 2028 test **$21.01m** of Nineveh solar and **$12.47m** of Basra desalination. | Shippers book loads, users get reliable water and power, and Iraqi firms can maintain the plant. |
-| [Build the service economy](#tertiary-industry-in-iraq-and-abroad) | Start research and media trials at existing sites. In 2029 invite bids for **$5.12m** of local data centres and **$7.39m** of social software. | Users renew, creators receive their share and research teams show results that others can reproduce. |
+| [Build Iraqi industry](#what-iraqi-factories-would-make) | Invite bids for ten pilot production lines worth $435m in 2027. | Buyers accept the output and reorder at a delivered price that covers repairs and replacement. |
+| [Connect producers](#roads-rail-solar-and-desalination) | Start with farm roads and freight access. In 2028 test $25.00m of Nineveh solar and $12.67m of Basra desalination. | Shippers book loads, users get reliable water and power, and Iraqi firms can maintain the plant. |
+| [Build the service economy](#tertiary-industry-in-iraq-and-abroad) | Start research and media trials at existing sites. In 2029 invite bids for $50.57m of local data centres and $4.09m of social software. | Users renew, creators receive their share and research teams show results that others can reproduce. |
 | [Test the scale](#can-the-plan-pay-its-way) | Compare the launch with stopping after ten pilots, under two levels of overseas demand. | Protect household supplies, staff operating services and meet foreign bills even if expansion slows. |
 
 [Year by year](#annual-investment-plan) · [Factory orders](#the-first-ten-factory-orders) · [National budgets in IQD and FX](#industrial-and-service-budgets) · [All 432 annual project estimates](docs/data/iraq-projects.csv)
@@ -38,22 +161,23 @@ A family orders food from an Iraqi kitchen. The family can pay for an additional
 
 **The first ten tenders cover just 0.81% of the 2027 launch.** The ten pilot tenders require 84.825bn digital IQD for Iraqi work and $369.75m in foreign currency. The simulation spends $53.83bn on launch orders in 2027, including those pilots. Most of that sum depends on finding many more workable sites, skilled teams and paying customers. Each year's orders take two years to open. The second round therefore starts before the first factories can prove themselves.
 
-The **pilot column is in $m**. Annual columns show **$bn of paid orders**, including the pilots, allocated in proportion to sector requests. All prices on this page use constant 2024 dollars unless stated otherwise. These are proposals within the Shared prosperity scenario. Sites, quotations, buyers and finance still need confirmation.
+The first numeric column shows **five years of national orders**. The next five columns split those orders by year in billions of dollars, in proportion to sector requests. The last column shows the **pilot within the 2027 order** in millions. All prices on this page use constant 2024 dollars unless stated otherwise. These are proposals within the Shared prosperity scenario. Sites, quotations, buyers and finance still need confirmation.
 
 <!-- begin launch-orders -->
 
-| Factory and proposed area | Pilot $m | 2027 | 2028 | 2029 | 2030 | 2031 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Machine tools and metrology · Baghdad and Mosul | 40 | 8.68 | 7.97 | 7.00 | 7.00 | 4.00 |
-| Electrical equipment and drives · Basra and Wasit | 60 | 7.81 | 5.98 | 6.00 | 5.00 | 3.00 |
-| Pumps and water treatment · Baghdad and Maysan | 35 | 5.21 | 5.98 | 4.00 | 3.00 | 3.00 |
-| Food processing and cold chain · Babil and Karbala and Basra | 25 | 4.34 | 4.98 | 5.00 | 4.00 | 4.00 |
-| Glass and modular buildings · Anbar and Najaf | 80 | 6.08 | 6.97 | 5.00 | 3.00 | 3.00 |
-| Efficient cooling and appliances · Basra and Dhi Qar | 30 | 4.34 | 4.98 | 4.00 | 3.00 | 3.00 |
-| Rail workshops and freight systems · Umm Qasr and Mosul | 75 | 5.21 | 5.98 | 5.00 | 4.00 | 3.00 |
-| Electronics and computing · Baghdad and Erbil | 45 | 4.34 | 5.98 | 6.00 | 6.00 | 7.00 |
-| Technical textiles and creative equipment · Hilla and Mosul | 15 | 3.47 | 2.99 | 3.00 | 4.00 | 3.00 |
-| Scientific and accessibility equipment · Najaf and Baghdad | 30 | 4.34 | 3.99 | 5.00 | 5.00 | 5.00 |
+| Factory and proposed area | 2027–31 $bn | 2027 $bn | 2028 $bn | 2029 $bn | 2030 $bn | 2031 $bn | Pilot $m |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Machine tools and metrology · Baghdad and Mosul | 34.66 | 8.68 | 7.98 | 7.00 | 7.00 | 4.00 | 40 |
+| Electrical equipment and drives · Basra and Wasit | 27.80 | 7.81 | 5.98 | 6.00 | 5.00 | 3.00 | 60 |
+| Pumps and water treatment · Baghdad and Maysan | 21.19 | 5.21 | 5.98 | 4.00 | 3.00 | 3.00 | 35 |
+| Food processing and cold chain · Babil and Karbala and Basra | 22.33 | 4.34 | 4.99 | 5.00 | 4.00 | 4.00 | 25 |
+| Glass and modular buildings · Anbar and Najaf | 24.06 | 6.08 | 6.98 | 5.00 | 3.00 | 3.00 | 80 |
+| Efficient cooling and appliances · Basra and Dhi Qar | 19.33 | 4.34 | 4.99 | 4.00 | 3.00 | 3.00 | 30 |
+| Rail workshops and freight systems · Umm Qasr and Mosul | 23.19 | 5.21 | 5.98 | 5.00 | 4.00 | 3.00 | 75 |
+| Electronics and computing · Baghdad and Erbil | 29.32 | 4.34 | 5.98 | 6.00 | 6.00 | 7.00 | 45 |
+| Technical textiles and creative equipment · Hilla and Mosul | 16.46 | 3.47 | 2.99 | 3.00 | 4.00 | 3.00 | 15 |
+| Scientific and accessibility equipment · Najaf and Baghdad | 23.33 | 4.34 | 3.99 | 5.00 | 5.00 | 5.00 | 30 |
+| **All orders** | 241.67 | 53.83 | 55.85 | 50.00 | 44.00 | 38.00 | 435 |
 
 <!-- end launch-orders -->
 
@@ -61,85 +185,125 @@ The **pilot column is in $m**. Annual columns show **$bn of paid orders**, inclu
 
 ### Annual investment plan
 
-**How much would Iraq invest overall?** The model spends $97.35bn on capital in 2027, including the $53.83bn launch. When launch orders end in 2031, the investment shifts towards upgrading plants, equipping Iraqi suppliers, building infrastructure and expanding firms that serve households and overseas buyers. By 2050 renewal alone absorbs $364.13bn. Replacing worn equipment takes priority over another factory opening.
+**How much would Iraq invest overall?** The model spends $97.35bn on capital in 2027, including the $53.83bn launch. When launch orders end in 2031, the investment shifts towards upgrading plants, equipping Iraqi suppliers, building infrastructure and expanding firms that serve households and overseas buyers. By 2050 renewal alone absorbs $325.73bn. Replacing worn equipment takes priority over another factory opening.
 
 <details>
-<summary><strong>All national capital by purpose, 2027–2050, $bn</strong></summary>
+<summary><strong>Annual national investment by original spending category, 2027–2050, $bn</strong></summary>
 
-These columns divide the full investment budget into separate uses. Domestic supply includes local programmes, household production and responses to shortages. Construction includes homes, transport, utilities and community venues. Grid and automation includes equipment for all twelve task groups. Renewal covers productive assets. Operating costs and public service contracts appear in the [separate accounts](#industrial-and-service-budgets). The [invoice register](docs/data/iraq-invoices.csv) breaks each purpose down further.
+This table follows the original invoice groups. The [opening table](#industrialisation-and-tertiary-industry) takes transport and sanitation out of construction, adds the energy and water projects from local programmes and combines them with the grid. Both tables reconcile to the same national total. Domestic supply includes local programmes, household production and responses to shortages. Construction includes homes, transport, utilities and community venues. Grid and automation includes equipment for all twelve task groups. Renewal covers productive assets. Operating costs and public service contracts appear in the [separate accounts](#industrial-and-service-budgets). The [invoice register](docs/data/iraq-invoices.csv) breaks each purpose down further.
 
 <!-- begin capital-uses -->
 
 | Year | Launch | Tools and upgrades | Domestic supply | Export goods | Export services | Construction | Grid and automation | Renewal | All capital |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 53.83 | 1.00 | 0.59 | 0 | 0 | 0.46 | 22.38 | 19.09 | 97.35 |
-| 2028 | 55.79 | 1.61 | 0.91 | 0 | 0 | 0 | 29.54 | 19.18 | 107.03 |
-| 2029 | 50.00 | 5.31 | 10.15 | 0 | 2.95 | 7.35 | 18.81 | 21.36 | 115.92 |
-| 2030 | 44.00 | 7.35 | 13.44 | 0 | 4.01 | 10.00 | 22.98 | 24.43 | 126.21 |
-| 2031 | 38.00 | 46.44 | 10.59 | 6.94 | 7.94 | 37.11 | 9.97 | 27.34 | 184.34 |
-| 2032 | 0 | 77.94 | 16.93 | 4.63 | 11.90 | 65.46 | 4.03 | 32.01 | 212.90 |
-| 2033 | 0 | 90.97 | 19.39 | 1.90 | 17.14 | 75.42 | 5.20 | 38.06 | 248.08 |
-| 2034 | 0 | 105.16 | 5.80 | 0 | 21.49 | 101.04 | 5.67 | 43.66 | 282.80 |
-| 2035 | 0 | 117.25 | 6.52 | 0 | 24.44 | 114.92 | 5.84 | 49.64 | 318.60 |
-| 2036 | 0 | 87.64 | 9.47 | 0 | 27.45 | 171.32 | 6.21 | 56.57 | 358.65 |
-| 2037 | 0 | 96.45 | 10.30 | 0 | 30.18 | 188.38 | 5.23 | 63.07 | 393.61 |
-| 2038 | 0 | 107.14 | 11.16 | 0 | 32.84 | 204.96 | 5.16 | 70.39 | 431.65 |
-| 2039 | 0 | 120.33 | 12.00 | 0 | 35.47 | 221.41 | 6.43 | 78.83 | 474.47 |
-| 2040 | 0 | 131.26 | 175.27 | 0 | 38.86 | 80.39 | 6.06 | 88.21 | 520.05 |
-| 2041 | 0 | 141.60 | 260.83 | 0 | 42.04 | 15.73 | 6.85 | 104.79 | 571.84 |
-| 2042 | 0 | 154.99 | 272.02 | 0 | 43.72 | 15.62 | 25.68 | 125.71 | 637.73 |
-| 2043 | 0 | 174.04 | 297.41 | 0 | 47.56 | 15.52 | 34.46 | 147.22 | 716.20 |
-| 2044 | 0 | 200.04 | 337.88 | 0 | 53.70 | 15.42 | 24.62 | 170.33 | 802.01 |
-| 2045 | 0 | 214.68 | 362.39 | 0 | 57.42 | 15.34 | 29.96 | 196.11 | 875.90 |
-| 2046 | 0 | 237.45 | 396.05 | 0 | 62.53 | 15.26 | 16.44 | 224.07 | 951.80 |
-| 2047 | 0 | 260.26 | 422.31 | 0 | 67.16 | 19.46 | 9.84 | 254.99 | 1,034.02 |
-| 2048 | 0 | 284.11 | 445.10 | 0 | 71.08 | 22.41 | 10.97 | 288.65 | 1,122.32 |
-| 2049 | 0 | 310.90 | 473.43 | 0 | 75.26 | 21.55 | 9.99 | 324.92 | 1,216.05 |
-| 2050 | 0 | 331.46 | 509.61 | 0 | 80.73 | 21.28 | 8.22 | 364.13 | 1,315.43 |
-| Total | 241.62 | 3,305.38 | 4,079.56 | 13.47 | 855.86 | 1,455.80 | 330.53 | 2,832.75 | 13,114.96 |
+| 2027 | 53.83 | 1.00 | 2.54 | 0 | 0 | 5.56 | 15.33 | 19.09 | 97.35 |
+| 2028 | 55.85 | 2.12 | 2.50 | 0 | 0.48 | 5.40 | 21.73 | 19.25 | 107.33 |
+| 2029 | 50.00 | 5.42 | 6.04 | 0 | 1.64 | 15.49 | 15.58 | 21.56 | 115.72 |
+| 2030 | 44.00 | 7.30 | 5.45 | 0 | 1.48 | 17.17 | 25.63 | 24.46 | 125.49 |
+| 2031 | 38.00 | 18.91 | 7.34 | 0 | 5.17 | 47.14 | 21.63 | 26.99 | 165.18 |
+| 2032 | 0 | 58.29 | 12.37 | 0 | 11.87 | 82.53 | 6.86 | 30.11 | 202.03 |
+| 2033 | 0 | 71.20 | 14.82 | 0 | 14.41 | 91.54 | 4.92 | 35.11 | 231.99 |
+| 2034 | 0 | 83.58 | 4.59 | 0 | 16.53 | 111.17 | 5.40 | 39.71 | 260.98 |
+| 2035 | 0 | 94.14 | 5.21 | 0 | 19.15 | 122.47 | 5.56 | 44.75 | 291.29 |
+| 2036 | 0 | 72.45 | 7.68 | 0 | 22.00 | 168.77 | 5.96 | 50.73 | 327.60 |
+| 2037 | 0 | 80.82 | 8.47 | 0 | 24.63 | 184.23 | 5.01 | 56.42 | 359.58 |
+| 2038 | 0 | 91.07 | 52.45 | 0 | 27.01 | 154.93 | 4.83 | 62.87 | 393.16 |
+| 2039 | 0 | 104.45 | 179.27 | 0 | 29.67 | 44.67 | 6.32 | 71.85 | 436.23 |
+| 2040 | 0 | 114.74 | 195.36 | 0 | 32.10 | 43.69 | 5.81 | 86.37 | 478.07 |
+| 2041 | 0 | 126.12 | 216.47 | 0 | 35.29 | 42.74 | 6.68 | 102.13 | 529.42 |
+| 2042 | 0 | 139.16 | 233.78 | 0 | 37.90 | 41.82 | 18.28 | 118.90 | 589.85 |
+| 2043 | 0 | 155.59 | 257.02 | 0 | 41.41 | 40.93 | 25.95 | 137.08 | 657.98 |
+| 2044 | 0 | 172.88 | 281.73 | 0 | 45.16 | 40.08 | 20.44 | 157.25 | 717.53 |
+| 2045 | 0 | 184.10 | 295.61 | 0 | 47.26 | 39.25 | 31.96 | 179.58 | 777.76 |
+| 2046 | 0 | 201.82 | 318.84 | 0 | 50.77 | 38.46 | 27.71 | 203.53 | 841.13 |
+| 2047 | 0 | 225.94 | 357.62 | 0 | 56.66 | 27.45 | 11.66 | 229.67 | 909.00 |
+| 2048 | 0 | 248.37 | 380.85 | 0 | 60.42 | 24.91 | 10.30 | 259.02 | 983.87 |
+| 2049 | 0 | 269.44 | 416.53 | 0 | 65.20 | 12.79 | 9.27 | 290.81 | 1,064.03 |
+| 2050 | 0 | 288.28 | 446.35 | 0 | 69.71 | 12.18 | 8.07 | 325.73 | 1,150.32 |
+| Total | 241.67 | 2,817.19 | 3,708.88 | 0 | 715.90 | 1,415.36 | 320.91 | 2,592.99 | 11,812.90 |
 
 <!-- end capital-uses -->
 
 </details>
 
-The calendar pairs **national decisions** with **18 proposed regional projects**. The bold figures are annual ceilings in **millions of dollars for those 18 projects only**. The ten launch packages above have their own invoices. The calendar also shows work on earlier orders and wider national services. A zero means the plan allows for no new bid in that group. Previously ordered work can continue.
-
-Each project takes the smaller of a proposed share of one existing invoice and an annual dollar limit. For example, Babil could use 2% of the $1,610.85m food equipment line in 2028, or **$32.22m**. In 2029 the 2% share exceeds the **$90m** limit. The rest stays available for other processors. The shares limit exposure to a first set of sites and can be changed in the [project schedule](national/iraq/planning/projects.csv). They are planning assumptions. Rerun the plan if a supplier needs more imported inputs than its allowance.
-
-Across 2027–2050 the regional proposals total **$15.61bn**. About $14.54bn is capital and $1.08bn buys science and technology services. The same bills split into **16.78tn IQD locally and $2.71bn abroad** at 1,300 IQD per dollar. Regional capital represents about 0.11% of national investment across the period. Each bid inherits the local and foreign shares of its source. All are already inside the [national budgets](#industrial-and-service-budgets). None draws new credit or adds output to the simulation. Amounts round independently.
+**Annual spending across Iraq, in billions of dollars.** The first two columns show national investment. Services distinguish public contracts for work delivered from investment in export businesses. The actions illustrate what teams could do during the year. Each action uses only part of the budget and can follow an earlier order. The [18 regional proposals](#regional-project-budgets) have their own estimates in millions.
 
 <!-- begin delivery-calendar -->
 
-| Year | Iraqi industry | Roads, rail, power and water | Services and research |
+| Year | Factory orders, tooling and upgrades | Transport, power and water | Services and research |
 | --- | --- | --- | --- |
-| 2027 | **$5.60m** Survey idle workshops and tender ten pilots. Test Hilla uniform patterns and Baghdad refill bottles. | **$2.55m** Survey Babil farm access and Umm Qasr sidings. Reserve water and feeder connections. | **$11.79m** Map care queues and seek advance bookings for Baghdad racks. Commission Najaf water research and an Erbil social app prototype. |
-| 2028 | **$35.80m** Fit out the first halls and order Babil food lines. Train electricians on imported drives. | **$33.48m** Continue earlier civil works. Assemble the first Basra water modules and Nineveh solar arrays. | **$29.95m** Use existing rooms for grower bookings and guide training in Dhi Qar. Test lab samples independently. |
-| 2029 | **$104.71m** Open the first factories. Test pump housings and cool three matched date lots. | **$69.63m** Inspect the first farm roads. Tender more links to packing sheds and rail yards. | **$79.68m** Open Palm Kitchen and Confluence trials. Test club bookings and commission export software teams. |
-| 2030 | **$110.88m** Open the second group. Make conveyors and cabinets and trace imported controllers. | **$80.13m** Test road drainage. Put local crews on sidings and solar frame assembly. | **$107.41m** Offer Nine Cities licences to libraries and overseas distributors. Test occupancy in shared computing hubs. |
-| 2031 | **$84.50m** Open the third group and place final launch orders. Equip Wasit module and Maysan pump lines. | **$264.99m** Test the first rail sections and book through freight paths. Inspect the coastal discharge site. | **$192.88m** Train appliance repairers. Sell guide packages and monitor repeat subscriptions. |
-| 2032 | **$119.16m** Open the fourth group. Bid Iraqi pumps and packers against imports. Qualify locally filled detergent. | **$493.67m** Extend farm roads and compare local treatment units with imports under the same intake conditions. | **$274.78m** Test remote consultations with referrals and paid support. Audit server power and cooling bills. |
-| 2033 | **$135.83m** Open the final launch group. Buy Iraqi vision stations for sorters that pass inspection. | **$491.35m** Connect cold stores to rail depots. Tender local panel assembly for workshop roofs. | **$324.03m** Bundle league licences with accessible equipment and team kits. Pay venues per session. |
-| 2034 | **$118.02m** Qualify wound motors and fans. Move from uniforms to hospitality linen and sportswear. | **$486.33m** Test solar yield through summer and extend drainage where harvest loads justify it. | **$338.64m** Offer Iraqi apparel patterns and restaurant booking tools through retail partners. |
-| 2035 | **$82.11m** Rebuild drives and standardise spares across workshops. Test local bottle moulds. | **$486.37m** Extend loops for contracted loads and compare solar maintenance bids in Nineveh. | **$355.58m** Run paid repair clinics and follow up assistive device fittings. Expand software help desks. |
-| 2036 | **$111.33m** Calibrate inspection cameras and press tools. Compare rejects between suppliers. | **$486.05m** Audit the first larger corridor works. Meter water losses between plant and customer. | **$369.98m** Invite research partners to replicate results. License field kits to schools and river clubs. |
-| 2037 | **$114.24m** Qualify reusable crates and food liners for dates and dairy. Track losses per tonne. | **$481.68m** Connect additional packers to freight routes. Test locally laminated panels in summer. | **$368.01m** Test Palm Kitchen franchises abroad with Iraqi ingredients and separate brand royalties. |
-| 2038 | **$152.50m** Standardise replacement glazing. Compare local solar cover glass with imported sheets. | **$475.00m** Inspect bridge approaches and rail crossings. Maintain existing solar and water plants. | **$365.00m** Sell courtyard cooling designs to overseas builders using occupied Iraqi demonstration sites. |
-| 2039 | **$191.13m** Fit interchangeable control boards to two machine families. Test a second soap supplier. | **$475.00m** Expand access around operating yards. Test signalling and schedule maintenance windows. | **$336.03m** Open shared sound rooms and rendering servers to independent film and animation teams. |
-| 2040 | **$207.97m** Inspect ageing machines and tender replacements against observed faults. Reprice cold storage. | **$475.00m** Finish this round of road starts. Reserve maintenance crews and inspect track already under construction. | **$344.10m** Expand paid home care and accessible travel. Test bilingual captioning for home audiences. |
-| 2041 | **$169.67m** Qualify a second supplier for critical tools. Use household backlogs to choose product lines. | **$0m** Inspect earlier road contracts and complete track works. Reuse existing computing sites. | **$246.75m** Run makers markets with alterations and repair desks. Audit platform refunds and seller retention. |
-| 2042 | **$197.51m** Test locally wound transformers and cables against contracted load. Recheck robot energy use. | **$0m** Accept due road links and plan grid access for clinics and workshops. Inspect water pumps. | **$217.94m** Schedule compute around contracted power. Train operators to repair cooling and network equipment. |
-| 2043 | **$210.18m** Open electrical service depots and test replacement membranes with pump makers. | **$9.38m** Accept earlier rail work and resume coastal water orders after discharge review. | **$230.40m** Run evening technical classes and escorted care routes. Test offline learning during outages. |
-| 2044 | **$210.24m** Compare robotic and manual inspection on export lines. Redesign packs that fail in transit. | **$10.24m** Inspect remaining rail sections and meter the new treatment units through summer. | **$274.70m** Commission bilingual museum editions and license heritage games through local publishers. |
-| 2045 | **$192.44m** Refurbish measuring instruments and qualify alternative sensors. Price warranties. | **$12.05m** Restart small solar orders after field tests. Check water quality across the distribution network. | **$273.14m** Develop rehabilitation stays and local follow-up without displacing resident appointments. |
-| 2046 | **$188.04m** Match Iraqi spare parts to overhaul dates. Train apprentices on retired assemblies. | **$26.60m** Replace solar modules where output has fallen. Retest coastal pumps and inspect yard equipment. | **$269.49m** Sell maintenance manuals and engineering support abroad. Pair municipal repairs with apprentices. |
-| 2047 | **$184.37m** Invite Iraqi bids for eligible machinery. Retain imports where qualification fails. | **$246.14m** Start rail extensions against cold freight bookings. Continue solar and water replacements. | **$270.55m** Sell refrigerated freight and equipment support to shippers on two inland routes. |
-| 2048 | **$211.00m** Qualify local vehicle bodies and rail interiors against fleet orders. Test textile durability. | **$231.67m** Build contracted loops and replace worn inverters. Inspect water disposal systems. | **$269.41m** Offer accessible transport passes and timed visitor bookings with protected resident spaces. |
-| 2049 | **$211.00m** Qualify circuit assemblies and optical sensors. Keep precision imports in the parts budget. | **$344.30m** Restart feeder road orders. Connect approved yards to scheduled freight services. | **$268.45m** Offer connectivity support to exporters and learning hubs. Review platform appeals in both languages. |
-| 2050 | **$121.00m** Review machine replacement cycles. Renew solar and pump tooling against signed orders. | **$335.60m** Rebid road and rail sections and shared computing hubs. Publish work due beyond 2050. | **$307.76m** Sell hosted simulations and teaching licences. Publish creator pay and resident access by district. |
+| 2027 | **$54.83bn** Survey idle workshops and tender ten pilots. Test Hilla uniform patterns and Baghdad refill bottles. | **$14.02bn** Start surveyed farm roads and port sidings. Reserve water and feeder connections. | **$6.02bn** in public contracts and **$0bn** in export investment. Map care queues and seek advance bookings for Baghdad racks. Commission Najaf water research and an Erbil social app prototype. |
+| 2028 | **$57.97bn** Fit out the first halls and order Babil food lines. Train electricians on imported drives. | **$22.35bn** Continue earlier work and let new road and rail contracts. Assemble the first Basra water modules and Nineveh solar arrays. | **$6.06bn** in public contracts and **$0.48bn** in export investment. Use existing rooms for grower bookings and guide training in Dhi Qar. Test lab samples independently. |
+| 2029 | **$55.42bn** Open the first factories. Test pump housings and cool three matched date lots. | **$23.00bn** Inspect the first farm roads. Tender more links to packing sheds and rail yards. | **$6.09bn** in public contracts and **$1.64bn** in export investment. Open Palm Kitchen and Confluence trials. Test club bookings and commission export software teams. |
+| 2030 | **$51.30bn** Open the second group. Make conveyors and cabinets and trace imported controllers. | **$34.86bn** Test road drainage. Put local crews on sidings and solar frame assembly. | **$6.26bn** in public contracts and **$1.48bn** in export investment. Offer Nine Cities licences to libraries and overseas distributors. Test occupancy in shared computing hubs. |
+| 2031 | **$56.91bn** Open the third group and place final launch orders. Equip Wasit module and Maysan pump lines. | **$46.43bn** Test the first rail sections and book through freight paths. Inspect the coastal discharge site. | **$6.43bn** in public contracts and **$5.17bn** in export investment. Train appliance repairers. Sell guide packages and monitor repeat subscriptions. |
+| 2032 | **$58.29bn** Open the fourth group. Bid Iraqi pumps and packers against imports. Qualify locally filled detergent. | **$32.53bn** Extend farm roads and compare local treatment units with imports under the same intake conditions. | **$6.60bn** in public contracts and **$11.87bn** in export investment. Test remote consultations with referrals and paid support. Audit server power and cooling bills. |
+| 2033 | **$71.20bn** Open the final launch group. Buy Iraqi vision stations for sorters that pass inspection. | **$28.56bn** Connect cold stores to rail depots. Tender local panel assembly for workshop roofs. | **$6.77bn** in public contracts and **$14.41bn** in export investment. Bundle league licences with accessible equipment and team kits. Pay venues per session. |
+| 2034 | **$83.58bn** Qualify wound motors and fans. Move from uniforms to hospitality linen and sportswear. | **$27.77bn** Test solar yield through summer and extend drainage where harvest loads justify it. | **$6.93bn** in public contracts and **$16.53bn** in export investment. Offer Iraqi apparel patterns and restaurant booking tools through retail partners. |
+| 2035 | **$94.14bn** Rebuild drives and standardise spares across workshops. Test local bottle moulds. | **$27.03bn** Extend loops for contracted loads and compare solar maintenance bids in Nineveh. | **$7.09bn** in public contracts and **$19.15bn** in export investment. Run paid repair clinics and follow up assistive device fittings. Expand software help desks. |
+| 2036 | **$72.45bn** Calibrate inspection cameras and press tools. Compare rejects between suppliers. | **$26.27bn** Audit the first larger corridor works. Meter water losses between plant and customer. | **$7.25bn** in public contracts and **$22.00bn** in export investment. Invite research partners to replicate results. License field kits to schools and river clubs. |
+| 2037 | **$80.82bn** Qualify reusable crates and food liners for dates and dairy. Track losses per tonne. | **$25.51bn** Connect additional packers to freight routes. Test locally laminated panels in summer. | **$7.41bn** in public contracts and **$24.63bn** in export investment. Test Palm Kitchen franchises abroad with Iraqi ingredients and separate brand royalties. |
+| 2038 | **$91.07bn** Standardise replacement glazing. Compare local solar cover glass with imported sheets. | **$24.82bn** Inspect bridge approaches and rail crossings. Maintain existing solar and water plants. | **$7.56bn** in public contracts and **$27.01bn** in export investment. Sell courtyard cooling designs to overseas builders using occupied Iraqi demonstration sites. |
+| 2039 | **$104.45bn** Fit interchangeable control boards to two machine families. Test a second soap supplier. | **$24.13bn** Expand access around operating yards. Test signalling and schedule maintenance windows. | **$7.71bn** in public contracts and **$29.67bn** in export investment. Open shared sound rooms and rendering servers to independent film and animation teams. |
+| 2040 | **$114.74bn** Inspect ageing machines and tender replacements against observed faults. Reprice cold storage. | **$23.42bn** Extend roads to produce halls. Reserve maintenance crews and inspect track already under construction. | **$7.71bn** in public contracts and **$32.10bn** in export investment. Expand paid home care and accessible travel. Test bilingual captioning for home audiences. |
+| 2041 | **$126.12bn** Qualify a second supplier for critical tools. Use household backlogs to choose product lines. | **$22.78bn** Inspect earlier road contracts and complete track works. Reuse existing computing sites. | **$7.71bn** in public contracts and **$35.29bn** in export investment. Run makers markets with alterations and repair desks. Audit platform refunds and seller retention. |
+| 2042 | **$139.16bn** Test locally wound transformers and cables against contracted load. Recheck robot energy use. | **$33.99bn** Accept due road links and plan grid access for clinics and workshops. Inspect water pumps. | **$7.71bn** in public contracts and **$37.90bn** in export investment. Schedule compute around contracted power. Train operators to repair cooling and network equipment. |
+| 2043 | **$155.59bn** Open electrical service depots and test replacement membranes with pump makers. | **$40.81bn** Accept earlier rail work and resume coastal water orders after discharge review. | **$7.71bn** in public contracts and **$41.41bn** in export investment. Run evening technical classes and escorted care routes. Test offline learning during outages. |
+| 2044 | **$172.88bn** Compare robotic and manual inspection on export lines. Redesign packs that fail in transit. | **$35.55bn** Inspect remaining rail sections and meter the new treatment units through summer. | **$7.71bn** in public contracts and **$45.16bn** in export investment. Commission bilingual museum editions and license heritage games through local publishers. |
+| 2045 | **$184.10bn** Refurbish measuring instruments and qualify alternative sensors. Price warranties. | **$44.94bn** Restart small solar orders after field tests. Check water quality across the distribution network. | **$7.71bn** in public contracts and **$47.26bn** in export investment. Develop rehabilitation stays and local follow-up without displacing resident appointments. |
+| 2046 | **$201.82bn** Match Iraqi spare parts to overhaul dates. Train apprentices on retired assemblies. | **$40.71bn** Replace solar modules where output has fallen. Retest coastal pumps and inspect yard equipment. | **$7.71bn** in public contracts and **$50.77bn** in export investment. Sell maintenance manuals and engineering support abroad. Pair municipal repairs with apprentices. |
+| 2047 | **$225.94bn** Invite Iraqi bids for eligible machinery. Retain imports where qualification fails. | **$15.12bn** Test contracted freight links before commissioning. Continue solar and water replacements. | **$7.71bn** in public contracts and **$56.66bn** in export investment. Sell refrigerated freight and equipment support to shippers on two inland routes. |
+| 2048 | **$248.37bn** Qualify local vehicle bodies and rail interiors against fleet orders. Test textile durability. | **$8.14bn** Build contracted loops and replace worn inverters. Inspect water disposal systems. | **$7.71bn** in public contracts and **$60.42bn** in export investment. Offer accessible transport passes and timed visitor bookings with protected resident spaces. |
+| 2049 | **$269.44bn** Qualify circuit assemblies and optical sensors. Keep precision imports in the parts budget. | **$4.67bn** Inspect feeder roads due for handover. Connect approved yards to scheduled freight services. | **$7.71bn** in public contracts and **$65.20bn** in export investment. Offer connectivity support to exporters and learning hubs. Review platform appeals in both languages. |
+| 2050 | **$288.28bn** Review machine replacement cycles. Renew solar and pump tooling against signed orders. | **$3.65bn** Accept the final road and rail sections after inspection. Publish maintenance commitments. | **$7.71bn** in public contracts and **$69.71bn** in export investment. Sell hosted simulations and teaching licences. Publish creator pay and resident access by district. |
 
 <!-- end delivery-calendar -->
 
 [Annual acceptance checks](docs/iraq-industrial-plan.md#yearly-delivery-calendar) · [Regional costs, timing and remaining balances](docs/data/iraq-projects.csv) · [Original national invoices](docs/data/iraq-invoices.csv)
+
+#### Regional project budgets
+
+The six industry proposals share $8.29m in 2027. They sit alongside the separate ten factory pilots, which account for $435m of the $53.83bn launch order. A zero below means no new bid for the selected sites that year. Work elsewhere can still go ahead.
+
+Each project takes the smaller of a proposed share of one existing invoice and an annual dollar limit. For example, Babil could use 2% of the $2,122.35m food equipment line in 2028, or **$42.45m**. In 2029 the 2% share exceeds the **$90m** limit. The rest stays available for other processors. The shares limit exposure to a first set of sites and can be changed in the [project schedule](national/iraq/planning/projects.csv). They are planning assumptions. Rerun the plan if a supplier needs more imported inputs than its allowance.
+
+Across 2027–2050 the regional proposals total **$18.98bn**. About $17.91bn is capital and $1.07bn buys science and technology services. The same bills split into **20.01tn IQD locally and $3.59bn abroad** at 1,300 IQD per dollar. Regional capital represents about 0.15% of national investment across the period. Each bid inherits the local and foreign shares of its source. All are already inside the [national budgets](#industrial-and-service-budgets). None draws new credit or adds output to the simulation. Amounts round independently.
+
+<details>
+<summary><strong>Annual totals for the 18 regional proposals only, $m</strong></summary>
+
+<!-- begin regional-totals -->
+
+| Year | Industry $m | Works $m | Services $m | Total $m |
+| --- | ---: | ---: | ---: | ---: |
+| 2027 | 8.29 | 114.04 | 53.49 | 175.83 |
+| 2028 | 48.16 | 175.72 | 57.41 | 281.29 |
+| 2029 | 98.71 | 388.88 | 103.60 | 591.20 |
+| 2030 | 85.50 | 478.47 | 110.74 | 674.71 |
+| 2031 | 37.09 | 508.61 | 218.06 | 763.76 |
+| 2032 | 99.48 | 507.54 | 305.56 | 912.58 |
+| 2033 | 122.29 | 491.48 | 334.18 | 947.95 |
+| 2034 | 102.03 | 487.25 | 320.35 | 909.63 |
+| 2035 | 67.96 | 486.97 | 322.40 | 877.33 |
+| 2036 | 92.97 | 486.55 | 320.67 | 900.19 |
+| 2037 | 97.34 | 482.19 | 308.24 | 887.77 |
+| 2038 | 181.62 | 475.00 | 305.00 | 961.62 |
+| 2039 | 208.10 | 475.00 | 305.00 | 988.10 |
+| 2040 | 207.52 | 475.00 | 312.28 | 994.79 |
+| 2041 | 184.16 | 475.00 | 312.73 | 971.89 |
+| 2042 | 191.07 | 475.00 | 312.69 | 978.77 |
+| 2043 | 208.79 | 484.10 | 310.73 | 1,003.62 |
+| 2044 | 207.77 | 484.03 | 309.33 | 1,001.14 |
+| 2045 | 175.19 | 484.73 | 306.37 | 966.29 |
+| 2046 | 176.50 | 506.44 | 299.32 | 982.26 |
+| 2047 | 170.22 | 162.07 | 297.55 | 629.83 |
+| 2048 | 211.00 | 161.00 | 294.25 | 666.25 |
+| 2049 | 210.69 | 30.60 | 290.90 | 532.18 |
+| 2050 | 121.00 | 32.21 | 227.39 | 380.60 |
+
+<!-- end regional-totals -->
+
+</details>
 
 ### What Iraqi factories would make
 
@@ -159,7 +323,7 @@ Across 2027–2050 the regional proposals total **$15.61bn**. About $14.54bn is 
 <!-- end industry-sites -->
 
 <details>
-<summary><strong>Annual factory investments by product, $m</strong></summary>
+<summary><strong>Six regional industry proposals by year, $m</strong></summary>
 
 The food column pays for ordinary line upgrades alongside the separate launch factories. Clothes and FMCG draw from proposed domestic expansion. The FMCG share applies only to capital for the household category. Public childcare contracts keep their own funding. Robotics draws from manufacturing automation. The last two columns buy tooling to manufacture equipment in Iraq. Plant installation appears under infrastructure.
 
@@ -167,29 +331,29 @@ The food column pays for ordinary line upgrades alongside the separate launch fa
 
 | Year | Food | Clothes | FMCG | Robotics | PV tooling | Water tooling |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 0 | 0.58 | 0.23 | 4.79 | 0 | 0 |
-| 2028 | 32.22 | 0 | 0 | 3.58 | 0 | 0 |
-| 2029 | 90.00 | 9.18 | 3.72 | 1.81 | 0 | 0 |
-| 2030 | 90.00 | 12.50 | 5.30 | 3.08 | 0 | 0 |
-| 2031 | 8.44 | 46.28 | 19.63 | 2.55 | 4.32 | 3.28 |
-| 2032 | 9.95 | 60.00 | 34.62 | 2.59 | 7.00 | 5.00 |
-| 2033 | 20.64 | 60.00 | 39.89 | 3.29 | 7.00 | 5.00 |
-| 2034 | 65.14 | 26.52 | 11.25 | 3.10 | 7.00 | 5.00 |
-| 2035 | 24.21 | 30.17 | 12.80 | 2.94 | 7.00 | 5.00 |
-| 2036 | 27.29 | 44.98 | 19.08 | 7.98 | 7.00 | 5.00 |
-| 2037 | 25.34 | 49.45 | 20.98 | 6.46 | 7.00 | 5.00 |
-| 2038 | 59.12 | 53.81 | 22.82 | 4.75 | 7.00 | 5.00 |
-| 2039 | 90.00 | 58.13 | 24.66 | 6.35 | 7.00 | 5.00 |
-| 2040 | 90.00 | 60.00 | 40.00 | 5.97 | 7.00 | 5.00 |
-| 2041 | 51.27 | 60.00 | 40.00 | 6.40 | 7.00 | 5.00 |
-| 2042 | 77.80 | 60.00 | 40.00 | 7.70 | 7.00 | 5.00 |
-| 2043 | 90.00 | 60.00 | 40.00 | 8.18 | 7.00 | 5.00 |
-| 2044 | 90.00 | 60.00 | 40.00 | 8.24 | 7.00 | 5.00 |
-| 2045 | 71.44 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
-| 2046 | 67.04 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
-| 2047 | 63.68 | 60.00 | 40.00 | 8.69 | 7.00 | 5.00 |
+| 2027 | 0 | 2.50 | 1.00 | 4.79 | 0 | 0 |
+| 2028 | 42.45 | 1.50 | 0.60 | 3.61 | 0 | 0 |
+| 2029 | 90.00 | 5.10 | 2.05 | 1.56 | 0 | 0 |
+| 2030 | 76.20 | 4.61 | 1.88 | 2.81 | 0 | 0 |
+| 2031 | 10.17 | 15.90 | 6.86 | 2.17 | 1.13 | 0.86 |
+| 2032 | 4.52 | 58.04 | 25.05 | 2.06 | 5.58 | 4.23 |
+| 2033 | 17.42 | 60.00 | 30.41 | 2.69 | 6.77 | 5.00 |
+| 2034 | 58.61 | 20.21 | 8.72 | 2.48 | 7.00 | 5.00 |
+| 2035 | 20.09 | 23.41 | 10.10 | 2.36 | 7.00 | 5.00 |
+| 2036 | 23.49 | 35.70 | 15.40 | 7.48 | 6.20 | 4.70 |
+| 2037 | 22.13 | 39.96 | 17.24 | 6.06 | 6.94 | 5.00 |
+| 2038 | 65.54 | 60.00 | 40.00 | 4.08 | 7.00 | 5.00 |
+| 2039 | 90.00 | 60.00 | 40.00 | 6.10 | 7.00 | 5.00 |
+| 2040 | 90.00 | 60.00 | 40.00 | 5.52 | 7.00 | 5.00 |
+| 2041 | 66.08 | 60.00 | 40.00 | 6.08 | 7.00 | 5.00 |
+| 2042 | 72.13 | 60.00 | 40.00 | 6.95 | 7.00 | 5.00 |
+| 2043 | 90.00 | 60.00 | 40.00 | 6.79 | 7.00 | 5.00 |
+| 2044 | 90.00 | 60.00 | 40.00 | 5.77 | 7.00 | 5.00 |
+| 2045 | 54.19 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
+| 2046 | 55.50 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
+| 2047 | 52.27 | 60.00 | 40.00 | 5.94 | 7.00 | 5.00 |
 | 2048 | 90.00 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
-| 2049 | 90.00 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
+| 2049 | 90.00 | 60.00 | 40.00 | 8.69 | 7.00 | 5.00 |
 | 2050 | 0 | 60.00 | 40.00 | 9.00 | 7.00 | 5.00 |
 
 <!-- end industry-amounts -->
@@ -199,6 +363,48 @@ The food column pays for ordinary line upgrades alongside the separate launch fa
 **Follow one batch.** A date processor pays growers by accepted grade. A nearby packer separates whole fruit for retail from paste for bakeries. Record rejected weight, safe storage time, energy, water, labour, transport and net realised prices. Compare a matched batch without new cooling. Use the first paid reorder to price an Iraqi conveyor, then a locally integrated sorter. The [launch pilot](docs/iraq-industrial-plan.md#a-first-order-for-date-processors) includes 4.875bn IQD of local works and $21.25m for imported equipment, controls and parts. Charge each asset to one purchase order.
 
 ### Roads, rail, solar and desalination
+
+**What gets built first?** In 2027 the model orders 451 km of roads and 48 route km of rail. The figures are project equivalents at the [catalogue prices](national/iraq/life/data/construction.json), initially $1.3m per road km and $11.5m per rail route km. Actual costs would depend on land, bridges, freight terminals and local conditions. New orders create no travel or freight capacity until completion.
+
+<!-- begin network-scale -->
+
+| Transport, power and water | 2027 $bn | 2027–31 $bn | 2027–31 IQD tn | 2027–31 FX $bn | 2027–50 $bn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Generation and grid stages | 11.81 | 90.67 | 58.36 | 45.78 | 246.73 |
+| Streets and local roads | 0.59 | 8.57 | 6.04 | 3.92 | 65.89 |
+| Intercity and freight rail | 0.55 | 14.60 | 10.32 | 6.66 | 116.01 |
+| Urban rapid transit | 0.53 | 13.88 | 9.81 | 6.33 | 110.25 |
+| District utilities and sanitation | 0.54 | 11.26 | 7.95 | 5.15 | 87.20 |
+| Distributed solar | 0 | 0.76 | 0.30 | 0.53 | 1.83 |
+| Captured gas electricity | 0 | 0.19 | 0.11 | 0.11 | 0.59 |
+| Distribution loss reduction | 0 | 0.25 | 0.13 | 0.15 | 0.78 |
+| Coastal desalination | 0 | 0.16 | 0.074 | 0.11 | 0.54 |
+| Leak repair and water reuse | 0 | 0.31 | 0.28 | 0.097 | 1.25 |
+| **Total** | 14.02 | 140.66 | 93.37 | 68.83 | 631.06 |
+
+<!-- end network-scale -->
+
+**How the annual bids compete.** The [construction schedule](national/iraq/life/domestic.py) subtracts both completed and unfinished orders from each target. It spreads the rest over the remaining start dates and allows mobilisation over the construction lead time. The [investment calculation](national/iraq/life/productivity.py) protects earlier grid stages, then compares the cost and site hours of new grid work with transport, utilities, factories, cold chains and digital connections. Housing and enterprise retain a share of the available capital. Every paid order comes from the same national accounts.
+
+The opening estimate uses 20,000 crew hours per $1m of civil work before automation savings. This is an illustrative staffing assumption. [Doubling the hours](#what-earlier-construction-changes) reduces first-period road and rail orders to $19.24bn. The delays test adds two years to domestic projects. The [annual comparison](docs/data/iraq-infrastructure.csv) separates orders, openings and hours. [How the model schedules projects and where the assumptions need testing](docs/iraq-industrial-plan.md#scheduling-infrastructure).
+
+<!-- begin works-ramp -->
+
+| Year | Full launch · construction $bn | Of which roads and rail $m | Pilots only · construction $bn | Of which roads and rail $m |
+| --- | ---: | ---: | ---: | ---: |
+| 2027 | 5.56 | 1,140.44 | 5.50 | 1,127.80 |
+| 2028 | 5.40 | 1,380.41 | 5.73 | 1,457.32 |
+| 2029 | 15.49 | 3,790.11 | 15.39 | 3,774.72 |
+| 2030 | 17.17 | 4,758.70 | 18.61 | 5,441.21 |
+| 2031 | 47.14 | 12,101.33 | 26.35 | 5,405.86 |
+
+<!-- end works-ramp -->
+
+Both runs use the full pool of potential foreign buyers. Construction includes housing, public buildings, venues and civil works. Roads and rail are part of that figure. The grid and local energy and water projects have separate invoices.
+
+**Power and water.** The utility-scale grid package includes [solar generation, storage and connections](national/adaptive/ENERGY.md). Distributed solar for clinics and workshops has a separate invoice. Last year's electricity and water shortfalls influence new bids within the existing public budget. In 2028 the model buys $245.05m of distributed solar and $50.70m of coastal desalination. The two sites below could use $25m and $12.67m respectively after applying the annual site limits.
+
+Distributed solar rises from $938m to $1.83bn over the full period. Coastal desalination falls from $565m to $536m as the bids compete for trained technicians and finance. The [annual comparison](docs/data/iraq-infrastructure.csv) reports the limiting resource. Verify local water demand, energy, distribution losses and discharge permits before accepting additional treatment capacity.
 
 **Give Iraqi companies responsibility for delivery and upkeep.** Tender road sections, drainage, bridges, sleepers, track laying, plant assembly and maintenance as separate lots that domestic contractors can lead. A single corridor operator coordinates connections and acceptance. Publish subcontractors, Iraqi labour and materials, foreign components, maintenance terms and the delivered cost per kilometre or unit of service. Release the final payment after an independent performance check. Keep specialist imports available when local suppliers cannot yet meet the specification.
 
@@ -214,7 +420,7 @@ The food column pays for ordinary line upgrades alongside the separate launch fa
 <!-- end works-sites -->
 
 <details>
-<summary><strong>Annual infrastructure orders and physical scale by location</strong></summary>
+<summary><strong>Four regional infrastructure proposals by year, $m and physical quantities</strong></summary>
 
 Each pair shows **$m / physical equivalent**. Road kilometres are starts due two years later and rail route kilometres are due four years later. Solar shows MW of distributed photovoltaic capacity. Water shows the model's initial desalination capacity in million m³ before site losses. Quantities use the same fraction of the source invoice as spending. Combine fractional sections into buildable lots after survey. Actual deliveries require metering.
 
@@ -222,38 +428,38 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 
 | Year | Roads $m / km | Rail $m / route km | Solar $m / MW | Desalination $m / million m³ |
 | --- | ---: | ---: | ---: | ---: |
-| 2027 | 0.94 / 0.72 | 1.61 / 0.14 | 0 | 0 |
-| 2028 | 0 | 0 | 21.01 / 12.69 | 12.47 / 3.35 |
-| 2029 | 14.88 / 12.16 | 25.59 / 2.36 | 18.31 / 11.06 | 10.86 / 2.91 |
-| 2030 | 20.25 / 17.06 | 34.83 / 3.32 | 14.78 / 8.93 | 10.27 / 2.76 |
-| 2031 | 89.19 / 77.50 | 153.42 / 15.07 | 13.08 / 7.90 | 9.29 / 2.49 |
-| 2032 | 130.00 / 116.45 | 345.00 / 34.94 | 10.65 / 6.44 | 8.01 / 2.15 |
-| 2033 | 130.00 / 120.05 | 345.00 / 36.02 | 9.27 / 5.60 | 7.08 / 1.90 |
-| 2034 | 130.00 / 123.77 | 345.00 / 37.13 | 6.42 / 3.88 | 4.91 / 1.32 |
-| 2035 | 130.00 / 127.59 | 345.00 / 38.28 | 6.44 / 3.89 | 4.93 / 1.32 |
-| 2036 | 130.00 / 131.54 | 345.00 / 39.46 | 6.25 / 3.78 | 4.79 / 1.29 |
-| 2037 | 130.00 / 135.61 | 345.00 / 40.68 | 3.78 / 2.28 | 2.90 / 0.78 |
+| 2027 | 58.60 / 45.08 | 55.44 / 4.82 | 0 | 0 |
+| 2028 | 70.67 / 56.04 | 67.37 / 6.04 | 25.00 / 15.10 | 12.67 / 3.40 |
+| 2029 | 130.00 / 106.28 | 223.84 / 20.69 | 25.00 / 15.10 | 10.04 / 2.70 |
+| 2030 | 130.00 / 109.57 | 314.04 / 29.92 | 25.00 / 15.10 | 9.43 / 2.53 |
+| 2031 | 130.00 / 112.96 | 345.00 / 33.89 | 25.00 / 15.10 | 8.61 / 2.31 |
+| 2032 | 130.00 / 116.45 | 345.00 / 34.94 | 25.00 / 15.10 | 7.54 / 2.02 |
+| 2033 | 130.00 / 120.05 | 345.00 / 36.02 | 9.37 / 5.66 | 7.11 / 1.91 |
+| 2034 | 130.00 / 123.77 | 345.00 / 37.13 | 6.94 / 4.19 | 5.31 / 1.43 |
+| 2035 | 130.00 / 127.59 | 345.00 / 38.28 | 6.78 / 4.10 | 5.19 / 1.39 |
+| 2036 | 130.00 / 131.54 | 345.00 / 39.46 | 6.54 / 3.95 | 5.01 / 1.34 |
+| 2037 | 130.00 / 135.61 | 345.00 / 40.68 | 4.07 / 2.46 | 3.12 / 0.84 |
 | 2038 | 130.00 / 139.80 | 345.00 / 41.94 | 0 | 0 |
 | 2039 | 130.00 / 144.12 | 345.00 / 43.24 | 0 | 0 |
 | 2040 | 130.00 / 148.58 | 345.00 / 44.57 | 0 | 0 |
-| 2041 | 0 | 0 | 0 | 0 |
-| 2042 | 0 | 0 | 0 | 0 |
-| 2043 | 0 | 0 | 0 | 9.38 / 2.52 |
-| 2044 | 0 | 0 | 0 | 10.24 / 2.75 |
-| 2045 | 0 | 0 | 1.01 / 0.61 | 11.05 / 2.96 |
-| 2046 | 0 | 0 | 18.44 / 11.14 | 8.16 / 2.19 |
-| 2047 | 0 | 218.88 / 35.00 | 18.94 / 11.44 | 8.33 / 2.24 |
-| 2048 | 0 | 212.31 / 35.00 | 13.09 / 7.91 | 6.27 / 1.68 |
-| 2049 | 119.73 / 180.00 | 205.94 / 35.00 | 13.37 / 8.08 | 5.26 / 1.41 |
-| 2050 | 116.14 / 180.00 | 199.76 / 35.00 | 12.70 / 7.67 | 7.00 / 1.88 |
+| 2041 | 130.00 / 153.18 | 345.00 / 45.95 | 0 / 0 | 0 / 0 |
+| 2042 | 130.00 / 157.92 | 345.00 / 47.37 | 0 / 0 | 0 / 0 |
+| 2043 | 130.00 / 162.80 | 345.00 / 48.84 | 0 | 9.10 / 2.44 |
+| 2044 | 130.00 / 167.83 | 345.00 / 50.35 | 0 | 9.03 / 2.42 |
+| 2045 | 130.00 / 173.02 | 345.00 / 51.91 | 0.17 / 0.10 | 9.56 / 2.56 |
+| 2046 | 130.00 / 178.38 | 345.00 / 53.51 | 25.00 / 15.10 | 6.44 / 1.73 |
+| 2047 | 130.00 / 183.89 | 0 | 25.00 / 15.10 | 7.07 / 1.90 |
+| 2048 | 130.00 / 189.58 | 0 | 25.00 / 15.10 | 6.00 / 1.61 |
+| 2049 | 0 | 0 | 25.00 / 15.10 | 5.60 / 1.50 |
+| 2050 | 0 | 0 | 25.00 / 15.10 | 7.21 / 1.94 |
 
 <!-- end works-amounts -->
 
 </details>
 
-- **Freight.** Start with short connections from farms to cold rooms, then onward to inland terminals. Put maintenance yards at Umm Qasr and Mosul. Require signed volumes in both directions and compare the whole journey with direct trucking, including handling, delays and spoilage. The regional estimates cover about **1,655 km of road starts and 517 route km of rail starts** across the period. Of these, 360 km and 140 route km respectively fall due after 2050. Check for overlap with the [World Bank's separate 1,047 km railway modernisation project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth) before tender. Its financing is outside this plan.
-- **Solar made in Iraq.** Start with frames, cable harnesses, enclosures, installation and servicing. Use the Wasit tooling budget from 2031 to laminate modules from purchased cells and test insulation, heat, dust and degradation. Qualify Anbar glass and Iraqi inverter assemblies on field performance. Keep cells and power electronics on the import list until local alternatives pass. The 2028 Nineveh proposal represents about **12.69 MW**. Compare metered output with daytime loads and price grid backup or storage for night shifts. [UNDP describes a local solar installation business in Al-Baaj](https://www.undp.org/iraq/stories/lighting-way-displacement-empowerment).
-- **Desalination made in Iraq.** Compare leak repair and reuse with new coastal capacity. Have Iraqi firms build civil works, pipework and tanks, integrate reverse osmosis units, then qualify Maysan pump assemblies. Budget foreign membranes, instruments and specialist recovery equipment. For the 2028 Basra proposal, start with **3.35m m³** of model capacity. At 90% availability, 15% distribution loss and 4.5 kWh per m³ produced, about **2.30m m³** could reach users and the plant would need **13.55 GWh** before additional constraints. Verify intake, brine disposal, power, tariffs and household water access before replication. [Water assumptions](national/iraq/design.json) · [UNICEF's Basra water programme](https://www.unicef.org/iraq/reports/provision-clean-drinking-water-population-basra-city)
+- **Freight.** Start with short connections from farms to cold rooms, then onward to inland terminals. Put maintenance yards at Umm Qasr and Mosul. Require signed volumes in both directions and compare the whole journey with direct trucking, including handling, delays and spoilage. The regional estimates cover about **2,984 km of road starts and 750 route km of rail starts** across the period. The last planned sections in this run fall due in 2050. Check for overlap with the [World Bank's separate 1,047 km railway modernisation project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth) before tender. Its financing is outside this plan.
+- **Solar made in Iraq.** Start with frames, cable harnesses, enclosures, installation and servicing. Use the Wasit tooling budget from 2031 to laminate modules from purchased cells and test insulation, heat, dust and degradation. Qualify Anbar glass and Iraqi inverter assemblies on field performance. Keep cells and power electronics on the import list until local alternatives pass. The 2028 Nineveh proposal represents about **15.10 MW**. Compare metered output with daytime loads and price grid backup or storage for night shifts. [UNDP describes a local solar installation business in Al-Baaj](https://www.undp.org/iraq/stories/lighting-way-displacement-empowerment).
+- **Desalination made in Iraq.** Compare leak repair and reuse with new coastal capacity. Have Iraqi firms build civil works, pipework and tanks, integrate reverse osmosis units, then qualify Maysan pump assemblies. Budget foreign membranes, instruments and specialist recovery equipment. For the 2028 Basra proposal, start with **3.40m m³** of model capacity. At 90% availability, 15% distribution loss and 4.5 kWh per m³ produced, about **2.34m m³** could reach users and the plant would need **13.78 GWh** before additional constraints. Verify intake, brine disposal, power, tariffs and household water access before replication. [Water assumptions](national/iraq/design.json) · [UNICEF's Basra water programme](https://www.unicef.org/iraq/reports/provision-clean-drinking-water-population-basra-city)
 
 ### Tertiary industry in Iraq and abroad
 
@@ -275,7 +481,7 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 <!-- end services-sites -->
 
 <details>
-<summary><strong>Annual investment in data centres, social media, entertainment, AI and other services, $m</strong></summary>
+<summary><strong>Eight regional service and research proposals by year, $m</strong></summary>
 
 The first six columns cover capital. Science and technology are commissioned public work within the [producer-funded programmes](#what-can-iraq-build-for-the-world). The domestic digital and studio budgets pay for product development and equipment. Separate venue invoices cover facilities. Use one asset register to prevent duplicate claims.
 
@@ -283,30 +489,30 @@ The first six columns cover capital. Science and technology are commissioned pub
 
 | Year | Data centres | Social media | Studios | AI software | Hospitality | Engineering | Science | Technology |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 0.32 | 0.46 | 0.58 | 0 | 0 | 0 | 4.17 | 6.26 |
-| 2028 | 0 | 0 | 0 | 0 | 13.55 | 0 | 6.56 | 9.84 |
-| 2029 | 5.12 | 7.39 | 9.41 | 10.07 | 12.09 | 12.22 | 9.35 | 14.03 |
-| 2030 | 6.97 | 10.30 | 14.01 | 16.68 | 11.47 | 17.12 | 12.34 | 18.51 |
-| 2031 | 30.68 | 15.00 | 40.00 | 27.78 | 10.41 | 24.79 | 19.21 | 25.00 |
-| 2032 | 80.78 | 15.00 | 40.00 | 44.09 | 10.29 | 34.63 | 25.00 | 25.00 |
-| 2033 | 98.65 | 15.00 | 40.00 | 65.79 | 7.57 | 47.01 | 25.00 | 25.00 |
-| 2034 | 100.00 | 15.00 | 30.95 | 77.58 | 5.11 | 60.00 | 25.00 | 25.00 |
-| 2035 | 100.00 | 15.00 | 35.20 | 90.25 | 5.13 | 60.00 | 25.00 | 25.00 |
-| 2036 | 100.00 | 15.00 | 40.00 | 100.00 | 4.98 | 60.00 | 25.00 | 25.00 |
-| 2037 | 100.00 | 15.00 | 40.00 | 100.00 | 3.01 | 60.00 | 25.00 | 25.00 |
-| 2038 | 100.00 | 15.00 | 40.00 | 100.00 | 0 | 60.00 | 25.00 | 25.00 |
-| 2039 | 100.00 | 15.00 | 40.00 | 100.00 | 0 | 31.03 | 25.00 | 25.00 |
-| 2040 | 100.00 | 15.00 | 40.00 | 100.00 | 8.00 | 31.10 | 25.00 | 25.00 |
-| 2041 | 0 | 15.00 | 40.00 | 100.00 | 8.49 | 33.26 | 25.00 | 25.00 |
-| 2042 | 0 | 15.00 | 40.00 | 100.00 | 8.60 | 4.34 | 25.00 | 25.00 |
-| 2043 | 0 | 15.00 | 40.00 | 100.00 | 7.83 | 17.57 | 25.00 | 25.00 |
-| 2044 | 0 | 15.00 | 40.00 | 100.00 | 9.70 | 60.00 | 25.00 | 25.00 |
-| 2045 | 0 | 15.00 | 40.00 | 100.00 | 8.14 | 60.00 | 25.00 | 25.00 |
-| 2046 | 0 | 15.00 | 40.00 | 100.00 | 4.49 | 60.00 | 25.00 | 25.00 |
-| 2047 | 0 | 15.00 | 40.00 | 100.00 | 5.55 | 60.00 | 25.00 | 25.00 |
-| 2048 | 0 | 15.00 | 40.00 | 100.00 | 4.41 | 60.00 | 25.00 | 25.00 |
-| 2049 | 0 | 15.00 | 40.00 | 100.00 | 3.45 | 60.00 | 25.00 | 25.00 |
-| 2050 | 39.95 | 15.00 | 40.00 | 100.00 | 2.81 | 60.00 | 25.00 | 25.00 |
+| 2027 | 38.57 | 2.00 | 2.50 | 0 | 0 | 0 | 4.17 | 6.26 |
+| 2028 | 23.07 | 1.20 | 1.51 | 3.07 | 12.08 | 0 | 6.59 | 9.88 |
+| 2029 | 50.57 | 4.09 | 5.17 | 8.69 | 11.12 | 0.83 | 9.25 | 13.88 |
+| 2030 | 52.65 | 3.73 | 4.80 | 8.66 | 10.44 | 0 | 12.19 | 18.28 |
+| 2031 | 100.00 | 13.14 | 18.62 | 28.53 | 9.63 | 4.20 | 18.94 | 25.00 |
+| 2032 | 100.00 | 15.00 | 40.00 | 44.61 | 9.43 | 46.92 | 24.59 | 25.00 |
+| 2033 | 100.00 | 15.00 | 40.00 | 66.14 | 8.29 | 54.75 | 25.00 | 25.00 |
+| 2034 | 100.00 | 15.00 | 23.66 | 77.82 | 5.53 | 48.34 | 25.00 | 25.00 |
+| 2035 | 100.00 | 15.00 | 27.40 | 90.59 | 5.40 | 34.01 | 25.00 | 25.00 |
+| 2036 | 100.00 | 15.00 | 40.00 | 100.00 | 5.21 | 10.46 | 25.00 | 25.00 |
+| 2037 | 100.00 | 15.00 | 40.00 | 100.00 | 3.24 | 0 | 25.00 | 25.00 |
+| 2038 | 100.00 | 15.00 | 40.00 | 100.00 | 0 | 0 | 25.00 | 25.00 |
+| 2039 | 100.00 | 15.00 | 40.00 | 100.00 | 0 | 0 | 25.00 | 25.00 |
+| 2040 | 100.00 | 15.00 | 40.00 | 100.00 | 7.28 | 0 | 25.00 | 25.00 |
+| 2041 | 100.00 | 15.00 | 40.00 | 100.00 | 7.73 | 0 | 25.00 | 25.00 |
+| 2042 | 100.00 | 15.00 | 40.00 | 100.00 | 7.69 | 0 | 25.00 | 25.00 |
+| 2043 | 98.82 | 15.00 | 40.00 | 100.00 | 6.91 | 0 | 25.00 | 25.00 |
+| 2044 | 95.85 | 15.00 | 40.00 | 100.00 | 8.48 | 0 | 25.00 | 25.00 |
+| 2045 | 92.98 | 15.00 | 40.00 | 100.00 | 8.40 | 0 | 25.00 | 25.00 |
+| 2046 | 90.19 | 15.00 | 40.00 | 100.00 | 4.14 | 0 | 25.00 | 25.00 |
+| 2047 | 87.48 | 15.00 | 40.00 | 100.00 | 5.07 | 0 | 25.00 | 25.00 |
+| 2048 | 84.86 | 15.00 | 40.00 | 100.00 | 4.40 | 0 | 25.00 | 25.00 |
+| 2049 | 82.31 | 15.00 | 40.00 | 100.00 | 3.59 | 0 | 25.00 | 25.00 |
+| 2050 | 0 | 15.00 | 40.00 | 100.00 | 2.64 | 19.75 | 25.00 | 25.00 |
 
 <!-- end services-amounts -->
 
@@ -325,30 +531,24 @@ The first six columns cover capital. Science and technology are commissioned pub
 <details>
 <summary><strong>Where the national service export investment goes, business by business</strong></summary>
 
-Capital is cumulative investment over 2027–2050 in **$bn**. The two sales measures are annual flows in 2050, also in **$bn**. The first sales date is a simulated result. For example, the model invests in software in 2029 and collects its first payments in 2030. Net FX deducts imported operating inputs and selling costs. Compare it with domestic costs, capital recovery and the cost of attracting and retaining clients before expanding.
+Capital is cumulative investment over 2027–2050 in **$bn**. The two sales measures are annual flows in 2050, also in **$bn**. The first sales date is a simulated result. For example, the model invests in software in 2028 and collects its first payments in 2029. Net FX deducts imported operating inputs and selling costs. Compare it with domestic costs, capital recovery and the cost of attracting and retaining clients before expanding.
 
 <!-- begin service-markets -->
 
 | Service business | Capital | First sale | 2050 sales | 2050 net FX | Buyer test |
 | --- | ---: | ---: | ---: | ---: | --- |
-| AI & software products | 338.22 | 2030 | 387.33 | 342.86 | Paid renewals net of compute, cloud fees and churn |
-| Professional & business services | 93.87 | 2030 | 122.29 | 108.23 | Renewal after AI price compression and error costs |
-| Finance & insurance services | 112.16 | 2032 | 118.76 | 105.45 | Authorised operations, losses and independently verified fees |
-| Books, publishing & information | 99.05 | 2030 | 105.87 | 95.48 | Paid foreign audiences after distribution deductions |
-| Engineering & architecture | 87.95 | 2030 | 79.91 | 71.05 | Repeat work, liability cover and independently accepted designs |
-| International retail & franchises | 41.74 | 2030 | 47.70 | 42.21 | Fees excluding the value of goods already counted |
-| Hospitality management exports | 27.96 | 2030 | 31.76 | 28.86 | Foreign management fees outside Iraqi visitor receipts |
-| Legal, translation & arbitration | 22.87 | 2030 | 29.83 | 26.65 | Fees billed abroad and client retention |
-| Music, visual arts & performance | 15.13 | 2030 | 17.08 | 15.34 | Creator share after agent and platform deductions |
-| Higher education & learning | 5.26 | 2030 | 4.77 | 4.27 | Accreditation, learning gains and paid international cohorts |
-| Licensing & industrial IP | 4.30 | 2032 | 3.90 | 3.50 | Collected royalties and independent foreign adoption |
-| Games & interactive media | 2.90 | 2030 | 3.21 | 2.90 | Net revenue after store fees |
-| Film, animation & television | 1.99 | 2030 | 1.89 | 1.69 | Collected rights income and overseas distribution |
-| Standards, inspection & certification | 1.36 | 2032 | 1.23 | 1.10 | External recognition and paying international users |
-| International sport & live events | 0.56 | 2032 | 0.43 | 0.38 | Foreign fees excluding local tourist spending |
-| Carbon, ecosystem & restoration services | 0.39 | 2032 | 0.32 | 0.29 | Independently measured restoration outcomes |
-| Remote health services | 0.12 | 2033 | 0.10 | 0.09 | Resident capacity protected and professional approvals verified |
-| Rail operations & lifecycle services | 0.05 | 2033 | 0.03 | 0.03 | Independent service invoices and passenger outcomes |
+| AI & software products | 338.08 | 2029 | 387.14 | 342.69 | Paid renewals net of compute, cloud fees and churn |
+| Professional & business services | 93.81 | 2029 | 122.20 | 108.15 | Renewal after AI price compression and error costs |
+| Finance & insurance services | 111.96 | 2032 | 118.51 | 105.22 | Authorised operations, losses and independently verified fees |
+| International retail & franchises | 41.76 | 2030 | 47.73 | 42.25 | Fees excluding the value of goods already counted |
+| Books, publishing & information | 50.88 | 2030 | 44.65 | 40.09 | Paid foreign audiences after distribution deductions |
+| Hospitality management exports | 27.94 | 2029 | 31.74 | 28.84 | Foreign management fees outside Iraqi visitor receipts |
+| Legal, translation & arbitration | 22.86 | 2029 | 29.81 | 26.64 | Fees billed abroad and client retention |
+| Music, visual arts & performance | 15.13 | 2029 | 17.08 | 15.34 | Creator share after agent and platform deductions |
+| Engineering & architecture | 10.96 | 2030 | 11.06 | 9.88 | Repeat work, liability cover and independently accepted designs |
+| Higher education & learning | 1.09 | 2033 | 0.99 | 0.88 | Accreditation, learning gains and paid international cohorts |
+| Games & interactive media | 0.83 | 2033 | 0.92 | 0.83 | Net revenue after store fees |
+| Licensing & industrial IP | 0.59 | 2033 | 0.54 | 0.48 | Collected royalties and independent foreign adoption |
 
 <!-- end service-markets -->
 
@@ -366,29 +566,29 @@ All columns use **$bn** except household spending in **bn IQD**. Public contract
 | Year | Public contracts | Households, IQD bn | Export investment | Sales | Inputs | Selling costs | Net FX |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 6.02 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2028 | 6.06 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2029 | 6.09 | 1.40 | 2.95 | 0 | 0 | 0 | 0 |
-| 2030 | 6.27 | 1.40 | 4.01 | 3.28 | 0.75 | 0.34 | 2.18 |
-| 2031 | 6.43 | 25.08 | 7.94 | 8.25 | 1.90 | 0.78 | 5.56 |
-| 2032 | 6.60 | 58.29 | 11.90 | 17.52 | 4.05 | 1.60 | 11.87 |
-| 2033 | 6.77 | 209.15 | 17.14 | 31.30 | 7.24 | 2.74 | 21.32 |
-| 2034 | 6.93 | 618.57 | 21.49 | 51.21 | 11.85 | 4.34 | 35.02 |
-| 2035 | 7.09 | 1,134.07 | 24.44 | 76.37 | 17.19 | 6.27 | 52.91 |
-| 2036 | 7.25 | 1,993.28 | 27.45 | 105.63 | 22.66 | 8.42 | 74.55 |
-| 2037 | 7.41 | 3,051.65 | 30.18 | 139.29 | 26.00 | 10.83 | 102.46 |
-| 2038 | 7.56 | 4,888.22 | 32.84 | 176.54 | 21.65 | 13.46 | 141.43 |
-| 2039 | 7.71 | 6,663.25 | 35.47 | 217.33 | 16.00 | 16.34 | 184.99 |
-| 2040 | 7.71 | 7,616.40 | 38.86 | 261.60 | 12.38 | 19.47 | 229.75 |
-| 2041 | 7.71 | 7,702.34 | 42.04 | 310.09 | 12.19 | 22.91 | 274.99 |
-| 2042 | 7.71 | 7,786.44 | 43.72 | 362.55 | 14.27 | 26.61 | 321.67 |
-| 2043 | 7.71 | 7,868.69 | 47.56 | 417.32 | 16.44 | 30.40 | 370.47 |
-| 2044 | 7.71 | 7,949.08 | 53.70 | 476.80 | 18.79 | 34.61 | 423.40 |
-| 2045 | 7.71 | 8,027.61 | 57.42 | 543.57 | 21.43 | 39.40 | 482.74 |
-| 2046 | 7.71 | 8,104.27 | 62.53 | 614.92 | 24.24 | 44.41 | 546.28 |
-| 2047 | 7.71 | 8,179.06 | 67.16 | 692.41 | 27.28 | 49.90 | 615.23 |
-| 2048 | 7.71 | 8,251.95 | 71.08 | 775.50 | 30.55 | 55.75 | 689.20 |
-| 2049 | 7.71 | 8,322.95 | 75.26 | 863.39 | 34.00 | 61.90 | 767.50 |
-| 2050 | 7.71 | 8,392.04 | 80.73 | 956.41 | 37.64 | 68.40 | 850.36 |
+| 2028 | 6.06 | 0 | 0.48 | 0 | 0 | 0 | 0 |
+| 2029 | 6.09 | 13.89 | 1.64 | 0.55 | 0.13 | 0.06 | 0.36 |
+| 2030 | 6.26 | 22.51 | 1.48 | 2.44 | 0.58 | 0.24 | 1.62 |
+| 2031 | 6.43 | 52.64 | 5.17 | 4.38 | 1.03 | 0.40 | 2.94 |
+| 2032 | 6.60 | 80.73 | 11.87 | 11.02 | 2.60 | 1.03 | 7.39 |
+| 2033 | 6.77 | 181.88 | 14.41 | 25.05 | 5.81 | 2.28 | 16.96 |
+| 2034 | 6.93 | 648.30 | 16.53 | 42.63 | 9.89 | 3.64 | 29.10 |
+| 2035 | 7.09 | 1,286.12 | 19.15 | 63.04 | 14.63 | 5.15 | 43.25 |
+| 2036 | 7.25 | 2,483.12 | 22.00 | 86.87 | 18.80 | 6.89 | 61.18 |
+| 2037 | 7.41 | 4,104.36 | 24.63 | 114.51 | 24.51 | 8.88 | 81.11 |
+| 2038 | 7.56 | 6,804.69 | 27.01 | 145.57 | 21.66 | 11.11 | 112.80 |
+| 2039 | 7.71 | 7,528.62 | 29.67 | 179.73 | 8.01 | 13.58 | 158.15 |
+| 2040 | 7.71 | 7,616.40 | 32.10 | 217.30 | 8.60 | 16.32 | 192.38 |
+| 2041 | 7.71 | 7,702.34 | 35.29 | 257.94 | 10.21 | 19.26 | 228.47 |
+| 2042 | 7.71 | 7,786.44 | 37.90 | 302.58 | 11.98 | 22.51 | 268.08 |
+| 2043 | 7.71 | 7,868.69 | 41.41 | 350.52 | 13.87 | 25.97 | 310.67 |
+| 2044 | 7.71 | 7,949.08 | 45.16 | 402.84 | 15.94 | 29.76 | 357.14 |
+| 2045 | 7.71 | 8,027.61 | 47.26 | 459.81 | 18.19 | 33.87 | 407.75 |
+| 2046 | 7.71 | 8,104.27 | 50.77 | 519.49 | 20.55 | 38.10 | 460.83 |
+| 2047 | 7.71 | 8,179.06 | 56.66 | 583.53 | 23.09 | 42.68 | 517.76 |
+| 2048 | 7.71 | 8,251.95 | 60.42 | 654.75 | 25.91 | 47.82 | 581.03 |
+| 2049 | 7.71 | 8,322.95 | 65.20 | 730.62 | 28.91 | 53.16 | 648.55 |
+| 2050 | 7.71 | 8,392.04 | 69.71 | 812.35 | 32.15 | 58.92 | 721.28 |
 
 <!-- end tertiary-accounts -->
 
@@ -403,7 +603,7 @@ All columns use **$bn** except household spending in **bn IQD**. Public contract
 | Proposed bid | Annual requirement | Break-even test | If demand or margins disappoint |
 | --- | --- | --- | --- |
 | $25m date processing pilot | Recover the equipment cost over ten years and cover $1m of fixed costs, or $3.5m a year. | At $70 per tonne after fruit, labour, energy, packing and transport, secure **50,000 tonnes a year**. | At 40,000 tonnes the shortfall is $700,000. Share a line with a second packer or buy a smaller one. |
-| $5m server room within the 2029 Baghdad ceiling of $5.12m | Recover the fit-out over five years and cover $400,000 of fixed costs, or $1.4m a year. | At $2,000 per occupied rack per month after power, cooling and support, fill **59 of 100 racks**. At 60 racks only $40,000 remains. | A 20% fall in contribution raises the threshold to **73 racks**. At 60 racks the gap is $248,000. Lease a smaller room or defer. |
+| $5m server room within the 2029 Baghdad ceiling of $50.57m | Recover the fit-out over five years and cover $400,000 of fixed costs, or $1.4m a year. | At $2,000 per occupied rack per month after power, cooling and support, fill **59 of 100 racks**. At 60 racks only $40,000 remains. | A 20% fall in contribution raises the threshold to **73 racks**. At 60 racks the gap is $248,000. Lease a smaller room or defer. |
 
 **How much expansion could households afford?** The simulation reruns the full economy with either the five-year launch or just the ten 2027 pilots. Other investment rules continue. A second test halves the pool of potential foreign buyers across products. Customers can still return and firms can change production. Paid launch orders, borrowing, the lowest month-end foreign cash and 2050 service export sales are in **$bn**. Household purchases are **dollars per person per year**.
 
@@ -411,16 +611,16 @@ All columns use **$bn** except household spending in **bn IQD**. Public contract
 
 | Launch | Buyer pool | Paid | Borrowed | Lowest FX | 2028 per person | 2050 service sales | 2050 per person |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Full launch | 100% | 241.618 | 45.36 | 12.30 | 2,478 | 956.41 | 15,668 |
-| Full launch | 50% | 241.618 | 45.70 | 9.96 | 2,478 | 705.64 | 13,628 |
-| Pilots only | 100% | 0.435 | 0 | 43.60 | 2,678 | 720.08 | 12,769 |
-| Pilots only | 50% | 0.435 | 0 | 43.60 | 2,678 | 612.46 | 11,908 |
+| Full launch | 100% | 241.673 | 39.91 | 5.01 | 2,473 | 812.35 | 14,063 |
+| Full launch | 50% | 241.673 | 40.26 | 4.60 | 2,473 | 649.58 | 12,673 |
+| Pilots only | 100% | 0.435 | 0 | 43.60 | 2,674 | 560.10 | 11,134 |
+| Pilots only | 50% | 0.435 | 0 | 43.60 | 2,674 | 516.14 | 10,766 |
 
 <!-- end rollout-tests -->
 
-**The early cost falls on households.** With the full buyer pool, stopping after the pilots leaves households about $200 more per person in 2028 and avoids equipment borrowing. The full launch buys about $2,899 more per person in 2050. The case for expanding depends on realised productivity and repeat orders.
+**The early cost falls on households.** With the full buyer pool, stopping after the pilots leaves households about $201 more per person in 2028 and avoids equipment borrowing. The full launch buys about $2,929 more per person in 2050. The case for expanding depends on realised productivity and repeat orders.
 
-**What could break the plan?** In the full case, services account for $956.41bn of about $967bn in 2050 non-crude exports. AI and software alone account for $387.33bn. Halving the buyer pool cuts service sales to $705.64bn and household purchases by about $2,040 per person. The [lower oil price test](#when-should-iraq-borrow) exposes an earlier risk to imports. In the default case the lowest foreign cash balance is $12.30bn in 2032. At that point prioritise essential inputs, scheduled debt and maintenance. Defer speculative factory copies, unleased server rooms and unbooked freight capacity first.
+**What could break the plan?** In the full case, services account for almost all $812.35bn in 2050 non-crude exports. AI and software alone account for $387.14bn. Halving the buyer pool cuts service sales to $649.58bn and household purchases by about $1,390 per person. The [lower oil price test](#when-should-iraq-borrow) exposes an earlier risk to imports. In the default case the lowest foreign cash balance is $5.01bn in 2032. At that point prioritise essential inputs, scheduled debt and maintenance. Defer speculative factory copies, unleased server rooms and unbooked freight capacity first.
 
 The accounts show what could fit under the assumed costs and demand. They cannot establish enough buyers, trained crews, reliable utilities or a return on each bid. Publish quarterly results against local alternatives, revise failed orders and rerun the national accounts before scaling. [All four runs by year](docs/data/iraq-rollout-tests.csv) · [National industrial priorities in Iraq's development plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=61)
 
@@ -433,20 +633,20 @@ The population in this illustration grows from 47.8 million in 2026 to 64.5 mill
 
 | Measure | 2027 | 2031 | 2040 | 2050 |
 | --- | ---: | ---: | ---: | ---: |
-| Real GDP, $bn | 281 | 442 | 1,324 | 3,498 |
-| Annual household purchases per resident | $2,635 | $4,392 | $7,098 | $15,668 |
-| Monthly credit per resident, IQD | 53,143 | 276,861 | 295,573 | 225,080 |
-| Living costs covered without wages or dividends | 27.15% | 100.00% | 100.00% | 100.00% |
-| Investment supplied in Iraq, $bn | 30 | 84 | 483 | 1,226 |
-| Non-crude exports, $bn | 13 | 21 | 281 | 967 |
-| Year-end foreign cash, $bn | 35.40 | 19.14 | 591.57 | 669.82 |
-| Year-end equipment loans outstanding, $bn | 0 | 44.82 | 0 | 0 |
+| Real GDP, $bn | 281 | 425 | 1,213 | 3,040 |
+| Annual household purchases per resident | $2,635 | $4,317 | $6,846 | $14,063 |
+| Monthly credit per resident, IQD | 53,143 | 269,583 | 284,826 | 225,057 |
+| Living costs covered without wages or dividends | 27.15% | 98.33% | 100.00% | 100.00% |
+| Investment supplied in Iraq, $bn | 30 | 74 | 444 | 1,072 |
+| Non-crude exports, $bn | 13 | 17 | 226 | 812 |
+| Year-end foreign cash, $bn | 35.40 | 23.06 | 455.33 | 458.25 |
+| Year-end equipment loans outstanding, $bn | 0 | 39.63 | 0 | 0 |
 
 <!-- end milestones -->
 
-**The hardest year is still 2028.** As factories compete for supplies, purchases fall from $2,635 to $2,478 per person. The earlier plan yields $2,409 in 2028. Unmet essentials across Iraq fall from $2.45bn in that earlier plan to $1.45bn. For a family waiting for care or an affordable home, the national average tells only part of the story.
+**The hardest year is still 2028.** As factories compete for supplies, purchases fall from $2,635 to $2,473 per person. The earlier plan yields $2,409 in 2028. Unmet essentials across Iraq fall from $2.45bn in that earlier plan to $1.51bn. For a family waiting for care or an affordable home, the national average tells only part of the story.
 
-In 2031 all four household groups first cover their current living costs in every month without counting wages or dividends. Earlier unmet claims worth $234.18bn remain in 2050. The calculation tests purchasing power. It cannot establish that every family can reach a clinic or find a suitable home.
+In 2032 all four household groups first cover their current living costs in every month without counting wages or dividends. Earlier unmet claims worth $253.01bn remain in 2050. The calculation tests purchasing power. It cannot establish that every family can reach a clinic or find a suitable home.
 
 ### How much should people receive now?
 
@@ -456,19 +656,19 @@ Suppose an Iraqi manufacturer has $100 left from this month’s operations after
 | --- | ---: | ---: | ---: | ---: |
 | Earlier investment plan | $11,963 | — | $16,280bn | $5,593bn |
 | Earlier plan with the same savings withdrawals | $15,742 | — | $14,591bn | $5,784bn |
-| Shared prosperity, 14% paid to residents | $15,668 | $1,074bn | $670bn | $3,498bn |
-| Higher payment, 25% paid to residents | $17,539 | $701bn | $1,011bn | $3,630bn |
-| Shared prosperity without extra withdrawals | $9,771 | $504bn | $1,460bn | $2,478bn |
+| Shared prosperity, 14% paid to residents | $14,063 | $882bn | $458bn | $3,040bn |
+| Higher payment, 25% paid to residents | $15,803 | $921bn | $497bn | $3,298bn |
+| Shared prosperity without extra withdrawals | $8,918 | $445bn | $761bn | $2,158bn |
 
 **The savings assumption matters.** In the middle three rows households can order goods using 2% of their available earlier savings each month from 2034. Only purchases actually filled reduce their balance. Drawing down a deposit spends existing wealth. The first and last rows leave those extra orders out. The earlier plan has no separate budget for these four new programmes.
 
-When households follow the same savings rule, **the 25% option gives residents more real purchases in all 24 years** than the earlier investment plan. In 2050 the 14% plan leaves about $374bn more for public projects than the 25% plan, while household purchases per person are about $75 below the earlier plan with the same saving behaviour. What would people prefer to have in return for that difference?
+With the same savings rule, the 25% option exceeds household purchases in the earlier investment plan in 22 of 24 years. Compared with the earlier plan that also permits withdrawals, it does so in 15 years. In 2050 the 25% case pays for about $39bn more public projects than the 14% case. Higher household demand changes subsequent production and earnings.
 
 ### How higher payments reach Iraqi businesses
 
-**Start at 14% and raise the share when Iraqi factories can supply the next round of investment.** Each January, check last year’s ordinary machinery orders by value. If Iraqi firms supplied at least half, Iraq drew no new equipment loans and there was no unmet essential import bill, reserve **$35 per $100** of surplus after the owners’ claim. Otherwise reserve $14. Suppliers reach **56.4% in 2033**, so the higher share first accrues in January 2034 and reaches residents in February. The test repeats every year.
+**Start at 14% and raise the share when Iraqi factories can supply the next round of investment.** Each January, check last year’s ordinary machinery orders by value. If Iraqi firms supplied at least half, Iraq drew no new equipment loans and there was no unmet essential import bill, reserve **$35 per $100** of surplus after the owners’ claim. Otherwise reserve $14. Suppliers reach **52.1% in 2034**, so the higher share first accrues in January 2035 and reaches residents in February. The test repeats every year.
 
-The timing matters. Paying 35% from 2027 leaves just **$3.74bn** at the lowest month-end in 2032. Waiting preserves **$12.30bn** at that point and gives households slightly more purchasing power by 2050. Neither balance guarantees that a large import shock could be covered.
+The timing matters. Paying 35% from 2027 leaves just **$0.27bn** at the lowest month-end in 2032. Waiting preserves **$5.01bn** at that point and gives households slightly more purchasing power by 2050. Neither balance guarantees that a large import shock could be covered.
 
 **Follow the money.** A household pays for essentials and its regular allowance for other choices, then orders goods and services with 60% of new cash left over. It can also spend earlier savings under the rule above. Suppliers fill orders subject to domestic capacity and available imports. A household that buys another restaurant meal gives the kitchen a sale. The kitchen may then need a larger cold store, more deliveries or a bookkeeping service. The model records the purchase once. A further order needs its own buyer, resources and payment.
 
@@ -478,19 +678,19 @@ The table shows **2050 annual household purchases per person in dollars** and **
 
 | Payment and investment rule | Per person | Iraqi purchases | Leisure and dining | 14 activities | Public programmes | Lowest FX | GDP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 14% reference | $15,668 | 991.93 | 342.77 | 6.46 | 1,074.38 | 12.30 | 3,498.35 |
-| 25% from 2027 | $17,539 | 1,110.14 | 391.89 | 6.46 | 700.51 | 7.93 | 3,630.26 |
-| 35% from 2027 | $19,549 | 1,237.09 | 444.65 | 6.46 | 666.65 | 3.74 | 3,891.20 |
-| Staged payment alone | $19,562 | 1,237.91 | 444.98 | 6.46 | 667.35 | 12.30 | 3,894.83 |
-| 14% with repeat visits | $15,668 | 991.93 | 342.77 | 8.70 | 1,074.38 | 12.30 | 3,498.35 |
-| Staged with repeat visits | $19,562 | 1,237.91 | 444.98 | 9.38 | 667.35 | 12.30 | 3,894.83 |
-| Staged with visits and 0% abroad | $19,562 | 1,237.91 | 444.99 | 9.38 | 667.35 | 12.30 | 3,894.85 |
-| Staged with visits and 6% abroad | $19,574 | 1,238.65 | 445.30 | 9.38 | 669.05 | 12.30 | 3,896.82 |
-| Same without extra withdrawals | $11,195 | 709.38 | 225.35 | 7.83 | 427.80 | 12.30 | 2,671.84 |
+| 14% reference | $14,063 | 890.54 | 300.63 | 6.46 | 882.05 | 5.01 | 3,040.15 |
+| 25% from 2027 | $15,803 | 1,000.45 | 346.31 | 6.46 | 920.66 | 1.42 | 3,298.48 |
+| 35% from 2027 | $17,615 | 1,114.96 | 393.89 | 6.46 | 630.35 | 0.27 | 3,451.40 |
+| Staged payment alone | $17,699 | 1,120.26 | 396.09 | 6.46 | 618.64 | 5.01 | 3,464.98 |
+| 14% with repeat visits | $14,063 | 890.54 | 300.63 | 8.39 | 882.05 | 5.01 | 3,040.15 |
+| Staged with repeat visits | $17,699 | 1,120.26 | 396.09 | 9.07 | 618.64 | 5.01 | 3,464.98 |
+| Staged with visits and 0% abroad | $17,699 | 1,120.26 | 396.10 | 9.07 | 618.64 | 5.01 | 3,464.99 |
+| Staged with visits and 6% abroad | $17,711 | 1,120.98 | 396.39 | 9.07 | 619.26 | 5.01 | 3,466.55 |
+| Same without extra withdrawals | $10,187 | 645.74 | 198.90 | 7.64 | 378.53 | 5.01 | 2,333.41 |
 
 <!-- end resident-demand -->
 
-**What explains the gain?** Staging the payment alone raises purchases to $19,562. With the same repeat-visit rule, households spend **$8.70bn at 14% and $9.38bn under the staged payment** on the 14 activities. Without that rule, fixed attendance leaves both at $6.46bn. A zero cash return abroad also gives $19,562 per person. The largest uncertainty in these comparisons is the savings draw. Without it the staged case reaches **$11,195**, against **$9,771** for the 14% case without withdrawals.
+**What explains the gain?** Staging the payment alone raises purchases to $17,699. With the same repeat-visit rule, households spend **$8.39bn at 14% and $9.07bn under the staged payment** on the 14 activities. Without that rule, fixed attendance leaves both at $6.46bn. A zero cash return abroad also gives $17,699 per person. The largest uncertainty in these comparisons is the savings draw. Without it the staged case reaches **$10,187**, against **$8,918** for the 14% case without withdrawals.
 
 #### Where to look for new customers
 
@@ -500,20 +700,20 @@ The staged case below includes repeat visits and a 6% cash return on mature over
 
 | Selected household purchases | 2034 staged | 2040 staged | 2050 reference | 2050 staged | 2050 difference |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Food at home | 65.45 | 76.98 | 102.12 | 124.96 | 22.85 |
-| Clothing and footwear | 13.83 | 19.57 | 39.28 | 48.06 | 8.79 |
-| Personal care, childcare and household help | 14.75 | 24.79 | 62.84 | 76.90 | 14.06 |
-| Transport and travel within Iraq | 28.58 | 41.43 | 86.41 | 105.74 | 19.33 |
-| Digital access and subscriptions | 12.91 | 20.22 | 47.13 | 57.67 | 10.54 |
-| Culture, outings, sport and eating out | 48.40 | 110.77 | 342.77 | 445.30 | 102.53 |
+| Food at home | 61.56 | 75.39 | 92.73 | 114.07 | 21.34 |
+| Clothing and footwear | 13.01 | 19.17 | 35.67 | 43.87 | 8.21 |
+| Personal care, childcare and household help | 13.87 | 24.28 | 57.06 | 70.19 | 13.13 |
+| Transport and travel within Iraq | 26.88 | 40.57 | 78.46 | 96.52 | 18.05 |
+| Digital access and subscriptions | 12.14 | 19.81 | 42.80 | 52.65 | 9.85 |
+| Culture, outings, sport and eating out | 40.22 | 106.17 | 300.63 | 396.39 | 95.76 |
 
 <!-- end demand-sectors -->
 
 * **Food and clothing.** Basra processors and Mosul garment workshops could offer smaller, more frequent deliveries to Iraqi shops. Compare reorders, returns, spoilage and margins after imported inputs before financing a second shift.
 * **Care, mobility and digital services.** Test longer childcare hours near workshops, feeder buses to shifts and paid Iraqi hosting for local merchants. Count filled places, paid rides and renewed subscriptions. Commission more capacity where customers return and queues persist.
-* **Dining and culture.** The model assigns 30% of discretionary deliveries to experiences. It tests spending up to 1% of that amount on a second full-price visit, after first bookings and visitors. In 2050 households request **$3.01bn** and venues can accept **$2.92bn**. The House of Many Endings has about **$87m of requests it cannot serve**. Test extra performances before building another venue. These sales use part of the existing leisure budget.
+* **Dining and culture.** The model assigns 30% of discretionary deliveries to experiences. It tests spending up to 1% of that amount on a second full-price visit, after first bookings and visitors. In 2050 households request **$2.65bn** and venues can accept **$2.61bn**. About **$36m of repeat requests** go unfilled across the venues. Test extra performances before building another venue. These sales use part of the existing leisure budget.
 
-**What gives way?** In 2050 domestic household purchases grow by **$246.72bn** and consumer imports by **$5.18bn** relative to the 14% reference. The four public programmes fall from **$1,074.38bn to $669.05bn**, including purchases abroad. The GDP comparison counts domestic production. It reflects higher domestic household purchases, **$207.22bn** more local investment and **$76.88bn** more net export earnings, offset by **$132.24bn** less local public use and **$0.12bn** more operating imports. These are alternative national budgets. Combining the higher household purchases with all the reference programme invoices would overstate what Iraq can afford.
+**What gives way?** In 2050 domestic household purchases grow by **$230.44bn** and consumer imports by **$4.84bn** relative to the 14% reference. The four public programmes fall from **$882.05bn to $619.26bn**, including purchases abroad. The GDP comparison counts domestic production. It reflects higher domestic household purchases, **$199.82bn** more local investment and **$81.60bn** more net export earnings, offset by **$85.28bn** less local public use and **$0.18bn** more operating imports. These are alternative national budgets. Combining the higher household purchases with all the reference programme invoices would overstate what Iraq can afford.
 
 #### When can Iraqi firms invest abroad?
 
@@ -522,14 +722,15 @@ A manufacturer that already sells pumps abroad might start with a repair depot n
 | Years | New stakes over the period, $bn | What Iraqi firms could finance | Evidence needed to continue |
 | --- | ---: | --- | --- |
 | 2027–2040 | 0 | Export from Iraq, train service partners and record repeat orders by market | Complete domestic construction and clear equipment debt first |
-| 2041–2042 | 5.60 | Joint parts depots and repair workshops in Jordan or the Gulf for Iraqi machinery, solar and water equipment | Paid maintenance renewals cover rent, parts and local staff |
-| 2043–2044 | 7.68 | Regional cold stores for Iraqi food exporters and sales offices for clothing, cloud services and Arabic media | Repeat sales after freight, returns, licensing and tax cover local costs |
-| 2045–2046 | 10.12 | Minority stakes in assembly, distribution and creative studios where orders justify a permanent presence | Compare net cash reaching Iraq with serving the same buyers from Iraq |
-| 2047–2050 | 0 | Maintain existing operations and collect earnings while Iraqi firms rebuild their cash cushion | Resume purchases only when domestic replacements and foreign bills remain covered |
+| 2041–2042 | 4.55 | Joint parts depots and repair workshops in Jordan or the Gulf for Iraqi machinery, solar and water equipment | Paid maintenance renewals cover rent, parts and local staff |
+| 2043–2044 | 6.27 | Regional cold stores for Iraqi food exporters and sales offices for clothing, cloud services and Arabic media | Repeat sales after freight, returns, licensing and tax cover local costs |
+| 2045–2046 | 8.32 | Minority stakes in assembly, distribution and creative studios where orders justify a permanent presence | Compare net cash reaching Iraq with serving the same buyers from Iraq |
+| 2047–2048 | 10.78 | Expand existing distribution and repair networks with repeat orders | Verify collected margins after local support costs |
+| 2049–2050 | 0 | Maintain existing operations and collect earnings while Iraqi firms rebuild their cash cushion | Resume purchases only when domestic replacements and foreign bills remain covered |
 
-Each December, firms can invest up to **1% of the smaller of operating export capital and repeat export sales**. Construction, equipment debt, domestic supply, unmet orders and maintenance must pass the [funding checks](national/PROSPERITY.md#how-the-staged-case-works). Keep one year of equipment upkeep in producer cash and at least six months of imports in foreign cash before buying. In 2047 firms have **$261.47bn** against **$270.01bn** of annual upkeep, so new purchases pause despite ample national foreign cash.
+Each December, firms can invest up to **1% of the smaller of operating export capital and repeat export sales**. Construction, equipment debt, domestic supply, unmet orders and maintenance must pass the [funding checks](national/PROSPERITY.md#how-the-staged-case-works). Keep one year of equipment upkeep in producer cash and at least six months of imports in foreign cash before buying. In 2049 firms have **$120.97bn** against **$318.49bn** of annual upkeep, so new purchases pause despite ample national foreign cash.
 
-The **$23.40bn** of stakes stays on the books at cost. An illustrative 6% annual net cash return starts two years after each purchase. The first **$154m** arrives in 2043. By 2050 the holdings have returned **$7.13bn cumulatively**, including **$1.40bn that year**. Cash received can enter the next resident distribution. Buying a stake and collecting its income add nothing directly to Iraqi GDP or exports. The zero-return test leaves the money invested and assumes no recovery of principal during the study. Losses, exchange-rate changes and restrictions on sending money home could make the outcome worse.
+The **$29.92bn** of stakes stays on the books at cost. An illustrative 6% annual net cash return starts two years after each purchase. The first **$124m** arrives in 2043. By 2050 the holdings have returned **$6.77bn cumulatively**, including **$1.80bn that year**. Cash received can enter the next resident distribution. Buying a stake and collecting its income add nothing directly to Iraqi GDP or exports. The zero-return test leaves the money invested and assumes no recovery of principal during the study. Losses, exchange-rate changes and restrictions on sending money home could make the outcome worse.
 
 [All nine cases by year](docs/data/iraq-resident-demand.csv) · [Staged assumptions](national/iraq/life/resident_demand.json) · [Calculation and replay](national/PROSPERITY.md#how-the-staged-case-works)
 
@@ -543,29 +744,29 @@ The share applies to earnings set aside that year. Per-person purchases are in d
 | Year | Share | Per person | Iraqi purchases | Leisure and dining | Repeat visits | Invested abroad | Cash received | Stakes at cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 14% | $2,635 | 93.34 | 9.97 | 0 | 0 | 0 | 0 |
-| 2028 | 14% | $2,478 | 89.76 | 8.87 | 0 | 0 | 0 | 0 |
-| 2029 | 14% | $3,446 | 142.23 | 14.08 | 0 | 0 | 0 | 0 |
-| 2030 | 14% | $4,084 | 176.95 | 18.26 | 0 | 0 | 0 | 0 |
-| 2031 | 14% | $4,392 | 196.63 | 22.11 | 0 | 0 | 0 | 0 |
-| 2032 | 14% | $4,482 | 210.65 | 25.41 | 0 | 0 | 0 | 0 |
-| 2033 | 14% | $4,672 | 232.60 | 29.86 | 0 | 0 | 0 | 0 |
-| 2034 | 35% | $5,563 | 278.44 | 48.40 | 0 | 0 | 0 | 0 |
-| 2035 | 35% | $5,896 | 305.50 | 57.07 | 0 | 0 | 0 | 0 |
-| 2036 | 35% | $6,267 | 334.81 | 66.73 | 0 | 0 | 0 | 0 |
-| 2037 | 35% | $6,612 | 360.41 | 76.15 | 0 | 0 | 0 | 0 |
-| 2038 | 35% | $6,983 | 387.74 | 86.44 | 0 | 0 | 0 | 0 |
-| 2039 | 35% | $7,398 | 418.20 | 97.99 | 0.07 | 0 | 0 | 0 |
-| 2040 | 35% | $7,856 | 450.18 | 110.77 | 0.61 | 0 | 0 | 0 |
-| 2041 | 35% | $8,576 | 497.23 | 129.80 | 0.82 | 2.56 | 0 | 2.56 |
-| 2042 | 35% | $9,403 | 551.32 | 151.77 | 0.98 | 3.03 | 0 | 5.60 |
-| 2043 | 35% | $10,572 | 626.60 | 182.20 | 1.19 | 3.56 | 0.15 | 9.16 |
-| 2044 | 35% | $11,989 | 718.08 | 219.48 | 1.46 | 4.12 | 0.34 | 13.28 |
-| 2045 | 35% | $13,572 | 821.12 | 261.97 | 1.77 | 4.73 | 0.55 | 18.01 |
-| 2046 | 35% | $14,713 | 898.90 | 295.27 | 2.00 | 5.39 | 0.80 | 23.40 |
-| 2047 | 35% | $15,802 | 974.55 | 328.21 | 2.22 | 0 | 1.08 | 23.40 |
-| 2048 | 35% | $16,978 | 1,056.51 | 364.19 | 2.47 | 0 | 1.40 | 23.40 |
-| 2049 | 35% | $18,235 | 1,144.54 | 403.20 | 2.69 | 0 | 1.40 | 23.40 |
-| 2050 | 35% | $19,574 | 1,238.65 | 445.30 | 2.92 | 0 | 1.40 | 23.40 |
+| 2028 | 14% | $2,473 | 90.52 | 8.88 | 0 | 0 | 0 | 0 |
+| 2029 | 14% | $3,282 | 134.48 | 13.24 | 0 | 0 | 0 | 0 |
+| 2030 | 14% | $3,923 | 169.27 | 17.29 | 0 | 0 | 0 | 0 |
+| 2031 | 14% | $4,317 | 193.04 | 20.63 | 0 | 0 | 0 | 0 |
+| 2032 | 14% | $4,405 | 205.21 | 24.22 | 0 | 0 | 0 | 0 |
+| 2033 | 14% | $4,563 | 225.14 | 28.14 | 0 | 0 | 0 | 0 |
+| 2034 | 14% | $5,135 | 257.72 | 40.22 | 0 | 0 | 0 | 0 |
+| 2035 | 35% | $5,598 | 287.97 | 51.09 | 0 | 0 | 0 | 0 |
+| 2036 | 35% | $5,944 | 315.70 | 60.10 | 0 | 0 | 0 | 0 |
+| 2037 | 35% | $6,270 | 340.97 | 69.00 | 0 | 0 | 0 | 0 |
+| 2038 | 35% | $6,606 | 366.44 | 78.41 | 0.06 | 0 | 0 | 0 |
+| 2039 | 35% | $7,040 | 398.67 | 90.18 | 0.53 | 0 | 0 | 0 |
+| 2040 | 35% | $7,654 | 438.69 | 106.17 | 0.65 | 0 | 0 | 0 |
+| 2041 | 35% | $8,360 | 484.78 | 124.67 | 0.78 | 2.07 | 0 | 2.07 |
+| 2042 | 35% | $9,255 | 542.71 | 147.95 | 0.94 | 2.48 | 0 | 4.55 |
+| 2043 | 35% | $10,326 | 612.11 | 176.06 | 1.14 | 2.91 | 0.12 | 7.45 |
+| 2044 | 35% | $11,584 | 693.90 | 209.48 | 1.38 | 3.36 | 0.27 | 10.82 |
+| 2045 | 35% | $12,611 | 763.12 | 238.65 | 1.59 | 3.88 | 0.45 | 14.70 |
+| 2046 | 35% | $13,480 | 823.76 | 264.91 | 1.76 | 4.44 | 0.65 | 19.14 |
+| 2047 | 35% | $14,418 | 889.35 | 293.52 | 1.96 | 5.05 | 0.88 | 24.19 |
+| 2048 | 35% | $15,438 | 960.91 | 325.00 | 2.17 | 5.73 | 1.15 | 29.92 |
+| 2049 | 35% | $16,535 | 1,038.01 | 359.23 | 2.40 | 0 | 1.45 | 29.92 |
+| 2050 | 35% | $17,711 | 1,120.98 | 396.39 | 2.61 | 0 | 1.80 | 29.92 |
 
 <!-- end demand-years -->
 
@@ -586,7 +787,7 @@ Iraqi teams start with about **$209m of domestic contracts in 2027**. A universi
 
 **How fast could this grow?** In this run the first international contracts clear in 2036. Five years of paid international work allow the programme to reach full scale. The model assumes up to 9% of staffed domestic capacity for these programmes and a 67% overseas share for joint contracts. These are ambitious assumptions. They need costed tenders, trained staff and credible partners before anyone treats the sums as a budget.
 
-Over 2027–2050 the model buys **$7.81tn of public services** under these four headings, including $2.64tn from Iraqi suppliers and $5.16tn from abroad. The foreign cost also appears in imports, so it adds nothing directly to Iraqi GDP. The accounts assume no automatic improvement in health, nature, discoveries, visitors or future exports. The proposals above describe how to test what people actually gain.
+Over 2027–2050 the model buys **$6.48tn of public services** under these four headings, including $2.20tn from Iraqi suppliers and $4.28tn from abroad. The foreign cost also appears in imports, so it adds nothing directly to Iraqi GDP. The accounts assume no automatic improvement in health, nature, discoveries, visitors or future exports. The proposals above describe how to test what people actually gain.
 
 ### The choices year by year
 
@@ -599,29 +800,29 @@ The first four figures are **annual household purchases per person in dollars**.
 | Year | Earlier | Same saving rule | Shared | Higher payment | Cash paid | Environment | Science | Technology | Culture | Foreign cash |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 2,595 | 2,595 | 2,635 | 2,642 | 16.11 | 0.10 | 0.04 | 0.03 | 0.03 | 35.40 |
-| 2028 | 2,409 | 2,409 | 2,478 | 2,479 | 13.17 | 0.16 | 0.07 | 0.05 | 0.05 | 27.54 |
-| 2029 | 3,363 | 3,363 | 3,446 | 3,447 | 115.19 | 0.23 | 0.09 | 0.07 | 0.07 | 23.45 |
-| 2030 | 4,005 | 4,005 | 4,084 | 4,094 | 211.99 | 0.31 | 0.12 | 0.09 | 0.09 | 24.47 |
-| 2031 | 4,270 | 4,270 | 4,392 | 4,509 | 259.05 | 0.48 | 0.19 | 0.14 | 0.14 | 19.14 |
-| 2032 | 4,375 | 4,375 | 4,482 | 4,576 | 297.92 | 0.66 | 0.27 | 0.20 | 0.20 | 12.30 |
-| 2033 | 4,560 | 4,560 | 4,672 | 4,781 | 420.07 | 0.83 | 0.33 | 0.25 | 0.25 | 38.28 |
-| 2034 | 4,738 | 5,134 | 5,307 | 5,493 | 555.24 | 0.99 | 0.40 | 0.30 | 0.30 | 71.91 |
-| 2035 | 4,930 | 5,369 | 5,538 | 5,754 | 704.63 | 1.16 | 0.47 | 0.35 | 0.35 | 139.87 |
-| 2036 | 5,144 | 5,651 | 5,815 | 6,072 | 865.86 | 8.01 | 3.20 | 2.40 | 2.40 | 234.53 |
-| 2037 | 5,371 | 5,968 | 6,084 | 6,375 | 1,020.08 | 28.25 | 11.30 | 8.48 | 8.48 | 330.38 |
-| 2038 | 5,632 | 6,338 | 6,383 | 6,705 | 1,186.85 | 53.26 | 21.31 | 15.98 | 15.98 | 424.56 |
-| 2039 | 5,931 | 6,767 | 6,722 | 7,080 | 1,368.75 | 84.09 | 33.64 | 25.23 | 25.23 | 514.00 |
-| 2040 | 6,268 | 7,257 | 7,098 | 7,497 | 1,559.63 | 121.56 | 48.63 | 36.47 | 36.47 | 591.57 |
-| 2041 | 6,653 | 7,818 | 7,627 | 8,102 | 1,753.36 | 167.03 | 66.81 | 50.11 | 50.11 | 648.60 |
-| 2042 | 7,137 | 8,508 | 8,458 | 8,918 | 1,929.13 | 203.92 | 81.57 | 61.18 | 61.18 | 692.82 |
-| 2043 | 7,781 | 9,401 | 9,554 | 10,042 | 2,101.51 | 241.40 | 96.56 | 72.42 | 72.42 | 724.42 |
-| 2044 | 8,513 | 10,437 | 10,728 | 11,388 | 2,293.83 | 281.58 | 112.63 | 84.47 | 84.47 | 743.44 |
-| 2045 | 9,355 | 11,640 | 11,486 | 12,569 | 2,538.03 | 326.52 | 130.61 | 97.96 | 97.96 | 751.19 |
-| 2046 | 10,322 | 13,033 | 12,222 | 13,432 | 2,803.45 | 375.33 | 150.13 | 112.60 | 112.60 | 746.39 |
-| 2047 | 10,893 | 14,081 | 13,010 | 14,362 | 3,088.37 | 429.38 | 171.75 | 128.81 | 128.81 | 726.92 |
-| 2048 | 10,917 | 14,469 | 13,848 | 15,358 | 3,391.29 | 488.26 | 195.30 | 146.48 | 146.48 | 690.79 |
-| 2049 | 11,436 | 15,361 | 14,734 | 16,416 | 3,709.33 | 551.81 | 220.72 | 165.54 | 165.54 | 635.51 |
-| 2050 | 11,963 | 15,742 | 15,668 | 17,539 | 4,042.94 | 537.19 | 214.88 | 161.16 | 161.16 | 669.82 |
+| 2028 | 2,409 | 2,409 | 2,473 | 2,474 | 13.67 | 0.16 | 0.07 | 0.05 | 0.05 | 28.35 |
+| 2029 | 3,363 | 3,363 | 3,282 | 3,282 | 99.80 | 0.23 | 0.09 | 0.07 | 0.07 | 23.27 |
+| 2030 | 4,005 | 4,005 | 3,923 | 3,931 | 195.40 | 0.30 | 0.12 | 0.09 | 0.09 | 24.03 |
+| 2031 | 4,270 | 4,270 | 4,317 | 4,428 | 256.27 | 0.47 | 0.19 | 0.14 | 0.14 | 23.06 |
+| 2032 | 4,375 | 4,375 | 4,405 | 4,495 | 250.05 | 0.61 | 0.25 | 0.18 | 0.18 | 5.01 |
+| 2033 | 4,560 | 4,560 | 4,563 | 4,686 | 352.49 | 0.75 | 0.30 | 0.23 | 0.23 | 14.95 |
+| 2034 | 4,738 | 5,134 | 5,135 | 5,306 | 466.81 | 0.89 | 0.36 | 0.27 | 0.27 | 28.25 |
+| 2035 | 4,930 | 5,369 | 5,326 | 5,520 | 593.52 | 1.04 | 0.42 | 0.31 | 0.31 | 70.59 |
+| 2036 | 5,144 | 5,651 | 5,565 | 5,789 | 736.11 | 1.54 | 0.62 | 0.46 | 0.46 | 145.69 |
+| 2037 | 5,371 | 5,968 | 5,801 | 6,068 | 870.98 | 13.90 | 5.56 | 4.17 | 4.17 | 230.26 |
+| 2038 | 5,632 | 6,338 | 6,060 | 6,362 | 1,014.83 | 35.25 | 14.10 | 10.58 | 10.58 | 314.32 |
+| 2039 | 5,931 | 6,767 | 6,395 | 6,739 | 1,181.13 | 63.23 | 25.29 | 18.97 | 18.97 | 398.92 |
+| 2040 | 6,268 | 7,257 | 6,846 | 7,257 | 1,324.79 | 104.97 | 41.99 | 31.49 | 31.49 | 455.33 |
+| 2041 | 6,653 | 7,818 | 7,513 | 7,949 | 1,465.21 | 158.16 | 63.26 | 47.45 | 47.45 | 471.16 |
+| 2042 | 7,137 | 8,508 | 8,340 | 8,806 | 1,607.48 | 197.84 | 79.14 | 59.35 | 59.35 | 463.72 |
+| 2043 | 7,781 | 9,401 | 9,284 | 9,814 | 1,761.59 | 229.51 | 91.80 | 68.85 | 68.85 | 446.10 |
+| 2044 | 8,513 | 10,437 | 9,927 | 10,818 | 1,952.57 | 264.84 | 105.94 | 79.45 | 79.45 | 418.24 |
+| 2045 | 9,355 | 11,640 | 10,518 | 11,532 | 2,166.66 | 304.03 | 121.61 | 91.21 | 91.21 | 379.18 |
+| 2046 | 10,322 | 13,033 | 11,137 | 12,269 | 2,389.08 | 345.42 | 138.17 | 103.63 | 103.63 | 327.90 |
+| 2047 | 10,893 | 14,081 | 11,792 | 13,055 | 2,624.62 | 321.16 | 128.47 | 96.35 | 96.35 | 355.89 |
+| 2048 | 10,917 | 14,469 | 12,501 | 13,911 | 2,883.09 | 357.84 | 143.13 | 107.35 | 107.35 | 387.30 |
+| 2049 | 11,436 | 15,361 | 13,256 | 14,826 | 3,157.19 | 397.95 | 159.18 | 119.39 | 119.39 | 421.21 |
+| 2050 | 11,963 | 15,742 | 14,063 | 15,803 | 3,449.61 | 441.03 | 176.41 | 132.31 | 132.31 | 458.25 |
 
 <!-- end shared -->
 
@@ -631,7 +832,7 @@ A person can work, study, care for relatives, try a business or take time off. T
 
 **There is no ceiling on outstanding digital IQD in the main rule.** A new credit requires an additional domestic delivery that the household requested. A resold item, an imported finished product or a purchase already paid for cannot generate another credit. Unfilled orders help direct subsequent investment. The model estimates domestic supply in ten categories. Verifying the origin of an individual product, its imported content and proof of delivery would require supplier records beyond this simulation.
 
-**How ownership reaches residents.** The shared export portfolio distributes 75% of eligible returns attributable to residents, compared with 40% in the earlier plan. The calculation allows for operating costs, wages, renewal, taxes and cash on hand. The portfolio pays nothing in 2027 and $181.19bn in 2050. The separate producer payment starts in 2027 and reaches $79.52bn in 2050. Neither counts towards the guarantee. [Compare ownership rules](national/PROSPERITY.md).
+**How ownership reaches residents.** The shared export portfolio distributes 75% of eligible returns attributable to residents, compared with 40% in the earlier plan. The calculation allows for operating costs, wages, renewal, taxes and cash on hand. The portfolio pays nothing in 2027 and $152.25bn in 2050. The separate producer payment starts in 2027 and reaches $70.21bn in 2050. Neither counts towards the guarantee. [Compare ownership rules](national/PROSPERITY.md).
 
 ### One month in a household
 
@@ -661,14 +862,14 @@ The digital IQD and FX charts use the same Shared prosperity case. The accountin
 | Same year in both accounts | Monthly IQD per resident | Local household purchases, trillion IQD at 2024 prices | Net export FX, $bn | New FX loans, $bn |
 | --- | ---: | ---: | ---: | ---: |
 | 2027 | 53,143 | 121.3 | 99.82 | 0 |
-| 2031 | 276,861 | 255.6 | 100.45 | 30.57 |
-| 2033 | 288,457 | 302.4 | 113.57 | 0 |
-| 2040 | 295,573 | 529.2 | 290.87 | 0 |
-| 2050 | 225,080 | 1,289.5 | 859.88 | 0 |
+| 2031 | 269,583 | 250.9 | 97.83 | 27.88 |
+| 2033 | 288,461 | 292.7 | 102.46 | 0 |
+| 2040 | 284,826 | 510.5 | 244.01 | 0 |
+| 2050 | 225,057 | 1,157.7 | 721.29 | 0 |
 
 <!-- end paired -->
 
-The monthly credit pays for additional deliveries. Local purchases also include spending from other income and savings. In 2031 residents receive an average **276,861 IQD per month**, buying the equivalent of 218,879 IQD at opening prices. The outstanding balance peaks at **1,609.9 trillion IQD at year-end 2043** and falls to **909.9 trillion in 2050**. Money moves through payroll and savings. Only payments back to the issuer retire it.
+The monthly credit pays for additional deliveries. Local purchases also include spending from other income and savings. In 2031 residents receive an average **269,583 IQD per month**, buying the equivalent of 213,127 IQD at opening prices. The outstanding balance peaks at **1,767.8 trillion IQD at year-end 2044** and falls to **1,410.8 trillion in 2050**. Money moves through payroll and savings. Only payments back to the issuer retire it.
 
 That decline depends on public surpluses and suppliers returning a share of repeat spending. The simulation lets retail prices respond to shortages and unused capacity. It cannot establish long-term price stability. [Inspect the household and issuer rules](national/SETTLEMENT.md) or [download both annual accounts](docs/data/iraq-domestic-and-fx.csv).
 
@@ -680,29 +881,29 @@ That decline depends on public surpluses and suppliers returning a share of repe
 | Year | Monthly IQD | At 2024 prices | Local purchases¹ | Issued | Retired | Outstanding | Costs covered² |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 53,143 | 51,217 | 121.3 | 31.0 | 7.4 | 23.6 | 27.15% |
-| 2028 | 54,933 | 49,259 | 116.7 | 32.6 | 7.7 | 48.6 | 26.09% |
-| 2029 | 159,432 | 135,347 | 184.9 | 96.3 | 20.4 | 124.5 | 63.00% |
-| 2030 | 234,261 | 190,882 | 230.0 | 143.8 | 31.8 | 236.5 | 87.79% |
-| 2031 | 276,861 | 218,879 | 255.6 | 172.6 | 34.7 | 374.4 | 100.00% |
-| 2032 | 284,271 | 219,788 | 273.8 | 179.9 | 36.8 | 517.5 | 100.00% |
-| 2033 | 288,457 | 219,389 | 302.4 | 185.2 | 40.7 | 662.1 | 100.00% |
-| 2034 | 291,555 | 219,072 | 349.9 | 189.9 | 51.6 | 800.4 | 100.00% |
-| 2035 | 293,846 | 218,825 | 378.8 | 194.0 | 59.2 | 935.2 | 100.00% |
-| 2036 | 295,051 | 218,637 | 409.9 | 197.4 | 68.0 | 1,064.5 | 100.00% |
-| 2037 | 295,886 | 218,472 | 436.8 | 200.5 | 78.5 | 1,186.5 | 100.00% |
-| 2038 | 296,274 | 218,327 | 464.3 | 203.3 | 90.8 | 1,299.0 | 100.00% |
-| 2039 | 296,171 | 218,236 | 495.0 | 205.6 | 104.4 | 1,400.2 | 100.00% |
-| 2040 | 295,573 | 218,456 | 529.2 | 207.6 | 119.6 | 1,488.2 | 100.00% |
-| 2041 | 287,334 | 219,093 | 575.2 | 204.1 | 135.2 | 1,557.1 | 100.00% |
-| 2042 | 267,241 | 220,515 | 645.0 | 191.9 | 150.3 | 1,598.7 | 100.00% |
-| 2043 | 243,842 | 222,412 | 736.5 | 176.9 | 165.7 | 1,609.9 | 100.00% |
-| 2044 | 226,306 | 224,119 | 835.7 | 165.9 | 184.1 | 1,591.7 | 100.00% |
-| 2045 | 224,456 | 224,456 | 903.8 | 166.2 | 208.3 | 1,549.6 | 100.00% |
-| 2046 | 224,589 | 224,589 | 971.2 | 167.9 | 235.3 | 1,482.2 | 100.00% |
-| 2047 | 224,721 | 224,721 | 1,043.5 | 169.5 | 264.8 | 1,386.9 | 100.00% |
-| 2048 | 224,838 | 224,838 | 1,120.8 | 171.1 | 296.8 | 1,261.2 | 100.00% |
-| 2049 | 224,959 | 224,959 | 1,202.7 | 172.7 | 330.9 | 1,103.0 | 100.00% |
-| 2050 | 225,080 | 225,080 | 1,289.5 | 174.2 | 367.3 | 909.9 | 100.00% |
+| 2028 | 54,066 | 48,480 | 117.7 | 32.1 | 7.8 | 47.9 | 25.75% |
+| 2029 | 143,318 | 121,662 | 174.8 | 86.6 | 18.8 | 115.7 | 57.14% |
+| 2030 | 218,474 | 178,020 | 220.1 | 134.1 | 29.5 | 220.3 | 82.23% |
+| 2031 | 269,583 | 213,127 | 250.9 | 168.1 | 32.5 | 355.9 | 98.33% |
+| 2032 | 284,273 | 219,790 | 266.8 | 179.9 | 32.6 | 503.2 | 100.00% |
+| 2033 | 288,461 | 219,392 | 292.7 | 185.2 | 35.3 | 653.1 | 100.00% |
+| 2034 | 291,557 | 219,073 | 335.0 | 189.9 | 44.2 | 798.8 | 100.00% |
+| 2035 | 293,843 | 218,823 | 360.9 | 194.0 | 49.7 | 943.1 | 100.00% |
+| 2036 | 295,390 | 218,615 | 389.9 | 197.6 | 56.4 | 1,084.4 | 100.00% |
+| 2037 | 296,285 | 218,446 | 415.8 | 200.8 | 64.4 | 1,220.7 | 100.00% |
+| 2038 | 296,635 | 218,304 | 440.9 | 203.5 | 74.1 | 1,350.1 | 100.00% |
+| 2039 | 294,949 | 218,296 | 471.1 | 204.8 | 85.0 | 1,469.9 | 100.00% |
+| 2040 | 284,826 | 219,057 | 510.5 | 200.1 | 95.7 | 1,574.3 | 100.00% |
+| 2041 | 265,155 | 220,474 | 566.7 | 188.3 | 105.6 | 1,657.1 | 100.00% |
+| 2042 | 244,941 | 222,146 | 636.1 | 175.9 | 116.9 | 1,716.1 | 100.00% |
+| 2043 | 227,505 | 223,835 | 715.8 | 165.1 | 130.1 | 1,751.1 | 100.00% |
+| 2044 | 224,303 | 224,303 | 773.5 | 164.4 | 147.7 | 1,767.8 | 100.00% |
+| 2045 | 224,443 | 224,443 | 827.9 | 166.2 | 168.1 | 1,765.9 | 100.00% |
+| 2046 | 224,574 | 224,574 | 885.2 | 167.8 | 189.9 | 1,743.8 | 100.00% |
+| 2047 | 224,702 | 224,702 | 946.1 | 169.5 | 213.4 | 1,699.9 | 100.00% |
+| 2048 | 224,819 | 224,819 | 1,012.0 | 171.1 | 239.7 | 1,631.3 | 100.00% |
+| 2049 | 224,939 | 224,939 | 1,082.4 | 172.7 | 268.2 | 1,535.8 | 100.00% |
+| 2050 | 225,057 | 225,057 | 1,157.7 | 174.2 | 299.2 | 1,410.8 | 100.00% |
 
 <!-- end iqd -->
 
@@ -726,29 +927,29 @@ IQD columns are trillions of digital IQD for domestic invoices. FX columns are b
 | Year | Capital IQD | Capital FX | Launch IQD | Launch FX | Public IQD | Public FX | Upkeep IQD | Upkeep FX |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 39.25 | 67.16 | 10.50 | 45.75 | 74.41 | 2.33 | 0 | 0 |
-| 2028 | 45.30 | 72.18 | 10.88 | 47.42 | 77.56 | 2.37 | 0.20 | 0.11 |
-| 2029 | 54.65 | 73.89 | 9.75 | 42.50 | 78.06 | 2.40 | 1.23 | 0.38 |
-| 2030 | 65.31 | 75.96 | 8.58 | 37.40 | 78.55 | 2.44 | 1.49 | 0.46 |
-| 2031 | 109.66 | 99.99 | 7.41 | 32.30 | 79.28 | 2.48 | 2.15 | 0.63 |
-| 2032 | 173.27 | 79.61 | 0 | 0 | 80.04 | 2.52 | 2.50 | 0.73 |
-| 2033 | 245.16 | 59.49 | 0 | 0 | 80.74 | 2.56 | 2.63 | 0.78 |
-| 2034 | 288.41 | 60.95 | 0 | 0 | 81.43 | 2.59 | 2.77 | 0.84 |
-| 2035 | 354.18 | 46.16 | 0 | 0 | 82.15 | 2.63 | 2.90 | 0.90 |
-| 2036 | 424.18 | 32.36 | 0 | 0 | 88.63 | 11.58 | 3.04 | 0.95 |
-| 2037 | 474.15 | 28.88 | 0 | 0 | 106.46 | 38.50 | 3.18 | 1.01 |
-| 2038 | 520.46 | 31.29 | 0 | 0 | 128.24 | 71.77 | 3.30 | 1.06 |
-| 2039 | 572.54 | 34.06 | 0 | 0 | 155.04 | 112.80 | 3.44 | 1.12 |
-| 2040 | 627.97 | 37.00 | 0 | 0 | 187.53 | 162.73 | 3.58 | 1.18 |
-| 2041 | 690.92 | 40.36 | 0 | 0 | 226.89 | 223.37 | 3.72 | 1.24 |
-| 2042 | 770.95 | 44.69 | 0 | 0 | 258.98 | 272.43 | 3.87 | 1.30 |
-| 2043 | 866.18 | 49.91 | 0 | 0 | 291.71 | 322.21 | 4.04 | 1.38 |
-| 2044 | 970.38 | 55.57 | 0 | 0 | 326.83 | 375.55 | 4.23 | 1.46 |
-| 2045 | 1,060.18 | 60.38 | 0 | 0 | 365.90 | 435.37 | 4.41 | 1.55 |
-| 2046 | 1,152.35 | 65.37 | 0 | 0 | 408.27 | 500.39 | 4.57 | 1.62 |
-| 2047 | 1,252.20 | 70.79 | 0 | 0 | 455.19 | 572.39 | 4.72 | 1.68 |
-| 2048 | 1,359.39 | 76.64 | 0 | 0 | 506.27 | 650.86 | 4.87 | 1.75 |
-| 2049 | 1,473.07 | 82.91 | 0 | 0 | 561.40 | 735.55 | 5.02 | 1.82 |
-| 2050 | 1,593.54 | 89.63 | 0 | 0 | 549.49 | 715.48 | 5.17 | 1.88 |
+| 2028 | 45.43 | 72.39 | 10.89 | 47.47 | 77.56 | 2.37 | 0.20 | 0.11 |
+| 2029 | 54.48 | 73.82 | 9.75 | 42.50 | 78.05 | 2.40 | 0.90 | 0.31 |
+| 2030 | 64.79 | 75.66 | 8.58 | 37.40 | 78.53 | 2.44 | 1.19 | 0.39 |
+| 2031 | 96.24 | 91.14 | 7.41 | 32.30 | 79.26 | 2.48 | 1.66 | 0.52 |
+| 2032 | 155.79 | 82.19 | 0 | 0 | 79.91 | 2.52 | 2.35 | 0.69 |
+| 2033 | 218.87 | 63.63 | 0 | 0 | 80.55 | 2.56 | 2.58 | 0.76 |
+| 2034 | 253.52 | 65.96 | 0 | 0 | 81.17 | 2.59 | 2.71 | 0.81 |
+| 2035 | 311.03 | 52.03 | 0 | 0 | 81.82 | 2.63 | 2.83 | 0.86 |
+| 2036 | 377.68 | 37.08 | 0 | 0 | 82.84 | 3.11 | 2.95 | 0.91 |
+| 2037 | 429.77 | 28.99 | 0 | 0 | 93.88 | 19.48 | 3.08 | 0.96 |
+| 2038 | 474.05 | 28.51 | 0 | 0 | 112.49 | 47.88 | 3.19 | 1.00 |
+| 2039 | 526.39 | 31.31 | 0 | 0 | 136.84 | 85.09 | 3.32 | 1.05 |
+| 2040 | 577.28 | 34.01 | 0 | 0 | 172.91 | 140.81 | 3.46 | 1.11 |
+| 2041 | 639.67 | 37.36 | 0 | 0 | 218.88 | 211.80 | 3.60 | 1.17 |
+| 2042 | 713.07 | 41.34 | 0 | 0 | 253.35 | 264.62 | 3.76 | 1.24 |
+| 2043 | 795.77 | 45.85 | 0 | 0 | 281.02 | 306.65 | 3.92 | 1.31 |
+| 2044 | 868.15 | 49.72 | 0 | 0 | 311.73 | 353.68 | 4.09 | 1.38 |
+| 2045 | 941.38 | 53.62 | 0 | 0 | 345.75 | 405.88 | 4.22 | 1.44 |
+| 2046 | 1,018.28 | 57.83 | 0 | 0 | 381.66 | 461.03 | 4.35 | 1.50 |
+| 2047 | 1,100.71 | 62.30 | 0 | 0 | 361.29 | 428.19 | 4.48 | 1.55 |
+| 2048 | 1,191.61 | 67.24 | 0 | 0 | 393.23 | 476.97 | 4.58 | 1.59 |
+| 2049 | 1,288.84 | 72.61 | 0 | 0 | 428.16 | 530.33 | 4.71 | 1.64 |
+| 2050 | 1,393.44 | 78.45 | 0 | 0 | 465.66 | 587.64 | 4.84 | 1.70 |
 
 <!-- end industrial-plan -->
 
@@ -764,7 +965,7 @@ The kitchen has to pay for a packing line before it can sell the extra meals. Th
 
 ### From orders to working factories
 
-Requests start at **$62bn in 2027**, then fall to $56bn, $50bn, $44bn and $38bn. The five-year total stays at $250bn. Orders actually paid in the first two years rise from $96.59bn to **$109.62bn**. The first factories open in 2029. Across all five years $241.62bn is paid and $8.38bn deferred. Iraqi installation receives $36.24bn. The foreign machinery bill is $205.38bn, of which $160.02bn comes from existing funds and $45.36bn from the lender.
+Requests start at **$62bn in 2027**, then fall to $56bn, $50bn, $44bn and $38bn. The five-year total stays at $250bn. Orders actually paid in the first two years rise from $96.59bn to **$109.67bn**. The first factories open in 2029. Across all five years $241.67bn is paid and $8.33bn deferred. Iraqi installation receives $36.25bn. The foreign machinery bill is $205.42bn, of which $165.52bn comes from existing funds and $39.91bn from the lender.
 
 Household orders get a claim on up to 20% of flexible investment when local deliveries fall short. The calculation protects maintenance and signed industrial orders. After those commitments the model offers 15% of the remaining expansion budget to export projects in years with domestic shortages, and 10% otherwise. These shares change where new capital goes. They place no ceiling on sales or overseas customers.
 
@@ -775,10 +976,10 @@ Each row shows billions of 2024 US dollars. **Paid** equals imported equipment p
 | Year | Requested | Paid | Imported kit | Own FX | Borrowed FX | Iraqi installation | Opened | In construction |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 62.00 | 53.83 | 45.75 | 45.75 | 0 | 8.07 | 0 | 53.83 |
-| 2028 | 56.00 | 55.79 | 47.42 | 47.42 | 0 | 8.37 | 0 | 109.62 |
-| 2029 | 50.00 | 50.00 | 42.50 | 38.24 | 4.26 | 7.50 | 53.83 | 105.79 |
-| 2030 | 44.00 | 44.00 | 37.40 | 26.87 | 10.53 | 6.60 | 55.79 | 94.00 |
-| 2031 | 38.00 | 38.00 | 32.30 | 1.73 | 30.57 | 5.70 | 50.00 | 82.00 |
+| 2028 | 56.00 | 55.85 | 47.47 | 47.47 | 0 | 8.38 | 0 | 109.67 |
+| 2029 | 50.00 | 50.00 | 42.50 | 40.28 | 2.22 | 7.50 | 53.83 | 105.85 |
+| 2030 | 44.00 | 44.00 | 37.40 | 27.60 | 9.80 | 6.60 | 55.85 | 94.00 |
+| 2031 | 38.00 | 38.00 | 32.30 | 4.42 | 27.88 | 5.70 | 50.00 | 82.00 |
 | 2032 | 0 | 0 | 0 | 0 | 0 | 0 | 44.00 | 38.00 |
 | 2033 | 0 | 0 | 0 | 0 | 0 | 0 | 38.00 | 0 |
 
@@ -797,33 +998,33 @@ Net receipts deduct the foreign costs of producing and selling exports. Domestic
 | Year | Opening FX | + Net receipts | + Draws | − Domestic import bills | − Interest | − Principal | Closing FX |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 40.00 | 99.82 | 0 | 104.41 | 0 | 0 | 35.40 |
-| 2028 | 35.40 | 99.74 | 0 | 107.60 | 0 | 0 | 27.54 |
-| 2029 | 27.54 | 99.66 | 4.26 | 107.97 | 0.04 | 0 | 23.45 |
-| 2030 | 23.45 | 101.76 | 10.53 | 110.89 | 0.38 | 0 | 24.47 |
-| 2031 | 24.47 | 100.45 | 30.57 | 134.71 | 1.11 | 0.53 | 19.14 |
-| 2032 | 19.14 | 105.44 | 0 | 108.68 | 1.76 | 1.85 | 12.30 |
-| 2033 | 12.30 | 113.57 | 0 | 80.31 | 1.62 | 5.67 | 38.28 |
-| 2034 | 38.28 | 124.04 | 0 | 83.35 | 1.39 | 5.67 | 71.91 |
-| 2035 | 71.91 | 137.88 | 0 | 63.09 | 1.16 | 5.67 | 139.87 |
-| 2036 | 139.87 | 155.09 | 0 | 53.83 | 0.93 | 5.67 | 234.53 |
-| 2037 | 234.53 | 178.27 | 0 | 76.04 | 0.71 | 5.67 | 330.38 |
-| 2038 | 330.38 | 212.35 | 0 | 112.02 | 0.48 | 5.67 | 424.56 |
-| 2039 | 424.56 | 251.01 | 0 | 156.16 | 0.26 | 5.14 | 514.00 |
-| 2040 | 514.00 | 290.87 | 0 | 209.41 | 0.08 | 3.82 | 591.57 |
-| 2041 | 591.57 | 331.03 | 0 | 274.00 | 0 | 0 | 648.60 |
-| 2042 | 648.60 | 372.63 | 0 | 328.41 | 0 | 0 | 692.82 |
-| 2043 | 692.82 | 416.35 | 0 | 384.75 | 0 | 0 | 724.42 |
-| 2044 | 724.42 | 464.20 | 0 | 445.19 | 0 | 0 | 743.44 |
-| 2045 | 743.44 | 518.46 | 0 | 510.71 | 0 | 0 | 751.19 |
-| 2046 | 751.19 | 576.76 | 0 | 581.56 | 0 | 0 | 746.39 |
-| 2047 | 746.39 | 640.47 | 0 | 659.94 | 0 | 0 | 726.92 |
-| 2048 | 726.92 | 709.20 | 0 | 745.33 | 0 | 0 | 690.79 |
-| 2049 | 690.79 | 782.26 | 0 | 837.53 | 0 | 0 | 635.51 |
-| 2050 | 635.51 | 859.88 | 0 | 825.58 | 0 | 0 | 669.82 |
+| 2028 | 35.40 | 99.73 | 0 | 106.79 | 0 | 0 | 28.35 |
+| 2029 | 28.35 | 100.02 | 2.22 | 107.31 | 0.01 | 0 | 23.27 |
+| 2030 | 23.27 | 101.19 | 9.80 | 109.95 | 0.28 | 0 | 24.03 |
+| 2031 | 24.03 | 97.83 | 27.88 | 125.45 | 0.96 | 0.28 | 23.06 |
+| 2032 | 23.06 | 97.59 | 0 | 112.58 | 1.56 | 1.50 | 5.01 |
+| 2033 | 5.01 | 102.46 | 0 | 86.09 | 1.43 | 4.99 | 14.95 |
+| 2034 | 14.95 | 109.91 | 0 | 90.39 | 1.23 | 4.99 | 28.25 |
+| 2035 | 28.25 | 119.36 | 0 | 70.99 | 1.03 | 4.99 | 70.59 |
+| 2036 | 70.59 | 132.39 | 0 | 51.47 | 0.83 | 4.99 | 145.69 |
+| 2037 | 145.69 | 147.43 | 0 | 57.24 | 0.64 | 4.99 | 230.26 |
+| 2038 | 230.26 | 174.22 | 0 | 84.74 | 0.44 | 4.99 | 314.32 |
+| 2039 | 314.32 | 214.67 | 0 | 125.11 | 0.24 | 4.71 | 398.92 |
+| 2040 | 398.92 | 244.01 | 0 | 184.04 | 0.08 | 3.49 | 455.33 |
+| 2041 | 455.33 | 275.02 | 0 | 259.18 | 0 | 0 | 471.16 |
+| 2042 | 471.16 | 309.55 | 0 | 316.99 | 0 | 0 | 463.72 |
+| 2043 | 463.72 | 347.05 | 0 | 364.68 | 0 | 0 | 446.10 |
+| 2044 | 446.10 | 388.44 | 0 | 416.29 | 0 | 0 | 418.24 |
+| 2045 | 418.24 | 433.97 | 0 | 473.03 | 0 | 0 | 379.18 |
+| 2046 | 379.18 | 481.81 | 0 | 533.09 | 0 | 0 | 327.90 |
+| 2047 | 327.90 | 533.49 | 0 | 505.50 | 0 | 0 | 355.89 |
+| 2048 | 355.89 | 591.52 | 0 | 560.11 | 0 | 0 | 387.30 |
+| 2049 | 387.30 | 653.80 | 0 | 619.89 | 0 | 0 | 421.21 |
+| 2050 | 421.21 | 721.29 | 0 | 684.24 | 0 | 0 | 458.25 |
 
 <!-- end fx -->
 
-**Follow the cash in 2031.** Iraq begins with $24.47bn and collects $100.45bn after export costs. It draws $30.57bn against imported equipment. Domestic import bills use $134.71bn, including $99.99bn of capital equipment. The launch programme accounts for $32.30bn of that capital bill. Interest and principal use another $1.64bn. December closes at **$19.14bn**. The lowest month-end cash balance over the whole period is $12.30bn in 2032.
+**Follow the cash in 2031.** Iraq begins with $24.03bn and collects $97.83bn after export costs. It draws $27.88bn against imported equipment. Domestic import bills use $125.45bn, including $91.14bn of capital equipment. The launch programme accounts for $32.30bn of that capital bill. Interest and principal use another $1.24bn. December closes at **$23.06bn**. The lowest month-end cash balance over the whole period is $5.01bn in 2032.
 
 [Annual national accounts](docs/data/iraq-domestic-and-fx.csv) · [All 288 monthly FX statements and loan payments](docs/data/iraq-fx-monthly.csv) · [Editable inputs](national/iraq/life/sourcing.json)
 
@@ -835,30 +1036,30 @@ The lender charges **4% real annual interest** on opening principal each month, 
 
 | Year | Opening debt | Draws | Interest | Principal | Total paid | Closing debt | Cash less debt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2029 | 0 | 4.26 | 0.04 | 0 | 0.04 | 4.26 | 19.20 |
-| 2030 | 4.26 | 10.53 | 0.38 | 0 | 0.38 | 14.79 | 9.69 |
-| 2031 | 14.79 | 30.57 | 1.11 | 0.53 | 1.64 | 44.82 | -25.69 |
-| 2032 | 44.82 | 0 | 1.76 | 1.85 | 3.61 | 42.97 | -30.68 |
-| 2033 | 42.97 | 0 | 1.62 | 5.67 | 7.28 | 37.31 | 0.97 |
-| 2034 | 37.31 | 0 | 1.39 | 5.67 | 7.06 | 31.64 | 40.28 |
-| 2035 | 31.64 | 0 | 1.16 | 5.67 | 6.83 | 25.97 | 113.90 |
-| 2036 | 25.97 | 0 | 0.93 | 5.67 | 6.60 | 20.30 | 214.23 |
-| 2037 | 20.30 | 0 | 0.71 | 5.67 | 6.38 | 14.63 | 315.75 |
-| 2038 | 14.63 | 0 | 0.48 | 5.67 | 6.15 | 8.96 | 415.60 |
-| 2039 | 8.96 | 0 | 0.26 | 5.14 | 5.40 | 3.82 | 510.18 |
-| 2040 | 3.82 | 0 | 0.08 | 3.82 | 3.90 | 0 | 591.57 |
+| 2029 | 0 | 2.22 | 0.01 | 0 | 0.01 | 2.22 | 21.05 |
+| 2030 | 2.22 | 9.80 | 0.28 | 0 | 0.28 | 12.02 | 12.01 |
+| 2031 | 12.02 | 27.88 | 0.96 | 0.28 | 1.24 | 39.63 | -16.57 |
+| 2032 | 39.63 | 0 | 1.56 | 1.50 | 3.06 | 38.13 | -33.12 |
+| 2033 | 38.13 | 0 | 1.43 | 4.99 | 6.42 | 33.14 | -18.18 |
+| 2034 | 33.14 | 0 | 1.23 | 4.99 | 6.22 | 28.15 | 0.10 |
+| 2035 | 28.15 | 0 | 1.03 | 4.99 | 6.02 | 23.16 | 47.43 |
+| 2036 | 23.16 | 0 | 0.83 | 4.99 | 5.82 | 18.17 | 127.52 |
+| 2037 | 18.17 | 0 | 0.64 | 4.99 | 5.62 | 13.18 | 217.07 |
+| 2038 | 13.18 | 0 | 0.44 | 4.99 | 5.42 | 8.20 | 306.12 |
+| 2039 | 8.20 | 0 | 0.24 | 4.71 | 4.95 | 3.49 | 395.44 |
+| 2040 | 3.49 | 0 | 0.08 | 3.49 | 3.56 | 0 | 455.33 |
 
 <!-- end loans -->
 
-**Total debt service is $55.27bn.** It consists of $45.36bn of principal and $9.92bn of interest, rounded separately. The borrower leaves $54.64bn of the facility undrawn. No payment falls into arrears. No debt is outstanding in 2027–28 or after December 2040.
+**Total debt service is $48.64bn.** It consists of $39.91bn of principal and $8.73bn of interest, rounded separately. The borrower leaves $60.09bn of the facility undrawn. No payment falls into arrears. No debt is outstanding in 2027–28 or after December 2040.
 
-In December 2031 the model shows **$19.14bn in cash and $44.82bn of outstanding principal**. Cash less debt is negative by $25.69bn. The debt is payable over several years. Cash covers the entire remaining balance again at year-end 2033, when annual debt service reaches its peak of $7.28bn. This comparison covers only the modelled equipment facility.
+In December 2031 the model shows **$23.06bn in cash and $39.63bn of outstanding principal**. Cash less debt is negative by $16.57bn. Annual debt service peaks at $6.42bn in 2033. Cash covers the remaining principal again at year-end 2034. This comparison covers only the modelled equipment facility.
 
 ![Year-end foreign cash and outstanding debt through 2034, followed by cash through 2050 in billions of dollars.](docs/diagrams/iraq-balances.svg)
 
 ### Where the foreign currency comes from
 
-The trade balance is gross exports less **all** imports. It also equals net export receipts less domestic import bills. The first annual trade surplus arrives in 2032. The balance can increase even while Iraq repays principal. Loan receipts and repayments change cash and liabilities. Neither counts as production.
+The trade balance is gross exports less **all** imports. It also equals net export receipts less domestic import bills. The first annual trade surplus arrives in 2033. The balance can increase even while Iraq repays principal. Loan receipts and repayments change cash and liabilities. Neither counts as production.
 
 <details>
 <summary><strong>Annual receipts from crude and other exports, foreign costs and trade balance, 2027–2050</strong></summary>
@@ -868,29 +1069,29 @@ The trade balance is gross exports less **all** imports. It also equals net expo
 | Year | Crude | Other exports | Oil costs | Inputs for exports | Selling costs | Net receipts | Trade balance |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 98.40 | 12.90 | 7.87 | 3.61 | 0 | 99.82 | -4.60 |
-| 2028 | 98.40 | 12.79 | 7.87 | 3.58 | 0 | 99.74 | -7.86 |
-| 2029 | 98.40 | 12.68 | 7.87 | 3.55 | 0 | 99.66 | -8.31 |
-| 2030 | 98.40 | 15.84 | 7.87 | 4.27 | 0.34 | 101.76 | -9.13 |
-| 2031 | 93.48 | 20.58 | 7.48 | 5.35 | 0.78 | 100.45 | -34.26 |
-| 2032 | 88.56 | 35.12 | 7.08 | 8.99 | 2.16 | 105.44 | -3.23 |
-| 2033 | 83.64 | 52.41 | 6.69 | 12.24 | 3.54 | 113.57 | 33.26 |
-| 2034 | 78.72 | 73.71 | 6.30 | 16.91 | 5.18 | 124.04 | 40.69 |
-| 2035 | 73.80 | 98.63 | 5.90 | 21.60 | 7.05 | 137.88 | 74.79 |
-| 2036 | 68.88 | 127.39 | 5.51 | 26.48 | 9.18 | 155.09 | 101.26 |
-| 2037 | 63.96 | 160.54 | 5.12 | 29.54 | 11.58 | 178.27 | 102.23 |
-| 2038 | 59.04 | 197.28 | 4.72 | 25.05 | 14.20 | 212.35 | 100.33 |
-| 2039 | 54.12 | 237.55 | 4.33 | 19.25 | 17.08 | 251.01 | 94.84 |
-| 2040 | 49.20 | 281.31 | 3.94 | 15.49 | 20.21 | 290.87 | 81.47 |
-| 2041 | 44.28 | 329.03 | 3.54 | 15.08 | 23.65 | 331.03 | 57.03 |
-| 2042 | 39.36 | 380.71 | 3.15 | 16.94 | 27.35 | 372.63 | 44.23 |
-| 2043 | 34.44 | 434.71 | 2.76 | 18.90 | 31.14 | 416.35 | 31.60 |
-| 2044 | 29.52 | 493.43 | 2.36 | 21.04 | 35.34 | 464.20 | 19.01 |
-| 2045 | 24.60 | 559.42 | 1.97 | 23.46 | 40.14 | 518.46 | 7.76 |
-| 2046 | 19.68 | 629.78 | 1.57 | 25.99 | 45.14 | 576.76 | -4.80 |
-| 2047 | 14.76 | 706.28 | 1.18 | 28.76 | 50.63 | 640.47 | -19.47 |
-| 2048 | 9.84 | 788.37 | 0.79 | 31.74 | 56.48 | 709.20 | -36.13 |
-| 2049 | 4.92 | 875.27 | 0.39 | 34.91 | 62.63 | 782.26 | -55.27 |
-| 2050 | 0 | 967.30 | 0 | 38.28 | 69.13 | 859.88 | 34.31 |
+| 2028 | 98.40 | 12.79 | 7.87 | 3.58 | 0 | 99.73 | -7.06 |
+| 2029 | 98.40 | 13.22 | 7.87 | 3.68 | 0.06 | 100.02 | -7.29 |
+| 2030 | 98.40 | 15.00 | 7.87 | 4.09 | 0.24 | 101.19 | -8.76 |
+| 2031 | 93.48 | 16.71 | 7.48 | 4.48 | 0.40 | 97.83 | -27.62 |
+| 2032 | 88.56 | 23.12 | 7.08 | 5.98 | 1.03 | 97.59 | -14.99 |
+| 2033 | 83.64 | 36.92 | 6.69 | 9.12 | 2.28 | 102.46 | 16.37 |
+| 2034 | 78.72 | 54.27 | 6.30 | 13.14 | 3.64 | 109.91 | 19.51 |
+| 2035 | 73.80 | 74.43 | 5.90 | 17.82 | 5.15 | 119.36 | 48.37 |
+| 2036 | 68.88 | 97.76 | 5.51 | 21.84 | 6.89 | 132.39 | 80.92 |
+| 2037 | 63.96 | 124.88 | 5.12 | 27.41 | 8.88 | 147.43 | 90.19 |
+| 2038 | 59.04 | 155.43 | 4.72 | 24.41 | 11.11 | 174.22 | 89.49 |
+| 2039 | 54.12 | 189.08 | 4.33 | 10.62 | 13.58 | 214.67 | 89.56 |
+| 2040 | 49.20 | 226.13 | 3.94 | 11.07 | 16.32 | 244.01 | 59.96 |
+| 2041 | 44.28 | 266.00 | 3.54 | 12.47 | 19.26 | 275.02 | 15.83 |
+| 2042 | 39.36 | 309.87 | 3.15 | 14.01 | 22.51 | 309.55 | -7.44 |
+| 2043 | 34.44 | 357.04 | 2.76 | 15.69 | 25.97 | 347.05 | -17.63 |
+| 2044 | 29.52 | 408.59 | 2.36 | 17.55 | 29.76 | 388.44 | -27.85 |
+| 2045 | 24.60 | 464.79 | 1.97 | 19.59 | 33.87 | 433.97 | -39.06 |
+| 2046 | 19.68 | 523.47 | 1.57 | 21.67 | 38.10 | 481.81 | -51.28 |
+| 2047 | 14.76 | 586.52 | 1.18 | 23.92 | 42.68 | 533.49 | 28.00 |
+| 2048 | 9.84 | 656.74 | 0.79 | 26.46 | 47.82 | 591.52 | 31.40 |
+| 2049 | 4.92 | 731.62 | 0.39 | 29.19 | 53.16 | 653.80 | 33.91 |
+| 2050 | 0 | 812.35 | 0 | 32.15 | 58.92 | 721.29 | 37.05 |
 
 <!-- end exports -->
 
@@ -906,29 +1107,29 @@ Other exports include manufactures, software, design, hospitality and other serv
 | Year | Households | Services | Operations | Capital | Domestic bills | Export costs | All imports |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 34.93 | 2.33 | 0 | 67.16 | 104.41 | 11.48 | 115.90 |
-| 2028 | 32.92 | 2.37 | 0.12 | 72.18 | 107.60 | 11.45 | 119.05 |
-| 2029 | 31.26 | 2.40 | 0.41 | 73.89 | 107.97 | 11.42 | 119.39 |
-| 2030 | 31.98 | 2.44 | 0.50 | 75.96 | 110.89 | 12.48 | 123.37 |
-| 2031 | 31.56 | 2.48 | 0.68 | 99.99 | 134.71 | 13.61 | 148.32 |
-| 2032 | 25.76 | 2.52 | 0.79 | 79.61 | 108.68 | 18.23 | 126.91 |
-| 2033 | 17.41 | 2.56 | 0.85 | 59.49 | 80.31 | 22.48 | 102.79 |
-| 2034 | 18.89 | 2.59 | 0.91 | 60.95 | 83.35 | 28.39 | 111.74 |
-| 2035 | 13.33 | 2.63 | 0.97 | 46.16 | 63.09 | 34.56 | 97.65 |
-| 2036 | 8.86 | 11.58 | 1.03 | 32.36 | 53.83 | 41.17 | 95.01 |
-| 2037 | 7.57 | 38.50 | 1.09 | 28.88 | 76.04 | 46.24 | 122.27 |
-| 2038 | 7.81 | 71.77 | 1.14 | 31.29 | 112.02 | 43.97 | 155.99 |
-| 2039 | 8.11 | 112.80 | 1.20 | 34.06 | 156.16 | 40.66 | 196.82 |
-| 2040 | 8.43 | 162.73 | 1.25 | 37.00 | 209.41 | 39.63 | 249.04 |
-| 2041 | 8.97 | 223.37 | 1.31 | 40.36 | 274.00 | 42.27 | 316.27 |
-| 2042 | 9.91 | 272.43 | 1.37 | 44.69 | 328.41 | 47.44 | 375.85 |
-| 2043 | 11.19 | 322.21 | 1.44 | 49.91 | 384.75 | 52.80 | 437.55 |
-| 2044 | 12.55 | 375.55 | 1.52 | 55.57 | 445.19 | 58.74 | 503.93 |
-| 2045 | 13.34 | 435.37 | 1.61 | 60.38 | 510.71 | 65.56 | 576.27 |
-| 2046 | 14.13 | 500.39 | 1.67 | 65.37 | 581.56 | 72.71 | 654.27 |
-| 2047 | 15.02 | 572.39 | 1.74 | 70.79 | 659.94 | 80.57 | 740.51 |
-| 2048 | 16.04 | 650.86 | 1.80 | 76.64 | 745.33 | 89.01 | 834.34 |
-| 2049 | 17.20 | 735.55 | 1.87 | 82.91 | 837.53 | 97.93 | 935.47 |
-| 2050 | 18.52 | 715.48 | 1.94 | 89.63 | 825.58 | 107.42 | 932.99 |
+| 2028 | 31.91 | 2.37 | 0.12 | 72.39 | 106.79 | 11.45 | 118.24 |
+| 2029 | 30.74 | 2.40 | 0.34 | 73.82 | 107.31 | 11.61 | 118.91 |
+| 2030 | 31.42 | 2.44 | 0.43 | 75.66 | 109.95 | 12.21 | 122.16 |
+| 2031 | 31.25 | 2.48 | 0.57 | 91.14 | 125.45 | 12.36 | 137.81 |
+| 2032 | 27.12 | 2.52 | 0.75 | 82.19 | 112.58 | 14.10 | 126.67 |
+| 2033 | 19.08 | 2.56 | 0.83 | 63.63 | 86.09 | 18.10 | 104.19 |
+| 2034 | 20.95 | 2.59 | 0.89 | 65.96 | 90.39 | 23.08 | 113.47 |
+| 2035 | 15.39 | 2.63 | 0.94 | 52.03 | 70.99 | 28.87 | 99.86 |
+| 2036 | 10.30 | 3.11 | 0.99 | 37.08 | 51.47 | 34.24 | 85.71 |
+| 2037 | 7.73 | 19.48 | 1.04 | 28.99 | 57.24 | 41.41 | 98.66 |
+| 2038 | 7.26 | 47.88 | 1.09 | 28.51 | 84.74 | 40.25 | 124.98 |
+| 2039 | 7.57 | 85.09 | 1.14 | 31.31 | 125.11 | 28.53 | 153.64 |
+| 2040 | 8.03 | 140.81 | 1.19 | 34.01 | 184.04 | 31.33 | 215.37 |
+| 2041 | 8.77 | 211.80 | 1.25 | 37.36 | 259.18 | 35.27 | 294.45 |
+| 2042 | 9.72 | 264.62 | 1.31 | 41.34 | 316.99 | 39.68 | 356.67 |
+| 2043 | 10.79 | 306.65 | 1.38 | 45.85 | 364.68 | 44.42 | 409.10 |
+| 2044 | 11.44 | 353.68 | 1.45 | 49.72 | 416.29 | 49.67 | 465.96 |
+| 2045 | 12.02 | 405.88 | 1.51 | 53.62 | 473.03 | 55.42 | 528.45 |
+| 2046 | 12.67 | 461.03 | 1.56 | 57.83 | 533.09 | 61.34 | 594.43 |
+| 2047 | 13.40 | 428.19 | 1.61 | 62.30 | 505.50 | 67.79 | 573.28 |
+| 2048 | 14.26 | 476.97 | 1.64 | 67.24 | 560.11 | 75.06 | 635.18 |
+| 2049 | 15.25 | 530.33 | 1.70 | 72.61 | 619.89 | 82.74 | 702.63 |
+| 2050 | 16.40 | 587.64 | 1.75 | 78.45 | 684.24 | 91.07 | 775.31 |
 
 <!-- end imports -->
 
@@ -936,9 +1137,9 @@ Household bills include consumer equipment. Capital includes both ordinary inves
 
 </details>
 
-**Across 2027–2050**, gross exports of $8,831.43bn include $1,328.40bn from crude. Imports total $8,191.69bn, including $1,435.23bn of capital imports. The $45.36bn borrowed and the same principal repaid cancel over the full period. Starting cash of $40bn plus a cumulative trade surplus of $639.74bn less $9.92bn interest leaves **$669.82bn**. The reconciliation uses unrounded figures.
+**Across 2027–2050**, gross exports of $7,498.02bn include $1,328.40bn from crude. Imports total $7,071.03bn, including $1,370.20bn of capital imports. The $39.91bn borrowed and the same principal repaid cancel over the full period. Starting cash of $40bn plus a cumulative trade surplus of $426.99bn less $8.73bn interest leaves **$458.25bn**. The reconciliation uses unrounded figures.
 
-That balance would cover about 8.6 months at the 2050 import rate including the new projects. The earlier plan ends with $16.28tn. The difference reflects both spending and a different mix of production, investment and trade. Producer cash of $125.57bn overlaps with the country’s foreign cash. Adding the two would overstate what Iraq could spend.
+That balance would cover about 7.1 months at the 2050 import rate including the new projects. The earlier plan ends with $16.28tn. The difference reflects both spending and a different mix of production, investment and trade. Producer cash of $454.42bn overlaps with the country’s foreign cash. Adding the two would overstate what Iraq could spend.
 
 ### When should Iraq borrow?
 
@@ -948,17 +1149,17 @@ The next comparison **keeps Iraqi suppliers and the same automation plan**. Six 
 
 | Financing with Iraqi suppliers | Plant paid | Drawn | Interest | Lowest FX | Unfilled imports | 2050 purchases per person |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Available FX only | 232.43 | 0 | 0 | 0.90 | 21.84 | $15,481 |
-| Draw at shortfall | 241.62 | 8.48 | 1.81 | 0.78 | 13.65 | $15,519 |
-| Six months (default) | 241.62 | 45.36 | 9.92 | 12.30 | 0 | $15,668 |
-| Twelve months | 250.00 | 88.90 | 19.72 | 24.64 | 0 | $15,747 |
-| Six months, 9% rate | 241.62 | 45.96 | 22.62 | 8.77 | 0 | $15,674 |
-| Six months, lower oil price | 241.62 | 62.37 | 13.67 | 0.70 | 13.66 | $15,437 |
-| Twelve months, lower oil price | 250.00 | 100.00 | 22.22 | 3.30 | 10.06 | $15,552 |
+| Available FX only | 230.23 | 0 | 0 | 0.03 | 24.27 | $13,992 |
+| Draw at shortfall | 241.67 | 10.37 | 2.19 | 0.16 | 14.48 | $14,034 |
+| Six months (default) | 241.67 | 39.91 | 8.73 | 5.01 | 0 | $14,063 |
+| Twelve months | 250.00 | 84.17 | 18.64 | 18.97 | 0 | $14,139 |
+| Six months, 9% rate | 241.67 | 41.55 | 20.45 | 3.03 | 0 | $14,078 |
+| Six months, lower oil price | 241.67 | 59.07 | 12.94 | 0.17 | 32.08 | $13,709 |
+| Twelve months, lower oil price | 250.00 | 100.00 | 22.12 | 3.08 | 24.37 | $13,775 |
 
 <!-- end financing -->
 
-With existing foreign currency alone, $21.84bn of requested imports go unfilled. The six-month plan clears those bills. Drawing against twelve months of needs buys the full construction programme and costs another $9.80bn in interest. A 20% oil price cut from 2030 leaves as little as $704m of foreign cash in the six-month case. This risk matters years before the international projects begin.
+With existing foreign currency alone, $24.27bn of requested imports go unfilled. The six-month plan clears those bills. Drawing against twelve months of needs buys the full construction programme and costs another $9.91bn in interest. A 20% oil price cut from 2030 leaves as little as about $170m of foreign cash in the six-month case. This risk matters years before the international projects begin.
 
 <details>
 <summary><strong>Earlier imported equipment comparison for the same borrowing rules</strong></summary>
@@ -1007,9 +1208,9 @@ Both runs use the latest completed production to size next year’s automation o
 
 ## Growth and the choice to work
 
-In Shared prosperity real GDP rises from $274.60bn in 2026 to **$3,498.35bn in 2050**, an average of 11.19% a year. Of the 2050 total, $2,638.47bn comes from production for domestic use and $859.88bn from exports after foreign costs. Domestic value adds local household purchases, public provision and investment, then deducts imported operating inputs. Loan proceeds, money creation and transfers between owners add nothing to this sum.
+In Shared prosperity real GDP rises from $274.60bn in 2026 to **$3,040.15bn in 2050**, an average of 10.54% a year. Of the 2050 total, $2,318.86bn comes from production for domestic use and $721.29bn from exports after foreign costs. Domestic value adds local household purchases, public provision and investment, then deducts imported operating inputs. Loan proceeds, money creation and transfers between owners add nothing to this sum.
 
-**Services matter to both markets.** Services account for $956.41bn of the $967.30bn in 2050 non-crude exports. This degree of reliance on foreign buyers of services is a major uncertainty. The model still needs 9.93 billion human hours to carry out tasks estimated at 85.33 billion hours without automation. The paid workload equals 6.20 million full-time jobs. These figures cannot establish who lost a job or whether each person gained free time.
+**Export concentration is a serious risk.** In 2050 services account for almost all $812.35bn of non-crude exports. When firms compete for scarce early investment, the model ranks new contracts by expected net foreign currency per dollar of capital. Dedicated goods exports win no new investment in this run. Domestic factory spending alone cannot demonstrate international competitiveness. The model still needs 8.51 billion human hours for tasks estimated at 73.06 billion hours without automation. The paid workload equals 5.32 million full-time jobs. These figures cannot establish how much free time each person gains.
 
 <details>
 <summary><strong>Annual output, growth, investment, household purchases and paid hours, 2027–2050</strong></summary>
@@ -1019,29 +1220,29 @@ In Shared prosperity real GDP rises from $274.60bn in 2026 to **$3,498.35bn in 2
 | Year | Domestic value | Net export FX | Real GDP | Growth | Local investment | Purchases per person | Paid work, m FTE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 180.77 | 99.82 | 280.58 | 2.18% | 30.19 | $2,635 | 8.86 |
-| 2028 | 184.15 | 99.74 | 283.88 | 1.18% | 34.84 | $2,478 | 4.76 |
-| 2029 | 243.89 | 99.66 | 343.55 | 21.02% | 42.04 | $3,446 | 1.20 |
-| 2030 | 287.11 | 101.76 | 388.87 | 13.19% | 50.24 | $4,084 | 1.89 |
-| 2031 | 341.28 | 100.45 | 441.73 | 13.59% | 84.35 | $4,392 | 1.77 |
-| 2032 | 404.72 | 105.44 | 510.16 | 15.49% | 133.29 | $4,482 | 1.76 |
-| 2033 | 482.44 | 113.57 | 596.02 | 16.83% | 188.58 | $4,672 | 1.96 |
-| 2034 | 552.71 | 124.04 | 676.75 | 13.55% | 221.86 | $5,307 | 2.18 |
-| 2035 | 626.02 | 137.88 | 763.90 | 12.88% | 272.45 | $5,538 | 2.33 |
-| 2036 | 708.78 | 155.09 | 863.87 | 13.09% | 326.29 | $5,815 | 2.53 |
-| 2037 | 781.53 | 178.27 | 959.80 | 11.10% | 364.73 | $6,084 | 2.75 |
-| 2038 | 854.97 | 212.35 | 1,067.32 | 11.20% | 400.36 | $6,383 | 2.93 |
-| 2039 | 939.27 | 251.01 | 1,190.27 | 11.52% | 440.42 | $6,722 | 3.13 |
-| 2040 | 1,033.10 | 290.87 | 1,323.98 | 11.23% | 483.06 | $7,098 | 3.36 |
-| 2041 | 1,147.18 | 331.03 | 1,478.21 | 11.65% | 531.48 | $7,627 | 3.59 |
-| 2042 | 1,287.06 | 372.63 | 1,659.70 | 12.28% | 593.04 | $8,458 | 3.85 |
-| 2043 | 1,455.80 | 416.35 | 1,872.16 | 12.80% | 666.29 | $9,554 | 4.15 |
-| 2044 | 1,639.16 | 464.20 | 2,103.36 | 12.35% | 746.44 | $10,728 | 4.50 |
-| 2045 | 1,790.62 | 518.46 | 2,309.09 | 9.78% | 815.52 | $11,486 | 4.86 |
-| 2046 | 1,945.88 | 576.76 | 2,522.64 | 9.25% | 886.42 | $12,222 | 5.13 |
-| 2047 | 2,114.37 | 640.47 | 2,754.84 | 9.20% | 963.23 | $13,010 | 5.39 |
-| 2048 | 2,295.49 | 709.20 | 3,004.69 | 9.07% | 1,045.68 | $13,848 | 5.65 |
-| 2049 | 2,488.30 | 782.26 | 3,270.56 | 8.85% | 1,133.13 | $14,734 | 5.93 |
-| 2050 | 2,638.47 | 859.88 | 3,498.35 | 6.96% | 1,225.80 | $15,668 | 6.20 |
+| 2028 | 185.00 | 99.73 | 284.74 | 1.48% | 34.94 | $2,473 | 4.76 |
+| 2029 | 236.08 | 100.02 | 336.10 | 18.04% | 41.90 | $3,282 | 1.19 |
+| 2030 | 279.08 | 101.19 | 380.28 | 13.15% | 49.84 | $3,923 | 1.79 |
+| 2031 | 327.47 | 97.83 | 425.30 | 11.84% | 74.03 | $4,317 | 1.70 |
+| 2032 | 385.77 | 97.59 | 483.36 | 13.65% | 119.84 | $4,405 | 1.66 |
+| 2033 | 454.64 | 102.46 | 557.10 | 15.26% | 168.36 | $4,563 | 1.83 |
+| 2034 | 514.29 | 109.91 | 624.20 | 12.04% | 195.02 | $5,135 | 2.03 |
+| 2035 | 578.87 | 119.36 | 698.23 | 11.86% | 239.25 | $5,326 | 2.15 |
+| 2036 | 653.20 | 132.39 | 785.59 | 12.51% | 290.53 | $5,565 | 2.31 |
+| 2037 | 721.60 | 147.43 | 869.03 | 10.62% | 330.59 | $5,801 | 2.49 |
+| 2038 | 789.26 | 174.22 | 963.48 | 10.87% | 364.66 | $6,060 | 2.65 |
+| 2039 | 871.46 | 214.67 | 1,086.14 | 12.73% | 404.92 | $6,395 | 2.82 |
+| 2040 | 968.55 | 244.01 | 1,212.55 | 11.64% | 444.06 | $6,846 | 3.06 |
+| 2041 | 1,095.13 | 275.02 | 1,370.15 | 13.00% | 492.05 | $7,513 | 3.28 |
+| 2042 | 1,231.42 | 309.55 | 1,540.97 | 12.47% | 548.51 | $8,340 | 3.56 |
+| 2043 | 1,377.52 | 347.05 | 1,724.57 | 11.92% | 612.13 | $9,284 | 3.85 |
+| 2044 | 1,501.17 | 388.44 | 1,889.60 | 9.57% | 667.81 | $9,927 | 4.14 |
+| 2045 | 1,625.46 | 433.97 | 2,059.43 | 8.99% | 724.14 | $10,518 | 4.36 |
+| 2046 | 1,756.28 | 481.81 | 2,238.09 | 8.68% | 783.30 | $11,137 | 4.56 |
+| 2047 | 1,850.78 | 533.49 | 2,384.27 | 6.53% | 846.70 | $11,792 | 4.77 |
+| 2048 | 1,995.96 | 591.52 | 2,587.48 | 8.52% | 916.62 | $12,501 | 4.88 |
+| 2049 | 2,151.69 | 653.80 | 2,805.49 | 8.43% | 991.42 | $13,256 | 5.09 |
+| 2050 | 2,318.86 | 721.29 | 3,040.15 | 8.36% | 1,071.88 | $14,063 | 5.32 |
 
 <!-- end output -->
 
@@ -1125,15 +1326,19 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 
 في المقارنة السابقة التي ينخفض فيها عدد الولادات بنسبة ١٪ سنوياً، يستطيع المنتجون عام ٢٠٥٠ تلبية طلبات بقيمة ١٠٠ ألف دينار شهرياً لكل مقيم. ومع الخدمات المتاحة، يغطي هذا المبلغ نحو ٤١٫٦٧٪ من تكاليف المعيشة من دون أجر أو أرباح موزّعة. وعند ربط الطلبات بتكلفة المعيشة بعد احتساب الخدمات، يبلغ متوسط الإصدار الشهري للفرد ١٧٣٬٨٣٦ ديناراً وترتفع التغطية إلى ٦٣٫٨٨٪. تُسجَّل المدّخرات في الحسابات ولا تُعطّل تلبية الطلبات الجديدة التي يستطيع المنتجون توفيرها. هذه نتائج محاكاة تعتمد على افتراضات بشأن الإنتاج والأسعار والادخار، ولا تثبت استقرار الأسعار أو وصول الخدمات إلى الجميع.
 
-في سيناريو «الرخاء المشترك»، يبدأ صرف حصة من أرباح المنتجين للسكان في عام ٢٠٢٧. وتغطّي الخدمات والقدرة الشرائية تكاليف المعيشة الجارية للفئات الأربع ابتداءً من عام ٢٠٣١ من دون الاعتماد على الأجور أو الأرباح الموزّعة. وتبقى مطالبات سابقة غير مسدّدة. وفي نهاية عام ٢٠٣١ يبلغ رصيد النقد الأجنبي ١٩٫١٤ مليار دولار، مقابل ٤٤٫٨٢ مليار دولار من أصل القروض المتبقي.
+في سيناريو «الرخاء المشترك»، يبدأ صرف حصة من أرباح المنتجين للسكان في عام ٢٠٢٧. وتغطّي الخدمات والقدرة الشرائية تكاليف المعيشة الجارية للفئات الأربع ابتداءً من عام ٢٠٣٢ من دون الاعتماد على الأجور أو الأرباح الموزّعة. وتبقى مطالبات سابقة غير مسدّدة. وفي نهاية عام ٢٠٣١ يبلغ رصيد النقد الأجنبي ٢٣٫٠٦ مليار دولار، مقابل ٣٩٫٦٣ مليار دولار من أصل القروض المتبقي.
 
-تُقدَّم بعض طلبات المصانع إلى السنوات الأولى مع بقاء إجمالي الطلبات عند ٢٥٠ مليار دولار خلال خمس سنوات. ويبلغ مجموع السحوبات لتمويل استيراد الآلات ٤٥٫٣٦ مليار دولار، وينتهي سداد أصل القروض في عام ٢٠٤٠.
+تُقدَّم بعض طلبات المصانع إلى السنوات الأولى مع بقاء إجمالي الطلبات عند ٢٥٠ مليار دولار خلال خمس سنوات. ويبلغ مجموع السحوبات لتمويل استيراد الآلات ٣٩٫٩١ مليار دولار، وينتهي سداد أصل القروض في عام ٢٠٤٠.
 
-يخصّص البرنامج نصف ميزانية الشراكات الجديدة لحماية البيئة واستعادتها، و٢٠٪ للعلوم و١٥٪ للتكنولوجيا و١٥٪ للثقافة. وتبدأ الأعمال المحلية في عام ٢٠٢٧، بينما تنتظر العقود الدولية توافر النقد الأجنبي بعد احتساب كلفة الاستيراد والديون. وفي عام ٢٠٥٠ تبلغ مشتريات الأسر نحو ١٥٬٦٦٨ دولاراً للفرد، ويبلغ رصيد النقد الأجنبي نحو ٦٧٠ مليار دولار بأسعار ٢٠٢٤. تتأثر النتائج كثيراً بمدى استعداد الأسر للإنفاق من مدّخراتها. هذه فرضيات للمقارنة ولا تثبت أن المشاريع حققت أهدافها.
+في [سيناريو تقديم الاستثمار](#front-loading-the-transition) ترتفع قيمة المصانع التي تدخل الخدمة حتى عام ٢٠٣١ من ١٥٩٫٦٧ إلى ١٨٠٫٩٩ مليار دولار. وترتفع السحوبات من القروض إلى ٧٢٫٤٣ مليار دولار. لكن مشتريات الفرد تنخفض في أول عامين. ويختبر النموذج إعطاء الأولوية لطلبات الأسر حتى يبدأ أول مصنع بالإنتاج. وتعتمد النتائج إلى حد كبير على سرعة تطبيق الأتمتة وتكلفتها.
+
+يخصّص البرنامج نصف ميزانية الشراكات الجديدة لحماية البيئة واستعادتها، و٢٠٪ للعلوم و١٥٪ للتكنولوجيا و١٥٪ للثقافة. وتبدأ الأعمال المحلية في عام ٢٠٢٧، بينما تنتظر العقود الدولية توافر النقد الأجنبي بعد احتساب كلفة الاستيراد والديون. وفي عام ٢٠٥٠ تبلغ مشتريات الأسر نحو ١٤٬٠٦٣ دولاراً للفرد، ويبلغ رصيد النقد الأجنبي نحو ٤٥٨ مليار دولار بأسعار ٢٠٢٤. تتأثر النتائج كثيراً بمدى استعداد الأسر للإنفاق من مدّخراتها. هذه فرضيات للمقارنة ولا تثبت أن المشاريع حققت أهدافها.
 
 [الموجز المؤسسي بالعربية](INSTITUTIONAL_BRIEF_AR.md)
 
 ## Run the comparison
+
+For the earlier schedule, choose **Earlier infrastructure, factories and automation** in the national reader. Open **Investment timing** in the industrial plan to compare the current and earlier dates, household protection and the six stresses side by side.
 
 From the repository root with Python 3.13, run
 

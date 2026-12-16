@@ -16,6 +16,37 @@ def default_terms():
     return json.loads(Path(__file__).with_name("prosperity.json").read_bytes())
 
 
+def advance_orders(orders, share):
+    """Move the same fraction of each 2030/31 lot two years earlier, once."""
+    from .catalogue import check
+
+    check(share, "launch transfer", 0, 1)
+    if len(orders) != 5:
+        raise ValueError("Expected five annual factory bids")
+    bids = list(orders)
+    for i in (3, 4):
+        transfer = share * bids[i]
+        bids[i - 2] += transfer
+        bids[i] -= transfer
+    return bids
+
+
+def investment_schedule():
+    return json.loads(Path(__file__).with_name("front_load.json").read_bytes())
+
+
+def early_terms():
+    """Same household rules and credit line, with different procurement dates."""
+    terms = default_terms()
+    timing = investment_schedule()
+    terms["changes"]["outputPerMetre"] = timing["outputPerMetre"]
+    terms["policy"]["front_load"] = timing["front_load"]
+    industry = terms["policy"]["industry"]
+    industry["orders_bn"] = advance_orders(industry["orders_bn"], timing["launch_transfer"])
+    industry["cover_months"] = timing["cover_months"]
+    return terms
+
+
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
 PROGRAMME_FIELDS = """population children working_age older workforce employment
@@ -92,6 +123,10 @@ def coupled(
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
+        if book.policy.front_load:
+            from iraq.audit import verify_allocation
+
+            verify_allocation(y, annual, p, terms, months)
         verify_external(
             y, months, book.policy.industry,
             {v["year"]: v for v, *_ in book.years[1 : i + 1]},

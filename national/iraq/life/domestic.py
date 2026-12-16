@@ -19,6 +19,8 @@ import json
 from pathlib import Path
 
 FAMILY_SHARE = 171813982599982 / 247052733225465
+# Power connections are priced separately by the energy engine.
+NETWORK_WORKS = {"roads", "rail", "transit", "sanitation", "factories", "food", "digital"}
 AGES = json.loads((Path(__file__).resolve().parents[2] / "inputs" / "anchors.json").read_bytes())[
     "census"
 ]["ages"]
@@ -72,8 +74,32 @@ class Places:
         ready = self.active["factories"] + self.queue["factories", t]
         return ready * self.p.operatingCoverage / 100 * self.p.outputPerMetre / 1e9
 
-    def step(self, t, demo, capital, coverage, *, works_share=None, housing_priority=None):
+    def price(self, w, t):
         p = self.p
+        return (p.price * 1000 if w["id"] == "homes" else w["cost"]) * (
+            1 - p.learning / 100 * min(1, p.robot / 12)
+        ) ** max(0, t - 1)
+
+    def network_bids(self, t, earlier=0):
+        """Price new starts in USD bn. Count work under construction against the target."""
+        bids = {}
+        for w in WORKS:
+            k = w["id"]
+            if k not in NETWORK_WORKS:
+                continue
+            lag = w["lag"] + self.p.delay
+            remaining = max(0, self.targets[k] - self.started[k])
+            # Mobilise over the construction lead time. Spread any backlog over
+            # the remaining start dates, including the last on-time start.
+            slots = max(1, N - earlier - lag - t + 1)
+            qty = remaining / slots * min(1, t / max(1, lag))
+            bids[k] = qty * self.price(w, t) / 1e9
+        return bids
+
+    def step(self, t, demo, capital, coverage, *, works_share=None, housing_priority=None,
+             network=None):
+        p = self.p
+        network = network or {}
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
         self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
@@ -90,9 +116,7 @@ class Places:
             )
             operating_shares[k] = available_share
             income += self.costs[k, t] * w["output"] * available_share
-            price = (p.price * 1000 if k == "homes" else w["cost"]) * (
-                1 - p.learning / 100 * min(1, p.robot / 12)
-            ) ** max(0, t - 1)
+            price = self.price(w, t)
             prices[k] = price
             end = t + w["lag"] + p.delay
             stretch = 1 if k in ("upgrades", "repairs") else 1 + 0.025 * max(0, end - N)
@@ -107,10 +131,17 @@ class Places:
             elif k == "repairs":
                 qty = min(qty, 300000, gap)
             requests[k] = qty * price / 1e9 if t else 0
+            if k in network:
+                if not 0 <= network[k] <= requests[k] + 1e-7:
+                    raise ValueError(f"Construction order exceeds remaining target for {k}")
+                requests[k] = 0
 
         share = p.buildShare if works_share is None else works_share
         priority = p.priority if housing_priority is None else housing_priority
-        available = capital * share / 100 if t else 0
+        committed = sum(network.values())
+        if committed > capital + 1e-7:
+            raise ValueError("Construction commitment exceeds settled capital")
+        available = max(0, capital - committed) * share / 100 if t else 0
         repairs = min(requests["repairs"], available * 0.26)
         left = available - repairs
         needed = sum(v for k, v in requests.items() if k not in ("homes", "repairs"))
@@ -121,6 +152,7 @@ class Places:
             k = w["id"]
             spend = other * requests[k] / needed if needed else 0
             spend = {"homes": homes, "repairs": repairs}.get(k, spend)
+            spend += network.get(k, 0)
             starts = spend * 1e9 / prices[k]
             end = t + w["lag"] + p.delay
             self.started[k] += starts
@@ -149,7 +181,7 @@ class Places:
             new_homes_completed_cumulative=self.active["homes"],
             restored_homes=self.active["repairs"],
             school_buildings_added_cumulative=self.active["schools"],
-            programmes_bn=homes + other + repairs,
+            programmes_bn=homes + other + repairs + committed,
             commissioned_output_bn=income,
             operations_gap_bn=sum(x["uncovered_bn"] for x in items.values()),
             operations_screen_bn=sum(x["operating_screen_bn"] for x in items.values()),

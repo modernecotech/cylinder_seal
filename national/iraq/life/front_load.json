@@ -1,0 +1,13 @@
+{
+  "launch_transfer": 0.25,
+  "cover_months": 10,
+  "outputPerMetre": 2500,
+  "front_load": {
+    "through": 2031,
+    "advance": 0.25,
+    "works_years": 6,
+    "task_pct": 20,
+    "export_pct": 35,
+    "goods_share": 0.25
+  }
+}

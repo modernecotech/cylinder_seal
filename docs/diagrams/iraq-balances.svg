@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="744" viewBox="0 0 960 744" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
-<title id="title">Cash during construction and after repayment</title><desc id="desc">Cash remains positive. Loan principal exceeds cash at the end of 2031 and 2032. The lower chart shows the full period in billions.</desc>
+<title id="title">Cash during construction and after repayment</title><desc id="desc">Cash remains positive. Loan principal exceeds cash at the end of each year from 2031 through 2033. The lower chart shows the full period in billions.</desc>
 <rect x="0.00" y="0.00" width="960.00" height="744.00" fill="#f7faf9" rx="16"/>
 <rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
 <text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">FOREIGN CASH ACCOUNT    /    YEAR-END BALANCES AT 2024 PRICES</text>
@@ -27,9 +27,9 @@
 <text x="680.00" y="341.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2032</text>
 <text x="800.00" y="341.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2033</text>
 <text x="920.00" y="341.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2034</text>
-<polyline points="80.00,277.38 200.00,285.74 320.00,290.08 440.00,289.00 560.00,294.67 680.00,301.93 800.00,274.33 920.00,238.59" fill="none" stroke="#006c63" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="80.00,315.00 200.00,315.00 320.00,310.48 440.00,299.29 560.00,267.38 680.00,269.34 800.00,275.36 920.00,281.39" fill="none" stroke="#b34727" stroke-width="5" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32.00" y="385.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">In 2031 and 2032 cash is positive but smaller than the principal still owed.</text>
+<polyline points="80.00,277.38 200.00,284.88 320.00,290.28 440.00,289.46 560.00,290.50 680.00,309.68 800.00,299.11 920.00,284.99" fill="none" stroke="#006c63" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="80.00,315.00 200.00,315.00 320.00,312.64 440.00,302.23 560.00,272.90 680.00,274.49 800.00,279.79 920.00,285.09" fill="none" stroke="#b34727" stroke-width="5" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32.00" y="385.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">From 2031 to 2033 year-end cash is smaller than outstanding principal.</text>
 <polyline points="32.00,406.00 928.00,406.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="32.00" y="449.00" fill="#102f44" font-size="24" font-weight="700" text-anchor="start">Foreign cash through 2050</text>
 <text x="927.00" y="449.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="end">Billion USD</text>
@@ -53,29 +53,29 @@
 <text x="832.50" y="668.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2048</text>
 <text x="902.50" y="668.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2050</text>
 <rect x="85.50" y="636.16" width="24.00" height="5.84" fill="#006c63" rx="0"/>
-<rect x="120.50" y="637.46" width="24.00" height="4.54" fill="#006c63" rx="0"/>
-<rect x="155.50" y="638.13" width="24.00" height="3.87" fill="#006c63" rx="0"/>
-<rect x="190.50" y="637.96" width="24.00" height="4.04" fill="#006c63" rx="0"/>
-<rect x="225.50" y="638.84" width="24.00" height="3.16" fill="#006c63" rx="0"/>
-<rect x="260.50" y="639.97" width="24.00" height="2.03" fill="#006c63" rx="0"/>
-<rect x="295.50" y="635.68" width="24.00" height="6.32" fill="#006c63" rx="0"/>
-<rect x="330.50" y="630.13" width="24.00" height="11.87" fill="#006c63" rx="0"/>
-<rect x="365.50" y="618.92" width="24.00" height="23.08" fill="#006c63" rx="0"/>
-<rect x="400.50" y="603.30" width="24.00" height="38.70" fill="#006c63" rx="0"/>
-<rect x="435.50" y="587.49" width="24.00" height="54.51" fill="#006c63" rx="0"/>
-<rect x="470.50" y="571.95" width="24.00" height="70.05" fill="#006c63" rx="0"/>
-<rect x="505.50" y="557.19" width="24.00" height="84.81" fill="#006c63" rx="0"/>
-<rect x="540.50" y="544.39" width="24.00" height="97.61" fill="#006c63" rx="0"/>
-<rect x="575.50" y="534.98" width="24.00" height="107.02" fill="#006c63" rx="0"/>
-<rect x="610.50" y="527.68" width="24.00" height="114.32" fill="#006c63" rx="0"/>
-<rect x="645.50" y="522.47" width="24.00" height="119.53" fill="#006c63" rx="0"/>
-<rect x="680.50" y="519.33" width="24.00" height="122.67" fill="#006c63" rx="0"/>
-<rect x="715.50" y="518.05" width="24.00" height="123.95" fill="#006c63" rx="0"/>
-<rect x="750.50" y="518.85" width="24.00" height="123.15" fill="#006c63" rx="0"/>
-<rect x="785.50" y="522.06" width="24.00" height="119.94" fill="#006c63" rx="0"/>
-<rect x="820.50" y="528.02" width="24.00" height="113.98" fill="#006c63" rx="0"/>
-<rect x="855.50" y="537.14" width="24.00" height="104.86" fill="#006c63" rx="0"/>
-<rect x="890.50" y="531.48" width="24.00" height="110.52" fill="#006c63" rx="0"/>
-<text x="100.00" y="508.00" fill="#102f44" font-size="20" font-weight="700" text-anchor="start">2050 balance   /   $669.82 billion</text>
+<rect x="120.50" y="637.32" width="24.00" height="4.68" fill="#006c63" rx="0"/>
+<rect x="155.50" y="638.16" width="24.00" height="3.84" fill="#006c63" rx="0"/>
+<rect x="190.50" y="638.03" width="24.00" height="3.97" fill="#006c63" rx="0"/>
+<rect x="225.50" y="638.20" width="24.00" height="3.80" fill="#006c63" rx="0"/>
+<rect x="260.50" y="641.17" width="24.00" height="0.83" fill="#006c63" rx="0"/>
+<rect x="295.50" y="639.53" width="24.00" height="2.47" fill="#006c63" rx="0"/>
+<rect x="330.50" y="637.34" width="24.00" height="4.66" fill="#006c63" rx="0"/>
+<rect x="365.50" y="630.35" width="24.00" height="11.65" fill="#006c63" rx="0"/>
+<rect x="400.50" y="617.96" width="24.00" height="24.04" fill="#006c63" rx="0"/>
+<rect x="435.50" y="604.01" width="24.00" height="37.99" fill="#006c63" rx="0"/>
+<rect x="470.50" y="590.14" width="24.00" height="51.86" fill="#006c63" rx="0"/>
+<rect x="505.50" y="576.18" width="24.00" height="65.82" fill="#006c63" rx="0"/>
+<rect x="540.50" y="566.87" width="24.00" height="75.13" fill="#006c63" rx="0"/>
+<rect x="575.50" y="564.26" width="24.00" height="77.74" fill="#006c63" rx="0"/>
+<rect x="610.50" y="565.49" width="24.00" height="76.51" fill="#006c63" rx="0"/>
+<rect x="645.50" y="568.39" width="24.00" height="73.61" fill="#006c63" rx="0"/>
+<rect x="680.50" y="572.99" width="24.00" height="69.01" fill="#006c63" rx="0"/>
+<rect x="715.50" y="579.44" width="24.00" height="62.56" fill="#006c63" rx="0"/>
+<rect x="750.50" y="587.90" width="24.00" height="54.10" fill="#006c63" rx="0"/>
+<rect x="785.50" y="583.28" width="24.00" height="58.72" fill="#006c63" rx="0"/>
+<rect x="820.50" y="578.10" width="24.00" height="63.90" fill="#006c63" rx="0"/>
+<rect x="855.50" y="572.50" width="24.00" height="69.50" fill="#006c63" rx="0"/>
+<rect x="890.50" y="566.39" width="24.00" height="75.61" fill="#006c63" rx="0"/>
+<text x="100.00" y="508.00" fill="#102f44" font-size="20" font-weight="700" text-anchor="start">2050 balance   /   $458.25 billion</text>
 <text x="32.00" y="713.00" fill="#415e70" font-size="18" font-weight="400" text-anchor="start">International projects draw on surplus cash after allowing for imports and equipment debt.</text>
 </svg>

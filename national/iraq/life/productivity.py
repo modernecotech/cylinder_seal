@@ -197,7 +197,60 @@ class Production:
             ),
         )
 
-    def invest(self, book, y, limit, expansion, fx, local):
+    def schedule_works(self, book, y, bids, limits, remaining, unit):
+        """Share paid expansion and installation hours with new grid orders.
+
+        The preview advances a copy only. Invoices for previously ordered
+        stages retain priority. New bids compete on the same year's cost.
+        """
+        from engine.technology import energy
+        from .catalogue import WORKS
+
+        preview = self.grid_order(deepcopy(self.grid), limits, True)
+        stage = energy.PROFILE["grid"]["stages"][0]
+        starts = preview["started_mw"] * stage
+        prior = max(0, preview["capital_m"] - starts * unit["cash_m"])
+        prior_h = max(0, preview["hours"] - self.supply["hours"] - starts * unit["hours"])
+        available = max(0, remaining - prior)
+        hours = max(0, limits["hours"] - self.supply["hours"] - prior_h)
+        civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
+        request = 1000 * fsum(bids.values())
+        # Saved site hours lower the labour content of the same physical job.
+        manual = 1 - self.service["rates"]["build"] * book.eligibility
+        crew = civil * 1000 * book.policy.civil_hours_per_m * manual
+        # If the grid is limited by parts, FX, water or energy, release the
+        # unavailable stages to other bidders instead of reserving the cash.
+        grid = preview["requested_mw"] * stage if starts else 0
+        for field, used in (("fx_m", "input_m"), ("mm3", "mm3"), ("gwh", "gwh")):
+            if unit[field]:
+                grid = min(grid, starts + max(0, limits[field] - preview[used]) / unit[field])
+        fraction = min(
+            1, available / max(1e-12, request + grid * unit["cash_m"]),
+            hours / max(1e-12, crew + grid * unit["hours"]),
+        )
+        # A joint offer also has to leave room for housing and enterprise.
+        # Apply the same domestic works and tooling fractions as the annual
+        # allocator to the pool left after the grid's affordable first stage.
+        # Any balance goes back to ordinary orders, never to a second invoice.
+        _, works, _ = book.policy.allocation(
+            book.p, y["year"], fsum(book.issuer.real_short) > 1e-9
+        )
+        tooling = book.p.tooling * (1 if book.t <= 9 else 0.6)
+        share = works / 100 * (1 - tooling / 100)
+        joint = request * fraction if share else 0
+        remaining_for_sites = max(0, available - grid * unit["cash_m"] * fraction)
+        fraction = min(fraction, share * remaining_for_sites / request) if request else 0
+        limits["cash_m"] = min(limits["cash_m"], self.supply["upkeep_m"] + remaining - joint)
+        limits["hours"] -= crew * fraction
+        y.update(
+            network_bid_bn=request / 1000,
+            network_paid_bn=request * fraction / 1000,
+            network_site_h=crew * fraction,
+            network_fill=fraction,
+            grid_prior_bn=prior / 1000,
+        )
+
+    def invest(self, book, y, limit, expansion, fx, local, network=None):
         # Only part of the builders' already paid order can be assigned.
         # Do not respend either the imported or the domestic component.
         if book.strict or not book.case["spares_available"]:
@@ -256,7 +309,11 @@ class Production:
             gwh=fsum(self.gwh),
             mm3=max(grid["mm3"], fsum(self.water) - ops["mm3"]),
         )
+        if network:
+            self.schedule_works(book, y, network, limits, max(0, expansion - bill["cash_m"]), unit)
         build = self.grid_order(self.grid, limits, True)
+        require(build["capital_m"] + 1e-5 >= y.get("grid_prior_bn", 0) * 1000,
+                "new construction displaced prior grid stages")
         for key in ("supply_gwh", "upkeep_m"):
             check_same(grid[key], build[key], "changed grid service")
         spent = build["capital_m"] + work["capital_m"]
@@ -266,6 +323,7 @@ class Production:
             "investment overspent",
         )
         setup = bill["hours"] + build["hours"] - grid["hours"]
+        require(setup + y.get("network_site_h", 0) <= left + 1e-5, "overbooked construction hours")
         water = ops["mm3"] + build["mm3"]
         for i, (r, (m, _)) in enumerate(zip(book.physics, book.months, strict=True)):
             build_energy = build["gwh"] * self.gwh[i] / fsum(self.gwh) if fsum(self.gwh) else 0

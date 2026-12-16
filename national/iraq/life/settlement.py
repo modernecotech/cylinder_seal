@@ -47,6 +47,10 @@ class Policy:
     technology_path: str = "normal"
     shortage_export_share: float | None = None
     works_plan: dict | None = None
+    civil_hours_per_m: float | None = None
+    utility_bids: bool = False
+    front_load: dict | None = None
+    preopening_priority: float | None = None
     choice_iqd: int = 20000
     imports: str = "transition"
     approved_markets: tuple = ()
@@ -86,6 +90,8 @@ class Policy:
         export, works, priority = p.exportFund, p.buildShare, p.priority
         if shortage and self.shortage_export_share is not None:
             export = self.shortage_export_share
+        if self.front_load and year <= self.front_load["through"]:
+            export = max(export, self.front_load["export_pct"])
         plan = self.works_plan
         if plan and year >= plan["from_year"]:
             works = plan["shortage_share" if shortage else "fulfilled_share"]
@@ -110,6 +116,25 @@ class Policy:
             "planning needs a task profile",
         )
         require(not self.free_city or self.task_profile, "free city needs grid and labour accounts")
+        if self.civil_hours_per_m is not None:
+            require(self.task_profile, "coordinated construction needs the grid and labour accounts")
+            check(self.civil_hours_per_m, "site hours per million dollars of civil work", 1)
+        require(type(self.utility_bids) is bool, "invalid utility procurement rule")
+        if self.preopening_priority is not None:
+            require(self.industry and self.prosperity, "pre-opening priority needs factory and household orders")
+            check(self.preopening_priority, "share released to residents before commissioning", 0, 1)
+        if self.front_load is not None:
+            plan = self.front_load
+            fields = {"through", "advance", "task_pct", "export_pct", "goods_share", "works_years"}
+            require(isinstance(plan, dict) and plan.keys() == fields, "invalid investment schedule")
+            require(self.civil_hours_per_m is not None and self.net_priority,
+                    "early orders require costed construction and ranked export bids")
+            check(plan["through"], "last early order year", 2027, 2050, integer=True)
+            check(plan["advance"], "investment advance", 0, 1)
+            check(plan["works_years"], "years earlier for works", 0, N - 1, integer=True)
+            for key, control in (("task_pct", "robot"), ("export_pct", "exportFund")):
+                check(plan[key], key, 0, DESIGN["controls"][control]["max"])
+            check(plan["goods_share"], "factory bid share", 0, 1)
         if self.volunteer_hours is not None:
             check(self.volunteer_hours, "volunteer_hours", 0, 168)
             require(self.task_profile is not None, "voluntary time needs service contracts")
@@ -221,6 +246,7 @@ class Settlement:
         self.sourcing = sourcing.Sourcing(policy.sourcing) if policy.sourcing else None
         self.city = free_city.City(policy.free_city) if policy.free_city else None
         self.industry = external.IndustrialCredit(policy.industry) if policy.industry else None
+        self.factory_open = False
         self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
         self.resident_due = 0
@@ -283,6 +309,13 @@ class Settlement:
         self.services(self.people / d.a["census"]["people"])
         available -= max(0, self.service * 12 - d.g["services"])
         d.p["annual_ceiling_m"] = min(self.ceiling, max(0, available))
+        if rule.utility_bids and t > 1:
+            # Last year's physical shortfalls only. A bid does not reserve
+            # funds, FX or technicians and does not qualify for credit.
+            d.p["utility_gaps"] = {
+                "solar": fsum(m["unserved_gwh"] for m in self.physics),
+                "desal": fsum(m["water_short_mm3"] for m in self.physics),
+            }
         return d
 
     def services(self, pop):
@@ -896,6 +929,10 @@ class Settlement:
             + self.supplier_sales
         )
         rate = mix(0.139, p.invest / 100, min(1, self.t / 6))
+        # Move a fraction of the six-year ramp towards its mean. The sum of
+        # target rates is unchanged. Actual orders still need cash and plant.
+        if rule.front_load and self.t <= 6:
+            rate = mix(rate, mix(0.139, p.invest / 100, 3.5 / 6), rule.front_load["advance"])
 
         def investment_target(output):
             return max(0, (rate * output - capital) / (1 - rate * (1 - kit)))
@@ -944,8 +981,11 @@ class Settlement:
         if rule.prosperity:
             # Defer only uncommitted expansion, never maintenance or a launch contract.
             need = max(0, r["guarantee_due_m"] / price - idle)
+            priority = rule.prosperity["priority_share"]
+            if rule.preopening_priority is not None and not self.factory_open:
+                priority = rule.preopening_priority
             deferred = min(
-                max(0, other - self.upkeep) * rule.prosperity["priority_share"], need / (1 - kit)
+                max(0, other - self.upkeep) * priority, need / (1 - kit)
             )
             r["household_priority_m"] = deferred
             other -= deferred

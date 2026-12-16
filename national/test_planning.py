@@ -3,7 +3,9 @@
 from math import fsum
 from unittest import TestCase
 
-from iraq.life import compare, default_terms
+from iraq.life import compare, default_terms, replay
+from iraq.life.domestic import NETWORK_WORKS
+from iraq.life.settlement import Policy
 from iraq.planning import (
     RATE,
     YEARS,
@@ -15,7 +17,7 @@ from iraq.planning import (
     records,
     service_register,
 )
-from iraq.planning.projects import project_register, service_accounts
+from iraq.planning.projects import FACTORIES, NETWORKS, capital_register, project_register, service_accounts
 
 
 class AnnualProgramme(TestCase):
@@ -48,6 +50,132 @@ class AnnualProgramme(TestCase):
                     fsum(r["loan_usd_m"] for r in rows[year]),
                     fsum(m["bridge_draw_m"] for m in fx[year]),
                 )
+
+    def test_capital_components_reconcile_with_paid_invoices(self):
+        years = by_year(capital_register(self.annual, self.lines))
+        invoices = by_year(r for r in self.lines if r["account"] == "Capital")
+        for year in YEARS:
+            with self.subTest(year=year):
+                rows = years[year]
+                self.assertEqual(len(rows), len({r["component"] for r in rows}))
+                for row in rows:
+                    self.assertAlmostEqual(
+                        row["cost_usd_bn"], row["local_iqd_tn"] * 1000 / RATE + row["fx_usd_bn"]
+                    )
+                    self.assertLessEqual(row["loan_usd_bn"], row["fx_usd_bn"])
+                self.assertAlmostEqual(
+                    fsum(r["cost_usd_bn"] for r in rows),
+                    fsum(r["cost_usd_m"] for r in invoices[year]) / 1000,
+                )
+                self.assertAlmostEqual(
+                    fsum(r["cost_usd_bn"] for r in rows if r["purpose"] == FACTORIES),
+                    fsum(r["cost_usd_m"] for r in invoices[year] if r["group"] in
+                         ("Launch factories", "Factory upgrades", "Supplier tooling")) / 1000,
+                )
+
+    def test_prior_rule_and_current_rule_account_for_different_orders(self):
+        from iraq.life.publish import OPTIONS, TESTS
+
+        prior = replay(changes=TESTS["residualWorks"][1], **OPTIONS["residualWorks"])
+        terms = default_terms()
+        terms["policy"].pop("civil_hours_per_m")
+        terms["policy"].pop("utility_bids")
+        self.assertEqual(prior["national"], replay(**terms)["national"])
+        old_annual, old_lines, _ = build(prior)
+        proposals = project_register(old_lines)
+        self.assertEqual(
+            fsum(r["cost_usd_m"] for r in proposals if r["sector"] == "Works" and r["year"] == 2041),
+            0,
+        )
+        networks = {
+            (r["year"], r["component"]): r["cost_usd_bn"]
+            for r in capital_register(old_annual, old_lines) if r["purpose"] == NETWORKS
+        }
+        self.assertGreater(networks[2041, "Generation and grid stages"], 0)
+        self.assertEqual(networks[2028, "Streets and local roads"], 0)
+        self.assertEqual(networks[2028, "Intercity and freight rail"], 0)
+        solar = next(r for r in proposals if r["year"] == 2028 and r["project"] == "Solar")
+        self.assertAlmostEqual(networks[2028, "Distributed solar"] * 1000, solar["source_usd_m"])
+        self.assertGreater(solar["source_usd_m"], solar["cost_usd_m"])
+        for name in ("roads", "rail", "homes"):
+            current = next(r for r in self.run_data["construction"]
+                           if r["id"] == name and r["year"] == 2028)
+            self.assertGreater(current["starts"], 0)
+        self.assertLess(self.national[2027]["grid_capital_bn"], prior["national"][1]["grid_capital_bn"])
+
+    def test_paid_network_jobs_use_available_hours_and_open_once(self):
+        from iraq.audit import verify_allocation
+        from iraq.life.catalogue import settings
+
+        terms = default_terms()
+        p = settings(changes=terms["changes"])
+        annual = {r["year"]: r for r in self.run_data["programme_annual"]}
+        assets = [r for r in self.run_data["construction"] if r["id"] in NETWORK_WORKS]
+        for year in YEARS:
+            row = self.national[year]
+            current = [r for r in assets if r["year"] == year]
+            self.assertAlmostEqual(fsum(r["investment_bn"] for r in current), row["network_paid_bn"])
+            self.assertLessEqual(row["task_setup_h"] + row["network_site_h"],
+                                 row["task_build_pool_h"] + 1e-5)
+            self.assertGreaterEqual(row["grid_capital_bn"] + 1e-7, row["grid_prior_bn"])
+            for asset in current:
+                due = fsum(r["starts"] for r in assets
+                           if r["id"] == asset["id"] and r["due_year"] == year)
+                self.assertAlmostEqual(due, asset["ready"])
+            verify_allocation(row, annual[year], p, terms["policy"])
+        with self.assertRaises(ValueError):
+            verify_allocation(self.national[2028] | dict(network_fill=1), annual[2028], p, terms["policy"])
+
+    def test_physical_shortfalls_and_timing_change_actual_delivery(self):
+        terms = default_terms()
+        terms["policy"]["civil_hours_per_m"] *= 2
+        scarce = replay(**terms)
+        self.assertLess(
+            fsum(r["network_paid_bn"] for r in scarce["national"][1:6]),
+            fsum(self.national[y]["network_paid_bn"] for y in range(2027, 2032)),
+        )
+        late = compare(changes={"delay": 2})
+        rail = {r["year"]: r for r in late["construction"] if r["id"] == "rail"}
+        self.assertEqual(rail[2031]["ready"], 0)
+        self.assertGreater(rail[2033]["ready"], 0)
+        for bad in (0, -1, float("inf"), True):
+            with self.assertRaises(ValueError):
+                Policy(task_profile="near", civil_hours_per_m=bad)
+        with self.assertRaises(ValueError):
+            Policy(civil_hours_per_m=20000)
+
+    def test_no_free_construction_when_crews_are_unavailable(self):
+        terms = default_terms()
+        terms["policy"]["take_up"] = 0
+        result = replay(**terms)
+        for y in result["national"][1:]:
+            self.assertGreater(y["network_bid_bn"], 0)
+            self.assertEqual(y["network_paid_bn"], 0)
+            self.assertEqual(y["network_site_h"], 0)
+        for asset in result["construction"]:
+            if asset["id"] in NETWORK_WORKS:
+                self.assertEqual(asset["ready"], 0)
+
+    def test_local_shortage_bids_share_a_fixed_budget(self):
+        from engine.strategy import utility_bids
+        from iraq import DESIGN
+        from model import Data
+
+        base = {"solar": 0.1, "desal": 0.1, "care": 0.8}
+        catalogue = Data.independent().industries | {"desal": DESIGN["desal"]}
+
+        def bid(shortage, installed=0):
+            return utility_bids(
+                base, shortage, 100, catalogue, lambda k: installed, DESIGN["water"]
+            )
+
+        self.assertEqual(bid({"solar": 0, "desal": 0}), base)
+        self.assertEqual(bid({"solar": 1000}, 5800), base)
+        for key in ("solar", "desal"):
+            revised = bid({key: 1000})
+            self.assertAlmostEqual(fsum(revised.values()), 1)
+            self.assertGreater(revised[key], base[key])
+            self.assertLess(revised["care"], base["care"])
 
     def test_pilot_is_within_its_paid_order(self):
         self.assertEqual(len(self.lots), 50)
@@ -147,8 +275,9 @@ class AnnualProgramme(TestCase):
                     self.assertEqual(r["due_year"], original["due_year"])
         site = {(r["year"], r["project"]): r for r in rows}
         self.assertEqual(site[2029, "Food"]["cost_usd_m"], 90)
-        self.assertEqual(site[2028, "Roads"]["cost_usd_m"], 0)
-        self.assertEqual(site[2050, "Rail"]["due_year"], 2054)
+        self.assertGreater(site[2028, "Roads"]["cost_usd_m"], 0)
+        self.assertEqual(site[2046, "Rail"]["due_year"], 2050)
+        self.assertIsNone(site[2050, "Rail"]["due_year"])
 
     def test_reject_duplicate_missing_and_invalid_regional_sources(self):
         proposals = records("projects.csv")
@@ -181,6 +310,125 @@ class AnnualProgramme(TestCase):
                     for t in trade if t["year"] == year and t["sector"] == "Services"
                 ),
             )
-        self.assertGreater(totals[2]["service_export_capital_usd_bn"], 0)
-        self.assertEqual(totals[2]["service_sales_usd_bn"], 0)
-        self.assertGreater(totals[3]["retained_fx_usd_bn"], 0)
+        self.assertGreater(totals[1]["service_export_capital_usd_bn"], 0)
+        self.assertEqual(totals[1]["service_sales_usd_bn"], 0)
+        self.assertGreater(totals[2]["retained_fx_usd_bn"], 0)
+
+
+class InvestmentTiming(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from iraq.life import early_terms, investment_schedule
+
+        cls.inputs = early_terms()
+        cls.case = replay(**cls.inputs)
+        cls.years = cls.case["national"][1:]
+        cls.shift = investment_schedule()["launch_transfer"]
+
+    def test_same_launch_budget_and_task_eligibility(self):
+        from iraq.life import advance_orders
+        from iraq.life.publish import OPTIONS, TESTS
+
+        old = default_terms()
+        policy = self.inputs["policy"]
+        self.assertEqual(policy, OPTIONS["frontLoad"]["policy"])
+        self.assertEqual(self.inputs["changes"], TESTS["frontLoad"][1])
+        self.assertEqual(self.inputs["automation"], old["automation"])
+        for field in ("rate", "term", "build_years", "line_bn", "import_share"):
+            self.assertEqual(policy["industry"][field], old["policy"]["industry"][field])
+        self.assertEqual(policy["industry"]["orders_bn"], [62, 67, 59.5, 33, 28.5])
+        self.assertEqual(advance_orders([5, 4, 3, 2, 1], 1), [5, 6, 4, 0, 0])
+        for invalid in (-0.1, 1.1, float("nan"), True):
+            with self.assertRaises(ValueError):
+                advance_orders([1] * 5, invalid)
+
+    def test_reconcile_all_packages_credit_and_openings(self):
+        annual, lines, lots = build(self.case, policy=self.inputs["policy"], transfer=self.shift)
+        capital = by_year(capital_register(annual, lines))
+        for lot in records("launch.csv"):
+            rows = [r for r in lots if r["code"] == lot["code"]]
+            self.assertEqual(len(rows), 5)
+            self.assertAlmostEqual(fsum(r["request_usd_m"] for r in rows),
+                                   fsum(float(lot[str(i)]) for i in range(2027, 2032)) * 1000)
+        self.assertGreater(self.years[0]["industrial_deferred_bn"], 0)
+        self.assertGreater(self.years[0]["bridge_draw_bn"], 0)
+        for i, y in enumerate(self.years):
+            self.assertAlmostEqual(y["industrial_opened_bn"],
+                                   self.years[i-2]["industrial_order_bn"] if i >= 2 else 0)
+            self.assertAlmostEqual(fsum(r["cost_usd_bn"] for r in capital[y["year"]]),
+                                   y["investment_bn"])
+            self.assertLessEqual(y["bridge_draw_bn"], y["industrial_imports_bn"])
+        self.assertAlmostEqual(fsum(y["bridge_draw_bn"] for y in self.years),
+                               fsum(y["bridge_principal_bn"] for y in self.years))
+        with self.assertRaises(ValueError):
+            build(self.case)
+
+    def test_same_six_year_sum_and_no_early_task_output(self):
+        from iraq.audit import verify_allocation
+        from iraq.life.catalogue import settings
+
+        months = self.case["programme_monthly"]
+        rates = [m["investment_rate"] for m in months[::12]]
+        self.assertAlmostEqual(fsum(rates[:6]), 6 * 0.139 + (0.42 - 0.139) * 3.5)
+        self.assertGreater(rates[0], 0.139 + (0.42 - 0.139) / 6)
+        self.assertLess(rates[5], 0.42)
+        self.assertAlmostEqual(rates[6], 0.42)
+        self.assertEqual(self.years[0]["task_saved_h"], 0)
+        self.assertGreater(self.years[1]["task_saved_h"], 0)
+        self.assertGreater(self.years[0]["task_capital_bn"], 0)
+        bad = [months[0] | dict(investment_rate=0.42), *months[1:12]]
+        with self.assertRaisesRegex(ValueError, "timed investment rate"):
+            verify_allocation(self.years[0], self.case["programme_annual"][0],
+                              settings(changes=self.inputs["changes"]), self.inputs["policy"], bad)
+
+    def test_goods_bids_share_the_export_account_and_need_buyers(self):
+        from iraq.life.catalogue import PRODUCTS
+
+        factories = {p["name"] for p in PRODUCTS if p["factory"]}
+        flows = by_year(self.case["trade"])
+        for y in self.years:
+            trades = flows[y["year"]]
+            goods = [r for r in trades if r["product"] in factories]
+            self.assertAlmostEqual(fsum(r["investment_bn"] for r in trades), y["export_capital_bn"])
+            for r in trades:
+                self.assertLessEqual(r["investment_bn"], r["requested_bn"] + 1e-8)
+                if r["investment_bn"] > 1e-8:
+                    self.assertGreater(r["net_fx_per_capital"], 0)
+            if y["year"] <= 2031:
+                eligible = fsum(r["requested_bn"] for r in goods)
+                self.assertGreaterEqual(fsum(r["investment_bn"] for r in goods) + 1e-7,
+                                        min(eligible, 0.25 * y["export_capital_bn"]))
+            self.assertLessEqual(fsum(r["sold_bn"] for r in goods), y["factory_limit_bn"] + 1e-7)
+        self.assertEqual(self.years[0]["export_capital_bn"], 0)
+        self.assertGreater(fsum(r["investment_bn"] for r in flows[2028] if r["product"] in factories), 0)
+
+    def test_priority_expires_only_when_paid_plant_opens(self):
+        from iraq.life import early_terms
+
+        terms = early_terms()
+        rule = terms["policy"]
+        rule["industry"]["orders_bn"][0] = 0
+        rule["preopening_priority"] = 0.45
+        run = replay(**terms)
+        years = run["national"][1:]
+        self.assertEqual(years[2]["industrial_opened_bn"], 0)
+        self.assertGreater(years[3]["industrial_opened_bn"], 0)
+        shares = []
+        for year, months in by_year(run["programme_monthly"]).items():
+            for m in months:
+                free = (m["other_investment_m"] - m["sales_investment_m"]
+                        - m["source_extra_capital_m"] + m["partnership_displaced_m"]
+                        + m["household_priority_m"] - years[year-2027]["upkeep_bn"] * 1000 / 12)
+                if free > 1e-4:
+                    shares.append((year, m["household_priority_m"] / free))
+        self.assertTrue(any(year == 2029 and share > 0.2 for year, share in shares))
+        self.assertTrue(all(share <= 0.2 + 1e-7 for year, share in shares if year >= 2030))
+
+    def test_invalid_capital_parameters(self):
+        rule = self.inputs["policy"]
+        for field, value in (("advance", 1.1), ("works_years", 1.5), ("through", 2026),
+                             ("goods_share", -0.01), ("task_pct", 111), ("export_pct", 100)):
+            with self.assertRaises(ValueError):
+                Policy(**(rule | {"front_load": rule["front_load"] | {field: value}}))
+        with self.assertRaises(ValueError):
+            Policy(preopening_priority=0.45)

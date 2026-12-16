@@ -304,7 +304,8 @@ class ResidentDemand(TestCase):
 
         rule = self.policy["prosperity"]
         first = next(year for year, y in self.years.items() if y["resident_share"] == 0.35)
-        self.assertEqual(first, 2034)
+        self.assertEqual(first, 2035)
+        self.assertEqual(resident_share(rule, self.years[first - 2]), 0.14)
         prior = self.years[first - 1]
         self.assertEqual(resident_share(rule, prior), 0.35)
         for shortfall in (dict(source_machines_bn=0), dict(bridge_draw_bn=1), dict(essential_gap_bn=1)):
@@ -347,8 +348,9 @@ class ResidentDemand(TestCase):
 
     def test_foreign_cash_waits_for_prior_investment_and_domestic_replacement(self):
         bought = [year for year, y in self.years.items() if y["outward_purchase_bn"]]
-        self.assertEqual(bought, list(range(2041, 2047)))
-        self.assertLess(self.years[2047]["producer_cash_bn"], self.years[2047]["upkeep_bn"])
+        self.assertEqual(bought, list(range(2041, 2049)))
+        pause = self.years[bought[-1] + 1]
+        self.assertLess(pause["producer_cash_bn"], pause["upkeep_bn"])
         for year, y in self.years.items():
             mature = sum(self.years[k]["outward_purchase_bn"] for k in bought if k <= year - 2)
             self.assertAlmostEqual(y["outward_income_bn"], 0.06 * mature)

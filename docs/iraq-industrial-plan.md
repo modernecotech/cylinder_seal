@@ -6,7 +6,82 @@ This is a **proposed delivery plan for the national simulation**. Costs use cons
 
 [Annual budgets](#annual-budgets) · [Calendar](#yearly-delivery-calendar) · [First ten tenders](#first-ten-tenders) · [Factory orders](#factory-orders) · [Other activities](#services-and-other-economic-activities) · [Machinery](#which-imports-remain) · [Sources](#evidence-and-estimates)
 
-The [front-page investment calendar](../README.md#annual-investment-plan) identifies 18 proposed regional bids. The [project register](data/iraq-projects.csv) gives each year’s limit, Iraqi invoices, imports, physical equivalents, buyer and release test. Each proposal uses the smaller of its share of the source invoice and its dollar limit. No source is used twice. A zero means no new allocation that year. The [service accounts](data/iraq-tertiary.csv) separate investment from receipts. The [rollout tests](data/iraq-rollout-tests.csv) compare the five launch orders with the pilots alone and test both against a smaller foreign market.
+The [national investment table](../README.md#industrialisation-and-tertiary-industry) shows opening, five-year and full-period amounts. The [annual capital register](data/iraq-capital.csv) assigns each capital invoice to one purpose. Transport, power and water include grid orders, road, rail, transit and sanitation construction and the local energy and water projects. Housing includes new homes, repairs and upgrades. The remaining construction, venues and domestic supply exclude those invoices. Each loan amount is part of the corresponding FX bill. Public service contracts and technology upkeep are separate.
+
+The [front-page investment calendar](../README.md#annual-investment-plan) shows national spending alongside examples of the work. The [18 regional bids](../README.md#regional-project-budgets) illustrate possible uses of a fraction of these budgets. The [project register](data/iraq-projects.csv) gives each year’s limit, Iraqi invoices, imports, physical equivalents, buyer and release test. Each proposal uses the smaller of its share of the source invoice and its dollar limit. No source is used twice. A zero means no new allocation that year. The [service accounts](data/iraq-tertiary.csv) separate investment from receipts. The [rollout tests](data/iraq-rollout-tests.csv) compare the five launch orders with the pilots alone and test both against a smaller foreign market.
+
+## Bringing investment forward
+
+The [front page](../README.md#front-loading-the-transition) compares the current plan with a second national schedule. In the national reader choose **Earlier infrastructure, factories and automation**. The industrial reader's **Investment timing** tab compares the same years under different operating conditions. The other tabs keep the original budget.
+
+### Procurement decisions
+
+| Period | Place orders | Verify before expanding |
+| --- | --- | --- |
+| 2027 | Equip the first shared toolrooms, inspection lines and digital workstations. Start road access and utility connections. | Check imported controls against invoices. Meter power, supervision and rework on each shift. Check household deliveries monthly. |
+| 2028 | Bring forward drives, water equipment, packaging, workshop and software orders. Tender both manufactured goods and services abroad. | Check freight access, installation crews, factory space and customer qualification. Count sales only on delivery and collection. |
+| 2029 | Commission the first paid factory cohort. Train maintenance teams, test Iraqi replacement parts and reopen bidding on unmet household orders. | Measure defects and downtime. Compare cash earned after imported inputs with interest and principal due. |
+| 2030–31 | Bring the next cohorts into service. Connect freight routes, cold stores and public facilities. Reduce repeat orders by the lots already brought forward. | Check open kilometres and connected sites against paid starts. Compare delivered care, tutoring and household purchases with the original calendar. |
+| 2032 onward | Return new tenders to the ordinary allocation. Complete the remaining construction, fund renewals and pay down each loan cohort. | Test replacement costs, customer renewals and the remaining housing gap before ordering more. |
+
+### Earlier schedule in the accounts
+
+Amounts use billions of 2024 dollars except where labelled. The two capital columns cover all sectors. Factory payments are a subset and openings are the original cost of earlier cohorts entering service. The FX capital bill includes equipment loans. Interest and principal are cash payments outside investment. The [annual accounts for each test](data/iraq-timing.csv) show net export earnings and total domestic import bills, including capital.
+
+| Year | Local IQD tn | Capital FX | Factories paid | Opened | Drawn | Interest | Principal | Debt left | Closing FX | Annual purchases per person $ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 43.76 | 70.98 | 54.49 | 0 | 8.37 | 0.16 | 0 | 8.37 | 39.91 | 2,562 |
+| 2028 | 50.38 | 83.87 | 67.00 | 0 | 17.25 | 0.63 | 0 | 25.63 | 38.41 | 2,391 |
+| 2029 | 57.78 | 82.91 | 59.50 | 54.49 | 19.30 | 1.37 | 1.05 | 43.88 | 39.45 | 3,384 |
+| 2030 | 62.59 | 66.27 | 33.00 | 67.00 | 4.95 | 1.82 | 3.20 | 45.62 | 41.40 | 4,113 |
+| 2031 | 112.92 | 95.23 | 28.50 | 59.50 | 22.56 | 2.11 | 5.62 | 62.57 | 28.08 | 4,385 |
+| 2032 | 157.18 | 73.32 | 0 | 33.00 | 0 | 2.39 | 6.23 | 56.33 | 24.45 | 4,491 |
+| 2033 | 219.88 | 68.14 | 0 | 28.50 | 0 | 2.09 | 9.05 | 47.28 | 34.05 | 4,604 |
+| 2034 | 255.59 | 70.46 | 0 | 0 | 0 | 1.73 | 9.05 | 38.22 | 47.35 | 5,206 |
+| 2035 | 313.97 | 56.57 | 0 | 0 | 0 | 1.36 | 9.05 | 29.17 | 90.84 | 5,397 |
+| 2036 | 382.60 | 41.40 | 0 | 0 | 0 | 1.00 | 9.05 | 20.12 | 167.51 | 5,643 |
+| 2037 | 434.59 | 33.70 | 0 | 0 | 0 | 0.66 | 8.01 | 12.11 | 251.83 | 5,882 |
+| 2038 | 485.23 | 29.18 | 0 | 0 | 0 | 0.38 | 5.85 | 6.26 | 337.61 | 6,148 |
+| 2039 | 543.10 | 32.31 | 0 | 0 | 0 | 0.19 | 3.44 | 2.82 | 429.41 | 6,507 |
+| 2040 | 597.17 | 35.18 | 0 | 0 | 0 | 0.06 | 2.82 | 0 | 492.48 | 6,971 |
+| 2041 | 662.10 | 38.67 | 0 | 0 | 0 | 0 | 0 | 0 | 514.63 | 7,652 |
+| 2042 | 738.27 | 42.79 | 0 | 0 | 0 | 0 | 0 | 0 | 518.52 | 8,508 |
+| 2043 | 825.04 | 47.53 | 0 | 0 | 0 | 0 | 0 | 0 | 512.00 | 9,508 |
+| 2044 | 902.22 | 51.66 | 0 | 0 | 0 | 0 | 0 | 0 | 494.99 | 10,210 |
+| 2045 | 978.91 | 55.75 | 0 | 0 | 0 | 0 | 0 | 0 | 466.59 | 10,828 |
+| 2046 | 1,059.47 | 60.16 | 0 | 0 | 0 | 0 | 0 | 0 | 424.79 | 11,475 |
+| 2047 | 1,146.19 | 64.86 | 0 | 0 | 0 | 0 | 0 | 0 | 372.83 | 12,162 |
+| 2048 | 1,240.56 | 70.00 | 0 | 0 | 0 | 0 | 0 | 0 | 405.35 | 12,900 |
+| 2049 | 1,341.67 | 75.58 | 0 | 0 | 0 | 0 | 0 | 0 | 440.57 | 13,685 |
+| 2050 | 1,450.62 | 81.65 | 0 | 0 | 0 | 0 | 0 | 0 | 479.14 | 14,525 |
+
+The [ten packages](data/iraq-early-orders.csv) retain their original five-year requests. Each moves 25% of its 2030 and 2031 requests to 2028 and 2029, respectively. Unpaid bids lapse. Every paid order enters the queue once. The [invoice register](data/iraq-early-invoices.csv) distinguishes direct charges from allocated costs, including the local and foreign portions of public services and technology upkeep. The [capital register](data/iraq-early-capital.csv) groups each capital bill once.
+
+The [timing assumptions](../national/iraq/life/front_load.json) change the following decisions.
+
+- The ordinary investment target moves one quarter of the way from each original annual rate towards the mean for 2027–32. This raises the first three rates and lowers the last three by matching amounts. The sum of the rates stays the same. Paid investment changes because output, domestic capacity, cash and imports change.
+- Through 2031 the seven network bids use six fewer years to spread remaining starts. They still subtract all previous starts, allow time to mobilise and share installation hours with the grid. Housing, schools, care facilities, offices and venues compete for the remaining works budget. These projects can lose funding. The workforce calculation for the seven networks does not establish that every other site has a qualified crew.
+- Up to 20% of ordinary expansion after qualification can fund quoted task equipment, compared with 15% originally. Unused funds return to other bids. New machines first operate the following year. Equipment failure, review and rework reduce saved hours. The hours measure also deducts grid and technology support. It measures work relative to the workload of each run. Absolute hours needed can rise with output.
+- Through 2031 export projects can bid for 35% of the balance after infrastructure and technology awards. Qualified goods producers get the first opportunity to use a quarter of the available export allocation. Unclaimed funds return to all ranked bids. A bidder needs projected orders beyond installed and queued capacity, input access, labour and a positive expected FX margin. Actual shipments share operational industrial space at an assumed $2,500 per square metre per year. This uses the existing factory-space sensitivity. The current schedule funds no dedicated export factories.
+- The original $100bn non-revolving loan line, 85% import share, 4% rate and eight principal repayment years stay in place. Raising the import-cover trigger from six to ten months draws earlier against delivered equipment. Cash remains available for imports. Interest accrues on outstanding debt and principal starts when each factory cohort opens.
+
+**Household protection.** One alternative allows household orders to displace up to 45% of uncommitted monthly expansion until the first paid launch cohort opens. The ordinary 20% rule applies from that opening. The ledger protects renewal and launch contracts. It issues digital IQD only for additional domestic deliveries. Check outstanding claims separately from the current year's coverage.
+
+**Sensitivity tests.** Each stress runs on the current schedule and on the earlier schedule with and without household priority. Lower oil prices cut the price 20% from 2030. Fewer buyers halve the potential customer pool. Slower automation uses the existing `extensive` profile with lower task potential, slower adoption, higher costs and more rework. Delays add two years to launch factories, domestic construction and export capacity. The grid and task machines retain their own construction times. Costlier credit raises interest to 9%. Combined stress applies all five. These are conditional comparisons. They provide no likelihood estimates or evidence of available financing.
+
+## Scheduling infrastructure
+
+The [five scenarios](data/iraq-infrastructure.csv) run the full economy separately. The earlier allocation sets `civil_hours_per_m` to `null` and `utility_bids` to `false`. All other inputs match the [default](../national/iraq/life/prosperity.json). The last three cases respectively double site labour per unit, increase construction lead times by two years and lower the oil price by 20% from 2030. These are sensitivities, not confidence intervals.
+
+1. **Price the outstanding work.** For roads, rail, urban transit, sanitation, factory space, cold chains and local digital connections, subtract all previous starts from the [physical targets](../national/iraq/life/data/construction.json). Divide remaining quantities by the number of years left to start on time, with at least one year for late work. Multiply by the fraction of the lead time elapsed since 2027, up to one. Price the result with the existing learning rule. The remaining target carries forward when bids go unfilled.
+2. **Check resources before approving starts.** The [monthly settlement](../national/iraq/life/settlement.py) determines the investment already paid, including imported equipment and local inputs. Renewal, existing launch purchases and automation are accounted for first. A copy of the grid schedule identifies what must be paid on earlier stages and what new work is possible with the available FX, parts, water and energy. Use the smaller fraction of joint bids supportable by remaining money and installation hours.
+3. **Leave room for other orders.** The network award also has to fit the domestic works fraction after supplier tooling, applied to the pool left after the competing grid bid. The balance stays available for housing, enterprise and other investment. The model estimates 20,000 site hours per $1m of civil work, equivalent to 12.5 person-years at 1,600 hours. Measured automation in construction reduces this requirement. This estimate covers the seven categories sharing the grid installation pool. The rest of construction uses the economy's existing capacity and labour rules. Local and FX splits on ordinary projects use the same pooled machinery invoice as other investment.
+4. **Wait for delivery.** Payments buy starts. The original completion queue controls when a cohort adds productive capacity. The schedule records completed kilometres separately from new commitments. It models equivalent sections and assumes completion after the specified lag. It does not simulate land acquisition, permitting, individual contractor defaults, financing by milestone or a detailed transport network.
+5. **Rebid local utilities.** For distributed solar and desalination, convert last year's unserved electricity and water to potential plant orders using the catalogue yields. Limit that estimate to the remaining market and spread it over one asset lifetime. Use the larger of that annual bid and the ordinary request, then scale all requests to the same programme budget. The existing crew, credit, port, FX, service and renewal checks still apply. A national water shortfall is only a signal to investigate local demand. Coastal plant cannot deliver water to an inland customer without a distribution system.
+
+**Reality check.** The first year orders about 451 km of local roads and 48 route km of rail. For scale, the [World Bank's Iraq Transport Corridors brief](https://thedocs.worldbank.org/en/doc/824aa1417df7a30f18a34b9c9247f301-0090012024/original/DIME-brief-Impact-Corridors-Iraq-V1.pdf#page=2) describes rehabilitation of a 317 km expressway section. The [Umm Qasr–Mosul programme](https://maps.worldbank.org/projects/wb/pid/P507282?status=active) has a $930m commitment and a 2032 closing date. Different specifications and dates prevent treating those amounts as unit prices or financing here.
+
+The model's 22.37 GW of additional grid capacity in service by 2029 is especially ambitious. [TotalEnergies describes a 1 GW solar project in Basra](https://totalenergies.com/iraq). The simulated grid package includes storage and connections. Before relying on that schedule, secure site-specific land, interconnection, qualified installation crews, storage equipment, delivery slots and commissioning tests. No real project is automatically counted in the simulation.
 
 ## The first 90 days
 
@@ -63,29 +138,29 @@ The proposed $25m pilot reserves 4.875bn IQD for local works, conveyors, cold ro
 | Year | Capital IQD | Capital FX | Public IQD | Public FX | Upkeep IQD | Upkeep FX | Total IQD | Total FX |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 39.25 | 67.16 | 74.41 | 2.33 | 0 | 0 | 113.66 | 69.48 |
-| 2028 | 45.30 | 72.18 | 77.56 | 2.37 | 0.20 | 0.11 | 123.06 | 74.66 |
-| 2029 | 54.65 | 73.89 | 78.06 | 2.40 | 1.23 | 0.38 | 133.93 | 76.68 |
-| 2030 | 65.31 | 75.96 | 78.55 | 2.44 | 1.49 | 0.46 | 145.35 | 78.87 |
-| 2031 | 109.66 | 99.99 | 79.28 | 2.48 | 2.15 | 0.63 | 191.09 | 103.10 |
-| 2032 | 173.27 | 79.61 | 80.04 | 2.52 | 2.50 | 0.73 | 255.82 | 82.86 |
-| 2033 | 245.16 | 59.49 | 80.74 | 2.56 | 2.63 | 0.78 | 328.53 | 62.83 |
-| 2034 | 288.41 | 60.95 | 81.43 | 2.59 | 2.77 | 0.84 | 372.62 | 64.38 |
-| 2035 | 354.18 | 46.16 | 82.15 | 2.63 | 2.90 | 0.90 | 439.24 | 49.68 |
-| 2036 | 424.18 | 32.36 | 88.63 | 11.58 | 3.04 | 0.95 | 515.85 | 44.90 |
-| 2037 | 474.15 | 28.88 | 106.46 | 38.50 | 3.18 | 1.01 | 583.79 | 68.39 |
-| 2038 | 520.46 | 31.29 | 128.24 | 71.77 | 3.30 | 1.06 | 652.00 | 104.12 |
-| 2039 | 572.54 | 34.06 | 155.04 | 112.80 | 3.44 | 1.12 | 731.02 | 147.97 |
-| 2040 | 627.97 | 37.00 | 187.53 | 162.73 | 3.58 | 1.18 | 819.08 | 200.90 |
-| 2041 | 690.92 | 40.36 | 226.89 | 223.37 | 3.72 | 1.24 | 921.53 | 264.96 |
-| 2042 | 770.95 | 44.69 | 258.98 | 272.43 | 3.87 | 1.30 | 1,033.81 | 318.43 |
-| 2043 | 866.18 | 49.91 | 291.71 | 322.21 | 4.04 | 1.38 | 1,161.93 | 373.50 |
-| 2044 | 970.38 | 55.57 | 326.83 | 375.55 | 4.23 | 1.46 | 1,301.43 | 432.57 |
-| 2045 | 1,060.18 | 60.38 | 365.90 | 435.37 | 4.41 | 1.55 | 1,430.49 | 497.30 |
-| 2046 | 1,152.35 | 65.37 | 408.27 | 500.39 | 4.57 | 1.62 | 1,565.19 | 567.38 |
-| 2047 | 1,252.20 | 70.79 | 455.19 | 572.39 | 4.72 | 1.68 | 1,712.10 | 644.87 |
-| 2048 | 1,359.39 | 76.64 | 506.27 | 650.86 | 4.87 | 1.75 | 1,870.53 | 729.24 |
-| 2049 | 1,473.07 | 82.91 | 561.40 | 735.55 | 5.02 | 1.82 | 2,039.49 | 820.28 |
-| 2050 | 1,593.54 | 89.63 | 549.49 | 715.48 | 5.17 | 1.88 | 2,148.20 | 807.00 |
+| 2028 | 45.43 | 72.39 | 77.56 | 2.37 | 0.20 | 0.11 | 123.20 | 74.86 |
+| 2029 | 54.48 | 73.82 | 78.05 | 2.40 | 0.90 | 0.31 | 133.42 | 76.54 |
+| 2030 | 64.79 | 75.66 | 78.53 | 2.44 | 1.19 | 0.39 | 144.51 | 78.49 |
+| 2031 | 96.24 | 91.14 | 79.26 | 2.48 | 1.66 | 0.52 | 177.16 | 94.15 |
+| 2032 | 155.79 | 82.19 | 79.91 | 2.52 | 2.35 | 0.69 | 238.06 | 85.40 |
+| 2033 | 218.87 | 63.63 | 80.55 | 2.56 | 2.58 | 0.76 | 302.01 | 66.95 |
+| 2034 | 253.52 | 65.96 | 81.17 | 2.59 | 2.71 | 0.81 | 337.41 | 69.37 |
+| 2035 | 311.03 | 52.03 | 81.82 | 2.63 | 2.83 | 0.86 | 395.68 | 55.52 |
+| 2036 | 377.68 | 37.08 | 82.84 | 3.11 | 2.95 | 0.91 | 463.47 | 41.09 |
+| 2037 | 429.77 | 28.99 | 93.88 | 19.48 | 3.08 | 0.96 | 526.73 | 49.42 |
+| 2038 | 474.05 | 28.51 | 112.49 | 47.88 | 3.19 | 1.00 | 589.73 | 77.39 |
+| 2039 | 526.39 | 31.31 | 136.84 | 85.09 | 3.32 | 1.05 | 666.55 | 117.46 |
+| 2040 | 577.28 | 34.01 | 172.91 | 140.81 | 3.46 | 1.11 | 753.64 | 175.93 |
+| 2041 | 639.67 | 37.36 | 218.88 | 211.80 | 3.60 | 1.17 | 862.15 | 250.33 |
+| 2042 | 713.07 | 41.34 | 253.35 | 264.62 | 3.76 | 1.24 | 970.18 | 307.20 |
+| 2043 | 795.77 | 45.85 | 281.02 | 306.65 | 3.92 | 1.31 | 1,080.71 | 353.82 |
+| 2044 | 868.15 | 49.72 | 311.73 | 353.68 | 4.09 | 1.38 | 1,183.97 | 404.78 |
+| 2045 | 941.38 | 53.62 | 345.75 | 405.88 | 4.22 | 1.44 | 1,291.36 | 460.94 |
+| 2046 | 1,018.28 | 57.83 | 381.66 | 461.03 | 4.35 | 1.50 | 1,404.30 | 520.36 |
+| 2047 | 1,100.71 | 62.30 | 361.29 | 428.19 | 4.48 | 1.55 | 1,466.49 | 492.04 |
+| 2048 | 1,191.61 | 67.24 | 393.23 | 476.97 | 4.58 | 1.59 | 1,589.42 | 545.80 |
+| 2049 | 1,288.84 | 72.61 | 428.16 | 530.33 | 4.71 | 1.64 | 1,721.71 | 604.58 |
+| 2050 | 1,393.44 | 78.45 | 465.66 | 587.64 | 4.84 | 1.70 | 1,863.93 | 667.79 |
 
 Capital covers all investment, including replacement. Public includes services, salaries, training and producer-funded public partnerships. The partnership invoices are already included in this column. Half pays for ecological work, 20% for open science and 15% each for shared technology and culture. The projects buy services and create no automatic financial return. Upkeep is the separate operating bill for grid and task equipment. The totals measure procurement and payroll across public and producer accounts. They are neither a Treasury appropriation nor an addition to GDP. Household spending and firms’ remaining operating expenses stay outside these totals.
 
@@ -99,8 +174,8 @@ These are proposed decisions and tests for each year. The simulation can finance
 
 | Year | Industrial work | Infrastructure | Services and enterprise | What to verify |
 | --- | --- | --- | --- | --- |
-| 2027 | Survey idle workshops and tender ten pilots. Test Hilla uniform patterns and Baghdad refill bottles. | Survey Babil farm access and Umm Qasr sidings. Reserve water and feeder connections. | Map care queues and seek advance bookings for Baghdad racks. Commission Najaf water research and an Erbil social app prototype. | Get two delivered bids and a buyer for each pilot. Verify land access and separate installation from imports. |
-| 2028 | Fit out the first halls and order Babil food lines. Train electricians on imported drives. | Continue earlier civil works. Assemble the first Basra water modules and Nineveh solar arrays. | Use existing rooms for grower bookings and guide training in Dhi Qar. Test lab samples independently. | Require works certificates and spare parts. Meter the first water and solar installations before ordering more. |
+| 2027 | Survey idle workshops and tender ten pilots. Test Hilla uniform patterns and Baghdad refill bottles. | Start surveyed farm roads and port sidings. Reserve water and feeder connections. | Map care queues and seek advance bookings for Baghdad racks. Commission Najaf water research and an Erbil social app prototype. | Get two delivered bids and a buyer for each pilot. Verify land access and separate installation from imports. |
+| 2028 | Fit out the first halls and order Babil food lines. Train electricians on imported drives. | Continue earlier work and let new road and rail contracts. Assemble the first Basra water modules and Nineveh solar arrays. | Use existing rooms for grower bookings and guide training in Dhi Qar. Test lab samples independently. | Require works certificates and spare parts. Meter the first water and solar installations before ordering more. |
 | 2029 | Open the first factories. Test pump housings and cool three matched date lots. | Inspect the first farm roads. Tender more links to packing sheds and rail yards. | Open Palm Kitchen and Confluence trials. Test club bookings and commission export software teams. | Collect a wholesale reorder and compare spoiled fruit and paid venue use. Draw credit only against eligible equipment. |
 | 2030 | Open the second group. Make conveyors and cabinets and trace imported controllers. | Test road drainage. Put local crews on sidings and solar frame assembly. | Offer Nine Cities licences to libraries and overseas distributors. Test occupancy in shared computing hubs. | Collect the first licence payments. Check returns and hosting bills before commissioning a sequel. |
 | 2031 | Open the third group and place final launch orders. Equip Wasit module and Maysan pump lines. | Test the first rail sections and book through freight paths. Inspect the coastal discharge site. | Train appliance repairers. Sell guide packages and monitor repeat subscriptions. | Start principal payments. Match the next twelve instalments to cash and check warranties before new awards. |
@@ -112,21 +187,21 @@ These are proposed decisions and tests for each year. The simulation can finance
 | 2037 | Qualify reusable crates and food liners for dates and dairy. Track losses per tonne. | Connect additional packers to freight routes. Test locally laminated panels in summer. | Test Palm Kitchen franchises abroad with Iraqi ingredients and separate brand royalties. | Match four quarters of receipts to shipments and compare waste with the prior harvest. |
 | 2038 | Standardise replacement glazing. Compare local solar cover glass with imported sheets. | Inspect bridge approaches and rail crossings. Maintain existing solar and water plants. | Sell courtyard cooling designs to overseas builders using occupied Iraqi demonstration sites. | Verify design fees and summer temperatures. Close the first equipment loan cohort. |
 | 2039 | Fit interchangeable control boards to two machine families. Test a second soap supplier. | Expand access around operating yards. Test signalling and schedule maintenance windows. | Open shared sound rooms and rendering servers to independent film and animation teams. | Measure paid studio time separately from royalties. Retire the second loan cohort. |
-| 2040 | Inspect ageing machines and tender replacements against observed faults. Reprice cold storage. | Finish this round of road starts. Reserve maintenance crews and inspect track already under construction. | Expand paid home care and accessible travel. Test bilingual captioning for home audiences. | Verify final loan repayment and publish completed visits by district before moving staff. |
+| 2040 | Inspect ageing machines and tender replacements against observed faults. Reprice cold storage. | Extend roads to produce halls. Reserve maintenance crews and inspect track already under construction. | Expand paid home care and accessible travel. Test bilingual captioning for home audiences. | Verify final loan repayment and publish completed visits by district before moving staff. |
 | 2041 | Qualify a second supplier for critical tools. Use household backlogs to choose product lines. | Inspect earlier road contracts and complete track works. Reuse existing computing sites. | Run makers markets with alterations and repair desks. Audit platform refunds and seller retention. | Compare the second supplier on lead time and defects. Check that new bookings add visits. |
 | 2042 | Test locally wound transformers and cables against contracted load. Recheck robot energy use. | Accept due road links and plan grid access for clinics and workshops. Inspect water pumps. | Schedule compute around contracted power. Train operators to repair cooling and network equipment. | Obtain connection studies and signed load commitments before ordering further generation. |
 | 2043 | Open electrical service depots and test replacement membranes with pump makers. | Accept earlier rail work and resume coastal water orders after discharge review. | Run evening technical classes and escorted care routes. Test offline learning during outages. | Release payments on metered supply and completed visits. Log outages and missed connections. |
 | 2044 | Compare robotic and manual inspection on export lines. Redesign packs that fail in transit. | Inspect remaining rail sections and meter the new treatment units through summer. | Commission bilingual museum editions and license heritage games through local publishers. | Require lower defect cost per shipment and a second international licence payment. |
 | 2045 | Refurbish measuring instruments and qualify alternative sensors. Price warranties. | Restart small solar orders after field tests. Check water quality across the distribution network. | Develop rehabilitation stays and local follow-up without displacing resident appointments. | Audit waiting times and paid overseas bookings before extending visitor contracts. |
 | 2046 | Match Iraqi spare parts to overhaul dates. Train apprentices on retired assemblies. | Replace solar modules where output has fallen. Retest coastal pumps and inspect yard equipment. | Sell maintenance manuals and engineering support abroad. Pair municipal repairs with apprentices. | Renew only on measured equipment availability and collected service fees. |
-| 2047 | Invite Iraqi bids for eligible machinery. Retain imports where qualification fails. | Start rail extensions against cold freight bookings. Continue solar and water replacements. | Sell refrigerated freight and equipment support to shippers on two inland routes. | Compare cost per tonne and on-time arrival before extending leases. Disclose openings beyond 2050. |
+| 2047 | Invite Iraqi bids for eligible machinery. Retain imports where qualification fails. | Test contracted freight links before commissioning. Continue solar and water replacements. | Sell refrigerated freight and equipment support to shippers on two inland routes. | Compare cost per tonne and on-time arrival before extending leases. Disclose openings beyond 2050. |
 | 2048 | Qualify local vehicle bodies and rail interiors against fleet orders. Test textile durability. | Build contracted loops and replace worn inverters. Inspect water disposal systems. | Offer accessible transport passes and timed visitor bookings with protected resident spaces. | Verify part replacement times and accessible journeys before releasing fleet payments. |
-| 2049 | Qualify circuit assemblies and optical sensors. Keep precision imports in the parts budget. | Restart feeder road orders. Connect approved yards to scheduled freight services. | Offer connectivity support to exporters and learning hubs. Review platform appeals in both languages. | Check recurring collections after support costs and warranty returns before adding staff. |
-| 2050 | Review machine replacement cycles. Renew solar and pump tooling against signed orders. | Rebid road and rail sections and shared computing hubs. Publish work due beyond 2050. | Sell hosted simulations and teaching licences. Publish creator pay and resident access by district. | Deduct upkeep and foreign bills. Report unmet household claims and outstanding construction separately from sales. |
+| 2049 | Qualify circuit assemblies and optical sensors. Keep precision imports in the parts budget. | Inspect feeder roads due for handover. Connect approved yards to scheduled freight services. | Offer connectivity support to exporters and learning hubs. Review platform appeals in both languages. | Check recurring collections after support costs and warranty returns before adding staff. |
+| 2050 | Review machine replacement cycles. Renew solar and pump tooling against signed orders. | Accept the final road and rail sections after inspection. Publish maintenance commitments. | Sell hosted simulations and teaching licences. Publish creator pay and resident access by district. | Deduct upkeep and foreign bills. Report unmet household claims and outstanding construction separately from sales. |
 
 ## Factory orders
 
-The launch requests $62bn, $56bn, $50bn, $44bn and $38bn from 2027 through 2031. The total stays at $250bn. It defers $8.17bn in 2027 and $0.21bn in 2028. The remaining three annual requests clear. The ten proposed annual percentages are calculated from the sector requests in the [order schedule](../national/iraq/planning/launch.csv). Each receives the same paid fraction in a given year. Existing national terms reserve 15% for local installation and 85% for imported equipment during launch. The three FX columns split that foreign bill. The loan column is **part of** the FX bill. Each project receives the same fraction of that year’s machinery loan as its share of launch imports. All orders in a given calendar year are modelled as entering service two calendar years later.
+The launch requests $62bn, $56bn, $50bn, $44bn and $38bn from 2027 through 2031. The total stays at $250bn. It defers $8.17bn in 2027 and $0.15bn in 2028. The remaining three annual requests clear. The ten proposed annual percentages are calculated from the sector requests in the [order schedule](../national/iraq/planning/launch.csv). Each receives the same paid fraction in a given year. Existing national terms reserve 15% for local installation and 85% for imported equipment during launch. The three FX columns split that foreign bill. The loan column is **part of** the FX bill. Each project receives the same fraction of that year’s machinery loan as its share of launch imports. All orders in a given calendar year are modelled as entering service two calendar years later.
 
 | Order year | Factory programme | Local IQD bn | Plant $m | Controls $m | Spares $m | Loan within FX $m | Opens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -140,52 +215,52 @@ The launch requests $62bn, $56bn, $50bn, $44bn and $38bn from 2027 through 2031.
 | 2027 | Electronics and computing | 846.47 | 2,029.36 | 1,291.41 | 368.97 | 0 | 2029 |
 | 2027 | Technical textiles and creative equipment | 677.18 | 2,213.84 | 442.77 | 295.18 | 0 | 2029 |
 | 2027 | Scientific and accessibility equipment | 846.47 | 2,213.84 | 1,106.92 | 368.97 | 0 | 2029 |
-| 2028 | Machine tools and metrology | 1,554.19 | 4,742.28 | 1,490.43 | 541.98 | 0 | 2030 |
-| 2028 | Electrical equipment and drives | 1,165.65 | 3,302.66 | 1,371.88 | 406.48 | 0 | 2030 |
-| 2028 | Pumps and water treatment | 1,165.65 | 3,556.71 | 914.58 | 609.72 | 0 | 2030 |
-| 2028 | Food processing and cold chain | 971.37 | 2,963.93 | 846.84 | 423.42 | 0 | 2030 |
-| 2028 | Glass and modular buildings | 1,359.92 | 4,445.89 | 889.18 | 592.79 | 0 | 2030 |
-| 2028 | Efficient cooling and appliances | 971.37 | 2,752.22 | 973.86 | 508.10 | 0 | 2030 |
-| 2028 | Rail workshops and freight systems | 1,165.65 | 3,556.71 | 914.58 | 609.72 | 0 | 2030 |
-| 2028 | Electronics and computing | 1,165.65 | 2,794.56 | 1,778.36 | 508.10 | 0 | 2030 |
-| 2028 | Technical textiles and creative equipment | 582.82 | 1,905.38 | 381.08 | 254.05 | 0 | 2030 |
-| 2028 | Scientific and accessibility equipment | 777.10 | 2,032.41 | 1,016.20 | 338.73 | 0 | 2030 |
-| 2029 | Machine tools and metrology | 1,365.00 | 4,165.00 | 1,309.00 | 476.00 | 595.98 | 2031 |
-| 2029 | Electrical equipment and drives | 1,170.00 | 3,315.00 | 1,377.00 | 408.00 | 510.84 | 2031 |
-| 2029 | Pumps and water treatment | 780.00 | 2,380.00 | 612.00 | 408.00 | 340.56 | 2031 |
-| 2029 | Food processing and cold chain | 975.00 | 2,975.00 | 850.00 | 425.00 | 425.70 | 2031 |
-| 2029 | Glass and modular buildings | 975.00 | 3,187.50 | 637.50 | 425.00 | 425.70 | 2031 |
-| 2029 | Efficient cooling and appliances | 780.00 | 2,210.00 | 782.00 | 408.00 | 340.56 | 2031 |
-| 2029 | Rail workshops and freight systems | 975.00 | 2,975.00 | 765.00 | 510.00 | 425.70 | 2031 |
-| 2029 | Electronics and computing | 1,170.00 | 2,805.00 | 1,785.00 | 510.00 | 510.84 | 2031 |
-| 2029 | Technical textiles and creative equipment | 585.00 | 1,912.50 | 382.50 | 255.00 | 255.42 | 2031 |
-| 2029 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 425.70 | 2031 |
-| 2030 | Machine tools and metrology | 1,365.00 | 4,165.00 | 1,309.00 | 476.00 | 1,674.97 | 2032 |
-| 2030 | Electrical equipment and drives | 975.00 | 2,762.50 | 1,147.50 | 340.00 | 1,196.41 | 2032 |
-| 2030 | Pumps and water treatment | 585.00 | 1,785.00 | 459.00 | 306.00 | 717.84 | 2032 |
-| 2030 | Food processing and cold chain | 780.00 | 2,380.00 | 680.00 | 340.00 | 957.13 | 2032 |
-| 2030 | Glass and modular buildings | 585.00 | 1,912.50 | 382.50 | 255.00 | 717.84 | 2032 |
-| 2030 | Efficient cooling and appliances | 585.00 | 1,657.50 | 586.50 | 306.00 | 717.84 | 2032 |
-| 2030 | Rail workshops and freight systems | 780.00 | 2,380.00 | 612.00 | 408.00 | 957.13 | 2032 |
-| 2030 | Electronics and computing | 1,170.00 | 2,805.00 | 1,785.00 | 510.00 | 1,435.69 | 2032 |
-| 2030 | Technical textiles and creative equipment | 780.00 | 2,550.00 | 510.00 | 340.00 | 957.13 | 2032 |
-| 2030 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 1,196.41 | 2032 |
-| 2031 | Machine tools and metrology | 780.00 | 2,380.00 | 748.00 | 272.00 | 3,217.89 | 2033 |
-| 2031 | Electrical equipment and drives | 585.00 | 1,657.50 | 688.50 | 204.00 | 2,413.42 | 2033 |
-| 2031 | Pumps and water treatment | 585.00 | 1,785.00 | 459.00 | 306.00 | 2,413.42 | 2033 |
-| 2031 | Food processing and cold chain | 780.00 | 2,380.00 | 680.00 | 340.00 | 3,217.89 | 2033 |
-| 2031 | Glass and modular buildings | 585.00 | 1,912.50 | 382.50 | 255.00 | 2,413.42 | 2033 |
-| 2031 | Efficient cooling and appliances | 585.00 | 1,657.50 | 586.50 | 306.00 | 2,413.42 | 2033 |
-| 2031 | Rail workshops and freight systems | 585.00 | 1,785.00 | 459.00 | 306.00 | 2,413.42 | 2033 |
-| 2031 | Electronics and computing | 1,365.00 | 3,272.50 | 2,082.50 | 595.00 | 5,631.31 | 2033 |
-| 2031 | Technical textiles and creative equipment | 585.00 | 1,912.50 | 382.50 | 255.00 | 2,413.42 | 2033 |
-| 2031 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 4,022.36 | 2033 |
+| 2028 | Machine tools and metrology | 1,555.72 | 4,746.94 | 1,491.90 | 542.51 | 0 | 2030 |
+| 2028 | Electrical equipment and drives | 1,166.79 | 3,305.91 | 1,373.22 | 406.88 | 0 | 2030 |
+| 2028 | Pumps and water treatment | 1,166.79 | 3,560.21 | 915.48 | 610.32 | 0 | 2030 |
+| 2028 | Food processing and cold chain | 972.33 | 2,966.84 | 847.67 | 423.83 | 0 | 2030 |
+| 2028 | Glass and modular buildings | 1,361.26 | 4,450.26 | 890.05 | 593.37 | 0 | 2030 |
+| 2028 | Efficient cooling and appliances | 972.33 | 2,754.92 | 974.82 | 508.60 | 0 | 2030 |
+| 2028 | Rail workshops and freight systems | 1,166.79 | 3,560.21 | 915.48 | 610.32 | 0 | 2030 |
+| 2028 | Electronics and computing | 1,166.79 | 2,797.31 | 1,780.10 | 508.60 | 0 | 2030 |
+| 2028 | Technical textiles and creative equipment | 583.40 | 1,907.25 | 381.45 | 254.30 | 0 | 2030 |
+| 2028 | Scientific and accessibility equipment | 777.86 | 2,034.40 | 1,017.20 | 339.07 | 0 | 2030 |
+| 2029 | Machine tools and metrology | 1,365.00 | 4,165.00 | 1,309.00 | 476.00 | 311.04 | 2031 |
+| 2029 | Electrical equipment and drives | 1,170.00 | 3,315.00 | 1,377.00 | 408.00 | 266.61 | 2031 |
+| 2029 | Pumps and water treatment | 780.00 | 2,380.00 | 612.00 | 408.00 | 177.74 | 2031 |
+| 2029 | Food processing and cold chain | 975.00 | 2,975.00 | 850.00 | 425.00 | 222.17 | 2031 |
+| 2029 | Glass and modular buildings | 975.00 | 3,187.50 | 637.50 | 425.00 | 222.17 | 2031 |
+| 2029 | Efficient cooling and appliances | 780.00 | 2,210.00 | 782.00 | 408.00 | 177.74 | 2031 |
+| 2029 | Rail workshops and freight systems | 975.00 | 2,975.00 | 765.00 | 510.00 | 222.17 | 2031 |
+| 2029 | Electronics and computing | 1,170.00 | 2,805.00 | 1,785.00 | 510.00 | 266.61 | 2031 |
+| 2029 | Technical textiles and creative equipment | 585.00 | 1,912.50 | 382.50 | 255.00 | 133.30 | 2031 |
+| 2029 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 222.17 | 2031 |
+| 2030 | Machine tools and metrology | 1,365.00 | 4,165.00 | 1,309.00 | 476.00 | 1,559.24 | 2032 |
+| 2030 | Electrical equipment and drives | 975.00 | 2,762.50 | 1,147.50 | 340.00 | 1,113.74 | 2032 |
+| 2030 | Pumps and water treatment | 585.00 | 1,785.00 | 459.00 | 306.00 | 668.24 | 2032 |
+| 2030 | Food processing and cold chain | 780.00 | 2,380.00 | 680.00 | 340.00 | 890.99 | 2032 |
+| 2030 | Glass and modular buildings | 585.00 | 1,912.50 | 382.50 | 255.00 | 668.24 | 2032 |
+| 2030 | Efficient cooling and appliances | 585.00 | 1,657.50 | 586.50 | 306.00 | 668.24 | 2032 |
+| 2030 | Rail workshops and freight systems | 780.00 | 2,380.00 | 612.00 | 408.00 | 890.99 | 2032 |
+| 2030 | Electronics and computing | 1,170.00 | 2,805.00 | 1,785.00 | 510.00 | 1,336.49 | 2032 |
+| 2030 | Technical textiles and creative equipment | 780.00 | 2,550.00 | 510.00 | 340.00 | 890.99 | 2032 |
+| 2030 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 1,113.74 | 2032 |
+| 2031 | Machine tools and metrology | 780.00 | 2,380.00 | 748.00 | 272.00 | 2,935.06 | 2033 |
+| 2031 | Electrical equipment and drives | 585.00 | 1,657.50 | 688.50 | 204.00 | 2,201.30 | 2033 |
+| 2031 | Pumps and water treatment | 585.00 | 1,785.00 | 459.00 | 306.00 | 2,201.30 | 2033 |
+| 2031 | Food processing and cold chain | 780.00 | 2,380.00 | 680.00 | 340.00 | 2,935.06 | 2033 |
+| 2031 | Glass and modular buildings | 585.00 | 1,912.50 | 382.50 | 255.00 | 2,201.30 | 2033 |
+| 2031 | Efficient cooling and appliances | 585.00 | 1,657.50 | 586.50 | 306.00 | 2,201.30 | 2033 |
+| 2031 | Rail workshops and freight systems | 585.00 | 1,785.00 | 459.00 | 306.00 | 2,201.30 | 2033 |
+| 2031 | Electronics and computing | 1,365.00 | 3,272.50 | 2,082.50 | 595.00 | 5,136.36 | 2033 |
+| 2031 | Technical textiles and creative equipment | 585.00 | 1,912.50 | 382.50 | 255.00 | 2,201.30 | 2033 |
+| 2031 | Scientific and accessibility equipment | 975.00 | 2,550.00 | 1,275.00 | 425.00 | 3,668.83 | 2033 |
 
 [Full order register](data/iraq-industrial-orders.csv) includes deferred amounts, own FX, proposed first tenders and buyer tests. Totals use unrounded rows. Control and spare shares differ by package and require quotations. The first production cells sit within the programme. The balance is a conditional replication budget. The current simulation assumes the paid orders proceed, even though evidence for replicating at that scale is unavailable.
 
 ### Financing
 
-The national account pays $205.38bn for foreign launch equipment, including $45.36bn drawn during 2029–31. Interest is 4% a year on outstanding balances. Principal payments run from 2031 through 2040. [Follow every draw and payment](../README.md#loan-repayments-and-cash-after-debt). No dedicated project-level repayment stream has been verified. In particular, cash falls below the outstanding equipment principal in 2031 and 2032.
+The national account pays $205.42bn for foreign launch equipment, including $39.91bn drawn during 2029–31. Interest is 4% a year on outstanding balances. Principal payments run from 2031 through 2040. [Follow every draw and payment](../README.md#loan-repayments-and-cash-after-debt). No dedicated project-level repayment stream has been verified. In particular, cash falls below the outstanding equipment principal from 2031 through 2033.
 
 Each annual row in the budget CSV reconciles opening FX plus net export receipts, less programme FX funded from existing cash, remaining consumer and operating imports, interest and principal, to closing FX. Programme FX paid directly by loans has already been removed from the existing cash requirement. Foreign costs of exporting have already been deducted from net receipts.
 
@@ -195,19 +270,18 @@ Each annual row in the budget CSV reconciles opening FX plus net export receipts
 
 | Work | 2027 IQD | 2027 FX | 2033 IQD | 2033 FX | 2050 IQD | 2050 FX |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Automation | 1,970.14 | 1,999.42 | 2,164.66 | 704.57 | 5,698.20 | 472.79 |
-| Community facilities | 4.30 | 2.90 | 1,882.07 | 453.39 | 932.98 | 52.23 |
-| Construction | 315.73 | 213.14 | 72,776.80 | 17,531.93 | 24,848.22 | 1,391.17 |
-| Domestic expansion | 80.01 | 54.01 | 18,664.72 | 4,496.33 | 616,933.89 | 34,540.18 |
-| Export production | 0 | 0 | 1,881.53 | 453.26 | 0 | 0 |
-| Export services | 0 | 0 | 16,971.72 | 4,088.49 | 97,825.74 | 5,476.95 |
-| Factory upgrades | 692.38 | 467.40 | 13,706.30 | 3,301.85 | 163,948.90 | 9,178.98 |
-| Grid | 12,144.08 | 9,525.75 | 2,688.22 | 758.94 | 4,000.95 | 288.95 |
+| Automation | 1,970.14 | 1,999.42 | 1,810.60 | 714.36 | 5,531.36 | 459.86 |
+| Community facilities | 41.82 | 29.31 | 2,223.47 | 641.88 | 933.00 | 52.22 |
+| Construction | 3,742.24 | 2,623.12 | 84,303.58 | 24,336.94 | 13,825.89 | 773.83 |
+| Domestic expansion | 339.59 | 238.04 | 13,487.59 | 3,893.63 | 540,231.64 | 30,236.61 |
+| Export services | 0 | 0 | 13,623.83 | 3,932.96 | 84,473.45 | 4,727.96 |
+| Factory upgrades | 680.19 | 476.78 | 12,123.92 | 3,499.96 | 144,075.13 | 8,063.85 |
+| Grid | 7,603.42 | 5,964.08 | 2,532.52 | 863.75 | 3,989.05 | 288.10 |
 | Launch factories | 10,496.22 | 45,752.77 | 0 | 0 | 0 | 0 |
-| Local programmes | 0 | 0 | 392.59 | 234.63 | 370.72 | 220.02 |
-| Maintenance | 13,217.72 | 8,922.81 | 37,674.56 | 9,075.80 | 441,258.95 | 24,704.70 |
-| Other public costs | 67,560.70 | 1,368.35 | 71,645.28 | 1,133.99 | 71,515.65 | 1,067.02 |
-| Public partnerships | 271.08 | 0 | 2,148.59 | 0 | 470,059.24 | 712,793.48 |
+| Local programmes | 0 | 0 | 402.22 | 237.57 | 380.75 | 261.27 |
+| Maintenance | 12,985.00 | 9,101.83 | 33,188.33 | 9,580.88 | 394,728.03 | 22,092.82 |
+| Other public costs | 67,560.70 | 1,368.35 | 71,639.16 | 1,133.99 | 71,514.51 | 1,067.02 |
+| Public partnerships | 271.08 | 0 | 1,960.63 | 0 | 386,228.07 | 584,956.34 |
 | Services · care | 3,391.10 | 401.09 | 3,637.41 | 586.37 | 4,142.03 | 667.72 |
 | Services · circular | 275.04 | 47.72 | 287.53 | 70.40 | 327.41 | 80.17 |
 | Services · civic | 283.67 | 41.08 | 298.26 | 62.15 | 339.64 | 70.77 |
@@ -220,9 +294,9 @@ Each annual row in the budget CSV reconciles opening FX plus net export receipts
 | Services · heritage | 281.08 | 43.08 | 291.99 | 66.97 | 332.50 | 76.26 |
 | Services · learning | 282.46 | 42.01 | 292.57 | 66.52 | 333.16 | 75.75 |
 | Services · mobility | 233.84 | 47.00 | 245.08 | 66.60 | 279.08 | 75.84 |
-| Shortage response | 327.30 | 220.95 | 0 | 0 | 0 | 0 |
-| Supplier tooling | 0 | 0 | 76,355.66 | 18,394.08 | 237,716.54 | 13,309.00 |
-| Technology upkeep | 0 | 0 | 2,627.41 | 783.51 | 5,173.32 | 1,884.01 |
+| Shortage response | 1,389.25 | 973.80 | 0 | 0 | 0 | 0 |
+| Supplier tooling | 0 | 0 | 55,176.51 | 15,928.48 | 205,270.47 | 11,488.93 |
+| Technology upkeep | 0 | 0 | 2,584.16 | 761.40 | 4,836.53 | 1,697.79 |
 
 - **Care, learning and municipal work.** Each of the [94 contracts](data/iraq-service-orders.csv) carries a service unit, delivered quantity, cost and imported input amount. Fund local providers per accepted service. Compare ordered and delivered work before adding capacity. Record voluntary time separately. Paid staff remain necessary for continuity.
 - **Housing and neighbourhood facilities.** Compare starts to due years. Fractional homes, schools and venues are national planning equivalents. Combine them into buildable contracts only after site surveys, service connections and staffing are agreed. Opening facilities without maintenance or operators cannot deliver the service.
@@ -243,29 +317,29 @@ All figures here are **billions of US dollars at 2024 prices**. For ordinary mac
 | Year | Kit ordered | Iraqi invoices | Finished imports | Raw inputs | Specialist parts | Loan draws | Debt service |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 | 21.41 | 0 | 21.41 | 0 | 0 | 0 | 0 |
-| 2028 | 24.36 | 0 | 24.36 | 0 | 0 | 0 | 0 |
-| 2029 | 31.04 | 0 | 31.04 | 0 | 0 | 4.26 | 0.04 |
-| 2030 | 38.26 | 0 | 38.26 | 0 | 0 | 10.53 | 0.38 |
-| 2031 | 67.41 | 0 | 67.41 | 0 | 0 | 30.57 | 1.64 |
-| 2032 | 96.88 | 21.09 | 75.78 | 2.53 | 1.05 | 0 | 3.61 |
-| 2033 | 111.44 | 62.86 | 48.57 | 7.54 | 3.14 | 0 | 7.28 |
-| 2034 | 125.48 | 77.98 | 47.49 | 9.36 | 3.90 | 0 | 7.06 |
-| 2035 | 139.68 | 112.91 | 26.77 | 13.55 | 5.65 | 0 | 6.83 |
-| 2036 | 155.47 | 148.54 | 6.93 | 17.83 | 7.43 | 0 | 6.60 |
-| 2037 | 168.83 | 168.80 | 0.03 | 20.26 | 8.44 | 0 | 6.38 |
-| 2038 | 183.29 | 183.29 | 0 | 22.00 | 9.16 | 0 | 6.15 |
-| 2039 | 199.61 | 199.61 | 0 | 23.95 | 9.98 | 0 | 5.40 |
-| 2040 | 216.90 | 216.90 | 0 | 26.03 | 10.84 | 0 | 3.90 |
-| 2041 | 236.62 | 236.62 | 0 | 28.39 | 11.83 | 0 | 0 |
-| 2042 | 262.01 | 262.01 | 0 | 31.44 | 13.10 | 0 | 0 |
-| 2043 | 292.38 | 292.38 | 0 | 35.09 | 14.62 | 0 | 0 |
-| 2044 | 325.62 | 325.62 | 0 | 39.07 | 16.28 | 0 | 0 |
-| 2045 | 353.97 | 353.97 | 0 | 42.48 | 17.70 | 0 | 0 |
-| 2046 | 383.16 | 383.16 | 0 | 45.98 | 19.16 | 0 | 0 |
-| 2047 | 415.02 | 415.02 | 0 | 49.80 | 20.75 | 0 | 0 |
-| 2048 | 449.50 | 449.50 | 0 | 53.94 | 22.47 | 0 | 0 |
-| 2049 | 486.42 | 486.42 | 0 | 58.37 | 24.32 | 0 | 0 |
-| 2050 | 525.97 | 525.97 | 0 | 63.12 | 26.30 | 0 | 0 |
+| 2028 | 24.45 | 0 | 24.45 | 0 | 0 | 0 | 0 |
+| 2029 | 30.92 | 0 | 30.92 | 0 | 0 | 2.22 | 0.01 |
+| 2030 | 37.90 | 0 | 37.90 | 0 | 0 | 9.80 | 0.28 |
+| 2031 | 58.52 | 0 | 58.52 | 0 | 0 | 27.88 | 1.24 |
+| 2032 | 91.89 | 12.04 | 79.86 | 1.44 | 0.60 | 0 | 3.06 |
+| 2033 | 104.19 | 49.15 | 55.04 | 5.90 | 2.46 | 0 | 6.42 |
+| 2034 | 115.77 | 60.26 | 55.51 | 7.23 | 3.01 | 0 | 6.22 |
+| 2035 | 127.68 | 91.38 | 36.31 | 10.97 | 4.57 | 0 | 6.02 |
+| 2036 | 141.99 | 126.63 | 15.36 | 15.20 | 6.33 | 0 | 5.82 |
+| 2037 | 154.22 | 151.06 | 3.16 | 18.13 | 7.55 | 0 | 5.62 |
+| 2038 | 166.94 | 166.94 | 0 | 20.03 | 8.35 | 0 | 5.42 |
+| 2039 | 183.52 | 183.52 | 0 | 22.02 | 9.18 | 0 | 4.95 |
+| 2040 | 199.39 | 199.39 | 0 | 23.93 | 9.97 | 0 | 3.56 |
+| 2041 | 219.06 | 219.06 | 0 | 26.29 | 10.95 | 0 | 0 |
+| 2042 | 242.34 | 242.34 | 0 | 29.08 | 12.12 | 0 | 0 |
+| 2043 | 268.61 | 268.61 | 0 | 32.23 | 13.43 | 0 | 0 |
+| 2044 | 291.31 | 291.31 | 0 | 34.96 | 14.57 | 0 | 0 |
+| 2045 | 314.30 | 314.30 | 0 | 37.72 | 15.72 | 0 | 0 |
+| 2046 | 338.57 | 338.57 | 0 | 40.63 | 16.93 | 0 | 0 |
+| 2047 | 364.80 | 364.80 | 0 | 43.78 | 18.24 | 0 | 0 |
+| 2048 | 394.00 | 394.00 | 0 | 47.28 | 19.70 | 0 | 0 |
+| 2049 | 425.57 | 425.57 | 0 | 51.07 | 21.28 | 0 | 0 |
+| 2050 | 459.91 | 459.91 | 0 | 55.19 | 23.00 | 0 | 0 |
 
 ### Evidence and estimates
 

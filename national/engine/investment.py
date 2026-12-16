@@ -129,9 +129,14 @@ def invest(data, state, case, package, year, city):
     need = Counter()
     weights = p["packages"][package]
     if "national" in p:
-        from engine.strategy import priorities
+        from engine.strategy import priorities, utility_bids
 
         weights = priorities(weights, state.get("pressure"))
+        if "utility_gaps" in p:
+            weights = utility_bids(
+                weights, p["utility_gaps"], budget * share, data.industries, installed,
+                p["national"]["water"],
+            )
     for k, weight in weights.items():
         base = data.industries[k]
         where = data.weights[k]

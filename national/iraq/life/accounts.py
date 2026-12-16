@@ -256,6 +256,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             )
             plant += opened / p.ratio
             supplier += opened * p.tooling / 100 / 1.5
+            if opened > 0:
+                settlement.factory_open = True
             y = demo | settlement.clear(plant, trade, flows, supplier)
             y.update(
                 industrial_opened_bn=opened,
@@ -280,6 +282,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         trial += qualify
         tools = (growth - qualify) * p.robot / 100 if t else 0
         equipment = 0
+        network = {}
+        early = settlement.policy.front_load if live else None
+        if early and y["year"] > early["through"]:
+            early = None
         if live:
             if settlement.production:
                 # Reconcile both halves against the machinery and domestic
@@ -300,14 +306,22 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     - y.get("city_equity_bn", 0)
                 ) * 1000
                 expansion = min(1, (growth - qualify) * 1000 / invoices) if invoices else 0
+                if settlement.policy.civil_hours_per_m is not None:
+                    network = places.network_bids(t, early["works_years"] if early else 0)
+                # A larger offer applies only to quoted task machines. Unused
+                # capacity remains available to other projects this year.
+                task_offer = max(tools, (growth - qualify) * early["task_pct"] / 100) if early else tools
                 equipment = settlement.production.invest(
                     settlement,
                     y,
-                    tools * 1000,
+                    task_offer * 1000,
                     (growth - qualify) * 1000,
                     max(0, fx) * expansion,
                     max(0, invoices - fx) * expansion,
+                    network=network,
                 )
+                if network:
+                    network = {k: cost * y["network_fill"] for k, cost in network.items()}
                 if settlement.sourcing:
                     # The task engine quotes a machine package. The procurement
                     # mix determines its actual imported content.
@@ -316,7 +330,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                         y["task_grid_imports_bn"] *= max(
                             0, 1 - y["source_machine_saving_bn"] * 1000 / fx
                         )
-                left = max(0, min(tools, growth - qualify - y["grid_capital_bn"]) - equipment)
+                free = growth - qualify - y["grid_capital_bn"] - fsum(network.values())
+                left = max(0, min(tools, free) - equipment)
                 food = settlement.lines.invest(left)
                 # Restore the national study's paid plant improvements. Extra
                 # capacity has to fit the existing plant and actual paid orders.
@@ -327,7 +342,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 tools = equipment + food + retrofit
             else:
                 tools = settlement.lines.invest(tools)
-        room = max(0, growth - qualify - tools - y.get("grid_capital_bn", 0))
+        reserved = fsum(network.values())
+        room = max(0, growth - qualify - tools - y.get("grid_capital_bn", 0) - reserved)
         # Settle the year before allocating expansion capital. A shortage above
         # one 2024 dollar can redirect future plant, never this year's deliveries.
         export_share, works_share, priority = p.exportFund, p.buildShare, p.priority
@@ -343,11 +359,13 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             coverage,
             net_priority=bool(live and settlement.policy.net_priority),
             collection=settlement.collection if live else 1,
+            goods_share=early["goods_share"] if early else 0,
         )
-        home = room - export
-        tooling = home * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
+        home = room - export + reserved
+        tooling = (room - export) * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
         assets, works = places.step(
-            t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority
+            t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority,
+            network=network,
         )
         use = y["annual_real_consumption_bn"]
         projects = y.get("partnership_bn", 0)

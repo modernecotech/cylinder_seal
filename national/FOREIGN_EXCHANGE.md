@@ -8,9 +8,15 @@ The [monthly settlement](iraq/life/settlement.py) now produces separate domestic
 
 The [front page](../README.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.
 
-The default borrows $45.36bn, pays $9.92bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $19.14bn and −$25.69bn respectively. Only the actual monthly payment is due that month.
+The default borrows $39.91bn, pays $8.73bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $23.06bn and −$16.57bn respectively. Only the actual monthly payment is due that month.
 
 The [financing data](../docs/data/iraq-credit.csv) contain two groups. The last seven rows use Shared prosperity with domestic suppliers. They vary the credit terms or oil price with procurement held constant. The other rows reproduce the earlier imported equipment comparison below. Run `python3 -B scripts/render_readme.py --check` to reconcile the ledgers and verify the generated tables, figures and CSVs against new simulations.
+
+## Bringing the same factory bids forward
+
+The [early schedule](../README.md#front-loading-the-transition) also changes the timing of other investment, the mix of goods and service bids and the import cover used for borrowing. Compare the [288 monthly foreign statements](../docs/data/iraq-early-fx-monthly.csv) with the matching [domestic statements](../docs/data/iraq-early-domestic-monthly.csv). The annual [investment timing tests](../docs/data/iraq-timing.csv) include changes to factory dates alone and to the credit trigger alone.
+
+The early schedule draws $72.43bn on the same $100bn line and pays $15.94bn in interest. At the end of 2031 it holds $28.08bn in foreign cash against $62.57bn of outstanding principal. Cash less principal is −$34.49bn. A larger bank balance can therefore accompany a larger net debt position. The [annual schedule](../docs/iraq-industrial-plan.md#earlier-schedule-in-the-accounts) tracks payments until the final cohort repays in 2040.
 
 ## Earlier construction and loan comparison
 

@@ -1,0 +1,553 @@
+year,purpose,component,cost_usd_bn,local_iqd_tn,fx_usd_bn,loan_usd_bn
+2027,"Factory orders, tooling and upgrades",Launch factories,54.487212,10.625006,46.31413,8.374268
+2027,"Factory orders, tooling and upgrades",Supplier tooling,0.0,0.0,0.0,0.0
+2027,"Factory orders, tooling and upgrades",Factory upgrades,1.0,0.687487,0.471164,0.0
+2027,"Transport, power and water",Generation and grid stages,13.360149,8.599338,6.745274,0.0
+2027,"Transport, power and water",Streets and local roads,0.763365,0.524804,0.35967,0.0
+2027,"Transport, power and water",Intercity and freight rail,0.750316,0.515833,0.353522,0.0
+2027,"Transport, power and water",Urban rapid transit,0.713034,0.490201,0.335956,0.0
+2027,"Transport, power and water",District utilities and sanitation,0.709865,0.488023,0.334462,0.0
+2027,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2027,"Transport, power and water",Captured gas electricity,0.0,0.0,0.0,0.0
+2027,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2027,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2027,"Transport, power and water",Leak repair and water reuse,0.0,0.0,0.0,0.0
+2027,Housing,"New homes, repairs and upgrades",1.995525,1.371898,0.940219,0.0
+2027,Other construction and venues,Other construction,2.332507,1.603569,1.098993,0.0
+2027,Other construction and venues,Community facilities,0.081182,0.055811,0.03825,0.0
+2027,Domestic supply,Domestic expansion,0.659238,0.453218,0.310609,0.0
+2027,Domestic supply,Shortage response,2.696882,1.854072,1.270673,0.0
+2027,Domestic supply,Other local programmes,0.0,0.0,0.0,0.0
+2027,Automation,Automation,6.005998,3.36641,3.416452,0.0
+2027,Export goods,Export production,0.0,0.0,0.0,0.0
+2027,Export services,Export services,0.0,0.0,0.0,0.0
+2027,Asset renewal,Maintenance,19.090291,13.124328,8.994654,0.0
+2028,"Factory orders, tooling and upgrades",Launch factories,67.0,13.065,56.95,17.253085
+2028,"Factory orders, tooling and upgrades",Supplier tooling,0.0,0.0,0.0,0.0
+2028,"Factory orders, tooling and upgrades",Factory upgrades,5.223016,3.575178,2.472879,0.0
+2028,"Transport, power and water",Generation and grid stages,18.111569,11.657617,9.144172,0.0
+2028,"Transport, power and water",Streets and local roads,0.611675,0.418694,0.289602,0.0
+2028,"Transport, power and water",Intercity and freight rail,0.609139,0.416958,0.288402,0.0
+2028,"Transport, power and water",Urban rapid transit,0.578871,0.39624,0.274071,0.0
+2028,"Transport, power and water",District utilities and sanitation,0.572702,0.392017,0.27115,0.0
+2028,"Transport, power and water",Distributed solar,0.244471,0.095344,0.17113,0.0
+2028,"Transport, power and water",Captured gas electricity,0.055582,0.031793,0.031126,0.0
+2028,"Transport, power and water",Distribution loss reduction,0.074109,0.038537,0.044465,0.0
+2028,"Transport, power and water",Coastal desalination,0.05058,0.023014,0.032877,0.0
+2028,"Transport, power and water",Leak repair and water reuse,0.087961,0.078901,0.027268,0.0
+2028,Housing,"New homes, repairs and upgrades",1.789901,1.225195,0.847443,0.0
+2028,Other construction and venues,Other construction,1.82248,1.247496,0.862868,0.0
+2028,Other construction and venues,Community facilities,0.072816,0.049843,0.034476,0.0
+2028,Domestic supply,Domestic expansion,0.591308,0.404753,0.27996,0.0
+2028,Domestic supply,Shortage response,2.418988,1.655808,1.14529,0.0
+2028,Domestic supply,Other local programmes,0.455551,0.384109,0.160083,0.0
+2028,Automation,Automation,0.084155,0.046393,0.048468,0.0
+2028,Export goods,Export production,1.380228,0.944772,0.65348,0.0
+2028,Export services,Export services,1.514288,1.036537,0.716952,0.0
+2028,Asset renewal,Maintenance,19.277704,13.195675,9.127185,0.0
+2029,"Factory orders, tooling and upgrades",Launch factories,59.5,11.6025,50.575,19.301116
+2029,"Factory orders, tooling and upgrades",Supplier tooling,0.0,0.0,0.0,0.0
+2029,"Factory orders, tooling and upgrades",Factory upgrades,5.500069,3.811674,2.568013,0.0
+2029,"Transport, power and water",Generation and grid stages,13.684398,8.808043,6.908981,0.0
+2029,"Transport, power and water",Streets and local roads,1.827936,1.266802,0.853474,0.0
+2029,"Transport, power and water",Intercity and freight rail,2.768864,1.918886,1.292798,0.0
+2029,"Transport, power and water",Urban rapid transit,2.631281,1.823538,1.22856,0.0
+2029,"Transport, power and water",District utilities and sanitation,2.585411,1.791749,1.207142,0.0
+2029,"Transport, power and water",Distributed solar,0.193466,0.075452,0.135426,0.0
+2029,"Transport, power and water",Captured gas electricity,0.049273,0.028184,0.027593,0.0
+2029,"Transport, power and water",Distribution loss reduction,0.065697,0.034162,0.039418,0.0
+2029,"Transport, power and water",Coastal desalination,0.039686,0.018057,0.025796,0.0
+2029,"Transport, power and water",Leak repair and water reuse,0.077945,0.069917,0.024163,0.0
+2029,Housing,"New homes, repairs and upgrades",2.332646,1.616577,1.089125,0.0
+2029,Other construction and venues,Other construction,4.598313,3.186736,2.146978,0.0
+2029,Other construction and venues,Community facilities,0.094896,0.065765,0.044308,0.0
+2029,Domestic supply,Domestic expansion,0.770608,0.534049,0.359801,0.0
+2029,Domestic supply,Shortage response,3.152489,2.184747,1.471915,0.0
+2029,Domestic supply,Other local programmes,0.418816,0.353201,0.147123,0.0
+2029,Automation,Automation,1.244469,0.696686,0.708557,0.0
+2029,Export goods,Export production,1.234562,0.855579,0.576424,0.0
+2029,Export services,Export services,2.537648,1.758648,1.184842,0.0
+2029,Asset renewal,Maintenance,22.051848,15.282434,10.296129,0.0
+2030,"Factory orders, tooling and upgrades",Launch factories,33.0,6.435,28.05,4.945791
+2030,"Factory orders, tooling and upgrades",Supplier tooling,0.0,0.0,0.0,0.0
+2030,"Factory orders, tooling and upgrades",Factory upgrades,7.068303,5.02626,3.201949,0.0
+2030,"Transport, power and water",Generation and grid stages,22.694609,14.607517,11.458057,0.0
+2030,"Transport, power and water",Streets and local roads,1.605661,1.141783,0.727366,0.0
+2030,"Transport, power and water",Intercity and freight rail,3.293851,2.342253,1.492118,0.0
+2030,"Transport, power and water",Urban rapid transit,3.130181,2.225868,1.417976,0.0
+2030,"Transport, power and water",District utilities and sanitation,2.280763,1.621847,1.033188,0.0
+2030,"Transport, power and water",Distributed solar,0.168441,0.065692,0.117909,0.0
+2030,"Transport, power and water",Captured gas electricity,0.041421,0.023693,0.023196,0.0
+2030,"Transport, power and water",Distribution loss reduction,0.055228,0.028718,0.033137,0.0
+2030,"Transport, power and water",Coastal desalination,0.036913,0.016795,0.023993,0.0
+2030,"Transport, power and water",Leak repair and water reuse,0.073826,0.066222,0.022886,0.0
+2030,Housing,"New homes, repairs and upgrades",2.264203,1.610071,1.025686,0.0
+2030,Other construction and venues,Other construction,4.09864,2.914537,1.856689,0.0
+2030,Other construction and venues,Community facilities,0.092112,0.065501,0.041727,0.0
+2030,Domestic supply,Domestic expansion,0.747998,0.5319,0.338844,0.0
+2030,Domestic supply,Shortage response,3.05999,2.175955,1.386179,0.0
+2030,Domestic supply,Other local programmes,0.384192,0.324533,0.134551,0.0
+2030,Automation,Automation,1.21338,0.669278,0.69855,0.0
+2030,Export goods,Export production,0.915382,0.650927,0.414669,0.0
+2030,Export services,Export services,2.746145,1.95278,1.244007,0.0
+2030,Asset renewal,Maintenance,25.445201,18.094047,11.526704,0.0
+2031,"Factory orders, tooling and upgrades",Launch factories,28.5,5.5575,24.225,22.558621
+2031,"Factory orders, tooling and upgrades",Supplier tooling,13.753172,9.731879,6.267112,0.0
+2031,"Factory orders, tooling and upgrades",Factory upgrades,9.42108,6.666448,4.293043,0.0
+2031,"Transport, power and water",Generation and grid stages,18.168073,11.704316,9.164753,0.0
+2031,"Transport, power and water",Streets and local roads,5.368262,3.798635,2.446235,0.0
+2031,"Transport, power and water",Intercity and freight rail,11.141455,7.883802,5.076992,0.0
+2031,"Transport, power and water",Urban rapid transit,10.587842,7.492061,4.824719,0.0
+2031,"Transport, power and water",District utilities and sanitation,7.665957,5.424506,3.49326,0.0
+2031,"Transport, power and water",Distributed solar,0.149458,0.058289,0.10462,0.0
+2031,"Transport, power and water",Captured gas electricity,0.039144,0.022391,0.021921,0.0
+2031,"Transport, power and water",Distribution loss reduction,0.052193,0.02714,0.031316,0.0
+2031,"Transport, power and water",Coastal desalination,0.035284,0.016054,0.022935,0.0
+2031,"Transport, power and water",Leak repair and water reuse,0.070568,0.0633,0.021876,0.0
+2031,Housing,"New homes, repairs and upgrades",10.725052,7.589152,4.887243,0.0
+2031,Other construction and venues,Other construction,14.58507,10.320538,6.646195,0.0
+2031,Other construction and venues,Community facilities,0.436315,0.308741,0.198822,0.0
+2031,Domestic supply,Domestic expansion,3.543107,2.507137,1.61454,0.0
+2031,Domestic supply,Shortage response,0.741358,0.524592,0.337826,0.0
+2031,Domestic supply,Other local programmes,0.34237,0.289169,0.119932,0.0
+2031,Automation,Automation,1.027985,0.569533,0.589883,0.0
+2031,Export goods,Export production,7.127939,5.043799,3.248093,0.0
+2031,Export services,Export services,10.215944,7.228902,4.65525,0.0
+2031,Asset renewal,Maintenance,28.38776,20.087456,12.935871,0.0
+2032,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2032,"Factory orders, tooling and upgrades",Supplier tooling,42.459147,34.530241,15.897423,0.0
+2032,"Factory orders, tooling and upgrades",Factory upgrades,10.878884,8.847339,4.073238,0.0
+2032,"Transport, power and water",Generation and grid stages,10.569467,8.004512,4.41215,0.0
+2032,"Transport, power and water",Streets and local roads,4.164363,3.386702,1.559208,0.0
+2032,"Transport, power and water",Intercity and freight rail,8.042608,6.540716,3.011289,0.0
+2032,"Transport, power and water",Urban rapid transit,7.642976,6.215711,2.861659,0.0
+2032,"Transport, power and water",District utilities and sanitation,5.753179,4.678819,2.154088,0.0
+2032,"Transport, power and water",Distributed solar,0.129261,0.050412,0.090482,0.0
+2032,"Transport, power and water",Captured gas electricity,0.03138,0.017949,0.017573,0.0
+2032,"Transport, power and water",Distribution loss reduction,0.04184,0.021757,0.025104,0.0
+2032,"Transport, power and water",Coastal desalination,0.03021,0.013746,0.019637,0.0
+2032,"Transport, power and water",Leak repair and water reuse,0.06042,0.054197,0.01873,0.0
+2032,Housing,"New homes, repairs and upgrades",29.308616,23.835467,10.973641,0.0
+2032,Other construction and venues,Other construction,19.659475,15.988226,7.36084,0.0
+2032,Other construction and venues,Community facilities,1.54497,1.256459,0.578463,0.0
+2032,Domestic supply,Domestic expansion,10.378903,8.440726,3.886037,0.0
+2032,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2032,Domestic supply,Other local programmes,0.322104,0.272391,0.112572,0.0
+2032,Automation,Automation,0.900552,0.614318,0.428,0.0
+2032,Export goods,Export production,0.0,0.0,0.0,0.0
+2032,Export services,Export services,10.48374,8.525986,3.92529,0.0
+2032,Asset renewal,Maintenance,31.826445,25.883111,11.916359,0.0
+2033,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2033,"Factory orders, tooling and upgrades",Supplier tooling,60.298263,55.995599,17.224725,0.0
+2033,"Factory orders, tooling and upgrades",Factory upgrades,12.688725,11.783304,3.624645,0.0
+2033,"Transport, power and water",Generation and grid stages,2.807702,2.475978,0.903104,0.0
+2033,"Transport, power and water",Streets and local roads,4.039432,3.751193,1.153899,0.0
+2033,"Transport, power and water",Intercity and freight rail,7.80133,7.244656,2.228518,0.0
+2033,"Transport, power and water",Urban rapid transit,7.413686,6.884673,2.117784,0.0
+2033,"Transport, power and water",District utilities and sanitation,5.580584,5.182374,1.594143,0.0
+2033,"Transport, power and water",Distributed solar,0.073053,0.028491,0.051137,0.0
+2033,"Transport, power and water",Captured gas electricity,0.028703,0.016418,0.016074,0.0
+2033,"Transport, power and water",Distribution loss reduction,0.03827,0.019901,0.022962,0.0
+2033,"Transport, power and water",Coastal desalination,0.028661,0.013041,0.01863,0.0
+2033,"Transport, power and water",Leak repair and water reuse,0.057322,0.051418,0.01777,0.0
+2033,Housing,"New homes, repairs and upgrades",38.743717,35.979107,11.067481,0.0
+2033,Other construction and venues,Other construction,26.383667,24.501025,7.536725,0.0
+2033,Other construction and venues,Community facilities,2.558445,2.375883,0.730842,0.0
+2033,Domestic supply,Domestic expansion,14.739575,13.687813,4.210488,0.0
+2033,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2033,Domestic supply,Other local programmes,0.334177,0.271414,0.125397,0.0
+2033,Automation,Automation,2.590995,2.18642,0.909133,0.0
+2033,Export goods,Export production,0.0,0.0,0.0,0.0
+2033,Export services,Export services,14.88846,13.826074,4.253019,0.0
+2033,Asset renewal,Maintenance,36.184098,33.602133,10.336303,0.0
+2034,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2034,"Factory orders, tooling and upgrades",Supplier tooling,69.120334,66.279842,18.13584,0.0
+2034,"Factory orders, tooling and upgrades",Factory upgrades,16.940262,16.244104,4.444797,0.0
+2034,"Transport, power and water",Generation and grid stages,2.837475,2.584335,0.849526,0.0
+2034,"Transport, power and water",Streets and local roads,3.918249,3.757229,1.028073,0.0
+2034,"Transport, power and water",Intercity and freight rail,7.56729,7.256313,1.985511,0.0
+2034,"Transport, power and water",Urban rapid transit,7.191276,6.895751,1.886852,0.0
+2034,"Transport, power and water",District utilities and sanitation,5.413166,5.190713,1.42031,0.0
+2034,"Transport, power and water",Distributed solar,0.034502,0.013456,0.024152,0.0
+2034,"Transport, power and water",Captured gas electricity,0.020701,0.011841,0.011593,0.0
+2034,"Transport, power and water",Distribution loss reduction,0.027602,0.014353,0.016561,0.0
+2034,"Transport, power and water",Coastal desalination,0.02112,0.009609,0.013728,0.0
+2034,"Transport, power and water",Leak repair and water reuse,0.042239,0.037889,0.013094,0.0
+2034,Housing,"New homes, repairs and upgrades",44.245026,42.426782,11.60904,0.0
+2034,Other construction and venues,Other construction,39.91931,38.278831,10.474056,0.0
+2034,Other construction and venues,Community facilities,4.557753,4.370452,1.195866,0.0
+2034,Domestic supply,Domestic expansion,4.22402,4.050435,1.108301,0.0
+2034,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2034,Domestic supply,Other local programmes,0.350327,0.295262,0.123203,0.0
+2034,Automation,Automation,2.591287,2.213892,0.888293,0.0
+2034,Export goods,Export production,0.0,0.0,0.0,0.0
+2034,Export services,Export services,17.066749,16.365393,4.477985,0.0
+2034,Asset renewal,Maintenance,40.978114,39.294123,10.751865,0.0
+2035,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2035,"Factory orders, tooling and upgrades",Supplier tooling,80.016436,84.399591,15.093674,0.0
+2035,"Factory orders, tooling and upgrades",Factory upgrades,16.793465,17.713381,3.167788,0.0
+2035,"Transport, power and water",Generation and grid stages,2.844767,2.892591,0.619698,0.0
+2035,"Transport, power and water",Streets and local roads,3.800702,4.008898,0.716935,0.0
+2035,"Transport, power and water",Intercity and freight rail,7.340272,7.742358,1.384611,0.0
+2035,"Transport, power and water",Urban rapid transit,6.975538,7.357645,1.315811,0.0
+2035,"Transport, power and water",District utilities and sanitation,5.250771,5.538399,0.990464,0.0
+2035,"Transport, power and water",Distributed solar,0.033647,0.013122,0.023553,0.0
+2035,"Transport, power and water",Captured gas electricity,0.020188,0.011548,0.011305,0.0
+2035,"Transport, power and water",Distribution loss reduction,0.026918,0.013997,0.016151,0.0
+2035,"Transport, power and water",Coastal desalination,0.020608,0.009377,0.013395,0.0
+2035,"Transport, power and water",Leak repair and water reuse,0.041216,0.036971,0.012777,0.0
+2035,Housing,"New homes, repairs and upgrades",45.715872,48.220105,8.623484,0.0
+2035,Other construction and venues,Other construction,49.430995,52.138736,9.324276,0.0
+2035,Other construction and venues,Community facilities,5.972835,6.300016,1.126669,0.0
+2035,Domestic supply,Domestic expansion,4.889893,5.157753,0.922391,0.0
+2035,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2035,Domestic supply,Other local programmes,0.333931,0.282008,0.117002,0.0
+2035,Automation,Automation,2.683311,2.625854,0.663424,0.0
+2035,Export goods,Export production,0.0,0.0,0.0,0.0
+2035,Export services,Export services,19.757145,20.839405,3.726833,0.0
+2035,Asset renewal,Maintenance,46.145236,48.672988,8.704476,0.0
+2036,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2036,"Factory orders, tooling and upgrades",Supplier tooling,55.107603,62.875282,6.742001,0.0
+2036,"Factory orders, tooling and upgrades",Factory upgrades,19.29848,22.018692,2.361024,0.0
+2036,"Transport, power and water",Generation and grid stages,2.818811,3.140461,0.403073,0.0
+2036,"Transport, power and water",Streets and local roads,3.686681,4.206336,0.451038,0.0
+2036,"Transport, power and water",Intercity and freight rail,7.120063,8.12367,0.871086,0.0
+2036,"Transport, power and water",Urban rapid transit,6.766271,7.72001,0.827802,0.0
+2036,"Transport, power and water",District utilities and sanitation,5.093248,5.811166,0.623121,0.0
+2036,"Transport, power and water",Distributed solar,0.032765,0.012778,0.022936,0.0
+2036,"Transport, power and water",Captured gas electricity,0.019659,0.011245,0.011009,0.0
+2036,"Transport, power and water",Distribution loss reduction,0.026212,0.01363,0.015727,0.0
+2036,"Transport, power and water",Coastal desalination,0.02008,0.009137,0.013052,0.0
+2036,"Transport, power and water",Leak repair and water reuse,0.040161,0.036024,0.01245,0.0
+2036,Housing,"New homes, repairs and upgrades",55.283335,63.075784,6.763501,0.0
+2036,Other construction and venues,Other construction,83.309309,95.052153,10.192268,0.0
+2036,Other construction and venues,Community facilities,10.917634,12.456527,1.335691,0.0
+2036,Domestic supply,Domestic expansion,7.449732,8.499807,0.911419,0.0
+2036,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2036,Domestic supply,Other local programmes,0.314446,0.266464,0.109474,0.0
+2036,Automation,Automation,3.371139,3.667358,0.550094,0.0
+2036,Export goods,Export production,0.0,0.0,0.0,0.0
+2036,Export services,Export services,22.678026,25.874602,2.774486,0.0
+2036,Asset renewal,Maintenance,52.349702,59.728642,6.404593,0.0
+2037,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2037,"Factory orders, tooling and upgrades",Supplier tooling,61.730027,72.947678,5.616428,0.0
+2037,"Factory orders, tooling and upgrades",Factory upgrades,21.301056,25.171909,1.938049,0.0
+2037,"Transport, power and water",Generation and grid stages,2.806921,3.257485,0.301164,0.0
+2037,"Transport, power and water",Streets and local roads,3.57608,4.22593,0.325365,0.0
+2037,"Transport, power and water",Intercity and freight rail,6.906461,8.161512,0.628376,0.0
+2037,"Transport, power and water",Urban rapid transit,6.563283,7.755971,0.597152,0.0
+2037,"Transport, power and water",District utilities and sanitation,4.940451,5.838235,0.449501,0.0
+2037,"Transport, power and water",Distributed solar,0.021031,0.008202,0.014722,0.0
+2037,"Transport, power and water",Captured gas electricity,0.012619,0.007218,0.007066,0.0
+2037,"Transport, power and water",Distribution loss reduction,0.016825,0.008749,0.010095,0.0
+2037,"Transport, power and water",Coastal desalination,0.012898,0.005869,0.008384,0.0
+2037,"Transport, power and water",Leak repair and water reuse,0.025796,0.023139,0.007997,0.0
+2037,Housing,"New homes, repairs and upgrades",61.231432,72.358479,5.571064,0.0
+2037,Other construction and venues,Other construction,92.732048,109.583423,8.437107,0.0
+2037,Other construction and venues,Community facilities,12.317653,14.556031,1.120706,0.0
+2037,Domestic supply,Domestic expansion,8.344985,9.861445,0.759258,0.0
+2037,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2037,Domestic supply,Other local programmes,0.295001,0.243758,0.107495,0.0
+2037,Automation,Automation,1.576728,1.800267,0.191907,0.0
+2037,Export goods,Export production,0.0,0.0,0.0,0.0
+2037,Export services,Export services,25.403303,30.019621,2.311287,0.0
+2037,Asset renewal,Maintenance,58.180268,68.752854,5.293457,0.0
+2038,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2038,"Factory orders, tooling and upgrades",Supplier tooling,66.718565,80.487747,4.804913,0.0
+2038,"Factory orders, tooling and upgrades",Factory upgrades,28.954359,34.929875,2.085224,0.0
+2038,"Transport, power and water",Generation and grid stages,2.805749,3.334412,0.240816,0.0
+2038,"Transport, power and water",Streets and local roads,3.468798,4.184678,0.249815,0.0
+2038,"Transport, power and water",Intercity and freight rail,6.699268,8.081843,0.482465,0.0
+2038,"Transport, power and water",Urban rapid transit,6.366385,7.680261,0.458492,0.0
+2038,"Transport, power and water",District utilities and sanitation,4.792237,5.781245,0.345126,0.0
+2038,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2038,"Transport, power and water",Captured gas electricity,0.0,0.0,0.0,0.0
+2038,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2038,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2038,"Transport, power and water",Leak repair and water reuse,0.078681,0.070577,0.024391,0.0
+2038,Housing,"New homes, repairs and upgrades",45.837982,55.297891,3.301143,0.0
+2038,Other construction and venues,Other construction,66.749267,80.524786,4.807124,0.0
+2038,Other construction and venues,Community facilities,8.586233,10.358234,0.61836,0.0
+2038,Domestic supply,Domestic expansion,66.708372,80.475451,4.804179,0.0
+2038,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2038,Domestic supply,Other local programmes,0.277763,0.227443,0.102807,0.0
+2038,Automation,Automation,2.129412,2.497795,0.208031,0.0
+2038,Export goods,Export production,0.0,0.0,0.0,0.0
+2038,Export services,Export services,27.456199,33.12253,1.97733,0.0
+2038,Asset renewal,Maintenance,64.797746,78.170515,4.66658,0.0
+2039,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2039,"Factory orders, tooling and upgrades",Supplier tooling,74.606648,90.078314,5.315637,0.0
+2039,"Factory orders, tooling and upgrades",Factory upgrades,33.186285,40.068341,2.364484,0.0
+2039,"Transport, power and water",Generation and grid stages,2.775786,3.298804,0.238245,0.0
+2039,"Transport, power and water",Streets and local roads,3.364734,4.062501,0.239733,0.0
+2039,"Transport, power and water",Intercity and freight rail,6.49829,7.845882,0.462996,0.0
+2039,"Transport, power and water",Urban rapid transit,6.175393,7.456025,0.43999,0.0
+2039,"Transport, power and water",District utilities and sanitation,4.64847,5.612454,0.331198,0.0
+2039,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2039,"Transport, power and water",Captured gas electricity,0.0,0.0,0.0,0.0
+2039,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2039,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2039,"Transport, power and water",Leak repair and water reuse,0.073073,0.065547,0.022653,0.0
+2039,Housing,"New homes, repairs and upgrades",15.965174,19.275976,1.1375,0.0
+2039,Other construction and venues,Other construction,7.269786,8.777368,0.517964,0.0
+2039,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2039,Domestic supply,Domestic expansion,185.749097,224.269095,13.234408,0.0
+2039,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2039,Domestic supply,Other local programmes,0.255379,0.208387,0.095081,0.0
+2039,Automation,Automation,4.358283,5.126242,0.41502,0.0
+2039,Export goods,Export production,0.0,0.0,0.0,0.0
+2039,Export services,Export services,30.702324,37.069265,2.187505,0.0
+2039,Asset renewal,Maintenance,74.448422,89.887275,5.304364,0.0
+2040,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2040,"Factory orders, tooling and upgrades",Supplier tooling,82.036138,99.104128,5.802193,0.0
+2040,"Factory orders, tooling and upgrades",Factory upgrades,34.727857,41.953145,2.456207,0.0
+2040,"Transport, power and water",Generation and grid stages,2.739997,3.256271,0.235173,0.0
+2040,"Transport, power and water",Streets and local roads,3.263792,3.942839,0.230839,0.0
+2040,"Transport, power and water",Intercity and freight rail,6.303341,7.61478,0.445818,0.0
+2040,"Transport, power and water",Urban rapid transit,5.990131,7.236405,0.423666,0.0
+2040,"Transport, power and water",District utilities and sanitation,4.509016,5.447137,0.31891,0.0
+2040,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2040,"Transport, power and water",Captured gas electricity,0.0,0.0,0.0,0.0
+2040,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2040,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2040,"Transport, power and water",Leak repair and water reuse,0.044181,0.039631,0.013696,0.0
+2040,Housing,"New homes, repairs and upgrades",15.84206,19.138073,1.120466,0.0
+2040,Other construction and venues,Other construction,7.051692,8.518828,0.498747,0.0
+2040,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2040,Domestic supply,Domestic expansion,205.959349,248.810124,14.566946,0.0
+2040,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2040,Domestic supply,Other local programmes,0.293108,0.24773,0.102547,0.0
+2040,Automation,Automation,2.578047,3.024237,0.251711,0.0
+2040,Export goods,Export production,0.0,0.0,0.0,0.0
+2040,Export services,Export services,33.759727,40.783592,2.387734,0.0
+2040,Asset renewal,Maintenance,89.44319,108.052251,6.326074,0.0
+2041,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2041,"Factory orders, tooling and upgrades",Supplier tooling,89.135591,107.755897,6.246439,0.0
+2041,"Factory orders, tooling and upgrades",Factory upgrades,41.28627,49.910917,2.893257,0.0
+2041,"Transport, power and water",Generation and grid stages,2.712749,3.22389,0.232834,0.0
+2041,"Transport, power and water",Streets and local roads,3.165878,3.827226,0.221858,0.0
+2041,"Transport, power and water",Intercity and freight rail,6.114241,7.391497,0.428473,0.0
+2041,"Transport, power and water",Urban rapid transit,5.810427,7.024218,0.407183,0.0
+2041,"Transport, power and water",District utilities and sanitation,4.373746,5.287415,0.306503,0.0
+2041,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2041,"Transport, power and water",Captured gas electricity,0.0,0.0,0.0,0.0
+2041,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2041,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2041,"Transport, power and water",Leak repair and water reuse,0.048758,0.043736,0.015115,0.0
+2041,Housing,"New homes, repairs and upgrades",15.726342,19.011554,1.10207,0.0
+2041,Other construction and venues,Other construction,6.840141,8.269038,0.479343,0.0
+2041,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2041,Domestic supply,Domestic expansion,225.269886,272.328464,15.786452,0.0
+2041,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2041,Domestic supply,Other local programmes,0.308186,0.261825,0.106782,0.0
+2041,Automation,Automation,4.683109,5.49436,0.456678,0.0
+2041,Export goods,Export production,0.0,0.0,0.0,0.0
+2041,Export services,Export services,36.681313,44.343991,2.570551,0.0
+2041,Asset renewal,Maintenance,105.816445,127.921359,7.4154,0.0
+2042,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2042,"Factory orders, tooling and upgrades",Supplier tooling,95.659521,115.737938,6.630339,0.0
+2042,"Factory orders, tooling and upgrades",Factory upgrades,48.796811,59.038998,3.382197,0.0
+2042,"Transport, power and water",Generation and grid stages,16.030391,19.050861,1.375882,0.0
+2042,"Transport, power and water",Streets and local roads,3.070902,3.715468,0.21285,0.0
+2042,"Transport, power and water",Intercity and freight rail,5.930813,7.175659,0.411076,0.0
+2042,"Transport, power and water",Urban rapid transit,5.636115,6.819105,0.39065,0.0
+2042,"Transport, power and water",District utilities and sanitation,4.242533,5.133018,0.294058,0.0
+2042,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2042,"Transport, power and water",Captured gas electricity,0.040776,0.023324,0.022834,0.0
+2042,"Transport, power and water",Distribution loss reduction,0.0,0.0,0.0,0.0
+2042,"Transport, power and water",Coastal desalination,0.0,0.0,0.0,0.0
+2042,"Transport, power and water",Leak repair and water reuse,0.044325,0.03976,0.013741,0.0
+2042,Housing,"New homes, repairs and upgrades",15.618099,18.896253,1.082519,0.0
+2042,Other construction and venues,Other construction,6.634937,8.027574,0.45988,0.0
+2042,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2042,Domestic supply,Domestic expansion,243.016903,294.024837,16.843952,0.0
+2042,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2042,Domestic supply,Other local programmes,0.299675,0.25489,0.103606,0.0
+2042,Automation,Automation,3.122678,3.664512,0.303822,0.0
+2042,Export goods,Export production,0.0,0.0,0.0,0.0
+2042,Export services,Export services,39.366058,47.628781,2.728534,0.0
+2042,Asset renewal,Maintenance,123.183355,149.038874,8.538067,0.0
+2043,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2043,"Factory orders, tooling and upgrades",Supplier tooling,105.190155,127.350098,7.228542,0.0
+2043,"Factory orders, tooling and upgrades",Factory upgrades,56.48564,68.385219,3.881626,0.0
+2043,"Transport, power and water",Generation and grid stages,20.75291,24.663204,1.781214,0.0
+2043,"Transport, power and water",Streets and local roads,2.978775,3.6063,0.204698,0.0
+2043,"Transport, power and water",Intercity and freight rail,5.752889,6.964825,0.395332,0.0
+2043,"Transport, power and water",Urban rapid transit,5.467031,6.618746,0.375688,0.0
+2043,"Transport, power and water",District utilities and sanitation,4.115257,4.9822,0.282796,0.0
+2043,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2043,"Transport, power and water",Captured gas electricity,0.03582,0.020489,0.020059,0.0
+2043,"Transport, power and water",Distribution loss reduction,0.053876,0.028015,0.032325,0.0
+2043,"Transport, power and water",Coastal desalination,0.036771,0.016731,0.023901,0.0
+2043,"Transport, power and water",Leak repair and water reuse,0.041672,0.03738,0.012918,0.0
+2043,Housing,"New homes, repairs and upgrades",15.517426,18.786413,1.066339,0.0
+2043,Other construction and venues,Other construction,6.435889,7.791709,0.442267,0.0
+2043,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2043,Domestic supply,Domestic expansion,268.885586,325.530517,18.477496,0.0
+2043,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2043,Domestic supply,Other local programmes,0.27476,0.228705,0.098833,0.0
+2043,Automation,Automation,4.836451,5.67231,0.473136,0.0
+2043,Export goods,Export production,0.0,0.0,0.0,0.0
+2043,Export services,Export services,43.28813,52.407448,2.974709,0.0
+2043,Asset renewal,Maintenance,142.031169,171.952244,9.760212,0.0
+2044,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2044,"Factory orders, tooling and upgrades",Supplier tooling,115.100994,139.37035,7.893032,0.0
+2044,"Factory orders, tooling and upgrades",Factory upgrades,65.355248,79.13558,4.481725,0.0
+2044,"Transport, power and water",Generation and grid stages,16.287517,19.356435,1.397951,0.0
+2044,"Transport, power and water",Streets and local roads,2.889412,3.498652,0.198141,0.0
+2044,"Transport, power and water",Intercity and freight rail,5.580302,6.756924,0.382668,0.0
+2044,"Transport, power and water",Urban rapid transit,5.30302,6.421176,0.363654,0.0
+2044,"Transport, power and water",District utilities and sanitation,3.991799,4.833481,0.273737,0.0
+2044,"Transport, power and water",Distributed solar,0.0,0.0,0.0,0.0
+2044,"Transport, power and water",Captured gas electricity,0.037158,0.021254,0.020808,0.0
+2044,"Transport, power and water",Distribution loss reduction,0.058935,0.030646,0.035361,0.0
+2044,"Transport, power and water",Coastal desalination,0.035601,0.016198,0.023141,0.0
+2044,"Transport, power and water",Leak repair and water reuse,0.037892,0.033989,0.011746,0.0
+2044,Housing,"New homes, repairs and upgrades",15.424437,18.676722,1.057728,0.0
+2044,Other construction and venues,Other construction,6.242812,7.559126,0.4281,0.0
+2044,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2044,Domestic supply,Domestic expansion,295.774546,358.139411,20.282691,0.0
+2044,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2044,Domestic supply,Other local programmes,0.27933,0.230042,0.102374,0.0
+2044,Automation,Automation,2.857261,3.352624,0.27832,0.0
+2044,Export goods,Export production,0.0,0.0,0.0,0.0
+2044,Export services,Export services,47.366664,57.354054,3.248161,0.0
+2044,Asset renewal,Maintenance,163.055607,197.436324,11.181512,0.0
+2045,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2045,"Factory orders, tooling and upgrades",Supplier tooling,120.394021,145.876092,8.181643,0.0
+2045,"Factory orders, tooling and upgrades",Factory upgrades,71.543513,86.686099,4.861898,0.0
+2045,"Transport, power and water",Generation and grid stages,25.248036,30.005309,2.167029,0.0
+2045,"Transport, power and water",Streets and local roads,2.802729,3.395943,0.190466,0.0
+2045,"Transport, power and water",Intercity and freight rail,5.412893,6.558563,0.367845,0.0
+2045,"Transport, power and water",Urban rapid transit,5.14393,6.232671,0.349567,0.0
+2045,"Transport, power and water",District utilities and sanitation,3.872045,4.691586,0.263133,0.0
+2045,"Transport, power and water",Distributed solar,0.001715,0.000669,0.0012,0.0
+2045,"Transport, power and water",Captured gas electricity,0.040072,0.022921,0.02244,0.0
+2045,"Transport, power and water",Distribution loss reduction,0.0566,0.029432,0.03396,0.0
+2045,"Transport, power and water",Coastal desalination,0.037971,0.017277,0.024681,0.0
+2045,"Transport, power and water",Leak repair and water reuse,0.043332,0.038869,0.013433,0.0
+2045,Housing,"New homes, repairs and upgrades",15.339264,18.585906,1.042414,0.0
+2045,Other construction and venues,Other construction,6.055528,7.337214,0.411517,0.0
+2045,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2045,Domestic supply,Domestic expansion,310.170496,375.819823,21.078324,0.0
+2045,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2045,Domestic supply,Other local programmes,0.260293,0.217765,0.092781,0.0
+2045,Automation,Automation,6.392199,7.511467,0.614147,0.0
+2045,Export goods,Export production,0.0,0.0,0.0,0.0
+2045,Export services,Export services,49.544865,60.031313,3.366931,0.0
+2045,Asset renewal,Maintenance,186.395667,225.847357,12.666931,0.0
+2046,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2046,"Factory orders, tooling and upgrades",Supplier tooling,130.11536,157.658373,8.839688,0.0
+2046,"Factory orders, tooling and upgrades",Factory upgrades,81.157727,98.337315,5.513638,0.0
+2046,"Transport, power and water",Generation and grid stages,20.687698,24.585705,1.775617,0.0
+2046,"Transport, power and water",Streets and local roads,2.718647,3.294135,0.184698,0.0
+2046,"Transport, power and water",Intercity and freight rail,5.250507,6.361942,0.356705,0.0
+2046,"Transport, power and water",Urban rapid transit,4.989612,6.04582,0.338981,0.0
+2046,"Transport, power and water",District utilities and sanitation,3.755884,4.550935,0.255165,0.0
+2046,"Transport, power and water",Distributed solar,0.181457,0.070768,0.12702,0.0
+2046,"Transport, power and water",Captured gas electricity,0.023291,0.013323,0.013043,0.0
+2046,"Transport, power and water",Distribution loss reduction,0.038739,0.020145,0.023244,0.0
+2046,"Transport, power and water",Coastal desalination,0.026189,0.011916,0.017023,0.0
+2046,"Transport, power and water",Leak repair and water reuse,0.029809,0.026739,0.009241,0.0
+2046,Housing,"New homes, repairs and upgrades",15.26206,18.492756,1.036863,0.0
+2046,Other construction and venues,Other construction,5.873862,7.11725,0.399054,0.0
+2046,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2046,Domestic supply,Domestic expansion,336.531321,407.768772,22.863035,0.0
+2046,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2046,Domestic supply,Other local programmes,0.226211,0.188642,0.081102,0.0
+2046,Automation,Automation,3.311491,3.885484,0.322657,0.0
+2046,Export goods,Export production,0.0,0.0,0.0,0.0
+2046,Export services,Export services,53.545416,64.879989,3.637732,0.0
+2046,Asset renewal,Maintenance,211.410753,256.162496,14.362679,0.0
+2047,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2047,"Factory orders, tooling and upgrades",Supplier tooling,142.543306,172.725271,9.677713,0.0
+2047,"Factory orders, tooling and upgrades",Factory upgrades,91.43683,110.797565,6.207934,0.0
+2047,"Transport, power and water",Generation and grid stages,13.061164,15.522168,1.121035,0.0
+2047,"Transport, power and water",Streets and local roads,2.637088,3.195462,0.17904,0.0
+2047,"Transport, power and water",Intercity and freight rail,0.0,0.0,0.0,0.0
+2047,"Transport, power and water",Urban rapid transit,0.0,0.0,0.0,0.0
+2047,"Transport, power and water",District utilities and sanitation,3.643208,4.414616,0.247349,0.0
+2047,"Transport, power and water",Distributed solar,0.179728,0.070094,0.125809,0.0
+2047,"Transport, power and water",Captured gas electricity,0.026665,0.015252,0.014932,0.0
+2047,"Transport, power and water",Distribution loss reduction,0.038869,0.020212,0.023321,0.0
+2047,"Transport, power and water",Coastal desalination,0.028065,0.01277,0.018242,0.0
+2047,"Transport, power and water",Leak repair and water reuse,0.023964,0.021496,0.007429,0.0
+2047,Housing,"New homes, repairs and upgrades",15.193,18.409949,1.031501,0.0
+2047,Other construction and venues,Other construction,5.697646,6.90406,0.386831,0.0
+2047,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2047,Domestic supply,Domestic expansion,370.201864,448.588004,25.134169,0.0
+2047,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2047,Domestic supply,Other local programmes,0.246672,0.207597,0.086982,0.0
+2047,Automation,Automation,4.062471,4.769133,0.393908,0.0
+2047,Export goods,Export production,0.0,0.0,0.0,0.0
+2047,Export services,Export services,58.659797,71.080358,3.982598,0.0
+2047,Asset renewal,Maintenance,238.858927,289.434657,16.216884,0.0
+2048,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2048,"Factory orders, tooling and upgrades",Supplier tooling,152.592325,184.907228,10.355996,0.0
+2048,"Factory orders, tooling and upgrades",Factory upgrades,107.726063,130.539513,7.311054,0.0
+2048,"Transport, power and water",Generation and grid stages,5.253685,6.243592,0.450922,0.0
+2048,"Transport, power and water",Streets and local roads,2.557975,3.099685,0.173602,0.0
+2048,"Transport, power and water",Intercity and freight rail,0.0,0.0,0.0,0.0
+2048,"Transport, power and water",Urban rapid transit,0.0,0.0,0.0,0.0
+2048,"Transport, power and water",District utilities and sanitation,0.0,0.0,0.0,0.0
+2048,"Transport, power and water",Distributed solar,0.140922,0.05496,0.098645,0.0
+2048,"Transport, power and water",Captured gas electricity,0.017319,0.009907,0.009699,0.0
+2048,"Transport, power and water",Distribution loss reduction,0.032018,0.016649,0.019211,0.0
+2048,"Transport, power and water",Coastal desalination,0.023978,0.01091,0.015586,0.0
+2048,"Transport, power and water",Leak repair and water reuse,0.065826,0.059046,0.020406,0.0
+2048,Housing,"New homes, repairs and upgrades",15.132284,18.33689,1.026984,0.0
+2048,Other construction and venues,Other construction,7.047509,8.53998,0.478294,0.0
+2048,Other construction and venues,Community facilities,0.0,0.0,0.0,0.0
+2048,Domestic supply,Domestic expansion,395.911359,479.754613,26.869349,0.0
+2048,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2048,Domestic supply,Other local programmes,0.282165,0.238151,0.098972,0.0
+2048,Automation,Automation,5.442819,6.384137,0.531944,0.0
+2048,Export goods,Export production,0.0,0.0,0.0,0.0
+2048,Export services,Export services,62.795196,76.09351,4.261727,0.0
+2048,Asset renewal,Maintenance,269.254557,326.275347,18.273521,0.0
+2049,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2049,"Factory orders, tooling and upgrades",Supplier tooling,165.063054,200.024247,11.198249,0.0
+2049,"Factory orders, tooling and upgrades",Factory upgrades,116.366365,141.013351,7.894556,0.0
+2049,"Transport, power and water",Generation and grid stages,4.388889,5.21585,0.376697,0.0
+2049,"Transport, power and water",Streets and local roads,0.0,0.0,0.0,0.0
+2049,"Transport, power and water",Intercity and freight rail,0.0,0.0,0.0,0.0
+2049,"Transport, power and water",Urban rapid transit,0.0,0.0,0.0,0.0
+2049,"Transport, power and water",District utilities and sanitation,0.0,0.0,0.0,0.0
+2049,"Transport, power and water",Distributed solar,0.133601,0.052104,0.093521,0.0
+2049,"Transport, power and water",Captured gas electricity,0.020994,0.012009,0.011757,0.0
+2049,"Transport, power and water",Distribution loss reduction,0.028662,0.014904,0.017197,0.0
+2049,"Transport, power and water",Coastal desalination,0.021934,0.00998,0.014257,0.0
+2049,"Transport, power and water",Leak repair and water reuse,0.075144,0.067404,0.023295,0.0
+2049,Housing,"New homes, repairs and upgrades",6.372161,7.721818,0.432302,0.0
+2049,Other construction and venues,Other construction,5.615282,6.804627,0.380953,0.0
+2049,Other construction and venues,Community facilities,0.793726,0.961841,0.053848,0.0
+2049,Domestic supply,Domestic expansion,433.904167,525.807273,29.437035,0.0
+2049,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2049,Domestic supply,Other local programmes,0.290441,0.242608,0.103819,0.0
+2049,Automation,Automation,4.350893,5.105556,0.423543,0.0
+2049,Export goods,Export production,0.0,0.0,0.0,0.0
+2049,Export services,Export services,67.927183,82.314505,4.608333,0.0
+2049,Asset renewal,Maintenance,302.27574,366.299276,20.507066,0.0
+2050,"Factory orders, tooling and upgrades",Launch factories,0.0,0.0,0.0,0.0
+2050,"Factory orders, tooling and upgrades",Supplier tooling,176.48188,213.864486,11.970737,0.0
+2050,"Factory orders, tooling and upgrades",Factory upgrades,123.928094,150.178693,8.406022,0.0
+2050,"Transport, power and water",Generation and grid stages,3.339219,3.9684,0.286604,0.0
+2050,"Transport, power and water",Streets and local roads,0.0,0.0,0.0,0.0
+2050,"Transport, power and water",Intercity and freight rail,0.0,0.0,0.0,0.0
+2050,"Transport, power and water",Urban rapid transit,0.0,0.0,0.0,0.0
+2050,"Transport, power and water",District utilities and sanitation,0.0,0.0,0.0,0.0
+2050,"Transport, power and water",Distributed solar,0.129741,0.050599,0.090819,0.0
+2050,"Transport, power and water",Captured gas electricity,0.027666,0.015825,0.015493,0.0
+2050,"Transport, power and water",Distribution loss reduction,0.037449,0.019473,0.022469,0.0
+2050,"Transport, power and water",Coastal desalination,0.0287,0.013059,0.018655,0.0
+2050,"Transport, power and water",Leak repair and water reuse,0.064641,0.057983,0.020039,0.0
+2050,Housing,"New homes, repairs and upgrades",6.095862,7.387095,0.413481,0.0
+2050,Other construction and venues,Other construction,5.31327,6.438734,0.360398,0.0
+2050,Other construction and venues,Community facilities,0.769914,0.932998,0.052223,0.0
+2050,Domestic supply,Domestic expansion,464.975666,563.467376,31.539223,0.0
+2050,Domestic supply,Shortage response,0.0,0.0,0.0,0.0
+2050,Domestic supply,Other local programmes,0.265129,0.223046,0.093556,0.0
+2050,Automation,Automation,4.825218,5.660652,0.47087,0.0
+2050,Export goods,Export production,0.0,0.0,0.0,0.0
+2050,Export services,Export services,72.626288,88.010077,4.926229,0.0
+2050,Asset renewal,Maintenance,338.611136,410.336157,22.967938,0.0

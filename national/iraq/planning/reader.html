@@ -18,22 +18,37 @@ main{padding:20px 0 65px}.box,details{background:white;border:1px solid #d9dfd7;
 .ledger{padding:12px 0 0}.ledger div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid #dce3dc;padding:5px 0}.ledger div:last-child{background:#ebf4ee;padding:8px;font-weight:bold}.ledger b{white-space:nowrap}
 small{display:block}.bargrid{display:flex;align-items:stretch;gap:4px;height:154px;margin:18px 0 10px}.bargrid button{flex:1;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:end;align-items:center;border:none;background:#eef1eb;font-size:12px;color:#1c4545}.bargrid button[aria-pressed=true]{outline:3px solid #b56a2c;outline-offset:1px}.bargrid button:hover{background:#f2dfb3}.bargrid i{width:100%;background:#0b7267;display:block}.bargrid span{height:23px;background:#fff;width:100%}
 #regional td:first-child{min-width:155px}#regional td:nth-child(5),#regional td:last-child{white-space:normal;text-align:left;min-width:210px}#regional th:nth-child(n+5){text-align:left}
+#capital td:first-child{min-width:155px}#capital tr:last-child{font-weight:bold;background:#eaf3eb}#purpose{max-width:100%;min-width:0}
+#capital .track{height:5px;width:100%;background:#edf2f0;margin-top:5px}#capital .track i{display:block;height:100%;background:#0b7267}
 summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] summary{margin-bottom:12px}
 .caption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.tag{font-size:13px;background:#e5eee8;color:#174f47;padding:5px 9px;border-radius:4px}a{color:#0d645c}footer{padding:14px 0}#lines .scroll{max-height:64vh}#lines th{position:sticky;top:0}#lines td:first-child{min-width:190px}#lines td:last-child{min-width:200px;white-space:normal}.soft{background:#f9f4e5;padding:12px;border-radius:6px;color:#624c2e;font-size:14px}
 @media(max-width:920px){.numbers{grid-template-columns:repeat(2,1fr)}.split,.actions{grid-template-columns:1fr}header>div{display:block}.year{margin-top:14px}.bargrid{gap:2px}.bargrid button:nth-child(even) span{color:transparent}nav button{flex:1;padding:9px 4px}.box{padding:15px}}
 @media(max-width:560px){body{font-size:15px}.numbers,.actions{gap:8px}.numbers .box{padding:10px}.big{font-size:21px}.numbers small{font-size:12px}.bargrid span{font-size:10px}.bargrid button:nth-child(odd):not(:nth-child(4n + 1)) span{color:transparent}nav button{flex:1 0 45%;font-size:14px}h2{font-size:24px}.bargrid{height:115px}.ledger{font-size:14px}th,td{padding:7px}}
-#demand .bargrid b{display:flex;align-items:end;justify-content:center;width:100%;height:calc(100% - 23px);gap:1px}
-#demand .bargrid i{width:46%}#demand .bargrid i:first-child{background:#657e9e}
-#demand .key{display:inline-block;width:12px;height:12px;background:#657e9e;margin-right:5px}#demand .key.active{background:#0b7267;margin-left:14px}
-#demand .split>.box{min-width:0}#demand .tools select{min-width:0}#demand .tools{margin:10px 0}
+:is(#demand,#timing) .bargrid b{display:flex;align-items:end;justify-content:center;width:100%;height:calc(100% - 23px);gap:1px}
+:is(#demand,#timing) .bargrid i{width:46%}:is(#demand,#timing) .bargrid i:first-child{background:#657e9e}
+:is(#demand,#timing) .key{display:inline-block;width:12px;height:12px;background:#657e9e;margin-right:5px}:is(#demand,#timing) .key.active{background:#0b7267;margin-left:14px}
+:is(#demand,#timing) .split>.box{min-width:0}:is(#demand,#timing) .tools select{min-width:0}:is(#demand,#timing) .tools{margin:10px 0}
 </style>
 <header><div><section><div class="eyebrow">CYLINDER SEAL &nbsp; / &nbsp; IRAQ &nbsp; 2027 – 2050</div>
 <h1>Industry and everyday services</h1><p>Annual delivery plan · Proposed allocations at constant 2024 prices</p></section>
 <div class="year"><button id="prev" aria-label="Previous year">←</button><select id="year" aria-label="Budget year"></select><button id="next" aria-label="Next year">→</button></div></div></header>
-<nav><div><button data-tab="overview">Annual plan</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
+<nav><div><button data-tab="overview">Annual plan</button><button data-tab="timing">Investment timing</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
 <main>
 <div id="metrics" class="numbers" aria-live="polite"></div>
 <section id="overview">
+<div class="box">
+<div class="caption"><h2 id="capitalHeading">National investment</h2><select id="purpose" aria-label="Investment breakdown"><option value="">All capital by purpose</option></select></div>
+<p class="note">Choose a purpose to see its components. The dollar total combines Iraqi work at 1,300 IQD per dollar with imports. Loans cover part of the FX bill. Public services and technology upkeep appear separately below.</p>
+<div id="capital" aria-live="polite"></div>
+<button class="download" id="downloadCapital">Download all capital components for 24 years</button>
+</div>
+<div class="box">
+<div class="caption"><h2>When do the connections open?</h2><span class="tag" id="worksYear"></span></div>
+<p class="note">The annual plan uses coordinated orders. Spending pays for starts. Openings come from earlier orders. Grid capacity includes only new plant in service. The delay test adds two years to domestic projects. The oil test cuts the price by 20% from 2030.</p>
+<div id="worksComparison" aria-live="polite"></div>
+<p id="worksTiming" class="soft"></p>
+<button class="download" id="downloadWorks">Download five scenarios for all 24 years</button>
+</div>
 <div class="actions" id="actions"></div>
 <details><summary id="regionalSummary">Regional investment proposals</summary>
 <p class="note">Within the national invoices below, each proposal uses the smaller of a share and an annual limit. Figures use the same domestic and foreign proportions as the original invoice. A zero leaves earlier work in place. These estimates require local bids and signed orders.</p>
@@ -47,6 +62,32 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 <p class="note">Iraqi share of eligible machinery orders by value. Select a bar to explore that year.</p>
 <div class="bargrid" id="bars"></div><p id="parts"></p></div>
 <div class="caption"><button class="download" id="downloadAnnual">Download 24 annual budgets</button><details><summary>How to read these budgets</summary><p>The ten factory packages share the five national launch orders. The pilot cells fit inside the first year. Each package needs a priced bid, a site survey and a buyer agreement. Grid quotes and programme invoices are costed separately. Remaining machinery orders share the actual import bill in proportion to investment. Iraqi machines use 12% imported materials and 5% specialist parts in the model.</p><p>Project budgets and service delivery show different views of the same spending. Export businesses and local enterprises show receipts separately. The national model has no verified site-level bills of materials or tender prices.</p></details></div>
+</section>
+<section id="timing" hidden>
+<div class="box">
+<div class="caption"><h2>What changes when Iraq invests earlier?</h2><span class="tag" id="timingYear"></span></div>
+<p>Compare the same year under two schedules. Both request $250bn of factories with a $100bn equipment credit line. The earlier plan advances factory, network and automation bids, brings borrowing forward and opens export funding to manufacturers.</p>
+<div class="tools"><label for="schedule">Test</label><select id="schedule"></select>
+<label for="measure">Chart</label><select id="measure"></select></div>
+<p class="note" id="scenarioKey"></p>
+<div class="bargrid" id="timeline"></div>
+<p class="soft" id="timingDelta" aria-live="polite"></p>
+</div>
+<div class="split">
+<div class="box"><h2>Paid work and openings</h2><div id="openings"></div>
+<p class="note">Factory openings carry the original cost of paid orders. Road and rail lengths reflect completed work. Building an asset creates no automatic sale.</p></div>
+<div class="box"><h2>What residents receive</h2><div id="benefits"></div>
+<p class="note">Saved hours account for rework, supervision and technical support. The workload varies with output. Required hours can rise even when equipment does more of the work.</p></div>
+</div>
+<div class="box"><h2>Foreign currency and credit</h2><p class="note">Billions of 2024 dollars. Imports include capital. Loan draws pay machinery invoices. Interest and principal appear separately.</p><div id="timingCash"></div></div>
+<div class="box" id="earlyBudget"><h2>Earlier national orders by purpose</h2>
+<p class="note">The early plan splits capital into domestic digital IQD and imported parts or equipment. Loan draws are included in FX.</p>
+<div id="earlierTable"></div><button class="download" id="downloadEarly">Download all early capital components</button></div>
+<details><summary>What changes in each test?</summary>
+<p>Factory dates move a quarter of the final two bids two years earlier. Credit timing raises the borrowing trigger from six to ten months of protected imports. The household option releases up to 45% of discretionary expansion for deliveries until the first paid factory opens, then returns to 20%.</p>
+<p>The oil test cuts the price by 20% from 2030. The buyer test halves the potential customer pool. Slower automation uses more expensive machines with lower adoption and task coverage. Delays add two years to factories, domestic works and export plant. Costlier credit raises interest from 4% to 9%. Combined stress applies all five changes to both schedules.</p>
+</details>
+<button class="download" id="downloadTiming">Download all schedules and years</button>
 </section>
 <section id="lines" class="box" hidden><h2>Project and service invoices</h2><p class="note">Local payments in billions of digital IQD · Foreign payments in millions of USD. The loan is included in FX. Select a sector or search by project.</p>
 <div class="tools"><select aria-label="Sector" id="group"></select><input type="search" id="query" placeholder="Search a project or activity" aria-label="Search invoices"><button id="downloadLines">Download selection</button></div>
@@ -94,7 +135,7 @@ function csv(rows,name){
  a.href=URL.createObjectURL(new Blob([[line(fields),...rows.map(r=>line(fields.map(k=>r[k])))].join("\r\n")],{type:"text/csv;charset=utf-8"}));
  a.download="iraq-"+name+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 }
-let year="2027",tab="overview";
+let year="2027",tab=location.hash==="#timing"?"timing":"overview";
 for(const y of years)$("year").add(new Option(y,y));
 for(const y of years.slice(0,5))$("cohort").add(new Option("Ordered in "+y,y));
 $("group").add(new Option("All sectors",""));
@@ -124,13 +165,45 @@ const exportRows=()=>db["export-orders"].filter(a=>a.year===year);
 $("family").add(new Option("All families",""));
 for(const g of [...new Set(db["service-orders"].map(r=>r.family))].sort())$("family").add(new Option(g,g));
 const projectRows=()=>db.projects.filter(r=>r.year===year);
+const purposes=[...new Set(db.capital.map(r=>r.purpose))];
+for(const purpose of purposes)$("purpose").add(new Option(purpose,purpose));
+function capital(){
+ const selected=$("purpose").value;
+ const rows=db.capital.filter(r=>r.year===year&&(!selected||r.purpose===selected));
+ const key=selected?"component":"purpose";
+ const total=sum(rows,"cost_usd_bn");
+ const amounts=items=>["cost_usd_bn","local_iqd_tn","fx_usd_bn","loan_usd_bn"].map(k=>{
+  const v=sum(items,k);
+  return v>0&&v<0.1?(v<0.0005?"&lt;0.001":f(v,3)):num(v);
+ });
+ const body=[...new Set(rows.map(r=>r[key]))].map(name=>{
+  const items=rows.filter(r=>r[key]===name);
+  const pct=total?sum(items,"cost_usd_bn")*100/total:0;
+  const bar='<div class="track" aria-hidden="true"><i style="width:'+pct+'%"></i></div>';
+  return [esc(name)+bar,...amounts(items)];
+ });
+ body.push([selected?"Selected total":"All capital",...amounts(rows)]);
+ $("capitalHeading").textContent=year+" · National investment";
+ $("capital").innerHTML=table([selected?"Component":"Purpose","Total $bn","Local IQD tn","FX $bn","Of which loans $bn"],body);
+}
+function worksComparison(){
+ const rows=db.infrastructure.filter(r=>r.year===year);
+ const plan=rows.find(r=>r.case==="Coordinated orders");
+ $("worksYear").textContent=year;
+ $("worksComparison").innerHTML=table(
+  ["Allocation","Road + rail $bn","Road km opened","Rail km opened","Grid online GW","Housing gap m","Lowest FX $bn","Purchases / person $"],
+  rows.map(r=>[esc(r.case),num(+r.roads_bn + +r.rail_bn),num(r.roads_opened_km),num(r.rail_opened_km),num(r.grid_live_gw),num(r.home_gap/1e6),num(r.lowest_month_end_fx_bn),f(r.purchases_usd,0)])
+ );
+ const starts=(key,label)=>plan[key+"_due"]?f(plan[key+"_starts_km"],1)+" km of "+label+" due in "+plan[key+"_due"]:"no new "+label+" starts";
+ $("worksTiming").textContent="Under coordinated orders, this year’s programme includes "+starts("roads","roads")+" and "+starts("rail","rail")+". Site teams use "+f(plan.site_hours_m,1)+" million hours across the seven infrastructure categories.";
+}
 function regional(){
  const rows=projectRows();
  $("regionalSummary").textContent=year+" · "+rows.length+" regional proposals within the budget · $"+f(sum(rows,"cost_usd_m"))+"m";
  $("regional").innerHTML=table(["Project","Total $m","IQD bn","FX $m","Work and annual limit","Buyer and expansion test"],rows.map(r=>[
   "<b>"+esc(r.project)+"</b><small>"+esc(r.area)+"</small>"+(r.due_year?"<small>Due "+esc(r.due_year)+"</small>":""),
   num(r.cost_usd_m),num(r.local_iqd_bn),num(r.fx_usd_m),
-  esc(r.work)+"<small>"+esc(r.share_pct)+"% of "+esc(r.source)+", up to $"+esc(r.limit_usd_m)+"m</small>",
+  esc(r.work)+"<small>"+esc(r.share_pct)+"% of "+esc(r.source)+" ($"+f(r.source_usd_m)+"m nationally), up to $"+esc(r.limit_usd_m)+"m</small>",
   esc(r.buyer)+"<small>"+esc(r.release_test)+"</small>"
  ]));
 }
@@ -177,6 +250,67 @@ function demand(){
 }
 $("variant").onchange=demand;
 $("downloadDemand").onclick=()=>csv(demandRows($("variant").value),"resident-demand");
+const timingCases=[...new Set(db.timing.map(r=>r.case))];
+for(const name of timingCases){
+ if(name!=="Current"&&!name.startsWith("Current · "))$("schedule").add(new Option(name,name));
+}
+const measures={
+ capital_bn:"Capital paid · $bn",factory_opened_bn:"Factories opened · $bn",grid_online_gw:"Added grid in service · GW",
+ net_saved_pct:"Work hours saved · %",required_hours_bn:"Required hours · bn",covered_pct:"Living costs covered · %",
+ purchases_usd:"Annual purchases per person · $",closing_debt_bn:"Loan balance · $bn",unfilled_imports_bn:"Unfilled imports · $bn"
+};
+for(const [key,name] of Object.entries(measures))$("measure").add(new Option(name,key));
+$("measure").value="covered_pct";
+function timing(){
+ const name=$("schedule").value,key=$("measure").value;
+ const matched=name.includes(" · ")?"Current · "+name.split(" · ")[1]:"Current";
+ const select=label=>db.timing.filter(r=>r.case===label);
+ const base=select(matched),trial=select(name),i=years.indexOf(year),a=base[i],b=trial[i];
+ $("timingYear").textContent=year;
+ $("metrics").innerHTML=[
+  [year+" · Capital","$"+f(b.capital_bn)+"bn",f(b.capital_iqd_tn)+"tn IQD locally"],
+  ["Capital imports","$"+f(b.capital_fx_bn)+"bn","Includes $"+f(b.draw_bn)+"bn of loans"],
+  ["Living costs covered",f(b.covered_pct,1)+"%","Without wages or dividends"],
+  ["Purchases per person","$"+f(b.purchases_usd,0),"Annual · 2024 prices"]
+ ].map(([title,n,u])=>'<div class="box"><small>'+title+'</small><span class="big">'+n+'</span><small>'+u+'</small></div>').join("");
+ $("scenarioKey").innerHTML='<span class="key"></span>'+esc(matched)+'<span class="key active"></span>'+esc(name);
+ const peak=Math.max(0.01,...[...base,...trial].map(r=>+r[key]));
+ $("timeline").innerHTML=trial.map((r,j)=>{
+  const title=esc(r.year+" · "+measures[key]+" · Current "+f(base[j][key])+" · Selected "+f(r[key]));
+  return '<button data-year="'+r.year+'" title="'+title+'" aria-label="'+title+'" aria-pressed="'+(r.year===year)+'"><b>'+
+   [base[j],r].map(item=>'<i style="height:'+100*item[key]/peak+'%"></i>').join("")+'</b><span>'+r.year.slice(2)+'</span></button>';
+ }).join("");
+ $("timingDelta").textContent=year+" · "+measures[key]+" · Current "+f(a[key])+" · Selected "+f(b[key])+
+  " · Change "+(b[key]-a[key]>0?"+":"")+f(b[key]-a[key])+"  |  Purchases per person "+signed(b.purchases_usd-a.purchases_usd,0);
+ const pair=rows=>table(["Annual measure","Current","Selected"],rows.map(([label,field,d=2])=>[label,f(a[field],d),f(b[field],d)]));
+ $("openings").innerHTML=pair([
+  ["Factory orders · $bn","factory_orders_bn"],["Factories opened · $bn","factory_opened_bn"],
+  ["Iraqi machinery · $bn","iraqi_machinery_bn"],["Task equipment · $bn","task_capital_bn"],
+  ["Roads opened · km","roads_opened"],["Rail opened · km","rail_opened"],["Added grid online · GW","grid_online_gw"],
+  ["Goods export investment · $bn","export_goods_capital_bn"],["Service export investment · $bn","export_services_capital_bn"],
+  ["Goods sales abroad¹ · $bn","goods_sales_bn"],["Service sales abroad¹ · $bn","service_sales_bn"]
+ ])+'<small>¹ New product markets. Existing receipts and separate programme exports are outside these sales.</small>';
+ $("benefits").innerHTML=pair([
+  ["Monthly credit · IQD","monthly_iqd",0],["Living costs covered · %","covered_pct"],["Purchases per person · $","purchases_usd",0],
+  ["Home shortage · m","housing_gap_m"],["New homes · units","homes_opened",0],["Schools opened","schools_opened",0],
+  ["Home care visits · m hours","care_visits_m_hours"],["Tutoring · m hours","tutoring_m_hours"],
+  ["Hours saved · %","net_saved_pct"],["Hours required · bn","required_hours_bn"],["Paid work · m FTE","paid_fte_m"]
+ ]);
+ $("timingCash").innerHTML=pair([["Opening FX","opening_fx_bn"],["+ Net export earnings","net_export_fx_bn"],["+ Draws","draw_bn"],
+  ["− Imports for domestic use","domestic_imports_bn"],["− Interest","interest_bn"],["− Principal","principal_bn"],
+  ["Closing FX","closing_fx_bn"],["Debt left","closing_debt_bn"],["Lowest month-end FX","minimum_fx_bn"],["Unfilled imports","unfilled_imports_bn"]]);
+ $("earlyBudget").hidden=name!=="Front-loaded";
+ if(name==="Front-loaded"){
+  const subset=(data,purpose)=>data.filter(r=>r.year===year&&r.purpose===purpose);
+  $("earlierTable").innerHTML=table(["Sector","Current $bn","Earlier $bn","Earlier IQD tn","Earlier FX $bn","Loan $bn"],purposes.map(p=>{
+   const rows=subset(db["early-capital"],p);
+   return [esc(p),num(sum(subset(db.capital,p),"cost_usd_bn")),...["cost_usd_bn","local_iqd_tn","fx_usd_bn","loan_usd_bn"].map(k=>num(sum(rows,k)))];
+  }));
+ }
+}
+$("schedule").onchange=$("measure").onchange=timing;
+$("downloadTiming").onclick=()=>csv(db.timing,"timing");
+$("downloadEarly").onclick=()=>csv(db["early-capital"],"early-capital");
 function render(){
  const r=annual.find(a=>a.year===year);
  $("year").value=year;$("prev").disabled=year===years[0];$("next").disabled=year===years.at(-1);
@@ -184,6 +318,7 @@ function render(){
   b.setAttribute("aria-pressed",b.dataset.tab===tab);$(b.dataset.tab).hidden=b.dataset.tab!==tab;
  }
  if(tab==="demand"){demand();return}
+ if(tab==="timing"){timing();return}
  $("metrics").innerHTML=[
  [year+" · Local invoices",f(r.programme_iqd_tn)+"tn","Digital IQD"],
  ["Foreign invoices","$"+f(r.programme_fx_bn)+"bn","Programme FX"],
@@ -199,12 +334,14 @@ function render(){
  if(tab==="exports"){
   const rows=exportRows();
   $("downloadExports").disabled=!rows.length;
-  $("exportTable").innerHTML=rows.length?table(["Product","Capital IQD bn","Capital FX $m","Input FX $m","Selling FX $m","Collected $m","Net FX $m"],rows.map(a=>[esc(a.product)+'<small>'+esc(a.acceptance)+'</small>',...[a.investment_iqd_bn,a.investment_fx_usd_m,a.total_input_fx_usd_m,a.selling_fx_usd_m,a.sales_usd_m,a.retained_fx_usd_m].map(num)])):'<p class="soft">No new export product investment or collections this year. These orders start in 2029.</p>';
+  $("exportTable").innerHTML=rows.length?table(["Product","Capital IQD bn","Capital FX $m","Input FX $m","Selling FX $m","Collected $m","Net FX $m"],rows.map(a=>[esc(a.product)+'<small>'+esc(a.acceptance)+'</small>',...[a.investment_iqd_bn,a.investment_fx_usd_m,a.total_input_fx_usd_m,a.selling_fx_usd_m,a.sales_usd_m,a.retained_fx_usd_m].map(num)])):'<p class="soft">No new export product investment or collections this year. These orders start in 2028.</p>';
   return;
  }
  if(tab==="markets"){
   $("marketTable").innerHTML=table(["Enterprise","Site IQD bn","Site FX $m","Resident uses m","Household IQD bn","Public IQD bn","Visitors $m","Rights $m"],db["local-markets"].filter(a=>a.year===year).map(a=>[esc(a.activity),...[a.site_local_iqd_bn,a.site_fx_usd_m,a.resident_uses_m,a.household_sales_iqd_bn,a.public_purchases_iqd_bn,a.visitor_sales_usd_m,a.rights_usd_m].map(num)]));return;
  }
+ capital();
+ worksComparison();
  regional();
  $("actions").innerHTML=[["Industrial work",r.industry],["Infrastructure",r.works],["Services and enterprise",r.community],["Before the next order",r.customer_test]].map(([h,t],i)=>'<div class="box"><h3><b>0'+(i+1)+'</b>'+h+'</h3><p>'+esc(t)+'</p></div>').join("");
  $("budget").innerHTML=table(["Uses","IQD tn","FX $bn"],[["Capital","capital"],["Public provision","public"],["Technology upkeep","upkeep"],["Total","programme"]].map(([title,k])=>[title,num(r[k+"_iqd_tn"]),num(r[k+"_fx_bn"])]));
@@ -217,7 +354,7 @@ function render(){
 function choose(y){year=String(y);$("cohort").value=String(Math.min(Number(year),2031));render()}
 $("prev").onclick=()=>choose(+year-1);$("next").onclick=()=>choose(+year+1);
 $("year").onchange=()=>choose($("year").value);
-$("purchaseBars").onclick=$("bars").onclick=e=>{const b=e.target.closest("button");if(b)choose(b.dataset.year)};
+$("timeline").onclick=$("purchaseBars").onclick=$("bars").onclick=e=>{const b=e.target.closest("button");if(b)choose(b.dataset.year)};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 $("family").onchange=render;
 $("downloadService").onclick=()=>csv(serviceRows(),"services-"+year);
@@ -226,6 +363,9 @@ $("cohort").onchange=lots;$("query").oninput=invoices;$("group").onchange=invoic
 $("downloadLines").onclick=()=>csv(selected(),"projects-"+year);
 $("downloadLaunch").onclick=()=>csv(db["industrial-orders"].filter(r=>r.year===$("cohort").value),"orders-"+$("cohort").value);
 $("downloadProjects").onclick=()=>csv(projectRows(),"projects-by-area-"+year);
+$("purpose").onchange=capital;
+$("downloadCapital").onclick=()=>csv(db.capital,"capital");
+$("downloadWorks").onclick=()=>csv(db.infrastructure,"infrastructure");
 $("downloadAnnual").onclick=()=>csv(annual,"annual");
 $("downloadMarkets").onclick=()=>csv(db["local-markets"].filter(r=>r.year===year),"enterprises-"+year);
 render();

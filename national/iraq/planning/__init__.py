@@ -9,7 +9,7 @@ from pathlib import Path
 from engine import NATIONAL
 from engine.technology import energy
 
-from ..life import default_terms
+from ..life import advance_orders, default_terms
 from ..life.prosperity import PURPOSES
 from ..life.catalogue import PRODUCTS
 from ..life.productivity import terms
@@ -428,10 +428,16 @@ def reconcile_year(y, rows, opening, launch):
     return out
 
 
-def build(run):
-    """Use the public default. Custom policy runs need their own costed schedules."""
+def build(run, *, policy=None, transfer=0):
+    """Reconcile the package calendar to the matching credit and delivery schedule."""
     packages = records("launch.csv")
-    policy = default_terms()["policy"]
+    if policy is None:
+        policy = default_terms()["policy"]
+    if transfer:
+        columns = [str(y) for y in range(2027, 2032)]
+        for item in packages:
+            orders = advance_orders([float(item[k]) for k in columns], transfer)
+            item.update(zip(columns, orders, strict=True))
     years = {r["year"]: r for r in run["national"] if r["year"] in YEARS}
     if sorted(years) != list(YEARS):
         raise ValueError("Expected 2027–2050")

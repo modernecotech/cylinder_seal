@@ -17,6 +17,8 @@
       "housing_priority": 95
     },
     "task_profile": "near",
+    "civil_hours_per_m": 20000,
+    "utility_bids": true,
     "industry": {
       "start": 2027,
       "orders_bn": [

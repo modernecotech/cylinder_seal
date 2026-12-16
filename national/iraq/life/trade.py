@@ -237,7 +237,8 @@ class Trade:
             self.previous[k] = sold
         return flows
 
-    def invest(self, t, flows, funds, trial, coverage, *, net_priority=False, collection=1):
+    def invest(self, t, flows, funds, trial, coverage, *, net_priority=False, collection=1,
+               goods_share=0):
         p = self.p
         asks = {}
         score = {}
@@ -285,7 +286,18 @@ class Trade:
         paid = {k: x * limit / requested * proportional for k, x in asks.items()}
         if proportional < 1:
             left = limit * (1 - proportional)
-            for k in sorted(asks, key=score.get, reverse=True):
+            ranked = sorted(asks, key=score.get, reverse=True)
+            # A first pass for qualified manufacturing bids. Return any
+            # unclaimed amount to the common ranking in the same settlement.
+            if goods_share:
+                allocation = left * goods_share
+                for k in ranked:
+                    if self.products[k].get("factory"):
+                        part = min(allocation, left, asks[k] - paid[k])
+                        paid[k] += part
+                        allocation -= part
+                        left -= part
+            for k in ranked:
                 part = min(left, asks[k] - paid[k])
                 paid[k] += part
                 left -= part

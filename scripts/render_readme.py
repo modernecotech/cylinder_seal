@@ -423,7 +423,7 @@ def balances(rows):
         744,
         "FOREIGN CASH ACCOUNT    /    YEAR-END BALANCES AT 2024 PRICES",
         "Cash during construction and after repayment",
-        "Cash remains positive. Loan principal exceeds cash at the end of 2031 and 2032. The lower chart shows the full period in billions.",
+        "Cash remains positive. Loan principal exceeds cash at the end of each year from 2031 through 2033. The lower chart shows the full period in billions.",
     )
     f.key(60, 116, "Foreign cash", TEAL, "line")
     f.key(299, 116, "Outstanding loan principal", RUST, "dash")
@@ -436,7 +436,7 @@ def balances(rows):
     f.text(
         32,
         385,
-        "In 2031 and 2032 cash is positive but smaller than the principal still owed.",
+        "From 2031 to 2033 year-end cash is smaller than outstanding principal.",
         18,
         MUTED,
     )

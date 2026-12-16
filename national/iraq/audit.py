@@ -438,12 +438,31 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None):
     return due, experience
 
 
-def verify_allocation(row, annual, settings, policy):
+def verify_allocation(row, annual, settings, policy, months=None):
     """Reconstruct the investment offer from settled shortages and the dated plan."""
     shortage = _number(annual, "real_shortage_m") > 1e-6
     export = settings.exportFund
     if shortage and policy.get("shortage_export_share") is not None:
         export = policy["shortage_export_share"]
+    early = policy.get("front_load")
+    if early and int(row["year"]) <= early["through"]:
+        export = max(export, early["export_pct"])
+    if early and months is not None:
+        year = int(row["year"])
+        ramp = min(6, year - 2026)
+        if year <= 2032:
+            ramp += (3.5 - ramp) * early["advance"]
+        rate = (13.9 + (settings.invest - 13.9) * ramp / 6) / 100
+        for month in months:
+            equal("timed investment rate", _number(month, "investment_rate"), rate)
+        task_pct = max(settings.robot, early["task_pct"]) if year <= early["through"] else settings.robot
+        budget = _number(row, "investment_bn") - sum(
+            float(row.get(k + "_bn") or 0)
+            for k in ("qualification", "renewal_paid", "industrial_order", "programme_capital",
+                      "venture_capital", "city_equity")
+        )
+        if _number(row, "task_capital_bn") > max(0, budget) * task_pct / 100 + 1e-7:
+            raise ValueError("Task equipment exceeds early offer")
     works, priority = settings.buildShare, settings.priority
     plan = policy.get("works_plan")
     if plan and int(row["year"]) >= plan["from_year"]:
@@ -454,9 +473,20 @@ def verify_allocation(row, annual, settings, policy):
     equal("housing priority", _number(row, "housing_priority_pct"), priority)
     home = _number(row, "home_bn")
     exports = _number(row, "export_capital_bn")
-    if exports > (exports + home) * export / 100 + 1e-7:
+    paid = 0
+    if policy.get("civil_hours_per_m") is not None:
+        paid = _number(row, "network_paid_bn")
+        bid = _number(row, "network_bid_bn")
+        fill = _number(row, "network_fill")
+        if bid < 0 or not 0 <= fill <= 1 or paid > _number(row, "programmes_bn") + 1e-7:
+            raise ValueError("Unfunded infrastructure orders")
+        equal("paid infrastructure", paid, bid * fill)
+        ratio = settings.tooling / 100 * (1 if int(row["year"]) <= 2035 else 0.6)
+        equal("uncommitted domestic tooling", _number(row, "tooling_bn"), (home - paid) * ratio)
+    if exports > (exports + home - paid) * export / 100 + 1e-7:
         raise ValueError("Export projects exceed allocated funds")
-    if _number(row, "programmes_bn") > (home - _number(row, "tooling_bn")) * works / 100 + 1e-7:
+    ordinary = home - paid - _number(row, "tooling_bn")
+    if _number(row, "programmes_bn") - paid > ordinary * works / 100 + 1e-7:
         raise ValueError("Works exceed funds after supplier investment")
 
 
@@ -772,7 +802,10 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         annual("task_work_h") - annual("task_saved_h") + annual("task_support_h"),
         annual("required_work_h"),
     )
-    within(annual("task_setup_h"), annual("task_build_pool_h"), "unpaid installation")
+    site_hours = float(y.get("network_site_h") or 0)
+    within(site_hours, annual("task_build_pool_h"), "unfunded site labour")
+    within(annual("task_setup_h"), annual("task_build_pool_h") - site_hours, "unpaid installation")
+    within(float(y.get("grid_prior_bn") or 0), annual("grid_capital_bn"), "missed grid stage")
     equal(
         "machinery",
         annual("automation_bn"),
@@ -955,6 +988,7 @@ def audit(folder):
             r,
             plans[path, experiment],
             OPTIONS.get(experiment, {}).get("policy", {}),
+            history,
         )
         policy = OPTIONS.get(experiment, {}).get("policy", {})
         if policy.get("prosperity"):

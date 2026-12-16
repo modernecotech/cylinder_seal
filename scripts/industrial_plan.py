@@ -8,7 +8,9 @@ from string import Template
 
 from national_statements import annual_accounts, grid, value, replace_tables
 from render_readme import ROOT, table  # also locates the national package
+from investment_timing import publish_timing
 from iraq.life import compare, default_terms, replay
+from iraq.life.publish import OPTIONS, TESTS
 from iraq.planning import (
     HERE,
     RATE,
@@ -20,7 +22,14 @@ from iraq.planning import (
     service_register,
     export_register,
 )
-from iraq.planning.projects import SECTORS, project_register, service_accounts
+from iraq.planning.projects import (
+    FACTORIES,
+    NETWORKS,
+    SECTORS,
+    capital_register,
+    project_register,
+    service_accounts,
+)
 
 DOCS = ROOT / "docs"
 OUT = ROOT / "national/output/industrial-plan.html"
@@ -72,7 +81,7 @@ def annual_table(rows, headings, fields):
     )
 
 
-def guide(annual, lines, launch):
+def guide(annual, lines, launch, timing):
     budget = annual_table(
         annual,
         [
@@ -180,6 +189,7 @@ def guide(annual, lines, launch):
         [[g, *group_row(2027, g), *group_row(2033, g), *group_row(2050, g)] for g in sectors],
     )
     return Guide((HERE / "guide.md.in").read_text()).substitute(
+        timing=timing,
         budget=budget,
         supply=supply,
         calendar=calendar,
@@ -202,15 +212,23 @@ def rollout_tests(run, lots):
             terms["changes"]["orders"] = buyers
             case = run if not pilot and buyers == 100 else replay(**terms)
             years = case["national"][1:]
+            works = by_year(case["construction"])
             name = "Pilots only" if pilot else "Full launch"
             for year, y in zip(YEARS, years, strict=True):
                 same(year, y["year"], "Rollout year")
+                construction = fsum(r["investment_bn"] for r in works[year])
+                same(construction, y["programmes_bn"], "Construction orders")
+                links = fsum(
+                    r["investment_bn"] for r in works[year] if r["id"] in ("roads", "rail")
+                )
                 annual.append(
                     dict(
                         launch=name,
                         buyer_pool_pct=buyers,
                         year=year,
                         launch_paid_bn=y["industrial_order_bn"],
+                        construction_bn=construction,
+                        road_rail_bn=links,
                         draw_bn=y["bridge_draw_bn"],
                         min_month_end_fx_bn=y["minimum_fx_bn"],
                         closing_fx_bn=y["closing_fx_bn"],
@@ -234,6 +252,89 @@ def rollout_tests(run, lots):
     return annual, grid(
         ["Launch", "Buyer pool", "Paid", "Borrowed", "Lowest FX", "2028 per person",
          "2050 service sales", "2050 per person"], summary,
+    )
+
+
+def construction_comparison(tests):
+    """Compare orders under the two launch schedules with the same buyer pool."""
+    cases = {(r["year"], r["launch"]): r for r in tests if r["buyer_pool_pct"] == 100}
+    rows = []
+    for year in range(2027, 2032):
+        row = [year]
+        for name in ("Full launch", "Pilots only"):
+            r = cases[year, name]
+            row.extend([value(r["construction_bn"]), value(r["road_rail_bn"] * 1000)])
+        rows.append(row)
+    return grid(
+        ["Year", "Full launch · construction $bn", "Of which roads and rail $m",
+         "Pilots only · construction $bn", "Of which roads and rail $m"],
+        rows,
+    )
+
+
+def infrastructure_cases(run):
+    """Replay complete economies, including any costs to households and other investment."""
+    prior = "residualWorks"
+    policy = default_terms()["policy"]
+    cases = [
+        ("Earlier allocation", dict(changes=TESTS[prior][1], **OPTIONS[prior])),
+        ("Coordinated orders", None),
+        ("Twice the site hours", dict(policy=dict(civil_hours_per_m=2 * policy["civil_hours_per_m"]))),
+        ("Two extra years to build", dict(changes=dict(delay=2))),
+        ("Lower oil price", dict(future="oil-price")),
+    ]
+    rows, summary = [], []
+    for name, changes in cases:
+        if changes is None:
+            case = run
+        elif name == "Earlier allocation":
+            case = replay(**changes)
+        else:
+            terms = default_terms()
+            for key in ("changes", "policy"):
+                terms[key].update(changes.get(key, {}))
+            case = replay(**terms, future=changes.get("future", "reference"))
+        annual_accounts(case)
+        construction = by_year(case["construction"])
+        programme = by_year(case["programme_applications"])
+        years = []
+        for y in case["national"][1:]:
+            year = y["year"]
+            assets = {v["id"]: v for v in construction[year]}
+            sites = {v["id"]: v for v in programme[year]}
+            row = dict(
+                case=name, year=year, network_bid_bn=y.get("network_bid_bn"),
+                network_paid_bn=y.get("network_paid_bn"), site_hours_m=(
+                    y["network_site_h"] / 1e6 if "network_site_h" in y else None
+                ),
+                build_hours_m=y["task_build_pool_h"] / 1e6, setup_hours_m=y["task_setup_h"] / 1e6,
+                construction_bn=y["programmes_bn"], grid_bn=y["grid_capital_bn"],
+                grid_live_gw=y["grid_online_mw"] / 1000, grid_starts_gw=y["grid_started_mw"] / 1000,
+                utility_solar_m=sites["solar"]["delivered_m"], desalination_m=sites["desal"]["delivered_m"],
+                utility_solar_limit=sites["solar"]["limit"], desalination_limit=sites["desal"]["limit"],
+                home_gap=y["remaining_gap"], imports_unfilled_bn=y["denied_bn"],
+                lowest_month_end_fx_bn=y["minimum_fx_bn"], loan_draw_bn=y["bridge_draw_bn"],
+                purchases_usd=y["annual_household_use_per_resident_usd"], gdp_bn=y["annual_real_gdp_bn"],
+            )
+            for key in ("roads", "rail"):
+                asset = assets[key]
+                row.update({
+                    key + "_bn": asset["investment_bn"], key + "_starts_km": asset["starts"],
+                    key + "_due": asset["due_year"] if asset["starts"] else None,
+                    key + "_opened_km": asset["ready"],
+                })
+            years.append(row)
+        rows.extend(years)
+        summary.append([
+            name, value(fsum(r["roads_bn"] + r["rail_bn"] for r in years[:5])),
+            value(years[4]["grid_live_gw"]), value(years[4]["home_gap"] / 1e6),
+            value(min(r["lowest_month_end_fx_bn"] for r in years)),
+            value(fsum(r["imports_unfilled_bn"] for r in years)), value(years[-1]["purchases_usd"], 0),
+        ])
+    return rows, grid(
+        ["Simulation", "Roads + rail 2027–31 $bn", "Grid online 2031 GW",
+         "Housing gap 2031 m", "Lowest FX $bn", "Unfilled imports $bn", "2050 purchases per person $"],
+        summary,
     )
 
 
@@ -292,29 +393,94 @@ def service_markets(exports):
     ).replace("---: |\n", "--- |\n")
 
 
-def front_tables(annual, projects, launch, services):
+def capital_amount(v):
+    if 0 < v < 0.0005:
+        return "<0.001"
+    return value(v, 3 if v < 0.1 else 2)
+
+
+def investment_scale(capital, heading, key="purpose"):
+    """Show the opening year and launch period alongside the full horizon."""
+    rows = []
+    for name in [*dict.fromkeys(r[key] for r in capital), None]:
+        selected = [r for r in capital if name is None or r[key] == name]
+        first = [r for r in selected if r["year"] == YEARS.start]
+        launch = [r for r in selected if r["year"] <= 2031]
+        amounts = [
+            fsum(r["cost_usd_bn"] for r in first),
+            fsum(r["cost_usd_bn"] for r in launch),
+            fsum(r["local_iqd_tn"] for r in launch),
+            fsum(r["fx_usd_bn"] for r in launch),
+            fsum(r["cost_usd_bn"] for r in selected),
+        ]
+        rows.append([name or "**Total**", *map(capital_amount, amounts)])
+    return grid(
+        [heading, "2027 $bn", "2027–31 $bn", "2027–31 IQD tn", "2027–31 FX $bn", "2027–50 $bn"],
+        rows,
+    )
+
+
+def factory_budget(launch):
+    """Show the paid national order before the initial pilot within it."""
+    years = sorted(by_year(launch))
+
+    def amounts(lots):
+        orders = by_year(lots)
+        costs = [fsum(r["cost_usd_m"] for r in orders[y]) / 1000 for y in years]
+        pilots = fsum(r["pilot_usd_m"] for r in lots)
+        return [value(fsum(costs)), *map(value, costs), value(pilots, 0)]
+
+    rows = []
+    for p in launch:
+        if p["year"] == YEARS.start:
+            lots = [r for r in launch if r["code"] == p["code"]]
+            rows.append([p["package"] + " · " + p["candidate"], *amounts(lots)])
+    rows.append(["**All orders**", *amounts(launch)])
+    return grid(
+        ["Factory and proposed area", "2027–31 $bn", *(f"{y} $bn" for y in years), "Pilot $m"],
+        rows,
+    )
+
+
+def front_tables(annual, projects, launch, services, capital):
     """Keep the front page and reader tied to the same project register."""
-    years = by_year(projects)
+    national = by_year(capital)
     calendar = []
-    for a in annual:
-        row = [a["year"]]
-        for sector, field in zip(SECTORS, ("industry", "works", "community"), strict=True):
-            cost = fsum(r["cost_usd_m"] for r in years[a["year"]] if r["sector"] == sector)
-            row.append(f"**${value(cost)}m** {a[field]}")
-        calendar.append(row)
+    for a, s in zip(annual, services, strict=True):
+        year = a["year"]
+        industry, works = [
+            fsum(r["cost_usd_bn"] for r in national[year] if r["purpose"] == purpose)
+            for purpose in (FACTORIES, NETWORKS)
+        ]
+        calendar.append([
+            year,
+            f'**${value(industry)}bn** {a["industry"]}',
+            f'**${value(works)}bn** {a["works"]}',
+            f'**${value(s["contracts_usd_bn"])}bn** in public contracts '
+            f'and **${value(s["service_export_capital_usd_bn"])}bn** in export investment. '
+            + a["community"],
+        ])
+    years = by_year(projects)
+    regional = []
+    for year in YEARS:
+        costs = [
+            fsum(r["cost_usd_m"] for r in years[year] if r["sector"] == sector)
+            for sector in SECTORS
+        ]
+        regional.append([year, *map(value, costs), value(fsum(costs))])
     outputs = {
+        "national-scale": investment_scale(capital, "National capital"),
+        "network-scale": investment_scale(
+            [r for r in capital if r["purpose"] == NETWORKS], NETWORKS, "component"
+        ),
+        "regional-totals": grid(
+            ["Year", *(sector + " $m" for sector in SECTORS), "Total $m"], regional,
+        ),
         "delivery-calendar": grid(
-            ["Year", "Iraqi industry", "Roads, rail, power and water", "Services and research"],
+            ["Year", FACTORIES, NETWORKS, "Services and research"],
             calendar,
         ).replace("---:", "---"),
-        "launch-orders": grid(
-            ["Factory and proposed area", "Pilot $m", "2027", "2028", "2029", "2030", "2031"],
-            [
-                [p["package"] + " · " + p["candidate"], value(p["pilot_usd_m"], 0),
-                 *(value(lot["cost_usd_m"] / 1000) for lot in launch if lot["code"] == p["code"])]
-                for p in launch if p["year"] == YEARS.start
-            ],
-        ),
+        "launch-orders": factory_budget(launch),
         "tertiary-accounts": annual_table(
             services,
             ["Public contracts", "Households, IQD bn", "Export investment", "Sales",
@@ -380,10 +546,15 @@ def publication(run):
             **{k: v for k, v in c.items() if k != "year"},
         )
     projects = project_register(lines)
+    capital = capital_register(annual, lines)
     exports = export_register(run, lines)
     services = service_accounts(annual, lines, exports, activity)
     tests, scenarios = rollout_tests(run, launch)
+    infrastructure, comparison = infrastructure_cases(run)
+    timing_files, timing_tables, timing_calendar = publish_timing(run, capital)
     outputs = {
+        "data/iraq-infrastructure.csv": table(infrastructure),
+        "data/iraq-capital.csv": table(capital),
         "data/iraq-projects.csv": table(projects),
         "data/iraq-tertiary.csv": table(services),
         "data/iraq-rollout-tests.csv": table(tests),
@@ -393,13 +564,18 @@ def publication(run):
         "data/iraq-local-markets.csv": table(activity),
         "data/iraq-service-orders.csv": table(service_register(run)),
         "data/iraq-export-orders.csv": table(exports),
-        "iraq-industrial-plan.md": guide(annual, lines, launch),
+        "iraq-industrial-plan.md": guide(annual, lines, launch, timing_calendar),
     }
+    outputs.update(timing_files)
     # Use the same rounded CSV values in both the HTML and the published downloads.
     data = {
         k: list(csv.DictReader(outputs["data/iraq-" + k + ".csv"].splitlines()))
         for k in (
             "programme",
+            "capital",
+            "early-capital",
+            "timing",
+            "infrastructure",
             "projects",
             "invoices",
             "industrial-orders",
@@ -422,8 +598,11 @@ def publication(run):
              "Shared prosperity reference purchases")
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     html = (HERE / "reader.html").read_text().replace("__PLAN_DATA__", payload)
-    front = front_tables(annual, projects, launch, services)
+    front = front_tables(annual, projects, launch, services, capital)
+    front.update(timing_tables)
     front["rollout-tests"] = scenarios
+    front["works-ramp"] = construction_comparison(tests)
+    front["construction-cases"] = comparison
     front["service-markets"] = service_markets(exports)
     front["capital-uses"] = capital_table(annual, lines)
     front["industrial-plan"] = annual_table(

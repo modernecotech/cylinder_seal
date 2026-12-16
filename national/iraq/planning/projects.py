@@ -1,10 +1,84 @@
 """Proposed uses of existing Iraqi invoices. No additional sales, assets or credit."""
 
+from collections import defaultdict
 from math import fsum
 
 from . import YEARS, by_year, money, positive, records, same
 
 SECTORS = ("Industry", "Works", "Services")
+
+FACTORIES = "Factory orders, tooling and upgrades"
+NETWORKS = "Transport, power and water"
+NETWORK_LINES = {
+    ("Grid", ""): "Generation and grid stages",
+    ("Construction", "roads"): "Streets and local roads",
+    ("Construction", "rail"): "Intercity and freight rail",
+    ("Construction", "transit"): "Urban rapid transit",
+    ("Construction", "sanitation"): "District utilities and sanitation",
+    ("Local programmes", "solar"): "Distributed solar",
+    ("Local programmes", "gas"): "Captured gas electricity",
+    ("Local programmes", "grid"): "Distribution loss reduction",
+    ("Local programmes", "desal"): "Coastal desalination",
+    ("Local programmes", "water"): "Leak repair and water reuse",
+}
+
+
+def capital_register(annual, lines):
+    """Classify paid capital once, before any regional proposals are carved out."""
+    # Construction and local programmes each include some network invoices.
+    # Split these by source ID so the cost cannot appear in two national totals.
+    buckets = {
+        FACTORIES: ("Launch factories", "Supplier tooling", "Factory upgrades"),
+        NETWORKS: tuple(NETWORK_LINES.values()),
+        "Housing": ("New homes, repairs and upgrades",),
+        "Other construction and venues": ("Other construction", "Community facilities"),
+        "Domestic supply": ("Domestic expansion", "Shortage response", "Other local programmes"),
+        "Automation": ("Automation",),
+        "Export goods": ("Export production",),
+        "Export services": ("Export services",),
+        "Asset renewal": ("Maintenance",),
+    }
+    invoices = defaultdict(list)
+    for r in lines:
+        if r["account"] != "Capital":
+            continue
+        group, ref = r["group"], r["reference"]
+        if (group, ref) in NETWORK_LINES:
+            component = NETWORK_LINES[group, ref]
+        elif group == "Construction":
+            component = (
+                "New homes, repairs and upgrades"
+                if ref in ("homes", "repairs", "upgrades") else "Other construction"
+            )
+        elif group == "Local programmes":
+            component = "Other local programmes"
+        else:
+            component = group
+        invoices[r["year"], component].append(r)
+
+    result = []
+    for a in annual:
+        year = a["year"]
+        rows = []
+        for purpose, components in buckets.items():
+            for name in components:
+                items = invoices.pop((year, name), [])
+                rows.append(dict(
+                    year=year, purpose=purpose, component=name,
+                    cost_usd_bn=fsum(r["cost_usd_m"] for r in items) / 1000,
+                    local_iqd_tn=fsum(r["local_iqd_bn"] for r in items) / 1000,
+                    fx_usd_bn=fsum(r["fx_usd_m"] for r in items) / 1000,
+                    loan_usd_bn=fsum(r["loan_usd_m"] for r in items) / 1000,
+                ))
+        for field, source in [
+            ("local_iqd_tn", "capital_iqd_tn"), ("fx_usd_bn", "capital_fx_bn"),
+            ("loan_usd_bn", "loan_draw_bn"),
+        ]:
+            same(fsum(r[field] for r in rows), a[source], f"National {field} in {year}")
+        result.extend(rows)
+    if invoices:
+        raise ValueError(f"Unclassified capital invoices {list(invoices)}")
+    return result
 
 
 def project_register(lines, proposals=None):

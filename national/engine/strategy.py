@@ -19,6 +19,29 @@ def priorities(weights, previous):
     return {k: v / sum(adjustments.values()) for k, v in adjustments.items()}
 
 
+def utility_bids(weights, gaps, budget, catalogue, installed, water):
+    """Rebid inside the same capital budget using last year's physical gaps."""
+    if budget <= 0:
+        return weights
+    offers = {k: v * budget for k, v in weights.items()}
+    for k, shortage in gaps.items():
+        if not weights.get(k) or shortage <= 0:
+            continue
+        item = catalogue[k]
+        # Delivered water after plant downtime and pipe losses, or annual
+        # distributed generation in GWh per million USD of installed plant.
+        yield_per_m = (
+            desalination(item["units_m"], water)["desal"] if k == "desal" else -item["gwh_m"]
+        )
+        room = max(0, item["market_m"] - installed(k))
+        # Annualise the capacity needed to serve this gap over one asset
+        # lifetime. Keep ordinary renewals and the existing bid as alternatives.
+        additional = min(room, shortage / yield_per_m) / item["life_y"]
+        offers[k] = max(offers[k], additional)
+    total = sum(offers.values())
+    return {k: v / total for k, v in offers.items()}
+
+
 def desalination(service, spec):
     gross = service * spec["availability"] / 1e6
     intake = gross / spec["recovery"]
