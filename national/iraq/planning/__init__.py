@@ -9,7 +9,7 @@ from pathlib import Path
 from engine import NATIONAL
 from engine.technology import energy
 
-from ..life import advance_orders, default_terms
+from ..life import advance_orders, shared_terms
 from ..life.prosperity import PURPOSES
 from ..life.catalogue import PRODUCTS
 from ..life.productivity import terms
@@ -435,7 +435,7 @@ def build(run, *, policy=None, transfer=0):
     """Reconcile the package calendar to the matching credit and delivery schedule."""
     packages = records("launch.csv")
     if policy is None:
-        policy = default_terms()["policy"]
+        policy = shared_terms()["policy"]
     if transfer:
         columns = [str(y) for y in range(2027, 2032)]
         for item in packages:
@@ -520,7 +520,7 @@ def export_register(run, lines):
     """Connect capital budgets to collected sales, foreign inputs and selling fees."""
     capital = {(r["year"], r["project"]): r for r in lines if r["group"].startswith("Export ")}
     products = {p["name"]: p for p in PRODUCTS}
-    source = default_terms()["policy"]["sourcing"]
+    source = shared_terms()["policy"]["sourcing"]
     rows = []
     for t in run["trade"]:
         if t["year"] not in YEARS or not (t["investment_bn"] or t["sold_bn"]):

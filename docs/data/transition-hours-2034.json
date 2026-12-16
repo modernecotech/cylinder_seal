@@ -124,6 +124,9 @@
     "invoice_payroll": true,
     "remittance_lag": 0,
     "import_fallback": 0.85,
+    "demand_led": true,
+    "feedback": true,
+    "retained_payout": null,
     "take_up_from": 2034,
     "take_up": 0.2
   }

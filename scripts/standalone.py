@@ -38,10 +38,11 @@ with tempfile.TemporaryDirectory() as folder:
         raise SystemExit("missing automation or service delivery")
     if not run["domestic"]["grid_online_mw"]:
         raise SystemExit("missing commissioned grid")
+    copy2(national.parent/"docs/data/transition-terms.json",root/"basket.json")
     sourced = json.loads(subprocess.check_output(
-        cmd[:5]+["--economy","--terms","iraq/life/prosperity.json"],cwd=root))
+        cmd[:5]+["--economy","--terms","basket.json"],cwd=root))
     if run != sourced or not run["domestic"]["source_machines_bn"]:
-        raise SystemExit("default economy differs from shared prosperity")
+        raise SystemExit("default economy differs from Basket first")
     if not life["domestic"]["source_machines_bn"]:
         raise SystemExit("population override disabled domestic procurement")
     replay = json.loads(subprocess.check_output(

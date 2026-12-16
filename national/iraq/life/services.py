@@ -12,8 +12,11 @@ from .catalogue import check
 
 def validate_plan(plan):
     switches = {"fund_population", "cover_all", "payroll_only", "order_fx"}
-    require(isinstance(plan, dict) and plan.keys() == switches | {"capacity", "materials_kg", "care_share"},
+    require(isinstance(plan, dict) and plan.keys() - {"care_target"} == switches | {"capacity", "materials_kg", "care_share"},
             "service plan terms")
+    if "care_target" in plan:
+        check(plan["care_target"], "care target", 0, 1)
+        require(plan["care_target"] > 0, "care target must be positive")
     for key in switches:
         require(type(plan[key]) is bool, "service switch " + key)
     for key in ("capacity", "care_share"):
@@ -57,6 +60,7 @@ class PublicServices:
         plan = book.policy.service_plan
         if plan:
             p = p | dict(capacity=plan["capacity"], materials=plan["materials_kg"],
+                         care=plan.get("care_target", p["care"]),
                          payroll_only=plan["payroll_only"], care_budget=plan["care_share"],
                          cover_all=plan["cover_all"])
         tech = book.production

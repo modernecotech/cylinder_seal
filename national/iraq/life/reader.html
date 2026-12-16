@@ -226,7 +226,7 @@
 </main>
 <script>
   (() => {
-    const { paths, design, experiments, works, formats, products, atlas, links, programmes } = model.life;
+    const { comparison, columns, design, experiments, works, formats, products, atlas, links } = model.life;
     const path = $("populationCase"),
       test = $("economicCase"),
       year = $("lifeYear");
@@ -253,7 +253,11 @@
       "</tbody></table></div>";
     const make = (id, v) => ($(id).innerHTML = v);
     const i = () => +year.value - 2026;
-    const series = (k = path.value) => paths[k + "/" + test.value];
+    let selected;
+    const summary = (p,k,j) => Object.fromEntries(columns.map((name,n) =>
+      [name, comparison[p + "/" + k][j][n]]));
+    const series = (k = path.value) => k === path.value ? selected.series :
+      comparison[k + "/" + test.value].map((_,j) => ({annual:summary(k,test.value,j)}));
     const current = () => series()[i()];
     function plot(key, mult = 1) {
       const sets = [series(), series("medium")];
@@ -290,11 +294,17 @@
         '"/></svg>'
       );
     }
-    function draw() {
+    let ready = false;
+    async function draw() {
+      const key = path.value+"-"+test.value;
+      const rows = await nationalPart("detail-"+key);
+      if (key !== path.value+"-"+test.value) return;
+      selected = rows;
+      if (!ready) { ready=true; filter(); }
       const record = current(),
         y = record.annual,
         ref = series("medium")[i()].annual;
-      const m = programmes.find((r) => r.population_case === path.value && r.experiment === test.value && r.year === y.year);
+      const m = selected.programmes[i()-1];
       const input = design.paths[path.value],
         through = series().slice(1, i() + 1);
       const sumKey = (k) => billions(through.reduce((n, r) => n + r.annual[k] * factor(r.annual.year), 0));
@@ -444,11 +454,10 @@
         );
       }
       const effects = Object.entries(experiments).map(([key, scenario]) => {
-        const r = paths[path.value + "/" + key][i()].annual;
+        const r = summary(path.value,key,i());
         const select =
           '<button class="path" data-condition="' + key + '">' + esc(scenario.label) + "</button>";
-        const accounts = programmes.find((item) => item.population_case === path.value &&
-          item.experiment === key && item.year === y.year);
+        const accounts = r;
         return [
           select,
           iqd(accounts.guarantee_iqd), pct(accounts.covered),
@@ -811,7 +820,6 @@
     $("materialSearch").oninput = filter;
     $("materialChoice").onchange = material;
     $("productSearch").oninput = offers;
-    filter();
     draw();
   })();
 </script>

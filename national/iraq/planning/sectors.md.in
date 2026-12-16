@@ -1,0 +1,366 @@
+## Iraq’s economy on one page
+
+**Start with a household order.** A family buys date biscuits from an Iraqi bakery. A second order gives a mill and a date processor a reason to expand. The processor orders a sorter, a Mosul workshop makes fixtures, a software company trains the inspection system and a carrier leases refrigerated crates. A foreign bakery might later buy the filling, order a machine or license the process. Each sale needs its own buyer.
+
+| Question | What the Basket First simulation shows | Explore the plan |
+| --- | --- | --- |
+| What changes for my family? | Residents can afford the basic basket. In 2031 the model still shows a shortage of **{ramp_gap} million homes** and public services meet **{ramp_care}% of care needs**. | [Purchasing power and housing](#what-a-household-would-see) · [Care, learning and local services](#what-public-services-would-deliver) · [Sports, culture and leisure](#what-people-could-do-in-their-free-time) |
+| What could my business supply? | **{local_paid} of {local_count} local supply bids** attract investment by 2050. These include pumps, garments, software and food processing. | [Factories](#what-iraqi-factories-would-make) · [Everyday products](#everyday-products-for-iraqi-buyers) · [Farms and food](#farms-food-and-rural-industries) · [Materials and reuse](#where-the-inputs-could-come-from) · [Local tenders](#which-imports-iraqi-suppliers-could-replace) |
+| What does my area need before it can grow? | By 2031, **{ramp_schools} new schools** and **{ramp_beds} equipped hospital beds** open. Power and water shortages persist. | [How investment responds to shortages](#how-investment-responds-when-delivery-falls-short) · [Homes, schools and infrastructure](#homes-schools-and-infrastructure) · [Power and machines](#power-and-machinery-for-iraqi-production) · [AI and robotics](#where-ai-and-robotics-save-work) · [Visitor facilities](#how-to-serve-different-visitors) · [Regional proposals](#where-the-money-would-go) |
+| What could Iraq sell abroad? | **{goods_paid} goods categories** and **{services_paid} service categories** receive investment for exports by 2050. The rest remain proposals for that market. | [Manufactured goods](#manufactured-goods-for-international-buyers) · [Service businesses](#services-iraq-could-sell-abroad) · [A free city](#a-free-city-with-its-own-airport) |
+| How would Iraq pay for imported equipment? | Iraq borrows **${ramp_borrowed}bn** in 2027–31, pays **${interest}bn** in interest over the life of the loans and finishes repaying principal in **{final_payment}**. | [Investment and public spending](#what-the-plan-costs) · [Decisions by year](#what-to-check-before-expanding) · [Equipment loans](docs/transition-income.md) · [Alternative budgets](#which-plan-improves-everyday-life) |
+
+**How to read this guide.** From here through the review checklist, the figures come from one [Basket First simulation](docs/data/transition-terms.json) except for the labelled comparison of earlier rules. They illustrate possible purchases by households, government and firms. The product ranges, candidate locations and customer tests are proposals. Iraq has made no commitments through this study. A funded industry can support many products. The simulation prices the industry or contract, without assuming a separate factory or a guaranteed sale for each example.
+
+### What a household would see
+
+**What can a person rely on without a job?** The basic basket comes first. Extra orders depend on available production and the assumed appetite for new purchases. A household needs money of its own for wallet spending. In 2050 the basic basket accounts for **{basic_pct}%** of the full amount purchased. The annual figures below are per resident in constant 2024 US dollars.
+
+{source_table}
+
+[Follow household and producer balances by year](docs/data/iraq-household-sources.csv). Firms can return existing cash to residents when there is unsold Iraqi output ready for delivery. Existing orders, overdue basic payments, payroll and working loans take priority. The expected import bill must fit the foreign cash left after allowing for the next month of imports, outstanding equipment principal and overdue interest. The payment reaches households the following month and creates no new IQD. [See what determined each monthly payment](docs/data/iraq-feedback-monthly.csv).
+
+**What moves prices?** The largest monthly rise in this run is **{peak_change}%** in {peak_month}. Production uses {peak_use}% of available capacity and {peak_orders}% of funded ordinary orders go unfilled. The model records how each contributes to the next price alongside the assumed tendency for prices to move back towards their opening level. Firms make extra distributions from old cash in {release_count} months. In {fx_holds} months foreign commitments leave no room for an otherwise possible payment.
+
+**[Explore 38 household scenarios offline](docs/iraq-scenarios.html)** or [compare the stress tests](docs/transition-income.md#how-much-can-households-count-on) to see how demand, savings withdrawals and producer distributions change outcomes.
+
+Newly issued currency outstanding reaches **{end_stock} trillion nominal IQD** in 2050. A supplier redemption retires IQD. Releasing existing cash to families instead can raise orders, production, imports and prices. The model pools producers and does not establish individual firms’ liquidity or the inflation response of an actual currency system.
+
+#### Purchasing power and human development
+
+{people}
+
+Basic credit is the average monthly payment per resident at opening retail prices. Purchases include all sources of household spending in constant 2024 US dollars per person. The model measures paid hours per adult per year, including adults with no paid work. The Human Development Index (HDI) is a conditional estimate using the programme target of 18% of estimated care need.
+
+<details>
+<summary><strong>Can each household group cover the basket without a wage?</strong></summary>
+
+{groups}
+
+The first two amounts are monthly averages per person at opening prices. We compare each month’s requirement with that month’s basic credit alone. The final column counts months when some ordinary purchases failed, even if the basics cleared. A group average can conceal households whose individual needs went unmet.
+
+[Monthly statements for the four groups](docs/data/iraq-group-months.csv) · [Yearly allocations for 18 governorates](docs/data/iraq-regional-provision.csv)
+
+The geographic split uses opening population shares. The regional file gives the payment in millions of model dollars and the service budget in dollars per resident. The blank joint access field means we lack linked records showing which residents actually received housing, care, education and other services together.
+
+</details>
+
+**Check access as well as income.** The monthly basket clears in this run, yet the housing shortage grows in the opening years. Meeting a funded care order also leaves much of the estimated need for care unmet. Families would need to see waiting times, travel distance, accessibility, quality and out-of-pocket costs in their own neighbourhood.
+
+<details>
+<summary><strong>How ten kinds of household demand guide factory and service investment</strong></summary>
+
+{household}
+
+Each spending category also directs a share of qualifying household inputs to [specific suppliers](national/iraq/life/data/competition.json). Their orders compete for investment and have to fit installed capacity. Delivery experience enters later export quotes. The coefficients are assumptions about the inputs each category requires. The model cannot yet trace every individual product to a verified bill of materials.
+
+The two currency columns cover the full period. They combine the model’s response to unfilled household orders and the portion of general domestic expansion assigned by the next year’s supply mix. The last column is the targeted portion already included in those bills. It shows where orders prompted new tooling. These figures exclude the separate supplier bids below.
+
+</details>
+
+### What the plan costs
+
+![Annual capital purchases split between Iraqi work, the country’s own foreign cash and equipment loans](docs/diagrams/iraq-sector-capital.svg)
+
+{budget}
+
+**Read across a row.** The first two columns split the five-year cost into local digital dinars in trillions and foreign payments in billions of US dollars. At the accounting conversion of 1,300 IQD per dollar, 1.3 trillion IQD equals $1bn. The third column combines those two amounts. The last column covers the following 19 years. These are period totals at 2024 prices. Public services and the operating bill are separate from capital. Foreign loans finance part of the import bill and are already counted in it.
+
+**Why the later bill is so large.** The model assumes rapid gains from automation and a growing market for Iraqi exports. Those gains compound over 19 years. A planner should reprice each stage against measured output, actual electricity supply, signed orders and cash received before treating it as affordable. The zeroes for early export investment refer to dedicated export capacity. Iraqi factories already receive domestic orders in those years.
+
+Below, **IQD tn and FX $bn cover 2027–2050 unless the table specifies another period**. The model apportions shared machinery imports across ordinary investment orders. Each line therefore carries an estimate of foreign content. A supplier quotation would replace that estimate.
+
+[Annual invoices by project, source and currency](docs/data/iraq-sector-invoices.csv) · [Annual export bids and sales](docs/data/iraq-sector-exports.csv) · [Repayment schedule and cash risks](docs/transition-income.md) · [Replay this guide](scripts/sector_guide.py)
+
+<details>
+<summary><strong>Follow foreign cash through all 24 years, including interest and repayment, $bn</strong></summary>
+
+{cashflow}
+
+Net export receipts here include crude oil and deduct export inputs, oil costs and selling fees. Other imports cover households, equipment, public services and remaining operating costs. Opening cash plus net receipts and loan draws, less those imports, principal and interest, gives closing cash. The model keeps these balances separate from domestic IQD. Small differences reflect rounding.
+
+</details>
+
+### What Iraqi factories would make
+
+The opening programme buys productive equipment for ten groups of factories and workshops. These are proposed allocations of the settled **2027–2031** orders. Toolrooms, testing facilities and maintenance teams can serve several industries. A customer pays once for the finished line even if several firms helped build it.
+
+{plants}
+
+<details>
+<summary><strong>Who orders the first batch, what must pass inspection and which components use FX?</strong></summary>
+
+{acceptance}
+
+The loan column is part of the factory FX column above. It covers equipment finance over the five order years. Imported machinery may include specialist controllers and spare parts. An Iraqi workshop can take on those orders as it qualifies. The first batch must pass the buyer’s test before the proposed follow-on work has a market.
+
+</details>
+
+#### Everyday products for Iraqi buyers
+
+What would go into a newly occupied home, a classroom or a local shop? Start with products that buyers replace regularly or find expensive to repair. The following are **ideas for orders**. They have no separate budget in the model. Each buyer would compare a sample and a repair offer with the delivered import. The last column identifies items to price in FX if local suppliers cannot yet meet the specification.
+
+| Buyer and order | Products to put in the first batch | Work for Iraqi firms and reason to reorder | Possible imported inputs |
+| --- | --- | --- | --- |
+| Families and kitchen shops | Saucepans, baking trays, kettles, food storage tins and lunch boxes | Form metal, fit replaceable handles and lids, stock standard sizes and measure returns | Food-contact sheet, heating elements and thermostats |
+| New housing developments | Kitchen cabinets, shelving, fitted wardrobes, doors and window screens | Cut panels to common sizes, install by room and replace a damaged panel without replacing a unit | Certified board, hinges, runners and hardware |
+| Plumbers and housing managers | Sinks, toilets, taps, cisterns, shower fittings and drain covers | Cast and finish fittings, test for leaks and offer interchangeable repair kits to landlords | Valve cartridges, seals and specialist glazes |
+| Appliance shops and repairers | Refrigerators, compact freezers, washing machines, fans and evaporative coolers | Form cabinets, wind motors and assemble locally. Track power use, warranty calls and time to repair. | Compressors, bearings, sensors and electronic controls |
+| Electricians and utilities | Switch plates, sockets, LED lamps, distribution boxes and meter cabinets | Mould housings, assemble and test units, supply replacement modules and record failures | Copper, LED chips, drivers and certified protection devices |
+| Families, hotels and laundries | Mattresses, sheets, towels, curtains, rugs and washable covers | Cut foam and fabrics, quilt and sew standard sizes. Reorder against wash life and wear. | Fibre, dyes, foam inputs and loom parts |
+| Grocers and pharmacies | Bar soap, shampoo, washing powder, dish liquid and refill packs | Blend, fill and label batches, collect containers and compare cost per wash and repeat sales | Specialist ingredients, fragrances and dispensing pumps |
+| Parents, shops and care centres | Nappies, menstrual pads, tissues, toilet rolls and absorbent bed pads | Convert rolls, cut, seal and pack different sizes. Track comfort, complaints and stockouts. | Pulp, absorbent material and specialist nonwoven fabric |
+| Schools and bookshops | Exercise books, folders, pencils, rulers, backpacks, desks and stackable chairs | Print, bind, stitch and assemble furniture. Refit worn desks and refill stationery kits each term. | Paper grades, graphite cores, zips and fasteners |
+| Tailors, cooperatives and retailers | Everyday shirts, abayas, trousers, school uniforms, sandals and sports shoes | Grade patterns, cut and stitch locally, offer alterations and replace soles. Measure size returns. | Technical yarns, soles and sewing equipment |
+| Clinics and rehabilitation centres | Privacy screens, linen, bedside cabinets, adjustable tables, walking frames and ramps | Make frames, sew covers and fit aids with users. Record accessibility, cleaning time and parts availability. | Castors, certified tubing, height adjusters and specialist grips |
+| Bakeries, restaurants and corner shops | Display racks, bread trays, mixers, insulated boxes, scales and chillers | Fabricate frames and food-contact surfaces, calibrate scales and lease equipment with maintenance | Load cells, drive units and refrigeration parts |
+| Farmers and irrigation cooperatives | Seedling trays, shade mesh, drip lines, filters, small pumps and grading tables | Extrude tubing, assemble pumps and adapt graders. Compare water use, rejected produce and downtime. | Resins, filtration media, precision emitters and motor controls |
+| Bus depots and delivery fleets | Seats, interior panels, van shelving, bicycle racks, cargo boxes and replacement trim | Cut upholstery, bend sheet and refurbish interiors. Compare days off the road and parts lead times. | Certified fabrics, latches, bearings and specialist adhesives |
+| Workshops and building contractors | Workbenches, clamps, hand carts, ladders, fastener kits, tool cabinets and drill jigs | Bend and machine parts, certify loads, stock common spares and rent tools by the day | Tool steel, cutting inserts and precision gauges |
+| Libraries, clubs and creative studios | Bookcases, board games, sports nets, padded mats, portable stages and acoustic screens | Make modular furniture and equipment, print games and replace worn parts between seasons | Specialist foam, durable mesh, sound equipment and fittings |
+
+### Manufactured goods for international buyers
+
+**{goods_paid} of {goods_count} civilian goods categories receive dedicated export investment.** The catalogue also shows products that could serve Iraq or wait for a better offer. A domestic order for a pump, a garment or a controller gives the supplier a reference customer. Overseas sales require a separate bid.
+
+{goods}
+
+<details>
+<summary><strong>All {goods_count} goods markets by location, first investment, IQD, FX, sales and bid outcome</strong></summary>
+
+{goods_money}
+
+{bid_note}
+
+</details>
+
+### Farms, food and rural industries
+
+**Choose the crop and the buyer together.** For each district, measure water availability, water quality, soil condition, saleable yield and the journey to the buyer. Offer farmers shared cold rooms, packing equipment, testing and transport before asking them to carry the cost of another harvest. These product ideas draw on the resource inventory. They do not assume Iraq can grow every crop competitively in every district.
+
+| Starting point | First customers and products | Shared equipment and next business | Test before expanding |
+| --- | --- | --- | --- |
+| Dates and palm by-products | Bakers buy paste and syrup. Shops sell packed fruit, filled dates and gift boxes. | Graders, cold rooms and moulds support confectionery, packing machinery and dessert franchises. Evaluate fibre for boards. | Compare paid value per harvested tonne after rejects, cooling and seasonal storage. |
+| Wheat, barley and pulses | Mills and kitchens order flour, bulgur, lentils, chickpea flour and prepared meals. | Shared dryers and silos support mill maintenance, bakery equipment and branded pantry foods. | Measure storage loss, delivery cost, grain quality and output per unit of water. |
+| Rice and maize | Grocers test local rice varieties. Feed suppliers bid for maize. | Offer shared milling, drying and traceable grain lots. Assess husk recovery. | Compare water and delivered cost with imports before committing more land. |
+| Tomatoes, peppers, onions and greens | Markets and restaurants buy fresh produce, purées, sauces and frozen vegetables. | Greenhouse fittings, irrigation valves and reusable crates support produce logistics and equipment service. | Count saleable kilograms, cooling losses and water per crate across seasons. |
+| Grapes, citrus, pomegranates and other fruit | Shops and hotels buy juice, dried fruit, preserves and bakery fillings. | Shared presses, sorting cameras and bottling support flavour suppliers and chain cafés. | Verify repeat volumes outside the harvest peak and sale prices after spoilage. |
+| Olives, sesame, herbs and honey | Restaurants and grocers buy oils, tahini, spice blends, infusions and honey. | Develop small-batch presses, certified ingredient supply and regional food brands. | Test purity, origin, consistency and paid reorders by batch. |
+| Milk, meat, poultry and eggs | Dairies, food halls and caterers buy chilled milk, yoghurt, cheese, eggs and prepared foods. | Shared collection and refrigeration support equipment repair, packaging and distribution. | Verify inspection, traceability, temperature records and margins after feed and energy. |
+| Fish and aquaculture | Local kitchens and retailers buy iced, portioned and frozen fish. | Ice plants and insulated containers serve river transport and restaurant suppliers. | Check water demand, habitat impact, stock health and waste disposal before scaling. |
+| Wool, hides, cotton and other fibres | Tailors and furniture workshops buy yarn, felt, upholstery, leather goods and woven panels. | Build a design library, sample rooms, cutting tools and repair businesses. | Check usable fibre yield, wastewater, quality and the maker’s share of final sales. |
+| Prunings, straw, reeds and food residues | Nurseries and makers trial soil amendments, trays, mats and acoustic panels. | Collection routes can support material testing and specialist building products. | Reserve material needed for soil and habitat first. Price collection and processing against alternatives. |
+
+### Where the inputs could come from
+
+| Industrial chain | What Iraqi suppliers could deliver | Critical dependency to verify |
+| --- | --- | --- |
+| Silica, gypsum, clays and stone | Containers, windows, glazing, ceramics, tiles, plasterboard, sanitary ware and precast building systems | Independent grade and yield measurements, furnace energy, transport distance and waste management |
+| Steel and recovered metals | Sections, sheets, cable trays, cabinets, pipe fittings, fixtures, shelving and replacement parts | Separate scrap grades and certify each application. Import grades and specialist components that local mills cannot supply. |
+| Natural gas, energy and industrial heat | Reliable process power, industrial steam, cold storage, glass production and heat recovery | Compare delivered power and heat cost, outages, emissions, connection capacity and alternative uses of gas. |
+| Polymers, glass, paper and recovered packaging | Food containers, pipes, insulation, pallets, cartons, refill bottles and recycling services | Test material suitability, contact requirements, return rates and the cost of sorting and cleaning. |
+| Fertilisers and agricultural inputs | Crop-specific inputs, soil analysis, irrigation equipment and farm advisory services | Test soil response and water quality. Purchase missing nutrients abroad when the local option is unproven. |
+| Electronics, precision parts and advanced materials | Enclosures, boards, controls, instrument assembly, software, repairs and calibration | Keep a foreign supply plan for specialist chips, cells, sensors and certified parts until an Iraqi substitute qualifies. |
+
+The [{atlas_count}-entry resource inventory](national/iraq/life/data/Iraq_Resource_Atlas.csv) includes imported inputs and geological leads as well as production and recovery opportunities. A listing establishes neither a recoverable reserve nor a commercial output. The inventory earns no raw-export proceeds. Open any group for the specific input, possible local use and evidence still needed.
+
+{resources}
+
+### Which imports Iraqi suppliers could replace
+
+{domestic}
+
+The [input requirements](national/iraq/life/data/competition.json) map ten household uses to fifteen supplier bids. A larger clothing order can call for more garments, cutting tools and drives. Each order splits the existing household and equipment invoices among suppliers. Named lines compete for water, installed capacity and next year’s tooling. The previous year’s fulfilled local orders enter the cost comparison for the corresponding export product. The weights are illustrative spending shares. Verified material grades, yields and local production costs still require buyer and supplier records.
+
+The domestic test permits a qualified offer up to 20% above the rival’s modelled cost. Water availability, demand and remaining investment funds still affect selection. **Orders filled** measure delivered supply. **FX saved on orders** deducts imported materials and parts from the value of those orders. The cost of building the new capacity is shown separately. A dash means no investment in this run. A rejected offer can return with a better design or lower cost.
+
+### Homes, schools and infrastructure
+
+{works}
+
+Ready quantities count cumulative completions through each date. The two currency columns cover orders placed through 2050, including assets still being built at the end. A building can open before the service inside has enough staff, supplies or operating funds. Record the opening inspection and the first day of service separately.
+
+| System | What to contract together | How residents would judge delivery |
+| --- | --- | --- |
+| Homes and neighbourhoods | Serviced plots, utility connections, accessible units, kitchens, insulation, shaded paths, repair teams and transit access | Occupied, adequate homes, monthly bills, travel time and unresolved repairs |
+| Education and health | Classrooms, technical workshops, labs, school transport, equipped clinics, diagnostic facilities and referral links | School shifts, attendance, successful referrals and waiting time close to home |
+| Power and cooling | Generation, substations, network upgrades, storage, roof insulation, efficient motors and maintenance crews | Peak outages, summer room temperatures, repair times and lost factory hours |
+| Water and sanitation | Leak surveys, pipe renewal, metering, treatment, reuse networks and funded coastal discharge monitoring | Hours of reliable supply, water quality, reuse volumes, energy costs and service interruptions |
+| Freight and travel | Port terminals, rail sidings, inland depots, refrigerated logistics, buses, safe crossings and accessible stations | Travel time, freight damage, waiting time, transfer reliability and cost per delivered tonne |
+| Digital and industrial sites | Fibre, backup power, shared computing, machine shops, testing labs, serviced factory space and waste collection | Affordable access, uptime, turnaround for a prototype and the number of smaller firms actually served |
+
+<details>
+<summary><strong>Local works, maintenance, farm programmes and skills by first invoice</strong></summary>
+
+{programmes}
+
+These are the smaller programme invoices. They sit alongside the separate national grid and construction orders.
+
+</details>
+
+#### How investment responds when delivery falls short
+
+**What stopped the order?** Each year the model checks how many technicians, training places, laboratory hours and tonnes of freight capacity the funded work required. It compares those needs with the resources available at the next opening, including the effect of completed projects. It also accounts for apprentices already training. The scarcest input gets the first expansion proposal. The proposal stops where another input would hold up the work.
+
+**Would expanding help?** In 2032, more laboratory time could release an estimated **${lab_unlock}m** of work. Building and maintaining that capacity would cost **${lab_cost}m a year** over its assumed life. That justified a **${lab_bid}m** college proposal. Only **${lab_paid}m** could be delivered that year. The next decision uses actual capacity. Extra college bids stopped in 2039. Freight later became the bottleneck and **${port_unfilled}m** of core orders still went unfilled in 2050.
+
+**Did the extra spending help?** Across 2027–50, adding both programmes raises core work delivered by ${added_work}m compared with leaving both extra bids out. But it also leaves **{water_cost} million m³ more water** and **{power_cost} GWh more electricity** unserved. The model flags these losses for review. Before committing to the extra projects, planners should reprice their use of the same crews, equipment and lab time as the utility orders they would delay.
+
+<details>
+<summary><strong>Test college and port expansion separately</strong></summary>
+
+{support_table}
+
+Only the extra bids vary. Ordinary college and port orders, utility rules, financing terms and all other assumptions stay the same. The first five amounts sum annual flows over 2027–50. Core work includes renewals and excludes the extra payments. The final column is annual consumption in 2050. Higher investment spending by itself cannot establish a gain for households.
+
+[Compare each year with the same plan without extra bids](docs/data/iraq-capacity-review.csv). A review flag identifies years with less core work or more unserved water or electricity. The comparison uses information available after the run. The original spending decisions use only earlier observations and current resources.
+
+</details>
+
+<details>
+<summary><strong>Check each year’s diagnosis, extra investment and remaining shortfall in $ millions</strong></summary>
+
+{feedback_table}
+
+These figures cover the local programmes. The first column of money carries forward the previous year’s blocked core work. The final column measures the current year’s shortfall against its own orders. Additional college and customs work cannot generate its own future expansion requests. Extra payments are part of the investment bills below. A bid goes forward only when the estimated value of work it could release covers annualised capital and upkeep. That is a screening rule, with no guarantee of a social return.
+
+[Annual needs, available resources, decision and cash paid](docs/data/iraq-feedback.csv) · [All 13 programmes and their constraints](docs/data/iraq-programme-decisions.csv) · [Calculation and assumptions](national/SETTLEMENT.md#how-the-plan-responds-to-shortages)
+
+</details>
+
+<details>
+<summary><strong>What changes for residents when the rules change?</strong></summary>
+
+{comparison_table}
+
+Both cases reserve the basic basket first. The earlier case uses the former programme budgets, price limits, sales probabilities and a 2% monthly offer from retained producer cash. The new case uses observed shortages, competing investment bids and uncommitted output. The [replay](scripts/sector_guide.py) changes these rules together. It cannot attribute a change in purchases to one decision. The [separate distribution tests](docs/transition-income.md#what-if-producers-distribute-more-retained-cash) hold the other rules fixed.
+
+The new run produces more for export and leaves less water and electricity unserved. Annual purchases per person fall and most care needs still go unmet. A planner would need to investigate those outcomes before deciding that higher output benefits families.
+
+</details>
+
+#### How much solar and water capacity would Iraq buy?
+
+{utility_table}
+
+**How to read these figures.** These are national orders within the local programmes budget. Utility-scale generation, storage and grid connections have their own invoices. Need prices the entire measured gap. Bid shows the portion with funding after existing commitments. The paid amount also reflects technicians, laboratory time, equipment, port space, finance and training. [Every year’s bid, renewal, payment, constraint and commissioned quantity](docs/data/iraq-utility-orders.csv) can be checked against the [national invoices](docs/data/iraq-sector-invoices.csv).
+
+1. Measure the previous year’s unserved electricity and water. Deduct the contribution expected from newly completed grid stages at the operating grid’s measured yield. Price additional desalination against the modelled discharge allowance, then request leak repairs and reuse for the residual water gap. Include treatment electricity in the solar request.
+2. Bid for the whole measured gap. Equipment lifetimes determine replacements. The model reopens uncommitted investment after payroll, continuing services, debt and earlier rail commitments. If cash falls short, the model scales bids in proportion to their cost. Existing renewals have priority for scarce inputs.
+3. Check available crews, working capital, imports and equipment. Use prior automation performance to estimate remaining labour, prior shared testing contracts for lab capacity and paid training places for future crews. Verify site loads, grid integration, seasonal flows, coastal access, local distribution and environmental permissions before relying on a bid.
+
+The calculation uses national gaps as signals. A coastal plant cannot fix a shortage inland without a network. Actual delivery in 2050 still leaves **{water_gap} billion m³ of water** and **{power_gap} TWh of electricity** unserved. The annual volume of commissioned capacity can exceed the volume actually used.
+
+#### Where the money would go
+
+**Nineveh and Basra in 2028.** The geographic allocation gives Nineveh {nineveh_share}% of distributed solar, equivalent to **{nineveh_mw} MW**. The model puts all coastal desalination in Basra. Its **{basra_m3} million m³/year** of new nameplate capacity could deliver **{delivered_m3} million m³/year** after downtime and distribution losses, using **{energy_gwh} GWh/year** at the assumed utilisation. Commissioning, suitable water quality and a working distribution network are essential.
+
+<details>
+<summary><strong>18 proposed regional allocations from the Basket first invoices</strong></summary>
+
+{proposed_sites}
+
+The 2028 columns show how the same invoice divides into Iraqi work and imports. A zero means this invoice has no funding in that year. Solar and desalination use geographic weights. The other proposals assume shares of national orders. Science and technology include purchases of services. Those shares can become very large in later years. They require local evidence before approval. A failed site returns its share to the parent programme until it qualifies again.
+
+[Annual regional allocations and acceptance tests](docs/data/iraq-sector-sites.csv) · [Earlier Shared prosperity comparison](#regional-project-budgets)
+
+</details>
+
+#### Power and machinery for Iraqi production
+
+{capacity}
+
+The grid column counts additional capacity operating after retirements. Iraq starts with an existing electricity system. Machinery orders are annual purchases of ordinary equipment, excluding the separate factory launch packages. The Iraqi share is measured by order value, including imported inputs. The three FX columns show the remaining import bill for these orders. The last column measures the Iraqi-managed share of installed automation capacity.
+
+**Why keep a foreign cash budget?** Even when the Iraqi share of orders rises, the total volume of machinery can grow fast enough to increase imports of materials and specialist parts. Price those inputs before approving the next round of construction.
+
+**Can the utilities meet demand?** Check annual deliveries as well as new capacity. The power figures cover the year in terawatt-hours. The water figures cover all modelled uses, including agriculture, in billions of cubic metres.
+
+{shortages}
+
+A district considering a new irrigated crop or industrial park would need seasonal water and electricity measurements at the site, including the effect on existing users.
+
+### Where AI and robotics save work
+
+An Iraqi team could design a camera mount, assemble the controller, integrate imported components, train local technicians and service the finished line. A university laboratory could compare its published error rate with that of rival systems. A cooperative could hire the machine by the hour. Report who owns the equipment and software, which fees leave Iraq and who receives the savings.
+
+{automation}
+
+Capital costs cover the full period. The final four columns describe 2050. Hours are in millions and electricity is in gigawatt-hours. Gross hours represent the work before substitution. Use the model’s saved hours directly. Review is already part of the task calculation. Saved hours measure changes in workload. The number of people who choose to work depends on how those hours are shared.
+
+| Place to start | Work the system could take on | Responsibility retained by people |
+| --- | --- | --- |
+| Farms, workshops and depots | Scheduling irrigation, detecting defects, sorting produce, forecasting repairs and planning routes | Verify performance in local conditions, inspect exceptions and keep equipment operating |
+| Homes, schools and clinics | Booking visits, accessible communication, preparing lessons, translation and routine records | Offer human assistance, resolve mistakes, protect privacy and measure time with the person receiving care |
+| Small businesses and public offices | Reconcile invoices, compare quotes, prepare forms and flag missing information | Approve decisions, answer appeals and publish the time and cost saved for applicants |
+| Universities and design studios | Search archives, compare designs, simulate material choices and prepare language editions | Reproduce results, check sources and pay creators for the use of their work |
+
+### What public services would deliver
+
+{access}
+
+Learning and culture are public service hours per adult, using conventional contact times. Paid hours include adults with no paid work. The care column uses estimated need across the population. The data cannot tell us which households have a home, care, learning, mobility and leisure together. A filled service contract alone cannot answer that question.
+
+{contracts}
+
+These are payments for the named services. Other public spending includes salaries, training and wider provision. Families can use the order register below to see what providers delivered and where orders went unfilled. A small order book can conceal an unmet need.
+
+<details>
+<summary><strong>All {contract_count} contracts in 2050, including waiting volumes and paid and voluntary work</strong></summary>
+
+{delivery}
+
+Waiting is the gap between ordered and delivered units in this year. The last two columns show millions of hours. Do not add visits to courses, trips or square metres.
+
+</details>
+
+#### Shared laboratories, research, culture and the environment
+
+{partnerships}
+
+These producer contributions are included in the public services budget. The last column proposes evidence that residents and funding bodies could request. The model records the payment alone.
+
+### What people could do in their free time
+
+These {activity_count} proposals give residents a place to play, meet, create or study. A successful activity could also support local workshops, a show, a game or a new service. Its value to residents does not depend on an overseas sale.
+
+{activities}
+
+Here the venue budgets use **billions of IQD and millions of US dollars** across the full period. Uses are millions of resident visits or sessions in 2050. One person can attend many times. Venue investments are included in construction. Household sales, tourist spending and overseas rights already have their own accounts.
+
+### How to serve different visitors
+
+{routes}
+
+Trips and gross sales are annual 2050 results. Route investment sits inside tourism and hospitality. Overseas management fees belong to a separate business. A pilgrim attending a performance on a package tour generates one itinerary sale. A separately licensed broadcast can earn additional revenue.
+
+### Services Iraq could sell abroad
+
+**{services_paid} of {services_count} service categories receive dedicated export investment.** The first customer might be a foreign distributor, school, hotel operator, studio or engineering firm. A contract should identify the local team, the foreign fees it pays and what would prompt the customer to renew.
+
+{services}
+
+**How many customers?** For products with a quoted unit price the model compares the offer with its reference price when estimating renewals, winning new orders and deciding what capacity to build. The [export register](docs/data/iraq-sector-exports.csv) gives new and repeat paid unit equivalents where a price exists. These are implied volumes. A subscription count can include several contracts held by one customer. Destination-level buyer evidence remains outstanding.
+
+<details>
+<summary><strong>All {services_count} service markets by location, first investment, IQD, FX, sales and bid outcome</strong></summary>
+
+{services_money}
+
+{bid_note}
+
+</details>
+
+### What to check before expanding
+
+| When | Who brings the evidence | Decision |
+| --- | --- | --- |
+| 2027–28 | Municipalities, households, farm groups and buyers identify shortages. Engineers inspect idle sites and price connections. | Place pilot orders against signed requirements. Secure the foreign parts, maintenance plan, training and working cash. |
+| 2029–31 | Buyers inspect first production lots. Utilities report outages and water use. Workers and residents report hours, prices and access. | Expand a line that delivers reliably. Repair bottlenecks or reassign a stalled site. Check whether housing and care are keeping pace. |
+| 2032–35 | Suppliers present bids for local machinery and service exports. Finance teams show debt service, import bills and repeat customers. | Compare a domestic replacement with the delivered import. Retain access to specialist components while local firms learn. |
+| 2036–40 | Export teams report cash received after imported inputs and selling costs. Operators demonstrate uptime with fewer paid shifts. | Renew contracts, qualify new products and test reduced hours against missed essentials, public service gaps and foreign cash. |
+| 2041–50 | Residents, independent auditors and local authorities review assets, repairs, ecological effects, access and distribution. | Replace worn equipment, release shared facilities to new creators and publish the effect on real purchases, health, learning and free time. |
+
+[Back to the sector guide](#iraqs-economy-on-one-page) · [Basket First results](#covering-the-basket-from-january-2027) · [Reference investment calendar](#annual-investment-plan) · [Alternative financing](#when-should-iraq-borrow)
+
+**Comparing budgets.** The following sections use several other investment and payment rules. The detailed reference budgets use Shared prosperity unless labelled otherwise. Compare scenarios separately.

@@ -256,6 +256,9 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     )
                     trade.enable_visitors(settlement.visitors)
                 trade.visit_factor = settlement.case["visitors"] * trade.visitors.rule["demand_factor"]
+        if live and settlement.policy.demand_led:
+            trade.feedback = settlement.policy.feedback
+            trade.price_bids()
         if live and settlement.portfolio:
             for item in trade.products.values():
                 if item.get("source"):
@@ -418,6 +421,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             extra_experiences=y.get("experiences_bn", 0),
             repeat_booking_share=settlement.policy.repeat_booking_share if live else 0,
             issuer=settlement.issuer if live else None,
+            demand_led=bool(live and settlement.policy.demand_led),
         )
         if "partnership_bn" in y:
             civic += projects

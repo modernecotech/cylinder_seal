@@ -34,7 +34,7 @@ def cases():
         t["policy"].update(changes)
         yield name, t
     for name, changes in (
-        ("One-month oil lag", dict(remittance_lag=1)),
+        ("One-month oil lag", dict(remittance_lag=1, receipt_bridge=False)),
         ("No payroll netting", dict(invoice_payroll=False)),
         ("Zero optional family orders", dict(family_orders=0)),
         ("Withdrawals from 2027", dict(savings_from=2027)),
@@ -208,7 +208,7 @@ def main():
         if args.check:
             raise SystemExit(f"Stale comparison in {label}")
         path.write_text(contents)
-    print(f"{len(results)} complete, {len(failed)} blocked by protected imports, {len(timing)} timing tests")
+    print(f"{len(results)} complete, {len(failed)} blocked by funding shortfalls, {len(timing)} timing tests")
 
 
 if __name__ == "__main__":

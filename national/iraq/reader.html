@@ -46,6 +46,7 @@ summary{cursor:pointer;font-weight:600}svg{display:block;width:100%;margin:auto;
 <footer id="foot"></footer></main>
 <script>
 "use strict";
+__LOADER__
 const model=__RESULTS__;
 const $=id=>document.getElementById(id);
 const names={continuation:"Continuation",repair:"Repair first",domestic:"Domestic capability",export:"Export industries",integrated:"Integrated",education:"Education & culture",production:"Production & trade"};
@@ -66,7 +67,8 @@ function chart(path,ref,i){
  for(const [a,c] of [[ref,"#ba7136"],[path,"#12635f"]])svg+='<polyline stroke="'+c+'" fill="none" stroke-width="3" points="'+a.map((r,j)=>x(j)+","+y(r.low_real)).join(" ")+'"/>';
  return svg+'<circle r="5" cx="'+x(i)+'" cy="'+y(path[i].low_real)+'" fill="#12635f"/><text x="52" y="182">2027</text><text x="245" y="182">2039</text><text x="449" y="182">2050</text></svg>';
 }
-function update(){
+async function update(){
+ if(!model.runs.length) model.runs=await nationalPart("programmes");
  const [p,f,r,s]=["plan","future","rights","share"].map(k=>$(k).value),i=+$("year").value-2027;
  $("date").value=2027+i;
  const paths=model.runs.filter(a=>a.case[1]===f&&a.case[2]===r&&a.case[3]===+s);
@@ -117,7 +119,11 @@ function csv(){
 }
 $("download").onclick=()=>{const a=document.createElement("a");a.download="iraq-national-choices.csv";a.href=URL.createObjectURL(new Blob([csv()],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $("foot").textContent=model.runs.length+" national paths · "+model.runs.reduce((s,r)=>s+(r.years?.length||0),0)+" annual observations · Offline reader";
-document.querySelector("nav").addEventListener("input",update);update();
+document.querySelector("nav").addEventListener("input",update);
+$("iraqView").addEventListener("click",async ()=>{
+ await update();
+ $("foot").textContent=model.runs.length+" national paths · "+model.runs.reduce((s,r)=>s+(r.years?.length||0),0)+" annual observations · Offline reader";
+});
 </script>
 __EXPERIMENT__
 __LIFE__

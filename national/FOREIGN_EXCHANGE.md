@@ -20,7 +20,7 @@ The early schedule draws $72.43bn on the same $100bn line and pays $15.94bn in i
 
 ## Earlier construction and loan comparison
 
-Open **Imports & credit** in the national reader. Set the population to births falling by 1% annually. Select **Test bridge credit** and move the year from 2027 to 2033. This selects the earlier financing comparison shown below. The reader opens on [Plan 054](../docs/iraq-wellbeing.md). [Shared prosperity](iraq/life/prosperity.json) is the reference with earlier orders and shared producer earnings. [Iraqi suppliers with credit](SOURCING.md) retains the earlier schedule.
+Open **Imports & credit** in the national reader. Set the population to births falling by 1% annually. Select **Test bridge credit** and move the year from 2027 to 2033. This selects the earlier financing comparison shown below. The reader opens on [Basket first](../docs/transition-income.md). [Shared prosperity](iraq/life/prosperity.json) is the reference with earlier orders and shared producer earnings. [Iraqi suppliers with credit](SOURCING.md) retains the earlier schedule.
 
 Each construction comparison requests $50bn in real additional production lines annually from 2027 through 2031. The illustrative imported equipment share is 85%. Iraqi installation takes the remaining 15%. The example credit line is $100bn over the entire programme. It charges 4% annual real interest on outstanding principal. The examples below vary only the stated terms. All dollar values use constant 2024 prices.
 

@@ -286,6 +286,7 @@ footer{padding-top:24px}
 </main>
 <script id="totals" type="application/json">__SUMMARY__</script>
 <script>
+__LOADER__
 const $=id=>document.getElementById(id), data=JSON.parse($("totals").textContent);
 const path=$("populationCase"), choice=$("economicCase"), year=$("lifeYear");
 for(const [k,v] of Object.entries(data.demography))path.add(new Option(v,k));
@@ -372,7 +373,7 @@ function drawForeign(r){
  const weak=data.cases[key].future==="oil-price", local=data.cases[key].policy?.sourcing;
  const planned=data.procurement.includes(key), shared=data.cases[key].policy?.prosperity;
  const cashKey=shared?"sharedCash":planned?(local?"makeCash":"planCash"):weak?"oilBuild":"cashBuild";
- const loanKey=shared?data.default_case:planned?(local?"makeBuild":"planBuild"):terms?.line_bn?key:weak?"oilBridge":"hybrid";
+ const loanKey=shared?"sharedProsperity":planned?(local?"makeBuild":"planBuild"):terms?.line_bn?key:weak?"oilBridge":"hybrid";
  const example=planned||shared?key:"makeBuild",v=read(example),sourcing=data.cases[example].policy.sourcing;
  const share=k=>!sourcing?"Imported":v["source_"+k+"_orders_bn"]>1e-8?pct(v["source_"+k+"_bn"]/v["source_"+k+"_orders_bn"]):"No orders";
  $("procurementIntro").textContent=data.cases[example].label+" · "+year.value+". "+(sourcing?
@@ -410,7 +411,7 @@ function drawForeign(r){
   ["Imports denied without credit",bn(firstSum(cashKey,"denied_bn"))],["Imports denied with credit",bn(firstSum(loanKey,"denied_bn"))]
  ]);
  $("compareCredit").textContent="Compare construction and foreign cash · 2027 to "+year.value;
- $("creditCases").innerHTML=["autonomy",data.default_case,...data.industry].map(k=>{
+ $("creditCases").innerHTML=["autonomy",data.default_case,"sharedProsperity",...data.industry].map(k=>{
    const series=data.paths[path.value+"/"+k].slice(0,period),col=f=>series.map(v=>v[data.keys.indexOf(f)]);
    const sum=f=>col(f).reduce((x,y)=>x+y,0),on=k===key;
    const values=[...["industrial_order_bn","bridge_draw_bn","bridge_interest_bn"].map(f=>bn(sum(f))),bn(Math.min(...col("minimum_fx_bn"))),sum("empty_fx_months"),bn(sum("denied_bn")),bn(read(k).annual_real_gdp_bn)];
@@ -465,7 +466,7 @@ function drawDevelopment(r){
  ]);
 }
 function drawJourney(r){
- $("journey").innerHTML=[data.default_case,"higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
+ $("journey").innerHTML=[data.default_case,"sharedProsperity","higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
   const row=read(key), on=choice.value===key;
   const values=[usd(row.annual_household_use_per_resident_usd),usd(row.distribution_usd),bn(row.partnership_bn),bn(row.closing_fx_bn),bn(row.annual_real_gdp_bn)];
   return '<tr class="'+(on?'selected':'')+'"><td><button data-growth="'+key+'" aria-pressed="'+on+'">'+data.cases[key].label+'</button></td>'+values.map(v=>"<td>"+v+"</td>").join("")+'</tr>';
@@ -527,7 +528,11 @@ function drawGrowth(r){
 }
 $("productivity").onclick=e=>{if(e.target.dataset.growth){choice.value=e.target.dataset.growth;draw()}};
 $("families").onchange=serviceTable;
-function draw(){
+async function draw(){
+ const selected = path.value;
+ const populationData = await nationalPart("overview-"+selected);
+ if (path.value !== selected) return;
+ Object.assign(data, populationData);
  const r=read(), shortfall=r.living_gap_m*1.3e9/(12*r.population);
  $("date").value=year.value;
  drawJourney(r);

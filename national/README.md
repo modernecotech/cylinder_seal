@@ -4,6 +4,10 @@
 
 [Project and family example](../README.md) · [Monthly accounts and assumptions](SETTLEMENT.md) · [Production catalogues](ECONOMY.md) · [Prior studies](STUDIES.md)
 
+[Can families rely on the basket?](../docs/iraq-sustainability.md) · [Bridge terms and stress cases](../docs/data/iraq-security-cases.json) · [Monthly loans and repayments](../docs/data/iraq-security-months.csv)
+
+[How shortages trigger investment](SETTLEMENT.md#how-the-plan-responds-to-shortages) · [Yearly decisions](../docs/data/iraq-feedback.csv) · [Monthly cash and prices](../docs/data/iraq-feedback-monthly.csv)
+
 The national comparison measures a resident’s ability to meet essential needs and retain a personal allowance without earnings or dividends. It runs offline with Python 3.13 and the standard library. From the repository root, run
 
 ```sh
@@ -11,7 +15,7 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Both readers open on **Plan 054 · Iraqi technology, care and living standards**. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
+Open `national/output/iraq/index.html`. Both readers and the single-case command open on **Basket first**. Keep the generated `parts/` directory alongside the HTML files, including when copying the offline readers. Choose Plan 054 to revisit the previous care budget. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
 
 Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 89 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
@@ -20,6 +24,10 @@ Open `national/output/iraq/create.html` to explore **What Iraq can create next**
 ## Can the basket be covered from the start?
 
 Select **Basket first** or **First claim on Iraqi production** and set the year to 2027. Check months short, unfilled wallet orders, invoice payroll and the foreign equipment account against Plan 054. The [transition comparison](../docs/transition-income.md) tests earlier access to essentials alongside investment, take-up of private shifts and foreign borrowing.
+
+The [national sector guide](../README.md#iraqs-economy-on-one-page) follows Basket First from household orders through procurement and export receipts. Edit the [page template](iraq/planning/sectors.md.in) or [market proposals](iraq/planning/markets.csv), then run `python3 -B scripts/sector_guide.py` from the repository root. Run it with `--check` to verify the README tables, financing chart and annual invoice and export registers against a fresh settlement.
+
+Open the [scenario reader](../docs/iraq-scenarios.html) locally and move the investment year slider. For each feedback scenario, it shows the shortfall the model saw, the cost and potential benefit of expanding capacity, the extra work paid for and the new shortfall. Rebuild it with `python3 -B scripts/review_stresses.py`. The [method](SETTLEMENT.md#how-the-plan-responds-to-shortages) explains the inputs and limitations.
 
 ## Which budget improves everyday life?
 
@@ -42,11 +50,11 @@ print(last["managed_share"], last["hdi_income_only"], last["hdi_conditional"])
 
 ## Family income from Iraqi deliveries
 
-Select **Family income from additional Iraqi deliveries** under **Economic conditions**. Compare 2028, 2032, 2044 and 2050 with **Competitive exports and domestic self-sufficiency**. Both the [monthly wallet records](../docs/data/iraq-family-wallets.csv) and [annual comparison](../docs/data/iraq-family-income.csv) use the same national settlement. Run `python3 -B scripts/family_income.py --check` at the repository root to reproduce the [investment screen and demand tests](../docs/iraq-family-income.md). The single-case command and the dashboard export retain Shared prosperity as a reference.
+Select **Family income from additional Iraqi deliveries** under **Economic conditions**. Compare 2028, 2032, 2044 and 2050 with **Competitive exports and domestic self-sufficiency**. Both the [monthly wallet records](../docs/data/iraq-family-wallets.csv) and [annual comparison](../docs/data/iraq-family-income.csv) use the same national settlement. Run `python3 -B scripts/family_income.py --check` at the repository root to reproduce the [investment screen and demand tests](../docs/iraq-family-income.md). To replay Shared prosperity, use `--terms national/iraq/life/prosperity.json`.
 
 ## Plan annual production and services
 
-Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.
+Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. This workbook uses Shared prosperity for the earlier industrial comparisons. The [Basket first guide](../README.md#iraqs-economy-on-one-page) and [invoices](../docs/data/iraq-sector-invoices.csv) follow the opening case. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.
 
 Open **Visitor economy** in the same reader for the [tourism and export programme](../docs/iraq-visitor-economy.md). Choose a year, a route or a product. The two investment offers use the earlier construction calendar. The [full set of comparisons](../docs/data/iraq-service-comparison.csv) includes the current calendar and adverse conditions. The larger investment offer is also available as **Iraqi products, culture and visitor routes** in the national comparison. Its [assumptions](iraq/life/data/visitor_economy.json) cover destination limits, costs, selling effort and investment priority.
 
@@ -68,7 +76,7 @@ Open **Shared prosperity** in the annual reader to change the comparison and sel
 
 ## Compare domestic consumption with foreign cash
 
-Choose **Imports & credit** in the reader. The default follows the [full FX cash flow](../README.md#annual-fx-cash-flow) and [repayment schedule](../README.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.
+Choose **Imports & credit** in the reader. Select Shared prosperity to follow the [full FX cash flow](../README.md#annual-fx-cash-flow) and [repayment schedule](../README.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.
 
 Use **What can Iraqi suppliers make?** to compare [domestic machinery production](SOURCING.md) with buying the finished equipment abroad. Select a year and a population path to see how much still goes to raw materials, specialist parts and foreign selling costs. Each pair has the same automation planning rule and loan terms.
 
@@ -97,6 +105,8 @@ Open the HTML file to compare all 66 settings of the existing export allocation 
 
 ## Reproduce a path
 
+For Basket first, `python3 -B national --economy --protect-basics --out /tmp/iraq-protected` tests the proposed terms first. If they fall short it replays financing and spending alternatives. Inspect `security.json` for missed groups, public bills, repayment, exposure before new FX receipts, physical shortages and unknown joint access. The command fails if no completed offer sustains the basket and settles bills and bridge loans. Exposure alone is reported separately. The chosen inputs are in `terms.json`. Omit `--protect-basics` for an unchanged replay of the submitted terms.
+
 Use **Download selected terms** and pass the file to `--economy --terms`. Use a fresh directory for each export.
 
 ```sh
@@ -106,7 +116,7 @@ python3 -B national --population recent --plan production --future oil-price --o
 python3 -B national --economy --terms national/iraq/life/example.json
 ```
 
-The first command exports 288 monthly settlements for [Shared prosperity](iraq/life/prosperity.json). The [earlier supplier terms](iraq/life/sourcing.json) remain available for comparison. Supply [productivity.json](iraq/life/productivity.json) for automation and services alone. Supply [transition.json](iraq/life/transition.json) with `--terms` to replay the 100,000 IQD comparison. An explicit file replaces the opening assumptions. Other programme plans retain their own rules. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build records all ten categories in `household_orders.csv` and identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
+The first command exports 288 monthly settlements for [Basket first](../docs/data/transition-terms.json). The [earlier supplier terms](iraq/life/sourcing.json) remain available for comparison. Supply [productivity.json](iraq/life/productivity.json) for automation and services alone. Supply [transition.json](iraq/life/transition.json) with `--terms` to replay the 100,000 IQD comparison. An explicit file replaces the opening assumptions. Other programme plans retain their own rules. Read `uses.csv` for additional orders, available supply, settled issue and shortages in each category. Read `programme_statements.csv` for IQD per person, `programme_transactions.csv` for counterparties and `programme_monthly.csv` for issuer, Treasury, supply and external balances. Follow the totals to `national.csv` and `programme_annual.csv`. The full build records all ten categories in `household_orders.csv` and identifies each statement series in `settlements.csv` by population, experiment, year and month. Display inflation affects only the dollar views.
 
 ## Current checks and historical replay
 

@@ -14,7 +14,7 @@ from national_statements import annual_accounts, grid, replace_tables, schedules
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "national"))
 
-from iraq.life import DEFAULT_CASE, compare, default_terms, replay  # noqa: E402
+from iraq.life import SHARED_CASE, compare, shared_terms, replay  # noqa: E402
 from iraq.life.publish import OPTIONS, TESTS  # noqa: E402
 
 NAVY, MUTED, GRID = "#102f44", "#415e70", "#cddde1"
@@ -53,7 +53,7 @@ def supplier_finance(opening):
     variants = (
         ("sharedCash", "Available FX only", dict(line_bn=0)),
         ("makeShort", "Draw at shortfall", dict(cover_months=0)),
-        (DEFAULT_CASE, "Six months (default)", {}),
+        (SHARED_CASE, "Six months (default)", {}),
         ("makeYear", "Twelve months", dict(cover_months=12)),
         ("makeDear", "Six months, 9% rate", dict(rate=0.09)),
         ("makeOil", "Six months, lower oil price", {}),
@@ -61,11 +61,11 @@ def supplier_finance(opening):
     )
     rows, data = [], []
     for key, label, changes in variants:
-        terms = default_terms()
+        terms = shared_terms()
         terms["policy"]["industry"].update(changes)
         if key.startswith("makeOil"):
             terms["future"] = "oil-price"
-        run = opening if key == DEFAULT_CASE else replay(**terms)
+        run = opening if key == SHARED_CASE else replay(**terms)
         r = financing(key, run["national"][1:])
         data.append(r)
         rows.append(
@@ -186,18 +186,18 @@ def experiments():
         "oilBridge",
         "hybrid",
         "makeBuild",
-        DEFAULT_CASE,
+        SHARED_CASE,
     ):
         run = (
-            compare()
-            if key == DEFAULT_CASE
+            replay(**shared_terms())
+            if key == SHARED_CASE
             else compare(population="fall1", changes=TESTS[key][1], **OPTIONS[key])
         )
         if key == "makeBuild":
             previous = {y["year"]: y for y in run["national"][1:]}
         if key == "hybrid":
             baseline = {y["year"]: y for y in run["national"][1:]}
-        if key == DEFAULT_CASE:
+        if key == SHARED_CASE:
             opening = run
         years = run["national"]
         lines = []
@@ -226,7 +226,7 @@ def experiments():
                     delivered_services_bn="",
                 )
             lines.append(row)
-        if key != DEFAULT_CASE and (key.endswith("Build") or key in ("hybrid", "oilBridge")):
+        if key != SHARED_CASE and (key.endswith("Build") or key in ("hybrid", "oilBridge")):
             finance.append(financing(key, years[1:]))
         growth.extend(lines)
     # The city comparison retains its own matched no-city run.

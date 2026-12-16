@@ -11,7 +11,7 @@ from render_readme import ROOT, table  # also locates the national package
 from investment_timing import publish_timing
 from visitor_economy import publication as visitor_publication
 from competitive_investment import STANDARD, publication as competitive_publication
-from iraq.life import compare, default_terms, replay
+from iraq.life import shared_terms, replay
 from iraq.life.publish import OPTIONS, TESTS
 from iraq.planning import (
     HERE,
@@ -208,7 +208,7 @@ def rollout_tests(run, lots):
     annual, summary = [], []
     for pilot in (False, True):
         for buyers in (100, 50):
-            terms = default_terms()
+            terms = shared_terms()
             if pilot:
                 terms["policy"]["industry"]["orders_bn"] = [pilot_bn]
             terms["changes"]["orders"] = buyers
@@ -277,7 +277,7 @@ def construction_comparison(tests):
 def infrastructure_cases(run):
     """Replay complete economies, including any costs to households and other investment."""
     prior = "residualWorks"
-    policy = default_terms()["policy"]
+    policy = shared_terms()["policy"]
     cases = [
         ("Earlier allocation", dict(changes=TESTS[prior][1], **OPTIONS[prior])),
         ("Coordinated orders", None),
@@ -292,7 +292,7 @@ def infrastructure_cases(run):
         elif name == "Earlier allocation":
             case = replay(**changes)
         else:
-            terms = default_terms()
+            terms = shared_terms()
             for key in ("changes", "policy"):
                 terms[key].update(changes.get(key, {}))
             case = replay(**terms, future=changes.get("future", "reference"))
@@ -496,12 +496,12 @@ def front_tables(annual, projects, launch, services, capital):
         proposals = [r for r in years[YEARS.start] if r["sector"] == sector]
         outputs[key + "-sites"] = grid(
             ["Project and candidate area", "Iraqi work", "First buyers and test for expansion",
-             "Share and annual cap"],
+             "Share of paid orders"],
             [
                 [
                     f'**{p["project"]}** · {p["area"]}', p["work"],
                     f'{p["buyer"]}. {p["release_test"]}.',
-                    f'{p["share_pct"]}% of *{p["source"]}*, up to ${p["limit_usd_m"]}m',
+                    f'{float(p["share_pct"]):.4g}% of *{p["source"]}*',
                 ] for p in proposals
             ],
         ).replace("---:", "---")
@@ -641,7 +641,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    run = compare()
+    run = replay(**shared_terms())
     if table(annual_accounts(run)) != (DOCS / "data/iraq-domestic-and-fx.csv").read_text():
         raise SystemExit(
             "Refresh the front page with scripts/render_readme.py before building the plan"

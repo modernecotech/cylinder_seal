@@ -7,7 +7,7 @@ from math import fsum
 
 from national_statements import annual_accounts, grid, replace_tables, value
 from render_readme import ROOT, table
-from iraq.life import default_terms, replay
+from iraq.life import shared_terms, replay
 
 TERMS = ROOT / "national/iraq/life/resident_demand.json"
 CSV = ROOT / "docs/data/iraq-resident-demand.csv"
@@ -15,7 +15,7 @@ README = ROOT / "README.md"
 
 
 def scenarios():
-    base = default_terms()
+    base = shared_terms()
     full = json.loads(TERMS.read_text())
     staged = deepcopy(full)
     outward = staged["policy"].pop("outward")

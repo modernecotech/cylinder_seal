@@ -81,10 +81,21 @@ def capital_register(annual, lines):
     return result
 
 
-def project_register(lines, proposals=None):
-    """One distinct parent per proposal. A year without an invoice offers zero."""
+def project_register(lines, proposals=None, *, outcomes=None):
+    """Map (project, year) to pass/fail. Failure persists until requalification.
+
+    A changed acceptance test requires a fresh decision. The untested
+    schedule is a proposal only. Released orders stay with the parent.
+    """
+    from iraq import Data
+
+    baseline = records("projects.csv")
+    requirements = {r["project"]: r["release_test"] for r in baseline}
     if proposals is None:
-        proposals = records("projects.csv")
+        proposals = baseline
+    locations = {"Distributed PV": 100 * Data.independent(None).weights["solar"]["Nineveh"],
+                 "Coastal desalination": 100.0}
+    outcomes = {} if outcomes is None else outcomes
     parents = {}
     names = set()
     for p in proposals:
@@ -92,13 +103,18 @@ def project_register(lines, proposals=None):
         if (
             None in p or not all(p.values()) or p["sector"] not in SECTORS
             or p["project"] in names or key in parents
-            or not 0 < float(p["share_pct"]) <= 100
-            or not positive(float(p["limit_usd_m"]))
+            or (p["share_pct"] == "area" and p["source"] not in locations)
+            or (p["share_pct"] != "area" and not 0 < float(p["share_pct"]) <= 100)
         ):
             raise ValueError(f"Invalid or duplicate project allocation {key}")
         names.add(p["project"])
-        parents[key] = p
+        parents[key] = (p | {"share_pct": locations[p["source"]]}) if p["share_pct"] == "area" else p
 
+    if any(name not in names or year not in YEARS or type(result) is not bool
+           for (name, year), result in outcomes.items()):
+        raise ValueError("Invalid project outcome")
+    status = {p["project"]: "Proposed" if requirements.get(p["project"]) == p["release_test"]
+              else "Awaiting review" for p in proposals}
     invoices = {}
     accounts = {}
     for r in lines:
@@ -117,12 +133,17 @@ def project_register(lines, proposals=None):
         for key, p in parents.items():
             r = invoices.get((year, key), {})
             source = r.get("cost_usd_m", 0)
-            cost = min(source * float(p["share_pct"]) / 100, float(p["limit_usd_m"]))
+            name = p["project"]
+            if (name, year) in outcomes:
+                status[name] = "Accepted" if outcomes[name, year] else "Failed"
+            offered = source * float(p["share_pct"]) / 100
+            cost = offered if status[name] in ("Proposed", "Accepted") else 0
             fraction = cost / source if source else 0
             bills = money(cost, fraction * r.get("fx_usd_m", 0))
             same(bills["local_iqd_bn"], fraction * r.get("local_iqd_bn", 0), "Project IQD")
             rows.append(dict(
                 year=year, **p, account=accounts[key], source_usd_m=source,
+                status=status[name], released_usd_m=offered - cost,
                 **bills, remaining_usd_m=positive(source - cost),
                 due_year=r.get("due_year"), metric=r.get("metric", ""),
                 quantity=r["quantity"] * fraction if r.get("quantity") is not None else None,

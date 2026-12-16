@@ -45,7 +45,7 @@ const fs = require("node:fs");
       assert.equal(await p.locator("#regional tbody tr").count(),18);
       assert.match(await p.innerText("#regional"),/Erbil/);
       await p.selectOption("#year","2028");
-      assert.match(await p.innerText("#regionalSummary"),/281\.29/);
+      assert.match(await p.innerText("#regionalSummary"),/313\.25/);
       assert.match(await p.innerText("#worksComparison"),/Coordinated orders\s+1\.38/);
       assert.match(await p.innerText("#regional"),/Basra coast/);
       const projectFile=p.waitForEvent("download",{timeout:5000});

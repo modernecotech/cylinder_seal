@@ -88,6 +88,18 @@
       "products":["Medical travel","AI & software products","Licensing & industrial IP","Higher education & learning","Finance & insurance services","Professional & business services","Independent research & design labs","Standards, inspection & certification","Legal, translation & arbitration","Remote health services","Carbon, ecosystem & restoration services"]
     }
   ],
+  "recipes": [
+    {"Dates and cold storage": 3, "Protected vegetables": 4, "Pulses and flour": 3, "Irrigated rice": 2, "Pumps and irrigation controls": 2, "Food sorting and packing lines": 4, "Electrical drives and cooling": 1},
+    {"Insulating glass and interiors": 4, "Cooling and appliance repair": 1, "Pumps and irrigation controls": 2, "Electrical drives and cooling": 2, "Panel assembly and inverters": 1},
+    {"Locally designed garments": 1, "Electrical drives and cooling": 1, "Precision machine tools": 2},
+    {"Cooling and appliance repair": 3, "Insulating glass and interiors": 1, "Electrical drives and cooling": 4, "Panel assembly and inverters": 2, "Precision machine tools": 3, "Advanced processor fabrication": 1},
+    {"Locally designed garments": 1, "Cooling and appliance repair": 1, "Pumps and irrigation controls": 1, "Electrical drives and cooling": 1},
+    {"Cooling and appliance repair": 2, "Business software and support": 1, "Electrical drives and cooling": 2, "Precision machine tools": 2, "Advanced processor fabrication": 1},
+    {"Learning media in local languages": 3, "Business software and support": 1, "Pumps and irrigation controls": 1, "Electrical drives and cooling": 1, "Advanced processor fabrication": 1},
+    {"Business software and support": 3, "Learning media in local languages": 1, "Panel assembly and inverters": 1, "Advanced processor fabrication": 3},
+    {"Dates and cold storage": 1, "Protected vegetables": 1, "Learning media in local languages": 1, "Business software and support": 1, "Cooling and appliance repair": 1, "Food sorting and packing lines": 2, "Electrical drives and cooling": 1, "Panel assembly and inverters": 1, "Advanced processor fabrication": 1},
+    {"Business software and support": 1, "Cooling and appliance repair": 1, "Electrical drives and cooling": 1, "Precision machine tools": 1, "Advanced processor fabrication": 1}
+  ],
   "domestic": [
     ["Dates and cold storage","household",3,"Branded packaged food","Dates","Basra and Najaf",0.90,0.16],
     ["Protected vegetables","household",4,"Agricultural technology","Tomatoes, peppers, onions and other vegetables","Basra and Babil",1.02,0.34],

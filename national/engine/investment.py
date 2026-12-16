@@ -4,6 +4,7 @@ from collections import Counter
 from math import fsum
 
 import continuity
+from engine.feedback import capacities, observe
 from inputs.physical import recipe
 from inputs.transition import require
 
@@ -71,9 +72,6 @@ def invest(data, state, case, package, year, city):
         return sum(v["scale"] for v in live if v["id"] == k)
 
     # Only prior graduates and labs can help this year's investments.
-    graduates = sum(n for date, n in state["training"] if date <= year < date + 8)
-    labs = p["lab_hours"] + state["operating"]["college"] * 9
-    seats = p["apprentice_places"] + state["operating"]["college"] * 7
     remaining_fx = max(0, state["fx"] - p["reserve_floor_m"])
     fx_cap = rule["import_cap_m"] if rule else p["fx_cap_m"]
     credit_cap = rule["credit_cap_m"] if rule else p["credit_limit_m"]
@@ -94,22 +92,8 @@ def invest(data, state, case, package, year, city):
                 else 0
             ),
         )
-    limits = {
-        "technicians": max(
-            0,
-            p["technicians"]
-            + graduates
-            - city["rail_local_workshop_hours"] / 1600
-            - sum(v["jobs"] for v in live),
-        ),
-        "lab": labs,
-        "fx": remaining_fx,
-        "credit": max(0, bank_room),
-        "port": p["freight"]["import_capacity_t"]
-        + state["operating"]["customs"] * 15
-        + state.get("handled", 0) * p["extensions"]["hub_share"],
-        "seats": seats,
-    }
+    limits = capacities(data, state, year, live, city)
+    limits.update(fx=remaining_fx, credit=max(0, bank_room))
     # A selected crew reservation can trade off other installations against
     # skilled capacity for this year's shade orders. Unused slots stay idle.
     crew_hold = 0
@@ -128,14 +112,19 @@ def invest(data, state, case, package, year, city):
     renewal = Counter()
     need = Counter()
     weights = p["packages"][package]
-    if "national" in p:
+    if "feedback" in p:
+        asks = p["feedback"]["bids"]
+        total = fsum(asks.values())
+        weights = {k: v / total if total else 0 for k, v in asks.items()}
+        require(budget * share <= total + 1e-6, "orders exceeded the stated need")
+    elif "national" in p:
         from engine.strategy import priorities, utility_bids
 
         weights = priorities(weights, state.get("pressure"))
         if "utility_gaps" in p:
             weights = utility_bids(
                 weights, p["utility_gaps"], budget * share, data.industries, installed,
-                p["national"]["water"],
+                p["national"]["water"], expansion=p.get("utility_orders"),
             )
     for k, weight in weights.items():
         base = data.industries[k]
@@ -176,7 +165,7 @@ def invest(data, state, case, package, year, city):
             renewal[k] = min(state["fund"][k], expired_cost[k] * workshop)
         plans[k] = (price, freight, disposal)
         growth = state["performance"].get(k, 1)
-        if not case["funded"] and growth < 0.25:
+        if "feedback" not in p and not case["funded"] and growth < 0.25:
             requested = 0
         caps = {
             "request": (requested + renewal[k]) / price,
@@ -224,6 +213,20 @@ def invest(data, state, case, package, year, city):
                 * workshop
             )
             caps["request"] = (requested + renewal[k]) / price
+        if "utility_orders" in p:
+            # The same automated tasks already paid for in the national workload.
+            # Keep inspection hours and training places separate from crew time.
+            item["build_jobs_m"] *= 1 - p["build_relief"]
+            item["service_jobs_m"] *= 1 - p["operating_relief"]
+        if "feedback" in p or k in p.get("utility_orders", {}):
+            # The gap was already measured after installed supply. Do not
+            # apply the old market-size assumption a second time.
+            caps.pop("customer demand")
+            if k == "desal":
+                from engine.strategy import desalination
+                water = p["national"]["water"]
+                discharge = desalination(item["units_m"], water)["brine"]
+                caps["discharge permit"] = max(0, water["brine_limit_mm3"] / discharge - installed(k))
         if not requested and not renewal[k]:
             caps["prior performance or continuity floor"] = 0
         if (
@@ -291,6 +294,28 @@ def invest(data, state, case, package, year, city):
         growth_need = need["technicians"] - first["technicians"]
         fractions["technicians"] = max(0, after_renewal - reserve) / growth_need
     factor = min([1, *fractions.values()])
+    if "utility_orders" in p:
+        # Train extra apprentices in unused places at the existing college
+        # quote. These optional seats cannot hold up a qualified crew today.
+        used = extra = 0
+        slots = []
+        for x, bid, _, _, demand in bids:
+            q = protected[x["id"]] * initial + (bid - protected[x["id"]]) * factor
+            funded = plans[x["id"]][0] * p["training_share"] / share * data.industries["college"]["units_m"]
+            places = max(0, funded - demand["seats"])
+            used += q * demand["seats"]
+            extra += q * places
+            slots.append((demand, places))
+        available_seats = max(0, limits["seats"] - used)
+        if "feedback" in p:
+            # Count only work delayed for lack of crews. Already funded
+            # enrolments and graduates still in training cannot be ordered twice.
+            missing = max(0, need["technicians"] - limits["technicians"] - p["feedback"]["pending"])
+            entrants = missing / p["qualified_rate"] if p["qualified_rate"] else 0
+            available_seats = min(available_seats, max(0, entrants - used))
+        fill = min(1, available_seats / extra) if extra else 0
+        for demand, places in slots:
+            demand["seats"] += fill * places
     decisions = []
     totals = Counter()
     for x, bid, request, reason, demand in bids:
@@ -425,6 +450,9 @@ def invest(data, state, case, package, year, city):
             pet_t=q * x["feed"] * (x["id"] == "pet"),
             hdpe_t=q * x["feed"] * (x["id"] == "hdpe"),
         )
+    if "feedback" in p:
+
+        observe(p, state, bids, plans, decisions, limits, renewal)
     for k in need:
         require(sum(r[k] for r in decisions) <= limits[k] + 1e-6, k + " exhausted")
     if rule:

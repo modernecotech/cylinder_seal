@@ -1,6 +1,6 @@
 # What should Iraq gain from AI and robotics?
 
-This review describes the earlier technology plan. The national readers now start with [Plan 054 and the service procurement comparison](iraq-wellbeing.md). The figures below remain reproducible under **Iraqi AI, robotics and human development**.
+This review describes the earlier technology plan. Both national readers open on [Basket first](transition-income.md). [Plan 054](iraq-wellbeing.md) is the earlier service procurement comparison. The figures below remain reproducible under **Iraqi AI, robotics and human development**.
 
 A family should gain secure access to essentials, time to use as it chooses, good care and more opportunities to learn. Design and maintenance work should build Iraqi capabilities each time a machine is installed. The proposal tests both goals against the same equipment orders, payroll, household transactions, service contracts and foreign currency balances.
 

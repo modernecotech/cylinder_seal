@@ -31,7 +31,7 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 #foreignBids .scroll{max-height:380px}#foreignBids th{position:sticky;top:0}#competition td:first-child{min-width:185px}
 </style>
 <header><div><section><div class="eyebrow">CYLINDER SEAL &nbsp; / &nbsp; IRAQ &nbsp; 2027 – 2050</div>
-<h1>Industry and everyday services</h1><p>Annual delivery plan · Proposed allocations at constant 2024 prices</p></section>
+<h1>Industry and everyday services</h1><p>Shared prosperity comparison · Proposed allocations at constant 2024 prices</p></section>
 <div class="year"><button id="prev" aria-label="Previous year">←</button><select id="year" aria-label="Budget year"></select><button id="next" aria-label="Next year">→</button></div></div></header>
 <nav><div><button data-tab="overview">Annual plan</button><button data-tab="timing">Investment timing</button><button data-tab="visits">Visitor economy</button><button data-tab="competition">Competition</button><button data-tab="lines">Project budgets</button><button data-tab="launch">Factory orders</button><button data-tab="markets">Local enterprises</button><button data-tab="demand">Shared prosperity</button><button data-tab="services">Service delivery</button><button data-tab="exports">Export businesses</button></div></nav>
 <main>
@@ -52,7 +52,7 @@ summary{font-weight:700;cursor:pointer}details{padding:15px 18px}details[open] s
 </div>
 <div class="actions" id="actions"></div>
 <details><summary id="regionalSummary">Regional investment proposals</summary>
-<p class="note">Within the national invoices below, each proposal uses the smaller of a share and an annual limit. Figures use the same domestic and foreign proportions as the original invoice. A zero leaves earlier work in place. These estimates require local bids and signed orders.</p>
+<p class="note">Within the national invoices below, each proposal draws a share of actual orders. A failed proposal returns its share to the source. Figures use the same domestic and foreign proportions as the original invoice. A zero leaves earlier work in place. These estimates require local bids and signed orders.</p>
 <div id="regional"></div>
 <button class="download" id="downloadProjects">Download regional proposals</button></details>
 <div class="split">
@@ -255,10 +255,10 @@ function worksComparison(){
 function regional(){
  const rows=projectRows();
  $("regionalSummary").textContent=year+" · "+rows.length+" regional proposals within the budget · $"+f(sum(rows,"cost_usd_m"))+"m";
- $("regional").innerHTML=table(["Project","Total $m","IQD bn","FX $m","Work and annual limit","Buyer and expansion test"],rows.map(r=>[
+ $("regional").innerHTML=table(["Project","Total $m","IQD bn","FX $m","Work and status","Buyer and expansion test"],rows.map(r=>[
   "<b>"+esc(r.project)+"</b><small>"+esc(r.area)+"</small>"+(r.due_year?"<small>Due "+esc(r.due_year)+"</small>":""),
   num(r.cost_usd_m),num(r.local_iqd_bn),num(r.fx_usd_m),
-  esc(r.work)+"<small>"+esc(r.share_pct)+"% of "+esc(r.source)+" ($"+f(r.source_usd_m)+"m nationally), up to $"+esc(r.limit_usd_m)+"m</small>",
+  esc(r.work)+"<small>"+f(r.share_pct,2)+"% of "+esc(r.source)+" ($"+f(r.source_usd_m)+"m nationally) · "+esc(r.status)+"</small>",
   esc(r.buyer)+"<small>"+esc(r.release_test)+"</small>"
  ]));
 }

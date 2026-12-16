@@ -123,6 +123,9 @@
     "basket_first": true,
     "invoice_payroll": true,
     "remittance_lag": 0,
-    "import_fallback": 0.85
+    "import_fallback": 0.85,
+    "demand_led": true,
+    "feedback": true,
+    "retained_payout": null
   }
 }

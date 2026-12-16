@@ -1,0 +1,1417 @@
+year,product,decision,due_year,capital_bn,local_iqd_bn,fx_usd_m,sales_bn,repeat_bn,net_fx_bn,unit_price,paid_units,new_units,repeat_units
+2027,Robotics & automation,Above rival,2028,0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2027,Industrial machinery,Above rival,2028,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2027,"Cooling, drives & power electronics",Above rival,2028,0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2027,Photonics & industrial sensing,Above rival,2028,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2027,Branded packaged food,Above rival,2028,0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2027,Road vehicles & mobility,Above rival,2028,0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2027,Health products & devices,Above rival,2028,0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2027,Modular buildings & interiors,Above rival,2028,0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2027,Consumer brands & appliances,Above rival,2028,0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2027,Engineered components,Above rival,2028,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2027,Tourism & hospitality,Above rival,2030,0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2027,Medical travel,Above rival,2028,0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2027,AI & software products,Above rival,2028,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2027,Cloud platforms & simulation,Above rival,2028,0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2027,Engineering & architecture,Above rival,2028,0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2027,Licensing & industrial IP,Above rival,2028,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2027,Logistics & distribution,Above rival,2028,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2027,"Aviation, marine & industrial repair",Above rival,2028,0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2027,Higher education & learning,Above rival,2028,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2027,"Books, publishing & information",Above rival,2028,0,0,0,0.0,0.0,0.0,100,0.0,0.0,0.0
+2027,Finance & insurance services,Above rival,2028,0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2027,Professional & business services,Above rival,2028,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2027,Railways & rolling stock,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Batteries & storage packs,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Solar cells & panels,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Microchips & semiconductor packaging,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Printed circuits & electronic assemblies,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Clothing & footwear,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Textiles & technical fabrics,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Shipbuilding & marine equipment,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Civil aviation manufacturing,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Packaging & reusable containers,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Beauty, fragrances & personal care",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Jewellery, craft & luxury products",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Rebuilt industrial products,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Environmental technology,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Agricultural technology,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Scientific & laboratory instruments,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Assistive technology,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Toys, musical instruments & sports goods",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Specialty finished chemical products,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,International construction contracting,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Rail operations & lifecycle services,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Data centres & compute hosting,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,International telecommunications,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Commercial space launch services,Inactive,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Satellite services & Earth observation,Inactive,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Orbital research & space travel,Inactive,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Film, animation & television",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Music, visual arts & performance",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Games & interactive media,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,International sport & live events,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Independent research & design labs,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Standards, inspection & certification",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Legal, translation & arbitration",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,International retail & franchises,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Remote health services,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,"Carbon, ecosystem & restoration services",Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2027,Hospitality management exports,Above rival,2028,0,0,0,0.0,0.0,0.0,,,,
+2028,Robotics & automation,Above rival,2029,0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2028,Industrial machinery,Above rival,2029,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2028,"Cooling, drives & power electronics",Above rival,2029,0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2028,Photonics & industrial sensing,Above rival,2029,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2028,Branded packaged food,Above rival,2029,0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2028,Road vehicles & mobility,Above rival,2029,0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2028,Health products & devices,Above rival,2029,0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2028,Modular buildings & interiors,Above rival,2029,0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2028,Consumer brands & appliances,Above rival,2029,0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2028,Engineered components,Above rival,2029,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2028,Tourism & hospitality,Above rival,2031,0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2028,Medical travel,Above rival,2029,0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2028,AI & software products,Above rival,2029,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2028,Cloud platforms & simulation,Above rival,2029,0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2028,Engineering & architecture,Above rival,2029,0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2028,Licensing & industrial IP,Above rival,2029,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2028,Logistics & distribution,Above rival,2029,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2028,"Aviation, marine & industrial repair",Above rival,2029,0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2028,Higher education & learning,Above rival,2029,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2028,"Books, publishing & information",Above rival,2029,0,0,0,0.0,0.0,0.0,100,0.0,0.0,0.0
+2028,Finance & insurance services,Above rival,2029,0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2028,Professional & business services,Above rival,2029,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2028,Railways & rolling stock,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Batteries & storage packs,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Solar cells & panels,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Microchips & semiconductor packaging,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Printed circuits & electronic assemblies,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Clothing & footwear,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Textiles & technical fabrics,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Shipbuilding & marine equipment,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Civil aviation manufacturing,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Packaging & reusable containers,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Beauty, fragrances & personal care",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Jewellery, craft & luxury products",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Rebuilt industrial products,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Environmental technology,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Agricultural technology,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Scientific & laboratory instruments,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Assistive technology,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Toys, musical instruments & sports goods",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Specialty finished chemical products,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,International construction contracting,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Rail operations & lifecycle services,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Data centres & compute hosting,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,International telecommunications,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Commercial space launch services,Inactive,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Satellite services & Earth observation,Inactive,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Orbital research & space travel,Inactive,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Film, animation & television",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Music, visual arts & performance",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Games & interactive media,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,International sport & live events,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Independent research & design labs,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Standards, inspection & certification",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Legal, translation & arbitration",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,International retail & franchises,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Remote health services,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,"Carbon, ecosystem & restoration services",Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2028,Hospitality management exports,Above rival,2029,0,0,0,0.0,0.0,0.0,,,,
+2029,Robotics & automation,Above rival,2030,0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2029,Industrial machinery,Above rival,2030,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2029,"Cooling, drives & power electronics",Above rival,2030,0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2029,Photonics & industrial sensing,Above rival,2030,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2029,Branded packaged food,Above rival,2030,0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2029,Road vehicles & mobility,Above rival,2030,0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2029,Health products & devices,Above rival,2030,0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2029,Modular buildings & interiors,Above rival,2030,0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2029,Consumer brands & appliances,Above rival,2030,0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2029,Engineered components,Above rival,2030,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2029,Tourism & hospitality,Above rival,2032,0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2029,Medical travel,Above rival,2030,0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2029,AI & software products,Above rival,2030,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2029,Cloud platforms & simulation,Above rival,2030,0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2029,Engineering & architecture,Above rival,2030,0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2029,Licensing & industrial IP,Above rival,2030,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2029,Logistics & distribution,Above rival,2030,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2029,"Aviation, marine & industrial repair",Above rival,2030,0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2029,Higher education & learning,Above rival,2030,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2029,"Books, publishing & information",Above rival,2030,0,0,0,0.0,0.0,0.0,100,0.0,0.0,0.0
+2029,Finance & insurance services,Above rival,2030,0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2029,Professional & business services,Above rival,2030,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2029,Railways & rolling stock,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Batteries & storage packs,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Solar cells & panels,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Microchips & semiconductor packaging,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Printed circuits & electronic assemblies,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Clothing & footwear,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Textiles & technical fabrics,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Shipbuilding & marine equipment,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Civil aviation manufacturing,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Packaging & reusable containers,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Beauty, fragrances & personal care",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Jewellery, craft & luxury products",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Rebuilt industrial products,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Environmental technology,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Agricultural technology,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Scientific & laboratory instruments,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Assistive technology,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Toys, musical instruments & sports goods",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Specialty finished chemical products,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,International construction contracting,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Rail operations & lifecycle services,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Data centres & compute hosting,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,International telecommunications,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Commercial space launch services,Inactive,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Satellite services & Earth observation,Inactive,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Orbital research & space travel,Inactive,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Film, animation & television",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Music, visual arts & performance",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Games & interactive media,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,International sport & live events,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Independent research & design labs,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Standards, inspection & certification",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Legal, translation & arbitration",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,International retail & franchises,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Remote health services,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,"Carbon, ecosystem & restoration services",Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2029,Hospitality management exports,Above rival,2030,0,0,0,0.0,0.0,0.0,,,,
+2030,Robotics & automation,Above rival,2031,0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2030,Industrial machinery,Above rival,2031,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2030,"Cooling, drives & power electronics",Above rival,2031,0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2030,Photonics & industrial sensing,Above rival,2031,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2030,Branded packaged food,Above rival,2031,0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2030,Road vehicles & mobility,Above rival,2031,0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2030,Health products & devices,Above rival,2031,0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2030,Modular buildings & interiors,Above rival,2031,0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2030,Consumer brands & appliances,Above rival,2031,0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2030,Engineered components,Above rival,2031,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2030,Tourism & hospitality,Above rival,2033,0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2030,Medical travel,Above rival,2031,0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2030,AI & software products,Above rival,2031,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2030,Cloud platforms & simulation,Above rival,2031,0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2030,Engineering & architecture,Above rival,2031,0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2030,Licensing & industrial IP,Above rival,2031,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2030,Logistics & distribution,Above rival,2031,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2030,"Aviation, marine & industrial repair",Above rival,2031,0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2030,Higher education & learning,Above rival,2031,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2030,"Books, publishing & information",Above rival,2031,0,0,0,0.0,0.0,0.0,100,0.0,0.0,0.0
+2030,Finance & insurance services,Above rival,2031,0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2030,Professional & business services,Above rival,2031,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2030,Railways & rolling stock,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Batteries & storage packs,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Solar cells & panels,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Microchips & semiconductor packaging,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Printed circuits & electronic assemblies,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Clothing & footwear,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Textiles & technical fabrics,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Shipbuilding & marine equipment,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Civil aviation manufacturing,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Packaging & reusable containers,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Beauty, fragrances & personal care",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Jewellery, craft & luxury products",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Rebuilt industrial products,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Environmental technology,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Agricultural technology,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Scientific & laboratory instruments,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Assistive technology,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Toys, musical instruments & sports goods",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Specialty finished chemical products,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,International construction contracting,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Rail operations & lifecycle services,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Data centres & compute hosting,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,International telecommunications,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Commercial space launch services,Inactive,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Satellite services & Earth observation,Inactive,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Orbital research & space travel,Inactive,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Film, animation & television",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Music, visual arts & performance",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Games & interactive media,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,International sport & live events,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Independent research & design labs,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Standards, inspection & certification",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Legal, translation & arbitration",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,International retail & franchises,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Remote health services,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,"Carbon, ecosystem & restoration services",Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2030,Hospitality management exports,Above rival,2031,0,0,0,0.0,0.0,0.0,,,,
+2031,Robotics & automation,Above rival,2032,0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2031,Industrial machinery,Above rival,2032,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2031,"Cooling, drives & power electronics",Above rival,2032,0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2031,Photonics & industrial sensing,Above rival,2032,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2031,Branded packaged food,Above rival,2032,0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2031,Road vehicles & mobility,Above rival,2032,0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2031,Health products & devices,Above rival,2032,0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2031,Modular buildings & interiors,Above rival,2032,0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2031,Consumer brands & appliances,Above rival,2032,0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2031,Engineered components,Above rival,2032,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2031,Tourism & hospitality,Above rival,2034,0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2031,Medical travel,Above rival,2032,0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2031,AI & software products,Above rival,2032,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2031,Cloud platforms & simulation,Above rival,2032,0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2031,Engineering & architecture,Above rival,2032,0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2031,Licensing & industrial IP,Above rival,2032,0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2031,Logistics & distribution,Above rival,2032,0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2031,"Aviation, marine & industrial repair",Above rival,2032,0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2031,Higher education & learning,Above rival,2032,0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2031,"Books, publishing & information",Above rival,2032,0,0,0,0.0,0.0,0.0,100,0.0,0.0,0.0
+2031,Finance & insurance services,Above rival,2032,0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2031,Professional & business services,Above rival,2032,0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2031,Railways & rolling stock,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Batteries & storage packs,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Solar cells & panels,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Microchips & semiconductor packaging,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Printed circuits & electronic assemblies,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Clothing & footwear,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Textiles & technical fabrics,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Shipbuilding & marine equipment,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Civil aviation manufacturing,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Packaging & reusable containers,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Beauty, fragrances & personal care",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Jewellery, craft & luxury products",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Rebuilt industrial products,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Environmental technology,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Agricultural technology,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Scientific & laboratory instruments,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Assistive technology,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Toys, musical instruments & sports goods",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Specialty finished chemical products,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,International construction contracting,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Rail operations & lifecycle services,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Data centres & compute hosting,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,International telecommunications,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Commercial space launch services,Inactive,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Satellite services & Earth observation,Inactive,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Orbital research & space travel,Inactive,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Film, animation & television",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Music, visual arts & performance",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Games & interactive media,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,International sport & live events,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Independent research & design labs,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Standards, inspection & certification",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Legal, translation & arbitration",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,International retail & franchises,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Remote health services,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,"Carbon, ecosystem & restoration services",Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2031,Hospitality management exports,Above rival,2032,0,0,0,0.0,0.0,0.0,,,,
+2032,Robotics & automation,Above rival,2033,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2032,Industrial machinery,Above rival,2033,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2032,"Cooling, drives & power electronics",Above rival,2033,0.0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2032,Photonics & industrial sensing,Above rival,2033,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2032,Branded packaged food,Above rival,2033,0.0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2032,Road vehicles & mobility,Above rival,2033,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2032,Health products & devices,Above rival,2033,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2032,Modular buildings & interiors,Above rival,2033,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2032,Consumer brands & appliances,Above rival,2033,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2032,Engineered components,Above rival,2033,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2032,Tourism & hospitality,Above rival,2035,0.0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2032,Medical travel,Above rival,2033,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2032,AI & software products,Funded,2033,3.923569,4155.080725,727.352754,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2032,Cloud platforms & simulation,Above rival,2033,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2032,Engineering & architecture,Above rival,2033,0.0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2032,Licensing & industrial IP,Above rival,2033,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2032,Logistics & distribution,Above rival,2033,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2032,"Aviation, marine & industrial repair",Above rival,2033,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2032,Higher education & learning,Above rival,2033,0.0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2032,"Books, publishing & information",Funded,2033,1.364717,1445.243057,252.99184,0.0,0.0,0.0,100,0.0,0.0,0.0
+2032,Finance & insurance services,Above rival,2033,0.0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2032,Professional & business services,Above rival,2033,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2032,Railways & rolling stock,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Batteries & storage packs,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Solar cells & panels,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Microchips & semiconductor packaging,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Printed circuits & electronic assemblies,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Clothing & footwear,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Textiles & technical fabrics,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Shipbuilding & marine equipment,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Civil aviation manufacturing,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Packaging & reusable containers,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Beauty, fragrances & personal care",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Jewellery, craft & luxury products",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Rebuilt industrial products,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Environmental technology,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Agricultural technology,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Scientific & laboratory instruments,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Assistive technology,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Toys, musical instruments & sports goods",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Specialty finished chemical products,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,International construction contracting,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Rail operations & lifecycle services,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Data centres & compute hosting,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,International telecommunications,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Commercial space launch services,Inactive,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Satellite services & Earth observation,Inactive,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Orbital research & space travel,Inactive,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Film, animation & television",Funded,2033,0.748587,792.757599,138.773338,0.0,0.0,0.0,,,,
+2032,"Music, visual arts & performance",Funded,2033,0.370018,391.851306,68.594125,0.0,0.0,0.0,,,,
+2032,Games & interactive media,Funded,2033,0.468234,495.86284,86.801491,0.0,0.0,0.0,,,,
+2032,International sport & live events,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Independent research & design labs,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Standards, inspection & certification",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Legal, translation & arbitration",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,International retail & franchises,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Remote health services,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,"Carbon, ecosystem & restoration services",Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2032,Hospitality management exports,Above rival,2033,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Robotics & automation,Above rival,2034,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2033,Industrial machinery,Above rival,2034,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2033,"Cooling, drives & power electronics",Above rival,2034,0.0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2033,Photonics & industrial sensing,Above rival,2034,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2033,Branded packaged food,Above rival,2034,0.0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2033,Road vehicles & mobility,Above rival,2034,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2033,Health products & devices,Above rival,2034,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2033,Modular buildings & interiors,Above rival,2034,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2033,Consumer brands & appliances,Above rival,2034,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2033,Engineered components,Above rival,2034,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2033,Tourism & hospitality,Funded,2036,16.226278,18396.680781,2074.985018,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2033,Medical travel,Above rival,2034,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2033,AI & software products,Funded,2034,4.948302,5610.179048,632.779229,4.888971,0.0,3.270721,10000,488897.059132,488897.059132,0.0
+2033,Cloud platforms & simulation,Above rival,2034,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2033,Engineering & architecture,Above rival,2034,0.0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2033,Licensing & industrial IP,Above rival,2034,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2033,Logistics & distribution,Above rival,2034,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2033,"Aviation, marine & industrial repair",Above rival,2034,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2033,Higher education & learning,Above rival,2034,0.0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2033,"Books, publishing & information",Funded,2034,1.691349,1917.581368,216.286441,1.600479,0.0,1.064318,100,16004787.496018,16004787.496018,0.0
+2033,Finance & insurance services,Above rival,2034,0.0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2033,Professional & business services,Above rival,2034,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2033,Railways & rolling stock,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Batteries & storage packs,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Solar cells & panels,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Microchips & semiconductor packaging,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Printed circuits & electronic assemblies,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Clothing & footwear,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Textiles & technical fabrics,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Shipbuilding & marine equipment,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Civil aviation manufacturing,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Packaging & reusable containers,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Beauty, fragrances & personal care",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Jewellery, craft & luxury products",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Rebuilt industrial products,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Environmental technology,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Agricultural technology,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Scientific & laboratory instruments,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Assistive technology,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Toys, musical instruments & sports goods",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Specialty finished chemical products,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,International construction contracting,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Rail operations & lifecycle services,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Data centres & compute hosting,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,International telecommunications,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Commercial space launch services,Inactive,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Satellite services & Earth observation,Inactive,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Orbital research & space travel,Inactive,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Film, animation & television",Funded,2034,0.715922,811.682533,91.550705,0.710688,0.0,0.459377,,,,
+2033,"Music, visual arts & performance",Funded,2034,0.35575,403.334395,45.492599,0.449817,0.0,0.307502,,,,
+2033,Games & interactive media,Funded,2034,0.541556,613.994178,69.253184,0.518617,0.0,0.335226,,,,
+2033,International sport & live events,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Independent research & design labs,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Standards, inspection & certification",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Legal, translation & arbitration",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,International retail & franchises,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Remote health services,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,"Carbon, ecosystem & restoration services",Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2033,Hospitality management exports,Above rival,2034,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Robotics & automation,Above rival,2035,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2034,Industrial machinery,Above rival,2035,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2034,"Cooling, drives & power electronics",Above rival,2035,0.0,0,0,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2034,Photonics & industrial sensing,Above rival,2035,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2034,Branded packaged food,Above rival,2035,0.0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2034,Road vehicles & mobility,Above rival,2035,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2034,Health products & devices,Above rival,2035,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2034,Modular buildings & interiors,Above rival,2035,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2034,Consumer brands & appliances,Above rival,2035,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2034,Engineered components,Above rival,2035,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2034,Tourism & hospitality,Funded,2037,13.952251,14192.592048,3034.872553,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2034,Medical travel,Above rival,2035,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2034,AI & software products,Funded,2035,6.864587,6982.836234,1493.174605,11.055539,4.082969,7.371377,10000,1105553.921122,697257.049517,408296.871605
+2034,Cloud platforms & simulation,Above rival,2035,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2034,Engineering & architecture,Above rival,2035,0.0,0,0,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2034,Licensing & industrial IP,Above rival,2035,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2034,Logistics & distribution,Above rival,2035,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2034,"Aviation, marine & industrial repair",Above rival,2035,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2034,Higher education & learning,Above rival,2035,0.0,0,0,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2034,"Books, publishing & information",Funded,2035,2.345521,2385.924886,510.194186,3.584252,1.315388,2.39484,100,35842523.589028,22688647.806662,13153875.782365
+2034,Finance & insurance services,Above rival,2035,0.0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2034,Professional & business services,Funded,2035,1.775676,1806.263842,386.242382,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2034,Railways & rolling stock,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Batteries & storage packs,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Solar cells & panels,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Microchips & semiconductor packaging,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Printed circuits & electronic assemblies,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Clothing & footwear,Funded,2035,3.504161,3564.523843,762.219863,0.0,0.0,0.0,,,,
+2034,Textiles & technical fabrics,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Shipbuilding & marine equipment,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Civil aviation manufacturing,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Packaging & reusable containers,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Beauty, fragrances & personal care",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Jewellery, craft & luxury products",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Rebuilt industrial products,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Environmental technology,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Agricultural technology,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Scientific & laboratory instruments,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Assistive technology,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Toys, musical instruments & sports goods",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Specialty finished chemical products,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,International construction contracting,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Rail operations & lifecycle services,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Data centres & compute hosting,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,International telecommunications,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Commercial space launch services,Inactive,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Satellite services & Earth observation,Inactive,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Orbital research & space travel,Inactive,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Film, animation & television",Funded,2035,0.845556,860.121413,183.92404,1.390457,0.410931,0.895884,,,,
+2034,"Music, visual arts & performance",Funded,2035,0.425995,433.333084,92.661769,0.882346,0.260091,0.603761,,,,
+2034,Games & interactive media,Funded,2035,0.727451,739.98242,158.234122,1.11852,0.395983,0.724195,,,,
+2034,International sport & live events,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Independent research & design labs,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Standards, inspection & certification",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Legal, translation & arbitration",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,International retail & franchises,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Remote health services,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,"Carbon, ecosystem & restoration services",Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2034,Hospitality management exports,Above rival,2035,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Robotics & automation,Above rival,2036,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2035,Industrial machinery,Above rival,2036,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2035,"Cooling, drives & power electronics",Funded,2036,6.896448,7764.032714,924.115067,0.0,0.0,0.0,5000,0.0,0.0,0.0
+2035,Photonics & industrial sensing,Above rival,2036,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2035,Branded packaged food,Above rival,2036,0.0,0,0,0.0,0.0,0.0,4,0.0,0.0,0.0
+2035,Road vehicles & mobility,Above rival,2036,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2035,Health products & devices,Above rival,2036,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2035,Modular buildings & interiors,Above rival,2036,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2035,Consumer brands & appliances,Above rival,2036,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2035,Engineered components,Outranked,2036,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2035,Tourism & hospitality,No capacity gap,2038,0.0,0,0,0.0,0.0,0.0,1500,0.0,0.0,0.0
+2035,Medical travel,Above rival,2036,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2035,AI & software products,Funded,2036,9.532545,10731.755607,1277.348694,19.611,10.013146,13.509089,10000,1961099.973131,959785.359742,1001314.613389
+2035,Cloud platforms & simulation,Above rival,2036,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2035,Engineering & architecture,Funded,2036,4.00944,4513.834646,537.259792,0.0,0.0,0.0,500000,0.0,0.0,0.0
+2035,Licensing & industrial IP,Funded,2036,1.921203,2162.893599,257.438709,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2035,Logistics & distribution,Outranked,2036,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2035,"Aviation, marine & industrial repair",Above rival,2036,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2035,Higher education & learning,Funded,2036,2.584946,2910.1365,346.379399,0.0,0.0,0.0,10000,0.0,0.0,0.0
+2035,"Books, publishing & information",Funded,2036,3.144281,3539.836746,421.329558,6.335563,3.189358,4.384853,100,63355631.906149,31462055.54998,31893576.35617
+2035,Finance & insurance services,Above rival,2036,0.0,0,0,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2035,Professional & business services,Funded,2036,1.952987,2198.676325,261.697753,2.528998,0.0,1.6919,50000,50579.957237,50579.957237,0.0
+2035,Railways & rolling stock,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Batteries & storage packs,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Solar cells & panels,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Microchips & semiconductor packaging,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Printed circuits & electronic assemblies,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Clothing & footwear,Funded,2036,2.361594,2658.686636,316.450544,2.66952,0.0,2.105545,,,,
+2035,Textiles & technical fabrics,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Shipbuilding & marine equipment,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Civil aviation manufacturing,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Packaging & reusable containers,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Beauty, fragrances & personal care",Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Jewellery, craft & luxury products",Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Rebuilt industrial products,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Environmental technology,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Agricultural technology,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Scientific & laboratory instruments,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Assistive technology,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Toys, musical instruments & sports goods",Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Specialty finished chemical products,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,International construction contracting,Funded,2036,5.736508,6458.17085,768.684678,0.0,0.0,0.0,,,,
+2035,Rail operations & lifecycle services,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Data centres & compute hosting,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,International telecommunications,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Commercial space launch services,Inactive,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Satellite services & Earth observation,Inactive,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Orbital research & space travel,Inactive,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Film, animation & television",Funded,2036,1.084191,1220.584132,145.280195,2.193399,0.85762,1.463948,,,,
+2035,"Music, visual arts & performance",Funded,2036,0.555937,625.874883,74.494844,1.400335,0.544222,0.986591,,,,
+2035,Games & interactive media,Funded,2036,1.037372,1167.875111,139.006496,1.924423,0.909612,1.292885,,,,
+2035,International sport & live events,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,Independent research & design labs,Outranked,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Standards, inspection & certification",Funded,2036,0.957315,1077.747354,128.279028,0.0,0.0,0.0,,,,
+2035,"Legal, translation & arbitration",Funded,2036,0.507667,571.532688,68.026757,0.0,0.0,0.0,,,,
+2035,International retail & franchises,Funded,2036,1.145165,1289.229007,153.450661,0.0,0.0,0.0,,,,
+2035,Remote health services,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2035,"Carbon, ecosystem & restoration services",Funded,2036,0.50385,567.235449,67.515278,0.0,0.0,0.0,,,,
+2035,Hospitality management exports,Above rival,2036,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Robotics & automation,Above rival,2037,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2036,Industrial machinery,Outranked,2037,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2036,"Cooling, drives & power electronics",Outranked,2037,0.0,0,0,4.742044,0.0,3.925464,5000,948408.893032,948408.893032,0.0
+2036,Photonics & industrial sensing,Above rival,2037,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2036,Branded packaged food,Funded,2037,3.818227,4416.637553,420.81354,0.0,0.0,0.0,4,0.0,0.0,0.0
+2036,Road vehicles & mobility,Above rival,2037,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2036,Health products & devices,Above rival,2037,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2036,Modular buildings & interiors,Above rival,2037,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2036,Consumer brands & appliances,Above rival,2037,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2036,Engineered components,Outranked,2037,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2036,Tourism & hospitality,No capacity gap,2039,0.0,0,0,6.520598,0.0,5.467157,1500,4347065.437063,4347065.437063,0.0
+2036,Medical travel,Outranked,2037,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2036,AI & software products,Funded,2037,11.200798,12956.239616,1234.459699,31.492438,18.760802,27.397,10000,3149243.759814,1273163.566923,1876080.192891
+2036,Cloud platforms & simulation,Above rival,2037,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2036,Engineering & architecture,Funded,2037,4.315776,4992.165136,475.649328,4.441702,0.0,3.786515,500000,8883.403713,8883.403713,0.0
+2036,Licensing & industrial IP,Funded,2037,2.486002,2875.619731,273.986648,1.741361,0.0,1.487805,1000000,1741.360695,1741.360695,0.0
+2036,Logistics & distribution,Outranked,2037,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2036,"Aviation, marine & industrial repair",Outranked,2037,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2036,Higher education & learning,Funded,2037,2.926522,3385.179751,322.537102,2.342971,0.0,2.001816,10000,234297.115789,234297.115789,0.0
+2036,"Books, publishing & information",Funded,2037,3.756004,4344.662275,413.955796,10.024101,5.848694,8.76311,100,100241008.899517,41754072.294511,58486936.605005
+2036,Finance & insurance services,Funded,2037,2.38295,2756.416958,262.629108,0.0,0.0,0.0,1000,0.0,0.0,0.0
+2036,Professional & business services,Funded,2037,2.345345,2712.918998,258.484658,5.310841,2.052567,4.576983,50000,106216.819149,65165.486545,41051.332605
+2036,Railways & rolling stock,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Batteries & storage packs,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Solar cells & panels,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Microchips & semiconductor packaging,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Printed circuits & electronic assemblies,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Clothing & footwear,Funded,2037,3.486562,4032.992283,384.260139,4.873611,1.540562,4.114394,,,,
+2036,Textiles & technical fabrics,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Shipbuilding & marine equipment,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Civil aviation manufacturing,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Packaging & reusable containers,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Beauty, fragrances & personal care",Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Jewellery, craft & luxury products",Funded,2037,0.116075,134.266507,12.792801,0.0,0.0,0.0,,,,
+2036,Rebuilt industrial products,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Environmental technology,Outranked,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Agricultural technology,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Scientific & laboratory instruments,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Assistive technology,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Toys, musical instruments & sports goods",Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Specialty finished chemical products,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,International construction contracting,Funded,2037,6.276434,7260.105964,691.736838,4.085336,0.0,3.397314,,,,
+2036,Rail operations & lifecycle services,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Data centres & compute hosting,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,International telecommunications,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Commercial space launch services,Inactive,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Satellite services & Earth observation,Inactive,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,Orbital research & space travel,Inactive,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Film, animation & television",Funded,2037,1.471992,1702.689018,162.230789,3.223023,1.437216,2.781463,,,,
+2036,"Music, visual arts & performance",Funded,2037,0.776444,898.131545,85.573224,2.076375,0.917564,1.807243,,,,
+2036,Games & interactive media,Funded,2037,1.57948,1827.022991,174.077226,3.073748,1.66009,2.668222,,,,
+2036,International sport & live events,Funded,2037,1.282484,1483.481152,141.344846,0.0,0.0,0.0,,,,
+2036,Independent research & design labs,Outranked,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Standards, inspection & certification",Funded,2037,1.040257,1203.291047,114.648567,0.867702,0.0,0.734762,,,,
+2036,"Legal, translation & arbitration",Funded,2037,0.551651,638.108889,60.798482,0.723085,0.0,0.619172,,,,
+2036,International retail & franchises,Funded,2037,1.34039,1550.462395,147.726763,1.427205,0.0,1.178573,,,,
+2036,Remote health services,Above rival,2037,0.0,0,0,0.0,0.0,0.0,,,,
+2036,"Carbon, ecosystem & restoration services",Funded,2037,0.592778,685.680506,65.331066,0.418628,0.0,0.352899,,,,
+2036,Hospitality management exports,Funded,2037,0.973118,1125.629622,107.249051,0.0,0.0,0.0,,,,
+2037,Robotics & automation,Above rival,2038,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2037,Industrial machinery,Outranked,2038,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2037,"Cooling, drives & power electronics",Outranked,2038,0.0,0,0,4.742281,3.806874,4.073695,5000,948456.198457,187081.407519,761374.790938
+2037,Photonics & industrial sensing,Above rival,2038,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2037,Branded packaged food,Funded,2038,1.605227,1860.752076,173.879235,2.92852,0.0,2.377666,4,732130045.713166,732130045.713166,0.0
+2037,Road vehicles & mobility,Above rival,2038,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2037,Health products & devices,Above rival,2038,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2037,Modular buildings & interiors,Above rival,2038,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2037,Consumer brands & appliances,Above rival,2038,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2037,Engineered components,Outranked,2038,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2037,Tourism & hospitality,No capacity gap,2040,0.0,0,0,10.025762,4.100126,8.587485,1500,6683841.524671,3942418.422691,2741423.10198
+2037,Medical travel,Outranked,2038,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2037,AI & software products,Funded,2038,13.261441,15372.43841,1436.487891,45.454117,30.302557,39.887074,10000,4545411.7019,1515155.975182,3030255.726718
+2037,Cloud platforms & simulation,Above rival,2038,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2037,Engineering & architecture,Funded,2038,5.734984,6647.896536,621.217182,9.223226,3.684192,8.044802,500000,18446.452363,11078.067495,7368.384868
+2037,Licensing & industrial IP,Funded,2038,3.622389,4199.012261,392.379537,3.994849,1.416667,3.484267,1000000,3994.849071,2578.182112,1416.666959
+2037,Logistics & distribution,Outranked,2038,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2037,"Aviation, marine & industrial repair",Outranked,2038,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2037,Higher education & learning,Funded,2038,3.891052,4510.441619,421.481264,4.995792,1.878475,4.361435,10000,499579.244975,311731.742015,187847.50296
+2037,"Books, publishing & information",Funded,2038,4.589542,5320.12018,497.142224,14.430524,9.310249,12.732597,100,144305239.530796,51202754.075037,93102485.455759
+2037,Finance & insurance services,Funded,2038,2.771973,3213.224843,300.261966,2.795283,0.0,2.389967,1000,2795283.110009,2795283.110009,0.0
+2037,Professional & business services,Funded,2038,2.953219,3423.321458,319.894586,8.651814,4.549868,7.544812,50000,173036.289853,82038.933861,90997.355992
+2037,Railways & rolling stock,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Batteries & storage packs,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Solar cells & panels,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Microchips & semiconductor packaging,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Printed circuits & electronic assemblies,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Clothing & footwear,Funded,2038,3.995664,4631.706881,432.812978,7.770837,3.003479,6.589751,,,,
+2037,Textiles & technical fabrics,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Shipbuilding & marine equipment,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Civil aviation manufacturing,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Packaging & reusable containers,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Beauty, fragrances & personal care",Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Jewellery, craft & luxury products",Funded,2038,0.136713,158.475407,14.808841,0.096446,0.0,0.076993,,,,
+2037,Rebuilt industrial products,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Environmental technology,Outranked,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Agricultural technology,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Scientific & laboratory instruments,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Assistive technology,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Toys, musical instruments & sports goods",Funded,2038,1.30099,1508.085226,140.924043,0.0,0.0,0.0,,,,
+2037,Specialty finished chemical products,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,International construction contracting,Funded,2038,4.877284,5653.665143,528.310558,8.555614,3.469153,7.304506,,,,
+2037,Rail operations & lifecycle services,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Data centres & compute hosting,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,International telecommunications,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Commercial space launch services,Inactive,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Satellite services & Earth observation,Inactive,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,Orbital research & space travel,Inactive,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Film, animation & television",Funded,2038,2.078855,2409.77366,225.182927,4.620987,2.236167,4.021437,,,,
+2037,"Music, visual arts & performance",Funded,2038,1.103487,1279.143271,119.530407,3.020596,1.440611,2.648093,,,,
+2037,Games & interactive media,Funded,2038,2.152398,2495.023035,233.149113,4.823753,2.803494,4.223159,,,,
+2037,International sport & live events,Funded,2038,1.569586,1819.438172,170.018629,0.983645,0.0,0.830393,,,,
+2037,Independent research & design labs,Outranked,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Standards, inspection & certification",Funded,2038,1.255991,1455.923206,136.049727,1.810672,0.684753,1.568595,,,,
+2037,"Legal, translation & arbitration",Funded,2038,0.666056,772.080488,72.147583,1.508893,0.570627,1.319988,,,,
+2037,International retail & franchises,Funded,2038,2.146782,2488.513533,232.540828,3.097871,1.250699,2.640432,,,,
+2037,Remote health services,Above rival,2038,0.0,0,0,0.0,0.0,0.0,,,,
+2037,"Carbon, ecosystem & restoration services",Funded,2038,0.757473,878.049801,82.049957,0.911188,0.330363,0.785716,,,,
+2037,Hospitality management exports,Funded,2038,1.060946,1229.830701,114.922361,1.212845,0.0,1.036255,,,,
+2038,Robotics & automation,Above rival,2039,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2038,Industrial machinery,Outranked,2039,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2038,"Cooling, drives & power electronics",Outranked,2039,0.0,0,0,4.742736,4.030839,4.082796,5000,948547.249424,142379.459321,806167.790103
+2038,Photonics & industrial sensing,Above rival,2039,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2038,Branded packaged food,Funded,2039,1.997651,2315.527634,216.475993,4.160103,1.797568,3.474382,4,1040025850.256105,590633744.009663,449392106.246442
+2038,Road vehicles & mobility,Above rival,2039,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2038,Health products & devices,Above rival,2039,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2038,Modular buildings & interiors,Above rival,2039,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2038,Consumer brands & appliances,Above rival,2039,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2038,Engineered components,Outranked,2039,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2038,Tourism & hospitality,No capacity gap,2041,0.0,0,0,10.128342,6.675091,8.817287,1500,6752227.80152,2289561.346678,4462666.454842
+2038,Medical travel,Outranked,2039,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2038,AI & software products,Funded,2039,14.953531,17333.013609,1620.44334,61.988457,43.982836,54.499855,10000,6198845.68029,1800562.096578,4398283.583712
+2038,Cloud platforms & simulation,Above rival,2039,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2038,Engineering & architecture,Funded,2039,7.336243,8503.623653,794.993913,15.578316,8.151534,13.662955,500000,31156.632463,14853.564967,16303.067496
+2038,Licensing & industrial IP,Funded,2039,4.931778,5716.547443,534.43339,7.279012,3.503292,6.384546,1000000,7279.011503,3775.719585,3503.291918
+2038,Logistics & distribution,Outranked,2039,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2038,"Aviation, marine & industrial repair",Outranked,2039,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2038,Higher education & learning,Funded,2039,4.688348,5434.382252,508.054094,8.5236,4.215169,7.480585,10000,852359.995353,430843.046543,421516.94881
+2038,"Books, publishing & information",Funded,2039,5.116112,5930.214542,554.40888,19.816119,13.482279,17.522129,100,198161190.384121,63338396.329399,134822794.054722
+2038,Finance & insurance services,Funded,2039,3.504283,4061.902107,379.742517,6.047485,2.314739,5.260619,1000,6047484.86988,3732746.295825,2314738.574055
+2038,Professional & business services,Funded,2039,3.814974,4422.03192,413.410636,12.859612,7.800411,11.254602,50000,257192.239493,101184.027175,156008.212318
+2038,Railways & rolling stock,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Batteries & storage packs,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Solar cells & panels,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Microchips & semiconductor packaging,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Printed circuits & electronic assemblies,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Clothing & footwear,Funded,2039,4.679564,5424.200781,507.10224,11.091898,5.059354,9.447651,,,,
+2038,Textiles & technical fabrics,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Shipbuilding & marine equipment,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Civil aviation manufacturing,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Packaging & reusable containers,Outranked,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,"Beauty, fragrances & personal care",Funded,2039,1.665822,1930.89635,180.51726,0.0,0.0,0.0,,,,
+2038,"Jewellery, craft & luxury products",Funded,2039,0.193467,224.252916,20.965145,0.210061,0.063043,0.171087,,,,
+2038,Rebuilt industrial products,Funded,2039,0.271521,314.726375,29.423404,0.0,0.0,0.0,,,,
+2038,Environmental technology,Outranked,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Agricultural technology,Outranked,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Scientific & laboratory instruments,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Assistive technology,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,"Toys, musical instruments & sports goods",Funded,2039,1.360146,1576.579316,147.392572,1.081096,0.0,0.922499,,,,
+2038,Specialty finished chemical products,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,International construction contracting,Outranked,2039,0.0,0,0,12.030369,7.743683,10.3826,,,,
+2038,Rail operations & lifecycle services,Funded,2039,1.772433,2054.472025,192.070207,0.0,0.0,0.0,,,,
+2038,Data centres & compute hosting,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,International telecommunications,Above rival,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Commercial space launch services,Inactive,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Satellite services & Earth observation,Inactive,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,Orbital research & space travel,Inactive,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,"Film, animation & television",Funded,2039,1.982665,2298.157268,214.852058,6.595699,3.250951,5.743145,,,,
+2038,"Music, visual arts & performance",Funded,2039,1.041041,1206.696989,112.812702,4.362801,2.125047,3.827172,,,,
+2038,Games & interactive media,Funded,2039,2.329468,2700.145417,252.433463,7.209014,4.454827,6.325731,,,,
+2038,International sport & live events,Funded,2039,2.032309,2355.700472,220.231705,2.187703,0.627732,1.880661,,,,
+2038,Independent research & design labs,Outranked,2039,0.0,0,0,0.0,0.0,0.0,,,,
+2038,"Standards, inspection & certification",Funded,2039,1.600659,1855.364441,173.45587,2.94943,1.524895,2.571037,,,,
+2038,"Legal, translation & arbitration",Funded,2039,0.848834,983.905386,91.984173,2.457858,1.270745,2.163423,,,,
+2038,International retail & franchises,Funded,2039,2.627316,3045.388609,284.709849,5.774066,2.884841,4.95128,,,,
+2038,Remote health services,Funded,2039,1.236685,1433.47304,134.013732,0.0,0.0,0.0,,,,
+2038,"Carbon, ecosystem & restoration services",Funded,2039,1.0031,1162.718862,108.701238,1.54072,0.767376,1.336681,,,,
+2038,Hospitality management exports,Funded,2039,1.546865,1793.009633,167.626391,2.535398,1.019656,2.22115,,,,
+2039,Robotics & automation,Above rival,2040,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2039,Industrial machinery,Outranked,2040,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2039,"Cooling, drives & power electronics",Outranked,2040,0.0,0,0,4.743869,4.24715,4.092185,5000,948773.725951,99343.787598,849429.938354
+2039,Photonics & industrial sensing,Outranked,2040,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2039,Branded packaged food,Funded,2040,2.488391,2884.668718,269.414595,5.693777,2.718655,4.769205,4,1423444159.684086,743780487.705753,679663671.978333
+2039,Road vehicles & mobility,Above rival,2040,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2039,Health products & devices,Outranked,2040,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2039,Modular buildings & interiors,Above rival,2040,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2039,Consumer brands & appliances,Outranked,2040,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2039,Engineered components,Outranked,2040,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2039,Tourism & hospitality,No capacity gap,2042,0.0,0,0,10.170574,7.076223,8.876211,1500,6780382.414054,2050666.606659,4729715.807395
+2039,Medical travel,Outranked,2040,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2039,AI & software products,Funded,2040,16.803029,19478.924378,1819.240623,80.646822,60.308581,71.024784,10000,8064682.200911,2033824.102705,6030858.098206
+2039,Cloud platforms & simulation,Above rival,2040,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2039,Engineering & architecture,Funded,2040,9.191621,10655.393909,995.164059,23.712332,14.60767,20.882581,500000,47424.664551,18209.32369,29215.340861
+2039,Licensing & industrial IP,Funded,2040,6.073831,7041.09334,657.605255,11.752587,6.839195,10.354459,1000000,11752.586723,4913.391309,6839.195414
+2039,Logistics & distribution,Outranked,2040,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2039,"Aviation, marine & industrial repair",Outranked,2040,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2039,Higher education & learning,Funded,2040,5.861527,6794.979849,634.619404,12.776745,7.548926,11.261205,10000,1277674.525421,522781.940976,754892.584445
+2039,"Books, publishing & information",Funded,2040,5.69896,6606.523932,617.018501,25.824237,18.620549,22.891532,100,258242374.159012,72036887.090771,186205487.068241
+2039,Finance & insurance services,Funded,2040,4.616442,5351.613834,499.815755,10.16095,5.327457,8.894846,1000,10160950.414517,4833493.031151,5327457.383366
+2039,Professional & business services,Funded,2040,4.517662,5237.102841,489.120962,18.298548,12.168997,16.056407,50000,365970.955876,122591.011276,243379.9446
+2039,Railways & rolling stock,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Batteries & storage packs,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Solar cells & panels,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Microchips & semiconductor packaging,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Printed circuits & electronic assemblies,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Clothing & footwear,Funded,2040,5.213966,6044.294572,564.508903,14.984097,7.61805,12.805155,,,,
+2039,Textiles & technical fabrics,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Shipbuilding & marine equipment,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Civil aviation manufacturing,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Packaging & reusable containers,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,"Beauty, fragrances & personal care",Funded,2040,1.689947,1959.072504,182.968228,1.510467,0.0,1.286313,,,,
+2039,"Jewellery, craft & luxury products",Funded,2040,0.227067,263.227468,24.584217,0.370917,0.144867,0.303906,,,,
+2039,Rebuilt industrial products,Funded,2040,0.665472,771.448554,72.049694,0.208322,0.0,0.174574,,,,
+2039,Environmental technology,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Agricultural technology,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Scientific & laboratory instruments,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Assistive technology,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,"Toys, musical instruments & sports goods",Funded,2040,2.266495,2627.436344,245.390292,2.211877,0.931721,1.923638,,,,
+2039,Specialty finished chemical products,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,International construction contracting,Outranked,2040,0.0,0,0,12.033241,11.494501,10.530982,,,,
+2039,Rail operations & lifecycle services,Funded,2040,2.10374,2438.762003,227.768989,1.262749,0.0,1.068917,,,,
+2039,Data centres & compute hosting,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,International telecommunications,Above rival,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Commercial space launch services,Inactive,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Satellite services & Earth observation,Inactive,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,Orbital research & space travel,Inactive,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,"Film, animation & television",Funded,2040,1.952284,2263.186513,211.371057,8.480643,4.667521,7.410753,,,,
+2039,"Music, visual arts & performance",Funded,2040,1.022435,1185.258093,110.697574,5.630121,3.087385,4.95752,,,,
+2039,Games & interactive media,Funded,2040,2.524605,2926.650832,273.335528,9.792338,6.687523,8.626884,,,,
+2039,International sport & live events,Funded,2040,2.107462,2443.07752,228.172038,3.747497,1.502321,3.244552,,,,
+2039,Independent research & design labs,Outranked,2040,0.0,0,0,0.0,0.0,0.0,,,,
+2039,"Standards, inspection & certification",Funded,2040,2.096268,2430.09997,226.959995,4.401515,2.639136,3.85099,,,,
+2039,"Legal, translation & arbitration",Funded,2040,1.111657,1288.689378,120.357573,3.667929,2.19928,3.240336,,,,
+2039,International retail & franchises,Funded,2040,2.856652,3311.576236,309.285764,9.051095,5.528673,7.815616,,,,
+2039,Remote health services,Funded,2040,1.388233,1609.310707,150.302109,0.948836,0.0,0.817707,,,,
+2039,"Carbon, ecosystem & restoration services",Funded,2040,1.34882,1563.621108,146.034914,2.374842,1.378629,2.067969,,,,
+2039,Hospitality management exports,Funded,2040,1.825785,2116.543003,197.675238,4.464583,2.289429,3.937849,,,,
+2040,Robotics & automation,Outranked,2041,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2040,Industrial machinery,Outranked,2041,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2040,"Cooling, drives & power electronics",Outranked,2041,0.0,0,0,4.745184,4.464896,4.101792,5000,949036.728345,56057.477266,892979.251079
+2040,Photonics & industrial sensing,Outranked,2041,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2040,Branded packaged food,Funded,2041,3.15491,3659.214126,340.129677,7.60508,3.946951,6.387207,4,1901269904.024237,914532151.264307,986737752.75993
+2040,Road vehicles & mobility,Above rival,2041,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2040,Health products & devices,Outranked,2041,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2040,Modular buildings & interiors,Outranked,2041,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2040,Consumer brands & appliances,Outranked,2041,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2040,Engineered components,Outranked,2041,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2040,Tourism & hospitality,No capacity gap,2043,0.0,0,0,10.161876,7.14787,8.872239,1500,6774583.953488,1998303.721856,4776280.231632
+2040,Medical travel,Outranked,2041,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2040,AI & software products,Funded,2041,18.812715,21819.879955,2028.191974,101.624442,78.872817,89.612309,10000,10162444.193283,2275162.473157,7887281.720126
+2040,Cloud platforms & simulation,Outranked,2041,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2040,Engineering & architecture,Funded,2041,10.01789,11619.224694,1080.025111,33.908224,22.71643,29.93307,500000,67816.448866,22383.588099,45432.860767
+2040,Licensing & industrial IP,Funded,2041,6.851133,7946.269241,738.618156,17.264753,11.268396,15.258516,1000000,17264.7533,5996.35686,11268.39644
+2040,Logistics & distribution,Outranked,2041,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2040,"Aviation, marine & industrial repair",Outranked,2041,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2040,Higher education & learning,Funded,2041,7.374608,8553.420162,795.053784,18.096638,11.84605,15.995083,10000,1809663.802748,625058.753288,1184605.04946
+2040,"Books, publishing & information",Funded,2041,6.339888,7353.302996,683.501016,32.520566,24.40187,28.879089,100,325205661.789903,81186961.56011,244018700.229793
+2040,Finance & insurance services,Funded,2041,5.782152,6706.413938,623.371666,15.582329,9.481069,13.691798,1000,15582328.504038,6101259.661315,9481068.842723
+2040,Professional & business services,Funded,2041,4.961349,5754.407977,534.881223,24.742513,17.528732,21.752766,50000,494850.268336,144275.626127,350574.642209
+2040,Railways & rolling stock,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Batteries & storage packs,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Solar cells & panels,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Microchips & semiconductor packaging,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Printed circuits & electronic assemblies,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Clothing & footwear,Funded,2041,5.011458,5812.526664,540.283446,19.323185,10.525991,16.551229,,,,
+2040,Textiles & technical fabrics,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Shipbuilding & marine equipment,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Civil aviation manufacturing,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Packaging & reusable containers,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,"Beauty, fragrances & personal care",Funded,2041,3.106119,3602.624351,334.869569,3.043652,1.393667,2.646201,,,,
+2040,"Jewellery, craft & luxury products",Funded,2041,0.261877,303.737416,28.232868,0.559805,0.260668,0.460936,,,,
+2040,Rebuilt industrial products,Funded,2041,5.107797,5924.265425,550.669738,0.719098,0.199424,0.610364,,,,
+2040,Environmental technology,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Agricultural technology,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Scientific & laboratory instruments,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Assistive technology,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,"Toys, musical instruments & sports goods",Funded,2041,2.493224,2891.760095,268.793624,4.096873,2.028308,3.574783,,,,
+2040,Specialty finished chemical products,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,International construction contracting,Outranked,2041,0.0,0,0,12.036577,11.551898,10.536135,,,,
+2040,Rail operations & lifecycle services,Funded,2041,3.001658,3481.465283,323.607644,2.762299,1.083458,2.380443,,,,
+2040,Data centres & compute hosting,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,International telecommunications,Above rival,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Commercial space launch services,Inactive,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Satellite services & Earth observation,Inactive,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,Orbital research & space travel,Inactive,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,"Film, animation & television",Funded,2041,1.978634,2294.913128,213.315765,10.338016,6.036072,9.052548,,,,
+2040,"Music, visual arts & performance",Funded,2041,1.034264,1199.588554,111.503633,6.875672,4.007222,6.067087,,,,
+2040,Games & interactive media,Funded,2041,2.737511,3175.094664,295.130016,12.59369,9.123982,11.12315,,,,
+2040,International sport & live events,Funded,2041,1.976119,2291.996765,213.044685,5.365915,2.637477,4.672001,,,,
+2040,Independent research & design labs,Outranked,2041,0.0,0,0,0.0,0.0,0.0,,,,
+2040,"Standards, inspection & certification",Funded,2041,2.44434,2835.06133,263.523385,6.304031,4.167006,5.53065,,,,
+2040,"Legal, translation & arbitration",Funded,2041,1.296241,1503.441614,139.74725,5.253359,3.472505,4.653529,,,,
+2040,International retail & franchises,Funded,2041,3.10686,3603.483526,334.949431,12.61617,8.70615,10.948037,,,,
+2040,Remote health services,Funded,2041,1.725711,2001.561508,186.048273,2.014504,0.753135,1.765404,,,,
+2040,"Carbon, ecosystem & restoration services",Funded,2041,1.613165,1871.025074,173.914707,3.496921,2.248313,3.05357,,,,
+2040,Hospitality management exports,Funded,2041,1.944082,2254.838566,209.590772,6.74278,4.124368,5.983232,,,,
+2041,Robotics & automation,Outranked,2042,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2041,Industrial machinery,Outranked,2042,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2041,"Cooling, drives & power electronics",Outranked,2042,0.0,0,0,4.745745,4.544,4.105355,5000,949149.031959,40348.980316,908800.051643
+2041,Photonics & industrial sensing,Outranked,2042,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2041,Branded packaged food,Funded,2042,3.864899,4486.012898,414.11967,10.027513,5.567093,8.441302,4,2506878354.123576,1115105093.177103,1391773260.946472
+2041,Road vehicles & mobility,Above rival,2042,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2041,Health products & devices,Outranked,2042,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2041,Modular buildings & interiors,Outranked,2042,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2041,Consumer brands & appliances,Outranked,2042,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2041,Engineered components,Outranked,2042,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2041,Tourism & hospitality,No capacity gap,2044,0.0,0,0,10.161785,7.181735,8.873927,1500,6774523.161642,1976181.245891,4798341.915752
+2041,Medical travel,Outranked,2042,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2041,AI & software products,Funded,2042,20.970136,24340.171174,2246.927032,125.100813,99.889631,110.423008,10000,12510081.306284,2521118.206177,9988963.100108
+2041,Cloud platforms & simulation,Outranked,2042,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2041,Engineering & architecture,Funded,2042,10.908883,12662.010086,1168.874801,45.018826,32.626269,39.837264,500000,90037.652597,24785.115444,65252.537153
+2041,Licensing & industrial IP,Funded,2042,7.690193,8926.055947,823.9957,23.481446,16.638506,20.803953,1000000,23481.446174,6842.939958,16638.506217
+2041,Logistics & distribution,Outranked,2042,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2041,"Aviation, marine & industrial repair",Outranked,2042,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2041,Higher education & learning,Funded,2042,7.973455,9254.840579,854.346969,24.788272,17.301843,21.951546,10000,2478827.235057,748642.934176,1730184.300881
+2041,"Books, publishing & information",Funded,2042,7.035934,8166.653533,753.892586,39.966756,30.896209,35.540561,100,399667562.520409,90705475.627014,308962086.893395
+2041,Finance & insurance services,Funded,2042,6.458453,7496.368141,692.016177,22.371792,14.918875,19.708443,1000,22371792.172997,7452917.209395,14918874.963602
+2041,Professional & business services,Funded,2042,5.441223,6315.662248,583.021053,31.817546,23.789928,28.021596,50000,636350.920746,160552.363061,475798.557686
+2041,Railways & rolling stock,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Batteries & storage packs,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Solar cells & panels,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Microchips & semiconductor packaging,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Printed circuits & electronic assemblies,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Clothing & footwear,Funded,2042,4.980947,5781.417144,533.703004,23.492532,13.648066,20.168402,,,,
+2041,Textiles & technical fabrics,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Shipbuilding & marine equipment,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Civil aviation manufacturing,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Packaging & reusable containers,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,"Beauty, fragrances & personal care",Funded,2042,3.242577,3763.680006,347.438573,5.861567,2.820902,5.101484,,,,
+2041,"Jewellery, craft & luxury products",Funded,2042,0.309498,359.236563,33.162394,0.777624,0.395542,0.64209,,,,
+2041,Rebuilt industrial products,Funded,2042,5.794723,6725.972573,620.898246,4.639645,0.690804,3.914905,,,,
+2041,Environmental technology,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Agricultural technology,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Scientific & laboratory instruments,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Assistive technology,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,"Toys, musical instruments & sports goods",Funded,2042,2.637877,3061.800229,282.645576,6.17049,3.786995,5.412648,,,,
+2041,Specialty finished chemical products,Above rival,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,International construction contracting,Funded,2042,8.918469,10351.724572,955.604198,12.038001,11.606798,10.539518,,,,
+2041,Rail operations & lifecycle services,Funded,2042,3.833392,4449.443185,410.74379,4.901967,2.560708,4.249164,,,,
+2041,Data centres & compute hosting,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,International telecommunications,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Commercial space launch services,Inactive,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Satellite services & Earth observation,Inactive,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,Orbital research & space travel,Inactive,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,"Film, animation & television",Funded,2042,2.043787,2372.236747,218.989539,12.219522,7.399668,10.714426,,,,
+2041,"Music, visual arts & performance",Funded,2042,1.066902,1238.359802,114.31736,8.135019,4.921418,7.188075,,,,
+2041,Games & interactive media,Funded,2042,2.965837,3442.465985,317.786174,15.630191,11.784829,13.829993,,,,
+2041,International sport & live events,Funded,2042,1.932665,2243.256431,207.082912,6.88331,3.803906,6.015851,,,,
+2041,Independent research & design labs,Outranked,2042,0.0,0,0,0.0,0.0,0.0,,,,
+2041,"Standards, inspection & certification",Funded,2042,2.652588,3078.875772,284.22188,8.522033,6.042576,7.492507,,,,
+2041,"Legal, translation & arbitration",Funded,2042,1.406675,1632.737152,150.723724,7.101694,5.03548,6.30412,,,,
+2041,International retail & franchises,Funded,2042,3.375054,3917.447146,361.63336,16.492725,12.189263,14.355635,,,,
+2041,Remote health services,Funded,2042,2.248255,2609.564068,240.898061,3.339302,1.712791,2.944463,,,,
+2041,"Carbon, ecosystem & restoration services",Funded,2042,1.793198,2081.375999,192.139158,4.838692,3.351889,4.234616,,,,
+2041,Hospitality management exports,Funded,2042,2.079229,2413.374636,222.787123,9.168353,6.263378,8.170922,,,,
+2042,Robotics & automation,Outranked,2043,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2042,Industrial machinery,Outranked,2043,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2042,"Cooling, drives & power electronics",Outranked,2043,0.0,0,0,4.746082,4.562102,4.106352,5000,949216.47668,36796.107168,912420.369511
+2042,Photonics & industrial sensing,Outranked,2043,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2042,Branded packaged food,Funded,2043,5.337909,6200.809746,568.055744,12.994919,7.407944,10.949755,4,3248729710.050165,1396743701.326034,1851986008.724132
+2042,Road vehicles & mobility,Above rival,2043,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2042,Health products & devices,Outranked,2043,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2042,Modular buildings & interiors,Outranked,2043,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2042,Consumer brands & appliances,Outranked,2043,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2042,Engineered components,Outranked,2043,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2042,Tourism & hospitality,No capacity gap,2045,0.0,0,0,10.162144,7.220714,8.876314,1500,6774762.517249,1950720.620503,4824041.896746
+2042,Medical travel,Outranked,2043,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2042,AI & software products,Funded,2043,23.287792,27052.382674,2478.266871,151.266771,123.562145,133.627484,10000,15126677.076228,2770462.59735,12356214.478878
+2042,Cloud platforms & simulation,Outranked,2043,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2042,Engineering & architecture,Funded,2043,11.764336,13666.101535,1251.950599,57.117295,43.441574,50.623015,500000,114234.590672,27351.441728,86883.148944
+2042,Licensing & industrial IP,Funded,2043,8.594771,9984.159654,914.648163,30.45937,22.742211,27.031388,1000000,30459.369681,7717.15858,22742.211101
+2042,Logistics & distribution,Outranked,2043,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2042,"Aviation, marine & industrial repair",Outranked,2043,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2042,Higher education & learning,Funded,2043,8.622483,10016.350949,917.597205,32.023254,23.782235,28.414301,10000,3202325.388033,824101.859162,2378223.528872
+2042,"Books, publishing & information",Funded,2043,7.791839,9051.429562,829.200825,48.229607,38.170787,42.936265,100,482296073.019667,100588201.886221,381707871.133445
+2042,Finance & insurance services,Funded,2043,7.194707,8357.76798,765.654536,29.955445,21.512039,26.449096,1000,29955445.161522,8443406.623238,21512038.538284
+2042,Professional & business services,Funded,2043,5.960302,6923.815344,634.290236,39.576494,30.70411,34.898263,50000,791529.883743,177447.676123,614082.20762
+2042,Railways & rolling stock,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Batteries & storage packs,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Solar cells & panels,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Microchips & semiconductor packaging,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Printed circuits & electronic assemblies,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Clothing & footwear,Funded,2043,5.0719,5891.798093,539.747208,27.636186,16.680999,23.759516,,,,
+2042,Textiles & technical fabrics,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Shipbuilding & marine equipment,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Civil aviation manufacturing,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Packaging & reusable containers,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,"Beauty, fragrances & personal care",Funded,2043,3.406798,3957.524308,362.548523,8.803528,5.456188,7.709424,,,,
+2042,"Jewellery, craft & luxury products",Funded,2043,0.366849,426.151716,39.039729,1.035048,0.552353,0.856042,,,,
+2042,Rebuilt industrial products,Funded,2043,6.137698,7129.888066,653.168543,9.087999,4.472395,7.789797,,,,
+2042,Environmental technology,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Agricultural technology,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Scientific & laboratory instruments,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Assistive technology,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,"Toys, musical instruments & sports goods",Funded,2043,2.80598,3259.580791,298.609967,8.364496,5.731638,7.360484,,,,
+2042,Specialty finished chemical products,Above rival,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,International construction contracting,Funded,2043,18.989962,22059.786423,2020.89548,18.395679,11.642708,15.868682,,,,
+2042,Rail operations & lifecycle services,Funded,2043,4.220036,4902.225858,449.092565,7.634645,4.690982,6.645287,,,,
+2042,Data centres & compute hosting,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,International telecommunications,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Commercial space launch services,Inactive,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Satellite services & Earth observation,Inactive,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,Orbital research & space travel,Inactive,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,"Film, animation & television",Funded,2043,2.138077,2483.707625,227.532281,14.162725,8.794899,12.43009,,,,
+2042,"Music, visual arts & performance",Funded,2043,1.115116,1295.379902,118.669662,9.433937,5.855112,8.343786,,,,
+2042,Games & interactive media,Funded,2043,3.210343,3729.311463,341.64196,18.919686,14.688341,16.763487,,,,
+2042,International sport & live events,Funded,2043,1.950376,2265.663765,207.557298,8.367311,4.913967,7.328475,,,,
+2042,Independent research & design labs,Outranked,2043,0.0,0,0,0.0,0.0,0.0,,,,
+2042,"Standards, inspection & certification",Funded,2043,2.878942,3344.337241,306.374499,10.928967,8.203699,9.626374,,,,
+2042,"Legal, translation & arbitration",Funded,2043,1.526711,1773.512173,162.471325,9.107472,6.836416,8.099391,,,,
+2042,International retail & franchises,Funded,2043,3.662248,4254.26857,389.733244,20.703766,16.003875,18.058924,,,,
+2042,Remote health services,Funded,2043,2.656783,3086.265797,282.732592,5.065298,3.024948,4.482997,,,,
+2042,"Carbon, ecosystem & restoration services",Funded,2043,1.98547,2306.431582,211.292035,6.330197,4.657946,5.550548,,,,
+2042,Hospitality management exports,Funded,2043,2.230981,2591.630908,237.419125,11.762528,8.562288,10.511287,,,,
+2043,Robotics & automation,Outranked,2044,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2043,Industrial machinery,Outranked,2044,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2043,"Cooling, drives & power electronics",Outranked,2044,0.0,0,0,4.74662,4.57964,4.107499,5000,949323.920802,33395.847575,915928.073227
+2043,Photonics & industrial sensing,Outranked,2044,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2043,Branded packaged food,Funded,2044,19.09282,22193.457861,2020.929068,17.094228,9.652008,14.398965,4,4273557012.007558,1860555136.608202,2413001875.399355
+2043,Road vehicles & mobility,Above rival,2044,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2043,Health products & devices,Outranked,2044,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2043,Modular buildings & interiors,Outranked,2044,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2043,Consumer brands & appliances,Outranked,2044,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2043,Engineered components,Outranked,2044,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2043,Tourism & hospitality,No capacity gap,2046,0.0,0,0,10.162984,7.259679,8.879103,1500,6775322.33635,1925797.500891,4849524.835459
+2043,Medical travel,Outranked,2044,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2043,AI & software products,Funded,2044,25.78089,29967.657968,2728.845206,180.335175,150.105455,159.415791,10000,18033517.462538,3022971.943476,15010545.519061
+2043,Cloud platforms & simulation,Outranked,2044,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2043,Engineering & architecture,Funded,2044,12.67196,14729.862189,1341.296469,70.168995,55.271435,62.265035,500000,140337.990423,29795.119804,110542.870619
+2043,Licensing & industrial IP,Funded,2044,9.570037,11124.193266,1012.965428,38.260555,29.642457,33.996594,1000000,38260.554624,8618.09725,29642.457374
+2043,Logistics & distribution,Outranked,2044,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2043,"Aviation, marine & industrial repair",Outranked,2044,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2043,Higher education & learning,Funded,2044,9.325472,10839.911641,987.078835,39.849758,30.828633,35.406934,10000,3984975.759451,902112.502883,3082863.256568
+2043,"Books, publishing & information",Funded,2044,8.614069,10012.977521,911.778483,57.383527,46.298638,51.133383,100,573835269.056738,110848889.659112,462986379.397626
+2043,Finance & insurance services,Funded,2044,7.996491,9295.106131,846.409347,38.406199,28.925801,33.963141,1000,38406198.672732,9480397.799294,28925800.873437
+2043,Professional & business services,Funded,2044,6.522665,7581.933166,690.408373,48.078592,38.327801,42.435511,50000,961571.836548,195015.822187,766556.014361
+2043,Railways & rolling stock,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Batteries & storage packs,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Solar cells & panels,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Microchips & semiconductor packaging,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Printed circuits & electronic assemblies,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Clothing & footwear,Funded,2044,5.251146,6103.921896,555.821146,31.857409,19.72477,27.415447,,,,
+2043,Textiles & technical fabrics,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Shipbuilding & marine equipment,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Civil aviation manufacturing,Above rival,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Packaging & reusable containers,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,"Beauty, fragrances & personal care",Funded,2044,3.59705,4181.204589,380.739133,11.895394,8.228944,10.450402,,,,
+2043,"Jewellery, craft & luxury products",Funded,2044,0.435073,505.728387,46.051463,1.340258,0.739001,1.109754,,,,
+2043,Rebuilt industrial products,Funded,2044,6.516251,7574.47781,689.729491,13.800853,8.78981,11.907229,,,,
+2043,Environmental technology,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Agricultural technology,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Scientific & laboratory instruments,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Assistive technology,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,"Toys, musical instruments & sports goods",Funded,2044,2.997242,3483.988049,317.250821,10.699064,7.806528,9.433354,,,,
+2043,Specialty finished chemical products,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,International construction contracting,Funded,2044,20.082832,23344.24661,2125.719518,31.93478,17.843341,27.455839,,,,
+2043,Rail operations & lifecycle services,Funded,2044,4.635902,5388.763444,490.69905,10.643767,7.337821,9.295549,,,,
+2043,Data centres & compute hosting,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,International telecommunications,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Commercial space launch services,Inactive,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Satellite services & Earth observation,Inactive,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,Orbital research & space travel,Inactive,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,"Film, animation & television",Funded,2044,2.255505,2621.795339,238.739832,16.196502,10.248963,14.22542,,,,
+2043,"Music, visual arts & performance",Funded,2044,1.175652,1366.575728,124.439942,10.792171,6.82694,9.552052,,,,
+2043,Games & interactive media,Funded,2044,3.472467,4036.389523,367.55232,22.481712,17.853704,19.941225,,,,
+2043,International sport & live events,Funded,2044,2.011568,2338.242523,212.919605,9.865534,6.014236,8.6526,,,,
+2043,Independent research & design labs,Outranked,2044,0.0,0,0,0.0,0.0,0.0,,,,
+2043,"Standards, inspection & certification",Funded,2044,3.124488,3631.898806,330.719526,13.542167,10.564782,11.943709,,,,
+2043,"Legal, translation & arbitration",Funded,2044,1.656925,1926.006942,175.381567,11.28514,8.803985,10.049014,,,,
+2043,International retail & franchises,Funded,2044,3.969505,4614.144897,420.162536,25.274725,20.175378,22.08047,,,,
+2043,Remote health services,Funded,2044,2.874959,3341.846729,304.307478,7.105447,4.677644,6.305536,,,,
+2043,"Carbon, ecosystem & restoration services",Funded,2044,2.190905,2546.704008,231.90204,7.98215,6.119257,7.008631,,,,
+2043,Hospitality management exports,Funded,2044,2.399301,2788.943229,253.960265,14.546986,11.042398,13.024037,,,,
+2044,Robotics & automation,Outranked,2045,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2044,Industrial machinery,Outranked,2045,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2044,"Cooling, drives & power electronics",Outranked,2045,0.0,0,0,4.747204,4.596981,4.10868,5000,949440.859124,30044.614101,919396.245024
+2044,Photonics & industrial sensing,Outranked,2045,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2044,Branded packaged food,Funded,2045,36.552535,42481.049962,3874.804496,31.75543,12.764829,26.470234,4,7938857379.712841,4747650021.87643,3191207357.836411
+2044,Road vehicles & mobility,Above rival,2045,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2044,Health products & devices,Outranked,2045,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2044,Modular buildings & interiors,Outranked,2045,0.0,0,0,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2044,Consumer brands & appliances,Outranked,2045,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2044,Engineered components,Outranked,2045,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2044,Tourism & hospitality,No capacity gap,2047,0.0,0,0,10.163915,7.298484,8.881961,1500,6775943.302577,1901096.755525,4874846.547053
+2044,Medical travel,Outranked,2045,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2044,AI & software products,Funded,2045,28.392331,32997.328603,3009.770176,212.522746,179.758415,187.981731,10000,21252274.561574,3276433.087099,17975841.474475
+2044,Cloud platforms & simulation,Outranked,2045,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2044,Engineering & architecture,Funded,2045,13.63106,15841.903703,1444.980285,84.231049,68.088496,74.811185,500000,168462.098619,32285.106494,136176.992125
+2044,Licensing & industrial IP,Funded,2045,10.618005,12340.156325,1125.57701,46.948899,37.408009,41.757097,1000000,46948.899426,9540.890612,37408.008814
+2044,Logistics & distribution,Outranked,2045,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2044,"Aviation, marine & industrial repair",Outranked,2045,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2044,Higher education & learning,Funded,2045,10.083113,11718.509372,1068.875012,48.316386,38.491819,42.973136,10000,4831638.570618,982456.632478,3849181.93814
+2044,"Books, publishing & information",Funded,2045,9.505038,11046.675141,1007.595305,67.505688,55.360916,60.201675,100,675056883.882639,121447722.521132,553609161.361508
+2044,Finance & insurance services,Funded,2045,8.867357,10305.568433,939.997079,47.80083,37.238607,42.319277,1000,47800830.053228,10562222.732885,37238607.320343
+2044,Professional & business services,Funded,2045,7.129868,8286.272699,755.811985,57.385039,46.724274,50.687911,50000,1147700.787658,213215.304305,934485.483353
+2044,Railways & rolling stock,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Batteries & storage packs,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Solar cells & panels,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Microchips & semiconductor packaging,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Printed circuits & electronic assemblies,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Clothing & footwear,Funded,2045,5.494267,6385.391445,582.427777,36.229038,22.85222,31.200354,,,,
+2044,Textiles & technical fabrics,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Shipbuilding & marine equipment,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Civil aviation manufacturing,Above rival,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Packaging & reusable containers,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,"Beauty, fragrances & personal care",Funded,2045,3.811961,4430.229123,404.092454,15.16074,11.163919,13.345458,,,,
+2044,"Jewellery, craft & luxury products",Funded,2045,0.54032,627.954939,57.277365,1.702301,0.961745,1.410783,,,,
+2044,Rebuilt industrial products,Funded,2045,6.929813,8053.77069,734.604886,18.805603,13.391879,16.280394,,,,
+2044,Environmental technology,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Agricultural technology,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Scientific & laboratory instruments,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Assistive technology,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,"Toys, musical instruments & sports goods",Funded,2045,3.210868,3731.644276,340.372755,13.193374,10.031553,11.648399,,,,
+2044,Specialty finished chemical products,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,International construction contracting,Funded,2045,21.267988,24717.477268,2254.5439,46.25655,31.063943,39.972199,,,,
+2044,Rail operations & lifecycle services,Funded,2045,5.080919,5905.0015,538.610189,13.950194,10.273047,12.208732,,,,
+2044,Data centres & compute hosting,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,International telecommunications,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Commercial space launch services,Inactive,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Satellite services & Earth observation,Inactive,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,Orbital research & space travel,Inactive,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,"Film, animation & television",Funded,2045,2.390976,2778.772434,253.458894,18.342548,11.78329,16.119877,,,,
+2044,"Music, visual arts & performance",Funded,2045,1.245769,1447.822354,132.059555,12.224519,7.851527,10.826249,,,,
+2044,Games & interactive media,Funded,2045,3.751916,4360.445428,397.727306,26.335504,21.301886,23.380566,,,,
+2044,International sport & live events,Funded,2045,2.104135,2445.408271,223.051901,11.411192,7.138245,10.018067,,,,
+2044,Independent research & design labs,Outranked,2045,0.0,0,0,0.0,0.0,0.0,,,,
+2044,"Standards, inspection & certification",Funded,2045,3.389241,3938.947005,359.281364,16.378924,13.144337,14.459954,,,,
+2044,"Legal, translation & arbitration",Funded,2045,1.797325,2088.835533,190.527996,13.649103,10.953614,12.165979,,,,
+2044,International retail & franchises,Funded,2045,4.29653,4993.391053,455.459884,30.230365,24.731947,26.442349,,,,
+2044,Remote health services,Funded,2045,3.115667,3621.002473,330.280835,9.313659,6.594108,8.283197,,,,
+2044,"Carbon, ecosystem & restoration services",Funded,2045,2.409708,2800.542345,255.444582,9.805445,7.747657,8.618567,,,,
+2044,Hospitality management exports,Funded,2045,2.583581,3002.61579,273.876215,17.54225,13.725864,15.727898,,,,
+2045,Robotics & automation,Outranked,2046,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2045,Industrial machinery,Outranked,2046,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2045,"Cooling, drives & power electronics",Outranked,2046,0.0,0,0,4.747914,4.613589,4.109941,5000,949582.830824,26865.042652,922717.788172
+2045,Photonics & industrial sensing,Outranked,2046,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2045,Branded packaged food,Funded,2046,26.087431,30330.893174,2755.975099,59.8287,23.868344,49.861575,4,14957175098.190111,8990089005.043003,5967086093.147108
+2045,Road vehicles & mobility,Above rival,2046,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2045,Health products & devices,Outranked,2046,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2045,Modular buildings & interiors,Funded,2046,35.293029,41033.901434,3728.489297,0.0,0.0,0.0,100000,0.0,0.0,0.0
+2045,Consumer brands & appliances,Outranked,2046,0.0,0,0,0.0,0.0,0.0,250,0.0,0.0,0.0
+2045,Engineered components,Outranked,2046,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2045,Tourism & hospitality,No capacity gap,2048,0.0,0,0,10.165113,7.337057,8.885027,1500,6776741.698815,1876864.334925,4899877.36389
+2045,Medical travel,Outranked,2046,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2045,AI & software products,Funded,2046,30.436912,35387.873817,3215.470724,247.983326,212.522746,219.456598,10000,24798332.563054,3546058.001481,21252274.561574
+2045,Cloud platforms & simulation,Outranked,2046,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2045,Engineering & architecture,Funded,2046,14.643879,17025.897728,1547.034896,99.362974,81.954254,88.314927,500000,198725.947316,34817.438622,163908.508694
+2045,Licensing & industrial IP,Funded,2046,11.742592,13652.678457,1240.531943,56.591894,46.110201,50.373658,1000000,56591.894184,10481.693297,46110.200887
+2045,Logistics & distribution,Outranked,2046,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2045,"Aviation, marine & industrial repair",Outranked,2046,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2045,Higher education & learning,Funded,2046,10.898282,12671.030225,1151.33582,57.474164,46.823572,51.158771,10000,5747416.3695,1065059.202001,4682357.167498
+2045,"Books, publishing & information",Funded,2046,10.469542,12172.550135,1106.042109,78.678767,65.442457,70.215881,100,786787670.498605,132363102.140416,654424568.358189
+2045,Finance & insurance services,Funded,2046,9.812657,11408.813895,1036.646261,58.222052,46.533562,51.591513,1000,58222052.467938,11688490.53577,46533561.932169
+2045,Professional & business services,Funded,2046,7.785208,9051.574443,822.458924,67.561464,55.959425,59.713971,50000,1351229.270821,232040.762007,1119188.508814
+2045,Railways & rolling stock,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Batteries & storage packs,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Solar cells & panels,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Microchips & semiconductor packaging,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Printed circuits & electronic assemblies,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Clothing & footwear,Funded,2046,5.785216,6726.257221,611.172157,40.805063,26.115368,35.16173,,,,
+2045,Textiles & technical fabrics,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Shipbuilding & marine equipment,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Civil aviation manufacturing,Above rival,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Packaging & reusable containers,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,"Beauty, fragrances & personal care",Funded,2046,4.051412,4710.427624,428.00656,18.62241,14.284329,16.414966,,,,
+2045,"Jewellery, craft & luxury products",Funded,2046,1.053765,1225.17404,111.323762,2.15204,1.227575,1.784147,,,,
+2045,Rebuilt industrial products,Funded,2046,7.378837,8579.101353,779.528303,24.129787,18.307071,20.933498,,,,
+2045,Environmental technology,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Agricultural technology,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Scientific & laboratory instruments,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Assistive technology,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,"Toys, musical instruments & sports goods",Funded,2046,3.446901,4007.584752,364.143704,15.866425,12.426014,14.022594,,,,
+2045,Specialty finished chemical products,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,International construction contracting,Funded,2046,22.545798,26213.166242,2381.823476,61.428514,45.120261,53.23373,,,,
+2045,Rail operations & lifecycle services,Funded,2046,5.555661,6459.362076,586.921095,17.575207,13.519288,15.40375,,,,
+2045,Data centres & compute hosting,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,International telecommunications,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Commercial space launch services,Inactive,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Satellite services & Earth observation,Inactive,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,Orbital research & space travel,Inactive,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,"Film, animation & television",Funded,2046,2.541684,2955.122661,268.513176,20.618458,13.414494,18.129227,,,,
+2045,"Music, visual arts & performance",Funded,2046,1.323947,1539.304728,139.866817,13.742941,8.940183,12.177174,,,,
+2045,Games & interactive media,Funded,2046,4.049299,4707.970622,427.783307,30.501001,25.05381,27.099502,,,,
+2045,International sport & live events,Funded,2046,2.22064,2581.856094,234.596821,13.028654,8.310016,11.446751,,,,
+2045,Independent research & design labs,Outranked,2046,0.0,0,0,0.0,0.0,0.0,,,,
+2045,"Standards, inspection & certification",Funded,2046,3.673943,4271.55731,388.129209,19.457152,15.961056,17.191111,,,,
+2045,"Legal, translation & arbitration",Funded,2046,1.948303,2265.219785,205.826096,16.214293,13.30088,14.463748,,,,
+2045,International retail & franchises,Funded,2046,4.644026,5399.437925,490.612538,35.596225,29.701535,31.167323,,,,
+2045,Remote health services,Funded,2046,3.378842,3928.454318,356.953625,11.707559,8.68494,10.427699,,,,
+2045,"Carbon, ecosystem & restoration services",Funded,2046,2.642506,3072.344262,279.164357,11.811515,9.555283,10.390536,,,,
+2045,Hospitality management exports,Funded,2046,2.783906,3236.744898,294.102396,20.768742,16.634156,18.641499,,,,
+2046,Robotics & automation,Outranked,2047,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2046,Industrial machinery,Outranked,2047,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2046,"Cooling, drives & power electronics",Outranked,2047,0.0,0,0,4.747872,4.630083,4.110546,5000,949574.34431,23557.803542,926016.540768
+2046,Photonics & industrial sensing,Outranked,2047,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2046,Branded packaged food,No capacity gap,2047,0.0,0,0,79.860404,45.236088,67.277149,4,19965101084.778973,8656078982.560297,11309022102.218676
+2046,Road vehicles & mobility,Above rival,2047,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2046,Health products & devices,Outranked,2047,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2046,Modular buildings & interiors,Funded,2047,46.107139,53608.47454,4869.851034,23.48763,0.0,19.722563,100000,234876.296268,234876.296268,0.0
+2046,Consumer brands & appliances,Funded,2047,41.635708,48409.569986,4397.576996,0.0,0.0,0.0,250,0.0,0.0,0.0
+2046,Engineered components,Outranked,2047,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2046,Tourism & hospitality,No capacity gap,2049,0.0,0,0,10.164788,7.365879,8.886302,1500,6776525.662606,1857356.132166,4919169.53044
+2046,Medical travel,Outranked,2047,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2046,AI & software products,Funded,2047,32.438571,37716.118284,3426.172433,285.960861,247.983326,253.178743,10000,28596086.108029,3797753.544974,24798332.563054
+2046,Cloud platforms & simulation,Outranked,2047,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2046,Engineering & architecture,Funded,2047,15.686062,18238.08328,1656.766947,115.604671,96.927625,102.812103,500000,231209.341343,37354.090529,193855.250815
+2046,Licensing & industrial IP,Funded,2047,12.925251,15028.106512,1365.169232,67.247845,55.819724,59.898721,1000000,67247.844878,11428.121155,55819.723723
+2046,Logistics & distribution,Outranked,2047,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2046,"Aviation, marine & industrial repair",Outranked,2047,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2046,Higher education & learning,Funded,2047,11.75157,13663.475025,1241.204652,67.363891,55.873591,60.000432,10000,6736389.116613,1149029.997172,5587359.119441
+2046,"Books, publishing & information",Funded,2047,11.490809,13360.289543,1213.662959,90.97368,76.628865,81.240029,100,909736796.897888,143448147.847401,766288649.050487
+2046,Finance & insurance services,Funded,2047,10.819759,12580.063957,1142.786434,69.74569,56.895432,61.847615,1000,69745690.243533,12850258.233866,56895432.009667
+2046,Professional & business services,Funded,2047,8.475455,9854.357371,895.180339,78.663179,66.098306,69.562899,50000,1573263.587024,251297.457723,1321966.129301
+2046,Railways & rolling stock,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Batteries & storage packs,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Solar cells & panels,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Microchips & semiconductor packaging,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Printed circuits & electronic assemblies,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Clothing & footwear,Funded,2047,6.101474,7094.144608,644.439667,45.617299,29.55184,39.327645,,,,
+2046,Textiles & technical fabrics,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Shipbuilding & marine equipment,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Civil aviation manufacturing,Above rival,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Packaging & reusable containers,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,"Beauty, fragrances & personal care",Funded,2047,4.298154,4997.436357,453.972452,22.298919,17.606773,19.675225,,,,
+2046,"Jewellery, craft & luxury products",Funded,2047,2.059896,2395.027877,217.566888,3.028626,1.559194,2.501802,,,,
+2046,Rebuilt industrial products,Funded,2047,7.852458,9130.001938,829.379119,29.795695,23.562422,25.886124,,,,
+2046,Environmental technology,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Agricultural technology,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Scientific & laboratory instruments,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Assistive technology,Funded,2047,6.050379,7034.736375,639.042959,0.0,0.0,0.0,,,,
+2046,"Toys, musical instruments & sports goods",Funded,2047,3.698224,4299.900734,390.607571,18.733689,15.007766,16.569738,,,,
+2046,Specialty finished chemical products,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,International construction contracting,Funded,2047,23.888717,27775.257991,2523.134075,77.504005,60.079333,67.287362,,,,
+2046,Rail operations & lifecycle services,Funded,2047,6.052841,7037.599734,639.30307,21.536455,17.098837,18.8963,,,,
+2046,Data centres & compute hosting,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,International telecommunications,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Commercial space launch services,Inactive,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Satellite services & Earth observation,Inactive,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,Orbital research & space travel,Inactive,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,"Film, animation & television",Funded,2047,2.699239,3138.387695,285.094487,23.034702,15.15503,20.262839,,,,
+2046,"Music, visual arts & performance",Funded,2047,1.405778,1634.489197,148.478743,15.35457,10.10137,13.611262,,,,
+2046,Games & interactive media,Funded,2047,4.356472,5065.242385,460.132024,34.992099,29.129142,31.110559,,,,
+2046,International sport & live events,Funded,2047,2.322887,2700.805859,245.344086,14.733741,9.537012,12.952324,,,,
+2046,Independent research & design labs,Outranked,2047,0.0,0,0,0.0,0.0,0.0,,,,
+2046,"Standards, inspection & certification",Funded,2047,3.971837,4618.029814,419.506756,22.791098,19.03277,20.149882,,,,
+2046,"Legal, translation & arbitration",Funded,2047,2.106277,2448.955204,222.465704,18.992582,15.860642,16.953005,,,,
+2046,International retail & franchises,Funded,2047,4.970586,5779.267883,524.994862,41.39081,35.083925,36.270433,,,,
+2046,Remote health services,Funded,2047,3.658684,4253.928334,386.431389,14.302028,10.967232,12.752463,,,,
+2046,"Carbon, ecosystem & restoration services",Funded,2047,2.884818,3354.159824,304.695458,14.009655,11.553893,12.332805,,,,
+2046,Hospitality management exports,Funded,2047,2.973602,3457.388102,314.072825,24.242367,19.771903,21.778498,,,,
+2047,Robotics & automation,Outranked,2048,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2047,Industrial machinery,Outranked,2048,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2047,"Cooling, drives & power electronics",Funded,2048,40.342219,46906.042925,4260.647198,4.740247,4.644812,4.104518,5000,948049.383899,19086.933666,928962.450233
+2047,Photonics & industrial sensing,Outranked,2048,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2047,Branded packaged food,No capacity gap,2048,0.0,0,0,79.732153,60.638608,67.998057,4,19933038309.554974,4773386358.641797,15159651950.913176
+2047,Road vehicles & mobility,Above rival,2048,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2047,Health products & devices,Outranked,2048,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2047,Modular buildings & interiors,Funded,2048,46.958234,54598.507504,4959.381851,54.085089,22.526072,46.290825,100000,540850.889069,315590.167771,225260.721298
+2047,Consumer brands & appliances,Funded,2048,42.861469,49835.184278,4526.711805,31.920237,0.0,26.369308,250,127680947.341297,127680947.341297,0.0
+2047,Engineered components,Outranked,2048,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2047,Tourism & hospitality,No capacity gap,2050,0.0,0,0,10.148261,7.379399,8.87322,1500,6765507.61955,1829381.926793,4936125.692756
+2047,Medical travel,Outranked,2048,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2047,AI & software products,Funded,2048,34.021996,39557.496835,3593.151916,325.91408,285.960861,288.663565,10000,32591407.984113,3995321.876084,28596086.108029
+2047,Cloud platforms & simulation,Outranked,2048,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2047,Engineering & architecture,Funded,2048,16.585745,19284.30596,1751.663944,132.78962,113.050499,118.155076,500000,265579.24059,39478.241907,226100.998683
+2047,Licensing & industrial IP,Funded,2048,14.048484,16334.222512,1483.69709,78.850736,66.605987,70.274408,1000000,78850.736378,12244.749818,66605.98656
+2047,Logistics & distribution,Outranked,2048,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2047,"Aviation, marine & industrial repair",Outranked,2048,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2047,Higher education & learning,Funded,2048,12.528983,14567.493742,1323.218663,77.903186,65.689533,69.425409,10000,7790318.5825,1221365.272343,6568953.310157
+2047,"Books, publishing & information",Funded,2048,12.457477,14484.35355,1315.666735,104.300918,89.008347,93.195817,100,1043009184.557099,152925714.471896,890083470.085203
+2047,Finance & insurance services,Funded,2048,11.796121,13715.39294,1245.819235,82.320192,68.410366,73.042836,1000,82320192.473402,13909826.213639,68410366.259763
+2047,Professional & business services,Funded,2048,9.11616,10599.392113,962.781499,90.604106,77.205316,80.159383,50000,1812082.124168,267975.810482,1544106.313686
+2047,Railways & rolling stock,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Batteries & storage packs,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Solar cells & panels,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Microchips & semiconductor packaging,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Printed circuits & electronic assemblies,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Clothing & footwear,Funded,2048,6.377596,7415.254347,673.554636,50.611579,33.186052,43.651945,,,,
+2047,Textiles & technical fabrics,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Shipbuilding & marine equipment,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Civil aviation manufacturing,Above rival,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Packaging & reusable containers,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,"Beauty, fragrances & personal care",Funded,2048,4.511518,5245.558061,476.473197,26.157439,21.148314,23.097698,,,,
+2047,"Jewellery, craft & luxury products",Funded,2048,2.363702,2748.284661,249.636734,4.734595,2.204259,3.898259,,,,
+2047,Rebuilt industrial products,Funded,2048,8.2771,9623.814536,874.166224,35.767973,29.178301,31.107706,,,,
+2047,Environmental technology,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Agricultural technology,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Scientific & laboratory instruments,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Assistive technology,Funded,2048,7.874331,9155.513329,831.628715,4.30723,0.0,3.565525,,,,
+2047,"Toys, musical instruments & sports goods",Funded,2048,3.929581,4568.938023,415.013328,21.775139,17.793152,19.272335,,,,
+2047,Specialty finished chemical products,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,International construction contracting,Funded,2048,25.100421,29184.349487,2650.921056,94.385778,75.994926,82.049161,,,,
+2047,Rail operations & lifecycle services,Funded,2048,6.519376,7580.101737,688.528326,25.810851,21.030743,22.666339,,,,
+2047,Data centres & compute hosting,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,International telecommunications,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Commercial space launch services,Inactive,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Satellite services & Earth observation,Inactive,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,Orbital research & space travel,Inactive,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,"Film, animation & television",Funded,2048,2.840577,3302.748532,300.000712,25.559806,17.015836,22.493367,,,,
+2047,"Music, visual arts & performance",Funded,2048,1.479227,1719.902805,156.225054,17.038536,11.342489,15.110237,,,,
+2047,Games & interactive media,Funded,2048,4.629473,5382.705198,488.930773,39.760222,33.547079,35.371056,,,,
+2047,International sport & live events,Funded,2048,2.411294,2803.620023,254.663047,16.490933,10.836556,14.504861,,,,
+2047,Independent research & design labs,Outranked,2048,0.0,0,0,0.0,0.0,0.0,,,,
+2047,"Standards, inspection & certification",Funded,2048,4.244063,4934.58728,448.226586,26.353169,22.376413,23.312117,,,,
+2047,"Legal, translation & arbitration",Funded,2048,2.250639,2616.826588,237.695917,21.960974,18.647011,19.613432,,,,
+2047,International retail & franchises,Funded,2048,5.242875,6095.910097,553.713779,47.516768,40.913145,41.66934,,,,
+2047,Remote health services,Funded,2048,3.926163,4564.964406,414.65239,17.084009,13.457136,15.24607,,,,
+2047,"Carbon, ecosystem & restoration services",Funded,2048,3.110194,3616.234129,328.475754,16.383123,13.754749,14.430804,,,,
+2047,Hospitality management exports,Funded,2048,3.135719,3645.911714,331.171477,27.907993,23.163399,25.091225,,,,
+2048,Robotics & automation,Outranked,2049,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2048,Industrial machinery,Outranked,2049,0.0,0,0,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2048,"Cooling, drives & power electronics",Funded,2049,57.029443,66283.118944,6042.428831,32.528083,4.653234,27.107943,5000,6505616.673336,5574969.862182,930646.811154
+2048,Photonics & industrial sensing,Outranked,2049,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2048,Branded packaged food,No capacity gap,2049,0.0,0,0,79.876464,60.768269,68.128121,4,19969116096.834534,4777048822.583425,15192067274.251108
+2048,Road vehicles & mobility,Above rival,2049,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2048,Health products & devices,Outranked,2049,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2048,Modular buildings & interiors,Funded,2049,48.398083,56251.222435,5127.912109,85.440128,52.084314,73.772227,100000,854401.275717,333558.139606,520843.136111
+2048,Consumer brands & appliances,Funded,2049,47.636937,55366.572107,5047.266588,64.897459,31.457561,54.836741,250,259589835.586356,133759591.679825,125830243.906531
+2048,Engineered components,Outranked,2049,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2048,Tourism & hospitality,No capacity gap,2051,0.0,0,0,10.16653,7.407434,8.889985,1500,6777686.973123,1831760.386719,4945926.586404
+2048,Medical travel,Outranked,2049,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2048,AI & software products,Funded,2049,36.472583,42390.674175,3864.372044,368.965792,325.91408,326.902289,10000,36896579.157121,4305171.173008,32591407.984113
+2048,Cloud platforms & simulation,Outranked,2049,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2048,Engineering & architecture,Funded,2049,17.957705,20871.54662,1902.668991,151.430111,130.19097,134.799784,500000,302860.222917,42478.283293,260381.939624
+2048,Licensing & industrial IP,Funded,2049,15.558105,18082.58419,1648.424664,91.74508,78.423416,81.807767,1000000,91745.079514,13321.663626,78423.415887
+2048,Logistics & distribution,Outranked,2049,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2048,"Aviation, marine & industrial repair",Outranked,2049,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2048,Higher education & learning,Funded,2049,13.667246,15884.912386,1448.082922,89.416583,76.20687,79.722673,10000,8941658.289435,1320971.269814,7620687.019621
+2048,"Books, publishing & information",Funded,2049,13.812832,16054.121173,1463.508148,119.122922,102.510709,106.495619,100,1191229218.017375,166122126.498078,1025107091.519297
+2048,Finance & insurance services,Funded,2049,13.106459,15233.131066,1388.66595,96.325548,81.048505,85.514354,1000,96325547.821574,15277042.813781,81048505.007792
+2048,Professional & business services,Funded,2049,10.034349,11662.536445,1063.167328,103.771071,89.215232,91.845465,50000,2075421.412722,291116.78272,1784304.630002
+2048,Railways & rolling stock,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Batteries & storage packs,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Solar cells & panels,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Microchips & semiconductor packaging,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Printed circuits & electronic assemblies,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Clothing & footwear,Funded,2049,6.867979,7982.386546,727.681548,56.00964,36.989175,48.325505,,,,
+2048,Textiles & technical fabrics,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Shipbuilding & marine equipment,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Civil aviation manufacturing,Above rival,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Packaging & reusable containers,Funded,2049,14.359226,16689.174176,1521.400152,0.0,0.0,0.0,,,,
+2048,"Beauty, fragrances & personal care",Funded,2049,4.856484,5644.503835,514.558054,30.299829,24.893018,26.772663,,,,
+2048,"Jewellery, craft & luxury products",Funded,2049,2.618937,3043.889275,277.483688,6.709874,3.461866,5.543145,,,,
+2048,Rebuilt industrial products,Funded,2049,8.90877,10354.319724,943.909113,42.18988,35.135461,36.723287,,,,
+2048,Environmental technology,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Agricultural technology,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Scientific & laboratory instruments,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Assistive technology,Funded,2049,8.399274,9762.151743,889.926547,9.930862,4.203194,8.384439,,,,
+2048,"Toys, musical instruments & sports goods",Funded,2049,4.273168,4966.537918,452.75407,25.084145,20.768402,22.213018,,,,
+2048,Specialty finished chemical products,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,International construction contracting,Funded,2049,26.865067,31224.229751,2846.428911,112.457798,92.793149,97.852979,,,,
+2048,Rail operations & lifecycle services,Funded,2049,7.141962,8300.826646,756.710835,30.507074,25.299691,26.809402,,,,
+2048,Data centres & compute hosting,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,International telecommunications,Outranked,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Commercial space launch services,Inactive,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Satellite services & Earth observation,Inactive,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,Orbital research & space travel,Inactive,2049,0.0,0,0,0.0,0.0,0.0,,,,
+2048,"Film, animation & television",Funded,2049,3.07164,3570.048122,325.448803,28.307202,18.976201,24.920072,,,,
+2048,"Music, visual arts & performance",Funded,2049,1.599429,1858.954693,169.463984,18.870524,12.649809,16.740851,,,,
+2048,Games & interactive media,Funded,2049,5.041258,5859.259035,534.135332,44.968102,38.266172,40.025254,,,,
+2048,International sport & live events,Funded,2049,2.581051,2999.855578,273.469537,18.372758,12.187621,16.167398,,,,
+2048,Independent research & design labs,Funded,2049,8.816747,10247.364628,934.15899,0.0,0.0,0.0,,,,
+2048,"Standards, inspection & certification",Funded,2049,4.637875,5390.422536,491.395774,30.253148,25.970501,26.774866,,,,
+2048,"Legal, translation & arbitration",Funded,2049,2.459479,2858.557406,260.588668,25.210957,21.642084,22.526682,,,,
+2048,International retail & franchises,Funded,2049,5.660614,6579.112984,599.757866,54.146245,47.108488,47.513801,,,,
+2048,Remote health services,Funded,2049,4.29206,4988.495553,454.755748,20.130392,16.146425,17.97711,,,,
+2048,"Carbon, ecosystem & restoration services",Funded,2049,3.418692,3973.4138,362.219981,19.000602,16.145228,16.745002,,,,
+2048,Hospitality management exports,Funded,2049,3.386484,3935.979305,358.807419,31.872101,26.765156,28.67461,,,,
+2049,Robotics & automation,Outranked,2050,0.0,0,0,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2049,Industrial machinery,Funded,2050,30.128062,35016.145236,3192.566039,0.0,0.0,0.0,1000000,0.0,0.0,0.0
+2049,"Cooling, drives & power electronics",Funded,2050,58.514978,68008.654005,6200.628815,71.822733,32.036682,60.70279,5000,14364546.681567,7957210.190684,6407336.490883
+2049,Photonics & industrial sensing,Outranked,2050,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2049,Branded packaged food,No capacity gap,2050,0.0,0,0,79.903981,61.098657,68.16941,4,19975995236.86896,4701330926.842605,15274664310.026356
+2049,Road vehicles & mobility,Above rival,2050,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2049,Health products & devices,Outranked,2050,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2049,Modular buildings & interiors,Funded,2050,49.904034,58000.640288,5288.157025,117.696223,82.57261,102.045985,100000,1176962.234102,351236.137726,825726.096376
+2049,Consumer brands & appliances,Funded,2050,50.183482,58325.427016,5317.769167,101.519632,64.175818,86.365221,250,406078528.401665,149375258.048687,256703270.352978
+2049,Engineered components,Outranked,2050,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2049,Tourism & hospitality,No capacity gap,2052,0.0,0,0,10.169658,7.449524,8.894851,1500,6779772.313002,1807455.221738,4972317.091263
+2049,Medical travel,Outranked,2050,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2049,AI & software products,Funded,2050,38.528061,44778.988634,4082.684642,414.628905,368.965792,367.47037,10000,41462890.516534,4566311.359413,36896579.157121
+2049,Cloud platforms & simulation,Outranked,2050,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2049,Engineering & architecture,Funded,2050,19.203782,22319.471481,2034.958051,171.411334,148.835178,152.645695,500000,342822.668987,45152.312665,297670.356322
+2049,Licensing & industrial IP,Funded,2050,16.836653,19568.290507,1784.121561,105.90344,91.613271,94.476143,1000000,105903.440479,14290.169566,91613.270913
+2049,Logistics & distribution,Outranked,2050,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2049,"Aviation, marine & industrial repair",Outranked,2050,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2049,Higher education & learning,Funded,2050,14.742247,17134.080856,1562.184652,101.857243,87.737629,90.851918,10000,10185724.259781,1411961.375035,8773762.884746
+2049,"Books, publishing & information",Funded,2050,15.125194,17579.158782,1602.764237,135.394845,117.59126,121.102977,100,1353948447.320585,178035849.726857,1175912597.593728
+2049,Finance & insurance services,Funded,2050,14.407108,16744.567466,1526.671113,111.759588,95.182898,99.262125,1000,111759587.621654,16576689.594789,95182898.026866
+2049,Professional & business services,Funded,2050,10.916641,12687.795324,1156.798505,118.124398,102.503495,104.587576,50000,2362487.961067,312418.063613,2050069.897454
+2049,Railways & rolling stock,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Batteries & storage packs,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Solar cells & panels,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Microchips & semiconductor packaging,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Printed circuits & electronic assemblies,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Clothing & footwear,Funded,2050,7.286866,8469.112806,772.163862,61.745381,41.116637,53.293413,,,,
+2049,Textiles & technical fabrics,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Shipbuilding & marine equipment,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Civil aviation manufacturing,Above rival,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Packaging & reusable containers,Funded,2050,14.682716,17064.891359,1555.876361,8.963745,0.0,7.49638,,,,
+2049,"Beauty, fragrances & personal care",Funded,2050,5.183139,6024.069201,549.239176,34.719953,28.93274,30.694535,,,,
+2049,"Jewellery, craft & luxury products",Funded,2050,2.912235,3384.726628,308.599453,8.892014,4.928252,7.364301,,,,
+2049,Rebuilt industrial products,Funded,2050,9.501591,11043.162621,1006.850574,49.049089,41.565671,42.722252,,,,
+2049,Environmental technology,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Agricultural technology,Funded,2050,16.787108,19510.708011,1778.871528,0.0,0.0,0.0,,,,
+2049,Scientific & laboratory instruments,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Assistive technology,Funded,2050,8.74701,10166.155386,926.890216,15.926564,9.725019,13.56283,,,,
+2049,"Toys, musical instruments & sports goods",Funded,2050,4.59973,5346.00661,487.417419,28.649485,24.02126,25.38231,,,,
+2049,Specialty finished chemical products,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,International construction contracting,Funded,2050,28.52011,33147.313192,3022.176932,131.66284,110.841693,114.651098,,,,
+2049,Rail operations & lifecycle services,Funded,2050,7.739462,8995.139945,820.12392,35.612862,30.010737,31.315302,,,,
+2049,Data centres & compute hosting,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,International telecommunications,Outranked,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Commercial space launch services,Inactive,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Satellite services & Earth observation,Inactive,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,Orbital research & space travel,Inactive,2050,0.0,0,0,0.0,0.0,0.0,,,,
+2049,"Film, animation & television",Funded,2050,3.270893,3801.574278,346.605169,31.238813,21.118752,27.51085,,,,
+2049,"Music, visual arts & performance",Funded,2050,1.7031,1979.417465,180.471635,20.825207,14.078464,18.481576,,,,
+2049,Games & interactive media,Funded,2050,5.417419,6296.360379,574.065083,50.578267,43.441696,45.041209,,,,
+2049,International sport & live events,Funded,2050,2.730573,3173.590944,289.349344,20.362128,13.64199,17.925492,,,,
+2049,Independent research & design labs,Funded,2050,14.717047,17104.792027,1559.514269,4.892314,0.0,4.116393,,,,
+2049,"Standards, inspection & certification",Funded,2050,5.009622,5822.400228,530.852186,34.474759,29.92164,30.524248,,,,
+2049,"Legal, translation & arbitration",Funded,2050,2.656618,3087.636485,281.512523,28.728966,24.9347,25.68107,,,,
+2049,International retail & franchises,Funded,2050,6.035525,7014.74959,639.563583,61.232173,53.836964,53.76315,,,,
+2049,Remote health services,Funded,2050,4.646517,5400.384574,492.375282,23.434949,19.107346,20.940531,,,,
+2049,"Carbon, ecosystem & restoration services",Funded,2050,3.71285,4315.236058,393.437827,21.852638,18.792398,19.267432,,,,
+2049,Hospitality management exports,Funded,2050,3.615652,4202.267702,383.138037,36.111105,30.677274,32.507913,,,,
+2050,Robotics & automation,Funded,2051,51.804361,60223.668535,5478.462447,0.0,0.0,0.0,250000,0.0,0.0,0.0
+2050,Industrial machinery,Funded,2051,80.436278,93508.878924,8506.371234,15.989341,0.0,13.3201,1000000,15989.340678,15989.340678,0.0
+2050,"Cooling, drives & power electronics",Funded,2051,50.902875,59175.67209,5383.127684,107.244034,70.976578,91.376993,5000,21448806.716603,7253491.20719,14195315.509414
+2050,Photonics & industrial sensing,Outranked,2051,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2050,Branded packaged food,No capacity gap,2051,0.0,0,0,76.422607,61.345346,65.218358,4,19105651644.011986,3769315134.329851,15336336509.682135
+2050,Road vehicles & mobility,Above rival,2051,0.0,0,0,0.0,0.0,0.0,35000,0.0,0.0,0.0
+2050,Health products & devices,Outranked,2051,0.0,0,0,0.0,0.0,0.0,25000,0.0,0.0,0.0
+2050,Modular buildings & interiors,Funded,2051,39.977105,46474.232699,4227.695602,144.349897,114.155865,125.436254,100000,1443498.973526,301940.325111,1141558.648415
+2050,Consumer brands & appliances,Funded,2051,43.014965,50005.808515,4548.958088,133.972942,100.734768,114.393745,250,535891766.962533,132952695.840003,402939071.12253
+2050,Engineered components,Outranked,2051,0.0,0,0,0.0,0.0,0.0,50000,0.0,0.0,0.0
+2050,Tourism & hospitality,No capacity gap,2053,0.0,0,0,10.171762,7.479816,8.898231,1500,6781174.647406,1789792.036291,4991382.611114
+2050,Medical travel,Outranked,2051,0.0,0,0,0.0,0.0,0.0,6500,0.0,0.0,0.0
+2050,AI & software products,Funded,2051,38.753118,45051.321796,4098.255398,462.838107,414.628905,410.307783,10000,46283810.652669,4820920.136134,41462890.516534
+2050,Cloud platforms & simulation,Outranked,2051,0.0,0,0,0.0,0.0,0.0,300000,0.0,0.0,0.0
+2050,Engineering & architecture,Funded,2051,19.499597,22668.694699,2062.139283,192.767795,168.886884,171.724373,500000,385535.590555,47761.82307,337773.767485
+2050,Licensing & industrial IP,Funded,2051,16.976291,19735.298816,1795.292384,121.219123,105.90344,108.180725,1000000,121219.122704,15315.682224,105903.440479
+2050,Logistics & distribution,Outranked,2051,0.0,0,0,0.0,0.0,0.0,2500,0.0,0.0,0.0
+2050,"Aviation, marine & industrial repair",Outranked,2051,0.0,0,0,0.0,0.0,0.0,200000,0.0,0.0,0.0
+2050,Higher education & learning,Funded,2051,15.105188,17560.101744,1597.417765,115.26983,100.247423,102.853482,10000,11526983.028142,1502240.727807,10024742.300336
+2050,"Books, publishing & information",Funded,2051,15.765604,18327.84944,1667.258693,153.203228,134.2258,137.096222,100,1532032277.162081,189774278.848646,1342257998.313435
+2050,Finance & insurance services,Funded,2051,14.975045,17408.807323,1583.654724,128.71852,110.828572,114.372459,1000,128718520.303261,17889948.785015,110828571.518246
+2050,Professional & business services,Funded,2051,11.307366,13145.052896,1195.786979,133.731778,117.045461,118.44633,50000,2674635.552132,333726.323985,2340909.228147
+2050,Railways & rolling stock,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Batteries & storage packs,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Solar cells & panels,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Microchips & semiconductor packaging,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Printed circuits & electronic assemblies,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Clothing & footwear,Funded,2051,3.96801,4612.896099,419.628672,64.856014,45.529538,55.993429,,,,
+2050,Textiles & technical fabrics,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Shipbuilding & marine equipment,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Civil aviation manufacturing,Above rival,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Packaging & reusable containers,Funded,2051,14.207511,16516.533029,1502.485786,17.339539,8.902856,14.82125,,,,
+2050,"Beauty, fragrances & personal care",Funded,2051,3.465227,4028.399902,366.457875,37.708462,33.26891,33.354186,,,,
+2050,"Jewellery, craft & luxury products",Funded,2051,5.382914,6257.751099,569.258819,10.822933,6.560378,8.975228,,,,
+2050,Rebuilt industrial products,Funded,2051,6.612479,7687.146746,699.288931,53.894127,48.46686,46.968724,,,,
+2050,Environmental technology,Funded,2051,18.741596,21787.503318,1981.978542,0.0,0.0,0.0,,,,
+2050,Agricultural technology,Funded,2051,15.786024,18351.587898,1669.418147,9.433195,0.0,7.826357,,,,
+2050,Scientific & laboratory instruments,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Assistive technology,Funded,2051,7.421423,8627.56107,784.837099,21.201128,15.651437,18.127485,,,,
+2050,"Toys, musical instruments & sports goods",Funded,2051,3.08785,3589.690927,326.549136,31.062944,27.545762,27.534301,,,,
+2050,Specialty finished chemical products,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,International construction contracting,Funded,2051,28.836157,33522.644143,3049.507802,152.045024,130.096544,132.482577,,,,
+2050,Rail operations & lifecycle services,Funded,2051,7.889944,9172.227083,834.384601,41.14392,35.156651,36.198108,,,,
+2050,Data centres & compute hosting,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,International telecommunications,Outranked,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Commercial space launch services,Inactive,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Satellite services & Earth observation,Inactive,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,Orbital research & space travel,Inactive,2051,0.0,0,0,0.0,0.0,0.0,,,,
+2050,"Film, animation & television",Funded,2051,2.936271,3413.477127,310.519215,34.358148,23.418184,30.268505,,,,
+2050,"Music, visual arts & performance",Funded,2051,1.528837,1777.305346,161.678968,22.904958,15.611622,20.33433,,,,
+2050,Games & interactive media,Funded,2051,5.491291,6383.742027,580.720036,56.603474,49.04323,50.43042,,,,
+2050,International sport & live events,Funded,2051,2.424483,2818.51289,256.396155,22.465238,15.188947,19.784562,,,,
+2050,Independent research & design labs,Funded,2051,14.615758,16991.128162,1545.659038,13.061655,4.855875,11.179272,,,,
+2050,"Standards, inspection & certification",Funded,2051,5.154621,5992.355938,545.116194,39.032512,34.217988,34.573295,,,,
+2050,"Legal, translation & arbitration",Funded,2051,2.733511,3177.764513,289.07677,32.527093,28.51499,29.087559,,,,
+2050,International retail & franchises,Funded,2051,6.138218,7135.808333,649.13445,68.783415,61.058422,60.425463,,,,
+2050,Remote health services,Funded,2051,4.674032,5433.661183,494.292518,27.011143,22.337333,24.148515,,,,
+2050,"Carbon, ecosystem & restoration services",Funded,2051,3.81064,4429.950294,402.986349,24.948731,21.689878,22.006598,,,,
+2050,Hospitality management exports,Funded,2051,3.641734,4233.592604,385.123966,40.634633,34.881198,36.599989,,,,

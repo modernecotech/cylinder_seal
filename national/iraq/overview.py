@@ -106,6 +106,9 @@ def render(folder):
         },
     )
     s = Path(__file__).with_name("overview.html").read_text(encoding="utf-8")
+    from . import parts
+    parts.overview(folder, data)
+    s = s.replace("__LOADER__", Path(__file__).with_name("loader.js").read_text())
     content = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )

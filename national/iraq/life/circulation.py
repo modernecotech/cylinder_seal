@@ -87,10 +87,11 @@ class Circulation:
         adjustment = rule.price_response * (pressure - slack)
         price = self.price
         if rule.responsive:
-            # The base price is the cost floor. Prices can fall back when
-            # demand abates. Limit one month's movement to avoid runaway steps.
-            step = min(0.04, max(-0.04, adjustment - rule.price_reversion * log(price)))
-            self.price = max(1, price * exp(step))
+            change = adjustment - rule.price_reversion * log(price)
+            if rule.feedback:
+                self.price = price * exp(change)
+            else:
+                self.price = max(1, price * exp(min(0.04, max(-0.04, change))))
         row.update(
             retail_price=price,
             next_retail_price=self.price,
@@ -99,6 +100,7 @@ class Circulation:
             rationed_share=rationed,
             capacity_use=utilisation,
             responsive=int(rule.responsive),
+            feedback=int(rule.feedback),
             normal_use=rule.normal_use,
             price_response=rule.price_response,
             price_reversion=rule.price_reversion,

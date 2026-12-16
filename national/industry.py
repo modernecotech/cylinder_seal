@@ -3,7 +3,7 @@
 from collections import Counter
 
 import continuity
-from engine.investment import invest
+from engine.investment import invest as invest
 from inputs.physical import recovery
 from inputs.transition import check_operator, require
 
@@ -231,6 +231,10 @@ def operate(data, state, sectors, plan, case, limits):
             ceiling = 0
     elif state["arrears"] > 1e-6 or state["external_gap"] > 1e-6:
         ceiling = 0
+    if "feedback" in p:
+        state["contract_need_m"] = sum(needs.values())
+        if case["funded"] and state["external_gap"] <= 1e-6 and state["arrears"] <= 1e-6:
+            ceiling = plan["legacy"]
     fraction = min(1, ceiling / max(1e-9, sum(needs.values())))
     flows = Counter()
     damage = state["damage"].copy() if "continuity" in p else None

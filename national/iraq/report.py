@@ -66,13 +66,15 @@ def write_csv(path, rows):
 
 
 def render(folder, cases, jobs=1):
+    from . import parts
     experiment = possibilities.report(folder, write_csv)
+    parts.write(folder, "programmes", cases)
     content = json.dumps(
         {
             "design": DESIGN,
-            "runs": cases,
+            "runs": [],
             "experiment": experiment,
-            "life": publish.build(folder, write_csv, jobs),
+            "life": parts.detailed(folder, publish.build(folder, write_csv, jobs)),
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -85,6 +87,7 @@ def render(folder, cases, jobs=1):
     template = template.replace(
         "__LIFE__", (HERE / "life" / "reader.html").read_text(encoding="utf-8")
     )
+    template = template.replace("__LOADER__", (HERE / "loader.js").read_text())
     overview.render(folder)
     (folder / "full.html").write_text(
         template.replace("__RESULTS__", content.replace("<", "\\u003c")), encoding="utf-8"
@@ -131,6 +134,8 @@ def build(jobs, folder=OUTPUT):
             "services.csv",
         )
     }
+    manifest.update({str(f.relative_to(folder)): sha256(f.read_bytes()).hexdigest()
+                     for f in (folder / "parts").glob("*.js")})
     (folder / "checksums.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"{len(grid)} paths, {len(annual)} annual or infeasible records, {len(orders)} bids")
     print(folder / "index.html")

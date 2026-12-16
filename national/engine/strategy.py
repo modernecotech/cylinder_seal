@@ -19,10 +19,48 @@ def priorities(weights, previous):
     return {k: v / sum(adjustments.values()) for k, v in adjustments.items()}
 
 
-def utility_bids(weights, gaps, budget, catalogue, installed, water):
+def expansion_orders(gaps, catalogue, water, installed):
+    """Capital at catalogue prices needed for the observed annual service gaps.
+
+    A lifetime determines replacement dates only. Available discharge permits
+    constrain desalination even when demand would justify more coastal plant.
+    """
+    spec = desalination(catalogue["desal"]["units_m"], water)
+    water_need = gaps["desal"] / spec["desal"]
+    permitted = max(0, water["brine_limit_mm3"] / spec["brine"] - installed("desal"))
+    water_order = min(water_need, permitted)
+    # Power for new pumping/treatment competes with the existing load.
+    demand = gaps["solar"] + water_order * spec["process"]
+    residual = max(0, gaps["desal"] - water_order * spec["desal"])
+    # Repair and reuse can serve inland users where coastal discharge cannot expand.
+    return {"solar": demand / -catalogue["solar"]["gwh_m"], "desal": water_order,
+            "water": residual * 1e6 / catalogue["water"]["units_m"]}
+
+
+def utility_bids(weights, gaps, budget, catalogue, installed, water, *, expansion=None):
     """Rebid inside the same capital budget using last year's physical gaps."""
     if budget <= 0:
         return weights
+    if expansion is not None:
+        # Preserve non-utility requests. Any expansion beyond the base
+        # programme competes for the same currently affordable capital.
+        ordinary = budget * expansion["base_fraction"]
+        offers = {k: v * ordinary for k, v in weights.items() if k not in expansion}
+        left = budget - sum(offers.values())
+        # Water and electricity compete for incremental funds in rounds.
+        # Once a request is covered its unused allocation goes to the rest.
+        pending = {k: v for k, v in weights.items() if k in expansion and v > 0}
+        while pending:
+            step = left / sum(pending.values())
+            done = [k for k, v in pending.items() if expansion[k] <= v * step]
+            if not done:
+                offers.update({k: v * step for k, v in pending.items()})
+                break
+            for k in done:
+                offers[k] = expansion[k]
+                left -= expansion[k]
+                del pending[k]
+        return {k: offers.get(k, 0) / budget for k in weights}
     offers = {k: v * budget for k, v in weights.items()}
     for k, shortage in gaps.items():
         if not weights.get(k) or shortage <= 0:
@@ -82,6 +120,6 @@ def qualify(config, state, year, sectors):
     if "repair" in sectors:
         s = sectors["repair"]
         spec = config["repair"]
-        s["substitution"] = min(
-            spec["annual_market_m"], s["capacity"] * spec["replacement_usd"] / 1e6
-        )
+        qualified = s["capacity"] * spec["replacement_usd"] / 1e6
+        # The monthly purchaser already matches repairs to actual open invoices.
+        s["substitution"] = qualified if config.get("match_repairs") else min(spec["annual_market_m"], qualified)

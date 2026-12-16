@@ -468,7 +468,7 @@ def verify_family(months, people, demand, redemption, previous):
     return (current if int(months[0]["year"]) == 2027 else opening, current)
 
 
-def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None):
+def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, retained_payout=0):
     """Check the two funding sources, timing, staff limits and sector totals."""
     rate = terms["resident_share"]
     if "mature_share" in terms:
@@ -488,6 +488,28 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None):
 
         equal("resident cash paid once", n("resident_distribution_m"), due)
         due = max(0, n("free_operating_m") - n("owner_due_m")) * rate
+        if retained_payout or retained_payout is None:
+            release = n("retained_release_m")
+            if n("producer_available_m") > n("producer_open_m") + 1e-6:
+                raise ValueError("New sale or borrowing treated as retained cash")
+            from .life.accounts import USE_IMPORTS
+            liquid = max(0, n("producer_available_m") - n("producer_reserve_m"))
+            room = max(0, n("reserves_m") - n("producer_fx_cover_m")) / USE_IMPORTS
+            if retained_payout is None:
+                equal("release FX commitments", n("producer_fx_cover_m"),
+                      n("imports_m") + n("bridge_debt_m") + n("bridge_interest_arrears_m"))
+                space = max(0, min(n("idle_m") * n("ready_fraction") * n("retail_price"),
+                                 n("ready_local_m") * n("retail_price") - n("issued_m")))
+                queue = max(0, n("ordinary_orders_m") - n("ordinary_filled_m")) * n("retail_price")
+                equal("release space", n("release_space_m"), space)
+                equal("release queue", n("release_queue_m"), queue)
+                arrears = n("guarantee_arrears_m")
+                target = max(0, space - queue - arrears) if arrears < 1e-7 else 0
+            else:
+                target = retained_payout * liquid
+            equal("release target", n("release_target_m"), target)
+            equal("retained release", release, min(room, target, liquid))
+            due += release
         equal("resident return reserved", n("resident_due_m"), due)
         equal("prior delivery experience", n("partnership_experience"), experience)
         paid = n("partnership_m")
@@ -1051,7 +1073,8 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     def total(key):
         return fsum(_number(r, key) for r in tasks) / 1000
 
-    for name, val in indicators(y, programme, services, previous).items():
+    target = (policy.get("service_plan") or {}).get("care_target")
+    for name, val in indicators(y, programme, services, previous, care_target=target).items():
         equal("development " + name, n(name), val)
     plan = policy.get("service_plan")
     if plan and plan["order_fx"]:
@@ -1212,12 +1235,20 @@ def audit(folder):
     compact = json.loads(
         page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
     )
+    from . import parts
+    for path in PATHS:
+        for field, values in parts.read(folder, "overview-" + path).items():
+            compact.setdefault(field, {}).update(values)
     from .life import care_terms, transition_terms, Policy
     from .life.publish import FEATURED
 
     featured = compact["cases"][FEATURED].copy()
     featured.pop("label")
-    if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != care_terms():
+    if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != default_terms():
+        raise ValueError("Reader and opening policy differ")
+    care = compact["cases"]["careInvestment"].copy()
+    care.pop("label")
+    if dict(population="fall1", **care) != care_terms():
         raise ValueError("Reader and care investment plan differ")
     transition = compact["cases"]["basketFirst"].copy()
     transition.pop("label")
@@ -1282,6 +1313,7 @@ def audit(folder):
                 history,
                 policy["prosperity"],
                 *partnerships.get((path, experiment), (0, 0)),
+                retained_payout=policy.get("retained_payout", 0),
                 previous=rows.get((path, experiment, str(int(year) - 1))),
             )
         sourcing = policy.get("sourcing")
@@ -1405,6 +1437,9 @@ def audit(folder):
             equal("carried plant", float(last["closing_plant"]), float(r["plant"]))
     manifest = json.loads((folder / "checksums.json").read_bytes())
     for file in (
+        "parts/programmes.js",
+        *(f"parts/overview-{path}.js" for path in PATHS),
+        *(f"parts/detail-{path}-{test}.js" for path in PATHS for test in TESTS),
         "index.html",
         "full.html",
         "create.html",
@@ -1437,6 +1472,36 @@ def audit(folder):
         physical_years=len(physical),
         dashboard_years=len(cases) * len(years),
     )
+
+
+def verify_receipts(months):
+    """Reconcile the short advance within the bank and Treasury accounts."""
+    previous = 0
+    prior_debt = prior_bank = None
+    for m in months:
+        draw = m["receipt_draw_m"]
+        paid = m["receipt_repaid_m"]
+        equal("receipt repayment", paid, previous)
+        if min(draw, m["oil_due_m"] - draw, m["oil_m"] - paid,
+               m["principal_m"] - paid, m["gross_borrowing_m"] - draw,
+               m["bank_cash_m"], m["debt_m"] - draw) < -1e-6:
+            raise ValueError("Unbacked remittance advance")
+        opening = m["debt_m"] + m["principal_m"] - m["gross_borrowing_m"]
+        if prior_debt is not None:
+            equal("receipt opening debt", opening, prior_debt)
+            equal("receipt opening bank", m["bank_open_m"], prior_bank)
+        if draw > 1e-6 and m["contingency_m"] > 1e-6:
+            raise ValueError("Unnecessary remittance advance")
+        equal("receipt interest", m["receipt_interest_m"], paid*m["treasury_rate"]/12)
+        equal("receipt bank balance", m["bank_cash_m"],
+              m["bank_open_m"] + m["bank_funding_m"] + m["repaid_credit_m"] - m["bank_loss_m"]
+              - m["new_credit_m"] - m["gross_borrowing_m"] + m["principal_m"])
+        prior_debt, prior_bank = m["debt_m"], m["bank_cash_m"]
+        equal("Treasury debt change", m["debt_m"] - opening,
+              m["financing_m"] + m["opening_arrears_m"] - m["arrears_m"]
+              + m["contingency_m"] - m["opening_contingency_m"])
+        equal("bank funding", m["bank_residual"], 0)
+        previous = draw
 
 
 def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0, price=1):
@@ -1520,7 +1585,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             - n("treasury_credit_m")
             - n("guarantee_catchup_m") + claim
         )
-        room = max(0, n("revenue_m") - ordinary_bills - n("opening_arrears_m"))
+        room = max(0, n("revenue_m") - ordinary_bills - n("opening_arrears_m")
+                   - float(m.get("receipt_repaid_m", 0)))
         equal("surplus for retirement", n("retirement_room_m"), room)
         equal("opening tracked savings", saved, n("tracked_open_m"))
         equal("opening retail price", price, n("retail_price"))
@@ -1596,7 +1662,10 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         if n("responsive"):
             pressure = n("capacity_use") - n("normal_use") + n("rationed_share")
             movement = n("price_response") * pressure - n("price_reversion") * log(price)
-            price = max(1, price * exp(max(-0.04, min(0.04, movement))))
+            if float(m.get("feedback") or 0):
+                price *= exp(movement)
+            else:
+                price = max(1, price * exp(max(-0.04, min(0.04, movement))))
             if (
                 n("ready_fraction")
                 > min(n("staff_capacity"), n("input_capacity"), n("maintained_capacity")) + 1e-8

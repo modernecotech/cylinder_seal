@@ -68,7 +68,7 @@ python3 -B national --economy --out national/output/supplier-run
 python3 -B scripts/render_readme.py --check
 ```
 
-Passing `--terms national/iraq/life/sourcing.json` reproduces this earlier supplier comparison. A different terms file replaces the default. In Python, `iraq.life.compare()` now opens [Shared prosperity](iraq/life/prosperity.json). Use `iraq.life.replay(**terms)` to run an explicit scenario without inheriting those defaults.
+Passing `--terms national/iraq/life/sourcing.json` reproduces this earlier supplier comparison. A different terms file replaces the default. In Python, `iraq.life.compare()` opens [Basket first](../docs/data/transition-terms.json). Pass [Shared prosperity](iraq/life/prosperity.json) for the earlier industrial budgets. Use `iraq.life.replay(**terms)` to run an explicit scenario without inheriting those defaults.
 
 [Editable terms](iraq/life/sourcing.json) · [Supplier calculation](iraq/life/sourcing.py) · [Monthly settlement](iraq/life/settlement.py) · [Annual comparisons](../docs/data/iraq-sourcing.csv) · [Checks](test_settlement.py)
 

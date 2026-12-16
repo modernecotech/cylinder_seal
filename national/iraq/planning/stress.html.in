@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cylinder Seal • Household choices and national outcomes</title>
+<style>
+.grid>*{min-width:0}select{max-width:100%}tr{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#122f35;font:16px/1.5 system-ui,Arial,"DejaVu Sans",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px 4vw 50px}header{border-top:5px solid #156657;padding-top:13px}.top{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;color:#335851;font-weight:650;letter-spacing:.06em;font-size:12px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font:500 clamp(32px,4.5vw,54px)/1.05 Georgia,serif;max-width:850px;margin:22px 0 13px;letter-spacing:-.02em}h2{font:500 28px/1.18 Georgia,serif;margin-bottom:11px}h3{font-size:15px;color:#365852}p{max-width:82ch;color:#415e60}section,footer{margin-top:26px}label{font-weight:700;font-size:14px}select{font:inherit;color:#133f38;background:white;border-radius:5px;padding:12px;width:100%;margin:6px 0;border:1px solid #7a948e;text-overflow:ellipsis}button{font:inherit;color:inherit;cursor:pointer}select:focus-visible,button:focus-visible{outline:3px solid #d77932;outline-offset:2px}
+.pane{background:#fff;border:1px solid #d9dfd9;border-radius:12px;padding:clamp(14px,2.5vw,27px)}.big{font-size:clamp(34px,4vw,43px);font-weight:670;letter-spacing:-.03em;line-height:1.25}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.bar{display:flex;height:24px;margin:13px 0;border-radius:4px;overflow:hidden}.bar span:nth-child(1),.dot.b{background:#144c47}.bar span:nth-child(2),.dot.o{background:#28a288}.bar span:nth-child(3),.dot.w{background:#cf9245}.bar span:nth-child(4),.dot.a{background:#7d718c}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.small,footer{font-size:13px;color:#4a6266}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 4px;border-bottom:1px solid #d9e1dd;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:630;line-height:1.3}#parts td{padding:6px 0}#parts td:last-child{font-weight:650}.muted{color:#526865}.note{padding:12px 16px;border-left:4px solid #b9722d;background:#fff5e7;margin-top:18px;font-size:14px}#matrix{border-collapse:separate;border-spacing:6px;table-layout:fixed}#matrix td,#matrix th{padding:0;border:0;text-align:center}#matrix td:first-child,#matrix th:first-child{text-align:left;width:22%}#matrix button{background:var(--c);width:100%;border:2px solid transparent;font-weight:600;border-radius:6px;padding:13px 0;line-height:1.2}#matrix button[aria-pressed=true]{background:#154f48;color:#fff;border-color:#154f48}#matrix button:hover{border-color:#154f48}#matrix button:focus{outline-offset:0}a{color:#106653}footer{border-top:1px solid #9db4ad;padding-top:15px}strong{font-weight:680}#chosen{display:block;font-size:18px;margin:10px 0 3px;line-height:1.3}.badge{display:inline-block;border-radius:3px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#17584d}
+@media(max-width:760px){main{padding:18px 13px 32px}.grid{grid-template-columns:1fr;gap:25px}h2{font-size:24px}table{font-size:13px}th,td{padding:8px 2px}#matrix{border-spacing:3px;font-size:12px}#matrix button{font-size:clamp(11px,3.2vw,14px)}.top{font-size:10px}.pane{padding:13px}#results td:first-child{max-width:145px}#results td:nth-child(2),#results td:nth-child(3){white-space:nowrap}}
+@media print{body{background:white}main{max-width:none;padding:0}select,label{display:none}.pane{break-inside:avoid}.grid{display:grid;grid-template-columns:1fr 1fr}.bar,button,.dot{print-color-adjust:exact}section{margin-top:15px}#matrix button{padding:7px 0}h1{font-size:32px}}
+#decision-year{width:100%;margin:12px 0;accent-color:#156657}
+#decision-output{font-size:23px;font-weight:650;color:#144c47}
+#diagnosis{margin:7px 0}
+#conclusion{margin-top:12px}
+#scale{display:flex;justify-content:space-between}
+</style></head>
+<body><main>
+<header><div class="top"><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><span>National simulation &nbsp; · &nbsp; Basket first</span></div>
+<h1>What could households buy if work became optional?</h1>
+<p>Explore <span id="count"></span> national simulations from 2027 to 2050. Each run separates the basic entitlement from additional family orders and ordinary purchases. Amounts are modelled at 2024 prices.</p></header>
+<section>
+<label for="choice">Choose a policy or change one of its assumptions</label>
+<select id="choice"></select>
+<p id="explain" class="small"></p>
+</section>
+<section class="pane" aria-live="polite">
+<div class="grid"><div><h3>Annual household purchases per person in 2050</h3><strong id="chosen"></strong><div class="big" id="amount"></div><div id="diff" class="muted"></div>
+<div class="bar" aria-hidden="true" id="bar"></div>
+<table id="parts" aria-label="Sources of annual purchases"><tbody></tbody></table>
+<p class="small" style="margin-top:12px">The guarantee is a right to a matched domestic delivery. Ordinary spending can include wages, dividends and savings. Total purchases are an average across residents.</p>
+</div><div>
+<table id="results" aria-label="National comparison"><thead><tr><th>National measure</th><th>Selected</th><th>Basket first</th></tr></thead><tbody></tbody></table>
+<p class="small" style="margin-top:10px">Short months, foreign cash and housing peaks cover all 24 years. Unfilled ordinary orders cover 2027–30. Remaining figures describe 2050.</p>
+</div></div><div class="note" id="note"></div>
+</section>
+<section class="pane" id="decisions">
+<h2>What stopped the work, and what changed next?</h2>
+<div class="grid">
+<div><label for="decision-year">Local investment decisions in <output id="decision-output" for="decision-year"></output></label>
+<input type="range" id="decision-year" min="2027" max="2050" value="2032" step="1">
+<div class="small" id="scale"><span>2027</span><span>2050</span></div>
+<p id="diagnosis" aria-live="polite"></p>
+<p class="small">The model tests the scarcest input again each year. It compares the work an expansion could release with its annual capital and upkeep costs. Funding, crews and delivery capacity can still delay an accepted proposal.</p>
+</div>
+<div><table aria-label="Annual programme decisions in millions of US dollars"><thead><tr><th>Local programmes</th><th>USD millions</th></tr></thead><tbody id="reaction"></tbody></table>
+<p class="small" id="conclusion"></p></div>
+</div>
+<div id="tradeoffs" class="note" aria-live="polite"></div>
+</section>
+<section class="pane"><h2>How sensitive is spending to household behaviour?</h2>
+<p>Choose any cell to load that full run above. The rows vary how much earlier growth in local purchases generates optional orders. Columns vary the monthly draw from eligible opening savings, starting in 2034.</p>
+<table id="matrix" aria-label="Annual household purchases per person in 2050, in constant 2024 dollars"><thead><tr><th>Optional<br>multiplier</th><th>0% draw</th><th>1% draw</th><th>2% draw</th></tr></thead><tbody></tbody></table>
+<div id="matrixtext" class="small" aria-live="polite"></div></section>
+<section class="grid"><div><h2>Money after delivery</h2><p id="money"></p></div><div><h2>What coverage leaves out</h2><p id="access"></p></div></section>
+<footer>These calculations run offline. The opening view compares Basket first with Plan 054. Other selections compare with Basket first. FX means foreign currency. Results depend on illustrative assumptions about production, demand and prices. <a href="data/iraq-review-stresses.csv">Download the results</a> · <a href="transition-income.md">Read the methods</a></footer>
+</main>
+<script>
+const data=__RUNS__;
+const select=document.querySelector('#choice'),get=(id)=>document.getElementById(id);
+get("count").textContent=data.length;
+const base=data.find(x=>x.scenario==='Basket first');
+const fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dollars=x=>'$'+fmt(x), bn=x=>'$'+fmt(x,2)+'bn';
+const description={
+'Shared prosperity':'The earlier industrial comparison. Its household order and investment rules differ from both newer plans.',
+'Plan 054':'The earlier care budget. Ordinary wallet orders are placed before the domestic entitlement.',
+'Basket first':'The main simulation reserves the basic domestic order first. The amount released from producer cash responds to spare supply, outstanding orders and funding. The plan permits temporary imports for 85% of displaced ordinary demand and a $150bn equipment credit line.',
+'More imported inputs':'Supplier input shares rise from 12% raw and 5% advanced inputs to 24% and 10%.',
+'Capital ratio 2.5':'New domestic output requires $2.50 of capital per annual dollar of capacity, up from $1.90.',
+'Capital ratio 3':'New domestic output requires $3 of capital per annual dollar of capacity, up from $1.90.',
+'Modernisation 3%':'Annual paid modernisation potential falls from 6% to 3%.',
+'AI pressure 40%':'The available market for exports exposed to AI shrinks by up to 40% by 2050.',
+'Competitor cut 10%':'Rival offers become 10% cheaper.',
+'Buyer pool 60%':'Available foreign demand falls to 60% of the assumed market.',
+'Slower automation':'A slower deployment profile changes which tasks machines can perform.',
+'No optional retooling':'Optional family shortages no longer redirect flexible tooling.',
+'Low optional demand':'Optional orders fall to 10% of the assumed growth in local demand. Producer cash can now constrain the distribution.',
+'Low optional demand without redemption':'Same 10% optional demand. Suppliers keep the cash normally redeemed on family sales. Compare purchases, prices and cash with Low optional demand.',
+'No family redemption':'Suppliers keep the amounts normally returned under the family order rule. Other forms of retirement continue.',
+'No bridge credit':'The temporary equipment credit line is removed.',
+'Oil ends 2035':'The oil stop year is set to 2035.',
+'Earlier decline in births':'The annual number of births falls by 3% instead of 1%.',
+'No optional orders, no draw, slower automation':'Combines a slower automation profile with no new optional family issue or extra savings draw.'
+};
+function detail(x){
+ if(x.scenario.startsWith("Producer release"))return "Producers offer "+fmt(100*x.monthly_release,1)+"% of eligible opening cash each month to residents. Payroll, loans and foreign commitments take priority.";
+ if(description[x.scenario])return description[x.scenario];
+ if(x.scenario.startsWith('Optional'))return 'Same Basket first plan with the optional order multiplier and monthly savings draw shown above.';
+ return 'Trade stress combines 34% imported supplier inputs, a 10% rival price cut, a 60% buyer pool and 40% AI pressure.'+(x.scenario.includes('capital')?' Capital rises to $3 per dollar of new capacity.':'')+(x.scenario.includes('slower')?' Automation also slows.':'');
+}
+data.forEach((x,i)=>select.add(new Option(x.scenario,i)));
+const combinations=data.filter(r=>r===base||r.scenario.startsWith("Optional "));
+const covered=combinations.filter(r=>!r.failure&&r.short_months===0).length;
+const matrix=document.querySelector('#matrix tbody');
+for(const pct of [0,25,50,100]){
+ const tr=matrix.insertRow();tr.insertCell().textContent=pct+'%';
+ for(const rate of [0,1,2]){
+  const name=pct===100&&rate===2?'Basket first':'Optional '+pct+'%, draw '+rate+'%';
+  const i=data.findIndex(x=>x.scenario===name), x=data[i], b=document.createElement('button');
+  b.dataset.i=i;b.textContent=x.failure?"Blocked":dollars(x.purchases_usd);
+  b.setAttribute('aria-label',pct+' percent optional multiplier, '+rate+' percent draw, '+b.textContent);
+  b.style.setProperty('--c','hsl(162 38% '+(97-27*x.purchases_usd/base.purchases_usd)+'%)');
+  b.addEventListener('click',()=>{select.value=i;update()});tr.insertCell().append(b);
+ }
+}
+function showDecision(){
+ const x=data[+select.value], y=+get('decision-year').value;
+ const r=x.history.find(v=>v.year===y);
+ get('decisions').hidden=!r;
+ if(!r) return;
+ get('decision-output').textContent=y;
+ const names={lab:'laboratory hours',port:'freight capacity',technicians:'technicians',seats:'training places'};
+ const inputs=r.resource.split('+').map(k=>names[k]||k).join(' and ');
+ const explain={
+  'capacity now sufficient':'New capacity already covers the earlier requirements.',
+  'cost exceeds recoverable work':'The annual cost would exceed the work this could release.',
+  'use existing training places or pipeline':'Existing places or apprentices already in training can meet this need.',
+  'no blocked work':y===2027?'This is the opening year. There are no previous orders to reassess.':'No funded core work was held up last year. No corrective bid is due.'
+ };
+ const action=r.action.replace('bid to expand ','').replace('college','training and laboratory facilities').replace('customs','port handling');
+ get('diagnosis').textContent=(r.resource==='none'?'':'The scarcest input was '+inputs+'. ')+(explain[r.action]||'The plan requests more '+action+'.');
+ const values=[['Work blocked last year',r.prior],['Work an expansion could release',r.benefit],['Annual cost of expansion',r.cost],['Extra investment requested',r.requested],['Extra investment delivered',r.paid],['Core work blocked this year',r.gap]];
+ get('reaction').innerHTML=values.map(([label,value])=>'<tr><td>'+label+'</td><td>'+fmt(value,1)+'</td></tr>').join('');
+ const delta=(v,unit)=>v===0?'no change':fmt(Math.abs(v),3)+' '+unit+(v>0?' more unserved':' less unserved');
+ const review=r.water_change>0||r.power_change>0?'Review the competing use of resources. ':'';
+ get('tradeoffs').textContent=r.control_failure?'The comparison could not settle. '+r.control_failure:
+   review+'Compared with the same plan without extra college or port bids, the water result for '+y+' shows '+delta(r.water_change,'million m³')+' and the electricity result shows '+delta(r.power_change,'GWh')+'.';
+ get('conclusion').textContent='Overall programme requests total '+bn(r.need/1000)+'. After other commitments, '+bn(r.room/1000)+' is available. The final row measures the shortfall on this year’s funded core orders.';
+}
+get('decision-year').oninput=showDecision;
+function update(){
+ showDecision();
+ const x=data[+select.value], ref=x===base?data.find(r=>r.scenario==='Plan 054'):base, diff=x.purchases_usd-ref.purchases_usd;
+ document.querySelector('#results thead th:last-child').textContent=ref.scenario;
+ get('explain').textContent=detail(x);get('chosen').textContent=select.selectedOptions[0].textContent;
+ const blocked=Boolean(x.failure);
+ for (const id of ['bar','parts','results','diff','money','access']) get(id).style.display=blocked?'none':'';
+ if(blocked){
+  get('amount').textContent='Incomplete';
+  get('note').textContent=x.failure;
+  get('matrixtext').textContent='The selected run could not be completed.';
+  document.querySelectorAll('#matrix button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.i===select.value)));
+  return;
+ }
+ get('amount').textContent=dollars(x.purchases_usd);
+ get('diff').textContent=dollars(Math.abs(diff))+(diff<0?' less':' more')+' than '+ref.scenario;
+ const parts=[['Basic entitlement','b',x.basic_usd],['Optional family orders','o',x.optional_usd],['Ordinary purchases','w',x.wallet_usd],['Earlier claims paid','a',x.claims_usd]];
+ get('bar').innerHTML=parts.map(y=>'<span style="width:'+100*y[2]/x.purchases_usd+'%"></span>').join('');
+ document.querySelector('#parts tbody').innerHTML=parts.map(([label,c,val])=>'<tr><td><i class="dot '+c+'"></i>'+label+'</td><td>'+dollars(val)+'</td></tr>').join('');
+ const rows=[['Short months out of 288',r=>fmt(r.short_months)],['Lowest FX balance',r=>bn(r.min_fx_bn)],['Months below $1m FX',r=>fmt(r.months_fx_below_one_million)],['Peak missing homes',r=>fmt(r.peak_missing_homes/1e6,2)+'m'],['Unfilled ordinary orders',r=>bn(r.first_four_unfilled_bn)],['Real GDP',r=>dollars(r.gdp_bn)+'bn'],['Paid hours per adult',r=>fmt(r.paid_h,1)],['Non-crude exports',r=>dollars(r.exports_bn)+'bn'],['Public care as % of need',r=>fmt(r.care_pct,1)+'%'],['Producer cash',r=>dollars(r.producer_cash_bn)+'bn'],['Retail index · start 100',r=>fmt(r.retail_index,1)],['Outstanding IQD',r=>fmt(r.outstanding_iqd_tn)+'tn']];
+ document.querySelector('#results tbody').innerHTML=rows.map(([label,f])=>'<tr><td>'+label+'</td><td><strong>'+f(x)+'</strong></td><td>'+f(ref)+'</td></tr>').join('');
+ const fail=x.short_months;
+ get('note').textContent=(fail?'The public entitlement falls short in '+fail+' months. The comparison excludes other income when testing the basic entitlement.':'The basic entitlement clears in every model month.')+' '+(x.months_fx_below_one_million?'Foreign cash falls below $1 million at '+x.months_fx_below_one_million+' month-ends.':'The lowest foreign currency balance is '+bn(x.min_fx_bn)+' in '+x.lowest_fx_year+'.');
+ document.querySelectorAll('#matrix button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===select.value?'true':'false'));
+ get('matrixtext').textContent=covered+' of '+combinations.length+' combinations clear the basic entitlement. Currently selected above · '+get('chosen').textContent+' · '+dollars(x.purchases_usd)+' per resident.';
+ get('money').textContent='In 2050, the issuer creates '+fmt(x.new_iqd_tn)+' trillion IQD and retires '+fmt(x.retired_iqd_tn)+' trillion IQD. The year ends with '+fmt(x.outstanding_iqd_tn)+' trillion IQD outstanding. These figures cover only the new currency modelled here.';
+ get('access').textContent='The housing gap peaks in '+x.worst_housing_year+'. Public care supplies '+fmt(x.care_provided,1)+' of '+fmt(x.care_need,1)+' equivalent hours of annual need per adult in 2050. Joint access remains unknown for '+fmt(x.unknown_access_m,2)+' million residents.';
+}
+select.onchange=update;select.value=data.indexOf(base);update();
+</script></body></html>

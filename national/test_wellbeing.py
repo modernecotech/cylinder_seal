@@ -8,7 +8,7 @@ from iraq.audit import verify_productivity
 from iraq.life import care_terms, development_terms, replay, wellbeing_terms
 from iraq.life.catalogue import settings
 from iraq.life.human import indicators
-from iraq.life.publish import FEATURED, OPTIONS, TESTS
+from iraq.life.publish import OPTIONS, TESTS
 from iraq.life.settlement import InputShortfall, Policy
 
 
@@ -19,7 +19,7 @@ class Wellbeing(TestCase):
         cls.earlier = replay(**development_terms())
 
     def test_readers_replay_the_selected_budget(self):
-        for key, t in ((FEATURED, care_terms()), ("serviceCosts", wellbeing_terms())):
+        for key, t in (("careInvestment", care_terms()), ("serviceCosts", wellbeing_terms())):
             self.assertEqual(t["policy"], OPTIONS[key]["policy"])
             self.assertEqual(t["changes"], TESTS[key][1])
         self.assertNotIn("service_plan", development_terms()["policy"])

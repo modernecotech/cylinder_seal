@@ -1066,7 +1066,7 @@ class IraqiSuppliers(TestCase):
         from iraq.life import DEFAULT_CASE, default_terms
         from iraq.life.publish import TESTS
 
-        self.assertEqual(DEFAULT_CASE, "sharedProsperity")
+        self.assertEqual(DEFAULT_CASE, "basketFirst")
         self.assertEqual(default_terms()["policy"]["sourcing"], self.terms["policy"]["sourcing"])
         current = compare(changes=TESTS["makeBuild"][1], **OPTIONS["makeBuild"])
         for key in (

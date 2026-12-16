@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from inputs.transition import require
 
 
-def treasury(d, state, case, plan, f, *, appropriation=None):
+def treasury(d, state, case, plan, f, *, appropriation=None, receivable=0, secured_due=0):
     """Advance only treasury and bank stocks. A trial on a copy can price funded shifts before hiring."""
     p, g = d.p, d.g
     debt, old, fx, buffer = state["debt"], state["arrears"], state["fx"], state["buffer"]
@@ -51,10 +51,21 @@ def treasury(d, state, case, plan, f, *, appropriation=None):
         projects = plan["projects"]
         room += (projects["principal"] - projects["loan"]) / 12
         require(room >= -1e-7, "commercial credit exceeds funding")
-    net = min(max(0, room) if cap is None else cap / 12, max(0, room), max(-debt, gap + old))
+    # A delayed oil remittance is already a recorded receivable. The bank
+    # recovers last month's secured advance when that remittance settles.
+    # Only spare bank funds and the newly assigned receivable can bridge
+    # a residual shortfall after regular credit and contingency balances.
+    require(0 <= secured_due <= min(debt, oil) + 1e-7 and receivable >= 0,
+            "unfunded remittance advance")
+    liquid = max(0, room + secured_due)
+    ordinary = min(liquid if cap is None else cap / 12, liquid,
+                   max(secured_due - debt, gap + old + secured_due))
+    need = max(0, gap + old + secured_due - ordinary - buffer)
+    secured = min(need, receivable, max(0, liquid - ordinary))
+    net = ordinary + secured - secured_due
     # A windfall can retire principal early. Save any excess after debt and
     # arrears are cleared, keeping gross borrowing and debt nonnegative.
-    due = max(due, -net)
+    due = max(due, -ordinary) + secured_due
     deposit = max(0, net - (gap + old))
     state["bank_cash"] = max(0, room - net)
     draw = min(buffer, max(0, gap + old - net))
@@ -62,6 +73,7 @@ def treasury(d, state, case, plan, f, *, appropriation=None):
     state.update(debt=debt + net, arrears=unpaid, buffer=buffer - draw + deposit)
     return SimpleNamespace(
         deposit=deposit,
+        buffer=buffer,
         debt=debt,
         old=old,
         fx=fx,
@@ -77,6 +89,7 @@ def treasury(d, state, case, plan, f, *, appropriation=None):
         bank_in=bank_in,
         losses=losses,
         net=net,
+        secured=secured,
         draw=draw,
         unpaid=unpaid,
     )

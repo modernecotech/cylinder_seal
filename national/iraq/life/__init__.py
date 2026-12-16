@@ -8,11 +8,17 @@ from .catalogue import PATHS as PATHS, settings
 from .prices import price_table
 from .settlement import Policy, Settlement
 
-DEFAULT_CASE = "sharedProsperity"
+DEFAULT_CASE = "basketFirst"
+SHARED_CASE = "sharedProsperity"
 
 
 def default_terms():
     """Fresh national assumptions for a run without an explicit scenario."""
+    return transition_terms()
+
+
+def shared_terms():
+    """Historical Shared prosperity comparison, kept on its own calendar."""
     return json.loads(Path(__file__).with_name("prosperity.json").read_bytes())
 
 
@@ -37,7 +43,7 @@ def investment_schedule():
 
 def early_terms():
     """Same household rules and credit line, with different procurement dates."""
-    terms = default_terms()
+    terms = shared_terms()
     timing = investment_schedule()
     terms["changes"]["outputPerMetre"] = timing["outputPerMetre"]
     terms["policy"]["front_load"] = timing["front_load"]
@@ -51,7 +57,7 @@ def service_terms(*, early=True):
     """Use the same catalogues and household rights on either construction calendar."""
     from .visitors import DATA
 
-    terms = early_terms() if early else default_terms()
+    terms = early_terms() if early else shared_terms()
     terms["changes"]["outputPerMetre"] = investment_schedule()["outputPerMetre"]
     terms["policy"]["service_push"] = DATA["policy"].copy()
     return terms
@@ -75,6 +81,7 @@ def transition_terms():
     terms["changes"]["invest"] = 52
     terms["policy"].update(
         basket_first=True, invoice_payroll=True, remittance_lag=0, import_fallback=0.85,
+        demand_led=True, feedback=True, retained_payout=None,
     )
     terms["policy"]["industry"]["line_bn"] = 150
     return terms
@@ -182,6 +189,10 @@ def coupled(
     book.stream.close()
     result["claims"] = book.claims.events
     verify_claims(result, book.data.fx)
+    if book.policy.feedback and book.policy.receipt_bridge and book.policy.remittance_lag:
+        from iraq.audit import verify_receipts
+
+        verify_receipts(result["monthly"])
     result["input_orders"] = []
     for order in book.processors.orders:
         for area in book.data.areas:
@@ -221,7 +232,8 @@ def coupled(
         )
         if book.policy.prosperity:
             partnership = verify_prosperity(
-                y, months, book.policy.prosperity, *partnership, previous=book.years[i][0]
+                y, months, book.policy.prosperity, *partnership, previous=book.years[i][0],
+                retained_payout=book.policy.retained_payout
             )
         previous = result["annual"][i - 1]["issue_stock_m"] if i else 0.0
         before = result["annual"][i - 1] if i else {}
@@ -259,7 +271,8 @@ def coupled(
             for site in SITES:
                 y["open_" + site] = assets[site]["operational"]
                 y[site + "_investment_bn"] = assets[site]["investment_bn"]
-            y.update(indicators(y, result["annual"][i], services, previous))
+            target = (book.policy.service_plan or {}).get("care_target")
+            y.update(indicators(y, result["annual"][i], services, previous, care_target=target))
             verify_productivity(
                 y, result["monthly"][i * 12 : (i + 1) * 12], tasks, services, previous, prior_tasks
             )
@@ -314,7 +327,7 @@ def compare(
     automation=None,
     ventures=None,
 ):
-    """Start from shared prosperity with domestic sourcing. Explicit policies and other plans select their own rules."""
+    """Start from Basket first. Explicit policies and other plans select their own rules."""
     if plan == "integrated" and policy is None:
         terms = default_terms()
         policy = terms["policy"]

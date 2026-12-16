@@ -204,6 +204,7 @@ def participation(
     extra_experiences=0,
     repeat_booking_share=0,
     issuer=None,
+    demand_led=False,
 ):
     r = t / N
     public = consumption * mix(1 - FAMILY_SHARE, p.publicShare / 100, r)
@@ -230,7 +231,10 @@ def participation(
             else:
                 ordinary = total
             discretionary = extra_experiences if payer == "household" else 0
-            value = (ordinary - discretionary) * mix(a, b, r) / 100 + real
+            if demand_led and payer == "household":
+                value = (ordinary - discretionary) * issuer.wants[i] + real
+            else:
+                value = (ordinary - discretionary) * mix(a, b, r) / 100 + real
             if payer == "household" and name == categories[8]:
                 value += discretionary
             rows.append(

@@ -30,12 +30,12 @@ def delivery(lines, family):
     return min(1, volume("delivered") / ordered) if ordered else 0
 
 
-def opportunities(y, programme, lines):
+def opportunities(y, programme, lines, *, care_target=None):
     """Output in equivalent service hours, distinct from people's recorded time."""
     reference = {r["id"]: r["paid_h"] + r["volunteer_h"] for r, _ in contracts()[1]}
     adults = float(programme["working_age"]) + float(programme["older"])
     need = care_need(float(programme["children"]), adults) * 52
-    target = need * contracts()[0]["care"]
+    target = need * (contracts()[0]["care"] if care_target is None else care_target)
 
     def hours(*families):
         return fsum(reference[r["activity"]] * float(r["delivered"])
@@ -54,7 +54,7 @@ def opportunities(y, programme, lines):
     )
 
 
-def indicators(y, programme, services, previous, *, effect=1):
+def indicators(y, programme, services, previous, *, effect=1, care_target=None):
     """A conditional progress test. None of these values enters population, GDP or credit."""
     check(effect, "outcome response", 0, 1)
     def value(k):
@@ -75,7 +75,7 @@ def indicators(y, programme, services, previous, *, effect=1):
     def reach(first, second):
         return min(1, *(value("open_" + site) / SITES[site] for site in (first, second)))
 
-    conditions = opportunities(y, programme, services)
+    conditions = opportunities(y, programme, services, care_target=care_target)
     health = reach("clinics", "beds") * min(readiness, care)
     # A smaller order book must not count as better care. The second
     # calculation uses the full demographic target before affordability.

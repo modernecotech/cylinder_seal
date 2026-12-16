@@ -5,6 +5,8 @@ Use the [national comparison](national/) for the current economic experiment. Th
 | Scope | Evidence to reproduce | Limit |
 | --- | --- | --- |
 | Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 890 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
+| [Investment feedback](docs/data/iraq-feedback.csv) | Run `python3 -B scripts/sector_guide.py --check` and `python3 -B scripts/review_stresses.py --check`. Inspect each year in the [offline reader](docs/iraq-scenarios.html). | A bid compares recoverable work with annualised cost. This does not establish that a project will earn a return or that buyers, crews and inputs will be available. |
+| [Monthly protection and borrowing](docs/iraq-sustainability.md) | Run `python3 -B scripts/sustainability.py --check` and in `national/` run `python3 -B -m unittest test_security`. | Tests the timing of group entitlements and financing under 74 sets of assumptions. Actual service access and credit terms need evidence. |
 | [Early household provision](docs/transition-income.md) | Run `python3 -B scripts/transition_income.py --check` and, in `national/`, `python3 -B -m unittest test_transition_income`. | Reconcile first claims, wallet purchases, payroll, loans and voluntary participation. |
 | [Time, care and quality of life](docs/iraq-wellbeing.md) | Run `python3 -B scripts/wellbeing.py --check` and `python3 -B scripts/wellbeing_reader.py --check`. | 168 budgets tested under the same demographic assumptions. Future life evaluation needs resident surveys. |
 | [Human development and Iraqi technology](docs/iraq-human-development.md) | Run `python3 -B scripts/human_development.py --check` and in `national/` run `python3 -B -m unittest test_human_development`. | UNDP index arithmetic with a proxy for income and assumed changes in schooling and longevity. The speed of installation and local control require evidence. |
@@ -17,7 +19,7 @@ Use the [national comparison](national/) for the current economic experiment. Th
 
 ## Current review
 
-[Family purchasing power](docs/iraq-family-income.md) follows the additional domestic issue from household orders to supplier payments, prior claims, retirement, the remaining liability and the separate foreign account. Use `python3 -B scripts/family_income.py --check` and run `python3 -B -m unittest test_family_income` inside `national/`. The case is selectable. The main dashboard data export still represents Shared prosperity.
+[Family purchasing power](docs/iraq-family-income.md) follows the additional domestic issue from household orders to supplier payments, prior claims, retirement, the remaining liability and the separate foreign account. Use `python3 -B scripts/family_income.py --check` and run `python3 -B -m unittest test_family_income` inside `national/`. The case is selectable. The national command, both readers and the main dashboard data export use [Basket first](docs/transition-income.md).
 
 The operational overview reads dated macroeconomic records. It no longer estimates GDP from the number of active accounts. The prototype workflow exercises the live dashboard against disposable PostgreSQL and Redis services including its producer register. The currency simulation cannot initiate a bank or wallet transfer.
 
@@ -37,7 +39,7 @@ Run `python3 -B national` and then `python3 -B national --audit`. The [checker](
 | [Venture pilots](national/VENTURES.md) | 2,880 team seasons in four cases across ten populations | Invoices, write-offs, displaced sales, development reserves, research and monthly payment lags |
 | Investment orders | 34,560 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
 | Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
-| Dashboard | 250 annual records | Every exported field against the default [Shared prosperity](national/SETTLEMENT.md) scenario |
+| Dashboard | 250 annual records | Every exported field against the default [Basket first](docs/transition-income.md) scenario |
 
 The [resident comparison](national/PROSPERITY.md) explains the ownership cases and traces unpaid claims to the original group. The [current settlement](national/SETTLEMENT.md) covers 2027–2050. The 280-case grid varies programme, future, service rule and ownership. The second grid varies 89 conditions across ten populations. Their common scenarios overlap. Each case has its own monthly settlement. The old 2051 results remain available with `--programme-study`.
 

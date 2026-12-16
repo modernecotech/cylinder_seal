@@ -31,8 +31,8 @@
 <text x="789.66" y="228">$2,477</text>
 <rect x="92" y="238" width="308.00" height="16" rx="2" fill="#007366"/>
 <text x="409.00" y="252">100.0%</text>
-<rect x="610" y="238" width="209.04" height="16" rx="2" fill="#007366"/>
-<text x="828.04" y="252">$3,034</text>
+<rect x="610" y="238" width="209.05" height="16" rx="2" fill="#007366"/>
+<text x="828.05" y="252">$3,035</text>
 <text x="28" y="306" class="bold">2029</text>
 <text x="546" y="306" class="bold">2029</text>
 <rect x="92" y="279" width="225.26" height="16" rx="2" fill="#526d93"/>
@@ -41,8 +41,8 @@
 <text x="860.02" y="293">$3,499</text>
 <rect x="92" y="303" width="308.00" height="16" rx="2" fill="#007366"/>
 <text x="409.00" y="317">100.0%</text>
-<rect x="610" y="303" width="211.23" height="16" rx="2" fill="#007366"/>
-<text x="830.23" y="317">$3,066</text>
+<rect x="610" y="303" width="211.84" height="16" rx="2" fill="#007366"/>
+<text x="830.84" y="317">$3,075</text>
 <text x="28" y="371" class="bold">2030</text>
 <text x="546" y="371" class="bold">2030</text>
 <rect x="92" y="344" width="299.48" height="16" rx="2" fill="#526d93"/>
@@ -51,6 +51,6 @@
 <text x="903.25" y="358">$4,126</text>
 <rect x="92" y="368" width="308.00" height="16" rx="2" fill="#007366"/>
 <text x="409.00" y="382">100.0%</text>
-<rect x="610" y="368" width="219.44" height="16" rx="2" fill="#007366"/>
-<text x="838.44" y="382">$3,185</text>
+<rect x="610" y="368" width="219.96" height="16" rx="2" fill="#007366"/>
+<text x="838.96" y="382">$3,193</text>
 </svg>

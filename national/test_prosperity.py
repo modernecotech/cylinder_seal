@@ -5,7 +5,7 @@ from collections import Counter
 from unittest import TestCase
 
 from iraq.audit import verify_claims, verify_prosperity
-from iraq.life import compare, default_terms, replay
+from iraq.life import compare, shared_terms, replay
 from iraq.life.prosperity import commission, PURPOSES
 from iraq.life.benefits import FoodLines
 from iraq.life.catalogue import DATA
@@ -16,19 +16,19 @@ from iraq.life.settlement import Policy
 class SharedProsperity(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.terms = default_terms()
+        cls.terms = shared_terms()
         cls.rule = cls.terms["policy"]["prosperity"]
-        cls.results = compare()
+        cls.results = replay(**shared_terms())
         cls.months = cls.results["programme_monthly"]
         cls.years = cls.results["national"][1:]
 
     def test_readers_and_command_match(self):
-        from iraq.life import DEFAULT_CASE
+        from iraq.life import SHARED_CASE
         from iraq.life.publish import TESTS, OPTIONS
 
         self.assertEqual(
             self.terms,
-            dict(population="fall1", changes=TESTS[DEFAULT_CASE][1], **OPTIONS[DEFAULT_CASE]),
+            dict(population="fall1", changes=TESTS[SHARED_CASE][1], **OPTIONS[SHARED_CASE]),
         )
         request = self.terms["policy"]["industry"]["orders_bn"]
         self.assertEqual(sum(request), 250)

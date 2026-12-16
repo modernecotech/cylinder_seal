@@ -5,7 +5,7 @@ from math import fsum
 
 from national_statements import annual_accounts, grid, value
 from render_readme import BLUE, MUTED, RUST, TEAL, Figure, table
-from iraq.life import default_terms, early_terms, investment_schedule, replay
+from iraq.life import shared_terms, early_terms, investment_schedule, replay
 from iraq.life.catalogue import PRODUCTS
 from iraq.planning import RATE, build, by_year, same
 from iraq.planning.projects import capital_register
@@ -13,13 +13,13 @@ from iraq.planning.projects import capital_register
 
 def scenarios():
     """Match each stress against the current schedule. Do not assume future orders sell."""
-    base, early = default_terms(), early_terms()
+    base, early = shared_terms(), early_terms()
     original = base["policy"]["industry"]
     amended = early["policy"]["industry"]
     yield "Current", base
     yield "Front-loaded", early
     for key, label in (("orders_bn", "Factory dates only"), ("cover_months", "Credit timing only")):
-        case = default_terms()
+        case = shared_terms()
         case["policy"]["industry"][key] = amended[key]
         yield label, case
     case = early_terms()

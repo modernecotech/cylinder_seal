@@ -48,7 +48,7 @@ jobs:
           python-version: "3.13"
       - name: Exercise live national balances and settlement contracts
         working-directory: national
-        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal test_planning test_visitors test_competition test_family_income test_human_development test_wellbeing test_transition_income
+        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal test_planning test_visitors test_competition test_family_income test_human_development test_wellbeing test_transition_income test_security
       - run: python3 -B scripts/check_links.py
       - run: python3 -B scripts/standalone.py
       - run: python3 -B scripts/family_income.py --check
@@ -56,6 +56,9 @@ jobs:
       - run: python3 -B scripts/wellbeing.py --check
       - run: python3 -B scripts/wellbeing_reader.py --check
       - run: python3 -B scripts/transition_income.py --check
+      - run: python3 -B scripts/sector_guide.py --check
+      - run: python3 -B scripts/review_stresses.py --check
+      - run: python3 -B scripts/sustainability.py --check
 
   national-comparison:
     needs: scope
@@ -81,6 +84,7 @@ jobs:
             national/output/iraq/index.html
             national/output/iraq/full.html
             national/output/iraq/create.html
+            national/output/iraq/parts/*.js
             national/output/iraq/national.json
             national/output/iraq/*.csv
             national/output/iraq/checksums.json

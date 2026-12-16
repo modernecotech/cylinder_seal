@@ -26,7 +26,7 @@ MONTH = 1000 / 12  # annual bn -> monthly million
 
 
 class InputShortfall(ValueError):
-    """Unfunded protected import commitments prevent the next settlement."""
+    """A domestic cash or foreign exchange shortfall prevents settlement."""
 
 
 @dataclass(frozen=True)
@@ -65,6 +65,10 @@ class Policy:
     works_plan: dict | None = None
     civil_hours_per_m: float | None = None
     utility_bids: bool = False
+    demand_led: bool = False
+    feedback: bool = False
+    support_orders: str = "both"
+    retained_payout: float | None = 0
     front_load: dict | None = None
     service_push: dict | None = None
     competition: dict | None = None
@@ -74,6 +78,7 @@ class Policy:
     approved_markets: tuple = ()
     oil_share: float = 0.95
     remittance_lag: int = 1
+    receipt_bridge: bool = True
     sales_tax: float = 0.15
     export_tax: float = 0.35
     stop_year: int = 2051
@@ -162,6 +167,17 @@ class Policy:
             require(self.task_profile, "coordinated construction needs the grid and labour accounts")
             check(self.civil_hours_per_m, "site hours per million dollars of civil work", 1)
         require(type(self.utility_bids) is bool, "invalid utility procurement rule")
+        require(type(self.demand_led) is bool, "invalid demand rule")
+        require(type(self.receipt_bridge) is bool, "invalid receipt bridge")
+        require(type(self.feedback) is bool and (not self.feedback or
+                self.demand_led and self.utility_bids and self.basket_first), "invalid feedback control")
+        require(self.support_orders in ("both", "college", "customs", "neither") and
+                (self.feedback or self.support_orders == "both"), "invalid support order comparison")
+        if self.retained_payout is None:
+            require(self.feedback and self.prosperity, "dynamic release needs the national accounts")
+        else:
+            check(self.retained_payout, "retained payout rate", 0, 1)
+        require(not self.retained_payout or self.prosperity, "missing resident distribution account")
         if self.preopening_priority is not None:
             require(self.industry and self.prosperity, "pre-opening priority needs factory and household orders")
             check(self.preopening_priority, "share released to residents before commissioning", 0, 1)
@@ -311,6 +327,7 @@ class Settlement:
         self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
         self.resident_due = 0
+        self.receipt_advance = 0
         self.initial_orders = self.last_orders = 0.0
         self.partnership_months = 0
         self.previous_sales = START_USE * 0.69 * MONTH
@@ -371,13 +388,62 @@ class Settlement:
         self.services(self.people / d.a["census"]["people"])
         available -= max(0, self.service * 12 - d.g["services"])
         d.p["annual_ceiling_m"] = min(self.ceiling, max(0, available))
-        if rule.utility_bids and t > 1:
+        if rule.feedback:
+            d.p["choice"]["import_cap_m"] = None
+            d.p["national"] = d.p["national"] | {"match_repairs": True}
+        if rule.utility_bids and (t > 1 or rule.feedback):
             # Last year's physical shortfalls only. A bid does not reserve
             # funds, FX or technicians and does not qualify for credit.
             d.p["utility_gaps"] = {
-                "solar": fsum(m["unserved_gwh"] for m in self.physics),
-                "desal": fsum(m["water_short_mm3"] for m in self.physics),
+                "solar": fsum(m["unserved_gwh"] for m in self.physics) if t > 1 else 0,
+                "desal": fsum(m["water_short_mm3"] for m in self.physics) if t > 1 else 0,
             }
+            if rule.demand_led:
+                from engine.opening import headroom
+                from engine.strategy import expansion_orders
+
+                year = case["year"]
+                live = Counter()
+                for lot in state["assets"]:
+                    if lot["expiry"] > year:
+                        live[lot["id"]] += lot["scale"]
+                prior = self.years[-1][0]
+                if rule.feedback and prior.get("grid_online_mw", 0) > 0:
+                    # Credit only completed stages at the measured yield of
+                    # operating stages. Never assume an unfunded bid opens.
+                    output = prior["task_grid_gwh"] / prior["grid_online_mw"]
+                    base = d.p["utility_gaps"]["solar"]
+                    d.p["utility_gaps"]["solar"] = max(0, base - prior["grid_completed_mw"] * output)
+                expansion = expansion_orders(d.p["utility_gaps"], d.industries,
+                                             d.p["national"]["water"], live.__getitem__)
+                # Reopen investment after continuing services and payroll.
+                # Use demonstrated task savings from the previous year only.
+                rates = self.production.service["rates"] if self.production and t > 1 else {}
+                # Prior paid shared testing contracts buy the same capacity
+                # per $m as the existing operating college programme.
+                d.p["lab_hours"] += 9 * 1000 * self.years[-1][0].get("technology_bn", 0)
+                d.p["build_relief"] = rates.get("build", 0) * self.eligibility if rates else 0
+                d.p["operating_relief"] = rates.get("operating", 0) * self.eligibility if rates else 0
+                if rule.feedback:
+                    from engine.feedback import offers
+
+                    index = self.people / (OPEN.pop * 1e6)
+                    city = d.city[year]
+                    available -= (city["rail_capital_usd"] + city.get("rail_renewal_usd", 0)) / 1e6
+                    d.p["annual_ceiling_m"] = self.ceiling
+                    self.ceiling = offers(d, state, case, state.get("resource_signals", {}),
+                                          expansion, available, index, rule.support_orders)
+                    d.p["utility_orders"] = expansion
+                    return d
+                planned = self.ceiling + fsum(expansion.values())
+                envelope = min(planned, headroom(d, year), max(0, available))
+                original = d.p["annual_ceiling_m"]
+                ratio = min(1, original / envelope) if envelope else 1
+                d.p["contract_limit"] *= ratio
+                d.p["annual_ceiling_m"] = envelope
+                d.p["utility_orders"] = expansion | {"base_fraction": ratio}
+                d.p["choice"]["import_cap_m"] = max(0, state["fx"] - d.p["reserve_floor_m"])
+                self.ceiling = planned
         return d
 
     def services(self, pop):
@@ -451,6 +517,8 @@ class Settlement:
         self.plant = plant * MONTH * uptime
         self.supplier = supplier * MONTH
         self.issuer.open_year(t, self.policy.order_mix)
+        if self.policy.demand_led and self.competition:
+            self.competition.allocate(self.issuer.wants)
         # Growth in local purchases since the first settled year. When the
         # basket replaces wallet orders, keep both in the same base. Old
         # claims and optional issues never generate their own future bids.
@@ -474,7 +542,11 @@ class Settlement:
         loss = cost - self.collection * sum(v["sold_bn"] for v in permitted.values())
         # A default consumes working cash and FX. Suspend further shipments
         # before spending cash already reserved for existing obligations.
-        risk = max(0, min(self.state["fx"], self.firm_cash) - 3000) / 1000
+        if self.policy.feedback:
+            fx_due, payroll_due = getattr(self, "export_reserves", (0, 0))
+            risk = max(0, min(self.state["fx"] - fx_due, self.firm_cash - payroll_due)) / 1000
+        else:
+            risk = max(0, min(self.state["fx"], self.firm_cash) - 3000) / 1000
         operable = min(uptime, risk / loss) if loss > 0 else uptime
         for k, v in flows.items():
             # Labour availability is separate from buyer demand. Only verified
@@ -504,6 +576,11 @@ class Settlement:
             v["inputs_bn"] = delivered * imported_share(trade.products[k])
             v["net_bn"] = v["sold_bn"] - v["inputs_bn"] - v["fees_bn"]
             trade.previous[k] = v["sold_bn"]
+            price = trade.products[k].get("unit_price")
+            if self.policy.demand_led and price:
+                v.update(unit_price=price, paid_units=v["sold_bn"] * 1e9 / price,
+                         repeat_units=v["repeat_bn"] * 1e9 / price,
+                         new_units=v["new_bn"] * 1e9 / price)
         if self.visitors:
             self.visitors.settle(flows[visitors.TRAVEL])
         self.programme_exports = (self.f["visitor_exports"] + self.f["digital_exports"]) / 12
@@ -514,6 +591,8 @@ class Settlement:
             self.sourcing.open(trade, flows)
         self.pool.open(trade, flows, self.policy, self.case["dividend_share"])
         self.lines.open(t)
+        if self.policy.demand_led:
+            self.lines.food = self.issuer.wants[0]
         self.parent_sales = {k: v["sold_bn"] * MONTH * 1e6 for k, v in flows.items()}
         for month, physics in enumerate(self.physics, 1):
             self.months.append(self.month(month, physics))
@@ -680,7 +759,9 @@ class Settlement:
         obligations = sum(bills.values()) + sum(committed.values())
         entitlement = self.residents.entitlement
         recurring = max(0, tax + lease - obligations - s["arrears"])
-        room = max(0, revenue - obligations - s["arrears"])
+        bridge = rule.feedback and rule.receipt_bridge and rule.remittance_lag
+        secured_due = self.receipt_advance
+        room = max(0, revenue - obligations - s["arrears"] - secured_due)
         # In the default system collected surplus retires outstanding money.
         # It never limits the release of new domestic purchasing power.
         fiscal = rule.issue_mode == "treasury"
@@ -697,7 +778,9 @@ class Settlement:
             plan,
             f,
             appropriation=(receipt, revenue, obligations + credit + catchup + retire),
+            receivable=self.oil_due if bridge else 0, secured_due=secured_due,
         )
+        self.receipt_advance = cash.secured
         pay("term funding", "depositors", "banks", cash.bank_in)
         pay("loss provision", "banks", "loss reserve", cash.losses)
         pay("refinancing and draw", "banks", "central", cash.due + cash.net)
@@ -742,6 +825,9 @@ class Settlement:
             crude_m=gross,
             oil_cost_m=gross * 0.08,
             oil_due_m=self.oil_due,
+            **(dict(receipt_draw_m=cash.secured, receipt_repaid_m=secured_due,
+                    receipt_interest_m=secured_due * s["rate"] / 12, treasury_rate=s["rate"],
+                    opening_contingency_m=cash.buffer) if bridge else {}),
             oil_m=receipt,
             oil_allocated_m=due,
             oil_retained_m=gross * 0.92 - due,
@@ -1379,6 +1465,39 @@ class Settlement:
             # Reserve only current operating cash left after the export
             # owners' claim. Pay it next month, equally per resident.
             self.resident_due = self.resident_rate * max(0, free - self.pool.due)
+            # Reuse only opening retained cash still available after this
+            # month's deficits, principal, payroll and contracted import cover.
+            # This is a domestic liquidity provision. It cannot generate FX.
+            months = rule.industry["cover_months"] if rule.industry else 1
+            reserve = earned + s["loans"]
+            before = self.firm_cash + min(0, free - self.pool.due - partner_fx - draw)
+            # Only the expected imported component of an optional distribution
+            # competes with equipment principal and the existing cover policy.
+            # The transfer is paid next month. For feedback use one observed
+            # import cycle plus outstanding principal and overdue interest.
+            cover = imports * (1 if rule.feedback else months) + r.get("bridge_debt_m", 0)
+            if rule.feedback:
+                cover += r.get("bridge_interest_arrears_m", 0)
+                # Next year's export default screen uses the most recent
+                # settled obligations, independently in each currency.
+                self.export_reserves = cover, reserve
+            room = max(0, closing - cover) / USE_IMPORTS
+            liquid = max(0, before - reserve)
+            # A distribution is an ordinary wallet receipt next month. Reprice
+            # uncommitted, ready domestic output only, after the last order.
+            spare = max(0, min(idle * r["ready_fraction"] * price,
+                               r["ready_local_m"] * price - r["issued_m"]))
+            queue = max(0, ordinary_orders - ordinary_filled) * price
+            if rule.retained_payout is None:
+                target = max(0, spare - queue - self.unpaid) if self.unpaid < 1e-7 else 0
+            else:
+                target = rule.retained_payout * liquid
+            released = min(room, target, liquid)
+            r.update(release_space_m=spare, release_queue_m=queue, release_target_m=target)
+            r.update(producer_open_m=self.firm_cash, producer_reserve_m=reserve,
+                     producer_available_m=before, retained_release_m=released,
+                     producer_fx_cover_m=cover)
+            self.resident_due += released
             pay("earmark resident distribution", "firms", "resident payable", self.resident_due)
             r["resident_due_m"] = self.resident_due
         # Contracted sellers can redeem previously circulating IQD. Protect
@@ -1507,6 +1626,11 @@ class Settlement:
             fx_residual=s["fx"] - cash.fx + imports - exports - financing - income,
         )
         self.firm_cash += balances["firms"]
+        if self.firm_cash < -1e-6 and rule.feedback:
+            raise InputShortfall(
+                f"{self.case['year']}-{month:02d} needs an additional USD {-self.firm_cash:.3f}m "
+                "equivalent in domestic producer cash to settle existing obligations"
+            )
         require(self.firm_cash >= -1e-6, "producer liquidity exhausted")
         self.money.close(r, rule, ordinary_orders, ordinary_filled)
         r["firm_cash_m"] = self.firm_cash

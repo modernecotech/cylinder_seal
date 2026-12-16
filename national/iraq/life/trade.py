@@ -33,7 +33,7 @@ def eligible(p, s):
     return {"excluded": 0, "space": p.space, "access": p.access}.get(s["eligibility"], 1)
 
 
-def market(p, s, t, lead, previous, support, signal):
+def market(p, s, t, lead, previous, support, signal, *, feedback=False):
     year = 2026 + t
     start = max(2029, s["year"] - lead, s.get("discovery", 2027))
     reach = max(0, min(1, (year - start + 1) / (2051 - start)))
@@ -61,18 +61,24 @@ def market(p, s, t, lead, previous, support, signal):
     service = support * p.service / 100
     terms = support * p.terms / 100 if s["terms"] else 0
     effective = delivered(ratio / (1 - p.reaction / 100), s.get("quote"))
+    # A buyer compares the actual offer with the reference quote. The
+    # addressable pool is a budget, renewals and bids compete for it once.
+    effective *= s.get("price_ratio", 1)
     competitive = min(1, max(0, (1.18 - effective) / 0.28))
     effect = p.uplift / 100
+    # Retention and win rates are probabilities. The earlier comparisons
+    # imposed extra percentage ceilings even for the strongest offers.
+    retention_limit, win_limit = (1, 1) if feedback else (0.95, 0.85)
     loyalty = max(
         0,
-        min(0.95, s["loyalty"] + effect * (0.16 * service + 0.035 * terms) + 0.2 * (1 - effective)),
+        min(retention_limit, s["loyalty"] + effect * (0.16 * service + 0.035 * terms) + 0.2 * (1 - effective)),
     ) * (0.35 + 0.65 * competitive)
     repeat = min(previous * loyalty, usable, physical)
     contested = (usable - repeat) * p.contest / 100
     reached = contested * min(1, reach * s["reach"] * signal * (1 + 1.75 * effective_channels * effect))
     bid = reached * min(1, 0.6 + effect * (0.12 * service + 0.08 * effective_channels))
     win = (
-        max(0, min(0.85, 0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1 - effective)))
+        max(0, min(win_limit, 0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1 - effective)))
         * competitive
     )
     won = bid * win
@@ -191,12 +197,21 @@ class Trade:
         self.products = register(proposals)
         self.visitors = None
         self.screen = False
+        self.feedback = False
         self.level = {k: s["initial"] for k, s in self.products.items()}
         self.previous = defaultdict(float)
         self.queue = defaultdict(float)
         self.signals = defaultdict(lambda: 1.0)
         for f in FORMATS:
             self.signals[f["parent"]] -= f["share"]
+
+    def price_bids(self):
+        for name, item in self.products.items():
+            if item.get("reference_price"):
+                price = check(item["unit_price"], "contract price", 0)
+                if price <= 0:
+                    raise ValueError("Contract price must be positive")
+                self.products[name] = item | dict(price_ratio=price / item["reference_price"])
 
     def enable_visitors(self, portfolio):
         self.visitors = portfolio
@@ -219,7 +234,8 @@ class Trade:
             self.level[k] += self.queue[k, t]
             fixed[k] = self.level[k] * support_cost(p, s)
             if self.level[k]:
-                ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k])
+                ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k],
+                                  feedback=self.feedback)
                 backing += min(self.level[k], ordinary["repeat_bn"])
         charge = sum(fixed.values())
         self.scale = min(1, (available + 0.10 * backing) / charge) if charge else 1
@@ -227,7 +243,8 @@ class Trade:
         requested = {}
         for k, s in self.products.items():
             level = self.level[k]
-            m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k])
+            m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k],
+                       feedback=self.feedback)
             requested[k] = min(level, m["demand_bn"])
             if self.visitors and k == TRAVEL:
                 requested[k], m["repeat_bn"] = self.visitors.book(m, level, self.visit_factor)
@@ -279,6 +296,7 @@ class Trade:
                         prior,
                         self.scale,
                         self.signals[k],
+                        feedback=self.feedback,
                     )
                     forecast = prospect["demand_bn"]
                     if travel:

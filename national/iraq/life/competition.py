@@ -86,6 +86,26 @@ class Competition:
         self.stock = Counter()
         self.records = []
         self.sourced = Counter()
+        self.shares = {r: r.pct / 100 for r in LINES}
+        self.linked = False
+
+    def allocate(self, mix):
+        """Route each order's screened inputs to distinct eligible suppliers.
+
+        Rows index the ten household uses. Coefficients are illustrative
+        purchase weights within the named input and machinery envelopes.
+        """
+        require(len(mix) == len(DATA["recipes"]) and abs(fsum(mix) - 1) < 1e-8, "invalid order mix")
+        self.linked = True
+        lines = {r.name: r for r in LINES}
+        self.shares = Counter()
+        for weight, recipe in zip(mix, DATA["recipes"], strict=True):
+            for channel, fraction in SHARES.items():
+                lots = [(lines[name], value) for name, value in recipe.items() if lines[name].order == channel]
+                size = fsum(value for _, value in lots)
+                require(size > 0 and all(v > 0 for _, v in lots), "missing input bill")
+                for line, value in lots:
+                    self.shares[line] += weight * fraction * value / size
 
     def open(self, t, trade, places, physics):
         """Use only operating networks and current physical service, never queued bids."""
@@ -120,7 +140,7 @@ class Competition:
         available = budget
         result = Counter()
         for line in sorted(LINES, key=lambda r: (self.prices[r], r.name)):
-            requested = orders[line.order] * line.pct / 100
+            requested = orders[line.order] * self.shares[line] if self.linked else orders[line.order] * line.pct / 100
             self.orders[line] += requested / 1000
             qty = min(requested, self.stock[line] * 1000 / 12, max(0, allowance))
             if line.water:
@@ -143,7 +163,12 @@ class Competition:
         # on the same export input or domestic lot. Never transfer a domestic premium.
         for name, v in flows.items():
             original = v["inputs_bn"] + v["iraqi_inputs_bn"] * local_share
-            self.sourced[name] = min(1, v["iraqi_inputs_bn"] / original) if original > 0 else 0
+            local_orders = local_filled = 0
+            if self.linked:
+                local_orders = fsum(self.orders[r] for r in LINES if r.parent == name)
+                local_filled = fsum(self.filled[r] for r in LINES if r.parent == name)
+            exposure = original + local_orders
+            self.sourced[name] = min(1, (v["iraqi_inputs_bn"] + local_filled) / exposure) if exposure > 0 else 0
         self.stock = Counter({r: self.stock[r] * wear for r in LINES})
         remaining = max(0, self.water - 1000 * fsum(self.stock[r] * r.water for r in LINES))
         left = limit

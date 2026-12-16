@@ -144,16 +144,19 @@ const { chromium } = require("playwright"),
     });
     await p.goto(pathToFileURL(resolve(directory, "index.html")).href, { timeout: 60000 });
     async function checkOpening() {
-      assert.equal(await p.inputValue("#economicCase"), "sharedProsperity");
+      assert.equal(await p.inputValue("#economicCase"), "basketFirst");
       const [download] = await Promise.all([p.waitForEvent("download"), p.click("#downloadInputs")]);
       const { readFileSync } = require("node:fs");
-      const expected = JSON.parse(readFileSync(resolve(__dirname, "../national/iraq/life/prosperity.json")));
+      const expected = JSON.parse(readFileSync(resolve(__dirname, "../docs/data/transition-terms.json")));
       assert.deepEqual(JSON.parse(readFileSync(await download.path())), expected);
     }
     await checkOpening();
-    assert.match(await p.innerText("#growthRate"), /11\.19%/);
-    assert.match(await p.innerText("#projectCosts"), /537\.19bn/);
-    assert.match(await p.innerText("#journey .selected"), /15,667\.66/);
+    await p.waitForSelector("#journey .selected");
+    assert.match(await p.innerText("#journey .selected"), /Basket first/i);
+    await p.click('#journey [data-growth="sharedProsperity"]');
+    assert.match(await p.innerText("#growthRate"), /10\.54%/);
+    assert.match(await p.innerText("#projectCosts"), /441\.03bn/);
+    assert.match(await p.innerText("#journey .selected"), /14,062\.62/);
     await p.click('#journey [data-growth="makeBuild"]');
     assert.match(await p.innerText("#growthRate"), /13\.38%/);
     assert.match(await p.innerText("#procurementCases .selected"), /2,185\.12bn/);
@@ -173,7 +176,7 @@ const { chromium } = require("playwright"),
       assert.match(await p.innerText("#gridPower"), /43\.88 GW/);
       await p.fill("#lifeYear", "2050");
       await p.click('#creditCases [data-credit="hybrid"]');
-      assert.equal(await p.locator("#creditCases tr").count(), 11);
+      assert.equal(await p.locator("#creditCases tr").count(), 12);
       assert.match(await p.innerText("#creditCases .selected"), /64\.51bn/);
       assert.equal(await p.locator("#cashTrend polyline").count(), 2);
       assert.match(await p.innerText("#exposure"), /33/);
@@ -233,16 +236,18 @@ const { chromium } = require("playwright"),
     }
     await p.selectOption("#populationCase", "flat");
     await p.fill("#lifeYear", "2030");
+    await p.waitForFunction(() => data.paths["flat/lease"] && document.querySelector("#annual").textContent.includes("2030"));
     const selected = await p.innerText("#guarantee");
     await p.goto(pathToFileURL(resolve(directory, "full.html")).href, { timeout: 60000 });
     await checkOpening();
     await p.selectOption("#populationCase", "flat");
     await p.selectOption("#economicCase", "lease");
     await p.fill("#lifeYear", "2030");
-    assert((await p.innerText("#lifeTop")).includes(selected));
+    await p.waitForFunction(text => document.querySelector("#lifeTop").innerText.includes(text),selected);
     await p.selectOption("#populationCase", "fall1");
     await p.selectOption("#economicCase", "transition");
     await p.fill("#lifeYear", "2050");
+    await p.waitForFunction(() => document.querySelector("#purchasingPower").innerText.includes("991.929"));
     assert.match(await p.innerText("#purchasingPower"), /991\.929/);
     assert.match(await p.innerText("#householdUses"), /Tooling/);
     for (const width of [320, 390, 800, 1280]) {
@@ -250,9 +255,32 @@ const { chromium } = require("playwright"),
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
     }
     await p.selectOption("#economicCase", "creation");
+    await p.waitForSelector("#offers a");
     assert.match(await p.innerText("#offers"), /New venture receipts/);
     await p.click("#offers a");
     assert(await p.locator("#national").isVisible());
+
+    await p.goto(pathToFileURL(resolve(__dirname, "../docs/iraq-scenarios.html")).href);
+    assert.equal(await p.locator("#choice option").count(), 38);
+    assert.equal(await p.locator("#matrix button").count(), 12);
+    assert.equal(await p.innerText("#chosen"), "Basket first");
+    for (const year of [2027, 2032, 2039, 2047, 2050]) {
+      await p.fill("#decision-year", String(year));
+      assert.equal(await p.innerText("#decision-output"), String(year));
+      assert.equal(await p.locator("#reaction tr").count(), 6);
+      const explanation = await p.innerText("#diagnosis");
+      if (year === 2032) assert.match(explanation, /laboratory/);
+      if (year === 2039) assert.match(explanation, /already covers|No funded/);
+      if (year === 2047) assert.match(explanation, /freight/);
+    }
+    for (const width of [320, 390, 800, 1280]) {
+      await p.setViewportSize({ width, height: 910 });
+      for (const item of ["Shared prosperity", "Plan 054", "Basket first", "Low optional demand"]) {
+        await p.selectOption("#choice", { label: item });
+        assert.equal(await p.locator("#decisions").isVisible(), !["Shared prosperity", "Plan 054"].includes(item));
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+      }
+    }
     assert.deepEqual(errors, []);
     console.log(
       test.n +

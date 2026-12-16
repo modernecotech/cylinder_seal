@@ -5,7 +5,7 @@ from string import Template
 
 from national_statements import annual_accounts, grid, value
 from render_readme import BLUE, MUTED, TEAL, Figure, table
-from iraq.life import default_terms, early_terms, investment_schedule, replay, service_terms
+from iraq.life import shared_terms, early_terms, investment_schedule, replay, service_terms
 from iraq.life.visitors import CHANNELS, ROUTES, TRAVEL
 from iraq.planning import HERE, RATE, build, by_year, export_register, same
 
@@ -36,9 +36,9 @@ def strategy(early, label):
 def cases():
     """Vary the investment offer separately from the distribution and travel proposals."""
     for early in (True, False):
-        yield early, BASE, early_terms() if early else default_terms()
+        yield early, BASE, early_terms() if early else shared_terms()
         if not early:
-            control = default_terms()
+            control = shared_terms()
             control["changes"]["outputPerMetre"] = investment_schedule()["outputPerMetre"]
             yield False, "Same factory space", control
         for label in ("Original budget with priority", GENERAL, "Distribution only",

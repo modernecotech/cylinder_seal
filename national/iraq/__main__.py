@@ -30,7 +30,11 @@ def main(args=None):
         "--economy",
         action="store_true",
         default=None,
-        help="run shared prosperity with Iraqi suppliers, or supply a comparison with --terms",
+        help="run Basket first with Iraqi suppliers, or supply a comparison with --terms",
+    )
+    parser.add_argument(
+        "--protect-basics", action="store_true", default=None,
+        help="test credit, extra wallet imports and investment timing, reject uncovered or unsettled plans",
     )
     parser.add_argument(
         "--population", choices=life.PATHS, help="population and household path for --economy"
@@ -55,6 +59,8 @@ def main(args=None):
     parser.add_argument("--out", type=Path, help="new directory for all tables of one path")
     parser.add_argument("--jobs", type=int, default=4, help="workers for full report")
     a = parser.parse_args(args)
+    if a.protect_basics and not a.economy:
+        parser.error("use --protect-basics with --economy")
     if a.audit:
         if any(v is not None for k, v in vars(a).items() if k not in ("audit", "jobs")):
             parser.error("use --audit alone after building the full comparison")
@@ -90,7 +96,17 @@ def main(args=None):
             for key in ("population", "plan", "future", "rights", "ownership", "automation"):
                 if getattr(a, key) is not None:
                     terms[key] = getattr(a, key)
-            result = life.replay(**terms)
+            from iraq.life.security import assess, plan
+
+            offers = []
+            security = None
+            if a.protect_basics:
+                terms, result, security, offers = plan(terms)
+            else:
+                result = life.replay(**terms)
+                policy = terms.get("policy") or {}
+                if policy.get("feedback") and policy.get("industry") and (policy.get("service_plan") or {}).get("order_fx"):
+                    security = assess(result)
         except (OSError, ValueError, TypeError, KeyError) as e:
             parser.error(str(e))
         if a.out:
@@ -98,12 +114,16 @@ def main(args=None):
             for table, rows in result.items():
                 if rows:
                     write_csv(a.out / (table + ".csv"), rows)
+            if security:
+                (a.out / "security.json").write_text(
+                    json.dumps(dict(security=security, offers=offers), allow_nan=False, indent=2) + "\n")
             (a.out / "terms.json").write_text(json.dumps(terms, allow_nan=False, indent=2) + "\n")
         i = (a.year or 2050) - 2026
         matched = result["programme_annual"][i - 1]
         print(
             json.dumps(
                 {
+                    **(dict(security=security, offers=offers) if security else {}),
                     "domestic": result["national"][i],
                     "prices": [row for row in result["prices"] if row["year"] == 2026 + i],
                     "programme_currency": "Constant 2024 USD million, 1,300 IQD per USD. Per-resident IQD amounts are monthly.",
@@ -113,6 +133,8 @@ def main(args=None):
                 indent=2,
             )
         )
+        if a.protect_basics and not security["settled"]:
+            parser.error("plan rejected: unmet basic provision, arrears or outstanding bridge debt")
         return
     if a.rail is not None and not a.programme_study:
         parser.error("use --programme-study for an independent rail order")

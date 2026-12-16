@@ -3,7 +3,7 @@
 from math import fsum
 from unittest import TestCase
 
-from iraq.life import compare, default_terms, replay
+from iraq.life import shared_terms, replay
 from iraq.life.domestic import NETWORK_WORKS
 from iraq.life.settlement import Policy
 from iraq.planning import (
@@ -23,7 +23,7 @@ from iraq.planning.projects import FACTORIES, NETWORKS, capital_register, projec
 class AnnualProgramme(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.run_data = compare()
+        cls.run_data = replay(**shared_terms())
         cls.national = {r["year"]: r for r in cls.run_data["national"]}
         cls.annual, cls.lines, cls.lots = build(cls.run_data)
 
@@ -77,7 +77,7 @@ class AnnualProgramme(TestCase):
         from iraq.life.publish import OPTIONS, TESTS
 
         prior = replay(changes=TESTS["residualWorks"][1], **OPTIONS["residualWorks"])
-        terms = default_terms()
+        terms = shared_terms()
         terms["policy"].pop("civil_hours_per_m")
         terms["policy"].pop("utility_bids")
         self.assertEqual(prior["national"], replay(**terms)["national"])
@@ -107,7 +107,7 @@ class AnnualProgramme(TestCase):
         from iraq.audit import verify_allocation
         from iraq.life.catalogue import settings
 
-        terms = default_terms()
+        terms = shared_terms()
         p = settings(changes=terms["changes"])
         annual = {r["year"]: r for r in self.run_data["programme_annual"]}
         assets = [r for r in self.run_data["construction"] if r["id"] in NETWORK_WORKS]
@@ -127,14 +127,14 @@ class AnnualProgramme(TestCase):
             verify_allocation(self.national[2028] | dict(network_fill=1), annual[2028], p, terms["policy"])
 
     def test_physical_shortfalls_and_timing_change_actual_delivery(self):
-        terms = default_terms()
+        terms = shared_terms()
         terms["policy"]["civil_hours_per_m"] *= 2
         scarce = replay(**terms)
         self.assertLess(
             fsum(r["network_paid_bn"] for r in scarce["national"][1:6]),
             fsum(self.national[y]["network_paid_bn"] for y in range(2027, 2032)),
         )
-        late = compare(changes={"delay": 2})
+        late = replay(**(shared_terms() | {"changes": shared_terms()["changes"] | {"delay": 2}}))
         rail = {r["year"]: r for r in late["construction"] if r["id"] == "rail"}
         self.assertEqual(rail[2031]["ready"], 0)
         self.assertGreater(rail[2033]["ready"], 0)
@@ -145,7 +145,7 @@ class AnnualProgramme(TestCase):
             Policy(civil_hours_per_m=20000)
 
     def test_no_free_construction_when_crews_are_unavailable(self):
-        terms = default_terms()
+        terms = shared_terms()
         terms["policy"]["take_up"] = 0
         result = replay(**terms)
         for y in result["national"][1:]:
@@ -199,7 +199,7 @@ class AnnualProgramme(TestCase):
         packages = records("launch.csv")
         packages[0]["2030"] = "6"
         packages[1]["2030"] = "6"
-        revised = launch_orders(self.national, packages, default_terms()["policy"]["industry"])
+        revised = launch_orders(self.national, packages, shared_terms()["policy"]["industry"])
         self.assertNotEqual(revised[30]["cost_usd_m"], self.lots[30]["cost_usd_m"])
         for key in ["local_iqd_bn", "fx_usd_m", "loan_usd_m", "own_fx_usd_m"]:
             self.assertAlmostEqual(fsum(r[key] for r in revised), fsum(r[key] for r in self.lots))
@@ -218,7 +218,7 @@ class AnnualProgramme(TestCase):
             packages = records("launch.csv")
             packages[0][key] = value
             with self.assertRaises(ValueError):
-                launch_orders(self.national, packages, default_terms()["policy"]["industry"])
+                launch_orders(self.national, packages, shared_terms()["policy"]["industry"])
         with self.assertRaises(ValueError):
             money(20, 10, 11)
 
@@ -264,7 +264,7 @@ class AnnualProgramme(TestCase):
                         self.assertIsNone(r["due_year"])
                         continue
                     cost = original["cost_usd_m"]
-                    proposal = min(float(r["share_pct"]) * cost / 100, float(r["limit_usd_m"]))
+                    proposal = float(r["share_pct"]) * cost / 100
                     self.assertAlmostEqual(r["cost_usd_m"], proposal)
                     self.assertAlmostEqual(proposal + r["remaining_usd_m"], cost)
                     self.assertGreaterEqual(r["remaining_usd_m"], 0)
@@ -274,10 +274,21 @@ class AnnualProgramme(TestCase):
                             self.assertAlmostEqual(r[k], original[k] * (proposal / cost))
                     self.assertEqual(r["due_year"], original["due_year"])
         site = {(r["year"], r["project"]): r for r in rows}
-        self.assertEqual(site[2029, "Food"]["cost_usd_m"], 90)
+        self.assertGreater(site[2029, "Food"]["cost_usd_m"], 90)
         self.assertGreater(site[2028, "Roads"]["cost_usd_m"], 0)
         self.assertEqual(site[2046, "Rail"]["due_year"], 2050)
         self.assertIsNone(site[2050, "Rail"]["due_year"])
+
+    def test_failed_site_releases_its_share_until_a_new_decision(self):
+        outcomes = {("Solar", 2028): False, ("Solar", 2030): True}
+        sites = {r["year"]: r for r in project_register(self.lines, outcomes=outcomes)
+                 if r["project"] == "Solar"}
+        for year in (2028, 2029):
+            self.assertGreater(sites[year]["released_usd_m"], 0)
+            self.assertEqual(sites[year]["cost_usd_m"], 0)
+            self.assertEqual(sites[year]["remaining_usd_m"], sites[year]["source_usd_m"])
+        self.assertGreater(sites[2030]["cost_usd_m"], 0)
+        self.assertEqual(sites[2030]["status"], "Accepted")
 
     def test_reject_duplicate_missing_and_invalid_regional_sources(self):
         proposals = records("projects.csv")
@@ -285,7 +296,7 @@ class AnnualProgramme(TestCase):
             project_register(self.lines, proposals + [proposals[0] | {"project": "Second bid"}])
         for key, value in [
             ("source", "No such invoice"), ("share_pct", "101"),
-            ("limit_usd_m", "-1"), ("area", ""), ("project", proposals[1]["project"]),
+            ("share_pct", "area"), ("area", ""), ("project", proposals[1]["project"]),
         ]:
             with self.subTest(field=key), self.assertRaises(ValueError):
                 project_register(self.lines, [proposals[0] | {key: value}, *proposals[1:]])
@@ -329,7 +340,7 @@ class InvestmentTiming(TestCase):
         from iraq.life import advance_orders
         from iraq.life.publish import OPTIONS, TESTS
 
-        old = default_terms()
+        old = shared_terms()
         policy = self.inputs["policy"]
         self.assertEqual(policy, OPTIONS["frontLoad"]["policy"])
         self.assertEqual(self.inputs["changes"], TESTS["frontLoad"][1])

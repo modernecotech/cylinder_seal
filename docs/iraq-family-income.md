@@ -6,7 +6,7 @@
 
 The national model now connects domestic purchases, investment, exports, foreign loans, payroll, household accounts, public services and production. It can show why a change that raises GDP leaves a family worse off. Its clearest remaining weakness is evidence about the amount and kind of output that suppliers can actually deliver.
 
-The competitive investment case pays for a fixed basket after services. The government can use public surpluses to retire money, but only the older Treasury payment case could pay overdue family claims. In the competitive case, the same **311 trillion IQD** of unmet claims remained through 2050, even as later purchases grew. The basket also stopped expanding when current needs were met. The new **Family income from additional Iraqi deliveries** case tests what happens when suppliers accept both kinds of orders. The default Shared prosperity case and earlier comparisons remain available.
+The competitive investment case pays for a fixed basket after services. The government can use public surpluses to retire money, but only the older Treasury payment case could pay overdue family claims. In the competitive case, the same **311 trillion IQD** of unmet claims remained through 2050, even as later purchases grew. The basket also stopped expanding when current needs were met. The new **Family income from additional Iraqi deliveries** case tests what happens when suppliers accept both kinds of orders. The historical Shared prosperity case and earlier comparisons remain available.
 
 ## What a family receives
 

@@ -247,8 +247,10 @@ class Production:
         joint = request * fraction if share else 0
         remaining_for_sites = max(0, available - grid * unit["cash_m"] * fraction)
         fraction = min(fraction, share * remaining_for_sites / request) if request else 0
-        limits["cash_m"] = min(limits["cash_m"], self.supply["upkeep_m"] + remaining - joint)
-        limits["hours"] -= crew * fraction
+        # A fully allocated joint bid can exceed the available float by one ULP.
+        require(joint <= remaining + 1e-7, "civil work exceeded spendable capital")
+        limits["cash_m"] = min(limits["cash_m"], self.supply["upkeep_m"] + max(0, remaining - joint))
+        limits["hours"] = max(0, limits["hours"] - crew * fraction)
         y.update(
             network_bid_bn=request / 1000,
             network_paid_bn=request * fraction / 1000,

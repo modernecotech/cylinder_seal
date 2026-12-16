@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, transition_terms, wellbeing_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, SHARED_CASE, coupled, shared_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, transition_terms, wellbeing_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -53,7 +53,7 @@ PROCUREMENT = {
         dict(industry=PROGRAMME | dict(line_bn=0), sourcing=SOURCING),
     ),
 }
-OPENING = default_terms()
+OPENING = shared_terms()
 EARLY = early_terms()
 SERVICES = service_terms()
 COMPETITIVE = competitive_terms()
@@ -62,17 +62,17 @@ HUMAN = development_terms()
 WELLBEING = wellbeing_terms()
 CARE = care_terms()
 TRANSITION = transition_terms()
-FEATURED = "careInvestment"
+FEATURED = DEFAULT_CASE
 SHARED = {
-    DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
+    SHARED_CASE: ("Shared prosperity", OPENING["policy"]),
     "frontLoad": ("Earlier infrastructure, factories and automation", EARLY["policy"]),
     "servicePush": ("Iraqi products, culture and visitor routes", SERVICES["policy"]),
     "domesticAllowance": ("Competitive exports and domestic self-sufficiency", COMPETITIVE["policy"]),
     "familyIncome": ("Family income from additional Iraqi deliveries", FAMILY["policy"]),
     "humanDevelopment": ("Iraqi AI, robotics and human development", HUMAN["policy"]),
     "serviceCosts": ("Services at actual input cost", WELLBEING["policy"]),
-    "basketFirst": ("First claim on Iraqi production · transition", TRANSITION["policy"]),
-    FEATURED: ("Plan 054 · Iraqi technology, care and living standards", CARE["policy"]),
+    "basketFirst": ("Basket first · first claim on Iraqi production", TRANSITION["policy"]),
+    "careInvestment": ("Plan 054 · Iraqi technology, care and living standards", CARE["policy"]),
     "immediateDevelopment": ("Full equipment tenders from year one", HUMAN["policy"] | dict(
         local_technology=HUMAN["policy"]["local_technology"] | dict(ramp_years=1))),
     "slowerDevelopment": ("Same plan with slower automation", HUMAN["policy"] | dict(task_profile="extensive")),
@@ -98,7 +98,7 @@ SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
     "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"],
     "domesticAllowance": COMPETITIVE["changes"], "familyIncome": FAMILY["changes"],
     "basketFirst": TRANSITION["changes"],
-    FEATURED: CARE["changes"], "serviceCosts": WELLBEING["changes"],
+    "careInvestment": CARE["changes"], "serviceCosts": WELLBEING["changes"],
     "humanDevelopment": HUMAN["changes"], "slowerDevelopment": HUMAN["changes"],
     "immediateDevelopment": HUMAN["changes"],
 }
@@ -307,6 +307,7 @@ MONTH_EXTRA += """basket_first basket_pool_m basket_reserved_m basket_booked_m b
 basket_fallback_m payroll_certified_m payroll_initial_ready payroll_initial_jobs payroll_unit_m
 payroll_open_cash_m payroll_netted_m payroll_topup_m programme_capital_m substitution_m""".split()
 MONTH_EXTRA += prosperity.MONTHLY
+MONTH_EXTRA += "producer_open_m producer_reserve_m producer_available_m retained_release_m producer_fx_cover_m feedback release_space_m release_queue_m release_target_m firm_cash_m firm_cash_change_m".split()
 MONTH_EXTRA += [
     "dedicated_machines_m", "dedicated_machines_orders_m",
     "dedicated_household_m", "dedicated_household_orders_m",
