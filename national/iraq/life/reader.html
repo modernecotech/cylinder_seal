@@ -161,6 +161,7 @@
   </nav>
   <p class="sub" id="basisExplanation" aria-live="polite"></p>
   <div id="lifeTop" aria-live="polite"></div>
+  <section id="humanProgress"></section>
   <div class="jump">
     <a href="#demog">People &amp; homes</a><a href="#buildings">Investment</a
     ><a href="#householdUses">Domestic life</a><a href="#materials">Resource atlas</a
@@ -232,7 +233,7 @@
     for (const [k, s] of Object.entries(design.paths)) path.add(new Option(s.label.replace("¹", ""), k));
     for (const [k, s] of Object.entries(experiments)) test.add(new Option(s.label, k));
     path.value = "fall1";
-    test.value = model.life.default_case;
+    test.value = model.life.featured_case;
     const value = (v, d = 2) => (v == null ? "Unknown" : number(v, d));
     const { factors, inflation } = model.life;
     const basis = $("priceBasis");
@@ -406,6 +407,28 @@
         '</div>' + (hint ? '<p class="sub">' + hint + "</p>" : "") +
         (y.first_shortfall ? '<p class="notice">The national consumption or renewal target was first missed in ' +
           y.first_shortfall + '. The accounts below show what was delivered.</p>' : ""));
+      $("humanProgress").hidden=y.hdi_conditional==null;
+      if(y.hdi_conditional!=null){
+        make("humanProgress", '<h2>Iraqi technology and human development</h2>'+
+          '<p class="sub">UNDP reports 0.696 for Iraq in 2025. This scenario tests how much could change if operating facilities and delivered care and learning translate into human outcomes. The assumed response is unverified. The featured plan scales equipment tenders to full coverage over eight years. Compare full tenders from year one to isolate timing.</p>'+
+          list(["HDI sensitivity", "Score"],[
+            ["Only the income proxy changes",value(y.hdi_income_only,3)],
+            ["Half the assumed social response",value(y.hdi_half_response,3)],
+            ["Full assumed response",value(y.hdi_conditional,3)],
+            ["Planning goal",value(y.hdi_goal,3)]])+
+          list(["Social outcomes", "Illustration"],[
+            ["Life expectancy at birth",value(y.life_years)+" years"],
+            ["Expected / adult mean schooling",value(y.expected_school_years)+" / "+value(y.mean_school_years)+" years"],
+            ["GNI proxy per person · 2021 PPP dollars",value(y.gni_ppp_proxy,0)],
+            ["Care / learning delivery",pct(y.care_delivery)+" / "+pct(y.learning_delivery)]])+
+          list(["Paid automation contracts",usd],[
+            ["AI / powered robotics",bn(y.ai_capital_bn)+" / "+bn(y.robotics_capital_bn)],
+            ["Iraqi equipment value / imports",bn(y.equipment_iraqi_bn)+" / "+bn(y.equipment_fx_bn)],
+            ["Iraqi design and testing",bn(y.design_contracts_bn)],
+            ["Capacity under Iraqi management",y.managed_share==null?"Untracked":pct(y.managed_share)],
+            ["Variable technology return to residents",bn(y.technology_return_bn)]])
+        );
+      }
       const effects = Object.entries(experiments).map(([key, scenario]) => {
         const r = paths[path.value + "/" + key][i()].annual;
         const select =

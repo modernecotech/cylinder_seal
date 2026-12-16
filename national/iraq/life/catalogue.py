@@ -57,7 +57,7 @@ def settings(path="fall1", package="build", changes=None):
             v,
             k,
             f["min"],
-            f["max"],
+            f.get("max", float("inf")),
             integer=k
             in (
                 "lag",

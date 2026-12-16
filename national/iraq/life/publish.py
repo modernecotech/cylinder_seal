@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -58,12 +58,18 @@ EARLY = early_terms()
 SERVICES = service_terms()
 COMPETITIVE = competitive_terms()
 FAMILY = family_terms()
+HUMAN = development_terms()
+FEATURED = "humanDevelopment"
 SHARED = {
     DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
     "frontLoad": ("Earlier infrastructure, factories and automation", EARLY["policy"]),
     "servicePush": ("Iraqi products, culture and visitor routes", SERVICES["policy"]),
     "domesticAllowance": ("Competitive exports and domestic self-sufficiency", COMPETITIVE["policy"]),
     "familyIncome": ("Family income from additional Iraqi deliveries", FAMILY["policy"]),
+    FEATURED: ("Iraqi AI, robotics and human development", HUMAN["policy"]),
+    "immediateDevelopment": ("Full equipment tenders from year one", HUMAN["policy"] | dict(
+        local_technology=HUMAN["policy"]["local_technology"] | dict(ramp_years=1))),
+    "slowerDevelopment": ("Same plan with slower automation", HUMAN["policy"] | dict(task_profile="extensive")),
     "residualWorks": (
         "Earlier allocation · construction after grid orders",
         OPENING["policy"] | dict(civil_hours_per_m=None, utility_bids=False),
@@ -85,6 +91,8 @@ SHARED = {
 SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
     "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"],
     "domesticAllowance": COMPETITIVE["changes"], "familyIncome": FAMILY["changes"],
+    FEATURED: HUMAN["changes"], "slowerDevelopment": HUMAN["changes"],
+    "immediateDevelopment": HUMAN["changes"],
 }
 AUTOMATION = {
     **{key: (name, OPENING["automation"], policy) for key, (name, policy) in SHARED.items()},
@@ -277,7 +285,7 @@ FIELDS = """year residents_m households_m household_size adequate_homes_stock re
  first_shortfall""".split()
 
 
-MONTH_EXTRA = """task_grid_gwh task_gwh task_build_gwh task_water_mm3 contract_cost_m
+MONTH_EXTRA = """reassigned_h available_service_h technology_return_m task_grid_gwh task_gwh task_build_gwh task_water_mm3 contract_cost_m
 contract_fx_m contract_paid_h contract_voluntary_h contract_gwh contract_mm3""".split()
 
 
@@ -476,7 +484,7 @@ def publish(folder, write_csv, append, runs):
     )
     return dict(
         paths=paths,
-        default_case=DEFAULT_CASE,
+        default_case=DEFAULT_CASE, featured_case=FEATURED,
         inflation=INFLATION,
         factors={year: factors(year) for year in range(2026, 2051)},
         programmes=matched,

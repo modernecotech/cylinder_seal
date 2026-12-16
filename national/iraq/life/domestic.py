@@ -80,18 +80,20 @@ class Places:
             1 - p.learning / 100 * min(1, p.robot / 12)
         ) ** max(0, t - 1)
 
-    def network_bids(self, t, earlier=0):
+    def network_bids(self, t, earlier=0, *, social_year=None):
         """Price new starts in USD bn. Count work under construction against the target."""
         bids = {}
         for w in WORKS:
             k = w["id"]
-            if k not in NETWORK_WORKS:
+            social = social_year is not None and k in ("schools", "clinics", "campuses", "beds")
+            if k not in NETWORK_WORKS and not social:
                 continue
             lag = w["lag"] + self.p.delay
             remaining = max(0, self.targets[k] - self.started[k])
             # Mobilise over the construction lead time. Spread any backlog over
             # the remaining start dates, including the last on-time start.
-            slots = max(1, N - earlier - lag - t + 1)
+            finish = social_year - POP["start"] if social else N - earlier
+            slots = max(1, finish - lag - t + 1)
             qty = remaining / slots * min(1, t / max(1, lag))
             bids[k] = qty * self.price(w, t) / 1e9
         return bids

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .life import DEFAULT_CASE
-from .life.publish import TESTS, OPTIONS, PATHS, DESIGN, AUTOMATION, INDUSTRY, PROCUREMENT
+from .life.publish import TESTS, OPTIONS, PATHS, DESIGN, AUTOMATION, INDUSTRY, PROCUREMENT, FEATURED
 from .life.sourcing import FLOWS
 from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS
 
@@ -18,6 +18,11 @@ grid_online_mw grid_started_mw grid_completed_mw grid_requested_mw grid_pipeline
 task_service_rate contract_paid_h contract_voluntary_h contract_cost_bn task_grid_gwh utilisation_limit""".split()
 DOMESTIC += """resident_distribution_bn partnership_bn partnership_foreign_bn partnership_local_bn
 environment_bn science_bn technology_bn culture_bn""".split()
+DOMESTIC += """hdi_conditional hdi_income_only hdi_half_response hdi_goal health_index education_index
+income_index life_years expected_school_years mean_school_years gni_ppp_proxy
+care_delivery learning_delivery open_schools open_clinics open_beds open_campuses
+managed_share eligible_share ai_capital_bn robotics_capital_bn equipment_iraqi_bn equipment_fx_bn
+task_service_bn task_service_fx_bn design_contracts_bn technology_return_bn service_reassigned_h""".split()
 DOMESTIC += ["source_"+k+"_bn" for k in FLOWS]
 DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
 DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn
@@ -42,7 +47,7 @@ def volumes(row):
 
 
 SERVICE_FIELDS = ("ordered", "delivered", "paid_h", "voluntary_h", "cost_m")
-WORK_FIELDS = ("gross_h", "saved_h", "orders_h", "retired_h")
+WORK_FIELDS = ("gross_h", "saved_h", "orders_h", "retired_h", "managed_h", "managed_order_h")
 
 
 def detail(row, fields):
@@ -76,7 +81,7 @@ def render(folder):
         descriptions.setdefault(r["task"], r["unit"])
         tasks.setdefault("/".join(key), []).append(detail(r, WORK_FIELDS))
     data = dict(
-        default_case=DEFAULT_CASE,
+        default_case=DEFAULT_CASE, featured_case=FEATURED,
         services=services,
         tasks=tasks,
         service_names=names,

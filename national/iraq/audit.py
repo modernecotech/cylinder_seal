@@ -908,9 +908,14 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         equal(field, total(tasks, field), annual(key) * factor)
     equal(
         "required work",
-        annual("task_work_h") - annual("task_saved_h") + annual("task_support_h"),
+        annual("task_work_h") - annual("task_saved_h") + annual("task_support_h")
+        + annual("service_reassigned_h"),
         annual("required_work_h"),
     )
+    equal("redeployed public time", total(history, "reassigned_h"), annual("service_reassigned_h"))
+    for m in history:
+        within(_number(m, "reassigned_h"), min(_number(m, "available_service_h"),
+               _number(m, "contract_paid_h")), "public hours reassigned twice")
     site_hours = float(y.get("network_site_h") or 0)
     within(site_hours, annual("task_build_pool_h"), "unfunded site labour")
     within(annual("task_setup_h"), annual("task_build_pool_h") - site_hours, "unpaid installation")
@@ -966,9 +971,83 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         equal(year, value, annual("contract_" + year) * factor)
 
 
-def verify_schedules(folder, base, rows, months, compact, expected):
+def verify_development(y, programme, months, tasks, services, previous, policy, vintages):
+    """Reconstruct the Iraqi fleet, procurement shares, supplier return and social indicators."""
+    from math import fsum
+    from engine.technology.tasks import profile
+    from .life.human import indicators
+
+    def n(key):
+        return _number(y, key)
+
+    def total(key):
+        return fsum(_number(r, key) for r in tasks) / 1000
+
+    for name, val in indicators(y, programme, services, previous).items():
+        equal("development " + name, n(name), val)
+    equal("task investment", n("ai_capital_bn") + n("robotics_capital_bn"), n("task_capital_bn"))
+    equal("equipment content", n("equipment_iraqi_bn") + n("equipment_fx_bn"), n("task_capital_bn"))
+    equal("task upkeep", total("upkeep_m"), n("task_service_bn"))
+    equal("maintenance FX", total("service_fx_m"), n("task_service_fx_bn"))
+    equal("Iraqi repair", total("repair_local_m"), n("repair_local_bn"))
+    equal("installed task hours", total("installed_h") * 1000, n("installed_task_h"))
+    if min(n("equipment_iraqi_bn"), n("equipment_fx_bn"), n("task_service_fx_bn"),
+           n("task_grid_imports_bn") - n("equipment_fx_bn"),
+           n("task_service_bn") - n("task_service_fx_bn") - n("repair_local_bn")) < -1e-6:
+        raise ValueError("Unfunded local technology invoice")
+    local = policy.get("local_technology")
+    rate = local["resident_return"] if local else 0
+    for m in months:
+        equal("monthly technology distribution", _number(m, "technology_return_m"),
+              rate * n("repair_local_bn") * 1000 / 12)
+    equal("technology payout", n("technology_return_bn"), rate * n("repair_local_bn"))
+    if not local:
+        for key in ("managed_h", "managed_order_h", "repair_local_m"):
+            equal("no local contract", total(key), 0)
+        return
+    pool = fsum(_number(m, "source_machines_orders_m") for m in months) / 1000
+    equal("gross machine invoices", n("machinery_pool_bn"), pool)
+    general = n("source_machines_bn") - fsum(float(m.get("dedicated_machines_m", 0)) for m in months) / 1000
+    equal("unassigned local machinery", n("integration_orders_bn"), max(0, general))
+    equal("programme qualification", n("design_contracts_bn"), n("partnership_local_bn")
+          * policy["prosperity"]["weights"]["technology"] * local["design_share"])
+    skills = 0 if not previous else (
+        _number(previous, "qualification_stock_bn") * (1 - local["annual_obsolescence"])
+        + _number(previous, "design_contracts_bn")
+    )
+    equal("design experience from earlier years", n("qualification_stock_bn"), skills)
+    quote = total("equipment_fx_m")
+    equal("equipment after local content", n("equipment_fx_bn"), quote *
+          (1 - n("source_machine_saving_bn") / pool if pool else 1))
+    domestic = quote * n("source_machines_bn") / pool if pool else 0
+    controlled = min(domestic, max(0, general), skills / local["qualification_cost"])
+    equal("qualified Iraqi purchase", n("local_module_bn"), controlled)
+    share = controlled / quote if quote else 0
+    equal("Iraqi award share", n("local_order_share"), share)
+    spec = profile(policy["task_profile"])
+    year = int(y["year"])
+    for line in tasks:
+        k = line["task"]
+        lots = vintages.setdefault(k, {})
+        active = fsum(v for last, v in lots.items() if last >= year)
+        equal("Iraqi asset life", _number(line, "managed_h"), active)
+        equal("Iraqi contract", _number(line, "managed_order_h"), share * _number(line, "orders_h"))
+        lots[year + spec[k]["life"]] = _number(line, "managed_order_h")
+        if active > _number(line, "installed_h") + 1e-5:
+            raise ValueError("Managed capacity exceeds installed capacity")
+    equal("fleet by task", total("managed_h") * 1000, n("managed_ai_h") + n("managed_robot_h"))
+    fraction = total("managed_h") / total("installed_h") if total("installed_h") else 0
+    equal("Iraqi fleet", n("managed_share"), fraction)
+    scope = n("conventional_scope") + (1 - n("conventional_scope")) * fraction * local["scope_gain"]
+    equal("eligible share", n("eligible_share"), scope)
+    equal("eligible hours", n("task_eligible_h"), scope * n("task_work_h"))
+
+
+def verify_schedules(folder, base, rows, months, matched, compact, expected):
     from itertools import groupby
     from .overview import WORK_FIELDS, SERVICE_FIELDS, detail
+    from .life.publish import OPTIONS
+    vintages = defaultdict(dict)
 
     def groups(file):
         for key, lines in groupby(_read(folder, file), key=lambda r: tuple(r[k] for k in base)):
@@ -986,6 +1065,8 @@ def verify_schedules(folder, base, rows, months, compact, expected):
         previous = rows[path, case, str(int(year) - 1)] if year != "2027" else None
         history = [months[(*key, str(m))] for m in range(1, 13)]
         verify_productivity(rows[key], history, tasks, services, previous, last.get(key[:2]))
+        verify_development(rows[key], matched[key], history, tasks, services, previous,
+                           OPTIONS[case]["policy"], vintages[key[:2]])
         last[key[:2]] = tasks
         for label, lines, fields in (
             ("tasks", tasks, WORK_FIELDS),
@@ -1056,6 +1137,13 @@ def audit(folder):
     compact = json.loads(
         page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
     )
+    from .life import development_terms
+    from .life.publish import FEATURED
+
+    featured = compact["cases"][FEATURED].copy()
+    featured.pop("label")
+    if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != development_terms():
+        raise ValueError("Reader and human development plan differ")
     if compact.get("default_case") != DEFAULT_CASE:
         raise ValueError("Wrong opening economic case")
     opening_terms = compact["cases"][DEFAULT_CASE].copy()
@@ -1163,7 +1251,7 @@ def audit(folder):
         equal("unfunded", float(r["service_unfunded_m"]), max(0, target - paid))
 
     schedules = verify_schedules(
-        folder, base, rows, months, compact, product(PATHS, AUTOMATION, years[1:])
+        folder, base, rows, months, matched, compact, product(PATHS, AUTOMATION, years[1:])
     )
     seasons = list(_read(folder, "ventures.csv"))
     venture_cases = [k for k, v in OPTIONS.items() if "ventures" in v]
@@ -1669,6 +1757,7 @@ def verify_wallets(result, rate):
     postings = defaultdict(lambda: defaultdict(float))
     ids = set()
     transfers = {
+        "Iraqi technology return": ("technology providers", "households", "technology_return_m"),
         "digital IQD issue": ("IQD issuer", "households", "current_issue_m"),
         "additional family issue": ("IQD issuer", "households", "further_issue_m"),
         "additional family purchases": ("households", "firms", "family_sales_m"),
@@ -1810,6 +1899,7 @@ def verify_wallets(result, rate):
             ("issued_iqd", "issued_m"),
             ("current_issue_iqd", "current_issue_m"),
             ("family_iqd", "family_issue_m"),
+            ("technology_return_iqd", "technology_return_m"),
             ("claim_issue_iqd", "claim_issue_m"),
             ("tracked_saved_iqd", "tracked_saved_m"),
             ("tracked_wages_iqd", "tracked_wages_m"),
@@ -1824,6 +1914,8 @@ def verify_wallets(result, rate):
         ):
             equal(column, sum(h[column] * h["people"] for h in groups) / (rate * 1e6), m[amount])
         balances = postings[key]
+        equal("retained service receipts", balances["technology providers"],
+              m["task_upkeep_m"] - m["task_imports_m"] - m["technology_return_m"])
         equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"])
         equal("Treasury postings", balances["central"], 0)
         equal("household postings", balances["households"], m["household_cash_change_m"])

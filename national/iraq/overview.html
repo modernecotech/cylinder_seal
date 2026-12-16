@@ -81,8 +81,8 @@ footer{padding-top:24px}
 <body>
 <header><div>
 <nav><span>Cylinder Seal &nbsp; / &nbsp; Iraq</span><div><a href="#procurement">Iraqi suppliers</a><a href="#foreign">Imports &amp; credit</a><a href="create.html">Explore ventures</a><a href="full.html">Full national study ↗</a></div></nav>
-<h1>Can Iraq improve everyday life as paid work changes?</h1>
-<p>Compare household purchasing power, paid hours, public services and export earnings. Shared prosperity brings factory orders forward and pays a share of earnings to residents. Move the year to see what Iraq can afford along the way.</p>
+<h1>Can Iraqi AI and robotics improve everyday life?</h1>
+<p>Follow Iraqi equipment orders into factories, schools, clinics and family accounts. Compare a faster and a slower transition. Move the year to see what is delivered before the next machines arrive.</p>
 </div></header>
 <main>
 <form id="filters">
@@ -117,6 +117,25 @@ footer{padding-top:24px}
 <p class="sub">Variable dividends, savings and back payments are excluded from the guarantee test.</p>
 </section>
 </div>
+<article id="development">
+<div class="tag">Human development · conditional scenarios</div>
+<div class="flex"><h2>What can the next generation expect?</h2>
+<button data-growth="humanDevelopment">Eight-year rollout</button>
+<button data-growth="immediateDevelopment">Immediate rollout</button>
+<button data-growth="slowerDevelopment">Slower automation</button>
+<button data-growth="familyIncome">Earlier family plan</button></div>
+<p class="sub">UNDP reports Iraq’s 2025 HDI at 0.696. The comparison below tests a 0.800 goal. These illustrations depend on simulated service delivery. The eight-year rollout raises the share of the equipment gap ordered each year from ⅛ to 100%. The slower case also changes technical performance and costs.</p>
+<div id="developmentRows">
+<div class="grid split">
+<div><h3>Health, education and income</h3>
+<div class="amounts"><div><strong id="hdiScore"></strong><small>Conditional HDI</small></div>
+<div><strong id="incomeOnly"></strong><small>Only income changes</small></div></div>
+<dl id="humanIndicators"></dl></div>
+<div><h3>Iraqi technology accounts</h3><dl id="localTechnology"></dl></div></div>
+<p class="sub split">The income proxy scales Iraq’s 2025 GNI per person with real output per resident after recorded foreign income flows. HDI stops rewarding income above 75,000 international dollars. This scoring rule never limits output or digital IQD. Health and education gains assume that operating sites and completed services improve outcomes. No delivery survey verifies this response.</p>
+</div>
+<p id="noDevelopment" class="sub split">This earlier case has no detailed public service contracts. Select a comparison above to calculate conditional HDI.</p>
+</article>
 <article id="shared">
 <div class="tag">Shared prosperity · constant 2024 USD</div>
 <div class="flex"><h2>What reaches people this year?</h2><button data-growth="sharedProsperity">Show shared prosperity</button></div>
@@ -155,7 +174,7 @@ footer{padding-top:24px}
 <p class="sub" id="gridStatus"></p>
 <details><summary>Inspect AI and robotics across twelve kinds of work</summary>
 <p class="sub">Millions of hours per year. Eligible work is the share considered for automation. Savings exclude errors and human review. New orders can first save time next year.</p>
-<div class="scroll"><table><thead><tr><th>Task</th><th>Eligible hours</th><th>Saved hours</th><th>New capacity</th><th>Retired capacity</th></tr></thead><tbody id="workDetail"></tbody></table></div></details>
+<div class="scroll"><table><thead><tr><th>Task</th><th>Eligible hours</th><th>Saved hours</th><th>New capacity</th><th>Retired capacity</th><th>Iraqi managed</th><th>New Iraqi contracts</th></tr></thead><tbody id="workDetail"></tbody></table></div></details>
 <div class="flex split"><h3>Which public services can people use?</h3>
 <label>Service family<select id="families"></select></label></div>
 <p class="sub">Each line uses part of the public service budget. Delivered quantities reflect staff, voluntary time, imported inputs and utility access. They do not establish who received a place.</p>
@@ -263,7 +282,7 @@ const path=$("populationCase"), choice=$("economicCase"), year=$("lifeYear");
 for(const [k,v] of Object.entries(data.demography))path.add(new Option(v,k));
 for(const [k,v] of Object.entries(data.cases))choice.add(new Option(v.label,k));
 path.value="fall1";
-choice.value=data.default_case;
+choice.value=data.featured_case;
 const fmt=(v,d=0)=>v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const bn=v=>"$"+fmt(v,2)+"bn", usd=v=>"$"+fmt(v,2), pct=v=>fmt(v*100,1)+"%";
 function read(c=choice.value){
@@ -391,6 +410,37 @@ function drawForeign(r){
 }
 $("foreign").onclick=e=>{if(e.target.dataset.credit){choice.value=e.target.dataset.credit;draw()}};
 $("shared").onclick=e=>{if(e.target.dataset.growth){choice.value=e.target.dataset.growth;draw()}};
+$("development").onclick=e=>{if(e.target.dataset.growth){choice.value=e.target.dataset.growth;draw()}};
+function drawDevelopment(r){
+ const policy=data.cases[choice.value].policy;
+ const active=!!policy?.task_profile;
+ $("developmentRows").hidden=!active;
+ $("noDevelopment").hidden=active;
+ if(!active)return;
+ $("hdiScore").textContent=fmt(r.hdi_conditional,3);
+ $("incomeOnly").textContent=fmt(r.hdi_income_only,3);
+ list("humanIndicators",[
+  ["With half the assumed gains",fmt(r.hdi_half_response,3)],
+  ["Life expectancy at birth",fmt(r.life_years,2)+" years"],
+  ["Expected schooling",fmt(r.expected_school_years,2)+" years"],
+  ["Adult mean schooling",fmt(r.mean_school_years,2)+" years"],
+  ["GNI proxy per person · 2021 PPP",usd(r.gni_ppp_proxy)],
+  ["Health / education / income indices",[r.health_index,r.education_index,r.income_index].map(v=>fmt(v,3)).join(" / ")],
+  ["Care / learning orders delivered",pct(r.care_delivery)+" / "+pct(r.learning_delivery)],
+  ["Operational new schools / clinics",fmt(r.open_schools)+" / "+fmt(r.open_clinics)]
+ ]);
+ list("localTechnology",[
+  ["AI and software equipment",bn(r.ai_capital_bn)],
+  ["Robotics and powered equipment",bn(r.robotics_capital_bn)],
+  ["Of which Iraqi value",bn(r.equipment_iraqi_bn)],
+  ["Of which FX purchases",bn(r.equipment_fx_bn)],
+  ["Local design and testing",bn(r.design_contracts_bn)],
+  ["Iraqi managed capacity",policy.local_technology?pct(r.managed_share):"Untracked"],
+  ["Local support / imported upkeep",bn(r.task_service_bn-r.task_service_fx_bn)+" / "+bn(r.task_service_fx_bn)],
+  ["Variable return to residents",bn(r.technology_return_bn)],
+  ["Freed time used in public services",fmt(r.service_reassigned_h/1e6,1)+"m h"]
+ ]);
+}
 function drawJourney(r){
  $("journey").innerHTML=[data.default_case,"higherPayout","matchedSaving","sharedSaving","makeBuild"].map(key=>{
   const row=read(key), on=choice.value===key;
@@ -410,7 +460,7 @@ function drawGrowth(r){
  const points=a=>a.map((v,n)=>x(n)+","+y(v)).join(" ");
  const rate=v=>fmt(100*v,2)+"%",millions=v=>fmt(v/1e6,2)+"m";
  $("growthTitle").textContent=terms.label+" · "+year.value;
- $("assumptions").textContent=profile?({near:"Near-total technical potential",extensive:"Extensive technical potential",modest:"Modest technical potential"}[profile])+" · "+fmt(terms.automation*100)+"% of work eligible. Equipment orders, errors, review and maintenance determine what is achieved. The model uses last year’s output to estimate workload."+(terms.policy.plan_equipment?" Equipment orders also reflect this year’s production.":""):"This earlier comparison has no detailed task or service contracts. Select National automation to inspect them.";
+ $("assumptions").textContent=profile?({near:"Near-total technical potential",extensive:"Extensive technical potential",modest:"Modest technical potential"}[profile])+" · "+pct(terms.policy.local_technology?r.eligible_share:terms.automation)+" of work eligible. Equipment orders, errors, review and maintenance determine what is achieved. The model uses last year’s output to estimate workload."+(terms.policy.plan_equipment?" Equipment orders also reflect this year’s production.":""):"This earlier comparison has no detailed task or service contracts. Select National automation to inspect them.";
  $("output").textContent=bn(series[i])+" GDP";
  $("growthRate").textContent=rate(series[i]/series[i-1]-1)+" this year · "+rate(growth(r))+" average annual growth";
  $("trend").innerHTML=[0,top/2,top].map(n=>'<path d="M54 '+y(n)+'H486" stroke="#ddd8cd"/><text x="46" y="'+(y(n)+4)+'" text-anchor="end" fill="#536c66" font-size="12">'+fmt(n)+'</text>').join("")+
@@ -420,7 +470,7 @@ function drawGrowth(r){
  $("yearsAbove").textContent="Real growth reached 10% in "+ten+" of "+i+" years. The dashed line shows 10% every year, or "+bn(ref[i])+" in "+year.value+".";
  $("resources").hidden=!profile;
  $("human").textContent=profile?pct(r.required_work_h/r.task_work_h):millions(r.employment);
- $("hoursLabel").textContent=profile?"of conventional hours still required, including equipment support":"paid job equivalents";
+ $("hoursLabel").textContent=profile?"of conventional hours required, including support and reassigned public time":"paid job equivalents";
  const work=[["Paid job equivalents",millions(r.employment)],["Unfilled shifts · equivalents",millions(Math.max(0,r.offered_jobs-r.employment))]];
  if(profile) work.unshift(["Conventional workload",fmt(r.task_work_h/1e9,2)+"bn h"],["After automation and support",fmt(r.required_work_h/1e9,2)+"bn h"]);
  list("work",work);
@@ -458,10 +508,11 @@ function draw(){
  const r=read(), shortfall=r.living_gap_m*1.3e9/(12*r.population);
  $("date").value=year.value;
  drawJourney(r);
+ drawDevelopment(r);
  drawGrowth(r);
  drawForeign(r);
  $("guarantee").textContent=fmt(r.guarantee_iqd);
- $("familyIncome").hidden=choice.value!=="familyIncome";
+ $("familyIncome").hidden=data.cases[choice.value].policy?.family_orders==null;
  list("familyStatement",[
    ["Basic credit",fmt(4*r.guarantee_iqd)],
    ["Additional orders requested",fmt(4*r.family_orders_m*1.3e9/(12*r.population))],
@@ -505,7 +556,7 @@ function draw(){
  const exposure=r.nominal_purchases_bn?r.issue_stock_m/(1000*r.nominal_purchases_bn):null;
  $("pressure").textContent="Annual flows and closing balances in trillions of IQD. "+(exposure===null?"":"Outstanding issue equals "+fmt(exposure,2)+" times annual nominal purchases. ")+(replay||fiscal?"This replay keeps prices fixed and does not trace subsequent holders.":"Payroll reuse and repeat spending transfer existing IQD. They do not create or retire it. Price changes and savings behaviour remain illustrative.");
  if(replay||fiscal) $("holders").innerHTML="<div><dt>Holder tracking is off for this comparison.</dt></div>";
- $("rules").innerHTML=[["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
+ $("rules").innerHTML=[["humanDevelopment","Iraqi AI and robotics"],["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;
  return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd+x.family_iqd)+'</td><td>'+fmt(x.real_credit_iqd+x.real_family_iqd)+'</td><td>'+pct(x.inflation)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
  }).join("");

@@ -56,9 +56,20 @@ class PublicServices:
         order = services.operate(
             self.lines, p, a, assisted, price, self.needs, consent, power, True
         )
+        strategy = book.policy.local_technology
+        if strategy and strategy["paid_cover"] and order["volunteer_coverage"] < 1:
+            cover = strategy["paid_cover"] * (1 - order["volunteer_coverage"])
+            order = services.operate(
+                self.lines, p | dict(paid_cover=cover), a, assisted, price, self.needs, consent, power, True
+            )
         # Annual salary divided by an hourly price yields hours. The salary
         # entry here is already monthly, so use the entire paid allocation.
-        labour = row["salary_m"] * 1e6 / tech.wage * (1 - tech.public)
+        paid_pool = row["salary_m"] * 1e6 / tech.wage
+        baseline = paid_pool * (1 - tech.public)
+        # Shorter administrative shifts free paid time. Reassign only
+        # willing, qualified hours for services with a funded order.
+        available = paid_pool * tech.public * strategy["public_redeployment"] if strategy else 0
+        labour = baseline + available
         local = order["cost"] - order["imports"]
         scale = min(
             1,
@@ -84,6 +95,8 @@ class PublicServices:
                 totals[key] += line[key] * actual
             totals["ordered"] += line["ordered"] * factor
         row.update(
+            reassigned_h=max(0, order["work"] * 52 * actual * 1e6 - baseline) if strategy else 0,
+            available_service_h=available,
             contract_cost_m=order["cost"] * actual,
             contract_fx_m=order["imports"] * actual,
             contract_paid_h=order["work"] * 52 * actual * 1e6,

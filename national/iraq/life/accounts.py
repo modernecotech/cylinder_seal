@@ -321,7 +321,11 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 ) * 1000
                 expansion = min(1, (growth - qualify) * 1000 / invoices) if invoices else 0
                 if settlement.policy.civil_hours_per_m is not None:
-                    network = places.network_bids(t, early["works_years"] if early else 0)
+                    strategy = settlement.policy.local_technology
+                    network = places.network_bids(
+                        t, early["works_years"] if early else 0,
+                        social_year=strategy["social_completion"] if strategy else None,
+                    )
                 # A larger offer applies only to quoted task machines. Unused
                 # capacity remains available to other projects this year.
                 task_offer = max(tools, (growth - qualify) * early["task_pct"] / 100) if early else tools
@@ -344,6 +348,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                         y["task_grid_imports_bn"] *= max(
                             0, 1 - y["source_machine_saving_bn"] * 1000 / fx
                         )
+                from .local_technology import accounts
+
+                tech = settlement.production
+                accounts(y, tech.records[-len(tech.config):], settlement, max(0, fx) / 1000)
                 free = growth - qualify - y["grid_capital_bn"] - fsum(network.values())
                 left = max(0, min(tools, free) - equipment)
                 food = settlement.lines.invest(left)

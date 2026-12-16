@@ -166,6 +166,9 @@ def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1):
             verified_count=p["units"] * correct,
             capital_m=o["investment"]["cash_m"] * bought["fraction"],
             upkeep_m=o["operation"]["cash_m"] * paid["fraction"],
+            equipment_fx_m=o["investment"]["fx_m"] * bought["fraction"],
+            service_fx_m=o["operation"]["fx_m"] * paid["fraction"],
+            repair_local_m=o["repair_local_m"] * paid["fraction"],
             gwh=o["operation"]["gwh"] * paid["fraction"],
             mm3=o["operation"]["mm3"] * paid["fraction"],
         )

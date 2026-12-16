@@ -138,7 +138,7 @@ class Residents:
                 h["base_due_iqd"] = max(0, h["due_iqd"] - h["care_cost_iqd"] * price)
         return requests
 
-    def deliver(self, requests, paid, direct, rebate, issue, price, caught, family):
+    def deliver(self, requests, paid, direct, rebate, issue, price, caught, family, benefit=0):
         ratio = min(1, (paid + rebate) / max(1e-12, sum(requests)))
         required = shortage = 0
         for h, request in zip(self.groups, requests, strict=True):
@@ -216,6 +216,7 @@ class Residents:
                     current_issue_iqd=release * to_iqd,
                     claim_issue_iqd=old * to_iqd,
                     family_iqd=extra * to_iqd,
+                    technology_return_iqd=benefit * share * to_iqd,
                     retail_price=price,
                     real_purchase_iqd=amount * to_iqd / price,
                     tracked_open_iqd=before * to_iqd,

@@ -46,6 +46,9 @@ class Production:
         from engine.technology import energy
 
         self.config = tasks.profile(rule.task_profile)
+        from .local_technology import LocalFleet
+
+        self.fleet = LocalFleet(self.config, rule) if rule.local_technology else None
         self.tasks = tasks.opening()
         self.grid = energy.opening()
         self.policy, worlds, self.power = terms()
@@ -73,6 +76,8 @@ class Production:
     def operate(self, book):
         d, year = book.data, book.case["year"]
         self.world = self.world | self.events.get(str(year), {}) | dict(year=year)
+        if self.fleet:
+            self.config = self.fleet.open(book, self.tasks["stock"], year)
         self.wage = d.p["wage_usd_y"] / self.hours
         if book.t == 1:
             self.opening_output_per_hour = book.years[0][0]["annual_real_gdp_bn"] / (
@@ -144,6 +149,8 @@ class Production:
             payments=bills,
         )
         self.ops = bills["operation"]
+        self.return_m = (self.service["repair_local_m"] * self.fleet.terms["resident_return"]
+                         if self.fleet else 0)
         self.cost = grid["upkeep_m"] + self.ops["cash_m"]
         self.imports = grid["input_m"] + self.ops["fx_m"]
         self.support = grid["hours"] + self.ops["hours"]
@@ -343,8 +350,10 @@ class Production:
                 "technology resources",
             )
         for k, r in work["by_task"].items():
-            self.records.append(dict(year=y["year"], task=k, **r))
+            self.records.append(dict(year=y["year"], task=k, managed_h=0, managed_order_h=0, **r))
+        reassigned = fsum(m["reassigned_h"] for m, _ in book.months)
         y.update(
+            service_reassigned_h=reassigned,
             task_capital_bn=work["capital_m"] / 1000,
             grid_capital_bn=build["capital_m"] / 1000,
             task_grid_imports_bn=foreign / 1000,
@@ -370,6 +379,6 @@ class Production:
             task_support_h=self.support,
             task_setup_h=setup,
             task_build_pool_h=self.build_hours,
-            required_work_h=self.gross - self.saved + self.support,
+            required_work_h=self.gross - self.saved + self.support + reassigned,
         )
         return work["capital_m"] / 1000

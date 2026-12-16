@@ -425,21 +425,20 @@
       "step": 100
     },
     "invest": {
-      "label": "Investment ceiling · % of GDP",
-      "min": 20,
-      "max": 42,
+      "label": "Investment offer · % of GDP",
+      "min": 0,
+      "max": 100,
       "step": 1
     },
     "robot": {
       "label": "Automation · % of expansion funds",
       "min": 0,
-      "max": 25,
+      "max": 100,
       "step": 1
     },
     "eff": {
-      "label": "Productivity growth ceiling · %",
+      "label": "Paid modernisation potential · % per year",
       "min": 0.5,
-      "max": 4,
       "step": 0.1
     },
     "ratio": {

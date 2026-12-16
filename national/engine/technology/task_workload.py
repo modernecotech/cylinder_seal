@@ -87,16 +87,28 @@ def quote(spec, demand, stock, year, world, wage, *, order_scale=1):
     )
     usable = min(demand, total)
     connected = spec["offline"] + (1 - spec["offline"]) * world["software"]
+    # Domestically supported vintages can run their own software. Raw
+    # materials and specialist parts remain exposed to an interruption.
+    managed = spec.get("managed", 0)
+    component = spec.get("component_share", 1)
+    _check(managed, "managed share", True)
+    _check(component, "component share", True)
+    local_parts = 1 - component * (1 - world["parts"])
+    continuity = connected * world["parts"]
+    continuity += managed * (local_parts - continuity)
     attempt = usable * connected * world["parts"] * (1 - spec["downtime"])
+    if managed:
+        attempt = usable * continuity * (1 - spec["downtime"])
     blend = old_alt / total if total else 0.0
     it = spec["it_kwh"] * ((1 - blend) + spec["alternative_energy"] * blend)
     gwh = attempt * (spec["drive_kwh"] + it * spec["pue"]) / 1e6
     mm3 = attempt * it * spec["litres"] / 1e9
     maintain = stock_cost * spec["maintenance"]
+    repair = maintain * share * managed * (1 - component)
     labour = total * spec["support"]
     operation = dict(
-        cash_m=maintain * price + wage * labour / 1e6 + gwh * world["kwh"],
-        fx_m=maintain * share * world["imports"],
+        cash_m=maintain * price + repair * (1 - world["imports"]) + wage * labour / 1e6 + gwh * world["kwh"],
+        fx_m=(maintain * share - repair) * world["imports"],
         hours=labour,
         gwh=gwh,
         mm3=mm3,
@@ -107,7 +119,9 @@ def quote(spec, demand, stock, year, world, wage, *, order_scale=1):
         retired_h=retired,
         available_h=usable,
         attempt_h=attempt,
-        offline_h=usable * spec["offline"] * world["parts"] * (1 - spec["downtime"]),
+        repair_local_m=repair,
+        offline_h=usable * (spec["offline"] * world["parts"] * (1 - managed)
+                           + managed * local_parts) * (1 - spec["downtime"]),
         order=(year + life, standard, alternative),
         operation=operation,
         investment=investment,

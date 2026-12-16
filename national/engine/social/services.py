@@ -17,6 +17,12 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail):
         paid = r["paid_h"] - machine
         voluntary = r["volunteer_h"] + paid * p["local"] * 0.45
         paid *= 1 - p["local"] * 0.45
+        # A second, costed offer can replace uncovered voluntary shifts
+        # with paid work. It is still subject to staff and funding limits.
+        if p.get("paid_cover") and r["family"] in ("care", "learning"):
+            cover = voluntary * p["paid_cover"]
+            paid += cover
+            voluntary -= cover
         kwh = r["power_kwh"] + machine * 0.25
         material = r["material_kg"]
         upkeep = r["maintenance_usd"] * p["maintenance"]
@@ -148,6 +154,7 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail):
     return {
         "cost": spent,
         "requested": demand + care_bid * (1 - care_scale),
+        "volunteer_coverage": limits["volunteers"],
         "treated": treated,
         "care_gap": care_bid * (1 - care_scale),
         "imports": imports,

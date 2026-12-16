@@ -47,6 +47,7 @@ class Policy:
     invest_sales: bool = True
     net_priority: bool = False
     task_profile: str | None = None
+    local_technology: dict | None = None
     volunteer_hours: float | None = None
     technology_path: str = "normal"
     shortage_export_share: float | None = None
@@ -107,6 +108,12 @@ class Policy:
         return export, works, priority
 
     def __post_init__(self):
+        from .local_technology import validate
+
+        validate(self.local_technology)
+        if self.local_technology:
+            require(self.task_profile and self.sourcing and self.prosperity and self.civil_hours_per_m,
+                    "Iraqi technology needs active tasks, suppliers, public contracts and crews")
         external.validate(self.industry)
         free_city.validate(self.free_city)
         sourcing.validate(self.sourcing)
@@ -864,6 +871,8 @@ class Settlement:
             # Pay is shared across shorter shifts. Required and supplied
             # positions are annual full-time equivalents, not people.
             public_posts *= 1 - self.production.public
+            if r["reassigned_h"]:
+                public_posts += r["reassigned_h"] * 12 / (self.production.hours * payroll_cover)
             offered = public_posts + private_posts * self.production.required_ratio
         willing = min(offered - public_posts, private_posts * self.take_up)
         available_pay = max(0, self.firm_cash + balances["firms"])
@@ -884,11 +893,18 @@ class Settlement:
         if rule.prosperity:
             pay("resident distribution", "resident payable", "households", self.resident_due)
             r["resident_distribution_m"] = self.resident_due
+        # This variable return comes from the local repair invoice already
+        # paid to technology providers. It never funds the basic entitlement.
+        benefit = self.production.return_m / 12 if self.production else 0
+        r["technology_return_m"] = benefit
+        if benefit:
+            require(benefit <= balances["technology providers"] + 1e-7, "unfunded technology return")
+            pay("Iraqi technology return", "technology providers", "households", benefit)
         requests = self.residents.orders(
             creators + earned + r["salary_m"] + f["worker"] / 12,
             support,
             r["guarantee_m"],
-            f["citizen"] / 12 + r["common_dividend_m"] + self.resident_due,
+            f["citizen"] / 12 + r["common_dividend_m"] + self.resident_due + benefit,
             self.backpay,
             direct,
             self.case["year"],
@@ -1189,7 +1205,7 @@ class Settlement:
             pay("family sales tax withheld", "firms", "tax payable", tax)
         required, gap = self.residents.deliver(
             requests, ordinary_paid, direct, rebate * price,
-            issue, price, caught, r["family_issue_m"]
+            issue, price, caught, r["family_issue_m"], benefit
         )
         self.unpaid += r["guarantee_gap_m"] - r["guarantee_catchup_m"]
         self.residents.record_shortfall(

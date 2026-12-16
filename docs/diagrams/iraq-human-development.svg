@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">How much can income growth achieve on its own?</title><desc id="desc">The horizontal line is an illustrative 0.800 goal. Income alone cannot reach it with Iraq’s opening health and education indicators. The other lines assume outcomes.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="490.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">HUMAN DEVELOPMENT    /    IRAQ    /    2027–2050</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">How much can income growth achieve on its own?</text>
+<polyline points="60.00,109.00 81.00,109.00" fill="none" stroke="#b34727" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="89.00" y="116.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Income alone</text>
+<polyline points="286.00,109.00 307.00,109.00" fill="none" stroke="#225594" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="315.00" y="116.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Half social response</text>
+<polyline points="560.00,109.00 581.00,109.00" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="589.00" y="116.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Full assumed response</text>
+<polyline points="93.00,397.00 830.00,397.00" fill="none" stroke="#cddde1" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="402.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0.680</text>
+<polyline points="93.00,339.00 830.00,339.00" fill="none" stroke="#cddde1" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="344.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0.720</text>
+<polyline points="93.00,281.00 830.00,281.00" fill="none" stroke="#cddde1" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="286.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0.760</text>
+<polyline points="93.00,223.00 830.00,223.00" fill="none" stroke="#415e70" stroke-width="1.5" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="228.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0.800</text>
+<polyline points="93.00,165.00 830.00,165.00" fill="none" stroke="#cddde1" stroke-width="1.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76.00" y="170.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0.840</text>
+<text x="93.00" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2027</text>
+<text x="189.13" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2030</text>
+<text x="349.35" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<text x="509.57" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2040</text>
+<text x="669.78" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2045</text>
+<text x="830.00" y="425.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2050</text>
+<polyline points="93.00,374.19 125.04,372.91 157.09,360.84 189.13,352.59 221.17,344.87 253.22,338.27 285.26,330.26 317.30,324.41 349.35,316.30 381.39,305.72 413.43,295.13 445.48,282.28 477.52,267.51 509.57,252.80 541.61,238.79 573.65,228.17 605.70,223.42 637.74,218.62 669.78,213.76 701.83,208.86 733.87,203.90 765.91,198.89 797.96,193.83 830.00,188.71" fill="none" stroke="#006c63" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="845.00" y="194.71" fill="#006c63" font-size="19" font-weight="700" text-anchor="start">0.824</text>
+<polyline points="93.00,374.19 125.04,372.91 157.09,360.84 189.13,352.59 221.17,344.89 253.22,338.32 285.26,330.40 317.30,324.76 349.35,317.19 381.39,307.53 413.43,298.45 445.48,287.47 477.52,274.89 509.57,262.48 541.61,250.85 573.65,242.61 605.70,240.21 637.74,237.78 669.78,235.32 701.83,232.83 733.87,230.31 765.91,227.76 797.96,225.18 830.00,222.56" fill="none" stroke="#225594" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="845.00" y="228.56" fill="#225594" font-size="19" font-weight="700" text-anchor="start">0.800</text>
+<polyline points="93.00,374.19 125.04,372.91 157.09,360.84 189.13,352.59 221.17,344.90 253.22,338.37 285.26,330.54 317.30,325.10 349.35,318.09 381.39,309.34 413.43,301.78 445.48,292.67 477.52,282.30 509.57,272.23 541.61,263.00 573.65,257.19 605.70,257.19 637.74,257.19 669.78,257.19 701.83,257.19 733.87,257.19 765.91,257.19 797.96,257.19 830.00,257.19" fill="none" stroke="#b34727" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="845.00" y="263.19" fill="#b34727" font-size="19" font-weight="700" text-anchor="start">0.776</text>
+<text x="32.00" y="469.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="start">UNDP Iraq 2025 HDI 0.696. Subsequent values test assumptions about service outcomes.</text>
+</svg>

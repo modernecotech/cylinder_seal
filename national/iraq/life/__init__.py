@@ -69,6 +69,17 @@ def competitive_terms(*, allowance_pct=None):
     return terms
 
 
+def development_terms():
+    """Iraqi-owned technology, public service capacity and delivery-backed family income."""
+    from .local_technology import DATA
+
+    terms = family_terms()
+    terms["policy"]["local_technology"] = DATA["policy"].copy()
+    terms["changes"].update(DATA["investment"])
+    terms["policy"]["prosperity"]["foreign_share"] = DATA["foreign_share"]
+    return terms
+
+
 def family_terms(demand=1.0, redemption=1.0, export_pct=21, *, adapt=True):
     """Reopen old claims, then clear new resident orders against residual supply."""
     terms = competitive_terms()
@@ -205,16 +216,23 @@ def coupled(
         result["domestic_bids"] = book.competition.records
         verify_competition(book.years[1:], result["domestic_bids"], result["monthly"], book.policy)
     if book.production:
-        from iraq.audit import verify_productivity
+        from iraq.audit import verify_productivity, verify_development
+        from .human import SITES, indicators
 
-        previous, prior_tasks = None, None
+        previous, prior_tasks, vintages = None, None, {}
         n, m = len(book.production.config), len(book.contracts.lines)
-        for i, (y, *_) in enumerate(book.years[1:]):
+        for i, (y, assets, *_) in enumerate(book.years[1:]):
             tasks = book.production.records[i * n : (i + 1) * n]
             services = book.contracts.records[i * m : (i + 1) * m]
+            for site in SITES:
+                y["open_" + site] = assets[site]["operational"]
+                y[site + "_investment_bn"] = assets[site]["investment_bn"]
+            y.update(indicators(y, result["annual"][i], services, previous))
             verify_productivity(
                 y, result["monthly"][i * 12 : (i + 1) * 12], tasks, services, previous, prior_tasks
             )
+            verify_development(y, result["annual"][i], result["monthly"][12*i:12*(i+1)],
+                               tasks, services, previous, terms, vintages)
             previous, prior_tasks = y, tasks
         result["automation"] = book.production.records
         result["services"] = book.contracts.records
