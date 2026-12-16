@@ -143,16 +143,20 @@ const { chromium } = require("playwright"),
       save: 50,
     });
     await p.goto(pathToFileURL(resolve(directory, "index.html")).href, { timeout: 60000 });
-    async function checkOpening() {
-      assert.equal(await p.inputValue("#economicCase"), "basketFirst");
+    async function checkInputs(key = "basketFirst", file = "transition-terms.json") {
+      assert.equal(await p.inputValue("#economicCase"), key);
       const [download] = await Promise.all([p.waitForEvent("download"), p.click("#downloadInputs")]);
       const { readFileSync } = require("node:fs");
-      const expected = JSON.parse(readFileSync(resolve(__dirname, "../docs/data/transition-terms.json")));
+      const expected = JSON.parse(readFileSync(resolve(__dirname, "../docs/data", file)));
       assert.deepEqual(JSON.parse(readFileSync(await download.path())), expected);
     }
-    await checkOpening();
+    await checkInputs();
     await p.waitForSelector("#journey .selected");
     assert.match(await p.innerText("#journey .selected"), /Basket first/i);
+    await p.click('#development button[data-growth="physicalProvision"]');
+    await checkInputs("physicalProvision", "iraq-provision-terms.json");
+    assert.match(await p.innerText("#basis"), /59\.7% of estimated care delivered/);
+    assert.match(await p.innerText("#journey .selected"), /73,021\.61/);
     await p.click('#journey [data-growth="sharedProsperity"]');
     assert.match(await p.innerText("#growthRate"), /10\.54%/);
     assert.match(await p.innerText("#projectCosts"), /441\.03bn/);
@@ -239,7 +243,9 @@ const { chromium } = require("playwright"),
     await p.waitForFunction(() => data.paths["flat/lease"] && document.querySelector("#annual").textContent.includes("2030"));
     const selected = await p.innerText("#guarantee");
     await p.goto(pathToFileURL(resolve(directory, "full.html")).href, { timeout: 60000 });
-    await checkOpening();
+    await checkInputs();
+    await p.selectOption("#economicCase", "physicalProvision");
+    await checkInputs("physicalProvision", "iraq-provision-terms.json");
     await p.selectOption("#populationCase", "flat");
     await p.selectOption("#economicCase", "lease");
     await p.fill("#lifeYear", "2030");

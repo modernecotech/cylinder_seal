@@ -1044,7 +1044,8 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         within(_number(r, "delivered"), _number(r, "ordered"), "excess service delivery")
         within(_number(r, "imports_m"), _number(r, "cost_m"), "unfunded service imports")
     for m in history:
-        equal("service benefit", _number(m, "direct_service_m"), _number(m, "contract_cost_m"))
+        equal("service benefit", _number(m, "direct_service_m") + float(m.get("extra_care_m") or 0),
+              _number(m, "contract_cost_m"))
         within(_number(m, "contract_material_fx_m"), _number(m, "contract_fx_m"), "unpaid materials")
         within(_number(m, "contract_fx_m"), _number(m, "service_imports_m"), "unpaid service FX")
     equal("paid service materials", total(services, "material_t"), total(history, "contract_material_t"))
@@ -1061,6 +1062,59 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         equal(year, value, annual("contract_" + year) * factor)
 
 
+def verify_provision(y, programme, months, care):
+    """Check month by month against actual deliveries, never against a funded order."""
+    from math import fsum
+
+    for m in months:
+
+        def read(key):
+            return _number(m, key)
+
+        farm = read("farm_need_mm3") - read("farm_mm3")
+        gaps = [
+            farm,
+            read("municipal_short_mm3"),
+            read("process_short_mm3"),
+            read("essential_short_gwh"),
+        ]
+        if min(gaps) < -1e-6 or gaps[-1] > read("unserved_gwh") + 1e-6:
+            raise ValueError("Invalid utility shortage")
+        equal("water shortage by use", read("water_short_mm3"), fsum(gaps[:3]))
+        if care:
+            equal(
+                "care balance",
+                read("care_need_h"),
+                read("base_care_h") + read("extra_care_h") + read("care_gap_h"),
+            )
+            for quantity, budget in (
+                ("extra_care_fx_m", "extra_care_m"),
+                ("extra_care_m", "care_room_m"),
+                ("extra_care_m", "extra_care_bid_m"),
+                ("extra_care_staff_h", "reassigned_h"),
+                ("extra_care_gwh", "contract_gwh"),
+                ("extra_care_mm3", "contract_mm3"),
+                ("extra_care_material_t", "contract_material_t"),
+                ("extra_care_fx_m", "contract_fx_m"),
+            ):
+                if not -1e-6 <= read(quantity) <= read(budget) + 1e-6:
+                    raise ValueError("Unfunded care input " + quantity)
+    for field, total in (("water_short_mm3", "water_short"), ("unserved_gwh", "unserved_gwh")):
+        equal("annual " + total, fsum(_number(m, field) for m in months), _number(programme, total))
+    if care:
+        adults = _number(programme, "working_age") + _number(programme, "older")
+        equal(
+            "care delivered",
+            fsum(_number(m, "extra_care_h") + _number(m, "base_care_h") for m in months),
+            _number(y, "care_provided_h") * adults,
+        )
+        equal(
+            "care required",
+            fsum(_number(m, "care_need_h") for m in months),
+            _number(y, "care_need_h") * adults,
+        )
+
+
 def verify_development(y, programme, months, tasks, services, previous, policy, vintages):
     """Reconstruct the Iraqi fleet, procurement shares, supplier return and social indicators."""
     from math import fsum
@@ -1073,7 +1127,13 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     def total(key):
         return fsum(_number(r, key) for r in tasks) / 1000
 
-    target = (policy.get("service_plan") or {}).get("care_target")
+    if policy.get("provision"):
+        verify_provision(y, programme, months, "care" in policy["provision"])
+    target = (
+        1
+        if "care" in policy.get("provision", ())
+        else (policy.get("service_plan") or {}).get("care_target")
+    )
     for name, val in indicators(y, programme, services, previous, care_target=target).items():
         equal("development " + name, n(name), val)
     plan = policy.get("service_plan")

@@ -98,10 +98,32 @@ class Places:
             bids[k] = qty * self.price(w, t) / 1e9
         return bids
 
+    def shelter_bids(self, t, coverage):
+        """Quote only shortages remaining at delivery, net of orders in the pipeline."""
+        specs = {w["id"]: w for w in WORKS if w["id"] in ("homes", "repairs")}
+        retire = self.p.retire / 100
+        future = self.stock * (1 - retire - (1 - coverage) * 0.01)
+        bids = {}
+        for year in range(t, t + max(w["lag"] for w in specs.values()) + self.p.delay + 1):
+            if year > t:
+                future *= 1 - retire
+            future += self.queue["homes", year] + self.queue["repairs", year]
+            for key in ("repairs", "homes"):
+                w = specs[key]
+                if year != t + w["lag"] + self.p.delay:
+                    continue
+                shortage = max(0, residents(self.p, year)["households_m"] * 1e6 - future)
+                if key == "repairs":
+                    shortage = min(shortage, max(0, self.targets[key] - self.started[key]))
+                bids[key] = shortage * self.price(w, t) / 1e9
+                future += shortage
+        return bids
+
     def step(self, t, demo, capital, coverage, *, works_share=None, housing_priority=None,
              network=None):
         p = self.p
         network = network or {}
+        shelter = self.shelter_bids(t, coverage) if "homes" in network else {}
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
         self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
@@ -123,7 +145,9 @@ class Places:
             end = t + w["lag"] + p.delay
             stretch = 1 if k in ("upgrades", "repairs") else 1 + 0.025 * max(0, end - N)
             qty = max(0, self.targets[k] * stretch - self.started[k])
-            if k == "homes":
+            if k in shelter:
+                qty = shelter[k] * 1e9 / price
+            elif k == "homes":
                 future = self.stock
                 for j in range(t + 1, end + 1):
                     future = (

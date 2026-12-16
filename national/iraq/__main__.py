@@ -34,7 +34,7 @@ def main(args=None):
     )
     parser.add_argument(
         "--protect-basics", action="store_true", default=None,
-        help="test credit, extra wallet imports and investment timing, reject uncovered or unsettled plans",
+        help="start with physical provision or supplied terms, test credit and scheduling, and reject missed baskets or unpaid bills",
     )
     parser.add_argument(
         "--population", choices=life.PATHS, help="population and household path for --economy"
@@ -90,7 +90,8 @@ def main(args=None):
             if a.terms:
                 terms = json.loads(a.terms.read_text(encoding="utf-8"))
             else:
-                terms = life.default_terms() if a.plan in (None, "integrated") else {}
+                factory = life.provision_terms if a.protect_basics else life.default_terms
+                terms = factory() if a.plan in (None, "integrated") else {}
             if not isinstance(terms, dict):
                 parser.error("expected a national terms object")
             for key in ("population", "plan", "future", "rights", "ownership", "automation"):

@@ -43,6 +43,12 @@ The feedback run uses the [market calculation](iraq/life/trade.py) for sales and
 
 The $150bn equipment line, loan term and draw rules are hypothetical financing terms. Product prices, customer pools, family demand, operating yields, social priorities and brine discharge allowances are scenario inputs. The [comparisons](../docs/iraq-scenarios.html) show how sensitive the result can be. This calculation does not establish that any particular terms, buyers or capacity are available in Iraq.
 
+## Physical provision and the basket
+
+`--economy --protect-basics` starts from [these terms](../docs/data/iraq-provision-terms.json) unless a terms file is supplied. The `provision` list activates separate responses for `housing`, `power`, `water` and `care`. The first three compete for investment. Additional care uses paid time released by automation, utility capacity and a separate invoice for operating inputs. It cannot reduce the basket due to a family. The [annual budgets and stress tests](../docs/iraq-provision.md) show the trade-offs.
+
+The security report separates current household coverage (`covered`), payment of bills and bridge loans (`settled`), and exposure if imports must be paid before receipts (`timing_test_passed`). A successful financial replay can have `universal_access_verified` false. Each household would need evidence of simultaneous access. Public care is measured against total estimated need even when the regular service contract targets only part of it.
+
 ## What the shared plan pays for
 
 The [shared plan](iraq/life/prosperity.json) retains the [supplier comparison](iraq/life/sourcing.json) for reference. The two cash distributions and the delivery credit have separate sources.

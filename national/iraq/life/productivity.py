@@ -130,6 +130,17 @@ class Production:
             r["curtailed_gwh"] += new - used
             r["served_gwh"] += used
             r["unserved_gwh"] -= used
+            # Dispatch the commissioned fleet to unmet essential loads first.
+            # This part of the new output is unavailable to task machinery.
+            if r.get("essential_short_gwh", 0) > 0:
+                priority = min(used, r["essential_short_gwh"])
+                r["essential_short_gwh"] -= priority
+                r["essential_gwh"] += priority
+                r["reserved_gwh"] += priority
+                r["essential_ratio"] = r["essential_gwh"] / (
+                    r["essential_gwh"] + r["essential_short_gwh"]
+                )
+                used -= priority
             self.gwh[i] += used + max(0, r["curtailed_gwh"])
         limits = dict(
             cash_m=max(0, cash - grid["upkeep_m"]),
@@ -194,15 +205,48 @@ class Production:
 
         opens = min(N, book.t + len(energy.PROFILE["grid"]["stages"]))
         growth = residents(book.p, opens)["residents_m"] / (book.people / 1e6)
+
+        def spare(row):
+            if "power" not in book.policy.provision:
+                return row["curtailed_gwh"]
+            # Off-peak energy without storage cannot supply a coincident peak.
+            off_peak = max(0, d.t["offpeak_gwh_y"] / 12 - row["charge_gwh"])
+            return max(0, row["curtailed_gwh"] - off_peak)
+
         self.demand_gwh = 12 * max(
             0,
             max(
                 (r["load_gwh"] - r["task_surplus_gwh"]) * growth
                 + r["task_gwh"]
-                - (r["served_gwh"] + r["curtailed_gwh"] - grid["supply_gwh"] / 12)
+                - (r["served_gwh"] + spare(r) - grid["supply_gwh"] / 12)
                 for r in book.physics
             ),
         )
+
+        if "power" in book.policy.provision:
+            # Allow for the observed decline of incumbent generation during
+            # construction. No prospective customer orders enter the estimate.
+            supply = fsum(m["generation_gwh"] - m["network_loss_gwh"] for m in book.physics)
+            lead = len(energy.PROFILE["grid"]["stages"])
+            self.decline = max(0, getattr(self, "incumbent", supply) - supply) * lead
+            self.incumbent = supply
+            # Start replacing a large retiring cohort over the preceding
+            # construction cycle. The grid ledger nets off committed MW.
+            opens = year + lead
+            self.replacement = fsum(
+                plant["mw"] * (1 - (plant["retire"] - opens) / lead)
+                for plant in self.grid["fleet"]
+                if opens < plant["retire"] < opens + lead
+            )
+            unit = energy._quote("grid", self.world, self.power["autonomy"])[2]
+            self.demand_gwh += self.decline + self.replacement * unit["supply_gwh"] * self.world["parts"]
+
+    def site_hours(self, book, bids):
+        from .catalogue import WORKS
+
+        civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
+        manual = 1 - self.service["rates"]["build"] * book.eligibility
+        return civil * 1000 * book.policy.civil_hours_per_m * manual
 
     def schedule_works(self, book, y, bids, limits, remaining, unit):
         """Share paid expansion and installation hours with new grid orders.
@@ -211,7 +255,6 @@ class Production:
         stages retain priority. New bids compete on the same year's cost.
         """
         from engine.technology import energy
-        from .catalogue import WORKS
 
         preview = self.grid_order(deepcopy(self.grid), limits, True)
         stage = energy.PROFILE["grid"]["stages"][0]
@@ -220,11 +263,8 @@ class Production:
         prior_h = max(0, preview["hours"] - self.supply["hours"] - starts * unit["hours"])
         available = max(0, remaining - prior)
         hours = max(0, limits["hours"] - self.supply["hours"] - prior_h)
-        civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
         request = 1000 * fsum(bids.values())
-        # Saved site hours lower the labour content of the same physical job.
-        manual = 1 - self.service["rates"]["build"] * book.eligibility
-        crew = civil * 1000 * book.policy.civil_hours_per_m * manual
+        crew = self.site_hours(book,bids)
         # If the grid is limited by parts, FX, water or energy, release the
         # unavailable stages to other bidders instead of reserving the cash.
         grid = preview["requested_mw"] * stage if starts else 0
@@ -247,6 +287,15 @@ class Production:
         joint = request * fraction if share else 0
         remaining_for_sites = max(0, available - grid * unit["cash_m"] * fraction)
         fraction = min(fraction, share * remaining_for_sites / request) if request else 0
+        if "homes" in bids:
+            # A large housing backlog must not crowd out the power needed
+            # to serve those homes. Reserve only feasible grid stages.
+            after_grid = max(0, remaining - preview["capital_m"])
+            after_crews = max(0, limits["hours"] - preview["hours"])
+            fraction = min(
+                1, share * after_grid / request if request else 1, after_crews / crew if crew else 1
+            )
+            joint = request * fraction
         # A fully allocated joint bid can exceed the available float by one ULP.
         require(joint <= remaining + 1e-7, "civil work exceeded spendable capital")
         limits["cash_m"] = min(limits["cash_m"], self.supply["upkeep_m"] + max(0, remaining - joint))
@@ -277,10 +326,32 @@ class Production:
             scale = max(1, volume / self.gross)
             y["task_order_scale"] = scale
 
+        installers = left
+        if network and "homes" in network:
+            # Protect paid civil work from the rush to replace an ageing
+            # grid cohort. Use a copy so no order or equipment is paid twice.
+            preview = self.grid_order(
+                deepcopy(self.grid),
+                dict(
+                    cash_m=self.supply["upkeep_m"] + expansion,
+                    fx_m=self.supply["input_m"] + fx,
+                    hours=self.supply["hours"] + left,
+                    gwh=fsum(self.gwh),
+                    mm3=max(self.supply["mm3"], fsum(self.water) - ops["mm3"]),
+                ),
+                True,
+            )
+            hours = self.site_hours(book, network)
+            # Only reserve the portion of this work affordable after the
+            # equipment bid. Unused hours revert to the task programme.
+            room = max(0, expansion - limit - preview["capital_m"])
+            fraction = min(1, room / (fsum(network.values()) * 1000)) if any(network.values()) else 0
+            installers = max(0, left - (preview["hours"] - self.supply["hours"]) - hours * fraction)
+
         def order(stock, cap):
             bills = {}
             limits = ops | dict(
-                cash_m=ops["cash_m"] + cap, fx_m=ops["fx_m"] + fx, hours=ops["hours"] + left
+                cash_m=ops["cash_m"] + cap, fx_m=ops["fx_m"] + fx, hours=ops["hours"] + installers
             )
             result = tasks.step(
                 stock,
@@ -383,4 +454,6 @@ class Production:
             task_build_pool_h=self.build_hours,
             required_work_h=self.gross - self.saved + self.support + reassigned,
         )
+        if "power" in book.policy.provision:
+            y.update(grid_advance_replacement_mw=self.replacement, grid_decline_gwh=self.decline)
         return work["capital_m"] / 1000

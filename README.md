@@ -26,6 +26,34 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
 
+## Can every household actually use the essentials?
+
+**A family can receive the full basket and still lack a home or a carer.** [Physical provision](docs/iraq-provision.md) makes those gaps a reason to place orders. It pays for repairs before new homes, sizes water and power bids for the hardest month, schedules grid replacements before retirement and offers paid care shifts to public staff whose former tasks have been automated. Only completed work and delivered services count.
+
+<!-- begin provision -->
+
+| 2027–50 test | Basket first | Physical provision |
+| --- | ---: | ---: |
+| Months short of the basic basket | 0 | 0 |
+| First year the housing deficit clears and stays closed | 2039 | 2037 |
+| Years with unmet power demand across all uses | 24 | 6 |
+| Unmet water demand in 2050, million m³ | 378.52 | 6.24 |
+| Public care delivered in 2050, % of estimated need | 17.2 | 59.7 |
+| Paid hours per adult in 2050 | 135 | 261 |
+| Annual household purchases per resident in 2050, $ | 80,135 | 73,022 |
+| Non-crude exports in 2050, $bn | 2,617.7 | 2,450.7 |
+| Lowest opening FX margin after priority bills, $bn | 15.50 | 0.81 |
+
+<!-- end provision -->
+
+**The largest uncertainty is staffing.** The 59.7% result assumes every released public hour is available and qualified for reassignment. At half availability, care reaches 31.8%. National municipal water and priority power allocations clear every month, but farms run short of water in 57 months. The model still lacks evidence that each household has working connections.
+
+**Financing gets tighter.** The physical plan repays $150bn of equipment credit by 2039 and pays $33.05bn in interest. In January 2032 only $0.81bn remains after priority foreign bills before that month’s receipts. A four-year factory delay causes 12 missed baskets even with more credit. [Rescheduling extra care and limiting replacement imports](docs/iraq-provision.md#what-happens-under-stress) protects basics in that test at the cost of more unfilled family orders.
+
+[Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [29 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
+
+Select **Physical provision** in the national reader or run `python3 -B national --economy --protect-basics`. The ordinary Basket first run remains the reference for the other tables on this page.
+
 ## Can households rely on the plan through a shock?
 
 **Treat one missed month for any household group as a failure.** The central simulation covers the basket for all four groups every month, with $150bn of equipment loans repaid by 2040. Removing credit causes six misses. A different problem arises when an earned oil receipt arrives a month late. A domestic advance of 2.53 trillion IQD in January 2027, repaid in February, prevents that missed month.

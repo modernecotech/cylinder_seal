@@ -237,6 +237,29 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             require(abs(r["intake_mm3"] - r["brine_mm3"] - r["pipe_loss_mm3"]
                         - r["desal_mm3"]) < 1e-6, "seawater balance")
         r["production_gwh"] = effects["process"] / 12
+        if d.p.get("measure_provision"):
+            # Record the same priority order as physical.month, before spare water
+            # can be used by the separate task and grid contracts.
+            municipal = max(0, d.a["water"]["municipal_km3"] * pop * 1000 - effects["leaks"]) / 12
+            process = (
+                d.a["water"]["industry_km3"] * 1000
+                + effects["wash"]
+                + city["district_freshwater_m3"] / 1e6
+            ) / 12
+            served = r["water_need_mm3"] - r["water_short_mm3"]
+            r.update(
+                municipal_need_mm3=municipal,
+                municipal_short_mm3=max(0, municipal - served),
+                process_need_mm3=process,
+                process_short_mm3=process * (1 - r["process_water_ratio"]),
+                farm_need_mm3=max(0, r["water_need_mm3"] - municipal - process),
+                essential_short_gwh=max(
+                    0,
+                    base[ix]["load_gwh"] * t["essential_fraction"]
+                    + (r["rail_gwh"] + r["host_gwh"]) * (1 - t["essential_fraction"])
+                    - slot["essential_gwh"],
+                ),
+            )
         r["essential_ratio"] = slot["essential"]
         r["essential_gwh"] = slot["essential_gwh"]
         r["reserved_gwh"] = slot["allocated_gwh"]

@@ -67,6 +67,8 @@ class Policy:
     utility_bids: bool = False
     demand_led: bool = False
     feedback: bool = False
+    provision: tuple = ()
+    care_after_opening: bool = False
     support_orders: str = "both"
     retained_payout: float | None = 0
     front_load: dict | None = None
@@ -171,6 +173,27 @@ class Policy:
         require(type(self.receipt_bridge) is bool, "invalid receipt bridge")
         require(type(self.feedback) is bool and (not self.feedback or
                 self.demand_led and self.utility_bids and self.basket_first), "invalid feedback control")
+        require(
+            isinstance(self.provision, (list, tuple))
+            and all(field in ("water", "power", "housing", "care") for field in self.provision)
+            and len(set(self.provision)) == len(self.provision),
+            "invalid physical provision choices",
+        )
+        require(
+            type(self.care_after_opening) is bool
+            and (not self.care_after_opening or "care" in self.provision and self.industry),
+            "deferred care needs a factory opening",
+        )
+        if self.provision:
+            require(
+                self.feedback
+                and self.civil_hours_per_m
+                and self.local_technology
+                and self.service_plan
+                and self.service_plan["order_fx"]
+                and self.monthly_iqd is None,
+                "physical provision needs Basket first, public service orders and the construction ledger",
+            )
         require(self.support_orders in ("both", "college", "customs", "neither") and
                 (self.feedback or self.support_orders == "both"), "invalid support order comparison")
         if self.retained_payout is None:
@@ -398,6 +421,36 @@ class Settlement:
                 "solar": fsum(m["unserved_gwh"] for m in self.physics) if t > 1 else 0,
                 "desal": fsum(m["water_short_mm3"] for m in self.physics) if t > 1 else 0,
             }
+            if rule.provision:
+                d.p["measure_provision"] = True
+                if t > 1:
+                    if "water" in rule.provision:
+                        # A year-round plant produces one twelfth of its capacity in the peak month.
+                        previous = self.years[-1][0]["residents_m"] * 1e6
+                        growth = (
+                            d.a["water"]["municipal_km3"]
+                            * 1000
+                            * (people - previous)
+                            / d.a["census"]["people"]
+                        )
+                        # Forecast household growth against each month's remaining
+                        # withdrawable supply, respecting the river release.
+                        gaps = []
+                        for month in self.physics:
+                            spare = min(
+                                month["spill_mm3"],
+                                d.t["abstraction_cap_km3"] * 1000 / 12 - month["withdrawn_mm3"],
+                            )
+                            gaps.append(12 * (month["water_short_mm3"] - max(0, spare)) + growth)
+                        # New installations run at the programme commissioning
+                        # rate in their first year. Do not count full output early.
+                        ready = d.p["commissioning"] * case["performance"]
+                        d.p["utility_gaps"]["desal"] = max(0, max(gaps)) / ready if ready > 0 else 0
+                    if "power" in rule.provision:
+                        d.p["utility_gaps"]["solar"] = 12 * max(
+                            m["unserved_gwh"] / (0.8 + 0.2 * heat)
+                            for m, heat in zip(self.physics, d.heat, strict=True)
+                        )
             if rule.demand_led:
                 from engine.opening import headroom
                 from engine.strategy import expansion_orders
@@ -719,7 +772,19 @@ class Settlement:
             uncollected_bn=sum(v["uncollected_bn"] for v in flows.values()),
         )
 
-    def budget(self, pay, month):
+    def service_access(self, physics, paid, payroll_cover, supplied=1):
+        anchor = self.data.a["household"]
+        return (
+            min(self.service_target, paid)
+            * self.policy.staff
+            * payroll_cover
+            * supplied
+            * physics["essential_ratio"]
+            * (1 - physics["water_short_mm3"] / physics["water_need_mm3"])
+            * min(anchor["water_connection"], anchor["grid_connection"])
+        )
+
+    def budget(self, pay, month, physics, service_fx):
         """Post collected receipts, continuing obligations and a distinct income floor."""
         d, s, rule = self.data, self.state, self.policy
         g, f, plan = d.g, self.f, self.plan
@@ -762,6 +827,28 @@ class Settlement:
         bridge = rule.feedback and rule.receipt_bridge and rule.remittance_lag
         secured_due = self.receipt_advance
         room = max(0, revenue - obligations - s["arrears"] - secured_due)
+        care = {}
+        if "care" in rule.provision:
+            # No forecast sales or anticipated borrowing. When surplus exists
+            # all existing bills, including payroll, can be paid in full.
+            deferred = rule.care_after_opening and not self.factory_open
+            care = dict(care_room_m=0 if deferred else room, extra_care_m=0)
+            if care["care_room_m"]:
+                preview = care | {"salary_m": bills["salary"]}
+                amount = self.contracts.deliver(
+                    self,
+                    physics,
+                    preview,
+                    self.service_access(physics, self.service, 1),
+                    service_fx,
+                    preview=True,
+                )
+                require(amount <= room + 1e-6, "unfunded care supplement")
+                care["extra_care_m"] = amount
+                bills["services"] += amount
+                obligations += amount
+                room = max(0, room - amount)
+                recurring = max(0, recurring - amount)
         # In the default system collected surplus retires outstanding money.
         # It never limits the release of new domestic purchasing power.
         fiscal = rule.issue_mode == "treasury"
@@ -825,9 +912,17 @@ class Settlement:
             crude_m=gross,
             oil_cost_m=gross * 0.08,
             oil_due_m=self.oil_due,
-            **(dict(receipt_draw_m=cash.secured, receipt_repaid_m=secured_due,
-                    receipt_interest_m=secured_due * s["rate"] / 12, treasury_rate=s["rate"],
-                    opening_contingency_m=cash.buffer) if bridge else {}),
+            **(
+                dict(
+                    receipt_draw_m=cash.secured,
+                    receipt_repaid_m=secured_due,
+                    receipt_interest_m=secured_due * s["rate"] / 12,
+                    treasury_rate=s["rate"],
+                    opening_contingency_m=cash.buffer,
+                )
+                if bridge
+                else {}
+            ),
             oil_m=receipt,
             oil_allocated_m=due,
             oil_retained_m=gross * 0.92 - due,
@@ -846,8 +941,9 @@ class Settlement:
             service_target_m=self.service_target,
             service_paid_m=paid["services"],
             services_m=paid["services"],
-            service_gap_m=self.service - paid["services"],
-            service_order_m=self.service - g["services"] / 12,
+            service_gap_m=bills["services"] - paid["services"],
+            service_order_m=bills["services"] - g["services"] / 12,
+            **care,
             cancelled_m=0,
             extra_paid_m=max(0, paid["services"] - g["services"] / 12),
             service_arrears_m=self.arrears["services"],
@@ -912,7 +1008,25 @@ class Settlement:
         opening_wallet = sum(h["balance_m"] for h in self.residents.groups)
         exports = self.oil * MONTH + self.exports + self.programme_exports
         pay("export receipts", "external", "firms", exports)
-        cash, r = self.budget(pay, month)
+        # Reserve contracted imports before clearing household and capital bids.
+        capital = (plan["capital"] + plan["renewal"] + ai["renewal"]) / 12
+        machinery = (plan["imports"] + ai["renewal"]) / 12
+        operations = (ai["fx"] + f["operating_fx"]) / 12 + self.operating_fx
+        equipment = plan["equipment"]
+        equipment_fx = equipment["imported"] * equipment["rival_usd"] / 12e6
+        external_cost = self.oil * MONTH * 0.08 + self.inputs + self.fees
+        protected = external_cost + machinery + operations + equipment_fx
+        available = s["fx"] + exports - protected
+        # Do not consume later months' input contracts on the first order.
+        available -= max(0, protected - exports) * (12 - month)
+        if available < -1e-6:
+            raise InputShortfall(
+                f"{self.case['year']}-{month:02d} needs an additional USD {-available:.3f}m "
+                "to cover protected production inputs"
+            )
+        require(available >= -1e-6, "invalid production input balance")
+        priced = rule.service_plan and rule.service_plan["order_fx"]
+        cash, r = self.budget(pay, month, physics, 0 if self.strict else max(0, available))
         pay("renewal contributions", "firms", "replacement fund", f["renewal_deposit"] / 12)
         pay("renewal purchases", "replacement fund", "firms", plan["renewal"] / 12)
         pay("reserve deposit", "firms", "operating reserves", f["reserve"] / 12)
@@ -928,10 +1042,6 @@ class Settlement:
         pay("citizen distribution", "firms", "households", f["citizen"] / 12)
         pay("employee distribution", "firms", "households", f["worker"] / 12)
 
-        # Reserve contracted imports before clearing household and capital bids.
-        capital = (plan["capital"] + plan["renewal"] + ai["renewal"]) / 12
-        machinery = (plan["imports"] + ai["renewal"]) / 12
-        operations = (ai["fx"] + f["operating_fx"]) / 12 + self.operating_fx
         if self.production:
             pay(
                 "grid and task service",
@@ -939,32 +1049,12 @@ class Settlement:
                 "technology providers",
                 self.operating_cost - self.operating_fx,
             )
-        equipment = plan["equipment"]
-        equipment_fx = equipment["imported"] * equipment["rival_usd"] / 12e6
-        external_cost = r["oil_cost_m"] + self.inputs + self.fees
-        protected = external_cost + machinery + operations + equipment_fx
-        available = s["fx"] + exports - protected
-        # Do not consume later months' input contracts on the first order.
-        available -= max(0, protected - exports) * (12 - month)
-        if available < -1e-6:
-            raise InputShortfall(
-                f"{self.case['year']}-{month:02d} needs an additional USD {-available:.3f}m "
-                "to cover protected production inputs"
-            )
-        require(available >= -1e-6, "invalid production input balance")
-        priced = rule.service_plan and rule.service_plan["order_fx"]
         service_order = 0 if priced else r["services_m"] * d.p["service_import_share"]
         service_room = 0 if self.strict else max(0, available)
         service_fx = service_room if priced else min(service_order, service_room)
         payroll_cover = r["salary_m"] / max(1e-9, r["salary_m"] + r["salary_gap_m"])
-        accepted = min(self.service_target, r["services_m"]) * rule.staff * payroll_cover
-        accepted *= service_fx / service_order if service_order else 1
-        direct = (
-            accepted
-            * physics["essential_ratio"]
-            * (1 - physics["water_short_mm3"] / physics["water_need_mm3"])
-            * min(d.a["household"]["water_connection"], d.a["household"]["grid_connection"])
-        )
+        direct = self.service_access(physics, r["services_m"], payroll_cover,
+                                     service_fx / service_order if service_order else 1)
         if self.production:
             direct = self.contracts.deliver(self, physics, r, direct, service_fx)
             if priced:

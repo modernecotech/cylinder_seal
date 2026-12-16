@@ -33,7 +33,7 @@ DOMESTIC += [k + "_bn" for k in HOME_FLOWS + CREDIT_FLOWS + CREDIT_STOCKS]
 DOMESTIC += """opening_fx_bn industrial_opened_bn industrial_pipeline_bn minimum_fx_bn net_reserves_bn
 investment_bn public_bn oil_bn imports_bn inputs_bn fees_bn capital_imports_bn foreign_returns_bn
 empty_fx_months denied_bn uncollected_bn""".split()
-PROGRAMME = """guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
+PROGRAMME = """water_short unserved_gwh guarantee_iqd required_iqd living_gap_m population covered direct employment offered_jobs
 family_orders_m family_issue_m family_iqd real_family_iqd family_retired_m claim_issue_m
 issued_m retired_m issue_stock_m physical_gap_m real_shortage_m sales_investment_m sales_machinery_m treasury_credit_m
 savings_orders_m savings_spent_m guarantee_due_m

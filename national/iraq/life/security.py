@@ -88,7 +88,31 @@ def assess(run):
     remaining = last["bridge_debt_m"] + last["bridge_interest_arrears_m"] + last.get("receipt_draw_m", 0)
     covered = not failures
     settled = covered and not (overdue or unpaid) and remaining <= EPS
+    physical = {}
+    if "municipal_short_mm3" in months[0]:
+        physical = dict(
+            months_short_municipal=sum(m["municipal_short_mm3"] > EPS for m in months),
+            months_short_process=sum(m["process_short_mm3"] > EPS for m in months),
+            months_short_farm=sum(m["farm_need_mm3"] - m["farm_mm3"] > EPS for m in months),
+            months_short_essential_power=sum(m["essential_short_gwh"] > EPS for m in months),
+            months_short_care=sum(m.get("care_gap_h", 0) > EPS for m in months)
+            if "care_gap_h" in months[0]
+            else None,
+        )
+        physical["universal_access_verified"] = (
+            covered
+            and not any(physical.values())
+            and physical["months_short_care"] is not None
+            and all(y["remaining_gap"] <= EPS for y in national)
+            and all(
+                a["access_unknown_people"] <= EPS
+                and a.get("joint_access") is not None
+                and a["joint_access"] >= 1 - EPS
+                for a in annual
+            )
+        )
     return dict(
+        **physical,
         covered=covered,
         years_with_housing_gap=sum(y["remaining_gap"] > EPS for y in national),
         years_with_unserved_power=sum(a["unserved_gwh"] > EPS for a in annual),
@@ -161,6 +185,14 @@ def alternatives(terms):
                 if name != "As proposed":
                     label = name + " + " + label.lower()
                 yield label, changed
+
+    # Only try this after exhausting offers that preserve the additional care.
+    # Existing services continue. The first actual completion releases the order.
+    if "care" in p.get("provision", ()) and not p.get("care_after_opening"):
+        staged = deepcopy(terms)
+        staged["policy"]["care_after_opening"] = True
+        for name, offer in alternatives(staged):
+            yield name + " / extra care after opening", offer
 
 
 def plan(terms):

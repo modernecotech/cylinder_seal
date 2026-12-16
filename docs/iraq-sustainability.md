@@ -272,10 +272,12 @@ Closing foreign cash reaches $7.72tn. Producers hold $3.49tn equivalent and resi
 Run from the repository root, using a fresh output directory.
 
 ```sh
-python3 -B national --economy --protect-basics --out /tmp/iraq-protected
+python3 -B national --economy --terms docs/data/transition-terms.json --protect-basics --out /tmp/iraq-protected
 python3 -B scripts/sustainability.py --check --jobs 4
 (cd national && python3 -B -m unittest test_security)
 ```
+
+Without an explicit terms file, `--economy --protect-basics` starts with the [physical provision plan](iraq-provision.md). The 74 comparisons here retain the original Basket first inputs. The physical plan also tests delaying additional care until the first financed plant opens if earlier offers fail. Its monthly delivery report shows what households may still lack after payments clear.
 
 The ordinary Basket first replay reports the checks for the requested terms. With `--protect-basics`, the planner reruns the proposal, standard equipment credit if reduced, and standby credit against eligible invoices. It tries each available credit offer again with staged investment before testing the same combinations without extra imports for displaced wallet orders. This prioritises keeping household options available. It accepts the first offer meeting the timing test. It never lowers the basket. The comparison uses the full simulated future and a finite set of offers. It cannot find a global minimum loan or respond to surprises without updated terms and a fresh replay.
 

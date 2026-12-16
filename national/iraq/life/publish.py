@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, SHARED_CASE, coupled, shared_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, transition_terms, wellbeing_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, SHARED_CASE, coupled, shared_terms, early_terms, service_terms, competitive_terms, family_terms, development_terms, care_terms, transition_terms, provision_terms, wellbeing_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -62,6 +62,7 @@ HUMAN = development_terms()
 WELLBEING = wellbeing_terms()
 CARE = care_terms()
 TRANSITION = transition_terms()
+PROVISION = provision_terms()
 FEATURED = DEFAULT_CASE
 SHARED = {
     SHARED_CASE: ("Shared prosperity", OPENING["policy"]),
@@ -71,6 +72,7 @@ SHARED = {
     "familyIncome": ("Family income from additional Iraqi deliveries", FAMILY["policy"]),
     "humanDevelopment": ("Iraqi AI, robotics and human development", HUMAN["policy"]),
     "serviceCosts": ("Services at actual input cost", WELLBEING["policy"]),
+    "physicalProvision": ("Basket first · physical provision", PROVISION["policy"]),
     "basketFirst": ("Basket first · first claim on Iraqi production", TRANSITION["policy"]),
     "careInvestment": ("Plan 054 · Iraqi technology, care and living standards", CARE["policy"]),
     "immediateDevelopment": ("Full equipment tenders from year one", HUMAN["policy"] | dict(
@@ -98,6 +100,7 @@ SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
     "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"],
     "domesticAllowance": COMPETITIVE["changes"], "familyIncome": FAMILY["changes"],
     "basketFirst": TRANSITION["changes"],
+    "physicalProvision": PROVISION["changes"],
     "careInvestment": CARE["changes"], "serviceCosts": WELLBEING["changes"],
     "humanDevelopment": HUMAN["changes"], "slowerDevelopment": HUMAN["changes"],
     "immediateDevelopment": HUMAN["changes"],
@@ -313,6 +316,10 @@ MONTH_EXTRA += [
     "dedicated_household_m", "dedicated_household_orders_m",
     "dedicated_water_mm3", "farm_mm3",
 ]
+MONTH_EXTRA += """care_room_m care_need_h base_care_h extra_care_h care_gap_h extra_care_limit
+extra_care_bid_m extra_care_m extra_care_fx_m extra_care_staff_h extra_care_gwh extra_care_mm3
+extra_care_material_t municipal_need_mm3 municipal_short_mm3 process_need_mm3 process_short_mm3
+farm_need_mm3 water_short_mm3 essential_short_gwh unserved_gwh""".split()
 MONTH_EXTRA += CREDIT_FIELDS + ["local_capital_saving_m"]
 MONTH_FIELDS += [k + "_m" for k in HOME_FLOWS if k + "_m" not in MONTH_FIELDS]
 

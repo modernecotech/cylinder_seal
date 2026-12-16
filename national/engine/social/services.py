@@ -5,10 +5,12 @@ def coverage(available, request):
     return min(1, available / request) if request > 0 else 1
 
 
-def operate(bundle, p, a, auto, money, needs, consent, power, detail):
+def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid_staff=False):
     # Allocate care places by requested contact time. Other contracts divide the
     # remainder by service weight. Common limits scale concurrent orders together.
-    wage = 4
+    # Only the national supplementary care order can use previously paid
+    # public shifts. Hours still enter the physical staffing test.
+    wage = 0 if prepaid_staff else 4
     prices = []
     care = other = green = 0
     for r, w in bundle:

@@ -329,6 +329,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                         t, early["works_years"] if early else 0,
                         social_year=strategy["social_completion"] if strategy else None,
                     )
+                    if "housing" in settlement.policy.provision:
+                        housing = places.shelter_bids(t, coverage)
+                        network.update(housing)
+                        y.update(repair_bid_bn=housing["repairs"], home_bid_bn=housing["homes"])
                 # A larger offer applies only to quoted task machines. Unused
                 # capacity remains available to other projects this year.
                 task_offer = max(tools, (growth - qualify) * early["task_pct"] / 100) if early else tools
@@ -343,6 +347,13 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 )
                 if network:
                     network = {k: cost * y["network_fill"] for k, cost in network.items()}
+                    if "homes" in network:
+                        # Keep the funded housing total. Repair the existing
+                        # stock before paying for costlier new starts.
+                        transfer = min(network["homes"], housing["repairs"] - network["repairs"])
+                        network["repairs"] += transfer
+                        network["homes"] -= transfer
+                        y["network_site_h"] = settlement.production.site_hours(settlement, network)
                 if settlement.sourcing:
                     # The task engine quotes a machine package. The procurement
                     # mix determines its actual imported content.

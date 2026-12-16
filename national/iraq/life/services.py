@@ -54,7 +54,7 @@ class PublicServices:
         self.needs = care_need(ages[0], self.adults * 1e6)
         self.by_id = {r["id"]: Counter() for r, _ in self.lines}
 
-    def deliver(self, book, physics, row, accessible, fx):
+    def deliver(self, book, physics, row, accessible, fx, *, preview=False):
         """Annualise each month's funded offer per adult for the service engine."""
         p = self.p
         plan = book.policy.service_plan
@@ -109,6 +109,13 @@ class PublicServices:
                 services.coverage(max(0, row["services_m"] - fx), local * factor),
             )
         actual = factor * scale
+        if "care" in book.policy.provision:
+            spare = max(0, available - max(0, order["work"] * 52 * actual * 1e6 - baseline))
+            self.supplement(
+                book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible, preview
+            )
+            if preview:
+                return row["extra_care_m"]
         for line in order["lines"]:
             totals = self.by_id[line["id"]]
             for key in (
@@ -137,15 +144,46 @@ class PublicServices:
             contract_material_t=order["materials"] * actual * 1000,
             contract_material_fx_m=order["materials"] * actual * 0.30 * a["cost"],
         )
+        direct = row["contract_cost_m"]
+        if "care" in book.policy.provision:
+            row["contract_cost_m"] += row["extra_care_m"]
+            row["contract_fx_m"] += row["extra_care_fx_m"]
+            row["contract_bid_fx_m"] += row["extra_care_fx_m"]
+            row["contract_paid_h"] += row["extra_care_staff_h"]
+            row["reassigned_h"] += row["extra_care_staff_h"]
+            row["contract_gwh"] += row["extra_care_gwh"]
+            row["contract_mm3"] += row["extra_care_mm3"]
+            row["contract_material_t"] += row["extra_care_material_t"]
+            row["contract_material_fx_m"] = row["contract_material_t"] * 0.30 * a["cost"] / 1000
         require(
-            row["contract_cost_m"] <= accessible + 1e-6
+            row["contract_cost_m"] <= accessible + row.get("extra_care_m",0) + 1e-6
             and row["contract_fx_m"] <= fx + 1e-6
             and row["contract_material_fx_m"] <= row["contract_fx_m"] + 1e-6
             and row["contract_paid_h"] <= labour + 1e-5
             and row["contract_gwh"] <= physics["essential_gwh"] + 1e-6,
             "service delivery exceeds public commitments",
         )
-        return row["contract_cost_m"]
+        # Extra care is a separate benefit. It cannot reduce a household's
+        # ordinary basket just because its neighbours received more visits.
+        return direct
+
+    def supplement(
+        self, book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible, preview
+    ):
+        """Buy the remaining care hours after every existing service has its inputs."""
+        from .provision import care_offer
+
+        lines, limits = care_offer(
+            self, book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible
+        )
+        if not preview:
+            require(abs(limits["extra_care_m"] - row["extra_care_m"]) < 1e-6, "care invoice changed")
+            for line in lines:
+                target = self.by_id[line["id"]]
+                for k, v in line.items():
+                    if k != "id":
+                        target[k] += v
+        row.update(limits)
 
     def close(self, y):
         for r, _ in self.lines:

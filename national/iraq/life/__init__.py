@@ -87,6 +87,16 @@ def transition_terms():
     return terms
 
 
+def provision_terms():
+    """Run the physical delivery rules on the same Basket first opening accounts."""
+    terms = transition_terms()
+    terms["policy"]["provision"] = ["water", "power", "housing", "care"]
+    # An offer to all staff whose tasks have been automated. Test partial
+    # willingness and qualification separately before relying on those shifts.
+    terms["policy"]["local_technology"]["public_redeployment"] = 1
+    return terms
+
+
 def care_terms():
     """One candidate from the multi-objective search, available in both readers."""
     terms = wellbeing_terms()
@@ -135,7 +145,7 @@ unmet_essentials_m voluntary_saving_m experiences_m enterprise_saving_m
 common_dividend_m export_claim_m lease_m food_rebate_m
 service_target_m service_paid_m service_unfunded_m service_powered service_funded
 low_cash low_basket low_real low_margin price_index covered joint_access
-distribution_usd reserves denied_m debt reliability water_fulfilled active_capital_m
+distribution_usd reserves denied_m debt reliability water_fulfilled water_short unserved_gwh active_capital_m
 capital_per_person places cultural_visits paid_care_places ai_shorter ai_displaced
 savings_orders_m savings_spent_m  retail_index inflation ready_fraction real_credit_iqd tracked_spent_m tracked_saved_m
 tracked_wages_m outside_stock_m merchant_retired_m public_retired_m
@@ -271,7 +281,7 @@ def coupled(
             for site in SITES:
                 y["open_" + site] = assets[site]["operational"]
                 y[site + "_investment_bn"] = assets[site]["investment_bn"]
-            target = (book.policy.service_plan or {}).get("care_target")
+            target = 1 if "care" in book.policy.provision else (book.policy.service_plan or {}).get("care_target")
             y.update(indicators(y, result["annual"][i], services, previous, care_target=target))
             verify_productivity(
                 y, result["monthly"][i * 12 : (i + 1) * 12], tasks, services, previous, prior_tasks

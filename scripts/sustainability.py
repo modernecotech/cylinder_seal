@@ -90,6 +90,11 @@ def evaluate(pair):
         run = replay(**terms)
     except InputShortfall as exc:
         return dict(case=name, status="Incomplete", failure=str(exc)), [], []
+    return accounts(name, terms, run)
+
+
+def accounts(name, terms, run):
+    """Apply the same household and bridge tests to a completed national replay."""
     score = assess(run)
     status = ("Exposed" if score["settled"] else "Unsettled") if score["covered"] else "Missed"
     if score["timing_test_passed"]:
