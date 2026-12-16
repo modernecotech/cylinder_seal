@@ -13,7 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
-from . import competition, external, free_city, outward, prosperity, sourcing, visitors
+from . import competition, external, free_city, markets, outward, prosperity, sourcing, visitors
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -52,6 +52,8 @@ class Policy:
     basket_first: bool = False
     basket_stock: dict | None = None
     invoice_payroll: bool = False
+    international: dict | None = None
+    open_wallet: dict | None = None
     import_fallback: float = 0.0
     invest_sales: bool = True
     net_priority: bool = False
@@ -262,6 +264,14 @@ class Policy:
         require(type(self.family_tooling) is bool and
                 (not self.family_tooling or self.family_orders is not None),
                 "adaptive tooling needs family orders")
+        if self.open_wallet is not None:
+            require(self.basket_first and self.feedback and self.prosperity and self.family_return,
+                    "open wallet needs funded family sales")
+            markets.wallet_choice(self.open_wallet)
+        if self.international is not None:
+            require(self.feedback and self.prosperity and self.task_profile and self.demand_led,
+                    "markets need public contracts and demand-led sales")
+            markets.validate(self.international)
         check(self.family_return, "supplier return on additional orders", 0, 1)
         require(not self.family_return or self.family_orders is not None,
                 "supplier return needs family orders")
@@ -345,6 +355,7 @@ class Settlement:
     def __init__(self, p, policy, proposals, plants, ventures=None):
         self.portfolio = None if ventures is None else Portfolio(ventures)
         self.p, self.policy = p, policy
+        self.relationships = markets.Relationships(policy.international) if policy.international else None
         self.strict = policy.imports == "strict"
         require(
             not (self.strict and any(x.get("imported") for x in plants)),
@@ -378,6 +389,8 @@ class Settlement:
         self.operating_cost = self.operating_fx = 0
         self.firm_cash = self.export_levy = 0
         self.resident_due = 0
+        self.wallet_due = 0
+        self.wallet_choice = markets.wallet_choice(policy.open_wallet) if policy.open_wallet else None
         self.receipt_advance = 0
         self.initial_orders = self.last_orders = 0.0
         self.partnership_months = 0
@@ -621,6 +634,8 @@ class Settlement:
             for k, v in permitted.items()
         )
         loss = cost - self.collection * sum(v["sold_bn"] for v in permitted.values())
+        if self.relationships:
+            loss += self.collection * self.relationships.at_risk(permitted, trade.orders)
         # A default consumes working cash and FX. Suspend further shipments
         # before spending cash already reserved for existing obligations.
         if self.policy.feedback:
@@ -662,6 +677,8 @@ class Settlement:
             v["delivered_bn"] = delivered
             v["sold_bn"] = delivered * self.collection
             v["repeat_bn"] = min(v["repeat_bn"], v["sold_bn"])
+            if k in trade.orders:
+                self.relationships.collect(k, v, trade.orders[k], delivered, self.collection)
             v["new_bn"] = v["sold_bn"] - v["repeat_bn"]
             v["inputs_bn"] = delivered * imported_share(trade.products[k])
             v["net_bn"] = v["sold_bn"] - v["inputs_bn"] - v["fees_bn"]
@@ -671,6 +688,12 @@ class Settlement:
                 v.update(unit_price=price, paid_units=v["sold_bn"] * 1e9 / price,
                          repeat_units=v["repeat_bn"] * 1e9 / price,
                          new_units=v["new_bn"] * 1e9 / price)
+                if k in trade.orders:
+                    # The quoted unit price applies to the residual market.
+                    # Use each negotiated price for the named orders.
+                    v["paid_units"] += v["market_paid_units"] - v["market_collected_bn"] * 1e9 / price
+                    v["repeat_units"] += v["market_repeat_units"] - v["market_repeat_bn"] * 1e9 / price
+                    v["new_units"] = v["paid_units"] - v["repeat_units"]
         if self.visitors:
             self.visitors.settle(flows[visitors.TRAVEL])
         self.programme_exports = (self.f["visitor_exports"] + self.f["digital_exports"]) / 12
@@ -712,6 +735,7 @@ class Settlement:
         self.pool.close(self.money.maintenance)
         additional = annual("venture_exports_m")
         foreign = annual("venture_foreign_m")
+        market_fx = annual("market_fx_m") if self.relationships else 0
         labour = {}
         if self.policy.dispatch_work:
             # The order signal has no cash value. Do not treat unused capacity
@@ -727,6 +751,8 @@ class Settlement:
                           staffing_gap_bn=home_gap + staff_export_gap)
         return dict(
             **labour,
+            **(dict(market_fx_bn=market_fx, market_local_bn=annual("market_local_m"))
+               if self.relationships else {}),
             annual_real_gdp_bn=annual("goods_and_services_va_m"),
             annual_real_consumption_bn=annual("private_use_m") + annual("public_use_m"),
             public_bn=annual("public_use_m"),
@@ -779,10 +805,10 @@ class Settlement:
             venture_research_bn=annual("venture_research_m"),
             venture_creators_bn=annual("venture_creator_paid_m"),
             **city,
-            fees_bn=self.fees / MONTH + foreign + city.get("city_service_imports_bn", 0),
+            fees_bn=self.fees / MONTH + foreign + city.get("city_service_imports_bn", 0) + market_fx,
             net_exports_bn=(self.exports + self.programme_exports - self.inputs - self.fees) / MONTH
             + additional
-            - foreign
+            - foreign - market_fx
             + city.get("city_exports_bn", 0)
             - city.get("city_service_imports_bn", 0)
             + sourced.get("source_export_saving_bn", 0),
@@ -1242,6 +1268,7 @@ class Settlement:
             self.case["year"],
             self.money.price,
             booked_share=booked / due if rule.basket_first and due else 0,
+            open_cash=self.wallet_due, decline=self.wallet_choice == "decline",
         )
         if rule.monthly_iqd is None:
             # Production orders are priced after usable services are known.
@@ -1250,9 +1277,13 @@ class Settlement:
         demand = sum(requests) / price
         # Imported finished needs are bounded by orders, never by an automatic
         # share of surplus FX. Domestic capacity substitutes only where installed.
-        replacement = min(self.supplier, max(0, USE_IMPORTS - p.domestic / 100) * demand * scale)
-        repair = min(f["substitution"] / 12, max(0, demand * USE_IMPORTS - replacement))
-        imported_need = max(equipment_fx, demand * USE_IMPORTS - replacement - repair)
+        contest = self.residents.open_orders / price
+        paired = 0 if self.wallet_choice == "decline" else min(contest, max(0, demand - equipment_fx))
+        chosen = paired * {"foreign": 1, "split": 0.5}.get(self.wallet_choice, 0)
+        base = demand - paired
+        replacement = min(self.supplier, max(0, USE_IMPORTS - p.domestic / 100) * base * scale)
+        repair = min(f["substitution"] / 12, max(0, base * USE_IMPORTS - replacement))
+        imported_need = max(equipment_fx, base * USE_IMPORTS - replacement - repair) + chosen
         limit = max(0, local - reserved)
         if rule.basket_first:
             # During factory installation, keep the domestic part of the
@@ -1269,6 +1300,11 @@ class Settlement:
         if rule.basket_first:
             r["basket_fallback_m"] = fallback
         cleared = 0 if self.strict else min(ordinary, max(0, available))
+        selected_imports = chosen * (cleared / ordinary) if ordinary else 0
+        if rule.open_wallet:
+            r.update(wallet_paid_m=self.wallet_due, wallet_choice=self.wallet_choice,
+                     wallet_paired_m=paired, wallet_import_order_m=chosen, wallet_import_paid_m=selected_imports,
+                     wallet_declined_m=contest if self.wallet_choice == "decline" else 0)
         local_order = self.processors.dispatch(
             self.case["year"], month, ordinary, cleared, limit - home if rule.basket_first else local - home
         )
@@ -1506,7 +1542,7 @@ class Settlement:
                 self.supplier,
                 replacement,
                 other * kit,
-                cleared,
+                cleared - selected_imports,
                 not self.strict,
                 kit=kit,
                 unfunded=min(wanted, funds) - other - displacement,
@@ -1597,6 +1633,14 @@ class Settlement:
         protected -= r.get("source_export_saving_m", 0)
         use_fx = operations + service_fx + equipment_fx + cleared
         selling_cost = foreign + r.get("city_service_imports_m", 0)
+        if self.relationships:
+            # No launch on projected exports or an equipment loan. Only
+            # available cash after this month's firm and FX commitments.
+            market_fx = self.relationships.commission(
+                self, r, month, available - cleared - foreign - other * kit - partner_fx,
+                min(self.firm_cash, self.firm_cash + balances["firms"] - draw - cash.advance), pay
+            )
+            selling_cost += market_fx
         imports = use_fx + external_cost + capital_fx + selling_cost
         exports += additional + r.get("city_exports_m", 0)
         financing = draw - debt_service + city_capital - remitted
@@ -1657,6 +1701,14 @@ class Settlement:
         untagged = max(0, r["issue_open_m"] - r["tracked_open_m"]
                        - r["public_retired_m"] - r["tracked_wages_m"])
         redeemed = min(untagged, retained, r["further_issue_m"] * (1 - rule.sales_tax) * rule.family_return)
+        if rule.open_wallet:
+            # Redirect eligible old supplier cash once. Catch-up orders do not qualify.
+            eligible_return = min(redeemed, r["family_issue_m"] * (1 - rule.sales_tax) * rule.family_return)
+            self.wallet_due = eligible_return * rule.open_wallet["share"]
+            redeemed -= self.wallet_due
+            pay("open wallet allocation", "firms", "resident payable", self.wallet_due)
+            self.resident_due += self.wallet_due
+            r.update(wallet_due_m=self.wallet_due, wallet_share=rule.open_wallet["share"])
         if rule.family_return:
             pay("family supplier redemption", "firms", "IQD issuer", redeemed)
         self.issuer.stock -= redeemed

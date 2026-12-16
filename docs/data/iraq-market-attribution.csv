@@ -1,0 +1,649 @@
+year,buyer_id,channel,credited_bn
+2027,in-equipment,Commercial office,0.0
+2027,in-equipment,Industrial service agents,0.0
+2027,in-equipment,Engineering demonstrators,0.0
+2027,jo-grocery,Commercial office,0.0
+2027,jo-grocery,Amman wholesalers,0.0
+2027,jo-grocery,Diaspora retailers,0.0
+2027,in-fillings,Commercial office,0.0
+2027,in-fillings,Ingredient distributors,0.0
+2027,in-fillings,Food research exchanges,0.0
+2027,ae-hotels,Commercial office,0.0
+2027,ae-hotels,Hospitality integrators,0.0
+2027,ae-hotels,Training centres,0.0
+2027,ae-design,Commercial office,0.0
+2027,ae-design,Design practices,0.0
+2027,ae-design,Joint design studios,0.0
+2027,jo-study,Commercial office,0.0
+2027,jo-study,University admissions,0.0
+2027,jo-study,Alumni,0.0
+2027,ae-fashion,Commercial office,0.0
+2027,ae-fashion,Gulf boutiques,0.0
+2027,ae-fashion,Design collaborations,0.0
+2027,jo-family,Commercial office,0.0
+2027,jo-family,Games platform,0.0
+2027,jo-family,Independent creators,0.0
+2027,in-labs,Commercial office,0.0
+2027,in-labs,University labs,0.0
+2027,in-labs,Research exchange,0.0
+2028,in-equipment,Commercial office,0.0
+2028,in-equipment,Industrial service agents,0.0
+2028,in-equipment,Engineering demonstrators,0.0
+2028,jo-grocery,Commercial office,0.0
+2028,jo-grocery,Amman wholesalers,0.0
+2028,jo-grocery,Diaspora retailers,0.0
+2028,in-fillings,Commercial office,0.0
+2028,in-fillings,Ingredient distributors,0.0
+2028,in-fillings,Food research exchanges,0.0
+2028,ae-hotels,Commercial office,0.0
+2028,ae-hotels,Hospitality integrators,0.0
+2028,ae-hotels,Training centres,0.0
+2028,ae-design,Commercial office,0.0
+2028,ae-design,Design practices,0.0
+2028,ae-design,Joint design studios,0.0
+2028,jo-study,Commercial office,0.0
+2028,jo-study,University admissions,0.0
+2028,jo-study,Alumni,0.0
+2028,ae-fashion,Commercial office,0.0
+2028,ae-fashion,Gulf boutiques,0.0
+2028,ae-fashion,Design collaborations,0.0
+2028,jo-family,Commercial office,0.0
+2028,jo-family,Games platform,0.0
+2028,jo-family,Independent creators,0.0
+2028,in-labs,Commercial office,0.0
+2028,in-labs,University labs,0.0
+2028,in-labs,Research exchange,0.0
+2029,in-equipment,Commercial office,0.0
+2029,in-equipment,Industrial service agents,0.0
+2029,in-equipment,Engineering demonstrators,0.0
+2029,jo-grocery,Commercial office,0.0
+2029,jo-grocery,Amman wholesalers,0.0
+2029,jo-grocery,Diaspora retailers,0.0
+2029,in-fillings,Commercial office,0.0
+2029,in-fillings,Ingredient distributors,0.0
+2029,in-fillings,Food research exchanges,0.0
+2029,ae-hotels,Commercial office,0.0
+2029,ae-hotels,Hospitality integrators,0.0
+2029,ae-hotels,Training centres,0.0
+2029,ae-design,Commercial office,0.0
+2029,ae-design,Design practices,0.0
+2029,ae-design,Joint design studios,0.0
+2029,jo-study,Commercial office,0.0
+2029,jo-study,University admissions,0.0
+2029,jo-study,Alumni,0.0
+2029,ae-fashion,Commercial office,0.0
+2029,ae-fashion,Gulf boutiques,0.0
+2029,ae-fashion,Design collaborations,0.0
+2029,jo-family,Commercial office,0.0
+2029,jo-family,Games platform,0.0
+2029,jo-family,Independent creators,0.0
+2029,in-labs,Commercial office,0.0
+2029,in-labs,University labs,0.0
+2029,in-labs,Research exchange,0.0
+2030,in-equipment,Commercial office,0.0
+2030,in-equipment,Industrial service agents,0.0
+2030,in-equipment,Engineering demonstrators,0.0
+2030,jo-grocery,Commercial office,0.0
+2030,jo-grocery,Amman wholesalers,0.0
+2030,jo-grocery,Diaspora retailers,0.0
+2030,in-fillings,Commercial office,0.0
+2030,in-fillings,Ingredient distributors,0.0
+2030,in-fillings,Food research exchanges,0.0
+2030,ae-hotels,Commercial office,0.0
+2030,ae-hotels,Hospitality integrators,0.0
+2030,ae-hotels,Training centres,0.0
+2030,ae-design,Commercial office,0.0
+2030,ae-design,Design practices,0.0
+2030,ae-design,Joint design studios,0.0
+2030,jo-study,Commercial office,0.0
+2030,jo-study,University admissions,0.0
+2030,jo-study,Alumni,0.0
+2030,ae-fashion,Commercial office,0.0
+2030,ae-fashion,Gulf boutiques,0.0
+2030,ae-fashion,Design collaborations,0.0
+2030,jo-family,Commercial office,0.0
+2030,jo-family,Games platform,0.0
+2030,jo-family,Independent creators,0.0
+2030,in-labs,Commercial office,0.0
+2030,in-labs,University labs,0.0
+2030,in-labs,Research exchange,0.0
+2031,in-equipment,Commercial office,0.0
+2031,in-equipment,Industrial service agents,0.0
+2031,in-equipment,Engineering demonstrators,0.0
+2031,jo-grocery,Commercial office,0.0
+2031,jo-grocery,Amman wholesalers,0.0
+2031,jo-grocery,Diaspora retailers,0.0
+2031,in-fillings,Commercial office,0.0
+2031,in-fillings,Ingredient distributors,0.0
+2031,in-fillings,Food research exchanges,0.0
+2031,ae-hotels,Commercial office,0.0
+2031,ae-hotels,Hospitality integrators,0.0
+2031,ae-hotels,Training centres,0.0
+2031,ae-design,Commercial office,0.0
+2031,ae-design,Design practices,0.0
+2031,ae-design,Joint design studios,0.0
+2031,jo-study,Commercial office,0.0
+2031,jo-study,University admissions,0.0
+2031,jo-study,Alumni,0.0
+2031,ae-fashion,Commercial office,0.0
+2031,ae-fashion,Gulf boutiques,0.0
+2031,ae-fashion,Design collaborations,0.0
+2031,jo-family,Commercial office,0.0
+2031,jo-family,Games platform,0.0
+2031,jo-family,Independent creators,0.0
+2031,in-labs,Commercial office,0.0
+2031,in-labs,University labs,0.0
+2031,in-labs,Research exchange,0.0
+2032,in-equipment,Commercial office,0.0
+2032,in-equipment,Industrial service agents,0.0
+2032,in-equipment,Engineering demonstrators,0.0
+2032,jo-grocery,Commercial office,0.0
+2032,jo-grocery,Amman wholesalers,0.0
+2032,jo-grocery,Diaspora retailers,0.0
+2032,in-fillings,Commercial office,0.0
+2032,in-fillings,Ingredient distributors,0.0
+2032,in-fillings,Food research exchanges,0.0
+2032,ae-hotels,Commercial office,0.0
+2032,ae-hotels,Hospitality integrators,0.0
+2032,ae-hotels,Training centres,0.0
+2032,ae-design,Commercial office,0.0
+2032,ae-design,Design practices,0.0
+2032,ae-design,Joint design studios,0.0
+2032,jo-study,Commercial office,0.0
+2032,jo-study,University admissions,0.0
+2032,jo-study,Alumni,0.0
+2032,ae-fashion,Commercial office,0.0
+2032,ae-fashion,Gulf boutiques,0.0
+2032,ae-fashion,Design collaborations,0.0
+2032,jo-family,Commercial office,0.0
+2032,jo-family,Games platform,0.0
+2032,jo-family,Independent creators,0.0
+2032,in-labs,Commercial office,0.0
+2032,in-labs,University labs,0.0
+2032,in-labs,Research exchange,0.0
+2033,in-equipment,Commercial office,0.0
+2033,in-equipment,Industrial service agents,0.0
+2033,in-equipment,Engineering demonstrators,0.0
+2033,jo-grocery,Commercial office,0.0
+2033,jo-grocery,Amman wholesalers,0.0
+2033,jo-grocery,Diaspora retailers,0.0
+2033,in-fillings,Commercial office,0.0
+2033,in-fillings,Ingredient distributors,0.0
+2033,in-fillings,Food research exchanges,0.0
+2033,ae-hotels,Commercial office,0.000127723436
+2033,ae-hotels,Hospitality integrators,0.000223516013
+2033,ae-hotels,Training centres,0.000287377731
+2033,ae-design,Commercial office,0.0
+2033,ae-design,Design practices,0.0
+2033,ae-design,Joint design studios,0.0
+2033,jo-study,Commercial office,0.0
+2033,jo-study,University admissions,0.0
+2033,jo-study,Alumni,0.0
+2033,ae-fashion,Commercial office,0.0
+2033,ae-fashion,Gulf boutiques,0.0
+2033,ae-fashion,Design collaborations,0.0
+2033,jo-family,Commercial office,7.9365889e-05
+2033,jo-family,Games platform,0.000138890306
+2033,jo-family,Independent creators,0.000178573251
+2033,in-labs,Commercial office,0.0
+2033,in-labs,University labs,0.0
+2033,in-labs,Research exchange,0.0
+2034,in-equipment,Commercial office,0.0
+2034,in-equipment,Industrial service agents,0.0
+2034,in-equipment,Engineering demonstrators,0.0
+2034,jo-grocery,Commercial office,0.0
+2034,jo-grocery,Amman wholesalers,0.0
+2034,jo-grocery,Diaspora retailers,0.0
+2034,in-fillings,Commercial office,0.0
+2034,in-fillings,Ingredient distributors,0.0
+2034,in-fillings,Food research exchanges,0.0
+2034,ae-hotels,Commercial office,0.00020799974
+2034,ae-hotels,Hospitality integrators,0.000363999544
+2034,ae-hotels,Training centres,0.000467999414
+2034,ae-design,Commercial office,0.0
+2034,ae-design,Design practices,0.0
+2034,ae-design,Joint design studios,0.0
+2034,jo-study,Commercial office,0.0
+2034,jo-study,University admissions,0.0
+2034,jo-study,Alumni,0.0
+2034,ae-fashion,Commercial office,0.0
+2034,ae-fashion,Gulf boutiques,0.0
+2034,ae-fashion,Design collaborations,0.0
+2034,jo-family,Commercial office,0.000125381855
+2034,jo-family,Games platform,0.000219418246
+2034,jo-family,Independent creators,0.000282109173
+2034,in-labs,Commercial office,0.0
+2034,in-labs,University labs,0.0
+2034,in-labs,Research exchange,0.0
+2035,in-equipment,Commercial office,0.0
+2035,in-equipment,Industrial service agents,0.0
+2035,in-equipment,Engineering demonstrators,0.0
+2035,jo-grocery,Commercial office,0.0
+2035,jo-grocery,Amman wholesalers,0.0
+2035,jo-grocery,Diaspora retailers,0.0
+2035,in-fillings,Commercial office,0.0
+2035,in-fillings,Ingredient distributors,0.0
+2035,in-fillings,Food research exchanges,0.0
+2035,ae-hotels,Commercial office,0.000259292606
+2035,ae-hotels,Hospitality integrators,0.000453762061
+2035,ae-hotels,Training centres,0.000583408365
+2035,ae-design,Commercial office,0.0
+2035,ae-design,Design practices,0.0
+2035,ae-design,Joint design studios,0.0
+2035,jo-study,Commercial office,0.0
+2035,jo-study,University admissions,0.0
+2035,jo-study,Alumni,0.0
+2035,ae-fashion,Commercial office,0.000138463946
+2035,ae-fashion,Gulf boutiques,0.000242311906
+2035,ae-fashion,Design collaborations,0.000311543879
+2035,jo-family,Commercial office,0.000152486952
+2035,jo-family,Games platform,0.000266852166
+2035,jo-family,Independent creators,0.000343095641
+2035,in-labs,Commercial office,0.0
+2035,in-labs,University labs,0.0
+2035,in-labs,Research exchange,0.0
+2036,in-equipment,Commercial office,0.0
+2036,in-equipment,Industrial service agents,0.0
+2036,in-equipment,Engineering demonstrators,0.0
+2036,jo-grocery,Commercial office,0.0
+2036,jo-grocery,Amman wholesalers,0.0
+2036,jo-grocery,Diaspora retailers,0.0
+2036,in-fillings,Commercial office,0.0
+2036,in-fillings,Ingredient distributors,0.0
+2036,in-fillings,Food research exchanges,0.0
+2036,ae-hotels,Commercial office,0.000294537275
+2036,ae-hotels,Hospitality integrators,0.000515440231
+2036,ae-hotels,Training centres,0.000662708869
+2036,ae-design,Commercial office,0.000368928159
+2036,ae-design,Design practices,0.000645624279
+2036,ae-design,Joint design studios,0.000830088359
+2036,jo-study,Commercial office,0.000169941486
+2036,jo-study,University admissions,0.000297397601
+2036,jo-study,Alumni,0.000382368345
+2036,ae-fashion,Commercial office,0.000335312616
+2036,ae-fashion,Gulf boutiques,0.000586797079
+2036,ae-fashion,Design collaborations,0.000754453387
+2036,jo-family,Commercial office,0.000165606228
+2036,jo-family,Games platform,0.000289810899
+2036,jo-family,Independent creators,0.000372614013
+2036,in-labs,Commercial office,0.0
+2036,in-labs,University labs,0.0
+2036,in-labs,Research exchange,0.0
+2037,in-equipment,Commercial office,0.0
+2037,in-equipment,Industrial service agents,0.0
+2037,in-equipment,Engineering demonstrators,0.0
+2037,jo-grocery,Commercial office,2.6678305e-05
+2037,jo-grocery,Amman wholesalers,4.6687033e-05
+2037,jo-grocery,Diaspora retailers,6.0026185e-05
+2037,in-fillings,Commercial office,7.9575954e-05
+2037,in-fillings,Ingredient distributors,0.00013925792
+2037,in-fillings,Food research exchanges,0.000179045897
+2037,ae-hotels,Commercial office,0.000316370524
+2037,ae-hotels,Hospitality integrators,0.000553648417
+2037,ae-hotels,Training centres,0.000711833679
+2037,ae-design,Commercial office,0.000589703798
+2037,ae-design,Design practices,0.001031981646
+2037,ae-design,Joint design studios,0.001326833545
+2037,jo-study,Commercial office,0.000275184732
+2037,jo-study,University admissions,0.000481573281
+2037,jo-study,Alumni,0.000619165647
+2037,ae-fashion,Commercial office,0.000477383894
+2037,ae-fashion,Gulf boutiques,0.000835421814
+2037,ae-fashion,Design collaborations,0.001074113761
+2037,jo-family,Commercial office,0.000174811182
+2037,jo-family,Games platform,0.000305919568
+2037,jo-family,Independent creators,0.000393325159
+2037,in-labs,Commercial office,0.0
+2037,in-labs,University labs,0.0
+2037,in-labs,Research exchange,0.0
+2038,in-equipment,Commercial office,0.0
+2038,in-equipment,Industrial service agents,0.0
+2038,in-equipment,Engineering demonstrators,0.0
+2038,jo-grocery,Commercial office,3.2784468e-05
+2038,jo-grocery,Amman wholesalers,5.7372818e-05
+2038,jo-grocery,Diaspora retailers,7.3765052e-05
+2038,in-fillings,Commercial office,9.7789396e-05
+2038,in-fillings,Ingredient distributors,0.000171131443
+2038,in-fillings,Food research exchanges,0.000220026141
+2038,ae-hotels,Commercial office,0.000334737183
+2038,ae-hotels,Hospitality integrators,0.00058579007
+2038,ae-hotels,Training centres,0.000753158662
+2038,ae-design,Commercial office,0.000764952459
+2038,ae-design,Design practices,0.001338666803
+2038,ae-design,Joint design studios,0.001721143032
+2038,jo-study,Commercial office,0.000367454291
+2038,jo-study,University admissions,0.000643045009
+2038,jo-study,Alumni,0.000826772155
+2038,ae-fashion,Commercial office,0.000587246695
+2038,ae-fashion,Gulf boutiques,0.001027681716
+2038,ae-fashion,Design collaborations,0.001321305063
+2038,jo-family,Commercial office,0.000193762716
+2038,jo-family,Games platform,0.000339084752
+2038,jo-family,Independent creators,0.00043596611
+2038,in-labs,Commercial office,0.0
+2038,in-labs,University labs,0.0
+2038,in-labs,Research exchange,0.0
+2039,in-equipment,Commercial office,0.0
+2039,in-equipment,Industrial service agents,0.0
+2039,in-equipment,Engineering demonstrators,0.0
+2039,jo-grocery,Commercial office,3.5825382e-05
+2039,jo-grocery,Amman wholesalers,6.2694418e-05
+2039,jo-grocery,Diaspora retailers,8.0607109e-05
+2039,in-fillings,Commercial office,0.000106859824
+2039,in-fillings,Ingredient distributors,0.000187004692
+2039,in-fillings,Food research exchanges,0.000240434604
+2039,ae-hotels,Commercial office,0.00034672715
+2039,ae-hotels,Hospitality integrators,0.000606772513
+2039,ae-hotels,Training centres,0.000780136088
+2039,ae-design,Commercial office,0.000885665876
+2039,ae-design,Design practices,0.001549915283
+2039,ae-design,Joint design studios,0.001992748221
+2039,jo-study,Commercial office,0.000430738317
+2039,jo-study,University admissions,0.000753792055
+2039,jo-study,Alumni,0.000969161213
+2039,ae-fashion,Commercial office,0.000661482355
+2039,ae-fashion,Gulf boutiques,0.001157594121
+2039,ae-fashion,Design collaborations,0.001488335298
+2039,jo-family,Commercial office,0.000205891784
+2039,jo-family,Games platform,0.000360310622
+2039,jo-family,Independent creators,0.000463256514
+2039,in-labs,Commercial office,0.0
+2039,in-labs,University labs,0.0
+2039,in-labs,Research exchange,0.0
+2040,in-equipment,Commercial office,0.0
+2040,in-equipment,Industrial service agents,0.0
+2040,in-equipment,Engineering demonstrators,0.0
+2040,jo-grocery,Commercial office,3.8792059e-05
+2040,jo-grocery,Amman wholesalers,6.7886104e-05
+2040,jo-grocery,Diaspora retailers,8.7282133e-05
+2040,in-fillings,Commercial office,0.000115708819
+2040,in-fillings,Ingredient distributors,0.000202490434
+2040,in-fillings,Food research exchanges,0.000260344844
+2040,ae-hotels,Commercial office,0.000354612646
+2040,ae-hotels,Hospitality integrators,0.00062057213
+2040,ae-hotels,Training centres,0.000797878452
+2040,ae-design,Commercial office,0.000993313983
+2040,ae-design,Design practices,0.001738299471
+2040,ae-design,Joint design studios,0.002234956463
+2040,jo-study,Commercial office,0.00046692014
+2040,jo-study,University admissions,0.000817110245
+2040,jo-study,Alumni,0.001050570314
+2040,ae-fashion,Commercial office,0.000722055704
+2040,ae-fashion,Gulf boutiques,0.001263597483
+2040,ae-fashion,Design collaborations,0.001624625335
+2040,jo-family,Commercial office,0.000213687213
+2040,jo-family,Games platform,0.000373952623
+2040,jo-family,Independent creators,0.00048079623
+2040,in-labs,Commercial office,0.0
+2040,in-labs,University labs,0.0
+2040,in-labs,Research exchange,0.0
+2041,in-equipment,Commercial office,0.0
+2041,in-equipment,Industrial service agents,0.0
+2041,in-equipment,Engineering demonstrators,0.0
+2041,jo-grocery,Commercial office,4.2088232e-05
+2041,jo-grocery,Amman wholesalers,7.3654405e-05
+2041,jo-grocery,Diaspora retailers,9.4698521e-05
+2041,in-fillings,Commercial office,0.000125540631
+2041,in-fillings,Ingredient distributors,0.000219696104
+2041,in-fillings,Food research exchanges,0.000282466419
+2041,ae-hotels,Commercial office,0.000359753441
+2041,ae-hotels,Hospitality integrators,0.000629568522
+2041,ae-hotels,Training centres,0.000809445243
+2041,ae-design,Commercial office,0.001067963376
+2041,ae-design,Design practices,0.001868935909
+2041,ae-design,Joint design studios,0.002402917597
+2041,jo-study,Commercial office,0.000490873103
+2041,jo-study,University admissions,0.00085902793
+2041,jo-study,Alumni,0.001104464481
+2041,ae-fashion,Commercial office,0.00076531986
+2041,ae-fashion,Gulf boutiques,0.001339309755
+2041,ae-fashion,Design collaborations,0.001721969684
+2041,jo-family,Commercial office,0.000218690844
+2041,jo-family,Games platform,0.000382708978
+2041,jo-family,Independent creators,0.0004920544
+2041,in-labs,Commercial office,0.0
+2041,in-labs,University labs,0.0
+2041,in-labs,Research exchange,0.0
+2042,in-equipment,Commercial office,0.0
+2042,in-equipment,Industrial service agents,0.0
+2042,in-equipment,Engineering demonstrators,0.0
+2042,jo-grocery,Commercial office,4.8298234e-05
+2042,jo-grocery,Amman wholesalers,8.4521909e-05
+2042,jo-grocery,Diaspora retailers,0.000108671026
+2042,in-fillings,Commercial office,0.000144063803
+2042,in-fillings,Ingredient distributors,0.000252111656
+2042,in-fillings,Food research exchanges,0.000324143557
+2042,ae-hotels,Commercial office,0.000362317675
+2042,ae-hotels,Hospitality integrators,0.000634055932
+2042,ae-hotels,Training centres,0.000815214769
+2042,ae-design,Commercial office,0.001121612723
+2042,ae-design,Design practices,0.001962822265
+2042,ae-design,Joint design studios,0.002523628626
+2042,jo-study,Commercial office,0.000503055726
+2042,jo-study,University admissions,0.00088034752
+2042,jo-study,Alumni,0.001131875383
+2042,ae-fashion,Commercial office,0.000794676153
+2042,ae-fashion,Gulf boutiques,0.001390683267
+2042,ae-fashion,Design collaborations,0.001788021344
+2042,jo-family,Commercial office,0.000221904402
+2042,jo-family,Games platform,0.000388332703
+2042,jo-family,Independent creators,0.000499284904
+2042,in-labs,Commercial office,0.0
+2042,in-labs,University labs,0.0
+2042,in-labs,Research exchange,0.0
+2043,in-equipment,Commercial office,0.0
+2043,in-equipment,Industrial service agents,0.0
+2043,in-equipment,Engineering demonstrators,0.0
+2043,jo-grocery,Commercial office,5.7771099e-05
+2043,jo-grocery,Amman wholesalers,0.000101099423
+2043,jo-grocery,Diaspora retailers,0.000129984973
+2043,in-fillings,Commercial office,0.000172319433
+2043,in-fillings,Ingredient distributors,0.000301559008
+2043,in-fillings,Food research exchanges,0.000387718725
+2043,ae-hotels,Commercial office,0.000363630249
+2043,ae-hotels,Hospitality integrators,0.000636352936
+2043,ae-hotels,Training centres,0.00081816806
+2043,ae-design,Commercial office,0.001158770576
+2043,ae-design,Design practices,0.002027848507
+2043,ae-design,Joint design studios,0.002607233795
+2043,jo-study,Commercial office,0.000509300613
+2043,jo-study,University admissions,0.000891276073
+2043,jo-study,Alumni,0.001145926379
+2043,ae-fashion,Commercial office,0.000814664223
+2043,ae-fashion,Gulf boutiques,0.001425662391
+2043,ae-fashion,Design collaborations,0.001832994502
+2043,jo-family,Commercial office,0.000223985715
+2043,jo-family,Games platform,0.000391975002
+2043,jo-family,Independent creators,0.000503967859
+2043,in-labs,Commercial office,0.0
+2043,in-labs,University labs,0.0
+2043,in-labs,Research exchange,0.0
+2044,in-equipment,Commercial office,0.0
+2044,in-equipment,Industrial service agents,0.0
+2044,in-equipment,Engineering demonstrators,0.0
+2044,jo-grocery,Commercial office,9.8805863e-05
+2044,jo-grocery,Amman wholesalers,0.00017291026
+2044,jo-grocery,Diaspora retailers,0.000222313191
+2044,in-fillings,Commercial office,0.000294717784
+2044,in-fillings,Ingredient distributors,0.000515756123
+2044,in-fillings,Food research exchanges,0.000663115015
+2044,ae-hotels,Commercial office,0.000364330267
+2044,ae-hotels,Hospitality integrators,0.000637577967
+2044,ae-hotels,Training centres,0.000819743101
+2044,ae-design,Commercial office,0.001184568176
+2044,ae-design,Design practices,0.002072994308
+2044,ae-design,Joint design studios,0.002665278396
+2044,jo-study,Commercial office,0.000512542954
+2044,jo-study,University admissions,0.000896950169
+2044,jo-study,Alumni,0.001153221646
+2044,ae-fashion,Commercial office,0.000828344219
+2044,ae-fashion,Gulf boutiques,0.001449602384
+2044,ae-fashion,Design collaborations,0.001863774494
+2044,jo-family,Commercial office,0.000225347668
+2044,jo-family,Games platform,0.000394358418
+2044,jo-family,Independent creators,0.000507032252
+2044,in-labs,Commercial office,0.0
+2044,in-labs,University labs,0.0
+2044,in-labs,Research exchange,0.0
+2045,in-equipment,Commercial office,0.0
+2045,in-equipment,Industrial service agents,0.0
+2045,in-equipment,Engineering demonstrators,0.0
+2045,jo-grocery,Commercial office,0.000182234751
+2045,jo-grocery,Amman wholesalers,0.000318910815
+2045,jo-grocery,Diaspora retailers,0.00041002819
+2045,in-fillings,Commercial office,0.000543569183
+2045,in-fillings,Ingredient distributors,0.00095124607
+2045,in-fillings,Food research exchanges,0.001223030662
+2045,ae-hotels,Commercial office,0.000364972262
+2045,ae-hotels,Hospitality integrators,0.000638701458
+2045,ae-hotels,Training centres,0.000821187588
+2045,ae-design,Commercial office,0.001202559889
+2045,ae-design,Design practices,0.002104479806
+2045,ae-design,Joint design studios,0.00270575975
+2045,jo-study,Commercial office,0.000514275654
+2045,jo-study,University admissions,0.000899982395
+2045,jo-study,Alumni,0.001157120222
+2045,ae-fashion,Commercial office,0.000837806013
+2045,ae-fashion,Gulf boutiques,0.001466160523
+2045,ae-fashion,Design collaborations,0.00188506353
+2045,jo-family,Commercial office,0.000226256739
+2045,jo-family,Games platform,0.000395949294
+2045,jo-family,Independent creators,0.000509077663
+2045,in-labs,Commercial office,0.0
+2045,in-labs,University labs,0.0
+2045,in-labs,Research exchange,0.0
+2046,in-equipment,Commercial office,0.0
+2046,in-equipment,Industrial service agents,0.0
+2046,in-equipment,Engineering demonstrators,0.0
+2046,jo-grocery,Commercial office,0.000242994624
+2046,jo-grocery,Amman wholesalers,0.000425240593
+2046,jo-grocery,Diaspora retailers,0.000546737905
+2046,in-fillings,Commercial office,0.000724803521
+2046,in-fillings,Ingredient distributors,0.001268406162
+2046,in-fillings,Food research exchanges,0.001630807923
+2046,ae-hotels,Commercial office,0.000365301349
+2046,ae-hotels,Hospitality integrators,0.00063927736
+2046,ae-hotels,Training centres,0.000821928035
+2046,ae-design,Commercial office,0.001215052751
+2046,ae-design,Design practices,0.002126342315
+2046,ae-design,Joint design studios,0.002733868691
+2046,jo-study,Commercial office,0.000515214647
+2046,jo-study,University admissions,0.000901625632
+2046,jo-study,Alumni,0.001159232955
+2046,ae-fashion,Commercial office,0.000844365118
+2046,ae-fashion,Gulf boutiques,0.001477638956
+2046,ae-fashion,Design collaborations,0.001899821515
+2046,jo-family,Commercial office,0.000226861181
+2046,jo-family,Games platform,0.000397007066
+2046,jo-family,Independent creators,0.000510437657
+2046,in-labs,Commercial office,0.0
+2046,in-labs,University labs,0.0
+2046,in-labs,Research exchange,0.0
+2047,in-equipment,Commercial office,0.0
+2047,in-equipment,Industrial service agents,0.0
+2047,in-equipment,Engineering demonstrators,0.0
+2047,jo-grocery,Commercial office,0.000229688823
+2047,jo-grocery,Amman wholesalers,0.00040195544
+2047,jo-grocery,Diaspora retailers,0.000516799851
+2047,in-fillings,Commercial office,0.000685115022
+2047,in-fillings,Ingredient distributors,0.001198951289
+2047,in-fillings,Food research exchanges,0.0015415088
+2047,ae-hotels,Commercial office,0.000364883037
+2047,ae-hotels,Hospitality integrators,0.000638545314
+2047,ae-hotels,Training centres,0.000820986833
+2047,ae-design,Commercial office,0.001221805067
+2047,ae-design,Design practices,0.002138158867
+2047,ae-design,Joint design studios,0.0027490614
+2047,jo-study,Commercial office,0.000514877547
+2047,jo-study,University admissions,0.000901035708
+2047,jo-study,Alumni,0.001158474481
+2047,ae-fashion,Commercial office,0.00084756247
+2047,ae-fashion,Gulf boutiques,0.001483234323
+2047,ae-fashion,Design collaborations,0.001907015558
+2047,jo-family,Commercial office,0.000226875828
+2047,jo-family,Games platform,0.0003970327
+2047,jo-family,Independent creators,0.000510470614
+2047,in-labs,Commercial office,0.0
+2047,in-labs,University labs,0.0
+2047,in-labs,Research exchange,0.0
+2048,in-equipment,Commercial office,0.0
+2048,in-equipment,Industrial service agents,0.0
+2048,in-equipment,Engineering demonstrators,0.0
+2048,jo-grocery,Commercial office,0.00020723367
+2048,jo-grocery,Amman wholesalers,0.000362658923
+2048,jo-grocery,Diaspora retailers,0.000466275758
+2048,in-fillings,Commercial office,0.000618135872
+2048,in-fillings,Ingredient distributors,0.001081737776
+2048,in-fillings,Food research exchanges,0.001390805712
+2048,ae-hotels,Commercial office,0.000365330061
+2048,ae-hotels,Hospitality integrators,0.000639327606
+2048,ae-hotels,Training centres,0.000821992636
+2048,ae-design,Commercial office,0.001228463522
+2048,ae-design,Design practices,0.002149811164
+2048,ae-design,Joint design studios,0.002764042925
+2048,jo-study,Commercial office,0.000515565945
+2048,jo-study,University admissions,0.000902240404
+2048,jo-study,Alumni,0.001160023376
+2048,ae-fashion,Commercial office,0.000850860847
+2048,ae-fashion,Gulf boutiques,0.001489006482
+2048,ae-fashion,Design collaborations,0.001914436905
+2048,jo-family,Commercial office,0.000227277696
+2048,jo-family,Games platform,0.000397735967
+2048,jo-family,Independent creators,0.000511374815
+2048,in-labs,Commercial office,0.0
+2048,in-labs,University labs,0.0
+2048,in-labs,Research exchange,0.0
+2049,in-equipment,Commercial office,0.0
+2049,in-equipment,Industrial service agents,0.0
+2049,in-equipment,Engineering demonstrators,0.0
+2049,jo-grocery,Commercial office,0.000187055112
+2049,jo-grocery,Amman wholesalers,0.000327346445
+2049,jo-grocery,Diaspora retailers,0.000420874001
+2049,in-fillings,Commercial office,0.000557947337
+2049,in-fillings,Ingredient distributors,0.000976407839
+2049,in-fillings,Food research exchanges,0.001255381507
+2049,ae-hotels,Commercial office,0.000365684426
+2049,ae-hotels,Hospitality integrators,0.000639947745
+2049,ae-hotels,Training centres,0.000822789958
+2049,ae-design,Commercial office,0.001233560745
+2049,ae-design,Design practices,0.002158731304
+2049,ae-design,Joint design studios,0.002775511676
+2049,jo-study,Commercial office,0.00051612498
+2049,jo-study,University admissions,0.000903218714
+2049,jo-study,Alumni,0.001161281204
+2049,ae-fashion,Commercial office,0.00085369933
+2049,ae-fashion,Gulf boutiques,0.001493973827
+2049,ae-fashion,Design collaborations,0.001920823492
+2049,jo-family,Commercial office,0.000227628744
+2049,jo-family,Games platform,0.000398350302
+2049,jo-family,Independent creators,0.000512164674
+2049,in-labs,Commercial office,0.000110889111
+2049,in-labs,University labs,0.000194055944
+2049,in-labs,Research exchange,0.000249500499
+2050,in-equipment,Commercial office,0.00032732155
+2050,in-equipment,Industrial service agents,0.000572812713
+2050,in-equipment,Engineering demonstrators,0.000736473488
+2050,jo-grocery,Commercial office,0.000161769675
+2050,jo-grocery,Amman wholesalers,0.000283096932
+2050,jo-grocery,Diaspora retailers,0.000363981769
+2050,in-fillings,Commercial office,0.000482526025
+2050,in-fillings,Ingredient distributors,0.000844420544
+2050,in-fillings,Food research exchanges,0.001085683557
+2050,ae-hotels,Commercial office,0.000365946319
+2050,ae-hotels,Hospitality integrators,0.000640406059
+2050,ae-hotels,Training centres,0.000823379218
+2050,ae-design,Commercial office,0.001237348825
+2050,ae-design,Design practices,0.002165360443
+2050,ae-design,Joint design studios,0.002784034855
+2050,jo-study,Commercial office,0.000516525262
+2050,jo-study,University admissions,0.000903919208
+2050,jo-study,Alumni,0.001162181839
+2050,ae-fashion,Commercial office,0.000818311433
+2050,ae-fashion,Gulf boutiques,0.001432045007
+2050,ae-fashion,Design collaborations,0.001841200723
+2050,jo-family,Commercial office,0.00022790817
+2050,jo-family,Games platform,0.000398839298
+2050,jo-family,Independent creators,0.000512793383
+2050,in-labs,Commercial office,0.000250625596
+2050,in-labs,University labs,0.000438594792
+2050,in-labs,Research exchange,0.00056390759

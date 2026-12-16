@@ -30,6 +30,31 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
 
+## How would Iraq win repeat customers abroad?
+
+An Iraqi date processor can sell a test batch to an Indian bakery, develop a filling with its laboratory and offer the machinery to package it. What counts as a sale? **A buyer must receive the order and pay.** An exhibition, a trade agreement and a second distributor can help reach the same buyer. Each invoice enters Iraq’s accounts once.
+
+[Explore 29 scenarios and the FX break-even calculator](docs/iraq-export-markets.html) · [Read the three-country plan](docs/iraq-international.md) · [Trace paid orders](docs/data/iraq-buyer-orders.csv) · [Compare all 696 scenario-years](docs/data/iraq-market-scenarios.csv)
+
+The **Three partnerships** experiment uses nine hypothetical buyer groups within existing Iraqi product markets. Each year it requests **4.03bn digital IQD** from funded Iraqi contracts and **$1.90m** in additional foreign costs. Basket first remains the national reference. All dollar figures use 2024 prices. Download the HTML file and open it locally to use the controls.
+
+| Proposed partner and offer | First payments in 2050 | Repeat payments | FX left after inputs, selling and foreign programme bills |
+| --- | ---: | ---: | ---: |
+| Jordan · groceries, family games and university places | $1.57m | $2.97m | $3.42m |
+| UAE · clothing, hotel software and building design | $3.23m | $8.88m | $9.93m |
+| India · date fillings, laboratory studies and packaging lines | $3.55m | $1.75m | $3.78m |
+| **All three** | **$8.35m** | **$13.60m** | **$17.13m** |
+
+**What does the country gain?** Of $21.94m collected in 2050, $17.13m remains after those costs. Total national export FX after direct costs rises by **$9.99m** against a comparison that reserves the same buyers without funding the programme. Other orders can lose production space. After changes in all imports, the improvement in the non-crude trade balance is **$4.17m**. The assumptions still need paying customers, verified prices and delivery trials.
+
+![Foreign costs fall from $45.4m to $31.5m and cumulative extra national export FX rises from $92.9m to $97.7m when launches wait for capacity.](docs/diagrams/iraq-market-launch.svg)
+
+**When to launch.** Waiting for a permitted supplier with installed capacity delays first collections from 2033 to 2034. It brings cumulative national FX break-even forward from 2040 to 2037. Cultural and educational exchanges have their own objectives and deserve separate evaluation.
+
+**Can local industry withstand competition?** With a 10% cheaper rival and no investment allowance for higher Iraqi costs, local household purchases barely move from **98.1% to 97.4%** in 2050. Deliveries across the 15 named supplier lines fall from **$699.6bn to $121.4bn**. Final purchases conceal dependence on imported components and machinery.
+
+**Can households choose an import?** The [open-wallet experiment](docs/iraq-international.md#household-choice-and-the-foreign-cash-test) moves part of an existing supplier payment into ordinary wallets. A cheaper import wins one comparison. Better local maintenance wins another. Households can also decline both offers and keep the money. The import case adds far more FX demand than these three pilot programmes could fund.
+
 ## Can people choose shorter hours without losing essentials?
 
 **In 65 of the [100 transition settings](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge), families receive the full basic order every month and the plan clears its debt and opening FX checks.** The earlier rule passed 21. None establishes that every resident can obtain housing, water, care and other services together.

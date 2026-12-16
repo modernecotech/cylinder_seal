@@ -332,8 +332,22 @@ def verify_reservation(m, year, demand, supply, policy, stocked):
     equal("plant withheld", n("basket_reserved_m"), booked / (ready * price) if ready else 0)
     # Only displaced ordinary orders can switch to imports.
     demand_volume = n("ordinary_orders_m")
-    imported = max(n("equipment_imports_m"), demand_volume * USE_IMPORTS
-                   - n("replaced_m") - n("substitution_m"))
+    paired = chosen = 0
+    if policy.open_wallet:
+        from .life.markets import wallet_choice
+
+        choice = wallet_choice(policy.open_wallet)
+        paired = n("wallet_paired_m")
+        chosen = paired * {"foreign": 1, "split": 0.5}.get(choice, 0)
+        equal("wallet bid", n("wallet_import_order_m"), chosen)
+        equal("open share", n("wallet_share"), policy.open_wallet["share"])
+        if paired + n("wallet_declined_m") > n("wallet_paid_m") / price + 1e-6:
+            raise ValueError("Unfunded wallet bid")
+        if policy.sourcing:
+            equal("exclude elected imports", n("source_household_orders_m") + n("wallet_import_paid_m"),
+                  n("household_order_m") - n("household_unmet_m") - n("local_order_m"))
+    imported = max(n("equipment_imports_m"), (demand_volume - paired) * USE_IMPORTS
+                   - n("replaced_m") - n("substitution_m")) + chosen
     home = n("ordinary_local_m") + n("food_rebate_m") - n("local_order_m")
     fallback = max(0, demand_volume - imported - home) * policy.import_fallback
     equal("wallet substitution", n("basket_fallback_m"), fallback)
@@ -529,6 +543,7 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
             equal("retained release", release, min(room, target, liquid))
             due += release
         equal("resident return reserved", n("resident_due_m"), due)
+        due += float(m.get("wallet_due_m", 0))
         equal("prior delivery experience", n("partnership_experience"), experience)
         paid = n("partnership_m")
         domestic = n("partnership_domestic_m")
@@ -1954,7 +1969,11 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
               + n("family_retired_m"))
         if not 0 <= n("family_return") <= 1 or n("family_retained_m") < 0:
             raise ValueError("Invalid family supplier return")
-        equal("family supplier redemption", n("family_retired_m"),
+        settled = n("family_retired_m") + float(m.get("wallet_due_m", 0))
+        if "wallet_due_m" in m:
+            equal("supplier cash recirculated", n("wallet_due_m"),
+                  min(settled, family * (1 - n("sales_tax_rate")) * n("family_return")) * n("wallet_share"))
+        equal("family supplier redemption", settled,
               min(max(0, stock - saved - n("public_retired_m") - n("tracked_wages_m")),
                   n("family_retained_m"), further * (1 - n("sales_tax_rate")) * n("family_return")))
         outside = max(0, stock - saved - n("public_retired_m"))
@@ -2262,6 +2281,14 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "wallet_due_m" in result["monthly"][0]:
+        transfers["open wallet allocation"] = ("firms", "resident payable", "wallet_due_m")
+        previous = 0
+        for m in result["monthly"]:
+            equal("open dividend paid next month", m["wallet_paid_m"], previous)
+            previous = m["wallet_due_m"]
+    if "market_fx_m" in result["monthly"][0]:
+        transfers["overseas market development"] = ("firms", "external", "market_fx_m")
     if "resident_due_m" in result["monthly"][0]:
         transfers.update(
             {

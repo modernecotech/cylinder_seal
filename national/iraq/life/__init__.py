@@ -17,6 +17,26 @@ def default_terms():
     return transition_terms()
 
 
+def international_terms():
+    """An explicitly hypothetical, funded market trial within Basket first."""
+    terms = default_terms()
+    terms["policy"]["international"] = json.loads(
+        (Path(__file__).with_name("data") / "relationships.json").read_bytes()
+    )
+    return terms
+
+
+def wallet_terms():
+    """Compare two bids for discretionary purchases out of recirculated supplier cash."""
+    terms = international_terms()
+    common = dict(life=4, quality=1, brand=1, delivery=2, documents=0, delay=2, maintenance=12)
+    terms["policy"]["open_wallet"] = dict(
+        share=0.05, willingness=32, home=dict(common, price=100),
+        foreign=dict(common, price=90, duty=0, preference=0, origin_verified=False, utilisation=0),
+    )
+    return terms
+
+
 def shared_terms():
     """Historical Shared prosperity comparison, kept on its own calendar."""
     return json.loads(Path(__file__).with_name("prosperity.json").read_bytes())
@@ -204,6 +224,12 @@ def coupled(
         settlement=book,
     )
     book.stream.close()
+    if book.relationships:
+        from .markets import verify
+
+        result.update(market_work=book.relationships.work, buyer_orders=book.relationships.sales,
+                      market_attribution=book.relationships.credits)
+        verify(result, book.years, book.policy.international, book.data.fx)
     result["claims"] = book.claims.events
     verify_claims(result, book.data.fx)
     if book.policy.feedback and book.policy.receipt_bridge and book.policy.remittance_lag:

@@ -69,7 +69,7 @@ def _validate(d, offers, rights):
         raise ValueError("overlapping subscription rights")
     names = set()
     for o in offers:
-        if not isinstance(o, dict) or o.keys() != DESIGN["markets"][0].keys():
+        if not isinstance(o, dict) or o.keys() - {"buyer_id", "evidence"} != DESIGN["markets"][0].keys():
             raise ValueError("incomplete or unknown market terms")
         name = []
         for k in ("product", "destination"):
@@ -84,7 +84,7 @@ def _validate(d, offers, rights):
         for k in ("discovered", "lead"):
             if type(o[k]) is not int or o[k] < 1:
                 raise ValueError("invalid " + k)
-        for k in o.keys() - {"product", "destination", "qualified", "lead", "discovered"}:
+        for k in o.keys() - {"product", "destination", "qualified", "lead", "discovered", "buyer_id", "evidence"}:
             _number(o[k], k, fraction=k == "renewal", positive=k in ("price", "work", "resource"))
 
 
@@ -311,6 +311,9 @@ def run(
     if not isinstance(offers, list):
         raise ValueError("expected a list of market offers")
     _validate(d, offers, rights)
+    from .life.markets import unique_offers
+
+    offers = list(unique_offers(offers, "product"))
     people = d["workers"] + d["owners"] + d["carers"]
     total_work = people * d["manual_work"]
     target = people * d["installed_per_person"]

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylinder Seal • Iraq’s export relationships</title>
+<style>
+:root{--ink:#102e39;--teal:#00665f;--sea:#e0efea;--sand:#f5f2ea;--gold:#f0bd76;--grey:#45606a;--line:#d5dfdd}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);font:16px/1.5 system-ui;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;margin:auto;padding:32px 24px}header{background:var(--ink);color:white;border-bottom:5px solid var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.025em;margin:10px 0 16px}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+p{margin:8px 0 16px;max-width:83ch}header p{color:#d3e7e6}
+mark{color:var(--gold);background:none}small,mark{font-weight:bold;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem}
+small{color:var(--teal)}section{margin:0 0 26px;background:white;padding:28px;border:1px solid var(--line);border-radius:14px}
+.controls,.cards,.plots,.inputs,.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.controls{grid-template-columns:minmax(0,1fr) 132px;align-items:end}.cards,.inputs{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}
+label,button{font-size:.9rem;font-weight:650}select,input,button{max-width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #879da0;border-radius:6px;padding:10px}
+select,input{display:block;width:100%;margin-top:6px;text-overflow:ellipsis}button{cursor:pointer;color:var(--teal);font-size:.88rem}
+button:hover{background:var(--sea)}:focus-visible{outline:3px solid #aa5728;outline-offset:2px}
+.cards>div{background:var(--sea);padding:15px;border-radius:8px;font-size:.9rem}.cards strong{font-size:clamp(1.25rem,2.6vw,1.72rem);display:block;line-height:1.4}
+.note{color:var(--grey);font-size:.91rem}.plots{border-bottom:1px solid var(--line);padding-bottom:16px}
+.plot{margin:0;background:#f6f8f7;padding:16px;border-radius:9px}figcaption{font-weight:bold}svg{display:block;width:100%;height:auto}
+.axis{display:flex;justify-content:space-between;color:var(--grey);font-size:.8rem}.accent{color:var(--teal)}
+dl{margin:0 0 8px}dl>div{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);gap:12px}
+dd{font-weight:bold;margin:0;text-align:right}.inputs label{display:flex;flex-direction:column;justify-content:space-between}.actions{display:flex;gap:10px;flex-wrap:wrap}
+#answer{background:var(--ink);color:white;padding:16px;border-radius:10px;margin-top:18px}#answer strong{color:var(--gold)}
+footer{color:var(--grey);font-size:.88rem;margin-bottom:30px}
+@media(max-width:780px){.cards,.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.plots,.split{grid-template-columns:1fr;gap:6px}
+header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-columns:1fr}.cards{gap:9px}.cards>div{padding:10px}.cards strong{font-size:1.13rem}.plot{padding:10px}dl{font-size:.91rem}}
+@media(max-width:370px){.cards,.inputs{grid-template-columns:1fr}}
+</style>
+<header><div>
+<mark>Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; • &nbsp; 2027–2050</mark>
+<h1>What does Iraq keep from a sale?</h1>
+<p>Follow an overseas order from first payment to repeat business. Compare the foreign cash it brings home with the cost of buying more goods abroad.</p>
+</div></header>
+<main>
+<section>
+<small>01 &nbsp; National comparison</small>
+<h2>Who supplies Iraqi households?</h2>
+<div class="controls"><label>Scenario<select id="scenario"></select></label><label>Year<select id="year"></select></label></div>
+<div class="cards" id="metrics" aria-live="polite"></div>
+<div class="plots">
+<figure class="plot"><figcaption>Non-crude exports · $bn</figcaption><div id="exports"></div></figure>
+<figure class="plot"><figcaption>Named Iraqi suppliers · $bn</figcaption><div id="bids"></div></figure>
+</div>
+<p class="note">The <b class="accent">solid line</b> is your scenario. The dashed line shows Basket first. The highlighted year applies throughout the page. Named supplier deliveries include inputs and equipment. They cannot be added to household spending.</p>
+<div class="split"><dl id="home"></dl><dl id="abroad"></dl></div>
+<p class="note">“Local” measures final purchases after direct imports. It includes imported components. The issuance share counts deliveries settled with new digital IQD. Wallet purchases use ordinary income and savings.</p>
+</section>
+<section>
+<small>02 &nbsp; Jordan · UAE · India</small>
+<h2>Do customers come back?</h2>
+<div class="controls"><label>Buyer programme<select id="country"></select></label><b id="selected"></b></div>
+<p id="scope" class="note"></p>
+<div class="cards" id="pilot" aria-live="polite"></div>
+<div class="split"><dl id="expenses"></dl><dl id="impact"></dl></div>
+<p class="note">National comparisons cover all three partners together. Wallet cases also change household spending. The no-response case pays for the work but wins no customers. The no-programme case sets the same buyers aside without funding the work. These comparisons include displaced sales and changes in later production.</p>
+<p id="scenarioEffect"></p>
+</section>
+<section>
+<small>03 &nbsp; Adjustable trade test</small>
+<h2>How much new business would cover the imports?</h2>
+<p>This separate calculation tests a change in market share. Use millions of 2024 US dollars. Prices and avoided imported components are percentages of the displaced Iraqi sale value.</p>
+<form id="calculator">
+<div class="inputs" id="inputs"></div>
+<div class="actions"><button type="button" id="copy">Use this year’s household market</button><button type="button" id="restore">Reset example</button></div>
+<div id="answer" aria-live="polite"></div>
+</form>
+<p class="note">Subtract imported components no longer needed from new finished imports. Add extra FX costs and subtract other savings. Divide a positive gap by the retained share of additional exports. Enter each expense once. This calculation leaves the national simulation unchanged.</p>
+</section>
+<footer>Illustrative simulations in constant 2024 prices. The 19 review cases and ten further experiments use the same national accounts. Buyer budgets, preferences and costs are hypotheses. No signed contracts, treaty eligibility or universal service access are implied.</footer>
+</main>
+<script>
+'use strict';
+const {series,programmes}=__MARKETS__;
+const el=id=>document.getElementById(id);
+const num=(v,n=2)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const usd=(v,unit='m')=>(v<0?'−':'')+'$'+num(Math.abs(v))+unit;
+const pct=v=>num(v)+'%';
+function options(id,items){for(const text of items) el(id).add(new Option(text,text))}
+options('scenario',Object.keys(series)); options('year',Array.from({length:24},(_,i)=>i+2027));
+options('country',['All three',...Object.keys(programmes['Three partnerships'])]);
+el('scenario').value='Three partnerships';el('year').value='2050';
+function cards(id,rows){el(id).innerHTML=rows.map(([name,v])=>'<div>'+name+'<strong>'+v+'</strong></div>').join('')}
+function list(id,rows){el(id).innerHTML=rows.map(([name,v])=>'<div><dt>'+name+'</dt><dd>'+v+'</dd></div>').join('')}
+function plot(id,k,selected,index){
+ const ref=series['Basket first'], top=Math.max(1,...ref.concat(selected).map(r=>r[k]));
+ const x=i=>10+i*400/23, y=v=>110-96*v/top;
+ const path=r=>r.map((v,i)=>x(i)+','+y(v[k])).join(' ');
+ el(id).innerHTML=`<svg viewBox="0 0 420 120" role="img" aria-label="2027 to 2050. Selected year ${usd(selected[index][k],'bn')} compared with ${usd(ref[index][k],'bn')} in Basket first">
+ <path d="M10 110H410 M${x(index)} 10V110" stroke="#b1c7c2"/>
+ <polyline points="${path(ref)}" stroke="#657884" fill="none" stroke-width="3" stroke-dasharray="5 4"/>
+ <polyline points="${path(selected)}" stroke="#00665f" fill="none" stroke-width="3"/>
+ <circle cx="${x(index)}" cy="${y(selected[index][k])}" r="5" fill="#efac55" stroke="#102e39"/></svg>
+ <div class="axis"><span>2027</span><span>Scale $0 to ${usd(top,'bn')}</span><span>2050</span></div>`;
+}
+function draw(){
+ const i=Number(el('year').value)-2027, name=el('scenario').value, rows=series[name], r=rows[i];
+ cards('metrics',[['Non-crude exports',usd(r[0],'bn')],['Named suppliers',usd(r[1],'bn')],['Local purchases',pct(r[2])],['New IQD share',pct(r[3])]]);
+ plot('exports',0,rows,i);plot('bids',1,rows,i);
+ list('home',[['Local share of ordinary wallets',pct(r[4])],['Household imports',usd(r[6],'bn')],['Public care needs met',pct(r[12])]]);
+ list('abroad',[['Repeat catalogue sales',usd(r[7],'bn')],['Export FX after direct costs, including oil',usd(r[5],'bn')],['Missed basic months over 24 years',num(r[13],0)]]);
+ const place=el('country').value, all=place==='All three';
+ const trial=programmes[name] || programmes['No programme'];
+ const parts=all?Object.values(trial):[trial[place]];
+ const [local,fx,first,repeat,returned,unpaid,retained]=parts.map(a=>a[i]).reduce((a,b)=>a.map((v,j)=>v+b[j]));
+ el('selected').textContent=el('year').value;
+ el('scope').textContent={'All three':'Nine buyer groups share eight existing product lines. All figures below are millions.','Jordan':'Grocery branches, family games and student places.','UAE':'Clothing, hotel software and architecture.','India':'Date fillings, laboratory studies and packaging machinery.'}[place];
+ cards('pilot',[['First collections',usd(first)],['Renewals',usd(repeat)],['Collected',usd(first+repeat)],['After direct costs',usd(retained-fx)]]);
+ list('expenses',[['Iraqi contract allocation',num(local)+'m IQD'],['Development abroad',usd(fx)],['Returned deliveries',usd(returned)],['Unpaid deliveries',usd(unpaid)]]);
+ const p=r;
+ list('impact',programmes[name]?[['All pilots after inputs, fees and FX',usd(p[9])],['National FX change vs no response',usd(p[10])],['National FX change vs no programme',usd(p[14])]]:[['Pilot status','Outside this scenario']]);
+ el('scenarioEffect').textContent=!programmes[name]?'Choose Three partnerships or Launch with capacity to follow the named buyers.':name+' in '+el('year').value+' shows '+usd(r[8])+' in pilot collections and '+usd(r[11])+' in imports explicitly chosen in the open-wallet trial.';
+}
+for(const id of ['scenario','year','country'])el(id).onchange=draw;
+const controls=[['size','Market value ($m)',1000],['shift','Displaced share (%)',5,100],['price','Import price (%)',90],['content','Avoided components (%)',20,100],['gross','New paid exports ($m)',80],['retain','FX retained (%)',75,100],['cost','Extra FX costs ($m)',8],['saved','Other FX savings ($m)',3]];
+for(const [id,label,v,max] of controls){
+ const wrap=document.createElement('label');wrap.textContent=label;
+ const input=document.createElement('input');input.type='number';input.id=id;input.defaultValue=v;input.min=0;input.step='any';input.required=true;
+ if(max)input.max=max;wrap.append(input);el('inputs').append(wrap);
+}
+function calculate(){
+ const values=controls.map(([id])=>el(id).valueAsNumber);
+ if(!el('calculator').checkValidity()){el('answer').textContent='Enter non-negative values and keep shares within 100%.';return}
+ const [size,shift,price,content,gross,retain,cost,saved]=values;
+ const imp=size*shift*(price-content)/10000, need=imp+cost-saved, net=gross*retain/100-need;
+ const required=need<=0?0:retain?need*100/retain:Infinity;
+ el('answer').innerHTML='Net extra imports <strong>'+usd(imp)+'</strong> · Required additional exports <strong id="required">'+(isFinite(required)?usd(required):'No finite amount')+'</strong> · FX balance <strong id="net">'+usd(net)+'</strong>';
+}
+el('calculator').oninput=calculate;el('calculator').onsubmit=e=>e.preventDefault();
+el('restore').onclick=()=>{el('calculator').reset();calculate()};
+el('copy').onclick=()=>{
+ const r=series[el('scenario').value][Number(el('year').value)-2027];
+ el('size').value=(r[15]*1000).toFixed(2);calculate();
+};
+draw();calculate();
+</script>
+</html>

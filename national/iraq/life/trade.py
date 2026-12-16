@@ -4,6 +4,7 @@ from collections import defaultdict
 from math import inf
 from .catalogue import PRODUCTS, FORMATS, check, mix, N
 from .competition import delivered
+from .markets import unique_offers
 from .visitors import CHANNELS, TRAVEL, allocate
 
 
@@ -33,7 +34,7 @@ def eligible(p, s):
     return {"excluded": 0, "space": p.space, "access": p.access}.get(s["eligibility"], 1)
 
 
-def market(p, s, t, lead, previous, support, signal, *, feedback=False):
+def market(p, s, t, lead, previous, support, signal, *, feedback=False, relationships=None, record=None):
     year = 2026 + t
     start = max(2029, s["year"] - lead, s.get("discovery", 2027))
     reach = max(0, min(1, (year - start + 1) / (2051 - start)))
@@ -56,6 +57,13 @@ def market(p, s, t, lead, previous, support, signal, *, feedback=False):
         "food": p.food * 4,
     }.get(s.get("limit"), inf)
     usable = pool if reach and physical > 0 else 0
+    quotes = []
+    if relationships and s["name"] in relationships.by_product:
+        portfolio, quotes = relationships.quote(s["name"], year, pool, usable > 0)
+        usable = max(0, usable - portfolio)
+        previous = max(0, previous - sum(relationships.previous[q["buyer_id"]] for q in quotes))
+        if record is not None:
+            record[s["name"]] = quotes
     channels = support * s.get("channel_pct", p.channel) / 100
     effective_channels = mix(support * p.channel / 100, channels, s.get("response", 1))
     service = support * p.service / 100
@@ -82,7 +90,13 @@ def market(p, s, t, lead, previous, support, signal, *, feedback=False):
         * competitive
     )
     won = bid * win
-    demand = min(physical, repeat + won)
+    details = {}
+    requested = repeat + won
+    if quotes:
+        requested += sum(q["order_bn"] for q in quotes)
+        details = dict(market_request_bn=requested, generic_repeat_bn=repeat)
+        repeat += sum(q["repeat_bn"] for q in quotes)
+    demand = min(physical, requested)
     if not p.open:
         phase = progress(t)
         weight = {"initial": p.sales / 1000, "additional": p.plus / 500}.get(s["group"], 1)
@@ -93,7 +107,7 @@ def market(p, s, t, lead, previous, support, signal, *, feedback=False):
         )
         demand = min(ceiling, demand)
     return dict(
-        demand_bn=demand,
+        **details, demand_bn=demand,
         repeat_bn=min(demand, repeat),
         contested_bn=contested,
         reached_bn=reached,
@@ -110,6 +124,7 @@ def register(proposals):
     products = {s["name"]: s for s in PRODUCTS}
     if not isinstance(proposals, list):
         raise ValueError("Expected a list of markets")
+    validated = {}
     names = {n.casefold() for n in products}
     for q in proposals:
         fields = {
@@ -128,7 +143,8 @@ def register(proposals):
             "factory",
             "source",
         }
-        required = fields - {"reference", "factory", "source"}
+        fields.update(("buyer_id", "evidence"))
+        required = fields - {"reference", "factory", "source", "buyer_id", "evidence"}
         if not isinstance(q, dict) or q.keys() - fields or not required <= q.keys():
             raise ValueError("Incomplete or unknown product terms")
         if type(q.get("factory", True)) is not bool:
@@ -160,7 +176,7 @@ def register(proposals):
             sources.update("study/" + k for k in ROUTES)
             if type(q["source"]) is not str or q["source"] not in sources:
                 raise ValueError("Unknown source design or research route")
-        products[name] = q | dict(
+        validated[name] = q | dict(
             name=name,
             reference=check(q.get("reference", 0), "reference"),
             initial=0,
@@ -171,6 +187,10 @@ def register(proposals):
             ai=False,
             terms=True,
         )
+    # Validate every offer before consolidating overlapping destinations.
+    for q in unique_offers(proposals, "name"):
+        name = q["name"].strip() + " · " + q["destination"].strip()
+        products[name] = validated[name]
     return products
 
 
@@ -195,6 +215,7 @@ class Trade:
     def __init__(self, p, proposals):
         self.p = p
         self.products = register(proposals)
+        self.relationships = None
         self.visitors = None
         self.screen = False
         self.feedback = False
@@ -227,6 +248,7 @@ class Trade:
 
     def sell(self, t, available, trial, factory_limit):
         p = self.p
+        self.orders = {}
         fixed = {}
         backing = 0
         lead = p.lead if trial >= 1 - 1e-8 else 0
@@ -235,7 +257,7 @@ class Trade:
             fixed[k] = self.level[k] * support_cost(p, s)
             if self.level[k]:
                 ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k],
-                                  feedback=self.feedback)
+                                  feedback=self.feedback, relationships=self.relationships)
                 backing += min(self.level[k], ordinary["repeat_bn"])
         charge = sum(fixed.values())
         self.scale = min(1, (available + 0.10 * backing) / charge) if charge else 1
@@ -244,7 +266,7 @@ class Trade:
         for k, s in self.products.items():
             level = self.level[k]
             m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k],
-                       feedback=self.feedback)
+                       feedback=self.feedback, relationships=self.relationships, record=self.orders)
             requested[k] = min(level, m["demand_bn"])
             if self.visitors and k == TRAVEL:
                 requested[k], m["repeat_bn"] = self.visitors.book(m, level, self.visit_factor)
@@ -256,6 +278,14 @@ class Trade:
             m = flows[k]
             sold = requested[k] * (share if s.get("factory") else 1)
             repeat = min(sold, m["repeat_bn"])
+            if k in self.orders and m["market_request_bn"]:
+                # Allocate one dispatch across buyer groups, preserving the
+                # existing priority for renewals within the residual market.
+                portion = sold / m["market_request_bn"]
+                residual = sold - portion * sum(q["order_bn"] for q in self.orders[k])
+                repeat = min(max(0, residual), m["generic_repeat_bn"]) + portion * sum(
+                    q["repeat_bn"] for q in self.orders[k]
+                )
             fresh = sold - repeat
             fees = fixed[k] * self.scale + selling_cost(m, fresh, sold)
             flows[k] = m | dict(
@@ -296,7 +326,7 @@ class Trade:
                         prior,
                         self.scale,
                         self.signals[k],
-                        feedback=self.feedback,
+                        feedback=self.feedback, relationships=self.relationships,
                     )
                     forecast = prospect["demand_bn"]
                     if travel:

@@ -1,0 +1,505 @@
+year,project,purpose,earliest_response,local_bid_m,foreign_bid_m,domestic_iqd_m,foreign_usd_m
+2027,Jordan,Samples and testing,2028,0.285,0.09,339.625,0.0825
+2027,Jordan,Sales and aftercare,2028,0.165,0.135,196.625,0.12375
+2027,Jordan,Exchanges and labs,2028,0.18,0.06,214.5,0.055
+2027,Jordan,Creative commissions and translation,2028,0.18,0.03,214.5,0.0275
+2027,Jordan,Partner staff,2028,0.0,0.165,0.0,0.15125
+2027,Jordan,Demonstrations and bookings,2028,0.06,0.06,71.5,0.055
+2027,Jordan,Evaluation and complaints,2028,0.06,0.03,71.5,0.0275
+2027,UAE,Samples and testing,2028,0.3325,0.105,396.229166666667,0.09625
+2027,UAE,Sales and aftercare,2028,0.1925,0.1575,229.395833333333,0.144375
+2027,UAE,Exchanges and labs,2028,0.21,0.07,250.25,0.064166666667
+2027,UAE,Creative commissions and translation,2028,0.21,0.035,250.25,0.032083333333
+2027,UAE,Partner staff,2028,0.0,0.1925,0.0,0.176458333333
+2027,UAE,Demonstrations and bookings,2028,0.07,0.07,83.416666666667,0.064166666667
+2027,UAE,Evaluation and complaints,2028,0.07,0.035,83.416666666667,0.032083333333
+2027,India,Samples and testing,2029,0.3325,0.105,396.229166666667,0.09625
+2027,India,Sales and aftercare,2029,0.1925,0.1575,229.395833333333,0.144375
+2027,India,Exchanges and labs,2029,0.21,0.07,250.25,0.064166666667
+2027,India,Creative commissions and translation,2029,0.21,0.035,250.25,0.032083333333
+2027,India,Partner staff,2029,0.0,0.1925,0.0,0.176458333333
+2027,India,Demonstrations and bookings,2029,0.07,0.07,83.416666666667,0.064166666667
+2027,India,Evaluation and complaints,2029,0.07,0.035,83.416666666667,0.032083333333
+2028,Jordan,Samples and testing,2029,0.285,0.09,370.5,0.09
+2028,Jordan,Sales and aftercare,2029,0.165,0.135,214.5,0.135
+2028,Jordan,Exchanges and labs,2029,0.18,0.06,234.0,0.06
+2028,Jordan,Creative commissions and translation,2029,0.18,0.03,234.0,0.03
+2028,Jordan,Partner staff,2029,0.0,0.165,0.0,0.165
+2028,Jordan,Demonstrations and bookings,2029,0.06,0.06,78.0,0.06
+2028,Jordan,Evaluation and complaints,2029,0.06,0.03,78.0,0.03
+2028,UAE,Samples and testing,2029,0.3325,0.105,432.25,0.105
+2028,UAE,Sales and aftercare,2029,0.1925,0.1575,250.25,0.1575
+2028,UAE,Exchanges and labs,2029,0.21,0.07,273.0,0.07
+2028,UAE,Creative commissions and translation,2029,0.21,0.035,273.0,0.035
+2028,UAE,Partner staff,2029,0.0,0.1925,0.0,0.1925
+2028,UAE,Demonstrations and bookings,2029,0.07,0.07,91.0,0.07
+2028,UAE,Evaluation and complaints,2029,0.07,0.035,91.0,0.035
+2028,India,Samples and testing,2030,0.3325,0.105,432.25,0.105
+2028,India,Sales and aftercare,2030,0.1925,0.1575,250.25,0.1575
+2028,India,Exchanges and labs,2030,0.21,0.07,273.0,0.07
+2028,India,Creative commissions and translation,2030,0.21,0.035,273.0,0.035
+2028,India,Partner staff,2030,0.0,0.1925,0.0,0.1925
+2028,India,Demonstrations and bookings,2030,0.07,0.07,91.0,0.07
+2028,India,Evaluation and complaints,2030,0.07,0.035,91.0,0.035
+2029,Jordan,Samples and testing,2030,0.285,0.09,370.5,0.09
+2029,Jordan,Sales and aftercare,2030,0.165,0.135,214.5,0.135
+2029,Jordan,Exchanges and labs,2030,0.18,0.06,234.0,0.06
+2029,Jordan,Creative commissions and translation,2030,0.18,0.03,234.0,0.03
+2029,Jordan,Partner staff,2030,0.0,0.165,0.0,0.165
+2029,Jordan,Demonstrations and bookings,2030,0.06,0.06,78.0,0.06
+2029,Jordan,Evaluation and complaints,2030,0.06,0.03,78.0,0.03
+2029,UAE,Samples and testing,2030,0.3325,0.105,432.25,0.105
+2029,UAE,Sales and aftercare,2030,0.1925,0.1575,250.25,0.1575
+2029,UAE,Exchanges and labs,2030,0.21,0.07,273.0,0.07
+2029,UAE,Creative commissions and translation,2030,0.21,0.035,273.0,0.035
+2029,UAE,Partner staff,2030,0.0,0.1925,0.0,0.1925
+2029,UAE,Demonstrations and bookings,2030,0.07,0.07,91.0,0.07
+2029,UAE,Evaluation and complaints,2030,0.07,0.035,91.0,0.035
+2029,India,Samples and testing,2031,0.3325,0.105,432.25,0.105
+2029,India,Sales and aftercare,2031,0.1925,0.1575,250.25,0.1575
+2029,India,Exchanges and labs,2031,0.21,0.07,273.0,0.07
+2029,India,Creative commissions and translation,2031,0.21,0.035,273.0,0.035
+2029,India,Partner staff,2031,0.0,0.1925,0.0,0.1925
+2029,India,Demonstrations and bookings,2031,0.07,0.07,91.0,0.07
+2029,India,Evaluation and complaints,2031,0.07,0.035,91.0,0.035
+2030,Jordan,Samples and testing,2031,0.285,0.09,370.5,0.09
+2030,Jordan,Sales and aftercare,2031,0.165,0.135,214.5,0.135
+2030,Jordan,Exchanges and labs,2031,0.18,0.06,234.0,0.06
+2030,Jordan,Creative commissions and translation,2031,0.18,0.03,234.0,0.03
+2030,Jordan,Partner staff,2031,0.0,0.165,0.0,0.165
+2030,Jordan,Demonstrations and bookings,2031,0.06,0.06,78.0,0.06
+2030,Jordan,Evaluation and complaints,2031,0.06,0.03,78.0,0.03
+2030,UAE,Samples and testing,2031,0.3325,0.105,432.25,0.105
+2030,UAE,Sales and aftercare,2031,0.1925,0.1575,250.25,0.1575
+2030,UAE,Exchanges and labs,2031,0.21,0.07,273.0,0.07
+2030,UAE,Creative commissions and translation,2031,0.21,0.035,273.0,0.035
+2030,UAE,Partner staff,2031,0.0,0.1925,0.0,0.1925
+2030,UAE,Demonstrations and bookings,2031,0.07,0.07,91.0,0.07
+2030,UAE,Evaluation and complaints,2031,0.07,0.035,91.0,0.035
+2030,India,Samples and testing,2032,0.3325,0.105,432.25,0.105
+2030,India,Sales and aftercare,2032,0.1925,0.1575,250.25,0.1575
+2030,India,Exchanges and labs,2032,0.21,0.07,273.0,0.07
+2030,India,Creative commissions and translation,2032,0.21,0.035,273.0,0.035
+2030,India,Partner staff,2032,0.0,0.1925,0.0,0.1925
+2030,India,Demonstrations and bookings,2032,0.07,0.07,91.0,0.07
+2030,India,Evaluation and complaints,2032,0.07,0.035,91.0,0.035
+2031,Jordan,Samples and testing,2032,0.285,0.09,370.5,0.09
+2031,Jordan,Sales and aftercare,2032,0.165,0.135,214.5,0.135
+2031,Jordan,Exchanges and labs,2032,0.18,0.06,234.0,0.06
+2031,Jordan,Creative commissions and translation,2032,0.18,0.03,234.0,0.03
+2031,Jordan,Partner staff,2032,0.0,0.165,0.0,0.165
+2031,Jordan,Demonstrations and bookings,2032,0.06,0.06,78.0,0.06
+2031,Jordan,Evaluation and complaints,2032,0.06,0.03,78.0,0.03
+2031,UAE,Samples and testing,2032,0.3325,0.105,432.25,0.105
+2031,UAE,Sales and aftercare,2032,0.1925,0.1575,250.25,0.1575
+2031,UAE,Exchanges and labs,2032,0.21,0.07,273.0,0.07
+2031,UAE,Creative commissions and translation,2032,0.21,0.035,273.0,0.035
+2031,UAE,Partner staff,2032,0.0,0.1925,0.0,0.1925
+2031,UAE,Demonstrations and bookings,2032,0.07,0.07,91.0,0.07
+2031,UAE,Evaluation and complaints,2032,0.07,0.035,91.0,0.035
+2031,India,Samples and testing,2033,0.3325,0.105,432.25,0.105
+2031,India,Sales and aftercare,2033,0.1925,0.1575,250.25,0.1575
+2031,India,Exchanges and labs,2033,0.21,0.07,273.0,0.07
+2031,India,Creative commissions and translation,2033,0.21,0.035,273.0,0.035
+2031,India,Partner staff,2033,0.0,0.1925,0.0,0.1925
+2031,India,Demonstrations and bookings,2033,0.07,0.07,91.0,0.07
+2031,India,Evaluation and complaints,2033,0.07,0.035,91.0,0.035
+2032,Jordan,Samples and testing,2033,0.285,0.09,370.5,0.09
+2032,Jordan,Sales and aftercare,2033,0.165,0.135,214.5,0.135
+2032,Jordan,Exchanges and labs,2033,0.18,0.06,234.0,0.06
+2032,Jordan,Creative commissions and translation,2033,0.18,0.03,234.0,0.03
+2032,Jordan,Partner staff,2033,0.0,0.165,0.0,0.165
+2032,Jordan,Demonstrations and bookings,2033,0.06,0.06,78.0,0.06
+2032,Jordan,Evaluation and complaints,2033,0.06,0.03,78.0,0.03
+2032,UAE,Samples and testing,2033,0.3325,0.105,432.25,0.105
+2032,UAE,Sales and aftercare,2033,0.1925,0.1575,250.25,0.1575
+2032,UAE,Exchanges and labs,2033,0.21,0.07,273.0,0.07
+2032,UAE,Creative commissions and translation,2033,0.21,0.035,273.0,0.035
+2032,UAE,Partner staff,2033,0.0,0.1925,0.0,0.1925
+2032,UAE,Demonstrations and bookings,2033,0.07,0.07,91.0,0.07
+2032,UAE,Evaluation and complaints,2033,0.07,0.035,91.0,0.035
+2032,India,Samples and testing,2034,0.3325,0.105,432.25,0.105
+2032,India,Sales and aftercare,2034,0.1925,0.1575,250.25,0.1575
+2032,India,Exchanges and labs,2034,0.21,0.07,273.0,0.07
+2032,India,Creative commissions and translation,2034,0.21,0.035,273.0,0.035
+2032,India,Partner staff,2034,0.0,0.1925,0.0,0.1925
+2032,India,Demonstrations and bookings,2034,0.07,0.07,91.0,0.07
+2032,India,Evaluation and complaints,2034,0.07,0.035,91.0,0.035
+2033,Jordan,Samples and testing,2034,0.285,0.09,370.5,0.09
+2033,Jordan,Sales and aftercare,2034,0.165,0.135,214.5,0.135
+2033,Jordan,Exchanges and labs,2034,0.18,0.06,234.0,0.06
+2033,Jordan,Creative commissions and translation,2034,0.18,0.03,234.0,0.03
+2033,Jordan,Partner staff,2034,0.0,0.165,0.0,0.165
+2033,Jordan,Demonstrations and bookings,2034,0.06,0.06,78.0,0.06
+2033,Jordan,Evaluation and complaints,2034,0.06,0.03,78.0,0.03
+2033,UAE,Samples and testing,2034,0.3325,0.105,432.25,0.105
+2033,UAE,Sales and aftercare,2034,0.1925,0.1575,250.25,0.1575
+2033,UAE,Exchanges and labs,2034,0.21,0.07,273.0,0.07
+2033,UAE,Creative commissions and translation,2034,0.21,0.035,273.0,0.035
+2033,UAE,Partner staff,2034,0.0,0.1925,0.0,0.1925
+2033,UAE,Demonstrations and bookings,2034,0.07,0.07,91.0,0.07
+2033,UAE,Evaluation and complaints,2034,0.07,0.035,91.0,0.035
+2033,India,Samples and testing,2035,0.3325,0.105,432.25,0.105
+2033,India,Sales and aftercare,2035,0.1925,0.1575,250.25,0.1575
+2033,India,Exchanges and labs,2035,0.21,0.07,273.0,0.07
+2033,India,Creative commissions and translation,2035,0.21,0.035,273.0,0.035
+2033,India,Partner staff,2035,0.0,0.1925,0.0,0.1925
+2033,India,Demonstrations and bookings,2035,0.07,0.07,91.0,0.07
+2033,India,Evaluation and complaints,2035,0.07,0.035,91.0,0.035
+2034,Jordan,Samples and testing,2035,0.285,0.09,370.5,0.09
+2034,Jordan,Sales and aftercare,2035,0.165,0.135,214.5,0.135
+2034,Jordan,Exchanges and labs,2035,0.18,0.06,234.0,0.06
+2034,Jordan,Creative commissions and translation,2035,0.18,0.03,234.0,0.03
+2034,Jordan,Partner staff,2035,0.0,0.165,0.0,0.165
+2034,Jordan,Demonstrations and bookings,2035,0.06,0.06,78.0,0.06
+2034,Jordan,Evaluation and complaints,2035,0.06,0.03,78.0,0.03
+2034,UAE,Samples and testing,2035,0.3325,0.105,432.25,0.105
+2034,UAE,Sales and aftercare,2035,0.1925,0.1575,250.25,0.1575
+2034,UAE,Exchanges and labs,2035,0.21,0.07,273.0,0.07
+2034,UAE,Creative commissions and translation,2035,0.21,0.035,273.0,0.035
+2034,UAE,Partner staff,2035,0.0,0.1925,0.0,0.1925
+2034,UAE,Demonstrations and bookings,2035,0.07,0.07,91.0,0.07
+2034,UAE,Evaluation and complaints,2035,0.07,0.035,91.0,0.035
+2034,India,Samples and testing,2036,0.3325,0.105,432.25,0.105
+2034,India,Sales and aftercare,2036,0.1925,0.1575,250.25,0.1575
+2034,India,Exchanges and labs,2036,0.21,0.07,273.0,0.07
+2034,India,Creative commissions and translation,2036,0.21,0.035,273.0,0.035
+2034,India,Partner staff,2036,0.0,0.1925,0.0,0.1925
+2034,India,Demonstrations and bookings,2036,0.07,0.07,91.0,0.07
+2034,India,Evaluation and complaints,2036,0.07,0.035,91.0,0.035
+2035,Jordan,Samples and testing,2036,0.285,0.09,370.5,0.09
+2035,Jordan,Sales and aftercare,2036,0.165,0.135,214.5,0.135
+2035,Jordan,Exchanges and labs,2036,0.18,0.06,234.0,0.06
+2035,Jordan,Creative commissions and translation,2036,0.18,0.03,234.0,0.03
+2035,Jordan,Partner staff,2036,0.0,0.165,0.0,0.165
+2035,Jordan,Demonstrations and bookings,2036,0.06,0.06,78.0,0.06
+2035,Jordan,Evaluation and complaints,2036,0.06,0.03,78.0,0.03
+2035,UAE,Samples and testing,2036,0.3325,0.105,432.25,0.105
+2035,UAE,Sales and aftercare,2036,0.1925,0.1575,250.25,0.1575
+2035,UAE,Exchanges and labs,2036,0.21,0.07,273.0,0.07
+2035,UAE,Creative commissions and translation,2036,0.21,0.035,273.0,0.035
+2035,UAE,Partner staff,2036,0.0,0.1925,0.0,0.1925
+2035,UAE,Demonstrations and bookings,2036,0.07,0.07,91.0,0.07
+2035,UAE,Evaluation and complaints,2036,0.07,0.035,91.0,0.035
+2035,India,Samples and testing,2037,0.3325,0.105,432.25,0.105
+2035,India,Sales and aftercare,2037,0.1925,0.1575,250.25,0.1575
+2035,India,Exchanges and labs,2037,0.21,0.07,273.0,0.07
+2035,India,Creative commissions and translation,2037,0.21,0.035,273.0,0.035
+2035,India,Partner staff,2037,0.0,0.1925,0.0,0.1925
+2035,India,Demonstrations and bookings,2037,0.07,0.07,91.0,0.07
+2035,India,Evaluation and complaints,2037,0.07,0.035,91.0,0.035
+2036,Jordan,Samples and testing,2037,0.285,0.09,370.5,0.09
+2036,Jordan,Sales and aftercare,2037,0.165,0.135,214.5,0.135
+2036,Jordan,Exchanges and labs,2037,0.18,0.06,234.0,0.06
+2036,Jordan,Creative commissions and translation,2037,0.18,0.03,234.0,0.03
+2036,Jordan,Partner staff,2037,0.0,0.165,0.0,0.165
+2036,Jordan,Demonstrations and bookings,2037,0.06,0.06,78.0,0.06
+2036,Jordan,Evaluation and complaints,2037,0.06,0.03,78.0,0.03
+2036,UAE,Samples and testing,2037,0.3325,0.105,432.25,0.105
+2036,UAE,Sales and aftercare,2037,0.1925,0.1575,250.25,0.1575
+2036,UAE,Exchanges and labs,2037,0.21,0.07,273.0,0.07
+2036,UAE,Creative commissions and translation,2037,0.21,0.035,273.0,0.035
+2036,UAE,Partner staff,2037,0.0,0.1925,0.0,0.1925
+2036,UAE,Demonstrations and bookings,2037,0.07,0.07,91.0,0.07
+2036,UAE,Evaluation and complaints,2037,0.07,0.035,91.0,0.035
+2036,India,Samples and testing,2038,0.3325,0.105,432.25,0.105
+2036,India,Sales and aftercare,2038,0.1925,0.1575,250.25,0.1575
+2036,India,Exchanges and labs,2038,0.21,0.07,273.0,0.07
+2036,India,Creative commissions and translation,2038,0.21,0.035,273.0,0.035
+2036,India,Partner staff,2038,0.0,0.1925,0.0,0.1925
+2036,India,Demonstrations and bookings,2038,0.07,0.07,91.0,0.07
+2036,India,Evaluation and complaints,2038,0.07,0.035,91.0,0.035
+2037,Jordan,Samples and testing,2038,0.285,0.09,370.5,0.09
+2037,Jordan,Sales and aftercare,2038,0.165,0.135,214.5,0.135
+2037,Jordan,Exchanges and labs,2038,0.18,0.06,234.0,0.06
+2037,Jordan,Creative commissions and translation,2038,0.18,0.03,234.0,0.03
+2037,Jordan,Partner staff,2038,0.0,0.165,0.0,0.165
+2037,Jordan,Demonstrations and bookings,2038,0.06,0.06,78.0,0.06
+2037,Jordan,Evaluation and complaints,2038,0.06,0.03,78.0,0.03
+2037,UAE,Samples and testing,2038,0.3325,0.105,432.25,0.105
+2037,UAE,Sales and aftercare,2038,0.1925,0.1575,250.25,0.1575
+2037,UAE,Exchanges and labs,2038,0.21,0.07,273.0,0.07
+2037,UAE,Creative commissions and translation,2038,0.21,0.035,273.0,0.035
+2037,UAE,Partner staff,2038,0.0,0.1925,0.0,0.1925
+2037,UAE,Demonstrations and bookings,2038,0.07,0.07,91.0,0.07
+2037,UAE,Evaluation and complaints,2038,0.07,0.035,91.0,0.035
+2037,India,Samples and testing,2039,0.3325,0.105,432.25,0.105
+2037,India,Sales and aftercare,2039,0.1925,0.1575,250.25,0.1575
+2037,India,Exchanges and labs,2039,0.21,0.07,273.0,0.07
+2037,India,Creative commissions and translation,2039,0.21,0.035,273.0,0.035
+2037,India,Partner staff,2039,0.0,0.1925,0.0,0.1925
+2037,India,Demonstrations and bookings,2039,0.07,0.07,91.0,0.07
+2037,India,Evaluation and complaints,2039,0.07,0.035,91.0,0.035
+2038,Jordan,Samples and testing,2039,0.285,0.09,370.5,0.09
+2038,Jordan,Sales and aftercare,2039,0.165,0.135,214.5,0.135
+2038,Jordan,Exchanges and labs,2039,0.18,0.06,234.0,0.06
+2038,Jordan,Creative commissions and translation,2039,0.18,0.03,234.0,0.03
+2038,Jordan,Partner staff,2039,0.0,0.165,0.0,0.165
+2038,Jordan,Demonstrations and bookings,2039,0.06,0.06,78.0,0.06
+2038,Jordan,Evaluation and complaints,2039,0.06,0.03,78.0,0.03
+2038,UAE,Samples and testing,2039,0.3325,0.105,432.25,0.105
+2038,UAE,Sales and aftercare,2039,0.1925,0.1575,250.25,0.1575
+2038,UAE,Exchanges and labs,2039,0.21,0.07,273.0,0.07
+2038,UAE,Creative commissions and translation,2039,0.21,0.035,273.0,0.035
+2038,UAE,Partner staff,2039,0.0,0.1925,0.0,0.1925
+2038,UAE,Demonstrations and bookings,2039,0.07,0.07,91.0,0.07
+2038,UAE,Evaluation and complaints,2039,0.07,0.035,91.0,0.035
+2038,India,Samples and testing,2040,0.3325,0.105,432.25,0.105
+2038,India,Sales and aftercare,2040,0.1925,0.1575,250.25,0.1575
+2038,India,Exchanges and labs,2040,0.21,0.07,273.0,0.07
+2038,India,Creative commissions and translation,2040,0.21,0.035,273.0,0.035
+2038,India,Partner staff,2040,0.0,0.1925,0.0,0.1925
+2038,India,Demonstrations and bookings,2040,0.07,0.07,91.0,0.07
+2038,India,Evaluation and complaints,2040,0.07,0.035,91.0,0.035
+2039,Jordan,Samples and testing,2040,0.285,0.09,370.5,0.09
+2039,Jordan,Sales and aftercare,2040,0.165,0.135,214.5,0.135
+2039,Jordan,Exchanges and labs,2040,0.18,0.06,234.0,0.06
+2039,Jordan,Creative commissions and translation,2040,0.18,0.03,234.0,0.03
+2039,Jordan,Partner staff,2040,0.0,0.165,0.0,0.165
+2039,Jordan,Demonstrations and bookings,2040,0.06,0.06,78.0,0.06
+2039,Jordan,Evaluation and complaints,2040,0.06,0.03,78.0,0.03
+2039,UAE,Samples and testing,2040,0.3325,0.105,432.25,0.105
+2039,UAE,Sales and aftercare,2040,0.1925,0.1575,250.25,0.1575
+2039,UAE,Exchanges and labs,2040,0.21,0.07,273.0,0.07
+2039,UAE,Creative commissions and translation,2040,0.21,0.035,273.0,0.035
+2039,UAE,Partner staff,2040,0.0,0.1925,0.0,0.1925
+2039,UAE,Demonstrations and bookings,2040,0.07,0.07,91.0,0.07
+2039,UAE,Evaluation and complaints,2040,0.07,0.035,91.0,0.035
+2039,India,Samples and testing,2041,0.3325,0.105,432.25,0.105
+2039,India,Sales and aftercare,2041,0.1925,0.1575,250.25,0.1575
+2039,India,Exchanges and labs,2041,0.21,0.07,273.0,0.07
+2039,India,Creative commissions and translation,2041,0.21,0.035,273.0,0.035
+2039,India,Partner staff,2041,0.0,0.1925,0.0,0.1925
+2039,India,Demonstrations and bookings,2041,0.07,0.07,91.0,0.07
+2039,India,Evaluation and complaints,2041,0.07,0.035,91.0,0.035
+2040,Jordan,Samples and testing,2041,0.285,0.09,370.5,0.09
+2040,Jordan,Sales and aftercare,2041,0.165,0.135,214.5,0.135
+2040,Jordan,Exchanges and labs,2041,0.18,0.06,234.0,0.06
+2040,Jordan,Creative commissions and translation,2041,0.18,0.03,234.0,0.03
+2040,Jordan,Partner staff,2041,0.0,0.165,0.0,0.165
+2040,Jordan,Demonstrations and bookings,2041,0.06,0.06,78.0,0.06
+2040,Jordan,Evaluation and complaints,2041,0.06,0.03,78.0,0.03
+2040,UAE,Samples and testing,2041,0.3325,0.105,432.25,0.105
+2040,UAE,Sales and aftercare,2041,0.1925,0.1575,250.25,0.1575
+2040,UAE,Exchanges and labs,2041,0.21,0.07,273.0,0.07
+2040,UAE,Creative commissions and translation,2041,0.21,0.035,273.0,0.035
+2040,UAE,Partner staff,2041,0.0,0.1925,0.0,0.1925
+2040,UAE,Demonstrations and bookings,2041,0.07,0.07,91.0,0.07
+2040,UAE,Evaluation and complaints,2041,0.07,0.035,91.0,0.035
+2040,India,Samples and testing,2042,0.3325,0.105,432.25,0.105
+2040,India,Sales and aftercare,2042,0.1925,0.1575,250.25,0.1575
+2040,India,Exchanges and labs,2042,0.21,0.07,273.0,0.07
+2040,India,Creative commissions and translation,2042,0.21,0.035,273.0,0.035
+2040,India,Partner staff,2042,0.0,0.1925,0.0,0.1925
+2040,India,Demonstrations and bookings,2042,0.07,0.07,91.0,0.07
+2040,India,Evaluation and complaints,2042,0.07,0.035,91.0,0.035
+2041,Jordan,Samples and testing,2042,0.285,0.09,370.5,0.09
+2041,Jordan,Sales and aftercare,2042,0.165,0.135,214.5,0.135
+2041,Jordan,Exchanges and labs,2042,0.18,0.06,234.0,0.06
+2041,Jordan,Creative commissions and translation,2042,0.18,0.03,234.0,0.03
+2041,Jordan,Partner staff,2042,0.0,0.165,0.0,0.165
+2041,Jordan,Demonstrations and bookings,2042,0.06,0.06,78.0,0.06
+2041,Jordan,Evaluation and complaints,2042,0.06,0.03,78.0,0.03
+2041,UAE,Samples and testing,2042,0.3325,0.105,432.25,0.105
+2041,UAE,Sales and aftercare,2042,0.1925,0.1575,250.25,0.1575
+2041,UAE,Exchanges and labs,2042,0.21,0.07,273.0,0.07
+2041,UAE,Creative commissions and translation,2042,0.21,0.035,273.0,0.035
+2041,UAE,Partner staff,2042,0.0,0.1925,0.0,0.1925
+2041,UAE,Demonstrations and bookings,2042,0.07,0.07,91.0,0.07
+2041,UAE,Evaluation and complaints,2042,0.07,0.035,91.0,0.035
+2041,India,Samples and testing,2043,0.3325,0.105,432.25,0.105
+2041,India,Sales and aftercare,2043,0.1925,0.1575,250.25,0.1575
+2041,India,Exchanges and labs,2043,0.21,0.07,273.0,0.07
+2041,India,Creative commissions and translation,2043,0.21,0.035,273.0,0.035
+2041,India,Partner staff,2043,0.0,0.1925,0.0,0.1925
+2041,India,Demonstrations and bookings,2043,0.07,0.07,91.0,0.07
+2041,India,Evaluation and complaints,2043,0.07,0.035,91.0,0.035
+2042,Jordan,Samples and testing,2043,0.285,0.09,370.5,0.09
+2042,Jordan,Sales and aftercare,2043,0.165,0.135,214.5,0.135
+2042,Jordan,Exchanges and labs,2043,0.18,0.06,234.0,0.06
+2042,Jordan,Creative commissions and translation,2043,0.18,0.03,234.0,0.03
+2042,Jordan,Partner staff,2043,0.0,0.165,0.0,0.165
+2042,Jordan,Demonstrations and bookings,2043,0.06,0.06,78.0,0.06
+2042,Jordan,Evaluation and complaints,2043,0.06,0.03,78.0,0.03
+2042,UAE,Samples and testing,2043,0.3325,0.105,432.25,0.105
+2042,UAE,Sales and aftercare,2043,0.1925,0.1575,250.25,0.1575
+2042,UAE,Exchanges and labs,2043,0.21,0.07,273.0,0.07
+2042,UAE,Creative commissions and translation,2043,0.21,0.035,273.0,0.035
+2042,UAE,Partner staff,2043,0.0,0.1925,0.0,0.1925
+2042,UAE,Demonstrations and bookings,2043,0.07,0.07,91.0,0.07
+2042,UAE,Evaluation and complaints,2043,0.07,0.035,91.0,0.035
+2042,India,Samples and testing,2044,0.3325,0.105,432.25,0.105
+2042,India,Sales and aftercare,2044,0.1925,0.1575,250.25,0.1575
+2042,India,Exchanges and labs,2044,0.21,0.07,273.0,0.07
+2042,India,Creative commissions and translation,2044,0.21,0.035,273.0,0.035
+2042,India,Partner staff,2044,0.0,0.1925,0.0,0.1925
+2042,India,Demonstrations and bookings,2044,0.07,0.07,91.0,0.07
+2042,India,Evaluation and complaints,2044,0.07,0.035,91.0,0.035
+2043,Jordan,Samples and testing,2044,0.285,0.09,370.5,0.09
+2043,Jordan,Sales and aftercare,2044,0.165,0.135,214.5,0.135
+2043,Jordan,Exchanges and labs,2044,0.18,0.06,234.0,0.06
+2043,Jordan,Creative commissions and translation,2044,0.18,0.03,234.0,0.03
+2043,Jordan,Partner staff,2044,0.0,0.165,0.0,0.165
+2043,Jordan,Demonstrations and bookings,2044,0.06,0.06,78.0,0.06
+2043,Jordan,Evaluation and complaints,2044,0.06,0.03,78.0,0.03
+2043,UAE,Samples and testing,2044,0.3325,0.105,432.25,0.105
+2043,UAE,Sales and aftercare,2044,0.1925,0.1575,250.25,0.1575
+2043,UAE,Exchanges and labs,2044,0.21,0.07,273.0,0.07
+2043,UAE,Creative commissions and translation,2044,0.21,0.035,273.0,0.035
+2043,UAE,Partner staff,2044,0.0,0.1925,0.0,0.1925
+2043,UAE,Demonstrations and bookings,2044,0.07,0.07,91.0,0.07
+2043,UAE,Evaluation and complaints,2044,0.07,0.035,91.0,0.035
+2043,India,Samples and testing,2045,0.3325,0.105,432.25,0.105
+2043,India,Sales and aftercare,2045,0.1925,0.1575,250.25,0.1575
+2043,India,Exchanges and labs,2045,0.21,0.07,273.0,0.07
+2043,India,Creative commissions and translation,2045,0.21,0.035,273.0,0.035
+2043,India,Partner staff,2045,0.0,0.1925,0.0,0.1925
+2043,India,Demonstrations and bookings,2045,0.07,0.07,91.0,0.07
+2043,India,Evaluation and complaints,2045,0.07,0.035,91.0,0.035
+2044,Jordan,Samples and testing,2045,0.285,0.09,370.5,0.09
+2044,Jordan,Sales and aftercare,2045,0.165,0.135,214.5,0.135
+2044,Jordan,Exchanges and labs,2045,0.18,0.06,234.0,0.06
+2044,Jordan,Creative commissions and translation,2045,0.18,0.03,234.0,0.03
+2044,Jordan,Partner staff,2045,0.0,0.165,0.0,0.165
+2044,Jordan,Demonstrations and bookings,2045,0.06,0.06,78.0,0.06
+2044,Jordan,Evaluation and complaints,2045,0.06,0.03,78.0,0.03
+2044,UAE,Samples and testing,2045,0.3325,0.105,432.25,0.105
+2044,UAE,Sales and aftercare,2045,0.1925,0.1575,250.25,0.1575
+2044,UAE,Exchanges and labs,2045,0.21,0.07,273.0,0.07
+2044,UAE,Creative commissions and translation,2045,0.21,0.035,273.0,0.035
+2044,UAE,Partner staff,2045,0.0,0.1925,0.0,0.1925
+2044,UAE,Demonstrations and bookings,2045,0.07,0.07,91.0,0.07
+2044,UAE,Evaluation and complaints,2045,0.07,0.035,91.0,0.035
+2044,India,Samples and testing,2046,0.3325,0.105,432.25,0.105
+2044,India,Sales and aftercare,2046,0.1925,0.1575,250.25,0.1575
+2044,India,Exchanges and labs,2046,0.21,0.07,273.0,0.07
+2044,India,Creative commissions and translation,2046,0.21,0.035,273.0,0.035
+2044,India,Partner staff,2046,0.0,0.1925,0.0,0.1925
+2044,India,Demonstrations and bookings,2046,0.07,0.07,91.0,0.07
+2044,India,Evaluation and complaints,2046,0.07,0.035,91.0,0.035
+2045,Jordan,Samples and testing,2046,0.285,0.09,370.5,0.09
+2045,Jordan,Sales and aftercare,2046,0.165,0.135,214.5,0.135
+2045,Jordan,Exchanges and labs,2046,0.18,0.06,234.0,0.06
+2045,Jordan,Creative commissions and translation,2046,0.18,0.03,234.0,0.03
+2045,Jordan,Partner staff,2046,0.0,0.165,0.0,0.165
+2045,Jordan,Demonstrations and bookings,2046,0.06,0.06,78.0,0.06
+2045,Jordan,Evaluation and complaints,2046,0.06,0.03,78.0,0.03
+2045,UAE,Samples and testing,2046,0.3325,0.105,432.25,0.105
+2045,UAE,Sales and aftercare,2046,0.1925,0.1575,250.25,0.1575
+2045,UAE,Exchanges and labs,2046,0.21,0.07,273.0,0.07
+2045,UAE,Creative commissions and translation,2046,0.21,0.035,273.0,0.035
+2045,UAE,Partner staff,2046,0.0,0.1925,0.0,0.1925
+2045,UAE,Demonstrations and bookings,2046,0.07,0.07,91.0,0.07
+2045,UAE,Evaluation and complaints,2046,0.07,0.035,91.0,0.035
+2045,India,Samples and testing,2047,0.3325,0.105,432.25,0.105
+2045,India,Sales and aftercare,2047,0.1925,0.1575,250.25,0.1575
+2045,India,Exchanges and labs,2047,0.21,0.07,273.0,0.07
+2045,India,Creative commissions and translation,2047,0.21,0.035,273.0,0.035
+2045,India,Partner staff,2047,0.0,0.1925,0.0,0.1925
+2045,India,Demonstrations and bookings,2047,0.07,0.07,91.0,0.07
+2045,India,Evaluation and complaints,2047,0.07,0.035,91.0,0.035
+2046,Jordan,Samples and testing,2047,0.285,0.09,370.5,0.09
+2046,Jordan,Sales and aftercare,2047,0.165,0.135,214.5,0.135
+2046,Jordan,Exchanges and labs,2047,0.18,0.06,234.0,0.06
+2046,Jordan,Creative commissions and translation,2047,0.18,0.03,234.0,0.03
+2046,Jordan,Partner staff,2047,0.0,0.165,0.0,0.165
+2046,Jordan,Demonstrations and bookings,2047,0.06,0.06,78.0,0.06
+2046,Jordan,Evaluation and complaints,2047,0.06,0.03,78.0,0.03
+2046,UAE,Samples and testing,2047,0.3325,0.105,432.25,0.105
+2046,UAE,Sales and aftercare,2047,0.1925,0.1575,250.25,0.1575
+2046,UAE,Exchanges and labs,2047,0.21,0.07,273.0,0.07
+2046,UAE,Creative commissions and translation,2047,0.21,0.035,273.0,0.035
+2046,UAE,Partner staff,2047,0.0,0.1925,0.0,0.1925
+2046,UAE,Demonstrations and bookings,2047,0.07,0.07,91.0,0.07
+2046,UAE,Evaluation and complaints,2047,0.07,0.035,91.0,0.035
+2046,India,Samples and testing,2048,0.3325,0.105,432.25,0.105
+2046,India,Sales and aftercare,2048,0.1925,0.1575,250.25,0.1575
+2046,India,Exchanges and labs,2048,0.21,0.07,273.0,0.07
+2046,India,Creative commissions and translation,2048,0.21,0.035,273.0,0.035
+2046,India,Partner staff,2048,0.0,0.1925,0.0,0.1925
+2046,India,Demonstrations and bookings,2048,0.07,0.07,91.0,0.07
+2046,India,Evaluation and complaints,2048,0.07,0.035,91.0,0.035
+2047,Jordan,Samples and testing,2048,0.285,0.09,370.5,0.09
+2047,Jordan,Sales and aftercare,2048,0.165,0.135,214.5,0.135
+2047,Jordan,Exchanges and labs,2048,0.18,0.06,234.0,0.06
+2047,Jordan,Creative commissions and translation,2048,0.18,0.03,234.0,0.03
+2047,Jordan,Partner staff,2048,0.0,0.165,0.0,0.165
+2047,Jordan,Demonstrations and bookings,2048,0.06,0.06,78.0,0.06
+2047,Jordan,Evaluation and complaints,2048,0.06,0.03,78.0,0.03
+2047,UAE,Samples and testing,2048,0.3325,0.105,432.25,0.105
+2047,UAE,Sales and aftercare,2048,0.1925,0.1575,250.25,0.1575
+2047,UAE,Exchanges and labs,2048,0.21,0.07,273.0,0.07
+2047,UAE,Creative commissions and translation,2048,0.21,0.035,273.0,0.035
+2047,UAE,Partner staff,2048,0.0,0.1925,0.0,0.1925
+2047,UAE,Demonstrations and bookings,2048,0.07,0.07,91.0,0.07
+2047,UAE,Evaluation and complaints,2048,0.07,0.035,91.0,0.035
+2047,India,Samples and testing,2049,0.3325,0.105,432.25,0.105
+2047,India,Sales and aftercare,2049,0.1925,0.1575,250.25,0.1575
+2047,India,Exchanges and labs,2049,0.21,0.07,273.0,0.07
+2047,India,Creative commissions and translation,2049,0.21,0.035,273.0,0.035
+2047,India,Partner staff,2049,0.0,0.1925,0.0,0.1925
+2047,India,Demonstrations and bookings,2049,0.07,0.07,91.0,0.07
+2047,India,Evaluation and complaints,2049,0.07,0.035,91.0,0.035
+2048,Jordan,Samples and testing,2049,0.285,0.09,370.5,0.09
+2048,Jordan,Sales and aftercare,2049,0.165,0.135,214.5,0.135
+2048,Jordan,Exchanges and labs,2049,0.18,0.06,234.0,0.06
+2048,Jordan,Creative commissions and translation,2049,0.18,0.03,234.0,0.03
+2048,Jordan,Partner staff,2049,0.0,0.165,0.0,0.165
+2048,Jordan,Demonstrations and bookings,2049,0.06,0.06,78.0,0.06
+2048,Jordan,Evaluation and complaints,2049,0.06,0.03,78.0,0.03
+2048,UAE,Samples and testing,2049,0.3325,0.105,432.25,0.105
+2048,UAE,Sales and aftercare,2049,0.1925,0.1575,250.25,0.1575
+2048,UAE,Exchanges and labs,2049,0.21,0.07,273.0,0.07
+2048,UAE,Creative commissions and translation,2049,0.21,0.035,273.0,0.035
+2048,UAE,Partner staff,2049,0.0,0.1925,0.0,0.1925
+2048,UAE,Demonstrations and bookings,2049,0.07,0.07,91.0,0.07
+2048,UAE,Evaluation and complaints,2049,0.07,0.035,91.0,0.035
+2048,India,Samples and testing,2050,0.3325,0.105,432.25,0.105
+2048,India,Sales and aftercare,2050,0.1925,0.1575,250.25,0.1575
+2048,India,Exchanges and labs,2050,0.21,0.07,273.0,0.07
+2048,India,Creative commissions and translation,2050,0.21,0.035,273.0,0.035
+2048,India,Partner staff,2050,0.0,0.1925,0.0,0.1925
+2048,India,Demonstrations and bookings,2050,0.07,0.07,91.0,0.07
+2048,India,Evaluation and complaints,2050,0.07,0.035,91.0,0.035
+2049,Jordan,Samples and testing,2050,0.285,0.09,370.5,0.09
+2049,Jordan,Sales and aftercare,2050,0.165,0.135,214.5,0.135
+2049,Jordan,Exchanges and labs,2050,0.18,0.06,234.0,0.06
+2049,Jordan,Creative commissions and translation,2050,0.18,0.03,234.0,0.03
+2049,Jordan,Partner staff,2050,0.0,0.165,0.0,0.165
+2049,Jordan,Demonstrations and bookings,2050,0.06,0.06,78.0,0.06
+2049,Jordan,Evaluation and complaints,2050,0.06,0.03,78.0,0.03
+2049,UAE,Samples and testing,2050,0.3325,0.105,432.25,0.105
+2049,UAE,Sales and aftercare,2050,0.1925,0.1575,250.25,0.1575
+2049,UAE,Exchanges and labs,2050,0.21,0.07,273.0,0.07
+2049,UAE,Creative commissions and translation,2050,0.21,0.035,273.0,0.035
+2049,UAE,Partner staff,2050,0.0,0.1925,0.0,0.1925
+2049,UAE,Demonstrations and bookings,2050,0.07,0.07,91.0,0.07
+2049,UAE,Evaluation and complaints,2050,0.07,0.035,91.0,0.035
+2049,India,Samples and testing,2051,0.3325,0.105,432.25,0.105
+2049,India,Sales and aftercare,2051,0.1925,0.1575,250.25,0.1575
+2049,India,Exchanges and labs,2051,0.21,0.07,273.0,0.07
+2049,India,Creative commissions and translation,2051,0.21,0.035,273.0,0.035
+2049,India,Partner staff,2051,0.0,0.1925,0.0,0.1925
+2049,India,Demonstrations and bookings,2051,0.07,0.07,91.0,0.07
+2049,India,Evaluation and complaints,2051,0.07,0.035,91.0,0.035
+2050,Jordan,Samples and testing,2051,0.285,0.09,370.5,0.09
+2050,Jordan,Sales and aftercare,2051,0.165,0.135,214.5,0.135
+2050,Jordan,Exchanges and labs,2051,0.18,0.06,234.0,0.06
+2050,Jordan,Creative commissions and translation,2051,0.18,0.03,234.0,0.03
+2050,Jordan,Partner staff,2051,0.0,0.165,0.0,0.165
+2050,Jordan,Demonstrations and bookings,2051,0.06,0.06,78.0,0.06
+2050,Jordan,Evaluation and complaints,2051,0.06,0.03,78.0,0.03
+2050,UAE,Samples and testing,2051,0.3325,0.105,432.25,0.105
+2050,UAE,Sales and aftercare,2051,0.1925,0.1575,250.25,0.1575
+2050,UAE,Exchanges and labs,2051,0.21,0.07,273.0,0.07
+2050,UAE,Creative commissions and translation,2051,0.21,0.035,273.0,0.035
+2050,UAE,Partner staff,2051,0.0,0.1925,0.0,0.1925
+2050,UAE,Demonstrations and bookings,2051,0.07,0.07,91.0,0.07
+2050,UAE,Evaluation and complaints,2051,0.07,0.035,91.0,0.035
+2050,India,Samples and testing,2052,0.3325,0.105,432.25,0.105
+2050,India,Sales and aftercare,2052,0.1925,0.1575,250.25,0.1575
+2050,India,Exchanges and labs,2052,0.21,0.07,273.0,0.07
+2050,India,Creative commissions and translation,2052,0.21,0.035,273.0,0.035
+2050,India,Partner staff,2052,0.0,0.1925,0.0,0.1925
+2050,India,Demonstrations and bookings,2052,0.07,0.07,91.0,0.07
+2050,India,Evaluation and complaints,2052,0.07,0.035,91.0,0.035

@@ -83,9 +83,10 @@ class Residents:
         return fsum(self.essentials(h, share, direct, price) + self.choice * h["people"] / self.fx / 1e6
                     for h, (share, _) in zip(self.groups, self.rates, strict=True))
 
-    def orders(self, earned, support, guarantee, dividend, backpay, direct, year, price, booked_share=0):
+    def orders(self, earned, support, guarantee, dividend, backpay, direct, year, price, booked_share=0, open_cash=0, decline=False):
         self.savings_orders = self.savings_spent = 0
         self.cash_short = 0
+        self.open_orders = 0
         requests = []
         for h, (share, wage) in zip(self.groups, self.rates, strict=True):
             key = h["group"]
@@ -121,6 +122,13 @@ class Residents:
             wallet_need = need * (1 - booked_share)
             h["wallet_need_m"] = wallet_need
             extra = max(0, cash - wallet_need) * self.policy.spend_surplus
+            if open_cash:
+                # Only discretionary demand financed by the new distribution
+                # can switch. Declining both offers leaves the money on deposit.
+                choice = min(extra, open_cash * share * self.policy.spend_surplus)
+                self.open_orders += choice
+                if decline:
+                    extra -= choice
             saving = max(0, cash - wallet_need) - extra
             h["month_essential_m"] = essentials
             h["month_need_m"] = need

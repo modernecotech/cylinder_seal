@@ -201,7 +201,8 @@ def reconcile(y, flows, items, uses, activity):
         + y.get("city_exports_bn", 0)
         + y.get("venture_exports_bn", 0)
         - y.get("city_service_imports_bn", 0)
-        - y.get("venture_foreign_bn", 0),
+        - y.get("venture_foreign_bn", 0)
+        - y.get("market_fx_bn", 0),
     )
     same(
         y["imports_bn"],
@@ -258,6 +259,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 trade.visit_factor = settlement.case["visitors"] * trade.visitors.rule["demand_factor"]
         if live and settlement.policy.demand_led:
             trade.feedback = settlement.policy.feedback
+            trade.relationships = settlement.relationships
             trade.price_bids()
         if live and settlement.portfolio:
             for item in trade.products.values():

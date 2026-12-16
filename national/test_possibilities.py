@@ -134,9 +134,11 @@ class Possibilities(unittest.TestCase):
         self.assertEqual(failed[-1]["active"], static[-1]["active"])
 
     def test_new_markets_have_no_quota_and_share_real_resources(self):
-        one = DESIGN["markets"][0] | dict(capacity=5)
-        added = one | dict(destination="new")
+        one = DESIGN["markets"][0] | dict(capacity=5, buyer_id="first", evidence="order list A")
+        alias = one | dict(destination="new")
+        added = alias | dict(buyer_id="second", evidence="order list B")
         a = run(markets=[one], changes={"opening_fx": 500})[-1]
+        self.assertEqual(run(markets=[one, alias], changes={"opening_fx": 500})[-1], a)
         b = run(markets=[one, added], changes={"opening_fx": 500})[-1]
         self.assertAlmostEqual(b["gross"], 2 * a["gross"])
         tight = run(

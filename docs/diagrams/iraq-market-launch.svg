@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">When should Iraq start paying for overseas sales work?</title>
+<desc id="desc">Cumulative foreign selling bills and the change in national FX after direct export costs, compared with reserving the same buyers without paying for the programme.</desc>
+<rect width="960" height="420" fill="#f5f7f5" rx="16"/>
+<g font-family="Arial, sans-serif" fill="#102e39">
+<text x="30" y="39" font-size="26" font-weight="bold">When should Iraq start paying for overseas sales work?</text>
+<text x="30" y="70" font-size="17" >Cumulative amounts in millions of 2024 US dollars • 2027–2050</text>
+<path stroke="#994521" stroke-width="4" d="M30 101h36"/>
+<text x="77" y="107" font-size="18" fill="#994521" font-weight="bold">Start in 2027</text>
+<path stroke="#00665f" stroke-width="4" d="M501 101h36"/>
+<text x="548" y="107" font-size="18" fill="#00665f" font-weight="bold">Start when capacity exists</text>
+<text x="30" y="148" font-size="19" font-weight="bold">Foreign programme costs</text>
+<path d="M67 360.0h345" stroke="#7f9198"/>
+<text x="58" y="365.0" font-size="14" text-anchor="end">0</text>
+<path d="M67 267.0h345" stroke="#cad6d6"/>
+<text x="58" y="272.0" font-size="14" text-anchor="end">25</text>
+<path d="M67 174.0h345" stroke="#cad6d6"/>
+<text x="58" y="179.0" font-size="14" text-anchor="end">50</text>
+<text x="67.0" y="389" font-size="15" text-anchor="middle">2027</text>
+<text x="187.0" y="389" font-size="15" text-anchor="middle">2035</text>
+<text x="307.0" y="389" font-size="15" text-anchor="middle">2043</text>
+<text x="412.0" y="389" font-size="15" text-anchor="middle">2050</text>
+<polyline points="67.0,353.5 82.0,346.5 97.0,339.4 112.0,332.3 127.0,325.2 142.0,318.2 157.0,311.1 172.0,304.0 187.0,297.0 202.0,289.9 217.0,282.8 232.0,275.8 247.0,268.7 262.0,261.6 277.0,254.6 292.0,247.5 307.0,240.4 322.0,233.4 337.0,226.3 352.0,219.2 367.0,212.2 382.0,205.1 397.0,198.0 412.0,191.0" fill="none" stroke="#994521" stroke-width="3.5"/>
+<text x="419.0" y="193.95700000000008" font-size="16" fill="#994521" font-weight="bold">45.4</text>
+<polyline points="67.0,360.0 82.0,360.0 97.0,360.0 112.0,360.0 127.0,360.0 142.0,360.0 157.0,355.4 172.0,350.8 187.0,346.2 202.0,341.6 217.0,334.6 232.0,327.5 247.0,320.4 262.0,313.4 277.0,306.3 292.0,299.2 307.0,292.1 322.0,285.1 337.0,278.0 352.0,270.9 367.0,263.9 382.0,256.8 397.0,249.7 412.0,242.7" fill="none" stroke="#00665f" stroke-width="3.5"/>
+<text x="419.0" y="245.67120000000003" font-size="16" fill="#00665f" font-weight="bold">31.5</text>
+<text x="500" y="148" font-size="19" font-weight="bold">National FX gain vs no programme</text>
+<path d="M537 360.0h345" stroke="#cad6d6"/>
+<text x="528" y="365.0" font-size="14" text-anchor="end">-20</text>
+<path d="M537 329.0h345" stroke="#7f9198"/>
+<text x="528" y="334.0" font-size="14" text-anchor="end">0</text>
+<path d="M537 251.5h345" stroke="#cad6d6"/>
+<text x="528" y="256.5" font-size="14" text-anchor="end">50</text>
+<path d="M537 174.0h345" stroke="#cad6d6"/>
+<text x="528" y="179.0" font-size="14" text-anchor="end">100</text>
+<text x="537.0" y="389" font-size="15" text-anchor="middle">2027</text>
+<text x="657.0" y="389" font-size="15" text-anchor="middle">2035</text>
+<text x="777.0" y="389" font-size="15" text-anchor="middle">2043</text>
+<text x="882.0" y="389" font-size="15" text-anchor="middle">2050</text>
+<polyline points="537.0,331.7 552.0,334.6 567.0,337.6 582.0,340.5 597.0,343.5 612.0,346.4 627.0,348.3 642.0,349.5 657.0,349.3 672.0,347.8 687.0,343.9 702.0,338.9 717.0,332.8 732.0,325.7 747.0,317.5 762.0,308.3 777.0,297.8 792.0,286.0 807.0,272.8 822.0,258.2 837.0,240.9 852.0,221.7 867.0,200.4 882.0,184.9" fill="none" stroke="#994521" stroke-width="3.5"/>
+<text x="889.0" y="201.9474297673816" font-size="16" fill="#994521" font-weight="bold">92.9</text>
+<polyline points="537.0,329.0 552.0,329.0 567.0,329.0 582.0,329.0 597.0,329.0 612.0,329.0 627.0,330.9 642.0,331.8 657.0,331.1 672.0,329.1 687.0,325.8 702.0,321.2 717.0,315.7 732.0,309.2 747.0,301.7 762.0,293.1 777.0,283.4 792.0,272.5 807.0,260.2 822.0,246.6 837.0,230.5 852.0,212.6 867.0,192.7 882.0,177.5" fill="none" stroke="#00665f" stroke-width="3.5"/>
+<text x="889.0" y="180.48903847863753" font-size="16" fill="#00665f" font-weight="bold">97.7</text>
+</g></svg>

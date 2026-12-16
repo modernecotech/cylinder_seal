@@ -1,0 +1,61 @@
+product,unit,reference_price,capacity_bn,sales_bn,pilot_receipts_m,evidence
+Robotics & automation,robotic cells,250000,0.0,0.0,0,Catalogue quote only
+Industrial machinery,production lines,1000000,16.739271847021,15.990481962973,1.63660775197,Catalogue quote only
+"Cooling, drives & power electronics",installed systems,5000,112.263232354924,107.242104018805,0,Catalogue quote only
+Photonics & industrial sensing,instrument kits,2500,0.0,0.0,0,Catalogue quote only
+Branded packaged food,half-kilo packs,4,80.0,76.421687005434,3.221478503205,Catalogue quote only
+Road vehicles & mobility,vehicle equivalents,35000,0.0,0.0,0,Catalogue quote only
+Health products & devices,equipment equivalents,25000,0.0,0.0,0,Catalogue quote only
+Modular buildings & interiors,building kits,100000,151.1091936617,144.350625979058,0,Catalogue quote only
+Consumer brands & appliances,consumer products,250,140.244319921381,133.971698743766,0,Catalogue quote only
+Engineered components,component orders,50000,0.0,0.0,0,Catalogue quote only
+Tourism & hospitality,general visitor trips,1500,13.5696,10.171761942873,0,Catalogue quote only
+Medical travel,patient trips,6500,0.0,0.0,0,Catalogue quote only
+AI & software products,annual licences,10000,463.287879473215,462.838676142924,1.829731596094,Catalogue quote only
+Cloud platforms & simulation,enterprise contracts,300000,0.0,0.0,0,Catalogue quote only
+Engineering & architecture,design contracts,500000,192.957540433947,192.770224789106,6.186744123246,Catalogue quote only
+Licensing & industrial IP,licence agreements,1000000,121.336778926322,121.219150753278,0,Catalogue quote only
+Logistics & distribution,freight invoices,2500,0.0,0.0,0,Catalogue quote only
+"Aviation, marine & industrial repair",service contracts,200000,0.0,0.0,0,Catalogue quote only
+Higher education & learning,annual enrolment equivalents,10000,115.383351746587,115.271388267817,2.582626308309,Catalogue quote only
+"Books, publishing & information",paid subscriptions,100,153.351929865398,153.203265070581,0,Catalogue quote only
+Finance & insurance services,annual fee accounts,1000,128.843456310062,128.718550897964,0,Catalogue quote only
+Professional & business services,service retainers,50000,133.861580888019,133.731810728139,0,Catalogue quote only
+Railways & rolling stock,,,0.0,0.0,0,No reference price
+Batteries & storage packs,,,0.0,0.0,0,No reference price
+Solar cells & panels,,,0.0,0.0,0,No reference price
+Microchips & semiconductor packaging,,,0.0,0.0,0,No reference price
+Printed circuits & electronic assemblies,,,0.0,0.0,0,No reference price
+Clothing & footwear,,,67.894842808957,64.857895060607,4.091557163003,No reference price
+Textiles & technical fabrics,,,0.0,0.0,0,No reference price
+Shipbuilding & marine equipment,,,0.0,0.0,0,No reference price
+Civil aviation manufacturing,,,0.0,0.0,0,No reference price
+Defence equipment sector,,,0.0,0.0,0,No reference price
+Packaging & reusable containers,,,18.151214311965,17.339376147278,0,No reference price
+"Beauty, fragrances & personal care",,,39.473629123778,37.708116466025,0,No reference price
+"Jewellery, craft & luxury products",,,11.329617447182,10.822884637088,0,No reference price
+Rebuilt industrial products,,,56.416932359064,53.893607030167,0,No reference price
+Environmental technology,,,0.0,0.0,0,No reference price
+Agricultural technology,,,9.874769600368,9.433106872394,0,No reference price
+Scientific & laboratory instruments,,,0.0,0.0,0,No reference price
+Assistive technology,,,22.195058743356,21.202354043514,0,No reference price
+"Toys, musical instruments & sports goods",,,32.51702825832,31.062659195811,0,No reference price
+Specialty finished chemical products,,,0.0,0.0,0,No reference price
+International construction contracting,,,152.192344773246,152.044804121308,0,No reference price
+Rail operations & lifecycle services,,,41.183853224667,41.143928138006,0,No reference price
+Data centres & compute hosting,,,0.0,0.0,0,No reference price
+International telecommunications,,,0.0,0.0,0,No reference price
+Commercial space launch services,,,0.0,0.0,0,No reference price
+Satellite services & Earth observation,,,0.0,0.0,0,No reference price
+Orbital research & space travel,,,0.0,0.0,0,No reference price
+"Film, animation & television",,,34.391492812846,34.358152481056,0,No reference price
+"Music, visual arts & performance",,,22.927187360494,22.904960932645,0,No reference price
+Games & interactive media,,,56.658719889971,56.603745809175,1.139540852185,No reference price
+International sport & live events,,,22.487040433022,22.465240699201,0,No reference price
+Independent research & design labs,,,13.07648371883,13.063755106276,1.253127978535,No reference price
+"Standards, inspection & certification",,,39.070397490902,39.03252126312,0,No reference price
+"Legal, translation & arbitration",,,32.558664575752,32.5271010526,0,No reference price
+International retail & franchises,,,68.85017026531,68.783424470558,0,No reference price
+Remote health services,,,27.037359748316,27.011148773711,0,No reference price
+"Carbon, ecosystem & restoration services",,,24.972946015352,24.948736356572,0,No reference price
+Hospitality management exports,,,40.67407232237,40.63464143538,0,No reference price
