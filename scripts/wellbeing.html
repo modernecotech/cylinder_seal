@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylinder Seal · Life in Iraq</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193348;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1170px;padding:30px 24px 64px;margin:auto}header,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{border-bottom:1px solid #b6c5c0;padding-bottom:18px}header strong,.tag{color:#15695e;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,.number{font-family:Georgia,serif;font-weight:normal;line-height:1.13;margin:0}h1{font-size:clamp(31px,4vw,53px);margin:22px 0 12px}
+h2{font-size:27px;margin:6px 0 12px}h3{font-size:22px}p{margin:7px 0 14px}a{color:#096656}small,.note{color:#486271;font-size:14px}
+.grid,.metrics,.controls{display:grid;gap:16px}.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.metrics{grid-template-columns:repeat(4,1fr);margin:18px 0}.controls{grid-template-columns:1.1fr 1fr 1fr auto;align-items:end}
+section,.metrics>div{background:#fffefa;border:1px solid #d0d9d2;border-radius:12px;padding:20px;min-width:0}
+.number{font-size:34px;font-variant-numeric:tabular-nums;display:block;margin:7px 0}.metrics>div:first-child{background:#124e4d;color:white}.metrics>div:first-child small{color:#e1f2ea}
+select,button{font:inherit;font-size:15px;background:white;border:1px solid #adc4be;border-radius:6px;min-height:43px;padding:8px;color:inherit;cursor:pointer}select{width:100%;max-width:100%}label{font-size:14px;min-width:0}button{background:#125c53;color:white;padding:9px 16px;border-color:#125c53}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #d9852b;outline-offset:2px}input{accent-color:#126557}
+svg{display:block;width:100%;height:auto}svg text{font:13px system-ui;fill:#435e6d}.dot{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 3px;text-align:right;border-bottom:1px solid #e3e7e3}td:first-child,th:first-child{text-align:left}td:last-child{font-weight:650;color:#105c52}
+.key{justify-content:flex-start;font-size:13px;gap:12px}i{display:inline-block;width:10px;height:10px;border-radius:10px;margin-right:5px}
+#year{width:100%;margin:12px 0}#plotNote{min-height:42px}.wide{margin-top:16px}.year{font-size:25px;font-weight:650;color:#116158}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.metrics,.controls{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}.number{font-size:28px}}
+@media(max-width:530px){.controls{grid-template-columns:1fr}section,.metrics>div{padding:13px}.metrics,.grid{gap:9px}th,td{font-size:13px}.number{font-size:25px}.metrics small{font-size:12px}.key{gap:6px}.row{gap:6px}}
+</style>
+<main>
+<header><strong>Cylinder Seal &nbsp; / &nbsp; Iraq</strong><small>National experiments &nbsp; · &nbsp; 2027–2050 &nbsp; · &nbsp; 2024 USD</small></header>
+<h1>What does progress give people?</h1>
+<p>Explore trade-offs between production, health, learning, care and people’s time. Change the priority to compare the strongest budgets for that measure.</p>
+<section>
+<div class="controls">
+<label>Compare<select id="scope"><option value="screen">Meet the earlier plan on 10 measures</option><option value="budgets">All budget combinations</option><option value="stress">Stress tests and comparisons</option></select></label>
+<label>Sort by 24-year average<select id="priority"><option value="mean_hdi">Higher conditional HDI</option><option value="mean_purchases">More purchases per person</option><option value="mean_gdp">Higher GDP per person</option><option value="mean_time">Fewer recorded hours</option><option value="mean_learning">More learning</option><option value="mean_culture">More culture and heritage</option><option value="mean_care">More care</option></select></label>
+<label>Selected case<select id="plan"></select></label>
+<button id="download">Save inputs</button>
+</div><p class="note" id="summary" aria-live="polite"></p>
+<small id="description"></small>
+</section>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="grid">
+<section>
+<div class="tag">Budget choices · period averages</div>
+<h2>Purchasing power and human development</h2>
+<div class="key"><span><i style="background:#90b3bc"></i>Other budgets</span><span><i style="background:#087966"></i>Pass the screen</span><span><i style="background:#b64b23"></i>Selected</span></div>
+<svg id="plot" viewBox="0 0 560 310" aria-label="Household purchases per person against conditional HDI for each budget"></svg>
+<p class="note" id="plotNote"></p>
+<p>Each point uses the same population and technology assumptions. Select a point or use the list above. Nearby plans can overlap.</p>
+<details><summary>What does the screen check?</summary><p>The previous technology plan sets the comparison. Average GDP and purchases per person, conditional HDI, care, learning, culture and minimum foreign cash must be at least as high. Average housing gaps, peak year-end arrears and months short on basic payments must be no higher. Time is shown separately. The screen only filters the list.</p></details>
+</section>
+<section>
+<div class="row"><h3>Life in the selected year</h3><output id="date" class="year"></output></div>
+<input type="range" min="2027" max="2050" value="2050" id="year" aria-label="Year">
+<table><thead><tr><th>Measure</th><th>Previous</th><th>Selected</th></tr></thead><tbody id="detail"></tbody></table>
+<p class="note">Hours are annual averages per adult. Service hours use equivalent conventional contact time. Paid and volunteer hours are commitments. Unpaid care at home and actual leisure remain unknown.</p>
+</section>
+</div>
+<section class="wide">
+<div class="tag">Life evaluation · survey evidence</div>
+<h2>How do people feel about their lives?</h2>
+<p>Iraq averaged <b>5.212 out of 10</b> in the 2023–2025 life evaluation reported by the <a href="https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf#page=28">World Happiness Report</a>. New surveys are needed to measure later satisfaction, purpose and emotions. No simulated budget has a happiness score.</p>
+<p class="note">The conditional HDI uses the share of a population-based public care goal reached. The public goal is 18% of estimated need. Schooling and life expectancy responses and the income proxy are illustrative. All spending and production are simulated. The investment figure is an offer against available resources.</p>
+<details><summary>Unfunded paths and reproducibility</summary><p id="failures"></p><p>Use Save inputs to obtain the selected national policy. From the repository root, run <code>python3 -B national --economy --terms iraq-terms.json</code>.</p></details>
+</section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const rows=data.rows, base=rows[0], budgets=rows.filter(r=>r.candidate);
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>'$'+fmt(n), pct=n=>fmt(100*n,1)+'%', hrs=n=>fmt(n,1), score=n=>fmt(n,3);
+const selected=()=>rows.find(r=>r.plan===$('plan').value);
+function filter(name){
+ const key=$('priority').value, mode=$('scope').value;
+ const list=rows.filter(r=>mode==='screen'?r.matches_reference:mode==='budgets'?r.candidate:!r.candidate)
+  .sort((a,b)=>(a[key]-b[key])*(key==='mean_time'?1:-1));
+ $('plan').replaceChildren(...list.map(r=>new Option(r.plan,r.plan)));
+ if(name&&list.some(r=>r.plan===name))$('plan').value=name;
+ $('summary').textContent=list.length+' cases in this view · '+budgets.length+' budgets tested. Ranking uses all 24 years. The year slider changes the annual comparison.';
+ draw()
+}
+function plot(r){
+ const xs=budgets.map(a=>a.mean_purchases),ys=budgets.map(a=>a.mean_hdi);
+ const limits=(a,step)=>[Math.floor(Math.min(...a)/step)*step,Math.ceil(Math.max(...a)/step)*step];
+ const [lo,hi]=limits(xs,2000),[bottom,top]=limits(ys,.002);
+ const x=a=>65+472*(a-lo)/(hi-lo),y=a=>252-209*(a-bottom)/(top-bottom);
+ let html='<text x="65" y="18">HDI with the full public care target</text>';
+ for(let i=0;i<=4;i++){
+  const a=lo+i*(hi-lo)/4,b=bottom+i*(top-bottom)/4;
+  html+='<path d="M65 '+y(b)+' H537" stroke="#d7e2de"/><text x="55" y="'+(y(b)+4)+'" text-anchor="end">'+score(b)+'</text><text x="'+x(a)+'" y="274" text-anchor="middle">'+fmt(a)+'</text>';
+ }
+ html+='<text x="301" y="302" text-anchor="middle">Annual household purchases per person ($)</text>';
+ for(const row of [...budgets].sort((a,b)=>(a===r?2:+a.matches_reference)-(b===r?2:+b.matches_reference))){
+  const color=row===r?'#b64b23':row.matches_reference?'#087966':'#90b3bc';
+  html+='<circle class="dot" data-id="'+rows.indexOf(row)+'" cx="'+x(row.mean_purchases)+'" cy="'+y(row.mean_hdi)+'" r="'+(row===r?7:4.5)+'" fill="'+color+'" stroke="white" stroke-width="0.8"/>';
+ }
+ $('plot').innerHTML=html;
+ const hint=v=>v.plan+' · '+money(v.mean_purchases)+' in purchases · '+fmt(v.mean_hdi,4)+' conditional HDI · '+hrs(v.mean_time)+' recorded hours';
+ $('plotNote').textContent=r.candidate?hint(r):'Stress cases are outside the budget plot. '+hint(r);
+ $('plot').onpointerover=e=>{if(e.target.dataset.id)$('plotNote').textContent=hint(rows[e.target.dataset.id])};
+ $('plot').onpointerleave=()=>$('plotNote').textContent=hint(r);
+ $('plot').onclick=e=>{if(e.target.dataset.id){$('scope').value='budgets';filter(rows[e.target.dataset.id].plan)}}
+}
+function detail(){
+ const i=+$('year').value-2027, r=selected(), a=data.years[base.plan][i], b=data.years[r.plan][i];
+ $('date').textContent=2027+i;
+ const names=[['GDP, $bn',fmt],['Purchases per person',money],['Conditional HDI',score],['All care needs met by public services',pct],['Care hours',hrs],['Learning hours',hrs],['Culture and heritage hours',hrs],['Paid work hours',hrs],['Volunteer hours',hrs],['Housing shortfall',pct],['Basic income shortfall, months',fmt],['FX at year end, $bn',fmt]];
+ $('detail').innerHTML=names.map(([label,f],j)=>'<tr><td>'+label+'</td><td>'+f(a[j])+'</td><td>'+f(b[j])+'</td></tr>').join('');
+}
+function draw(){
+ const r=selected();
+ $('description').textContent='Investment offer '+r.investment_pct+'%'+(r.later_pct===r.investment_pct?'':' → '+r.later_pct+'% after 2032')+' · Export allocation floor '+r.export_pct+'% · Care budget share '+r.care_pct+'% · Later tooling retained '+r.later_tooling_pct+'%.';
+ const stats=[['Annual purchases',money(r.mean_purchases),'per person · average'],['Conditional HDI',fmt(r.mean_hdi,4),'24-year average'],['Recorded hours',hrs(r.mean_time),'per adult · average'],['Lowest FX balance','$'+fmt(r.min_fx_bn,2)+'bn',r.short_months+' months with basic shortfalls']];
+ $('metrics').innerHTML=stats.map(([label,n,desc])=>'<div>'+label+'<strong class="number">'+n+'</strong><small>'+desc+'</small></div>').join('');
+ detail(); plot(r)
+}
+$('failures').textContent=data.failures.map(v=>v.plan+' · '+v.reason).join('. ');
+$('scope').onchange=$('priority').onchange=()=>filter();$('plan').onchange=draw;$('year').oninput=detail;
+$('download').onclick=()=>{
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data.terms[selected().plan],null,2)],{type:'application/json'}));
+ a.href=u;a.download='iraq-terms.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+};
+filter('Plan 054');
+</script></html>

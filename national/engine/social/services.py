@@ -19,7 +19,7 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail):
         paid *= 1 - p["local"] * 0.45
         # A second, costed offer can replace uncovered voluntary shifts
         # with paid work. It is still subject to staff and funding limits.
-        if p.get("paid_cover") and r["family"] in ("care", "learning"):
+        if p.get("paid_cover") and (p.get("cover_all") or r["family"] in ("care", "learning")):
             cover = voluntary * p["paid_cover"]
             paid += cover
             voluntary -= cover
@@ -80,9 +80,11 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail):
         "cash": coverage(money, demand),
         "energy": coverage(power, voltage),
         "water": coverage(a["wet"] * p["water"], water),
-        "materials": coverage(p["materials"] / a["cost"], mass),
+        # National procurement can instead price every kg on the import
+        # invoice and check it against the already settled monthly FX.
+        "materials": coverage(p["materials"] / a["cost"], mass) if p["materials"] is not None else 1,
         "volunteers": coverage(consent * 52, volunteer),
-        "staff": coverage(3 * 52, labour),
+        "staff": 1 if p.get("payroll_only") else coverage(3 * 52, labour),
     }
     scale = min(limits.values()) * p["capacity"]
     independent = p["delivery"] == "independent"

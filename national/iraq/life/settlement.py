@@ -25,6 +25,10 @@ from .ventures import Portfolio
 MONTH = 1000 / 12  # annual bn -> monthly million
 
 
+class InputShortfall(ValueError):
+    """Unfunded protected import commitments prevent the next settlement."""
+
+
 @dataclass(frozen=True)
 class Policy:
     issue_mode: str = "production"
@@ -48,6 +52,10 @@ class Policy:
     net_priority: bool = False
     task_profile: str | None = None
     local_technology: dict | None = None
+    service_plan: dict | None = None
+    tooling_retention: float = 0.6
+    spares_floor_m: float = 3000
+    later_investment_pct: float | None = None
     volunteer_hours: float | None = None
     technology_path: str = "normal"
     shortage_export_share: float | None = None
@@ -111,6 +119,15 @@ class Policy:
         from .local_technology import validate
 
         validate(self.local_technology)
+        if self.later_investment_pct is not None:
+            check(self.later_investment_pct, "post-ramp investment offer", 0, 100)
+        check(self.spares_floor_m, "foreign cash required to invite spares bids")
+        check(self.tooling_retention, "later tooling share", 0, 1)
+        if self.service_plan is not None:
+            from .services import validate_plan
+
+            require(self.local_technology, "service plan needs public staffing and procurement")
+            validate_plan(self.service_plan)
         if self.local_technology:
             require(self.task_profile and self.sourcing and self.prosperity and self.civil_hours_per_m,
                     "Iraqi technology needs active tasks, suppliers, public contracts and crews")
@@ -325,7 +342,7 @@ class Settlement:
         # Only the unencumbered opening pool backs imported parts. A machine
         # cannot be commissioned on the strength of its own forecast sales.
         room = state["fx"] + (0.92 * self.oil + 0.72 * self.legacy) * 1000
-        case["spares_available"] = not self.strict and room >= 3000
+        case["spares_available"] = not self.strict and room >= rule.spares_floor_m
         if not case["spares_available"]:
             case["ai"] = 0
             state["equipment"]["capacity"] = 0
@@ -362,6 +379,9 @@ class Settlement:
             rule["cap"] * (d.g["investment"] - self.ceiling) / 12,
             max(0, target - base) * rule["cover"],
         )
+        if self.policy.service_plan and self.policy.service_plan["fund_population"]:
+            # An order still competes for Treasury cash, payroll, utility access and FX.
+            addition = max(0, target - base)
         self.service = base + addition
         self.service_target = target
 
@@ -821,10 +841,16 @@ class Settlement:
         available = s["fx"] + exports - protected
         # Do not consume later months' input contracts on the first order.
         available -= max(0, protected - exports) * (12 - month)
-        require(available >= -1e-6, "unfunded production inputs")
-        service_order = r["services_m"] * d.p["service_import_share"]
-        service_fx = 0 if self.strict else min(service_order, max(0, available))
-        available -= service_fx
+        if available < -1e-6:
+            raise InputShortfall(
+                f"{self.case['year']}-{month:02d} needs an additional USD {-available:.3f}m "
+                "to cover protected production inputs"
+            )
+        require(available >= -1e-6, "invalid production input balance")
+        priced = rule.service_plan and rule.service_plan["order_fx"]
+        service_order = 0 if priced else r["services_m"] * d.p["service_import_share"]
+        service_room = 0 if self.strict else max(0, available)
+        service_fx = service_room if priced else min(service_order, service_room)
         payroll_cover = r["salary_m"] / max(1e-9, r["salary_m"] + r["salary_gap_m"])
         accepted = min(self.service_target, r["services_m"]) * rule.staff * payroll_cover
         accepted *= service_fx / service_order if service_order else 1
@@ -836,6 +862,10 @@ class Settlement:
         )
         if self.production:
             direct = self.contracts.deliver(self, physics, r, direct, service_fx)
+            if priced:
+                service_order = r["contract_bid_fx_m"]
+                service_fx = r["contract_fx_m"]
+        available -= service_fx
         public = (
             r["services_m"]
             + r["salary_m"]
@@ -987,6 +1017,9 @@ class Settlement:
         # target rates is unchanged. Actual orders still need cash and plant.
         if rule.front_load and self.t <= 6:
             rate = mix(rate, mix(0.139, p.invest / 100, 3.5 / 6), rule.front_load["advance"])
+
+        if self.t > 6 and rule.later_investment_pct is not None:
+            rate = rule.later_investment_pct / 100
 
         def investment_target(output):
             return max(0, (rate * output - capital) / (1 - rate * (1 - kit)))

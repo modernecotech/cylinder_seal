@@ -120,11 +120,13 @@ footer{padding-top:24px}
 <article id="development">
 <div class="tag">Human development · conditional scenarios</div>
 <div class="flex"><h2>What can the next generation expect?</h2>
-<button data-growth="humanDevelopment">Eight-year rollout</button>
+<button data-growth="careInvestment">Plan 054</button>
+<button data-growth="serviceCosts">Fund service inputs</button>
+<button data-growth="humanDevelopment">Earlier rollout</button>
 <button data-growth="immediateDevelopment">Immediate rollout</button>
 <button data-growth="slowerDevelopment">Slower automation</button>
 <button data-growth="familyIncome">Earlier family plan</button></div>
-<p class="sub">UNDP reports Iraq’s 2025 HDI at 0.696. The comparison below tests a 0.800 goal. These illustrations depend on simulated service delivery. The eight-year rollout raises the share of the equipment gap ordered each year from ⅛ to 100%. The slower case also changes technical performance and costs.</p>
+<p class="sub">UNDP reports Iraq’s 2025 HDI at 0.696. The comparison below tests a 0.800 goal. These illustrations depend on simulated service delivery. Plan 054 phases in equipment tenders over eight years and offers up to 60% of the service budget for care. The slower case also changes technical performance and costs.</p>
 <div id="developmentRows">
 <div class="grid split">
 <div><h3>Health, education and income</h3>
@@ -132,6 +134,12 @@ footer{padding-top:24px}
 <div><strong id="incomeOnly"></strong><small>Only income changes</small></div></div>
 <dl id="humanIndicators"></dl></div>
 <div><h3>Iraqi technology accounts</h3><dl id="localTechnology"></dl></div></div>
+<section class="split">
+<h3>Time, care and life satisfaction</h3>
+<p class="sub">The World Happiness Report puts Iraq’s 2023–2025 life evaluation at 5.212 out of 10. Future scores require surveys. The figures below describe access and time commitments.</p>
+<div class="grid split"><dl id="serviceNeed"></dl><dl id="personalTime"></dl></div>
+<p class="sub split">Public care targets 18% of estimated need before the budget is applied. The alternative HDI uses progress against that target. Service hours measure equivalent contact at conventional delivery rates. Paid and voluntary hours exclude unpaid care at home.</p>
+</section>
 <p class="sub split">The income proxy scales Iraq’s 2025 GNI per person with real output per resident after recorded foreign income flows. HDI stops rewarding income above 75,000 international dollars. This scoring rule never limits output or digital IQD. Health and education gains assume that operating sites and completed services improve outcomes. No delivery survey verifies this response.</p>
 </div>
 <p id="noDevelopment" class="sub split">This earlier case has no detailed public service contracts. Select a comparison above to calculate conditional HDI.</p>
@@ -429,6 +437,20 @@ function drawDevelopment(r){
   ["Care / learning orders delivered",pct(r.care_delivery)+" / "+pct(r.learning_delivery)],
   ["Operational new schools / clinics",fmt(r.open_schools)+" / "+fmt(r.open_clinics)]
  ]);
+ list("serviceNeed",[
+  ["Public care delivered / target, h per adult",fmt(r.care_provided_h,1)+" / "+fmt(r.care_target_h,1)],
+  ["Share of public care target",pct(r.care_target_share)],
+  ["Share of all estimated care needs",pct(r.care_need_share)],
+  ["HDI using the public care target",fmt(r.hdi_care_target,3)],
+  ["Housing shortfall / households",pct(r.housing_gap_share)]
+ ]);
+ list("personalTime",[
+  ["Paid work, h per adult this year",fmt(r.paid_h_per_adult,1)],
+  ["Voluntary service, h per adult",fmt(r.voluntary_h_per_adult,1)],
+  ["Learning delivered, h per adult",fmt(r.learning_provided_h,1)],
+  ["Culture and heritage, h per adult",fmt(r.cultural_provided_h,1)],
+  ["Civic services, h per adult",fmt(r.civic_provided_h,1)]
+ ]);
  list("localTechnology",[
   ["AI and software equipment",bn(r.ai_capital_bn)],
   ["Robotics and powered equipment",bn(r.robotics_capital_bn)],
@@ -556,7 +578,7 @@ function draw(){
  const exposure=r.nominal_purchases_bn?r.issue_stock_m/(1000*r.nominal_purchases_bn):null;
  $("pressure").textContent="Annual flows and closing balances in trillions of IQD. "+(exposure===null?"":"Outstanding issue equals "+fmt(exposure,2)+" times annual nominal purchases. ")+(replay||fiscal?"This replay keeps prices fixed and does not trace subsequent holders.":"Payroll reuse and repeat spending transfer existing IQD. They do not create or retire it. Price changes and savings behaviour remain illustrative.");
  if(replay||fiscal) $("holders").innerHTML="<div><dt>Holder tracking is off for this comparison.</dt></div>";
- $("rules").innerHTML=[["humanDevelopment","Iraqi AI and robotics"],["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
+ $("rules").innerHTML=[["careInvestment","Technology and care"],["humanDevelopment","Iraqi AI and robotics"],["familyIncome","Family income"],["domesticAllowance","Competitive investment"],["transition","100,000 IQD orders"],["living","Cost of living"],["prior","Exclude new sales from investment plans"],["fixed","Fixed replay"],["flatprices","No price response"],["noreturn","No redemption"],["treasury","Treasury"],["limited","25% supply ceiling"],["drawdown","Spend savings from 2040"],["stress","Withdrawals and tight supply"]].map(([key,label])=>{
  const x=read(key),on=key===choice.value;
  return '<tr class="'+(on?'selected':'')+'"><td><button data-rule="'+key+'" aria-pressed="'+on+'">'+label+'</button></td><td>'+fmt(x.guarantee_iqd+x.family_iqd)+'</td><td>'+fmt(x.real_credit_iqd+x.real_family_iqd)+'</td><td>'+pct(x.inflation)+'</td><td>'+usd(x.annual_household_use_per_resident_usd)+'</td><td>'+tq(x.issue_stock_m)+'</td><td>'+pct(x.covered)+'</td></tr>'
  }).join("");

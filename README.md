@@ -5,9 +5,9 @@ Cylinder Seal
 
 Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent life even if fewer paid jobs are available. A young person should be able to study, start a business, make music or care for a relative. And a country that can afford to restore a marsh or support a laboratory should be able to do so even when nobody can charge for the benefits.
 
-**Iraqi AI and robotics should give people more time and a better life.** Both national readers now open on [Iraqi AI, robotics and human development](#iraqi-ai-robotics-and-human-development). The test tracks who builds, runs and repairs the machines, how much paid work remains and whether families get care, education and purchasing power. The proposed social goal is a **Human Development Index of 0.800** alongside secure living costs without wages.
+**Iraqi technology should improve everyday life.** Both national readers open on [Plan 054](#which-plan-improves-everyday-life), one of four budgets that improve several measures of living standards while protecting the previous plan’s minimum foreign cash balance. In 2050 it delivers **$53,234 of annual household purchases per person**, more than doubles public care from 26.8 to 56.2 equivalent hours per adult and supports **9.85 million IQD per month for four residents** at opening prices, including additional delivery-backed purchases. It also takes about 38 more hours of paid and voluntary work per adult that year.
 
-In an ambitious 2050 simulation, Iraqi teams manage **92% of installed task capacity**. Annual household purchases reach **$45,927 per person** at 2024 prices. The conditional HDI reaches **0.824** if operating schools, clinics and delivered services improve outcomes as assumed. With only income changing it reaches **0.776**. The plan scales up equipment orders over eight years. Even this assumes rapid adoption. A less capable mix of machines delivers slightly more care and learning alongside considerably more human work.
+**How would Iraqis evaluate their lives?** The simulation tracks care, education, community services, time commitments and the ability to meet living costs without earnings. A conditional Human Development Index of **0.855** exceeds the proposed 0.800 goal. Real life satisfaction requires survey evidence. [Download the interactive budget comparison](docs/iraq-wellbeing.html) and open the saved HTML locally to explore **168 budget combinations**. [Read the review](docs/iraq-wellbeing.md) for the assumptions, stress tests and unresolved risks.
 
 **Shared prosperity remains the reference budget.** The proposal brings factory orders forward, pays residents a share of current earnings and funds work on nature, science, technology and culture. Iraq keeps trading internationally. We judge the transition by how people live along the way and what they leave to the next generation. The annual industrial budgets below use the original 14% resident share as a reference.
 
@@ -917,13 +917,39 @@ The first four figures are **annual household purchases per person in dollars**.
 
 <!-- end shared -->
 
+## Which plan improves everyday life?
+
+**Plan 054** phases in a 48% investment offer, keeps the domestic tooling allocation after 2035, sets the export investment floor at 15% after the early programme and offers up to 60% of the service budget for care. Iraqi suppliers can bid for additional materials. Public employers can offer paid shifts when volunteers are unavailable. The simulation charges the actual labour, materials and foreign inputs each month. The [previous technology plan](#iraqi-ai-robotics-and-human-development) remains available.
+
+<!-- begin wellbeing -->
+
+| 2050 case | GDP $bn | Purchases per person $ | Conditional HDI | Care needs met % | Learning h | Culture h | Paid + volunteer h | Minimum FX $bn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous technology plan | 8,184 | 45,927 | 0.820 | 8.1 | 3.13 | 4.77 | 99.8 | 14.47 |
+| Service contracts at cost | 8,107 | 45,499 | 0.850 | 13.9 | 5.03 | 8.08 | 132.8 | 31.40 |
+| Plan 052 | 8,625 | 53,232 | 0.851 | 13.9 | 5.03 | 8.08 | 136.1 | 14.56 |
+| Plan 054 | 8,626 | 53,234 | 0.855 | 16.9 | 4.18 | 6.59 | 137.6 | 14.67 |
+| After ramp 80-15-60 | 25,359 | 112,772 | 0.855 | 16.9 | 4.18 | 6.58 | 274.4 | 2.87 |
+| After ramp 100-15-60 | 21,064 | 83,676 | 0.855 | 16.9 | 4.17 | 6.57 | 327.6 | 2.62 |
+| 054 · Slower automation | 3,870 | 21,612 | 0.855 | 16.4 | 4.06 | 6.34 | 354.6 | 11.78 |
+
+<!-- end wellbeing -->
+
+The hour columns are annual averages per adult. Learning and culture count equivalent contact hours. Recorded work combines paid hours and voluntary public shifts. The FX column gives the lowest monthly balance over the entire transition. The two “After ramp” cases raise the investment offer after 2032 to 80% or 100%, with the same 15% export floor and 60% care allocation. In these experiments the larger offer leaves families with less to spend.
+
+**The denominator matters.** The previous plan fulfilled 64.8% of funded care orders but met only 8.1% of estimated care needs. Plan 054 fulfils the funded orders, meeting 16.9% of all estimated needs. The table uses an HDI sensitivity that measures care against the full public goal of 18% of estimated need. Its health and education responses are assumptions.
+
+**Four plans meet the comparison criteria.** Plan 052 delivers more learning and culture. Plan 054 delivers more care and a higher conditional HDI. Both leave 48 early months of basic payment shortfalls. The [World Happiness Report](https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf#page=28) puts Iraq’s 2023–2025 life evaluation at 5.212 out of 10. Only new surveys can tell us whether people actually feel better off.
+
+[Explore the budgets](docs/iraq-wellbeing.html) · [All comparisons](docs/data/iraq-wellbeing.csv) · [Annual records](docs/data/iraq-wellbeing-years.csv) · [Unfunded commitments](docs/data/iraq-wellbeing-infeasible.csv) · [Decisions and limitations](docs/iraq-wellbeing.md)
+
 ## Iraqi AI, robotics and human development
 
-**Can Iraq gain time as well as income?** The featured plan pays Iraqi teams to design, integrate and maintain equipment, brings forward school and clinic bids and lets public employers offer some saved hours to care and learning. Every order still competes for crews, power, available parts and funding. The [review of the assumptions](docs/iraq-human-development.md) explains which limits changed and where rapid deployment could fail.
+**Can Iraq gain time as well as income?** The earlier technology plan pays Iraqi teams to design, integrate and maintain equipment, brings forward school and clinic bids and lets public employers offer some saved hours to care and learning. Every order still competes for crews, power, available parts and funding. The [review of the assumptions](docs/iraq-human-development.md) explains which limits changed and where rapid deployment could fail.
 
 ![Conditional HDI with income growth alone, half the assumed social improvements and the full assumed response](docs/diagrams/iraq-human-development.svg)
 
-[UNDP reports Iraq’s 2025 HDI at 0.696](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf#page=3). The scenarios below use the same population path and constant 2024 dollars. Paid work is measured in full-time equivalents of 1,600 hours each. Care delivery weights orders by the time they would take without automation. The rows vary several assumptions relative to the earlier family plan. The individual tests change one policy or set of settings relative to the featured plan.
+[UNDP reports Iraq’s 2025 HDI at 0.696](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf#page=3). The scenarios below use the same population path and constant 2024 dollars. Paid work is measured in full-time equivalents of 1,600 hours each. Care delivery weights orders by the time they would take without automation. The rows vary several assumptions relative to the earlier family plan. The individual tests change one policy or set of settings relative to the earlier technology plan.
 
 <!-- begin human-development -->
 
@@ -944,11 +970,11 @@ The first four figures are **annual household purchases per person in dollars**.
 
 <!-- end human-development -->
 
-**What reaches families?** In the featured plan, basic orders fall short in 48 months. Current claims clear from 2031 and the backlog clears in 2040. In 2050, four residents at the national average receive **7.87 million IQD per month at opening prices** for basic and additional purchases. The additional amount depends on deliveries. A separate variable return comes from already paid local support contracts.
+**What reaches families?** In the earlier technology plan, basic orders fall short in 48 months. Current claims clear from 2031 and the backlog clears in 2040. In 2050, four residents at the national average receive **7.87 million IQD per month at opening prices** for basic and additional purchases. The additional amount depends on deliveries. A separate variable return comes from already paid local support contracts.
 
 **What stays in Iraq?** Of $10.79bn in 2050 AI and robotics purchases, **$9.33bn** goes to Iraqi supply, equivalent to **12.13 trillion IQD** at the accounting rate. The remaining **$1.46bn** requires FX. Support adds $0.42bn of imports. Under a chip and software disruption, annual purchases per person fall to $31,830 with Iraqi control and $15,708 without it. The model assumes Iraq acquires software rights and skills, with continuing reliance on specialist parts.
 
-**Which limits mattered?** Raising the automation allocation from 45% to 65% of eligible expansion funds barely changes purchases. Removing the option to reassign paid hours cuts care delivery to 12.7%. Even the featured case leaves over a third of care orders unfilled. Opening full tenders immediately cuts paid work from 8.72m to 1.18m full-time equivalents between 2027 and 2028. With an eight-year rollout, paid work is 8.73m in 2028 and 2.20m by 2032. The transition still requires evidence on installation, training and acceptance.
+**Which limits mattered?** Raising the automation allocation from 45% to 65% of eligible expansion funds barely changes purchases. Removing the option to reassign paid hours cuts care delivery to 12.7%. Even the earlier technology case leaves over a third of care orders unfilled. Opening full tenders immediately cuts paid work from 8.72m to 1.18m full-time equivalents between 2027 and 2028. With an eight-year rollout, paid work is 8.73m in 2028 and 2.20m by 2032. The transition still requires evidence on installation, training and acceptance.
 
 [36 policy comparisons](docs/data/iraq-guardrails.csv) · [Yearly technology, service, FX and household accounts](docs/data/iraq-human-development.csv) · [Twelve task ledgers](docs/data/iraq-technology.csv) · [HDI calculations and delivery plan](docs/iraq-human-development.md)
 
@@ -1509,7 +1535,7 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Both readers start on **Iraqi AI, robotics and human development**. Select **Full equipment tenders from year one** to isolate speed, or **Same plan with slower automation** to change cost and performance as well. Select **Higher resident payment** or the earlier investment plan with matched saving behaviour to compare purchasing power. Run `python3 -B national --economy` for the **Shared prosperity** reference, or add `--terms FILE` with the selected terms downloaded from the reader. Choose **National automation** to isolate the earlier technology experiment. Scroll to household orders to see the ten spending categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
+Open `national/output/iraq/index.html`. Both readers start on **Plan 054 · Iraqi technology, care and living standards**. Compare **Services at actual input cost** and **Iraqi AI, robotics and human development**. Compare the latter with **Full equipment tenders from year one** to isolate speed, or **Same plan with slower automation** to change cost and performance as well. Select **Higher resident payment** or the earlier investment plan with matched saving behaviour to compare purchasing power. Run `python3 -B national --economy` for the **Shared prosperity** reference, or add `--terms FILE` with the selected terms downloaded from the reader. Choose **National automation** to isolate the earlier technology experiment. Scroll to household orders to see the ten spending categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
 
 Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Competition** to change the domestic allowance, compare market conditions and inspect investment decisions. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 

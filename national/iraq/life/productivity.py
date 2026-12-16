@@ -242,7 +242,7 @@ class Production:
         _, works, _ = book.policy.allocation(
             book.p, y["year"], fsum(book.issuer.real_short) > 1e-9
         )
-        tooling = book.p.tooling * (1 if book.t <= 9 else 0.6)
+        tooling = book.p.tooling * (1 if book.t <= 9 else book.policy.tooling_retention)
         share = works / 100 * (1 - tooling / 100)
         joint = request * fraction if share else 0
         remaining_for_sites = max(0, available - grid * unit["cash_m"] * fraction)

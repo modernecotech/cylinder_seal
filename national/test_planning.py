@@ -427,7 +427,7 @@ class InvestmentTiming(TestCase):
     def test_invalid_capital_parameters(self):
         rule = self.inputs["policy"]
         for field, value in (("advance", 1.1), ("works_years", 1.5), ("through", 2026),
-                             ("goods_share", -0.01), ("task_pct", 111), ("export_pct", 100)):
+                             ("goods_share", -0.01), ("task_pct", 111), ("export_pct", 101)):
             with self.assertRaises(ValueError):
                 Policy(**(rule | {"front_load": rule["front_load"] | {field: value}}))
         with self.assertRaises(ValueError):

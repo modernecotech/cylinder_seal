@@ -3,7 +3,7 @@
 from math import fsum, log
 from .catalogue import OPEN, WORKS, N, check
 from .local_technology import DATA
-from .services import contracts
+from .services import care_need, contracts
 
 IRAQ, GOALS = DATA["iraq"], DATA["goals"]
 SITES = {r["id"]: r["quantity"] for r in WORKS if r["id"] in ("schools", "campuses", "clinics", "beds")}
@@ -30,6 +30,30 @@ def delivery(lines, family):
     return min(1, volume("delivered") / ordered) if ordered else 0
 
 
+def opportunities(y, programme, lines):
+    """Output in equivalent service hours, distinct from people's recorded time."""
+    reference = {r["id"]: r["paid_h"] + r["volunteer_h"] for r, _ in contracts()[1]}
+    adults = float(programme["working_age"]) + float(programme["older"])
+    need = care_need(float(programme["children"]), adults) * 52
+    target = need * contracts()[0]["care"]
+
+    def hours(*families):
+        return fsum(reference[r["activity"]] * float(r["delivered"])
+                    for r in lines if r["family"] in families) / adults
+
+    care = hours("care")
+    paid = float(programme["employment"]) * 1600 / adults
+    voluntary = float(y["contract_voluntary_h"]) / adults
+    return dict(
+        care_need_h=need, care_target_h=target, care_provided_h=care,
+        care_need_share=care / need, care_target_share=care / target,
+        learning_provided_h=hours("learning"), cultural_provided_h=hours("culture", "heritage"),
+        civic_provided_h=hours("civic"), paid_h_per_adult=paid,
+        voluntary_h_per_adult=voluntary, recorded_h_per_adult=paid + voluntary,
+        housing_gap_share=float(y["remaining_gap"]) / (float(y["households_m"]) * 1e6),
+    )
+
+
 def indicators(y, programme, services, previous, *, effect=1):
     """A conditional progress test. None of these values enters population, GDP or credit."""
     check(effect, "outcome response", 0, 1)
@@ -51,7 +75,12 @@ def indicators(y, programme, services, previous, *, effect=1):
     def reach(first, second):
         return min(1, *(value("open_" + site) / SITES[site] for site in (first, second)))
 
+    conditions = opportunities(y, programme, services)
     health = reach("clinics", "beds") * min(readiness, care)
+    # A smaller order book must not count as better care. The second
+    # calculation uses the full demographic target before affordability.
+    health_target = reach("clinics", "beds") * min(readiness, conditions["care_target_share"])
+    target_progress = last("target_progress") + last("target_health_delivery") / N
     education = reach("schools", "campuses") * min(readiness, learning)
     # Progress is earned a year later. A three-year lag makes adult
     # attainment slower than school access. None is an estimated elasticity.
@@ -65,7 +94,12 @@ def indicators(y, programme, services, previous, *, effect=1):
 
     levels = scenario(effect)
     scores = indices(**levels, gni_ppp=income)
+    target_life = IRAQ["life_years"] + (GOALS["life_years"] - IRAQ["life_years"]) * target_progress * effect
+    target_levels = levels | dict(life_years=target_life)
+    target_hdi = indices(**target_levels, gni_ppp=income)["hdi"]
     return dict(
+        **conditions, target_health_delivery=health_target, target_progress=target_progress,
+        life_years_target=target_life, hdi_care_target=target_hdi,
         care_delivery=care, learning_delivery=learning, health_delivery=health,
         education_delivery=education, prior_education=last("education_delivery"),
         education_two_years_ago=last("prior_education"),

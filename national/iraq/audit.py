@@ -505,15 +505,17 @@ def verify_allocation(row, annual, settings, policy, months=None):
         export = max(export, early["export_pct"])
     if policy.get("service_push"):
         export = max(export, policy["service_push"]["export_pct"])
-    if early and months is not None:
+    if (early or policy.get("later_investment_pct") is not None) and months is not None:
         year = int(row["year"])
         ramp = min(6, year - 2026)
-        if year <= 2032:
+        if early and year <= 2032:
             ramp += (3.5 - ramp) * early["advance"]
         rate = (13.9 + (settings.invest - 13.9) * ramp / 6) / 100
+        if year > 2032 and policy.get("later_investment_pct") is not None:
+            rate = policy["later_investment_pct"] / 100
         for month in months:
             equal("timed investment rate", _number(month, "investment_rate"), rate)
-        task_pct = max(settings.robot, early["task_pct"]) if year <= early["through"] else settings.robot
+        task_pct = max(settings.robot, early["task_pct"]) if early and year <= early["through"] else settings.robot
         budget = _number(row, "investment_bn") - sum(
             float(row.get(k + "_bn") or 0)
             for k in ("qualification", "renewal_paid", "industrial_order", "programme_capital",
@@ -539,7 +541,7 @@ def verify_allocation(row, annual, settings, policy, months=None):
         if bid < 0 or not 0 <= fill <= 1 or paid > _number(row, "programmes_bn") + 1e-7:
             raise ValueError("Unfunded infrastructure orders")
         equal("paid infrastructure", paid, bid * fill)
-        ratio = settings.tooling / 100 * (1 if int(row["year"]) <= 2035 else 0.6)
+        ratio = settings.tooling / 100 * (1 if int(row["year"]) <= 2035 else policy.get("tooling_retention", 0.6))
         equal("uncommitted domestic tooling", _number(row, "tooling_bn"), (home - paid) * ratio)
     if exports > (exports + home - paid) * export / 100 + 1e-7:
         raise ValueError("Export projects exceed allocated funds")
@@ -958,6 +960,9 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         within(_number(r, "imports_m"), _number(r, "cost_m"), "unfunded service imports")
     for m in history:
         equal("service benefit", _number(m, "direct_service_m"), _number(m, "contract_cost_m"))
+        within(_number(m, "contract_material_fx_m"), _number(m, "contract_fx_m"), "unpaid materials")
+        within(_number(m, "contract_fx_m"), _number(m, "service_imports_m"), "unpaid service FX")
+    equal("paid service materials", total(services, "material_t"), total(history, "contract_material_t"))
     for line, month, year, factor in (
         ("cost_m", "cost_m", "cost_bn", 1000),
         ("imports_m", "fx_m", "fx_bn", 1000),
@@ -985,6 +990,13 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
 
     for name, val in indicators(y, programme, services, previous).items():
         equal("development " + name, n(name), val)
+    plan = policy.get("service_plan")
+    if plan and plan["order_fx"]:
+        for m in months:
+            equal("settled service import", _number(m, "contract_fx_m"),
+                  _number(m, "service_imports_m") - _number(m, "partnership_foreign_m"))
+            if _number(m, "contract_fx_m") > _number(m, "contract_bid_fx_m") + 1e-6:
+                raise ValueError("Service FX exceeds staffed offer")
     equal("task investment", n("ai_capital_bn") + n("robotics_capital_bn"), n("task_capital_bn"))
     equal("equipment content", n("equipment_iraqi_bn") + n("equipment_fx_bn"), n("task_capital_bn"))
     equal("task upkeep", total("upkeep_m"), n("task_service_bn"))
@@ -1137,13 +1149,13 @@ def audit(folder):
     compact = json.loads(
         page.split('<script id="totals" type="application/json">', 1)[1].split("</script>", 1)[0]
     )
-    from .life import development_terms
+    from .life import care_terms
     from .life.publish import FEATURED
 
     featured = compact["cases"][FEATURED].copy()
     featured.pop("label")
-    if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != development_terms():
-        raise ValueError("Reader and human development plan differ")
+    if compact.get("featured_case") != FEATURED or dict(population="fall1", **featured) != care_terms():
+        raise ValueError("Reader and care investment plan differ")
     if compact.get("default_case") != DEFAULT_CASE:
         raise ValueError("Wrong opening economic case")
     opening_terms = compact["cases"][DEFAULT_CASE].copy()
@@ -1526,7 +1538,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         extra = n("sales_investment_m")
         kit = n("machinery_share")
         rate = n("investment_rate")
-        if not (0 < kit < 1 and 0 <= rate < 1):
+        if not (0 < kit < 1 and 0 <= rate <= 1):
             raise ValueError("Invalid capital terms")
         equal("machinery on new sales", n("sales_machinery_m"), extra * kit)
         if (

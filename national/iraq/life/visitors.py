@@ -42,7 +42,7 @@ def validate(rule):
     for key in ("visitor_share", "product_share", "occupancy", "demand_factor", "response"):
         check(rule[key], key, 0, 1)
     require(rule["visitor_share"] + rule["product_share"] <= 1, "overlapping export offers")
-    check(rule["export_pct"], "export offer", 0, 75)
+    check(rule["export_pct"], "export offer", 0, 100)
     check(rule["channel_pct"], "international distribution", 0, 200)
     check(rule["build_years"], "travel construction lag", 1, 24, integer=True)
     check(rule["people_per_room"], "guests per room", 1)

@@ -69,6 +69,27 @@ def competitive_terms(*, allowance_pct=None):
     return terms
 
 
+def care_terms():
+    """One candidate from the multi-objective search, available in both readers."""
+    terms = wellbeing_terms()
+    terms["changes"]["invest"] = 48
+    terms["policy"]["service_plan"]["care_share"] = 0.60
+    terms["policy"]["service_push"]["export_pct"] = 15
+    terms["policy"]["tooling_retention"] = 1
+    return terms
+
+
+def wellbeing_terms():
+    """Buy the inputs that can be paid for and ask for services as population grows."""
+    terms = development_terms()
+    terms["policy"]["spares_floor_m"] = 0
+    terms["policy"]["service_plan"] = dict(
+        order_fx=True, fund_population=True, capacity=1, materials_kg=None,
+        payroll_only=True, care_share=0.5, cover_all=True,
+    )
+    return terms
+
+
 def development_terms():
     """Iraqi-owned technology, public service capacity and delivery-backed family income."""
     from .local_technology import DATA

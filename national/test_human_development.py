@@ -8,7 +8,7 @@ from iraq.audit import verify_development
 from iraq.life import development_terms, family_terms, replay
 from iraq.life.catalogue import settings
 from iraq.life.human import IRAQ, SITES, indicators, indices
-from iraq.life.publish import FEATURED, OPTIONS, TESTS
+from iraq.life.publish import OPTIONS, TESTS
 from iraq.life.settlement import Policy
 
 
@@ -116,8 +116,8 @@ class HumanOutcomes(TestCase):
             self.assertAlmostEqual(final[0]["technology_return_iqd"], h["technology_return_iqd"])
 
     def test_reviewed_controls_and_reference_path(self):
-        self.assertEqual(self.terms["policy"], OPTIONS[FEATURED]["policy"])
-        self.assertEqual(self.terms["changes"], TESTS[FEATURED][1])
+        self.assertEqual(self.terms["policy"], OPTIONS["humanDevelopment"]["policy"])
+        self.assertEqual(self.terms["changes"], TESTS["humanDevelopment"][1])
         self.assertNotIn("local_technology", family_terms()["policy"])
         settings(changes={"invest": 50, "robot": 65, "eff": 8})
         for bad in ({"invest": 101}, {"robot": -1}, {"eff": float("inf")}):

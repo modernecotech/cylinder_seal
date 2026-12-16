@@ -11,17 +11,21 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Both readers open on **Iraqi AI, robotics and human development**. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
+Open `national/output/iraq/index.html`. Both readers open on **Plan 054 · Iraqi technology, care and living standards**. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
 
-Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 86 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
+Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 88 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 
 Open `national/output/iraq/create.html` to explore **What Iraq can create next**. [Follow three teams](VENTURES.md) from local demand to overseas orders, new products and open research. Compare the household outcome with no pilots, no reinvestment, no renewals or no customers.
+
+## Which budget improves everyday life?
+
+[Open the interactive comparison](../docs/iraq-wellbeing.html) locally. Sort 168 alternatives across 24 years, inspect any year against the earlier technology plan and download the inputs to rerun it with `--economy --terms`. The [policy review](../docs/iraq-wellbeing.md) covers FX, time, paid and voluntary services, material orders and the gap between care delivery and care need. Use `from iraq.life import care_terms, replay` and `replay(**care_terms())` from this directory for the featured case.
 
 ## Iraqi AI, robotics and human development
 
 Compare **Same plan with slower automation** and **Family income from additional Iraqi deliveries**. Select 2028 and compare **Full equipment tenders from year one** with the eight-year rollout to isolate timing. Inspect service delivery and local operating rights through 2050. The [policy review](../docs/iraq-human-development.md) separates actual orders, simulated service delivery and assumed changes in human outcomes. The [inputs](iraq/life/data/development.json) include the UNDP observation, targets and local procurement terms. Run `python3 -B scripts/human_development.py --check` from the repository root to verify 36 comparisons, annual accounts, the task register, the figure and the front-page table.
 
-From `national/`, run the featured policy directly in Python.
+From `national/`, run the earlier technology policy directly in Python.
 
 ```python
 from iraq.life import development_terms, replay

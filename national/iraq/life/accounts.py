@@ -397,7 +397,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 travel_investment_bn=travel["investment_bn"],
                 travel_rooms=fsum(r["open_rooms"] for r in settlement.visitors.current),
             )
-        tooling = (room - export) * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
+        retention = settlement.policy.tooling_retention if live else 0.6
+        tooling = (room - export) * p.tooling / 100 * (1 if t <= 9 else retention) if t else 0
         assets, works = places.step(
             t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority,
             network=network,

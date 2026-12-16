@@ -384,8 +384,8 @@
     },
     "exportFund": {
       "label": "Expansion funds available to exports · %",
-      "min": 10,
-      "max": 75,
+      "min": 0,
+      "max": 100,
       "step": 1
     },
     "open": {
@@ -450,7 +450,7 @@
     "tooling": {
       "label": "Supplier share of domestic expansion · %",
       "min": 0,
-      "max": 65,
+      "max": 100,
       "step": 5
     },
     "orders": {

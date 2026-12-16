@@ -7,6 +7,19 @@ from math import fsum
 from engine.social import catalogue, policy, services
 from engine.social.economy import mean
 from inputs.transition import require
+from .catalogue import check
+
+
+def validate_plan(plan):
+    switches = {"fund_population", "cover_all", "payroll_only", "order_fx"}
+    require(isinstance(plan, dict) and plan.keys() == switches | {"capacity", "materials_kg", "care_share"},
+            "service plan terms")
+    for key in switches:
+        require(type(plan[key]) is bool, "service switch " + key)
+    for key in ("capacity", "care_share"):
+        check(plan[key], key, 0, 1)
+    if plan["materials_kg"] is not None:
+        check(plan["materials_kg"], "annual service materials per adult")
 
 
 @lru_cache
@@ -21,6 +34,11 @@ def contracts():
     return p, policy.bundle(p, book)
 
 
+def care_need(children, adults):
+    """Weekly hours per adult before limiting public provision to a share of need."""
+    return mean([6, 20, 5, 4]) * (0.75 + 0.5 * (children / adults)) * contracts()[0]["formation"]
+
+
 class PublicServices:
     def __init__(self):
         self.p, self.lines = contracts()
@@ -30,13 +48,17 @@ class PublicServices:
         self.year = book.case["year"]
         ages = book.data.p["national"]["cohorts"][self.year]["ages"]
         self.adults = sum(ages[1:]) / 1e6
-        dependents = ages[0] / (self.adults * 1e6)
-        self.needs = mean([6, 20, 5, 4]) * (0.75 + 0.5 * dependents) * self.p["formation"]
+        self.needs = care_need(ages[0], self.adults * 1e6)
         self.by_id = {r["id"]: Counter() for r, _ in self.lines}
 
     def deliver(self, book, physics, row, accessible, fx):
         """Annualise each month's funded offer per adult for the service engine."""
         p = self.p
+        plan = book.policy.service_plan
+        if plan:
+            p = p | dict(capacity=plan["capacity"], materials=plan["materials_kg"],
+                         payroll_only=plan["payroll_only"], care_budget=plan["care_share"],
+                         cover_all=plan["cover_all"])
         tech = book.production
         factor = self.adults / 12
         price = accessible / factor
@@ -71,12 +93,17 @@ class PublicServices:
         available = paid_pool * tech.public * strategy["public_redeployment"] if strategy else 0
         labour = baseline + available
         local = order["cost"] - order["imports"]
-        scale = min(
-            1,
-            services.coverage(fx, order["imports"] * factor),
-            services.coverage(max(0, row["services_m"] - fx), local * factor),
-            services.coverage(labour, order["work"] * 52 * factor * 1e6),
-        )
+        staffed = services.coverage(labour, order["work"] * 52 * factor * 1e6)
+        if plan and plan["order_fx"]:
+            # Ask for just the imports in the staffed offer. The entire order
+            # already fits the accessible domestic and foreign budget together.
+            row["contract_bid_fx_m"] = order["imports"] * factor * staffed
+            scale = min(staffed, services.coverage(fx, order["imports"] * factor))
+        else:
+            scale = min(
+                staffed, services.coverage(fx, order["imports"] * factor),
+                services.coverage(max(0, row["services_m"] - fx), local * factor),
+            )
         actual = factor * scale
         for line in order["lines"]:
             totals = self.by_id[line["id"]]
@@ -103,10 +130,13 @@ class PublicServices:
             contract_voluntary_h=order["voluntary"] * 52 * actual * 1e6,
             contract_gwh=order["energy"] * actual,
             contract_mm3=order["water"] * actual,
+            contract_material_t=order["materials"] * actual * 1000,
+            contract_material_fx_m=order["materials"] * actual * 0.30 * a["cost"],
         )
         require(
             row["contract_cost_m"] <= accessible + 1e-6
             and row["contract_fx_m"] <= fx + 1e-6
+            and row["contract_material_fx_m"] <= row["contract_fx_m"] + 1e-6
             and row["contract_paid_h"] <= labour + 1e-5
             and row["contract_gwh"] <= physics["essential_gwh"] + 1e-6,
             "service delivery exceeds public commitments",
