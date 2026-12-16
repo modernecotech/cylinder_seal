@@ -3,6 +3,7 @@
 from collections import defaultdict
 from math import inf
 from .catalogue import PRODUCTS, FORMATS, check, mix, N
+from .visitors import CHANNELS, TRAVEL, allocate
 
 
 def progress(t):
@@ -49,12 +50,13 @@ def market(p, s, t, lead, previous, support, signal):
         * eligible(p, s)
     )
     physical = {
-        "visitors": p.visitor * 1.5,
+        "visitors": s.get("visitor_limit_bn", p.visitor * 1.5),
         "patients": p.medical * 6.5 * p.access if year >= 2035 else 0,
         "food": p.food * 4,
     }.get(s.get("limit"), inf)
     usable = pool if reach and physical > 0 else 0
-    channels = support * p.channel / 100
+    channels = support * s.get("channel_pct", p.channel) / 100
+    effective_channels = mix(support * p.channel / 100, channels, s.get("response", 1))
     service = support * p.service / 100
     terms = support * p.terms / 100 if s["terms"] else 0
     effective = ratio / (1 - p.reaction / 100)
@@ -66,8 +68,8 @@ def market(p, s, t, lead, previous, support, signal):
     ) * (0.35 + 0.65 * competitive)
     repeat = min(previous * loyalty, usable, physical)
     contested = (usable - repeat) * p.contest / 100
-    reached = contested * min(1, reach * s["reach"] * signal * (1 + 1.75 * channels * effect))
-    bid = reached * min(1, 0.6 + effect * (0.12 * service + 0.08 * channels))
+    reached = contested * min(1, reach * s["reach"] * signal * (1 + 1.75 * effective_channels * effect))
+    bid = reached * min(1, 0.6 + effect * (0.12 * service + 0.08 * effective_channels))
     win = (
         max(0, min(0.85, 0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1 - effective)))
         * competitive
@@ -171,7 +173,8 @@ def imported_share(product):
 
 def support_cost(p, product):
     return (
-        0.012 * p.channel + 0.008 * p.service + (0.002 * p.terms if product["terms"] else 0)
+        0.012 * product.get("channel_pct", p.channel)
+        + 0.008 * p.service + (0.002 * p.terms if product["terms"] else 0)
     ) / 100
 
 
@@ -185,12 +188,25 @@ class Trade:
     def __init__(self, p, proposals):
         self.p = p
         self.products = register(proposals)
+        self.visitors = None
         self.level = {k: s["initial"] for k, s in self.products.items()}
         self.previous = defaultdict(float)
         self.queue = defaultdict(float)
         self.signals = defaultdict(lambda: 1.0)
         for f in FORMATS:
             self.signals[f["parent"]] -= f["share"]
+
+    def enable_visitors(self, portfolio):
+        self.visitors = portfolio
+        # A private quote keeps the common product catalogue unchanged across runs.
+        self.products[TRAVEL] = self.products[TRAVEL] | dict(
+            capital=portfolio.capital, visitor_limit_bn=portfolio.max_bn,
+        )
+        for name in (TRAVEL, *CHANNELS):
+            self.products[name] = self.products[name] | dict(
+                channel_pct=max(self.p.channel, portfolio.rule["channel_pct"]),
+                response=portfolio.rule["response"],
+            )
 
     def sell(self, t, available, trial, factory_limit):
         p = self.p
@@ -211,6 +227,8 @@ class Trade:
             level = self.level[k]
             m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k])
             requested[k] = min(level, m["demand_bn"])
+            if self.visitors and k == TRAVEL:
+                requested[k], m["repeat_bn"] = self.visitors.book(m, level, self.visit_factor)
             flows[k] = m
         combined = sum(v for k, v in requested.items() if self.products[k].get("factory"))
         share = min(1, factory_limit / combined) if combined else 1
@@ -245,8 +263,10 @@ class Trade:
         for k, s in self.products.items():
             v = flows[k]
             prior, capacity, forecast = v["sold_bn"], self.level[k], 0
+            travel = self.visitors and k == TRAVEL
+            lag = self.visitors.rule["build_years"] if travel else p.lag
             if t and eligible(p, s) and t + 2026 >= s.get("discovery", 2027):
-                for j in range(1, p.lag + 1):
+                for j in range(1, lag + 1):
                     capacity += self.queue[k, t + j]
                     prospect = market(
                         p,
@@ -258,6 +278,8 @@ class Trade:
                         self.signals[k],
                     )
                     forecast = prospect["demand_bn"]
+                    if travel:
+                        forecast *= self.visit_factor
                     prior = min(forecast, capacity)
             asks[k] = max(0, forecast - capacity) * s["capital"]
             score[k] = (
@@ -297,11 +319,14 @@ class Trade:
                         paid[k] += part
                         allocation -= part
                         left -= part
+            if self.visitors:
+                left = allocate(self.visitors.rule, asks, paid, left)
             for k in ranked:
-                part = min(left, asks[k] - paid[k])
+                part = min(left, max(0, asks[k] - paid[k]))
                 paid[k] += part
                 left -= part
         for k, value in paid.items():
             flows[k]["investment_bn"] = value
-            self.queue[k, t + p.lag] += value / self.products[k]["capital"]
+            lag = self.visitors.rule["build_years"] if self.visitors and k == TRAVEL else p.lag
+            self.queue[k, t + lag] += value / self.products[k]["capital"]
         return limit

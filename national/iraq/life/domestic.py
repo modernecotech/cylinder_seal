@@ -249,13 +249,15 @@ def participation(
                 )
             )
 
-    visits = flows["Tourism & hospitality"]["sold_bn"]
+    travel = flows["Tourism & hospitality"]
+    visits = travel["sold_bn"]
+    trips = travel.get("visitor_trips_m", visits / 1.5)
     trials = []
     for f in FORMATS:
         capacity = assets[f["site"]]["operational"] * f["slots"] / 1e6
         people = demo["residents_m"] * f["local"]
         home = min(capacity, people * p.attend / 100)
-        guest = min(capacity - home, visits / 1.5 * f["trips"])
+        guest = min(capacity - home, trips * f["trips"])
         trials.append((f, capacity, people, home, guest))
     bill = sum(home * f["price"] / 1000 for f, _, _, home, _ in trials)
     guest_bill = sum(guest * f["visitor"] / 1000 for f, _, _, _, guest in trials)

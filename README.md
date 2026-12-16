@@ -9,7 +9,9 @@ Cylinder Seal tests an idea for Iraq. A family should be able to afford a decent
 
 **What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
 
-[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+
+**What could a broader service economy deliver?** The [visitor and export programme](#iraqi-products-and-visitor-routes) tests food, fashion, heritage, digital products and nine ways to visit Iraq. With earlier investment, the gradual programme reaches **11.65 million trips and $8.98bn in travel sales in 2050**. Most of the improvement in household purchases comes from opening up investment across the export economy. A larger tourism build brings visitors sooner but displaces other exports.
 
 **Iraqi suppliers are the default for new machinery orders.** The national simulation combines domestic manufacturing, automation and early foreign credit. Existing launch contracts still buy equipment abroad. As Iraqi factories build up their skills and tooling, they take on more of the next orders.
 
@@ -460,6 +462,46 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 - **Freight.** Start with short connections from farms to cold rooms, then onward to inland terminals. Put maintenance yards at Umm Qasr and Mosul. Require signed volumes in both directions and compare the whole journey with direct trucking, including handling, delays and spoilage. The regional estimates cover about **2,984 km of road starts and 750 route km of rail starts** across the period. The last planned sections in this run fall due in 2050. Check for overlap with the [World Bank's separate 1,047 km railway modernisation project](https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth) before tender. Its financing is outside this plan.
 - **Solar made in Iraq.** Start with frames, cable harnesses, enclosures, installation and servicing. Use the Wasit tooling budget from 2031 to laminate modules from purchased cells and test insulation, heat, dust and degradation. Qualify Anbar glass and Iraqi inverter assemblies on field performance. Keep cells and power electronics on the import list until local alternatives pass. The 2028 Nineveh proposal represents about **15.10 MW**. Compare metered output with daytime loads and price grid backup or storage for night shifts. [UNDP describes a local solar installation business in Al-Baaj](https://www.undp.org/iraq/stories/lighting-way-displacement-empowerment).
 - **Desalination made in Iraq.** Compare leak repair and reuse with new coastal capacity. Have Iraqi firms build civil works, pipework and tanks, integrate reverse osmosis units, then qualify Maysan pump assemblies. Budget foreign membranes, instruments and specialist recovery equipment. For the 2028 Basra proposal, start with **3.40m m³** of model capacity. At 90% availability, 15% distribution loss and 4.5 kWh per m³ produced, about **2.34m m³** could reach users and the plant would need **13.78 GWh** before additional constraints. Verify intake, brine disposal, power, tariffs and household water access before replication. [Water assumptions](national/iraq/design.json) · [UNICEF's Basra water programme](https://www.unicef.org/iraq/reports/provision-clean-drinking-water-population-basra-city)
+
+### Iraqi products and visitor routes
+
+**Sell Iraqi products abroad and give people more reasons to visit.** A Mosul designer can take sample orders from retailers, host visitors in a working studio and sell garments abroad. A museum can commission a digital exhibition and license it to schools. A date processor can supply Iraqi cafés and sell ingredients to overseas bakeries. The [operating plan](docs/iraq-visitor-economy.md) describes ten export markets, the buyers to approach and how to verify reorders.
+
+The nine itineraries cover pilgrimage, archaeology, architecture and crafts, food and fashion, marsh ecology, family holidays in the mountains, diaspora visits, live events and business or study. Visitors need rooms, reliable transfers, water, power, waste services, accessible sites, guides and reservations. The model pays for these before selling a stay. It reserves peak access for residents, limits bookings by destination and counts a package with included tickets as one FX receipt.
+
+![Annual trips on the new visitor routes and household purchases per person under seven export policies in 2050](docs/diagrams/iraq-visitor-economy.svg)
+
+**Read the comparison.** Export capital covers all exporters over 2027–35. Other columns show 2050. Values are billions of constant 2024 dollars unless marked. Trips count only the new non-resident itineraries. The original investment ranking funds no rooms on those routes. Existing visitors, medical travel and other programme stays remain separate. Product sales cover ten entire categories, including food, fashion, books, music, screen productions and games. Selected net FX includes travel and deducts foreign operating inputs and selling costs. Capital imports and domestic bills still have to be paid.
+
+<!-- begin visitor-strategies -->
+
+| Calendar | Strategy | Export capital to 2035 | Trips m | Product sales | Selected net FX | All non-crude exports | GDP | Purchases per person $ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier investment | Original schedule | 89.87 | 0 | 176.30 | 157.93 | 856.43 | 3,170 | 14,525 |
+| Earlier investment | Original budget with priority | 91.01 | 13.09 | 195.77 | 179.93 | 701.19 | 2,704 | 12,868 |
+| Earlier investment | Wider export budget | 141.97 | 1.08 | 383.90 | 341.46 | 1,647.87 | 5,145 | 21,230 |
+| Earlier investment | Distribution only | 142.15 | 1.08 | 462.26 | 404.89 | 1,677.25 | 5,202 | 21,413 |
+| Earlier investment | Travel priority only | 142.07 | 11.67 | 455.37 | 406.27 | 1,665.57 | 5,176 | 21,335 |
+| Earlier investment | Gradual routes | 142.05 | 11.65 | 466.29 | 416.01 | 1,662.72 | 5,168 | 21,301 |
+| Earlier investment | Routes and products | 141.40 | 12.18 | 492.56 | 440.71 | 1,630.79 | 5,075 | 20,954 |
+| Current investment | Original schedule | 70.72 | 0 | 142.12 | 127.34 | 812.35 | 3,040 | 14,063 |
+| Current investment | Same factory space | 70.72 | 0 | 142.12 | 127.34 | 812.35 | 3,040 | 14,063 |
+| Current investment | Original budget with priority | 70.54 | 13.09 | 180.24 | 166.39 | 648.11 | 2,550 | 12,321 |
+| Current investment | Wider export budget | 123.75 | 0.42 | 384.96 | 342.02 | 1,615.26 | 5,058 | 20,921 |
+| Current investment | Distribution only | 123.88 | 0.42 | 447.68 | 392.28 | 1,644.11 | 5,114 | 21,104 |
+| Current investment | Travel priority only | 123.78 | 11.10 | 430.66 | 385.48 | 1,630.92 | 5,088 | 21,027 |
+| Current investment | Gradual routes | 123.73 | 11.07 | 453.08 | 404.81 | 1,628.42 | 5,078 | 20,986 |
+| Current investment | Routes and products | 122.76 | 12.36 | 497.65 | 445.29 | 1,608.36 | 5,016 | 20,760 |
+
+<!-- end visitor-strategies -->
+
+**Start with distribution and a gradual build.** Test overseas distribution alongside the first visitor facilities. The wider budget offers exporters at least 18% of remaining expansion funds, retaining the earlier calendar’s 35% through 2031. On that calendar, giving travel a first offer of 2% and the ten products 5% of export funds left after the manufacturing offer produces **$21,301** in annual household purchases per person. That is **$71 more** than the wider budget alone and **$112 less** than distribution alone. The gradual programme adds **10.57 million annual trips** compared with distribution alone. The domestic payment rule stays the same.
+
+**Pay for the opening years.** From 2027 to 2035, the gradual programme spends **3.81tn digital IQD locally and $1.83bn abroad** on the visitor facilities alone. The first rooms open in 2030. Raising the offers to 12% for travel and 28% for products raises that early visitor bill to **15.65tn IQD and $5.95bn**. Both schedules eventually order about **$30.18bn** of visitor facilities. The larger programme delivers **188.27 million trips through 2050**, against **101.19 million** on the gradual schedule. It retains **$54bn more travel FX** over those years, while **total national net export FX falls by $360bn** as other projects lose investment. Both repay the national equipment loans in full.
+
+**Test the assumptions before expanding.** The gradual case requires 211,109 new rooms operating by 2050. That is more than twice the 85,308 guest rooms in [Iraq's 2023 accommodation survey, table 8](https://www.cosit.gov.iq/documents/trade/tourism/%D9%85%D8%B3%D8%AD%20%D8%A7%D9%84%D9%81%D9%86%D8%A7%D8%AF%D9%8223.pdf#page=23). The simulation assumes extraordinary overseas demand and automation. With slower automation, 2050 purchases fall to **$7,573 per person**. If extra distribution costs win no additional customers, purchases fall below the wider budget alone. Verify repeat sales, occupancy, resident access, water supply and conservation limits before committing the next sites.
+
+[Operating plan and stress tests](docs/iraq-visitor-economy.md) · [Annual route bills](docs/data/iraq-visitor-routes.csv) · [Product sales and foreign expenses](docs/data/iraq-product-markets.csv) · [Annual results for all 33 cases](docs/data/iraq-service-comparison.csv)
 
 ### Tertiary industry in Iraq and abroad
 
@@ -1349,7 +1391,7 @@ python3 -B national --audit
 
 Open `national/output/iraq/index.html`. Both readers start on **Shared prosperity**. Select **Higher resident payment** or the earlier investment plan with matched saving behaviour to compare purchasing power. Run `python3 -B national --economy` for this case alone. Choose **National automation** to isolate the earlier technology experiment. Scroll to household orders to see the ten spending categories. Compare real deliveries, shortages, investment and the effect of households spending savings.
 
-Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
+Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 
 Run `python3 -B scripts/resident_demand.py` to regenerate the nine resident payment and overseas investment comparisons. Add `--check` to verify the tables and annual CSV.
 

@@ -13,7 +13,7 @@ from finance import treasury
 from inputs.transition import require
 from .accounts import START_USE, USE_IMPORTS, trajectory
 from .catalogue import DESIGN, N, OPEN, check, mix
-from . import external, free_city, outward, prosperity, sourcing
+from . import external, free_city, outward, prosperity, sourcing, visitors
 from .claims import Claims
 from .circulation import Circulation
 from .benefits import ExportPool, FoodLines
@@ -50,6 +50,7 @@ class Policy:
     civil_hours_per_m: float | None = None
     utility_bids: bool = False
     front_load: dict | None = None
+    service_push: dict | None = None
     preopening_priority: float | None = None
     choice_iqd: int = 20000
     imports: str = "transition"
@@ -92,6 +93,8 @@ class Policy:
             export = self.shortage_export_share
         if self.front_load and year <= self.front_load["through"]:
             export = max(export, self.front_load["export_pct"])
+        if self.service_push:
+            export = max(export, self.service_push["export_pct"])
         plan = self.works_plan
         if plan and year >= plan["from_year"]:
             works = plan["shortage_share" if shortage else "fulfilled_share"]
@@ -103,6 +106,9 @@ class Policy:
         free_city.validate(self.free_city)
         sourcing.validate(self.sourcing)
         prosperity.validate(self.prosperity)
+        visitors.validate(self.service_push)
+        if self.service_push:
+            require(self.net_priority and self.task_profile, "services need ranked bids and staffed capacity")
         outward.validate(self.outward)
         if self.outward:
             require(
@@ -234,6 +240,7 @@ class Settlement:
         self.knowledge = set()
         self.claims = Claims()
         self.pool = ExportPool()
+        self.visitors = None
         self.lines = FoodLines()
         self.production = None
         if policy.task_profile:
@@ -433,6 +440,8 @@ class Settlement:
             v["inputs_bn"] = delivered * imported_share(trade.products[k])
             v["net_bn"] = v["sold_bn"] - v["inputs_bn"] - v["fees_bn"]
             trade.previous[k] = v["sold_bn"]
+        if self.visitors:
+            self.visitors.settle(flows[visitors.TRAVEL])
         self.programme_exports = (self.f["visitor_exports"] + self.f["digital_exports"]) / 12
         self.exports = (self.legacy + fsum(v["sold_bn"] for v in flows.values())) * MONTH
         self.inputs = (0.28 * self.legacy + fsum(v["inputs_bn"] for v in flows.values())) * MONTH

@@ -1,7 +1,7 @@
 """Publish demographic sensitivities under matched national conditions."""
 
 import json
-from . import DEFAULT_CASE, coupled, default_terms, early_terms, PROGRAMME_FIELDS
+from . import DEFAULT_CASE, coupled, default_terms, early_terms, service_terms, PROGRAMME_FIELDS
 from .catalogue import DESIGN, WORKS, FORMATS, PRODUCTS, ATLAS, PATHS, settings
 from .resources import LINKS
 from .external import CREDIT_FIELDS, HOME_FLOWS
@@ -55,9 +55,11 @@ PROCUREMENT = {
 }
 OPENING = default_terms()
 EARLY = early_terms()
+SERVICES = service_terms()
 SHARED = {
     DEFAULT_CASE: ("Shared prosperity", OPENING["policy"]),
     "frontLoad": ("Earlier infrastructure, factories and automation", EARLY["policy"]),
+    "servicePush": ("Iraqi products, culture and visitor routes", SERVICES["policy"]),
     "residualWorks": (
         "Earlier allocation · construction after grid orders",
         OPENING["policy"] | dict(civil_hours_per_m=None, utility_bids=False),
@@ -76,7 +78,9 @@ SHARED = {
         OPENING["policy"] | dict(savings_rate=0),
     ),
 }
-SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {"frontLoad": EARLY["changes"]}
+SHARED_INPUTS = {key: OPENING["changes"] for key in SHARED} | {
+    "frontLoad": EARLY["changes"], "servicePush": SERVICES["changes"]
+}
 AUTOMATION = {
     **{key: (name, OPENING["automation"], policy) for key, (name, policy) in SHARED.items()},
     **{

@@ -447,6 +447,8 @@ def verify_allocation(row, annual, settings, policy, months=None):
     early = policy.get("front_load")
     if early and int(row["year"]) <= early["through"]:
         export = max(export, early["export_pct"])
+    if policy.get("service_push"):
+        export = max(export, policy["service_push"]["export_pct"])
     if early and months is not None:
         year = int(row["year"])
         ramp = min(6, year - 2026)
@@ -751,6 +753,57 @@ def verify_external(y, months, terms, prior, *, outward=None):
         )
     for field in CREDIT_STOCKS:
         equal(field, _number(y, field + "_bn"), float(months[-1].get(field + "_m", 0)) / 1000)
+
+
+def verify_visitors(years, records, portfolio):
+    """Reconstruct room openings and reconcile route bills to the one travel account."""
+    from math import fsum
+    from .life.visitors import ROUTES, TRAVEL
+
+    if len(records) != len(years) * len(ROUTES):
+        raise ValueError("Missing visitor routes")
+    live, previous, starts = defaultdict(float), defaultdict(float), defaultdict(float)
+    for i, (y, _, flows, _, activities, *_) in enumerate(years):
+        rows = records[i * len(ROUTES):(i + 1) * len(ROUTES)]
+        travel = flows[TRAVEL]
+        for key, field in (("sales_bn", "sold_bn"), ("capital_bn", "investment_bn"),
+                           ("repeat_bn", "repeat_bn")):
+            equal("travel " + key, fsum(r[key] for r in rows), travel[field])
+        equal("travel rooms", fsum(r["open_rooms"] for r in rows), y["travel_rooms"])
+        equal("travel trips", fsum(r["trips"] for r in rows) / 1e6, y["travel_trips_m"])
+        guest = fsum(v["visitor_bn"] for v in activities.values())
+        if guest > travel["sold_bn"] * 0.12 + 1e-7:
+            raise ValueError("Bundled tickets exceed visitor receipts")
+        coverage = y["renewal_paid_bn"] / y["upkeep_bn"] if y["upkeep_bn"] else 1
+        for r, route in zip(rows, ROUTES, strict=True):
+            name, year = route.name, y["year"]
+            if (r["year"], r["route"]) != (year, name):
+                raise ValueError("Misdated visitor route")
+            live[name] += starts[year, name]
+            equal("room commissioning", live[name], r["open_rooms"])
+            live[name] *= 1 - 0.05 * (1 - coverage)
+            equal("construction date", r["due_year"], year + portfolio.rule["build_years"])
+            starts[r["due_year"], name] += r["room_starts"]
+            equal("room order", r["room_starts"] * route.room_usd * portfolio.rule["cost_factor"],
+                  r["rooms_bn"] * 1e9)
+            equal("visitor facilities", r["capital_bn"], fsum(
+                r[k + "_bn"] for k in portfolio.costs[name]
+            ))
+            equal("guest nights", r["guest_nights"], r["trips"] * route.nights)
+            slots = r["open_rooms"] * portfolio.nights_per_room / route.nights
+            equal("visitor slots", slots, r["available_trips"])
+            bookings = r["peak_bookings"] + r["other_bookings"]
+            if min(
+                portfolio.limits[name] - slots,
+                r["requested_trips"] - bookings, portfolio.limits[name] - bookings,
+                slots * portfolio.peak * (1 - portfolio.reserved) - r["peak_bookings"],
+                slots * (1 - portfolio.peak) - r["other_bookings"],
+                bookings - r["trips"], r["trips"] * route.price / 1e9 - r["sales_bn"],
+                previous[name] - r["repeat_bn"], r["sales_bn"] - r["repeat_bn"],
+                r["sales_bn"], r["capital_bn"], r["trips"],
+            ) < -1e-6:
+                raise ValueError("Unfunded travel or repeat sale")
+            previous[name] = r["sales_bn"]
 
 
 def verify_productivity(y, history, tasks, services, previous, prior_tasks):

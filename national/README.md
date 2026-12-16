@@ -21,7 +21,9 @@ Open `national/output/iraq/create.html` to explore **What Iraq can create next**
 
 Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.
 
-To verify the schedules, run `python3 -B scripts/industrial_plan.py --check` and run `python3 -B -m unittest test_planning` from `national/`. With Playwright and Chromium installed, run `node scripts/check_industrial_plan.cjs` from the root for the interactive views.
+Open **Visitor economy** in the same reader for the [tourism and export programme](../docs/iraq-visitor-economy.md). Choose a year, a route or a product. The two investment offers use the earlier construction calendar. The [full set of comparisons](../docs/data/iraq-service-comparison.csv) includes the current calendar and adverse conditions. The larger investment offer is also available as **Iraqi products, culture and visitor routes** in the national comparison. Its [assumptions](iraq/life/data/visitor_economy.json) cover destination limits, costs, selling effort and investment priority.
+
+To verify the schedules, run `python3 -B scripts/industrial_plan.py --check` and run `python3 -B -m unittest test_planning test_visitors` from `national/`. With Playwright and Chromium installed, run `node scripts/check_industrial_plan.cjs` from the root for the interactive views.
 
 Open **Shared prosperity** in the annual reader to change the comparison and select a year. The [staged resident payment](PROSPERITY.md#how-the-staged-case-works) tests a rise from 14% to 35%, repeat orders for local services and the point at which Iraqi suppliers could invest abroad. [Compare nine runs by year](../docs/data/iraq-resident-demand.csv) or run `python3 -B scripts/resident_demand.py --check` to verify the results.
 

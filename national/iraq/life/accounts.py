@@ -242,6 +242,15 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if live:
             oil = settlement.oil
             legacy = settlement.legacy
+            if settlement.policy.service_push:
+                from .visitors import Visitors
+
+                if t == 1:
+                    settlement.visitors = Visitors(
+                        settlement.policy.service_push, settlement.data.p, p.visitor
+                    )
+                    trade.enable_visitors(settlement.visitors)
+                trade.visit_factor = settlement.case["visitors"] * trade.visitors.rule["demand_factor"]
         if live and settlement.portfolio:
             for item in trade.products.values():
                 if item.get("source"):
@@ -362,6 +371,17 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             goods_share=early["goods_share"] if early else 0,
         )
         home = room - export + reserved
+        if live and settlement.visitors:
+            from .visitors import TRAVEL
+
+            travel = flows[TRAVEL]
+            settlement.visitors.record(y["year"], travel)
+            y.update(
+                travel_trips_m=travel["visitor_trips_m"],
+                travel_sales_bn=travel["sold_bn"],
+                travel_investment_bn=travel["investment_bn"],
+                travel_rooms=fsum(r["open_rooms"] for r in settlement.visitors.current),
+            )
         tooling = (room - export) * p.tooling / 100 * (1 if t <= 9 else 0.6) if t else 0
         assets, works = places.step(
             t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority,

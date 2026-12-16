@@ -47,6 +47,16 @@ def early_terms():
     return terms
 
 
+def service_terms(*, early=True):
+    """Use the same catalogues and household rights on either construction calendar."""
+    from .visitors import DATA
+
+    terms = early_terms() if early else default_terms()
+    terms["changes"]["outputPerMetre"] = investment_schedule()["outputPerMetre"]
+    terms["policy"]["service_push"] = DATA["policy"].copy()
+    return terms
+
+
 # Only match values with common definitions. Programme money is in USD
 # millions and follows the existing settlement conventions.
 PROGRAMME_FIELDS = """population children working_age older workforce employment
@@ -123,7 +133,7 @@ def coupled(
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
-        if book.policy.front_load:
+        if book.policy.front_load or book.policy.service_push:
             from iraq.audit import verify_allocation
 
             verify_allocation(y, annual, p, terms, months)
@@ -150,6 +160,11 @@ def coupled(
             before.get("retail_index", 1),
         )
         fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
+    if book.visitors:
+        from iraq.audit import verify_visitors
+
+        verify_visitors(book.years[1:], book.visitors.records, book.visitors)
+        result["visitor_routes"] = book.visitors.records
     if book.production:
         from iraq.audit import verify_productivity
 

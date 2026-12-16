@@ -1,0 +1,43 @@
+{
+  "policy": {
+    "export_pct": 18,
+    "visitor_share": 0.12,
+    "product_share": 0.28,
+    "channel_pct": 180,
+    "response": 1,
+    "build_years": 3,
+    "occupancy": 0.65,
+    "people_per_room": 1.6,
+    "cost_factor": 1,
+    "demand_factor": 1
+  },
+  "products": [
+    ["Branded packaged food", "Food", "Babil and Basra date pastes, syrups and gift packs", "Test shelf life with Gulf grocers and diaspora bakeries. Scale on repeat wholesale orders."],
+    ["International retail & franchises", "Food and retail", "Iraqi bakery counters and restaurant formats", "License menus, service standards and training to operators abroad. Count royalties separately from shipments."],
+    ["Clothing & footwear", "Clothing", "Mosul tailoring and formalwear, Hilla sportswear", "Offer sample runs to regional retailers. Reorder against sell-through after returns."],
+    ["Jewellery, craft & luxury products", "Craft", "Artisan metalwork, woven accessories and contemporary designs", "Place small collections with museum shops. Verify provenance, creator consent and reorders."],
+    ["Books, publishing & information", "Heritage", "Multilingual archaeological guides, archive editions and school kits", "Sell classroom and museum licences abroad. Require rights clearance and renewals."],
+    ["Film, animation & television", "Screen", "Original historical drama, animation and documentaries", "Test subtitled pilots with overseas distributors. Verify paid territories and rights windows."],
+    ["Music, visual arts & performance", "Performance", "Iraqi music catalogues and touring productions", "Work with festivals and streaming distributors. Reconcile artist royalties to settlement statements."],
+    ["Games & interactive media", "Digital", "Original games and interactive heritage exhibitions", "Publish translated demos. Track paid retention, platform charges and museum subscriptions."],
+    ["International sport & live events", "Events", "League formats, broadcast rights and event production", "Sell rights abroad. Exclude tickets bundled with a visitor itinerary."],
+    ["Hospitality management exports", "Hospitality", "Hotel training, itinerary systems and remote operations", "Win management contracts with overseas hotels. Check renewal fees separately from room receipts."]
+  ],
+  "routes": [
+    ["Pilgrimage", "Najaf and Karbala", "Accessible lodgings, station transfers, shaded queues and multilingual hosts", 22, 4, 115, 52000, 0.70, 6000000],
+    ["Archaeology", "Ur, Uruk and Babylon", "Timed entry, conservator-led routes, replicas and interpretation centres", 13, 5, 215, 85000, 0.48, 1200000],
+    ["Architecture and crafts", "Mosul and Erbil", "Courtyard stays, artisan studios and guided neighbourhood walks", 10, 4, 185, 76000, 0.46, 1400000],
+    ["Food and fashion", "Baghdad and Babil", "Market kitchens, tailoring workshops and date farm tours", 9, 4, 190, 70000, 0.38, 1600000],
+    ["Marsh ecology", "Chibayish and the southern marshes", "Small boats, local naturalists, waste return and seasonal closures", 4, 3, 185, 62000, 0.62, 120000],
+    ["Mountain and family holidays", "Duhok and Sulaymaniyah", "Family rooms, trail shuttles, accessible recreation and rescue provision", 12, 6, 145, 68000, 0.64, 2300000],
+    ["Diaspora visits", "Baghdad, Basra and regional towns", "Family apartments, rail transfers and genealogy workshops", 9, 8, 105, 61000, 0.56, 2400000],
+    ["Music, sport and festivals", "Basra and Baghdad", "Performance spaces, event trains, ticketing and late transport", 9, 3, 240, 82000, 0.72, 1200000],
+    ["Business and learning", "Baghdad, Erbil and Basra", "Exhibition halls, interpreting, studio visits and conference hotels", 12, 4, 290, 108000, 0.34, 2000000]
+  ],
+  "per_annual_trip_usd": {
+    "transfers": 240,
+    "water_waste_power": 180,
+    "sites_and_access": 260,
+    "training_and_booking": 120
+  }
+}

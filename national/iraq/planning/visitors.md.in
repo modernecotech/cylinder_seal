@@ -1,0 +1,78 @@
+# Iraqi products and visitor routes, 2027–2050
+
+A family visiting Mosul could book a courtyard room, join a workshop and buy a garment. One package covers the stay and included activities. A subsequent clothing order shipped to the family's home abroad is a separate sale. An overseas museum can buy an interactive exhibition even when its customers never travel. The model allows all three kinds of business. It does not assume that a visit produces a later export.
+
+[Compare the strategies](../README.md#iraqi-products-and-visitor-routes) · [Annual results for every case](data/iraq-service-comparison.csv) · [Nine visitor routes](data/iraq-visitor-routes.csv) · [Export businesses](data/iraq-product-markets.csv)
+
+## What to commission
+
+| Period | Overseas customers and products | Facilities and services in Iraq | Test before the next commitment |
+| --- | --- | --- | --- |
+| 2027–29 | Offer small orders to overseas grocers, cultural distributors, publishers and fashion buyers. Test original digital products with paid pilots. | Survey routes, consult hosts and custodians, tender rooms, station and airport transfers, accessible toilets, waste collection and utility connections. Train local hosts and guides. | Check signed orders, creator rights, water supply, safe access, local agreements and actual construction bills. No new visitor income before the rooms open. |
+| 2030–32 | Sell itineraries through specialist operators. Offer multilingual booking, accessible routes and off-season prices. | Commission only paid facilities. Start timed heritage entry, family transfers, local kitchens, craft visits and small groups in sensitive areas. | Reconcile non-resident payments with occupied nights and cancellations. Check resident access and peak queues separately. |
+| 2033–35 | Use verified repeat orders to decide which retailers, festivals, game stores and educational distributors to retain. | Connect regional operators, train maintenance teams and test transfers between rail, airports and markets. | Compare retained FX after inputs and selling fees with maintenance and staffing bills. Close routes when conservation or water conditions require it. |
+| 2036–40 | Test licensed menus, touring productions, museum software and publishing in additional languages. | Expand working routes, schedule festivals outside the busiest weeks and reuse venues for residents. | Require repeat sales and independently verified service quality. Compare household purchases and housing delays before expanding. |
+| 2041–50 | Renew profitable contracts and retire offers losing customers. | Fund replacements, renew accessibility and train the next generation of local providers. | Test slower automation and weak overseas sales. Review actual ecological limits before adding capacity. |
+
+## What it costs to bring visitors to Iraq
+
+Each period adds up payments and visits across the years shown. In billions of constant 2024 dollars unless marked, **travel IQD plus travel capital FX** pays for **rooms plus other facilities**. The latter include transfers, access, utilities, training and reservations. Product investment covers the other ten markets. Travel net FX deducts foreign operating costs and fees. It excludes the capital bill.
+
+$programme
+
+A room paid for in 2048 opens in 2051, outside the comparison. Spending near the end of the period can therefore have little effect on trips through 2050. Some of the larger programme's benefit comes from earlier visits. Compare cumulative trips as well as the final year.
+
+## The national trade-off
+
+The earlier calendar lets us compare cumulative outcomes from 2027 through 2050. Closing loan debt and paid work in millions of full-time equivalents are measured in 2050. Money is in billions of constant 2024 dollars. The equipment facility finances the national factory launch. Loan draws below cover the whole economy. They are not a dedicated hotel loan.
+
+$cumulative
+
+Both targeted builds order about the same total travel capital. The larger one opens much sooner. It generates more travel receipts over the period, while competition for investment reduces net export earnings across Iraq. The two strategies also give different priorities to the ten product markets, so this comparison alone cannot isolate the effect of earlier openings. Compare **Distribution only** with **Travel priority only** for a change confined to the initial travel allocation.
+
+## A gradual build
+
+The schedules below use **Gradual routes** on the earlier construction calendar. The route and product files also include the larger **Routes and products** case. The capital columns cover all eleven markets including the travel package. The capital already appears in national investment. Amounts are billions of constant 2024 dollars unless marked. IQD uses 1,300 per dollar for comparison. The foreign equipment line still funds the separate factory launch programme.
+
+$budget
+
+Room starts are proposed equivalents. The three-year construction queue delays earnings. Net FX here deducts foreign operating inputs and overseas selling fees on the eleven markets. It excludes capital imports and domestic costs. It is neither profit nor cash available for distribution.
+
+## Where visitors could go
+
+$itinerary
+
+These are travel proposals and illustrative carrying limits. No site has granted access or confirmed a quota. For scale, Iraq's [2023 accommodation survey, table 8](https://www.cosit.gov.iq/documents/trade/tourism/%D9%85%D8%B3%D8%AD%20%D8%A7%D9%84%D9%81%D9%86%D8%A7%D8%AF%D9%8223.pdf#page=23) counts **85,308 guest rooms** and **20,460,734 overnight stays** across all surveyed guests. Its scope differs from new non-resident packages. The simulation takes no free rooms from that stock. The proposed build is highly ambitious against that comparison.
+
+[UNESCO's Erbil Citadel programme](https://www.unesco.org/en/articles/unesco-launches-new-initiative-revitalize-erbil-citadel-world-heritage-site) includes artisan training and heritage management. [UNESCO's assessment of the Ahwar](https://whc.unesco.org/en/decisions/7295) calls for managed visitation and conservation. The proposed marsh and archaeology routes require independent access, water and conservation decisions. The economic model cannot certify a safe visitor count.
+
+## What Iraq could sell overseas
+
+$products
+
+Each row is an existing national product category. The examples describe offers that could win customers. The model cannot identify the share of the entire publishing, retail or other category attributable specifically to Iraqi heritage. Goods compete for workshop space. Services compete for customers and paid capacity. A foreign sale carries its own input and distribution costs.
+
+**Market scale is the main commercial uncertainty.** For perspective, [UN Trade and Development reports](https://unctad.org/system/files/non-official-document/tsce-we2024_Presentation_Bokor_en.pdf#page=13) world exports of creative services of 1.4 trillion dollars and creative goods of 713 billion dollars in 2022. The categories, years and price bases differ. The large results for a single country here would require extraordinary market penetration. Before expanding, replace the hypothetical customer pools with sales by territory, rights agreed, repeat orders and actual costs of winning a customer.
+
+## How the comparisons work
+
+- **Original schedule** uses the unmodified national case. Its general tourism line wins no dedicated investment under the original ranking. Existing programme nights, medical travel and legacy receipts stay outside the new trip counts. A zero never means Iraq has no tourists.
+- **Same factory space** adds the commissioned workshop constraint of 2,500 dollars of annual output per usable square metre to the current calendar. All the new cases use this constraint. The earlier calendar already includes it.
+- **Wider export budget** offers export projects at least 18% of remaining expansion after priority work. Earlier investment already offers 35% through 2031. Cash, household priorities, upkeep, industry, technology and construction still constrain what gets paid. This case uses the same physical travel model as the targeted strategies. All eligible projects compete on expected net foreign earnings per dollar of investment.
+- **Distribution only** keeps that rule and raises foreign distribution and customer search from 130% to 180% of the standard package for these markets. The model charges the higher fixed support and new-customer fees. More reach can improve bids. It guarantees no orders.
+- **Travel priority only** adds a 2% first offer to visitor routes after the manufacturing pass, keeping the same distribution effort. Comparing it with **Distribution only** isolates the change in travel funding. Comparing it with **Gradual routes** tests what a further offer to products does.
+- **Gradual routes** offers travel 2% and ten product categories 5% of the remaining export allocation after the early manufacturing pass. **Routes and products** offers 12% and 28%. Both keep the distribution effort. Product bids share their first offer in proportion to qualified unfunded requests. Unused funds return to general ranking in the same year. Successful bidders can win more in that ranking.
+- **Original budget with priority** applies the larger targeted offers and distribution effort without raising the ordinary export share. This tests displacement of existing exports. Equal percentage rules need not produce equal spending because sales and output evolve.
+- **Physical delivery** uses the [route and market assumptions](../national/iraq/life/data/visitor_economy.json). Packages vary by nights, daily receipts, peak season and site limits. Prospective sales shares govern customer requests. Construction follows each route’s share of possible receipts after applying the site and national limits. Unserved requests do not move to a different route. The assumed 65% occupancy and 1.6 people per occupied room set design throughput. The peak takes 40% of annual slots with 20% of peak capacity reserved for residents. Quiet weeks cannot clear a peak queue. Staffing and utility availability can reduce completed trips further. Only collected amounts enter FX. Repeat business depends on earlier paid sales.
+- **Costs** include dedicated room construction and allocations per annual trip slot of 240 dollars for transfers, 180 for utilities, 260 for sites and access, and 120 for training and booking systems. These costs are proposals within the paid package. Pooled machinery invoices determine the domestic and imported shares. Operating inputs, platform commissions and marketing use the national trade accounts. Transfer capacity is a budget allowance. The simulation does not establish actual flight schedules, site permits or route-level water availability.
+- **Household accounting** keeps resident purchases and digital IQD issuance separate from FX. Bundled venue purchases draw from the travel receipt once. The models give no automatic sales reward for a visitor returning home, a site opening or an advertisement. Test reorders against real customers before claiming such a benefit.
+
+## What could change the result
+
+Each test uses the earlier investment calendar. Figures show 2050 outcomes except cumulative export investment through 2035. Amounts are billions of 2024 dollars unless marked. Product sales exclude travel. Selected net FX includes travel.
+
+$stress
+
+The tests halve potential customers, substitute the slower extensive automation profile, cut oil prices by 20% from 2030, apply the existing export disruption scenario with visitor demand at 40% from 2030, or raise travel project costs by 50% and extend construction to five years. The last comparison pays the additional distribution costs while removing their extra customer response. These are sensitivities without assigned probabilities.
+
+Rebuild with `python3 -B scripts/industrial_plan.py` and verify with `python3 -B scripts/industrial_plan.py --check`. In the resulting offline plan open **Visitor economy**. In the national reader select **Iraqi products, culture and visitor routes** for the larger case. Existing default budgets remain available as the comparison.

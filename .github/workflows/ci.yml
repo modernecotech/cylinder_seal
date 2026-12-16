@@ -48,7 +48,7 @@ jobs:
           python-version: "3.13"
       - name: Exercise live national balances and settlement contracts
         working-directory: national
-        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal
+        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal test_planning test_visitors
       - run: python3 -B scripts/check_links.py
       - run: python3 -B scripts/standalone.py
 

@@ -9,6 +9,7 @@ from string import Template
 from national_statements import annual_accounts, grid, value, replace_tables
 from render_readme import ROOT, table  # also locates the national package
 from investment_timing import publish_timing
+from visitor_economy import publication as visitor_publication
 from iraq.life import compare, default_terms, replay
 from iraq.life.publish import OPTIONS, TESTS
 from iraq.planning import (
@@ -552,6 +553,7 @@ def publication(run):
     tests, scenarios = rollout_tests(run, launch)
     infrastructure, comparison = infrastructure_cases(run)
     timing_files, timing_tables, timing_calendar = publish_timing(run, capital)
+    visitor_files, service_table = visitor_publication(run)
     outputs = {
         "data/iraq-infrastructure.csv": table(infrastructure),
         "data/iraq-capital.csv": table(capital),
@@ -567,6 +569,7 @@ def publication(run):
         "iraq-industrial-plan.md": guide(annual, lines, launch, timing_calendar),
     }
     outputs.update(timing_files)
+    outputs.update(visitor_files)
     # Use the same rounded CSV values in both the HTML and the published downloads.
     data = {
         k: list(csv.DictReader(outputs["data/iraq-" + k + ".csv"].splitlines()))
@@ -575,6 +578,9 @@ def publication(run):
             "capital",
             "early-capital",
             "timing",
+            "visitor-routes",
+            "product-markets",
+            "service-comparison",
             "infrastructure",
             "projects",
             "invoices",
@@ -600,6 +606,7 @@ def publication(run):
     html = (HERE / "reader.html").read_text().replace("__PLAN_DATA__", payload)
     front = front_tables(annual, projects, launch, services, capital)
     front.update(timing_tables)
+    front["visitor-strategies"] = service_table
     front["rollout-tests"] = scenarios
     front["works-ramp"] = construction_comparison(tests)
     front["construction-cases"] = comparison
