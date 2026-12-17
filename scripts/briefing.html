@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cylinder Seal · What Iraq can build</title>
+  <style>
+    :root {
+      --ink: #103934;
+      --teal: #007564;
+      --blue: #255d88;
+      --sun: #f7bb53;
+      --gold: #ac521f;
+      --muted: #4e6560;
+      --edge: #d6e0d9;
+      --wash: #e4f2eb;
+      --paper: #fffef9;
+      --terra: #b34329;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f4f2e9;
+      color: var(--ink);
+      margin: 0;
+      font:
+        16px/1.54 "Source Sans 3",
+        system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    [dir="rtl"] body {
+      font-family: Tahoma, Arial, "DejaVu Sans", sans-serif;
+      line-height: 1.75;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 0.6em;
+    }
+    h1,
+    h2 {
+      font:
+        600 clamp(2rem, 3.5vw, 3rem)/1.1 Georgia,
+        "Source Serif Pro",
+        serif;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      margin: 0.18em 0;
+    }
+    [dir="rtl"] :is(h1, h2) {
+      font-family: inherit;
+      letter-spacing: normal;
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: 1.07em;
+      margin-top: 1em;
+    }
+    bdi {
+      display: inline-block;
+      direction: ltr;
+      white-space: nowrap;
+    }
+    p {
+      max-width: 78ch;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 1px solid #bed2c9;
+      border-radius: 0.4em;
+      background: var(--paper);
+      padding: 0.45em 0.8em;
+      font-weight: 600;
+      min-width: 0;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #dff4ea;
+      color: var(--ink);
+    }
+    :focus-visible {
+      outline: 3px solid #e78328;
+      outline-offset: 2px;
+    }
+    a {
+      color: var(--teal);
+      text-underline-offset: 0.2em;
+    }
+    .wrap,
+    main {
+      max-width: 1110px;
+      margin: auto;
+      padding-inline: 20px;
+    }
+    header .wrap,
+    nav,
+    .toolbar,
+    .pair,
+    .line,
+    .chapter,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8em;
+    }
+    header .wrap {
+      padding-block: 15px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25em;
+      margin-inline-end: auto;
+    }
+    .logo {
+      width: 38px;
+      height: 38px;
+    }
+    nav {
+      flex-wrap: wrap;
+      font-size: 0.94em;
+      justify-content: space-between;
+      margin: 0 0 1em;
+      gap: 0.4em 1em;
+    }
+    nav a {
+      text-decoration: none;
+      border-bottom: 1px solid #829d91;
+    }
+    aside {
+      background: var(--ink);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+    .toolbar {
+      padding-block: 10px;
+    }
+    .toolbar select {
+      color: var(--ink);
+      max-width: 45%;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-width: 0;
+      cursor: pointer;
+      accent-color: var(--teal);
+      margin: 0;
+      min-height: 30px;
+    }
+    #year {
+      accent-color: var(--sun);
+      flex: 1;
+      direction: ltr;
+    }
+    #stamp {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: var(--sun);
+    }
+    section {
+      background: var(--paper);
+      margin-block: 22px;
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      padding: clamp(20px, 4vw, 46px);
+      scroll-margin-top: 92px;
+      overflow-wrap: anywhere;
+    }
+    .chapter {
+      font-weight: 700;
+      font-size: 0.85em;
+      color: var(--teal);
+      justify-content: space-between;
+      border-bottom: 1px solid var(--edge);
+      margin-bottom: 1.3em;
+      padding-bottom: 0.6em;
+      flex-wrap: wrap;
+    }
+    .hero,
+    .cols,
+    .stats,
+    .steps {
+      display: grid;
+      gap: 1.1em;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero {
+      align-items: center;
+      background: #143f39;
+      color: var(--paper);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hero > div {
+      padding: 1.6em;
+      padding-inline-end: 0;
+    }
+    .hero svg {
+      display: block;
+      width: 100%;
+    }
+    .hero strong {
+      color: #ffca75;
+    }
+    .stats,
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-block: 1.25em;
+    }
+    .stat,
+    .step {
+      border-inline-start: 3px solid var(--teal);
+      padding-inline-start: 1em;
+    }
+    .stat strong {
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      display: block;
+      line-height: 1.35;
+    }
+    .step b {
+      display: block;
+      padding-bottom: 0.3em;
+      color: var(--teal);
+    }
+    .small,
+    small,
+    .stat span,
+    .refs {
+      font-size: 0.9em;
+      color: var(--muted);
+    }
+    .note,
+    .test {
+      padding: 0.95em 1.15em;
+      margin-block: 0.95em 0;
+      border-radius: 10px;
+      background: var(--wash);
+    }
+    .test {
+      background: #fdf0d9;
+    }
+    .line,
+    .pair {
+      justify-content: space-between;
+    }
+    .line {
+      padding: 0.38em 0;
+      border-bottom: 1px solid var(--edge);
+    }
+    .line bdi {
+      font-weight: 650;
+    }
+    .sum {
+      font-weight: 700;
+      background: var(--wash);
+      padding-inline: 0.45em;
+    }
+    .track {
+      display: flex;
+      background: #e0e7e3;
+      overflow: hidden;
+      border-radius: 4px;
+      height: 10px;
+      margin: 0.25em 0 0.6em;
+    }
+    .track span {
+      background: var(--teal);
+    }
+    .track .import,
+    .dot.import {
+      background: var(--blue);
+    }
+    .track .light,
+    .dot.light {
+      background: #79c1ab;
+    }
+    .dot {
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      background: var(--teal);
+      margin-inline-end: 0.4em;
+      border-radius: 2px;
+    }
+    .trend {
+      display: flex;
+      gap: 3px;
+      align-items: stretch;
+      height: 145px;
+      direction: ltr;
+      border-bottom: 1px solid #757f7a;
+    }
+    .trend button {
+      flex: 1;
+      padding: 0;
+      border: none;
+      background: none;
+      display: flex;
+      align-items: end;
+    }
+    .trend i {
+      background: var(--teal);
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+    }
+    .trend button:is(:hover, [aria-pressed="true"]) i {
+      background: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2.8fr repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      font-size: 0.94em;
+      margin-block: 1em;
+    }
+    .grid > * {
+      text-align: center;
+      align-content: center;
+    }
+    .grid strong {
+      text-align: start;
+      font-weight: 600;
+    }
+    .grid span {
+      background: var(--teal);
+      color: white;
+      padding-block: 0.6em;
+      border-radius: 3px;
+    }
+    .grid .miss {
+      background: #f9dec7;
+      color: #833513;
+    }
+    .controls {
+      margin-block: 1em;
+      flex-wrap: wrap;
+    }
+    .controls label {
+      flex: 1;
+      min-width: 125px;
+    }
+    .controls output {
+      font-weight: bold;
+      color: var(--blue);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.97em;
+    }
+    td,
+    th {
+      padding: 0.52em 0.36em;
+      border-bottom: 1px solid var(--edge);
+      text-align: end;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: start;
+    }
+    tr.pick {
+      background: var(--wash);
+      font-weight: bold;
+    }
+    .route {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      margin: 1em 0;
+    }
+    .route div {
+      flex: 1;
+      padding: 1em;
+      background: #e3eee7;
+      border-radius: 10px;
+    }
+    .route div:nth-child(3) {
+      background: var(--ink);
+      color: white;
+      flex: 1.35;
+    }
+    .route b {
+      display: block;
+    }
+    .milestones {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6em;
+      padding-top: 0.5em;
+      border-top: 2px solid var(--teal);
+      font-size: 0.95em;
+    }
+    .milestones b {
+      color: var(--teal);
+      display: block;
+      font-size: 1.2em;
+    }
+    #product {
+      width: 100%;
+      margin-top: 0.3em;
+    }
+    .refs {
+      border-top: 1px solid var(--edge);
+      margin-top: 1.2em;
+      padding-top: 0.8em;
+    }
+    footer {
+      padding-bottom: 30px;
+    }
+    @media screen and (max-width: 760px) {
+      body {
+        font-size: 15px;
+      }
+      .wrap,
+      main {
+        padding-inline: 10px;
+      }
+      header .wrap {
+        gap: 0.4em;
+      }
+      header button {
+        padding: 0.5em;
+      }
+      .logo {
+        width: 26px;
+      }
+      .toolbar {
+        gap: 0.4em;
+        flex-wrap: wrap;
+      }
+      .toolbar select {
+        max-width: none;
+        flex: 1;
+        max-width: 68%;
+      }
+      #year {
+        order: 4;
+        flex: 1 0 100%;
+      }
+      .toolbar label {
+        display: none;
+      }
+      section {
+        padding: 16px;
+        scroll-margin-top: 124px;
+      }
+      .hero,
+      .cols,
+      .steps,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .milestones {
+        display: grid;
+      }
+      .milestones b {
+        display: inline;
+      }
+      .trend + .pair {
+        font-size: 0.73em;
+      }
+      .stats {
+        gap: 0.6em;
+      }
+      .stat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+      }
+      .stat strong {
+        font-size: 1.25em;
+      }
+      .hero > div {
+        padding: 1em 1em 0;
+      }
+      .hero svg {
+        max-height: 230px;
+      }
+      .grid {
+        font-size: 0.78em;
+        gap: 2px;
+        grid-template-columns: 4.4fr repeat(12, minmax(0, 1fr));
+      }
+      .route {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35em;
+      }
+      .route i {
+        text-align: center;
+        transform: rotate(90deg);
+        direction: ltr;
+      }
+      th,
+      td {
+        font-size: 0.87em;
+        padding: 0.5em 0.14em;
+      }
+      .trend {
+        gap: 2px;
+      }
+      .chapter {
+        gap: 0.25em;
+      }
+      .controls {
+        gap: 0.4em;
+      }
+    }
+    @page {
+      size: A4;
+      margin: 13mm 12mm;
+    }
+    @media print {
+      * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body,
+      [dir="rtl"] body {
+        background: white;
+        font-size: 10.4pt;
+        line-height: 1.44;
+      }
+      [dir="rtl"] body {
+        line-height: 1.6;
+      }
+      header,
+      nav,
+      aside,
+      footer,
+      .screen,
+      input,
+      .controls button {
+        display: none !important;
+      }
+      main,
+      section {
+        padding: 0;
+        margin: 0;
+        border: none;
+      }
+      section {
+        background: white;
+        break-before: page;
+      }
+      section:first-child {
+        break-before: auto;
+      }
+      h1 {
+        font-size: 33pt;
+      }
+      h2 {
+        font-size: 24pt;
+      }
+      .stat strong {
+        font-size: 17pt;
+      }
+      .trend {
+        height: 107px;
+      }
+      .stats,
+      .steps,
+      .cols {
+        gap: 0.8em;
+      }
+      .controls label {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.6em;
+        background: var(--wash);
+      }
+      .line {
+        padding-block: 0.23em;
+      }
+      .hero > div {
+        padding: 1em;
+      }
+      .chapter {
+        margin-bottom: 1em;
+      }
+      .track {
+        height: 8px;
+      }
+      a {
+        color: var(--ink);
+      }
+    }
+  </style>
+  <header>
+    <div class="wrap">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="9" fill="#103934" />
+        <path fill="none" stroke="#f7bb53" stroke-width="3" d="M6 30h28M9 24h22M13 18h14M17 12h6" />
+      </svg>
+      <span class="brand" id="brand"></span><button id="lang"></button><button id="print"></button>
+    </div>
+  </header>
+  <div class="wrap"><nav></nav></div>
+  <aside>
+    <div class="wrap toolbar">
+      <label id="which" for="case"></label
+      ><select id="case"></select>
+      <label id="when" for="year"></label
+      ><input type="range" min="2027" max="2050" value="2050" id="year" /><output id="stamp" for="year"></output>
+    </div>
+  </aside>
+  <main></main>
+  <noscript>Enable JavaScript to explore the national accounts. فعّل جافاسكربت لعرض الحسابات الوطنية.</noscript>
+  <footer class="wrap"></footer>
+  <template id="sky">
+    <svg viewBox="0 0 500 338" aria-hidden="true">
+      <defs>
+        <pattern id="windows" width="10" height="13" patternUnits="userSpaceOnUse">
+          <rect x="2" y="2" width="5" height="7" fill="#fad598" />
+        </pattern>
+        <g id="palm" fill="#0e3633">
+          <path d="M-5 0Q3-40 0-88Q10-35 5 0Z" />
+          <path
+            d="M0-80Q-43-95-44-55Q-22-76 0-80Q-27-69-15-39Q-9-64 0-80Q28-79 38-51Q44-92 0-80Q7-100 31-99Q16-118 0-85Q-8-115-33-101Q-12-101 0-80"
+          />
+        </g>
+      </defs>
+      <path fill="#8bc8bb" d="M0 250a250 250 0 0 1 500 0v88H0Z" />
+      <circle cx="252" cy="124" r="92" fill="#ffca69" />
+      <path
+        fill="none"
+        stroke="#fff1ca"
+        stroke-width="4"
+        stroke-linecap="round"
+        d="M109 102h78m-60-11h27m180 46h80m-72-10h35M69 146h50"
+      />
+      <path
+        fill="#479285"
+        d="M26 240v-63h42v-19h30v-15h27v15h29v19h18v-42h30v53h79v-42h24v-16h22v73h19v-44h22v59h65v22Z"
+      />
+      <path fill="#f9e3ae" d="M128 217v-62h8V91l5-19 6 19v64h18q-5-26 27-48 34 23 28 48h10v62Z" />
+      <path
+        stroke="#0e4642"
+        stroke-width="7"
+        fill="none"
+        d="M139 117h10m-15 5h16M349 223V86l-31 137M268 116l78-36 81 36H268m80-36v36"
+      />
+      <path stroke="#0e4642" stroke-width="2" d="M402 117v45M380 117v45" />
+      <path fill="#bf5c37" d="M370 160h44v18h-44zM74 214v-43h36v43m106 0v-39l29-17v17l29-17v17l29-17v56Z" />
+      <path fill="url(#windows)" d="M76 177h31v28H76zM226 182h72v18h-72z" />
+      <path fill="#195954" d="M0 207h500v131H0Z" />
+      <path
+        fill="#fae1aa"
+        fill-rule="evenodd"
+        d="M0 212h500v42H0ZM16 254a50 32 0 0 1 100 0Zm121 0a50 32 0 0 1 100 0Zm121 0a50 32 0 0 1 100 0Zm121 0a50 32 0 0 1 100 0Z"
+      />
+      <path
+        stroke="#92cfbb"
+        stroke-width="3"
+        stroke-linecap="round"
+        d="M12 266h97m26 13h53m-91 13h165m-42-18h73m31-8h166M35 311h78m80 2h66m-10 14h176m-95-13h128"
+      />
+      <use href="#palm" x="45" y="231" />
+      <use href="#palm" transform="translate(473 235) scale(1.27)" />
+      <path fill="#f8bb4e" d="M282 287h147l-20 15H302Z" />
+      <path fill="#d76743" d="M304 267h45v19h-45zm48 0h35v19h-35zm-30-22h44v19h-44z" />
+      <path fill="#fff4d2" d="M393 255h16v30h-16z" />
+    </svg>
+  </template>
+  <script id="accounts" type="application/json">
+    __DATA__
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const { data, bid, products, sales } = JSON.parse($("accounts").textContent);
+    const params = new URLSearchParams(location.search);
+    let ar = params.get("lang") === "ar";
+    let code = Object.hasOwn(data, params.get("case")) ? params.get("case") : "base";
+    let year = data.base.some((d) => d.year === +params.get("year")) ? +params.get("year") : 2050;
+    const q = (en, arabic) => (ar ? arabic : en);
+    const n = (x, k = 0) =>
+      Number(x).toLocaleString("en-US", { maximumFractionDigits: k, minimumFractionDigits: k });
+    const num = (x, k = 0) => `<bdi>${n(x, k)}</bdi>`;
+    const pct = (x) => `<bdi>${n(x * 100, 1)}%</bdi>`;
+    const sign = (x, k = 2) => `<bdi>${x > 0 ? "+" : ""}${n(x, k)}</bdi>`;
+    const line = (a, b, c = "") => `<div class="line ${c}"><span>${a}</span>${b}</div>`;
+    const bars = (rows, k = 2, cls = "", max = Math.max(...rows.map((r) => r[1]), 0.001)) =>
+      rows
+        .map(
+          ([l, x]) =>
+            `<div class="pair"><span>${l}</span><b>${num(x, k)}</b></div><div class="track" aria-hidden="true"><span class="${cls}" style="width:${(x / max) * 100}%"></span></div>`,
+        )
+        .join("");
+    const stats = (rows) =>
+      `<div class="stats">${rows.map(([v, l]) => `<div class="stat"><span>${l}</span><strong>${v}</strong></div>`).join("")}</div>`;
+    const steps = (rows) =>
+      `<div class="steps">${rows.map(([l, v]) => `<div class="step"><b>${l}</b>${v}</div>`).join("")}</div>`;
+    const note = (t, cls = "note") => `<div class="${cls}">${t}</div>`;
+    const cols = (l, r) => `<div class="cols"><div>${l}</div><div>${r}</div></div>`;
+    const title = (t) => `<h3>${t}</h3>`;
+    const small = (t) => `<p class="small">${t}</p>`;
+    const metric = (k, v, d = 2) => line(k, num(v, d));
+    const cases = () => ({
+      base: q("Iraqi toolmaking", "صناعة الآلات العراقية"),
+      open: q("Open wallet", "المحفظة المفتوحة"),
+      repair: q("Wallet + local repairs", "المحفظة والصيانة المحلية"),
+      reach: q("Wallet + wider distribution", "المحفظة وتوسيع التوزيع"),
+      imports: q("Import precision tools", "استيراد الآلات الدقيقة"),
+      fast: q("Faster AI and robotics", "تسريع الذكاء الاصطناعي والروبوتات"),
+      weak: q("Half the buyers", "نصف المشترين"),
+      shock: q("Trade disruption", "تعطّل التجارة"),
+    });
+    const headings = () =>
+      q(
+        ["Overview", "Households", "Services", "Industry", "Purchases", "Trade", "Competition", "Assembly"],
+        ["نظرة عامة", "الأسرة", "الخدمات", "الصناعة", "المشتريات", "التجارة", "المنافسة", "التجميع"],
+      );
+    const brand = () => q("Cylinder Seal", "الختم الأسطواني");
+    const bn = () => q("$bn at 2024 prices", "مليار دولار بأسعار 2024");
+    const chapter = (i, t, content) =>
+      `<section id="s${i}"><div class="chapter"><span>${brand()} &nbsp; / &nbsp; 0${i} &nbsp; ${headings()[i - 1]}</span><span>${cases()[code]} &nbsp; · &nbsp; ${year}</span></div>${t ? `<h2>${t}</h2>` : ""}${content}</section>`;
+    function trend(field, places = 0) {
+      const rows = data[code],
+        max = Math.max(...rows.map((x) => x[field]), 0.001);
+      return `<div class="trend">${rows.map((x) => `<button data-year="${x.year}" title="${x.year} · ${n(x[field], places)}" aria-label="${x.year} · ${n(x[field], places)}" aria-pressed="${year === x.year}"><i style="height:${(100 * x[field]) / max}%"></i></button>`).join("")}</div>
+  <div class="pair small" dir="ltr">${[0, 8, 16, 23].map((i) => `<span>${rows[i].year} · ${n(rows[i][field], places)}</span>`).join("")}</div>`;
+    }
+
+    function fullYear(rows, key) {
+      return rows.find((x) => rows.slice(x.year - 2027).every(key))?.year;
+    }
+    function timeline() {
+      const rows = data[code],
+        none = q("Beyond this run", "لم يتحقّق");
+      const dates = [
+        [
+          q("First Iraqi precision tools", "أول آلات دقيقة عراقية"),
+          rows.find((r) => r.line4_delivered_bn > 0)?.year,
+        ],
+        [
+          q("All six social tests sustained", "استمرار تحقّق الشروط الستة"),
+          fullYear(rows, (r) => !r.provision_met.includes("0")),
+        ],
+        [q("Equipment loans cleared", "اكتمال سداد قروض المعدات"), fullYear(rows, (r) => r.bridge_debt_bn === 0)],
+      ];
+      return `<div class="milestones">${dates.map(([l, v]) => `<div><b>${v || none}</b> ${l}</div>`).join("")}</div>`;
+    }
+    function overview(r) {
+      const m = r.annual_household_use_per_resident_usd;
+      return chapter(
+        1,
+        "",
+        `<div class="hero"><div><strong>${q("IRAQ  /  2027 – 2050", "العراق  /  2027 – 2050")}</strong>
+ <h1>${q("What Iraq can build", "ماذا يمكن للعراق أن يصنع؟")}</h1>
+ ${q("A secure start for every family. Machines made in Iraq. A route from local orders to customers abroad.", "أمان لكل أسرة. آلات تُصنع في العراق. ومن الطلب المحلي إلى زبائن في الخارج.")}</div>${$("sky").innerHTML}</div>` +
+          stats([
+            [num(r.people / 1e6, 2), q("Residents, millions", "السكان بالمليون")],
+            [num(r.annual_real_gdp_bn, 1), q("GDP · $bn", "الناتج المحلي بمليار دولار")],
+            [num(r.household_bn, 1), q("Household purchases · $bn", "مشتريات الأسر بمليار دولار")],
+          ]) +
+          title(
+            q(
+              "What residents buy in a year · 2024 US dollars per person",
+              "المشتريات السنوية للفرد بالدولار بأسعار 2024",
+            ),
+          ) +
+          line(q("Annual average", "المتوسط السنوي") + " · " + year, num(m), "sum") +
+          trend("annual_household_use_per_resident_usd") +
+          steps([
+            [
+              q("01  Give everyone a start", "01  بداية للجميع"),
+              q(
+                "A basic order is available without a job. Settle it when eligible Iraqi supply reaches the buyer.",
+                "الطلب الأساسي متاح بلا شرط العمل. تتم تسويته عند تسليم الإنتاج العراقي المؤهل.",
+              ),
+            ],
+            [
+              q("02  Make the next machine", "02  صناعة الآلة التالية"),
+              q(
+                "Use local orders to train teams, build tools and maintain production at home.",
+                "نستخدم الطلب المحلي لتدريب الفرق وصنع الآلات وصيانتها في العراق.",
+              ),
+            ],
+            [
+              q("03  Earn foreign currency", "03  كسب العملة الأجنبية"),
+              q(
+                "Win repeat business. Pay for key parts and repay the loans that helped build capacity.",
+                "نكسب طلبات متكررة ونموّل القطع الضرورية ونسدّد قروض بناء المصانع.",
+              ),
+            ],
+          ]) +
+          timeline() +
+          note(
+            q(
+              "Explore eight whole-country scenarios. The reference uses Iraqi toolmaking and the UN population path. Prices are in 2024 dollars unless labelled IQD. These projections depend on assumed buyers and new capacity. Actual orders and access in each community remain unverified.",
+              "استكشف ثمانية مسارات لكل العراق. المرجع يجمع صناعة الآلات العراقية ومسار السكان للأمم المتحدة. الأسعار بدولارات 2024 إلا حيث يظهر الدينار. تعتمد النتائج على مشترين وطاقة إنتاج مفترضين. لم يُتحقق من الطلبات أو وصول الخدمات إلى كل منطقة.",
+            ),
+            "test",
+          ) +
+          `<p class="screen">${q("Choose a scenario above. Drag the year or select a bar to update all eight pages. Print any view.", "اختر المسار أعلاه وحرّك السنة أو اختر عموداً لتحديث الصفحات الثماني، ثم اطبع أي عرض.")}</p>`,
+      );
+    }
+    function household(r) {
+      const names = q(
+        [
+          "Food at home",
+          "Housing and repairs",
+          "Clothing and footwear",
+          "Furniture and appliances",
+          "Childcare and home help",
+          "Domestic travel",
+          "Health and education",
+          "Digital services",
+          "Culture, sport and dining",
+          "Other goods and services",
+        ],
+        [
+          "غذاء المنزل",
+          "السكن والإصلاح",
+          "الملابس والأحذية",
+          "الأثاث والأجهزة",
+          "رعاية الأطفال ومساعدة المنزل",
+          "التنقل داخل العراق",
+          "الصحة والتعليم",
+          "الخدمات الرقمية",
+          "الثقافة والرياضة والمطاعم",
+          "سلع وخدمات أخرى",
+        ],
+      );
+      const iq = (l, k) => metric(l, r[k + "_iqd"], 0);
+      return chapter(
+        2,
+        q("What reaches a resident?", "ماذا يصل إلى الفرد؟"),
+        q(
+          "December · nominal digital IQD per resident. The basic order and common dividend have equal per-person rules. Other lines average national totals across everyone, including people outside paid work.",
+          "كانون الأول · دينار رقمي اسمي للفرد. يتساوى نصيب الفرد من الطلب الأساسي والعائد المشترك. باقي البنود متوسطات وطنية تشمل من لا يعمل بأجر.",
+        ) +
+          cols(
+            title(q("New IQD on delivery", "دنانير جديدة عند التسليم")) +
+              iq(q("Basic order, independent of work", "الطلب الأساسي بلا شرط عمل"), "basic") +
+              iq(q("Care supplement", "مخصص الرعاية"), "care") +
+              iq(q("Optional family orders", "طلبات أسرية اختيارية"), "elective") +
+              iq(q("Earlier claims delivered", "طلبات سابقة سُلّمت"), "catchup") +
+              line(q("Orders settled", "قيمة الطلبات المسددة"), num(r.settled_orders_iqd), "sum") +
+              title(q("Money into wallets", "ما يدخل المحافظ")) +
+              iq(q("Pay for work", "الأجور"), "payroll") +
+              iq(q("Transition insurance", "تأمين الانتقال"), "transition") +
+              iq(q("Variable dividend from surplus", "عائد متغير من الفائض"), "dividend") +
+              iq(q("Open wallet transfer", "تحويل المحفظة المفتوحة"), "open") +
+              iq(q("Voluntary FX conversion", "صرف العملة طوعاً"), "conversion") +
+              iq(q("Other receipts and released savings", "مقبوضات أخرى ومدخرات مسحوبة"), "other") +
+              line(q("Total wallet receipts", "مجموع المقبوضات"), num(r.other_income_iqd), "sum"),
+            title(q("Annual spending · 2024 $ per person", "الإنفاق السنوي للفرد بدولار 2024")) +
+              bars(
+                names.map((l, i) => [l, r["item" + i + "_usd"]]),
+                0,
+              ) +
+              line(
+                q("Annual purchases", "المشتريات السنوية"),
+                num(r.annual_household_use_per_resident_usd),
+                "sum",
+              ),
+          ) +
+          title(q("Where the December money goes · IQD", "أين تذهب دنانير كانون الأول؟")) +
+          stats([
+            [num(r.ordinary_spent_iqd), q("Paid from wallets", "مدفوع من المحافظ")],
+            [
+              num(r.ordinary_spent_iqd + r.settled_orders_iqd),
+              q("All purchases including orders", "كل المشتريات مع الطلبات"),
+            ],
+            [
+              sign(r.closing_wallet_iqd - r.opening_wallet_iqd, 0),
+              q("Change in wallet balance", "التغير في رصيد المحفظة"),
+            ],
+          ]) +
+          note(
+            q(
+              "The basic order is protected separately. Additional orders depend on available supply and family choices. A dividend requires a surplus after costs and prior claims. Wallet spending creates no second issue.",
+              "يحظى الطلب الأساسي بحماية مستقلة. تتوقف الطلبات الإضافية على المعروض واختيار الأسرة. يُشترط للعائد فائض بعد التكاليف والحقوق السابقة. الإنفاق من المحفظة لا يولّد إصداراً ثانياً.",
+            ),
+          ),
+      );
+    }
+    function social(r) {
+      const labels = q(
+        ["Basics without wages", "Housing", "Water", "Power", "Care", "Services", "All six"],
+        ["أساسيات بلا أجر", "السكن", "المياه", "الكهرباء", "الرعاية", "الخدمات", "الكل"],
+      );
+      const keys = [
+        "minimum_without_pay",
+        "housing",
+        "water_met",
+        "power_met",
+        "care_met",
+        "services_met",
+        "provision_met",
+      ];
+      const rows = data[code],
+        missing = rows.filter((x) => x.minimum_without_pay.includes("0"));
+      const full = rows.find((x) => rows.slice(x.year - 2027).every((y) => !y.provision_met.includes("0")));
+      const grid = `<div class="grid"><strong>${q("Month", "الشهر")}</strong>${Array.from({ length: 12 }, (_, i) => `<b>${i + 1}</b>`).join("")}${keys.map((k, i) => `<strong>${labels[i]}</strong>` + [...r[k]].map((v) => (v === "1" ? "<span>✓</span>" : '<span class="miss">×</span>')).join("")).join("")}</div>`;
+      return chapter(
+        3,
+        q("Can people live well without wages?", "هل يمكن العيش الكريم بلا أجر؟"),
+        q(
+          "A payment alone cannot answer this. Check essential orders and national supply each month. Housing uses the opening stock until December.",
+          "لا تكفي الدفعة المالية وحدها. نفحص الطلبات الأساسية والإمدادات الوطنية شهرياً. يعتمد السكن على رصيد بداية السنة حتى كانون الأول.",
+        ) +
+          stats([
+            [num(r.care_need_share * 100, 1) + "%", q("Annual care hours covered", "تغطية ساعات الرعاية السنوية")],
+            [num(Math.ceil(r.remaining_gap)), q("Homes still needed at year end", "المساكن الناقصة بنهاية العام")],
+            [num(r.hdi_conditional, 3), q("Conditional HDI estimate", "تقدير مشروط للتنمية البشرية")],
+          ]) +
+          grid +
+          small(
+            q(
+              "✓  National requirement met    ×  Shortfall. Water includes agriculture. Services check funded delivery. Local quality, queues and travel times still need evidence.",
+              "✓ تحقّق الشرط الوطني    × عجز. تشمل المياه الزراعة. تفحص الخدمات التنفيذ المموّل. نحتاج أدلة محلية للجودة والانتظار ووقت الوصول.",
+            ),
+          ) +
+          note(
+            q(
+              "First full year meeting all six tests continuously through 2050",
+              "أول سنة كاملة تستمر فيها تغطية الشروط الستة حتى 2050",
+            ) +
+              " · <b>" +
+              (full ? full.year : q("none", "لا توجد")) +
+              "</b><br>" +
+              q(
+                "Months missing the basic test across 288 months",
+                "أشهر الإخفاق في اختبار الأساسيات من أصل 288 شهراً",
+              ) +
+              " · <b>" +
+              rows.reduce((a, x) => a + x.minimum_without_pay.split("0").length - 1, 0) +
+              "</b>" +
+              (missing.length ? " (" + missing.map((x) => x.year).join(", ") + ")" : ""),
+            missing.length ? "test" : "note",
+          ) +
+          title(q("Time for family, learning and enterprise", "وقت للأسرة والتعلّم والمشاريع")) +
+          line(
+            q("Paid hours per adult this year", "ساعات العمل المدفوع لكل بالغ هذا العام"),
+            num(r.paid_h_per_adult),
+          ) +
+          line(
+            q(
+              "December net time saved against equivalent tasks",
+              "صافي الوقت الموفّر في كانون الأول لمهام مكافئة",
+            ),
+            pct(r.net_hours_share),
+          ) +
+          trend("paid_h_per_adult") +
+          small(
+            q(
+              "Bars show annual paid hours per adult. Automation can free time as care jobs expand. Hours saved do not determine the dividend. HDI depends on modelled responses in health, education and income.",
+              "الأعمدة لساعات العمل المدفوع سنوياً لكل بالغ. يمكن للأتمتة توفير الوقت مع توسع وظائف الرعاية. الساعات الموفرة لا تحدد العائد. يعتمد المؤشر على افتراضات الصحة والتعليم والدخل.",
+            ),
+          ),
+      );
+    }
+    function industry(r) {
+      const names = q(
+        [
+          "Maysan · pumps and irrigation",
+          "Babil · food sorting and packing",
+          "Wasit · drives and cooling",
+          "Wasit · panels and inverters",
+          "Baghdad and Mosul · precision tools",
+          "Baghdad · advanced chips",
+        ],
+        [
+          "ميسان · المضخات والري",
+          "بابل · فرز الأغذية وتعبئتها",
+          "واسط · المحركات والتبريد",
+          "واسط · الألواح والعواكس",
+          "بغداد والموصل · الآلات الدقيقة",
+          "بغداد · الرقائق المتقدمة",
+        ],
+      );
+      const tools = r.source_machines_orders_bn,
+        made = r.source_machines_bn,
+        value = r.source_machine_saving_bn;
+      return chapter(
+        4,
+        q("Factories that build other factories", "مصانع تبني مصانع أخرى"),
+        steps([
+          [
+            q("Start with imports", "استيراد الآلات"),
+            q(
+              "Buy precision equipment. Train Iraqi teams to keep it running.",
+              "شراء معدات دقيقة وتدريب فرق عراقية لصيانتها.",
+            ),
+          ],
+          [
+            q("Make replaceable parts", "صنع قطع الغيار"),
+            q(
+              "Machine fixtures, seals and drives. Test them under load.",
+              "تصنيع المثبّتات وموانع التسرّب والمحركات وفحصها تحت الحمل.",
+            ),
+          ],
+          [
+            q("Build the next tool", "بناء الآلة التالية"),
+            q("Use proven Iraqi tools in new production lines.", "استخدام آلات عراقية مُختبَرة في خطوط جديدة."),
+          ],
+        ]) +
+          title(q("Six manufacturing lines", "ستة خطوط تصنيع") + " · " + bn()) +
+          small(
+            q(
+              "Dark green marks deliveries made on Iraqi tools, light green other Iraqi deliveries. Grey shows the balance of orders. Figures give domestic deliveries / orders.",
+              "الأخضر الداكن لما أُنتج بآلات عراقية والفاتح لباقي الإنتاج المحلي والرمادي لباقي الطلب. الأرقام تبيّن التسليم المحلي من إجمالي الطلب.",
+            ),
+          ) +
+          names
+            .map((l, i) => {
+              const v = (k) => r["line" + i + "_" + k + "_bn"],
+                d = v("delivered"),
+                a = v("made_on_iraqi_tools"),
+                o = v("requested");
+              return `<div class="pair"><span>${l} · ${num(a, 2)}</span><bdi>${n(d, 2)} / ${n(o, 2)}</bdi></div>
+   <div class="track"><span style="width:${o ? (a / o) * 100 : 0}%"></span><span class="light" style="width:${o ? ((d - a) / o) * 100 : 0}%"></span></div>`;
+            })
+            .join("") +
+          title(q("Where machinery orders go · $bn", "وجهة طلبات الآلات بمليار دولار")) +
+          stats([
+            [num(value, 2), q("Iraqi value retained", "قيمة محلية")],
+            [num(made - value, 2), q("Parts from abroad", "أجزاء مستوردة")],
+            [num(tools - made, 2), q("Imported finished machines", "آلات جاهزة مستوردة")],
+          ]) +
+          title(q("AI and robotics equipment within investment", "الذكاء الاصطناعي والروبوتات ضمن الاستثمار")) +
+          `<table><thead><tr><th>${q("System", "النظام")}</th><th>${q("Local · trillion IQD", "محلي بتريليون دينار")}</th><th>${q("Imported · $bn", "مستورد بمليار دولار")}</th></tr></thead><tbody>${["ai", "robotics"].map((k, i) => `<tr><td>${i ? q("Robots", "روبوتات") : q("AI", "ذكاء اصطناعي")}</td><td>${num(r[k + "_local_tn"], 2)}</td><td>${num(r[k + "_fx_bn"], 2)}</td></tr>`).join("")}</tbody></table>` +
+          note(
+            q(
+              "In the reference, Iraqi tools first help build new precision tools in 2034. Faster automation brings that forward to 2033. Advanced chips still need imports.",
+              "في المرجع تُستخدم آلات عراقية لإنتاج آلات دقيقة جديدة أول مرة عام 2034. مع تسريع الأتمتة يحدث ذلك عام 2033. تبقى الرقائق المتقدمة مستوردة.",
+            ),
+          ),
+      );
+    }
+
+    let item = 12;
+    function describe() {
+      const [sold, repeat, inputs, fees, net] = sales[code][year - 2027][item];
+      return (
+        cols(
+          metric(q("Collected", "المحصّل"), sold, 3) +
+            metric(q("Of which repeat", "منه مبيعات متكررة"), repeat, 3),
+          metric(q("Imported inputs", "مدخلات مستوردة"), inputs, 3) +
+            metric(q("Selling fees", "رسوم البيع"), fees, 3),
+        ) + line(q("Retained FX before local costs", "صافي العملة قبل الكلفة المحلية"), num(net, 3), "sum")
+      );
+    }
+    function productsView() {
+      const list = products.map((l, i) => [l[+ar], i, sales[code][year - 2027][i][0]]).sort((a, b) => b[2] - a[2]);
+      return `<div class="screen note"><label for="product"><b>${q("Explore all 60 export lines · $bn collected", "استكشف بنود التصدير الستين · المحصّل بمليار دولار")}</b></label>
+ <select id="product">${list.map(([l, i, v]) => `<option value="${i}" ${item === i ? "selected" : ""}>${l} · ${n(v, 2)}</option>`).join("")}</select><div id="detail" aria-live="polite">${describe()}</div></div>`;
+    }
+    function purchases(r) {
+      const groups = [
+        [q("Households", "الأسر"), r.household_bn, r.local_household_bn, r.consumer_imports_bn],
+        [q("Public services", "الخدمات العامة"), r.public_bn, r.local_public_bn, r.service_imports_bn],
+        [q("Investment", "الاستثمار"), r.investment_bn, r.local_investment_bn, r.capital_imports_bn],
+      ];
+      const sum = (i) => groups.reduce((s, g) => s + g[i], 0);
+      const scale = Math.max(...groups.map((x) => x[1]));
+      const x = r.exports_bn + r.oil_bn,
+        limit = Math.max(x, r.imports_bn);
+      return chapter(
+        5,
+        q("Where does spending go?", "إلى أين يذهب الإنفاق؟"),
+        q(
+          "A larger home market gives Iraqi firms a first customer. Every imported motor or chip still needs foreign currency, even in an Iraqi product.",
+          "يتيح السوق المحلي الأوسع زبائن أوائل للمصانع العراقية. ويظل كل محرك أو معالج مستورد بحاجة إلى عملة أجنبية حتى داخل منتج عراقي.",
+        ) +
+          title(q("Domestic purchases by buyer", "مشتريات السوق الداخلي حسب المشتري") + " · " + bn()) +
+          `<p class="small"><span class="dot"></span>${q("Local purchase", "شراء محلي")} &nbsp; <span class="dot import"></span>${q("Direct import", "استيراد مباشر")}</p>` +
+          groups
+            .map(
+              ([
+                l,
+                v,
+                h,
+                f,
+              ]) => `<div class="pair"><b>${l} · ${pct(h / v)} ${q("local", "محلي")}</b>${num(v, 2)}</div>
+ <div class="track" style="height:18px"><span style="width:${(100 * h) / scale}%"></span><span class="import" style="width:${(100 * f) / scale}%"></span></div>
+ <div class="pair small"><span>${q("Local", "محلي")} ${num(h, 2)}</span><span>${q("Imported", "مستورد")} ${num(f, 2)}</span></div>`,
+            )
+            .join("") +
+          stats([
+            [num(sum(2), 2), q("Local total · $bn", "الإجمالي المحلي بمليار دولار")],
+            [num(sum(3), 2), q("Direct imports · $bn", "واردات مباشرة بمليار دولار")],
+            [pct(sum(2) / sum(1)), q("Local share across buyers", "نسبة الشراء المحلي")],
+          ]) +
+          small(
+            q(
+              "These three uses exclude operating inputs and overseas selling costs. Local purchases can contain imported components. The full import bill below includes indirect costs.",
+              "تستثني الاستخدامات الثلاثة مدخلات التشغيل وتكاليف البيع الخارجي. قد تحتوي المشتريات المحلية على قطع مستوردة. تشمل الفاتورة الكاملة أدناه التكاليف غير المباشرة.",
+            ),
+          ) +
+          cols(
+            title(q("All export receipts · $bn", "عائدات التصدير بمليار دولار")) +
+              bars(
+                [
+                  [q("Crude oil", "النفط الخام"), r.oil_bn],
+                  [q("Existing non-crude exports", "صادرات سابقة غير الخام"), r.legacy_bn],
+                  [
+                    q("New goods and other lines", "سلع جديدة وبنود أخرى"),
+                    r.exports_bn - r.legacy_bn - r.service_exports_bn,
+                  ],
+                  [q("Service exports", "صادرات الخدمات"), r.service_exports_bn],
+                ],
+                2,
+                "",
+                limit,
+              ) +
+              line(q("Total receipts", "الإجمالي"), num(x, 2), "sum"),
+            title(q("Full import bill · $bn", "فاتورة الاستيراد بمليار دولار")) +
+              bars(
+                [
+                  [q("Direct purchases above", "المشتريات المستوردة أعلاه"), sum(3)],
+                  [q("Operating inputs", "مدخلات التشغيل"), r.operating_imports_bn],
+                  [q("Inputs for exports", "مدخلات التصدير"), r.inputs_bn],
+                  [q("Selling abroad", "البيع في الخارج"), r.fees_bn],
+                  [q("Oil costs", "تكاليف النفط"), r.oil_cost_bn],
+                ],
+                2,
+                "import",
+                limit,
+              ) +
+              line(q("Total imports", "إجمالي الواردات"), num(r.imports_bn, 2), "sum"),
+          ) +
+          note(
+            q(
+              "Trade balance · export receipts less imports, $bn",
+              "الميزان التجاري · عائدات التصدير ناقص الواردات بمليار دولار",
+            ) +
+              " &nbsp; <b>" +
+              sign(r.trade_bn) +
+              "</b>",
+            r.trade_bn < 0 ? "test" : "note",
+          ) +
+          productsView(),
+      );
+    }
+    function finance(r) {
+      const total = (k) => data[code].slice(0, year - 2026).reduce((s, y) => s + y["bridge_" + k + "_bn"], 0);
+      const usd = (l, k) => metric(l, r[k + "_usd_m"], 3);
+      return chapter(
+        6,
+        q("How Iraq finances new factories", "كيف يموّل العراق مرحلة البناء؟"),
+        q(
+          "Early loans can bridge the time between importing equipment and collecting sales. Track repayment and cash together. A larger reserve can still include borrowed funds.",
+          "يمكن للقروض المبكرة سدّ الفجوة بين استيراد المعدات وتحصيل المبيعات. نتابع السداد والسيولة معاً. قد تشمل الاحتياطيات أموالاً مقترضة.",
+        ) +
+          stats([
+            [num(total("draw"), 2), q("Borrowed since 2027 · $bn", "القروض منذ 2027 بمليار دولار")],
+            [num(total("principal"), 2), q("Principal repaid · $bn", "أصل مسدّد بمليار دولار")],
+            [num(r.bridge_debt_bn, 2), q("Loan balance · $bn", "رصيد الدين بمليار دولار")],
+          ]) +
+          cols(
+            title(q("Reserve movements · $bn", "حركة الاحتياطي بمليار دولار")) +
+              metric(q("Opening reserves", "رصيد البداية"), r.opening_fx_bn) +
+              line(q("Trade balance", "الميزان التجاري"), sign(r.trade_bn)) +
+              metric(q("Less overseas returns", "يُخصم عائد الخارج"), r.foreign_returns_bn) +
+              metric(q("Add residents’ FX sold", "تضاف عملة باعها السكان"), r.personal_conversion_bn) +
+              metric(q("Add loan draws", "تضاف القروض المسحوبة"), r.bridge_draw_bn) +
+              metric(q("Less principal", "يُخصم سداد الأصل"), r.bridge_principal_bn) +
+              metric(q("Less interest", "تُخصم الفوائد"), r.bridge_interest_bn) +
+              line(q("Closing reserves", "رصيد النهاية"), num(r.closing_fx_bn, 2), "sum"),
+            title(q("Non-crude receipts · $bn", "عائدات غير الخام بمليار دولار")) +
+              bars(
+                [
+                  [q("Existing business", "تجارة قائمة"), r.legacy_bn],
+                  [q("New catalogue orders", "طلبات جديدة"), r.new_sales_bn],
+                  [q("Repeat orders", "طلبات متكررة"), r.repeat_sales_bn],
+                  [q("Other programme sales", "مبيعات برامج أخرى"), r.programme_exports_bn],
+                ],
+                2,
+              ) +
+              line(q("Collected", "المحصّل"), num(r.exports_bn, 2), "sum") +
+              small(
+                q(
+                  "These are the same receipts as on page 5, classified by customer history. Repeat demand is assumed.",
+                  "هذه عائدات الصفحة الخامسة مصنّفة حسب سجل الشراء. تكرار الطلب مفترض.",
+                ),
+              ),
+          ) +
+          title(q("Year-end equipment loan balance · $bn", "رصيد قروض المعدات في نهاية السنة بمليار دولار")) +
+          trend("bridge_debt_bn", 1) +
+          title(
+            q(
+              "Residents’ separate FX accounts · December, $million",
+              "حسابات الأفراد الأجنبية المنفصلة · كانون الأول بمليون دولار",
+            ),
+          ) +
+          cols(
+            usd(q("Opening balance", "رصيد البداية"), "opening") +
+              usd(q("Foreign earnings", "أجور أجنبية"), "foreign_wage") +
+              usd(q("Remittances", "حوالات"), "remittance"),
+            usd(q("Converted to IQD", "صُرف إلى دينار"), "sold") +
+              usd(q("Spent in FX", "إنفاق بالعملة الأجنبية"), "spent") +
+              usd(q("Retained privately", "رصيد خاص متبقٍ"), "closing"),
+          ) +
+          note(
+            q(
+              "National totals from assumed inflows. A voluntary sale credits the wallet once, at",
+              "إجماليات وطنية لتدفّقات مفترضة. يضاف مقابل البيع الطوعي مرة واحدة بسعر",
+            ) +
+              " " +
+              num(r.rate) +
+              " " +
+              q(
+                "IQD per dollar. No automatic exchange back. These runs assume zero private sales.",
+                "دينار للدولار. لا صرف عكسي تلقائي. تفترض المسارات عدم البيع الخاص.",
+              ),
+          ),
+      );
+    }
+    const trial = { duty: 0, repair: 12, parts: 40, cost: 10, route: 0 };
+    function slider(id, label, max, unit) {
+      return `<label for="${id}">${label} <output id="${id}Out" for="${id}"><bdi>${trial[id]}${unit}</bdi></output>
+ <input id="${id}" type="range" min="0" max="${max}" data-unit="${unit}" value="${trial[id]}"></label>`;
+    }
+    function price() {
+      const cost = (b, d, m) =>
+        (b.price * (1 + d / 100) + b.delivery + b.delay + b.documents + m) / (b.life * b.quality * b.brand);
+      const home = cost(bid.home, 0, trial.repair),
+        away = cost(bid.foreign, trial.duty, bid.foreign.maintenance);
+      const winner =
+        Math.min(home, away) > bid.willingness
+          ? q("Decline both", "رفض العرضين")
+          : Math.abs(home - away) < 1e-8
+            ? q("Equal offers", "عرضان متساويان")
+            : home < away
+              ? q("Iraqi offer wins", "يفوز العرض العراقي")
+              : q("Import wins", "يفوز المستورد");
+      return (
+        bars([[q("Iraqi offer", "العرض العراقي"), home]], 2, "", Math.max(home, away, bid.willingness)) +
+        bars([[q("Imported offer", "العرض المستورد"), away]], 2, "import", Math.max(home, away, bid.willingness)) +
+        line(
+          q("Buyer willing to pay $32 a year", "خيار المشتري · ميزانيته السنوية 32 دولاراً"),
+          `<b>${winner}</b>`,
+          "sum",
+        )
+      );
+    }
+    function competition() {
+      const ref = data.base[year - 2027];
+      return chapter(
+        7,
+        q("Can Iraqi firms win at zero duty?", "هل تنافس الشركات العراقية بلا رسوم جمركية؟"),
+        q(
+          "Separate issuance from shopping. The model creates IQD once against eligible Iraqi deliveries. Test a separate, freely spendable wallet transfer where local and imported offers compete. The basic order stays protected.",
+          "نفصل الإصدار عن التسوّق. يُصدر الدينار مرة عند تسليم الإنتاج العراقي المؤهل. نختبر تحويلاً منفصلاً يتيح الاختيار بين المحلي والمستورد، مع حماية الطلب الأساسي.",
+        ) +
+          title(
+            q(
+              "Try a four-year purchase · cost to the buyer per year, $",
+              "جرّب شراء منتج لأربع سنوات · تكلفة سنة بالدولار",
+            ),
+          ) +
+          small(
+            q(
+              "Same quality. Iraqi price $100, import $90. Each adds $2 delivery and $2 delay. Imported maintenance costs $12 over four years. Duty applies to the import price. These controls change this quote only.",
+              "جودة واحدة. السعر العراقي 100 دولار والمستورد 90. يضاف لكل منهما دولاران للنقل ودولاران للتأخير. صيانة المستورد 12 دولاراً لأربع سنوات. يطبّق الرسم على سعر المستورد. التحكم يغيّر هذا العرض فقط.",
+            ),
+          ) +
+          `<div class="controls">${slider("duty", q("Import duty", "الرسم الجمركي"), 100, "%")}${slider("repair", q("Iraqi maintenance", "الصيانة العراقية"), 48, " $")}
+ <button id="zero">${q("Try included repairs", "جرّب صيانة مشمولة")}</button></div>
+ <div id="offers" aria-live="polite">${price()}</div>` +
+          title(
+            q(
+              "Four national runs · change in $bn vs Iraqi toolmaking",
+              "أربعة مسارات وطنية · التغير بمليار دولار عن مرجع صناعة الآلات",
+            ),
+          ) +
+          `<table><thead><tr><th>${q("Case", "المسار")}</th><th>${q("Exports", "صادرات")}</th><th>${q("Imports", "واردات")}</th><th>${q("Balance", "الرصيد")}</th></tr></thead><tbody>${[
+            "base",
+            "open",
+            "repair",
+            "reach",
+          ]
+            .map((k) => {
+              const r = data[k][year - 2027];
+              return `<tr class="${k === code ? "pick" : ""}"><td>${cases()[k]}</td><td>${sign(r.exports_bn + r.oil_bn - ref.exports_bn - ref.oil_bn)}</td><td>${sign(r.imports_bn - ref.imports_bn)}</td><td>${sign(r.trade_bn - ref.trade_bn)}</td></tr>`;
+            })
+            .join("")}</tbody></table>` +
+          small(
+            q(
+              "The three wallet cases redirect 5% of eligible supplier receipts from retirement to next month’s equal transfer. Each uses zero duty. One reduces the buyer’s repair bill to $0. Another raises the distribution index from 130 to 150 with the original repair bill. No tariff revenue loss or supplier warranty cost is estimated.",
+              "تعيد الحالات الثلاث 5% من مقبوضات المورّدين المؤهلة من الإطفاء إلى تحويل متساوٍ في الشهر التالي. الرسم صفر. تخفض حالة فاتورة الصيانة للمشتري إلى صفر، وأخرى ترفع مؤشر التوزيع من 130 إلى 150 بالصيانة الأصلية. لا تقدير لفقد الإيراد الجمركي أو كلفة الضمان على المورّد.",
+            ),
+          ) +
+          note(
+            q(
+              "A possible sequence is one customs window, then lower duties on critical parts, then review finished goods against household prices, service quality and fiscal cost. Keep safety and origin checks. Review domestic-only credit against national treatment obligations before any pilot.",
+              "مسار ممكن يبدأ بنافذة جمركية واحدة، ثم خفض رسوم القطع المهمة ومراجعة السلع التامة وفق الأسعار والجودة والأثر المالي. تبقى فحوص السلامة والمنشأ. راجع قصر الائتمان على المحلي في ضوء التزامات المعاملة الوطنية قبل التجربة.",
+            ),
+            "test",
+          ) +
+          `<div class="refs"><a href="https://www.wto.org/english/docs_e/legal_e/tfa_e.htm">${q("WTO · single window, Art. 10.4", "منظمة التجارة · النافذة الواحدة، 10.4")}</a> · <a href="https://eur-lex.europa.eu/eli/agree_internation/2012/418/oj/eng">${q("EU–Iraq agreement, Art. 11", "اتفاق العراق والاتحاد الأوروبي، 11")}</a> · <a href="https://gatt-disputes.wto.org/index.php/node/9850">${q("GATT · machinery credit", "الغات · ائتمان الآلات")}</a></div>`,
+      );
+    }
+
+    function routes() {
+      const rows = q(
+        [
+          [
+            "Indian motors",
+            "Maysan · irrigation pumps",
+            "Machine housings, integrate controls, certify flow per kWh.",
+            "Jordanian irrigation dealers",
+          ],
+          [
+            "Imported sensors",
+            "Babil · sorting lines",
+            "Build conveyors and optical grading systems. Prove throughput.",
+            "UAE food processors",
+          ],
+          [
+            "Imported power modules",
+            "Wasit · motor drives",
+            "Build control cabinets. Test heat tolerance and repair times.",
+            "Regional cooling installers",
+          ],
+        ],
+        [
+          [
+            "محركات هندية",
+            "ميسان · مضخات الري",
+            "تشغيل الهياكل وتركيب أدوات التحكم وتوثيق التدفق لكل كيلوواط ساعة.",
+            "موزّعو الري في الأردن",
+          ],
+          [
+            "حساسات مستوردة",
+            "بابل · خطوط الفرز",
+            "صناعة الناقلات والفرز البصري وإثبات الإنتاجية.",
+            "مصانع أغذية إماراتية",
+          ],
+          [
+            "وحدات قدرة مستوردة",
+            "واسط · محركات كهربائية",
+            "صنع خزانات التحكم واختبار تحمّل الحرارة ووقت الإصلاح.",
+            "شركات تبريد إقليمية",
+          ],
+        ],
+      );
+      const [a, b, c, d] = rows[trial.route];
+      const arrow = `<i aria-hidden="true">${ar ? "←" : "→"}</i>`;
+      return `<div class="route"><div><b>${q("Partner", "شريك")}</b>${a}</div>${arrow}<div><b>${b}</b>${c}</div>${arrow}<div><b>${q("Seek a trial", "تجربة مدفوعة")}</b>${d}</div></div>`;
+    }
+    function hurdle() {
+      const i = year - 2027,
+        gap = Math.max(0, data.base[i].trade_bn - data.open[i].trade_bn);
+      const keep = (100 - trial.parts - trial.cost) / 100;
+      const answer = gap === 0 ? num(0, 2) : keep <= 0 ? q("No net gain", "لا مكسب صافياً") : num(gap / keep, 2);
+      return (
+        line(
+          q("Open wallet trade gap vs reference · $bn", "نقص الرصيد في المحفظة المفتوحة عن المرجع بمليار دولار"),
+          num(gap, 2),
+        ) +
+        line(q("Net FX per $100 collected", "صافي العملة لكل 100 دولار محصّلة"), sign(100 * keep)) +
+        line(q("Additional collections needed · $bn", "تحصيل إضافي مطلوب بمليار دولار"), answer, "sum")
+      );
+    }
+    function assembly() {
+      return chapter(
+        8,
+        q("Iraq as a manufacturing partner", "العراق شريكاً في التصنيع"),
+        q(
+          "A partner can supply components and know-how. Iraqi firms add engineering, production and service close to new customers. These proposed routes have no booked sales.",
+          "يمكن للشريك توفير المكونات والخبرة وتضيف الشركات العراقية الهندسة والتصنيع والخدمة قرب الزبائن. لا مبيعات مُسجّلة لهذه المسارات المقترحة.",
+        ) +
+          `<div class="controls screen">${q(
+            ["Irrigation", "Food processing", "Cooling"],
+            ["الري", "تصنيع الأغذية", "التبريد"],
+          )
+            .map((x, i) => `<button data-route="${i}" aria-pressed="${i === trial.route}">${x}</button>`)
+            .join("")}</div><div id="route" aria-live="polite">${routes()}</div>` +
+          steps([
+            [
+              q("01  Open the door", "01  فتح الأسواق"),
+              q(
+                "Trade offices and universities introduce firms. Seek mutual recognition of test results and a distributor’s trial order.",
+                "تربط المكاتب التجارية والجامعات الشركات وتسعى للاعتراف المتبادل بالفحوص وطلب تجريبي من موزّع.",
+              ),
+            ],
+            [
+              q("02  Prove eligibility", "02  إثبات الأهلية"),
+              q(
+                "Confirm tariff code, product origin rules, certificates, controls and sanctions with both sides. Document parts and processing.",
+                "تأكيد الرمز الجمركي وقواعد المنشأ والشهادات والقيود والعقوبات لدى الجانبين وتوثيق الأجزاء والتصنيع.",
+              ),
+            ],
+            [
+              q("03  Win the next order", "03  تكرار الطلب"),
+              q(
+                "Compare delivered prices. Track payment, warranty claims and repeat sales before expanding the line.",
+                "مقارنة السعر عند التسليم ومتابعة التحصيل والضمان وتكرار الشراء قبل التوسع.",
+              ),
+            ],
+          ]) +
+          note(
+            q(
+              "Zero Iraqi duties cannot grant foreign access. A new label or simple assembly may fail the destination’s origin rule. Obtain a customs ruling before pricing any preference.",
+              "إلغاء الرسوم العراقية لا يمنح دخول الأسواق الأخرى. قد لا يكفي تغيير الملصق أو التجميع البسيط لإثبات المنشأ. اطلب قراراً جمركياً قبل اعتماد أي ميزة في السعر.",
+            ),
+            "test",
+          ) +
+          title(q("How much extra business would cover the gap?", "ما المبيعات الإضافية اللازمة لسدّ الفجوة؟")) +
+          small(
+            q(
+              "This calculation always compares the open wallet with Iraqi toolmaking in the selected year. Set costs as shares of extra collected sales.",
+              "يقارن الحساب دائماً المحفظة المفتوحة بمرجع صناعة الآلات في السنة المحددة. اضبط الكلفة كنسبة من المبيعات الإضافية المحصّلة.",
+            ),
+          ) +
+          `<div class="controls">${slider("parts", q("Foreign inputs", "مدخلات أجنبية"), 100, "%")}${slider("cost", q("Overseas selling costs", "تكلفة البيع الخارجي"), 100, "%")}</div>
+ <div id="calc" aria-live="polite">${hurdle()}</div>` +
+          small(
+            q(
+              "Divide the trade gap by the retained share. This is a foreign-currency target before investment, finance costs and displacement of other sales. It adds no revenue to the national runs.",
+              "تُقسم الفجوة على النسبة المحتفظ بها. الهدف بالعملة الأجنبية قبل الاستثمار والتمويل وإزاحة مبيعات أخرى. لا يضيف الحساب إيرادات للمسارات الوطنية.",
+            ),
+          ) +
+          `<div class="refs"><a href="https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=16">${q("WTO · Arab free trade area", "منظمة التجارة · منطقة التجارة الحرة العربية")}</a> · <a href="https://www.wcoomd.org/en/topics/origin/overview/faq-origin">${q("WCO · origin", "منظمة الجمارك · المنشأ")}</a> · <a href="https://taxation-customs.ec.europa.eu/customs/rules-origin-goods/preferential-rules-origin_en">${q("EU · product rules", "الاتحاد الأوروبي · قواعد المنتجات")}</a> · <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/MACHINE_TOOLS.md">${q("Machine scenarios", "مسارات صناعة الآلات")}</a></div>`,
+      );
+    }
+    function draw() {
+      const r = data[code][year - 2027];
+      $("stamp").textContent = year;
+      document.querySelector("main").innerHTML = [
+        overview,
+        household,
+        social,
+        industry,
+        purchases,
+        finance,
+        competition,
+        assembly,
+      ]
+        .map((f) => f(r))
+        .join("");
+    }
+    function csvFile(head, rows) {
+      const lines = [head, ...rows].map((row) =>
+        row.map((v) => (typeof v === "string" ? '"' + v.replaceAll('"', '""') + '"' : v)).join(","),
+      );
+      return URL.createObjectURL(
+        new Blob(["\ufeff", lines.join("\r\n"), "\r\n"], { type: "text/csv;charset=utf-8" }),
+      );
+    }
+    const annualCSV = csvFile(Object.keys(data.base[0]), Object.values(data).flat().map(Object.values));
+    const productCSV = csvFile(
+      ["case", "year", "product", "product_ar", "collected_bn", "repeat_bn", "inputs_bn", "fees_bn", "net_bn"],
+      Object.entries(sales).flatMap(([id, years]) =>
+        years.flatMap((lines, i) => lines.map((values, j) => [id, data[id][i].year, ...products[j], ...values])),
+      ),
+    );
+    function start() {
+      document.documentElement.lang = ar ? "ar" : "en";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      document.title = brand() + " · " + q("What Iraq can build", "ماذا يمكن للعراق أن يصنع؟");
+      $("brand").textContent = brand();
+      $("lang").textContent = ar ? "English" : "العربية";
+      $("lang").lang = ar ? "en" : "ar";
+      $("print").textContent = q("Print / PDF", "طباعة");
+      $("which").textContent = q("National scenario", "المسار الوطني");
+      $("when").textContent = q("Year", "السنة");
+      $("case").innerHTML = Object.entries(cases())
+        .map(([k, v]) => `<option value="${k}">${v}</option>`)
+        .join("");
+      $("case").value = code;
+      $("year").value = year;
+      document.querySelector("nav").innerHTML = headings()
+        .map((x, i) => `<a href="#s${i + 1}">${x}</a>`)
+        .join("");
+      document.querySelector("footer").innerHTML =
+        `<a href="#brand">${q("Back to top", "العودة إلى الأعلى")}</a> · <a id="annual" download="iraq-briefing.csv" href="${annualCSV}">${q("Download annual data", "تنزيل البيانات السنوية")} · CSV</a> · <a id="products" download="iraq-export-lines.csv" href="${productCSV}">${q("Download export lines", "تنزيل بنود الصادرات")} · CSV</a>`;
+      draw();
+    }
+    $("lang").onclick = () => {
+      ar = !ar;
+      start();
+    };
+    $("print").onclick = () => window.print();
+    $("year").oninput = (e) => {
+      year = +e.target.value;
+      draw();
+    };
+    $("case").onchange = (e) => {
+      code = e.target.value;
+      draw();
+    };
+    document.querySelector("main").addEventListener("input", (e) => {
+      const x = e.target;
+      if (x.id === "product") {
+        item = +x.value;
+        $("detail").innerHTML = describe();
+        return;
+      }
+      if (x.type !== "range") return;
+      trial[x.id] = +x.value;
+      $(x.id + "Out").innerHTML = `<bdi>${x.value}${x.dataset.unit}</bdi>`;
+      if (x.id === "parts" || x.id === "cost") $("calc").innerHTML = hurdle();
+      else $("offers").innerHTML = price();
+    });
+    document.querySelector("main").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.year) {
+        const id = b.closest("section").id;
+        year = +b.dataset.year;
+        $("year").value = year;
+        draw();
+        $(id).querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      } else if (b.dataset.route) {
+        trial.route = +b.dataset.route;
+        document.querySelectorAll("[data-route]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+        $("route").innerHTML = routes();
+      } else if (b.id === "zero") {
+        for (const k of ["duty", "repair"]) {
+          $(k).value = 0;
+          $(k).dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }
+    });
+    start();
+  </script>
+</html>

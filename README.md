@@ -7,6 +7,18 @@ Iraq’s transition has to work for every resident. As automation changes the wo
 
 [Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
 
+## What Iraq can build · ماذا يمكن للعراق أن يصنع؟
+
+[**English briefing**](docs/iraq-briefing-en.pdf) · [**الموجز بالعربية**](docs/iraq-briefing-ar.pdf) · [**Interactive reader / العرض التفاعلي**](docs/iraq-briefing.html) · [Evidence, methods and trade options](docs/iraq-briefing.md)
+
+Download the HTML file and open it in a browser. Choose any year from 2027 to 2050. Follow a family’s purchasing power, six essentials tests, Iraqi machine production, imports, loans and 60 export lines. Select **العربية** for Arabic. The briefing starts from the [Iraqi toolmaking scenario](national/MACHINE_TOOLS.md). It uses national averages for residents.
+
+نزّل ملف العرض وافتحه في المتصفح ثم اختر العربية. غيّر السنة والمسار لمتابعة دخل السكان والإنفاق والخدمات والصناعة والتجارة وسداد القروض.
+
+[![Three zero-duty wallet scenarios change the 2050 trade balance by −$28.92bn, +$3.78bn and +$16.31bn compared with Iraqi toolmaking.](docs/images/iraq-briefing.svg)](docs/iraq-briefing.md)
+
+The opportunity is to win customers through reliable products, affordable repairs and overseas distribution. The chart tests a small open-wallet transfer. All three offers assume zero duty. They do not estimate the fiscal effect of eliminating tariffs across Iraq. Export orders and physical access in each community still require evidence.
+
 ## Which national scenario am I reading?
 
 **[Basket first](docs/data/transition-terms.json)** opens in the national readers and dashboard export. The [managed handover](national/HANDOVER.md) adds workforce insurance, paid care recruitment, seasonal water allocation and grid replacement. It also uses a different population path and credit facility. [Shared prosperity](national/iraq/life/prosperity.json) is the earlier industrial and FX comparison.

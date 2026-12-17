@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" role="img" aria-labelledby="title desc">
+<title id="title">How Iraqi suppliers can compete at zero duty</title>
+<desc id="desc">Change in the 2050 annual trade balance in three open wallet simulations relative to the Iraqi toolmaking case. Values are in billions of constant 2024 US dollars.</desc>
+<rect width="960" height="312" rx="16" fill="#fcfaf2"/>
+<g font-family="Arial,sans-serif" fill="#103934">
+<text x="32" y="45" font-size="29" font-weight="bold">How Iraqi suppliers can compete at zero duty</text>
+<text x="32" y="78" font-size="19">2050 trade balance change vs Iraqi toolmaking · billions of 2024 US dollars</text>
+<path d="M612 97V246" stroke="#103934" stroke-width="2"/>
+<text x="32" y="131" font-size="20">Open wallet</text>
+<rect x="372.00" y="111" width="240.00" height="26" rx="3" fill="#b34329"/>
+<text x="363.00" y="131" text-anchor="end" fill="#b34329" font-size="20" font-weight="bold">-28.92</text>
+<text x="32" y="180" font-size="20">With local repairs included</text>
+<rect x="612.00" y="160" width="31.39" height="26" rx="3" fill="#007564"/>
+<text x="652.39" y="180" text-anchor="start" fill="#007564" font-size="20" font-weight="bold">+3.78</text>
+<text x="32" y="229" font-size="20">With wider export distribution</text>
+<rect x="612.00" y="209" width="135.37" height="26" rx="3" fill="#007564"/>
+<text x="756.37" y="229" text-anchor="start" fill="#007564" font-size="20" font-weight="bold">+16.31</text>
+<text x="32" y="282" font-size="17">Separate simulations. Buyer demand, distribution gains and repair costs need field testing.</text>
+</g></svg>

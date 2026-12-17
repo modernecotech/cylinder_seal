@@ -18,6 +18,7 @@ All three run through 2050. Use `--out` with a fresh directory for the underlyin
 
 | Task | Entry point |
 | --- | --- |
+| Explore the [Arabic and English national briefing](../docs/iraq-briefing.md) | `python3 -B scripts/briefing.py --check` |
 | Follow [Iraqi machines making further machinery](MACHINE_TOOLS.md) | `python3 -B national --machine-tools --out machine-run` or `python3 -B scripts/machine_tools.py --check` |
 | Compare [AI progress, robotics and Iraqi production](TECHNOLOGY.md) | `python3 -B national --technology-transition --out technology-run` or `python3 -B scripts/technology_transition.py --check` |
 | Follow [the national transition through automation](HANDOVER.md) | `python3 -B national --handover --out worker-run` or [download the national timeline](../docs/iraq-worker-transition.html) |
