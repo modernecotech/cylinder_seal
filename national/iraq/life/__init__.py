@@ -46,6 +46,16 @@ def technology_terms():
     return case
 
 
+def machine_terms():
+    """Follow the machinery that equips Iraq's machine-making industries."""
+    from .machine_tools import terms
+
+    case = technology_terms()
+    case["policy"]["machine_tools"] = terms()
+    case["policy"]["protect_quantities"] = True
+    return case
+
+
 def international_terms():
     """An explicitly hypothetical, funded market trial within Basket first."""
     terms = default_terms()
@@ -362,7 +372,14 @@ def coupled(
         from iraq.audit import verify_competition
 
         result["domestic_bids"] = book.competition.records
-        verify_competition(book.years[1:], result["domestic_bids"], result["monthly"], book.policy)
+        shops = book.shops.rows if book.shops else None
+        verify_competition(book.years[1:], result["domestic_bids"], result["monthly"], book.policy, shops)
+        if shops is not None:
+            from .machine_tools import verify
+
+            verify(book.policy, p.kit / 100, [y for y, *_ in book.years[1:]],
+                   result["domestic_bids"], result["monthly"], shops)
+            result["machine_tools"] = shops
     if book.production:
         from iraq.audit import verify_productivity, verify_development
         from .human import SITES, indicators

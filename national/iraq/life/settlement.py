@@ -62,6 +62,8 @@ class Policy:
     task_profile: str | None = None
     local_technology: dict | None = None
     technology_progress: dict | None = None
+    machine_tools: dict | None = None
+    protect_quantities: bool = False
     service_plan: dict | None = None
     tooling_retention: float = 0.6
     spares_floor_m: float = 3000
@@ -150,6 +152,13 @@ class Policy:
             from .technology_progress import validate as validate_progress
             validate_progress(self.technology_progress)
             require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
+        require(type(self.protect_quantities) is bool and (not self.protect_quantities or
+                (self.basket_first and self.monthly_iqd is None)), "quantity protection requires basket orders")
+        if self.machine_tools is not None:
+            from .machine_tools import validate as validate_tools
+            validate_tools(self.machine_tools)
+            require(self.competition and self.sourcing and self.technology_progress,
+                    "precision tooling needs the supplier and technology ledgers")
         if self.later_investment_pct is not None:
             check(self.later_investment_pct, "post-ramp investment offer", 0, 100)
         check(self.spares_floor_m, "foreign cash required to invite spares bids")
@@ -423,6 +432,10 @@ class Settlement:
             self.contracts = PublicServices()
         self.supplier_sales = 0
         self.competition = competition.Competition(policy.competition) if policy.competition else None
+        self.shops = None
+        if policy.machine_tools:
+            from .machine_tools import MachineWorks
+            self.shops = self.competition.shops = MachineWorks(policy.machine_tools)
         self.sourcing = sourcing.Sourcing(policy.sourcing, self.competition) if policy.sourcing else None
         self.city = free_city.City(policy.free_city) if policy.free_city else None
         self.industry = external.IndustrialCredit(policy.industry) if policy.industry else None
@@ -655,6 +668,10 @@ class Settlement:
         self.plant = plant * MONTH * uptime
         self.supplier = supplier * MONTH
         self.issuer.open_year(t, self.policy.order_mix, protected=self.policy.basket_first)
+        if self.policy.protect_quantities:
+            from .necessities import minimum_order
+
+            self.residents.physical_floor = minimum_order(self.issuer.basic)
         if self.policy.demand_led and self.competition:
             self.competition.allocate(self.issuer.wants)
         # Growth in local purchases since the first settled year. When the
@@ -760,6 +777,8 @@ class Settlement:
         self.fees = fsum(v["fees_bn"] for v in flows.values()) * MONTH
         if self.sourcing:
             self.sourcing.open(trade, flows)
+        if self.shops:
+            self.shops.open(self)
         self.pool.open(trade, flows, self.policy, self.case["dividend_share"])
         self.lines.open(t)
         if self.policy.demand_led:
@@ -1612,6 +1631,8 @@ class Settlement:
         # Keep protected orders and signed import contracts intact. Price
         # further production against the actual FX content of a local machine.
         if self.sourcing:
+            if self.shops:
+                self.shops.start_month(self.production, month - 1)
             added = self.sourcing.clear(
                 r,
                 idle,
@@ -1630,6 +1651,8 @@ class Settlement:
                 if rule.technology_progress and rule.technology_progress["procurement"] == "import_systems"
                 else None,
             )
+            if self.shops:
+                self.shops.finish_month(self.production, month - 1, r, physics)
             if rule.local_service_tools or rule.routine_tools:
                 self.contracts.tools.settle(r, self.contracts.by_id, rule.sourcing)
                 service_fx -= r["source_service_saving_m"]

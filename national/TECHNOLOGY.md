@@ -15,6 +15,10 @@ All 28 paths start with the whole population of Iraq. Each uses the [handover's 
 
 ![Annual paid hours per resident including children and people outside paid work](../docs/images/iraq-technology-work.svg)
 
+## Where does the machinery come from?
+
+The [machine-building extension](MACHINE_TOOLS.md) follows the next step from imported equipment to production of precision tools using earlier Iraqi machinery. It keeps the staged technology offers and adds operating records, procurement and retirement for six named machinery lines. Its [annual accounts](../docs/data/iraq-machine-annual.csv) report AI and robotics invoices alongside each year's machine investment. Those results depend on a different supplier policy and have their own comparison cases.
+
 ## What should Iraq try to make?
 
 The proposed sequence below describes procurement priorities. The budgets further down are totals for functional tasks. No facility, contract or licence in this sequence is presumed to exist.

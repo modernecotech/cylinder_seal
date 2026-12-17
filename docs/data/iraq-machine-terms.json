@@ -1,0 +1,188 @@
+{
+  "population": "wpp2024",
+  "changes": {
+    "exportFund": 10,
+    "kit": 40,
+    "service": 200,
+    "outputPerMetre": 2500,
+    "invest": 52,
+    "robot": 45,
+    "eff": 6
+  },
+  "automation": 0.9,
+  "policy": {
+    "monthly_iqd": null,
+    "net_priority": true,
+    "shortage_export_share": 15,
+    "works_plan": {
+      "from_year": 2034,
+      "shortage_share": 60,
+      "fulfilled_share": 95,
+      "housing_priority": 95
+    },
+    "task_profile": "near",
+    "civil_hours_per_m": 20000,
+    "utility_bids": true,
+    "industry": {
+      "start": 2027,
+      "orders_bn": [
+        62,
+        67.0,
+        59.5,
+        33.0,
+        28.5
+      ],
+      "import_share": 0.85,
+      "build_years": 2,
+      "line_bn": 212.5,
+      "rate": 0.04,
+      "term": 8,
+      "cover_months": 10
+    },
+    "plan_equipment": true,
+    "sourcing": {
+      "raw_share": 0.12,
+      "advanced_share": 0.05,
+      "experience_bn": 50,
+      "elasticity": 0.12
+    },
+    "payout": 0.75,
+    "savings_from": 2034,
+    "savings_rate": 0.02,
+    "prosperity": {
+      "priority_share": 0.2,
+      "local_share": 0.02,
+      "ramp_months": 60,
+      "resident_share": 0.14,
+      "cover_months": 6,
+      "capacity_share": 0.09,
+      "foreign_share": 0.25,
+      "weights": {
+        "environment": 0.5,
+        "science": 0.2,
+        "technology": 0.15,
+        "culture": 0.15
+      }
+    },
+    "front_load": {
+      "through": 2031,
+      "advance": 0.25,
+      "works_years": 6,
+      "task_pct": 20,
+      "export_pct": 35,
+      "goods_share": 0.25
+    },
+    "service_push": {
+      "export_pct": 15,
+      "visitor_share": 0.02,
+      "product_share": 0.05,
+      "channel_pct": 180,
+      "response": 1,
+      "build_years": 3,
+      "occupancy": 0.65,
+      "people_per_room": 1.6,
+      "cost_factor": 1,
+      "demand_factor": 1
+    },
+    "competition": {
+      "allowance_pct": 20,
+      "irrigation_share": 0.02,
+      "factory_first_share": 0,
+      "power_cost": 1,
+      "freight_cost": 1,
+      "rival_price": 1,
+      "screen_exports": true
+    },
+    "family_orders": 1.0,
+    "family_return": 1.0,
+    "family_tooling": true,
+    "local_technology": {
+      "ramp_years": 1,
+      "order_fraction": 1,
+      "design_share": 0.25,
+      "qualification_cost": 0.2,
+      "annual_obsolescence": 0.2,
+      "scope_gain": 1,
+      "support_extra": 0.25,
+      "resident_return": 0.1,
+      "social_completion": 2034,
+      "paid_cover": 1,
+      "public_redeployment": 1
+    },
+    "spares_floor_m": 0,
+    "service_plan": {
+      "order_fx": true,
+      "fund_population": true,
+      "capacity": 1,
+      "materials_kg": null,
+      "payroll_only": true,
+      "care_share": 0.6,
+      "cover_all": true
+    },
+    "tooling_retention": 1,
+    "basket_first": true,
+    "invoice_payroll": true,
+    "remittance_lag": 0,
+    "import_fallback": 0.85,
+    "demand_led": true,
+    "feedback": true,
+    "retained_payout": null,
+    "provision": [
+      "water",
+      "power",
+      "housing",
+      "care"
+    ],
+    "routine_tools": true,
+    "local_service_tools": true,
+    "handover": {
+      "scope": "Iraq",
+      "count_dividend": false,
+      "reserve_cycles": 1,
+      "collection_rate": 1,
+      "replacement_rate": 1,
+      "taper": 1,
+      "register": [],
+      "providers": [],
+      "transfer_uptake": 1,
+      "transfer_receipts_m": 631.8,
+      "total_receipts_m": 696.3,
+      "fx_factor": 1,
+      "receipts_by_year": {},
+      "initial_worker_rights_m": 0,
+      "local": {}
+    },
+    "care_staffing": {
+      "mentor_hours": 40,
+      "seasonal_water": true,
+      "paid_transfers": true,
+      "mentor_share": 1,
+      "completion": 0.9,
+      "annual_retention": 0.98,
+      "take_up": 1,
+      "targeted_upgrades": 1
+    },
+    "technology_progress": {
+      "ai": {
+        "2027": "modest",
+        "2031": "extensive",
+        "2038": "near"
+      },
+      "robotics": {
+        "2027": "modest",
+        "2035": "extensive",
+        "2047": "near"
+      },
+      "procurement": "managed",
+      "learning": 0.1,
+      "routine_upgrade": 0
+    },
+    "machine_tools": {
+      "procurement": "managed",
+      "anticipate": true,
+      "priority": true,
+      "machining": 1.0
+    },
+    "protect_quantities": true
+  }
+}

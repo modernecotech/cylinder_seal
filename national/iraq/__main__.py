@@ -56,6 +56,8 @@ def main(args=None):
     )
     parser.add_argument("--automation", type=float, help="eligible share of tasks from 0 to 1")
     parser.add_argument("--rail", type=int, metavar="START", help="add the optional railway")
+    parser.add_argument("--machine-tools", action="store_true", default=None,
+                        help="follow machine tools used by the national machinery industries")
     parser.add_argument("--technology-transition", action="store_true", default=None,
                         help="run the national handover with separately paced AI and robotics")
     parser.add_argument("--handover", action="store_true", default=None,
@@ -63,8 +65,8 @@ def main(args=None):
     parser.add_argument("--out", type=Path, help="new directory for all tables of one path")
     parser.add_argument("--jobs", type=int, default=4, help="workers for full report")
     a = parser.parse_args(args)
-    if a.technology_transition:
-        if a.handover:
+    if a.machine_tools or a.technology_transition:
+        if a.handover or (a.machine_tools and a.technology_transition):
             parser.error("choose one handover")
         a.handover = True
     if a.handover:
@@ -103,7 +105,9 @@ def main(args=None):
                 terms = json.loads(a.terms.read_text(encoding="utf-8"))
             else:
                 factory = life.equipped_terms if a.protect_basics else life.default_terms
-                if a.handover:
+                if a.machine_tools:
+                    factory = life.machine_terms
+                elif a.handover:
                     factory = life.technology_terms if a.technology_transition else life.handover_terms
                 terms = factory() if a.plan in (None, "integrated") else {}
             if not isinstance(terms, dict):

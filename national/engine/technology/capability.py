@@ -162,6 +162,12 @@ def _supply(name, mode, w, spare=0):
     return performance * r["availability"] / stress, missing, used
 
 
+def service_fraction(name, mode, world, age, spare=0):
+    """Return surviving service, missing inputs and spares consumed for an active machine."""
+    available, missing, used = _supply(name, mode, world, spare)
+    return available * (1 - 0.012 * age), missing, used
+
+
 def _operate(b, name, mode, w):
     t, r = PRODUCTS[name], ROUTES[mode]
     amount = t["capital_m"] * t["upkeep"] * r["upkeep"]
@@ -221,10 +227,9 @@ def _maintain(s, w, b, demand, out, learning):
     for name, mode, q, left, life, deposit, _ in stock:
         supplied = q * support
         spare = s["spares"][name] / supplied if supplied else 0
-        perf, missing, used = _supply(name, mode, w, spare)
+        aged, missing, used = service_fraction(name, mode, w, life - left, spare)
         s["spares"][name] = max(0, s["spares"][name] - used * supplied)
         out["spares_used"] += used * supplied
-        aged = perf * (1 - 0.012 * (life - left))
         out["by_product"][name] += supplied * aged / demand
         if b.innovation:
             b.innovation.production(name, mode, supplied * aged)

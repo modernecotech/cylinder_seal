@@ -12,6 +12,7 @@ class Residents:
         self.fx = data.fx
         self.policy = policy
         self.choice = policy.choice_iqd
+        self.physical_floor = 0
         self.reference = data.p["national"]["annual_basket_usd_resident"]
         # Keep savings by group. Changing population never creates a new deposit.
         self.entitlement = 0
@@ -80,6 +81,13 @@ class Residents:
         # entitlement. The legacy comparisons still net group-specific relief.
         relief = 0 if self.policy.handover is not None else h["bill_relief_usd_person"]
         amount = max(0, (self.reference - relief) * h["people"] / 12e6 - direct * share)
+        # Direct services can reduce the residual cost of living, but cannot
+        # replace the food or clothing quantities in the common order.
+        if self.physical_floor:
+            # The existing choice amount already enters the priced order.
+            # Only request the unfunded difference, before adding care.
+            needed = self.physical_floor - self.choice / (self.fx * price)
+            amount = max(amount, needed * h["people"] / 1e6)
         return (amount + h["care_cost_iqd"] * h["people"] / self.fx / 1e6) * price
 
     def basket(self, direct, price):

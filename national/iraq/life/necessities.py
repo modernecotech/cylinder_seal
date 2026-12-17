@@ -13,6 +13,16 @@ from .catalogue import DESIGN, read
 LINES = {line["category"]: line for line in read("necessities")}
 
 
+def minimum_order(shares):
+    """Minimum real USD per resident that buys the protected quantities at this mix."""
+    values = []
+    for name, line in LINES.items():
+        weight = shares[DESIGN["householdTypes"].index(name)]
+        require(weight > 0, "protected category missing from the basic order")
+        values.append(line["monthly_units"] * line["unit_usd_2024"] / weight)
+    return max(values)
+
+
 def stock_value(schedule, year, month):
     """Convert dated physical offers in millions of units to constant USD millions."""
     if not schedule:

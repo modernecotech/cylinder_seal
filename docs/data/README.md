@@ -10,6 +10,7 @@ Run each command from the repository root. Each generator uses the documented te
 
 | Rebuild | Tables and inputs |
 | --- | --- |
+| `python3 -B scripts/machine_tools.py` | [Machine policies](iraq-machine-cases.csv) · [Annual budgets](iraq-machine-annual.csv) · [Six machine lines](iraq-machine-plants.csv) · [Terms](iraq-machine-terms.json) · [Chart](../images/iraq-machine-tools.svg) |
 | `python3 -B scripts/technology_transition.py` | [Technology cases](iraq-technology-cases.csv) · [Annual domestic and FX budgets](iraq-technology-transition.csv) · [Staged terms](iraq-technology-terms.json) · [Work chart](../images/iraq-technology-work.svg) |
 | `python3 -B scripts/worker_transition.py` | [39 national cases](iraq-worker-cases.csv) · [National monthly accounts](iraq-worker-monthly.csv) · [All modelled governorates](iraq-worker-regions.csv) · [Annual accounts](iraq-worker-annual.csv) · [National timeline](../iraq-worker-transition.html) |
 | `python3 -B scripts/transition_income.py` | [transition-hours-2034.json](transition-hours-2034.json) · [transition-hours.csv](transition-hours.csv) · [transition-income-infeasible.csv](transition-income-infeasible.csv) · [transition-income-years.csv](transition-income-years.csv) · [transition-income.csv](transition-income.csv) · [transition-terms.json](transition-terms.json) |

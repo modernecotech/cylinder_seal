@@ -274,6 +274,10 @@ class Production:
             ),
         )
 
+        if getattr(book, "shops", None):
+            # The previous peak includes eligible machine-shop requests
+            # that could not be dispatched. It is a grid bid, never output.
+            self.demand_gwh += 12 * getattr(self, "shop_peak", 0) * growth
         if book.policy.care_staffing:
             # Previous care contracts identified a recurring peak load beyond
             # the base service allocation. Buy capacity at the normal grid lead.

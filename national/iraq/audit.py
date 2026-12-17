@@ -2838,7 +2838,7 @@ def verify_sourcing(y, months, terms, experience, sales):
     )
 
 
-def verify_competition(years, records, months, policy):
+def verify_competition(years, records, months, policy, shops=None):
     """Reconstruct competitive awards, domestic commissioning, purchases and farm water."""
     from math import fsum
     from .life.competition import LINES, SHARES
@@ -2846,6 +2846,9 @@ def verify_competition(years, records, months, policy):
     rule = policy.competition
     allowed = 1 + rule["allowance_pct"] / 100
     specs = {line.name: line for line in LINES}
+    if getattr(policy, "machine_tools", None) and not shops:
+        raise ValueError("Missing machine tools")
+    machines = {(r["year"], r["line"]): r for r in shops or ()}
     live = defaultdict(float)
     local = 1 - policy.sourcing["raw_share"] - policy.sourcing["advanced_share"]
     if len(records) != len(years) * len(specs) or len(months) != 12 * len(years):
@@ -2873,9 +2876,12 @@ def verify_competition(years, records, months, policy):
             equal("water for delivered lots", r["water_mm3"], 1000 * r["filled_bn"] * line.water)
             equal("net FX saved", r["saved_fx_bn"], r["filled_bn"] * local)
             live[line] *= 1 - 0.05 * (1 - coverage)
+            shop = machines.get((y["year"], line.name), {})
+            live[line] -= shop.get("retired_bn", 0)
+            demand = shop.get("forecast_bn", r["requested_bn"])
             if (r["filled_bn"] > min(r["requested_bn"], r["open_bn"]) + 1e-7
                     or r["capital_bn"] > 0 and r["ratio"] > allowed
-                    or r["installed_next_bn"] > max(0, r["requested_bn"] - live[line]) + 1e-7
+                    or r["installed_next_bn"] > max(0, demand - live[line]) + 1e-7
                     or min(r["filled_bn"], r["requested_bn"], r["capital_bn"], r["ratio"]) < 0):
                 raise ValueError("Unfunded or ineligible domestic bid")
             live[line] += r["installed_next_bn"]

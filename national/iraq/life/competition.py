@@ -88,6 +88,7 @@ class Competition:
         self.sourced = Counter()
         self.shares = {r: r.pct / 100 for r in LINES}
         self.linked = False
+        self.shops = None
 
     def allocate(self, mix):
         """Route each order's screened inputs to distinct eligible suppliers.
@@ -143,6 +144,8 @@ class Competition:
             requested = orders[line.order] * self.shares[line] if self.linked else orders[line.order] * line.pct / 100
             self.orders[line] += requested / 1000
             qty = min(requested, self.stock[line] * 1000 / 12, max(0, allowance))
+            if self.shops and line.order == "machines":
+                qty = self.shops.fill(line, qty)
             if line.water:
                 qty = min(qty, max(0, available) / line.water)
                 available -= qty * line.water
@@ -172,15 +175,26 @@ class Competition:
         self.stock = Counter({r: self.stock[r] * wear for r in LINES})
         remaining = max(0, self.water - 1000 * fsum(self.stock[r] * r.water for r in LINES))
         left = limit
-        for line in sorted(LINES, key=lambda r: (self.prices[r], r.name)):
+        if self.shops:
+            self.shops.prepare(self, y, wear)
+
+        def rank(line):
+            first = self.shops and self.shops.priority(line)
+            return not first, self.prices[line], line.name
+
+        for line in sorted(LINES, key=rank):
             self.sourced[line] = self.filled[line] / self.orders[line] if self.orders[line] else 0
             cost = self.prices[line]
-            demand = max(0, self.orders[line] - self.stock[line])
+            machine = self.shops and line.order == "machines"
+            target = self.shops.bids[line] if machine else self.orders[line]
+            demand = max(0, target - self.stock[line])
             capacity = 0
             if cost > 1 + self.rule["allowance_pct"] / 100:
                 decision = "Above allowance"
-            elif year >= 2050:
+            elif year >= 2050 and not machine:
                 decision = "Beyond horizon"
+            elif machine and not self.shops.accept(line, cost):
+                decision = "No domestic tooling bid"
             elif demand < 1e-10:
                 decision = "No uncovered order"
             elif line.water and remaining < 1e-8:
@@ -189,6 +203,9 @@ class Competition:
                 decision = "Budget committed"
             else:
                 capacity = min(demand, left / (1.5 * cost))
+                if machine:
+                    capacity = min(capacity, self.shops.room)
+                    self.shops.room = max(0, self.shops.room - capacity)
                 if line.water:
                     capacity = min(capacity, remaining / (1000 * line.water))
                 decision = "Domestic allowance" if cost > 1 else "At or below parity"

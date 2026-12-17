@@ -537,6 +537,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 y, 0 if settlement.strict else available_tools - first, 1 - 0.05 * (1 - coverage),
                 1 - source["raw_share"] - source["advanced_share"], flows,
             )
+            if settlement.shops:
+                settlement.shops.close(settlement.competition, y, source)
         if live:
             settlement.close(y, activities, uses)
         if t:

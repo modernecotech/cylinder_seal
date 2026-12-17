@@ -71,6 +71,32 @@ The five runs below change how Iraq sources and uses the systems. System FX tota
 
 [Annual Iraqi spending and FX by technology](national/TECHNOLOGY.md#annual-procurement-and-operation) · [All scenarios](docs/data/iraq-technology-cases.csv) · [Detailed annual accounts](docs/data/iraq-technology-transition.csv) · [Model assumptions](docs/data/iraq-technology-terms.json)
 
+## Can Iraqi factories build the machines that equip other factories?
+
+The [machine-building extension](national/MACHINE_TOOLS.md) follows six machinery lines in the same national accounts as the staged AI and robotics case. Imported equipment starts the process. The first Iraqi precision tools leave the factory in **2032**. Iraqi tools help make other machines in **2033** and further precision tools in **2034**. Each generation needs paid orders, installed equipment, power, water and imported components.
+
+![Iraqi precision-tool orders, domestic deliveries and production using Iraqi-made tools](docs/images/iraq-machine-tools.svg)
+
+The first three money columns show 2050 deliveries in constant 2024 dollars. Precision tools are part of the six lines. “On Iraqi tools” is the portion of precision tools made using earlier Iraqi equipment. Cumulative FX covers the entire builders’ machinery account in 2027–2050. Annual household purchases per resident include all income sources.
+
+<!-- begin machine-tools -->
+
+| Machine policy | Precision tools, $bn | On Iraqi tools, $bn | Six lines, $bn | Cumulative machinery FX, $bn | Purchases each, $ | Basic gaps, months | Provision from |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Import precision tools | 0.0 | 0.0 | 490.0 | 3,536.3 | 58,871 | 0 | 2039-01 |
+| Local assembly | 93.5 | 83.6 | 585.3 | 3,197.6 | 58,513 | 0 | 2039-01 |
+| Iraqi toolmaking | 89.6 | 77.6 | 561.0 | 3,276.2 | 58,586 | 0 | 2039-01 |
+| Imported tools, chip shock | 0.0 | 0.0 | 52.1 | 2,937.4 | 26,963 | 0 | 2047-09 |
+| Iraqi toolmaking, chip shock | 14.7 | 7.8 | 91.8 | 2,819.9 | 28,148 | 0 | 2047-09 |
+
+<!-- end machine-tools -->
+
+**Local control mainly helps when supplies are interrupted.** With ordinary supply, domestic toolmaking cuts cumulative machinery FX by $260bn compared with importing precision tools. Annual purchases per resident end $285 lower. Under the chip and software disruption, Iraqi toolmaking instead sustains $1,185 more per resident in 2050. Local assembly has the lowest machinery FX cost of the three ordinary cases.
+
+**These are conditional scenarios.** The projected $89.6bn in annual Iraqi precision-tool deliveries depends on unverified prices, orders and machining rates. The wider trade disruption still leaves 11 months with missed basic orders. Across the 20 cases, physical access in each community remains unverified.
+
+[Annual plant budgets](national/MACHINE_TOOLS.md#annual-plant-budgets) · [All 20 cases](docs/data/iraq-machine-cases.csv) · [Annual national accounts](docs/data/iraq-machine-annual.csv) · [Six machinery lines](docs/data/iraq-machine-plants.csv)
+
 ## Paying for the managed handover
 
 <!-- begin handover-years -->
