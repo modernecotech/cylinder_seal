@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Who gets the next hour? · Cylinder Seal</title>
+    <title>What makes life better in Iraq? · Cylinder Seal</title>
     <style>
       :root {
         --paper: #faf7f0;
@@ -551,6 +551,24 @@
           width: 65%;
         }
       }
+      #accessInputs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: 14px;
+        margin-block: 18px;
+      }
+      #accessInputs input {
+        display: block;
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #839695;
+        font-size: 16px;
+        margin-top: 5px;
+      }
+      #accessResult {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
     </style>
   </head>
   <body>
@@ -559,20 +577,20 @@
         <nav>
           <strong class="tag">Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</strong>
           <div>
-            <a href="#compare">Eight stories</a> &nbsp; <a href="#ideas">12 proposals</a> &nbsp;
+            <a href="#compare">12 stories</a> &nbsp; <a href="#ideas">12 proposals</a> &nbsp;
             <a href="#industry">60 industries</a>
           </div>
         </nav>
         <div class="hero">
-          <h1>Who gets the <em>next hour?</em></h1>
+          <h1>What makes life <em>better in Iraq?</em></h1>
           <div>
             <p>
-              An Iraqi workshop learns to finish five days of work in four. Does the fifth day become a
-              day off, another export order or a chance for somebody else to use the machines?
+              A home that stays cool. A shorter journey to school. A neighbourhood cinema that
+              opens at sunset. What could Iraq change today, and which investments would pay off later?
             </p>
             <p class="small">
-              A public exploration of who gains from automation, including people who have never been on
-              a payroll.
+              Explore ten everyday priorities for all residents, including people who have never
+              been on a payroll. Measure access and time alongside income.
             </p>
           </div>
         </div>
@@ -581,7 +599,7 @@
     <main class="wrap">
       <section id="compare">
         <span class="tag">01 &nbsp; / &nbsp; Read the national accounts</span>
-        <h2>Eight questions for an automated economy</h2>
+        <h2>Twelve questions about everyday prosperity</h2>
         <p class="intro">
           Choose a story to compare two national simulations. Each follows Iraq’s population month by
           month. These are conditional scenarios. The buyers, skills and infrastructure they require
@@ -668,8 +686,14 @@
             <p>
               Household purchases include earned and saved income. FTE means full-time equivalent, a
               measure of paid workload. An FTE cannot identify an individual worker or prove that they
-              gained leisure. IQD figures are December amounts per resident. Repeat receipts refer to
+              gained leisure. Basic and dividend IQD figures are December amounts per resident. Repeat receipts refer to
               sales in the catalogue. A modelled repeat sale still needs customer evidence.
+            </p>
+            <p>
+              Community support includes home visits, appointment escorts, respite, play spaces,
+              mobility-aid repairs, meal deliveries, help finding services and sibling support.
+              Care coverage measures hours supplied against assumed needs. It cannot tell us who
+              received medicine.
             </p>
             <p>
               Basic gaps count months below the order without pay. The wider national test also checks
@@ -679,6 +703,23 @@
             </p>
           </details>
         </article>
+        <details id="access">
+          <summary>Measure everyday access in any country</summary>
+          <p>
+            How many residents could obtain all ten essentials without paid work? Enter counts of
+            distinct people with access in the same period. Leave unknowns blank. Bookings, money
+            spent and visits cannot substitute for people. These calculations stay on your device.
+          </p>
+          <div id="accessInputs"></div>
+          <output id="accessResult" aria-live="polite"></output>
+          <p>
+            Without a joint count the range allows for overlap between people missing different
+            essentials. <a href="[[SRC]]national/EVERYDAY.md">Read the definitions and calculation</a>.
+            Record how people feel separately. Iraq’s
+            <a href="https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf#page=31"
+              >2023–25 life evaluation</a> was 5.212 out of 10. Future survey results remain unknown.
+          </p>
+        </details>
       </section>
       <section id="ideas">
         <span class="tag">02 &nbsp; / &nbsp; Ideas for public trials</span>
@@ -827,6 +868,12 @@
       const $ = (id) => document.getElementById(id),
         names = Object.keys(data.series);
       const units = {
+        homes_pct: ["Adequate homes in December", "per 100 households", 2],
+        foundation_months: ["Basic order, homes, power and water together", "months", 0],
+        tutoring_mh: ["Tutoring delivered", "million learner hours", 2],
+        screenings_m: ["Open-air cinema attendance", "million visits", 2],
+        visitor_trips_m: ["Trips on the nine visitor routes", "million trips", 2],
+        net_services_bn: ["All service exports after foreign running costs", "2024 USD billion", 2],
         paid_fte_m: ["Paid workload in December", "million FTE", 2],
         dividend_iqd: ["Common dividend per resident", "IQD", 0],
         exports_bn: ["Annual non-crude export receipts", "bn USD", 1],
@@ -858,6 +905,31 @@
         voluntary_service_mh: ["Voluntary service work", "million hours", 2],
       });
       const groups = {
+        "Everyday life": [
+          ...data.needs.map(([name, label, key]) => [name + " · " + label, key, 2]),
+          ["Months with basic order, homes, power and water", "foundation_months", 0],
+          ["People with access to all ten, %", null],
+          ["Life evaluation, 0–10", null],
+          ["Paid hours per resident", "paid_h_per_resident", 1],
+          ["Community activities per adult, hours", "civic_h_per_adult", 2],
+          ["Local public service contracts, IQD billion", "local_services_iqd_bn", 2],
+          ["Imported public service inputs, USD million", "services_fx_m", 2],
+          ["Alternative methods selected", "new_methods", 0],
+        ],
+        "Services and tourism": [
+          ["Resident leisure spending, USD bn", "resident_activities_bn", 2],
+          ["Service export investment, USD bn", "service_investment_bn", 2],
+          ["Service exports, USD bn", "service_exports_bn", 2],
+          ["Of which repeat sales, USD bn", "service_repeat_bn", 2],
+          ["Services after foreign running costs, USD bn", "net_services_bn", 2],
+          ["Visitor investment, USD bn", "visitor_capital_bn", 2],
+          ["Rooms open", "visitor_rooms", 0],
+          ["Visitor trips, million", "visitor_trips_m", 2],
+          ["Guest nights, million", "visitor_nights_m", 2],
+          ["Visitor receipts, USD bn", "visitor_receipts_bn", 2],
+          ["Tourism after foreign running costs, USD bn", "visitor_net_bn", 2],
+          ["Annual paid hours per resident", "paid_h_per_resident", 1],
+        ],
         "Resident provision": [
           ["Population, millions", "residents_m", 2],
           ["Basic domestic order, IQD in December", "base_iqd", 0],
@@ -915,6 +987,10 @@
         ],
       };
       const captions = {
+        "Everyday life":
+          "Each category shows one indicator. Repeated uses can belong to one person. National supply cannot establish individual access or satisfaction. The calculator below accepts independent counts.",
+        "Services and tourism":
+          "Tourism is part of service exports. Amounts use constant 2024 prices and deduct foreign operating costs where indicated. Investment and debt service are separate. Trips include repeat visits.",
         "Resident receipt":
           "National totals in billions of 2024 USD equivalent. Eligibility is calculated each month after obligations. Opening payable plus new reservations equals cash paid plus closing payable. A reserve is paid the following month. Other household distributions are separate.",
         "Work and time":
@@ -944,7 +1020,7 @@
         if (a.stop || b.stop) return;
         addRow(out, [String(t + 2027), "A", "B"], true);
         for (const [label, k, d] of groups[id])
-          addRow(out, [label, money(a[k][t], d), money(b[k][t], d)]);
+          addRow(out, [label, ...[a, b].map((v) => (k ? money(v[k][t], d) : "Unknown"))]);
         asText("explain", captions[id]);
       }
       function register() {
@@ -1170,15 +1246,15 @@
         asText("chosen", String(t + 2027));
         $("graphs").innerHTML = [q.first, q.second].map((m) => plot(m, A[m], B[m], t)).join("");
         const row = (tag, v) => {
-          const [bas, care, start] = v.summary;
+          const [bas, , start] = v.summary;
           return (
             "<div>" +
             tag +
             " &nbsp; · &nbsp; " +
             bas +
             " months below the basic order &nbsp; · &nbsp; " +
-            care +
-            " months short of care &nbsp; · &nbsp; Sustained national provision " +
+            v.foundation_months.reduce((a, b) => a + b, 0) +
+            " months with basic order, homes, water and power together &nbsp; · &nbsp; Sustained national provision " +
             (start === "Never" ? "never reached" : "from " + start) +
             "</div>"
           );
@@ -1193,6 +1269,7 @@
         ["question", "lead", "ask", "test"].forEach((id, j) =>
           asText(id, q[["title", "lead", "ask", "test"][j]]),
         );
+        $("view").value = q.view || "Resident provision";
         $("caseA").value = q.a;
         $("caseB").value = q.b;
         $("year").value = q.year;
@@ -1288,6 +1365,45 @@
         l.click();
         setTimeout(() => URL.revokeObjectURL(href), 5000);
       };
+      function accessCalculator() {
+        const labels = ["Residents", ...data.needs.map(([name]) => name), "All ten together"];
+        const inputs = labels.map((label) => {
+          const box = document.createElement("label");
+          box.textContent = label;
+          const field = document.createElement("input");
+          field.type = "number";
+          field.min = "0";
+          field.step = "1";
+          box.append(field);
+          $("accessInputs").append(box);
+          return field;
+        });
+        function update() {
+          const show = (s) => asText("accessResult", s);
+          const values = inputs.map((f) => (f.value === "" ? null : f.valueAsNumber));
+          const joint = values.pop();
+          const n = values.shift();
+          const known = values.filter((x) => x !== null);
+          if (inputs.some((f) => !f.validity.valid || (f.value && !Number.isSafeInteger(f.valueAsNumber))))
+            return show("Use non-negative whole numbers.");
+          if (!n) return show("Access unknown. Enter a positive population to begin.");
+          if (known.some((x) => x > n)) return show("A count exceeds the population.");
+          const low = known.length === values.length
+            ? known.reduce((total, x) => Math.max(0, total - (n - x)), n)
+            : 0;
+          const high = Math.min(n, ...known);
+          const pct = (x) => money((100 * x) / n, 2) + "%";
+          if (joint !== null) {
+            if (joint < low || joint > high) return show("Joint count conflicts with category counts.");
+            return show("Access to all ten · " + pct(joint));
+          }
+          if (!known.length) return show("Access unknown. Add measured counts.");
+          show("Possible access to all ten · " + pct(low) + " to " + pct(high));
+        }
+        $("accessInputs").oninput = update;
+        update();
+      }
+      accessCalculator();
       controls();
       loadQuestion(0);
       loadIdea(0);

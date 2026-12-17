@@ -2,11 +2,15 @@
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 
+**Reconsider the work itself at every revision.** Describe the outcome a resident wants. Test whether a journey, purchase or task can disappear, whether existing equipment can serve a second purpose and whether an entirely new service could do better. Compare each change against the same national starting point, then test combinations and disruptions. For every limit, identify its physical, contractual or financial cause. Vary inherited policy assumptions, report what would release a bottleneck and cost that response. Keep failed alternatives visible. [See the household, service and tourism comparisons](EVERYDAY.md).
+
 The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands) connect documented procurement, customer receipts and measured productivity to the [national comparison](../README.md#what-would-need-to-be-demonstrated). Use the private review command for de-identified records. Published readers contain no submitted trials.
 
 [Open Iraq](GATEWAY.md) connects surveyed industries, material throughput, additional infrastructure, paid qualifications and home production of AI and robots to national trade and provision. Compare the recovery and disrupted oil paths separately from the earlier national cases.
 
 [Who gets the next hour?](FREEDOM.md) compares voluntary hours, paid time, actual orders, the dividend account and public proposals within Open Iraq. [Download the reader](../docs/iraq-freedom.html) for the national dashboard and 60-line capability register.
+
+[Everyday life, services and tourism](EVERYDAY.md) compares how the same commitments might be met differently. It separates ten household priorities, service use, the housing backlog, time, life evaluation and earnings abroad.
 
 ## Choose the calculation
 
@@ -19,7 +23,7 @@ The [front-page comparison](../README.md#which-national-scenario-am-i-reading) u
 | **Managed handover** | Can Iraq also supply care, train staff, protect displaced earnings and settle personal FX? It uses separate population and financing assumptions. | `python3 -B national --handover` |
 | **Shared prosperity** | Reproduce the earlier industrial workbook, growth charts and detailed FX tables. | `python3 -B national --economy --terms national/iraq/life/prosperity.json` |
 
-All three run through 2050. Use `--out` with a fresh directory for the underlying accounts. The [loan comparison](FOREIGN_EXCHANGE.md#reproduce-the-comparison) shows how much each case actually borrows and repays. The independent `--programme-study` continues through 2051.
+The common horizon ends in 2050. Some stress tests stop earlier. Use `--out` with a fresh directory for the underlying accounts. The [loan comparison](FOREIGN_EXCHANGE.md#reproduce-the-comparison) shows how much each case actually borrows and repays. The independent `--programme-study` continues through 2051.
 
 ## Find the evidence
 

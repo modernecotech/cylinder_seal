@@ -387,6 +387,10 @@ class Trade:
         if not limit:
             return 0
         proportional = 0 if net_priority else 0.5 if p.rank else 1
+        # Allocate against the remaining qualified order book across sectors.
+        # No preset shares for goods, routes or named brands in this experiment.
+        if self.visitors and self.visitors.rule.get("match_bids"):
+            proportional = 1
         paid = {k: x * limit / requested * proportional for k, x in asks.items()}
         if proportional < 1:
             left = limit * (1 - proportional)

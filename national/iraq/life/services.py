@@ -12,8 +12,13 @@ from .catalogue import check
 
 def validate_plan(plan):
     switches = {"fund_population", "cover_all", "payroll_only", "order_fx"}
-    require(isinstance(plan, dict) and plan.keys() - {"care_target"} == switches | {"capacity", "materials_kg", "care_share"},
+    required = switches | {"capacity", "materials_kg", "care_share"}
+    require(isinstance(plan, dict) and plan.keys() - {"care_target", "alternatives"} == required,
             "service plan terms")
+    if "alternatives" in plan:
+        from .everyday import validate_offers
+
+        validate_offers(plan["alternatives"], contracts()[1])
     if "care_target" in plan:
         check(plan["care_target"], "care target", 0, 1)
         require(plan["care_target"] > 0, "care target must be positive")
@@ -51,6 +56,15 @@ class PublicServices:
 
     def open(self, book):
         self.year = book.case["year"]
+        offers = (book.policy.service_plan or {}).get("alternatives")
+        self.lines = contracts()[1]
+        self.awards = {}
+        if offers:
+            from .everyday import select
+
+            self.lines, self.awards = select(
+                self.lines, offers, self.year, book.production.world["imports"]
+            )
         ages = book.data.p["national"]["cohorts"][self.year]["ages"]
         self.adults = sum(ages[1:]) / 1e6
         if book.policy.care_staffing:
@@ -303,6 +317,7 @@ class PublicServices:
                     activity=r["id"],
                     family=r["family"],
                     title=r["title"],
+                    **self.awards.get(r["id"], {}),
                     unit=r["unit"],
                     ordered=line["ordered"] * 1e6,
                     delivered=line["delivered"] * 1e6,

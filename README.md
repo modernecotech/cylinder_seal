@@ -3,7 +3,11 @@ Cylinder Seal
 
 **How can Iraq make paid work a choice while becoming more productive and internationally competitive?**
 
-Cylinder Seal proposes a guarantee of essentials for everyone in Iraq, including people who have never held a paid job. Public services and digital dinars issued against Iraqi deliveries would support that guarantee from day one. The aim is to turn advances in local industry, AI and robotics into better living standards and more freedom to choose how much to work.
+What would make a family in Iraq wealthier? A secure home. A school within reach. Medicine when someone is ill. A reliable way to get across town, time with friends and the means to try something new.
+
+Cylinder Seal proposes public services and digital dinars backed by Iraqi deliveries from day one, including for people who never take a paid job. Farms, factories, neighbourhood services, tourism, science and the arts all have a part. AI and robotics can help Iraq change how it meets a need, sometimes eliminating the task altogether.
+
+**Judge progress by what people can obtain, the time they control and how they feel about their lives.** GDP remains in the accounts to explain production. A higher GDP alone earns no improvement in the [social prosperity measure](national/EVERYDAY.md#how-to-measure-prosperity).
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
@@ -11,6 +15,8 @@ Cylinder Seal proposes a guarantee of essentials for everyone in Iraq, including
 
 | Question | Where to look |
 | --- | --- |
+| Does daily life improve? | [Ten everyday needs](#everyday-life-in-iraq) · [Low-cost first steps](national/EVERYDAY.md#where-to-start) · [Happiness and access](national/EVERYDAY.md#how-to-measure-prosperity) |
+| What can services and tourism add? | [Nine visitor routes](national/EVERYDAY.md#services-and-tourism) · [Service exports](#services-iraq-could-sell-abroad) · [First contracts](#what-public-services-would-deliver) |
 | How would this work in Iraq? | [The proposal](#from-iraqi-production-to-open-trade) · [Government policy today](#how-cylinder-seal-differs-from-iraqs-current-approach) |
 | What could a family count on? | [Time and income](#who-gets-the-next-hour) · [Protection during automation](#paying-for-the-managed-handover) · [Homes, water and care](#can-every-household-actually-use-the-essentials) |
 | What happens as productivity grows? | [Work and growth](#growth-and-the-choice-to-work) · [Human development](#iraqi-ai-robotics-and-human-development) · [New industries](#how-one-iraqi-industry-can-finance-another) |
@@ -19,6 +25,37 @@ Cylinder Seal proposes a guarantee of essentials for everyone in Iraq, including
 | How can I check the results? | [Scenario guide](#which-national-scenario-am-i-reading) · [Evidence still needed](#what-would-need-to-be-demonstrated) · [Data and commands](#run-the-comparison) |
 
 **How to read the numbers.** The opening scenario, **Open Iraq**, follows the whole country month by month from 2027 to 2050. It tests what could happen if Iraq can secure the assumed inputs, skilled staff and paying customers. The [payment prototype](docs/payment-scenarios.md) runs separately.
+
+## Everyday life in Iraq
+
+<!-- begin everyday -->
+
+**Start with the household.** In January 2027 the model settles the basic order without wages but starts **2.30 million homes short**. Giving repairs and housing first call on funded building work closes the shortage in December 2035 instead of December 2038. That raises the months with the basic order, housing, water and essential electricity together from **145 to 181 out of 288**.
+
+| Everyday need | What Iraq can currently model | 2027 | 2035 | 2050 |
+| --- | ---: | ---: | ---: | ---: |
+| Housing | Adequate homes per 100 households, December | 69.65 | 82.31 | 100.00 |
+| Transport | Shared minibus bookings, millions | 89.91 | 136.54 | 204.58 |
+| Food | Protected food deliveries, 2024 USD per resident | 545.07 | 424.41 | 242.89 |
+| Medicine | Residents able to fill needed prescriptions, % | Unknown | Unknown | Unknown |
+| Education | Tutoring delivered, million learner hours | 30.59 | 41.43 | 57.66 |
+| Clothing | Protected clothing and footwear, 2024 USD per resident | 96.19 | 92.26 | 93.42 |
+| Energy | Months with essential electricity supplied | 12.00 | 12.00 | 12.00 |
+| Electronics | Device lending, million device weeks | 25.69 | 35.64 | 48.00 |
+| Entertainment | Open-air cinema attendances, millions | 62.83 | 84.46 | 115.15 |
+| Furniture | Chairs refurbished, millions | 12.11 | 16.63 | 22.88 |
+
+These national figures track supply. One person can book many journeys and another can have no usable route. The combined household health and learning account cannot establish who obtained medicine. See the [access tests and opening priorities](national/EVERYDAY.md).
+
+**Change the way services work.** Let a school offer evening tuition, a library share its computers and a mobile projection team serve several neighbourhoods. In the shared facilities experiment, the first year buys **1.21 million more tutoring hours** and **3.77 million more cinema admissions**. The public contracts use **63.0 billion more local IQD** and **$48.6 million less FX**. With one session per setup the standard methods win.
+
+**Grow services alongside manufacturing.** Education, design, engineering, logistics, software, creative rights and hospitality can earn foreign currency. Allowing additional sites on nine visitor routes raises 2050 trips from **12.00m to 14.97m**. Giving every qualifying export bid a proportional allocation as well as sharing facilities yields 155.06m trips but reduces total net service earnings from $802.2bn to $403.5bn. This extreme case assumes 2.06m operating rooms. [Compare the routes and what they displace](national/EVERYDAY.md#services-and-tourism).
+
+**Put the changes together.** The integrated build combines the housing, shared facilities and visitor options with earlier AI, robotics, mentoring and grid replacement. In 2050 paid hours per resident fall from 325.0 in Open Iraq to 277.2, while annual purchases rise from $53,059 to $62,357. Neither proves more leisure or happiness. With the opening oil disruption, months missing part of the protected order are 2027-01 / 2027-02. [Compare the trade-offs across all paths](national/EVERYDAY.md#which-plans-merit-another-test).
+
+<!-- end everyday -->
+
+[Compare all national paths](docs/data/iraq-gateway-cases.csv) · [Public service methods and costs](docs/data/iraq-gateway-contracts.csv) · [Visits by route](docs/data/iraq-gateway-routes.csv)
 
 ## From Iraqi production to open trade
 
@@ -34,30 +71,30 @@ Cylinder Seal proposes a guarantee of essentials for everyone in Iraq, including
 
 **Can a family rely on the basics throughout the transition?** In the opening case, crude shipments recover. The model tests the basic order every month, then checks whether housing, care, water, electricity and public services can keep up.
 
-The **basic order** covers qualifying domestic purchases. The **dividend** is a separate, equal payment from operating surplus after costs and prior claims. Wages and temporary protection for displaced workers are additional. Care is measured against estimated need. Paid work is shown in millions of full-time equivalents (FTE).
+The **basic order** covers qualifying domestic purchases. The **dividend** is a separate, equal payment from operating surplus after costs and prior claims. Wages and temporary protection for displaced workers are additional. Paid work is shown in millions of full-time equivalents (FTE).
 
 <!-- begin gateway -->
 
-The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. Care still falls short in **145 months**. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
+The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. That wider test includes targeted support and the public service budget. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
 
-| Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Care met | Paid FTE m |
+| Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Service exports $bn | Paid FTE m |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 48.85 | 0.0% | 12.9 | 240,496 | 3,026 | 17.9% | 10.05 |
-| 2030 | 51.94 | 8.7% | 12.5 | 293,879 | 10,772 | 37.9% | 11.41 |
-| 2035 | 57.08 | 84.2% | 12.9 | 276,773 | 48,024 | 62.4% | 11.87 |
-| 2040 | 62.22 | 90.9% | 145.5 | 268,650 | 95,621 | 100.0% | 14.27 |
-| 2045 | 67.08 | 90.6% | 593.1 | 249,006 | 198,487 | 100.0% | 15.25 |
-| 2050 | 71.93 | 89.0% | 1,446.3 | 239,335 | 367,243 | 100.0% | 14.61 |
+| 2027 | 48.85 | 0.0% | 12.9 | 240,496 | 3,026 | 0.0 | 10.05 |
+| 2030 | 51.94 | 8.7% | 12.5 | 293,879 | 10,772 | 0.0 | 11.41 |
+| 2035 | 57.08 | 84.2% | 12.9 | 276,773 | 48,024 | 1.5 | 11.87 |
+| 2040 | 62.22 | 90.9% | 145.5 | 268,650 | 95,621 | 110.8 | 14.27 |
+| 2045 | 67.08 | 90.6% | 593.1 | 249,006 | 198,487 | 492.0 | 15.25 |
+| 2050 | 71.93 | 89.0% | 1,446.3 | 239,335 | 367,243 | 911.7 | 14.61 |
 
-¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning. With the documented order book empty, the simulation stops. 2050-01 needs an additional USD 715.078m to cover protected production inputs.
+¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. Service exports are part of non-crude receipts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning. With the documented order book empty, the simulation stops. 2050-01 needs an additional USD 715.078m to cover protected production inputs.
 
 **The combined investment case** brings forward AI and robotics and increases industry mentoring. Under the same recovered oil path, 2050 purchases per resident move from **$53,059 to $64,851** and the common December dividend from **367,243 to 507,631 IQD**. Household purchases include earnings and savings. The common order stands independently of the dividend.
 
-**Power for care changes the investment decision.** The combined case sustains the full national test from **2046-09**. Ordering replacement generation one construction cycle earlier moves that date to **2038-02**, with 2050 non-crude receipts of **$1,545bn** versus **$1,621bn**. The test still requires funded crews, imports and completed installations.
+**Reliable power matters for public services.** The combined case sustains the full national test from **2046-09**. Ordering replacement generation one construction cycle earlier moves that date to **2038-02**, with 2050 non-crude receipts of **$1,545bn** versus **$1,621bn**. The test still requires funded crews, imports and completed installations.
 
 <!-- end gateway -->
 
-**Stress tests.** Of the [33 Open Iraq scenarios](docs/data/iraq-gateway-cases.csv), 30 reach the end of 2050. Three stop in January 2050 because Iraq lacks foreign currency for essential production inputs. Finishing a run can still leave households short of essentials. [Compare the assumptions and shortfalls](national/GATEWAY.md#what-could-change-the-decision).
+**Stress tests.** Of the [45 Open Iraq scenarios](docs/data/iraq-gateway-cases.csv), 42 reach the end of 2050. Three stop in January 2050 because Iraq lacks foreign currency for essential production inputs. Finishing a run can still leave households short of essentials. [Compare the assumptions and shortfalls](national/GATEWAY.md#what-could-change-the-decision).
 
 [![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 
@@ -69,14 +106,14 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 
 **If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
 
-| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Care gaps |
+| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Foundation months |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Open Iraq | Full offer | 325.0 | 53,059 | 239,335 | 367,243 | 0 | 145 |
 | Flexible hours | 2048 | 324.3 | 52,691 | 239,407 | 365,676 | 0 | 145 |
-| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
-| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
+| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 145 |
+| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 145 |
 
-¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Basic gaps count missed months out of 288. Foundation months count those with the basic order, housing, water and essential electricity together. Local access, actual leisure and happiness remain unknown.
 
 With four-fifths availability from the start, the run stops because 2050-01 needs an additional USD 719.287m to cover protected production inputs. Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off.
 
@@ -84,7 +121,7 @@ With four-fifths availability from the start, the run stops because 2050-01 need
 
 [**Download the interactive dashboard**](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [National accounts and methods](national/FREEDOM.md) · [International discussion guide](docs/iraq-public-discussion.md) · [Industry capacity register](docs/data/iraq-gateway-capabilities.csv)
 
-Save the HTML file and open it locally. Switch between eight questions, compare scenarios year by year and test the cost of twelve public proposals in dinars and foreign currency.
+Save the HTML file and open it locally. Switch between twelve questions, compare scenarios year by year and test the cost of twelve public proposals in dinars and foreign currency.
 
 ### How Cylinder Seal differs from Iraq’s current approach
 
@@ -130,6 +167,8 @@ These are model outcomes in constant 2024 prices. Purchases include household sp
 [Back to the guide](#reading-guide)
 
 ## Income, care and the choice to work
+
+**What does “care” mean here?** Eight targeted community services cover home visits, appointment escorts, respite for family carers, shared play spaces, mobility-aid repairs, meal deliveries, help finding services and sibling support. Coverage is the share of estimated support hours supplied. It says nothing about the share of residents who receive care, medicine availability or hospital performance.
 
 **What does Basket first guarantee?** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050.
 
@@ -3024,6 +3063,8 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 خلاصة لصناع القرار
 ------------------
 
+**كيف نعرف أنّ الحياة أصبحت أفضل؟** نقيس قدرة الناس على الحصول على السكن والنقل والغذاء والدواء والتعليم والملابس والطاقة والأجهزة الإلكترونية والترفيه والأثاث. ونسألهم عن رضاهم عن حياتهم. ندرس إمكان استخدام المدارس مساءً، ومشاركة ورش التصليح، وتطوير السياحة والخدمات مع الحفاظ على حقّ السكان في الانتفاع بها. ويظلّ الوصول الفعلي إلى هذه الاحتياجات بحاجة إلى قياس ميداني.
+
 **كيف تتحوّل زيادة الإنتاج في العراق إلى قدرة شرائية لكلّ مقيم، حتى من دون وظيفة؟**
 
 [دليل الاقتصاد العراقي في صفحة واحدة](#iraqs-economy-on-one-page) · [ما الذي يمكن أن تنتجه المصانع العراقية؟](#what-iraqi-factories-would-make) · [تكاليف الخطة](#what-the-plan-costs) · [الخدمات العامة](#what-public-services-would-deliver)
@@ -3062,7 +3103,7 @@ Use Python 3.13 from the repository root. The [national guide](national/README.m
 python3 -B scripts/gateway.py --check
 ```
 
-This checks the 33 Open Iraq scenarios behind the opening results and the [interactive dashboard](docs/iraq-freedom.html). Omit `--check` to regenerate the files. See [reproduction instructions](national/GATEWAY.md#reproduce-or-extend) for the assumptions and how to add a product.
+This checks the 45 Open Iraq scenarios behind the opening results and the [interactive dashboard](docs/iraq-freedom.html). Omit `--check` to regenerate the files. See [reproduction instructions](national/GATEWAY.md#reproduce-or-extend) for the assumptions and how to add a product.
 
 ### Basket first and the national readers
 

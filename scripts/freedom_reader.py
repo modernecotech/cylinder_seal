@@ -4,9 +4,13 @@ from collections import defaultdict
 import csv
 from io import StringIO
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "national"))
+from iraq.life.everyday import NEEDS
+
 YEARS = list(range(2027, 2051))
 MEASURES = """residents_m paid_fte_m dividend_iqd exports_bn care_gap_hours_m
 care_unpowered_gwh supplier_deliveries_bn purchases_per_person base_iqd care_pct line_repeat_bn
@@ -17,7 +21,12 @@ free_operating_bn owner_claim_bn deductions_bn eligible_surplus_bn opening_divid
 reserved_dividend_bn paid_dividend_bn closing_dividend_bn local_machine_sales_bn
 ai_local_iqd_tn ai_fx_bn robotics_local_iqd_tn robotics_fx_bn essential_power_short_months
 water_short_months conditional_life_years hdi learning_h_per_adult culture_h_per_adult
-new_qualifications voluntary_service_mh housing_gap price_index""".split()
+new_qualifications voluntary_service_mh housing_gap price_index
+foundation_months homes_pct minibus_m basic_food_usd tutoring_mh basic_clothes_usd power_months
+device_weeks_m screenings_m chairs_m local_services_iqd_bn services_fx_m new_methods
+service_exports_bn net_services_bn service_investment_bn service_repeat_bn visitor_receipts_bn
+visitor_net_bn visitor_capital_bn visitor_trips_m visitor_nights_m visitor_rooms
+resident_activities_bn civic_h_per_adult""".split()
 LINES = """installed_bn requested_bn paid_bn repeat_bn net_fx_bn shared_room_bn skills_gap_bn
 network_gap_bn other_gap_bn""".split()
 
@@ -81,7 +90,7 @@ def reader(files):
     for p in data["proposals"]:
         if p["product"] not in names or p["indicator"] not in measures:
             raise ValueError("Missing proposal evidence")
-    data.update(series=series, products=products)
+    data.update(series=series, products=products, needs=NEEDS)
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     template = (HERE / "freedom.html").read_text()
     return template.replace(

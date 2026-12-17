@@ -1,7 +1,7 @@
 """Tourism and Iraqi products compete for paid export plant, in constant 2024 USD."""
 
 from collections import Counter
-from math import fsum
+from math import fsum, inf
 from typing import NamedTuple
 
 from inputs.transition import require
@@ -38,7 +38,10 @@ ROUTES = tuple(Route(*values) for values in DATA["routes"])
 def validate(rule):
     if rule is None:
         return
-    require(isinstance(rule, dict) and rule.keys() == DATA["policy"].keys(), "visitor policy")
+    optional = {"expand_routes", "match_bids"}
+    require(isinstance(rule, dict) and rule.keys() - optional == DATA["policy"].keys(), "visitor policy")
+    for key in optional:
+        require(type(rule.get(key, False)) is bool, "visitor strategy " + key)
     for key in ("visitor_share", "product_share", "occupancy", "demand_factor", "response"):
         check(rule[key], key, 0, 1)
     require(rule["visitor_share"] + rule["product_share"] <= 1, "overlapping export offers")
@@ -73,11 +76,18 @@ class Visitors:
             fraction = r.weight / r.price / trips_per_dollar
             self.limits[r.name] = min(r.limit, max_trips_m * 1e6 * fraction)
         self.max_bn = fsum(self.limits[r.name] * r.price for r in ROUTES) / 1e9
+        # In an expansion test, further facilities can serve the same route.
+        # Actual slots still come from paid, commissioned rooms and site works.
+        # A zero travel market stays closed.
+        expanding = rule.get("expand_routes", False) and max_trips_m > 0
+        if expanding:
+            self.limits = {r.name: inf for r in ROUTES}
+            self.max_bn = inf
         # Size facilities by feasible annual trips. A popular route with limited
         # access cannot absorb new rooms in proportion to unconstrained demand.
         self.slots = {}
         for r in ROUTES:
-            self.slots[r.name] = (self.limits[r.name] / self.max_bn if self.max_bn
+            self.slots[r.name] = (self.limits[r.name] / self.max_bn if self.max_bn and not expanding
                                   else 1e9 * r.weight / r.price)
             costs = DATA["per_annual_trip_usd"] | dict(
                 rooms=r.room_usd * r.nights / self.nights_per_room

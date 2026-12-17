@@ -11,6 +11,8 @@ from render_readme import ROOT, table
 from iraq.life import gateway_terms, replay
 from iraq.life.catalogue import PRODUCTS, FORMATS
 from iraq.life.freedom import account, capabilities
+from iraq.life.everyday import national_account, sharing_offers, tradeoffs, SHARING, NEEDS
+from iraq.life.visitors import ROUTES
 from iraq.life.gateway import BRANCHES, INDUSTRIES, SHIPMENTS_2026, INPUTS
 from iraq.life.handover_report import national_rows
 from iraq.life.security import assess, timing_margin
@@ -20,6 +22,58 @@ from worker_transition import sustained
 BASE = "Open Iraq"
 DUTY = "2% final import duty"
 SHOCK = "One disrupted oil year"
+
+
+HOUSING = "Repairs and homes first"
+PEOPLE = "Homes and shared services"
+EARLY = "Homes, services and earlier automation"
+SHARED = "Shared neighbourhood facilities"
+EXPAND = "Expandable visitor routes"
+MATCH = "Qualified bids across sectors"
+BOTH = "Shared facilities and open routes"
+WIDE = "Order-led expansion"
+QUIET = "Order-led with half visitor demand"
+INTEGRATED = "Integrated build"
+DISRUPTED = "Integrated build under disruption"
+SINGLE = "One session per setup"
+# Keep each social comparison in the annual results and the detailed ledgers.
+SOCIAL = {
+    # Confirmed uses of one setup, expandable routes, allocation by unfilled bids.
+    HOUSING: (0, False, False),
+    PEOPLE: (2, True, False),
+    EARLY: (2, True, False),
+    SHARED: (2, False, False),
+    SINGLE: (1, False, False),
+    EXPAND: (0, True, False),
+    MATCH: (0, False, True),
+    BOTH: (2, True, False),
+    WIDE: (2, True, True),
+    QUIET: (2, True, True),
+    INTEGRATED: (2, True, False),
+    DISRUPTED: (2, True, False),
+}
+FASTER = dict(ai={"2027": "extensive", "2032": "near"}, robotics={"2027": "extensive", "2037": "near"})
+
+
+def social_cases():
+    """First isolate each change, then combine it and test weaker demand."""
+    for name, (turns, routes, bids) in SOCIAL.items():
+        terms = gateway_terms()
+        policy = terms["policy"]
+        if name in (HOUSING, PEOPLE, EARLY, INTEGRATED, DISRUPTED):
+            policy["gateway"]["shelter_first"] = True
+        if name in (EARLY, INTEGRATED, DISRUPTED):
+            policy["technology_progress"].update(FASTER)
+        if name in (INTEGRATED, DISRUPTED):
+            policy["gateway"].update(early_replacement=True, supervisor_share=0.05)
+        if name == DISRUPTED:
+            policy["gateway"]["first_oil_factor"] = SHIPMENTS_2026
+        if turns:
+            policy["service_plan"]["alternatives"] = sharing_offers(turns)
+        policy["service_push"].update(expand_routes=routes, match_bids=bids)
+        if name == QUIET:
+            policy["service_push"]["demand_factor"] = 0.5
+        yield name, terms
 
 
 def cases():
@@ -40,15 +94,12 @@ def cases():
         t = gateway_terms()
         t["policy"]["prosperity"].update(resident_share=share, mature_share=share)
         yield label, t
-    faster = dict(
-        ai={"2027": "extensive", "2032": "near"}, robotics={"2027": "extensive", "2037": "near"}
-    )
-    build = faster | dict(supervisor_share=0.05)
+    build = FASTER | dict(supervisor_share=0.05)
     for name, params in (
         ("Four fifths from opening", dict(take_up=4 / 5)),
         ("Flexible hours", dict(take_up=4 / 5, flexible_hours=True)),
-        ("Earlier AI with flexible hours", faster | dict(take_up=4 / 5, flexible_hours=True)),
-        ("Earlier AI with four fifths from opening", faster | dict(take_up=4 / 5)),
+        ("Earlier AI with flexible hours", FASTER | dict(take_up=4 / 5, flexible_hours=True)),
+        ("Earlier AI with four fifths from opening", FASTER | dict(take_up=4 / 5)),
         ("Original investment ramp", dict(invest=52)),
         ("Fixed infrastructure list", dict(expand=False)),
         ("New rail only", dict(rail_rehab=False)),
@@ -57,7 +108,7 @@ def cases():
         ("Half the completion rate", dict(completion=0.425)),
         ("No repair cost pass-through", dict(service_pass_through=0)),
         ("Import AI and robot systems", dict(procurement="import_systems")),
-        ("Earlier AI and robotics", faster),
+        ("Earlier AI and robotics", FASTER),
         ("Earlier automation and more mentors", build),
         ("Earlier grid replacement", dict(early_replacement=True)),
         ("Combined build with earlier grid replacement", build | dict(early_replacement=True)),
@@ -87,6 +138,7 @@ def cases():
             else:
                 p[k] = value
         yield name, t
+    yield from social_cases()
 
 
 def total(rows, key):
@@ -204,6 +256,11 @@ def annual(name, r):
             short_months=sum(not h["minimum_without_pay"] for h in period),
             provision_gaps=sum(not h["provision_met"] for h in period),
             **account(y, period, m),
+            **national_account(
+                y, period, m,
+                [x for x in r["uses"] if x["year"] == year and x["payer"] == "household"],
+                current("services"), current("visitor_routes"), lines,
+            ),
         )
         entries.append(entry)
     return entries, sustained(months, lambda h: h["provision_met"])
@@ -252,6 +309,7 @@ def run(pair):
         dividend_iqd=last["dividend_iqd"],
         basic_gaps=security["short_months"],
         arrears=security["treasury_arrears_months"],
+        finance_and_order_pass=security["timing_test_passed"],
         care_gaps=security["months_short_care"],
         national_from=start or "Never",
         exposed=security["exposed_months"],
@@ -276,6 +334,17 @@ def run(pair):
         detail.update(
             processors=r["processors"], markets=markets(r), suppliers=r["programme_domestic_bids"]
         )
+    if name == BASE or name in SOCIAL:
+        detail["routes"] = [dict(case=name, **a) for a in r["programme_visitor_routes"]]
+        rates = {row["year"]: row["rate"] for row in national_rows(r)}
+        detail["contracts"] = [
+            dict(case=name, year=a["year"], activity=a["activity"], title=a["title"],
+                 method=a.get("method", "Standard"), unit=a["unit"], delivered=a["delivered"],
+                 local_iqd_bn=(a["cost_m"] - a["imports_m"]) * rates[a["year"]] / 1000,
+                 imports_usd_m=a["imports_m"], paid_h=a["paid_h"], voluntary_h=a["voluntary_h"],
+                 lease_usd_m=a["lease_m"], upkeep_usd_m=a["upkeep_m"])
+            for a in r["programme_services"] if name in (BASE, SHARED) or a["activity"] in SHARING
+        ]
     return summary, rows, detail
 
 
@@ -560,7 +629,7 @@ def freedom_summary(results):
                 f"{last['base_iqd']:,.0f}",
                 f"{last['dividend_iqd']:,.0f}",
                 summary["basic_gaps"],
-                summary["care_gaps"],
+                int(total(annual_rows, "foundation_months")),
             ]
         )
     comparison = grid(
@@ -572,7 +641,7 @@ def freedom_summary(results):
             "Basic IQD",
             "Dividend IQD",
             "Basic gaps",
-            "Care gaps",
+            "Foundation months",
         ],
         rows,
     )
@@ -584,19 +653,102 @@ def freedom_summary(results):
 
 {comparison}
 
-¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Basic gaps count missed months out of 288. Foundation months count those with the basic order, housing, water and essential electricity together. Local access, actual leisure and happiness remain unknown.
 
 {shock} Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off."""
 
 
+def everyday_summary(results):
+    paths = {summary["case"]: rows for summary, rows, _ in results}
+    base, shared = paths[BASE], paths[SHARED]
+    homes, both = paths[HOUSING], paths[EARLY]
+    b, c = base[0], shared[0]
+
+    def closes(rows):
+        last_gap = max((i for i, y in enumerate(rows) if y["housing_gap"] > 1e-6), default=-1)
+        if last_gap == len(rows) - 1:
+            return "still open in 2050"
+        return "December " + str(rows[last_gap + 1]["year"])
+
+    def show(row, key):
+        return f"{row[key]:,.2f}" if key else "Unknown"
+
+    household = grid(
+        ["Everyday need", "What Iraq can currently model", "2027", "2035", "2050"],
+        [[name, label, *(show(base[i], key) for i in (0, 8, 23))] for name, label, key in NEEDS],
+    )
+    s, v, e = base[-1], paths[EXPAND][-1], paths[WIDE][-1]
+    intro = f"""**Start with the household.** In January 2027 the model settles the basic order without wages but starts **{b["housing_gap_january"]/1e6:.2f} million homes short**. Giving repairs and housing first call on funded building work closes the shortage in {closes(homes)} instead of {closes(base)}. That raises the months with the basic order, housing, water and essential electricity together from **{int(total(base, "foundation_months"))} to {int(total(homes, "foundation_months"))} out of 288**.
+
+{household}
+
+These national figures track supply. One person can book many journeys and another can have no usable route. The combined household health and learning account cannot establish who obtained medicine. See the [access tests and opening priorities](national/EVERYDAY.md).
+
+**Change the way services work.** Let a school offer evening tuition, a library share its computers and a mobile projection team serve several neighbourhoods. In the shared facilities experiment, the first year buys **{c["tutoring_mh"]-b["tutoring_mh"]:.2f} million more tutoring hours** and **{c["screenings_m"]-b["screenings_m"]:.2f} million more cinema admissions**. The public contracts use **{c["local_services_iqd_bn"]-b["local_services_iqd_bn"]:,.1f} billion more local IQD** and **${b["services_fx_m"]-c["services_fx_m"]:,.1f} million less FX**. With one session per setup the standard methods win.
+
+**Grow services alongside manufacturing.** Education, design, engineering, logistics, software, creative rights and hospitality can earn foreign currency. Allowing additional sites on nine visitor routes raises 2050 trips from **{s["visitor_trips_m"]:.2f}m to {v["visitor_trips_m"]:.2f}m**. Giving every qualifying export bid a proportional allocation as well as sharing facilities yields {e["visitor_trips_m"]:.2f}m trips but reduces total net service earnings from ${s["net_services_bn"]:.1f}bn to ${e["net_services_bn"]:.1f}bn. This extreme case assumes {e["visitor_rooms"]/1e6:.2f}m operating rooms. [Compare the routes and what they displace](national/EVERYDAY.md#services-and-tourism)."""
+    compared = grid(
+        ["National case", "Basic misses", "Foundation months", "2050 paid hours¹",
+         "Purchases¹ $", "Trips m", "Rooms, thousands", "Tourism net FX $bn", "All services net FX $bn"],
+        [[name, int(total(rows, "short_months")), int(total(rows, "foundation_months")),
+          f"{y['paid_h_per_resident']:.1f}", f"{y['purchases_per_person']:,.0f}",
+          f"{y['visitor_trips_m']:.2f}", f"{y['visitor_rooms']/1000:,.1f}",
+          f"{y['visitor_net_bn']:.2f}", f"{y['net_services_bn']:.2f}"]
+         for name in [BASE, *SOCIAL]
+         for rows in [paths[name]] for y in [rows[-1]]],
+    )
+    routes = {(x["case"], x["route"]): x for _, _, detail in results
+              for x in detail.get("routes", []) if x["year"] == 2050}
+    tourism = grid(
+        ["Purpose", "Location", "What to organise", "Base trips m", "Expandable trips m", "Expandable receipts $m"],
+        [[route.name, route.area, route.work, f"{routes[BASE,route.name]['trips']/1e6:.3f}",
+          f"{routes[EXPAND,route.name]['trips']/1e6:.3f}", f"{routes[EXPAND,route.name]['sales_bn']*1000:,.1f}"]
+         for route in ROUTES],
+    )
+    passed, options = tradeoffs(results)
+    frontier = grid(
+        ["National case", "Months together", "Paid hours bn", "Tutoring hours m", "Paid dividends $bn"],
+        [[name, months, f"{work:,.2f}", f"{lessons:,.2f}", f"{dividend:,.2f}"]
+         for name, (months, work, lessons, dividend) in options.items()],
+    )
+    integrated = paths[INTEGRATED][-1]
+    shock = paths[DISRUPTED]
+    misses = ", ".join(y["short_dates"] for y in shock if y["short_dates"]) or "none"
+    intro += f"""
+
+**Put the changes together.** The integrated build combines the housing, shared facilities and visitor options with earlier AI, robotics, mentoring and grid replacement. In 2050 paid hours per resident fall from {s["paid_h_per_resident"]:.1f} in Open Iraq to {integrated["paid_h_per_resident"]:.1f}, while annual purchases rise from ${s["purchases_per_person"]:,.0f} to ${integrated["purchases_per_person"]:,.0f}. Neither proves more leisure or happiness. With the opening oil disruption, months missing part of the protected order are {misses}. [Compare the trade-offs across all paths](national/EVERYDAY.md#which-plans-merit-another-test)."""
+    contrast = f"""**What changes for residents?** Combining earlier automation, shared facilities, repairs first and additional visitor sites gives {both[-1]["paid_h_per_resident"]:.1f} paid hours and ${both[-1]["purchases_per_person"]:,.0f} in purchases per resident in 2050. Open Iraq has {s["paid_h_per_resident"]:.1f} hours and ${s["purchases_per_person"]:,.0f}. The combined case changes several policies. The individual cases below help distinguish their effects.
+
+{compared}
+
+¹ Months span the full 2027–2050 transition. All other figures are for 2050. Paid hours and purchases are annual averages per resident including children. Purchases include earnings and savings. Net FX deducts imported inputs and selling costs before capital and debt service. The last column already includes tourism.
+
+{tourism}
+
+## Which plans merit another test?
+
+Across all {len(results)} paths, {passed} meet the basic order and the [settlement timing test](iraq/life/security.py). This checks Treasury arrears, equipment payments, repayment of the bridge and coverage of immediate invoices from opening FX. Every failed path stays in the [case register](../docs/data/iraq-gateway-cases.csv).
+
+Of those {passed}, the following paths have a trade-off or tie across four measures. A path leaves this table only if another performs at least as well on every measure and better on at least one. Compare more months with the four foundations together, fewer paid hours for the country, more tutoring hours and larger dividends actually paid. Figures are cumulative over 2027–2050 and compared at the precision shown. Dividends use constant 2024 USD equivalent. GDP carries no weight.
+
+{frontier}
+
+These four choices are open to challenge. More tutoring may reflect a need for extra help. A fall in hours may reflect lost opportunities. Check voluntary choices, service quality, unequal access, unpaid work and direct life evaluations before recommending any path. The table cannot identify the happiest society."""
+    return intro, contrast
+
+
 def publish(results):
+    intro, contrast = everyday_summary(results)
     cases = [dict.fromkeys(results[0][0], "") | a for a, _, _ in results]
     base, years, detail = results[0]
+    detail = detail.copy()
     by_name = {x["case"]: x for x in cases}
     duty = by_name[DUTY]
     shock = by_name[SHOCK]
     if not years or len(years) != 24 or len(detail["lines"]) != 1440:
         raise ValueError("Incomplete Iraq programme")
+    for key in ("contracts", "routes"):
+        detail[key] = [row for _, _, data in results for row in data.get(key, [])]
     detail["products"] = product_map(detail)
     detail["capabilities"] = capabilities(detail["lines"], detail["works"])
     targets = {
@@ -616,7 +768,7 @@ def publish(results):
             "Non-crude $bn",
             "Basic IQD",
             "Dividend IQD",
-            "Care met",
+            "Service exports $bn",
             "Paid FTE m",
         ],
         [
@@ -627,17 +779,17 @@ def publish(results):
                 f"{x['exports_bn']:,.1f}",
                 f"{x['base_iqd']:,.0f}",
                 f"{x['dividend_iqd']:,.0f}",
-                f"{x['care_pct']:.1f}%",
+                f"{x['service_exports_bn']:,.1f}",
                 f"{x['paid_fte_m']:.2f}",
             ]
             for x in selected
         ],
     )
-    brief = f"""The recovery case covers the basic order in **{288 - base["basic_gaps"]} of 288 months**. Its broader national supply test holds continuously from **{base["national_from"]}**. Care still falls short in **{base["care_gaps"]} months**. Repeating the disrupted oil year leaves **{shock["basic_gaps"]} months** below the basic order. Local access remains unverified.
+    brief = f"""The recovery case covers the basic order in **{288 - base["basic_gaps"]} of 288 months**. Its broader national supply test holds continuously from **{base["national_from"]}**. That wider test includes targeted support and the public service budget. Repeating the disrupted oil year leaves **{shock["basic_gaps"]} months** below the basic order. Local access remains unverified.
 
 {key}
 
-¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning."""
+¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. Service exports are part of non-crude receipts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning."""
     warning = by_name["No documented orders"]["stop"]
     if warning:
         brief += f" With the documented order book empty, the simulation stops. {warning}."
@@ -648,7 +800,7 @@ def publish(results):
     early = by_name["Combined build with earlier grid replacement"]
     brief += f"""
 
-**Power for care changes the investment decision.** The combined case sustains the full national test from **{fast["national_from"]}**. Ordering replacement generation one construction cycle earlier moves that date to **{early["national_from"]}**, with 2050 non-crude receipts of **${early["exports_bn"]:,.0f}bn** versus **${fast["exports_bn"]:,.0f}bn**. The test still requires funded crews, imports and completed installations."""
+**Reliable power matters for public services.** The combined case sustains the full national test from **{fast["national_from"]}**. Ordering replacement generation one construction cycle earlier moves that date to **{early["national_from"]}**, with 2050 non-crude receipts of **${early["exports_bn"]:,.0f}bn** versus **${fast["exports_bn"]:,.0f}bn**. The test still requires funded crews, imports and completed installations."""
     markets = detail["markets"]
     abroad = by_name["5% duty abroad on partner goods"]
     access = by_name["Reciprocal preference test"]
@@ -659,7 +811,8 @@ def publish(results):
 Across 11 proposed destinations, the model collects **${total(markets, "sales_m"):.2f}m** over 24 years, including **${total(markets, "repeat_m"):.2f}m** in repeats. After attributed export inputs, selling costs and foreign programme work, **{sign} ${abs(margin):.2f}m** remains before **{total(markets, "local_work_iqd_m") / 1000:.2f}bn IQD** of domestic work. Adding a hypothetical 5% foreign duty on partner goods changes collections to **${abroad["partner_sales_m"]:.2f}m**. Full recognition and use of a hypothetical zero rate gives **${access["partner_sales_m"]:.2f}m**. These customers account for only a small part of the national projection."""
     summary = freedom_summary(results)
     for path, blocks in (
-        ("README.md", {"gateway": brief, "freedom": summary}),
+        ("README.md", {"gateway": brief, "freedom": summary, "everyday": intro}),
+        ("national/EVERYDAY.md", {"social-comparison": contrast}),
         ("national/FREEDOM.md", {"freedom": summary}),
         ("docs/iraq-public-discussion.md", {"proposals": proposals()}),
         (

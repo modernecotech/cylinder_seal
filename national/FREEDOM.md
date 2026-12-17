@@ -1,19 +1,21 @@
 # Human freedom and prosperity
 
+Start with [ten everyday needs](EVERYDAY.md) and compare the different service offers, financing and visitor routes in the reader. The work comparison below covers one part of that assessment.
+
 [National guide](README.md) · [Open Iraq](GATEWAY.md) · [Offline reader](../docs/iraq-freedom.html) · [International discussion guide](../docs/iraq-public-discussion.md)
 
 <!-- begin freedom -->
 
 **If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
 
-| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Care gaps |
+| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Foundation months |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Open Iraq | Full offer | 325.0 | 53,059 | 239,335 | 367,243 | 0 | 145 |
 | Flexible hours | 2048 | 324.3 | 52,691 | 239,407 | 365,676 | 0 | 145 |
-| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
-| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
+| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 145 |
+| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 145 |
 
-¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Basic gaps count missed months out of 288. Foundation months count those with the basic order, housing, water and essential electricity together. Local access, actual leisure and happiness remain unknown.
 
 With four-fifths availability from the start, the run stops because 2050-01 needs an additional USD 719.287m to cover protected production inputs. Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off.
 

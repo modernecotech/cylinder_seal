@@ -2,7 +2,7 @@
 
 [National guide](README.md) · [Compare policies](../docs/data/iraq-gateway-cases.csv) · [Annual accounts](../docs/data/iraq-gateway-annual.csv) · [Product and skills map](../docs/data/iraq-gateway-products.csv)
 
-**The first investment decision is how to keep goods moving, workshops running and care available as oil income falls.** Iraq can combine a trading hub with farms, energy, industrial production, universities and creative businesses. International suppliers could bring specialist parts to Iraqi assembly and repair plants. Residents would have a guaranteed first claim on available Iraqi essentials, plus freedom to choose competing offers with ordinary income.
+**Start with living standards.** The [household and services comparison](EVERYDAY.md) tests earlier housing, shared facilities and different ways of expanding visitor routes as oil income falls. Iraq can combine a trading hub with farms, energy, industrial production, universities and creative businesses. International suppliers could bring specialist parts to Iraqi assembly and repair plants. Residents would have a guaranteed first claim on available Iraqi essentials, plus freedom to choose competing offers with ordinary income.
 
 Open Iraq is a national design exercise. Every run follows the whole population, monthly, across 2027–2050. The simulation starts from the [managed handover](HANDOVER.md), [local technology](TECHNOLOGY.md) and [machine tools](MACHINE_TOOLS.md) accounts. It uses all 60 catalogue lines, including inactive lines, all 15 named domestic bids and the existing 14 resident activities. All totals below come from the same settlement. The old cases remain reproducible separately. Nothing here moves real money or certifies a plant, customer, treaty preference or individual entitlement.
 
@@ -10,22 +10,22 @@ Open Iraq is a national design exercise. Every run follows the whole population,
 
 <!-- begin gateway -->
 
-The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. Care still falls short in **145 months**. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
+The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. That wider test includes targeted support and the public service budget. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
 
-| Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Care met | Paid FTE m |
+| Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Service exports $bn | Paid FTE m |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 48.85 | 0.0% | 12.9 | 240,496 | 3,026 | 17.9% | 10.05 |
-| 2030 | 51.94 | 8.7% | 12.5 | 293,879 | 10,772 | 37.9% | 11.41 |
-| 2035 | 57.08 | 84.2% | 12.9 | 276,773 | 48,024 | 62.4% | 11.87 |
-| 2040 | 62.22 | 90.9% | 145.5 | 268,650 | 95,621 | 100.0% | 14.27 |
-| 2045 | 67.08 | 90.6% | 593.1 | 249,006 | 198,487 | 100.0% | 15.25 |
-| 2050 | 71.93 | 89.0% | 1,446.3 | 239,335 | 367,243 | 100.0% | 14.61 |
+| 2027 | 48.85 | 0.0% | 12.9 | 240,496 | 3,026 | 0.0 | 10.05 |
+| 2030 | 51.94 | 8.7% | 12.5 | 293,879 | 10,772 | 0.0 | 11.41 |
+| 2035 | 57.08 | 84.2% | 12.9 | 276,773 | 48,024 | 1.5 | 11.87 |
+| 2040 | 62.22 | 90.9% | 145.5 | 268,650 | 95,621 | 110.8 | 14.27 |
+| 2045 | 67.08 | 90.6% | 593.1 | 249,006 | 198,487 | 492.0 | 15.25 |
+| 2050 | 71.93 | 89.0% | 1,446.3 | 239,335 | 367,243 | 911.7 | 14.61 |
 
-¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning. With the documented order book empty, the simulation stops. 2050-01 needs an additional USD 715.078m to cover protected production inputs.
+¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. Service exports are part of non-crude receipts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning. With the documented order book empty, the simulation stops. 2050-01 needs an additional USD 715.078m to cover protected production inputs.
 
 **The combined investment case** brings forward AI and robotics and increases industry mentoring. Under the same recovered oil path, 2050 purchases per resident move from **$53,059 to $64,851** and the common December dividend from **367,243 to 507,631 IQD**. Household purchases include earnings and savings. The common order stands independently of the dividend.
 
-**Power for care changes the investment decision.** The combined case sustains the full national test from **2046-09**. Ordering replacement generation one construction cycle earlier moves that date to **2038-02**, with 2050 non-crude receipts of **$1,545bn** versus **$1,621bn**. The test still requires funded crews, imports and completed installations.
+**Reliable power matters for public services.** The combined case sustains the full national test from **2046-09**. Ordering replacement generation one construction cycle earlier moves that date to **2038-02**, with 2050 non-crude receipts of **$1,545bn** versus **$1,621bn**. The test still requires funded crews, imports and completed installations.
 
 <!-- end gateway -->
 
@@ -223,6 +223,18 @@ Domestic and imported capital are two parts of total investment. Works and techn
 | One disrupted oil year | 1,316.8 | 48,385 | 2 | 157 | 0 | 5 | -1.84 | 2040-02 |
 | Disruption with original bank limit | 1,327.0 | 48,653 | 10 | 157 | 9 | 1 | -0.43 | 2040-02 |
 | Prolonged disruption | 1.2 | 2,662 | 110 | 288 | 59 | 126 | -2.66 | Never |
+| Repairs and homes first | 1,410.4 | 52,438 | 0 | 145 | 0 | 0 | 1.26 | 2039-02 |
+| Homes and shared services | 1,411.2 | 52,426 | 0 | 145 | 0 | 0 | 1.25 | 2039-02 |
+| Homes, services and earlier automation | 1,467.2 | 61,107 | 0 | 144 | 0 | 0 | 4.12 | 2039-02 |
+| Shared neighbourhood facilities | 1,445.9 | 53,045 | 0 | 145 | 0 | 0 | 1.47 | 2039-02 |
+| One session per setup | 1,446.3 | 53,059 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
+| Expandable visitor routes | 1,447.1 | 53,055 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
+| Qualified bids across sectors | 1,063.8 | 51,232 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
+| Shared facilities and open routes | 1,446.7 | 53,041 | 0 | 145 | 0 | 0 | 1.47 | 2039-02 |
+| Order-led expansion | 941.3 | 52,135 | 0 | 145 | 0 | 0 | 1.47 | 2039-02 |
+| Order-led with half visitor demand | 1,009.6 | 51,217 | 0 | 145 | 0 | 0 | 1.47 | 2039-02 |
+| Integrated build | 1,521.6 | 62,357 | 0 | 143 | 0 | 0 | 4.12 | 2039-02 |
+| Integrated build under disruption | 1,547.6 | 55,933 | 2 | 147 | 0 | 0 | 2.36 | 2046-09 |
 
 <!-- end cases -->
 

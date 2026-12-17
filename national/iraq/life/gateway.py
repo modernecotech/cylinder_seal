@@ -84,14 +84,16 @@ def terms():
         liquid_credit=True,
         early_replacement=False,
         flexible_hours=False,
+        shelter_first=False,
     )
 
 
 def validate(rule, wallet):
     if (
         not isinstance(rule, dict)
-        or set(rule) | {"flexible_hours"} != set(terms())
+        or set(rule) | {"flexible_hours", "shelter_first"} != set(terms())
         or type(rule.get("flexible_hours", False)) is not bool
+        or type(rule.get("shelter_first", False)) is not bool
         or any(
             type(rule[k]) is not bool
             for k in ("expand", "rail_rehab", "early_replacement", "liquid_credit")
@@ -113,6 +115,7 @@ def validate(rule, wallet):
             "rail_rehab",
             "early_replacement",
             "flexible_hours",
+            "shelter_first",
             "liquid_credit",
             "additional_products",
         ):
