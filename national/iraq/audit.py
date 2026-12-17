@@ -1399,6 +1399,13 @@ def verify_staffing(y, months, previous, policy):
     if min(assigned, willing, need, n("task_unserved_h"), n("staff_export_gap_bn")) < -1e-6:
         raise ValueError("negative staffing quantities")
     take = policy.get("take_up", 1) if int(y["year"]) >= policy.get("take_up_from", 2027) else 1
+    gateway = policy.get("gateway") or {}
+    if gateway:
+        equal("private hours offered", n("private_offered_h"), jobs * hours - public)
+    if gateway.get("flexible_hours"):
+        last = _number(previous, "private_offered_h") if previous else 0
+        slack = max(0, last - _number(previous, "private_needed_h")) if last else 0
+        take = 1 - min(1 - take, slack / last if last else 0)
     equal("available hours", willing, (jobs * hours - public) * take)
     if previous:
         signal = _number(previous, "annual_real_gdp_bn") + _number(previous, "staffing_gap_bn")

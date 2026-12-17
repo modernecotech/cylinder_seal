@@ -1,0 +1,238 @@
+{
+  "questions": [
+    {
+      "theme": "Time",
+      "title": "Who gets the next hour?",
+      "a": "Open Iraq",
+      "b": "Earlier AI and robotics",
+      "first": "paid_fte_m",
+      "second": "dividend_iqd",
+      "year": 2050,
+      "lead": "If workers at a packing plant earn the same pay in fewer hours, that is a gain they can feel. What would count as a comparable gain for a neighbour who spends the week caring for a relative?",
+      "finding": "Moving automation forward reduces paid work relative to the reference in 2050. Both paths still use more paid work than in 2027. A full-time equivalent measures workload. It cannot tell us who chose shorter hours.",
+      "ask": "Ask a shift planner, an unpaid carer and a worker whose tasks changed to account for the same saved hour. Was work shifted to the home?",
+      "test": "Track workplace choices and payroll alongside unpaid care. Does an earlier reduction in private hours translate into more time residents can freely use?",
+      "product": "Robotics & automation"
+    },
+    {
+      "theme": "Ownership",
+      "title": "When exports rise, does the dividend follow?",
+      "a": "Open Iraq",
+      "b": "More industry mentors",
+      "first": "exports_bn",
+      "second": "dividend_iqd",
+      "year": 2050,
+      "lead": "A technician takes time away from production to teach a second operator. The factory wins orders. What has to happen before a household sees a benefit?",
+      "finding": "In this comparison, more industry mentors increase 2050 non-crude export receipts while the common December dividend falls. One month cannot establish a lifetime loss. The comparison identifies a question about costs and timing.",
+      "ask": "Ask the producer, a trainer and a resident representative to trace one paid invoice through imported parts, wages, maintenance, financing and the final distribution.",
+      "test": "Publish the annual surplus calculation and household receipts alongside sales. Test several ways of allocating realised surplus between investment and equal distributions. Count each payment once.",
+      "product": "Higher education & learning"
+    },
+    {
+      "theme": "Care",
+      "title": "Why should a care provider follow power plant tenders?",
+      "a": "Earlier automation and more mentors",
+      "b": "Combined build with earlier grid replacement",
+      "first": "care_gap_hours_m",
+      "second": "care_unpowered_gwh",
+      "year": 2046,
+      "lead": "An Iraqi care service could have trained staff and funded shifts, yet still lack power when those shifts start. Who at the electricity authority would see the problem coming?",
+      "finding": "The first case misses care in July and August 2046. Inviting replacement power bids one construction cycle earlier clears both gaps. This shifts resources from other uses and lowers non-crude export receipts in 2050. The timing matters as much as the annual energy total.",
+      "ask": "Give a grid planner and a care coordinator the same hourly load chart. Ask where power would come from during the busiest two hours.",
+      "test": "Compare replacement generation, storage and voluntary rescheduling of flexible industrial loads. Publish missed care hours and total cost. Check whether the shortfall moved to another district or service.",
+      "product": "Cooling, drives & power electronics"
+    },
+    {
+      "theme": "Competition",
+      "title": "Can open imports make Iraqi suppliers stronger?",
+      "a": "Open Iraq",
+      "b": "No domestic bid allowance",
+      "first": "supplier_deliveries_bn",
+      "second": "purchases_per_person",
+      "year": 2050,
+      "lead": "Imagine two machines, one cheaper on delivery and another that a local workshop can repair the same day. Which one should win an order?",
+      "finding": "Both cases keep the zero-duty assumption. Removing the domestic investment preference raises average household purchases in 2050 but reduces deliveries by the 15 named Iraqi supplier categories. These are different measures of success.",
+      "ask": "Ask an importer, a local repairer and a buyer for invoices, waiting times, parts availability and warranty costs on comparable equipment.",
+      "test": "Run open bids on full lifetime service cost. Give every bidder the same quality test. Track breakdowns, foreign currency spent on parts, domestic value added and prices paid by residents.",
+      "product": "Rebuilt industrial products"
+    },
+    {
+      "theme": "Resilience",
+      "title": "Can a larger payment buy less security?",
+      "a": "Open Iraq",
+      "b": "Prolonged disruption",
+      "first": "base_iqd",
+      "second": "care_pct",
+      "year": 2050,
+      "lead": "Suppose a resident sees a higher figure on a digital statement while a replacement pump sits abroad awaiting payment. How much security has the statement bought?",
+      "finding": "The prolonged oil disruption produces a larger basic IQD amount in December 2050, alongside repeated months of shortfalls in the basic order over the full run. Price changes and missing inputs matter. A domestic balance cannot settle a foreign invoice on its own.",
+      "ask": "Ask a household, an importer and a service provider to trace the same missing item from the shop back to the unpaid component.",
+      "test": "Compare strategic stocks, repair capacity and import finance against the same oil shock. Report months without essentials, delays, storage losses and foreign debt due. Keep each uncovered need visible.",
+      "product": "Environmental technology"
+    },
+    {
+      "theme": "Customers",
+      "title": "Who buys the second machine?",
+      "a": "Open Iraq",
+      "b": "Half the prospective buyers",
+      "first": "exports_bn",
+      "second": "line_repeat_bn",
+      "year": 2050,
+      "lead": "An overseas trade fair attracts a crowd. A buyer tries an Iraqi machine. What would persuade that buyer to place a second order at full price?",
+      "finding": "Halving the prospective buyer pool reduces 2050 receipts. Even that case assumes customers. Select No documented orders to see the financing shortfall with an empty order book.",
+      "ask": "Ask a distributor and a buyer to reconcile a trial invoice, returns, warranty work and a repeat payment. Keep audience reach separate from paid orders.",
+      "test": "Compare a fair, a local service partner and a direct sales visit. Track distinct customers, repeat cash collected, returns and foreign selling costs. Publish cultural participation separately.",
+      "product": "Branded packaged food"
+    },
+    {
+      "theme": "Hours",
+      "title": "When could a shorter working week become practical?",
+      "a": "Flexible hours",
+      "b": "Earlier AI with flexible hours",
+      "first": "available_pct",
+      "second": "paid_h_per_resident",
+      "year": 2035,
+      "lead": "Suppose people were willing to offer four days in five whenever they judged there was enough capacity. What could they tell from the previous year’s orders?",
+      "finding": "In the earlier technology case, the preferred availability is sustained earlier. A smaller offer can leave actual hours unchanged when firms already require fewer hours. Check unserved work and household provision before claiming gains.",
+      "ask": "Ask workers how much notice they need to choose a schedule. Ask an employer which jobs would be hard to fill, and a carer how unpaid work changes.",
+      "test": "Match time diaries to payroll and service access with permission. Compare voluntary time with involuntary lost earnings. Report the share of the population for which evidence is missing.",
+      "product": "Robotics & automation"
+    },
+    {
+      "theme": "Surplus",
+      "title": "How much of this year’s gain should reach residents?",
+      "a": "Retain current surplus",
+      "b": "Reserve all eligible surplus",
+      "first": "paid_dividend_bn",
+      "second": "short_months",
+      "year": 2035,
+      "lead": "Pay out every available dinar or leave it with producers? Test both extremes, then select Open Iraq to see the existing sharing rule.",
+      "finding": "Reserving the full eligible surplus leaves the model with repeated basic shortfalls and eventually no dividend. The zero-reserve experiment still has a basic order and may release old producer cash through a different channel. Neither extreme determines an optimal rate.",
+      "ask": "Ask workers and resident trustees to reconcile the month of reservation with the next month’s payment. Identify any other claim on the same surplus.",
+      "test": "Test alternative sharing rules against the same investment, payroll and debt schedules. Publish both the gains and any missed essentials.",
+      "product": "Licensing & industrial IP"
+    }
+  ],
+  "proposals": [
+    {
+      "name": "A day of your own",
+      "theme": "Time",
+      "product": "Robotics & automation",
+      "action": "Let workers choose a shorter shift, a paid learning session or their usual hours when a packing line speeds up. Keep the universal order the same for everyone.",
+      "evidence": "Have payroll, the production line and voluntary time diaries tell the same story. If unpaid work or involuntary lost pay rises, the claimed time gain needs revising.",
+      "exchange": "A labour economist and a disability rights group could ask whose time the plant ledger misses.",
+      "purpose": "science",
+      "indicator": "paid_h_per_resident"
+    },
+    {
+      "name": "A library of machines",
+      "theme": "Enterprise",
+      "product": "Industrial machinery",
+      "action": "Offer bookable hours on shared tools to anyone with a design, including a person without a company or a job. An operator helps make the first prototype. An open repair register keeps the machines useful.",
+      "evidence": "Publish waiting times, rejected applications, maintenance costs and independent repeat customers. If incumbent firms take all the slots, change how bookings work.",
+      "exchange": "Two cities could exchange designs for a replaceable pump fitting and compare the cost of making it locally.",
+      "purpose": "technology",
+      "indicator": "local_machine_sales_bn"
+    },
+    {
+      "name": "Pay the people whose knowledge trained the machine",
+      "theme": "Ownership",
+      "product": "AI & software products",
+      "action": "Let technicians decide whether to license maintenance procedures and annotated fault recordings to an Iraqi AI service. Offer a collective licence with independent oversight and an exit option for future contributions.",
+      "evidence": "Compare troubleshooting time and repeat faults with and without the tool. Pay licensing costs before calculating the residual dividend. Audit consent and sensitive material separately.",
+      "exchange": "A technician association and a language lab could test whether advice works across dialects.",
+      "purpose": "technology",
+      "indicator": "ai_local_iqd_tn"
+    },
+    {
+      "name": "A resident’s receipt",
+      "theme": "Ownership",
+      "product": "Licensing & industrial IP",
+      "action": "Publish a plain-language statement for a publicly financed machine showing customer payments, imported parts, wages, maintenance, debt, reinvestment and the balance available to residents.",
+      "evidence": "Trace a payment from sale to distribution. A loss must be visible too. Reconcile the statement to the national accounts without exposing personal information.",
+      "exchange": "An economics class in another country could try to reproduce the statement and flag double counting.",
+      "purpose": "science",
+      "indicator": "paid_dividend_bn"
+    },
+    {
+      "name": "A room that stays cool",
+      "theme": "Public services",
+      "product": "Cooling, drives & power electronics",
+      "action": "Invite Iraqi building designers, shade makers and controls engineers to compete on the cost of keeping a room comfortably cool during a hot afternoon. Give residents a say in the design.",
+      "evidence": "Compare occupied comfort hours, power at peak, water use, repair time and lifetime cost for comparable rooms. Exclude unoccupied hours from claimed benefits.",
+      "exchange": "Two hot-climate cities could exchange designs and repeat the test under their own weather and electricity conditions.",
+      "purpose": "environment",
+      "indicator": "essential_power_short_months"
+    },
+    {
+      "name": "A right to repair in practice",
+      "theme": "Independence",
+      "product": "Assistive technology",
+      "action": "Make local repair, adjustable fit and temporary replacement equipment part of the offer for an assistive device. Users should be able to choose the service and report faults.",
+      "evidence": "Measure days of independent use restored, unresolved faults and travel costs. Count a delivered but unusable device as a service gap.",
+      "exchange": "An accessibility organisation and an engineering school could publish compatible parts and test instructions with permission.",
+      "purpose": "technology",
+      "indicator": "care_gap_hours_m"
+    },
+    {
+      "name": "A factory that sells years of use",
+      "theme": "Trade",
+      "product": "Rebuilt industrial products",
+      "action": "Let an Iraqi workshop offer a refurbished motor, spare parts, training and a service agreement to a foreign customer. Quote an imported replacement as the comparison.",
+      "evidence": "Follow uptime, imported parts, warranty calls, collections and the first renewal. Deduct overseas servicing costs. Avoid counting the original machine twice.",
+      "exchange": "A regional maintenance buyer could challenge the offer against its own replacement and servicing bills.",
+      "purpose": "technology",
+      "indicator": "line_repeat_bn"
+    },
+    {
+      "name": "The open assembly contract",
+      "theme": "Trade",
+      "product": "Printed circuits & electronic assemblies",
+      "action": "Invite a foreign designer and an Iraqi shop to cost three routes for a controller. Compare importing a finished unit, assembling it locally and manufacturing selected parts in Iraq.",
+      "evidence": "Publish the bill of materials, skills transferred, rejects, local value added, delivery time and paid orders. Assume no preferential border treatment without verified eligibility.",
+      "exchange": "A buyer, testing laboratory and customs specialist in the intended destination could each examine a different part of the quote.",
+      "purpose": "technology",
+      "indicator": "supplier_deliveries_bn"
+    },
+    {
+      "name": "A water dividend in litres",
+      "theme": "Resources",
+      "product": "Environmental technology",
+      "action": "Use a leak-repair contract to improve hours of reliable household water access before allocating any verified spare flow to additional production.",
+      "evidence": "Reconcile meters at supply and delivery points, adjust for changing demand and check downstream users. A litre saved cannot be promised to two new users.",
+      "exchange": "Water utilities could exchange anonymised loss balances and compare repair methods under different conditions.",
+      "purpose": "environment",
+      "indicator": "water_short_months"
+    },
+    {
+      "name": "An experiment anyone can commission",
+      "theme": "Science",
+      "product": "Independent research & design labs",
+      "action": "Invite residents to nominate a practical problem, such as reducing food spoilage between farm and shop. Give competing labs access to a cold room and publish protocols and unsuccessful results.",
+      "evidence": "Ask another lab to repeat the test. Compare edible kilograms delivered, power use, cost and spoilage under the same route conditions. Track whether a second customer pays.",
+      "exchange": "A university abroad could repeat an Iraqi experiment and return improvements through a shared publication.",
+      "purpose": "science",
+      "indicator": "new_qualifications"
+    },
+    {
+      "name": "One story, several livelihoods",
+      "theme": "Culture",
+      "product": "Games & interactive media",
+      "action": "A museum, local historians and Iraqi artists could create an original interactive history experience. A school edition, touring installation and translated audio production could follow.",
+      "evidence": "Track access for Iraqi learners, rights and consent, creator payments, foreign licensing receipts and renewals. Keep visitor counts separate from export revenue.",
+      "exchange": "A partner museum abroad could commission one translated installation while publishing attendance and learning outcomes separately.",
+      "purpose": "culture",
+      "indicator": "culture_h_per_adult"
+    },
+    {
+      "name": "Invent a sport the world can borrow",
+      "theme": "Leisure",
+      "product": "International sport & live events",
+      "action": "Invite families to design a low-cost game for public squares. Publish rules for free play. Let Iraqi makers compete on accessible equipment, event services and optional broadcast production.",
+      "evidence": "Measure repeat voluntary play, inclusion, cost to families and independently paid orders. Protect free use even if there is no commercial return.",
+      "exchange": "Clubs in two countries could swap rule changes and test whether people return without a sponsored event.",
+      "purpose": "culture",
+      "indicator": "voluntary_service_mh"
+    }
+  ]
+}

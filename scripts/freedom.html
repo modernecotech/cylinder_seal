@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Who gets the next hour? · Cylinder Seal</title>
+    <style>
+      :root {
+        --paper: #faf7f0;
+        --ink: #0e3336;
+        --second: #3b5152;
+        --a: #067366;
+        --b: #a84822;
+        --gold: #f9bf67;
+        --line: #cbd2ca;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        margin: 0;
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 15px;
+      }
+      h1,
+      h2,
+      h3,
+      summary {
+        font:
+          normal clamp(30px, 4.3vw, 56px)/1.06 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+      }
+      h1 {
+        font-size: clamp(48px, 7.6vw, 100px);
+        max-width: 11ch;
+      }
+      h3 {
+        font-size: 32px;
+      }
+      a {
+        color: var(--a);
+        text-underline-offset: 4px;
+      }
+      button,
+      select,
+      input,
+      summary {
+        cursor: pointer;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #de9036;
+        outline-offset: 3px;
+      }
+      header,
+      footer {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      header a,
+      footer a {
+        color: #ffe1a7;
+      }
+      .wrap {
+        width: min(1120px, 90%);
+        margin: auto;
+      }
+      nav,
+      .line,
+      .options {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav,
+      .line {
+        justify-content: space-between;
+      }
+      nav {
+        padding: 22px 0;
+        border-bottom: 1px solid #ffffff42;
+        font-size: 15px;
+      }
+      .tag {
+        font:
+          bold 12px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        display: block;
+        color: var(--a);
+        margin: 0 0 10px;
+      }
+      header .tag,
+      footer .tag {
+        color: var(--gold);
+      }
+      nav .tag {
+        margin: 0;
+      }
+      .hero,
+      .two {
+        display: grid;
+        grid-template-columns: 1.12fr 1fr;
+        gap: 5%;
+        align-items: center;
+      }
+      .hero {
+        padding: 52px 0;
+      }
+      .hero p {
+        max-width: 43ch;
+        font-size: clamp(18px, 2vw, 23px);
+        line-height: 1.5;
+      }
+      .hero em {
+        color: var(--gold);
+      }
+      .hero .small {
+        color: #c4d9d2;
+      }
+      .small,
+      small,
+      label {
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        color: var(--second);
+      }
+      .two {
+        align-items: start;
+        gap: 26px;
+        grid-template-columns: 1fr 1fr;
+      }
+      .two > * {
+        min-width: 0;
+      }
+      section {
+        padding: 48px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      button,
+      select {
+        color: var(--ink);
+        border: 1px solid #8aa5a0;
+        background: transparent;
+        padding: 11px 15px;
+        font:
+          600 15px/1.3 system-ui,
+          sans-serif;
+        border-radius: 5px;
+        max-width: 100%;
+      }
+      select {
+        display: block;
+        width: 100%;
+        background: white;
+        margin: 5px 0 14px;
+        text-overflow: ellipsis;
+      }
+      .options {
+        gap: 8px;
+        margin: 18px 0 26px;
+      }
+      button[aria-pressed="true"],
+      button:hover {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .intro {
+        max-width: 72ch;
+        font-size: 19px;
+      }
+      .block {
+        padding: 22px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .panel {
+        padding: 26px;
+        margin: 22px 0;
+        background: #e7eee8;
+        border-radius: 10px;
+      }
+      .panel .two {
+        gap: 14px;
+      }
+      .panel .block {
+        border: 0;
+      }
+      .a {
+        color: var(--a);
+      }
+      .b {
+        color: var(--b);
+      }
+      .dot {
+        display: inline-block;
+        border-radius: 50%;
+        background: currentColor;
+        height: 10px;
+        width: 10px;
+        margin-right: 6px;
+      }
+      .b .dot {
+        border-radius: 0;
+      }
+      .num {
+        display: block;
+        font:
+          normal 27px/1.2 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .metric {
+        margin: 0 0 16px;
+        min-height: 2.7em;
+        font-weight: 620;
+      }
+      svg {
+        display: block;
+        width: 100%;
+      }
+      .xaxis {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--second);
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .result {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 17px;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--a);
+        margin: 10px auto;
+      }
+      .year {
+        font:
+          normal 31px Georgia,
+          serif;
+      }
+      .finding {
+        border-left: 3px solid var(--b);
+        padding-left: 18px;
+      }
+      .chips {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 20px auto;
+      }
+      .chips button {
+        text-align: left;
+        background: white;
+        border-color: var(--line);
+        padding: 16px;
+      }
+      .chips button[aria-pressed="true"],
+      .chips button:hover {
+        color: white;
+        background: var(--ink);
+      }
+      .chips button span {
+        display: block;
+        opacity: 0.8;
+        margin-bottom: 5px;
+        font-weight: 400;
+        font-size: 13px;
+      }
+      .chips button[aria-pressed="true"] span {
+        color: var(--gold);
+      }
+      details {
+        padding: 22px 0;
+      }
+      summary {
+        font-size: 27px;
+        margin-bottom: 18px;
+      }
+      .list {
+        padding: 0 0 0 1.3em;
+      }
+      .list li {
+        margin-bottom: 10px;
+      }
+      footer {
+        padding: 35px 0;
+      }
+      footer p {
+        max-width: 85ch;
+      }
+      .small a {
+        font-weight: 600;
+      }
+      #stopped {
+        padding: 15px 10px 0;
+      }
+      .pill {
+        font-size: 14px;
+        background: #f7e2bf;
+        border-radius: 4px;
+        display: inline-block;
+        padding: 4px 9px;
+      }
+      #copy {
+        font-size: 14px;
+      }
+      #proposal {
+        scroll-margin-top: 14px;
+      }
+      .ref {
+        color: var(--second);
+        font-size: 15px;
+        margin: 12px 0 0;
+      }
+      #reset {
+        padding: 6px 12px;
+        font-weight: 500;
+      }
+      #summary {
+        margin-top: 16px;
+      }
+      #productText p {
+        margin-top: 4px;
+      }
+      #industry {
+        max-width: 650px;
+      }
+      .selected {
+        display: none;
+      }
+      @media (max-width: 760px) {
+        .selected {
+          display: block;
+          margin: -7px 0 4px;
+        }
+        .hero,
+        .two {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        .hero {
+          padding: 35px 0 22px;
+        }
+        .chips {
+          grid-template-columns: 1fr 1fr;
+        }
+        section {
+          padding: 34px 0;
+        }
+        .panel,
+        .block {
+          padding: 14px;
+        }
+        .metric {
+          min-height: 0;
+        }
+        .num {
+          font-size: 25px;
+        }
+        .wrap {
+          width: 91%;
+        }
+        button,
+        select {
+          font-size: 14px;
+          padding: 9px 10px;
+        }
+        nav {
+          font-size: 14px;
+        }
+        .options {
+          gap: 6px;
+        }
+        .chips button {
+          padding: 10px;
+        }
+        .hero h1 {
+          max-width: 13ch;
+        }
+        p {
+          overflow-wrap: anywhere;
+        }
+      }
+      @media (max-width: 360px) {
+        .chips {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          flex-direction: column;
+        }
+        h3 {
+          font-size: 27px;
+        }
+      }
+      @media print {
+        header,
+        footer {
+          background: white;
+          color: var(--ink);
+        }
+        .hero em,
+        header .tag,
+        footer .tag,
+        header .small,
+        footer a {
+          color: var(--ink);
+        }
+        button,
+        .options,
+        .chips,
+        nav,
+        input {
+          display: none;
+        }
+        section,
+        .hero {
+          padding: 12px 0;
+        }
+        h1 {
+          font-size: 46px;
+        }
+        h2 {
+          font-size: 34px;
+        }
+        .panel,
+        .block,
+        #proposal {
+          break-inside: avoid;
+        }
+        body {
+          font-size: 12pt;
+        }
+        .wrap {
+          width: 100%;
+        }
+        select {
+          appearance: none;
+          border: 0;
+        }
+        details {
+          display: none;
+        }
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+        table-layout: fixed;
+        font-variant-numeric: tabular-nums;
+      }
+      td,
+      th {
+        text-align: right;
+        overflow-wrap: anywhere;
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child {
+        text-align: left;
+        width: 50%;
+        font-weight: 450;
+      }
+      tr:first-child th {
+        font-weight: bold;
+        background: var(--ink);
+        color: white;
+      }
+      #comparison td:nth-child(2) {
+        color: var(--a);
+      }
+      #comparison td:nth-child(3) {
+        color: var(--b);
+      }
+      #quotes tr:nth-child(4n + 2) {
+        background: #efece4;
+      }
+      fieldset {
+        border: 1px solid var(--line);
+        margin: 0;
+        padding: 10px;
+        min-width: 0;
+      }
+      legend {
+        padding: 0 6px;
+        font-size: 14px;
+      }
+      input[type="number"] {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        padding: 8px;
+        font-size: 16px;
+        margin: 4px 0;
+        border: 1px solid #839695;
+      }
+      #view,
+      #trialYear,
+      #productYear {
+        max-width: 420px;
+      }
+      #comparison,
+      #room,
+      #quotes {
+        margin-bottom: 14px;
+      }
+      #room th:first-child {
+        width: 68%;
+      }
+      @media (max-width: 550px) {
+        td,
+        th {
+          font-size: 12px;
+          padding: 5px 2px;
+        }
+        th:first-child {
+          width: 42%;
+        }
+        #room th:first-child {
+          width: 65%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <strong class="tag">Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</strong>
+          <div>
+            <a href="#compare">Eight stories</a> &nbsp; <a href="#ideas">12 proposals</a> &nbsp;
+            <a href="#industry">60 industries</a>
+          </div>
+        </nav>
+        <div class="hero">
+          <h1>Who gets the <em>next hour?</em></h1>
+          <div>
+            <p>
+              An Iraqi workshop learns to finish five days of work in four. Does the fifth day become a
+              day off, another export order or a chance for somebody else to use the machines?
+            </p>
+            <p class="small">
+              A public exploration of who gains from automation, including people who have never been on
+              a payroll.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="compare">
+        <span class="tag">01 &nbsp; / &nbsp; Read the national accounts</span>
+        <h2>Eight questions for an automated economy</h2>
+        <p class="intro">
+          Choose a story to compare two national simulations. Each follows Iraq’s population month by
+          month. These are conditional scenarios. The buyers, skills and infrastructure they require
+          still need evidence.
+        </p>
+        <div class="options" id="tabs"></div>
+        <article>
+          <h3 id="question"></h3>
+          <p id="lead" class="intro"></p>
+          <div class="panel">
+            <div class="two">
+              <label
+                ><strong class="a"><i class="dot"></i>A · First scenario</strong
+                ><select id="caseA"></select
+                ><span class="selected" id="fullA"></span></label
+              ><label
+                ><strong class="b"><i class="dot"></i>B · Second scenario</strong
+                ><select id="caseB"></select
+                ><span class="selected" id="fullB"></span
+              ></label>
+            </div>
+            <div id="stopped" role="status" hidden></div>
+            <button id="retry" hidden>Restore story</button>
+            <div id="plot">
+              <div class="line">
+                <label for="year"
+                  >Compare values in <output for="year" id="chosen" class="year"></output></label
+                ><button id="reset">Restore story</button>
+              </div>
+              <input
+                type="range"
+                min="2027"
+                max="2050"
+                step="1"
+                id="year"
+                value="2050"
+                aria-label="Comparison year"
+              />
+              <div id="graphs" class="two"></div>
+              <div id="summary" class="small"></div>
+              <div class="block" style="margin-top: 20px" id="dashboard">
+                <span class="tag">Human freedom and prosperity</span>
+                <label
+                  >Compare the national accounts for the selected year<select id="view"></select
+                ></label>
+                <table id="comparison" aria-label="National indicators by scenario"></table>
+                <p id="explain" class="small"></p>
+                <p class="small">
+                  <strong>Still unmeasured</strong> · Freely chosen time, happiness, personal income
+                  security, local service access and time to launch a business need direct evidence. No
+                  score is imputed.
+                </p>
+              </div>
+            </div>
+            <p class="ref">
+              The lines use a common scale within each chart, starting at zero. Dollar values use 2024
+              prices. Decimal values are rounded for display. A national pass cannot verify local
+              access.
+            </p>
+          </div>
+          <div class="two">
+            <div class="finding">
+              <span class="tag" id="label">What the comparison shows</span>
+              <p id="finding"></p>
+            </div>
+            <div>
+              <span class="tag">Who to ask</span>
+              <p id="ask"></p>
+            </div>
+          </div>
+          <div class="block">
+            <span class="tag">Proposed next test</span>
+            <p id="test"></p>
+            <button id="jump">Find the related industry ↓</button>
+          </div>
+          <details>
+            <summary>What do the numbers mean?</summary>
+            <p>
+              The common order covers eligible domestic deliveries regardless of work. The model issues
+              digital IQD once for the qualifying delivery. The equal dividend comes from available
+              surplus after costs and obligations. Earnings and temporary support for displaced workers
+              are separate. Foreign inputs require actual foreign currency or financing.
+            </p>
+            <p>
+              Household purchases include earned and saved income. FTE means full-time equivalent, a
+              measure of paid workload. An FTE cannot identify an individual worker or prove that they
+              gained leisure. IQD figures are December amounts per resident. Repeat receipts refer to
+              sales in the catalogue. A modelled repeat sale still needs customer evidence.
+            </p>
+            <p>
+              Basic gaps count months below the order without pay. The wider national test also checks
+              housing, care, power, water and other services. A stated start date means the model meets
+              that test each month from then to December 2050. The plots replay saved results. Changing
+              a selection does not run a new national policy.
+            </p>
+          </details>
+        </article>
+      </section>
+      <section id="ideas">
+        <span class="tag">02 &nbsp; / &nbsp; Ideas for public trials</span>
+        <h2>What could the fifth day become?</h2>
+        <p class="intro">
+          Twelve proposals for communities, researchers and producers. Each has a way to test whether
+          people gain something of value. The projections above include no additional benefits from
+          these proposals.
+        </p>
+        <div class="chips" id="ideasList"></div>
+        <article id="proposal" class="panel" tabindex="-1">
+          <h3 id="title"></h3>
+          <p id="fund" class="tag"></p>
+          <p id="marker"></p>
+          <p class="small">
+            This national indicator gives context for the proposal. It cannot establish the benefit of
+            the trial.
+          </p>
+          <p id="action"></p>
+          <div class="two">
+            <div class="block">
+              <span class="tag">Challenge the claim</span>
+              <p id="check"></p>
+            </div>
+            <div class="block">
+              <span class="tag">Take it abroad</span>
+              <p id="abroad"></p>
+            </div>
+          </div>
+          <div class="line" style="margin-top: 16px">
+            <button id="connect">Show the related industry ↓</button
+            ><button id="save">Save this proposal as text</button>
+          </div>
+        </article>
+        <h3>What would a trial displace?</h3>
+        <p>
+          Each public programme already pays for work. Enter national quotes for the selected year to
+          see how much existing work would have to change, and whether the proposed portfolio would
+          still fall short of money. All twelve proposals share four budgets. No additional IQD or
+          foreign exchange is issued here.
+        </p>
+        <label>Open Iraq budget year<select id="trialYear"></select></label>
+        <details>
+          <summary>Enter or change the twelve quotes</summary>
+          <p class="small">
+            Use billions of dinars for local costs and millions of constant 2024 US dollars for foreign
+            costs. Changing the year tests the same quotes against a different year. Values are rounded
+            to three decimals.
+          </p>
+          <div id="bids" class="two"></div>
+          <button id="clear">Clear quotes</button>
+        </details>
+        <table id="quotes" aria-label="Trial quotes and funding shortfalls"></table>
+        <p class="small" id="message"></p>
+        <p class="small">
+          The split across purposes uses each month’s national financing mix. This test cannot certify
+          cash timing, plant capacity, permissions or a trial result.
+        </p>
+      </section>
+      <section>
+        <span class="tag">03 &nbsp; / &nbsp; Explore the production chain</span>
+        <h2>One industry can open another</h2>
+        <p class="intro">
+          Follow a proposed offer to its next business. Choose any of the 60 catalogue lines, including
+          ones that have yet to achieve sales in the reference scenario.
+        </p>
+        <label>Industry<select id="industry"></select></label>
+        <div id="productText" class="two"></div>
+        <div class="panel">
+          <h3>Where could a new company start?</h3>
+          <label>Open Iraq reference year<select id="productYear"></select></label>
+          <div class="two">
+            <table id="room" aria-label="Capacity, demand and receipts"></table>
+            <div>
+              <span class="tag">Related offers</span>
+              <p class="small">
+                These lines name the same input or qualification. Test whether they could share a
+                supplier, a laboratory or training.
+              </p>
+              <div id="peers" class="options"></div>
+              <p class="small">
+                Unbooked capacity is screened against installed lines, qualified specialists and shared
+                infrastructure after prior requests. Before offering it to anyone, check equipment
+                compatibility, power, materials, operators and actual availability. A positive number
+                creates no sale.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <span class="tag">04 &nbsp; / &nbsp; Host a conversation</span>
+        <h2>Give the room a decision</h2>
+        <p class="intro">
+          Start with the question of the fifth day. Ask someone who does unpaid work to open the
+          discussion if they wish. Everyone should be free to decline work, training or a purchase
+          without losing the basic order.
+        </p>
+        <div class="two">
+          <ol class="list">
+            <li>
+              <strong>Predict.</strong> Which choice would improve life at home? Write down two measures
+              that would show it.
+            </li>
+            <li>
+              <strong>Compare.</strong> Look at the whole path, including the bad years. Ask who absorbs
+              a loss if a machine breaks or an overseas customer never pays.
+            </li>
+            <li>
+              <strong>Challenge.</strong> Invite someone with direct experience to identify a missing
+              cost or assumption.
+            </li>
+          </ol>
+          <div class="block">
+            <span class="tag">An invitation to another country</span>Choose one claim. Replace the Iraqi
+            assumptions with national data for your population, industry, services, trade and currency.
+            Repeat the comparison and publish what changed. A workshop can challenge an assumption. A
+            national claim needs national evidence.
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span class="tag"
+          >Cylinder Seal &nbsp; / &nbsp; Open Iraq &nbsp; / &nbsp; National simulation</span
+        >
+        <p>
+          The figures come from the Open Iraq national simulation. The questions and proposals are
+          independent editorial material. No payment system is operating here. Selections stay in this
+          file.
+        </p>
+        <p>
+          <a href="[[SRC]]docs/iraq-public-discussion.md">Discussion guide</a> ·
+          <a href="[[SRC]]docs/data/iraq-gateway-capabilities.csv">Capability register</a> ·
+          <a href="[[SRC]]national/GATEWAY.md">Read the model</a> ·
+          <a href="[[SRC]]docs/data/iraq-gateway-annual.csv">Annual accounts</a> ·
+          <a href="[[SRC]]docs/data/iraq-gateway-cases.csv">Scenario accounts</a> ·
+          <a href="[[SRC]]docs/data/iraq-gateway-products.csv">Industry catalogue</a> ·
+          <a href="[[SRC]]scripts/gateway.py">Reproduce</a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      const data = __NATIONAL_DATA__;
+      const $ = (id) => document.getElementById(id),
+        names = Object.keys(data.series);
+      const units = {
+        paid_fte_m: ["Paid workload in December", "million FTE", 2],
+        dividend_iqd: ["Common dividend per resident", "IQD", 0],
+        exports_bn: ["Annual non-crude export receipts", "bn USD", 1],
+        care_gap_hours_m: ["Unmet care over the year", "million hours", 2],
+        care_unpowered_gwh: ["Annual power shortfall for care", "GWh", 2],
+        supplier_deliveries_bn: ["Annual deliveries by named Iraqi suppliers", "bn USD", 2],
+        purchases_per_person: ["Annual household purchases per resident", "USD", 0],
+        base_iqd: ["Basic order per resident", "IQD", 0],
+        care_pct: ["Annual care need met", "%", 2],
+        line_repeat_bn: ["Annual repeat sales in the catalogue", "bn USD", 2],
+      };
+      const asText = (id, v) => {
+        $(id).textContent = v;
+      };
+      const opt = (e, t, v) => e.add(new Option(t, v));
+      const money = (n, places) =>
+        n.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+      Object.assign(units, {
+        available_pct: ["Private hours offered as available", "%", 1],
+        paid_h_per_resident: ["Paid time per resident over the year", "hours", 1],
+        paid_dividend_bn: ["Surplus dividends paid over the year", "bn USD", 2],
+        short_months: ["Months below the basic order", "months", 0],
+        local_machine_sales_bn: ["Domestic machine invoices", "bn USD", 2],
+        ai_local_iqd_tn: ["Domestic AI invoices", "tn IQD", 3],
+        essential_power_short_months: ["Months short of essential power", "months", 0],
+        water_short_months: ["Months short of water", "months", 0],
+        new_qualifications: ["New specialist qualifications", "places", 0],
+        culture_h_per_adult: ["Cultural services per adult", "hours", 2],
+        voluntary_service_mh: ["Voluntary service work", "million hours", 2],
+      });
+      const groups = {
+        "Resident provision": [
+          ["Population, millions", "residents_m", 2],
+          ["Basic domestic order, IQD in December", "base_iqd", 0],
+          ["Separate dividend, IQD in December", "dividend_iqd", 0],
+          ["Household purchases per person, USD", "purchases_per_person", 0],
+          ["Households short of housing", "housing_gap", 0],
+          ["Months below the basic order", "short_months", 0],
+          ["Months below full national provision", "provision_gaps", 0],
+          ["Estimated care needs met, %", "care_pct", 2],
+          ["Months short of water", "water_short_months", 0],
+          ["Months short of essential power", "essential_power_short_months", 0],
+          ["Conditional HDI", "hdi", 3],
+          ["Conditional life expectancy, years", "conditional_life_years", 2],
+          ["Learning services per adult, equivalent hours", "learning_h_per_adult", 1],
+          ["Culture per adult, equivalent hours", "culture_h_per_adult", 1],
+        ],
+        "Work and time": [
+          ["Private hours available, % of offers", "available_pct", 1],
+          ["Private hours declined, million", "declined_private_mh", 1],
+          ["Private hours assigned, million", "assigned_private_mh", 1],
+          ["Willing private hours unused, million", "unused_private_mh", 1],
+          ["Total paid FTE in December, million", "paid_fte_m", 2],
+          ["Paid hours per resident, including children", "paid_h_per_resident", 1],
+          ["Task hours saved vs conventional work, million", "saved_mh", 1],
+          ["Hours running the equipment, million", "support_mh", 1],
+          ["Reassigned hours, million", "reassigned_mh", 1],
+          ["Additional care hires, million hours", "hired_care_mh", 1],
+          ["Unserved task demand, million hours", "unserved_task_mh", 1],
+          ["Volunteer service, million hours", "voluntary_service_mh", 1],
+        ],
+        "Resident receipt": [
+          ["Basic orders delivered", "basic_delivery_bn", 2],
+          ["Paid payroll", "paid_payroll_bn", 2],
+          ["Transition insurance paid", "transition_paid_bn", 2],
+          ["Insurance claims outstanding at year end", "bridge_unpaid_bn", 2],
+          ["Positive operating cash", "free_operating_bn", 2],
+          ["Owner claims", "owner_claim_bn", 2],
+          ["Other deductions and protected funds", "deductions_bn", 2],
+          ["Eligible surplus after monthly checks", "eligible_surplus_bn", 2],
+          ["Dividend due at opening", "opening_dividend_bn", 2],
+          ["New dividend reserved", "reserved_dividend_bn", 2],
+          ["Dividend paid", "paid_dividend_bn", 2],
+          ["Dividend still due at close", "closing_dividend_bn", 2],
+        ],
+        "Industry and trade": [
+          ["Iraqi machine invoices, USD bn", "local_machine_sales_bn", 2],
+          ["Local AI invoices, IQD tn", "ai_local_iqd_tn", 3],
+          ["Imported AI content, USD bn", "ai_fx_bn", 3],
+          ["Local robot invoices, IQD tn", "robotics_local_iqd_tn", 3],
+          ["Imported robot content, USD bn", "robotics_fx_bn", 3],
+          ["New specialist qualifications", "new_qualifications", 0],
+          ["Non-crude exports, USD bn", "exports_bn", 1],
+          ["Catalogue repeat sales, USD bn", "line_repeat_bn", 1],
+          ["Imports, USD bn", "imports_bn", 1],
+        ],
+      };
+      const captions = {
+        "Resident receipt":
+          "National totals in billions of 2024 USD equivalent. Eligibility is calculated each month after obligations. Opening payable plus new reservations equals cash paid plus closing payable. A reserve is paid the following month. Other household distributions are separate.",
+        "Work and time":
+          "A reduction in availability can absorb unused hours while paid hours stay the same. Saved task hours are relative to the work needed for that output. Neither measure establishes freely chosen time.",
+        "Resident provision":
+          "An equal domestic order is independent of earnings and the variable dividend. Purchases also include wages and savings. The Human Development Index and life expectancy depend on assumptions about service outcomes.",
+        "Industry and trade":
+          "Local invoices can contain imported parts. Operating an Iraqi machine does not establish ownership of its software. Repeat sales are part of export receipts.",
+      };
+      const productIndex = (name) => data.products.findIndex((p) => p.product === name);
+      function addRow(table, values, header = false) {
+        const row = table.insertRow();
+        values.forEach((v, i) => {
+          const cell = document.createElement(header || i === 0 ? "th" : "td");
+          if (header || i === 0) cell.scope = header ? "col" : "row";
+          cell.textContent = v;
+          row.append(cell);
+        });
+      }
+      function balances() {
+        const id = $("view").value,
+          a = data.series[$("caseA").value],
+          b = data.series[$("caseB").value],
+          t = Number($("year").value) - 2027;
+        const out = $("comparison");
+        out.replaceChildren();
+        if (a.stop || b.stop) return;
+        addRow(out, [String(t + 2027), "A", "B"], true);
+        for (const [label, k, d] of groups[id])
+          addRow(out, [label, money(a[k][t], d), money(b[k][t], d)]);
+        asText("explain", captions[id]);
+      }
+      function register() {
+        const p = data.products[Number($("industry").value)],
+          t = Number($("productYear").value) - 2027;
+        const c = p.capacity,
+          table = $("room");
+        table.replaceChildren();
+        addRow(table, [p.product, "USD bn"], true);
+        for (const [label, k] of [
+          ["Installed line", "installed_bn"],
+          ["Requested within capacity", "requested_bn"],
+          ["Missed for skills", "skills_gap_bn"],
+          ["Missed for network", "network_gap_bn"],
+          ["Other gaps", "other_gap_bn"],
+          ["Collected sales", "paid_bn"],
+          ["Of which repeat sales", "repeat_bn"],
+          ["Net foreign contribution", "net_fx_bn"],
+          ["Unbooked after skills and network checks", "shared_room_bn"],
+        ])
+          addRow(table, [label, money(c[k][t], 3)]);
+        const peers = data.products.filter(
+          (v) =>
+            v.product !== p.product &&
+            (v.resource_to_test === p.resource_to_test || v.qualification === p.qualification),
+        );
+        const links = $("peers");
+        links.replaceChildren();
+        for (const item of peers) {
+          const btn = document.createElement("button");
+          btn.textContent = item.product;
+          btn.onclick = () => product(productIndex(item.product), true);
+          links.append(btn);
+        }
+        if (!peers.length)
+          links.textContent = "No other line currently names the same input or qualification.";
+      }
+      function budget() {
+        const t = Number($("trialYear").value) - 2027,
+          a = data.series["Open Iraq"];
+        const pr = data.proposals[idea],
+          k = pr.indicator,
+          [label, unit, d] = units[k];
+        asText("marker", label + " · " + money(a[k][t], d) + " " + unit);
+        asText("fund", "Open Iraq · " + (2027 + t) + " · " + pr.purpose);
+        const table = $("quotes");
+        table.replaceChildren();
+        const bids = [...document.querySelectorAll("#bids input")];
+        const invalid = bids.some((e) => !e.validity.valid);
+        if (invalid) {
+          asText("message", "Enter finite, non-negative amounts.");
+          return;
+        }
+        const mix = {};
+        for (const e of bids) {
+          const p = data.proposals[Number(e.dataset.i)],
+            pool = (mix[p.purpose] ||= { local: 0, fx: 0 });
+          pool[e.dataset.side] += Number(e.value);
+          if (!Number.isFinite(pool[e.dataset.side])) {
+            asText("message", "The sum of the quotes is too large to calculate.");
+            return;
+          }
+        }
+        addRow(table, ["Purpose", "IQD bn", "FX USD m"], true);
+        for (const [purpose, bid] of Object.entries(mix)) {
+          let stock = a[purpose + "_iqd_bn"][t],
+            fx = a[purpose + "_fx_m"][t];
+          addRow(table, [purpose + " · existing", money(stock, 3), money(fx, 3)]);
+          addRow(table, ["Quoted", money(bid.local, 3), money(bid.fx, 3)]);
+          addRow(table, [
+            "Contracts displaced",
+            money(Math.min(bid.local, stock), 3),
+            money(Math.min(bid.fx, fx), 3),
+          ]);
+          addRow(table, [
+            "Unfunded if repurposed",
+            money(Math.max(0, bid.local - stock), 3),
+            money(Math.max(0, bid.fx - fx), 3),
+          ]);
+        }
+        asText(
+          "message",
+          bids.some((e) => Number(e.value) > 0)
+            ? "A proposal would displace existing contracts. An unfunded amount in one currency cannot be covered by spare funds in the other."
+            : "No trial quote entered. The published simulation assigns no new sales or benefits to these proposals.",
+        );
+      }
+      function controls() {
+        for (const label of Object.keys(groups)) opt($("view"), label, label);
+        for (let y = 2027; y <= 2050; y++)
+          for (const id of ["productYear", "trialYear"]) opt($(id), String(y), String(y));
+        $("productYear").value = 2050;
+        $("trialYear").value = 2035;
+        $("trialYear").onchange = budget;
+        $("productYear").onchange = register;
+        $("view").onchange = balances;
+        data.proposals.forEach((p, i) => {
+          const box = document.createElement("fieldset"),
+            name = document.createElement("legend");
+          name.textContent = p.name + " · " + p.purpose;
+          box.append(name);
+          for (const [side, label] of [
+            ["local", "Domestic, IQD bn"],
+            ["fx", "Foreign, USD m"],
+          ]) {
+            let input = document.createElement("input"),
+              l = document.createElement("label");
+            input.type = "number";
+            input.step = "any";
+            input.min = "0";
+            input.placeholder = "0";
+            input.dataset.i = i;
+            input.dataset.side = side;
+            l.append(label, input);
+            box.append(l);
+          }
+          $("bids").append(box);
+        });
+        $("bids").oninput = budget;
+        $("clear").onclick = () => {
+          for (const e of $("bids").querySelectorAll("input")) e.value = "";
+          budget();
+        };
+      }
+
+      let story = 0,
+        idea = 0;
+      for (const n of names) {
+        for (const id of ["caseA", "caseB"]) opt($(id), n, n);
+      }
+      data.products.forEach((v, i) => opt($("industry"), v.product, i));
+      const pick = (key, i) =>
+        [...$(key).children].forEach((el, j) => el.setAttribute("aria-pressed", String(i === j)));
+      function plot(key, a, b, t) {
+        const [label, unit, d] = units[key],
+          peak = Math.max(...a, ...b),
+          height = peak === 0 ? 1 : peak;
+        const x = (i) => 8 + (384 * i) / 23,
+          y = (v) => 116 - (v / height) * 101;
+        const val = (n) => money(n, d) + " " + unit;
+        const shape = (series, color, dash) => {
+          const path = series.map((v, i) => x(i).toFixed(2) + "," + y(v).toFixed(2)).join(" ");
+          const dot = dash
+            ? '<rect x="' +
+              (x(t) - 4) +
+              '" y="' +
+              (y(series[t]) - 4) +
+              '" width="8" height="8" fill="' +
+              color +
+              '"/>'
+            : '<circle cx="' + x(t) + '" cy="' + y(series[t]) + '" r="5" fill="' + color + '"/>';
+          return (
+            '<polyline points="' +
+            path +
+            '" stroke="' +
+            color +
+            '" stroke-width="2.6" fill="none" stroke-dasharray="' +
+            dash +
+            '"/>' +
+            dot
+          );
+        };
+        const guide =
+          '<path d="M8 15H392 M8 65H392 M8 116H392" stroke="#d7ded9"/><path d="M' +
+          x(t) +
+          ' 4V120" stroke="#637573" stroke-dasharray="2 3"/>';
+        return (
+          '<article class="block"><div class="metric">' +
+          label +
+          '</div><div class="stat"><div class="a">A · Solid<strong class="num">' +
+          val(a[t]) +
+          '</strong></div><div class="b">B · Dashed<strong class="num">' +
+          val(b[t]) +
+          '</strong></div></div><svg aria-label="' +
+          label +
+          ', 2027 to 2050. Use the year slider to read values." role="img" viewBox="0 0 400 124">' +
+          guide +
+          shape(a, "#067366", "") +
+          shape(b, "#a84822", "6 4") +
+          '</svg><div class="xaxis"><span>2027</span><span>0 to ' +
+          (peak === 0 ? "1" : money(peak, d)) +
+          " " +
+          unit +
+          '</span><span>2050</span></div><div class="ref">B minus A &nbsp; ' +
+          (unit === "%" ? money(b[t] - a[t], d) + " percentage points" : val(b[t] - a[t])) +
+          "</div></article>"
+        );
+      }
+      function render() {
+        let q = data.questions[story],
+          a = $("caseA").value,
+          b = $("caseB").value,
+          A = data.series[a],
+          B = data.series[b],
+          t = Number($("year").value) - 2027;
+        balances();
+        asText("fullA", a);
+        asText("fullB", b);
+        const match = a === q.a && b === q.b,
+          stop = A.stop || B.stop;
+        asText("label", match ? "Reading the original comparison" : "Custom comparison");
+        asText(
+          "finding",
+          match
+            ? q.finding
+            : "You changed the scenarios. Several assumptions may differ. Compare the results descriptively and check the case definitions before attributing an effect to one policy.",
+        );
+        $("retry").hidden = !stop;
+        $("plot").hidden = !!stop;
+        $("stopped").hidden = !stop;
+        if (stop) {
+          $("graphs").replaceChildren();
+          $("summary").replaceChildren();
+          asText(
+            "stopped",
+            [A, B]
+              .map((v, j) => (v.stop ? "Run " + (j ? "B" : "A") + " stopped · " + v.stop + ". " : ""))
+              .join("") +
+              "The published annual file has no series for this case. Select another scenario to display the charts.",
+          );
+          return;
+        }
+        asText("chosen", String(t + 2027));
+        $("graphs").innerHTML = [q.first, q.second].map((m) => plot(m, A[m], B[m], t)).join("");
+        const row = (tag, v) => {
+          const [bas, care, start] = v.summary;
+          return (
+            "<div>" +
+            tag +
+            " &nbsp; · &nbsp; " +
+            bas +
+            " months below the basic order &nbsp; · &nbsp; " +
+            care +
+            " months short of care &nbsp; · &nbsp; Sustained national provision " +
+            (start === "Never" ? "never reached" : "from " + start) +
+            "</div>"
+          );
+        };
+        $("summary").innerHTML =
+          "<strong>Full 288 months, 2027–2050</strong>" + row("A", A) + row("B", B);
+      }
+      function loadQuestion(i) {
+        story = i;
+        pick("tabs", story);
+        let q = data.questions[i];
+        ["question", "lead", "ask", "test"].forEach((id, j) =>
+          asText(id, q[["title", "lead", "ask", "test"][j]]),
+        );
+        $("caseA").value = q.a;
+        $("caseB").value = q.b;
+        $("year").value = q.year;
+        render();
+      }
+      function loadIdea(i) {
+        idea = i;
+        budget();
+        pick("ideasList", i);
+        const p = data.proposals[i];
+        ["title", "action", "check", "abroad"].forEach((id, j) =>
+          asText(id, p[["name", "action", "evidence", "exchange"][j]]),
+        );
+      }
+      function product(n, move) {
+        $("industry").value = n;
+        const p = data.products[n];
+        $("productText").replaceChildren();
+        for (const set of [
+          [
+            ["Start with", "first_offer"],
+            ["Next business", "next_business"],
+            ["Buyer test", "buyer_test"],
+          ],
+          [
+            ["Resource to verify", "resource_to_test"],
+            ["External requirement", "external_requirement"],
+            ["Skill to develop", "qualification"],
+          ],
+        ]) {
+          const box = document.createElement("article");
+          box.className = "block";
+          for (const [title, key] of set) {
+            const tag = document.createElement("span"),
+              el = document.createElement("p");
+            tag.className = "tag";
+            tag.textContent = title;
+            el.textContent = p[key];
+            box.append(tag, el);
+          }
+          $("productText").append(box);
+        }
+        register();
+        if (move) {
+          $("industry").focus({ preventScroll: true });
+          $("industry").parentElement.scrollIntoView({ block: "start" });
+        }
+      }
+      data.questions.forEach((q, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = q.theme;
+        btn.onclick = () => loadQuestion(i);
+        $("tabs").append(btn);
+      });
+      data.proposals.forEach((p, i) => {
+        const btn = document.createElement("button");
+        const top = document.createElement("span");
+        top.textContent = String(i + 1).padStart(2, "0") + " / " + p.theme;
+        btn.append(top, p.name);
+        btn.onclick = () => {
+          loadIdea(i);
+          $("proposal").focus({ preventScroll: true });
+          $("proposal").scrollIntoView({ block: "nearest" });
+        };
+        $("ideasList").append(btn);
+      });
+      $("caseA").onchange = $("caseB").onchange = $("year").oninput = render;
+      $("retry").onclick = $("reset").onclick = () => loadQuestion(story);
+      $("industry").onchange = () => product(Number($("industry").value), false);
+      $("jump").onclick = () => product(productIndex(data.questions[story].product), true);
+      $("connect").onclick = () => product(productIndex(data.proposals[idea].product), true);
+      $("save").onclick = () => {
+        const p = data.proposals[idea],
+          v = data.products[productIndex(p.product)];
+        const text = [
+          "CYLINDER SEAL    /    PUBLIC TRIAL PROPOSAL",
+          p.name,
+          p.action,
+          "What to measure",
+          p.evidence,
+          "International invitation",
+          p.exchange,
+          "Related Iraqi industry · " + v.product,
+          v.first_offer,
+          v.buyer_test,
+          "This is a proposal. No gains from this trial are included in the national results.",
+          "[[SRC]]national/GATEWAY.md",
+        ].join("\n\n");
+        const l = document.createElement("a"),
+          href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+        l.href = href;
+        l.download = "Cylinder-Seal-Proposal-" + (idea + 1) + ".txt";
+        l.click();
+        setTimeout(() => URL.revokeObjectURL(href), 5000);
+      };
+      controls();
+      loadQuestion(0);
+      loadIdea(0);
+      product(0, false);
+    </script>
+  </body>
+</html>

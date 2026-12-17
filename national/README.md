@@ -6,6 +6,8 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 [Open Iraq](GATEWAY.md) connects surveyed industries, material throughput, additional infrastructure, paid qualifications and home production of AI and robots to national trade and provision. Compare the recovery and disrupted oil paths separately from the earlier national cases.
 
+[Who gets the next hour?](FREEDOM.md) compares voluntary hours, paid time, actual orders, the dividend account and public proposals within Open Iraq. [Download the reader](../docs/iraq-freedom.html) for the national dashboard and 60-line capability register.
+
 ## Choose the calculation
 
 The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.

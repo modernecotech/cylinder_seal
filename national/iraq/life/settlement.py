@@ -165,6 +165,8 @@ class Policy:
             from .gateway import validate as validate_gateway
             require(self.machine_tools and self.protect_quantities, "gateway needs machines and protected quantities")
             validate_gateway(self.gateway, self.open_wallet)
+            require(not self.gateway.get("flexible_hours") or self.dispatch_work,
+                    "flexible hours require the private dispatch ledger")
         if self.production_trials is not None:
             from .trials import TrialBook
             require(self.machine_tools, "production trials require national machine and task accounts")
@@ -479,6 +481,13 @@ class Settlement:
         }
         self.t = t = case["year"] - OPEN.year
         self.take_up = self.policy.take_up if case["year"] >= self.policy.take_up_from else 1
+        if self.policy.gateway and self.policy.gateway.get("flexible_hours"):
+            # Workers willing to adjust their offer use only last year's
+            # staffing information. The fixed take-up case remains available.
+            prior = self.years[-1][0]
+            offered = prior.get("private_offered_h", 0)
+            needed = prior["private_needed_h"] / offered if offered else 1
+            self.take_up = max(self.take_up, min(1, needed))
         if self.production:
             self.eligibility = case["ai"]
             case["ai"] = 0

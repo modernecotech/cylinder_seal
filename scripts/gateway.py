@@ -6,9 +6,11 @@ from concurrent.futures import ProcessPoolExecutor
 from math import fsum
 
 from national_statements import grid, replace_tables
+from freedom_reader import proposals, reader
 from render_readme import ROOT, table
 from iraq.life import gateway_terms, replay
 from iraq.life.catalogue import PRODUCTS, FORMATS
+from iraq.life.freedom import account, capabilities
 from iraq.life.gateway import BRANCHES, INDUSTRIES, SHIPMENTS_2026, INPUTS
 from iraq.life.handover_report import national_rows
 from iraq.life.security import assess, timing_margin
@@ -34,11 +36,19 @@ def cases():
             if buyer["product"] in goods:
                 buyer.update(duty=0.05, origin_verified=recognised, utilisation=1)
         yield ("Reciprocal preference test" if recognised else "5% duty abroad on partner goods"), t
+    for label, share in (("Retain current surplus", 0), ("Reserve all eligible surplus", 1)):
+        t = gateway_terms()
+        t["policy"]["prosperity"].update(resident_share=share, mature_share=share)
+        yield label, t
     faster = dict(
         ai={"2027": "extensive", "2032": "near"}, robotics={"2027": "extensive", "2037": "near"}
     )
     build = faster | dict(supervisor_share=0.05)
     for name, params in (
+        ("Four fifths from opening", dict(take_up=4 / 5)),
+        ("Flexible hours", dict(take_up=4 / 5, flexible_hours=True)),
+        ("Earlier AI with flexible hours", faster | dict(take_up=4 / 5, flexible_hours=True)),
+        ("Earlier AI with four fifths from opening", faster | dict(take_up=4 / 5)),
         ("Original investment ramp", dict(invest=52)),
         ("Fixed infrastructure list", dict(expand=False)),
         ("New rail only", dict(rail_rehab=False)),
@@ -193,6 +203,7 @@ def annual(name, r):
             hdi=y["hdi_conditional"],
             short_months=sum(not h["minimum_without_pay"] for h in period),
             provision_gaps=sum(not h["provision_met"] for h in period),
+            **account(y, period, m),
         )
         entries.append(entry)
     return entries, sustained(months, lambda h: h["provision_met"])
@@ -527,6 +538,57 @@ def chart(years, scenarios):
     return "\n".join(svg + ["</g></svg>", ""])
 
 
+def freedom_summary(results):
+    """Only sustained years, with the complete household and workload comparison beside them."""
+    paths = {r["case"]: (r, rows) for r, rows, _ in results}
+    rows = []
+    for name in (BASE, "Flexible hours", "Earlier AI and robotics", "Earlier AI with flexible hours"):
+        summary, annual_rows = paths[name]
+        last = annual_rows[-1]
+        start = None
+        for row in annual_rows:
+            if row["available_pct"] > 80 + 1e-8:
+                start = None
+            elif start is None:
+                start = row["year"]
+        rows.append(
+            [
+                name,
+                start or "Full offer",
+                f"{last['paid_h_per_resident']:,.1f}",
+                f"{last['purchases_per_person']:,.0f}",
+                f"{last['base_iqd']:,.0f}",
+                f"{last['dividend_iqd']:,.0f}",
+                summary["basic_gaps"],
+                summary["care_gaps"],
+            ]
+        )
+    comparison = grid(
+        [
+            "National case",
+            "80% from¹",
+            "Paid h/person",
+            "Use $/person",
+            "Basic IQD",
+            "Dividend IQD",
+            "Basic gaps",
+            "Care gaps",
+        ],
+        rows,
+    )
+    fixed = paths["Four fifths from opening"][0]["stop"]
+    shock = (
+        f"With four-fifths availability from the start, the run stops because {fixed}." if fixed else ""
+    )
+    return f"""**If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
+
+{comparison}
+
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+
+{shock} Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off."""
+
+
 def publish(results):
     cases = [dict.fromkeys(results[0][0], "") | a for a, _, _ in results]
     base, years, detail = results[0]
@@ -536,12 +598,14 @@ def publish(results):
     if not years or len(years) != 24 or len(detail["lines"]) != 1440:
         raise ValueError("Incomplete Iraq programme")
     detail["products"] = product_map(detail)
+    detail["capabilities"] = capabilities(detail["lines"], detail["works"])
     targets = {
         f"docs/data/iraq-gateway-{name}.csv": table(rows)
         for name, rows in (
             detail | dict(cases=cases, annual=[r for _, data, _ in results for r in data])
         ).items()
     }
+    targets["docs/iraq-freedom.html"] = reader(targets)
     targets["docs/images/iraq-gateway.svg"] = chart(years, by_name)
     selected = [y for y in years if y["year"] in (2027, 2030, 2035, 2040, 2045, 2050)]
     key = grid(
@@ -593,8 +657,11 @@ def publish(results):
     fiscal = f"""With zero duty, the local repair offer first wins in **{base["first_choice"]}**. The 2% comparison collects **{results[1][1][0]["customs_iqd_tn"]:.2f} trillion IQD** in 2027 and **{duty["customs_iqd_tn"]:.2f} trillion** over the run. The open case changes cumulative Treasury receipts by **{base["fiscal_iqd_tn"] - duty["fiscal_iqd_tn"]:+.2f} trillion IQD** including all downstream tax responses. This is a proxy on household imports. Neither path establishes current statutory revenue or the fiscal cost of abolishing every levy.
 
 Across 11 proposed destinations, the model collects **${total(markets, "sales_m"):.2f}m** over 24 years, including **${total(markets, "repeat_m"):.2f}m** in repeats. After attributed export inputs, selling costs and foreign programme work, **{sign} ${abs(margin):.2f}m** remains before **{total(markets, "local_work_iqd_m") / 1000:.2f}bn IQD** of domestic work. Adding a hypothetical 5% foreign duty on partner goods changes collections to **${abroad["partner_sales_m"]:.2f}m**. Full recognition and use of a hypothetical zero rate gives **${access["partner_sales_m"]:.2f}m**. These customers account for only a small part of the national projection."""
+    summary = freedom_summary(results)
     for path, blocks in (
-        ("README.md", {"gateway": brief}),
+        ("README.md", {"gateway": brief, "freedom": summary}),
+        ("national/FREEDOM.md", {"freedom": summary}),
+        ("docs/iraq-public-discussion.md", {"proposals": proposals()}),
         (
             "national/GATEWAY.md",
             dict(

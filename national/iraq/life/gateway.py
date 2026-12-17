@@ -83,13 +83,15 @@ def terms():
         rail_rehab=True,
         liquid_credit=True,
         early_replacement=False,
+        flexible_hours=False,
     )
 
 
 def validate(rule, wallet):
     if (
         not isinstance(rule, dict)
-        or set(rule) != set(terms())
+        or set(rule) | {"flexible_hours"} != set(terms())
+        or type(rule.get("flexible_hours", False)) is not bool
         or any(
             type(rule[k]) is not bool
             for k in ("expand", "rail_rehab", "early_replacement", "liquid_credit")
@@ -110,6 +112,7 @@ def validate(rule, wallet):
             "expand",
             "rail_rehab",
             "early_replacement",
+            "flexible_hours",
             "liquid_credit",
             "additional_products",
         ):
@@ -273,6 +276,7 @@ class Gateway:
                     imported_inputs_bn=v["inputs_bn"],
                     selling_bn=v["fees_bn"],
                     net_fx_bn=v["net_bn"],
+                    specialists_per_bn=self.need_per_bn[industry],
                     specialists_used=delivered * self.need_per_bn[industry],
                     network_units=delivered * self.units[industry],
                 )

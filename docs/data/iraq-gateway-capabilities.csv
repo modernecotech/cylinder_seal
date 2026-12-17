@@ -1,0 +1,1441 @@
+year,product,industry,network,installed_bn,requested_bn,delivered_bn,paid_bn,repeat_bn,net_fx_bn,unused_line_bn,staffed_room_bn,shared_room_bn,shared_network_units,skills_gap_bn,network_gap_bn,other_gap_bn
+2027,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2027,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2028,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2029,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2030,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2031,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,AI & software products,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Books, publishing & information",Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Film, animation & television",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Music, visual arts & performance",Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Games & interactive media,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2032,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,AI & software products,Information and communication,digital,4.798183,4.798183,0.0,0.0,0.0,0.0,0,0,0,0.0,4.798183,0.0,0
+2033,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Books, publishing & information",Information and communication,digital,1.554155,1.554155,0.0,0.0,0.0,0.0,0,0,0,0.0,1.554155,0.0,0
+2033,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Film, animation & television",Arts and recreation,digital,0.688121,0.688121,0.0,0.0,0.0,0.0,0,0,0,0.0,0.688121,0.0,0
+2033,"Music, visual arts & performance",Arts and recreation,digital,0.434903,0.434903,0.0,0.0,0.0,0.0,0,0,0,0.0,0.434903,0.0,0
+2033,Games & interactive media,Information and communication,digital,0.499326,0.499326,0.0,0.0,0.0,0.0,0,0,0,0.0,0.499326,0.0,0
+2033,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2033,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,AI & software products,Information and communication,digital,6.961958,6.961958,0.243305,0.243304,0.0,-0.029544,0,0,0,0.0,6.697754,0.0,0.0209
+2034,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Books, publishing & information",Information and communication,digital,2.26402,2.26402,0.078808,0.078804,0.0,-0.018191,0,0,0,0.0,2.178443,0.0,0.00677
+2034,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Professional & business services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Clothing & footwear,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Film, animation & television",Arts and recreation,digital,0.971394,0.971394,0.191473,0.191473,0.0,0.110057,0,0,0,0.0,0.763473,0.0,0.016447
+2034,"Music, visual arts & performance",Arts and recreation,digital,0.621516,0.621516,0.121014,0.121014,0.0,0.072563,0,0,0,0.0,0.490107,0.0,0.010395
+2034,Games & interactive media,Information and communication,digital,0.739395,0.739395,0.02532,0.025319,0.0,-0.006601,0,0,0,0.0,0.7119,0.0,0.002175
+2034,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2034,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,AI & software products,Information and communication,digital,9.97161,9.97161,0.538363,0.538358,0.214478,0.106206,0,0,0,0.0,9.400203,0.0,0.033044
+2035,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Higher education & learning,Education,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Books, publishing & information",Information and communication,digital,3.296327,3.296327,0.174741,0.174736,0.067445,0.021028,0,0,0,0.0,3.11086,0.0,0.010725
+2035,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Professional & business services,"Professional, scientific and technical",digital,2.427227,2.427227,0.0,0.0,0.0,-0.076839,0,0,0,0.0,2.427227,0.0,0
+2035,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Clothing & footwear,Manufacturing,rail,0.768912,0.768912,0.0,0.0,0.0,-0.027239,0,0,0,0.0,0.768912,0.0,0
+2035,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,International construction contracting,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Film, animation & television",Arts and recreation,digital,1.47018,1.47018,0.422917,0.422915,0.113255,0.273368,0,0,0,0.0,1.021305,0.0,0.025958
+2035,"Music, visual arts & performance",Arts and recreation,digital,0.958351,0.958351,0.269392,0.269392,0.071579,0.180379,0,0,0,0.0,0.672424,0.0,0.016535
+2035,Games & interactive media,Information and communication,digital,1.137024,1.137024,0.056625,0.056625,0.019753,0.003528,0,0,0,0.0,1.076923,0.0,0.003476
+2035,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,International retail & franchises,"Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2035,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Tourism & hospitality,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,AI & software products,Information and communication,digital,13.765044,13.765044,1.042202,1.042197,0.510148,0.477459,0,0,0,0.0,12.722842,0.0,0
+2036,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Engineering & architecture,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Licensing & industrial IP,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Higher education & learning,Education,digital,2.405463,2.405463,0.0,0.0,0.0,-0.080824,0,0,0,0.0,2.405463,0.0,0
+2036,"Books, publishing & information",Information and communication,digital,4.649633,4.649633,0.340488,0.340488,0.160642,0.134437,0,0,0,0.0,4.309145,0.0,0
+2036,Finance & insurance services,Finance and insurance,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Professional & business services,"Professional, scientific and technical",digital,3.14081,3.14081,2.099374,2.099374,0.0,1.747832,0,0,0,0.0,1.041436,0.0,0
+2036,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Clothing & footwear,Manufacturing,rail,0.768912,0.768912,0.733129,0.733121,0.0,0.605091,0,0,0,0.0,0.035783,0.0,0
+2036,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,International construction contracting,Construction,roads,1.10881,1.10881,0.0,0.0,0.0,-0.037256,0,0,0,0.0,1.10881,0.0,0
+2036,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Film, animation & television",Arts and recreation,digital,2.123369,2.123369,0.818155,0.81815,0.26515,0.653812,0,0,0,0.0,1.305214,0.0,0
+2036,"Music, visual arts & performance",Arts and recreation,digital,1.410924,1.410924,0.526991,0.526991,0.168894,0.423203,0,0,0,0.0,0.883933,0.0,0
+2036,Games & interactive media,Information and communication,digital,1.702198,1.702198,0.112883,0.112883,0.046771,0.037772,0,0,0,0.0,1.589314,0.0,0
+2036,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Standards, inspection & certification","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,International retail & franchises,"Wholesale, retail and repair",roads,1.434312,1.434312,0.0,0.0,0.0,-0.056799,0,0,0,0.0,1.434312,0.0,0
+2036,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2036,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Tourism & hospitality,Accommodation and food,transit,0.064829,0.059643,0.059643,0.059643,0.0,0.050358,0.005186,0.005186,0.005186,0.093354,0.0,0.0,0
+2037,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,AI & software products,Information and communication,digital,17.294332,17.294332,1.795556,1.795548,1.000477,1.047348,0,0,0,0.0,15.498775,0.0,0
+2037,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Engineering & architecture,"Professional, scientific and technical",digital,5.257466,5.257466,0.0,0.0,0.0,-0.176651,0,0,0,0.0,5.257466,0.0,0
+2037,Licensing & industrial IP,"Professional, scientific and technical",digital,2.652293,2.652293,0.0,0.0,0.0,-0.089117,0,0,0,0.0,2.652293,0.0,0
+2037,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Higher education & learning,Education,digital,3.299828,3.299828,2.706319,2.706319,0.0,2.303162,0,0,0,0.0,0.593509,0.0,0
+2037,"Books, publishing & information",Information and communication,digital,5.932261,5.932261,0.591981,0.591981,0.315219,0.317991,0,0,0,0.0,5.340279,0.0,0.0
+2037,Finance & insurance services,Finance and insurance,digital,2.631265,2.631265,0.0,0.0,0.0,-0.088411,0,0,0,0.0,2.631265,0.0,0
+2037,Professional & business services,"Professional, scientific and technical",digital,5.70046,5.70046,3.909768,3.909768,1.745021,3.337447,0,0,0,0.0,1.790692,0.0,0
+2037,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Clothing & footwear,Manufacturing,rail,2.089414,2.089414,0.831294,0.831282,0.434728,0.663805,0,0,0,0.0,1.258121,0.0,0
+2037,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,International construction contracting,Construction,roads,1.10881,1.10881,1.00309,1.00309,0.0,0.837037,0,0,0,0.0,0.105721,0.0,0
+2037,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Film, animation & television",Arts and recreation,digital,3.090871,3.090871,1.409485,1.409478,0.54547,1.156116,0,0,0,0.0,1.681386,0.0,0
+2037,"Music, visual arts & performance",Arts and recreation,digital,2.097964,2.097964,0.91952,0.91952,0.351351,0.757175,0,0,0,0.0,1.178444,0.0,0.0
+2037,Games & interactive media,Information and communication,digital,2.33292,2.33292,0.201919,0.201919,0.099037,0.095682,0,0,0,0.0,2.131001,0.0,0.0
+2037,International sport & live events,Arts and recreation,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Standards, inspection & certification","Professional, scientific and technical",digital,1.078461,1.078461,0.0,0.0,0.0,-0.036236,0,0,0,0.0,1.078461,0.0,0
+2037,"Legal, translation & arbitration","Professional, scientific and technical",digital,0.898718,0.898718,0.0,0.0,0.0,-0.030197,0,0,0,0.0,0.898718,0.0,0
+2037,International retail & franchises,"Wholesale, retail and repair",roads,1.987281,1.987281,1.543533,1.543533,0.0,1.264486,0,0,0,0.0,0.443748,0.0,0
+2037,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2037,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.554998,0.554998,0.0,0.0,0.0,-0.018648,0,0,0,0.0,0.554998,0.0,0
+2037,Hospitality management exports,Accommodation and food,transit,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,0.0,0.0,0.0,-0.165799,0,0,0,0.0,4.934488,0.0,0
+2038,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Branded packaged food,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Tourism & hospitality,Accommodation and food,transit,0.171238,0.157539,0.157539,0.157539,0.037539,0.135042,0.013699,0.013699,0.013699,0.246583,0.0,0.0,0
+2038,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,AI & software products,Information and communication,digital,20.615783,20.615783,3.000652,3.00065,1.733563,2.031094,0,0,0,0.0,17.615132,0.0,0
+2038,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Engineering & architecture,"Professional, scientific and technical",digital,6.677765,6.677765,1.673249,1.673249,0.0,1.26532,0,0,0,0.0,5.004517,0.0,0.0
+2038,Licensing & industrial IP,"Professional, scientific and technical",digital,3.682657,3.682657,0.844123,0.844123,0.0,0.62922,0,0,0,0.0,2.838534,0.0,0
+2038,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Higher education & learning,Education,digital,6.363212,6.363212,4.306948,4.306948,2.21711,3.714461,0,0,0,0.0,2.056264,0.0,0
+2038,"Books, publishing & information",Information and communication,digital,7.077713,7.077713,0.998171,0.998171,0.55143,0.647237,0,0,0,0.0,6.079541,0.0,0.0
+2038,Finance & insurance services,Finance and insurance,digital,3.58828,3.58828,2.322336,2.322336,0.0,1.943062,0,0,0,0.0,1.265944,0.0,0
+2038,Professional & business services,"Professional, scientific and technical",digital,8.362065,8.362065,5.790475,5.790475,3.42828,4.978466,0,0,0,0.0,2.57159,0.0,0
+2038,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Clothing & footwear,Manufacturing,rail,6.350541,6.350541,2.008879,2.008871,0.521312,1.526641,0,0,0,0.0,4.341662,0.0,0
+2038,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.210691,0.210691,0.0,0.0,0.0,-0.007922,0,0,0,0.0,0.210691,0.0,0
+2038,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Toys, musical instruments & sports goods",Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,International construction contracting,Construction,roads,6.953611,6.953611,1.147213,1.147213,0.852352,0.799511,0,0,0,0.0,5.806399,0.0,0
+2038,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Film, animation & television",Arts and recreation,digital,4.300935,4.300935,2.354704,2.354698,0.987677,1.967992,0,0,0,0.0,1.946231,0.0,0
+2038,"Music, visual arts & performance",Arts and recreation,digital,2.87674,2.87674,1.558859,1.558859,0.644335,1.31183,0,0,0,0.0,1.317881,0.0,0
+2038,Games & interactive media,Information and communication,digital,2.99473,2.99473,0.352391,0.352391,0.185913,0.208176,0,0,0,0.0,2.642339,0.0,0.0
+2038,International sport & live events,Arts and recreation,digital,1.45868,1.45868,0.0,0.0,0.0,-0.054846,0,0,0,0.0,1.45868,0.0,0
+2038,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Standards, inspection & certification","Professional, scientific and technical",digital,1.394827,1.394827,0.343233,0.343233,0.0,0.256963,0,0,0,0.0,1.051594,0.0,0.0
+2038,"Legal, translation & arbitration","Professional, scientific and technical",digital,1.162356,1.162356,0.286027,0.286027,0.0,0.216567,0,0,0,0.0,0.876329,0.0,0
+2038,International retail & franchises,"Wholesale, retail and repair",roads,3.76293,3.76293,2.554698,2.554698,1.358605,2.147451,0,0,0,0.0,1.208232,0.0,0
+2038,Remote health services,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2038,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,0.753696,0.753696,0.629907,0.629907,0.0,0.530128,0,0,0,0.0,0.123789,0.0,0
+2038,Hospitality management exports,Accommodation and food,transit,1.450392,1.450392,0.0,0.0,0.0,-0.054535,0,0,0,0.0,1.450392,0.0,0
+2039,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.124013,4.124013,0.0,3.386626,0,0,0,0.0,0.810475,0.0,0
+2039,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Branded packaged food,Agriculture and fishing,food,11.073222,11.073222,0.0,0.0,0.0,-0.4385,0,0,0,0.0,11.073222,0.0,0
+2039,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Tourism & hospitality,Accommodation and food,transit,0.384409,0.353657,0.353657,0.353657,0.10457,0.30425,0.030753,0.030753,0.030753,0.553549,0.0,0.0,0
+2039,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,AI & software products,Information and communication,digital,24.557684,24.557684,5.518474,5.518474,2.913279,4.173433,0,0,0,0.0,19.03921,0.0,0.0
+2039,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Engineering & architecture,"Professional, scientific and technical",digital,9.77823,9.77823,4.829106,4.82908,1.474393,4.02828,0,0,0,0.0,4.949124,0.0,0
+2039,Licensing & industrial IP,"Professional, scientific and technical",digital,5.64915,5.64915,2.580338,2.58026,0.772731,2.141908,0,0,0,0.0,3.068811,0.0,0
+2039,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Higher education & learning,Education,digital,8.81054,8.81054,8.81054,8.81054,3.711327,7.707709,0,0,0,0.0,0.0,0.0,0
+2039,"Books, publishing & information",Information and communication,digital,8.43637,8.43637,1.847157,1.847157,0.935381,1.368407,0,0,0,0.0,6.589213,0.0,0
+2039,Finance & insurance services,Finance and insurance,digital,6.677455,6.677455,5.099026,5.099026,1.990273,4.384252,0,0,0,0.0,1.578429,0.0,0
+2039,Professional & business services,"Professional, scientific and technical",digital,11.390034,11.390034,9.938629,9.938629,5.339499,8.62321,0,0,0,0.0,1.451404,0.0,0
+2039,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Clothing & footwear,Manufacturing,rail,8.516389,8.516389,6.422729,6.422725,1.31947,5.305407,0,0,0,0.0,2.09366,0.0,0
+2039,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.319835,0.319835,0.27593,0.27593,0.0,0.218624,0,0,0,0.0,0.043905,0.0,0
+2039,Rebuilt industrial products,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Toys, musical instruments & sports goods",Manufacturing,rail,1.297564,1.297564,0.0,0.0,0.0,-0.041003,0,0,0,0.0,1.297564,0.0,0
+2039,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,International construction contracting,Construction,roads,9.089735,9.089735,6.683949,6.683949,1.036831,5.560752,0,0,0,0.0,2.405786,0.0,0
+2039,Rail operations & lifecycle services,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Film, animation & television",Arts and recreation,digital,5.538198,5.538198,4.119382,4.11938,1.660247,3.513886,0,0,0,0.0,1.418816,0.0,0
+2039,"Music, visual arts & performance",Arts and recreation,digital,3.684605,3.684605,2.734786,2.734786,1.099134,2.350943,0,0,0,0.0,0.949819,0.0,0
+2039,Games & interactive media,Information and communication,digital,3.58371,3.58371,0.6779,0.6779,0.325993,0.480628,0,0,0,0.0,2.90581,0.0,0
+2039,International sport & live events,Arts and recreation,digital,1.908009,1.908009,0.380332,0.380332,0.0,0.263636,0,0,0,0.0,1.527677,0.0,0
+2039,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2039,"Standards, inspection & certification","Professional, scientific and technical",digital,2.052823,2.052823,1.002083,1.002083,0.298893,0.829726,0,0,0,0.0,1.05074,0.0,0
+2039,"Legal, translation & arbitration","Professional, scientific and technical",digital,1.710686,1.710686,0.83507,0.83507,0.249077,0.698537,0,0,0,0.0,0.875616,0.0,0
+2039,International retail & franchises,"Wholesale, retail and repair",roads,5.729581,5.729581,5.518534,5.518534,2.379431,4.703826,0,0,0,0.0,0.211047,0.0,0
+2039,Remote health services,Health and social work,sanitation,0.895549,0.895549,0.0,0.0,0.0,-0.028299,0,0,0,0.0,0.895549,0.0,0
+2039,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,1.523793,1.523793,1.111812,1.111812,0.548534,0.950589,0,0,0,0.0,0.411982,0.0,0
+2039,Hospitality management exports,Accommodation and food,transit,1.878196,1.878196,1.878196,1.878196,0.0,1.604731,0,0,0,0.0,0.0,0.0,0
+2040,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,3.763952,4.231564,0,0,0,0.0,0.0,0.0,0
+2040,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Branded packaged food,Agriculture and fishing,food,12.182641,12.182641,10.195837,10.195837,0.0,8.199323,0,0,0,0.0,1.986804,0.0,0
+2040,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Tourism & hospitality,Accommodation and food,transit,0.756472,0.695954,0.695954,0.695954,0.247552,0.600983,0.060518,0.060518,0.060518,1.08932,0.0,0.0,0
+2040,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,AI & software products,Information and communication,digital,29.951184,29.951184,9.668727,9.668727,5.386379,7.762466,0,0,0,0.0,20.282457,0.0,0
+2040,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Engineering & architecture,"Professional, scientific and technical",digital,15.235465,15.235465,10.719031,10.718981,4.530176,9.207869,0,0,0,0.0,4.516433,0.0,0
+2040,Licensing & industrial IP,"Professional, scientific and technical",digital,8.633565,8.633565,6.03958,6.039421,2.468018,5.193313,0,0,0,0.0,2.593985,0.0,0
+2040,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Higher education & learning,Education,digital,14.073666,14.073666,12.990904,12.990904,7.963622,11.425592,0,0,0,0.0,1.082763,0.0,0
+2040,"Books, publishing & information",Information and communication,digital,10.279824,10.279824,3.252059,3.252059,1.74112,2.586222,0,0,0,0.0,7.027765,0.0,0.0
+2040,Finance & insurance services,Finance and insurance,digital,10.601609,10.601609,9.516323,9.516323,4.639011,8.280912,0,0,0,0.0,1.085286,0.0,0
+2040,Professional & business services,"Professional, scientific and technical",digital,16.850286,16.850286,15.637081,15.637081,9.501244,13.646323,0,0,0,0.0,1.213206,0.0,0
+2040,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Clothing & footwear,Manufacturing,rail,13.006961,13.006961,9.055718,9.055716,4.451502,7.582702,0,0,0,0.0,3.951243,0.0,0
+2040,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.499967,0.499967,0.466278,0.466278,0.192491,0.381357,0,0,0,0.0,0.033689,0.0,0
+2040,Rebuilt industrial products,Manufacturing,rail,2.505164,2.505164,0.0,0.0,0.0,-0.084174,0,0,0,0.0,2.505164,0.0,0
+2040,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Toys, musical instruments & sports goods",Manufacturing,rail,1.654848,1.654848,1.217679,1.217679,0.0,1.025231,0,0,0,0.0,0.437169,0.0,0
+2040,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,International construction contracting,Construction,roads,13.436442,13.436442,9.880465,9.880465,6.387206,8.40945,0,0,0,0.0,3.555977,0.0,0
+2040,Rail operations & lifecycle services,Transport and storage,rail,1.549679,1.549679,0.0,0.0,0.0,-0.052069,0,0,0,0.0,1.549679,0.0,0
+2040,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Film, animation & television",Arts and recreation,digital,7.29957,7.29957,6.863845,6.863844,2.922366,5.935881,0,0,0,0.0,0.435724,0.0,0
+2040,"Music, visual arts & performance",Arts and recreation,digital,4.858462,4.858462,4.560563,4.560563,1.940111,3.974604,0,0,0,0.0,0.297899,0.0,0
+2040,Games & interactive media,Information and communication,digital,4.326618,4.326618,1.228919,1.228919,0.630054,0.955003,0,0,0,0.0,3.097699,0.0,0
+2040,International sport & live events,Arts and recreation,digital,2.682548,2.682548,1.302096,1.302096,0.264042,1.061583,0,0,0,0.0,1.380452,0.0,0
+2040,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2040,"Standards, inspection & certification","Professional, scientific and technical",digital,3.081516,3.081516,2.241764,2.241764,0.925289,1.916957,0,0,0,0.0,0.839751,0.0,0
+2040,"Legal, translation & arbitration","Professional, scientific and technical",digital,2.56793,2.56793,1.868137,1.868137,0.771074,1.613343,0,0,0,0.0,0.699793,0.0,0
+2040,International retail & franchises,"Wholesale, retail and repair",roads,9.280495,9.280495,8.481481,8.481481,5.283778,7.298401,0,0,0,0.0,0.799014,0.0,0
+2040,Remote health services,Health and social work,sanitation,1.218178,1.218178,0.837896,0.837896,0.0,0.710082,0,0,0,0.0,0.380282,0.0,0
+2040,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,2.262334,2.262334,2.143234,2.143234,1.026608,1.853927,0,0,0,0.0,0.1191,0.0,0
+2040,Hospitality management exports,Accommodation and food,transit,3.944845,3.944845,2.827446,2.827446,1.714096,2.466317,0,0,0,0.0,1.117399,0.0,0
+2041,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.716817,4.268725,0,0,0,0.0,0.0,0.0,0
+2041,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Branded packaged food,Agriculture and fishing,food,13.786665,13.786665,13.786665,13.786621,6.850661,11.563285,0,0,0,0.0,0.0,0.0,0
+2041,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Tourism & hospitality,Accommodation and food,transit,1.183722,1.089024,1.089024,1.089024,0.489915,0.945951,0.094698,0.094698,0.094698,1.704559,0.0,0.0,0
+2041,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,AI & software products,Information and communication,digital,37.120567,37.120567,15.712938,15.712938,9.485808,13.031788,0,0,0,0.0,21.40763,0.0,0
+2041,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Engineering & architecture,"Professional, scientific and technical",digital,23.174459,23.174459,20.017291,20.017213,10.271604,17.443248,0,0,0,0.0,3.157168,0.0,0
+2041,Licensing & industrial IP,"Professional, scientific and technical",digital,12.886237,12.886237,11.336166,11.33592,5.80774,9.905142,0,0,0,0.0,1.550071,0.0,0
+2041,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Higher education & learning,Education,digital,19.534382,19.534382,18.53333,18.53333,12.285954,16.354527,0,0,0,0.0,1.001051,0.0,0
+2041,"Books, publishing & information",Information and communication,digital,12.72169,12.72169,5.305115,5.305115,3.082861,4.384227,0,0,0,0.0,7.416575,0.0,0
+2041,Finance & insurance services,Finance and insurance,digital,16.551591,16.551591,14.253106,14.253106,9.09356,12.463825,0,0,0,0.0,2.298486,0.0,0
+2041,Professional & business services,"Professional, scientific and technical",digital,23.200029,23.200029,22.918968,22.918968,15.006161,20.09359,0,0,0,0.0,0.281061,0.0,0
+2041,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Clothing & footwear,Manufacturing,rail,16.377811,16.377811,14.776618,14.776617,6.36823,12.506897,0,0,0,0.0,1.601193,0.0,0
+2041,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,1.960374,1.960374,0.0,0.0,0.0,-0.061948,0,0,0,0.0,1.960374,0.0,0
+2041,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.712112,0.712112,0.712112,0.712112,0.32808,0.586195,0,0,0,0.0,0.0,0.0,0
+2041,Rebuilt industrial products,Manufacturing,rail,3.066719,3.066719,2.534596,2.534596,0.0,2.106112,0,0,0,0.0,0.532123,0.0,0
+2041,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Toys, musical instruments & sports goods",Manufacturing,rail,3.067816,3.067816,1.8917,1.8917,1.121978,1.620779,0,0,0,0.0,1.176116,0.0,0
+2041,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,International construction contracting,Construction,roads,17.145303,17.145303,14.704337,14.704337,9.489288,12.6103,0,0,0,0.0,2.440966,0.0,0
+2041,Rail operations & lifecycle services,Transport and storage,rail,2.115856,2.115856,1.577451,1.577451,0.0,1.317222,0,0,0,0.0,0.538405,0.0,0
+2041,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Film, animation & television",Arts and recreation,digital,9.785596,9.785596,9.785596,9.785594,4.898676,8.525527,0,0,0,0.0,0.0,0.0,0
+2041,"Music, visual arts & performance",Arts and recreation,digital,6.513107,6.513107,6.513107,6.513107,3.254842,5.718416,0,0,0,0.0,0.0,0.0,0
+2041,Games & interactive media,Information and communication,digital,5.306388,5.306388,2.047907,2.047907,1.147433,1.668286,0,0,0,0.0,3.258481,0.0,0
+2041,International sport & live events,Arts and recreation,digital,4.053974,4.053974,3.515882,3.515882,0.917409,2.997416,0,0,0,0.0,0.538092,0.0,0
+2041,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2041,"Standards, inspection & certification","Professional, scientific and technical",digital,4.723094,4.723094,4.063894,4.063894,2.144646,3.522304,0,0,0,0.0,0.6592,0.0,0
+2041,"Legal, translation & arbitration","Professional, scientific and technical",digital,3.935912,3.935912,3.386578,3.386578,1.787205,2.964039,0,0,0,0.0,0.549334,0.0,0
+2041,International retail & franchises,"Wholesale, retail and repair",roads,12.57897,12.57897,12.57897,12.57897,8.157686,10.888608,0,0,0,0.0,0.0,0.0,0
+2041,Remote health services,Health and social work,sanitation,2.278583,2.278583,1.270463,1.270463,0.694572,1.090116,0,0,0,0.0,1.00812,0.0,0
+2041,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,3.568087,3.568087,3.086151,3.086151,2.050385,2.681446,0,0,0,0.0,0.481936,0.0,0
+2041,Hospitality management exports,Accommodation and food,transit,5.605885,5.605885,5.446622,5.446622,2.614152,4.788769,0,0,0,0.0,0.159263,0.0,0
+2042,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.732786,4.269348,0,0,0,0.0,0.0,0.0,0
+2042,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Branded packaged food,Agriculture and fishing,food,15.868251,15.868251,15.868251,15.86819,9.739804,13.409323,0,0,0,0.0,0.0,0.0,0
+2042,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Tourism & hospitality,Accommodation and food,transit,1.716225,1.578927,1.578927,1.578927,0.770873,1.374763,0.137298,0.137298,0.137298,2.471364,0.0,0.0,0
+2042,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,AI & software products,Information and communication,digital,46.336673,46.336673,24.93022,24.93022,15.492193,21.115514,0,0,0,0.0,21.406453,0.0,0
+2042,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Engineering & architecture,"Professional, scientific and technical",digital,33.515979,33.515979,31.134122,31.134075,19.275188,27.344259,0,0,0,0.0,2.381857,0.0,0
+2042,Licensing & industrial IP,"Professional, scientific and technical",digital,18.959576,18.959576,17.354508,17.354358,10.957075,15.270361,0,0,0,0.0,1.605067,0.0,0
+2042,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Higher education & learning,Education,digital,26.145213,26.145213,26.145213,26.145213,17.748734,23.135252,0,0,0,0.0,0.0,0.0,0
+2042,"Books, publishing & information",Information and communication,digital,15.8564,15.8564,8.441923,8.441923,5.057008,7.149668,0,0,0,0.0,7.414477,0.0,0
+2042,Finance & insurance services,Finance and insurance,digital,22.2507,22.2507,22.2507,22.2507,13.680424,19.557885,0,0,0,0.0,0.0,0.0,0
+2042,Professional & business services,"Professional, scientific and technical",digital,31.135534,31.135534,31.135534,31.135534,22.076844,27.376018,0,0,0,0.0,0.0,0.0,0
+2042,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Clothing & footwear,Manufacturing,rail,21.556494,21.556494,19.475059,19.475058,10.448686,16.595735,0,0,0,0.0,2.081435,0.0,0
+2042,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,2.410767,2.410767,2.410767,2.410767,0.0,2.053009,0,0,0,0.0,0.0,0.0,0
+2042,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,0.919168,0.919168,0.919168,0.919168,0.503775,0.760976,0,0,0,0.0,0.0,0.0,0
+2042,Rebuilt industrial products,Manufacturing,rail,5.769322,5.769322,3.604622,3.604622,2.437209,3.04299,0,0,0,0.0,2.1647,0.0,0
+2042,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Toys, musical instruments & sports goods",Manufacturing,rail,4.471718,4.471718,3.489369,3.489369,1.751728,3.014754,0,0,0,0.0,0.982349,0.0,0
+2042,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,International construction contracting,Construction,roads,19.658289,19.658289,19.079279,19.079279,14.192081,16.522472,0,0,0,0.0,0.57901,0.0,0
+2042,Rail operations & lifecycle services,Transport and storage,rail,4.190103,4.190103,2.469525,2.469525,1.505688,2.091364,0,0,0,0.0,1.720577,0.0,0
+2042,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Film, animation & television",Arts and recreation,digital,12.4462,12.4462,12.4462,12.446199,7.025182,10.886441,0,0,0,0.0,0.0,0.0,0
+2042,"Music, visual arts & performance",Arts and recreation,digital,8.290082,8.290082,8.290082,8.290082,4.675829,7.307355,0,0,0,0.0,0.0,0.0,0
+2042,Games & interactive media,Information and communication,digital,6.563939,6.563939,3.310756,3.310756,1.920754,2.776341,0,0,0,0.0,3.253183,0.0,0
+2042,International sport & live events,Arts and recreation,digital,5.997902,5.997902,5.592766,5.592766,2.495105,4.840915,0,0,0,0.0,0.405136,0.0,0
+2042,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2042,"Standards, inspection & certification","Professional, scientific and technical",digital,6.7512,6.7512,6.342081,6.342081,3.904982,5.539464,0,0,0,0.0,0.40912,0.0,0
+2042,"Legal, translation & arbitration","Professional, scientific and technical",digital,5.626,5.626,5.285067,5.285067,3.254151,4.661143,0,0,0,0.0,0.340933,0.0,0
+2042,International retail & franchises,"Wholesale, retail and repair",roads,16.979467,16.979467,16.979467,16.979467,12.152928,14.759403,0,0,0,0.0,0.0,0.0,0
+2042,Remote health services,Health and social work,sanitation,3.144788,3.144788,2.347935,2.347935,1.12502,2.042145,0,0,0,0.0,0.796854,0.0,0
+2042,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,4.683002,4.683002,4.683002,4.683002,2.965472,4.087775,0,0,0,0.0,0.0,0.0,0
+2042,Hospitality management exports,Accommodation and food,transit,8.356949,8.356949,8.206988,8.206988,5.063543,7.279843,0,0,0,0.0,0.149961,0.0,0
+2043,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.751942,4.270095,0,0,0,0.0,0.0,0.0,0
+2043,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Branded packaged food,Agriculture and fishing,food,18.506432,18.506432,18.506432,18.506369,11.667609,15.655362,0,0,0,0.0,0.0,0.0,0
+2043,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Tourism & hospitality,Accommodation and food,transit,2.343921,2.156408,2.156408,2.156408,1.123764,1.881404,0.187514,0.187514,0.187514,3.375247,0.0,0.0,0
+2043,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,AI & software products,Information and communication,digital,58.849876,58.849876,38.694011,38.694011,24.697841,33.237798,0,0,0,0.0,20.155865,0.0,0
+2043,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Engineering & architecture,"Professional, scientific and technical",digital,45.719966,45.719966,45.54009,45.540059,30.101232,40.182069,0,0,0,0.0,0.179876,0.0,0
+2043,Licensing & industrial IP,"Professional, scientific and technical",digital,25.821352,25.821352,25.708383,25.708281,16.859259,22.721693,0,0,0,0.0,0.112969,0.0,0
+2043,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Higher education & learning,Education,digital,34.315807,34.315807,34.315807,34.315807,25.126892,30.436638,0,0,0,0.0,0.0,0.0,0
+2043,"Books, publishing & information",Information and communication,digital,20.101515,20.101515,13.133265,13.133265,8.090564,11.306639,0,0,0,0.0,6.96825,0.0,0
+2043,Finance & insurance services,Finance and insurance,digital,31.071842,31.071842,31.071842,31.071842,21.44931,27.402948,0,0,0,0.0,0.0,0.0,0
+2043,Professional & business services,"Professional, scientific and technical",digital,40.053139,40.053139,40.053139,40.053139,30.101982,35.283231,0,0,0,0.0,0.0,0.0,0
+2043,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Clothing & footwear,Manufacturing,rail,26.133674,26.133674,24.636293,24.636292,13.844896,21.070464,0,0,0,0.0,1.497381,0.0,0
+2043,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,4.798913,4.798913,3.732123,3.732123,2.232138,3.231619,0,0,0,0.0,1.06679,0.0,0
+2043,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,1.158752,1.158752,1.158752,1.158752,0.653718,0.960333,0,0,0,0.0,0.0,0.0,0
+2043,Rebuilt industrial products,Manufacturing,rail,8.635282,8.635282,6.313943,6.313943,3.478041,5.348731,0,0,0,0.0,2.321339,0.0,0
+2043,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Toys, musical instruments & sports goods",Manufacturing,rail,6.250577,6.250577,5.014825,5.014825,3.246934,4.36673,0,0,0,0.0,1.235753,0.0,0
+2043,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,International construction contracting,Construction,roads,22.813238,22.813238,22.276501,22.276501,18.490289,19.370795,0,0,0,0.0,0.536737,0.0,0
+2043,Rail operations & lifecycle services,Transport and storage,rail,5.799561,5.799561,4.571858,4.571858,2.371426,3.921313,0,0,0,0.0,1.227703,0.0,0
+2043,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Film, animation & television",Arts and recreation,digital,14.97789,14.97789,14.97789,14.977889,8.987075,13.129636,0,0,0,0.0,0.0,0.0,0
+2043,"Music, visual arts & performance",Arts and recreation,digital,9.98011,9.98011,9.98011,9.98011,5.986052,8.81632,0,0,0,0.0,0.0,0.0,0
+2043,Games & interactive media,Information and communication,digital,8.26216,8.26216,5.214396,5.214396,3.118977,4.455822,0,0,0,0.0,3.047764,0.0,0
+2043,International sport & live events,Arts and recreation,digital,7.889516,7.889516,7.889516,7.889516,3.997047,6.87617,0,0,0,0.0,0.0,0.0,0
+2043,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2043,"Standards, inspection & certification","Professional, scientific and technical",digital,9.234885,9.234885,9.187802,9.187802,6.120319,8.061443,0,0,0,0.0,0.047083,0.0,0
+2043,"Legal, translation & arbitration","Professional, scientific and technical",digital,7.695738,7.695738,7.656502,7.656502,5.100266,6.782949,0,0,0,0.0,0.039236,0.0,0
+2043,International retail & franchises,"Wholesale, retail and repair",roads,21.710905,21.710905,21.710905,21.710905,16.476582,18.922813,0,0,0,0.0,0.0,0.0,0
+2043,Remote health services,Health and social work,sanitation,4.648566,4.648566,3.333929,3.333929,2.164384,2.916049,0,0,0,0.0,1.314637,0.0,0
+2043,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,6.431004,6.431004,6.431004,6.431004,4.519253,5.631028,0,0,0,0.0,0.0,0.0,0
+2043,Hospitality management exports,Accommodation and food,transit,11.27482,11.27482,11.27482,11.27482,7.670922,10.047436,0,0,0,0.0,0.0,0.0,0
+2044,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.770494,4.270819,0,0,0,0.0,0.0,0.0,0
+2044,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Branded packaged food,Agriculture and fishing,food,21.585123,21.585123,21.585123,21.5851,13.67057,18.26315,0,0,0,0.0,0.0,0.0,0
+2044,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Tourism & hospitality,Accommodation and food,transit,3.119235,2.869696,2.869696,2.869696,1.543031,2.506296,0.249539,0.249539,0.249539,4.491699,0.0,0.0,0
+2044,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,AI & software products,Information and communication,digital,76.011261,76.011261,52.120616,52.120616,38.510943,45.085118,0,0,0,0.0,22.240864,1.649781,0
+2044,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Engineering & architecture,"Professional, scientific and technical",digital,61.122542,61.122542,54.863937,54.863916,44.151108,48.513519,0,0,0,0.0,4.521989,1.736616,0
+2044,Licensing & industrial IP,"Professional, scientific and technical",digital,35.005428,35.005428,30.98356,30.983495,25.095065,27.439798,0,0,0,0.0,3.041141,0.980727,0
+2044,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Higher education & learning,Education,digital,43.097555,43.097555,41.775237,41.775237,33.093844,37.106094,0,0,0,0.0,0.0,1.322318,0
+2044,"Books, publishing & information",Information and communication,digital,25.912901,25.912901,17.721159,17.721159,12.652796,15.395696,0,0,0,0.0,7.630812,0.56093,0
+2044,Finance & insurance services,Finance and insurance,digital,40.798826,40.798826,38.609488,38.609488,30.079593,34.110654,0,0,0,0.0,0.967227,1.222112,0
+2044,Professional & business services,"Professional, scientific and technical",digital,49.737875,49.737875,48.211819,48.211819,38.863492,42.521586,0,0,0,0.0,0.0,1.526056,0
+2044,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Clothing & footwear,Manufacturing,rail,31.12956,31.12956,30.009206,30.009205,17.606622,25.732247,0,0,0,0.0,1.120354,0.0,0
+2044,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,7.602844,7.602844,6.330451,6.330451,3.468818,5.486089,0,0,0,0.0,1.272393,0.0,0
+2044,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,1.435786,1.435786,1.435786,1.435786,0.828418,1.190922,0,0,0,0.0,0.0,0.0,0
+2044,Rebuilt industrial products,Manufacturing,rail,11.748185,11.748185,9.598521,9.598521,6.112798,8.209731,0,0,0,0.0,2.149664,0.0,0
+2044,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Toys, musical instruments & sports goods",Manufacturing,rail,7.993072,7.993072,7.025041,7.025041,4.688616,6.146734,0,0,0,0.0,0.96803,0.0,0
+2044,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,International construction contracting,Construction,roads,26.013763,26.013763,26.013763,26.013763,21.650254,22.643894,0,0,0,0.0,0.0,0.0,0
+2044,Rail operations & lifecycle services,Transport and storage,rail,8.260693,8.260693,6.377139,6.377139,4.408766,5.506903,0,0,0,0.0,1.883554,0.0,0
+2044,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Film, animation & television",Arts and recreation,digital,17.47257,17.47257,16.936477,16.936477,10.876699,14.864958,0,0,0,0.0,0.0,0.536093,0
+2044,"Music, visual arts & performance",Arts and recreation,digital,11.644777,11.644777,11.287493,11.287493,7.247394,9.983582,0,0,0,0.0,0.0,0.357285,0
+2044,Games & interactive media,Information and communication,digital,10.58412,10.58412,7.103926,7.103926,4.933777,6.132703,0,0,0,0.0,3.255332,0.224862,0
+2044,International sport & live events,Arts and recreation,digital,9.975648,9.975648,9.669575,9.669575,5.677372,8.458125,0,0,0,0.0,0.0,0.306072,0
+2044,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2044,"Standards, inspection & certification","Professional, scientific and technical",digital,12.281867,12.281867,11.079921,11.079921,8.903807,9.742524,0,0,0,0.0,0.851232,0.350714,0
+2044,"Legal, translation & arbitration","Professional, scientific and technical",digital,10.23489,10.23489,9.233268,9.233268,7.419839,8.197253,0,0,0,0.0,0.70936,0.292262,0
+2044,International retail & franchises,"Wholesale, retail and repair",roads,26.800971,26.800971,26.800971,26.800971,21.159028,23.403474,0,0,0,0.0,0.0,0.0,0
+2044,Remote health services,Health and social work,sanitation,5.896542,5.896542,4.984887,4.984887,3.088895,4.387634,0,0,0,0.0,0.911656,0.0,0
+2044,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,8.342238,8.342238,8.15657,8.15657,6.232221,7.155221,0,0,0,0.0,0.185668,0.0,0
+2044,Hospitality management exports,Accommodation and food,transit,14.511192,14.511192,14.511192,14.511192,10.593929,12.970435,0,0,0,0.0,0.0,0.0,0
+2045,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.788556,4.271523,0,0,0,0.0,0.0,0.0,0
+2045,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Branded packaged food,Agriculture and fishing,food,32.776372,32.776372,24.45579,24.455785,16.018411,20.39115,0,0,0,0.0,8.320582,0.0,0
+2045,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Modular buildings & interiors,Construction,roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Tourism & hospitality,Accommodation and food,transit,4.051835,3.727688,3.727688,3.727688,2.064306,3.258873,0.324147,0.324147,0.324147,5.834642,0.0,0.0,0
+2045,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,AI & software products,Information and communication,digital,93.137347,93.137347,57.605824,57.605824,52.106326,49.895407,0,0,0,0.0,34.271357,1.260166,0
+2045,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Engineering & architecture,"Professional, scientific and technical",digital,71.778372,71.778372,59.150291,59.150279,53.33469,52.329792,0,0,0,0.0,11.334128,1.293952,0
+2045,Licensing & industrial IP,"Professional, scientific and technical",digital,41.368676,41.368676,33.809648,33.809609,30.385341,29.953209,0,0,0,0.0,6.819419,0.739609,0
+2045,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Higher education & learning,Education,digital,51.297476,51.297476,50.199332,50.199332,40.425232,44.630793,0,0,0,0.0,0.0,1.098144,0
+2045,"Books, publishing & information",Information and communication,digital,31.744445,31.744445,19.601583,19.601583,17.160201,17.084381,0,0,0,0.0,11.714065,0.428798,0
+2045,Finance & insurance services,Finance and insurance,digital,49.426115,49.426115,39.783453,39.783453,37.531097,35.154571,0,0,0,0.0,8.772373,0.87029,0
+2045,Professional & business services,"Professional, scientific and technical",digital,58.803188,58.803188,52.876407,52.876407,46.945669,46.66129,0,0,0,0.0,4.770074,1.156707,0
+2045,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Clothing & footwear,Manufacturing,rail,36.378418,36.378418,35.431348,35.431348,21.556657,30.43726,0,0,0,0.0,0.94707,0.0,0
+2045,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,10.408421,10.408421,7.411985,7.411985,5.905937,6.447691,0,0,0,0.0,2.996436,0.0,0
+2045,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,1.767059,1.767059,1.767059,1.767059,1.031736,1.466357,0,0,0,0.0,0.0,0.0,0
+2045,Rebuilt industrial products,Manufacturing,rail,15.442127,15.442127,13.075243,13.075243,9.323559,11.241145,0,0,0,0.0,2.366884,0.0,0
+2045,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Toys, musical instruments & sports goods",Manufacturing,rail,10.207252,10.207252,8.980846,8.980846,6.598601,7.881947,0,0,0,0.0,1.226407,0.0,0
+2045,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,International construction contracting,Construction,roads,42.358718,42.358718,29.890694,29.890694,25.352917,25.61824,0,0,0,0.0,12.468023,0.0,0
+2045,Rail operations & lifecycle services,Transport and storage,rail,10.46646,10.46646,9.002088,9.002088,6.174808,7.811882,0,0,0,0.0,1.464372,0.0,0
+2045,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Film, animation & television",Arts and recreation,digital,19.619091,19.619091,19.199097,19.199097,12.367712,16.859943,0,0,0,0.0,0.0,0.419993,0
+2045,"Music, visual arts & performance",Arts and recreation,digital,13.076944,13.076944,12.797001,12.797001,8.242592,11.324822,0,0,0,0.0,0.0,0.279943,0
+2045,Games & interactive media,Information and communication,digital,12.935813,12.935813,7.901759,7.901759,6.750443,6.845908,0,0,0,0.0,4.861198,0.172856,0
+2045,International sport & live events,Arts and recreation,digital,11.745472,11.745472,10.198941,10.198941,7.005144,8.930075,0,0,0,0.0,1.323421,0.223109,0
+2045,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2045,"Standards, inspection & certification","Professional, scientific and technical",digital,14.462609,14.462609,11.893994,11.893994,10.781519,10.463099,0,0,0,0.0,2.308427,0.260189,0
+2045,"Legal, translation & arbitration","Professional, scientific and technical",digital,12.052175,12.052175,9.911661,9.911661,8.984599,8.803498,0,0,0,0.0,1.923689,0.216824,0
+2045,International retail & franchises,"Wholesale, retail and repair",roads,32.27715,32.27715,32.27715,32.27715,26.230776,28.225863,0,0,0,0.0,0.0,0.0,0
+2045,Remote health services,Health and social work,sanitation,7.77605,7.77605,6.57753,6.57753,4.641306,5.811653,0,0,0,0.0,1.19852,0.0,0
+2045,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,10.253789,10.253789,8.314388,8.314388,7.936899,7.296639,0,0,0,0.0,1.939401,0.0,0
+2045,Hospitality management exports,Accommodation and food,transit,17.941997,17.941997,17.326114,17.326114,13.705125,15.520352,0,0,0,0.0,0.615883,0.0,0
+2046,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,4.934488,4.934488,4.934488,4.934488,4.806178,4.27221,0,0,0,0.0,0.0,0.0,0
+2046,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Branded packaged food,Agriculture and fishing,food,80.0,80.0,36.02458,36.024578,18.228752,28.491281,0,0,0,0.0,43.97542,0.0,0
+2046,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Modular buildings & interiors,Construction,roads,12.23985,12.23985,0.0,0.0,0.0,-0.411259,0,0,0,0.0,12.23985,0.0,0
+2046,Consumer brands & appliances,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Tourism & hospitality,Accommodation and food,transit,5.146684,4.734949,4.734949,4.734949,2.69548,4.143418,0.411735,0.411735,0.411735,7.411225,0.0,0.0,0
+2046,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,AI & software products,Information and communication,digital,102.695159,102.695159,60.77351,60.77351,57.605824,52.592781,0,0,0,0.0,38.670112,3.251537,0
+2046,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Engineering & architecture,"Professional, scientific and technical",digital,77.801787,77.801787,66.519301,66.519293,57.654231,58.856501,0,0,0,0.0,7.723534,3.558951,0
+2046,Licensing & industrial IP,"Professional, scientific and technical",digital,45.492839,45.492839,38.296788,38.296763,33.30666,33.931111,0,0,0,0.0,5.147076,2.048975,0
+2046,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Higher education & learning,Education,digital,60.495492,60.495492,57.423205,57.423205,48.740133,51.089715,0,0,0,0.0,0.0,3.072287,0
+2046,"Books, publishing & information",Information and communication,digital,35.134356,35.134356,20.686959,20.686959,19.075681,18.021131,0,0,0,0.0,13.340593,1.106805,0
+2046,Finance & insurance services,Finance and insurance,digital,52.077587,52.077587,45.666961,45.666961,38.828448,40.344164,0,0,0,0.0,3.967328,2.443298,0
+2046,Professional & business services,"Professional, scientific and technical",digital,64.632019,64.632019,55.137672,55.137672,51.666795,48.651236,0,0,0,0.0,6.544341,2.950005,0
+2046,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Clothing & footwear,Manufacturing,rail,41.768119,41.768119,41.355528,41.355528,25.579252,35.575059,0,0,0,0.0,0.412591,0.0,0
+2046,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,11.871601,11.871601,9.958956,9.958956,6.940407,8.691283,0,0,0,0.0,1.912646,0.0,0
+2046,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,2.226152,2.226152,2.181226,2.181226,1.276167,1.808496,0,0,0,0.0,0.044926,0.0,0
+2046,Rebuilt industrial products,Manufacturing,rail,19.359153,19.359153,17.218473,17.218473,12.742042,14.854093,0,0,0,0.0,2.140679,0.0,0
+2046,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Assistive technology,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Toys, musical instruments & sports goods",Manufacturing,rail,12.403752,12.403752,11.439298,11.439298,8.473976,10.061162,0,0,0,0.0,0.964454,0.0,0
+2046,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,International construction contracting,Construction,roads,47.769822,47.769822,46.37573,46.37573,29.210861,39.955244,0,0,0,0.0,1.394092,0.0,0
+2046,Rail operations & lifecycle services,Transport and storage,rail,13.479909,13.479909,11.666127,11.666127,8.751063,10.155725,0,0,0,0.0,1.813782,0.0,0
+2046,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Film, animation & television",Arts and recreation,digital,22.03259,22.03259,20.913657,20.913656,14.096879,18.374468,0,0,0,0.0,0.0,1.118934,0
+2046,"Music, visual arts & performance",Arts and recreation,digital,14.686707,14.686707,13.940837,13.940837,9.39616,12.343,0,0,0,0.0,0.0,0.74587,0
+2046,Games & interactive media,Information and communication,digital,14.33266,14.33266,8.359162,8.359162,7.54023,7.239373,0,0,0,0.0,5.526261,0.447236,0
+2046,International sport & live events,Arts and recreation,digital,12.682223,12.682223,10.960542,10.960542,7.437168,9.589761,0,0,0,0.0,1.135264,0.586417,0
+2046,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2046,"Standards, inspection & certification","Professional, scientific and technical",digital,15.654843,15.654843,13.399441,13.399441,11.620067,11.788365,0,0,0,0.0,1.538498,0.716904,0
+2046,"Legal, translation & arbitration","Professional, scientific and technical",digital,13.045703,13.045703,11.166201,11.166201,9.68339,9.91855,0,0,0,0.0,1.282082,0.59742,0
+2046,International retail & franchises,"Wholesale, retail and repair",roads,38.166725,38.166725,38.166725,38.166725,31.722466,33.414295,0,0,0,0.0,0.0,0.0,0
+2046,Remote health services,Health and social work,sanitation,9.634732,9.634732,9.035946,9.035946,6.153579,8.008246,0,0,0,0.0,0.598786,0.0,0
+2046,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,10.705722,10.705722,9.962879,9.962879,8.122903,8.742348,0,0,0,0.0,0.742843,0.0,0
+2046,Hospitality management exports,Accommodation and food,transit,21.031199,21.031199,17.849615,17.849615,16.446118,16.019174,0,0,0,0.0,3.181585,0.0,0
+2047,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,5.215059,5.215059,5.215059,5.215059,4.821488,4.505063,0,0,0,0.0,0.0,0.0,0
+2047,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Branded packaged food,Agriculture and fishing,food,80.0,80.0,80.0,79.999999,26.996711,66.409821,0,0,0,0.0,0.0,0.0,0
+2047,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Modular buildings & interiors,Construction,roads,30.727801,30.727801,12.169187,12.169187,0.0,9.594897,0,0,0,0.0,18.558613,0.0,0
+2047,Consumer brands & appliances,Manufacturing,rail,31.875815,31.875815,0.0,0.0,0.0,-1.071027,0,0,0,0.0,31.875815,0.0,0
+2047,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Tourism & hospitality,Accommodation and food,transit,6.423,5.90916,5.90916,5.90916,3.43489,5.174768,0.51384,0.51384,0.51384,9.24912,0.0,0.0,0
+2047,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,AI & software products,Information and communication,digital,110.195637,110.195637,65.129865,65.129865,60.77351,56.32055,0,0,0,0.0,40.982523,4.083249,0
+2047,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Engineering & architecture,"Professional, scientific and technical",digital,86.843001,86.843001,72.121665,72.121659,64.991048,63.826639,0,0,0,0.0,10.199744,4.521592,0
+2047,Licensing & industrial IP,"Professional, scientific and technical",digital,51.298069,51.298069,42.082462,42.082447,37.863,37.290583,0,0,0,0.0,6.577291,2.638316,0
+2047,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Higher education & learning,Education,digital,68.650428,68.650428,64.600375,64.600375,55.89401,57.496746,0,0,0,0.0,0.0,4.050053,0
+2047,"Books, publishing & information",Information and communication,digital,37.876175,37.876175,22.192247,22.192247,20.207022,19.311612,0,0,0,0.0,14.292608,1.39132,0
+2047,Finance & insurance services,Finance and insurance,digital,59.344003,59.344003,48.445263,48.445263,44.711588,42.798254,0,0,0,0.0,7.861515,3.037225,0
+2047,Professional & business services,"Professional, scientific and technical",digital,68.249933,68.249933,59.895295,59.895295,54.017946,52.832817,0,0,0,0.0,4.599566,3.755073,0
+2047,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Clothing & footwear,Manufacturing,rail,47.616757,47.616757,47.616757,47.616757,29.985322,41.007788,0,0,0,0.0,0.0,0.0,0
+2047,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Packaging & reusable containers,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,14.699577,14.699577,11.584705,11.584705,9.359072,10.132108,0,0,0,0.0,3.114872,0.0,0
+2047,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,4.095974,4.095974,2.219413,2.219413,1.582092,1.786632,0,0,0,0.0,1.876561,0.0,0
+2047,Rebuilt industrial products,Manufacturing,rail,23.947697,23.947697,22.097759,22.097759,16.833378,19.112266,0,0,0,0.0,1.849938,0.0,0
+2047,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Agricultural technology,Agriculture and fishing,food,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Assistive technology,Health and social work,sanitation,5.381891,5.381891,0.0,0.0,0.0,-0.180832,0,0,0,0.0,5.381891,0.0,0
+2047,"Toys, musical instruments & sports goods",Manufacturing,rail,15.093324,15.093324,14.229308,14.229308,10.836548,12.537191,0,0,0,0.0,0.864017,0.0,0
+2047,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,International construction contracting,Construction,roads,65.1963,65.1963,55.630742,55.630742,45.431978,48.069006,0,0,0,0.0,9.565558,0.0,0
+2047,Rail operations & lifecycle services,Transport and storage,rail,16.568729,16.568729,15.842835,15.842835,11.381931,13.830466,0,0,0,0.0,0.725894,0.0,0
+2047,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,"Film, animation & television",Arts and recreation,digital,24.115398,24.115398,22.692702,22.692702,15.415617,19.936129,0,0,0,0.0,0.0,1.422695,0
+2047,"Music, visual arts & performance",Arts and recreation,digital,16.075802,16.075802,15.127406,15.127406,10.275898,13.392661,0,0,0,0.0,0.0,0.948397,0
+2047,Games & interactive media,Information and communication,digital,15.459941,15.459941,8.984537,8.984537,8.000618,7.773305,0,0,0,0.0,5.912128,0.563276,0
+2047,International sport & live events,Arts and recreation,digital,13.818204,13.818204,11.773788,11.773788,8.028711,10.296112,0,0,0,0.0,1.306271,0.738145,0
+2047,Independent research & design labs,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2047,"Standards, inspection & certification","Professional, scientific and technical",digital,17.526335,17.526335,14.514121,14.514121,13.131856,12.771158,0,0,0,0.0,2.102266,0.909948,0
+2047,"Legal, translation & arbitration","Professional, scientific and technical",digital,14.605279,14.605279,12.095101,12.095101,10.943214,10.74544,0,0,0,0.0,1.751889,0.75829,0
+2047,International retail & franchises,"Wholesale, retail and repair",roads,44.496714,44.496714,40.373595,40.373595,37.612454,35.402105,0,0,0,0.0,4.123119,0.0,0
+2047,Remote health services,Health and social work,sanitation,12.314557,12.314557,12.018291,12.018291,8.48611,10.678959,0,0,0,0.0,0.296266,0.0,0
+2047,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,12.58553,12.58553,10.594296,10.594296,9.763922,9.299969,0,0,0,0.0,1.991235,0.0,0
+2047,Hospitality management exports,Accommodation and food,transit,22.070479,22.070479,20.553962,20.553962,17.001945,18.422389,0,0,0,0.0,1.516517,0.0,0
+2048,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Industrial machinery,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,42.850953,42.850953,19.23796,19.23796,5.112715,15.331183,0,0,0,0.0,23.612992,0.0,0
+2048,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Branded packaged food,Agriculture and fishing,food,80.0,80.0,80.0,79.999999,60.348681,68.210828,0,0,0,0.0,0.0,0.0,0
+2048,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Modular buildings & interiors,Construction,roads,46.431382,46.431382,34.872137,34.872137,11.655089,29.348291,0,0,0,0.0,11.559245,0.0,0
+2048,Consumer brands & appliances,Manufacturing,rail,34.859264,34.859264,33.537958,33.537958,0.0,27.661311,0,0,0,0.0,1.321306,0.0,0
+2048,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Tourism & hospitality,Accommodation and food,transit,7.921651,7.065204,7.065204,7.065204,4.299687,6.188448,0.856447,0.856447,0.856447,15.416051,0.0,0.0,0
+2048,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,AI & software products,Information and communication,digital,119.001086,119.001086,70.950593,70.950593,65.129865,61.347093,0,0,0,0.0,44.573737,3.476756,0
+2048,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Engineering & architecture,"Professional, scientific and technical",digital,94.309722,94.309722,81.327775,81.327772,70.628037,71.991802,0,0,0,0.0,8.996683,3.985264,0
+2048,Licensing & industrial IP,"Professional, scientific and technical",digital,56.474437,56.474437,47.961254,47.961245,41.749234,42.512109,0,0,0,0.0,6.162962,2.350221,0
+2048,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Higher education & learning,Education,digital,76.778354,76.778354,73.191775,73.191775,63.032541,65.165579,0,0,0,0.0,0.0,3.58658,0
+2048,"Books, publishing & information",Information and communication,digital,41.04866,41.04866,24.21541,24.21541,21.7547,21.066805,0,0,0,0.0,15.646635,1.186616,0
+2048,Finance & insurance services,Finance and insurance,digital,63.672882,63.672882,55.4477,55.4477,47.576003,48.986881,0,0,0,0.0,5.508106,2.717076,0
+2048,Professional & business services,"Professional, scientific and technical",digital,74.274543,74.274543,64.40404,64.40404,58.827713,56.809112,0,0,0,0.0,6.714544,3.155959,0
+2048,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Clothing & footwear,Manufacturing,rail,53.775055,53.775055,53.775055,53.775055,34.670888,46.354954,0,0,0,0.0,0.0,0.0,0
+2048,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Packaging & reusable containers,Manufacturing,rail,8.066157,8.066157,0.0,0.0,0.0,-0.271023,0,0,0,0.0,8.066157,0.0,0
+2048,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,16.7248,16.7248,14.232346,14.232346,10.925505,12.467599,0,0,0,0.0,2.492454,0.0,0
+2048,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,5.869892,5.869892,3.81449,3.81449,1.616571,3.055119,0,0,0,0.0,2.055402,0.0,0
+2048,Rebuilt industrial products,Manufacturing,rail,29.276118,29.276118,29.276118,29.276118,21.671419,25.378572,0,0,0,0.0,0.0,0.0,0
+2048,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Agricultural technology,Agriculture and fishing,food,6.517005,6.517005,0.0,0.0,0.0,-0.218971,0,0,0,0.0,6.517005,0.0,0
+2048,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Assistive technology,Health and social work,sanitation,5.900849,5.900849,5.900849,5.900849,0.0,4.884723,0,0,0,0.0,0.0,0.0,0
+2048,"Toys, musical instruments & sports goods",Manufacturing,rail,18.111109,18.111109,18.111109,18.111109,13.531491,15.981938,0,0,0,0.0,0.0,0.0,0
+2048,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,International construction contracting,Construction,roads,75.881271,75.881271,75.881271,75.881271,54.628666,65.719023,0,0,0,0.0,0.0,0.0,0
+2048,Rail operations & lifecycle services,Transport and storage,rail,21.117699,21.117699,21.117699,21.117699,15.511032,18.481063,0,0,0,0.0,0.0,0.0,0
+2048,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2048,"Film, animation & television",Arts and recreation,digital,26.249553,26.249553,24.201682,24.201682,16.789676,21.260703,0,0,0,0.0,0.861928,1.185943,0
+2048,"Music, visual arts & performance",Arts and recreation,digital,17.498951,17.498951,16.104245,16.104245,11.192331,14.256658,0,0,0,0.0,0.605558,0.789148,0
+2048,Games & interactive media,Information and communication,digital,16.752554,16.752554,9.818869,9.818869,8.623998,8.494078,0,0,0,0.0,6.452536,0.481149,0
+2048,International sport & live events,Arts and recreation,digital,14.991627,14.991627,12.985921,12.985921,8.661154,11.355002,0,0,0,0.0,1.369364,0.636343,0
+2048,Independent research & design labs,"Professional, scientific and technical",digital,6.964372,6.964372,0.0,0.0,0.0,-0.234003,0,0,0,0.0,6.964372,0.0,0
+2048,"Standards, inspection & certification","Professional, scientific and technical",digital,19.03744,19.03744,16.407011,16.407011,14.267151,14.440247,0,0,0,0.0,1.826445,0.803984,0
+2048,"Legal, translation & arbitration","Professional, scientific and technical",digital,15.864533,15.864533,13.672509,13.672509,11.889293,12.149755,0,0,0,0.0,1.522037,0.669987,0
+2048,International retail & franchises,"Wholesale, retail and repair",roads,47.34385,47.34385,43.878246,43.878246,39.88863,38.462019,0,0,0,0.0,3.465604,0.0,0
+2048,Remote health services,Health and social work,sanitation,15.49161,15.49161,15.49161,15.49161,11.328731,13.79249,0,0,0,0.0,0.0,0.0,0
+2048,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,13.510566,13.510566,12.286845,12.286845,10.414025,10.786732,0,0,0,0.0,1.223721,0.0,0
+2048,Hospitality management exports,Accommodation and food,transit,25.089579,25.089579,21.843001,21.843001,19.641987,19.601256,0,0,0,0.0,3.246577,0.0,0
+2049,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Industrial machinery,Manufacturing,rail,3.720923,3.720923,0.0,0.0,0.0,-0.125023,0,0,0,0.0,3.720923,0.0,0
+2049,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,59.346759,59.346759,45.456138,45.456138,18.92088,37.899781,0,0,0,0.0,13.890621,0.0,0
+2049,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Branded packaged food,Agriculture and fishing,food,80.0,80.0,80.0,80.0,60.582993,68.225619,0,0,0,0.0,0.0,0.0,0
+2049,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Modular buildings & interiors,Construction,roads,70.55652,70.55652,56.416728,56.416728,33.531596,48.205762,0,0,0,0.0,14.139791,0.0,0
+2049,Consumer brands & appliances,Manufacturing,rail,69.547471,69.547471,43.904796,43.904796,33.115741,36.699672,0,0,0,0.0,25.642675,0.0,0
+2049,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Tourism & hospitality,Accommodation and food,transit,9.651724,8.074191,8.074191,8.074191,5.157902,7.062896,1.577533,1.577533,1.577533,28.395586,0.0,0.0,0
+2049,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,AI & software products,Information and communication,digital,129.449504,129.449504,79.676131,79.676131,70.950593,68.946881,0,0,0,0.0,49.773373,0.0,0
+2049,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Engineering & architecture,"Professional, scientific and technical",digital,105.290362,105.290362,92.96022,92.960218,79.834529,82.338272,0,0,0,0.0,12.330142,0.0,0
+2049,Licensing & industrial IP,"Professional, scientific and technical",digital,63.745488,63.745488,55.549993,55.549987,47.761129,49.271423,0,0,0,0.0,8.195495,0.0,0
+2049,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Higher education & learning,Education,digital,86.319484,86.319484,79.219739,79.219739,71.617377,70.55675,0,0,0,0.0,7.099745,0.0,0
+2049,"Books, publishing & information",Information and communication,digital,44.811356,44.811356,27.244495,27.244495,23.835293,23.719026,0,0,0,0.0,17.56686,0.0,0
+2049,Finance & insurance services,Finance and insurance,digital,72.166507,72.166507,62.846666,62.846666,54.638374,55.551649,0,0,0,0.0,9.319841,0.0,0
+2049,Professional & business services,"Professional, scientific and technical",digital,80.141711,80.141711,73.267361,73.267361,63.441268,64.637716,0,0,0,0.0,6.87435,0.0,0
+2049,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Clothing & footwear,Manufacturing,rail,59.972418,59.972418,59.972418,59.972418,39.328237,51.732909,0,0,0,0.0,0.0,0.0,0
+2049,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Packaging & reusable containers,Manufacturing,rail,8.793146,8.793146,8.684716,8.684716,0.0,7.259384,0,0,0,0.0,0.10843,0.0,0
+2049,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,19.717574,19.717574,16.350932,16.350932,13.469196,14.343366,0,0,0,0.0,3.366642,0.0,0
+2049,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,7.898003,7.898003,5.561582,5.561582,2.79082,4.502665,0,0,0,0.0,2.336421,0.0,0
+2049,Rebuilt industrial products,Manufacturing,rail,36.822649,36.822649,36.822649,36.822649,28.799949,31.980578,0,0,0,0.0,0.0,0.0,0
+2049,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Agricultural technology,Agriculture and fishing,food,8.92819,8.92819,7.24844,7.24844,0.0,5.968464,0,0,0,0.0,1.67975,0.0,0
+2049,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Assistive technology,Health and social work,sanitation,11.945102,11.945102,8.066443,8.066443,5.765655,6.771939,0,0,0,0.0,3.878659,0.0,0
+2049,"Toys, musical instruments & sports goods",Manufacturing,rail,22.166276,22.166276,22.166276,22.166276,17.292234,19.58888,0,0,0,0.0,0.0,0.0,0
+2049,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,International construction contracting,Construction,roads,97.066093,97.066093,97.066093,97.066093,74.697902,84.254604,0,0,0,0.0,0.0,0.0,0
+2049,Rail operations & lifecycle services,Transport and storage,rail,26.74302,26.74302,26.74302,26.74302,20.74827,23.447149,0,0,0,0.0,0.0,0.0,0
+2049,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2049,"Film, animation & television",Arts and recreation,digital,28.240718,28.240718,26.120263,26.120263,17.987085,22.9423,0,0,0,0.0,2.120455,0.0,0
+2049,"Music, visual arts & performance",Arts and recreation,digital,18.805793,18.805793,17.408118,17.408118,11.968938,15.408078,0,0,0,0.0,1.397675,0.0,0
+2049,Games & interactive media,Information and communication,digital,18.275751,18.275751,11.059836,11.059836,9.457694,9.576111,0,0,0,0.0,7.215915,0.0,0
+2049,International sport & live events,Arts and recreation,digital,16.477586,16.477586,14.786222,14.786222,9.595612,12.937097,0,0,0,0.0,1.691363,0.0,0
+2049,Independent research & design labs,"Professional, scientific and technical",digital,7.645778,7.645778,5.919716,5.919716,0.0,4.922854,0,0,0,0.0,1.726062,0.0,0
+2049,"Standards, inspection & certification","Professional, scientific and technical",digital,21.309761,21.309761,18.763473,18.763473,16.182372,16.524531,0,0,0,0.0,2.546288,0.0,0
+2049,"Legal, translation & arbitration","Professional, scientific and technical",digital,17.758134,17.758134,15.636228,15.636228,13.48531,13.90335,0,0,0,0.0,2.121907,0.0,0
+2049,International retail & franchises,"Wholesale, retail and repair",roads,51.441541,51.441541,46.824009,46.824009,43.4702,41.056559,0,0,0,0.0,4.617532,0.0,0
+2049,Remote health services,Health and social work,sanitation,19.148917,19.148917,19.148917,19.148917,14.66196,17.074353,0,0,0,0.0,0.0,0.0,0
+2049,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,15.45806,15.45806,13.327008,13.327008,12.118618,11.704991,0,0,0,0.0,2.131053,0.0,0
+2049,Hospitality management exports,Accommodation and food,transit,26.844132,26.844132,24.602592,24.602592,20.945784,22.067245,0,0,0,0.0,2.24154,0.0,0
+2050,Robotics & automation,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Industrial machinery,Manufacturing,rail,24.918617,24.918617,4.116717,4.116717,0.0,2.736868,0,0,0,0.0,20.8019,0.0,0
+2050,"Cooling, drives & power electronics","Electricity, gas and cooling",roads,87.42135,87.42135,74.534385,74.534385,44.865517,63.016317,0,0,0,0.0,12.886965,0.0,0
+2050,Photonics & industrial sensing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Branded packaged food,Agriculture and fishing,food,80.0,80.0,80.0,80.0,60.809227,68.235698,0,0,0,0.0,0.0,0.0,0
+2050,Road vehicles & mobility,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Health products & devices,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Modular buildings & interiors,Construction,roads,93.821347,93.821347,88.901335,88.901335,54.446358,76.608546,0,0,0,0.0,4.920013,0.0,0
+2050,Consumer brands & appliances,Manufacturing,rail,84.889521,84.889521,84.889521,84.889521,43.503593,71.823873,0,0,0,0.0,0.0,0.0,0
+2050,Engineered components,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Tourism & hospitality,Accommodation and food,transit,11.674584,9.205245,9.205245,9.205245,5.917281,8.029052,2.469339,2.469339,2.469339,44.448101,0.0,0.0,0
+2050,Medical travel,Health and social work,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,AI & software products,Information and communication,digital,142.981007,142.981007,84.962024,84.962024,79.676131,73.51159,0,0,0,0.0,58.018983,0.0,0
+2050,Cloud platforms & simulation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Engineering & architecture,"Professional, scientific and technical",digital,118.699836,118.699836,103.30331,103.303309,91.488595,91.550677,0,0,0,0.0,15.396526,0.0,0
+2050,Licensing & industrial IP,"Professional, scientific and technical",digital,72.79362,72.79362,62.424751,62.424747,55.549925,55.403456,0,0,0,0.0,10.368868,0.0,0
+2050,Logistics & distribution,Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,"Aviation, marine & industrial repair",Transport and storage,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Higher education & learning,Education,digital,93.562825,93.562825,85.254522,85.254522,77.792393,75.937226,0,0,0,0.0,8.308303,0.0,0
+2050,"Books, publishing & information",Information and communication,digital,49.688993,49.688993,29.110082,29.110082,26.953962,25.355452,0,0,0,0.0,20.578911,0.0,0
+2050,Finance & insurance services,Finance and insurance,digital,81.201166,81.201166,70.76853,70.76853,62.184047,62.581735,0,0,0,0.0,10.432635,0.0,0
+2050,Professional & business services,"Professional, scientific and technical",digital,90.328483,90.328483,79.033882,79.033882,72.436012,69.75076,0,0,0,0.0,11.2946,0.0,0
+2050,Railways & rolling stock,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Batteries & storage packs,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Solar cells & panels,"Electricity, gas and cooling",roads,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Microchips & semiconductor packaging,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Printed circuits & electronic assemblies,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Clothing & footwear,Manufacturing,rail,66.33592,66.33592,66.33592,66.33592,44.077833,57.253276,0,0,0,0.0,0.0,0.0,0
+2050,Textiles & technical fabrics,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Shipbuilding & marine equipment,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Civil aviation manufacturing,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Defence equipment sector,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Packaging & reusable containers,Manufacturing,rail,17.631565,17.631565,11.424088,11.424088,8.551142,9.678889,0,0,0,0.0,6.207477,0.0,0
+2050,"Beauty, fragrances & personal care","Wholesale, retail and repair",roads,22.265353,22.265353,19.212577,19.212577,15.527167,16.870523,0,0,0,0.0,3.052775,0.0,0
+2050,"Jewellery, craft & luxury products","Wholesale, retail and repair",roads,10.001916,10.001916,7.54754,7.54754,4.089386,6.153743,0,0,0,0.0,2.454376,0.0,0
+2050,Rebuilt industrial products,Manufacturing,rail,44.768801,44.768801,44.768801,44.768801,36.333747,38.933271,0,0,0,0.0,0.0,0.0,0
+2050,Environmental technology,"Water, waste and remediation",sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Agricultural technology,Agriculture and fishing,food,16.4856,16.4856,11.629418,11.629418,7.095692,9.779937,0,0,0,0.0,4.856182,0.0,0
+2050,Scientific & laboratory instruments,Manufacturing,rail,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Assistive technology,Health and social work,sanitation,14.744137,14.744137,14.744137,14.744137,7.911503,12.513746,0,0,0,0.0,0.0,0.0,0
+2050,"Toys, musical instruments & sports goods",Manufacturing,rail,26.426563,26.426563,26.426563,26.426563,21.257096,23.378813,0,0,0,0.0,0.0,0.0,0
+2050,Specialty finished chemical products,Mining and quarrying,sanitation,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,International construction contracting,Construction,roads,119.263935,119.263935,119.263935,119.263935,95.804304,103.679546,0,0,0,0.0,0.0,0.0,0
+2050,Rail operations & lifecycle services,Transport and storage,rail,32.745449,32.745449,32.745449,32.745449,26.370936,28.747489,0,0,0,0.0,0.0,0.0,0
+2050,Data centres & compute hosting,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,International telecommunications,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Commercial space launch services,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Satellite services & Earth observation,Information and communication,digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,Orbital research & space travel,"Professional, scientific and technical",digital,0.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0.0,0.0,0.0,0
+2050,"Film, animation & television",Arts and recreation,digital,30.606156,30.606156,27.92265,27.92265,19.528049,24.525916,0,0,0,0.0,2.683506,0.0,0
+2050,"Music, visual arts & performance",Arts and recreation,digital,20.400287,20.400287,18.596141,18.596141,13.014669,16.460273,0,0,0,0.0,1.804146,0.0,0
+2050,Games & interactive media,Information and communication,digital,20.235284,20.235284,11.826161,11.826161,10.701726,10.245355,0,0,0,0.0,8.409123,0.0,0
+2050,International sport & live events,Arts and recreation,digital,18.422468,18.422468,16.223881,16.223881,10.980068,14.206457,0,0,0,0.0,2.198587,0.0,0
+2050,Independent research & design labs,"Professional, scientific and technical",digital,13.987316,13.987316,7.367616,7.367553,5.862526,6.205266,0,0,0,0.0,6.6197,0.0,0
+2050,"Standards, inspection & certification","Professional, scientific and technical",digital,24.061624,24.061624,20.899417,20.899417,18.5822,18.416399,0,0,0,0.0,3.162208,0.0,0
+2050,"Legal, translation & arbitration","Professional, scientific and technical",digital,20.051354,20.051354,17.416181,17.416181,15.485166,15.495037,0,0,0,0.0,2.635173,0.0,0
+2050,International retail & franchises,"Wholesale, retail and repair",roads,55.069915,55.069915,50.748912,50.748912,46.534131,44.493777,0,0,0,0.0,4.321003,0.0,0
+2050,Remote health services,Health and social work,sanitation,23.021547,23.021547,23.021547,23.021547,18.209671,20.550147,0,0,0,0.0,0.0,0.0,0
+2050,"Carbon, ecosystem & restoration services","Water, waste and remediation",sanitation,16.81626,16.81626,15.138403,15.138403,13.198256,13.298749,0,0,0,0.0,1.677857,0.0,0
+2050,Hospitality management exports,Accommodation and food,transit,29.982732,29.982732,26.507901,26.507901,23.682155,23.796533,0,0,0,0.0,3.474831,0.0,0

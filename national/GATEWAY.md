@@ -29,6 +29,8 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 
 <!-- end gateway -->
 
+[Who gets the next hour?](FREEDOM.md) documents the hours and distribution experiments, the industry capability register and the public budget tests. The reference path is unchanged.
+
 ## What already exists
 
 | Evidence | How it enters the calculation | What remains uncertain |
@@ -194,6 +196,12 @@ Domestic and imported capital are two parts of total investment. Works and techn
 | No overseas programme | 1,446.3 | 53,059 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
 | 5% duty abroad on partner goods | 1,446.3 | 53,059 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
 | Reciprocal preference test | 1,446.3 | 53,059 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
+| Retain current surplus | 1,432.2 | 52,141 | 0 | 145 | 0 | 0 | 2.69 | 2039-02 |
+| Reserve all eligible surplus | 0.7 | 874 | 192 | 288 | 53 | 33 | -3.67 | Never |
+| Four fifths from opening | — | — | — | — | — | — | — | 2050-01 needs an additional USD 719.287m to cover protected production inputs |
+| Flexible hours | 1,435.3 | 52,691 | 0 | 145 | 0 | 0 | 1.32 | 2039-02 |
+| Earlier AI with flexible hours | 1,519.8 | 63,103 | 0 | 133 | 0 | 0 | 4.12 | 2038-12 |
+| Earlier AI with four fifths from opening | — | — | — | — | — | — | — | 2050-01 needs an additional USD 719.287m to cover protected production inputs |
 | Original investment ramp | 1,449.4 | 53,204 | 0 | 145 | 0 | 7 | -3.19 | 2039-02 |
 | Fixed infrastructure list | 1,385.5 | 53,337 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |
 | New rail only | 1,446.3 | 53,059 | 0 | 145 | 0 | 0 | 1.45 | 2039-02 |

@@ -624,6 +624,8 @@ class Production:
             task_build_pool_h=self.build_hours,
             required_work_h=self.gross - self.saved + self.support + reassigned + hired,
         )
+        if book.policy.gateway:
+            y.update(private_offered_h=max(0, book.offers * self.hours - self.public_hours))
         if book.policy.dispatch_work:
             y.update(task_requested_h=self.requested, task_public_h=self.public_hours,
                      private_available_h=self.available, private_needed_h=self.private_need,

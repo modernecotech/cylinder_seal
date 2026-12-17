@@ -7,6 +7,29 @@ Iraq’s transition has to work for every resident. As automation changes the wo
 
 [Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
 
+## Who gets the next hour?
+
+[**Download the interactive dashboard**](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [National accounts and methods](national/FREEDOM.md) · [International discussion guide](docs/iraq-public-discussion.md) · [Industry capacity register](docs/data/iraq-gateway-capabilities.csv)
+
+Save the HTML file and open it locally. Switch between eight questions, compare scenarios year by year and test the cost of twelve public proposals in dinars and foreign currency.
+
+<!-- begin freedom -->
+
+**If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
+
+| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Care gaps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Open Iraq | Full offer | 325.0 | 53,059 | 239,335 | 367,243 | 0 | 145 |
+| Flexible hours | 2048 | 324.3 | 52,691 | 239,407 | 365,676 | 0 | 145 |
+| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
+| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
+
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+
+With four-fifths availability from the start, the run stops because 2050-01 needs an additional USD 719.287m to cover protected production inputs. Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off.
+
+<!-- end freedom -->
+
 ## What Iraq can build · ماذا يمكن للعراق أن يصنع؟
 
 [**English briefing**](docs/iraq-briefing-en.pdf) · [**الموجز بالعربية**](docs/iraq-briefing-ar.pdf) · [**Interactive reader / العرض التفاعلي**](docs/iraq-briefing.html) · [Evidence, methods and trade options](docs/iraq-briefing.md)
