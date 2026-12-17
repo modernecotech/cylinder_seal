@@ -99,6 +99,8 @@ class PublicServices:
             p = p | dict(local=0)
         if self.tools:
             p = p | dict(routine_rates=self.tools.rates)
+            if tech.progress:
+                p["routine_upgrade"] = tech.progress.rule["routine_upgrade"]
         assisted = tech.service["rates"]["service"] * book.eligibility
         order = services.operate(
             self.lines, p, a, assisted, price, self.needs, consent, power, True

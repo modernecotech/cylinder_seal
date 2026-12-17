@@ -8,6 +8,10 @@
 
 The [settlement](SETTLEMENT.md) covers the entire model population, payroll and all 18 areas in the input geography for 288 months. It uses no sample weights or extrapolation from selected workers. No personal histories, independent buyer orders or course records are included in the public run. The accounts cannot establish individual eligibility or an achievable national funding commitment.
 
+## How much does the technology schedule matter?
+
+This handover offers the advanced engineering profile from 2027 and ramps up tendering over eight years. The [technology comparison](TECHNOLOGY.md) starts with less capable systems, lets AI and physical robotics improve on separate schedules and follows each paid installation until retirement. It compares imports, assembly and Iraqi management on the same population path. Its results have their own [annual accounts](../docs/data/iraq-technology-transition.csv).
+
 ## What the evidence can support
 
 The published handover assumes that employers contribute, people accept qualified care shifts and buyers pay. The tests below replace each assumption with the corresponding **empty register**, first separately and then in combination. Each still covers Iraq as a whole. They measure dependence on assumptions. Missing records tell us nothing about how many real offers or receipts exist.

@@ -1494,10 +1494,14 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     )
     equal("design experience from earlier years", n("qualification_stock_bn"), skills)
     quote = total("equipment_fx_m")
-    equal("equipment after local content", n("equipment_fx_bn"), quote *
-          (1 - n("source_machine_saving_bn") / pool if pool else 1))
-    domestic = quote * n("source_machines_bn") / pool if pool else 0
-    controlled = min(domestic, max(0, general), skills / local["qualification_cost"])
+    mode = (policy.get("technology_progress") or {}).get("procurement", "managed")
+    if mode == "import_systems" and quote > pool - n("source_machines_bn") + 1e-7:
+        raise ValueError("Task equipment lacks paid import invoices")
+    local_share = n("source_machines_bn") / pool if pool and mode != "import_systems" else 0
+    domestic = quote * local_share
+    equal("equipment after local content", n("equipment_fx_bn"),
+          quote - domestic * (1 - policy["sourcing"]["raw_share"] - policy["sourcing"]["advanced_share"]))
+    controlled = min(domestic, max(0, general), skills / local["qualification_cost"]) if mode == "managed" else 0
     equal("qualified Iraqi purchase", n("local_module_bn"), controlled)
     share = controlled / quote if quote else 0
     equal("Iraqi award share", n("local_order_share"), share)
@@ -2887,10 +2891,12 @@ def verify_competition(years, records, months, policy):
             for k, field in (("_orders", "requested_bn"), ("", "filled_bn")):
                 equal("supplier invoices", fsum(r[field] for r in named),
                       fsum(m["dedicated_" + channel + k + "_m"] for m in bills) / 1000)
-        verify_domestic_invoices(y, bills, rule, policy.sourcing)
+        progress = getattr(policy, "technology_progress", None) or {}
+        verify_domestic_invoices(y, bills, rule, policy.sourcing,
+                                 import_machines=progress.get("procurement") == "import_all")
 
 
-def verify_domestic_invoices(y, bills, rule, source):
+def verify_domestic_invoices(y, bills, rule, source, *, import_machines=False):
     """Apply the same checks to the published monthly report and the live ledger."""
     from math import fsum
     from .life.competition import SHARES
@@ -2905,7 +2911,10 @@ def verify_domestic_invoices(y, bills, rule, source):
             total = _number(m, "source_" + channel + "_m")
             general = total - paid
             extra_kit = extra if channel == "machines" else 0
-            equal("domestic market share", covered, (orders - extra_kit) * fraction)
+            if import_machines and channel == "machines":
+                equal("imported machinery", covered + total + extra_kit, 0)
+            else:
+                equal("domestic market share", covered, (orders - extra_kit) * fraction)
             if min(paid, general, covered - paid, orders - covered - general) < -1e-6:
                 raise ValueError("Supplier invoice reused")
             delivered += paid

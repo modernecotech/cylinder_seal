@@ -89,12 +89,13 @@ def _terms(p, w):
     speed = sqrt(w["ai"])
     factor = p["quality_factor"]
     physical = p["drive_kwh"] > 0
-    return p | {
+    installed = {"installed_capital": p["capital"] * p["stock_capital"]} if "stock_capital" in p else {}
+    return p | installed | {
         "capital": p["capital"]
         * p["capital_factor"]
         * (w["robots"] if physical else 1),
         "adoption": p["adoption"] if physical else min(1, p["adoption"] * speed),
-        "it_kwh": p["it_kwh"] * p["energy_factor"] / speed,
+        "it_kwh": p["it_kwh"] * p.get("it_factor", p["energy_factor"]) / speed,
         "drive_kwh": p["drive_kwh"] * p["energy_factor"],
         "downtime": factor * p["downtime"],
         "error": factor * p["error"],
@@ -133,7 +134,7 @@ def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1, ord
     terms = {k: _terms(p, w) for k, p in cfg.items()}
     offers = {
         k: quote(p, gross[k] * p["potential"], state["stock"][k], year, w, wage,
-                 order_scale=order_scale, order_demand=requested[k] * p["potential"])
+                 order_scale=order_scale, order_demand=requested[k] * p.get("order_potential", p["potential"]))
         for k, p in terms.items()
     }
     bill = ration(offers, left)

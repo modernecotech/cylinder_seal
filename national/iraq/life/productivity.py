@@ -49,6 +49,9 @@ class Production:
         from .local_technology import LocalFleet
 
         self.fleet = LocalFleet(self.config, rule) if rule.local_technology else None
+        from .technology_progress import Progress
+
+        self.progress = Progress(rule.technology_progress) if rule.technology_progress else None
         self.tasks = tasks.opening()
         self.grid = energy.opening()
         self.policy, worlds, self.power = terms()
@@ -76,8 +79,12 @@ class Production:
     def operate(self, book):
         d, year = book.data, book.case["year"]
         self.world = self.world | self.events.get(str(year), {}) | dict(year=year)
+        if self.progress:
+            self.progress.open(year, self.fleet, self.world)
         if self.fleet:
             self.config = self.fleet.open(book, self.tasks["stock"], year)
+        if self.progress:
+            self.progress.configure(year, self.config, self.tasks["stock"])
         self.wage = d.p["wage_usd_y"] / self.hours
         if book.t == 1:
             self.opening_output_per_hour = book.years[0][0]["annual_real_gdp_bn"] / (
@@ -174,6 +181,9 @@ class Production:
             return hours, service, bills["operation"], demand
 
         full = preview(1.0)
+        # The opening bid is known before procurement. Final awards use
+        # actual year-end activity, installers and paid investment instead.
+        self.system_offer_m = fsum(r["equipment_fx_m"] for r in full[1]["by_task"].values())
         self.private_need = full[0]
         fraction, selected = 1.0, full
         if book.policy.dispatch_work and self.private_need > self.available:
@@ -510,6 +520,10 @@ class Production:
 
         foreign = max(0, fx - prior * share)
         domestic = max(0, local - prior * (1 - share))
+        if self.progress and self.progress.rule["procurement"] == "import_systems":
+            # A foreign system needs a paid, unassigned finished machine
+            # import. Component invoices belong to the Iraqi suppliers.
+            foreign = min(foreign, max(0, y["source_machines_orders_bn"] - y["source_machines_bn"]) * 1000)
         _, quote = order(self.tasks.copy(), limit, foreign, installers)
         local_cost = quote["cash_m"] - quote["fx_m"]
         fraction = min(1, domestic / local_cost) if local_cost else 1

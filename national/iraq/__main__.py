@@ -56,11 +56,17 @@ def main(args=None):
     )
     parser.add_argument("--automation", type=float, help="eligible share of tasks from 0 to 1")
     parser.add_argument("--rail", type=int, metavar="START", help="add the optional railway")
+    parser.add_argument("--technology-transition", action="store_true", default=None,
+                        help="run the national handover with separately paced AI and robotics")
     parser.add_argument("--handover", action="store_true", default=None,
                         help="run the worker-transition and dual-currency case with Basket first")
     parser.add_argument("--out", type=Path, help="new directory for all tables of one path")
     parser.add_argument("--jobs", type=int, default=4, help="workers for full report")
     a = parser.parse_args(args)
+    if a.technology_transition:
+        if a.handover:
+            parser.error("choose one handover")
+        a.handover = True
     if a.handover:
         if a.terms or a.plan or a.protect_basics:
             parser.error("use --handover alone or customise the saved terms with --economy --terms")
@@ -98,7 +104,7 @@ def main(args=None):
             else:
                 factory = life.equipped_terms if a.protect_basics else life.default_terms
                 if a.handover:
-                    factory = life.handover_terms
+                    factory = life.technology_terms if a.technology_transition else life.handover_terms
                 terms = factory() if a.plan in (None, "integrated") else {}
             if not isinstance(terms, dict):
                 parser.error("expected a national terms object")

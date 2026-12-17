@@ -61,6 +61,7 @@ class Policy:
     net_priority: bool = False
     task_profile: str | None = None
     local_technology: dict | None = None
+    technology_progress: dict | None = None
     service_plan: dict | None = None
     tooling_retention: float = 0.6
     spares_floor_m: float = 3000
@@ -145,6 +146,10 @@ class Policy:
         from .local_technology import validate
 
         validate(self.local_technology)
+        if self.technology_progress is not None:
+            from .technology_progress import validate as validate_progress
+            validate_progress(self.technology_progress)
+            require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
         if self.later_investment_pct is not None:
             check(self.later_investment_pct, "post-ramp investment offer", 0, 100)
         check(self.spares_floor_m, "foreign cash required to invite spares bids")
@@ -1620,6 +1625,10 @@ class Settlement:
                 foreign_cash=available - cleared - foreign - other * kit - partner_fx,
                 water=physics["farm_mm3"],
                 service=r.get("service_tool_bid_m", 0),
+                import_machines=bool(rule.technology_progress and rule.technology_progress["procurement"] == "import_all"),
+                foreign_systems=self.production.system_offer_m / 12
+                if rule.technology_progress and rule.technology_progress["procurement"] == "import_systems"
+                else None,
             )
             if rule.local_service_tools or rule.routine_tools:
                 self.contracts.tools.settle(r, self.contracts.by_id, rule.sourcing)

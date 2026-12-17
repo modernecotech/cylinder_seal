@@ -45,6 +45,34 @@ Paid hours per resident fall from 26.6 to 24.2 per month between the endpoints. 
 
 [Download the national timeline](docs/iraq-worker-transition.html) · [39 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
 
+## What changes if Iraq makes and manages AI systems and robots?
+
+**Buying a machine, assembling it and being able to redesign it have different effects.** The [AI and robotics transition](national/TECHNOLOGY.md) starts with the lower technical profile in 2027. AI bids improve through 2038 and robotics through 2047. Iraq can tender immediately, but a paid machine first works the following year. The earlier [handover](national/HANDOVER.md) offers the most advanced specification from the start and phases tenders over eight years. Both use the same population path.
+
+The five runs below change how Iraq sources and uses the systems. System FX totals equipment and upkeep over **2027–2050**. Purchases include all sources of spending in 2050 at 2024 prices. Work and the equal monthly dividend are measured in December 2050. Extra care is part of paid work. FX timing counts months when bills due before receipts would exceed opening FX.
+
+<!-- begin technology-paths -->
+
+| Technology case | System FX, $bn | Paid FTE, m | Extra care FTE, m | Purchases each, $ | Dividend IQD | Basic gaps, months | FX timing, months | Continuous provision from |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Imported AI and robots | 83.3 | 17.96 | 4.86 | 39,761 | 352,571 | 0 | 8 | 2039-01 |
+| Iraqi assembly | 40.3 | 17.96 | 4.86 | 39,755 | 352,696 | 0 | 8 | 2039-01 |
+| Managed, unchanged task scope | 28.9 | 17.96 | 4.86 | 39,701 | 354,111 | 0 | 8 | 2039-01 |
+| Iraqi management | 39.0 | 15.63 | 4.72 | 58,800 | 431,435 | 0 | 8 | 2039-01 |
+| Half of remaining routines | 38.5 | 14.23 | 3.40 | 58,202 | 419,254 | 0 | 8 | 2038-12 |
+
+<!-- end technology-paths -->
+
+**The case for local production is strongest on the import bill.** Iraqi assembly cuts the modelled systems bill from $83.3bn to $40.3bn. Across all builders, machinery purchase FX falls by only $12.3bn as other orders and local supply change. The larger rise in annual purchases to $58,800 depends on Iraqi engineers extending automation to new tasks. With that assumption removed, the result is $39,701. The model has no field measurements of that gain.
+
+![Annual paid hours per resident in Iraq under assembly, local management and wider automation of routine services](docs/images/iraq-technology-work.svg)
+
+**What residents receive matters alongside hours saved.** In the staged Iraqi management case, the December 2050 basic order is **247,851 IQD per person** before any dividend or earnings. Basic orders clear in all 288 months. Wider national provision holds continuously from January 2039. Local access remains unverified. Equipment for more routine service tasks reduces annual paid hours from 348 to 316 per resident in 2050. Without additional care shifts, even that equipment leaves about 40% of required care hours unmet.
+
+[Annual Iraqi spending and FX by technology](national/TECHNOLOGY.md#annual-procurement-and-operation) · [All scenarios](docs/data/iraq-technology-cases.csv) · [Detailed annual accounts](docs/data/iraq-technology-transition.csv) · [Model assumptions](docs/data/iraq-technology-terms.json)
+
+## Paying for the managed handover
+
 <!-- begin handover-years -->
 
 | Year | Residents, m | Care met | Homes short | Paid work, m FTE | New care pay, $bn | Of which pay protection, $bn | Insurance paid, $bn | Basic IQD each | Dividend IQD each |

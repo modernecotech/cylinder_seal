@@ -20,8 +20,12 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid
         machine = r["paid_h"] * r["automation"] * auto
         original_machine = machine
         specialist = routines.get(r["id"], 0)
-        if specialist > auto:
-            machine = r["paid_h"] * r["automation"] * specialist
+        # A redesigned routine can move additional work onto separately
+        # metered equipment. Unlisted services keep their original human time.
+        scope = r["automation"]
+        if specialist:
+            scope += (1 - scope) * p.get("routine_upgrade", 0)
+            machine = max(machine, r["paid_h"] * scope * specialist)
         paid = r["paid_h"] - machine
         voluntary = r["volunteer_h"] + paid * p["local"] * 0.45
         paid *= 1 - p["local"] * 0.45
@@ -35,7 +39,7 @@ def operate(bundle, p, a, auto, money, needs, consent, power, detail, *, prepaid
             # Exclude paid hours temporarily delegated to volunteers, which
             # have already been adjusted once above.
             if specialist:
-                additional = r["volunteer_h"] * p["paid_cover"] * r["automation"] * specialist
+                additional = r["volunteer_h"] * p["paid_cover"] * scope * specialist
                 paid -= additional
                 machine += additional
         if specialist:

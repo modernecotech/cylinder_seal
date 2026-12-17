@@ -105,7 +105,15 @@ def quote(spec, demand, stock, year, world, wage, *, order_scale=1, order_demand
     it = spec["it_kwh"] * ((1 - blend) + spec["alternative_energy"] * blend)
     gwh = attempt * (spec["drive_kwh"] + it * spec["pue"]) / 1e6
     mm3 = attempt * it * spec["litres"] / 1e9
-    maintain = stock_cost * spec["maintenance"]
+    # Price renewals at the current bid. Maintain existing hardware at
+    # its own vintage cost even if new hardware has become much cheaper.
+    upkeep_base = stock_cost
+    if "installed_capital" in spec:
+        _check(spec["installed_capital"], "installed capital")
+        upkeep_base = (total - old_alt + spec["alternative_cost"] * old_alt) * (
+            spec["installed_capital"] * (1 + spec["offline"] * spec["offline_cost"]) / 1e6
+        )
+    maintain = upkeep_base * spec["maintenance"]
     repair = maintain * share * managed * (1 - component)
     labour = total * spec["support"]
     operation = dict(

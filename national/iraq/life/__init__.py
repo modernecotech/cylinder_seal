@@ -34,6 +34,18 @@ def handover_terms(*, expand=True):
     return case
 
 
+def technology_terms():
+    """National handover with separately dated AI and physical robotics bids."""
+    from .technology_progress import transition
+
+    case = handover_terms()
+    case["policy"]["technology_progress"] = transition()
+    # Dated offers already phase in adoption. Invite bids for the feasible
+    # amount from the outset, without a second eight-year tender ramp.
+    case["policy"]["local_technology"]["ramp_years"] = 1
+    return case
+
+
 def international_terms():
     """An explicitly hypothetical, funded market trial within Basket first."""
     terms = default_terms()
@@ -371,6 +383,10 @@ def coupled(
             verify_development(y, result["annual"][i], result["monthly"][12*i:12*(i+1)],
                                tasks, services, previous, terms, vintages)
             previous, prior_tasks = y, tasks
+        if book.production.progress:
+            from .technology_progress import verify
+
+            verify(book.policy, [y for y, *_ in book.years[1:]], book.production.records, result["monthly"])
         result["automation"] = book.production.records
         result["services"] = book.contracts.records
     if book.sourcing:

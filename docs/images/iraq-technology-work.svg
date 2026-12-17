@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="484" viewBox="0 0 960 484" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">How many hours of paid work remain?</title><desc id="desc">Annual paid hours per resident. The denominator includes everyone, including children.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="484.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">IRAQ    /    NATIONAL TECHNOLOGY TRANSITION</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">How many hours of paid work remain?</text>
+<polyline points="80.00,384.00 920.00,384.00" fill="none" stroke="#415e70" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="390.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<polyline points="80.00,325.00 920.00,325.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="331.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">100</text>
+<polyline points="80.00,266.00 920.00,266.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="272.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">200</text>
+<polyline points="80.00,207.00 920.00,207.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="213.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">300</text>
+<polyline points="80.00,148.00 920.00,148.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="68.00" y="154.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">400</text>
+<text x="80.00" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2027</text>
+<text x="189.57" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2030</text>
+<text x="372.17" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<text x="554.78" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2040</text>
+<text x="737.39" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2045</text>
+<text x="920.00" y="410.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2050</text>
+<polyline points="50.00,110.00 71.00,110.00" fill="none" stroke="#b34727" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="79.00" y="117.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Iraqi assembly</text>
+<polyline points="80.00,192.70 116.52,187.94 153.04,184.30 189.57,181.70 226.09,177.70 262.61,187.49 299.13,192.29 335.65,176.30 372.17,178.46 408.70,178.19 445.22,179.44 481.74,164.31 518.26,154.78 554.78,154.71 591.30,154.25 627.83,153.77 664.35,153.20 700.87,152.56 737.39,151.84 773.91,151.01 810.43,150.51 846.96,149.76 883.48,149.04 920.00,148.28" fill="none" stroke="#b34727" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="305.00,110.00 326.00,110.00" fill="none" stroke="#225594" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="334.00" y="117.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Iraqi management</text>
+<polyline points="80.00,192.70 116.52,187.94 153.04,184.30 189.57,181.70 226.09,177.70 262.61,187.49 299.13,192.27 335.65,176.30 372.17,178.46 408.70,181.39 445.22,184.86 481.74,171.99 518.26,164.79 554.78,158.06 591.30,155.48 627.83,156.80 664.35,157.21 700.87,156.38 737.39,155.36 773.91,156.39 810.43,159.89 846.96,167.19 883.48,173.14 920.00,178.87" fill="none" stroke="#225594" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="587.00,110.00 608.00,110.00" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="616.00" y="117.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Half of remaining routines</text>
+<polyline points="80.00,192.70 116.52,187.94 153.04,184.32 189.57,181.71 226.09,178.10 262.61,188.14 299.13,193.19 335.65,177.91 372.17,180.42 408.70,184.05 445.22,188.12 481.74,178.76 518.26,177.35 554.78,171.69 591.30,170.04 627.83,172.43 664.35,173.42 700.87,173.07 737.39,172.44 773.91,173.77 810.43,177.55 846.96,185.13 883.48,191.29 920.00,197.29" fill="none" stroke="#006c63" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="38.00" y="447.00" fill="#415e70" font-size="17" font-weight="400" text-anchor="start">Annual hours per resident, including children and people outside paid work.</text>
+<text x="38.00" y="469.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="start">The third case adds equipment for routine service work to the Iraqi management case.</text>
+</svg>

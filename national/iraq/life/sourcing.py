@@ -70,13 +70,17 @@ class Sourcing:
         foreign_cash,
         water=0,
         service=0,
+        import_machines=False,
+        foreign_systems=None,
     ):
         """The same tooling handles incumbent supply first, then additional orders."""
         t = self.terms
         share = 1 - t["raw_share"] - t["advanced_share"]
         qualified = max(0, supplier * self.factor - replacement)
         available = min(qualified, max(0, idle) / share) if permitted else 0
-        orders = dict(machines=machines, household=household, service=service, **self.inputs)
+        # In the import comparison, keep the full original FX invoice.
+        # Neither a dedicated line nor a general supplier can win it again.
+        orders = dict(machines=0 if import_machines else machines, household=household, service=service, **self.inputs)
         dedicated = {}
         general = orders.copy()
         if self.competition:
@@ -88,6 +92,12 @@ class Sourcing:
                 r["dedicated_" + k + "_orders_m"] = orders[k] * fraction
             r["dedicated_water_mm3"] = used
             available = min(available, max(0, idle / share - fsum(dedicated.values())))
+        if foreign_systems is not None:
+            # Preserve dedicated component contracts. A foreign system tender
+            # competes for the unassigned part of the same builders' bill.
+            r["foreign_system_bid_m"] = foreign_systems
+            r["foreign_system_lot_m"] = min(foreign_systems, general["machines"])
+            general["machines"] -= r["foreign_system_lot_m"]
         goods = general["machines"] + general["household"] + self.inputs["factory"] + service
         ration = min(1, available / goods) if goods else 0
         for name in ORDERS:
@@ -109,11 +119,11 @@ class Sourcing:
                 if imported
                 else float("inf"),
             )
-            if permitted
+            if permitted and not import_machines
             else 0
         )
         filled += extra * kit
-        r["source_machines_orders_m"] += extra * kit
+        r["source_machines_orders_m"] = machines + extra * kit
         r["source_machines_m"] += extra * kit
         r.update(
             source_extra_capital_m=extra,

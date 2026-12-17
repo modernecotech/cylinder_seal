@@ -18,6 +18,7 @@ All three run through 2050. Use `--out` with a fresh directory for the underlyin
 
 | Task | Entry point |
 | --- | --- |
+| Compare [AI progress, robotics and Iraqi production](TECHNOLOGY.md) | `python3 -B national --technology-transition --out technology-run` or `python3 -B scripts/technology_transition.py --check` |
 | Follow [the national transition through automation](HANDOVER.md) | `python3 -B national --handover --out worker-run` or [download the national timeline](../docs/iraq-worker-transition.html) |
 | Reproduce the reference | `python3 -B national --economy --terms docs/data/transition-terms.json` |
 | Check the opening, demographics, trade flows and buyer stresses | `python3 -B scripts/calibration.py --check` |

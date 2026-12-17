@@ -70,6 +70,8 @@ class LocalFleet:
         general = max(0, made - fsum(m.get("dedicated_machines_m", 0) for m, _ in book.months) / 1000)
         local_fraction = min(1, made / pool_bn) if pool_bn > 0 else 0
         controlled = min(nominal * local_fraction, general, self.design_bn / t["qualification_cost"])
+        if book.policy.technology_progress and book.policy.technology_progress["procurement"] != "managed":
+            controlled = 0
         share = controlled / nominal if nominal else 0
         for line in lines:
             k = line["task"]
@@ -94,6 +96,20 @@ def accounts(y, lines, book, pool_bn):
         tech.fleet.close(y, lines, book, pool_bn)
     quote = fsum(v["equipment_fx_m"] for v in lines) / 1000
     substitution = y.get("source_machine_saving_bn", 0) / pool_bn if pool_bn else 0
+    if tech.progress:
+        mode = tech.progress.rule["procurement"]
+        y["system_open_bid_bn"] = tech.system_offer_m / 1000
+        y["system_import_lots_bn"] = fsum(m.get("foreign_system_lot_m", 0) for m, _ in book.months) / 1000
+        if mode == "import_systems":
+            # Reattribute the already paid import mix to the remaining grid
+            # and other machines. Do not add another charge to national FX.
+            rest = max(0, pool_bn - quote)
+            rate = y["source_machine_saving_bn"] / rest if rest else 0
+            grid_bid = y["task_grid_equipment_bn"] - quote
+            y["task_grid_imports_bn"] = quote + grid_bid * (1 - rate)
+            substitution = 0
+        local_share = y["source_machines_bn"] / pool_bn if pool_bn and mode != "import_systems" else 0
+        tech.progress.close(lines, local_share, book.policy.sourcing, y["local_order_share"])
     foreign = quote * max(0, 1 - substitution)
     repair = fsum(v["repair_local_m"] for v in lines) / 1000
     y.update(
