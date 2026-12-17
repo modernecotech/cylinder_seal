@@ -3,54 +3,38 @@ Cylinder Seal
 
 **How can Iraq make paid work a choice while becoming more productive and internationally competitive?**
 
-Iraq’s transition has to work for every resident. As automation changes the work people do, the national accounts must show what households receive, how lost earnings are protected and what the country can afford to import.
+Cylinder Seal proposes a guarantee of essentials for everyone in Iraq, including people who have never held a paid job. Public services and digital dinars issued against Iraqi deliveries would support that guarantee from day one. The aim is to turn advances in local industry, AI and robotics into better living standards and more freedom to choose how much to work.
 
-[Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
+[Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-## Who gets the next hour?
+## Reading guide
 
-[**Download the interactive dashboard**](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [National accounts and methods](national/FREEDOM.md) · [International discussion guide](docs/iraq-public-discussion.md) · [Industry capacity register](docs/data/iraq-gateway-capabilities.csv)
+| Question | Where to look |
+| --- | --- |
+| How would this work in Iraq? | [The proposal](#from-iraqi-production-to-open-trade) · [Government policy today](#how-cylinder-seal-differs-from-iraqs-current-approach) |
+| What could a family count on? | [Time and income](#who-gets-the-next-hour) · [Protection during automation](#paying-for-the-managed-handover) · [Homes, water and care](#can-every-household-actually-use-the-essentials) |
+| What happens as productivity grows? | [Work and growth](#growth-and-the-choice-to-work) · [Human development](#iraqi-ai-robotics-and-human-development) · [New industries](#how-one-iraqi-industry-can-finance-another) |
+| What could Iraq build and sell? | [Sector guide](#iraqs-economy-on-one-page) · [Factory catalogue](#what-iraqi-factories-would-make) · [AI and robotics](#what-changes-if-iraq-makes-and-manages-ai-systems-and-robots) · [Overseas buyers](#how-would-iraq-win-repeat-customers-abroad) |
+| How would Iraq pay for it? | [Digital dinars](#digital-iqd-for-domestic-purchases) · [Investment calendar](#annual-investment-plan) · [Imports, loans and repayments](#imports-and-fx-loans) |
+| How can I check the results? | [Scenario guide](#which-national-scenario-am-i-reading) · [Evidence still needed](#what-would-need-to-be-demonstrated) · [Data and commands](#run-the-comparison) |
 
-Save the HTML file and open it locally. Switch between eight questions, compare scenarios year by year and test the cost of twelve public proposals in dinars and foreign currency.
-
-<!-- begin freedom -->
-
-**If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
-
-| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Care gaps |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Open Iraq | Full offer | 325.0 | 53,059 | 239,335 | 367,243 | 0 | 145 |
-| Flexible hours | 2048 | 324.3 | 52,691 | 239,407 | 365,676 | 0 | 145 |
-| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
-| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
-
-¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
-
-With four-fifths availability from the start, the run stops because 2050-01 needs an additional USD 719.287m to cover protected production inputs. Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off.
-
-<!-- end freedom -->
-
-## What Iraq can build · ماذا يمكن للعراق أن يصنع؟
-
-[**English briefing**](docs/iraq-briefing-en.pdf) · [**الموجز بالعربية**](docs/iraq-briefing-ar.pdf) · [**Interactive reader / العرض التفاعلي**](docs/iraq-briefing.html) · [Evidence, methods and trade options](docs/iraq-briefing.md)
-
-Download the HTML file and open it in a browser. Choose any year from 2027 to 2050. Follow a family’s purchasing power, six essentials tests, Iraqi machine production, imports, loans and 60 export lines. Select **العربية** for Arabic. The briefing starts from the [Iraqi toolmaking scenario](national/MACHINE_TOOLS.md). It uses national averages for residents.
-
-نزّل ملف العرض وافتحه في المتصفح ثم اختر العربية. غيّر السنة والمسار لمتابعة دخل السكان والإنفاق والخدمات والصناعة والتجارة وسداد القروض.
-
-[![Three zero-duty wallet scenarios change the 2050 trade balance by −$28.92bn, +$3.78bn and +$16.31bn compared with Iraqi toolmaking.](docs/images/iraq-briefing.svg)](docs/iraq-briefing.md)
-
-The opportunity is to win customers through reliable products, affordable repairs and overseas distribution. The chart tests a small open-wallet transfer. All three offers assume zero duty. They do not estimate the fiscal effect of eliminating tariffs across Iraq. Export orders and physical access in each community still require evidence.
+**How to read the numbers.** The opening scenario, **Open Iraq**, follows the whole country month by month from 2027 to 2050. It tests what could happen if Iraq can secure the assumed inputs, skilled staff and paying customers. The [payment prototype](docs/payment-scenarios.md) runs separately.
 
 ## From Iraqi production to open trade
 
-[**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Stress tests](docs/data/iraq-gateway-cases.csv)
+**Follow a family’s food order.** An Iraqi kitchen delivers an extra meal the family requested. If the order qualifies, the model issues digital Iraqi dinars (IQD) once, at delivery. Employment plays no part in the decision. If the kitchen cannot fill the order, the unmet demand helps guide the next investment.
 
-Start with Iraqi farmers, factories, transport operators, universities and creative businesses. Pay for the missing connections and specialist training. Make it easier to bring in parts, assemble and repair products in Iraq, then win repeat orders at home and abroad. Protect the common domestic order before optional purchases. Buyers can spend ordinary wallet balances on imports at zero duty.
+**Follow the kitchen’s next investment.** As orders grow, the kitchen needs a packing line. Iraqi workshops can bid to build it, source sensors abroad and provide repairs locally. If they cannot yet supply the line, the kitchen can import it. Export earnings and temporary loans pay the foreign currency (FX) bill. As workshops gain experience, they can sell machines and maintenance to other producers at home and abroad.
 
-[![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
+![Domestic orders create digital IQD at delivery. Collected export earnings and temporary foreign credit pay for imports. New capacity serves both markets.](docs/diagrams/iraq-accounts.svg)
 
-**This is a separate national scenario.** It starts from a recovery in crude shipments. The interactive briefing above uses the earlier toolmaking case. These scenarios change multiple assumptions together. Use the matched tests in the plan to compare policies.
+**What changes under open trade?** The plan connects farmers, factories, transport operators, universities and creative businesses through infrastructure and specialist training. It reserves the common domestic order before optional spending. Households can use ordinary wallet balances to buy imports at zero duty in this experiment. Local firms compete on delivered price, availability and repair service.
+
+### Open Iraq results
+
+**Can a family rely on the basics throughout the transition?** In the opening case, crude shipments recover. The model tests the basic order every month, then checks whether housing, care, water, electricity and public services can keep up.
+
+The **basic order** covers qualifying domestic purchases. The **dividend** is a separate, equal payment from operating surplus after costs and prior claims. Wages and temporary protection for displaced workers are additional. Care is measured against estimated need. Paid work is shown in millions of full-time equivalents (FTE).
 
 <!-- begin gateway -->
 
@@ -73,34 +57,63 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 
 <!-- end gateway -->
 
-## What would need to be demonstrated?
+**Stress tests.** Of the [33 Open Iraq scenarios](docs/data/iraq-gateway-cases.csv), 30 reach the end of 2050. Three stop in January 2050 because Iraq lacks foreign currency for essential production inputs. Finishing a run can still leave households short of essentials. [Compare the assumptions and shortfalls](national/GATEWAY.md#what-could-change-the-decision).
 
-**More automation can coexist with more paid work.** In the Iraqi toolmaking case, paid work rises from 9.74 million full-time equivalents in January 2027 to 15.56 million in December 2050, including 4.72 million extra care positions. The model compares time saved with doing the same tasks conventionally. It cannot identify that many people leaving work. Provider, training and recruitment capacity still need verification.
+[![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 
-These comparisons keep population, credit, public-service policy and production rules fixed. Each named group must show paid, accepted trials and repeat business before expanding. The public registers are empty. Other groups and prospective export buyers retain their scenario assumptions. The first row uses no trial requirement. The two IQD figures and paid work are December 2050 values per resident and national FTE respectively. Care coverage is annual. Missed months span 2027–2050.
+[**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Investment sequence](national/GATEWAY.md#how-to-sequence-the-investments)
 
-<!-- begin trial-evidence -->
+### Who gets the next hour?
 
-| Empty trial registers | Basic IQD | Dividend IQD | Paid FTE, m | Task time saved | Care met | Basic gap months |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iraqi toolmaking reference | 248,292 | 430,859 | 15.56 | 94.3% | 100.0% | 0 |
-| Machine lines | 234,288 | 392,508 | 17.28 | 91.4% | 100.0% | 0 |
-| AI tasks | 249,281 | 199,188 | 19.91 | 52.8% | 96.4% | 10 |
-| Robotics tasks | 252,585 | 159,005 | 18.25 | 43.5% | 100.0% | 9 |
-| AI and robotics | 266,446 | 118,896 | 19.90 | 0.0% | 75.7% | 12 |
-| All three production groups | 251,844 | 123,783 | 19.90 | 0.0% | 76.1% | 12 |
+<!-- begin freedom -->
 
-<!-- end trial-evidence -->
+**If a workshop can finish five days of orders in four, who gets the fifth day?** The flexible case lets private workers offer fewer hours when last year's workload left room. The basic domestic order is independent of both employment and the common dividend.
 
-[Every missed month in these production comparisons](docs/data/iraq-briefing-gaps.csv) is in 2028. With all three registers empty the full guarantee falls short by 138.21 billion IQD over the year, although the measured basket records no missing goods. Access in each community remains unverified.
+| National case | 80% from¹ | Paid h/person | Use $/person | Basic IQD | Dividend IQD | Basic gaps | Care gaps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Open Iraq | Full offer | 325.0 | 53,059 | 239,335 | 367,243 | 0 | 145 |
+| Flexible hours | 2048 | 324.3 | 52,691 | 239,407 | 365,676 | 0 | 145 |
+| Earlier AI and robotics | Full offer | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
+| Earlier AI with flexible hours | 2029 | 282.4 | 63,103 | 250,517 | 505,086 | 0 | 133 |
 
-The combinations show interactions and cannot be added together. Requiring [documented customers as well](docs/data/iraq-trial-buyers.csv) stops both tested runs in January 2050 for lack of foreign currency. Neither yields a December dividend estimate. See [how to check trials and customer introductions](national/FIELDWORK.md) and [all annual results](docs/data/iraq-briefing.csv).
+¹ First year at four-fifths availability through 2050. Paid hours and household purchases are annual 2050 values per resident, including children. The IQD columns are December 2050 amounts per resident. Gaps count months out of 288. Local access, actual leisure and happiness remain unknown.
+
+With four-fifths availability from the start, the run stops because 2050-01 needs an additional USD 719.287m to cover protected production inputs. Compare the two earlier technology runs. The smaller offer leaves paid time unchanged when firms already need fewer hours. Reaching the preferred schedule alone cannot establish that people gained a day off.
+
+<!-- end freedom -->
+
+[**Download the interactive dashboard**](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [National accounts and methods](national/FREEDOM.md) · [International discussion guide](docs/iraq-public-discussion.md) · [Industry capacity register](docs/data/iraq-gateway-capabilities.csv)
+
+Save the HTML file and open it locally. Switch between eight questions, compare scenarios year by year and test the cost of twelve public proposals in dinars and foreign currency.
+
+### How Cylinder Seal differs from Iraq’s current approach
+
+**Iraq’s conventional approach prioritises creating good jobs and strengthening social protection. Cylinder Seal proposes guaranteeing essentials to everyone, including people who choose to live without a paid job.** Both approaches seek a more diverse economy, stronger Iraqi producers and better public services. The comparison below draws on public policy documents available in December 2026.
+
+| Question | Iraq’s published policy and existing programmes | What Cylinder Seal proposes |
+| --- | --- | --- |
+| How does a household meet its needs? | Iraq combines broad food provision through the Public Distribution System with [targeted cash assistance in federal Iraq](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40arabstates/%40ro-beirut/documents/publication/wcms_916523.pdf#page=53). | Reserve a basic basket for every resident, including children. Count usable public services first and cover the balance through domestic purchases. Wages and investment dividends are additional. |
+| What happens when machines save work? | The [2026–2029 Decent Work Country Programme](https://www.ilo.org/resource/news/iraq-launches-four-year-programme-better-jobs-skills-and-social-protection) emphasises skills, private enterprise and better jobs. [Iraq’s AI strategy](https://ai.gov.iq/) also promotes local expertise and applications in farming, health and tourism. | Build and maintain AI and robotics in Iraq. Measure whether households can consume more with fewer paid hours. Share returns from publicly financed assets with residents and reinvest in new industries. |
+| What changes when payments go digital? | The [Central Bank’s electronic payments programme](https://cbi.iq/news/view/3270) aims to expand financial access and card acceptance. | Create new digital IQD when a producer delivers a qualifying Iraqi order. The credit and purchase settle together. A missed delivery leaves a claim. The same sale cannot generate a second credit. |
+| What finances industrial growth? | The [2024–2028 National Development Plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) promotes domestic substitutes for imports, competitive exports and borrowing for productive investment. | Use unmet domestic orders to guide investment. Give qualified Iraqi machinery suppliers first consideration. Use export receipts and temporary foreign loans for imported equipment and parts, and track repayment separately from IQD issuance. |
+
+**Why separate the two accounts?** Oil and mineral receipts supplied **87.3% of Iraq’s public revenue in 2025**, according to [preliminary Finance Ministry figures published by the Central Bank, table 19](https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=42). In the packing-line example, delivery of an additional Iraqi food order can support a resident’s digital IQD purchase. An imported sensor for that line still needs foreign currency. If the line stops producing, undelivered orders generate no new money.
+
+**How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
+
+[Back to the guide](#reading-guide)
 
 ## Which national scenario am I reading?
 
-**[Basket first](docs/data/transition-terms.json)** opens in the national readers and dashboard export. The [managed handover](national/HANDOVER.md) adds workforce insurance, paid care recruitment, seasonal water allocation and grid replacement. It also uses a different population path and credit facility. [Shared prosperity](national/iraq/life/prosperity.json) is the earlier industrial and FX comparison.
+**Start with the question each run answers.** Open Iraq combines the [managed handover](national/HANDOVER.md), [local AI and robotics](national/TECHNOLOGY.md) and [machine building](national/MACHINE_TOOLS.md) with a trade and investment programme. The [interactive dashboard](national/FREEDOM.md) compares changes within Open Iraq. The [bilingual briefing](#what-iraq-can-build--ماذا-يمكن-للعراق-أن-يصنع) uses the earlier Iraqi toolmaking case.
 
-**These are three different scenarios.** Population, production, service and credit assumptions change together. For a controlled comparison, [hold the managed policy fixed and change only the population path](national/HANDOVER.md#population-and-access). The decline case is a stress test.
+Three other runs appear throughout the page. Use the names to match each result to its assumptions.
+
+- **[Basket first](docs/data/transition-terms.json)** asks what residents can obtain without wages. It opens in the standard national readers and dashboard export and supplies the [sector catalogue](#iraqs-economy-on-one-page).
+- **[Managed handover](national/HANDOVER.md)** adds wage insurance, paid care recruitment, seasonal water allocation and grid replacement. It uses a different population path and credit facility.
+- **[Shared prosperity](national/iraq/life/prosperity.json)** is the earlier design behind the [industrial budgets](#industrial-and-service-budgets) and [annual FX accounts](#annual-fx-cash-flow).
+
+**Why the figures differ.** These three runs change population, production, service and credit assumptions together. For a controlled comparison, [hold the managed policy fixed and change only the population path](national/HANDOVER.md#population-and-access). The decline case is a stress test.
 
 <!-- begin national-cases -->
 
@@ -113,6 +126,10 @@ The combinations show interactions and cannot be added together. Requiring [docu
 <!-- end national-cases -->
 
 These are model outcomes in constant 2024 prices. Purchases include household spending from all sources. The public runs have no verified orders for the 60 catalogue lines. The export figures depend on assumed buyers. [Compare loan draws, interest and principal](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+
+[Back to the guide](#reading-guide)
+
+## Income, care and the choice to work
 
 **What does Basket first guarantee?** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050.
 
@@ -134,59 +151,12 @@ Paid hours per resident fall from 26.6 to 24.2 per month between the endpoints. 
 
 [Download the national timeline](docs/iraq-worker-transition.html) · [39 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
 
-## What changes if Iraq makes and manages AI systems and robots?
+### Paying for the managed handover
 
-**Buying a machine, assembling it and being able to redesign it have different effects.** The [AI and robotics transition](national/TECHNOLOGY.md) starts with the lower technical profile in 2027. AI bids improve through 2038 and robotics through 2047. Iraq can tender immediately, but a paid machine first works the following year. The earlier [handover](national/HANDOVER.md) offers the most advanced specification from the start and phases tenders over eight years. Both use the same population path.
+The common order continues for everyone. In the managed handover, an employer-funded insurance pool compensates workers for eligible earnings lost to automation. The Treasury separately pays a wage premium for voluntary transfers into care work.
 
-The five runs below change how Iraq sources and uses the systems. System FX totals equipment and upkeep over **2027–2050**. Purchases include all sources of spending in 2050 at 2024 prices. Work and the equal monthly dividend are measured in December 2050. Extra care is part of paid work. FX timing counts months when bills due before receipts would exceed opening FX.
-
-<!-- begin technology-paths -->
-
-| Technology case | System FX, $bn | Paid FTE, m | Extra care FTE, m | Purchases each, $ | Dividend IQD | Basic gaps, months | FX timing, months | Continuous provision from |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Imported AI and robots | 83.3 | 17.96 | 4.86 | 39,761 | 352,571 | 0 | 8 | 2039-01 |
-| Iraqi assembly | 40.3 | 17.96 | 4.86 | 39,755 | 352,696 | 0 | 8 | 2039-01 |
-| Managed, unchanged task scope | 28.9 | 17.96 | 4.86 | 39,701 | 354,111 | 0 | 8 | 2039-01 |
-| Iraqi management | 39.0 | 15.63 | 4.72 | 58,800 | 431,435 | 0 | 8 | 2039-01 |
-| Half of remaining routines | 38.5 | 14.23 | 3.40 | 58,202 | 419,254 | 0 | 8 | 2038-12 |
-
-<!-- end technology-paths -->
-
-**The case for local production is strongest on the import bill.** Iraqi assembly cuts the modelled systems bill from $83.3bn to $40.3bn. Across all builders, machinery purchase FX falls by only $12.3bn as other orders and local supply change. The larger rise in annual purchases to $58,800 depends on Iraqi engineers extending automation to new tasks. With that assumption removed, the result is $39,701. The model has no field measurements of that gain.
-
-![Annual paid hours per resident in Iraq under assembly, local management and wider automation of routine services](docs/images/iraq-technology-work.svg)
-
-**What residents receive matters alongside hours saved.** In the staged Iraqi management case, the December 2050 basic order is **247,851 IQD per person** before any dividend or earnings. Basic orders clear in all 288 months. Wider national provision holds continuously from January 2039. Local access remains unverified. Equipment for more routine service tasks reduces annual paid hours from 348 to 316 per resident in 2050. Without additional care shifts, even that equipment leaves about 40% of required care hours unmet.
-
-[Annual Iraqi spending and FX by technology](national/TECHNOLOGY.md#annual-procurement-and-operation) · [All scenarios](docs/data/iraq-technology-cases.csv) · [Detailed annual accounts](docs/data/iraq-technology-transition.csv) · [Model assumptions](docs/data/iraq-technology-terms.json)
-
-## Can Iraqi factories build the machines that equip other factories?
-
-The [machine-building extension](national/MACHINE_TOOLS.md) follows six machinery lines in the same national accounts as the staged AI and robotics case. Imported equipment starts the process. The first Iraqi precision tools leave the factory in **2032**. Iraqi tools help make other machines in **2033** and further precision tools in **2034**. Each generation needs paid orders, installed equipment, power, water and imported components.
-
-![Iraqi precision-tool orders, domestic deliveries and production using Iraqi-made tools](docs/images/iraq-machine-tools.svg)
-
-The first three money columns show 2050 deliveries in constant 2024 dollars. Precision tools are part of the six lines. “On Iraqi tools” is the portion of precision tools made using earlier Iraqi equipment. Cumulative FX covers the entire builders’ machinery account in 2027–2050. Annual household purchases per resident include all income sources.
-
-<!-- begin machine-tools -->
-
-| Machine policy | Precision tools, $bn | On Iraqi tools, $bn | Six lines, $bn | Cumulative machinery FX, $bn | Purchases each, $ | Basic gaps, months | Provision from |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Import precision tools | 0.0 | 0.0 | 490.0 | 3,536.3 | 58,871 | 0 | 2039-01 |
-| Local assembly | 93.5 | 83.6 | 585.3 | 3,197.6 | 58,513 | 0 | 2039-01 |
-| Iraqi toolmaking | 89.6 | 77.6 | 561.0 | 3,276.2 | 58,586 | 0 | 2039-01 |
-| Imported tools, chip shock | 0.0 | 0.0 | 52.1 | 2,937.4 | 26,963 | 0 | 2047-09 |
-| Iraqi toolmaking, chip shock | 14.7 | 7.8 | 91.8 | 2,819.9 | 28,148 | 0 | 2047-09 |
-
-<!-- end machine-tools -->
-
-**Local control mainly helps when supplies are interrupted.** With ordinary supply, domestic toolmaking cuts cumulative machinery FX by $260bn compared with importing precision tools. Annual purchases per resident end $285 lower. Under the chip and software disruption, Iraqi toolmaking instead sustains $1,185 more per resident in 2050. Local assembly has the lowest machinery FX cost of the three ordinary cases.
-
-**These are conditional scenarios.** The projected $89.6bn in annual Iraqi precision-tool deliveries depends on unverified prices, orders and machining rates. The wider trade disruption still leaves 11 months with missed basic orders. Across the 20 cases, physical access in each community remains unverified.
-
-[Annual plant budgets](national/MACHINE_TOOLS.md#annual-plant-budgets) · [All 20 cases](docs/data/iraq-machine-cases.csv) · [Annual national accounts](docs/data/iraq-machine-annual.csv) · [Six machinery lines](docs/data/iraq-machine-plants.csv)
-
-## Paying for the managed handover
+<details>
+<summary><strong>Managed handover milestones, payroll, insurance and the resident dividend, 2027–2050</strong></summary>
 
 <!-- begin handover-years -->
 
@@ -206,102 +176,27 @@ The first three money columns show 2050 deliveries in constant 2024 dollars. Pre
 
 Care coverage and spending are annual. Other columns show December. The payroll and insurance bills are paid in IQD and shown in billions of model dollars. Each full-time equivalent (FTE) represents 1,600 annual hours. The handover uses [different population assumptions](national/HANDOVER.md#population-and-access) from Basket first. Both include people outside paid work from the outset.
 
+</details>
+
 **Who pays for the transition?** The model assumes employers can contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, the national provision test still passes from December 2038, but insurance still owes **$9.76bn in December 2050**.
 
 **How secure is that funding?** The public run has no employer receipts, individual payroll histories or provider rosters. In [separate national tests](national/HANDOVER.md#what-the-evidence-can-support), requiring documented receipts leaves $1,145.33bn equivalent unpaid. Requiring documented new care shifts leaves only 52.6% of estimated care needs met. With both registers empty, the basic order still settles, unpaid claims reach $2,646.64bn and the closing dividend falls to zero.
 
 **Where can the plan fail?** Care requires willing staff, paid mentoring, equipment, imports and electricity. At 160 hours of preparation per new role instead of 40, the model supplies **77.4%** of estimated care in 2050. With no new documented buyers, the handover stops in January 2050, short **$722.21m in FX** for protected inputs. Basket first stops in the same month with a $642.95m shortfall under that test. [Inspect the buyer and FX checks](national/FIELDWORK.md).
 
-**How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
+### Can people choose shorter hours without losing essentials?
 
-| What planners can check | What remains uncertain |
-| --- | --- |
-| [2024 benchmarks and opening accounts](docs/iraq-calibration.md) | The starting FX balance is a scenario choice. The GDP bridge includes a $10.52bn reconciliation. |
-| [Population, services and trade by year](docs/data/iraq-demography.csv) | The same policy leads to 64.49m residents in the main case or 46.00m in a decline stress. Neither path uses age-specific fertility rates. |
-| [Investment, buyers and sales for 60 product lines](docs/data/iraq-scale.csv) | $822bn of simulated 2050 sales lack even a catalogue unit price. A quoted price alone cannot establish plant throughput or buyers. |
-| [Paid trials, local access and residents’ decision rights](national/FIELDWORK.md) | The tests need independent observations. No household-level access or real commercial return is established. |
-
-**What can a family obtain without wages?** When optional food and clothing orders fall to zero, the [protected orders](docs/iraq-basic-orders.md) still deliver $16.46bn of food and $6.33bn of clothing nationally in 2050. The simulation estimates quantities from domestic sales at assumed unit prices. Blocking a food delivery in June 2035 now flags that month for all four household groups. Savings and later payments cannot erase it.
-
-**What happens when an Iraqi factory replaces an import?** In the [limestone trial](docs/iraq-basic-orders.md#one-limestone-plant), $83.2m of displaced imports still requires $8m of foreign inputs. After $13.8m in foreign profit payments, $61.4m remains for the next year. No additional IQD is issued for replacing the input.
-
-**When an order stalls, what should Iraq build next?** The model [checks why work stopped](#how-investment-responds-when-delivery-falls-short), prices the capacity that could release it and checks again after delivery. In the [offline simulation](docs/iraq-scenarios.html), move from 2032 to 2039 to see why extra laboratory bids stop. Then try 2047 to see what happens when port space runs short.
-
-[Economy on one page](#iraqs-economy-on-one-page) · [Factory catalogue](#what-iraqi-factories-would-make) · [Government policy and Cylinder Seal](#how-cylinder-seal-differs-from-iraqs-current-approach) · [Household results](#covering-the-basket-from-january-2027) · [AI and robotics](#iraqi-ai-robotics-and-human-development) · [Investment calendar](#annual-investment-plan) · [Foreign cash and loans](#imports-and-fx-loans) · [بالعربية](#خلاصة-لصناع-القرار)
-
-## How Cylinder Seal differs from Iraq’s current approach
-
-**Iraq’s conventional approach prioritises creating good jobs and strengthening social protection. Cylinder Seal proposes guaranteeing essentials to everyone, including people who choose to live without a paid job.** Both approaches seek a more diverse economy, stronger Iraqi producers and better public services. The comparison below draws on public policy documents available in December 2026.
-
-| Question | Iraq’s published policy and existing programmes | What Cylinder Seal proposes |
-| --- | --- | --- |
-| How does a household meet its needs? | Iraq combines broad food provision through the Public Distribution System with [targeted cash assistance in federal Iraq](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40arabstates/%40ro-beirut/documents/publication/wcms_916523.pdf#page=53). | Reserve a basic basket for every resident, including children. Count usable public services first and cover the balance through domestic purchases. Wages and investment dividends are additional. |
-| What happens when machines save work? | The [2026–2029 Decent Work Country Programme](https://www.ilo.org/resource/news/iraq-launches-four-year-programme-better-jobs-skills-and-social-protection) emphasises skills, private enterprise and better jobs. [Iraq’s AI strategy](https://ai.gov.iq/) also promotes local expertise and applications in farming, health and tourism. | Build and maintain AI and robotics in Iraq. Measure whether households can consume more with fewer paid hours. Share returns from publicly financed assets with residents and reinvest in new industries. |
-| What changes when payments go digital? | The [Central Bank’s electronic payments programme](https://cbi.iq/news/view/3270) aims to expand financial access and card acceptance. | Create new digital IQD when a producer delivers a qualifying Iraqi order. The credit and purchase settle together. A missed delivery leaves a claim. The same sale cannot generate a second credit. |
-| What finances industrial growth? | The [2024–2028 National Development Plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) promotes domestic substitutes for imports, competitive exports and borrowing for productive investment. | Use unmet domestic orders to guide investment. Give qualified Iraqi machinery suppliers first consideration. Use export receipts and temporary foreign loans for imported equipment and parts, and track repayment separately from IQD issuance. |
-
-**Why separate the two accounts?** Oil and mineral receipts supplied **87.3% of Iraq’s public revenue in 2025**, according to [preliminary Finance Ministry figures published by the Central Bank, table 19](https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=42). In the packing-line example, delivery of an additional Iraqi food order can support a resident’s digital IQD purchase. An imported sensor for that line still needs foreign currency. If the line stops producing, undelivered orders generate no new money.
-
-**How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
-
-## Could Iraqi exports pay for wider household choice?
-
-**An export programme has to cover more than the household import bill.** Extra sales can require foreign components, distribution and new machinery. The model now compares those costs with the income actually collected, year by year. The 95 new tests leave Basket first as the reference.
-
-[Open the interactive comparisons](docs/iraq-export-markets.html) · [Read the eleven-country plan](docs/iraq-outreach.md) · [Inspect 2,280 annual results](docs/data/iraq-outreach.csv) · [Track each partner’s spending and collections](docs/data/iraq-outreach-projects.csv)
-
-In the open-wallet experiment, households receive part of the supplier cash that would have been retired. The cheaper import wins their discretionary bid. The distribution index starts at 130. Increasing it buys more commercial support across the export catalogue and raises selling costs. All figures below show **changes from the corresponding 2050 reference** in billions of 2024 US dollars.
-
-| Commercial response · distribution index | Extra non-crude export FX after direct costs | Extra household imports | Other import change | Trade balance change | Closing reserve change |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Standard · 130 | +1.06 | +22.14 | +1.96 | −23.04 | −151.55 |
-| Standard · 136 | +33.74 | +22.23 | +8.39 | +3.12 | −43.33 |
-| Standard · 140 | +57.90 | +22.29 | +13.21 | +22.40 | +33.31 |
-| Half · 170 | +41.27 | +27.09 | +11.89 | +2.28 | +138.90 |
-| None · 200 | −9.04 | +9.69 | −21.80 | +3.07 | −11.79 |
-
-![Annual trade balances turn positive before reserves recover. At index 136 the 2050 balance rises $3.1bn while reserves remain $43.3bn behind the reference.](docs/diagrams/iraq-trade-balance.svg)
-
-**Check what households actually received.** The last row shows a better trade balance while $65.53bn of household import orders go unfilled. Across all 95 experiments the modelled basic threshold holds, yet public care provision still meets only about 17% of estimated 2050 need.
-
-**Where to start.** Eight additional partnerships bring the total to 11 countries and 26 proposed buyer groups. The fixed programme collects $800.35m over 24 years. Its $45.50m of producer margin after owner claims falls $101.18m short of the $146.68m spent abroad, even before Iraqi programme costs. With open wallets in 2050 it adds about $21m of retained national export FX over the same wallet policy without the programme. That covers less than 0.1% of the extra household import bill. The much larger effects in the table depend on the response of the whole catalogue. They require independent evidence before planning expenditure.
-
-## How would Iraq win repeat customers abroad?
-
-An Iraqi date processor can sell a test batch to an Indian bakery, develop a filling with its laboratory and offer the machinery to package it. What counts as a sale? **A buyer must receive the order and pay.** An exhibition, a trade agreement and a second distributor can help reach the same buyer. Each invoice enters Iraq’s accounts once.
-
-[Explore 29 scenarios and the FX break-even calculator](docs/iraq-export-markets.html) · [Read the three-country plan](docs/iraq-international.md) · [Trace paid orders](docs/data/iraq-buyer-orders.csv) · [Compare all 696 scenario-years](docs/data/iraq-market-scenarios.csv)
-
-The earlier **Three partnerships** experiment reserves those customer budgets in both the launch and no-programme cases. The [newer comparison](docs/iraq-outreach.md) leaves ordinary exporters free to reach them. The earlier study uses nine hypothetical buyer groups within existing Iraqi product markets. Each year it requests **4.03bn digital IQD** from funded Iraqi contracts and **$1.90m** in additional foreign costs. Basket first remains the national reference. All dollar figures use 2024 prices. Download the HTML file and open it locally to use the controls.
-
-| Proposed partner and offer | First payments in 2050 | Repeat payments | FX left after inputs, selling and foreign programme bills |
-| --- | ---: | ---: | ---: |
-| Jordan · groceries, family games and university places | $1.57m | $2.97m | $3.42m |
-| UAE · clothing, hotel software and building design | $3.23m | $8.88m | $9.93m |
-| India · date fillings, laboratory studies and packaging lines | $3.55m | $1.75m | $3.78m |
-| **All three** | **$8.35m** | **$13.60m** | **$17.13m** |
-
-**What does the country gain?** Of $21.94m collected in 2050, $17.13m remains after those costs. Total national export FX after direct costs rises by **$9.99m** against a comparison that reserves the same buyers without funding the programme. Other orders can lose production space. After changes in all imports, the improvement in the non-crude trade balance is **$4.17m**. The assumptions still need paying customers, verified prices and delivery trials.
-
-![Foreign costs fall from $45.4m to $31.5m and cumulative extra national export FX rises from $92.9m to $97.7m when launches wait for capacity.](docs/diagrams/iraq-market-launch.svg)
-
-**When to launch.** Waiting for a permitted supplier with installed capacity delays first collections from 2033 to 2034. It brings cumulative national FX break-even forward from 2040 to 2037. Cultural and educational exchanges have their own objectives and deserve separate evaluation.
-
-**Can local industry withstand competition?** With a 10% cheaper rival and no investment allowance for higher Iraqi costs, local household purchases barely move from **98.1% to 97.4%** in 2050. Deliveries across the 15 named supplier lines fall from **$699.6bn to $121.4bn**. Final purchases conceal dependence on imported components and machinery.
-
-**Can households choose an import?** The [open-wallet experiment](docs/iraq-international.md#household-choice-and-the-foreign-cash-test) moves part of an existing supplier payment into ordinary wallets. A cheaper import wins one comparison. Better local maintenance wins another. Households can also decline both offers and keep the money. The import case adds far more FX demand than these three pilot programmes could fund.
-
-## Can people choose shorter hours without losing essentials?
+The next four studies return to **Basket first**. They vary the hours people offer, the services Iraq can deliver and the credit available to keep production going.
 
 **In 65 of the [100 transition settings](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge), families receive the full basic order every month and the plan clears its debt and opening FX checks.** The earlier rule passed 21. None establishes that every resident can obtain housing, water, care and other services together.
 
-The simulation now checks how much work willing people and installed machines can complete together. It includes repairs, supervision and rework. Orders left unfilled for lack of staff inform the next equipment bid. They generate no sales or new IQD. Grid renewals and machinery share available crews. Once there are enough homes, [repairs and new households take priority](docs/iraq-provision.md#which-projects-wait-when-homes-take-priority) within the funded site work.
+The shorter-hours study checks how much work willing people and installed machines can complete together. It includes repairs, supervision and rework. Orders left unfilled for lack of staff inform the next equipment bid. They generate no sales or new IQD. Grid renewals and machinery share available crews. Once there are enough homes, [repairs and new households take priority](docs/iraq-provision.md#which-projects-wait-when-homes-take-priority) within the funded site work.
 
 ![In a 42% investment scenario, the earlier model alternates between large GDP falls and rebounds. The revised schedule sustains output and household purchases.](docs/diagrams/iraq-transition-work.svg)
 
 **The pace of automation matters.** At 42% investment with 20% of private hours available from 2034, faster automation covers all 288 months. Slower automation misses 65. [Raising equipment credit](docs/data/iraq-transition-credit.csv) from $150bn to $212.5bn leaves actual borrowing at $50.2bn and all 65 misses in place. Even in the faster case public care meets only 32.2% of estimated need in 2050. This comparison assumes half the released public hours are available for other work. The service plans below test full availability.
 
-## Can every household actually use the essentials?
+### Can every household actually use the essentials?
 
 **A family can receive the full basket and still lack a home or a carer.** [Physical provision](docs/iraq-provision.md) makes those gaps a reason to place orders. It pays for repairs before new homes, sizes water and power bids for the hardest month, schedules grid replacements before retirement and offers paid care shifts to public staff whose former tasks have been automated. Only completed work and delivered services count.
 
@@ -327,13 +222,16 @@ The simulation now checks how much work willing people and installed machines ca
 
 [Annual local IQD and FX budgets](docs/iraq-provision.md#what-gets-paid) · [Monthly deliveries and debt](docs/data/iraq-provision-months.csv) · [30 comparisons](docs/data/iraq-provision.csv) · [Replay inputs](docs/data/iraq-provision-terms.json)
 
-Select **Physical provision** in the national reader to reproduce this comparison. The ordinary Basket first run remains the reference for the wider economy tables on this page.
+Select **Physical provision** in the national reader to reproduce this comparison. The ordinary Basket first run remains the reference for the [sector catalogue](#iraqs-economy-on-one-page).
 
-## Can Iraqi service equipment give people more time?
+### Can Iraqi service equipment give people more time?
 
-**The [new protected plan](docs/iraq-service-equipment.md) brings equipment for 94 public services into the Iraqi factory order book.** A workshop can supply mobility aid test benches, for example. A meal service can use routing software and packing equipment. The model prices each use, charges for power and imported parts, and checks how much work the equipment actually saves.
+**The [Iraqi service equipment plan](docs/iraq-service-equipment.md) brings equipment for 94 public services into the Iraqi factory order book.** A workshop can supply mobility aid test benches, for example. A meal service can use routing software and packing equipment. The model prices each use, charges for power and imported parts, and checks how much work the equipment actually saves.
 
 In the **Both changes** run, those savings support more services. The time-off options let staff take back a share of the additional routine hours saved on delivered care. All eight cases below meet the basic basket in all 288 months. They assume all public hours released from previous tasks are available for reassignment.
+
+<details>
+<summary><strong>Compare eight ways to use equipment and share the time saved in care</strong></summary>
 
 <!-- begin equipment -->
 
@@ -350,15 +248,20 @@ In the **Both changes** run, those savings support more services. The time-off o
 
 <!-- end equipment -->
 
-**The trade-off is visible in the hours.** Using all the savings for service expansion raises care coverage but leaves average paid hours slightly higher. Returning half the savings on extra care gives staff **88.7 million hours back in 2050**. That option keeps care coverage at least as high as the earlier physical plan in every simulated year. With only half of released staff time available in the first place, the expansion case meets just **32.26%** of estimated care need.
+</details>
+
+**Who gets the time saved?** Using all the savings for service expansion raises care coverage but leaves average paid hours slightly higher. Returning half the savings on extra care gives staff **88.7 million hours back in 2050**. That option keeps care coverage at least as high as the earlier physical plan in every simulated year. With only half of released staff time available in the first place, the expansion case meets just **32.26%** of estimated care need.
 
 **Foreign purchasing falls most when Iraqi suppliers can deliver.** The combined plan spends $92.44bn in FX on the named service contracts over 2027–50, down from $155.66bn. The narrowest opening FX margin is still only $0.58bn in November 2031. No equipment loan or saving on imports counts as new household income.
 
 Run `python3 -B national --economy --protect-basics` or choose **Iraqi service equipment** in the national reader. [Annual IQD and FX budgets](docs/iraq-service-equipment.md#annual-budgets) · [All equipment invoices](docs/data/iraq-service-equipment-orders.csv) · [26 comparisons](docs/iraq-service-equipment.md#when-the-plan-falls-short) · [Shorter-shift inputs](docs/data/iraq-service-time-off.json)
 
-## Can households rely on the plan through a shock?
+### Can households rely on the plan through a shock?
 
-**Treat one missed month for any household group as a failure.** The central simulation covers the basket for all four groups every month, with $150bn of equipment loans repaid by 2040. Removing credit causes six misses. A different problem arises when an earned oil receipt arrives a month late. A domestic advance of 2.53 trillion IQD in January 2027, repaid in February, prevents that missed month.
+**Treat one missed month for any household group as a failure.** The Basket first reference covers the basket for all four groups every month, with $150bn of equipment loans repaid by 2040. Removing credit causes six misses. A different problem arises when an earned oil receipt arrives a month late. A domestic advance of 2.53 trillion IQD in January 2027, repaid in February, prevents that missed month.
+
+<details>
+<summary><strong>Compare borrowing, missed orders and exposure to delayed payments</strong></summary>
 
 <!-- begin security-check -->
 
@@ -376,9 +279,175 @@ Run `python3 -B national --economy --protect-basics` or choose **Iraqi service e
 
 Draws and interest cover equipment loans over 2027–50. “Exposed” counts months when opening foreign cash alone would fall short if protected inputs, requested public service imports and scheduled equipment payments all came due before new receipts. The four-year build benefits from more credit. Borrowing more in the central case adds interest without improving coverage. These offers assume willing lenders.
 
+</details>
+
 **If credit also costs 9% during a four-year build**, extra credit alone leaves one month exposed. [Combining it with staged investment](docs/iraq-sustainability.md#what-happens-when-construction-delays-coincide-with-expensive-credit) removes the exposure and saves $8.08bn in interest. Both options cover the basic basket. Staging lowers projected 2050 purchases from $69,123 to $58,042 per person.
 
-**A paid basket still leaves risks to daily life.** The central case has 12 years with a housing deficit and 24 with water shortages. The [development and borrowing review](docs/iraq-sustainability.md) compares repayment schedules, care, homes, water, power, trade and voluntary hours across [74 tests](docs/data/iraq-security.csv). Only 30 pass the combined tests. A [separate transition study](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge) follows the same investment policy through changes in voluntary participation and automation.
+**A paid basket still leaves risks to daily life.** Basket first has 12 years with a housing deficit and 24 with water shortages. The [development and borrowing review](docs/iraq-sustainability.md) compares repayment schedules, care, homes, water, power, trade and voluntary hours across [74 tests](docs/data/iraq-security.csv). Only 30 pass the combined tests. A [separate transition study](docs/iraq-basic-orders.md#why-nearby-investment-plans-diverge) follows the same investment policy through changes in voluntary participation and automation.
+
+[Back to the guide](#reading-guide)
+
+## Iraqi technology and export markets
+
+A workshop can import a machine, assemble it in Iraq or learn to design and support the next model. These studies compare the cost of each step and ask what it takes to win paying customers.
+
+### What changes if Iraq makes and manages AI systems and robots?
+
+**Buying a machine, assembling it and being able to redesign it have different effects.** The [AI and robotics transition](national/TECHNOLOGY.md) starts with the lower technical profile in 2027. AI bids improve through 2038 and robotics through 2047. Iraq can tender immediately, but a paid machine first works the following year. The earlier [handover](national/HANDOVER.md) offers the most advanced specification from the start and phases tenders over eight years. Both use the same population path.
+
+The five runs below change how Iraq sources and uses the systems. System FX totals equipment and upkeep over **2027–2050**. Purchases include all sources of spending in 2050 at 2024 prices. Work and the equal monthly dividend are measured in December 2050. Extra care is part of paid work. FX timing counts months when bills due before receipts would exceed opening FX.
+
+<!-- begin technology-paths -->
+
+| Technology case | System FX, $bn | Paid FTE, m | Extra care FTE, m | Purchases each, $ | Dividend IQD | Basic gaps, months | FX timing, months | Continuous provision from |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Imported AI and robots | 83.3 | 17.96 | 4.86 | 39,761 | 352,571 | 0 | 8 | 2039-01 |
+| Iraqi assembly | 40.3 | 17.96 | 4.86 | 39,755 | 352,696 | 0 | 8 | 2039-01 |
+| Managed, unchanged task scope | 28.9 | 17.96 | 4.86 | 39,701 | 354,111 | 0 | 8 | 2039-01 |
+| Iraqi management | 39.0 | 15.63 | 4.72 | 58,800 | 431,435 | 0 | 8 | 2039-01 |
+| Half of remaining routines | 38.5 | 14.23 | 3.40 | 58,202 | 419,254 | 0 | 8 | 2038-12 |
+
+<!-- end technology-paths -->
+
+**The case for local production is strongest on the import bill.** Iraqi assembly cuts the modelled systems bill from $83.3bn to $40.3bn. Across all builders, machinery purchase FX falls by only $12.3bn as other orders and local supply change. The larger rise in annual purchases to $58,800 depends on Iraqi engineers extending automation to new tasks. With that assumption removed, the result is $39,701. The model has no field measurements of that gain.
+
+![Annual paid hours per resident in Iraq under assembly, local management and wider automation of routine services](docs/images/iraq-technology-work.svg)
+
+**What residents receive matters alongside hours saved.** In the staged Iraqi management case, the December 2050 basic order is **247,851 IQD per person** before any dividend or earnings. Basic orders clear in all 288 months. Wider national provision holds continuously from January 2039. Local access remains unverified. Equipment for more routine service tasks reduces annual paid hours from 348 to 316 per resident in 2050. Without additional care shifts, even that equipment leaves about 40% of required care hours unmet.
+
+[Annual Iraqi spending and FX by technology](national/TECHNOLOGY.md#annual-procurement-and-operation) · [All scenarios](docs/data/iraq-technology-cases.csv) · [Detailed annual accounts](docs/data/iraq-technology-transition.csv) · [Model assumptions](docs/data/iraq-technology-terms.json)
+
+### Can Iraqi factories build the machines that equip other factories?
+
+The [machine-building extension](national/MACHINE_TOOLS.md) follows six machinery lines in the same national accounts as the staged AI and robotics case. Imported equipment starts the process. The first Iraqi precision tools leave the factory in **2032**. Iraqi tools help make other machines in **2033** and further precision tools in **2034**. Each generation needs paid orders, installed equipment, power, water and imported components.
+
+![Iraqi precision-tool orders, domestic deliveries and production using Iraqi-made tools](docs/images/iraq-machine-tools.svg)
+
+The first three money columns show 2050 deliveries in constant 2024 dollars. Precision tools are part of the six lines. “On Iraqi tools” is the portion of precision tools made using earlier Iraqi equipment. Cumulative FX covers the entire builders’ machinery account in 2027–2050. Annual household purchases per resident include all income sources.
+
+<!-- begin machine-tools -->
+
+| Machine policy | Precision tools, $bn | On Iraqi tools, $bn | Six lines, $bn | Cumulative machinery FX, $bn | Purchases each, $ | Basic gaps, months | Provision from |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Import precision tools | 0.0 | 0.0 | 490.0 | 3,536.3 | 58,871 | 0 | 2039-01 |
+| Local assembly | 93.5 | 83.6 | 585.3 | 3,197.6 | 58,513 | 0 | 2039-01 |
+| Iraqi toolmaking | 89.6 | 77.6 | 561.0 | 3,276.2 | 58,586 | 0 | 2039-01 |
+| Imported tools, chip shock | 0.0 | 0.0 | 52.1 | 2,937.4 | 26,963 | 0 | 2047-09 |
+| Iraqi toolmaking, chip shock | 14.7 | 7.8 | 91.8 | 2,819.9 | 28,148 | 0 | 2047-09 |
+
+<!-- end machine-tools -->
+
+**Local control mainly helps when supplies are interrupted.** With ordinary supply, domestic toolmaking cuts cumulative machinery FX by $260bn compared with importing precision tools. Annual purchases per resident end $285 lower. Under the chip and software disruption, Iraqi toolmaking instead sustains $1,185 more per resident in 2050. Local assembly has the lowest machinery FX cost of the three ordinary cases.
+
+**These are conditional scenarios.** The projected $89.6bn in annual Iraqi precision-tool deliveries depends on unverified prices, orders and machining rates. The wider trade disruption still leaves 11 months with missed basic orders. Across the 20 cases, physical access in each community remains unverified.
+
+[Annual plant budgets](national/MACHINE_TOOLS.md#annual-plant-budgets) · [All 20 cases](docs/data/iraq-machine-cases.csv) · [Annual national accounts](docs/data/iraq-machine-annual.csv) · [Six machinery lines](docs/data/iraq-machine-plants.csv)
+
+### What Iraq can build · ماذا يمكن للعراق أن يصنع؟
+
+[**English briefing**](docs/iraq-briefing-en.pdf) · [**الموجز بالعربية**](docs/iraq-briefing-ar.pdf) · [**Interactive reader / العرض التفاعلي**](docs/iraq-briefing.html) · [Evidence, methods and trade options](docs/iraq-briefing.md)
+
+Download the HTML file and open it in a browser. Choose any year from 2027 to 2050. Follow a family’s purchasing power, six essentials tests, Iraqi machine production, imports, loans and 60 export lines. Select **العربية** for Arabic. The briefing starts from the [Iraqi toolmaking scenario](national/MACHINE_TOOLS.md). It uses national averages for residents.
+
+نزّل ملف العرض وافتحه في المتصفح ثم اختر العربية. غيّر السنة والمسار لمتابعة دخل السكان والإنفاق والخدمات والصناعة والتجارة وسداد القروض.
+
+[![Three zero-duty wallet scenarios change the 2050 trade balance by −$28.92bn, +$3.78bn and +$16.31bn compared with Iraqi toolmaking.](docs/images/iraq-briefing.svg)](docs/iraq-briefing.md)
+
+The opportunity is to win customers through reliable products, affordable repairs and overseas distribution. The chart tests a small open-wallet transfer. All three offers assume zero duty. They do not estimate the fiscal effect of eliminating tariffs across Iraq. Export orders and physical access in each community still require evidence.
+
+### What would need to be demonstrated?
+
+**More automation can coexist with more paid work.** In the Iraqi toolmaking case, paid work rises from 9.74 million full-time equivalents in January 2027 to 15.56 million in December 2050, including 4.72 million extra care positions. The model compares time saved with doing the same tasks conventionally. It cannot identify that many people leaving work. Provider, training and recruitment capacity still need verification.
+
+The toolmaking study asks what happens if suppliers must show paid, accepted trials and repeat business before expanding. The public trial registers for AI, robotics and machine tools are empty.
+
+<details>
+<summary><strong>Effect of requiring evidence for each technology, alone and in combination</strong></summary>
+
+The tests hold population, credit, public services and production rules fixed. The first row uses no trial requirement. Other groups and prospective export buyers retain their scenario assumptions. The two IQD figures and paid work are December 2050 values per resident and national FTE respectively. Care coverage is annual. Missed months span 2027–2050.
+
+<!-- begin trial-evidence -->
+
+| Empty trial registers | Basic IQD | Dividend IQD | Paid FTE, m | Task time saved | Care met | Basic gap months |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Iraqi toolmaking reference | 248,292 | 430,859 | 15.56 | 94.3% | 100.0% | 0 |
+| Machine lines | 234,288 | 392,508 | 17.28 | 91.4% | 100.0% | 0 |
+| AI tasks | 249,281 | 199,188 | 19.91 | 52.8% | 96.4% | 10 |
+| Robotics tasks | 252,585 | 159,005 | 18.25 | 43.5% | 100.0% | 9 |
+| AI and robotics | 266,446 | 118,896 | 19.90 | 0.0% | 75.7% | 12 |
+| All three production groups | 251,844 | 123,783 | 19.90 | 0.0% | 76.1% | 12 |
+
+<!-- end trial-evidence -->
+
+</details>
+
+[Every missed month in these production comparisons](docs/data/iraq-briefing-gaps.csv) is in 2028. With all three registers empty the full guarantee falls short by 138.21 billion IQD over the year, although the measured basket records no missing goods. Access in each community remains unverified.
+
+The combinations show interactions and cannot be added together. Requiring [documented customers as well](docs/data/iraq-trial-buyers.csv) stops both tested runs in January 2050 for lack of foreign currency. Neither yields a December dividend estimate. See [how to check trials and customer introductions](national/FIELDWORK.md) and [all annual results](docs/data/iraq-briefing.csv).
+
+**What evidence supports the separate Basket first projection?** In that run, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
+
+| What planners can check | What remains uncertain |
+| --- | --- |
+| [2024 benchmarks and opening accounts](docs/iraq-calibration.md) | The starting FX balance is a scenario choice. The GDP bridge includes a $10.52bn reconciliation. |
+| [Population, services and trade by year](docs/data/iraq-demography.csv) | The same policy leads to 64.49m residents in the main case or 46.00m in a decline stress. Neither path uses age-specific fertility rates. |
+| [Investment, buyers and sales for 60 product lines](docs/data/iraq-scale.csv) | $822bn of simulated 2050 sales lack even a catalogue unit price. A quoted price alone cannot establish plant throughput or buyers. |
+| [Paid trials, local access and residents’ decision rights](national/FIELDWORK.md) | The tests need independent observations. No household-level access or real commercial return is established. |
+
+**What can a family obtain without wages?** When optional food and clothing orders fall to zero, the [protected orders](docs/iraq-basic-orders.md) still deliver $16.46bn of food and $6.33bn of clothing nationally in 2050. The simulation estimates quantities from domestic sales at assumed unit prices. Blocking a food delivery in June 2035 now flags that month for all four household groups. Savings and later payments cannot erase it.
+
+**What happens when an Iraqi factory replaces an import?** In the [limestone trial](docs/iraq-basic-orders.md#one-limestone-plant), $83.2m of displaced imports still requires $8m of foreign inputs. After $13.8m in foreign profit payments, $61.4m remains for the next year. No additional IQD is issued for replacing the input.
+
+**When an order stalls, what should Iraq build next?** The model [checks why work stopped](#how-investment-responds-when-delivery-falls-short), prices the capacity that could release it and checks again after delivery. In the [offline simulation](docs/iraq-scenarios.html), move from 2032 to 2039 to see why extra laboratory bids stop. Then try 2047 to see what happens when port space runs short.
+
+### Could Iraqi exports pay for wider household choice?
+
+**An export programme has to cover more than the household import bill.** Extra sales can require foreign components, distribution and new machinery. The export study compares those costs with the income actually collected, year by year. The 95 outreach tests leave Basket first as the reference.
+
+[Open the interactive comparisons](docs/iraq-export-markets.html) · [Read the eleven-country plan](docs/iraq-outreach.md) · [Inspect 2,280 annual results](docs/data/iraq-outreach.csv) · [Track each partner’s spending and collections](docs/data/iraq-outreach-projects.csv)
+
+In the open-wallet experiment, households receive part of the supplier cash that would have been retired. The cheaper import wins their discretionary bid. The distribution index starts at 130. Increasing it buys more commercial support across the export catalogue and raises selling costs. All figures below show **changes from the corresponding 2050 reference** in billions of 2024 US dollars.
+
+| Commercial response · distribution index | Extra non-crude export FX after direct costs | Extra household imports | Other import change | Trade balance change | Closing reserve change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard · 130 | +1.06 | +22.14 | +1.96 | −23.04 | −151.55 |
+| Standard · 136 | +33.74 | +22.23 | +8.39 | +3.12 | −43.33 |
+| Standard · 140 | +57.90 | +22.29 | +13.21 | +22.40 | +33.31 |
+| Half · 170 | +41.27 | +27.09 | +11.89 | +2.28 | +138.90 |
+| None · 200 | −9.04 | +9.69 | −21.80 | +3.07 | −11.79 |
+
+![Annual trade balances turn positive before reserves recover. At index 136 the 2050 balance rises $3.1bn while reserves remain $43.3bn behind the reference.](docs/diagrams/iraq-trade-balance.svg)
+
+**Check what households actually received.** The last row shows a better trade balance while $65.53bn of household import orders go unfilled. Across all 95 experiments the modelled basic threshold holds, yet public care provision still meets only about 17% of estimated 2050 need.
+
+**Where to start.** Eight additional partnerships bring the total to 11 countries and 26 proposed buyer groups. The fixed programme collects $800.35m over 24 years. Its $45.50m of producer margin after owner claims falls $101.18m short of the $146.68m spent abroad, even before Iraqi programme costs. With open wallets in 2050 it adds about $21m of retained national export FX over the same wallet policy without the programme. That covers less than 0.1% of the extra household import bill. The much larger effects in the table depend on the response of the whole catalogue. They require independent evidence before planning expenditure.
+
+### How would Iraq win repeat customers abroad?
+
+An Iraqi date processor can sell a test batch to an Indian bakery, develop a filling with its laboratory and offer the machinery to package it. What counts as a sale? **A buyer must receive the order and pay.** An exhibition, a trade agreement and a second distributor can help reach the same buyer. Each invoice enters Iraq’s accounts once.
+
+[Explore 29 scenarios and the FX break-even calculator](docs/iraq-export-markets.html) · [Read the three-country plan](docs/iraq-international.md) · [Trace paid orders](docs/data/iraq-buyer-orders.csv) · [Compare all 696 scenario-years](docs/data/iraq-market-scenarios.csv)
+
+The earlier **Three partnerships** experiment reserves those customer budgets in both the launch and no-programme cases. The [newer comparison](docs/iraq-outreach.md) leaves ordinary exporters free to reach them. The earlier study uses nine hypothetical buyer groups within existing Iraqi product markets. Each year it requests **4.03bn digital IQD** from funded Iraqi contracts and **$1.90m** in additional foreign costs. Basket first remains the national reference. All dollar figures use 2024 prices. Download the HTML file and open it locally to use the controls.
+
+| Proposed partner and offer | First payments in 2050 | Repeat payments | FX left after inputs, selling and foreign programme bills |
+| --- | ---: | ---: | ---: |
+| Jordan · groceries, family games and university places | $1.57m | $2.97m | $3.42m |
+| UAE · clothing, hotel software and building design | $3.23m | $8.88m | $9.93m |
+| India · date fillings, laboratory studies and packaging lines | $3.55m | $1.75m | $3.78m |
+| **All three** | **$8.35m** | **$13.60m** | **$17.13m** |
+
+**What does the country gain?** Of $21.94m collected in 2050, $17.13m remains after those costs. Total national export FX after direct costs rises by **$9.99m** against a comparison that reserves the same buyers without funding the programme. Other orders can lose production space. After changes in all imports, the improvement in the non-crude trade balance is **$4.17m**. The assumptions still need paying customers, verified prices and delivery trials.
+
+![Foreign costs fall from $45.4m to $31.5m and cumulative extra national export FX rises from $92.9m to $97.7m when launches wait for capacity.](docs/diagrams/iraq-market-launch.svg)
+
+**When to launch.** Waiting for a permitted supplier with installed capacity delays first collections from 2033 to 2034. It brings cumulative national FX break-even forward from 2040 to 2037. Cultural and educational exchanges have their own objectives and deserve separate evaluation.
+
+**Can local industry withstand competition?** With a 10% cheaper rival and no investment allowance for higher Iraqi costs, local household purchases barely move from **98.1% to 97.4%** in 2050. Deliveries across the 15 named supplier lines fall from **$699.6bn to $121.4bn**. Final purchases conceal dependence on imported components and machinery.
+
+**Can households choose an import?** The [open-wallet experiment](docs/iraq-international.md#household-choice-and-the-foreign-cash-test) moves part of an existing supplier payment into ordinary wallets. A cheaper import wins one comparison. Better local maintenance wins another. Households can also decline both offers and keep the money. The import case adds far more FX demand than these three pilot programmes could fund.
+
+[Back to the guide](#reading-guide)
 
 <!-- begin sector-guide -->
 
@@ -1372,9 +1441,11 @@ First spend is the first capital invoice for export capacity. A dash means none.
 
 <!-- end sector-guide -->
 
+[Back to the guide](#reading-guide)
+
 ## What the simulation shows
 
-The scenarios below compare different **Cylinder Seal designs**. Plan 054 is an internal benchmark. The model does not estimate what Iraq’s current government programme will deliver.
+The comparisons below show how the household rules developed. **Plan 054** was an internal benchmark. **Basket first** changed the order in which households could claim essentials. The earlier family income and technology experiments tested other ways of sharing the gains. Each table uses its own assumptions. None projects the outcome of Iraq’s current government programme.
 
 **Can families count on the basics from the first month?** The [Basket first plan](#covering-the-basket-from-january-2027) gives households first claim on matched Iraqi production after contracts and maintenance. It closes **48 months of shortfalls** in the model. Ordinary shopping still faces shortages. A larger equipment credit line helps factories open while the country imports more goods.
 
@@ -1382,31 +1453,143 @@ The scenarios below compare different **Cylinder Seal designs**. Plan 054 is an 
 
 **How would Iraqis evaluate their lives?** The simulation tracks care, education, community services, time commitments and the ability to meet living costs without earnings. The conditional Human Development Index is **0.858** when care is assessed against a programme target of 18% of estimated need. [Ordering and assessing against all estimated need](docs/iraq-sustainability.md) at the same budget share gives **0.838**. Real life satisfaction requires survey evidence. [Download the interactive budget comparison](docs/iraq-wellbeing.html) and open the saved HTML locally to explore **168 budget combinations**. [Read the review](docs/iraq-wellbeing.md) for the assumptions, stress tests and unresolved risks.
 
-**The older industrial tables use Shared prosperity for comparison.** The proposal brings factory orders forward, pays residents a share of current earnings and funds work on nature, science, technology and culture. Iraq keeps trading internationally. We judge the transition by how people live along the way and what they leave to the next generation. The annual industrial budgets below use the original 14% resident share as a reference.
-
 **How much public income can Iraqi production support?** The [family income scenario](#family-income-from-iraqi-production) uses completed Iraqi deliveries to pay the basic basket, settle overdue claims and then fund extra orders equally per resident. Compared with competitive investment alone, annual real purchases rise from **$20,954 to $29,474 per person** in 2050. Families still face serious shortages in the first five years. This is a simulated purchasing right at delivery, separate from employment and investment dividends.
 
-**What if Iraqi households could spend more of what the new industries earn?** [A staged increase to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
+### Covering the basket from January 2027
 
-[Industrialisation and tertiary industry](#industrialisation-and-tertiary-industry) · [Front-loading the transition](#front-loading-the-transition) · [Where Iraq can compete](#where-iraq-can-compete) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+In Plan 054, households try to buy necessities from their wallets before Iraq checks whether it can guarantee those same necessities independently of employment. **Basket first** reserves the matching Iraqi goods and services first. A resident pays from their wallet only for the uncovered balance and other purchases. Every new digital IQD still requires a delivery. The model credits no imports.
 
-**Which investments should Iraq make?** [The competitiveness test](#where-iraq-can-compete) requires new export lines to match a foreign rival’s delivered cost. For domestic supply, Iraq can accept up to **20% more for tooling** when an Iraqi customer has an order. In this scenario the extra flexibility raises the 2050 Iraqi share of ordinary machinery purchases from **67.17% to 92.94%**. The national reference accounts remain available for comparison.
+![Basic coverage reaches 100% in 2027. Compared with Plan 054, real purchases rise in 2027 and 2028 and fall in 2029 and 2030.](docs/diagrams/transition-income.svg)
 
-**What could a broader service economy deliver?** The [visitor and export programme](#iraqi-products-and-visitor-routes) tests food, fashion, heritage, digital products and nine ways to visit Iraq. With earlier investment, the gradual programme reaches **11.65 million trips and $8.98bn in travel sales in 2050**. Most of the improvement in household purchases comes from opening up investment across the export economy. A larger tourism build brings visitors sooner but displaces other exports.
+| Measure | Plan 054 | Basket first |
+| --- | ---: | ---: |
+| Months short of the basic entitlement, 2027–2050 | 48 | 0 |
+| Peak unpaid basic claims, trillion IQD | 251.44 | 0 |
+| Average annual household purchases per person, 2027–2030 | $3,154 | $3,132 |
+| Unfilled ordinary wallet orders, 2027–2030 | $0 | $15.95bn |
+| Investment, 2027–2030 | $513.08bn | $570.38bn |
+| Lowest month-end foreign cash balance | $14.67bn | $18.78bn |
+| Real GDP in 2050 | $8.63tn | $13.34tn |
+| Annual household purchases per person in 2050 | $53,234 | $80,135 |
+| Paid hours per adult in 2050 | 97.6 | 134.7 |
+| Conditional HDI using a care target of 18% of need in 2050 | 0.8553 | 0.8579 |
 
-**Iraqi suppliers are the default for new machinery orders.** The national simulation combines domestic manufacturing, automation and early foreign credit. Existing launch contracts still buy equipment abroad. As Iraqi factories build up their skills and tooling, they take on more of the next orders.
+**What closes the gap?** Priority alone leaves two short months. Letting firms settle payroll against verified receipts and passing collected oil revenue to the Treasury in the same month closes both at the original budget. In Plan 054 wages and savings already covered modelled necessities. The change removes households’ dependence on that income for the basket.
 
-A family orders food from an Iraqi kitchen. The family can pay for an additional meal with **digital Iraqi dinars** issued on delivery. To serve more families the kitchen orders a packing line. If an Iraqi firm can build it, **foreign currency (FX)** pays for imported materials and specialist parts. Otherwise the kitchen can buy the finished machine abroad. Export earnings and temporary loans during construction cover foreign bills.
+**What pays for growth?** The comparison raises the investment offer from 48% to 52% and assumes that importers can source 85% of displaced ordinary orders abroad. The equipment loan facility rises from $100bn to $150bn. Iraq draws $150bn for industrial machinery, repays principal by 2040 and pays $32.81bn in interest. Household imports still require separate foreign cash. The original two-year construction period applies.
 
-![Domestic orders create digital IQD at delivery. Collected export earnings and temporary foreign credit pay for imports. New capacity serves both markets.](docs/diagrams/iraq-accounts.svg)
+**Where it can fail.** With only 20% of conventional private hours available from 2027, the model fails to cover the basket in all 288 months. With faster automation, 2030 is the earliest tested start that covers every month. Foreign cash falls to $8.15bn. The [2034 trial](docs/data/transition-hours-2034.json) keeps $18.78bn available at the low point and delivers **$55,119 of annual purchases per person on 92.8 paid hours per adult** in 2050. Slower automation, limited overseas demand and lower willingness to spend all change the results materially.
 
-[What residents receive](#the-choices-year-by-year) · [Science, culture and restoration](#what-can-iraq-build-for-the-world) · [Digital IQD](#digital-iqd-for-domestic-purchases) · [Annual FX cash flow](#annual-fx-cash-flow) · [Loan repayments](#loan-repayments-and-cash-after-debt) · [Construction](#from-orders-to-working-factories) · [Iraqi machinery](#making-machinery-in-iraq) · [AI, power and services](#growth-and-the-choice-to-work) · [Free city](#a-free-city-with-its-own-airport) · [Run the comparison](#run-the-comparison) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار)
+[Read the transition analysis](docs/transition-income.md) · [Compare budgets and shocks](docs/data/transition-income.csv) · [Annual flows](docs/data/transition-income-years.csv) · [Private hours and automation](docs/data/transition-hours.csv) · [Replay inputs](docs/data/transition-terms.json)
 
-[Combined institutional proposal](docs/combined-institutional-proposal.md) · [Full guide to the earlier studies](EARLIER_STUDIES.md#guide-to-the-study) · [Economic study (PDF)](Cylinder_Seal_Iraq_Economic_Study.pdf) · [Transition handbook (PDF)](Cylinder_Seal_Iraq_Transition_Handbook.pdf)
+### Which plan improves everyday life?
+
+**Plan 054** phases in a 48% investment offer, keeps the domestic tooling allocation after 2035, sets the export investment floor at 15% after the early programme and offers up to 60% of the service budget for care. Iraqi suppliers can bid for additional materials. Public employers can offer paid shifts when volunteers are unavailable. The simulation charges the actual labour, materials and foreign inputs each month. The [previous technology plan](#iraqi-ai-robotics-and-human-development) remains available.
+
+<!-- begin wellbeing -->
+
+| 2050 case | GDP $bn | Purchases per person $ | Conditional HDI | Care needs met % | Learning h | Culture h | Paid + volunteer h | Minimum FX $bn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous technology plan | 8,184 | 45,927 | 0.820 | 8.1 | 3.13 | 4.77 | 99.8 | 14.47 |
+| Service contracts at cost | 8,107 | 45,499 | 0.850 | 13.9 | 5.03 | 8.08 | 132.8 | 31.40 |
+| Plan 052 | 8,625 | 53,232 | 0.851 | 13.9 | 5.03 | 8.08 | 136.1 | 14.56 |
+| Plan 054 | 8,626 | 53,234 | 0.855 | 16.9 | 4.18 | 6.59 | 137.6 | 14.67 |
+| After ramp 80-15-60 | 25,359 | 112,772 | 0.855 | 16.9 | 4.18 | 6.58 | 274.4 | 2.87 |
+| After ramp 100-15-60 | 21,064 | 83,676 | 0.855 | 16.9 | 4.17 | 6.57 | 327.6 | 2.62 |
+| 054 · Slower automation | 3,870 | 21,612 | 0.855 | 16.4 | 4.06 | 6.34 | 354.6 | 11.78 |
+
+<!-- end wellbeing -->
+
+The hour columns are annual averages per adult. Learning and culture count equivalent contact hours. Recorded work combines paid hours and voluntary public shifts. The FX column gives the lowest monthly balance over the entire transition. The two “After ramp” cases raise the investment offer after 2032 to 80% or 100%, with the same 15% export floor and 60% care allocation. In these experiments the larger offer leaves families with less to spend.
+
+**The denominator matters.** The previous plan fulfilled 64.8% of funded care orders but met only 8.1% of estimated care needs. Plan 054 fulfils the funded orders, meeting 16.9% of all estimated needs. The table uses an HDI sensitivity that measures care against the full public goal of 18% of estimated need. Its health and education responses are assumptions.
+
+**Four plans meet the comparison criteria.** Plan 052 delivers more learning and culture. Plan 054 delivers more care and a higher conditional HDI. Both leave 48 early months of basic payment shortfalls. The [World Happiness Report](https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf#page=28) puts Iraq’s 2023–2025 life evaluation at 5.212 out of 10. Only new surveys can tell us whether people actually feel better off.
+
+[Explore the budgets](docs/iraq-wellbeing.html) · [All comparisons](docs/data/iraq-wellbeing.csv) · [Annual records](docs/data/iraq-wellbeing-years.csv) · [Unfunded commitments](docs/data/iraq-wellbeing-infeasible.csv) · [Decisions and limitations](docs/iraq-wellbeing.md)
+
+### Iraqi AI, robotics and human development
+
+**Can Iraq gain time as well as income?** The earlier technology plan pays Iraqi teams to design, integrate and maintain equipment, brings forward school and clinic bids and lets public employers offer some saved hours to care and learning. Every order still competes for crews, power, available parts and funding. The [review of the assumptions](docs/iraq-human-development.md) explains which limits changed and where rapid deployment could fail.
+
+![Conditional HDI with income growth alone, half the assumed social improvements and the full assumed response](docs/diagrams/iraq-human-development.svg)
+
+[UNDP reports Iraq’s 2025 HDI at 0.696](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf#page=3). The scenarios below use the same population path and constant 2024 dollars. Paid work is measured in full-time equivalents of 1,600 hours each. Care delivery weights orders by the time they would take without automation. The rows vary several assumptions relative to the earlier family plan. The individual tests change one policy or set of settings relative to the earlier technology plan.
+
+<!-- begin human-development -->
+
+| 2050 sensitivity | Conditional HDI | Purchases per person $ | Paid work, m FTE | Care delivered % | GDP $bn | Exports excluding crude $bn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier family plan | 0.807 | 29,474 | 8.38 | 54.7 | 5,500 | 1,657 |
+| Iraqi technology and services | 0.824 | 45,927 | 2.38 | 64.8 | 8,184 | 2,205 |
+| Slower automation | 0.825 | 22,563 | 9.60 | 66.5 | 4,152 | 1,046 |
+| Four-year rollout | 0.824 | 45,729 | 2.37 | 64.8 | 8,152 | 2,197 |
+| Immediate rollout | 0.823 | 45,440 | 2.36 | 64.8 | 8,097 | 2,180 |
+| Half of equipment gap tendered | 0.824 | 44,042 | 8.50 | 65.2 | 7,830 | 2,089 |
+| Quarter of equipment gap tendered | 0.824 | 22,668 | 9.50 | 66.1 | 3,762 | 856 |
+| No extension of eligible work | 0.824 | 46,047 | 8.16 | 65.2 | 8,211 | 2,214 |
+| No public redeployment | 0.793 | 46,318 | 1.80 | 12.7 | 8,252 | 2,222 |
+| Existing investment settings | 0.823 | 32,662 | 2.74 | 64.8 | 6,085 | 1,841 |
+| Higher investment offer | 0.824 | 56,795 | 2.88 | 64.8 | 10,350 | 2,463 |
+| Chips and software shock | 0.824 | 31,830 | 8.87 | 65.6 | 5,388 | 1,316 |
+
+<!-- end human-development -->
+
+**What reaches families?** In the earlier technology plan, basic orders fall short in 48 months. Current claims clear from 2031 and the backlog clears in 2040. In 2050, four residents at the national average receive **7.87 million IQD per month at opening prices** for basic and additional purchases. The additional amount depends on deliveries. A separate variable return comes from already paid local support contracts.
+
+**What stays in Iraq?** Of $10.79bn in 2050 AI and robotics purchases, **$9.33bn** goes to Iraqi supply, equivalent to **12.13 trillion IQD** at the accounting rate. The remaining **$1.46bn** requires FX. Support adds $0.42bn of imports. Under a chip and software disruption, annual purchases per person fall to $31,830 with Iraqi control and $15,708 without it. The model assumes Iraq acquires software rights and skills, with continuing reliance on specialist parts.
+
+**Which limits mattered?** Raising the automation allocation from 45% to 65% of eligible expansion funds barely changes purchases. Removing the option to reassign paid hours cuts care delivery to 12.7%. Even the earlier technology case leaves over a third of care orders unfilled. Opening full tenders immediately cuts paid work from 8.72m to 1.18m full-time equivalents between 2027 and 2028. With an eight-year rollout, paid work is 8.73m in 2028 and 2.20m by 2032. The transition still requires evidence on installation, training and acceptance.
+
+[36 policy comparisons](docs/data/iraq-guardrails.csv) · [Yearly technology, service, FX and household accounts](docs/data/iraq-human-development.csv) · [Twelve task ledgers](docs/data/iraq-technology.csv) · [HDI calculations and delivery plan](docs/iraq-human-development.md)
+
+### Family income from Iraqi production
+
+A household can place an order even if nobody has a paid job. Ordinary purchases and contracted services already use part of Iraqi production. The issuer pays for the basic basket against matching deliveries. After remaining investment, public work and supplier commitments clear, it checks the same ten categories again. It settles prior unpaid claims with their original recipients first. Only then can additional orders receive an equal amount per resident. A shortfall on those voluntary orders creates no debt.
+
+**In the earlier family income experiment the basic basket falls short every month in 2027–31.** [Basket first](docs/iraq-calibration.md) subsequently changed the order of payment. In the earlier experiment, current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
+
+![Monthly purchasing power for four residents through 2050, including early unfilled basic orders and later extra deliveries](docs/diagrams/iraq-family-income.svg)
+
+The first two IQD columns are monthly per resident at the retail quote. Real IQD for four uses each month's opening-price equivalent and excludes old claims. Annual purchases include all income sources. Dollar amounts use constant 2024 prices. Outstanding IQD is the closing stock of new money.
+
+<!-- begin family-income -->
+
+| 2050 scenario | Basic IQD | Extra IQD | Real IQD for four | Purchases per person $ | Non-crude exports $bn | Outstanding IQD tn |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Competitive investment | 225,113 | 0 | 900,453 | 20,954 | 1,636 | 151 |
+| Export change only | 225,128 | 0 | 900,512 | 21,337 | 1,752 | 92 |
+| Old claims only | 225,128 | 0 | 900,513 | 21,358 | 1,748 | 96 |
+| Half demand | 258,160 | 718,139 | 3,364,101 | 26,364 | 1,698 | 421 |
+| No optional retooling | 280,503 | 1,163,899 | 4,550,024 | 28,651 | 1,670 | 516 |
+| Family orders | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 533 |
+| No family redemption | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 3,510 |
+| Without extra withdrawals | 237,031 | 1,066,618 | 4,929,074 | 25,545 | 1,676 | 2,167 |
+| Quarter of spare supply ready | 244,772 | 0 | 893,619 | 23,535 | 1,767 | 39 |
+
+<!-- end family-income -->
+
+**Investment and exports.** Of 17 export investment offers between 18% and 26%, 11 preserved the competitive case’s 2050 non-crude exports, repaid the equipment loans, cleared old claims and closed the modelled housing gap by 2050. The **21% offer** yielded the highest cumulative real purchases per resident among those 11. At that same offer, adding the family scheme raises 2050 purchases by **38.1%** and reduces non-crude exports by **$95bn** compared with changing investment alone.
+
+**What changes on the factory floor.** After funding essential shortages and existing commitments, the model redirects **$474bn** of already paid equipment over 2044–49 to categories where families could not get what they ordered. This changes next year’s supply mix. At the same 21% offer it cuts the 2050 shortfall on eligible extra orders from **$114bn to $37bn** and adds **$823** in annual purchases per resident. Non-crude exports fall by $13bn against the same scheme without this adjustment.
+
+**Early shortages.** Food, housing services and repairs, and domestic transport account for $128bn of the first five years’ $217bn shortfall at opening prices. [Giving households first call on all discretionary expansion before the first factory opens](docs/iraq-family-income.md#why-the-first-five-years-are-different) improves 2027 but leaves families owed 391 trillion IQD by the end of 2031.
+
+**What could go wrong.** Households request extra deliveries equal to the previous year’s growth in ordinary Iraqi purchases per resident relative to 2027. Real demand is unknown. When only a quarter of spare capacity is ready, the model still owes families **383 trillion IQD** in 2050 and pays no optional credit. Without additional supplier returns to the issuer, outstanding digital IQD rises from **533 trillion to 3,510 trillion**. The simulation cannot establish price stability.
+
+[Settlement rules and review](docs/iraq-family-income.md) · [32 scenarios by year](docs/data/iraq-family-income.csv) · [Annual equipment by household category](docs/data/iraq-family-tooling.csv) · [Monthly group statements](docs/data/iraq-family-wallets.csv) · [Reproduce the comparison](scripts/family_income.py)
+
+[Back to the guide](#reading-guide)
 
 ## Industrialisation and tertiary industry
 
-**The simulation pays for $611.08bn of capital in 2027–31.** Factory orders, tooling and upgrades account for $276.43bn. [Transport, power and water](#roads-rail-solar-and-desalination) receive $140.66bn, including $90.67bn for utility-scale solar, storage and grid connections. Replacing worn productive assets takes $111.35bn.
+**The budgets in this section use Shared prosperity** unless a comparison names another case. This earlier design brings factory orders forward, shares 14% of eligible producer earnings with residents and funds nature, science, technology and culture. For the opening scenario, see the [Open Iraq investment and financing schedule](national/GATEWAY.md#annual-budget-and-foreign-cash).
+
+[Front-loading the transition](#front-loading-the-transition) · [Where Iraq can compete](#where-iraq-can-compete) · [Iraqi products and visitor routes](#iraqi-products-and-visitor-routes) · [2027–2050 investment calendar](#annual-investment-plan) · [Can the plan pay its way?](#can-the-plan-pay-its-way)
+
+**Iraqi suppliers are the default for new machinery orders.** The national simulation combines domestic manufacturing, automation and early foreign credit. Existing launch contracts still buy equipment abroad. As Iraqi factories build up their skills and tooling, they take on more of the next orders.
+
+**Shared prosperity pays for $611.08bn of capital in 2027–31.** Factory orders, tooling and upgrades account for $276.43bn. [Transport, power and water](#roads-rail-solar-and-desalination) receive $140.66bn, including $90.67bn for utility-scale solar, storage and grid connections. Replacing worn productive assets takes $111.35bn.
 
 <!-- begin national-scale -->
 
@@ -1427,11 +1610,55 @@ A family orders food from an Iraqi kitchen. The family can pay for an additional
 
 **How to read the figures.** Each row counts a different set of national invoices at 2024 prices. For 2027–31 the model pays **300.18tn digital IQD** for Iraqi work and **$380.17bn FX** for imports. Converting the IQD at 1,300 per dollar and adding the FX gives the five-year total. The FX already includes **$39.91bn of [loan draws](#loan-repayments-and-cash-after-debt)**. The opening year sits inside the five years, and both sit inside the full period. [Download all 24 years by purpose, component, currency and loan funding](docs/data/iraq-capital.csv).
 
+### Industrial and service budgets
+
+These budgets follow the [Shared prosperity investment plan](#annual-investment-plan). For Basket first, use the [annual sector invoices](docs/data/iraq-sector-invoices.csv). In 2027, investment requires **39.25tn digital IQD locally and $67.16bn abroad**. Within that, the ten launch packages use 10.50tn IQD and $45.75bn abroad. The [full delivery guide](docs/iraq-industrial-plan.md) connects the first 90 days of procurement to individual orders, acceptance tests and operating costs.
+
+<details>
+<summary><strong>Local digital IQD and imported requirements by year, 2027–2050</strong></summary>
+
+IQD columns are trillions of digital IQD for domestic invoices. FX columns are billions of dollars paid abroad. Both use 2024 prices. The launch contracts are **within** capital. Public spending includes service contracts, payroll and the four producer-funded public programmes. Technology upkeep covers operating grid and automation equipment. Local invoices are separate from newly issued resident credits.
+
+<!-- begin industrial-plan -->
+
+| Year | Capital IQD | Capital FX | Launch IQD | Launch FX | Public IQD | Public FX | Upkeep IQD | Upkeep FX |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 39.25 | 67.16 | 10.50 | 45.75 | 74.41 | 2.33 | 0 | 0 |
+| 2028 | 45.43 | 72.39 | 10.89 | 47.47 | 77.56 | 2.37 | 0.20 | 0.11 |
+| 2029 | 54.48 | 73.82 | 9.75 | 42.50 | 78.05 | 2.40 | 0.90 | 0.31 |
+| 2030 | 64.79 | 75.66 | 8.58 | 37.40 | 78.53 | 2.44 | 1.19 | 0.39 |
+| 2031 | 96.24 | 91.14 | 7.41 | 32.30 | 79.26 | 2.48 | 1.66 | 0.52 |
+| 2032 | 155.79 | 82.19 | 0 | 0 | 79.91 | 2.52 | 2.35 | 0.69 |
+| 2033 | 218.87 | 63.63 | 0 | 0 | 80.55 | 2.56 | 2.58 | 0.76 |
+| 2034 | 253.52 | 65.96 | 0 | 0 | 81.17 | 2.59 | 2.71 | 0.81 |
+| 2035 | 311.03 | 52.03 | 0 | 0 | 81.82 | 2.63 | 2.83 | 0.86 |
+| 2036 | 377.68 | 37.08 | 0 | 0 | 82.84 | 3.11 | 2.95 | 0.91 |
+| 2037 | 429.77 | 28.99 | 0 | 0 | 93.88 | 19.48 | 3.08 | 0.96 |
+| 2038 | 474.05 | 28.51 | 0 | 0 | 112.49 | 47.88 | 3.19 | 1.00 |
+| 2039 | 526.39 | 31.31 | 0 | 0 | 136.84 | 85.09 | 3.32 | 1.05 |
+| 2040 | 577.28 | 34.01 | 0 | 0 | 172.91 | 140.81 | 3.46 | 1.11 |
+| 2041 | 639.67 | 37.36 | 0 | 0 | 218.88 | 211.80 | 3.60 | 1.17 |
+| 2042 | 713.07 | 41.34 | 0 | 0 | 253.35 | 264.62 | 3.76 | 1.24 |
+| 2043 | 795.77 | 45.85 | 0 | 0 | 281.02 | 306.65 | 3.92 | 1.31 |
+| 2044 | 868.15 | 49.72 | 0 | 0 | 311.73 | 353.68 | 4.09 | 1.38 |
+| 2045 | 941.38 | 53.62 | 0 | 0 | 345.75 | 405.88 | 4.22 | 1.44 |
+| 2046 | 1,018.28 | 57.83 | 0 | 0 | 381.66 | 461.03 | 4.35 | 1.50 |
+| 2047 | 1,100.71 | 62.30 | 0 | 0 | 361.29 | 428.19 | 4.48 | 1.55 |
+| 2048 | 1,191.61 | 67.24 | 0 | 0 | 393.23 | 476.97 | 4.58 | 1.59 |
+| 2049 | 1,288.84 | 72.61 | 0 | 0 | 428.16 | 530.33 | 4.71 | 1.64 |
+| 2050 | 1,393.44 | 78.45 | 0 | 0 | 465.66 | 587.64 | 4.84 | 1.70 |
+
+<!-- end industrial-plan -->
+
+</details>
+
+[All annual budgets](docs/data/iraq-programme.csv) · [Project invoices](docs/data/iraq-invoices.csv) · [Factory orders](docs/data/iraq-industrial-orders.csv) · [Service quantities and costs](docs/data/iraq-service-orders.csv) · [Local enterprises](docs/data/iraq-local-markets.csv) · [Export receipts and inputs](docs/data/iraq-export-orders.csv)
+
 ### Front-loading the transition
 
-**Can Iraq open more factories sooner without making families wait for essentials?** The earlier schedule puts **$180.99bn of launch factories into service by 2031** against $159.67bn on the current dates. These values measure the cost of opened plants. The additional output still needs workers or working machines, power, materials and customers.
+**Can Iraq open more factories sooner without making families wait for essentials?** Bringing orders forward puts **$180.99bn of launch factories into service by 2031** against $159.67bn on the original Shared prosperity schedule. These values measure the cost of opened plants. The additional output still needs workers or working machines, power, materials and customers.
 
-The [alternative schedule](national/iraq/life/front_load.json) moves $20.5bn of the same $250bn in factory bids from 2030–31 into 2028–29. It brings forward roads, freight connections, cold storage, digital infrastructure and automation. It also lets manufacturers compete for a first share of the export budget. Public services, housing, upkeep, domestic suppliers and the remaining export bids still compete for resources. The current plan remains the reference for the rest of this page.
+The [alternative schedule](national/iraq/life/front_load.json) moves $20.5bn of the same $250bn in factory bids from 2030–31 into 2028–29. It brings forward roads, freight connections, cold storage, digital infrastructure and automation. It also lets manufacturers compete for a first share of the export budget. Public services, housing, upkeep, domestic suppliers and the remaining export bids still compete for resources. In these tables, “Current” means the original Shared prosperity schedule. “Earlier” and “Front-loaded” refer to moving investment forward.
 
 ![First five years of investment and household living costs covered under the current, earlier and household priority schedules](docs/diagrams/iraq-investment-timing.svg)
 
@@ -1442,6 +1669,9 @@ The [alternative schedule](national/iraq/life/front_load.json) moves $20.5bn of 
 #### Where the earlier money goes
 
 The earlier plan raises paid investment by **$40.06bn** over five years. The additional orders depend on actual sales, available crews, domestic capacity and FX. Changing dates alone does not guarantee those funds. Each change below uses unrounded accounts.
+
+<details>
+<summary><strong>Where earlier investment goes, by sector, digital IQD and FX</strong></summary>
 
 <!-- begin earlier-capital -->
 
@@ -1460,6 +1690,8 @@ The earlier plan raises paid investment by **$40.06bn** over five years. The add
 
 <!-- end earlier-capital -->
 
+</details>
+
 **What does that buy?** By 2031 the earlier plan opens about 2,567 km of roads and 65 km of rail against 2,280 km and 48 km. In 2031 new export businesses collect $2.71bn for goods and $7.68bn for services. In 2050 those receipts reach $8.37bn and $848.05bn respectively. The export business still depends heavily on services.
 
 **Automation is the largest uncertainty.** Task equipment orders rise from $3.51bn to $6.01bn in 2027. The optimistic technology profile then saves 88.06% of conventional hours in 2028 after review, rework and support. The slower profile saves 23.36%. Under slower automation, earlier investment leaves 2050 purchases almost unchanged at $7,816 versus $7,824 per resident. Even the optimistic case requires 8.77 billion hours in 2050 against 8.51 billion on the current schedule because the economy produces more. Hours saved on a given workload and the total work society needs are different measures.
@@ -1469,6 +1701,9 @@ The earlier plan raises paid investment by **$40.06bn** over five years. The add
 The same **$100bn equipment facility** draws earlier when available cash falls below ten months of protected import bills instead of six. The early plan draws **$72.43bn**, pays **$15.94bn** in interest and finishes repaying principal in 2040. Draws are inside the import bill. They cannot finance resident digital IQD. The [annual schedule](docs/iraq-industrial-plan.md#earlier-schedule-in-the-accounts) shows Iraqi work, capital imports, draws, interest, repayments and cash after debt service.
 
 **More cash also brings more debt.** At the end of 2031, foreign cash less equipment loan principal falls from −$16.57bn to −$34.49bn. The earlier schedule has $28.08bn of cash and $62.57bn of principal outstanding. [Monthly FX statements](docs/data/iraq-early-fx-monthly.csv) · [Monthly domestic statements](docs/data/iraq-early-domestic-monthly.csv)
+
+<details>
+<summary><strong>Compare 24 construction schedules and stress tests, including FX and household purchases</strong></summary>
 
 Amounts below use **billions of 2024 dollars** except the last two columns, which measure annual household purchases in dollars per person. Loans, interest, unfilled import orders and the lowest month-end cash balance cover 2027–50. The first two columns of figures cover 2027–31. The oil test cuts prices by 20% from 2030. The combined test also halves potential buyers, delays factories, domestic works and export projects two years, uses slower automation and raises loan interest to 9%.
 
@@ -1503,13 +1738,18 @@ Amounts below use **billions of 2024 dollars** except the last two columns, whic
 
 <!-- end investment-timing -->
 
-The combined test leaves **$73.45bn of import orders unfilled** on the earlier schedule. Household priority reduces this to $71.07bn, but under the same stress, 2031 purchases fall to $3,497 per person against $3,739 on the current schedule. A late factory keeps the higher priority in force longer, leaving less money for construction. Before expanding, verify site readiness, connection dates, machine reliability, import quotations, signed credit terms and repeat orders. The simulation tests proposed schedules. It cannot establish that these delivery rates or loan terms are available in Iraq.
+</details>
+
+Combining lower oil prices, fewer buyers, delayed projects, slower automation and costlier credit leaves **$73.45bn of import orders unfilled** on the earlier schedule. Household priority reduces this to $71.07bn, but under the same stress, 2031 purchases fall to $3,497 per person against $3,739 on the current schedule. A late factory keeps the higher priority in force longer, leaving less money for construction. Before expanding, verify site readiness, connection dates, machine reliability, import quotations, signed credit terms and repeat orders. The simulation tests proposed schedules. It cannot establish that these delivery rates or loan terms are available in Iraq.
 
 [All 24 schedules and stress tests](docs/data/iraq-timing.csv) · [Earlier capital by component](docs/data/iraq-early-capital.csv) · [Earlier factory packages](docs/data/iraq-early-orders.csv) · [Earlier invoices including services and upkeep](docs/data/iraq-early-invoices.csv) · [Procurement decisions and assumptions](docs/iraq-industrial-plan.md#bringing-investment-forward)
 
 ### What earlier construction changes
 
 **Shared prosperity schedules roads, rail, transit, sanitation and factory connections alongside new grid work.** Previously, the model spent what was left after grid orders. That left no new road or rail orders in 2028. The revised schedule buys $1.14bn of road and rail work in 2027 and $1.38bn in 2028. The first road sections open in 2029 and the first rail sections in 2031.
+
+<details>
+<summary><strong>Compare road, rail, power and housing outcomes under alternative construction schedules</strong></summary>
 
 The grid column measures added capacity in service. The housing gap counts households without adequate homes, in millions. The last three columns show the lowest month-end foreign cash balance, cumulative unfilled imports and annual household purchases in 2050. The oil test cuts the price by 20% from 2030. [Compare all five runs year by year](docs/data/iraq-infrastructure.csv).
 
@@ -1524,6 +1764,8 @@ The grid column measures added capacity in service. The housing gap counts house
 | Lower oil price | 22.53 | 47.84 | 3.56 | 0.17 | 32.08 | 13,709 |
 
 <!-- end construction-cases -->
+
+</details>
 
 **The trade-off matters.** Compared with the earlier allocation, Shared prosperity puts $19.76bn more into roads and rail over five years. New grid capacity comes online more slowly and more households lack adequate housing in 2031. By 2050 annual purchases per resident are $1,605 lower. Earlier connections need to reduce real costs or open new markets to justify that difference. The simulation assigns no extra export sales merely because a route opens.
 
@@ -1773,6 +2015,9 @@ The food column pays for ordinary line upgrades alongside the separate launch fa
 
 The opening estimate uses 20,000 crew hours per $1m of civil work before automation savings. This is an illustrative staffing assumption. [Doubling the hours](#what-earlier-construction-changes) reduces first-period road and rail orders to $19.24bn. The delays test adds two years to domestic projects. The [annual comparison](docs/data/iraq-infrastructure.csv) separates orders, openings and hours. [How the model schedules projects and where the assumptions need testing](docs/iraq-industrial-plan.md#scheduling-infrastructure).
 
+<details>
+<summary><strong>Annual construction payments with the full launch and with pilot projects only</strong></summary>
+
 <!-- begin works-ramp -->
 
 | Year | Full launch · construction $bn | Of which roads and rail $m | Pilots only · construction $bn | Of which roads and rail $m |
@@ -1786,6 +2031,8 @@ The opening estimate uses 20,000 crew hours per $1m of civil work before automat
 <!-- end works-ramp -->
 
 Both runs use the full pool of potential foreign buyers. Construction includes housing, public buildings, venues and civil works. Roads and rail are part of that figure. The grid and local energy and water projects have separate invoices.
+
+</details>
 
 **Power and water.** In the [Basket first national plan](#how-much-solar-and-water-capacity-would-iraq-buy), 2028 payments reach **$1,190.45m for distributed solar**, **$33.35m for coastal desalination** and **$58.77m for leaks and reuse**. The [utility-scale grid package](national/adaptive/ENERGY.md) has its own invoices. The older Shared prosperity regional comparison below assigns Nineveh about 7.72% of its $245.05m national solar invoice and the Basra coast all of its $50.70m desalination invoice.
 
@@ -1848,6 +2095,8 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 
 ### Where Iraq can compete
 
+The [competitiveness test](docs/iraq-competitive-investment.md) requires new export lines to match a foreign rival’s delivered cost. For domestic supply, Iraq can accept up to **20% more for tooling** when an Iraqi customer has an order. In this scenario the extra flexibility raises the 2050 Iraqi share of ordinary machinery purchases from **67.17% to 92.94%**. The national reference accounts remain available for comparison.
+
 **Two decisions for every proposed supplier.** New export capacity must have potential customers, compete on delivered cost when it opens and offer positive net foreign earnings after inputs, distribution and a renewal provision. Domestic tenders compare the installed cost of tools for equivalent output. The tested allowance pays for extra tooling from the same investment budget. It gives foreign buyers no discount and changes no household entitlement.
 
 | Opportunity | Investment to test | Evidence before expanding |
@@ -1889,11 +2138,16 @@ Each pair shows **$m / physical equivalent**. Road kilometres are starts due two
 
 ### Iraqi products and visitor routes
 
+The [visitor and export programme](docs/iraq-visitor-economy.md) tests food, fashion, heritage, digital products and nine ways to visit Iraq. With earlier investment, the gradual programme reaches **11.65 million trips and $8.98bn in travel sales in 2050**. Most of the improvement in household purchases comes from opening up investment across the export economy. A larger tourism build brings visitors sooner but displaces other exports.
+
 **Sell Iraqi products abroad and give people more reasons to visit.** A Mosul designer can take sample orders from retailers, host visitors in a working studio and sell garments abroad. A museum can commission a digital exhibition and license it to schools. A date processor can supply Iraqi cafés and sell ingredients to overseas bakeries. The [operating plan](docs/iraq-visitor-economy.md) describes ten export markets, the buyers to approach and how to verify reorders.
 
 The nine itineraries cover pilgrimage, archaeology, architecture and crafts, food and fashion, marsh ecology, family holidays in the mountains, diaspora visits, live events and business or study. Visitors need rooms, reliable transfers, water, power, waste services, accessible sites, guides and reservations. The model pays for these before selling a stay. It reserves peak access for residents, limits bookings by destination and counts a package with included tickets as one FX receipt.
 
 ![Annual trips on the new visitor routes and household purchases per person under seven export policies in 2050](docs/diagrams/iraq-visitor-economy.svg)
+
+<details>
+<summary><strong>Compare investment calendars, visitor numbers and sales by strategy</strong></summary>
 
 **Read the comparison.** Export capital covers all exporters over 2027–35. Other columns show 2050. Values are billions of constant 2024 dollars unless marked. Trips count only the new non-resident itineraries. The original investment ranking funds no rooms on those routes. Existing visitors, medical travel and other programme stays remain separate. Product sales cover ten entire categories, including food, fashion, books, music, screen productions and games. Selected net FX includes travel and deducts foreign operating inputs and selling costs. Capital imports and domestic bills still have to be paid.
 
@@ -1918,6 +2172,8 @@ The nine itineraries cover pilgrimage, archaeology, architecture and crafts, foo
 | Current investment | Routes and products | 122.76 | 12.36 | 497.65 | 445.29 | 1,608.36 | 5,016 | 20,760 |
 
 <!-- end visitor-strategies -->
+
+</details>
 
 **Start with distribution and a gradual build.** Test overseas distribution alongside the first visitor facilities. The wider budget offers exporters at least 18% of remaining expansion funds, retaining the earlier calendar’s 35% through 2031. On that calendar, giving travel a first offer of 2% and the ten products 5% of export funds left after the manufacturing offer produces **$21,301** in annual household purchases per person. That is **$71 more** than the wider budget alone and **$112 less** than distribution alone. The gradual programme adds **10.57 million annual trips** compared with distribution alone. The domestic payment rule stays the same.
 
@@ -2090,10 +2346,13 @@ All columns use **$bn** except household spending in **bn IQD**. Public contract
 
 The accounts show what could fit under the assumed costs and demand. They cannot establish enough buyers, trained crews, reliable utilities or a return on each bid. Publish quarterly results against local alternatives, revise failed orders and rerun the national accounts before scaling. [All four runs by year](docs/data/iraq-rollout-tests.csv) · [National industrial priorities in Iraq's development plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=61)
 
+[Back to the guide](#reading-guide)
 
 ## What changes for residents?
 
-**This section replays the earlier Shared prosperity case.** See [the current Basket first accounts](docs/iraq-calibration.md) for the reference figures.
+**Shared prosperity household accounts.** These figures use the same industrial budget as the preceding investment tables. [Compare annual payments and purchases](#the-choices-year-by-year). For the default national reader, see the [Basket first accounts](docs/iraq-calibration.md).
+
+**What if Iraqi households could spend more of what the new industries earn?** [A staged increase from 14% to 35%](#how-higher-payments-reach-iraqi-businesses) lifts simulated 2050 household purchases from **$14,063 to $17,711 per person**. Iraqi firms receive an extra **$230bn in domestic household orders** that year. The same run allows [Iraqi firms to invest abroad](#when-can-iraqi-firms-invest-abroad) from 2041 and leaves **$263bn less for public programmes** in 2050. These results depend heavily on withdrawals from savings.
 
 The population in this illustration grows from 47.8 million in 2026 to 64.5 million in 2050 even as births fall 1% a year. Dollar amounts use **constant 2024 US dollars**. The full study also shows constant 2026 dollars or prices rising at an assumed 4% a year. Changing the display leaves real purchases unchanged. These are scenarios, and the most ambitious ones depend on unproven rates of productivity growth and overseas sales.
 
@@ -2162,6 +2421,9 @@ The table shows **2050 annual household purchases per person in dollars** and **
 
 #### Where to look for new customers
 
+<details>
+<summary><strong>Which household purchases increase as the resident share rises?</strong></summary>
+
 The staged case below includes repeat visits and a 6% cash return on mature overseas stakes. The figures are **$bn of household purchases**, including imported products within each category. Existing spending patterns and assumed changes in the household basket allocate most of these amounts. Use them to decide which markets to test. A local business still needs evidence of paying customers.
 
 <!-- begin demand-sectors -->
@@ -2176,6 +2438,8 @@ The staged case below includes repeat visits and a 6% cash return on mature over
 | Culture, outings, sport and eating out | 40.22 | 106.17 | 300.63 | 396.39 | 95.76 |
 
 <!-- end demand-sectors -->
+
+</details>
 
 * **Food and clothing.** Basra processors and Mosul garment workshops could offer smaller, more frequent deliveries to Iraqi shops. Compare reorders, returns, spoilage and margins after imported inputs before financing a second shift.
 * **Care, mobility and digital services.** Test longer childcare hours near workshops, feeder buses to shifts and paid Iraqi hosting for local merchants. Count filled places, paid rides and renewed subscriptions. Commission more capacity where customers return and queues persist.
@@ -2259,6 +2523,9 @@ Over 2027–2050 the model buys **$6.48tn of public services** under these four 
 
 ### The choices year by year
 
+<details>
+<summary><strong>Household purchases, profit shares, public programmes and foreign cash, 2027–2050</strong></summary>
+
 The first four figures are **annual household purchases per person in dollars**. The first two show the earlier plan, first under its original rules and then with the same withdrawals as Shared prosperity. The next two compare the 14% and 25% payments. **Cash paid** covers all resident profit distributions per person in the 14% plan. It excludes wages, withdrawals and delivery credits. The remaining columns show **billions of dollars** in the 14% plan. Only foreign cash is a year-end balance.
 
 [Annual accounts for all five choices](docs/data/iraq-shared-prosperity.csv) · [How the industrial orders are funded](#industrial-and-service-budgets) · [How much foreign currency remains](#annual-fx-cash-flow)
@@ -2294,129 +2561,7 @@ The first four figures are **annual household purchases per person in dollars**.
 
 <!-- end shared -->
 
-## Covering the basket from January 2027
-
-In Plan 054, households try to buy necessities from their wallets before Iraq checks whether it can guarantee those same necessities independently of employment. **Basket first** reserves the matching Iraqi goods and services first. A resident pays from their wallet only for the uncovered balance and other purchases. Every new digital IQD still requires a delivery. The model credits no imports.
-
-![Basic coverage reaches 100% in 2027. Compared with Plan 054, real purchases rise in 2027 and 2028 and fall in 2029 and 2030.](docs/diagrams/transition-income.svg)
-
-| Measure | Plan 054 | Basket first |
-| --- | ---: | ---: |
-| Months short of the basic entitlement, 2027–2050 | 48 | 0 |
-| Peak unpaid basic claims, trillion IQD | 251.44 | 0 |
-| Average annual household purchases per person, 2027–2030 | $3,154 | $3,132 |
-| Unfilled ordinary wallet orders, 2027–2030 | $0 | $15.95bn |
-| Investment, 2027–2030 | $513.08bn | $570.38bn |
-| Lowest month-end foreign cash balance | $14.67bn | $18.78bn |
-| Real GDP in 2050 | $8.63tn | $13.34tn |
-| Annual household purchases per person in 2050 | $53,234 | $80,135 |
-| Paid hours per adult in 2050 | 97.6 | 134.7 |
-| Conditional HDI using a care target of 18% of need in 2050 | 0.8553 | 0.8579 |
-
-**What closes the gap?** Priority alone leaves two short months. Letting firms settle payroll against verified receipts and passing collected oil revenue to the Treasury in the same month closes both at the original budget. In Plan 054 wages and savings already covered modelled necessities. The change removes households’ dependence on that income for the basket.
-
-**What pays for growth?** The comparison raises the investment offer from 48% to 52% and assumes that importers can source 85% of displaced ordinary orders abroad. The equipment loan facility rises from $100bn to $150bn. Iraq draws $150bn for industrial machinery, repays principal by 2040 and pays $32.81bn in interest. Household imports still require separate foreign cash. The original two-year construction period applies.
-
-**Where it can fail.** With only 20% of conventional private hours available from 2027, the model fails to cover the basket in all 288 months. With faster automation, 2030 is the earliest tested start that covers every month. Foreign cash falls to $8.15bn. The [2034 trial](docs/data/transition-hours-2034.json) keeps $18.78bn available at the low point and delivers **$55,119 of annual purchases per person on 92.8 paid hours per adult** in 2050. Slower automation, limited overseas demand and lower willingness to spend all change the results materially.
-
-[Read the transition analysis](docs/transition-income.md) · [Compare budgets and shocks](docs/data/transition-income.csv) · [Annual flows](docs/data/transition-income-years.csv) · [Private hours and automation](docs/data/transition-hours.csv) · [Replay inputs](docs/data/transition-terms.json)
-
-## Which plan improves everyday life?
-
-**Plan 054** phases in a 48% investment offer, keeps the domestic tooling allocation after 2035, sets the export investment floor at 15% after the early programme and offers up to 60% of the service budget for care. Iraqi suppliers can bid for additional materials. Public employers can offer paid shifts when volunteers are unavailable. The simulation charges the actual labour, materials and foreign inputs each month. The [previous technology plan](#iraqi-ai-robotics-and-human-development) remains available.
-
-<!-- begin wellbeing -->
-
-| 2050 case | GDP $bn | Purchases per person $ | Conditional HDI | Care needs met % | Learning h | Culture h | Paid + volunteer h | Minimum FX $bn |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Previous technology plan | 8,184 | 45,927 | 0.820 | 8.1 | 3.13 | 4.77 | 99.8 | 14.47 |
-| Service contracts at cost | 8,107 | 45,499 | 0.850 | 13.9 | 5.03 | 8.08 | 132.8 | 31.40 |
-| Plan 052 | 8,625 | 53,232 | 0.851 | 13.9 | 5.03 | 8.08 | 136.1 | 14.56 |
-| Plan 054 | 8,626 | 53,234 | 0.855 | 16.9 | 4.18 | 6.59 | 137.6 | 14.67 |
-| After ramp 80-15-60 | 25,359 | 112,772 | 0.855 | 16.9 | 4.18 | 6.58 | 274.4 | 2.87 |
-| After ramp 100-15-60 | 21,064 | 83,676 | 0.855 | 16.9 | 4.17 | 6.57 | 327.6 | 2.62 |
-| 054 · Slower automation | 3,870 | 21,612 | 0.855 | 16.4 | 4.06 | 6.34 | 354.6 | 11.78 |
-
-<!-- end wellbeing -->
-
-The hour columns are annual averages per adult. Learning and culture count equivalent contact hours. Recorded work combines paid hours and voluntary public shifts. The FX column gives the lowest monthly balance over the entire transition. The two “After ramp” cases raise the investment offer after 2032 to 80% or 100%, with the same 15% export floor and 60% care allocation. In these experiments the larger offer leaves families with less to spend.
-
-**The denominator matters.** The previous plan fulfilled 64.8% of funded care orders but met only 8.1% of estimated care needs. Plan 054 fulfils the funded orders, meeting 16.9% of all estimated needs. The table uses an HDI sensitivity that measures care against the full public goal of 18% of estimated need. Its health and education responses are assumptions.
-
-**Four plans meet the comparison criteria.** Plan 052 delivers more learning and culture. Plan 054 delivers more care and a higher conditional HDI. Both leave 48 early months of basic payment shortfalls. The [World Happiness Report](https://files.worldhappiness.report/WHR26_Statistical_Appendix.pdf#page=28) puts Iraq’s 2023–2025 life evaluation at 5.212 out of 10. Only new surveys can tell us whether people actually feel better off.
-
-[Explore the budgets](docs/iraq-wellbeing.html) · [All comparisons](docs/data/iraq-wellbeing.csv) · [Annual records](docs/data/iraq-wellbeing-years.csv) · [Unfunded commitments](docs/data/iraq-wellbeing-infeasible.csv) · [Decisions and limitations](docs/iraq-wellbeing.md)
-
-## Iraqi AI, robotics and human development
-
-**Can Iraq gain time as well as income?** The earlier technology plan pays Iraqi teams to design, integrate and maintain equipment, brings forward school and clinic bids and lets public employers offer some saved hours to care and learning. Every order still competes for crews, power, available parts and funding. The [review of the assumptions](docs/iraq-human-development.md) explains which limits changed and where rapid deployment could fail.
-
-![Conditional HDI with income growth alone, half the assumed social improvements and the full assumed response](docs/diagrams/iraq-human-development.svg)
-
-[UNDP reports Iraq’s 2025 HDI at 0.696](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf#page=3). The scenarios below use the same population path and constant 2024 dollars. Paid work is measured in full-time equivalents of 1,600 hours each. Care delivery weights orders by the time they would take without automation. The rows vary several assumptions relative to the earlier family plan. The individual tests change one policy or set of settings relative to the earlier technology plan.
-
-<!-- begin human-development -->
-
-| 2050 sensitivity | Conditional HDI | Purchases per person $ | Paid work, m FTE | Care delivered % | GDP $bn | Exports excluding crude $bn |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Earlier family plan | 0.807 | 29,474 | 8.38 | 54.7 | 5,500 | 1,657 |
-| Iraqi technology and services | 0.824 | 45,927 | 2.38 | 64.8 | 8,184 | 2,205 |
-| Slower automation | 0.825 | 22,563 | 9.60 | 66.5 | 4,152 | 1,046 |
-| Four-year rollout | 0.824 | 45,729 | 2.37 | 64.8 | 8,152 | 2,197 |
-| Immediate rollout | 0.823 | 45,440 | 2.36 | 64.8 | 8,097 | 2,180 |
-| Half of equipment gap tendered | 0.824 | 44,042 | 8.50 | 65.2 | 7,830 | 2,089 |
-| Quarter of equipment gap tendered | 0.824 | 22,668 | 9.50 | 66.1 | 3,762 | 856 |
-| No extension of eligible work | 0.824 | 46,047 | 8.16 | 65.2 | 8,211 | 2,214 |
-| No public redeployment | 0.793 | 46,318 | 1.80 | 12.7 | 8,252 | 2,222 |
-| Existing investment settings | 0.823 | 32,662 | 2.74 | 64.8 | 6,085 | 1,841 |
-| Higher investment offer | 0.824 | 56,795 | 2.88 | 64.8 | 10,350 | 2,463 |
-| Chips and software shock | 0.824 | 31,830 | 8.87 | 65.6 | 5,388 | 1,316 |
-
-<!-- end human-development -->
-
-**What reaches families?** In the earlier technology plan, basic orders fall short in 48 months. Current claims clear from 2031 and the backlog clears in 2040. In 2050, four residents at the national average receive **7.87 million IQD per month at opening prices** for basic and additional purchases. The additional amount depends on deliveries. A separate variable return comes from already paid local support contracts.
-
-**What stays in Iraq?** Of $10.79bn in 2050 AI and robotics purchases, **$9.33bn** goes to Iraqi supply, equivalent to **12.13 trillion IQD** at the accounting rate. The remaining **$1.46bn** requires FX. Support adds $0.42bn of imports. Under a chip and software disruption, annual purchases per person fall to $31,830 with Iraqi control and $15,708 without it. The model assumes Iraq acquires software rights and skills, with continuing reliance on specialist parts.
-
-**Which limits mattered?** Raising the automation allocation from 45% to 65% of eligible expansion funds barely changes purchases. Removing the option to reassign paid hours cuts care delivery to 12.7%. Even the earlier technology case leaves over a third of care orders unfilled. Opening full tenders immediately cuts paid work from 8.72m to 1.18m full-time equivalents between 2027 and 2028. With an eight-year rollout, paid work is 8.73m in 2028 and 2.20m by 2032. The transition still requires evidence on installation, training and acceptance.
-
-[36 policy comparisons](docs/data/iraq-guardrails.csv) · [Yearly technology, service, FX and household accounts](docs/data/iraq-human-development.csv) · [Twelve task ledgers](docs/data/iraq-technology.csv) · [HDI calculations and delivery plan](docs/iraq-human-development.md)
-
-## Family income from Iraqi production
-
-A household can place an order even if nobody has a paid job. Ordinary purchases and contracted services already use part of Iraqi production. The issuer pays for the basic basket against matching deliveries. After remaining investment, public work and supplier commitments clear, it checks the same ten categories again. It settles prior unpaid claims with their original recipients first. Only then can additional orders receive an equal amount per resident. A shortfall on those voluntary orders creates no debt.
-
-**In the earlier family income experiment the basic basket falls short every month in 2027–31.** [Basket first](docs/iraq-calibration.md) subsequently changed the order of payment. In the earlier experiment, current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
-
-![Monthly purchasing power for four residents through 2050, including early unfilled basic orders and later extra deliveries](docs/diagrams/iraq-family-income.svg)
-
-The first two IQD columns are monthly per resident at the retail quote. Real IQD for four uses each month's opening-price equivalent and excludes old claims. Annual purchases include all income sources. Dollar amounts use constant 2024 prices. Outstanding IQD is the closing stock of new money.
-
-<!-- begin family-income -->
-
-| 2050 scenario | Basic IQD | Extra IQD | Real IQD for four | Purchases per person $ | Non-crude exports $bn | Outstanding IQD tn |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Competitive investment | 225,113 | 0 | 900,453 | 20,954 | 1,636 | 151 |
-| Export change only | 225,128 | 0 | 900,512 | 21,337 | 1,752 | 92 |
-| Old claims only | 225,128 | 0 | 900,513 | 21,358 | 1,748 | 96 |
-| Half demand | 258,160 | 718,139 | 3,364,101 | 26,364 | 1,698 | 421 |
-| No optional retooling | 280,503 | 1,163,899 | 4,550,024 | 28,651 | 1,670 | 516 |
-| Family orders | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 533 |
-| No family redemption | 286,373 | 1,320,771 | 4,951,400 | 29,474 | 1,657 | 3,510 |
-| Without extra withdrawals | 237,031 | 1,066,618 | 4,929,074 | 25,545 | 1,676 | 2,167 |
-| Quarter of spare supply ready | 244,772 | 0 | 893,619 | 23,535 | 1,767 | 39 |
-
-<!-- end family-income -->
-
-**Investment and exports.** Of 17 export investment offers between 18% and 26%, 11 preserved the competitive case’s 2050 non-crude exports, repaid the equipment loans, cleared old claims and closed the modelled housing gap by 2050. The **21% offer** yielded the highest cumulative real purchases per resident among those 11. At that same offer, adding the family scheme raises 2050 purchases by **38.1%** and reduces non-crude exports by **$95bn** compared with changing investment alone.
-
-**What changes on the factory floor.** After funding essential shortages and existing commitments, the model redirects **$474bn** of already paid equipment over 2044–49 to categories where families could not get what they ordered. This changes next year’s supply mix. At the same 21% offer it cuts the 2050 shortfall on eligible extra orders from **$114bn to $37bn** and adds **$823** in annual purchases per resident. Non-crude exports fall by $13bn against the same scheme without this adjustment.
-
-**Early shortages.** Food, housing services and repairs, and domestic transport account for $128bn of the first five years’ $217bn shortfall at opening prices. [Giving households first call on all discretionary expansion before the first factory opens](docs/iraq-family-income.md#why-the-first-five-years-are-different) improves 2027 but leaves families owed 391 trillion IQD by the end of 2031.
-
-**What could go wrong.** Households request extra deliveries equal to the previous year’s growth in ordinary Iraqi purchases per resident relative to 2027. Real demand is unknown. When only a quarter of spare capacity is ready, the model still owes families **383 trillion IQD** in 2050 and pays no optional credit. Without additional supplier returns to the issuer, outstanding digital IQD rises from **533 trillion to 3,510 trillion**. The simulation cannot establish price stability.
-
-[Settlement rules and review](docs/iraq-family-income.md) · [32 scenarios by year](docs/data/iraq-family-income.csv) · [Annual equipment by household category](docs/data/iraq-family-tooling.csv) · [Monthly group statements](docs/data/iraq-family-wallets.csv) · [Reproduce the comparison](scripts/family_income.py)
+</details>
 
 ## Digital IQD for domestic purchases
 
@@ -2424,7 +2569,7 @@ A person can work, study, care for relatives, try a business or take time off. T
 
 **There is no ceiling on outstanding digital IQD in the main rule.** A new credit requires an additional domestic delivery that the household requested. A resold item, an imported finished product or a purchase already paid for cannot generate another credit. Unfilled orders help direct subsequent investment. The model estimates domestic supply in ten categories. Verifying the origin of an individual product, its imported content and proof of delivery would require supplier records beyond this simulation.
 
-**How ownership reaches residents.** The shared export portfolio distributes 75% of eligible returns attributable to residents, compared with 40% in the earlier plan. The calculation allows for operating costs, wages, renewal, taxes and cash on hand. The portfolio pays nothing in 2027 and $152.25bn in 2050. The separate producer payment starts in 2027 and reaches $70.21bn in 2050. Neither counts towards the guarantee. [Compare ownership rules](national/PROSPERITY.md).
+**How ownership reaches residents in Shared prosperity.** The export portfolio distributes 75% of eligible returns attributable to residents, compared with 40% in the earlier plan. The calculation allows for operating costs, wages, renewal, taxes and cash on hand. The portfolio pays nothing in 2027 and $152.25bn in 2050. The separate producer payment starts in 2027 and reaches $70.21bn in 2050. Neither counts towards the guarantee. [Compare ownership rules](national/PROSPERITY.md).
 
 ### One month in a household
 
@@ -2505,53 +2650,13 @@ That decline depends on public surpluses and suppliers returning a share of repe
 
 </details>
 
-## Industrial and service budgets
-
-These budgets follow the [Shared prosperity investment plan](#annual-investment-plan). For Basket first, use the [annual sector invoices](docs/data/iraq-sector-invoices.csv). In 2027, investment requires **39.25tn digital IQD locally and $67.16bn abroad**. Within that, the ten launch packages use 10.50tn IQD and $45.75bn abroad. The [full delivery guide](docs/iraq-industrial-plan.md) connects the first 90 days of procurement to individual orders, acceptance tests and operating costs.
-
-<details>
-<summary><strong>Local digital IQD and imported requirements by year, 2027–2050</strong></summary>
-
-IQD columns are trillions of digital IQD for domestic invoices. FX columns are billions of dollars paid abroad. Both use 2024 prices. The launch contracts are **within** capital. Public spending includes service contracts, payroll and the four producer-funded public programmes. Technology upkeep covers operating grid and automation equipment. Local invoices are separate from newly issued resident credits.
-
-<!-- begin industrial-plan -->
-
-| Year | Capital IQD | Capital FX | Launch IQD | Launch FX | Public IQD | Public FX | Upkeep IQD | Upkeep FX |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 39.25 | 67.16 | 10.50 | 45.75 | 74.41 | 2.33 | 0 | 0 |
-| 2028 | 45.43 | 72.39 | 10.89 | 47.47 | 77.56 | 2.37 | 0.20 | 0.11 |
-| 2029 | 54.48 | 73.82 | 9.75 | 42.50 | 78.05 | 2.40 | 0.90 | 0.31 |
-| 2030 | 64.79 | 75.66 | 8.58 | 37.40 | 78.53 | 2.44 | 1.19 | 0.39 |
-| 2031 | 96.24 | 91.14 | 7.41 | 32.30 | 79.26 | 2.48 | 1.66 | 0.52 |
-| 2032 | 155.79 | 82.19 | 0 | 0 | 79.91 | 2.52 | 2.35 | 0.69 |
-| 2033 | 218.87 | 63.63 | 0 | 0 | 80.55 | 2.56 | 2.58 | 0.76 |
-| 2034 | 253.52 | 65.96 | 0 | 0 | 81.17 | 2.59 | 2.71 | 0.81 |
-| 2035 | 311.03 | 52.03 | 0 | 0 | 81.82 | 2.63 | 2.83 | 0.86 |
-| 2036 | 377.68 | 37.08 | 0 | 0 | 82.84 | 3.11 | 2.95 | 0.91 |
-| 2037 | 429.77 | 28.99 | 0 | 0 | 93.88 | 19.48 | 3.08 | 0.96 |
-| 2038 | 474.05 | 28.51 | 0 | 0 | 112.49 | 47.88 | 3.19 | 1.00 |
-| 2039 | 526.39 | 31.31 | 0 | 0 | 136.84 | 85.09 | 3.32 | 1.05 |
-| 2040 | 577.28 | 34.01 | 0 | 0 | 172.91 | 140.81 | 3.46 | 1.11 |
-| 2041 | 639.67 | 37.36 | 0 | 0 | 218.88 | 211.80 | 3.60 | 1.17 |
-| 2042 | 713.07 | 41.34 | 0 | 0 | 253.35 | 264.62 | 3.76 | 1.24 |
-| 2043 | 795.77 | 45.85 | 0 | 0 | 281.02 | 306.65 | 3.92 | 1.31 |
-| 2044 | 868.15 | 49.72 | 0 | 0 | 311.73 | 353.68 | 4.09 | 1.38 |
-| 2045 | 941.38 | 53.62 | 0 | 0 | 345.75 | 405.88 | 4.22 | 1.44 |
-| 2046 | 1,018.28 | 57.83 | 0 | 0 | 381.66 | 461.03 | 4.35 | 1.50 |
-| 2047 | 1,100.71 | 62.30 | 0 | 0 | 361.29 | 428.19 | 4.48 | 1.55 |
-| 2048 | 1,191.61 | 67.24 | 0 | 0 | 393.23 | 476.97 | 4.58 | 1.59 |
-| 2049 | 1,288.84 | 72.61 | 0 | 0 | 428.16 | 530.33 | 4.71 | 1.64 |
-| 2050 | 1,393.44 | 78.45 | 0 | 0 | 465.66 | 587.64 | 4.84 | 1.70 |
-
-<!-- end industrial-plan -->
-
-</details>
-
-[All annual budgets](docs/data/iraq-programme.csv) · [Project invoices](docs/data/iraq-invoices.csv) · [Factory orders](docs/data/iraq-industrial-orders.csv) · [Service quantities and costs](docs/data/iraq-service-orders.csv) · [Local enterprises](docs/data/iraq-local-markets.csv) · [Export receipts and inputs](docs/data/iraq-export-orders.csv)
+[Back to the guide](#reading-guide)
 
 ## Imports and FX loans
 
-The following tables reproduce **Shared prosperity**. Its $100bn facility and six months of import cover differ from Basket first ($150bn, ten months) and the managed handover ($212.5bn, ten months). [Reproduce each FX account](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) or inspect the [handover cash flows](docs/data/iraq-worker-annual.csv).
+[Factory orders](#from-orders-to-working-factories) · [Annual FX cash flow](#annual-fx-cash-flow) · [Loan repayments](#loan-repayments-and-cash-after-debt) · [Imports and export receipts](#where-the-foreign-currency-comes-from) · [Borrowing options](#when-should-iraq-borrow)
+
+These tables reproduce **Shared prosperity**. Its $100bn facility and six months of import cover differ from Basket first ($150bn, ten months) and the managed handover ($212.5bn, ten months). [Reproduce each FX account](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) or inspect the [handover cash flows](docs/data/iraq-worker-annual.csv).
 
 The kitchen has to pay for a packing line before it can sell the extra meals. The simulation tests a concentrated build across several industries. Existing export earnings pay what they can. Temporary foreign buyer credit covers eligible equipment invoices during construction. As plants open, Iraqi suppliers can compete for the next orders and the country can earn foreign currency selling goods and services.
 
@@ -2772,7 +2877,7 @@ Under that earlier plan, the six-month case buys **$209.60bn of imported machine
 
 </details>
 
-## Making machinery in Iraq
+### Making machinery in Iraq
 
 An Iraqi packing line can start with an imported sorter. Once local firms can build the next sorter, they can sell to Iraqi farms and overseas food processors. The next FX invoice might cover steel feedstock, a sensor and specialist controls. Every completed order gives the supplier experience it can apply to the next customer.
 
@@ -2873,9 +2978,9 @@ Shared factories, laboratories, studios and computing give people places to test
 
 [Explore 14 proposals and follow three through the national accounts](national/VENTURES.md), from dates to inspection technology, sport to software and heritage to interactive learning.
 
-## A free city with its own airport
+### A free city with its own airport
 
-Imagine a new Iraqi city where foreign buyers can own newly built property and establish businesses. The proposal assumes **no taxes or customs duties inside the zone**. Investors pay for construction. Visitor spending and exports of business services pay for airport operations and utilities. Iraqi builders, growers, transport firms, software companies and maintenance crews can win contracts, and Iraqis can choose paid work there.
+**Optional experiment.** Imagine a new Iraqi city where foreign buyers can own newly built property and establish businesses. The proposal assumes **no taxes or customs duties inside the zone**. Investors pay for construction. Visitor spending and exports of business services pay for airport operations and utilities. Iraqi builders, growers, transport firms, software companies and maintenance crews can win contracts, and Iraqis can choose paid work there.
 
 The [optional city experiment](national/FREE_CITY.md) adds this proposal to the earlier six-month credit case. Both sides of the city comparison use the same imported equipment plan. It keeps the city inside Iraq’s national accounts. The city receives no industrial loan allocation or special resident credits.
 
@@ -2891,7 +2996,10 @@ The [optional city experiment](national/FREE_CITY.md) adds this proposal to the 
 
 **What could go wrong?** Without paid water storage, summer shortages delay opening to 2037 and halt operations four months a year. With customer spending at one quarter of the example, receipts cannot cover running costs and the operator suspends service. The model assumes development goes ahead even in that case. A real proposal would need checks on land rights, water access, airport demand, public costs, worker protections and customs treatment at the boundary. [Compare storage and customer demand scenarios](docs/data/iraq-free-city.csv)
 
-## Earlier household and investment comparisons
+### Earlier household and investment comparisons
+
+<details>
+<summary><strong>Earlier order amounts, investment choices and results</strong></summary>
 
 Every additional domestic order that producers can fill releases digital IQD. A saved dinar remains available to its holder. It does not prevent another household buying something that Iraq can supply.
 
@@ -2909,6 +3017,8 @@ The earlier scenarios compare the original 100,000 IQD monthly order with orders
 
 **Can Iraq also win more overseas orders?** In the [combined investment experiment](national/PROSPERITY.md#supplying-households-and-winning-repeat-orders), services and unconditional credit cover all four groups’ bills from 2042. Every current order clears from 2048. In 2050, annual purchases reach $4,974 per resident and non-crude exports reach $443bn at 2024 prices. This path delays school construction and depends on imported equipment and repeat customers. Restricting deliveries to a quarter of spare capacity cuts coverage to 58.74%.
 
+</details>
+
 These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) operate separately. The project confers no authority to issue currency or make payments.
 
 خلاصة لصناع القرار
@@ -2924,7 +3034,9 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 
 يقترح مشروع «الختم الأسطواني» إصدار دنانير عراقية رقمية جديدة عند تسليم سلع وخدمات محلية إضافية يختارها السكان. يُضاف المبلغ إلى حساب المقيم ويُسدّد للمورّد في العملية نفسها. ولا يُحتسب المنتج المدفوع ثمنه من قبل مرة ثانية. تبقى حصيلة الصادرات بالعملة الأجنبية منفصلة لتمويل الآلات والمدخلات المستوردة.
 
-تبدأ المحاكاة الآن بخطة «السلة أولاً». في هذا السيناريو تُغطّى الاحتياجات الأساسية طوال الأشهر الـ٢٨٨. في عام ٢٠٥٠ تبلغ مشتريات الفرد السنوية ٨٠٬١٣٥ دولاراً بأسعار عام ٢٠٢٤، منها ١٬٩٧٠ دولاراً فقط للطلبات الأساسية المضمونة. ويعتمد الباقي على الطلبات الإضافية والدخل والمدّخرات. تبقى فجوة السكن كبيرة عام ٢٠٣١، ولا تلبّي الرعاية العامة سوى ١٧٫٢٪ من الحاجة المقدّرة عام ٢٠٥٠.
+**كيف نقرأ النتائج؟** تبدأ هذه الصفحة بسيناريو [«العراق المفتوح»](national/GATEWAY.md) الذي يفترض تعافي صادرات النفط الخام. في هذه المحاكاة تلبّي البلاد الطلبات الأساسية طوال ٢٨٨ شهراً، لكنّ الرعاية المتاحة لا تكفي لتلبية الحاجة المقدّرة في ١٤٥ شهراً منها. وتبقى قدرة كلّ أسرة على الوصول إلى الخدمات في منطقتها بحاجة إلى تحقّق ميداني. تختلف فرضيات هذا السيناريو عن فرضيات المقارنات التالية.
+
+يفتح البرنامج الوطني افتراضياً على خطة «السلة أولاً». في هذا السيناريو تُلبّى الطلبات الأساسية طوال الأشهر الـ٢٨٨. في عام ٢٠٥٠ تبلغ مشتريات الفرد السنوية ٨٠٬١٣٥ دولاراً بأسعار عام ٢٠٢٤، منها ١٬٩٧٠ دولاراً فقط للطلبات الأساسية المضمونة. ويعتمد الباقي على الطلبات الإضافية والدخل والمدّخرات. تبقى فجوة السكن كبيرة عام ٢٠٣١، ولا تلبّي الرعاية العامة سوى ١٧٫٢٪ من الحاجة المقدّرة عام ٢٠٥٠.
 
 في المقارنة السابقة التي ينخفض فيها عدد الولادات بنسبة ١٪ سنوياً، يستطيع المنتجون عام ٢٠٥٠ تلبية طلبات بقيمة ١٠٠ ألف دينار شهرياً لكل مقيم. ومع الخدمات المتاحة، يغطي هذا المبلغ نحو ٤١٫٦٧٪ من تكاليف المعيشة من دون أجر أو أرباح موزّعة. وعند ربط الطلبات بتكلفة المعيشة بعد احتساب الخدمات، يبلغ متوسط الإصدار الشهري للفرد ١٧٣٬٨٣٦ ديناراً وترتفع التغطية إلى ٦٣٫٨٨٪. تُسجَّل المدّخرات في الحسابات ولا تُعطّل تلبية الطلبات الجديدة التي يستطيع المنتجون توفيرها. هذه نتائج محاكاة تعتمد على افتراضات بشأن الإنتاج والأسعار والادخار، ولا تثبت استقرار الأسعار أو وصول الخدمات إلى الجميع.
 
@@ -2938,11 +3050,21 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 
 [الموجز المؤسسي بالعربية](INSTITUTIONAL_BRIEF_AR.md)
 
+[Back to the guide](#reading-guide)
+
 ## Run the comparison
 
-For the earlier schedule, choose **Earlier infrastructure, factories and automation** in the national reader. Open **Investment timing** in the industrial plan to compare the current and earlier dates, household protection and the six stresses side by side.
+Use Python 3.13 from the repository root. The [national guide](national/README.md) explains the model and the [data inventory](docs/data/README.md) lists the inputs, outputs and rebuild command for each study.
 
-From the repository root with Python 3.13, run
+### Open Iraq and the interactive dashboard
+
+```sh
+python3 -B scripts/gateway.py --check
+```
+
+This checks the 33 Open Iraq scenarios behind the opening results and the [interactive dashboard](docs/iraq-freedom.html). Omit `--check` to regenerate the files. See [reproduction instructions](national/GATEWAY.md#reproduce-or-extend) for the assumptions and how to add a product.
+
+### Basket first and the national readers
 
 ```sh
 python3 -B national
@@ -2951,9 +3073,14 @@ python3 -B national --audit
 
 Open `national/output/iraq/index.html` and keep the `parts/` folder beside both pages for offline use. The overview, full reader and `python3 -B national --economy` open on **Basket first** with the [same terms](docs/data/transition-terms.json). Choose **Plan 054** for the earlier care budget or **Shared prosperity** for the legacy industrial tables. To replay Shared prosperity add `--terms national/iraq/life/prosperity.json`. Download the selected inputs from either reader and pass them to `--terms FILE` to reproduce another comparison. The household orders show real deliveries, shortages and investment across ten categories.
 
+Run `python3 -B scripts/worker_transition.py --check` to verify the handover tables and offline timeline.
+
+<details>
+<summary><strong>Rebuild the investment schedules, Shared prosperity accounts and optional city case</strong></summary>
+
 Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Competition** to change the domestic allowance, compare market conditions and inspect investment decisions. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 
-Run `python3 -B scripts/worker_transition.py --check` to verify the handover tables and offline timeline. The [data inventory](docs/data/README.md) lists the generator for each study.
+For the earlier schedule, choose **Earlier infrastructure, factories and automation** in the national reader. Open **Investment timing** in the industrial plan to compare the current and earlier dates, household protection and the six stresses side by side.
 
 Run `python3 -B scripts/resident_demand.py` to regenerate the nine resident payment and overseas investment comparisons. Add `--check` to verify the tables and annual CSV.
 
@@ -2966,4 +3093,8 @@ python3 -B national --economy --terms national/iraq/life/free_city.json --out na
 
 Use the **Imports & credit** view in the national reader to compare construction schedules. Select **Use Iraqi suppliers** to follow machinery, intermediate goods and foreign input costs as production grows. The city experiment has its own export and [replay guide](national/FREE_CITY.md). Run `python3 -B scripts/render_readme.py --check` to verify the figures against fresh simulations.
 
-[How gains reach residents](national/PROSPERITY.md) · [Scenario and replay guide](national/README.md) · [Earlier research and books](EARLIER_STUDIES.md)
+</details>
+
+[How gains reach residents](national/PROSPERITY.md) · [Scenario and replay guide](national/README.md) · [National studies](national/STUDIES.md) · [Earlier research and books](EARLIER_STUDIES.md)
+
+[Combined institutional proposal](docs/combined-institutional-proposal.md) · [Full guide to the earlier studies](EARLIER_STUDIES.md#guide-to-the-study) · [Economic study (PDF)](Cylinder_Seal_Iraq_Economic_Study.pdf) · [Transition handbook (PDF)](Cylinder_Seal_Iraq_Transition_Handbook.pdf)
