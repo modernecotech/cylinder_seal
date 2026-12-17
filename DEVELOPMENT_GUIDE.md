@@ -26,6 +26,8 @@ Run `bash scripts/check_migrations.sh` as an unprivileged user with local Postgr
 
 Use `bash scripts/check_bindings.sh` with protoc and Cargo. It validates the Android symlink, compiles the shared protocol, generates Kotlin and Swift in a temporary directory and compares the checked-in Kotlin file. CI checks the Cargo workspace, dashboard tests and Android debug package separately. The manual Prototype checks workflow includes the iOS simulator build on macOS. App packaging does not test transfers or device behaviour.
 
+The [Android job on `befeb5a`](https://github.com/modernecotech/cylinder_seal/actions/runs/50080938048/job/154401194898) passed the binding checks, fresh-cache assembly and clean offline rebuild after the [Hilt resolution change](https://github.com/modernecotech/cylinder_seal/commit/9908585). The national workflow runs separately.
+
 To reproduce the Android check, use JDK 17 and the Android SDK. The wrapper checks the pinned Gradle distribution. Plugin resolution uses the Dagger implementation at the shared catalogue version. The second assembly uses only dependencies available after the first build.
 
 ```sh

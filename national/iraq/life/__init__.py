@@ -404,6 +404,10 @@ def coupled(
             from .technology_progress import verify
 
             verify(book.policy, [y for y, *_ in book.years[1:]], book.production.records, result["monthly"])
+        if book.trials:
+            from .trials import verify as verify_trials
+
+            result["production_trials"] = verify_trials(book.policy, shops, book.production.records)
         result["automation"] = book.production.records
         result["services"] = book.contracts.records
     if book.sourcing:

@@ -8,6 +8,8 @@ The model follows all residents for 288 months in the [staged AI and robotics ha
 
 ![Precision-tool orders and the part produced using earlier domestic machinery](../docs/images/iraq-machine-tools.svg)
 
+[Test the machinery assumption against paid trials](FIELDWORK.md#paid-trials-before-production-expands). The [matched comparison](../README.md#what-would-need-to-be-demonstrated) includes the opening and closing national payroll and the effect of absent production records on residents’ dividends.
+
 ## What residents gain
 
 The common order clears every month in the Iraqi toolmaking case. In December 2050 it pays **248,292 IQD per resident** independently of work. A separate share of net operating surplus pays **430,859 IQD**. Annual household purchases of $58,586 per person include all funding sources. Paid work amounts to 346 hours per resident during 2050 and 15.56 million full-time equivalents in December. The conditional human development index reaches 0.849.

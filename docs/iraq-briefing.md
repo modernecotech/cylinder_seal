@@ -6,7 +6,7 @@ Download the HTML file and open it locally. Everything except the reference link
 
 نزّل ملف العرض التفاعلي وافتحه في المتصفح. اختر العربية ثم المسار والسنة. تعمل الرسوم والحسابات بلا إنترنت. تعرض النسختان المطبوعتان مسار صناعة الآلات العراقية لعام 2050. النتائج مشروطة بافتراضات النموذج ولا تمثّل وعداً بدخل محدّد.
 
-## How to use the eight views
+## How to use the nine views
 
 | Question | What to look for |
 | --- | --- |
@@ -18,10 +18,11 @@ Download the HTML file and open it locally. Everything except the reference link
 | 6. How do we pay for imported technology? | Compare bridge borrowing, principal, interest and reserves. Private FX sits separately. In these runs residents hold all foreign receipts, with no private conversion or spending. |
 | 7. Can Iraqi suppliers win customers at zero duty? | Change the quote, then compare four independently settled national runs for the chosen year. The two controls only price the purchase. |
 | 8. Could Iraq assemble products for other markets? | Select a proposed production route. Change imported content and foreign selling costs to see the extra collected sales needed to cover the open-wallet trade gap. Route selection awards no customers or tariff preference. |
+| 9. Which gains require evidence? | Compare five trial requirements with the same national reference. Change the year to see the dividend and employment paths. The two additional customer tests always follow the full horizon to the first funding failure. |
 
 ## The transition and the alternatives
 
-The [Iraqi toolmaking case](../national/MACHINE_TOOLS.md) runs the entire country from 2027 through 2050 with the managed population path. This is a different scenario from the standard Basket first reader. The [generator](../scripts/briefing.py) uses the [machine policy definitions](../scripts/machine_tools.py) for all eight paths. A case selection changes every national page. The four-way table and break-even calculation keep their named comparators fixed.
+The [Iraqi toolmaking case](../national/MACHINE_TOOLS.md) runs the entire country from 2027 through 2050 with the managed population path. This is a different scenario from the standard Basket first reader. The [generator](../scripts/briefing.py) uses the [machine policy definitions](../scripts/machine_tools.py) for all thirteen complete paths. A case selection changes every national page. The four-way table and break-even calculation keep their named comparators fixed.
 
 | Case | Change from the toolmaking reference |
 | --- | --- |
@@ -33,6 +34,15 @@ The [Iraqi toolmaking case](../national/MACHINE_TOOLS.md) runs the entire countr
 | Faster AI and robots | Increase automation scope earlier while keeping essential quantity protection. |
 | Half the buyers | Halve the prospective order setting. |
 | Trade disruption | Apply the [wider trade shock](../national/TECHNOLOGY.md) to technology and trade access. This path misses the basic test in 11 of 288 months. |
+| Machine trials required | Require paid acceptance and repeat orders before adding capacity on the six named machine lines. |
+| AI trials required | Require evidence for new cognitive task systems. |
+| Robotics trials required | Apply the same checks to powered task equipment. |
+| AI and robotics trials required | Require evidence for both types of automation. |
+| All three required | Combine the equipment and automation checks. |
+
+The [trial requirements](../national/FIELDWORK.md#paid-trials-before-production-expands) use empty public registers. The [monthly exceptions](data/iraq-briefing-gaps.csv) separate funding from counted goods. In the all-three run, the full 2028 guarantee falls short by **138.21 billion nominal IQD** across twelve months. The first month accounts for **13.10 billion IQD**. The measured basket records zero missing lines throughout that year. Unverified community access remains an open question. The thin evidence base also means the care expansion requires validation of willingness, qualifications and staffed places.
+
+Page 3 uses paid hours summed from twelve payrolls per year, divided by December adults. December paid FTE includes additional care staffing. FTE measures the volume of paid work. Saved time compares the same task load with conventional production. Page 9 changes only the specified trial requirement from the Iraqi toolmaking case. Each change affects the rest of the simulation through actual orders, staffing, imports and income. The [documented buyer tests](data/iraq-trial-buyers.csv) hold the technology rules of the reference and the combined test respectively. A blank outcome means that settlement stopped.
 
 The [calibration review](iraq-calibration.md) explains why future buyers, prices and capacity need evidence. The household accounts separate new issues on qualifying deliveries from payroll, insurance, dividends and wallet spending. The December residual includes other transfers and released savings. Gross receipts are not a measure of income earned. Human development is a conditional index. Paid hours and time saved use different denominators. See [resident accounts](../national/HANDOVER.md) and [monthly settlement](../national/SETTLEMENT.md).
 
@@ -54,6 +64,6 @@ The [calibration review](iraq-calibration.md) explains why future buyers, prices
 
 ## Rebuild and verify
 
-From the repository root run `python3 -B scripts/briefing.py` to rebuild the HTML, CSV and chart. Use `--check` for an independent replay and file comparison. The generator checks deliveries, wallet balances, private FX, imports, loans, reserves and each export line. It fails on a missing product translation. The CSV uses one row per case and year. Read the seven monthly check columns as twelve-character text, with January first and 1 for met. Item and line numbers follow the order on pages 2 and 4, starting at zero. The embedded catalogue stores collections, repeat sales, imported inputs, fees and net FX in that order, in billions of constant 2024 dollars.
+From the repository root run `python3 -B scripts/briefing.py` to rebuild the HTML, CSVs, README evidence table and chart. Use `--check` for an independent replay and file comparison. The generator checks deliveries, wallet balances, private FX, imports, loans, reserves and each export line. It fails on a missing product translation. The CSV uses one row per case and year. Read the seven monthly check columns as twelve-character text, with January first and 1 for met. Item and line numbers follow the order on pages 2 and 4, starting at zero. The embedded catalogue stores collections, repeat sales, imported inputs, fees and net FX in that order, in billions of constant 2024 dollars.
 
-The optional browser check uses Node with Playwright and Chromium. Run `node scripts/briefing_print.cjs` to check offline operation, both languages, the 384 annual views, narrow screens and calculator outcomes. Add `--pdf` to refresh both print editions. Set `CHROME_PATH` to a local Chrome executable if required. The PDF files are snapshots. Python checks the underlying publication independently of the browser’s PDF metadata.
+The optional browser check uses Node with Playwright and Chromium. Run `node scripts/briefing_print.cjs` to check offline operation, both languages, the 624 annual views, narrow screens and calculator outcomes. Add `--pdf` to refresh both print editions. Set `CHROME_PATH` to a local Chrome executable if required. The PDF files are snapshots. Python checks the underlying publication independently of the browser’s PDF metadata.

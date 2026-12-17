@@ -67,6 +67,9 @@ def quote(spec, demand, stock, year, world, wage, *, order_scale=1, order_demand
     _check(target, "order demand")
     gap = max(0.0, target * order_scale - total + expiring)
     wanted = spec["adoption"] * gap
+    if "tested_hours" in spec:
+        _check(spec["tested_hours"], "accepted expansion lot")
+        wanted = min(wanted, spec["tested_hours"])
     standard = wanted * world["chips"]
     alternative = (wanted - standard) * spec["substitute"]
     order = standard + alternative

@@ -96,6 +96,9 @@ class MachineWorks:
         # charge the reference precision component twice.
         for k in MACHINES:
             book.competition.prices[k] += (self.rule["machining"] - 1) * self.kit * TOOLS.pct / 100
+        self.tested = {}
+        if book.trials and "machines" in book.trials.groups:
+            self.tested = {k: book.trials.offer(k.name, self.year)[0] for k in MACHINES}
         self.peak = 0.0
         self.hours_per_m = hours_per_m(self.rule, self.kit)
         self.world = book.production.world

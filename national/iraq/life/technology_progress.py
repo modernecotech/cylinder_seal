@@ -77,12 +77,14 @@ class Progress:
         self.reference = {}
         self.terms = {}
 
-    def open(self, year, fleet, world):
+    def open(self, year, fleet, world, trials=None):
         # LocalFleet.open applies tendering, service rights and support costs
         # *after* this year's global offers have been priced.
         fleet.base = offers(self.rule, year)
         self.terms[year] = {}
         for k, p in fleet.base.items():
+            if trials and family(k) in trials.groups:
+                p["tested_hours"], p["tested_net_share"] = trials.offer(k, year)
             self.terms[year][k] = p | dict(
                 hardware_factor=p["capital_factor"] * (world["robots"] if family(k) == "robotics" else 1)
             )
@@ -103,6 +105,8 @@ class Progress:
                     return self.terms[year][k][field]
                 return fsum(t[field] * (s + penalty * a) for t, s, a in lots) / weight
 
+            if "tested_hours" in p:
+                p["operating_net_share"] = average("tested_net_share")
             practice = self.experience[k]
             reference = self.reference.get(k, 0)
             effort = (1 + practice / reference) ** log2(1 - self.rule["learning"]) if reference else 1

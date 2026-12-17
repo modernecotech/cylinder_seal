@@ -678,7 +678,7 @@
   <script>
     "use strict";
     const $ = (id) => document.getElementById(id);
-    const { data, bid, products, sales } = JSON.parse($("accounts").textContent);
+    const { data, bid, products, sales, buyer_checks } = JSON.parse($("accounts").textContent);
     const params = new URLSearchParams(location.search);
     let ar = params.get("lang") === "ar";
     let code = Object.hasOwn(data, params.get("case")) ? params.get("case") : "base";
@@ -715,11 +715,26 @@
       fast: q("Faster AI and robotics", "تسريع الذكاء الاصطناعي والروبوتات"),
       weak: q("Half the buyers", "نصف المشترين"),
       shock: q("Trade disruption", "تعطّل التجارة"),
+      shopsOnly: q("Trials required · machines", "اشتراط تجارب الآلات"),
+      aiOnly: q("Trials required · AI", "اشتراط تجارب الذكاء الاصطناعي"),
+      robotsOnly: q("Trials required · robots", "اشتراط تجارب الروبوتات"),
+      both: q("Trials required · AI and robots", "اشتراط تجارب الذكاء والروبوتات"),
+      allThree: q("Trials required · all three", "اشتراط تجارب المجالات الثلاثة"),
     });
     const headings = () =>
       q(
-        ["Overview", "Households", "Services", "Industry", "Purchases", "Trade", "Competition", "Assembly"],
-        ["نظرة عامة", "الأسرة", "الخدمات", "الصناعة", "المشتريات", "التجارة", "المنافسة", "التجميع"],
+        [
+          "Overview",
+          "Households",
+          "Services",
+          "Industry",
+          "Purchases",
+          "Trade",
+          "Competition",
+          "Assembly",
+          "Evidence",
+        ],
+        ["نظرة عامة", "الأسرة", "الخدمات", "الصناعة", "المشتريات", "التجارة", "المنافسة", "التجميع", "الأدلة"],
       );
     const brand = () => q("Cylinder Seal", "الختم الأسطواني");
     const bn = () => q("$bn at 2024 prices", "مليار دولار بأسعار 2024");
@@ -798,12 +813,12 @@
           timeline() +
           note(
             q(
-              "Explore eight whole-country scenarios. The reference uses Iraqi toolmaking and the UN population path. Prices are in 2024 dollars unless labelled IQD. These projections depend on assumed buyers and new capacity. Actual orders and access in each community remain unverified.",
-              "استكشف ثمانية مسارات لكل العراق. المرجع يجمع صناعة الآلات العراقية ومسار السكان للأمم المتحدة. الأسعار بدولارات 2024 إلا حيث يظهر الدينار. تعتمد النتائج على مشترين وطاقة إنتاج مفترضين. لم يُتحقق من الطلبات أو وصول الخدمات إلى كل منطقة.",
+              "Explore thirteen national scenarios. Page 9 tests dependence on unverified equipment. The reference uses Iraqi toolmaking and the UN population path. Prices are in 2024 dollars unless labelled IQD. These projections depend on assumed buyers and new capacity. Actual orders and access in each community remain unverified.",
+              "استكشف 13 مساراً للعراق. تختبر الصفحة 9 الاعتماد على معدات لم تُثبت بعد. المرجع يجمع صناعة الآلات العراقية ومسار السكان للأمم المتحدة. الأسعار بدولارات 2024 إلا حيث يظهر الدينار. تعتمد النتائج على مشترين وطاقة إنتاج مفترضين. لم يُتحقق من الطلبات أو وصول الخدمات إلى كل منطقة.",
             ),
             "test",
           ) +
-          `<p class="screen">${q("Choose a scenario above. Drag the year or select a bar to update all eight pages. Print any view.", "اختر المسار أعلاه وحرّك السنة أو اختر عموداً لتحديث الصفحات الثماني، ثم اطبع أي عرض.")}</p>`,
+          `<p class="screen">${q("Choose a scenario above. Drag the year or select a bar to update all nine pages. Print any view.", "اختر المسار أعلاه وحرّك السنة أو اختر عموداً لتحديث الصفحات التسع، ثم اطبع أي عرض.")}</p>`,
       );
     }
     function household(r) {
@@ -942,10 +957,36 @@
               (missing.length ? " (" + missing.map((x) => x.year).join(", ") + ")" : ""),
             missing.length ? "test" : "note",
           ) +
-          title(q("Time for family, learning and enterprise", "وقت للأسرة والتعلّم والمشاريع")) +
+          (r.minimum_without_pay.includes("0")
+            ? line(
+                q("New guarantee gap · million IQD", "عجز الضمان الجديد بمليون دينار"),
+                num(r.annual_new_gap_iqd_m, 1),
+              ) +
+              line(
+                q("Months with a physical basket shortage", "أشهر نقص السلع الأساسية"),
+                num(r.missing_goods_months),
+              )
+            : "") +
+          title(q("Work and time saved", "العمل والوقت الموفّر")) +
+          line(
+            q(
+              "Paid work · million FTE, January 2027 → December",
+              "العمل المدفوع بمليون مكافئ دوام كامل من كانون الثاني 2027 إلى كانون الأول",
+            ) +
+              " " +
+              year,
+            `<bdi>${n(data[code][0].opening_paid_fte / 1e6, 2)} → ${n(r.paid_fte / 1e6, 2)}</bdi>`,
+          ) +
+          line(
+            q(
+              "Including additional care posts · million FTE",
+              "منه وظائف الرعاية الإضافية بمليون مكافئ دوام كامل",
+            ),
+            num(r.care_posts_fte / 1e6, 2),
+          ) +
           line(
             q("Paid hours per adult this year", "ساعات العمل المدفوع لكل بالغ هذا العام"),
-            num(r.paid_h_per_adult),
+            num(r.payroll_hours_per_adult),
           ) +
           line(
             q(
@@ -954,11 +995,11 @@
             ),
             pct(r.net_hours_share),
           ) +
-          trend("paid_h_per_adult") +
+          trend("payroll_hours_per_adult") +
           small(
             q(
-              "Bars show annual paid hours per adult. Automation can free time as care jobs expand. Hours saved do not determine the dividend. HDI depends on modelled responses in health, education and income.",
-              "الأعمدة لساعات العمل المدفوع سنوياً لكل بالغ. يمكن للأتمتة توفير الوقت مع توسع وظائف الرعاية. الساعات الموفرة لا تحدد العائد. يعتمد المؤشر على افتراضات الصحة والتعليم والدخل.",
+              "Bars show annual payroll hours per adult. FTE measures full-time equivalents. Care expansion can increase paid work even as tasks take less time. The dividend depends on surplus. HDI is conditional.",
+              "الأعمدة لساعات العمل المدفوع سنوياً لكل بالغ. قد يزداد العمل المدفوع مع توسع الرعاية رغم توفير الوقت. يتوقف العائد على الفائض ومؤشر التنمية مشروط.",
             ),
           ),
       );
@@ -1429,6 +1470,66 @@
           `<div class="refs"><a href="https://rtais.wto.org/UI/PublicShowRTAIDCard.aspx?rtaid=16">${q("WTO · Arab free trade area", "منظمة التجارة · منطقة التجارة الحرة العربية")}</a> · <a href="https://www.wcoomd.org/en/topics/origin/overview/faq-origin">${q("WCO · origin", "منظمة الجمارك · المنشأ")}</a> · <a href="https://taxation-customs.ec.europa.eu/customs/rules-origin-goods/preferential-rules-origin_en">${q("EU · product rules", "الاتحاد الأوروبي · قواعد المنتجات")}</a> · <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/MACHINE_TOOLS.md">${q("Machine scenarios", "مسارات صناعة الآلات")}</a></div>`,
       );
     }
+    function evidence(r) {
+      const names = {
+        base: q("Reference", "المرجع"),
+        shopsOnly: q("Machine lines", "خطوط الآلات"),
+        aiOnly: q("AI", "الذكاء الاصطناعي"),
+        robotsOnly: q("Robotics", "الروبوتات"),
+        both: q("AI and robotics", "الذكاء والروبوتات"),
+        allThree: q("All three", "الثلاثة معاً"),
+      };
+      const matched = Object.keys(names).map((k) => data[k][year - 2027]);
+      return chapter(
+        9,
+        q("Which gains depend on untested equipment?", "ما المكاسب المرتبطة بمعدات لم تُختبر؟"),
+        q(
+          "Compare Iraqi toolmaking with five runs requiring paid trials. Public registers contain no qualifying lots. Each row names the group held back. Population, credit rules, service policy and assumed buyers stay the same.",
+          "نقارن مرجع صناعة الآلات بخمسة مسارات تشترط تجارب مدفوعة. السجل العام خالٍ. يبيّن كل صف المجال الذي ينتظر الإثبات. نثبّت السكان وقواعد الائتمان وسياسة الخدمات والمشترين المفترضين.",
+        ) +
+          title(q("December dividend · IQD per resident", "عائد كانون الأول بالدينار للفرد")) +
+          bars(
+            matched.map((x) => [names[x.case], x.dividend_iqd]),
+            0,
+          ) +
+          `<table><thead><tr><th>${q("Tested group", "المجال")}</th><th>${q("Basic IQD", "الأساسي بالدينار")}</th><th>${q("Paid FTE, m", "عمل بالمليون")}</th><th>${q("Care met", "تغطية الرعاية")}</th><th>${q("Gaps", "عجز")}</th></tr></thead><tbody>${matched.map((x) => `<tr class="${x.case === code ? "pick" : ""}"><td>${names[x.case]}</td><td>${num(x.basic_iqd)}</td><td>${num(x.paid_fte / 1e6, 2)}</td><td>${pct(x.care_need_share)}</td><td>${data[x.case].reduce((a, b) => a + b.minimum_without_pay.split("0").length - 1, 0)}</td></tr>`).join("")}</tbody></table>` +
+          small(
+            q(
+              "December basic order and national paid work. Annual care coverage. Gaps count missed basic months in 2027–2050. Missing records leave capability unknown.",
+              "الطلب الأساسي والعمل الوطني في كانون الأول وتغطية الرعاية للسنة. العجز بعدد أشهر نقص الأساسيات من 2027 إلى 2050. غياب السجل يعني أن القدرة مجهولة.",
+            ),
+          ) +
+          title(
+            q(
+              "If buyers also need proof · full 2027–2050 test",
+              "إذا اشترطنا أدلة المشترين أيضاً · اختبار 2027–2050",
+            ),
+          ) +
+          buyer_checks
+            .map((x) => {
+              if (!x.stop)
+                return metric(
+                  names[x.case] + " · " + q("2050 dividend, IQD", "عائد 2050 بالدينار"),
+                  x.dividend_iqd,
+                  0,
+                );
+              if (x.fx_gap_m === null) return line(names[x.case], q("Settlement stopped", "توقّفت التسوية"));
+              return line(
+                names[x.case],
+                `<span>${q("FX needed", "عملة مطلوبة")} <bdi>${x.period} · $${n(x.fx_gap_m, 3)}m</bdi></span>`,
+              );
+            })
+            .join("") +
+          note(
+            q(
+              "No documented catalogue orders. A funding gap stops settlement. No later dividend can be inferred. Pilot one paid lot, measure quality and inputs, test repair and collect the repeat order before scaling.",
+              "لا طلبات موثقة في الكتالوج. توقف فجوة التمويل التسوية ولا يمكن استنتاج عائد لاحق. اختبر دفعة مدفوعة وقس الجودة والمدخلات وإمكانية الإصلاح وحصّل طلباً متكرراً قبل التوسع.",
+            ),
+            "test",
+          ) +
+          `<div class="refs"><a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/FIELDWORK.md">${q("Trial requirements and export evidence", "متطلبات التجارب وأدلة التصدير")}</a></div>`,
+      );
+    }
     function draw() {
       const r = data[code][year - 2027];
       $("stamp").textContent = year;
@@ -1441,6 +1542,7 @@
         finance,
         competition,
         assembly,
+        evidence,
       ]
         .map((f) => f(r))
         .join("");

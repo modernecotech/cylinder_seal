@@ -29,6 +29,11 @@ MONTH = 1000 / 12  # annual bn -> monthly million
 class InputShortfall(ValueError):
     """A domestic cash or foreign exchange shortfall prevents settlement."""
 
+    def __init__(self, message, *, period=None, fx_gap_m=None):
+        super().__init__(message)
+        self.period = period
+        self.fx_gap_m = fx_gap_m
+
 
 @dataclass(frozen=True)
 class Policy:
@@ -54,6 +59,7 @@ class Policy:
     invoice_payroll: bool = False
     international: dict | None = None
     documented_orders: list | None = None
+    production_trials: dict | None = None
     handover: dict | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
@@ -154,6 +160,10 @@ class Policy:
             require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
         require(type(self.protect_quantities) is bool and (not self.protect_quantities or
                 (self.basket_first and self.monthly_iqd is None)), "quantity protection requires basket orders")
+        if self.production_trials is not None:
+            from .trials import TrialBook
+            require(self.machine_tools, "production trials require national machine and task accounts")
+            TrialBook(self.production_trials)
         if self.machine_tools is not None:
             from .machine_tools import validate as validate_tools
             validate_tools(self.machine_tools)
@@ -423,6 +433,10 @@ class Settlement:
         self.pool = ExportPool()
         self.visitors = None
         self.lines = FoodLines()
+        self.trials = None
+        if policy.production_trials is not None:
+            from .trials import TrialBook
+            self.trials = TrialBook(policy.production_trials)
         self.production = None
         if policy.task_profile:
             from .productivity import Production
@@ -1192,7 +1206,8 @@ class Settlement:
         if available < -1e-6:
             raise InputShortfall(
                 f"{self.case['year']}-{month:02d} needs an additional USD {-available:.3f}m "
-                "to cover protected production inputs"
+                "to cover protected production inputs",
+                period=f"{self.case['year']}-{month:02d}", fx_gap_m=-available,
             )
         require(available >= -1e-6, "invalid production input balance")
         priced = rule.service_plan and rule.service_plan["order_fx"]
@@ -1974,7 +1989,8 @@ class Settlement:
         if self.firm_cash < -1e-6 and rule.feedback:
             raise InputShortfall(
                 f"{self.case['year']}-{month:02d} needs an additional USD {-self.firm_cash:.3f}m "
-                "equivalent in domestic producer cash to settle existing obligations"
+                "equivalent in domestic producer cash to settle existing obligations",
+                period=f"{self.case['year']}-{month:02d}",
             )
         require(self.firm_cash >= -1e-6, "producer liquidity exhausted")
         self.money.close(r, rule, ordinary_orders, ordinary_filled)

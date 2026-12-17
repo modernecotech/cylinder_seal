@@ -19,6 +19,29 @@ Download the HTML file and open it in a browser. Choose any year from 2027 to 20
 
 The opportunity is to win customers through reliable products, affordable repairs and overseas distribution. The chart tests a small open-wallet transfer. All three offers assume zero duty. They do not estimate the fiscal effect of eliminating tariffs across Iraq. Export orders and physical access in each community still require evidence.
 
+## What would need to be demonstrated?
+
+**More automation can coexist with more paid work.** In the Iraqi toolmaking case, paid work rises from 9.74 million full-time equivalents in January 2027 to 15.56 million in December 2050, including 4.72 million extra care positions. The model compares time saved with doing the same tasks conventionally. It cannot identify that many people leaving work. Provider, training and recruitment capacity still need verification.
+
+These comparisons keep population, credit, public-service policy and production rules fixed. Each named group must show paid, accepted trials and repeat business before expanding. The public registers are empty. Other groups and prospective export buyers retain their scenario assumptions. The first row uses no trial requirement. The two IQD figures and paid work are December 2050 values per resident and national FTE respectively. Care coverage is annual. Missed months span 2027–2050.
+
+<!-- begin trial-evidence -->
+
+| Empty trial registers | Basic IQD | Dividend IQD | Paid FTE, m | Task time saved | Care met | Basic gap months |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Iraqi toolmaking reference | 248,292 | 430,859 | 15.56 | 94.3% | 100.0% | 0 |
+| Machine lines | 234,288 | 392,508 | 17.28 | 91.4% | 100.0% | 0 |
+| AI tasks | 249,281 | 199,188 | 19.91 | 52.8% | 96.4% | 10 |
+| Robotics tasks | 252,585 | 159,005 | 18.25 | 43.5% | 100.0% | 9 |
+| AI and robotics | 266,446 | 118,896 | 19.90 | 0.0% | 75.7% | 12 |
+| All three production groups | 251,844 | 123,783 | 19.90 | 0.0% | 76.1% | 12 |
+
+<!-- end trial-evidence -->
+
+[Every missed month in these production comparisons](docs/data/iraq-briefing-gaps.csv) is in 2028. With all three registers empty the full guarantee falls short by 138.21 billion IQD over the year, although the measured basket records no missing goods. Access in each community remains unverified.
+
+The combinations show interactions and cannot be added together. Requiring [documented customers as well](docs/data/iraq-trial-buyers.csv) stops both tested runs in January 2050 for lack of foreign currency. Neither yields a December dividend estimate. See [how to check trials and customer introductions](national/FIELDWORK.md) and [all annual results](docs/data/iraq-briefing.csv).
+
 ## Which national scenario am I reading?
 
 **[Basket first](docs/data/transition-terms.json)** opens in the national readers and dashboard export. The [managed handover](national/HANDOVER.md) adds workforce insurance, paid care recruitment, seasonal water allocation and grid replacement. It also uses a different population path and credit facility. [Shared prosperity](national/iraq/life/prosperity.json) is the earlier industrial and FX comparison.

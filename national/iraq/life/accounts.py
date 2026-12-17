@@ -264,7 +264,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 settlement.field_collections = []
                 settlement.field_previous = {}
                 trade.book, settlement.field_results = books(
-                    settlement.policy.documented_orders, trade.products, settlement.data.fx
+                    settlement.policy.documented_orders, trade.products, settlement.data.fx, trials=settlement.trials
                 )
             if trade.book is not None:
                 # An expired order cannot generate a new customer's renewal.

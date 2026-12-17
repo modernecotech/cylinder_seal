@@ -80,7 +80,7 @@ class Production:
         d, year = book.data, book.case["year"]
         self.world = self.world | self.events.get(str(year), {}) | dict(year=year)
         if self.progress:
-            self.progress.open(year, self.fleet, self.world)
+            self.progress.open(year, self.fleet, self.world, book.trials)
         if self.fleet:
             self.config = self.fleet.open(book, self.tasks["stock"], year)
         if self.progress:

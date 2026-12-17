@@ -5,19 +5,27 @@ from collections import Counter
 import json
 from pathlib import Path
 from render_readme import ROOT
-from iraq.life import default_terms, handover_terms, replay
+from iraq.life import default_terms, handover_terms, machine_terms, replay
+from iraq.life.trials import TrialBook
 from iraq.life.access import local_checks
 from iraq.life.fieldwork import books
 from iraq.life.settlement import InputShortfall
 from iraq.life.trade import register
 
 
-def examine(initiatives, households, *, handover=False):
-    factory = handover_terms if handover else default_terms
+def examine(initiatives, households, *, handover=False, trials=None):
+    factory = machine_terms if trials is not None else handover_terms if handover else default_terms
+    trial_book = TrialBook(trials) if trials is not None else None
     rate = json.loads((ROOT / "national/inputs/anchors.json").read_bytes())["imf"]["iqd_per_usd"]
     catalogue, markets = register([]), []
-    contracts, evaluations = books(initiatives, catalogue, rate, markets=markets)
+    contracts, evaluations = books(initiatives, catalogue, rate, markets=markets, trials=trial_book)
     result = dict(scenario="Managed handover" if handover else "Basket first", programmes=evaluations)
+    if trial_book:
+        result.update(
+            scenario="Iraqi toolmaking",
+            production=trial_book.rows,
+            tested_families=sorted(trial_book.groups),
+        )
     # Report the pilot evidence even if the order-only national path later
     # stops for lack of FX. Never count offers or audiences as collections.
     result.update(
@@ -41,6 +49,8 @@ def examine(initiatives, households, *, handover=False):
     result["universal_access"] = "unverified"
     terms = factory()
     terms["policy"]["documented_orders"] = initiatives
+    if trial_book:
+        terms["policy"]["production_trials"] = trials
     try:
         run = replay(**terms)
     except InputShortfall as exc:
@@ -51,6 +61,7 @@ def examine(initiatives, households, *, handover=False):
             "year",
             "product",
             "destination",
+            "source_channel",
             "unit",
             "delivered_units",
             "uncollected_bn",
@@ -76,6 +87,9 @@ if __name__ == "__main__":
     parser.add_argument("--initiatives", type=Path)
     parser.add_argument("--households", type=Path)
     parser.add_argument(
+        "--trials", type=Path, help="Use national machine terms with dated production trials"
+    )
+    parser.add_argument(
         "--handover",
         action="store_true",
         help="Use the national employer fund and dated population path",
@@ -86,6 +100,7 @@ if __name__ == "__main__":
             examine(
                 *[json.loads(p.read_bytes()) if p else [] for p in (args.initiatives, args.households)],
                 handover=args.handover,
+                trials=json.loads(args.trials.read_bytes()) if args.trials else None,
             ),
             indent=2,
         )

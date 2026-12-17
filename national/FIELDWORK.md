@@ -56,3 +56,39 @@ The [household check](iraq/life/access.py) adds all required costs before testin
 | Surplus | Operators reconcile collections, servicing, renewal, debt and owner claims before the public owner decides distributions and reinvestment. | Publish a reconciliation from sales to retained FX, local returns and new assets. Independent review can suspend discretionary expansion. The basic entitlement remains separate from distributions. |
 
 A decision register should retain the proposal, evidence version, dissent, vote, appeal, correction and next review date. These institutions still require public design and implementation. No elected body, appeal or enforcement process is simulated here.
+
+## Paid trials before production expands
+
+Use [the national comparison](../README.md#what-would-need-to-be-demonstrated) to isolate the effect of absent evidence. The reference still uses engineering scenarios. The five alternatives admit expansion only for recorded trials in the selected families. No customer, supplier or equipment records have been supplied for the public runs.
+
+For a private review, give `scripts/field_checks.py` a JSON object with any of the keys `machines`, `ai` and `robotics`. Each value is an array of dated expansion lots. An omitted family follows the scenario. An empty array means there is no supporting evidence for any new award in that family. The private command also tests the national account with only documented catalogue customers. To keep a complete customer book, include every eligible initiative in the same file. Without an initiatives file the order register is empty.
+
+```sh
+python3 -B scripts/field_checks.py --trials /private/production.json --initiatives /private/pilots.json
+```
+
+For the empty-register replay, the entire contents of the production file are `{"machines":[],"ai":[],"robotics":[]}`. Keep private files outside the repository. The [input reader](iraq/life/trials.py) checks the following fields. Monetary fields use 2024 USD. Use separate third-party review to authenticate receipts, technical results, capacity, ownership and signatures.
+
+| Fields | Meaning |
+| --- | --- |
+| `line`, `unit` | One of the six [machine lines](MACHINE_TOOLS.md) and its physical output unit, or a [task identifier](iraq/life/technology_progress.py) and its exact task unit. Powered motion identifies robotics. |
+| `supplier`, `buyer`, `facility` | Stable de-identified parties and one separately metered production line. Use the same line identifier across programmes. A line-year can only be reserved once. |
+| `test_ref`, `trial_ref`, `repeat_ref`, `capacity_ref` | Independent record references for the acceptance test, initial and repeat collections and a signed expansion reservation. Each reference is used once across production and export records. |
+| `trial_year`, `repeat_year`, `review_year`, `order_year` | Test, repeat, review and subsequent procurement decision. The decision comes after the review. The national model commissions funded capacity the following year. |
+| `accepted`, `repair_passed` | Boolean decisions against the buyer’s recorded specification and a demonstrated repair. A failed test stays visible with zero qualifying capacity. |
+| `tested_units`, `accepted_units`, `operator_hours` | Trial output, accepted output after defects and human operating time including inspection and review. Record rework once. |
+| `hours`, `kwh`, `water_m3`, `imports_usd` | Measured line hours, electricity, water and foreign inputs for the complete trial including rejected items. Use zero only for an observed zero. |
+| `collected_usd`, `local_cost_usd`, `warranty_usd`, `repeat_units`, `repeat_usd` | Initial net collection, domestic trial costs excluding imports and warranty, warranty provision, accepted repeat quantity and its net collection. The report shows the initial margin after all three costs. An expensive first trial can still demonstrate a useful process. Expansion must secure funding in the national procurement account. |
+| `reserved_units`, `reserved_hours`, `reserved_kwh`, `reserved_water_m3`, `reserved_imports_usd` | Contracted annual expansion volume and its dedicated resources. Measure new commitments separately from existing equipment and existing orders. |
+
+**What can be commissioned?** Each positive measured input supports the accepted trial volume multiplied by the reserved input divided by actual trial use. Take the smallest supported volume across the contract and inputs. For machines, value it at the lower collected unit price from the initial and repeat lots. This bounds incremental rated capacity in the equipment allocation. For AI and robots, convert work to equivalent conventional hours using the task definition. The normal procurement, budget, staffing, installation, power and service-life tests continue to apply.
+
+**What can reduce workload?** The net fraction for each task is accepted units less conventional units equivalent to operator time, divided by tested units. A nonpositive gain does not qualify. The book pools simultaneous lots of the same task in proportion to supported capacity. The engine limits savings on attempted work to the weighted demonstrated rate of the surviving commissioned purchases. Remaining work stays with people. A subsequent machine generation needs a new dated reservation. The screen covers the six dedicated domestic lines and the twelve AI and robotics tasks. It does not validate unrelated productivity assumptions, imported equipment availability, training records or the care workforce.
+
+Earlier trial cash and energy do not enter GDP, issuer accounts or FX again. The operating simulation still prices subsequent installations using national engineering assumptions. The five production sensitivities in the [briefing](../docs/iraq-briefing.md) keep the customer assumptions fixed. The two [customer stresses](../docs/data/iraq-trial-buyers.csv) additionally require documented buyers. Their first FX shortfall is a failure to settle one month. Further borrowing needs remain unknown.
+
+## Attributing an introduction to a sale
+
+An offer may include a `lead` object containing `programme` matching the project reference, `buyer` matching the end buyer, and four records named `reached`, `aware`, `trusted` and `qualified`. Each record needs a distinct source `reference` and a `year`. A commercial office introduction, documented response, independent assessment and consent to an offer can establish this sequence. They must be chronological and precede or coincide with the initial trial.
+
+The private report retains the programme’s social goal, measured outcome, local and foreign budgets, funnel counts and distinct traced buyers. Only linked, cleared offers with trial **and** repeat collections enter `traced_incremental_usd`. This amount subtracts the comparison and can be negative. Existing orders without channel evidence can still be real sales. They earn no outreach attribution. Later payments carry the channel only when a linked offer generated an eligible contract. These figures are subsets of receipts. A documented introduction alone cannot establish causation or prove that a sale would otherwise have been lost.

@@ -9,13 +9,30 @@ from math import fsum, isclose
 from pathlib import Path
 
 from machine_tools import paths
-from render_readme import ROOT
+from render_readme import ROOT, table
+from national_statements import grid, replace_tables
+from iraq.life.settlement import InputShortfall
 from iraq.life import wallet_terms, replay
 from iraq.life.handover_report import national_rows
 from iraq.life.markets import wallet_choice
 
 OUTPUT = ROOT / "docs" / "iraq-briefing.html"
 DATA = ROOT / "docs" / "data" / "iraq-briefing.csv"
+TRIALS = {
+    "shopsOnly": ("machines",),
+    "aiOnly": ("ai",),
+    "robotsOnly": ("robotics",),
+    "both": ("ai", "robotics"),
+    "allThree": ("machines", "ai", "robotics"),
+}
+LABELS = {
+    "base": "Iraqi toolmaking reference",
+    "shopsOnly": "Machine lines",
+    "aiOnly": "AI tasks",
+    "robotsOnly": "Robotics tasks",
+    "both": "AI and robotics",
+    "allThree": "All three production groups",
+}
 CASES = {
     "base": "Iraqi toolmaking",
     "open": "Iraqi toolmaking",
@@ -25,6 +42,7 @@ CASES = {
     "fast": "Faster AI and robots",
     "weak": "Half the buyers",
     "shock": "Wider trade disruption",
+    **{k: "Iraqi toolmaking" for k in TRIALS},
 }
 GOODS = [
     "Food and eating at home",
@@ -123,6 +141,8 @@ PRODUCTS = {
 
 def terms(name):
     t = next(t for k, t in paths() if k == CASES[name])
+    if name in TRIALS:
+        t["policy"]["production_trials"] = {group: [] for group in TRIALS[name]}
     if name in ("open", "repair", "reach"):
         w = t["policy"]["open_wallet"] = wallet_terms()["policy"]["open_wallet"]
         if name == "repair":
@@ -173,7 +193,42 @@ def yearly(name, result):
             rate=fx["rate"],
             oil_cost_bn=total("oil_cost_m"),
             net_hours_share=p["net_hours_share"],
+            annual_new_gap_iqd_m=fsum(r["guarantee_gap_m"] for r in bills) * fx["rate"],
+            missing_goods_months=sum(bool(m["missing_goods"]) for m in period),
+            opening_paid_fte=period[0]["paid_fte"],
+            paid_fte=period[-1]["paid_fte"],
+            care_posts_fte=period[-1]["care_posts_fte"],
+            care_qualified_fte=period[-1]["care_qualified_fte"],
+            care_willing_fte=period[-1]["care_willing_fte"],
+            payroll_hours_per_adult=fsum(r["paid_h"] for r in period) / (p["working_age"] + p["older"]),
+            task_saved_h=y["task_saved_h"],
+            task_support_h=y["task_support_h"],
         )
+        for r in period:
+            verify("paid FTE", r["paid_fte"], r["public_paid_fte"] + r["private_paid_fte"])
+            verify("paid hours", r["paid_h"], r["paid_fte"] * r["full_time_month_h"])
+        if name in TRIALS:
+            for group in TRIALS[name]:
+                if group == "machines":
+                    verify(
+                        "unproven equipment",
+                        sum(
+                            x["installed_next_bn"]
+                            for x in result["programme_machine_tools"]
+                            if x["year"] == year
+                        ),
+                        0,
+                    )
+                else:
+                    verify(
+                        "unproven savings",
+                        sum(
+                            x["saved_h"]
+                            for x in result["programme_automation"]
+                            if x["year"] == year and x["family"] == group
+                        ),
+                        0,
+                    )
         for pool, bought in [
             ("household", "consumer"),
             ("public", "service"),
@@ -312,7 +367,23 @@ def build(name):
                 [round(line[k + "_bn"], 5) for k in ("sold", "repeat", "inputs", "fees", "net")]
             )
         sales.append(block)
-    return rows, sales
+    gaps = []
+    for m, bill in zip(national_rows(result), result["programme_monthly"], strict=True):
+        if not m["minimum_without_pay"]:
+            gaps.append(
+                dict(
+                    case=name,
+                    year=m["year"],
+                    month=m["month"],
+                    due_iqd_m=bill["guarantee_due_m"] * m["rate"],
+                    current_issue_iqd_m=bill["current_issue_m"] * m["rate"],
+                    new_gap_iqd_m=bill["guarantee_gap_m"] * m["rate"],
+                    financial_coverage=m["financial_coverage"],
+                    missing_goods=m["missing_goods"],
+                    physical_access=m["physical_access"],
+                )
+            )
+    return rows, sales, gaps
 
 
 def chart(data):
@@ -348,6 +419,70 @@ def chart(data):
     return "\n".join(svg) + "\n"
 
 
+def customers(name):
+    """Run the same path with only signed catalogue orders and no assumed replacements."""
+    t = terms(name)
+    t["policy"]["documented_orders"] = []
+    try:
+        run = replay(**t)
+    except InputShortfall as err:
+        return dict(
+            case=name,
+            stop=str(err),
+            period=err.period,
+            fx_gap_m=err.fx_gap_m,
+            exports_bn=None,
+            dividend_iqd=None,
+        )
+    return dict(
+        case=name,
+        stop="",
+        period=None,
+        fx_gap_m=None,
+        exports_bn=run["national"][-1]["exports_bn"],
+        dividend_iqd=run["programme_resident_provision"][-1]["dividend_iqd"],
+    )
+
+
+def compare(data):
+    baseline = data["base"]
+    rows = []
+    reference = terms("base")
+    for name, label in LABELS.items():
+        t = terms(name)
+        t["policy"].pop("production_trials", None)
+        if t != reference:
+            raise ValueError("trial path changed other assumptions")
+        path = data[name]
+        for x, y in zip(path, baseline, strict=True):
+            verify("matched population", x["people"], y["people"])
+        r = path[-1]
+        gaps = sum(x["minimum_without_pay"].count("0") for x in path)
+        rows.append(
+            [
+                label,
+                f"{r['basic_iqd']:,.0f}",
+                f"{r['dividend_iqd']:,.0f}",
+                f"{r['paid_fte'] / 1e6:.2f}",
+                f"{r['net_hours_share']:.1%}",
+                f"{r['care_need_share']:.1%}",
+                gaps,
+            ]
+        )
+    return grid(
+        [
+            "Empty trial registers",
+            "Basic IQD",
+            "Dividend IQD",
+            "Paid FTE, m",
+            "Task time saved",
+            "Care met",
+            "Basic gap months",
+        ],
+        rows,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -355,6 +490,7 @@ def main():
     args = parser.parse_args()
     with ProcessPoolExecutor(args.jobs) as pool:
         runs = dict(zip(CASES, pool.map(build, CASES), strict=True))
+        buyer_checks = list(pool.map(customers, ("base", "allThree")))
     data = {key: v[0] for key, v in runs.items()}
     out = StringIO()
     writer = csv.DictWriter(out, fieldnames=list(data["base"][0]), lineterminator="\n")
@@ -363,6 +499,7 @@ def main():
         writer.writerows(rows)
     payload = dict(
         products=list(PRODUCTS.items()),
+        buyer_checks=buyer_checks,
         sales={key: v[1] for key, v in runs.items()},
         data=data,
         bid=terms("open")["policy"]["open_wallet"],
@@ -371,6 +508,15 @@ def main():
     html = template.replace("__DATA__", json.dumps(payload, allow_nan=False, separators=(",", ":")))
     for path, text in (
         (DATA, out.getvalue()),
+        (DATA.with_name("iraq-trial-buyers.csv"), table(buyer_checks)),
+        (
+            DATA.with_name("iraq-briefing-gaps.csv"),
+            table([g for _, _, gaps in runs.values() for g in gaps]),
+        ),
+        (
+            ROOT / "README.md",
+            replace_tables((ROOT / "README.md").read_text(), {"trial-evidence": compare(data)}),
+        ),
         (OUTPUT, html),
         (ROOT / "docs/images/iraq-briefing.svg", chart(data)),
     ):

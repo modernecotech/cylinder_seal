@@ -2,6 +2,8 @@
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 
+The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands) connect documented procurement, customer receipts and measured productivity to the [national comparison](../README.md#what-would-need-to-be-demonstrated). Use the private review command for de-identified records. Published readers contain no submitted trials.
+
 ## Choose the calculation
 
 The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.

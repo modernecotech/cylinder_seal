@@ -148,6 +148,10 @@ def step(state, cfg, w, left, demand, wage, *, payments=None, order_scale=1, ord
         failed = attempt * p["error"]
         correct = attempt - failed
         review = correct * p["review"]
+        if "operating_net_share" in p:
+            # Only demonstrated savings from the operating vintages release time.
+            _check(p["operating_net_share"], "measured net time", True)
+            review = max(review, correct - attempt * p["operating_net_share"])
         saved = correct - review
         stop, normal, alternate = o["order"]
         award_share = bought["fraction"]

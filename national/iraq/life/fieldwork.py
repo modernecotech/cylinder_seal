@@ -47,10 +47,30 @@ def foreign_costs(offer, price):
     return offer["unit_imports"] + fsum(split[k] for k in bounds if not k.endswith("_extra"))
 
 
-def books(initiatives, products, iqd_per_usd, *, markets=None):
+def lead(offer, sources, project):
+    """Only a traceable sequence can support a commercial attribution."""
+    if "lead" not in offer:
+        return False
+    path = offer["lead"]
+    record(path, "programme buyer reached aware trusted qualified")
+    require(identity(path["programme"]) == identity(project["reference"]), "wrong lead programme")
+    require(identity(path["buyer"]) == identity(offer["buyer"]), "wrong lead buyer")
+    last = 1
+    for step in ("reached", "aware", "trusted", "qualified"):
+        event = path[step]
+        record(event, "reference year")
+        unique(sources, event["reference"])
+        last = check(event["year"], step, last, project["review_year"], integer=True)
+    require(last <= offer["trial"]["year"], "lead follows paid trial")
+    return True
+
+
+def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None):
     """One buyer/product attribution, one use of each reserved production lot."""
     require(isinstance(initiatives, list), "expected a list of field programmes")
     sources, buyers, results = set(), set(), []
+    if trials:
+        sources.update(trials.sources)
     contracts = defaultdict(list)
     lines, booked = {}, defaultdict(float)
     for project in initiatives:
@@ -70,6 +90,8 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
         require(isinstance(project["offers"], list), "missing offer records")
         programme_cost = quantity(project, "local_iqd") / iqd_per_usd + quantity(project, "foreign_usd")
         receipts = repeat = incremental = costs = 0
+        attributed = 0
+        traced = set()
         leads, candidates, reviewed = set(), [], []
         foreign = project["foreign_usd"]
         for offer in project["offers"]:
@@ -82,7 +104,8 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
                     " unit_compliance fx_costs"
                     if isinstance(offer, dict) and "fx_costs" in offer
                     else ""
-                ),
+                )
+                + (" lead" if isinstance(offer, dict) and "lead" in offer else ""),
             )
             product = offer["product"]
             require(isinstance(product, str) and product in products, "unknown field product")
@@ -143,9 +166,15 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
                     foreign += paid_fx
             else:
                 foreign = paid_fx = None
+            linked = lead(offer, sources, project)
+            if linked:
+                traced.add(buyer)
             receipts += cash
             incremental += cash - quantity(offer, "comparison_usd")
             require(isinstance(offer["contracts"], list), "expected dated orders")
+            attributable = linked and offer["cleared"] and len(paid) == 2 and min(paid) > 0
+            if attributable:
+                attributed += cash - offer["comparison_usd"]
             start = len(candidates)
             for order in offer["contracts"]:
                 record(
@@ -160,6 +189,10 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
                     order["delivery_year"], "delivery year", max(2027, signed + 1), 2050, integer=True
                 )
                 line = identity(order["facility"]), year
+                require(
+                    not trials or line not in trials.facilities,
+                    "facility already reserved for production",
+                )
                 capacity = quantity(order, "line_units")
                 evidence = identity(order["capacity_ref"]), product, offer["unit"], capacity
                 if line not in lines:
@@ -173,6 +206,8 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
                 booked[line] += units
                 require(booked[line] <= capacity + 1e-8, "overbooked export line")
                 trace = dict(
+                    source_programme=project["reference"] if attributable else None,
+                    source_channel=project["channel"] if attributable else None,
                     supplier=offer["supplier"],
                     destination=offer["destination"],
                     facility=order["facility"],
@@ -241,6 +276,13 @@ def books(initiatives, products, iqd_per_usd, *, markets=None):
                 channel=project["channel"],
                 objective=project["objective"],
                 outcome=project["outcome"],
+                reached=funnel[0],
+                aware=funnel[1],
+                trusted=funnel[2],
+                qualified=funnel[3],
+                traced_buyers=len(traced),
+                traced_incremental_usd=attributed,
+                local_iqd=project["local_iqd"],
                 paid_usd=receipts,
                 foreign_work_usd=project["foreign_usd"],
                 net_fx_usd=receipts - foreign if foreign is not None else None,

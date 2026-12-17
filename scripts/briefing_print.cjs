@@ -8,7 +8,7 @@ const src = pathToFileURL(join(docs, "iraq-briefing.html")).href;
 
 async function check(page, lang) {
   await page.goto(src + "?lang=" + lang);
-  assert.equal(await page.locator("section").count(), 8);
+  assert.equal(await page.locator("section").count(), 9);
   assert.equal(await page.locator("#product option").count(), 60);
   assert.equal(await page.locator("html").getAttribute("dir"), lang === "ar" ? "rtl" : "ltr");
   for (const width of [1280, 375, 320]) {
@@ -54,7 +54,7 @@ async function check(page, lang) {
     }
     return count;
   });
-  assert.equal(changed, 192);
+  assert.equal(changed, 312);
   const sizes = await page.evaluate(async () =>
     Promise.all(
       ["annual", "products"].map(async (id) => {
@@ -63,7 +63,13 @@ async function check(page, lang) {
       }),
     ),
   );
-  assert.deepEqual(sizes, [192, 192 * 60]);
+  assert.deepEqual(sizes, [312, 312 * 60]);
+  await page.selectOption("#case", "allThree");
+  assert.match(await page.locator("#s9").textContent(), /713\.169/);
+  assert.match(await page.locator("#s9").textContent(), /123,783/);
+  await page.locator("#s1 [data-year='2028']").click();
+  assert.equal((await page.locator("#s3 .grid .miss").count()) >= 12, true);
+  await page.locator("#s1 [data-year='2050']").click();
   await page.selectOption("#case", "base");
   await page.selectOption("#product", "12");
   assert.match(await page.locator("#detail").innerText(), /463\./);
@@ -111,7 +117,7 @@ async function check(page, lang) {
     });
     for (const lang of ["en", "ar"]) await check(page, lang);
     assert.deepEqual(errors, []);
-    console.log("Offline reader passed in both languages, 384 annual views, three widths and both calculators.");
+    console.log("Offline reader passed in both languages, 624 annual views, three widths and both calculators.");
   } finally {
     await browser.close();
   }

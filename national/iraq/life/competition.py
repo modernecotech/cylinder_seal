@@ -193,6 +193,8 @@ class Competition:
                 decision = "Above allowance"
             elif year >= 2050 and not machine:
                 decision = "Beyond horizon"
+            elif machine and self.shops.tested.get(line) == 0:
+                decision = "Awaiting paid acceptance and repeat"
             elif machine and not self.shops.accept(line, cost):
                 decision = "No domestic tooling bid"
             elif demand < 1e-10:
@@ -204,7 +206,7 @@ class Competition:
             else:
                 capacity = min(demand, left / (1.5 * cost))
                 if machine:
-                    capacity = min(capacity, self.shops.room)
+                    capacity = min(capacity, self.shops.room, self.shops.tested.get(line, capacity))
                     self.shops.room = max(0, self.shops.room - capacity)
                 if line.water:
                     capacity = min(capacity, remaining / (1000 * line.water))
