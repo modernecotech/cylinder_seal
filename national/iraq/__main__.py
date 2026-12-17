@@ -56,9 +56,15 @@ def main(args=None):
     )
     parser.add_argument("--automation", type=float, help="eligible share of tasks from 0 to 1")
     parser.add_argument("--rail", type=int, metavar="START", help="add the optional railway")
+    parser.add_argument("--handover", action="store_true", default=None,
+                        help="run the worker-transition and dual-currency case with Basket first")
     parser.add_argument("--out", type=Path, help="new directory for all tables of one path")
     parser.add_argument("--jobs", type=int, default=4, help="workers for full report")
     a = parser.parse_args(args)
+    if a.handover:
+        if a.terms or a.plan or a.protect_basics:
+            parser.error("use --handover alone or customise the saved terms with --economy --terms")
+        a.economy = True
     if a.protect_basics and not a.economy:
         parser.error("use --protect-basics with --economy")
     if a.audit:
@@ -91,6 +97,8 @@ def main(args=None):
                 terms = json.loads(a.terms.read_text(encoding="utf-8"))
             else:
                 factory = life.equipped_terms if a.protect_basics else life.default_terms
+                if a.handover:
+                    factory = life.handover_terms
                 terms = factory() if a.plan in (None, "integrated") else {}
             if not isinstance(terms, dict):
                 parser.error("expected a national terms object")
@@ -121,10 +129,16 @@ def main(args=None):
             (a.out / "terms.json").write_text(json.dumps(terms, allow_nan=False, indent=2) + "\n")
         i = (a.year or 2050) - 2026
         matched = result["programme_annual"][i - 1]
+        panel = {}
+        if "programme_worker_roles" in result:
+            from .life.handover_report import december
+
+            panel = {"december_per_resident": list(december(result, 2026 + i))}
         print(
             json.dumps(
                 {
                     **(dict(security=security, offers=offers) if security else {}),
+                    **panel,
                     "domestic": result["national"][i],
                     "prices": [row for row in result["prices"] if row["year"] == 2026 + i],
                     "programme_currency": "Constant 2024 USD million, 1,300 IQD per USD. Per-resident IQD amounts are monthly.",

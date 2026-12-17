@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and the common share · Cylinder Seal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#162e35;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:28px 4%}h1{font:500 clamp(33px,5vw,54px)/1.05 Georgia,serif;margin:12px 0}
+h2{font:500 24px Georgia,serif;margin:0 0 12px}p{margin:8px 0 14px}small,footer{color:#395661;font-size:14px}
+header{color:#096c65;font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.controls,.grid,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls{margin:24px 0 14px}.controls input{flex:1;min-width:100px;accent-color:#087268}
+button,select{font:inherit;background:white;border:1px solid #a5b4ac;border-radius:5px;padding:8px 12px;color:inherit;cursor:pointer}
+output{min-width:94px;font-weight:650;text-align:center}.grid{align-items:stretch;margin:12px 0}
+article,.chart{background:white;border:1px solid #d5dbd6;border-radius:9px;padding:18px;min-width:0;flex:1 1 338px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td{border-bottom:1px solid #e5ebe5;padding:5px 0}td+td{text-align:right;white-space:nowrap;padding-left:6px}
+tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-top:10px}
+.flex{justify-content:space-between}.legend{font-weight:650;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+#meta{font-weight:600}footer{padding:7px 0}#access{background:#f8eacb;padding:10px 14px;border-radius:6px}
+@media(max-width:620px){.controls select,.controls input{width:100%;flex:auto}.controls{justify-content:space-between}article,.chart{padding:13px}td{font-size:14px}}
+</style>
+<main>
+<header>Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</header>
+<h1>Work and the common share</h1>
+<p>Follow one person in each of ten illustrative cohorts. Amounts are monthly per person. Each example shares the same domestic entitlement from the start.</p>
+<div class="controls">
+<select id="person" aria-label="Resident"></select>
+<button id="prev" aria-label="Previous month">←</button><output id="date"></output><button id="next" aria-label="Next month">→</button>
+<input type="range" value="17" min="0" max="287" id="month" aria-label="Month from January 2027">
+</div>
+<div id="meta" aria-live="polite"></div><p id="work"></p>
+<section class="chart">
+<div class="flex"><h2>Monthly IQD</h2><small id="scale"></small></div>
+<div class="legend"><span style="color:#0c6e65">Domestic earnings</span><span style="color:#a44517">Transition support</span><span style="color:#4c5395">Common entitlement</span></div>
+<svg viewBox="0 0 900 110" preserveAspectRatio="none" role="img" aria-label="Monthly earnings, support and common entitlement over 24 years"></svg>
+<div class="flex"><small>2027</small><small>2035</small><small>2043</small><small>2050</small></div>
+</section>
+<div class="grid">
+<article><h2>Provision</h2><table id="goods"></table><p><small>Shared growth comes from additional deliveries. The minimum test uses the basic order, care and usable services. Service value uses opening prices. The coverage test includes local prices and usable services.</small></p><div id="access"></div></article>
+<article><h2>IQD wallet</h2><table id="wallet"></table><p><small id="detail"></small></p></article>
+<article><h2>Foreign currency · USD</h2><table id="fx"></table><p><small id="rate"></small></p></article>
+<article><h2>Work and protection</h2><table id="hours"></table><p><small id="terms"></small></p></article>
+</div>
+<footer>These are simulation records. The national model lacks verified local access and individual payroll data. A recorded payment alone cannot establish adequate living conditions.</footer>
+</main>
+<script>
+const data=__PANEL__
+const el=id=>document.getElementById(id),fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
+const person=el('person'),month=el('month')
+for(const p of data.panel)person.add(new Option(p.role+' · '+p.region,p.person))
+function table(id,rows,d=0){
+ const t=el(id);t.replaceChildren()
+ for(const [label,n] of rows){const r=t.insertRow();r.insertCell().textContent=label;r.insertCell().textContent=typeof n==='number'?fmt(n,d):n}
+}
+function draw(){
+ const i=+month.value,p=data.panel[person.selectedIndex],list=data.rows[p.person],r=Object.fromEntries(data.fields.map((k,j)=>[k,list[i][j]]))
+ el('date').textContent=new Date(2027,i,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'})
+ el('prev').disabled=!i;el('next').disabled=i===list.length-1
+ el('meta').textContent=p.region+' · '+p.group+' · Age '+p.age_2027+' in 2027 · '+fmt(p.people)+' residents represented'
+ el('work').textContent=p.role+' · '+r.status+(p.new_role?' · Proposed role — '+p.new_role:'')
+ const cols=['domestic_earned_iqd','transition_iqd','common_iqd'].map(k=>data.fields.indexOf(k)),peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
+ el('scale').textContent='Scale 0 to '+fmt(peak)
+ document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517','#4c5395'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
+ table('goods',[['Basic order',r.base_iqd],['Shared growth',r.growth_iqd],['Total common IQD',r.common_iqd],['Care supplement',r.care_iqd],['Optional family orders',r.optional_iqd],['Usable services · real IQD',r.service_real_iqd],['Local price index',fmt(r.local_price,3)],['Essential need · IQD',r.need_iqd],['Unmet · IQD',r.gap_iqd],['Minimum covered',fmt(100*r.covered_share,2)+'%']])
+ el('access').textContent='Physical access unverified.'+(r.missing_goods?' Missing goods — '+r.missing_goods:'')
+ table('wallet',[['Opening balance',r.opening_iqd],['Domestic earnings',r.domestic_earned_iqd],['Transition support',r.transition_iqd],['Pension',r.pension_iqd],['Accrued rights paid',r.rights_iqd],['Distributions',r.distribution_iqd],['FX converted',r.converted_iqd],['Ordinary purchases',-r.ordinary_spent_iqd],['Closing balance',r.closing_iqd]])
+ el('detail').textContent='Distributions include '+fmt(r.gain_dividend_iqd)+' IQD attributed to automation gains. Domestic orders settled on delivery have no net wallet effect.'
+ table('fx',[['Opening USD',r.opening_usd],['Foreign wages',r.foreign_wage_usd],['Remittances',r.remittance_usd],['Sold for IQD',-r.sold_usd],['Retained USD',r.closing_usd]],2)
+ el('rate').textContent=fmt(r.rate,2)+' IQD per USD. A voluntary sale credits the IQD wallet once. Retained dollars stay private.'
+ table('hours',[['Original role · hours',r.original_h],['Paid learning · hours',r.training_h],['New role · hours',r.transfer_h],['Unpaid support · IQD',fmt(r.outstanding_iqd)]],1)
+ el('terms').textContent=p.plan_year?'Plan announced in '+p.plan_year+'. Path — '+p.choice+'. Support follows involuntary loss, usable provision and available funds.':'No planned domestic job change. Access to the common entitlement continues regardless of paid hours.'
+}
+person.onchange=month.oninput=draw
+el('prev').onclick=()=>{month.stepDown();draw()};el('next').onclick=()=>{month.stepUp();draw()};draw()
+</script>
+</html>

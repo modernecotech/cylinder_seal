@@ -167,6 +167,9 @@ class Issuer:
             self.ordered[i] += accepted
             self.settled[i] += accepted
             self.real[i] += accepted / price
+        # Keep the individual additional sales for the worker handover.
+        # They have already passed the supplier, stock and prior-claim tests.
+        self.additional_batch = tuple(extra)
         family = fsum(extra)
         total = catchup + family
         pay("additional family issue", "IQD issuer", "households", total)

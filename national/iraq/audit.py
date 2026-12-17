@@ -197,7 +197,7 @@ def verify_domestic(row, previous):
             - n("imports_bn")
             - n("foreign_returns_bn")
             + float(row.get("net_financing_bn") or 0)
-            + float(row.get("outward_income_bn") or 0),
+            + float(row.get("outward_income_bn") or 0) + float(row.get("personal_conversion_bn") or 0),
         )
         check(
             "homes",
@@ -489,7 +489,7 @@ def verify_family(months, people, demand, redemption, previous):
         equal("uncovered current basket", _number(m, "living_gap_m"), _number(m, "physical_gap_m"))
         retained = max(0, _number(m, "free_operating_m") - _number(m, "owner_due_m")
                        - _number(m, "resident_due_m") - float(m.get("partnership_foreign_m", 0))
-                       - float(m.get("bridge_draw_m", 0)))
+                       - float(m.get("bridge_draw_m", 0)) - float(m.get("worker_cash_m", 0)))
         equal("uncommitted supplier cash", _number(m, "family_retained_m"), retained)
     current = sum(_number(m, "ordinary_local_m") + (
         _number(m, "current_issue_m") / _number(m, "retail_price")
@@ -516,7 +516,12 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
             return _number(row, key)
 
         equal("resident cash paid once", n("resident_distribution_m"), due)
-        due = max(0, n("free_operating_m") - n("owner_due_m")) * rate
+        deduction = 0
+        if "worker_cash_m" in m:
+            deduction = (n("worker_bridge_m") + n("worker_rights_m") + n("personal_conversion_m")
+                         + n("renewal_reserve_m") + n("partnership_foreign_m") + float(m.get("bridge_draw_m", 0)))
+            equal("committed cash before distributions", n("return_deduction_m"), deduction)
+        due = max(0, n("free_operating_m") - n("owner_due_m") - deduction) * rate
         if retained_payout or retained_payout is None:
             release = n("retained_release_m")
             if n("producer_available_m") > n("producer_open_m") + 1e-6:
@@ -1787,8 +1792,12 @@ def audit(folder):
             last = physical[(*key[:-1], str(int(key[-1]) - 1))]
             equal("carried FX", float(last["closing_fx"]), float(r["opening_fx"]))
             equal("carried plant", float(last["closing_plant"]), float(r["plant"]))
+    from .life.handover_report import FILES, verify as verify_handover
+
+    worker_months = verify_handover(folder)
     manifest = json.loads((folder / "checksums.json").read_bytes())
     for file in (
+        *FILES,
         "parts/programmes.js",
         *(f"parts/overview-{path}.js" for path in PATHS),
         *(f"parts/detail-{path}-{test}.js" for path in PATHS for test in TESTS),
@@ -1818,6 +1827,7 @@ def audit(folder):
         technology_years=schedules,
         matched_years=len(matched),
         settled_months=len(months),
+        worker_months=worker_months,
         household_orders=len(deliveries),
         venture_seasons=len(seasons),
         orders=len(orders),
@@ -1902,7 +1912,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             - n("imports_m")
             - n("foreign_returns_m")
             + float(m.get("net_financing_m", 0))
-            + float(m.get("outward_income_m", 0))
+            + float(m.get("outward_income_m", 0)) + float(m.get("personal_conversion_m", 0))
         )
         equal("foreign balance", n("reserves_m"), fx)
         equal(
@@ -2281,6 +2291,13 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "personal_conversion_m" in result["monthly"][0]:
+        transfers.update({
+            "prior worker rights": ("firms", "households", "worker_rights_m"),
+            "transition insurance": ("firms", "households", "worker_bridge_m"),
+            "personal FX conversion": ("firms", "households", "personal_conversion_m"),
+            "personal FX acquired": ("external", "dealer FX", "personal_fx_sold_m"),
+        })
     if "wallet_due_m" in result["monthly"][0]:
         transfers["open wallet allocation"] = ("firms", "resident payable", "wallet_due_m")
         previous = 0

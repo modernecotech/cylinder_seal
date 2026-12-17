@@ -542,7 +542,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
         if t:
             if not isclose(
                 buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0)
-                + y.get("outward_income_bn", 0),
+                + y.get("outward_income_bn", 0) + y.get("personal_conversion_bn", 0),
                 y["closing_fx_bn"],
                 abs_tol=1e-7,
             ):

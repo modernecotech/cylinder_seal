@@ -44,6 +44,7 @@ def annual(run, terms, census, name):
             - y["imports_bn"]
             + y.get("net_financing_bn", 0)
             + y.get("outward_income_bn", 0)
+            + y.get("personal_conversion_bn", 0)
             - y["foreign_returns_bn"],
             "FX",
         )

@@ -76,7 +76,10 @@ class Residents:
         return credits
 
     def essentials(self, h, share, direct, price):
-        amount = max(0, (self.reference - h["bill_relief_usd_person"]) * h["people"] / 12e6 - direct * share)
+        # A rebate earned on an optional purchase cannot reduce the common
+        # entitlement. The legacy comparisons still net group-specific relief.
+        relief = 0 if self.policy.handover is not None else h["bill_relief_usd_person"]
+        amount = max(0, (self.reference - relief) * h["people"] / 12e6 - direct * share)
         return (amount + h["care_cost_iqd"] * h["people"] / self.fx / 1e6) * price
 
     def basket(self, direct, price):

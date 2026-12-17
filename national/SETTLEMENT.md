@@ -4,6 +4,10 @@
 
 The [settlement](iraq/life/settlement.py) and [resident accounts](iraq/life/households.py) are illustrative. They have no connection to real accounts. All monetary assumptions below are scenario inputs. Production, imports and GDP use 2024 prices. Wallets, firm receipts, Treasury payments and issuer balances use nominal amounts. Annual planning tables report billions of model dollars and monthly accounts report millions. One model dollar equals 1,300 IQD, the [opening conversion](inputs/anchors.json). The fixed conversion treats mixed-year programme inputs as 2024 equivalents for this exercise. It is an assumption about relative prices. The reader’s separate 4% conversion changes only the display of dollar values. The monthly retail price mechanism below changes what households actually receive.
 
+## When paid work changes
+
+The standard comparison also settles [the managed handover](HANDOVER.md). It follows individual contracts within private payroll, counts only delivered orders toward the common share and carries wage, pension and bridge arrears separately. Available employer cash pays protected claims and purchases voluntarily offered personal FX. The paid sale enters closing national FX once. Retained personal dollars stay outside this account. A payroll conversion of an existing export receipt reallocates the same proceeds. Neither exchange increases domestic issue. Run `python3 -B national --handover --out worker-run` for all transactions.
+
 ## Basket first in the national model
 
 The [main simulation](../docs/transition-income.md) uses the same ten household categories with a different sequence. Protected contracts and renewal take priority. The issuer quotes a basket from the remaining pool, holding only the plant needed for matched lines. The household orders the uncovered share from existing funds and can spend some of its freed cash on other purchases. Only current matched domestic sales issue IQD. An unfilled order remains a claim.

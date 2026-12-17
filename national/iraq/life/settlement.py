@@ -54,6 +54,7 @@ class Policy:
     invoice_payroll: bool = False
     international: dict | None = None
     documented_orders: list | None = None
+    handover: dict | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
     invest_sales: bool = True
@@ -269,6 +270,12 @@ class Policy:
             require(self.basket_first and self.feedback and self.prosperity and self.family_return,
                     "open wallet needs funded family sales")
             markets.wallet_choice(self.open_wallet)
+        if self.handover is not None:
+            from .handover import validate as validate_handover
+
+            require(self.basket_first and self.prosperity and self.task_profile and self.monthly_iqd is None
+                    and self.family_orders is not None and self.feedback, "handover requires a production basket")
+            validate_handover(self.handover)
         if self.documented_orders is not None:
             require(self.demand_led and self.international is None,
                     "use documented orders separately from hypothetical partnerships")
@@ -360,6 +367,11 @@ class Settlement:
         self.portfolio = None if ventures is None else Portfolio(ventures)
         self.p, self.policy = p, policy
         self.relationships = markets.Relationships(policy.international) if policy.international else None
+        self.handover = None
+        if policy.handover is not None:
+            from .handover import Handover
+
+            self.handover = Handover(policy.handover)
         self.strict = policy.imports == "strict"
         require(
             not (self.strict and any(x.get("imported") for x in plants)),
@@ -1678,13 +1690,33 @@ class Settlement:
         if rule.prosperity:
             # Reserve only current operating cash left after the export
             # owners' claim. Pay it next month, equally per resident.
-            self.resident_due = self.resident_rate * max(0, free - self.pool.due)
+            protected_cash = 0
+            deduction = 0
+            if self.handover:
+                # Use opening supplier cash after existing invoices, payroll,
+                # equipment borrowing and prior claims. Nothing is issued here.
+                liquidity = max(0, self.firm_cash + min(0, free - self.pool.due - partner_fx - draw)
+                                - earned - s["loans"])
+                protected_cash = self.handover.settle(
+                    self, month, pay, r, earned,
+                    f["citizen"] / 12 + r["common_dividend_m"] + self.resident_due + benefit,
+                    liquidity,
+                )
+                closing += r["personal_conversion_m"]
+                s["fx"] = max(0, closing)
+                # Free cash already reflects operating costs, imports, actual
+                # investment and loan service. Reserve unpaid replacement too.
+                renewal_gap = max(0, self.upkeep - other)
+                deduction = draw + partner_fx + protected_cash + renewal_gap
+                r.update(worker_cash_m=protected_cash, worker_liquidity_m=liquidity,
+                         renewal_reserve_m=renewal_gap, return_deduction_m=deduction)
+            self.resident_due = self.resident_rate * max(0, free - self.pool.due - deduction)
             # Reuse only opening retained cash still available after this
             # month's deficits, principal, payroll and contracted import cover.
             # This is a domestic liquidity provision. It cannot generate FX.
             months = rule.industry["cover_months"] if rule.industry else 1
             reserve = earned + s["loans"]
-            before = self.firm_cash + min(0, free - self.pool.due - partner_fx - draw)
+            before = self.firm_cash + min(0, free - self.pool.due - partner_fx - draw) - protected_cash
             # Only the expected imported component of an optional distribution
             # competes with equipment principal and the existing cover policy.
             # The transfer is paid next month. For feedback use one observed
@@ -1711,6 +1743,15 @@ class Settlement:
             r.update(producer_open_m=self.firm_cash, producer_reserve_m=reserve,
                      producer_available_m=before, retained_release_m=released,
                      producer_fx_cover_m=cover)
+            if self.handover:
+                seller_inputs = self.inputs - r.get("source_export_saving_m", 0)
+                seller_fx = self.exports - seller_inputs - self.fees
+                r.update(seller_collected_m=self.exports, seller_inputs_m=seller_inputs,
+                         seller_fees_m=self.fees, seller_shortfall_m=max(0, -seller_fx))
+                self.handover.gains(r, production, price, self.resident_due,
+                                    max(0, free - self.pool.due - draw - partner_fx), earned,
+                                    max(0, seller_fx), self.resident_rate)
+                r["export_payroll_iqd_m"] = r["export_payroll_exchange_m"] * self.data.fx
             self.resident_due += released
             pay("earmark resident distribution", "firms", "resident payable", self.resident_due)
             r["resident_due_m"] = self.resident_due
@@ -1845,7 +1886,7 @@ class Settlement:
             government_residual=balances["central"],
             credit_residual=s["loans"] - loans - cash.advance + cash.repayment,
             goods_residual=va + imports - purchases - public - investment - exports,
-            fx_residual=s["fx"] - cash.fx + imports - exports - financing - income,
+            fx_residual=s["fx"] - cash.fx + imports - exports - financing - income - r.get("personal_conversion_m", 0),
         )
         self.firm_cash += balances["firms"]
         if self.firm_cash < -1e-6 and rule.feedback:

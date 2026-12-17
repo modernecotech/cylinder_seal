@@ -7,6 +7,18 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
 
+**What happens to the packing worker?** In the [worker transition](national/HANDOVER.md), the processor gives notice in January 2027. In June 2028 the worker has half a shift, 387,867 IQD in earnings and 387,867 IQD in transition support. The worker, student and unpaid carer each receive the same 257,771 IQD for domestic orders that month. Care costs have a separate supplement. Residents can keep foreign earnings in dollars or sell them for IQD.
+
+[Download the offline resident timeline](docs/iraq-worker-transition.html) · [Compare 18 cases](docs/data/iraq-worker-cases.csv) · [Follow each cohort](docs/data/iraq-worker-cohorts.csv) · [Check yearly costs, gains and FX](docs/data/iraq-worker-annual.csv)
+
+| Which additional deliveries can reduce support? | Worker support over 2027–50, $bn equivalent | Cohorts still needing support in December 2050 |
+| --- | ---: | ---: |
+| Basic order and services alone | 8.51 | 3 |
+| Complete additional baskets shared in proportion to net hours saved | 4.83 | 0 |
+| Every additional family delivery | 4.47 | 0 |
+
+These costs cover **126,000 illustrative residents** across ten cohorts. They cannot be extrapolated to the country. In the middle case the packing worker receives the last supplement in February 2044. By December 2050 the common order includes 244,034 IQD for the basic basket and 3,228,074 IQD from additional deliveries. The second amount depends on simulated demand, delivery and a very high **97.1%** net saving of work hours. It can fall back to zero. A 25% local price increase leaves the Nineveh example short of the minimum in every month.
+
 **How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
 
 | What planners can check | What remains uncertain |

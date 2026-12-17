@@ -1,0 +1,11 @@
+person,region,group,age_2027,care,people,sector,task,role,contract,monthly_iqd,hours,choice,plan_year,new_role,foreign_wage_usd,remittance_usd,convert_share,pension_iqd,opening_wages_iqd,contract_right_iqd
+packer,Nineveh,Lower income,29,no,20000,Food,manufacturing,Packing,employee,620000,150,displaced,2027,,0,0,0,0,145000,90000
+driver,Basra,Other households,38,yes,12000,Freight,transport,Driver,contract,920000,160,shorter,2028,,0,50,0.5,0,0,0
+fabricator,Baghdad,Other households,32,no,15000,Industry,manufacturing,Assembly,employee,950000,160,learn,2027,Robot maintenance,0,0,0,0,0,0
+technician,Erbil,Higher income,35,no,8000,Software,design,Testing,employee,1450000,140,transfer,2028,Process oversight,0,0,0,0,0,45000
+grower,Babil,Lower income,39,yes,14000,Farming,farming,Growing,self-employed,530000,135,shorter,2029,,0,0,0,0,0,0
+studio,Duhok,Other households,26,no,6000,Design,design,Studio,enterprise,770000,125,voluntary,2028,,0,0,0,0,0,0
+carer,Anbar,Care or disability example,36,yes,16000,Unpaid care,,Family care,none,0,0,none,0,,0,80,0.25,0,0,0
+student,Baghdad,Lower income,19,no,20000,Study,,Independent study,none,0,0,none,0,,0,0,0,0,0,0
+retired,Wasit,Other households,65,yes,10000,Retirement,,Retired,none,0,0,none,0,,0,0,0,365000,0,0
+remote,Sulaymaniyah,Higher income,27,no,5000,Foreign employment,,Translator,foreign,0,0,none,0,,1200,0,0.35,0,0,0

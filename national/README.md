@@ -4,6 +4,7 @@
 
 | Task | Entry point |
 | --- | --- |
+| Follow [a worker through automation](HANDOVER.md) | `python3 -B national --handover --out worker-run` or [download the resident reader](../docs/iraq-worker-transition.html) |
 | Reproduce the reference | `python3 -B national --economy --terms docs/data/transition-terms.json` |
 | Check the opening, demographics, trade flows and buyer stresses | `python3 -B scripts/calibration.py --check` |
 | Test orders and access with private observations | [Field checks, budgets and appeals](FIELDWORK.md) |
@@ -28,7 +29,7 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. Both readers and the single-case command open on **Basket first**. Keep the generated `parts/` directory alongside the HTML files, including when copying the offline readers. Choose Plan 054 to revisit the previous care budget. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
+Open `national/output/iraq/index.html`. The build also runs the worker transition and publishes the four monthly ledgers, their terms and `handover.html`. The audit replays each of the 2,880 resident months. Both national readers and the single-case command open on **Basket first**. Keep the generated `parts/` directory alongside the HTML files, including when copying the offline readers. Choose Plan 054 to revisit the previous care budget. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
 
 Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 91 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 

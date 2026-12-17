@@ -17,6 +17,15 @@ def default_terms():
     return transition_terms()
 
 
+def handover_terms():
+    """Basket first with named contracts, employer protection and resident FX."""
+    from .handover import terms
+
+    case = default_terms()
+    case["policy"]["handover"] = terms()
+    return case
+
+
 def international_terms():
     """An explicitly hypothetical, funded market trial within Basket first."""
     terms = default_terms()
@@ -236,6 +245,9 @@ def coupled(
         settlement=book,
     )
     book.stream.close()
+    if book.handover:
+        result.update(worker_roles=book.handover.work, resident_provision=book.handover.provision,
+                      transition_support=book.handover.support, personal_fx=book.handover.fx)
     if book.policy.documented_orders is not None:
         result["field_results"] = book.field_results
         result["field_collections"] = book.field_collections
@@ -381,6 +393,10 @@ def coupled(
             result["necessities"] = list(deliveries(
                 result["monthly"], result["statements"], book.issuer.batches, book.data.fx, book.policy.basket_stock
             ))
+        if book.handover:
+            from .handover import audit
+
+            audit(result, book.policy.handover, book.data.fx)
     return book.years, result
 
 

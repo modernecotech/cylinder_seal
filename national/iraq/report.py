@@ -114,9 +114,13 @@ def build(jobs, folder=OUTPUT):
     write_csv(folder / "orders.csv", orders)
     (folder / "paths.json").write_text(json.dumps(cases, allow_nan=False))
     render(folder, cases, jobs)
+    from .life.handover_report import publish as publish_handover
+
+    worker_files = publish_handover(folder, write_csv)
     manifest = {
         name: sha256((folder / name).read_bytes()).hexdigest()
         for name in (
+            *worker_files,
             "index.html",
             "full.html",
             "create.html",

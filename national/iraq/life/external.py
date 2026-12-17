@@ -189,6 +189,9 @@ def separate(y, months):
             - m.get("bridge_interest_m", 0)
             - m.get("outward_purchase_m", 0),
         )
+    if "personal_conversion_m" in months[0]:
+        for key in ("personal_conversion", "worker_rights", "worker_bridge", "worker_payroll"):
+            y[key + "_bn"] = fsum(m[key + "_m"] for m in months) / 1000
     for key in HOME_FLOWS + CREDIT_FLOWS:
         y[key + "_bn"] = fsum(m.get(key + "_m", 0) for m in months) / 1000
     for key in CREDIT_STOCKS:
@@ -239,7 +242,7 @@ def statements(months, rate):
             | {
                 k: v
                 for k, v in m.items()
-                if k.startswith(("source_", "partnership_", "outward_", "processor_"))
+                if k.startswith(("source_", "partnership_", "outward_", "processor_", "personal_", "seller_", "export_payroll_"))
                 or k in ("local_use_saving_m", "local_capital_saving_m", "local_export_saving_m")
                 or k
                 in (
