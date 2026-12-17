@@ -336,7 +336,14 @@ def verify_reservation(m, year, demand, supply, policy, stocked):
     if policy.open_wallet:
         from .life.markets import wallet_choice
 
-        choice = wallet_choice(policy.open_wallet)
+        wallet = policy.open_wallet
+        if policy.gateway:
+            maintenance = _number(year, "gateway_maintenance")
+            wallet = wallet | dict(home=wallet["home"] | dict(maintenance=maintenance))
+            equal("customs assessment", n("customs_due_m"), n("household_imports_m") * policy.gateway["duty"])
+        choice = wallet_choice(wallet)
+        if choice != m["wallet_choice"]:
+            raise ValueError("Wrong wallet supplier")
         paired = n("wallet_paired_m")
         chosen = paired * {"foreign": 1, "split": 0.5}.get(choice, 0)
         equal("wallet bid", n("wallet_import_order_m"), chosen)
@@ -489,7 +496,8 @@ def verify_family(months, people, demand, redemption, previous):
         equal("uncovered current basket", _number(m, "living_gap_m"), _number(m, "physical_gap_m"))
         retained = max(0, _number(m, "free_operating_m") - _number(m, "owner_due_m")
                        - _number(m, "resident_due_m") - float(m.get("partnership_foreign_m", 0))
-                       - float(m.get("bridge_draw_m", 0)) - float(m.get("worker_cash_m", 0)))
+                       - float(m.get("bridge_draw_m", 0)) - float(m.get("worker_cash_m", 0))
+                       - float(m.get("specialist_paid_m", 0)))
         equal("uncommitted supplier cash", _number(m, "family_retained_m"), retained)
     current = sum(_number(m, "ordinary_local_m") + (
         _number(m, "current_issue_m") / _number(m, "retail_price")
@@ -521,6 +529,11 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
             deduction = (n("worker_contribution_m") + n("worker_fees_m")
                          + n("worker_rights_m") + n("personal_conversion_m")
                          + n("renewal_reserve_m") + n("partnership_foreign_m") + float(m.get("bridge_draw_m", 0)))
+            if "specialist_paid_m" in m:
+                room = max(0, n("free_operating_m") - n("owner_due_m") - deduction)
+                tuition = min(n("specialist_bid_m"), room) if n("senior_unpaid_m") <= 1e-7 else 0
+                equal("funded qualifications", n("specialist_paid_m"), tuition)
+                deduction += tuition
             equal("committed cash before distributions", n("return_deduction_m"), deduction)
         net = max(0, n("free_operating_m") - n("owner_due_m") - deduction)
         if "worker_cash_m" in m:
@@ -2326,6 +2339,13 @@ def verify_wallets(result, rate):
             "personal FX conversion": ("firms", "households", "personal_conversion_m"),
             "personal FX acquired": ("external", "dealer FX", "personal_fx_sold_m"),
         })
+    if "customs_paid_m" in result["monthly"][0]:
+        transfers["specialist tuition"] = ("firms", "training providers", "specialist_paid_m")
+        transfers["ordinary customs duty"] = ("firms", "central", "customs_paid_m")
+        previous = 0
+        for m in result["monthly"]:
+            equal("import duty settlement", previous, m["customs_paid_m"])
+            previous = m["customs_due_m"]
     if "wallet_due_m" in result["monthly"][0]:
         transfers["open wallet allocation"] = ("firms", "resident payable", "wallet_due_m")
         previous = 0

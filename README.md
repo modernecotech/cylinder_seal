@@ -19,6 +19,37 @@ Download the HTML file and open it in a browser. Choose any year from 2027 to 20
 
 The opportunity is to win customers through reliable products, affordable repairs and overseas distribution. The chart tests a small open-wallet transfer. All three offers assume zero duty. They do not estimate the fiscal effect of eliminating tariffs across Iraq. Export orders and physical access in each community still require evidence.
 
+## From Iraqi production to open trade
+
+[**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Stress tests](docs/data/iraq-gateway-cases.csv)
+
+Start with Iraqi farmers, factories, transport operators, universities and creative businesses. Pay for the missing connections and specialist training. Make it easier to bring in parts, assemble and repair products in Iraq, then win repeat orders at home and abroad. Protect the common domestic order before optional purchases. Buyers can spend ordinary wallet balances on imports at zero duty.
+
+[![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
+
+**This is a separate national scenario.** It starts from a recovery in crude shipments. The interactive briefing above uses the earlier toolmaking case. These scenarios change multiple assumptions together. Use the matched tests in the plan to compare policies.
+
+<!-- begin gateway -->
+
+The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. Care still falls short in **145 months**. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
+
+| Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Care met | Paid FTE m |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 48.85 | 0.0% | 12.9 | 240,496 | 3,026 | 17.9% | 10.05 |
+| 2030 | 51.94 | 8.7% | 12.5 | 293,879 | 10,772 | 37.9% | 11.41 |
+| 2035 | 57.08 | 84.2% | 12.9 | 276,773 | 48,024 | 62.4% | 11.87 |
+| 2040 | 62.22 | 90.9% | 145.5 | 268,650 | 95,621 | 100.0% | 14.27 |
+| 2045 | 67.08 | 90.6% | 593.1 | 249,006 | 198,487 | 100.0% | 15.25 |
+| 2050 | 71.93 | 89.0% | 1,446.3 | 239,335 | 367,243 | 100.0% | 14.61 |
+
+¹ Share of machinery orders supplied by Iraqi builders by invoice value, including imported parts. IQD columns show December amounts per resident. Paid work is measured in full-time equivalents. The simulation assumes buyers, access to inputs and rapid learning. With the documented order book empty, the simulation stops. 2050-01 needs an additional USD 715.078m to cover protected production inputs.
+
+**The combined investment case** brings forward AI and robotics and increases industry mentoring. Under the same recovered oil path, 2050 purchases per resident move from **$53,059 to $64,851** and the common December dividend from **367,243 to 507,631 IQD**. Household purchases include earnings and savings. The common order stands independently of the dividend.
+
+**Power for care changes the investment decision.** The combined case sustains the full national test from **2046-09**. Ordering replacement generation one construction cycle earlier moves that date to **2038-02**, with 2050 non-crude receipts of **$1,545bn** versus **$1,621bn**. The test still requires funded crews, imports and completed installations.
+
+<!-- end gateway -->
+
 ## What would need to be demonstrated?
 
 **More automation can coexist with more paid work.** In the Iraqi toolmaking case, paid work rises from 9.74 million full-time equivalents in January 2027 to 15.56 million in December 2050, including 4.72 million extra care positions. The model compares time saved with doing the same tasks conventionally. It cannot identify that many people leaving work. Provider, training and recruitment capacity still need verification.

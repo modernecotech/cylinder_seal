@@ -1,0 +1,101 @@
+population_case,package,year,currency,resource,status,opening_year,plant_paid_bn,used_lots,returned_lots,unmet_market_bn,filled_local_bn,blocked_order_lots,avoided_bn,imported_bn,local_and_repair_bn,foreign_returns_bn,raw_exports_bn,asset_lots,use_lots,export_lots
+wpp2024,build,2026,2024 USD,Cement,undiscovered,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2026,2024 USD,Steel,undiscovered,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2026,2024 USD,Gypsum,undiscovered,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2026,2024 USD,Ammonia and urea industry,undiscovered,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2027,2024 USD,Cement,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2027,2024 USD,Steel,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2027,2024 USD,Gypsum,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2027,2024 USD,Ammonia and urea industry,unfunded,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2028,2024 USD,Cement,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2028,2024 USD,Steel,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2028,2024 USD,Gypsum,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2028,2024 USD,Ammonia and urea industry,unfunded,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2029,2024 USD,Cement,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2029,2024 USD,Steel,commissioning,2032,0.07852,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2029,2024 USD,Gypsum,insufficient operating saving,,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2029,2024 USD,Ammonia and urea industry,commissioning,2032,0.003105,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2030,2024 USD,Cement,commissioning,2033,0.204,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2030,2024 USD,Steel,commissioning,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2030,2024 USD,Gypsum,commissioning,2033,0.005225,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2030,2024 USD,Ammonia and urea industry,commissioning,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2031,2024 USD,Cement,commissioning,2033,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2031,2024 USD,Steel,commissioning,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2031,2024 USD,Gypsum,commissioning,2033,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2031,2024 USD,Ammonia and urea industry,commissioning,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2032,2024 USD,Cement,commissioning,2033,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2032,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2032,2024 USD,Gypsum,commissioning,2033,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2032,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2033,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2033,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2033,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2033,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2034,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2034,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2034,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2034,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2035,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2035,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2035,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2035,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2036,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2036,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2036,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2036,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2037,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2037,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2037,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2037,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2038,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2038,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2038,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2038,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2039,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2039,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2039,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2039,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2040,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2040,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2040,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2040,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2041,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2041,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2041,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2041,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2042,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2042,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2042,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2042,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2043,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2043,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2043,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2043,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2044,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2044,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2044,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2044,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2045,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2045,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2045,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2045,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2046,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2046,2024 USD,Steel,available,2032,0,151000.0,0.0,0,0.0,0,0.100566,0.020385,0.053454,0.0,0,151000.0,0,0
+wpp2024,build,2046,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2046,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2047,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2047,2024 USD,Steel,available,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2047,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2047,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2048,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2048,2024 USD,Steel,available,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2048,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2048,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,4500.0,0,0
+wpp2024,build,2049,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2049,2024 USD,Steel,available,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2049,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2049,2024 USD,Ammonia and urea industry,available,2032,0,4500.0,0.0,0,0.0,0,0.002511,0.000374,0.001161,0.0,0,0,0,4500.0
+wpp2024,build,2050,2024 USD,Cement,available,2033,0,1700000.0,0.0,0,0.0,0,0.16065,0.0204,0.102,0.0,0,1700000.0,0,0
+wpp2024,build,2050,2024 USD,Steel,available,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0
+wpp2024,build,2050,2024 USD,Gypsum,available,2033,0,55000.0,0.0,0,0.0,0,0.004059,0.000495,0.00187,0.0,0,55000.0,0,0
+wpp2024,build,2050,2024 USD,Ammonia and urea industry,available,2032,0,0,0,0,0.0,0,0,0,0.0,0,0,0,0,0

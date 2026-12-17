@@ -1,0 +1,61 @@
+product,industry,resource_to_test,external_requirement,qualification
+Robotics & automation,Manufacturing,Steel,Servos and encoders,Controls technician
+Industrial machinery,Manufacturing,Steel scrap and end-of-life machinery,Spindles and bearings,Machinist
+"Cooling, drives & power electronics","Electricity, gas and cooling","Aluminium, copper and other non-ferrous scrap",Power semiconductors,Drive engineer
+Photonics & industrial sensing,Manufacturing,Silica sands,Optical coatings and detector chips,Optical metrologist
+Branded packaged food,Agriculture and fishing,Dates,Food-safe barrier films,Food technologist
+Road vehicles & mobility,Manufacturing,Steel,Safety systems and bearings,Vehicle integration engineer
+Health products & devices,Health and social work,Rigid and flexible plastics,Sensors and sterile filters,Device quality engineer
+Modular buildings & interiors,Construction,Cement,Specialty membranes,Precast technician
+Consumer brands & appliances,Manufacturing,"Aluminium, copper and other non-ferrous scrap",Compressors and control boards,Appliance technician
+Engineered components,Manufacturing,Steel,Tool steels and gauges,Precision machinist
+Tourism & hospitality,Accommodation and food,Dates,Distribution systems and booking fees,Tour operator
+Medical travel,Health and social work,Waste heat and treated water,Clinical devices and reagents,Accredited clinician
+AI & software products,Information and communication,"Wafers, chips and printed circuit assemblies",Accelerators and development tools,Model evaluation engineer
+Cloud platforms & simulation,Information and communication,"Solar, wind and hydropower services",Servers and switches,Cloud reliability engineer
+Engineering & architecture,"Professional, scientific and technical",Gypsum,Licensed design software,Structural designer
+Licensing & industrial IP,"Professional, scientific and technical",Discarded electronics,Patent searches and outside counsel,Licensing manager
+Logistics & distribution,Transport and storage,Bitumen and road materials,Tracking systems and cranes,Freight planner
+"Aviation, marine & industrial repair",Transport and storage,Steel,Certified spares,Maintenance inspector
+Higher education & learning,Education,"Wood, pallets, paper and cardboard",Lab kits and journals,Lecturer
+"Books, publishing & information",Information and communication,"Wood, pallets, paper and cardboard",Publishing software and distribution,Editor
+Finance & insurance services,Finance and insurance,"Solar, wind and hydropower services",Financial data and reinsurance,Risk analyst
+Professional & business services,"Professional, scientific and technical",Discarded electronics,Specialist databases,Account manager
+Railways & rolling stock,Manufacturing,Steel,Signalling and brakes,Rail engineer
+Batteries & storage packs,"Electricity, gas and cooling",Batteries and retired solar modules,Qualified cells,Battery safety engineer
+Solar cells & panels,"Electricity, gas and cooling",Silica sands,Cells and encapsulants,Module tester
+Microchips & semiconductor packaging,Manufacturing,"Wafers, chips and printed circuit assemblies",Known-good dies and test equipment,Packaging engineer
+Printed circuits & electronic assemblies,Manufacturing,Discarded electronics,Board laminates and chips,Electronics test engineer
+Clothing & footwear,Manufacturing,Cotton and plant fibres,Dyes and fasteners,Pattern cutter
+Textiles & technical fabrics,Manufacturing,"Wool, hair and hides",Specialty yarns and finishes,Textile engineer
+Shipbuilding & marine equipment,Manufacturing,Steel,Marine engines and class surveys,Marine surveyor
+Civil aviation manufacturing,Manufacturing,"Aluminium, copper and other non-ferrous scrap",Certified subassemblies,Airworthiness inspector
+Defence equipment sector,Manufacturing,Steel,Outside scope,No commercial bid
+Packaging & reusable containers,Manufacturing,Rigid and flexible plastics,Food-grade resins,Packaging technician
+"Beauty, fragrances & personal care","Wholesale, retail and repair",Herbs and aromatic crops,Stabilisers and safety tests,Formulation specialist
+"Jewellery, craft & luxury products","Wholesale, retail and repair",Decorative stone and marble,Clasps and tools,Craft designer
+Rebuilt industrial products,Manufacturing,Steel scrap and end-of-life machinery,Certified bearings and seals,Reliability technician
+Environmental technology,"Water, waste and remediation",Waste heat and treated water,Membranes and meters,Water quality engineer
+Agricultural technology,Agriculture and fishing,Phosphate rock,Precision valves,Irrigation technician
+Scientific & laboratory instruments,Manufacturing,Silica sands,Analytical sensors,Calibration technician
+Assistive technology,Health and social work,Rigid and flexible plastics,Specialised joints,Rehabilitation engineer
+"Toys, musical instruments & sports goods",Manufacturing,"Wood, pallets, paper and cardboard",Acoustic fittings and coatings,Product safety inspector
+Specialty finished chemical products,Mining and quarrying,Native sulphur,Reagents and control systems,Process chemist
+International construction contracting,Construction,Cement,Heavy lifting plant,Project engineer
+Rail operations & lifecycle services,Transport and storage,Steel,Signalling spares,Fleet controller
+Data centres & compute hosting,Information and communication,Waste heat and treated water,Compute racks and chillers,Cooling engineer
+International telecommunications,Information and communication,Silica sands,Optical transceivers,Fibre engineer
+Commercial space launch services,"Professional, scientific and technical","Solar, wind and hydropower services",Licensed specialist services,Safety assessor
+Satellite services & Earth observation,Information and communication,Discarded electronics,Imagery and terminals,Remote sensing analyst
+Orbital research & space travel,"Professional, scientific and technical","Solar, wind and hydropower services",Licensed research services,Research coordinator
+"Film, animation & television",Arts and recreation,Textile offcuts and used clothing,Cameras and post-production systems,Animation director
+"Music, visual arts & performance",Arts and recreation,Reeds and wetland plant materials,Audio equipment and distribution,Sound engineer
+Games & interactive media,Information and communication,Discarded electronics,Development platforms,Game developer
+International sport & live events,Arts and recreation,Tyres and rubber,Broadcast systems,Event producer
+Independent research & design labs,"Professional, scientific and technical",Silica sands,Lab instrumentation,Materials scientist
+"Standards, inspection & certification","Professional, scientific and technical",Glass and ceramic offcuts,Calibration standards,Accreditation assessor
+"Legal, translation & arbitration","Professional, scientific and technical","Wood, pallets, paper and cardboard",Specialist databases,Legal translator
+International retail & franchises,"Wholesale, retail and repair",Dates,Point-of-sale hardware,Franchise manager
+Remote health services,Health and social work,"Solar, wind and hydropower services",Secure clinical terminals,Telehealth clinician
+"Carbon, ecosystem & restoration services","Water, waste and remediation",Food residues and organics,Remote sensing data,Ecologist
+Hospitality management exports,Accommodation and food,"Tomatoes, peppers, onions and other vegetables",Reservation platforms,Hotel operations manager

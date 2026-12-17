@@ -1,0 +1,16 @@
+industry,employed_2021,network,units_per_bn,specialists_per_bn,task,input_to_test,capability,buyer
+Agriculture and fishing,725397,food,15,1100,farming,Dates,"Residue testing, chilling and precision irrigation",Gulf grocers and farm operators
+Mining and quarrying,50020,sanitation,8,850,research,Native sulphur,"Purification, safe handling and effluent recovery",Regional industrial formulators
+Manufacturing,533223,rail,32,1200,manufacturing,Steel,"CNC tooling, metrology and rail-served assembly",Industrial distributors and vehicle builders
+"Electricity, gas and cooling",159255,roads,48,900,manufacturing,Silica sands,"Power test benches, cell safety and inverter repair",Utility contractors and installers
+"Water, waste and remediation",73977,sanitation,12,1300,research,Waste heat and treated water,"Water chemistry, reuse and field monitoring",Municipal utilities and restoration buyers
+Construction,1401514,roads,120,950,construction,Cement,Precast yards and accredited site inspection,Gulf housing contractors
+"Wholesale, retail and repair",1218154,roads,60,800,management,Herbs and aromatic crops,"Batch traceability, repair depots and franchise support",Retail chains and licensed operators
+Transport and storage,844273,rail,30,1250,transport,Steel scrap and end-of-life machinery,"Intermodal yards, bonded storage and fleet servicing",Freight forwarders and port operators
+Accommodation and food,180888,transit,18,1800,management,Dates,"Hotel management, tour operations and catering",Tour operators and hotel groups
+Information and communication,23060,digital,9,1500,design,"Wafers, chips and printed circuit assemblies","Redundant fibre, cooled compute and secure deployment",Enterprise subscribers and network operators
+Finance and insurance,31596,digital,4,1200,accounting,Discarded electronics,Payments resilience and regulated risk assessment,Licensed correspondents and insurers
+"Professional, scientific and technical",134363,digital,6,2000,research,Silica sands,"Accredited labs, licensing and engineering design",Engineering firms and research partners
+Education,785191,digital,5,2300,teaching,"Wood, pallets, paper and cardboard",Teaching laboratories and recognised credentials,Universities and foreign students
+Health and social work,296673,sanitation,10,2200,care,Rigid and flexible plastics,"Sterile facilities, clinical training and aftercare",Licensed providers and referral networks
+Arts and recreation,23506,digital,5,1700,design,Textile offcuts and used clothing,"Recording, translation and rights clearance",Streaming platforms and event promoters

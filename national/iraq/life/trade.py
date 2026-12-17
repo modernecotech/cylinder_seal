@@ -230,6 +230,7 @@ class Trade:
         self.book = None
         self.visitors = None
         self.screen = False
+        self.gateway = None
         self.feedback = False
         self.level = {k: s["initial"] for k, s in self.products.items()}
         self.previous = defaultdict(float)
@@ -286,6 +287,8 @@ class Trade:
                 factor = self.visit_factor if self.book is None else min(1, self.visit_factor)
                 requested[k], m["repeat_bn"] = self.visitors.book(m, level, factor)
             flows[k] = m
+        if self.gateway:
+            self.gateway.dispatch(requested)
         combined = sum(v for k, v in requested.items() if self.products[k].get("factory"))
         share = min(1, factory_limit / combined) if combined else 1
         for k, s in self.products.items():

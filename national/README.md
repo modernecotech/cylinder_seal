@@ -4,12 +4,15 @@
 
 The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands) connect documented procurement, customer receipts and measured productivity to the [national comparison](../README.md#what-would-need-to-be-demonstrated). Use the private review command for de-identified records. Published readers contain no submitted trials.
 
+[Open Iraq](GATEWAY.md) connects surveyed industries, material throughput, additional infrastructure, paid qualifications and home production of AI and robots to national trade and provision. Compare the recovery and disrupted oil paths separately from the earlier national cases.
+
 ## Choose the calculation
 
 The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.
 
 | Calculation | What it answers | Run from the repository root |
 | --- | --- | --- |
+| [Open Iraq](GATEWAY.md) | How do open trade, local machinery and early grid renewal affect household security? | `python3 -B scripts/gateway.py` |
 | **Basket first** | The default reference for both national readers and the dashboard export. Can production cover the household order without wages? | `python3 -B national --economy` |
 | **Managed handover** | Can Iraq also supply care, train staff, protect displaced earnings and settle personal FX? It uses separate population and financing assumptions. | `python3 -B national --handover` |
 | **Shared prosperity** | Reproduce the earlier industrial workbook, growth charts and detailed FX tables. | `python3 -B national --economy --terms national/iraq/life/prosperity.json` |

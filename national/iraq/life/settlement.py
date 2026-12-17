@@ -60,6 +60,7 @@ class Policy:
     international: dict | None = None
     documented_orders: list | None = None
     production_trials: dict | None = None
+    gateway: dict | None = None
     handover: dict | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
@@ -160,6 +161,10 @@ class Policy:
             require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
         require(type(self.protect_quantities) is bool and (not self.protect_quantities or
                 (self.basket_first and self.monthly_iqd is None)), "quantity protection requires basket orders")
+        if self.gateway is not None:
+            from .gateway import validate as validate_gateway
+            require(self.machine_tools and self.protect_quantities, "gateway needs machines and protected quantities")
+            validate_gateway(self.gateway, self.open_wallet)
         if self.production_trials is not None:
             from .trials import TrialBook
             require(self.machine_tools, "production trials require national machine and task accounts")
@@ -488,7 +493,14 @@ class Settlement:
             abs(state["fx"] / 1000 - self.years[-1][0]["closing_fx_bn"]) < 1e-6,
             "opening foreign balance",
         )
-        path = mix(OPEN.oil, p.oil, max(0, (t - p.hold) / (N - p.hold)))
+        opening_oil = OPEN.oil
+        if rule.gateway:
+            if rule.gateway["liquid_credit"]:
+                # Existing free bank funds after staged investments, loan losses
+                # and working credit. An advance is public debt, never FX.
+                d.p["bank_net_limit_m"] = d.p["choice"]["sovereign_cap_m"] = None
+            opening_oil *= rule.gateway["first_oil_factor" if t == 1 else "oil_factor"]
+        path = mix(opening_oil, p.oil, max(0, (t - p.hold) / (N - p.hold)))
         if p.halt or case["year"] >= rule.stop_year:
             path = 0
         volume = case["oil_volume"] * path / OPEN.oil
@@ -980,6 +992,10 @@ class Settlement:
         if self.venture_tax:
             pay("venture export tax", "tax payable", "central", self.venture_tax)
         tax = self.tax_due + levy + self.venture_tax
+        if rule.gateway:
+            # Importers settle last month's cleared home-market invoices in IQD.
+            pay("ordinary customs duty", "firms", "central", self.gateway.duty_due)
+            tax += self.gateway.duty_due
         lease = self.pool.due if self.pool.lease else 0
         distribution = self.pool.due - lease
         if lease:
@@ -1212,6 +1228,8 @@ class Settlement:
         require(available >= -1e-6, "invalid production input balance")
         priced = rule.service_plan and rule.service_plan["order_fx"]
         cash, r = self.budget(pay, month, physics, 0 if self.strict else max(0, available))
+        if rule.gateway:
+            r["customs_paid_m"] = self.gateway.duty_due
         pay("renewal contributions", "firms", "replacement fund", f["renewal_deposit"] / 12)
         pay("renewal purchases", "replacement fund", "firms", plan["renewal"] / 12)
         pay("reserve deposit", "firms", "operating reserves", f["reserve"] / 12)
@@ -1750,6 +1768,10 @@ class Settlement:
         external_cost -= r.get("source_export_saving_m", 0)
         protected -= r.get("source_export_saving_m", 0)
         use_fx = operations + service_fx + equipment_fx + cleared
+        if rule.gateway:
+            # Only the household final-import proxy. Bonded inputs and investment enter free.
+            self.gateway.duty_due = cleared * rule.gateway["duty"]
+            r["customs_due_m"] = self.gateway.duty_due
         selling_cost = foreign + r.get("city_service_imports_m", 0)
         if self.relationships:
             # No launch on projected exports or an equipment loan. Only
@@ -1797,6 +1819,8 @@ class Settlement:
                 # optional distributions, including releases from old cash.
                 r["senior_unpaid_m"] = r["worker_senior_m"] + r.get("bridge_interest_arrears_m", 0)
                 deduction = draw + partner_fx + protected_cash + renewal_gap
+                if rule.gateway:
+                    deduction += self.gateway.tuition(month, free - self.pool.due - deduction, pay, r)
                 r.update(worker_cash_m=protected_cash, worker_liquidity_m=liquidity,
                          renewal_reserve_m=renewal_gap, return_deduction_m=deduction)
             distributable = max(0, free - self.pool.due - deduction)

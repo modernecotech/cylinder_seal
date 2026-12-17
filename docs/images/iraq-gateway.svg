@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 576" role="img" aria-labelledby="title desc">
+<title id="title">How local industry could grow under open trade</title>
+<desc id="desc">Modelled Iraqi machinery sourcing, real annual export receipts and three whole-country sensitivities. Values and assumptions are in the linked national accounts.</desc>
+<rect width="1120" height="576" fill="#faf7ed"/>
+<g font-family="Arial, sans-serif">
+<text x="40" y="39" font-size="16" font-weight="700" fill="#007466" text-anchor="start">IRAQ     /     OPEN TRADE SCENARIO                                       2027 – 2050</text>
+<text x="40" y="84" font-size="36" font-weight="700" fill="#12333b" text-anchor="start">Build the supply chain, then compete for orders</text>
+<text x="40" y="119" font-size="18" font-weight="400" fill="#12333b" text-anchor="start">Both vertical scales start at zero. The three comparisons use the same population path.</text>
+<text x="40" y="166" font-size="22" font-weight="700" fill="#12333b" text-anchor="start">Iraqi share of machinery orders</text>
+<text x="88" y="356" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">0%</text>
+<rect x="100" y="350" width="412.00" height="1" fill="#cad4cb"/>
+<text x="88" y="281.0" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">50%</text>
+<rect x="100" y="275.0" width="412.00" height="1" fill="#cad4cb"/>
+<text x="88" y="206" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">100%</text>
+<rect x="100" y="200" width="412.00" height="1" fill="#cad4cb"/>
+<polyline points="100.00,350.00 117.91,350.00 135.83,350.00 153.74,336.94 171.65,331.67 189.57,277.97 207.48,245.04 225.39,227.20 243.30,223.69 261.22,211.85 279.13,215.95 297.04,211.14 314.96,215.53 332.87,213.58 350.78,215.60 368.70,215.39 386.61,214.77 404.52,214.46 422.43,214.06 440.35,215.41 458.26,215.95 476.17,216.93 494.09,216.52 512.00,216.51" stroke="#007466" fill="none" stroke-width="4"/>
+<circle cx="100.00" cy="350.00" r="5" fill="#007466"/>
+<text x="100.0" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2027</text>
+<circle cx="243.30" cy="223.69" r="5" fill="#007466"/>
+<text x="243.30434782608697" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2035</text>
+<circle cx="386.61" cy="214.77" r="5" fill="#007466"/>
+<text x="386.60869565217394" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2043</text>
+<circle cx="512.00" cy="216.51" r="5" fill="#007466"/>
+<text x="512.0" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2050</text>
+<text x="585" y="166" font-size="22" font-weight="700" fill="#12333b" text-anchor="start">Annual non-crude receipts, $bn</text>
+<text x="633" y="356" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">0</text>
+<rect x="645" y="350" width="412.00" height="1" fill="#cad4cb"/>
+<text x="633" y="281.0" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">750</text>
+<rect x="645" y="275.0" width="412.00" height="1" fill="#cad4cb"/>
+<text x="633" y="206" font-size="15" font-weight="400" fill="#12333b" text-anchor="end">1,500</text>
+<rect x="645" y="200" width="412.00" height="1" fill="#cad4cb"/>
+<polyline points="645.00,348.71 662.91,348.72 680.83,348.73 698.74,348.75 716.65,348.77 734.57,348.79 752.48,348.81 770.39,348.77 788.30,348.71 806.22,348.34 824.13,347.47 842.04,345.98 859.96,341.59 877.87,335.45 895.78,327.62 913.70,318.40 931.61,307.40 949.52,297.40 967.43,290.69 985.35,281.19 1003.26,268.13 1021.17,249.70 1039.09,229.21 1057.00,205.37" stroke="#a34922" fill="none" stroke-width="4"/>
+<circle cx="645.00" cy="348.71" r="5" fill="#a34922"/>
+<text x="645.0" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2027</text>
+<circle cx="788.30" cy="348.71" r="5" fill="#a34922"/>
+<text x="788.304347826087" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2035</text>
+<circle cx="931.61" cy="307.40" r="5" fill="#a34922"/>
+<text x="931.608695652174" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2043</text>
+<circle cx="1057.00" cy="205.37" r="5" fill="#a34922"/>
+<text x="1057.0" y="375" font-size="16" font-weight="400" fill="#12333b" text-anchor="middle">2050</text>
+<rect x="0" y="401" width="1120.00" height="175" fill="#12333b"/>
+<text x="40" y="436" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start">What changes 2050 non-crude receipts?</text>
+<text x="40" y="470" font-size="18" font-weight="400" fill="#e0ece8" text-anchor="start">Import AI and robots</text>
+<text x="40" y="510" font-size="30" font-weight="700" fill="#ffcd89" text-anchor="start">$1,106bn</text>
+<text x="396" y="470" font-size="18" font-weight="400" fill="#e0ece8" text-anchor="start">Build locally</text>
+<text x="396" y="510" font-size="30" font-weight="700" fill="#ffcd89" text-anchor="start">$1,446bn</text>
+<text x="752" y="470" font-size="18" font-weight="400" fill="#e0ece8" text-anchor="start">Build locally + more mentors</text>
+<text x="752" y="510" font-size="30" font-weight="700" fill="#ffcd89" text-anchor="start">$1,541bn</text>
+<text x="40" y="552" font-size="17" font-weight="400" fill="#dce9e7" text-anchor="start">Constant 2024 USD. Sales depend on assumed customers and plant performance. Local access remains unverified.</text>
+</g></svg>

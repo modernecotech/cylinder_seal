@@ -257,6 +257,13 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     )
                     trade.enable_visitors(settlement.visitors)
                 trade.visit_factor = settlement.case["visitors"] * trade.visitors.rule["demand_factor"]
+            if settlement.policy.gateway:
+                if t == 1:
+                    from .gateway import Gateway
+
+                    settlement.gateway = trade.gateway = Gateway(settlement, trade, places)
+                    plant *= settlement.policy.gateway["non_oil_factor"]
+                trade.gateway.open(t, settlement, places, trade)
         if live and settlement.policy.demand_led:
             if t == 1 and settlement.policy.documented_orders is not None:
                 from .fieldwork import books
@@ -541,6 +548,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 settlement.shops.close(settlement.competition, y, source)
         if live:
             settlement.close(y, activities, uses)
+            if trade.gateway:
+                trade.gateway.plan(t, trade, places, y, assets, flows)
         if t:
             if not isclose(
                 buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0)

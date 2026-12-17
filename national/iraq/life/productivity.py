@@ -316,6 +316,10 @@ class Production:
                             if abs(v["retire"] - plant["retire"]) < lead
                         )
                     window = max(lead, mw * cap["hours"] / self.build_hours)
+                if book.policy.gateway and book.policy.gateway["early_replacement"]:
+                    # Offer a second construction cycle for a parallel replacement
+                    # before the old plant retires. Actual cash and crews still clear.
+                    window += lead
                 return max(0, 1 - (plant["retire"] - opens) / window)
 
             self.replacement = fsum(

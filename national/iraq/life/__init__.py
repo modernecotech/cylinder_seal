@@ -56,6 +56,22 @@ def machine_terms():
     return case
 
 
+def gateway_terms(*, expansion=0.05, duty=0., outreach=True):
+    """A national open-market path, retaining resident claims and the machinery transition."""
+    from .gateway import processors, terms
+
+    case = machine_terms()
+    case["policy"]["later_investment_pct"] = case["changes"]["invest"]
+    case["changes"]["invest"] = care_terms()["changes"]["invest"]
+    wallet = wallet_terms()["policy"]["open_wallet"]
+    wallet["foreign"]["duty"] = duty
+    case["policy"].update(gateway=terms() | dict(duty=duty), open_wallet=wallet)
+    if outreach:
+        case["policy"]["international"] = outreach_terms()["policy"]["international"]
+    case["plants"] = processors(expansion)
+    return case
+
+
 def international_terms():
     """An explicitly hypothetical, funded market trial within Basket first."""
     terms = default_terms()
@@ -275,6 +291,9 @@ def coupled(
         settlement=book,
     )
     book.stream.close()
+    if book.policy.gateway:
+        result.update(gateway_lines=book.gateway.lines, gateway_skills=book.gateway.skills,
+                      gateway_works=book.gateway.works)
     if book.handover:
         if book.handover.register.decisions:
             result["appeal_decisions"] = [r.copy() for r in book.handover.register.decisions]
