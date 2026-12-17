@@ -53,7 +53,7 @@ def supplier_finance(opening):
     variants = (
         ("sharedCash", "Available FX only", dict(line_bn=0)),
         ("makeShort", "Draw at shortfall", dict(cover_months=0)),
-        (SHARED_CASE, "Six months (default)", {}),
+        (SHARED_CASE, "Six months (Shared prosperity)", {}),
         ("makeYear", "Twelve months", dict(cover_months=12)),
         ("makeDear", "Six months, 9% rate", dict(rate=0.09)),
         ("makeOil", "Six months, lower oil price", {}),

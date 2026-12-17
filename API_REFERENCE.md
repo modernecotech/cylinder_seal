@@ -1,12 +1,12 @@
 # CBI Dashboard API Reference
 
-[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+[Current Iraq comparison](national/) · [Settlement methods](national/SETTLEMENT.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
 The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
 
 ## National planning scenarios
 
-`GET /api/analytics/national` requires a dashboard session. The operator may point `CYLINDER_SEAL_NATIONAL_REPORT` to the generated `national/output/iraq/national.json`. The request takes no file path or parameters. The endpoint returns the [Iraqi supplier case with industrial credit](national/SOURCING.md) for all ten population paths. The [offline comparison](national/ECONOMY.md) includes the full grid.
+`GET /api/analytics/national` requires a dashboard session. The operator may point `CYLINDER_SEAL_NATIONAL_REPORT` to the generated `national/output/iraq/national.json`. The request takes no file path or parameters. The endpoint returns the [Basket first reference](docs/data/transition-terms.json) for all ten population paths. The [offline comparison](national/ECONOMY.md) includes the full grid.
 
 The [report contract](crates/cs-analytics/src/national.rs) checks schema `cylinder-seal/iraq/1`, kind `illustrative`, currency `2024 USD`, unique cases and annual rows from 2026 through 2050. Each case includes an ID, label and years. The reader reconciles population, housing gap, per-person use, foreign costs and GDP. Monetary totals use billions and population uses millions. It has no write route.
 

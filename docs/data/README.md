@@ -2,7 +2,9 @@
 
 [Current model and commands](../../national/README.md) · [Baseline and limitations](../iraq-calibration.md) · [Older research](../../national/STUDIES.md)
 
-Use Basket first as the reference. The scripts below start from their own documented comparison terms. From the repository root, run the command in the first column. Add `--check` to compare a fresh build with the publication. Some commands also regenerate charts and sections of the front page. Keep the listed sequence when rebuilding the entire collection.
+Use [Basket first](transition-terms.json) as the reference. [Compare the three national cases](../../README.md#which-national-scenario-am-i-reading) before joining data. The managed handover has a separate population path and a larger credit facility. The detailed [monthly FX](iraq-fx-monthly.csv) and [domestic](iraq-domestic-monthly.csv) tables belong to Shared prosperity. The worker generator also checks the front-page comparison, handover milestones, insurance and [loan tables](../../national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+
+Run each command from the repository root. Each generator uses the documented terms for its comparison. Add `--check` to compare a fresh build with the publication. Some commands also regenerate charts and sections of the front page. Keep the listed sequence when rebuilding the entire collection.
 
 ## Current reference, calibration and tests of alternatives
 
@@ -22,19 +24,20 @@ Use Basket first as the reference. The scripts below start from their own docume
 
 ## Earlier investment calendars and household rules
 
-These published comparisons predate Basket first. Their spending and export totals belong to separate scenarios.
+These published comparisons predate Basket first. Their spending and export totals belong to separate scenarios. Run `industrial_plan.py` once for the industrial workbook and all three indented sections. Its [timing](../../scripts/investment_timing.py), [visitor](../../scripts/visitor_economy.py) and [competition](../../scripts/competitive_investment.py) modules are imported by that command.
 
 | Rebuild | Tables and inputs |
 | --- | --- |
 | `python3 -B scripts/render_readme.py` | [iraq-credit.csv](iraq-credit.csv) · [iraq-domestic-and-fx.csv](iraq-domestic-and-fx.csv) · [iraq-domestic-monthly.csv](iraq-domestic-monthly.csv) · [iraq-free-city.csv](iraq-free-city.csv) · [iraq-fx-monthly.csv](iraq-fx-monthly.csv) · [iraq-growth.csv](iraq-growth.csv) · [iraq-shared-prosperity.csv](iraq-shared-prosperity.csv) · [iraq-sourcing.csv](iraq-sourcing.csv) |
 | `python3 -B scripts/resident_demand.py` | [iraq-resident-demand.csv](iraq-resident-demand.csv) |
 | `python3 -B scripts/industrial_plan.py` | [iraq-capital.csv](iraq-capital.csv) · [iraq-export-orders.csv](iraq-export-orders.csv) · [iraq-industrial-orders.csv](iraq-industrial-orders.csv) · [iraq-infrastructure.csv](iraq-infrastructure.csv) · [iraq-invoices.csv](iraq-invoices.csv) · [iraq-local-markets.csv](iraq-local-markets.csv) · [iraq-programme.csv](iraq-programme.csv) · [iraq-projects.csv](iraq-projects.csv) · [iraq-rollout-tests.csv](iraq-rollout-tests.csv) · [iraq-service-orders.csv](iraq-service-orders.csv) · [iraq-tertiary.csv](iraq-tertiary.csv) |
-| `python3 -B scripts/investment_timing.py` | [iraq-early-capital.csv](iraq-early-capital.csv) · [iraq-early-domestic-monthly.csv](iraq-early-domestic-monthly.csv) · [iraq-early-fx-monthly.csv](iraq-early-fx-monthly.csv) · [iraq-early-invoices.csv](iraq-early-invoices.csv) · [iraq-early-orders.csv](iraq-early-orders.csv) · [iraq-timing.csv](iraq-timing.csv) |
-| `python3 -B scripts/visitor_economy.py` | [iraq-product-markets.csv](iraq-product-markets.csv) · [iraq-service-comparison.csv](iraq-service-comparison.csv) · [iraq-visitor-routes.csv](iraq-visitor-routes.csv) |
-| `python3 -B scripts/competitive_investment.py` | [iraq-competition.csv](iraq-competition.csv) · [iraq-competitive-exports.csv](iraq-competitive-exports.csv) · [iraq-domestic-bids.csv](iraq-domestic-bids.csv) |
+| ↳ Investment timing in `industrial_plan.py` | [iraq-early-capital.csv](iraq-early-capital.csv) · [iraq-early-domestic-monthly.csv](iraq-early-domestic-monthly.csv) · [iraq-early-fx-monthly.csv](iraq-early-fx-monthly.csv) · [iraq-early-invoices.csv](iraq-early-invoices.csv) · [iraq-early-orders.csv](iraq-early-orders.csv) · [iraq-timing.csv](iraq-timing.csv) |
+| ↳ Visitor economy in `industrial_plan.py` | [iraq-product-markets.csv](iraq-product-markets.csv) · [iraq-service-comparison.csv](iraq-service-comparison.csv) · [iraq-visitor-routes.csv](iraq-visitor-routes.csv) |
+| ↳ Competition in `industrial_plan.py` | [iraq-competition.csv](iraq-competition.csv) · [iraq-competitive-exports.csv](iraq-competitive-exports.csv) · [iraq-domestic-bids.csv](iraq-domestic-bids.csv) |
 | `python3 -B scripts/family_income.py` | [iraq-family-income.csv](iraq-family-income.csv) · [iraq-family-tooling.csv](iraq-family-tooling.csv) · [iraq-family-wallets.csv](iraq-family-wallets.csv) |
 | `python3 -B scripts/human_development.py` | [iraq-guardrails.csv](iraq-guardrails.csv) · [iraq-human-development.csv](iraq-human-development.csv) · [iraq-technology.csv](iraq-technology.csv) |
 | `python3 -B scripts/wellbeing.py` | [iraq-wellbeing-infeasible.csv](iraq-wellbeing-infeasible.csv) · [iraq-wellbeing-years.csv](iraq-wellbeing-years.csv) · [iraq-wellbeing.csv](iraq-wellbeing.csv) |
+| `python3 -B scripts/wellbeing_reader.py` | [Offline comparison](../iraq-wellbeing.html) and [front-page table](../../README.md#which-plan-improves-everyday-life) from the wellbeing data above |
 
 ## Independent inputs and prototypes
 

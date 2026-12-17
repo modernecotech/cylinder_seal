@@ -4,6 +4,8 @@
 
 [National comparison](../README.md#can-iraqi-service-equipment-give-people-more-time) · [Annual budgets](data/iraq-service-equipment-years.csv) · [Monthly accounts](data/iraq-service-equipment-months.csv) · [All 2,256 orders](data/iraq-service-equipment-orders.csv) · [Staffing choices by year](data/iraq-service-shifts.csv)
 
+This study isolates the effect of service equipment. The [managed handover](../national/HANDOVER.md) also pays for new staff and plans utility capacity. Its care results use a different population and financing schedule.
+
 ## What improved and what remains open?
 
 All four modelled household groups receive the basic entitlement in all 288 months of the combined plan. The model still cannot establish joint access to essential services at each address. In 2050 the plan delivers 60.96% of estimated care, up from 59.71% in [Physical provision](iraq-provision.md). About **6.59 billion equivalent care hours** remain unmet. Staff availability is the main constraint on supplementary care in 285 of the 288 months.

@@ -2,7 +2,19 @@
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 
-**This is the current model guide.** Start with the [baseline and scale audit](../docs/iraq-calibration.md). The main case uses assumed buyers, programme costs and production schedules. Funding 288 monthly orders leaves physical access unverified. Public care covers about 17% of estimated need at the end of the reference run.
+## Choose the calculation
+
+The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.
+
+| Calculation | What it answers | Run from the repository root |
+| --- | --- | --- |
+| **Basket first** | The default reference for both national readers and the dashboard export. Can production cover the household order without wages? | `python3 -B national --economy` |
+| **Managed handover** | Can Iraq also supply care, train staff, protect displaced earnings and settle personal FX? It uses separate population and financing assumptions. | `python3 -B national --handover` |
+| **Shared prosperity** | Reproduce the earlier industrial workbook, growth charts and detailed FX tables. | `python3 -B national --economy --terms national/iraq/life/prosperity.json` |
+
+All three run through 2050. Use `--out` with a fresh directory for the underlying accounts. The [loan comparison](FOREIGN_EXCHANGE.md#reproduce-the-comparison) shows how much each case actually borrows and repays. The independent `--programme-study` continues through 2051.
+
+## Find the evidence
 
 | Task | Entry point |
 | --- | --- |
@@ -132,7 +144,7 @@ Open the HTML file to compare all 66 settings of the existing export allocation 
 Use **Download selected terms** and pass the file to `--economy --terms`. Use a fresh directory for each export.
 
 ```sh
-python3 -B national --economy --year 2030 --out national/output/suppliers
+python3 -B national --economy --year 2030 --out national/output/basket-first
 python3 -B national --economy --terms iraq-terms.json --out national/output/selected
 python3 -B national --population recent --plan production --future oil-price --ownership 0.7
 python3 -B national --economy --terms national/iraq/life/example.json
@@ -142,10 +154,12 @@ The first command exports 288 monthly settlements for [Basket first](../docs/dat
 
 ## Current checks and historical replay
 
-From the repository root, test the live comparison and its standalone installation with
+From the repository root, test the current national modules and standalone installation with
 
 ```sh
-(cd national && python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal)
+(cd national && python3 -B -m unittest test_*.py)
+python3 -B scripts/worker_transition.py --check
+python3 -B scripts/check_links.py
 python3 -B scripts/standalone.py
 ```
 

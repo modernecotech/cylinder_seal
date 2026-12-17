@@ -2,7 +2,7 @@
 
 **What can residents use, what can Iraq produce and what will the next generation inherit?** Start with households and the services, goods and experiences they could enjoy. Follow the investment, materials, labour and foreign purchases required. Keep the rights to those gains visible.
 
-[Run the comparison](README.md) and [read the settlement assumptions](SETTLEMENT.md). The opening case uses a 1% annual decline in births and digital IQD issuance on additional Iraqi deliveries. It favours [Iraqi machinery suppliers](SOURCING.md) and uses early foreign credit for launch equipment. The earlier population examples remain reproducible through the independent annual function `trajectory`. Its investment, income and foreign spending conventions differ from today's national comparison.
+[Run the comparison](README.md) and [read the settlement assumptions](SETTLEMENT.md). The opening case uses a 1% annual decline in births and digital IQD issuance on additional Iraqi deliveries. It favours [Iraqi machinery suppliers](SOURCING.md) and uses early foreign credit for launch equipment. The [managed handover](HANDOVER.md) uses dated population anchors and a separate care and payroll policy. See [the cross-scenario comparison](../README.md#which-national-scenario-am-i-reading) before combining results. The earlier population examples remain reproducible through the independent annual function `trajectory`. Its investment, income and foreign spending conventions differ from today's national comparison.
 
 ## Reading the dollars
 

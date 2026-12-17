@@ -1,4 +1,4 @@
-"""Assemble the default national ledgers for the front page. Monetary inputs are unrounded."""
+"""Assemble the Shared prosperity ledgers for the front page. Monetary inputs are unrounded."""
 
 from math import fsum, isclose
 

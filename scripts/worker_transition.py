@@ -4,8 +4,9 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 from math import fsum
 
+from national_statements import grid, replace_tables
 from render_readme import ROOT, table
-from iraq.life import handover_terms, replay
+from iraq.life import default_terms, handover_terms, replay, shared_terms
 from iraq.life.handover_report import reader, national_rows
 from iraq.life.security import assess
 from iraq.life.settlement import InputShortfall
@@ -265,6 +266,132 @@ def scenario(pair):
     return summary, annual, areas, rows if label == "Managed handover" else []
 
 
+def comparison_tables(managed):
+    """Keep the published case labels, outcomes and credit schedules on the same terms."""
+    outcomes, loans = [], []
+    for name, terms in (
+        ("Basket first", default_terms()),
+        ("Managed handover", handover_terms()),
+        ("Shared prosperity", shared_terms()),
+    ):
+        run = managed if name == "Managed handover" else replay(**terms)
+        years = run["national"][1:]
+        if [y["year"] for y in years] != list(range(2027, 2051)):
+            raise ValueError(f"Incomplete national comparison for {name}")
+        end = years[-1]
+        industry = terms["policy"]["industry"]
+        outcomes.append(
+            [
+                name,
+                f"{end['residents_m']:.2f}",
+                f"{end['annual_household_use_per_resident_usd']:,.0f}",
+                f"{end['exports_bn']:,.2f}",
+                f"{100 * end['care_need_share']:.2f}%",
+            ]
+        )
+        payments = [y["year"] for y in years if y["bridge_principal_bn"] > 1e-8]
+        loans.append(
+            [
+                name,
+                f"{industry['line_bn']:g}",
+                industry["cover_months"],
+                *(
+                    f"{fsum(y[key] for y in years):,.2f}"
+                    for key in ("bridge_draw_bn", "bridge_principal_bn", "bridge_interest_bn")
+                ),
+                f"{end['bridge_debt_bn']:,.2f}",
+                max(payments, default="—"),
+            ]
+        )
+    return (
+        grid(
+            [
+                "2050 scenario",
+                "Residents, m",
+                "Purchases per resident, $",
+                "Non-crude exports, $bn",
+                "Care need met",
+            ],
+            outcomes,
+        ),
+        grid(
+            [
+                "Case",
+                "Facility, $bn",
+                "Cover, months",
+                "Drawn, $bn",
+                "Principal paid, $bn",
+                "Interest paid, $bn",
+                "Debt left, $bn",
+                "Last principal payment",
+            ],
+            loans,
+        ),
+    )
+
+
+def handover_tables(results):
+    """Use each year's flows and December stocks from the national replay."""
+    summary, annual, _, _ = results[0]
+    if summary["case"] != "Managed handover":
+        raise ValueError("Managed handover must be the opening case")
+    milestones = grid(
+        [
+            "Year",
+            "Residents, m",
+            "Care met",
+            "Homes short",
+            "Paid work, m FTE",
+            "New care pay, $bn",
+            "Of which pay protection, $bn",
+            "Insurance paid, $bn",
+            "Basic IQD each",
+            "Dividend IQD each",
+        ],
+        [
+            [
+                r["year"],
+                f"{r['people'] / 1e6:.2f}",
+                f"{r['care_pct']:.2f}%",
+                f"{r['housing_gap']:,.0f}",
+                f"{r['paid_fte'] / 1e6:.2f}",
+                f"{r['care_hire_pay_m'] / 1000:.2f}",
+                f"{r['care_premium_m'] / 1000:.2f}",
+                f"{r['worker_bridge_m'] / 1000:.2f}",
+                f"{r['basic_iqd']:,.0f}",
+                f"{r['dividend_iqd']:,.0f}",
+            ]
+            for r in annual
+            if r["year"] in (2027, 2030, 2035, 2037, 2038, 2040, 2045, 2048, 2050)
+        ],
+    )
+    comparisons = {r["case"]: r for r, *_ in results}
+    rows = []
+    for label in (
+        "Prior handover",
+        "Managed handover",
+        "Include dividend in taper",
+        "80 percent wage replacement",
+        "Half transfer uptake",
+        "No pay-protected care transfers",
+        "No voluntary transfers",
+    ):
+        r = comparisons[label]
+        if r["stop"]:
+            raise ValueError(f"Cannot publish a complete insurance comparison for {label}")
+        rows.append([label, *(f"{r[k] / 1000:,.2f}" for k in ("support_m", "end_due_m", "premium_m"))])
+    payments = grid(
+        [
+            "Full-country rule",
+            "2027–50 insurance payments, $bn equivalent",
+            "December 2050 due, $bn",
+            "Cumulative care pay premiums, $bn",
+        ],
+        rows,
+    )
+    return milestones, payments
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=4)
@@ -288,8 +415,23 @@ def main():
         else:
             file.write_text(body)
         print(file.name, len(rows))
+    managed = replay(**handover_terms())
+    outcomes, loans = comparison_tables(managed)
+    milestones, payments = handover_tables(results)
+    for name, tables in (
+        ("README.md", {"national-cases": outcomes, "handover-years": milestones}),
+        ("national/FOREIGN_EXCHANGE.md", {"case-credit": loans}),
+        ("national/HANDOVER.md", {"insurance": payments}),
+    ):
+        path = ROOT / name
+        old = path.read_text()
+        updated = replace_tables(old, tables)
+        if old != updated:
+            if args.check:
+                raise SystemExit("Stale national comparison in " + name)
+            path.write_text(updated)
     page = ROOT / "docs/iraq-worker-transition.html"
-    body = reader(replay(**handover_terms()))
+    body = reader(managed)
     if args.check:
         if not page.exists() or page.read_text() != body:
             raise SystemExit("Stale national reader")

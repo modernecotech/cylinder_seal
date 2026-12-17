@@ -5,11 +5,29 @@ Cylinder Seal
 
 Iraq’s transition has to work for every resident. When production rises and paid hours fall, the national accounts must show what households receive, how lost earnings are protected and what the country can afford to import.
 
-**[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
+## Which national scenario am I reading?
+
+**[Basket first](docs/data/transition-terms.json)** opens in the national readers and dashboard export. The [managed handover](national/HANDOVER.md) adds workforce insurance, paid care recruitment, seasonal water allocation and grid replacement. It also uses a different population path and credit facility. [Shared prosperity](national/iraq/life/prosperity.json) is the earlier industrial and FX comparison.
+
+<!-- begin national-cases -->
+
+| 2050 scenario | Residents, m | Purchases per resident, $ | Non-crude exports, $bn | Care need met |
+| --- | ---: | ---: | ---: | ---: |
+| Basket first | 64.49 | 80,135 | 2,617.75 | 17.22% |
+| Managed handover | 71.93 | 65,403 | 2,475.05 | 100.00% |
+| Shared prosperity | 64.49 | 14,063 | 812.35 | 6.76% |
+
+<!-- end national-cases -->
+
+These are model outcomes in constant 2024 prices. Purchases include household spending from all sources. The scenarios change several assumptions together, so the differences cannot be attributed to automation alone. [Compare loan draws, interest and principal](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+
+**What does Basket first guarantee?** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050.
 
 **Can households cover essentials without a job?** In the [Iraq-wide handover](national/HANDOVER.md), basic orders clear in all 288 months. Estimated care hours are fully supplied from **November 2037**. Housing is the last national gap to close in **December 2038**. From then through 2050 the model covers those needs, the specified goods, water, essential electricity and the service budget without counting personal wages, savings, dividends or wage insurance toward the minimum. This national test cannot verify local access, individual care quality or waiting times.
 
 [Download the national timeline](docs/iraq-worker-transition.html) · [35 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
+
+<!-- begin handover-years -->
 
 | Year | Residents, m | Care met | Homes short | Paid work, m FTE | New care pay, $bn | Of which pay protection, $bn | Insurance paid, $bn | Basic IQD each | Dividend IQD each |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -23,9 +41,11 @@ Iraq’s transition has to work for every resident. When production rises and pa
 | 2048 | 69.99 | 100.00% | 0 | 12.10 | 89.46 | 51.08 | 0.00 | 253,700 | 377,280 |
 | 2050 | 71.93 | 100.00% | 0 | 13.04 | 74.10 | 33.25 | 0.00 | 246,384 | 525,691 |
 
+<!-- end handover-years -->
+
 Care coverage and spending are annual. Other columns show December. The payroll and insurance bills are paid in IQD and shown in billions of model dollars. Each full-time equivalent (FTE) represents 1,600 annual hours. The handover uses [different population assumptions](national/HANDOVER.md#population-and-access) from Basket first. Both include people outside paid work from the outset.
 
-**Who pays for the transition?** Employers contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, national provision clears from the same month, but insurance still owes **$9.76bn in December 2050**.
+**Who pays for the transition?** Employers contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, the national provision test still passes from December 2038, but insurance still owes **$9.76bn in December 2050**.
 
 **How much work remains?** The managed case requires 13.04m paid FTE in December 2050, up from 9.74m in January 2027 despite high automation. New care work alone uses 4.70m FTE. Two [alternative scenarios](national/HANDOVER.md#how-the-country-supplies-essentials) end both claims and wage premiums, yet each uses about 18m paid FTE. Lower insurance spending alone cannot measure freedom from paid work.
 
@@ -1330,7 +1350,7 @@ The combined test leaves **$73.45bn of import orders unfilled** on the earlier s
 
 ### What earlier construction changes
 
-**The default now schedules roads, rail, transit, sanitation and factory connections alongside new grid work.** Previously, the model spent what was left after grid orders. That left no new road or rail orders in 2028. The revised schedule buys $1.14bn of road and rail work in 2027 and $1.38bn in 2028. The first road sections open in 2029 and the first rail sections in 2031.
+**Shared prosperity schedules roads, rail, transit, sanitation and factory connections alongside new grid work.** Previously, the model spent what was left after grid orders. That left no new road or rail orders in 2028. The revised schedule buys $1.14bn of road and rail work in 2027 and $1.38bn in 2028. The first road sections open in 2029 and the first rail sections in 2031.
 
 The grid column measures added capacity in service. The housing gap counts households without adequate homes, in millions. The last three columns show the lowest month-end foreign cash balance, cumulative unfilled imports and annual household purchases in 2050. The oil test cuts the price by 20% from 2030. [Compare all five runs year by year](docs/data/iraq-infrastructure.csv).
 
@@ -1346,7 +1366,7 @@ The grid column measures added capacity in service. The housing gap counts house
 
 <!-- end construction-cases -->
 
-**The trade-off matters.** Compared with the earlier allocation, the default puts $19.76bn more into roads and rail over five years. New grid capacity comes online more slowly and more households lack adequate housing in 2031. By 2050 annual purchases per resident are $1,605 lower. Earlier connections need to reduce real costs or open new markets to justify that difference. The simulation assigns no extra export sales merely because a route opens.
+**The trade-off matters.** Compared with the earlier allocation, Shared prosperity puts $19.76bn more into roads and rail over five years. New grid capacity comes online more slowly and more households lack adequate housing in 2031. By 2050 annual purchases per resident are $1,605 lower. Earlier connections need to reduce real costs or open new markets to justify that difference. The simulation assigns no extra export sales merely because a route opens.
 
 **What would make the schedule credible?** Iraq would need sites, qualified crews, grid connections, equipment deliveries and buyers. The ten industrial pilots cover 0.81% of first-year launch orders. The model assumes much wider replication. Treat the paid orders as a scenario to test against bids and site surveys.
 
@@ -2328,7 +2348,7 @@ That decline depends on public surpluses and suppliers returning a share of repe
 
 ## Industrial and service budgets
 
-The [annual investment plan](#annual-investment-plan) draws on the following national budgets. In 2027, investment requires **39.25tn digital IQD locally and $67.16bn abroad**. Within that, the ten launch packages use 10.50tn IQD and $45.75bn abroad. The [full delivery guide](docs/iraq-industrial-plan.md) connects the first 90 days of procurement to individual orders, acceptance tests and operating costs.
+These budgets follow the [Shared prosperity investment plan](#annual-investment-plan). For Basket first, use the [annual sector invoices](docs/data/iraq-sector-invoices.csv). In 2027, investment requires **39.25tn digital IQD locally and $67.16bn abroad**. Within that, the ten launch packages use 10.50tn IQD and $45.75bn abroad. The [full delivery guide](docs/iraq-industrial-plan.md) connects the first 90 days of procurement to individual orders, acceptance tests and operating costs.
 
 <details>
 <summary><strong>Local digital IQD and imported requirements by year, 2027–2050</strong></summary>
@@ -2372,6 +2392,8 @@ IQD columns are trillions of digital IQD for domestic invoices. FX columns are b
 
 ## Imports and FX loans
 
+The following tables reproduce **Shared prosperity**. Its $100bn facility and six months of import cover differ from Basket first ($150bn, ten months) and the managed handover ($212.5bn, ten months). [Reproduce each FX account](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) or inspect the [handover cash flows](docs/data/iraq-worker-annual.csv).
+
 The kitchen has to pay for a packing line before it can sell the extra meals. The simulation tests a concentrated build across several industries. Existing export earnings pay what they can. Temporary foreign buyer credit covers eligible equipment invoices during construction. As plants open, Iraqi suppliers can compete for the next orders and the country can earn foreign currency selling goods and services.
 
 **What can the loan buy?** The [illustrative agreement](national/iraq/life/prosperity.json) makes $100bn available once. A draw pays only a foreign machinery invoice. It cannot fund household credits, payroll, interest or earlier loans. Repayment draws on national export earnings. The model cannot trace individual factories to their own export receipts. The model uses a six-month estimate of protected import needs to decide when to draw. All existing FX remains spendable. Repaying principal does not replenish the facility.
@@ -2402,7 +2424,7 @@ Each row shows billions of 2024 US dollars. **Paid** equals imported equipment p
 
 ### Annual FX cash flow
 
-**Closing cash = opening cash + net export receipts + loan draws − domestic import bills − interest − principal.** The default has no outside equity inflows or remittances to foreign owners. The [free city](#a-free-city-with-its-own-airport) models both separately.
+**Closing cash = opening cash + net export receipts + loan draws − domestic import bills − interest − principal.** Shared prosperity has no outside equity inflows or remittances to foreign owners. The [free city](#a-free-city-with-its-own-airport) models both separately.
 
 Net receipts deduct the foreign costs of producing and selling exports. Domestic import bills cover household purchases, service provision, operations and investment. Those two groups of foreign costs together form the total import bill. Counting either group twice would understate cash. All tables below use $bn at 2024 prices unless stated otherwise. Figures round independently from monthly entries.
 
@@ -2564,7 +2586,7 @@ The next comparison **keeps Iraqi suppliers and the same automation plan**. Six 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Available FX only | 230.23 | 0 | 0 | 0.03 | 24.27 | $13,992 |
 | Draw at shortfall | 241.67 | 10.37 | 2.19 | 0.16 | 14.48 | $14,034 |
-| Six months (default) | 241.67 | 39.91 | 8.73 | 5.01 | 0 | $14,063 |
+| Six months (Shared prosperity) | 241.67 | 39.91 | 8.73 | 5.01 | 0 | $14,063 |
 | Twelve months | 250.00 | 84.17 | 18.64 | 18.97 | 0 | $14,139 |
 | Six months, 9% rate | 241.67 | 41.55 | 20.45 | 3.03 | 0 | $14,078 |
 | Six months, lower oil price | 241.67 | 59.07 | 12.94 | 0.17 | 32.08 | $13,709 |
@@ -2599,7 +2621,7 @@ An Iraqi packing line can start with an imported sorter. Once local firms can bu
 
 ![Share of regular machinery orders supplied in Iraq, their Iraqi value after imported inputs, and the changing import bill compared with buying equipment abroad.](docs/diagrams/iraq-sourcing.svg)
 
-| 2050 result with the same early FX credit | Continue importing equipment | Iraqi suppliers (default) |
+| 2050 result with the same early FX credit | Continue importing equipment | Iraqi suppliers (sourcing case) |
 | --- | ---: | ---: |
 | Total annual imports | $1,547bn | **$565bn** |
 | Investment supplied in Iraq | $827bn | **$2,185bn** |
@@ -2772,9 +2794,11 @@ Open `national/output/iraq/index.html` and keep the `parts/` folder beside both 
 
 Run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` to explore the annual delivery plan offline. Select a year, compare regional proposals with national invoices and download a sector. Open **Shared prosperity** to compare the nine payment and investment scenarios, then select a year on the chart to see sector sales and foreign holdings. Open **Competition** to change the domestic allowance, compare market conditions and inspect investment decisions. Open **Visitor economy** to compare the two route programmes, inspect yearly building costs and explore Iraqi products for overseas buyers. Use `python3 -B scripts/industrial_plan.py --check` to verify the plan and its annual table.
 
+Run `python3 -B scripts/worker_transition.py --check` to verify the handover tables and offline timeline. The [data inventory](docs/data/README.md) lists the generator for each study.
+
 Run `python3 -B scripts/resident_demand.py` to regenerate the nine resident payment and overseas investment comparisons. Add `--check` to verify the tables and annual CSV.
 
-To regenerate the reference national tables, charts and CSVs on this page, run the first command below, then rerun `python3 -B scripts/industrial_plan.py` for the industrial and service schedules. The second command below exports the optional city case, including monthly accounts, to a fresh directory.
+To regenerate the earlier Shared prosperity tables, charts and CSVs on this page, run the first command below, then rerun `python3 -B scripts/industrial_plan.py` for the industrial and service schedules. The second command below exports the optional city case, including monthly accounts, to a fresh directory.
 
 ```sh
 python3 -B scripts/render_readme.py

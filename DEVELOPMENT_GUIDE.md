@@ -1,6 +1,6 @@
 # Development Guide
 
-[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+[Current Iraq comparison](national/) · [Settlement methods](national/SETTLEMENT.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
 
 The dashboard and payments interfaces below are separate prototypes. National research runs with `python3 -B national` and has no dashboard dependency.
 
@@ -12,7 +12,7 @@ Build the [national scenarios](national/ECONOMY.md) with `python3 -B national`. 
 CYLINDER_SEAL_NATIONAL_REPORT="$PWD/national/output/iraq/national.json" cargo test --locked -p cbi-dashboard --test route_integration national_planning_report_is_a_protected_read
 ```
 
-Set the same variable for the dashboard process to show the [Iraqi supplier case with industrial credit](national/SOURCING.md) across ten population paths on the analytics page. Without it the rest of the dashboard remains available. The [report contract](API_REFERENCE.md) permits only a read from a configured file.
+Set the same variable for the dashboard process to show the [Basket first reference](docs/data/transition-terms.json) across ten population paths on the analytics page. Without it the rest of the dashboard remains available. The [report contract](API_REFERENCE.md) permits only a read from a configured file.
 
 ## Verification boundaries
 

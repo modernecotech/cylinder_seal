@@ -66,7 +66,7 @@ Ask what a person **without earned income, an employer or a private portfolio** 
 
 For each item, cap credited in-kind delivery at the required quantity, with quality and availability checked. Value those units at common reference prices. Apply unrestricted equal cash to the remaining needs at accessible prices, constrained by goods actually available. Never credit a paid-for item twice. Report **direct coverage**, **additional purchasing power** and **unmet requirements** separately. A missing medicine cannot be compensated by extra bus journeys. Publish critical failures and the lower tail beside any basket average.
 
-The current national estimate uses an assumed $2,000 annual basket and a proxy for services. It does not observe item-level access. [Methods and sensitivity](../national/provision/#what-can-a-resident-count-on) describe why neither an equal dollar allocation nor a trust payout proves a guarantee.
+The [national settlement](../national/SETTLEMENT.md) starts with a $2,000 annual basket and tests modelled quantities of food and clothing. The [managed handover](../national/HANDOVER.md) also checks national care and utility capacity. Neither establishes actual household access. [Methods and sensitivity](../national/provision/#what-can-a-resident-count-on) describe why neither an equal dollar allocation nor a trust payout proves a guarantee.
 
 ## Domestic guarantees and the external constraint
 

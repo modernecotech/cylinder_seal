@@ -1,16 +1,24 @@
 # Cylinder Seal executive summary
 
-[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+[Compare the national scenarios](README.md#which-national-scenario-am-i-reading) · [Open the timeline](docs/iraq-worker-transition.html) · [Read the evidence limits](STATUS.md)
 
-Cylinder Seal asks how a more productive Iraq could expand what residents can afford, learn, create and enjoy while preserving opportunities for future generations. The [national scenarios to 2050](national/ECONOMY.md) test ten population and household paths against thirteen economic conditions. Compare service demand, usable buildings, domestic purchases and foreign earnings after imported inputs and selling costs. The 60–67 million planning range and earlier 73.77 million comparison are assumptions.
+Cylinder Seal asks how Iraq could make paid work a choice while raising productivity. The national simulation follows domestic orders, production, wages, public services and foreign payments from 2027 through 2050. The proposed universal entitlement covers residents from the outset, including people without paid jobs. A variable dividend shares net producer returns separately.
 
-The [next study](docs/next-national-study.md) asks whether people can keep their homes comfortable for less money and effort. The reader compares purchasing power in constant 2026 dollars. A separate view illustrates how payments would look if prices rose by 4% a year.
+## What the simulation tests
 
-The monthly programme comparison tests seven investment strategies under ten futures. Read purchasing power alongside cash, funded services and ownership. The examples below describe earlier conditional studies.
+| Question | Which calculation to use |
+| --- | --- |
+| Can people cover a basic order without wages? | [Basket first](docs/transition-income.md) is the reference. Additional eligible Iraqi deliveries settle in digital IQD. The financial minimum clears all 288 months, yet public care covers only about 17% of estimated need in 2050. |
+| Can the country also supply the services and protect displaced earnings? | The [managed handover](national/HANDOVER.md) adds staffing, training, utilities, protected transfers and employer insurance. Its national provision test passes continuously from December 2038. Salary protection continues even after insurance claims fall to zero. |
+| How are factories, suppliers and imports financed? | [Compare the credit accounts](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison). The detailed industrial workbook follows the earlier Shared prosperity case. The [current sector register](docs/data/iraq-sector-invoices.csv) follows Basket first. |
 
-**How can productive investment improve daily life as machines take on more work?** Cylinder Seal helps countries explore economic diversification, the distribution of returns and the protection of environmental and cultural assets. Iraq is the first national application. The [economic model](docs/unified-economic-model.md) defines the project.
+The three cases use different policy and population assumptions. The [annual comparison](docs/data/iraq-worker-annual.csv) and [sensitivity tests](docs/data/iraq-worker-cases.csv) show where outcomes change. National supply cannot establish access for every resident. The managed run continues to depend on willing staff, training, functioning utilities and substantial export sales.
 
-The [next research cycle](docs/economic-principles-and-development-plan.md) asks how far people could secure a dignified life independently of paid employment. The [provision experiment](national/provision/) compares the effects of buying plant and reserving services today. When prices squeeze profits to zero, a larger ownership stake alone cannot fund a dividend.
+## What needs evidence
+
+The [scale audit](docs/iraq-calibration.md) compares the opening accounts with dated observations. [Field checks](national/FIELDWORK.md) trace buyer orders, costs and service outcomes. Without new documented buyers, both the reference and the managed case run short of FX for protected inputs in January 2050. The national simulation has no connection to live payment accounts.
+
+The examples below preserve the separate seven-business study through 2051. Its financial and employment assumptions differ from those used for the national results above.
 
 ## The investment decision
 

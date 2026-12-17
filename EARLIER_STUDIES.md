@@ -4,7 +4,7 @@
 
 ### Earlier research and books
 
-The chapters below and the two books preserve the **earlier, independent studies**. Their growth, work and budget figures use different assumptions from the monthly simulation above. Use the [current reader](national/README.md) for integrated results.
+The chapters below and the two books preserve the **earlier, independent studies**. Their growth, work and budget figures use different assumptions from the [current settlement](national/SETTLEMENT.md). Use the [current reader](national/README.md) for integrated results.
 
 [Guide to the study](#guide-to-the-study) · [National economic study](Cylinder_Seal_Iraq_Economic_Study.pdf) · [Transition handbook](Cylinder_Seal_Iraq_Transition_Handbook.pdf) · [Working time experiment](national/PURPOSE.md)
 

@@ -1,20 +1,16 @@
-# Institutional Brief
+# Institutional brief
 
-The [national model](national/SETTLEMENT.md) creates digital IQD when additional Iraqi goods and services reach residents. Access is independent of employment, company profits and Treasury surpluses. Suppliers receive payment once. The comparison tracks how much money remains outstanding, which orders go unmet and how imported inputs are financed. Prices are held fixed, so purchasing power under inflation remains an open question.
+[العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](README.md#which-national-scenario-am-i-reading) · [Institutional options](docs/institutional-choices.md) · [Evidence and limits](STATUS.md)
 
-[Current Iraq comparison](national/) · [Methods](national/ENGINE.md) · [Evidence and limitations](STATUS.md) · [Disclosure](SECURITY.md)
+Iraq could give every resident the same basic domestic purchasing entitlement from the start of an automation programme. In [Basket first](national/SETTLEMENT.md), digital IQD settles once against additional eligible Iraqi deliveries. Employment, personal savings and the variable dividend do not determine entitlement. [Foreign receipts and equipment credit](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) pay foreign suppliers.
 
-Cylinder Seal asks how a more productive Iraq could expand what residents can afford, learn, create and enjoy while preserving opportunities for future generations. The [national scenarios to 2050](national/ECONOMY.md) test ten population and household paths against twenty-six economic conditions. Compare service demand, usable buildings, domestic purchases and foreign earnings after imported inputs and selling costs. The 60–67 million planning range and earlier 73.77 million comparison are assumptions.
+## What to measure
 
-The [next study](docs/next-national-study.md) asks whether people can keep their homes comfortable for less money and effort. The reader compares purchasing power in constant 2026 dollars. A separate view illustrates how payments would look if prices rose by 4% a year.
+* **Household access.** The financial test passes every month in the reference scenario. Care still falls short. In the [managed handover](national/HANDOVER.md), the model funds staffing, equipment and utility expansion. The combined national provision test passes from December 2038. Local delivery, quality and waiting time still require evidence.
+* **Income protection.** Employers fund temporary insurance against involuntary earnings losses. The Treasury funds additional care jobs and eligible wage premiums. Count both costs. When transfers are declined, provision still reaches the same milestone, while insurance claims continue.
+* **Trade and delivery.** Compare the [opening data and assumptions](docs/iraq-calibration.md) with supplier capacity, customer receipts, import bills and debt service. [Field checks](national/FIELDWORK.md) distinguish documented orders from assumed demand.
 
-The monthly programme comparison tests seven investment strategies under ten futures. Read purchasing power alongside cash, funded services and ownership. The examples below describe earlier conditional studies.
-
-[العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](national/README.md) · [Institutional choices and sources](docs/institutional-choices.md)
-
-**How can Iraq diversify production, improve living conditions and share the gains from automation while protecting its heritage?** Cylinder Seal helps public institutions and residents compare ways to invest, operate and own productive assets. The [economic model](docs/unified-economic-model.md) links customers and operating costs to wages, taxes, services and reinvestment.
-
-In the [earlier comparison](national/development/), a date processor and a milk chiller share a freight hub. Banks lend and savers give up spending power to finance plant. A fund can buy shares with public money, an investor levy or employee contributions. A separate contract offers temporary returns. The earlier free grant remains a benchmark. Compare lost earnings with temporary payments, ownership returns and the public works displaced by better services. Before supporting an investment, ask for evidence of demand, the jobs at risk, the effect on water and the cash available for existing commitments. The examples are hypothetical.
+The national comparison tests 91 conditions across ten demographic paths. The handover is a separate full-country replay. The [earlier seven-business study](national/development/) explores ownership choices and displaced demand. These calculations establish neither a funding commitment nor authority to launch a currency.
 
 ## What a service pilot can test
 
@@ -46,6 +42,6 @@ Start with existing institutions, ordinary IQD and available payment channels, i
 
 A simulation cannot authorise policy, validate a monetary reform or guarantee returns. The [earlier combined proposal](docs/combined-institutional-proposal.md) links a national holding company, designated oil receipts, a digital currency, dividends, ministry restructuring, cash conversion and supplier preferences. Each is optional. Test gradual improvements first and compare any structural change separately, including its costs and failure conditions.
 
-A citizen distribution can be zero. It requires verified cash after operating costs, maintenance, replacement, taxes, debt service, reinvestment and reserves. Borrowing, higher asset values and projected economic gains cannot fund it.
+The variable ownership dividend can be zero. The basic entitlement remains independent of it. A dividend requires verified cash after operating costs, maintenance, replacement, taxes, debt service, reinvestment and reserves. Borrowing, higher asset values and projected economic gains cannot fund it.
 
 The [illustrative merchant restrictions](docs/institutional-choices.md#what-the-central-bank-sources-establish) lack verified authority. The proposed cash window poses a separate risk of lost access for late applicants. Neither forms part of the ordinary payment baseline.

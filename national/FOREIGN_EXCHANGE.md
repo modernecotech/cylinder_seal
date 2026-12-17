@@ -8,7 +8,7 @@ The [monthly settlement](iraq/life/settlement.py) now produces separate domestic
 
 The [front page](../README.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.
 
-The default borrows $39.91bn, pays $8.73bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $23.06bn and −$16.57bn respectively. Only the actual monthly payment is due that month.
+Shared prosperity borrows $39.91bn, pays $8.73bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $23.06bn and −$16.57bn respectively. Only the actual monthly payment is due that month.
 
 The [financing data](../docs/data/iraq-credit.csv) contain two groups. The last seven rows use Shared prosperity with domestic suppliers. They vary the credit terms or oil price with procurement held constant. The other rows reproduce the earlier imported equipment comparison below. Run `python3 -B scripts/render_readme.py --check` to reconcile the ledgers and verify the generated tables, figures and CSVs against new simulations.
 
@@ -67,11 +67,25 @@ The split is an accounting allocation in an aggregate simulation. Both statement
 
 ## Reproduce the comparison
 
-Run from the project root, using a fresh export directory.
+Run from the project root with fresh export directories. The first command reproduces the Shared prosperity cash flows above. The second tests the earlier import-led programme. The next two run the [Basket first reference](../docs/data/transition-terms.json) and [managed handover](HANDOVER.md). Their standby facilities and draw rules differ.
+
+<!-- begin case-credit -->
+
+| Case | Facility, $bn | Cover, months | Drawn, $bn | Principal paid, $bn | Interest paid, $bn | Debt left, $bn | Last principal payment |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Basket first | 150 | 10 | 150.00 | 150.00 | 32.81 | 0.00 | 2040 |
+| Managed handover | 212.5 | 10 | 172.44 | 172.44 | 37.85 | 0.00 | 2040 |
+| Shared prosperity | 100 | 6 | 39.91 | 39.91 | 8.73 | 0.00 | 2040 |
+
+<!-- end case-credit -->
+
+Flows cover 2027–2050 in constant 2024 dollars. Debt left is the closing balance in December 2050. Each facility is a scenario assumption. Only the amount actually borrowed enters the FX ledger.
 
 ```sh
-python3 -B national --economy --out national/output/default-credit
+python3 -B national --economy --terms national/iraq/life/prosperity.json --out national/output/shared-credit
 python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run
+python3 -B national --economy --out national/output/basket-credit
+python3 -B national --handover --out national/output/managed-credit
 python3 -B national --jobs 6
 python3 -B national --audit
 ```

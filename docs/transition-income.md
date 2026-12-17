@@ -8,6 +8,8 @@ In this model both plans already deliver necessities when all household income i
 
 [Explore household choices offline](iraq-scenarios.html) · [All plans and shocks](data/transition-income.csv) · [Annual accounts](data/transition-income-years.csv) · [Unfunded inputs](data/transition-income-infeasible.csv) · [96 tests of private hours](data/transition-hours.csv) · [Selected assumptions](data/transition-terms.json)
 
+This study tests the **Basket first** reference. For a separate national calculation of displacement, employer insurance, funded care and personal FX, see the [managed handover](../national/HANDOVER.md).
+
 ## Which change closes the gap?
 
 These five runs share the original 48% investment offer, $100bn equipment line and no extra import requests for displaced wallet purchases. A month fails if any current basic claim remains unfilled. Later payments cannot repair a missed month.

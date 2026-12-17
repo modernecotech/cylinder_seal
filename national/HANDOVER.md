@@ -66,15 +66,19 @@ These tests measure the resources supporting the common minimum while willing pe
 
 A new care post can replace lost private work. Retain existing ordinary hires, account for private re-entry first, then offer openings to willing displaced workers at the higher of the care scale and the indexed prior earnings rate. Fund any premium out of actual remaining Treasury room. Only pay for staffed hours. The insurance account offsets the earnings replaced that month and preserves the original exposure if an assignment later ends. It leaves directly registered claims intact. No extra digital IQD is issued for the transfer.
 
+<!-- begin insurance -->
+
 | Full-country rule | 2027–50 insurance payments, $bn equivalent | December 2050 due, $bn | Cumulative care pay premiums, $bn |
 | --- | ---: | ---: | ---: |
-| Prior handover | 1,803.18 | 3.54 | 0 |
-| Managed | 1,270.52 | 0 | 408.42 |
-| Count cash dividends in the taper | 1,253.32 | 0 | 409.39 |
-| Replace 80% of lost wages | 1,009.30 | 0 | 390.54 |
+| Prior handover | 1,803.18 | 3.54 | 0.00 |
+| Managed handover | 1,270.52 | 0.00 | 408.42 |
+| Include dividend in taper | 1,253.32 | 0.00 | 409.39 |
+| 80 percent wage replacement | 1,009.30 | 0.00 | 390.53 |
 | Half transfer uptake | 1,524.36 | 3.36 | 361.89 |
-| No protected transfers into care | 1,865.22 | 4.06 | 0 |
-| No voluntary transfers | 2,217.66 | 9.76 | 0 |
+| No pay-protected care transfers | 1,865.22 | 4.06 | 0.00 |
+| No voluntary transfers | 2,217.66 | 9.76 | 0.00 |
+
+<!-- end insurance -->
 
 The managed case collects $1,271.59bn equivalent and pays $1,270.52bn. The closing reserve is $1.07bn. The food-processing ledger attributes $40.44bn of contributions to its specific savings after checkout rebates and replacement. Other available producer cash funds the balance. With no collections, peak arrears reach $1,145.33bn. The estimated pool cannot establish each employer’s solvency. Separately, cumulative new Treasury payroll is $956.09bn including the $408.42bn in premiums. A shift in costs to the Treasury does not remove the public cost of wage protection.
 

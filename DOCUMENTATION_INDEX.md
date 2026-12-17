@@ -1,37 +1,43 @@
 # Documentation index
 
-[National economic study](README.md) · [Explore the results](EARLIER_STUDIES.md#exploring-the-results) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
+[National economic study](README.md) · [Explore the national timeline](docs/iraq-worker-transition.html) · [Reader guide](national/README.md) · [Evidence and limits](STATUS.md)
 
 ## Start here
 
 | What would you like to know? | Where to look |
 | --- | --- |
+| Which version should I run? | [Current model guide](national/README.md) explains Basket first, the managed handover and the earlier Shared prosperity tables. The [executive summary](EXECUTIVE_SUMMARY.md) gives the main findings. |
+| What reaches people without wages, and who pays when work changes? | [National handover](national/HANDOVER.md) · [Monthly timeline](docs/iraq-worker-transition.html) · [Scenario comparison](docs/data/iraq-worker-cases.csv) |
+| Which results are supported by evidence? | [Opening and scale audit](docs/iraq-calibration.md) · [Field evidence and appeal rights](national/FIELDWORK.md) · [How to reproduce each dataset](docs/data/README.md) |
+| Do households receive the goods and services they need? | [Basket first](docs/transition-income.md) · [Physical provision](docs/iraq-provision.md) · [Iraqi service equipment](docs/iraq-service-equipment.md) · [Financing stresses](docs/iraq-sustainability.md) |
+| How do international relationships generate paid orders? | [Export markets](docs/iraq-international.md) · [Commercial outreach](docs/iraq-outreach.md) · [Export reader](docs/iraq-export-markets.html) |
 | Which budgets improve purchasing power, learning, care and time? | [Compare 168 budget choices](docs/iraq-wellbeing.html) and [read the analysis](docs/iraq-wellbeing.md). |
 | Who builds the machines and what do people gain? | [Iraqi AI, robotics and human development](docs/iraq-human-development.md) compares local control, paid time, care, schooling and HDI under 36 sets of assumptions. |
 | Can new digital dinars improve family life without a paid job? | [Family income, settlement and the repository review](docs/iraq-family-income.md) traces delivery, arrears, circulation and risks. |
 | What could life in Iraq look like in 2050? | [Life & production](national/ECONOMY.md) covers households, prices, building, industry and trade. |
 | Could people have a secure living with less paid work? | [Test the 20% premise](national/PURPOSE.md) explains the community experiment and the assumptions that could change its results. |
-| How much could households spend and when could Iraqi firms invest abroad? | [Annual comparison](README.md#how-higher-payments-reach-iraqi-businesses) and [funding checks](national/PROSPERITY.md#how-the-staged-case-works) |
+| How much could households spend and when could Iraqi firms invest abroad? | [Earlier resident payment comparison](README.md#how-higher-payments-reach-iraqi-businesses) and [funding checks](national/PROSPERITY.md#how-the-staged-case-works) |
 | Who gains from a particular investment? | [Iraq programmes](national/ENGINE.md) traces monthly payments, services, ownership and household purchasing power. |
 | Why compare these choices? | [Economic principles and alternatives](docs/economic-principles-and-development-plan.md) sets out the ideas being tested. |
-| What should we measure next? | [What would change life in Iraq?](docs/next-national-study.md) reviews the calculations and proposes a neighbourhood study in Samawah. |
+| What did the neighbourhood study propose? | [What would change life in Iraq?](docs/next-national-study.md) reviews the calculations and proposes a neighbourhood study in Samawah. |
 
 For a short introduction to the institutional proposals, read the [English brief](INSTITUTIONAL_BRIEF.md) or [الموجز المؤسسي](INSTITUTIONAL_BRIEF_AR.md).
 
 ## Earlier studies and related projects
 
-The studies below use different assumptions and definitions. Use the [study catalogue](national/STUDIES.md) and [archive](archive/) to find the inputs behind an older result.
+The [earlier results and books](EARLIER_STUDIES.md#exploring-the-results) use different assumptions and definitions. Use the [study catalogue](national/STUDIES.md) and [archive](archive/) to find the inputs behind an older result.
 
 - [Provision without wages](national/provision/) explores who pays for essential services and replacement equipment.
 - [Seven businesses](national/development/) follows firms, ownership, taxes and living standards through 2051.
 - [The economic model](docs/unified-economic-model.md) describes the six components of the earlier design.
 - [Project and software reference](REFERENCE.md) explains how companion projects and prototypes fit together.
 - [Economic assumptions](docs/economic-assumptions.md) records the sources behind Iraq-specific figures.
-- [Economic summary](EXECUTIVE_SUMMARY.md) and [scope of the earlier proposal](FINAL_SUMMARY.md) give the background to the [retired policy paper](docs/policy-paper.md).
+- [Archived institutional summary](FINAL_SUMMARY.md) and [retired policy paper](docs/policy-paper.md).
 
 ## Investment, production and trade
 
-- [Industrialisation and tertiary industry](README.md#industrialisation-and-tertiary-industry) sets out annual Iraqi investments, locations, buyers and tests through 2050. The [procurement guide](docs/iraq-industrial-plan.md) and [regional project register](docs/data/iraq-projects.csv) show the corresponding domestic and foreign costs.
+- [Current investment and production guide](README.md#iraqs-economy-on-one-page) · [Annual invoices](docs/data/iraq-sector-invoices.csv) · [Proposed sites](docs/data/iraq-sector-sites.csv)
+- The earlier Shared prosperity comparison, [Industrialisation and tertiary industry](README.md#industrialisation-and-tertiary-industry) sets out annual Iraqi investments, locations, buyers and tests through 2050. The [procurement guide](docs/iraq-industrial-plan.md) and [regional project register](docs/data/iraq-projects.csv) show the corresponding domestic and foreign costs.
 - [How money moves through a business](docs/business-value-chain-charts.md) and [how payments move through the system](docs/system-and-financial-flow-diagrams.md) illustrate the proposed arrangements.
 - [Choosing projects](docs/project-pipeline-and-investment-gates.md), [deciding when to start](docs/national-program-sequencing-and-dependency-control.md) and [tracking costs and benefits](docs/national-economic-operating-logic.md) explain the investment process.
 - [How much Iraq could afford](docs/iraq-quantified-affordability-model.md), [risks to public finances](docs/fiscal-stress-and-contingent-liability-model.md) and [inflation, trade and foreign currency](docs/macro-monetary-fx-stability.md) examine funding constraints.
@@ -57,4 +63,4 @@ These documents describe options for debate. The simulator can run without adopt
 
 The dashboard uses PostgreSQL. [Docker Compose](docker-compose.yml) reads `DB_PASSWORD` from `.env` and falls back to `change-me-dev-only` for local demonstrations. SQLite is used on the payment terminal. The national simulation needs neither database.
 
-Keep local settings, databases, Redis dumps, virtual environments, logs and generated reports out of commits.
+Keep private settings, databases, local builds and personal records out of commits. Regenerate the [published tables and readers](docs/data/README.md) with their listed scripts.

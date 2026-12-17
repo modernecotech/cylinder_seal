@@ -4,7 +4,9 @@ Use the [national comparison](national/) for the current economic experiment. Th
 
 | Scope | Evidence to reproduce | Limit |
 | --- | --- | --- |
-| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 890 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
+| [Managed handover](national/HANDOVER.md) | Run `python3 -B scripts/worker_transition.py --check` and in `national/` run `python3 -B -m unittest test_handover`. | National payroll, care shifts, matched transfers and FX are modelled. No personal register or verified training pipeline is supplied. |
+| [Calibration and market evidence](docs/iraq-calibration.md) | Run `python3 -B scripts/calibration.py --check`, `python3 -B scripts/outreach.py --check` and `python3 -B scripts/international_markets.py --check`. | Buyer pools are assumptions. [Field checks](national/FIELDWORK.md) can restrict sales to supported orders. |
+| Population, domestic use and production | In `national/` run `python3 -B -m unittest test_life`. Compare 250 supplied rows and check the annual accounts for 910 combinations of population and condition. | [Planning assumptions](national/ECONOMY.md) include age proxies, customer demand, return on capital and operating rates. The 75 material routes have no verified supply credited. |
 | [Investment feedback](docs/data/iraq-feedback.csv) | Run `python3 -B scripts/sector_guide.py --check` and `python3 -B scripts/review_stresses.py --check`. Inspect each year in the [offline reader](docs/iraq-scenarios.html). | A bid compares recoverable work with annualised cost. This does not establish that a project will earn a return or that buyers, crews and inputs will be available. |
 | [Domestic service equipment](docs/iraq-service-equipment.md) | Run `python3 -B scripts/service_equipment.py --check` and in `national/` run `python3 -B -m unittest test_service_equipment`. | Equipment costs, staff availability and production capabilities are simulated. Field trials must establish time savings and quality. |
 | [Physical provision](docs/iraq-provision.md) | Run `python3 -B scripts/physical_provision.py --check` and in `national/` run `python3 -B -m unittest test_provision`. | National deliveries and assumed shifts leave household connections, consent and qualifications unverified. |
@@ -20,6 +22,8 @@ Use the [national comparison](national/) for the current economic experiment. Th
 | Dashboard | Follow the [development guide](DEVELOPMENT_GUIDE.md) for PostgreSQL and Redis. See the [API](API_REFERENCE.md) and [disclosure instructions](SECURITY.md). | Some routes are skeletal. Browser flows, permission coverage, retention and immutable audit exports remain incomplete. |
 
 ## Current review
+
+The [reference](docs/data/transition-terms.json) and the [managed handover](national/HANDOVER.md) answer different questions. The first tests the order of household purchases. The second also changes demographics, equipment finance, utility planning and care staffing. Use the [scenario table](docs/data/iraq-worker-cases.csv) to distinguish continuous provision, the end of insurance claims and the end of pay protection. No scenario establishes universal local access.
 
 [Family purchasing power](docs/iraq-family-income.md) follows the additional domestic issue from household orders to supplier payments, prior claims, retirement, the remaining liability and the separate foreign account. Use `python3 -B scripts/family_income.py --check` and run `python3 -B -m unittest test_family_income` inside `national/`. The case is selectable. The national command, both readers and the main dashboard data export use [Basket first](docs/transition-income.md).
 
@@ -38,6 +42,7 @@ Run `python3 -B national` and then `python3 -B national --audit`. The [checker](
 | [Foreign cash and industrial credit](national/FOREIGN_EXCHANGE.md) | 90 construction cases and 25,920 settlement months | Separate domestic and export contributions, foreign supplier payments, credit draws, unpaid debt service, commissioning and remaining principal |
 | [Iraqi suppliers](national/SOURCING.md) | 40 matched paths with and without industrial credit | Paid tooling, spare capacity, supplier receipts, raw materials, specialist imports and repeat orders |
 | [Automation and public services](national/PRODUCTIVITY.md) | 10,080 technology years, 120,960 task rows and 947,520 service rows | Commissioning, retirement, energy, spending and staff time, delivered services and reader detail |
+| [Managed handover](national/HANDOVER.md) | 288 national months and 5,184 governorate-months in a separate replay | Household orders, care capacity, staffing, water and power, payroll, premiums, insurance, personal FX and the offline timeline |
 | [Venture pilots](national/VENTURES.md) | 2,880 team seasons in four cases across ten populations | Invoices, write-offs, displaced sales, development reserves, research and monthly payment lags |
 | Investment orders | 34,560 applications | Proposed, delivered and unfilled amounts, funding sources and annual public commitments |
 | Work and ownership | 27,000 physical years | Labour and time, resources, replacement, claims, trade, foreign balances and unknown quality |
@@ -47,7 +52,7 @@ The [resident comparison](national/PROSPERITY.md) explains the ownership cases a
 
 **Earlier study corrections.** The review found that a report reused the last facility’s staffing rate for all assets. In the 2050 70% case with births falling 1% annually, the implied operating gap falls from $16.49bn to $14.35bn in original 2024 prices. The correction changes 230 annual operating gap entries across the previous 2,500 rows. The other annual fields, including GDP and household use, are unchanged. We also separated funding for installed assets. In the 2033 education case under reference conditions with fixed service funding and zero resident ownership, installations worth $324.62m used $215.63m of public capital and $108.99m of renewal funds in programme dollars.
 
-The [review](docs/next-national-study.md) distinguishes these arithmetic checks from real-world evidence. They cannot establish that a productivity rate, customer pool, operating cost or funding arrangement is feasible. Earlier studies have their own replay checks. This audit does not certify every historical formula, external source, payment implementation or legal assumption.
+The [scale audit](docs/iraq-calibration.md) distinguishes these arithmetic checks from real-world evidence. They cannot establish that a productivity rate, customer pool, operating cost or funding arrangement is feasible. Earlier studies have their own replay checks. This audit does not certify every historical formula, external source, payment implementation or legal assumption.
 
 ## Dashboard verification
 

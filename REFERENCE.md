@@ -1,6 +1,6 @@
 # Project, institutional and software reference
 
-[Start with national development](README.md) · [Economic model](docs/unified-economic-model.md) · [What runs in each study](national/ENGINE.md)
+[Start with national development](README.md) · [Current settlement](national/SETTLEMENT.md) · [What runs in each study](national/STUDIES.md) · [Earlier economic design](docs/unified-economic-model.md)
 
 ## How the projects work together
 

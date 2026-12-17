@@ -4,6 +4,8 @@
 
 [Return to the national comparison](../README.md#can-every-household-actually-use-the-essentials) · [Annual accounts](data/iraq-provision-years.csv) · [Monthly accounts](data/iraq-provision-months.csv) · [Download the assumptions](data/iraq-provision-terms.json)
 
+This comparison uses the Basket first population and its original staffing rules. The [managed handover](../national/HANDOVER.md) also funds new recruitment, mentoring and pay protection under a different population path. [Compare the national cases](../README.md#which-national-scenario-am-i-reading) before comparing care coverage.
+
 ## What changes for families?
 
 The [ordinary Basket first plan](transition-income.md) and this plan start with the same population, production rules, basic entitlement and equipment credit. This version asks what can actually be delivered. All figures are illustrative national scenarios from 2027 to 2050.

@@ -66,6 +66,8 @@ jobs:
       - run: python3 -B scripts/outreach.py --check
       - run: python3 -B scripts/calibration.py --check
       - run: python3 -B scripts/worker_transition.py --check
+      - run: python3 -B scripts/resident_demand.py --check
+      - run: python3 -B scripts/render_readme.py --check
       - run: python3 -B scripts/international_markets.py --check
 
   national-comparison:
