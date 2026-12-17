@@ -3,11 +3,15 @@ Cylinder Seal
 
 **How can Iraq make paid work a choice while becoming more productive and internationally competitive?**
 
-Iraq’s transition has to work for every resident. When production rises and paid hours fall, the national accounts must show what households receive, how lost earnings are protected and what the country can afford to import.
+Iraq’s transition has to work for every resident. As automation changes the work people do, the national accounts must show what households receive, how lost earnings are protected and what the country can afford to import.
+
+[Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
 
 ## Which national scenario am I reading?
 
 **[Basket first](docs/data/transition-terms.json)** opens in the national readers and dashboard export. The [managed handover](national/HANDOVER.md) adds workforce insurance, paid care recruitment, seasonal water allocation and grid replacement. It also uses a different population path and credit facility. [Shared prosperity](national/iraq/life/prosperity.json) is the earlier industrial and FX comparison.
+
+**These are three different scenarios.** Population, production, service and credit assumptions change together. For a controlled comparison, [hold the managed policy fixed and change only the population path](national/HANDOVER.md#population-and-access). The decline case is a stress test.
 
 <!-- begin national-cases -->
 
@@ -19,13 +23,27 @@ Iraq’s transition has to work for every resident. When production rises and pa
 
 <!-- end national-cases -->
 
-These are model outcomes in constant 2024 prices. Purchases include household spending from all sources. The scenarios change several assumptions together, so the differences cannot be attributed to automation alone. [Compare loan draws, interest and principal](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+These are model outcomes in constant 2024 prices. Purchases include household spending from all sources. The public runs have no verified orders for the 60 catalogue lines. The export figures depend on assumed buyers. [Compare loan draws, interest and principal](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
 
 **What does Basket first guarantee?** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050.
 
 **Can households cover essentials without a job?** In the [Iraq-wide handover](national/HANDOVER.md), basic orders clear in all 288 months. Estimated care hours are fully supplied from **November 2037**. Housing is the last national gap to close in **December 2038**. From then through 2050 the model covers those needs, the specified goods, water, essential electricity and the service budget without counting personal wages, savings, dividends or wage insurance toward the minimum. This national test cannot verify local access, individual care quality or waiting times.
 
-[Download the national timeline](docs/iraq-worker-transition.html) · [35 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
+**How much work remains?** The managed handover saves 97.1% of the conventional hours needed for its 2050 task workload. Total paid hours dip and then rise above their starting level as services expand. The table shows the opening month, the month with the fewest paid hours and the closing month.
+
+<!-- begin paid-work -->
+
+| Managed handover | Task hours saved | Paid hours, m | Paid work, m FTE | Including extra care, m FTE | Paid hours per resident |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2027-01 | 0.0% | 1,299 | 9.74 | 0.00 | 26.6 |
+| 2034-01 | 89.3% | 829 | 6.22 | 0.00 | 14.8 |
+| 2050-12 | 97.1% | 1,738 | 13.04 | 4.70 | 24.2 |
+
+<!-- end paid-work -->
+
+Paid hours per resident fall from 26.6 to 24.2 per month between the endpoints. The task saving deducts machine operation time before counting reassignment. Paid hours include public services and additional care. FTE measures hours of paid work. Several people can share one FTE. The monthly per-resident figure includes children and everyone outside paid work.
+
+[Download the national timeline](docs/iraq-worker-transition.html) · [39 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
 
 <!-- begin handover-years -->
 
@@ -45,11 +63,11 @@ These are model outcomes in constant 2024 prices. Purchases include household sp
 
 Care coverage and spending are annual. Other columns show December. The payroll and insurance bills are paid in IQD and shown in billions of model dollars. Each full-time equivalent (FTE) represents 1,600 annual hours. The handover uses [different population assumptions](national/HANDOVER.md#population-and-access) from Basket first. Both include people outside paid work from the outset.
 
-**Who pays for the transition?** Employers contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, the national provision test still passes from December 2038, but insurance still owes **$9.76bn in December 2050**.
+**Who pays for the transition?** The model assumes employers can contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, the national provision test still passes from December 2038, but insurance still owes **$9.76bn in December 2050**.
 
-**How much work remains?** The managed case requires 13.04m paid FTE in December 2050, up from 9.74m in January 2027 despite high automation. New care work alone uses 4.70m FTE. Two [alternative scenarios](national/HANDOVER.md#how-the-country-supplies-essentials) end both claims and wage premiums, yet each uses about 18m paid FTE. Lower insurance spending alone cannot measure freedom from paid work.
+**How secure is that funding?** The public run has no employer receipts, individual payroll histories or provider rosters. In [separate national tests](national/HANDOVER.md#what-the-evidence-can-support), requiring documented receipts leaves $1,145.33bn equivalent unpaid. Requiring documented new care shifts leaves only 52.6% of estimated care needs met. With both registers empty, the basic order still settles, unpaid claims reach $2,646.64bn and the closing dividend falls to zero.
 
-**Where can the plan fail?** Care requires willing staff, paid mentoring, equipment, imports and electricity. At 160 hours of preparation per new role instead of 40, the model supplies **77.4%** of estimated care in 2050. With no new documented buyers, the handover stops in January 2050, short **$722.21m in FX** for protected inputs. The public run contains no verified buyer contracts or personal payroll records.
+**Where can the plan fail?** Care requires willing staff, paid mentoring, equipment, imports and electricity. At 160 hours of preparation per new role instead of 40, the model supplies **77.4%** of estimated care in 2050. With no new documented buyers, the handover stops in January 2050, short **$722.21m in FX** for protected inputs. Basket first stops in the same month with a $642.95m shortfall under that test. [Inspect the buyer and FX checks](national/FIELDWORK.md).
 
 **How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
 
@@ -59,8 +77,6 @@ Care coverage and spending are annual. Other columns show December. The payroll 
 | [Population, services and trade by year](docs/data/iraq-demography.csv) | The same policy leads to 64.49m residents in the main case or 46.00m in a decline stress. Neither path uses age-specific fertility rates. |
 | [Investment, buyers and sales for 60 product lines](docs/data/iraq-scale.csv) | $822bn of simulated 2050 sales lack even a catalogue unit price. A quoted price alone cannot establish plant throughput or buyers. |
 | [Paid trials, local access and residents’ decision rights](national/FIELDWORK.md) | The tests need independent observations. No household-level access or real commercial return is established. |
-
-[Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
 
 **What can a family obtain without wages?** When optional food and clothing orders fall to zero, the [protected orders](docs/iraq-basic-orders.md) still deliver $16.46bn of food and $6.33bn of clothing nationally in 2050. The simulation estimates quantities from domestic sales at assumed unit prices. Blocking a food delivery in June 2035 now flags that month for all four household groups. Savings and later payments cannot erase it.
 

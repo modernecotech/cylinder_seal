@@ -4,7 +4,15 @@ import unittest
 from math import fsum
 
 from iraq.life import handover_terms, replay
-from iraq.life.handover import LEDGERS, audit, bridge, exchange, production_share, validate, insurance
+from iraq.life.handover import (
+    LEDGERS,
+    audit,
+    bridge,
+    exchange,
+    production_share,
+    validate,
+    insurance,
+)
 from iraq.life.handover_report import december, national_rows
 from iraq.life.provision import verify_expansion
 from model import table
@@ -276,6 +284,30 @@ class NationalHandover(unittest.TestCase):
             with self.subTest(k=k), self.assertRaises(ValueError):
                 verify_expansion(self.book | {"monthly": bad}, policy)
 
+    def test_care_recruitment_follows_provider_offers_month_by_month(self):
+        t = handover_terms()
+        policy = t["policy"]["care_staffing"]
+        site = dict(site="S", source="roster", equipped_h=12000, qualified_h=11000, accepted_h=10000)
+        policy["rosters"] = {"2035-03": [site]}
+        r = replay(**t)
+        self.assertTrue(
+            all(
+                m["care_hire_h"] == 0
+                for m in r["programme_monthly"]
+                if (m["year"], m["month"]) != (2035, 3)
+            )
+        )
+        h = fsum(m["care_hire_h"] for m in r["programme_monthly"])
+        self.assertGreater(h, 0)
+        self.assertLessEqual(h, 10000.000001)
+        for bad in (
+            {"2035-04": [site], "2035-03": [site]},
+            {"2035-03": [site | dict(accepted_h=12000)]},
+        ):
+            policy["rosters"] = bad
+            with self.assertRaises(ValueError):
+                replay(**t)
+
     def test_pre_expansion_is_still_replayable(self):
         run = replay(**handover_terms(expand=False))
         last = december(run, 2050)
@@ -303,6 +335,53 @@ class NationalHandover(unittest.TestCase):
                 self.assertEqual(m["resident_due_m"], 0)
         self.assertGreater(s["outstanding_m"], 0)
 
+    def test_documented_mutual_never_imputes_an_employer_payment(self):
+        r = national_run(employer_returns=[])
+        for s in r["programme_transition_support"]:
+            self.assertEqual(s["contribution_m"], 0)
+            self.assertEqual(s["paid_m"], 0)
+            self.assertEqual(s["assessment_m"], s["unassigned_m"])
+        self.assertGreater(s["outstanding_m"], 0)
+
+    def test_mutual_uses_receipts_once_and_reconciles_every_gap(self):
+        entry = dict(
+            month="2028-02",
+            employer="P",
+            statement="F1",
+            payroll_iqd=1000000,
+            liquid_iqd=7800000000,
+            assessed_iqd=13000000000,
+            paid_iqd=5200000000,
+            receipt="R1",
+            follow_up="case1",
+        )
+        # January's unpaid claim comes first. No inferred collections from other firms.
+        terms = dict(employer_returns=[entry], collection_rate=0)
+        r = national_run(**terms)
+        rows = r["programme_transition_support"]
+        self.assertGreater(rows[12]["outstanding_m"], 4)
+        s = rows[13]
+        self.assertEqual(s["contribution_m"], 4)
+        self.assertEqual(s["prior_paid_m"], 4)
+        self.assertEqual(s["liquidity_gap_m"], 4)
+        self.assertEqual(s["collection_gap_m"], 2)
+        self.assertAlmostEqual(s["unassigned_m"], s["assessment_m"] - 10)
+        self.assertEqual(fsum(m["worker_contribution_m"] for m in r["programme_monthly"]), 4)
+        self.assertEqual(fsum(m["paid_m"] for m in rows), 4)
+        book = {k.removeprefix("programme_"): v for k, v in r.items() if k.startswith("programme_")}
+        book["employer_receipts"][0]["paid_iqd"] += 1
+        with self.assertRaisesRegex(ValueError, "employer accounts"):
+            audit(book, self.rule | terms, 1300)
+        for extra in (dict(paid_iqd=8e9), dict(receipt=None), dict(follow_up=None)):
+            with self.assertRaises(ValueError):
+                validate(self.rule | dict(employer_returns=[entry | extra]))
+        with self.assertRaisesRegex(ValueError, "duplicate employer evidence"):
+            validate(
+                self.rule | dict(employer_returns=[entry, entry | dict(employer="Q", statement="F2")])
+            )
+        with self.assertRaisesRegex(ValueError, "exceed national call"):
+            national_run(employer_returns=[entry | dict(month="2027-12")])
+
     def test_worker_decision_provider_receipt_and_review(self):
         person = linked(
             entry("2027-12", notice="N"),
@@ -325,7 +404,26 @@ class NationalHandover(unittest.TestCase):
             ),
         )
         provider = dict(provider="college", month="2028-01", places=1, cost_iqd=40000)
-        run = national_run(register=[person], providers=[provider])
+        decision = dict(
+            resident_id="T",
+            filing_source="pay-2028-01",
+            outcome_source="pay-2028-02",
+            outcome="upheld",
+            reviewer="panel",
+            reason="hours",
+            decision_ref="D",
+            correction_ref="C",
+        )
+        inputs = dict(register=[person], providers=[provider])
+        for bad in (
+            [],
+            [decision | dict(resident_id="other")],
+            [decision | dict(correction_ref=None)],
+        ):
+            with self.assertRaises(ValueError):
+                validate(self.rule | inputs | dict(appeal_decisions=bad))
+        run = national_run(**inputs, appeal_decisions=[decision])
+        self.assertEqual(run["programme_appeal_decisions"], [decision])
         a, b, c = run["programme_linked_residents"]
         self.assertEqual(b["claim_ref"], a["notice"])
         self.assertGreater(b["bridge_iqd"], 0)

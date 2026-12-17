@@ -8,7 +8,7 @@ import unittest
 from iraq.life import default_terms, replay
 from iraq.life.access import ESSENTIALS, local_checks
 from iraq.life.calibration import annual, products
-from iraq.life.fieldwork import allocate, books, documented
+from iraq.life.fieldwork import allocate, books, documented, settle_costs
 from iraq.life.trade import register
 
 
@@ -124,6 +124,41 @@ class Evidence(unittest.TestCase):
         self.assertEqual(demand(2031, 2046), 0)
         self.assertEqual(bid["demand_bn"], 3)
 
+    def test_pilot_fx_costs_are_charged_on_returns_and_programme_work_only_once(self):
+        markets = []
+        self.offer.update(
+            unit_compliance=0.05,
+            fx_costs=dict(
+                service=0.03,
+                freight=0.2,
+                insurance=0.04,
+                duty=0.2,
+                carry=0.02,
+                compliance=0.01,
+                trial_extra=3,
+                repeat_extra=2,
+            ),
+        )
+        orders, (row,) = books([self.p], self.products, 1300, markets=markets)
+        self.assertAlmostEqual(row["surplus_usd"], 134)
+        self.assertAlmostEqual(markets[0]["net_fx_usd"], 700 - 200 * 0.70 - 5)
+        self.assertEqual(markets[0]["destination"], "Market A")
+        self.assertAlmostEqual(row["net_fx_usd"], markets[0]["net_fx_usd"] - 20)
+        self.assertAlmostEqual(markets[0]["eligible_bn"], 0.02)
+        k = self.offer["product"]
+        flows = {
+            k: dict(sold_bn=0.003, delivered_bn=0.004, repeat_bn=0, inputs_bn=0.0005, fees_bn=0.0004)
+        }
+        _, (sale,) = allocate(orders, 2045, flows, {})
+        settle_costs([sale], flows)
+        self.assertAlmostEqual(sale["delivered_units"], 1000000)
+        self.assertAlmostEqual(sale["paid_units"], 750000)
+        self.assertAlmostEqual(sale["net_fx_bn"], 0.0021)
+        self.assertAlmostEqual(sale["quote_net_fx_bn"], 0.0023)
+        self.offer["fx_costs"]["service"] = 1
+        with self.assertRaisesRegex(ValueError, "foreign service"):
+            self.evaluate()
+
     def test_attention_alone_cannot_sell(self):
         self.p["offers"] = []
         orders, (row,) = self.evaluate()
@@ -181,6 +216,9 @@ class Evidence(unittest.TestCase):
         self.assertEqual(len(r["programme_field_results"]), 1)
         (row,) = r["programme_field_collections"]
         self.assertAlmostEqual(row["collected_bn"], sold[0]["sold_bn"])
+        self.assertAlmostEqual(row["net_fx_bn"], sold[0]["net_bn"])
+        self.assertIsNone(row["quote_net_fx_bn"])
+        self.assertIsNone(r["programme_field_results"][0]["net_fx_usd"])
 
     def test_shared_capacity_cannot_be_relabelled(self):
         orders = self.offer["contracts"]
@@ -199,8 +237,10 @@ class Evidence(unittest.TestCase):
         )
         book, _ = self.evaluate()
         product = self.offer["product"]
-        first, _ = allocate(book, 2045, {product: dict(sold_bn=0.008, repeat_bn=0)}, {})
-        flows = {product: dict(sold_bn=0.018, repeat_bn=0.016)}
+        first, _ = allocate(
+            book, 2045, {product: dict(sold_bn=0.008, repeat_bn=0, delivered_bn=0.008)}, {}
+        )
+        flows = {product: dict(sold_bn=0.018, repeat_bn=0.016, delivered_bn=0.018)}
         _, (row,) = allocate(book, 2046, flows, first)
         self.assertAlmostEqual(row["paid_units"], 4500000)
         self.assertAlmostEqual(row["repeat_collected_bn"], 0.008)

@@ -62,6 +62,10 @@ def cases():
         ("Flat monthly water schedule", dict(seasonal_water=False)),
         ("No priority for unconnected homes", dict(targeted_upgrades=0)),
         ("Original equipment facility", dict(original_credit=True)),
+        ("Filed receipts only", dict(employer_returns=[])),
+        ("Rostered shifts only", dict(rosters={})),
+        ("Filed receipts and rostered shifts", dict(employer_returns=[], rosters={})),
+        ("All three registers empty", dict(employer_returns=[], rosters={}, documented_orders=[])),
     ):
         terms = handover_terms()
         policy = terms["policy"]
@@ -78,9 +82,9 @@ def cases():
                 terms
                 if k == "population"
                 else policy["handover"]
-                if k in policy["handover"]
+                if k in policy["handover"] or k == "employer_returns"
                 else policy["care_staffing"]
-                if k in policy["care_staffing"]
+                if k in policy["care_staffing"] or k == "rosters"
                 else terms["changes"]
                 if k in ("orders", "birthChange", "deathChange", "migration")
                 else policy
@@ -121,6 +125,9 @@ def scenario(pair):
         stop="",
         opening_people=rows[0]["people"],
         end_people=rows[-1]["people"],
+        annual_purchases_per_person=end["annual_household_use_per_resident_usd"],
+        annual_purchases_bn=end["annual_household_use_per_resident_usd"] * rows[-1]["people"] / 1e9,
+        end_net_hours_share=rows[-1]["net_hours_share"],
         resident_months=total("people"),
         short_months=security["short_months"],
         local_short_months=sum(not r["financial_coverage"] for r in rows),
@@ -190,7 +197,7 @@ def scenario(pair):
                 people=dec["people"],
                 paid_fte=dec["paid_fte"],
                 protected_fte=dec["exposed_fte"],
-                net_hours_share=block[0]["net_hours_share"],
+                net_hours_share=dec["net_hours_share"],
                 basic_iqd=dec["base_iqd"],
                 dividend_iqd=dec["dividend_iqd"],
                 common_iqd=dec["common_iqd"],
@@ -392,6 +399,102 @@ def handover_tables(results):
     return milestones, payments
 
 
+def evidence_tables(results):
+    by_case = {r["case"]: r for r, *_ in results}
+    months = results[0][3]
+    work = grid(
+        [
+            "Managed handover",
+            "Task hours saved",
+            "Paid hours, m",
+            "Paid work, m FTE",
+            "Including extra care, m FTE",
+            "Paid hours per resident",
+        ],
+        [
+            [
+                period(m),
+                f"{m['net_hours_share']:.1%}",
+                f"{m['paid_h'] / 1e6:,.0f}",
+                f"{m['paid_fte'] / 1e6:.2f}",
+                f"{m['care_posts_fte'] / 1e6:.2f}",
+                f"{m['paid_h'] / m['people']:.1f}",
+            ]
+            for m in (months[0], min(months, key=lambda x: x["paid_h"]), months[-1])
+        ],
+    )
+    population = []
+    for label, title in (
+        ("Managed handover", "UN medium anchors"),
+        ("Census endpoint", "Iraq medium endpoint"),
+        ("Legacy birth path", "Births falling 1% annually"),
+        ("Declining population stress", "Decline stress"),
+    ):
+        r = by_case[label]
+        if r["stop"]:
+            raise ValueError(f"Incomplete population sensitivity for {label}")
+        population.append(
+            [
+                title,
+                f"{r['end_people'] / 1e6:.2f}",
+                f"{r['annual_purchases_bn']:,.0f}",
+                f"{r['annual_purchases_per_person']:,.0f}",
+                f"{r['end_paid_fte'] / 1e6:.2f}",
+                f"{r['end_care_posts_fte'] / 1e6:.2f}",
+                r["provision_from"] or "Never",
+            ]
+        )
+    demographics = grid(
+        [
+            "2050 population path",
+            "Residents, m",
+            "Purchases, $bn",
+            "Purchases per resident, $",
+            "Paid work, m FTE",
+            "Extra care, m FTE",
+            "Continuous provision from",
+        ],
+        population,
+    )
+    evidence = []
+    for label, title in (
+        ("Managed handover", "Managed assumptions"),
+        ("Filed receipts only", "Empty employer returns"),
+        ("Rostered shifts only", "Empty additional care rosters"),
+        ("Documented buyers only", "Empty catalogue order book"),
+        ("Filed receipts and rostered shifts", "Empty returns and care rosters"),
+        ("All three registers empty", "All three empty"),
+    ):
+        r = by_case[label]
+        if r["stop"]:
+            evidence.append([title, "—", "—", "—", "—", "—", r["stop"]])
+        else:
+            evidence.append(
+                [
+                    title,
+                    f"{r['contributions_m'] / 1e3:,.2f}",
+                    f"{r['support_m'] / 1e3:,.2f}",
+                    f"{r['end_outstanding_m'] / 1e3:,.2f}",
+                    f"{r['care_pct']:.1f}%",
+                    f"{r['dividend_iqd']:,.0f}",
+                    r["provision_from"] or "Never",
+                ]
+            )
+    risks = grid(
+        [
+            "Managed handover test",
+            "Fund receipts, $bn",
+            "Insurance paid, $bn",
+            "Unpaid at close, $bn",
+            "2050 care met",
+            "Closing dividend, IQD each",
+            "Continuous provision from or reason for stop",
+        ],
+        evidence,
+    )
+    return work, demographics, risks
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=4)
@@ -418,10 +521,14 @@ def main():
     managed = replay(**handover_terms())
     outcomes, loans = comparison_tables(managed)
     milestones, payments = handover_tables(results)
+    work, demographics, risks = evidence_tables(results)
     for name, tables in (
-        ("README.md", {"national-cases": outcomes, "handover-years": milestones}),
+        ("README.md", {"national-cases": outcomes, "handover-years": milestones, "paid-work": work}),
         ("national/FOREIGN_EXCHANGE.md", {"case-credit": loans}),
-        ("national/HANDOVER.md", {"insurance": payments}),
+        (
+            "national/HANDOVER.md",
+            {"insurance": payments, "population-paths": demographics, "evidence": risks},
+        ),
     ):
         path = ROOT / name
         old = path.read_text()

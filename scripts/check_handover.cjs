@@ -16,7 +16,7 @@ const assert = require("node:assert/strict");
       await page.setViewportSize({width,height:900});
       assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
       assert.match(await page.locator("#meta").innerText(), /48,846,066/);
-      assert.equal(await page.locator("polyline").count(), 2);
+      assert.equal(await page.locator("polyline").count(), 3);
       if (process.env.PREVIEW) await page.screenshot({path:path.join(process.env.PREVIEW,"worker-"+width+".png")});
     }
     await page.focus("#month");
@@ -31,6 +31,8 @@ const assert = require("node:assert/strict");
     assert.equal(await page.isDisabled("#next"), true);
     assert.match(await page.locator("#date").innerText(), /Dec 2050/);
     assert.match(await page.locator("#meta").innerText(), /71,928,750/);
+    assert.match(await page.locator("#work").innerText(), /13[.]04 million FTE including 4[.]70 million additional care FTE/);
+    assert.match(await page.locator("#work").innerText(), /97[.]1% of baseline task hours saved/);
     assert.match(await page.locator("#goods").innerText(), /525,691/);
     assert.match(await page.locator("#households").innerText(), /Lower income/);
     assert.match(await page.locator("#households").innerText(), /71[.]93/);

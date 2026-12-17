@@ -26,7 +26,28 @@ def quantity(row, key):
     return check(row[key], key, 0)
 
 
-def books(initiatives, products, iqd_per_usd):
+def foreign_costs(offer, price):
+    """An optional invoice split. USD-equivalent prices alone do not identify FX uses."""
+    if "fx_costs" not in offer:
+        return None
+    split = offer["fx_costs"]
+    record(split, "service freight insurance duty carry compliance trial_extra repeat_extra")
+    bounds = dict(
+        service=offer["unit_service"],
+        freight=offer["unit_freight"],
+        insurance=offer["unit_insurance"],
+        duty=price * offer["duty"],
+        carry=offer["daily_carry"] * offer["delay_days"],
+        compliance=offer["unit_compliance"],
+        trial_extra=offer["trial"]["extra_cost_usd"],
+        repeat_extra=offer["repeat"]["extra_cost_usd"] if offer["repeat"] else 0,
+    )
+    for key, limit in bounds.items():
+        check(split[key], "foreign " + key, 0, limit)
+    return offer["unit_imports"] + fsum(split[k] for k in bounds if not k.endswith("_extra"))
+
+
+def books(initiatives, products, iqd_per_usd, *, markets=None):
     """One buyer/product attribution, one use of each reserved production lot."""
     require(isinstance(initiatives, list), "expected a list of field programmes")
     sources, buyers, results = set(), set(), []
@@ -49,13 +70,19 @@ def books(initiatives, products, iqd_per_usd):
         require(isinstance(project["offers"], list), "missing offer records")
         programme_cost = quantity(project, "local_iqd") / iqd_per_usd + quantity(project, "foreign_usd")
         receipts = repeat = incremental = costs = 0
-        leads, candidates = set(), []
+        leads, candidates, reviewed = set(), [], []
+        foreign = project["foreign_usd"]
         for offer in project["offers"]:
             record(
                 offer,
                 """buyer supplier destination product unit price rival_delivered unit_local unit_imports
                            unit_service unit_freight unit_insurance duty delay_days daily_carry
-                           market_file cleared trial repeat comparison_ref comparison_usd contracts""",
+                           market_file cleared trial repeat comparison_ref comparison_usd contracts"""
+                + (
+                    " unit_compliance fx_costs"
+                    if isinstance(offer, dict) and "fx_costs" in offer
+                    else ""
+                ),
             )
             product = offer["product"]
             require(isinstance(product, str) and product in products, "unknown field product")
@@ -85,7 +112,9 @@ def books(initiatives, products, iqd_per_usd):
             cost = border + sum(
                 quantity(offer, k) for k in ("unit_local", "unit_imports", "unit_service")
             )
-            cash = 0
+            if "fx_costs" in offer:
+                cost += quantity(offer, "unit_compliance")
+            cash = shipped_units = delivery_cost = 0
             last = 0
             paid = []
             for stage in ("trial", "repeat"):
@@ -100,13 +129,24 @@ def books(initiatives, products, iqd_per_usd):
                 accepted = shipped - quantity(lot, "returned")
                 collected = check(lot["collected_usd"], "net collection", 0, accepted * price)
                 paid.append(collected)
-                costs += shipped * cost + quantity(lot, "extra_cost_usd")
+                shipped_units += shipped
+                delivery_cost += shipped * cost + quantity(lot, "extra_cost_usd")
                 cash += collected
                 if stage == "repeat":
                     repeat += collected
+            costs += delivery_cost
+            unit_fx = foreign_costs(offer, price)
+            if unit_fx is not None:
+                split = offer["fx_costs"]
+                paid_fx = shipped_units * unit_fx + split["trial_extra"] + split["repeat_extra"]
+                if foreign is not None:
+                    foreign += paid_fx
+            else:
+                foreign = paid_fx = None
             receipts += cash
             incremental += cash - quantity(offer, "comparison_usd")
             require(isinstance(offer["contracts"], list), "expected dated orders")
+            start = len(candidates)
             for order in offer["contracts"]:
                 record(
                     order,
@@ -144,6 +184,7 @@ def books(initiatives, products, iqd_per_usd):
                     rival_delivered=offer["rival_delivered"],
                     delivered_quote=price + border,
                     cost_per_unit=cost,
+                    quoted_unit_fx_usd=unit_fx,
                     unit=offer["unit"],
                     **limits,
                 )
@@ -168,12 +209,32 @@ def books(initiatives, products, iqd_per_usd):
                             units * price / 1e9,
                         )
                     )
+            reviewed.append(
+                dict(
+                    product=product,
+                    destination=offer["destination"],
+                    unit=offer["unit"],
+                    trial_usd=paid[0],
+                    repeat_usd=paid[1] if len(paid) == 2 else 0,
+                    incremental_usd=cash - offer["comparison_usd"],
+                    shipped_units=shipped_units,
+                    cost_usd=delivery_cost,
+                    cleared=offer["cleared"],
+                    delivered_quote=price + border,
+                    rival_delivered=offer["rival_delivered"],
+                    net_fx_usd=cash - paid_fx if paid_fx is not None else None,
+                    signed_orders=len(offer["contracts"]),
+                    qualified_bn=fsum(c[-1] for c in candidates[start:]),
+                )
+            )
         require(len(leads) <= funnel[-1], "buyers exceed qualified leads")
         surplus = incremental - costs - programme_cost
         approved = bool(candidates and surplus > 0)
         if approved:
             for product, signed, year, buyer, ref, price, trace, value in candidates:
                 contracts[product, year].append((signed, buyer, ref, price, trace, value))
+        if markets is not None:
+            markets.extend(r | dict(eligible_bn=r["qualified_bn"] if approved else 0) for r in reviewed)
         results.append(
             dict(
                 reference=project["reference"],
@@ -181,6 +242,8 @@ def books(initiatives, products, iqd_per_usd):
                 objective=project["objective"],
                 outcome=project["outcome"],
                 paid_usd=receipts,
+                foreign_work_usd=project["foreign_usd"],
+                net_fx_usd=receipts - foreign if foreign is not None else None,
                 repeat_usd=repeat,
                 incremental_usd=incremental,
                 work_usd=programme_cost,
@@ -214,7 +277,13 @@ def allocate(book, year, flows, previous):
         if not total:
             continue
         for _, buyer, ref, price, trace, value in lots:
-            paid = flow["sold_bn"] * value / total
+            share = value / total
+            paid = flow["sold_bn"] * share
+            # Charge all shipments, including unpaid ones. These national costs
+            # already enter settlement. The quote is a separate sensitivity.
+            delivered = flow["delivered_bn"] * share
+            shipped = delivered * 1e9 / price
+            unit_fx = trace["quoted_unit_fx_usd"]
             current[product, buyer] += paid
             rows.append(
                 dict(
@@ -225,6 +294,9 @@ def allocate(book, year, flows, previous):
                     unit_price=price,
                     **trace,
                     eligible_bn=value,
+                    delivered_units=shipped,
+                    uncollected_bn=delivered - paid,
+                    quote_net_fx_bn=paid - shipped * unit_fx / 1e9 if unit_fx is not None else None,
                     collected_bn=paid,
                     paid_units=paid * 1e9 / price,
                 )
@@ -249,3 +321,26 @@ def allocate(book, year, flows, previous):
         row["repeat_collected_bn"] = ceiling * share * ratio
         row["new_collected_bn"] = row["collected_bn"] - row["repeat_collected_bn"]
     return current, rows
+
+
+def settle_costs(rows, flows):
+    """Split final FX costs only after Iraqi sourcing and processing replace imports."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["product"]].append(r)
+    for product, orders in groups.items():
+        line = flows[product]
+        total = fsum(r["eligible_bn"] for r in orders)
+        for r in orders:
+            share = r["eligible_bn"] / total
+            r["inputs_bn"] = line["inputs_bn"] * share
+            r["fees_bn"] = line["fees_bn"] * share
+            r["net_fx_bn"] = r["collected_bn"] - r["inputs_bn"] - r["fees_bn"]
+        require(
+            abs(
+                fsum(r["net_fx_bn"] for r in orders)
+                - (line["sold_bn"] - line["inputs_bn"] - line["fees_bn"])
+            )
+            < 1e-8,
+            "customer FX does not reconcile",
+        )

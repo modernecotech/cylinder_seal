@@ -209,17 +209,19 @@ class Policy:
         check(self.routine_time_off, "share of routine savings taken as shorter shifts", 0, 1)
         require(not self.routine_time_off or self.routine_tools, "shorter shifts need measured routine savings")
         if self.care_staffing is not None:
-            from .provision import staffing_terms
+            from .provision import staffing_terms, validate_rosters
 
             require(
                 isinstance(self.care_staffing, dict)
-                and self.care_staffing.keys() == staffing_terms().keys()
+                and self.care_staffing.keys() - {"rosters"} == staffing_terms().keys()
                 and {"care", "water", "power", "housing"} <= set(self.provision)
                 and self.handover is not None,
                 "care recruitment needs full national settlement",
             )
             for field, value in self.care_staffing.items():
-                if field in ("seasonal_water", "paid_transfers"):
+                if field == "rosters":
+                    validate_rosters(value)
+                elif field in ("seasonal_water", "paid_transfers"):
                     require(type(value) is bool, field)
                 elif field == "mentor_hours":
                     require(check(value, field) > 0, "positive mentoring time")
@@ -739,7 +741,7 @@ class Settlement:
             self.field_previous, paid_orders = allocate(
                 trade.book, self.case["year"], flows, self.field_previous
             )
-            self.field_collections.extend(paid_orders)
+            self.field_pending = paid_orders
             if self.visitors:
                 routes = self.visitors.current
                 renewals = fsum(route["repeat_bn"] for route in routes)

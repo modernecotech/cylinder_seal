@@ -23,7 +23,7 @@ tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-t
 <main>
 <header>Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</header>
 <h1>Iraq’s transition through automation</h1>
-<p>Follow the whole country month by month. The basic order applies to everyone from the start. Each resident also receives the same variable cash dividend. These are model results. Local access and overseas orders remain unverified.</p>
+<p>The managed handover follows all residents. Each receives the same basic order and variable dividend. Paid hours fall at first and later rise as services expand. Local access and overseas orders remain unverified.</p>
 <div class="controls">
 <button id="prev" aria-label="Previous month">←</button><output id="date"></output><button id="next" aria-label="Next month">→</button>
 <input type="range" value="0" min="0" max="287" id="month" aria-label="Month from January 2027">
@@ -31,18 +31,18 @@ tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-t
 <div id="meta" aria-live="polite"></div><p id="work"></p>
 <section class="chart">
 <div class="flex"><h2>Work across Iraq</h2><small id="scale"></small></div>
-<div class="legend"><span style="color:#0c6e65">Paid work</span><span style="color:#a44517">Lost private work with rights, including transfers</span></div>
+<div class="legend"><span style="color:#0c6e65">All paid work</span><span style="color:#4754a4">Of which additional care</span><span style="color:#a44517">Lost private work with rights, including transfers</span></div>
 <svg viewBox="0 0 900 110" preserveAspectRatio="none" role="img" aria-label="Full-time equivalents from 2027 to 2050"></svg>
 <div class="flex"><small>2027</small><small>2035</small><small>2043</small><small>2050</small></div>
-<small>Each full-time equivalent (FTE) represents 1,600 annual hours. Several people may share those hours.</small>
+<small>Each full-time equivalent (FTE) represents 1,600 annual hours. Several people may share those hours. Task savings compare the same workload before reassignment. Paid work includes new shifts. Protected work can overlap with paid care.</small>
 </section>
 <div class="grid">
 <article><h2>Common provision</h2><table id="goods"></table><p><small>Monthly IQD per resident. Only basic deliveries and usable services count toward the minimum. Cash dividends vary. Care supplements are separate.</small></p><div id="access"></div></article>
 <article><h2>Can people cover essentials?</h2><table id="provision"></table><p><small>Checks exclude wages, insurance, dividends and savings. Housing uses the last year-end count. Local quality, travel and waiting times are unverified.</small></p></article>
-<article><h2>Care across Iraq</h2><table id="care"></table><p><small>Community support uses delivered mentoring, interested staff and Treasury payroll. This scenario assumes 40 trainee hours per new full-time equivalent. Clinical qualifications are unknown.</small></p></article>
+<article><h2>Care across Iraq</h2><table id="care"></table><p><small>Community support uses delivered mentoring, interested staff and Treasury payroll. This scenario assumes 40 trainee hours per new full-time equivalent. No provider rosters or clinical qualifications have been verified.</small></p></article>
 <article><h2>Cost of expanding care</h2><table id="hiring"></table><p><small>USD million equivalent. New care wages include pay protection for voluntary transfers. A zero insurance bill can still involve substantial salary protection.</small></p></article>
 <article><h2>National payroll and protection</h2><table id="wallet"></table><p><small>Millions of model dollars, payable in IQD. Individual training fees require provider records. The national estimate cannot identify individual claimants.</small></p></article>
-<article><h2>Employer insurance fund</h2><table id="fund"></table><p><small>USD million equivalent. Employers fund claims and aim to hold one more month at the current rate. Older claims are paid first.</small></p></article>
+<article><h2>Employer insurance fund</h2><table id="fund"></table><p><small>USD million equivalent. The model assumes access to pooled employer cash. No individual receipts are verified. Older claims are paid first. Variable dividends have no effect on the default taper.</small></p></article>
 <article><h2>What can be distributed?</h2><table id="surplus"></table><p><small>USD million equivalent. A claim on current net cash is paid next month. Prior savings releases stay separate. Saved time measures productivity.</small></p></article>
 <article><h2>Household FX · USD million</h2><table id="fx"></table><p><small id="rate"></small></p></article>
 <article><h2>National IQD accounts</h2><table id="cash"></table><p><small>Trillions of IQD. Domestic delivery credits settle immediately at purchase. The wallet shows cash available for other spending.</small></p></article>
@@ -77,10 +77,10 @@ function draw(){
  el('date').textContent=new Date(2027,i,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'})
  el('prev').disabled=!i;el('next').disabled=i===list.length-1
  el('meta').textContent=fmt(r.people)+' residents · '+fmt(r.base_iqd)+' IQD basic order + '+fmt(r.dividend_iqd)+' IQD cash dividend per person'
- el('work').textContent=fmt(r.paid_h/1e6,1)+' million paid hours · '+fmt(r.paid_fte/1e6,2)+' million FTE · '+fmt(r.exposed_fte/1e6,2)+' million FTE under protection · '+fmt(r.net_hours_share*100,1)+'% of baseline task hours saved before reassignments'
- const cols=['paid_fte','exposed_fte'],peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
+ el('work').textContent=fmt(r.paid_h/1e6,1)+' million paid hours · '+fmt(r.paid_fte/1e6,2)+' million FTE including '+fmt(r.care_posts_fte/1e6,2)+' million additional care FTE · '+fmt(r.exposed_fte/1e6,2)+' million FTE under protection · '+fmt(r.net_hours_share*100,1)+'% of baseline task hours saved before reassignments'
+ const cols=['paid_fte','exposed_fte','care_posts_fte'],peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
  el('scale').textContent='0 to '+fmt(peak/1e6,2)+' million FTE'
- document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
+ document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517','#4754a4'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
  table('goods',[['Basic order',r.base_iqd],['Net cash dividend',r.dividend_iqd],['Combined · IQD',r.common_iqd],['Lowest regional coverage',fmt(100*r.worst_coverage,2)+'%'],['Residents below minimum',r.short_people]])
  el('access').textContent='Physical access '+r.physical_access+'.'
  const status=ok=>ok?'Met':'Gap'

@@ -21,6 +21,34 @@ def staffing_terms():
     )
 
 
+def validate_rosters(rosters):
+    """Provider filings cover additional shifts after all existing commitments."""
+    from .register import CALENDAR, fields, reference
+    from .catalogue import check
+
+    require(isinstance(rosters, dict), "care rosters by month")
+    seen = set()
+    for date, providers in rosters.items():
+        require(date in CALENDAR and isinstance(providers, list), "care roster month")
+        sites = set()
+        for p in providers:
+            fields(p, "site source equipped_h qualified_h accepted_h")
+            site, source = reference(p["site"]), reference(p["source"])
+            require(source not in seen and site not in sites, "duplicate care roster")
+            seen.add(source)
+            sites.add(site)
+            equipped = check(p["equipped_h"], "equipped hours")
+            qualified = check(p["qualified_h"], "qualified hours", 0, equipped)
+            check(p["accepted_h"], "accepted hours", 0, qualified)
+
+
+def roster_hours(policy, year, month):
+    rows = policy["rosters"].get(f"{year}-{month:02d}", [])
+    return {
+        "care_roster_" + k: fsum(r[k] for r in rows) for k in ("equipped_h", "qualified_h", "accepted_h")
+    }
+
+
 def hire_offer(contracts, book, staff, work, inputs, room, rest):
     """Quote only voluntary, qualified time beyond paid public shifts.
 
@@ -34,6 +62,11 @@ def hire_offer(contracts, book, staff, work, inputs, room, rest):
     private = max(0, book.offers - retained) * min(book.take_up, tech.required_ratio)
     pool = max(0, book.workforce - retained - private) * policy["take_up"]
     eligible = min(contracts.qualified, pool)
+    evidence = {}
+    if "rosters" in policy:
+        # The budget preview and final settlement use the same month.
+        evidence = roster_hours(policy, book.case["year"], len(book.months) + 1)
+        eligible = min(eligible, evidence["care_roster_accepted_h"] / monthly)
     shifts = eligible * monthly / 1e6
     cost = tech.wage
     needed = work + rest
@@ -45,6 +78,7 @@ def hire_offer(contracts, book, staff, work, inputs, room, rest):
         treasury=affordable,
         staff=min(services.coverage(staff, rest), services.coverage(staff + shifts, needed)),
     ), dict(
+        **evidence,
         care_willing_fte=pool,
         care_qualified_fte=contracts.qualified,
         care_vacancy_h=max(0, needed - staff) * 1e6,
@@ -172,6 +206,8 @@ def care_offer(
     require(extra <= gap + 1e-6 and total("voluntary_h") < 1e-6, "invalid extra care")
     if staffing:
         capacity = min(staffing["care_willing_fte"], contracts.qualified) * book.production.hours / 12e6
+        if "care_roster_accepted_h" in staffing:
+            capacity = min(capacity, staffing["care_roster_accepted_h"] / 1e6)
         hire = min(capacity, max(0, total("paid_h") + rest * fill - staff))
         staffing.update(
             care_requested_gwh=max(
@@ -223,6 +259,10 @@ def verify_expansion(result, policy):
         graduates = hours * policy["completion"] / policy["mentor_hours"]
         equal("completed care preparation", m["care_graduated_fte"], graduates)
         posts = m["care_hire_h"] / monthly
+        if "rosters" in policy:
+            for key, value in roster_hours(policy, w["year"], w["month"]).items():
+                equal("provider roster", m[key], value)
+            require(m["care_hire_h"] <= m["care_roster_accepted_h"] + 1e-6, "unstaffed care shift")
         equal("hired care posts", m["care_posts_fte"], posts)
         equal("worker care posts", w["care_posts_fte"], posts)
         require(0 <= posts <= min(trained, m["care_willing_fte"]) + 1e-6, "care staff unavailable")

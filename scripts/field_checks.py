@@ -15,8 +15,18 @@ from iraq.life.trade import register
 def examine(initiatives, households, *, handover=False):
     factory = handover_terms if handover else default_terms
     rate = json.loads((ROOT / "national/inputs/anchors.json").read_bytes())["imf"]["iqd_per_usd"]
-    _, evaluations = books(initiatives, register([]), rate)
+    catalogue, markets = register([]), []
+    contracts, evaluations = books(initiatives, catalogue, rate, markets=markets)
     result = dict(scenario="Managed handover" if handover else "Basket first", programmes=evaluations)
+    # Report the pilot evidence even if the order-only national path later
+    # stops for lack of FX. Never count offers or audiences as collections.
+    result.update(
+        markets=markets,
+        catalogue_lines=len(catalogue),
+        lines_with_offers=len({r["product"] for r in markets}),
+        lines_with_orders=len({product for product, _ in contracts}),
+        lines_without_orders=sorted(set(catalogue) - {product for product, _ in contracts}),
+    )
     if not isinstance(households, list):
         raise ValueError("expected household observations")
     if households:
@@ -40,7 +50,14 @@ def examine(initiatives, households, *, handover=False):
         keys = (
             "year",
             "product",
-            "order_ref",
+            "destination",
+            "unit",
+            "delivered_units",
+            "uncollected_bn",
+            "inputs_bn",
+            "fees_bn",
+            "net_fx_bn",
+            "quote_net_fx_bn",
             "eligible_bn",
             "paid_units",
             "collected_bn",

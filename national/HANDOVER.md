@@ -1,12 +1,31 @@
-# How Iraq can protect income while paid hours fall
+# How Iraq can protect income as automation changes work
 
-[National timeline](../docs/iraq-worker-transition.html) · [35 national runs](../docs/data/iraq-worker-cases.csv) · [Every month](../docs/data/iraq-worker-monthly.csv) · [Annual funding and FX](../docs/data/iraq-worker-annual.csv) · [Governorate totals](../docs/data/iraq-worker-regions.csv)
+[National timeline](../docs/iraq-worker-transition.html) · [39 national runs](../docs/data/iraq-worker-cases.csv) · [Every month](../docs/data/iraq-worker-monthly.csv) · [Annual funding and FX](../docs/data/iraq-worker-annual.csv) · [Governorate totals](../docs/data/iraq-worker-regions.csv)
 
 **Basic orders clear from January 2027. The national supply test clears continuously from December 2038.** Estimated care hours are fully delivered from November 2037. The last national shortfall is housing. The comparison with all voluntary transfers declined reaches the same provision milestone. Access within each community remains unverified.
 
 **Wage protection remains expensive.** With full uptake of funded job transfers, no insurance claim remains due from January 2048. By December 2050, protected pay for care staff still costs $2.753bn equivalent that month. Nobody has to take a shift to receive the basic order or services.
 
 The [settlement](SETTLEMENT.md) covers the entire model population, payroll and all 18 areas in the input geography for 288 months. It uses no sample weights or extrapolation from selected workers. No personal histories, independent buyer orders or course records are included in the public run. The accounts cannot establish individual eligibility or an achievable national funding commitment.
+
+## What the evidence can support
+
+The published handover assumes that employers contribute, people accept qualified care shifts and buyers pay. The tests below replace each assumption with the corresponding **empty register**, first separately and then in combination. Each still covers Iraq as a whole. They measure dependence on assumptions. Missing records tell us nothing about how many real offers or receipts exist.
+
+<!-- begin evidence -->
+
+| Managed handover test | Fund receipts, $bn | Insurance paid, $bn | Unpaid at close, $bn | 2050 care met | Closing dividend, IQD each | Continuous provision from or reason for stop |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Managed assumptions | 1,271.59 | 1,270.52 | 0.00 | 100.0% | 525,691 | 2038-12 |
+| Empty employer returns | 0.00 | 0.00 | 1,145.33 | 100.0% | 0 | 2038-01 |
+| Empty additional care rosters | 1,767.73 | 1,763.99 | 0.00 | 52.6% | 507,672 | Never |
+| Empty catalogue order book | — | — | — | — | — | 2050-01 needs an additional USD 722.205m to cover protected production inputs |
+| Empty returns and care rosters | 0.00 | 0.00 | 2,646.64 | 52.6% | 0 | Never |
+| All three empty | — | — | — | — | — | 2050-01 needs an additional USD 715.747m to cover protected production inputs |
+
+<!-- end evidence -->
+
+Fund flows cover 2027–2050 in model dollar equivalents. Unpaid claims are the December 2050 stock. An incomplete run has no closing figures. The provision date tests national supplies and can pass with outstanding wage claims. When both employer receipts and new care hires are absent, unpaid claims reach $2,646.64bn and the December 2050 dividend falls to zero. The basic order still settles. None of these financial tests establishes local access, insurance solvency or individual freedom to decline work.
 
 ## What reaches residents
 
@@ -64,6 +83,10 @@ These tests measure the resources supporting the common minimum while willing pe
 3. After senior contractual rights, assess the consolidated private employers for unpaid claims plus current claims plus the desired reserve, less opening reserves. The managed reserve target is one cycle at the current monthly claim rate. Collect the specified fraction up to available employer liquidity after commitments. Record the uncollected amount. Reassess net needs next month to avoid billing the same deficit twice.
 4. Pay prior arrears before new claims. Within each priority, linked claims receive the same funded fraction as the national balance. Carry unpaid claims. The fund has no implicit Treasury rescue, borrowing or new issue. Opening reserve plus contributions equals payouts plus closing reserve. An actual mutual would require contribution enforcement, employer-level solvency records, independent claims adjudication and appeal rights.
 
+**Why exclude the dividend from the taper?** The managed rule protects an involuntary earnings loss. A variable distribution can disappear when operating surplus falls. Everyone keeps the same basic order and dividend, including residents who have never earned wages. Total incomes can differ. For a linked worker who returns to paid work, remaining lost earnings reflect the new pay. The aggregate calculation uses re-entry hours and indexed national earnings. A protected care placement replaces the corresponding earnings for the paid month.
+
+At full replacement, each additional IQD of usable provision above the pre-loss benchmark reduces the remaining bridge by at most one IQD at current prices, subject to the basic gap. The bridge ends when earnings recover or the provision gain covers the insured loss and no basic gap remains. A decline can reopen the claim. A large continuing loss can persist through 2050. The comparison below also counts the change in real dividend income, so readers can see the cost of the default choice. Neither choice changes the common payment rule.
+
 A new care post can replace lost private work. Retain existing ordinary hires, account for private re-entry first, then offer openings to willing displaced workers at the higher of the care scale and the indexed prior earnings rate. Fund any premium out of actual remaining Treasury room. Only pay for staffed hours. The insurance account offsets the earnings replaced that month and preserves the original exposure if an assignment later ends. It leaves directly registered claims intact. No extra digital IQD is issued for the transfer.
 
 <!-- begin insurance -->
@@ -84,6 +107,19 @@ The managed case collects $1,271.59bn equivalent and pays $1,270.52bn. The closi
 
 ## Population and access
 
+This comparison keeps the managed policy, equipment facility and buyer assumptions fixed. Only demographic inputs change. Annual purchases include all funding sources. Reading the national total alongside the average shows how a smaller population changes the denominator. Work and care posts are measured in December. The last column dates the first uninterrupted run through December 2050.
+
+<!-- begin population-paths -->
+
+| 2050 population path | Residents, m | Purchases, $bn | Purchases per resident, $ | Paid work, m FTE | Extra care, m FTE | Continuous provision from |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| UN medium anchors | 71.93 | 4,704 | 65,403 | 13.04 | 4.70 | 2038-12 |
+| Iraq medium endpoint | 73.77 | 4,704 | 63,764 | 13.30 | 4.95 | 2046-12 |
+| Births falling 1% annually | 64.49 | 4,993 | 77,412 | 12.27 | 3.78 | 2037-12 |
+| Decline stress | 46.00 | 5,444 | 118,351 | 9.87 | 1.20 | 2036-12 |
+
+<!-- end population-paths -->
+
 The handover uses the [UN World Population Prospects 2024](https://population.un.org/wpp/) medium path at three anchors. The starting point remains the model’s 2026 opening of 47.816m, with census age shares. Straight lines interpolate the population and rounded age shares separately. Construction planning beyond 2050 extends the last slope. The simulation leaves births, deaths and migration blank for these paths because totals do not identify flows.
 
 | Projection year and source | Residents | Under 15 | 65 and older |
@@ -103,6 +139,17 @@ The 2024 national FX inputs use World Bank World Development Indicators for Iraq
 The managed case starts with no recorded private deposits. With no holder instructions or recorded spending, it accumulates $16.7112bn in private FX. This is a mechanical balance. To supply annual alternatives use `receipts_by_year` with year strings and `wages_m`, `remittances_m` and a `source`. The engine spreads receipts evenly over the year, applying `fx_factor`. No residual FX is sold by population share.
 
 An elected sale uses the holder’s available dollars after spending. Dealer liquidity limits settlement proportionally. Only the filled amount is debited, credited once to that resident in IQD at the displayed rate and added to national FX. Unfilled dollars stay private. Export receipts separately cover imported inputs and selling costs. Net proceeds attributed to existing local payroll cannot create another export or a second IQD issue. Holding IQD gives no claim to automatic reverse exchange.
+
+### Check contributions, decisions and provider capacity
+
+Start with the saved managed terms from [the reproduction command](#reproduce-the-whole-country). Add the following optional fields to a private copy. Omission keeps the published assumptions. A supplied register replaces the corresponding assumption for every month, including months without entries. The simulation cannot authenticate a document or enforce payment.
+
+* **Employer receipts.** Set `policy.handover.employer_returns` to an array. For each employer and month record `month` (YYYY-MM), `employer`, a unique `statement`, `payroll_iqd`, available cash after commitments in `liquid_iqd`, `assessed_iqd`, `paid_iqd`, a unique `receipt` for positive payments and a `follow_up` file reference for any short payment. Use null for unused references. The fund takes the stated bills from the filings. It does not infer an assessment rate from payroll. Linked earnings must fit the corresponding filed payroll. All filings together must fit national payroll, free producer cash and the monthly call.
+* **Unpaid contributions.** The [employer ledger](iraq/life/mutual.py) separates the unassigned call, bills beyond each employer’s available cash and affordable amounts still uncollected. Their sum plus receipts equals the call. Only settled amounts enter the fund, regardless of `collection_rate`. Older worker arrears carry forward once, so the next call already includes them. An employer shortfall requires follow-up outside the simulation. Inspect `programme_transition_support.csv` and, when there are filings, `programme_employer_receipts.csv`. Setting the array to `[]` reproduces **Filed receipts only**.
+* **Appeals.** To require a trace for every resolved dispute, supply `policy.handover.appeal_decisions`. Each decision has `resident_id`, the original `filing_source`, `outcome_source` from the resolution month, `outcome`, `reviewer`, `reason`, a unique `decision_ref` and a unique `correction_ref` for an upheld appeal or null for a denial. A reviewer must correct the source and replay the claim. No status creates a second credit. The private `programme_appeal_decisions.csv` records the trail. Without this field, histories check only the filing sequence.
+* **Care recruitment.** Set `policy.care_staffing.rosters` to an object keyed by YYYY-MM. Each month contains an array of sites. Each `site` gives a unique `source` and hours for extra work after existing commitments. Start with `equipped_h` available at the site. Of these, count hours covered by qualified staff in `qualified_h` and the subset voluntarily accepted in `accepted_h`. Check shared workers across sites before submission. Only accepted hours can support additional hiring, subject to the national training, staffing, utility and payroll accounts. Existing public shifts can still be reassigned. An empty object reproduces **Rostered shifts only**. The three `care_roster_` columns in `programme_monthly.csv` record the monthly totals.
+
+These files can contain private identifiers. Keep the terms and all outputs outside the repository. Data completeness, the legitimacy of bills, qualification standards, independent appeal review and recovery from insolvent firms still require institutions and source records.
 
 ### Reconcile individual records without extrapolation
 
@@ -132,4 +179,4 @@ python3 -B scripts/field_checks.py --handover
 python3 -B scripts/worker_transition.py --check
 ```
 
-The [generator](../scripts/worker_transition.py) runs 35 scenarios. Two stop before completion. The annual table includes the 33 completed runs. The reader uses the managed case. The four monthly ledgers are `worker_roles`, `resident_provision`, `transition_support` and `personal_fx`. Join by year and month to `regional_provision` and the detailed settlement. Single-case files use the `programme_` prefix. The full build also publishes `handover_monthly.csv`, `handover_fx.csv`, `handover_terms.json` and `handover.html`. Monetary fields ending in `_m` are millions of model dollars unless IQD or a population unit is explicit. The display rate is 1,300 IQD per dollar. No operational payment system is connected.
+The [generator](../scripts/worker_transition.py) runs 39 scenarios. Three stop before completion. The annual table includes the 36 completed runs. The reader uses the managed case. The four monthly ledgers are `worker_roles`, `resident_provision`, `transition_support` and `personal_fx`. Join by year and month to `regional_provision` and the detailed settlement. Single-case files use the `programme_` prefix. The full build also publishes `handover_monthly.csv`, `handover_fx.csv`, `handover_terms.json` and `handover.html`. Monetary fields ending in `_m` are millions of model dollars unless IQD or a population unit is explicit. The display rate is 1,300 IQD per dollar. No operational payment system is connected.

@@ -12,9 +12,13 @@ Cylinder Seal asks how Iraq could make paid work a choice while raising producti
 | Can the country also supply the services and protect displaced earnings? | The [managed handover](national/HANDOVER.md) adds staffing, training, utilities, protected transfers and employer insurance. Its national provision test passes continuously from December 2038. Salary protection continues even after insurance claims fall to zero. |
 | How are factories, suppliers and imports financed? | [Compare the credit accounts](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison). The detailed industrial workbook follows the earlier Shared prosperity case. The [current sector register](docs/data/iraq-sector-invoices.csv) follows Basket first. |
 
-The three cases use different policy and population assumptions. The [annual comparison](docs/data/iraq-worker-annual.csv) and [sensitivity tests](docs/data/iraq-worker-cases.csv) show where outcomes change. National supply cannot establish access for every resident. The managed run continues to depend on willing staff, training, functioning utilities and substantial export sales.
+The three cases use different policy and population assumptions. The [controlled demographic comparison](national/HANDOVER.md#population-and-access) keeps the managed policy fixed.
+
+The managed case saves 97.1% of the conventional task hours in December 2050. Paid work rises from 9.74m FTE in January 2027 to 13.04m in December 2050, including 4.70m additional care FTE. The [annual comparison](docs/data/iraq-worker-annual.csv) and [sensitivity tests](docs/data/iraq-worker-cases.csv) show where outcomes change. National supply cannot establish access for every resident. The managed run continues to depend on willing staff, training, functioning utilities and substantial export sales.
 
 ## What needs evidence
+
+The [funding and staffing tests](national/HANDOVER.md#what-the-evidence-can-support) show what depends on assumptions. Requiring filed employer receipts without any submissions leaves $1,145.33bn equivalent unpaid at close. Independently, requiring documented additional care shifts without provider submissions cuts 2050 care coverage to 52.6%.
 
 The [scale audit](docs/iraq-calibration.md) compares the opening accounts with dated observations. [Field checks](national/FIELDWORK.md) trace buyer orders, costs and service outcomes. Without new documented buyers, both the reference and the managed case run short of FX for protected inputs in January 2050. The national simulation has no connection to live payment accounts.
 

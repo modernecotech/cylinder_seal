@@ -9,6 +9,7 @@ from math import fsum
 
 from inputs.transition import require
 from .catalogue import check
+from .mutual import EmployerReturns
 from .register import Register
 
 LEDGERS = ("worker_roles", "resident_provision", "transition_support", "personal_fx")
@@ -38,7 +39,9 @@ def terms():
 
 def validate(rule):
     require(
-        isinstance(rule, dict) and rule.keys() == terms().keys() and rule["scope"] == "Iraq",
+        isinstance(rule, dict)
+        and rule.keys() - {"employer_returns", "appeal_decisions"} == terms().keys()
+        and rule["scope"] == "Iraq",
         "transition requires whole-country terms",
     )
     require(type(rule["count_dividend"]) is bool, "dividend treatment")
@@ -65,6 +68,7 @@ def validate(rule):
         check(r["wages_m"], "foreign wages")
         check(r["remittances_m"], "personal transfers")
     Register(rule)
+    EmployerReturns(rule)
     require(isinstance(rule["local"], dict), "access terms")
     for v in rule["local"].values():
         require(
@@ -146,13 +150,34 @@ def national_exchange(rule, year, opening, rate, available, instructions):
     return {k if k == "rate" else k + "_m": v for k, v in fx.items()}
 
 
-def insurance(rule, opening, prior_claim, due, available):
+def insurance(
+    rule,
+    opening,
+    prior_claim,
+    due,
+    available,
+    *,
+    employers=None,
+    work=None,
+    register=None,
+    unit=None,
+):
     """An employer mutual. Uncollected assessments are recalculated from net needs."""
     target = due * rule["reserve_cycles"]
     assessment = max(0, prior_claim + due + target - opening)
-    collected = min(available, assessment * rule["collection_rate"])
+    evidence = {}
+    if "employer_returns" in rule:
+        require(employers is not None and employers.documented, "missing employer ledger")
+        date = f"{work['year']}-{work['month']:02d}"
+        evidence = employers.collect(
+            date, assessment, available, work["private_pay_m"], register.pending, unit
+        )
+        collected = evidence["receipt_m"]
+    else:
+        collected = min(available, assessment * rule["collection_rate"])
     paid = min(opening + collected, prior_claim + due)
     return dict(
+        **evidence,
         opening_reserve_m=opening,
         target_reserve_m=target,
         assessment_m=assessment,
@@ -168,12 +193,19 @@ def insurance(rule, opening, prior_claim, due, available):
 class Handover:
     def __init__(self, rule):
         self.rule = rule
-        self.work, self.provision, self.support, self.fx, self.regions = [], [], [], [], []
+        self.work, self.provision, self.support, self.fx, self.regions = (
+            [],
+            [],
+            [],
+            [],
+            [],
+        )
         self.usd = self.owed = self.prior_gain = 0
         self.rights = rule["initial_worker_rights_m"]
         self.exposed = self.lost_pay = 0
         self.reserve = self.prior_dividend = 0
         self.register = Register(rule)
+        self.employers = EmployerReturns(rule)
         self.usd = self.register.opening_m
         self.previous = None
 
@@ -409,7 +441,17 @@ class Handover:
         # Replace the corresponding portion of the estimate, never add it twice.
         due = insured * (1 - linked["loss_m"] / loss if loss else 1) + linked["due_m"]
         rights = min(capacity, self.rights)
-        fund = insurance(self.rule, self.reserve, self.owed, due, capacity - rights)
+        fund = insurance(
+            self.rule,
+            self.reserve,
+            self.owed,
+            due,
+            capacity - rights,
+            employers=self.employers,
+            work=work,
+            register=self.register,
+            unit=unit,
+        )
         paid = fund["paid_m"]
         self.reserve = fund["closing_reserve_m"]
         free = capacity - rights - fund["contribution_m"]
@@ -554,6 +596,7 @@ def audit(result, rule, rate):
     require(len(goods) == len(result["statements"]) * len(LINES), "missing basic order")
     prior_dividend = reserve = 0
     register = Register(rule)
+    employers = EmployerReturns(rule)
     prior_usd = register.opening_m
     prior_gain = prior_claim = prior_exposed = prior_loss = 0
     rights = rule["initial_worker_rights_m"]
@@ -744,7 +787,23 @@ def audit(result, rule, rate):
         equal("available employer cash", s["available_m"], m["worker_liquidity_m"])
         equal("prior rights priority", s["rights_paid_m"], min(rights, s["available_m"]))
         free = s["available_m"] - s["rights_paid_m"]
-        fund = insurance(rule, reserve, prior_claim, s["due_m"], free)
+        fund = insurance(
+            rule,
+            reserve,
+            prior_claim,
+            s["due_m"],
+            free,
+            employers=employers,
+            work=w,
+            register=register,
+            unit=unit,
+        )
+        if employers.documented:
+            equal(
+                "documented fund call",
+                s["assessment_m"],
+                s["unassigned_m"] + s["liquidity_gap_m"] + s["collection_gap_m"] + s["receipt_m"],
+            )
         for k, v in fund.items():
             equal("fund " + k, s[k], v)
         equal(
@@ -800,5 +859,14 @@ def audit(result, rule, rate):
             "export payroll conversion", m["export_payroll_iqd_m"], m["export_payroll_exchange_m"] * rate
         )
     require(
-        register.history == result.get("linked_residents", []), "individual accounts do not reconcile"
+        register.decisions == result.get("appeal_decisions", []),
+        "appeal decisions do not reconcile",
+    )
+    require(
+        employers.history == result.get("employer_receipts", []),
+        "employer accounts do not reconcile",
+    )
+    require(
+        register.history == result.get("linked_residents", []),
+        "individual accounts do not reconcile",
     )

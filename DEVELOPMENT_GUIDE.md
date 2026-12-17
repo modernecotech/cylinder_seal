@@ -26,6 +26,15 @@ Run `bash scripts/check_migrations.sh` as an unprivileged user with local Postgr
 
 Use `bash scripts/check_bindings.sh` with protoc and Cargo. It validates the Android symlink, compiles the shared protocol, generates Kotlin and Swift in a temporary directory and compares the checked-in Kotlin file. CI checks the Cargo workspace, dashboard tests and Android debug package separately. The manual Prototype checks workflow includes the iOS simulator build on macOS. App packaging does not test transfers or device behaviour.
 
+To reproduce the Android check, use JDK 17 and the Android SDK. The wrapper checks the pinned Gradle distribution. Plugin resolution uses the Dagger implementation at the shared catalogue version. The second assembly uses only dependencies available after the first build.
+
+```sh
+cd android
+export GRADLE_USER_HOME="$(mktemp -d)"
+./gradlew --no-daemon --stacktrace :app:assembleDebug
+./gradlew --no-daemon --stacktrace --offline clean :app:assembleDebug
+```
+
 ## Dashboard Runtime
 
 `cbi-dashboard` is currently PostgreSQL-only. The code constructs a `PgPool` and

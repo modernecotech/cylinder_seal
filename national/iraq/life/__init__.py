@@ -254,6 +254,10 @@ def coupled(
     )
     book.stream.close()
     if book.handover:
+        if book.handover.register.decisions:
+            result["appeal_decisions"] = [r.copy() for r in book.handover.register.decisions]
+        if book.handover.employers.history:
+            result["employer_receipts"] = book.handover.employers.history
         if book.handover.register.history:
             result["linked_residents"] = book.handover.register.history
         result.update(worker_roles=book.handover.work, resident_provision=book.handover.provision,

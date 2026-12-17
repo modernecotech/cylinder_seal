@@ -549,6 +549,11 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 raise ValueError("Foreign balance discrepancy")
         buffer = y["closing_fx_bn"]
         reconcile(y, flows, assets, uses, activities)
+        if live and trade.book is not None:
+            from .fieldwork import settle_costs
+
+            settle_costs(settlement.field_pending, flows)
+            settlement.field_collections.extend(settlement.field_pending)
         yield y, assets, flows, uses, activities, catalogue, trials
         wear = 1 - 0.05 * (1 - coverage)
         if live and settlement.production:

@@ -26,6 +26,50 @@ def reference(value):
 CALENDAR = [f"{year}-{month:02d}" for year in range(2027, 2051) for month in range(1, 13)]
 
 
+def decisions(rule):
+    """Match signed review references to the actual filing and outcome in a private replay."""
+    records = rule["appeal_decisions"]
+    require(isinstance(records, list), "appeal decisions must be an array")
+    resolved = {}
+    for person in rule["register"]:
+        filing = None
+        for r in person["months"]:
+            if r["appeal"] == "filed":
+                filing = filing or r["source"]
+            elif r["appeal"] in ("upheld", "denied"):
+                require(filing, "unlinked appeal decision")
+                resolved[r["source"]] = (filing, r["appeal"], person["resident_id"])
+                filing = None
+            else:
+                require(filing is None, "missing appeal outcome")
+
+    seen = {r["source"] for person in rule["register"] for r in person["months"]}
+    for d in records:
+        fields(
+            d,
+            "resident_id filing_source outcome_source outcome reviewer reason decision_ref correction_ref",
+        )
+        for k in ("reviewer", "reason", "decision_ref", "outcome_source"):
+            reference(d[k])
+        require(d["decision_ref"] not in seen, "duplicate decision evidence")
+        seen.add(d["decision_ref"])
+        require(
+            resolved.pop(d["outcome_source"], None)
+            == (d["filing_source"], d["outcome"], d["resident_id"]),
+            "appeal trail mismatch",
+        )
+        if d["outcome"] == "upheld":
+            require(
+                reference(d["correction_ref"]) not in seen,
+                "duplicate correction evidence",
+            )
+            seen.add(d["correction_ref"])
+        else:
+            require(d["correction_ref"] is None, "correction without upheld appeal")
+    require(not resolved, "missing decision evidence")
+    return records
+
+
 class Register:
     """Ledger of linked receipts and payments within aggregate control totals."""
 
@@ -109,6 +153,7 @@ class Register:
                 require((r["choice"] == "learning") == bool(r["provider"]), "learning provider")
                 self.entries[r["month"]].append((person, r))
             self.ends[uid] = months[-1]["month"]
+        self.decisions = decisions(rule) if "appeal_decisions" in rule else []
 
     def prepare(self, date, work, p, areas, statements, rate):
         unit = rate * 1e6
