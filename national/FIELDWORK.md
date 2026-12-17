@@ -12,7 +12,7 @@ python3 -B scripts/field_checks.py --handover
 python3 -B scripts/field_checks.py --initiatives /private/pilots.json --households /private/access.json
 ```
 
-The empty order book exposes a January 2050 FX gap of $642.945m in Basket first and $726.482m in the [managed handover](HANDOVER.md). The difference reflects the full package of changed assumptions. The command labels the scenario on output and omits the underlying buyer and production-line references.
+The empty order book exposes a January 2050 FX gap of $642.945m in Basket first and $722.205m in the [managed handover](HANDOVER.md). The difference reflects the full package of changed assumptions. The command labels the scenario on output and omits the underlying buyer and production-line references.
 
 The [synthetic fixtures](test_calibration.py) show one complete record of each kind. The command runs a separate national replay with `policy.documented_orders`. An omitted policy in the usual run keeps the assumed markets. An empty list removes new catalogue demand and its investment bids. Existing receipts, the crude path and other programme exports still follow their own rules. Check `national_stop` before reading any conclusions. Missing evidence can expose a funding dependency without establishing the actual size of a market.
 

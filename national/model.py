@@ -360,6 +360,7 @@ def simulate(d, package, scenario, override=None, *, paths=None, windows=None, p
         if portfolio is not None:
             portfolio.households(d, people, household)
         if settlement_book:
+            settlement_book.workforce = workforce
             settlement_book.settle(plan, f, ai, physics, household, job_delta, jobs)
             jobs = sum(m["paid_jobs"] for m, _ in settlement_book.months) / 12
             wallets = settlement_book.residents

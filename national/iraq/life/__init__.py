@@ -17,13 +17,20 @@ def default_terms():
     return transition_terms()
 
 
-def handover_terms():
+def handover_terms(*, expand=True):
     """Basket first with the full national payroll, employer protection and resident FX."""
     from .handover import terms
 
-    case = default_terms()
+    case = equipped_terms() if expand else default_terms()
     case["population"] = "wpp2024"
     case["policy"]["handover"] = terms()
+    if expand:
+        from .provision import staffing_terms
+
+        case["policy"]["care_staffing"] = staffing_terms()
+        # Seek standby coverage for actual imported launch equipment only.
+        industry = case["policy"]["industry"]
+        industry["line_bn"] = sum(industry["orders_bn"]) * industry["import_share"]
     return case
 
 
@@ -401,6 +408,10 @@ def coupled(
             from .handover import audit
 
             audit(result, book.policy.handover, book.data.fx)
+            if book.policy.care_staffing:
+                from .provision import verify_expansion
+
+                verify_expansion(result, book.policy.care_staffing)
     return book.years, result
 
 

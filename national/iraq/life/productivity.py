@@ -104,7 +104,14 @@ class Production:
         self.private_scale = (self.gross - public) / max(1, book.offers * self.hours - public)
         self.gwh = [max(0, r["served_gwh"] - r["reserved_gwh"]) for r in book.physics]
         self.water = [
-            max(0, min(r["spill_mm3"], d.t["abstraction_cap_km3"] * 1000 / 12 - r["withdrawn_mm3"]))
+            max(
+                0,
+                min(
+                    r["spill_mm3"],
+                    r.get("water_schedule_mm3", d.t["abstraction_cap_km3"] * 1000 / 12)
+                    - r["withdrawn_mm3"],
+                ),
+            )
             for r in book.physics
         ]
         cash = max(0, book.firm_cash)
@@ -240,6 +247,8 @@ class Production:
                 return row["curtailed_gwh"]
             # Off-peak energy without storage cannot supply a coincident peak.
             off_peak = max(0, d.t["offpeak_gwh_y"] / 12 - row["charge_gwh"])
+            if book.policy.care_staffing:
+                off_peak = max(0, off_peak - row["task_surplus_gwh"])
             return max(0, row["curtailed_gwh"] - off_peak)
 
         self.demand_gwh = 12 * max(
@@ -247,16 +256,30 @@ class Production:
             max(
                 (r["load_gwh"] - r["task_surplus_gwh"]) * growth
                 + r["task_gwh"]
+                # Dispatch added surplus used by machines to both served and
+                # load. Remove it from both before adding the task bill once.
+                + (r["task_surplus_gwh"] if book.policy.care_staffing else 0)
                 - (r["served_gwh"] + spare(r) - grid["supply_gwh"] / 12)
                 for r in book.physics
             ),
         )
 
+        if book.policy.care_staffing:
+            # Previous care contracts identified a recurring peak load beyond
+            # the base service allocation. Buy capacity at the normal grid lead.
+            self.demand_gwh += 12 * getattr(self, "care_peak", 0) * growth
         if "power" in book.policy.provision:
             # Allow for the observed decline of incumbent generation during
             # construction. No prospective customer orders enter the estimate.
             supply = fsum(m["generation_gwh"] - m["network_loss_gwh"] for m in book.physics)
             lead = len(energy.PROFILE["grid"]["stages"])
+            if book.policy.care_staffing:
+                # Allow for the observed growth in metered machine demand
+                # during the same construction lead as incumbent decline.
+                peak = max(r["task_gwh"] for r in book.physics)
+                self.task_growth = max(0, peak - getattr(self, "task_peak", peak)) * lead
+                self.task_peak = peak
+                self.demand_gwh += 12 * self.task_growth
             self.decline = max(0, getattr(self, "incumbent", supply) - supply) * lead
             self.incumbent = supply
             # Start replacing a large retiring cohort over the preceding
@@ -269,7 +292,16 @@ class Production:
                 # minimum stage calendar, even with every installer on it.
                 window = lead
                 if book.policy.dispatch_work and self.build_hours:
-                    window = max(lead, plant["mw"] * cap["hours"] / self.build_hours)
+                    mw = plant["mw"]
+                    if book.policy.care_staffing:
+                        # Neighbouring retirements compete for the same crews.
+                        # Plan the crew-years of all overlapping replacements.
+                        mw = fsum(
+                            v["mw"]
+                            for v in self.grid["fleet"]
+                            if abs(v["retire"] - plant["retire"]) < lead
+                        )
+                    window = max(lead, mw * cap["hours"] / self.build_hours)
                 return max(0, 1 - (plant["retire"] - opens) / window)
 
             self.replacement = fsum(
@@ -403,6 +435,10 @@ class Production:
         # Do not respend either the imported or the domestic component.
         if book.strict or not book.case["spares_available"]:
             limit = expansion = 0
+        if book.policy.care_staffing:
+            self.care_peak = max(m["care_requested_gwh"] for m, _ in book.months)
+            y["care_peak_gwh"] = self.care_peak
+            y["task_peak_growth_gwh"] = self.task_growth
         ops = self.ops
         # Allocate equipment first. The pro rata task allocator is linear in
         # the order fraction, including installation and substitute hardware.
@@ -532,6 +568,11 @@ class Production:
         for k, r in work["by_task"].items():
             self.records.append(dict(year=y["year"], task=k, managed_h=0, managed_order_h=0, **r))
         reassigned = fsum(m["reassigned_h"] for m, _ in book.months)
+        hired = fsum(m.get("care_hire_h", 0) for m, _ in book.months)
+        if book.policy.care_staffing:
+            y.update(
+                care_hire_h=hired, care_hire_bn=fsum(m["care_hire_pay_m"] for m, _ in book.months) / 1000
+            )
         y.update(
             service_reassigned_h=reassigned,
             task_capital_bn=work["capital_m"] / 1000,
@@ -559,7 +600,7 @@ class Production:
             task_support_h=self.support,
             task_setup_h=setup,
             task_build_pool_h=self.build_hours,
-            required_work_h=self.gross - self.saved + self.support + reassigned,
+            required_work_h=self.gross - self.saved + self.support + reassigned + hired,
         )
         if book.policy.dispatch_work:
             y.update(task_requested_h=self.requested, task_public_h=self.public_hours,

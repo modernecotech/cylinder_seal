@@ -64,10 +64,24 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
     requests = {k: s["process"] / 12 for k, s in sectors.items()}
     requests["sorting"] = plan["retired"] * t["recovery_kwh_t"] / 12e6
 
+    # Schedule the annual abstraction authorisation against the seasonal
+    # irrigation profile. Keep the common base for towns and industry
+    # level. This moves permission only. Each month still needs river flow
+    # after the ecological release, with no borrowing of physical water.
+    months = [t] * 12
+    if d.p.get("seasonal_water"):
+        annual = t["abstraction_cap_km3"]
+        w = d.a["water"]
+        fixed = max(0, w["municipal_km3"] * pop + w["industry_km3"] - w["reuse_km3"])
+        farm = [w["agriculture_km3"] * (0.8 + 0.2 * heat) for heat in d.heat]
+        mean_farm = fsum(farm) / 12
+        swing = min(1, max(0, annual - fixed) / mean_farm) if mean_farm else 0
+        months = [t | {"abstraction_cap_km3": annual + swing * (v - mean_farm)} for v in farm]
+
     def run(effects):
         return [
             physical.month(
-                t,
+                month,
                 d.a,
                 pop,
                 case["supply_factor"],
@@ -77,7 +91,7 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
                 city,
                 effects,
             )
-            for heat in d.heat
+            for heat, month in zip(d.heat, months, strict=True)
         ]
 
     chain = None
@@ -215,7 +229,7 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
         if portfolio is not None:
             effects["process"] += scheduled("projects", projects["power"])
         r = physical.month(
-            t,
+            months[ix],
             d.a,
             pop,
             case["supply_factor"],
@@ -225,6 +239,8 @@ def deliver(d, state, case, plan, year, pop, age, city, base_jobs):
             city,
             effects,
         )
+        if d.p.get("seasonal_water"):
+            r["water_schedule_mm3"] = months[ix]["abstraction_cap_km3"] * 1000 / 12
         if chain is not None:
             r["chain_gwh"] = scheduled("shade_chain", chain["power_gwh"]) / 12
             r["chain_water_mm3"] = chain["water_mm3"] / 12

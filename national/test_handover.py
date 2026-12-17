@@ -5,7 +5,8 @@ from math import fsum
 
 from iraq.life import handover_terms, replay
 from iraq.life.handover import LEDGERS, audit, bridge, exchange, production_share, validate, insurance
-from iraq.life.handover_report import december
+from iraq.life.handover_report import december, national_rows
+from iraq.life.provision import verify_expansion
 from model import table
 
 
@@ -190,6 +191,7 @@ class NationalHandover(unittest.TestCase):
 
     def test_local_failure_cannot_disappear_into_an_average(self):
         t = handover_terms()
+        t["policy"]["handover"]["transfer_uptake"] = 0
         t["policy"]["handover"]["local"] = {
             "Nineveh": dict(price=1.25, access=1, wait_days=1, agreed_days=7, quality=True),
             "Anbar": dict(price=1, access=1, wait_days=30, agreed_days=7, quality=True),
@@ -219,10 +221,67 @@ class NationalHandover(unittest.TestCase):
         self.assertEqual(bridge(100, 101, 100, 0.25), 99.75)
         self.assertEqual(bridge(100, 300, 100, 0.5), 0)
         self.assertEqual(bridge(100, 299, 100, 0.5), 0.5)
-        run = national_run(count_dividend=True)
         end = december(self.scenario, 2050)
-        self.assertGreater(end["due_m"], 0)
-        self.assertLess(december(run, 2050)["due_m"], end["due_m"])
+        self.assertEqual(end["due_m"], 0)
+        self.assertGreater(end["care_premium_m"], 0)
+        self.assertAlmostEqual(end["care_transfer_fte"], end["exposed_fte"])
+        self.assertAlmostEqual(end["replaced_m"], end["insured_real_m"] * end["price"])
+        declined = december(national_run(transfer_uptake=0), 2050)
+        self.assertEqual(declined["care_transfer_fte"], 0)
+        self.assertEqual(declined["care_premium_m"], 0)
+        self.assertGreater(declined["due_m"], 0)
+        self.assertTrue(declined["provision_met"])
+        run = national_run(transfer_uptake=0, count_dividend=True)
+        self.assertLess(december(run, 2050)["due_m"], declined["due_m"])
+
+    def test_full_provision_requires_real_services(self):
+        rows = list(national_rows(self.scenario))
+        self.assertTrue(all(r["minimum_without_pay"] for r in rows))
+        self.assertFalse(rows[0]["provision_met"])
+        self.assertEqual(rows[0]["care_hire_h"], 0)
+        self.assertGreater(rows[0]["care_graduated_fte"], 0)
+        self.assertTrue(all(r["provision_met"] for r in rows[-12 * 12 :]))
+        self.assertTrue(all(r["physical_access"] == "unverified" for r in rows))
+        self.assertTrue(any(r["care_met"] and not r["provision_met"] for r in rows))
+        t = handover_terms()
+        t["policy"]["care_staffing"]["mentor_share"] = 0
+        run = replay(**t)
+        self.assertTrue(all(m["care_hire_h"] == 0 for m in run["programme_monthly"]))
+        last = december(run, 2050)
+        self.assertTrue(last["minimum_without_pay"])
+        self.assertFalse(last["provision_met"])
+        self.assertGreater(last["care_gap_h"], 0)
+
+    def test_seasonal_farming_and_paid_staff(self):
+        months = self.book["monthly"]
+        self.assertTrue(any(m["withdrawn_mm3"] > m["water_authorised_mm3"] / 12 for m in months))
+        for i in range(0, 288, 12):
+            year = months[i : i + 12]
+            self.assertLessEqual(
+                fsum(m["withdrawn_mm3"] for m in year), year[0]["water_authorised_mm3"] + 1e-6
+            )
+            self.assertTrue(all(m["water_short_mm3"] < 1e-6 for m in year))
+        policy = handover_terms()["policy"]["care_staffing"]
+        for k in (
+            "care_premium_m",
+            "care_next_fte",
+            "care_grid_gwh",
+            "care_posts_fte",
+            "care_hire_pay_m",
+            "water_schedule_mm3",
+            "care_qualified_fte",
+            "care_training_h",
+        ):
+            bad = months[:-1] + [months[-1] | {k: months[-1][k] + 1}]
+            with self.subTest(k=k), self.assertRaises(ValueError):
+                verify_expansion(self.book | {"monthly": bad}, policy)
+
+    def test_pre_expansion_is_still_replayable(self):
+        run = replay(**handover_terms(expand=False))
+        last = december(run, 2050)
+        self.assertFalse(last["provision_met"])
+        self.assertGreater(last["due_m"], 0)
+        self.assertAlmostEqual(run["national"][-1]["care_need_share"], 0.1558, places=4)
 
     def test_dividend_is_lagged_cash_with_no_hours_multiplier(self):
         last = 0

@@ -1137,8 +1137,11 @@ def verify_productivity(y, history, tasks, services, previous, prior_tasks):
         equal(field, total(tasks, field), annual(key) * factor)
     equal(
         "required work",
-        annual("task_work_h") - annual("task_saved_h") + annual("task_support_h")
-        + annual("service_reassigned_h"),
+        annual("task_work_h")
+        - annual("task_saved_h")
+        + annual("task_support_h")
+        + annual("service_reassigned_h")
+        + float(y.get("care_hire_h", 0)),
         annual("required_work_h"),
     )
     equal("redeployed public time", total(history, "reassigned_h"), annual("service_reassigned_h"))
@@ -1229,11 +1232,18 @@ def verify_provision(y, programme, months, care):
                 read("care_need_h"),
                 read("base_care_h") + read("extra_care_h") + read("care_gap_h"),
             )
+            hire = float(m.get("care_hire_h", 0))
+            wages = float(m.get("care_hire_pay_m", 0))
+            if not (
+                0 <= hire <= read("extra_care_staff_h") + 1e-6
+                and read("extra_care_staff_h") <= read("reassigned_h") + hire + 1e-6
+                and 0 <= wages <= read("care_room_m") - read("extra_care_m") + 1e-6
+            ):
+                raise ValueError("Unfunded care staff")
             for quantity, budget in (
                 ("extra_care_fx_m", "extra_care_m"),
                 ("extra_care_m", "care_room_m"),
                 ("extra_care_m", "extra_care_bid_m"),
-                ("extra_care_staff_h", "reassigned_h"),
                 ("extra_care_gwh", "contract_gwh"),
                 ("extra_care_mm3", "contract_mm3"),
                 ("extra_care_material_t", "contract_material_t"),

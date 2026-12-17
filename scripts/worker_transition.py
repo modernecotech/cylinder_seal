@@ -52,21 +52,41 @@ def cases():
             dict(local=dict(Iraq=dict(price=1.25, access=1, wait_days=3, agreed_days=7, quality=True))),
         ),
         ("No new buyers", dict(orders=0)),
+        ("No pay-protected care transfers", dict(paid_transfers=False)),
+        ("Half transfer uptake", dict(transfer_uptake=0.5)),
+        ("Half care recruitment uptake", dict(recruitment=0.5)),
+        ("No care recruitment", dict(recruitment=0)),
+        ("No mentor capacity for care", dict(mentor_share=0)),
+        ("Longer care preparation", dict(mentor_hours=160)),
+        ("Flat monthly water schedule", dict(seasonal_water=False)),
+        ("No priority for unconnected homes", dict(targeted_upgrades=0)),
+        ("Original equipment facility", dict(original_credit=True)),
     ):
         terms = handover_terms()
         policy = terms["policy"]
         for k, v in change.items():
+            if k == "original_credit":
+                policy["industry"]["line_bn"] = handover_terms(expand=False)["policy"]["industry"][
+                    "line_bn"
+                ]
+                continue
+            if k == "recruitment":
+                policy["care_staffing"]["take_up"] = v
+                continue
             target = (
                 terms
                 if k == "population"
                 else policy["handover"]
                 if k in policy["handover"]
+                else policy["care_staffing"]
+                if k in policy["care_staffing"]
                 else terms["changes"]
                 if k in ("orders", "birthChange", "deathChange", "migration")
                 else policy
             )
             target[k] = v
         yield label, terms
+    yield "Prior handover", handover_terms(expand=False)
 
 
 def period(r):
@@ -94,20 +114,37 @@ def scenario(pair):
 
     end = run["national"][-1]
     claims = [r for r in rows if r["due_m"] > 1e-6]
+    security = assess(run)
     summary = dict(
         case=label,
         stop="",
         opening_people=rows[0]["people"],
         end_people=rows[-1]["people"],
         resident_months=total("people"),
-        short_months=assess(run)["short_months"],
+        short_months=security["short_months"],
         local_short_months=sum(not r["financial_coverage"] for r in rows),
         short_resident_months=total("short_people"),
         care_pct=end["care_need_share"] * 100,
         financial_from=sustained(rows, lambda r: r["financial_coverage"]),
+        minimum_without_pay_from=sustained(rows, lambda r: r["minimum_without_pay"]),
+        care_from=sustained(rows, lambda r: r["care_met"]),
+        provision_from=sustained(rows, lambda r: r["provision_met"]),
+        provision_short_months=sum(not r["provision_met"] for r in rows),
         independent_from=sustained(
-            rows, lambda r: r["financial_coverage"] and max(r["paid_m"], r["outstanding_m"]) < 1e-6
+            rows,
+            lambda r: r["provision_met"] and max(r["due_m"], r["paid_m"], r["outstanding_m"]) < 1e-6,
         ),
+        without_wage_protection_from=sustained(
+            rows,
+            lambda r: r["provision_met"]
+            and max(r["due_m"], r["paid_m"], r["outstanding_m"], r.get("care_premium_m", 0)) < 1e-6,
+        ),
+        extra_care_payroll_m=fsum(r.get("care_hire_pay_m", 0) for r in rows),
+        premium_m=fsum(r.get("care_premium_m", 0) for r in rows),
+        end_care_posts_fte=rows[-1].get("care_posts_fte", 0),
+        end_care_transfers_fte=rows[-1].get("care_transfer_fte", 0),
+        end_premium_m=rows[-1].get("care_premium_m", 0),
+        fx_timing_months=security["exposed_months"],
         payroll_m=total("payroll_m"),
         support_m=total("paid_m"),
         contributions_m=total("contribution_m"),
@@ -168,10 +205,23 @@ def scenario(pair):
                 opening_fx_m=block[0]["opening_fx_m"],
                 closing_fx_m=block[-1]["reserves_m"],
                 care_pct=y["care_need_share"] * 100,
+                care_posts_fte=dec.get("care_posts_fte", 0),
+                care_transfer_fte=dec.get("care_transfer_fte", 0),
+                housing_gap=y["remaining_gap"],
+                months_minimum_without_pay=sum(r["minimum_without_pay"] for r in people),
+                months_provided=sum(r["provision_met"] for r in people),
+                months_water_met=sum(r["water_met"] for r in people),
+                months_power_met=sum(r["power_met"] for r in people),
+                months_care_met=sum(r["care_met"] for r in people),
+                **{
+                    k: fsum(m[k] for m in block) if k in block[0] else ""
+                    for k in "extra_care_m extra_care_fx_m care_need_h care_gap_h care_hire_h care_training_h care_hire_pay_m care_premium_m care_grid_gwh".split()
+                },
                 **{
                     k: fsum(r[k] for r in people)
                     for k in (
                         "paid_h",
+                        "replaced_m",
                         "saved_h",
                         "reassigned_h",
                         "public_pay_m",

@@ -7,23 +7,29 @@ Iraq’s transition has to work for every resident. When production rises and pa
 
 **[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
 
-**How much of the transition can Iraqi producers fund?** The [national handover](national/HANDOVER.md) follows all residents, the full payroll and an employer insurance fund. In this scenario the fund collects **$1,806.73bn equivalent**, pays **$1,803.18bn** and holds **$3.54bn** at the end of 2050. Annual payments peak at **$116.02bn in 2038**. The simulation assumes employers can pool available cash across firms. The cost of protecting lost earnings persists through 2050.
+**Can households cover essentials without a job?** In the [Iraq-wide handover](national/HANDOVER.md), basic orders clear in all 288 months. Estimated care hours are fully supplied from **November 2037**. Housing is the last national gap to close in **December 2038**. From then through 2050 the model covers those needs, the specified goods, water, essential electricity and the service budget without counting personal wages, savings, dividends or wage insurance toward the minimum. This national test cannot verify local access, individual care quality or waiting times.
 
-[Download the national timeline](docs/iraq-worker-transition.html) · [25 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
+[Download the national timeline](docs/iraq-worker-transition.html) · [35 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
 
-| Year | Residents, millions | Paid work, million FTE | Employer contributions, $bn | Claims paid, $bn | Closing fund, $bn | Basic order, IQD each | Cash dividend, IQD each |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 48.85 | 9.74 | 0.00 | 0.00 | 0.00 | 240,496 | 3,455 |
-| 2030 | 51.94 | 4.77 | 29.53 | 28.21 | 2.34 | 284,606 | 0 |
-| 2035 | 57.08 | 2.22 | 104.99 | 104.73 | 8.72 | 280,875 | 6,729 |
-| 2038 | 60.17 | 2.23 | 116.35 | 116.02 | 9.67 | 280,266 | 37,876 |
-| 2040 | 62.22 | 2.37 | 111.97 | 112.19 | 9.35 | 279,175 | 86,205 |
-| 2045 | 67.08 | 3.01 | 87.65 | 88.23 | 7.32 | 267,454 | 234,127 |
-| 2050 | 71.93 | 4.36 | 41.79 | 42.70 | 3.54 | 251,691 | 558,876 |
+| Year | Residents, m | Care met | Homes short | Paid work, m FTE | New care pay, $bn | Of which pay protection, $bn | Insurance paid, $bn | Basic IQD each | Dividend IQD each |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 48.85 | 17.93% | 2,621,731 | 10.05 | 1.35 | 0.00 | 0.00 | 240,496 | 3,713 |
+| 2030 | 51.94 | 60.96% | 3,249,493 | 9.69 | 11.51 | 1.65 | 7.95 | 293,879 | 10,378 |
+| 2035 | 57.08 | 93.55% | 1,582,761 | 8.67 | 18.37 | 0.00 | 93.26 | 276,773 | 18,156 |
+| 2037 | 59.14 | 99.44% | 194,358 | 9.12 | 25.12 | 0.43 | 123.16 | 275,431 | 36,961 |
+| 2038 | 60.17 | 100.00% | 0 | 9.24 | 31.53 | 5.24 | 121.51 | 275,012 | 20,010 |
+| 2040 | 62.22 | 100.00% | 0 | 9.66 | 44.79 | 16.06 | 101.85 | 274,365 | 65,082 |
+| 2045 | 67.08 | 100.00% | 0 | 11.01 | 74.94 | 40.23 | 41.56 | 264,574 | 221,770 |
+| 2048 | 69.99 | 100.00% | 0 | 12.10 | 89.46 | 51.08 | 0.00 | 253,700 | 377,280 |
+| 2050 | 71.93 | 100.00% | 0 | 13.04 | 74.10 | 33.25 | 0.00 | 246,384 | 525,691 |
 
-Contributions and claims are annual IQD flows in model dollar equivalents. The remaining columns show December levels. A full-time equivalent (FTE) measures hours. The [population assumptions](national/HANDOVER.md#population-and-access) differ from the Basket first reference. Each resident receives the same basic order and the same variable dividend from the preceding month’s net operating cash. Optional family purchases and hours saved are separate. The minimum and the default bridge calculation exclude variable dividends.
+Care coverage and spending are annual. Other columns show December. The payroll and insurance bills are paid in IQD and shown in billions of model dollars. Each full-time equivalent (FTE) represents 1,600 annual hours. The handover uses [different population assumptions](national/HANDOVER.md#population-and-access) from Basket first. Both include people outside paid work from the outset.
 
-**What remains at risk?** In the managed case, the financial minimum clears every month while public care covers **15.58% of modelled need in 2050**. Physical access remains unverified. The run with only documented new catalogue orders stops in January 2050, short **$726.48m in FX** for protected inputs. No verified customer contracts or personal payroll histories were supplied. These results depend on assumed export demand and employer liquidity.
+**Who pays for the transition?** Employers contribute **$1,271.59bn** over 24 years. The insurance fund pays **$1,270.52bn** and retains **$1.07bn**. Treasury pays for new care shifts, including **$408.42bn** in cumulative pay protection for voluntary transfers. Claims reach zero from January 2048 with full transfer uptake. The wage premium alone still costs **$33.25bn in 2050**. With all transfers declined, national provision clears from the same month, but insurance still owes **$9.76bn in December 2050**.
+
+**How much work remains?** The managed case requires 13.04m paid FTE in December 2050, up from 9.74m in January 2027 despite high automation. New care work alone uses 4.70m FTE. Two [alternative scenarios](national/HANDOVER.md#how-the-country-supplies-essentials) end both claims and wage premiums, yet each uses about 18m paid FTE. Lower insurance spending alone cannot measure freedom from paid work.
+
+**Where can the plan fail?** Care requires willing staff, paid mentoring, equipment, imports and electricity. At 160 hours of preparation per new role instead of 40, the model supplies **77.4%** of estimated care in 2050. With no new documented buyers, the handover stops in January 2050, short **$722.21m in FX** for protected inputs. The public run contains no verified buyer contracts or personal payroll records.
 
 **How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
 

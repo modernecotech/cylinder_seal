@@ -46,11 +46,24 @@ class PublicServices:
     def __init__(self):
         self.p, self.lines = contracts()
         self.records = []
+        self.qualified = self.growth = 0
+        self.current_posts = []
 
     def open(self, book):
         self.year = book.case["year"]
         ages = book.data.p["national"]["cohorts"][self.year]["ages"]
         self.adults = sum(ages[1:]) / 1e6
+        if book.policy.care_staffing:
+            self.last_posts, self.current_posts = self.current_posts, []
+            p = book.policy.care_staffing
+            households = book.data.p["national"]["cohorts"][self.year]["households_m"] * 1e6
+            anchor = book.data.a["household"]
+            self.upgrades = book.years[-1][1]["upgrades"]["operational"] if book.t > 1 else 0
+            self.connection = min(
+                1,
+                min(anchor["water_connection"], anchor["grid_connection"])
+                + self.upgrades * p["targeted_upgrades"] / households,
+            )
         self.needs = care_need(ages[0], self.adults * 1e6)
         self.by_id = {r["id"]: Counter() for r, _ in self.lines}
         self.tools = None
@@ -74,6 +87,8 @@ class PublicServices:
         # deliveries. No new sale, import or utility output is posted.
         power = min(p["energy"], physics["essential_gwh"] / factor)
         wet = 1 - physics["water_short_mm3"] / physics["water_need_mm3"]
+        if book.policy.care_staffing:
+            wet = 1 - physics["municipal_short_mm3"] / max(1e-12, physics["municipal_need_mm3"])
         a = dict(wet=wet, cost=tech.world["imports"])
         consent = book.policy.volunteer_hours
         if consent is None:
@@ -96,7 +111,7 @@ class PublicServices:
             )
         # Annual salary divided by an hourly price yields hours. The salary
         # entry here is already monthly, so use the entire paid allocation.
-        paid_pool = row["salary_m"] * 1e6 / tech.wage
+        paid_pool = (row["salary_m"] - row.get("care_hire_pay_m", 0)) * 1e6 / tech.wage
         baseline = paid_pool * (1 - tech.public)
         # Shorter administrative shifts free paid time. Reassign only
         # willing, qualified hours for services with a funded order.
@@ -117,8 +132,40 @@ class PublicServices:
         actual = factor * scale
         if "care" in book.policy.provision:
             spare = max(0, available - max(0, order["work"] * 52 * actual * 1e6 - baseline))
+            care_power = power
+            if book.policy.care_staffing:
+                # Keep the original service allocation. Exclude power only
+                # available off peak. Meter incremental demand after settlement.
+                # Machines already consumed otherwise curtailed off-peak
+                # electricity first. Only the unused balance is unavailable.
+                offpeak = max(
+                    0,
+                    book.data.t["offpeak_gwh_y"] / 12
+                    - physics["charge_gwh"]
+                    - physics["task_surplus_gwh"],
+                )
+                surplus = max(0, physics["curtailed_gwh"] - offpeak)
+                care_power += surplus / factor
+                row.update(
+                    care_spare_gwh=surplus,
+                    service_allocation_gwh=power * factor,
+                    care_workforce_fte=book.workforce,
+                    water_authorised_mm3=book.data.t["abstraction_cap_km3"] * 1000,
+                )
             self.supplement(
-                book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible, preview
+                book,
+                row,
+                order,
+                actual,
+                spare,
+                p,
+                a,
+                assisted,
+                fx,
+                care_power,
+                factor,
+                accessible,
+                preview,
             )
             if preview:
                 return row["extra_care_m"]
@@ -156,7 +203,17 @@ class PublicServices:
             row["contract_fx_m"] += row["extra_care_fx_m"]
             row["contract_bid_fx_m"] += row["extra_care_fx_m"]
             row["contract_paid_h"] += row["extra_care_staff_h"]
-            row["reassigned_h"] += row["extra_care_staff_h"]
+            row["reassigned_h"] += row["extra_care_staff_h"] - row.get("care_hire_h", 0)
+            if book.policy.care_staffing:
+                row["reassigned_h"] = max(0, row["reassigned_h"])
+                labour += row["care_hire_h"]
+                from .productivity import dispatch
+
+                draw = max(0, row["contract_gwh"] + row["extra_care_gwh"] - power * factor)
+                require(draw <= surplus + 1e-6, "care exceeds unused peak supply")
+                row["care_grid_gwh"] = dispatch(physics, draw)
+                tech.gwh[len(book.months)] -= draw
+                self.prepare_staff(book, row, order, actual)
             row["contract_gwh"] += row["extra_care_gwh"]
             row["contract_mm3"] += row["extra_care_mm3"]
             row["contract_material_t"] += row["extra_care_material_t"]
@@ -166,7 +223,7 @@ class PublicServices:
             and row["contract_fx_m"] <= fx + 1e-6
             and row["contract_material_fx_m"] <= row["contract_fx_m"] + 1e-6
             and row["contract_paid_h"] <= labour + 1e-5
-            and row["contract_gwh"] <= physics["essential_gwh"] + 1e-6,
+            and row["contract_gwh"] <= physics["essential_gwh"] + row.get("care_grid_gwh", 0) + 1e-6,
             "service delivery exceeds public commitments",
         )
         if self.tools:
@@ -174,6 +231,42 @@ class PublicServices:
         # Extra care is a separate benefit. It cannot reduce a household's
         # ordinary basket just because its neighbours received more visits.
         return direct
+
+    def prepare_staff(self, book, row, order, actual):
+        tech = book.production
+        # Mentoring is a designated use of paid, delivered trainee
+        # hours. It never creates extra service output or wages.
+        policy = book.policy.care_staffing
+        slots = (
+            next(line["delivered"] for line in order["lines"] if line["id"] == "learning_mentor")
+            * actual
+            * 1e6
+        )
+        retained = self.qualified * policy["annual_retention"] ** (1 / 12)
+        # Train ahead of January demand. Cover the largest annual
+        # increase in paid positions observed to date, never a
+        # guessed fraction of Iraq's workforce.
+        posts = row["care_vacancy_h"] * 12 / tech.hours
+        if book.t > 1:
+            delta = posts - self.last_posts[len(book.months)]
+            self.growth = max(self.growth, delta)
+        row["care_training_target_fte"] = posts + self.growth
+        self.current_posts.append(posts)
+        posts = min(row["care_willing_fte"], posts + self.growth)
+        # Request enough places to replace departures and incomplete
+        # courses, limited by actual mentoring and willing applicants.
+        places = max(0, posts - retained) / policy["completion"] if policy["completion"] else 0
+        applicants = max(0, row["care_willing_fte"] - retained)
+        hours = min(slots * policy["mentor_share"], min(applicants, places) * policy["mentor_hours"])
+        qualified = hours * policy["completion"] / policy["mentor_hours"]
+        self.qualified = retained + qualified
+        row.update(
+            care_training_h=hours,
+            care_mentor_h=slots,
+            care_graduated_fte=qualified,
+            care_next_fte=self.qualified,
+            care_completed_upgrades=self.upgrades,
+        )
 
     def supplement(
         self, book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible, preview
@@ -185,6 +278,10 @@ class PublicServices:
             self, book, row, order, actual, spare, p, a, assisted, fx, power, factor, accessible
         )
         if not preview:
+            require(
+                abs(limits.get("care_hire_pay_m", 0) - row.get("care_hire_pay_m", 0)) < 1e-6,
+                "care payroll changed",
+            )
             require(abs(limits["extra_care_m"] - row["extra_care_m"]) < 1e-6, "care invoice changed")
             if self.tools:
                 self.tools.extra = {v["id"]: v for v in lines}

@@ -242,6 +242,10 @@ class Handover:
             pension_arrears_m=book.arrears["pensions"],
             private_pay_gap_m=max(0, willing * contractual - earned),
         )
+        if "care_posts_fte" in row:
+            result.update(
+                care_posts_fte=row["care_posts_fte"], care_transfer_fte=row["care_transfer_fte"]
+            )
         self.previous = result
         self.work.append(result)
         return result
@@ -386,6 +390,19 @@ class Handover:
         linked = self.register.prepare(
             date, work, p, self.regions[-len(book.data.areas) :], statements, rate
         )
+        # A funded placement replaces earnings only for the paid month.
+        # Never offset a named person's rights using an aggregate placement.
+        covered = 0
+        if opening := work["opening_exposed_fte"]:
+            matched = row.get("care_transfer_fte", 0)
+            previous = self.work[-2]["insured_real_m"]
+            covered = min(loss - linked["loss_m"], matched * previous * p["national_price"] / opening)
+            covered = max(0, covered)
+            if loss - covered < 1e-8 and not linked["loss_m"]:
+                covered = loss
+        offset *= 1 - covered / loss if loss else 1
+        gap *= 1 - covered / loss if loss else 1
+        loss -= covered
         insured = min(
             loss, max(gap, bridge(loss * self.rule["replacement_rate"], offset, 0, self.rule["taper"]))
         )
@@ -409,6 +426,7 @@ class Handover:
                 opening_rights_m=self.rights,
                 rights_paid_m=rights,
                 rights_outstanding_m=self.rights - rights,
+                replaced_m=covered,
                 loss_m=loss,
                 offset_m=offset,
                 floor_gap_m=gap,
@@ -686,9 +704,21 @@ def audit(result, rule, rate):
                 w["new_lost_real_m"],
                 w["released_fte"] * prior["private_pay_m"] / prior["private_paid_fte"] / prior["price"],
             )
-        equal("national offset", s["offset_m"], prior_exposed * p["improvement_iqd"] / unit)
-        equal("national floor", s["floor_gap_m"], prior_exposed * p["basic_gap_m"] / n)
-        equal("indexed loss", s["loss_m"], prior_loss * m["retail_price"])
+        gross = prior_loss * m["retail_price"]
+        matched = m.get("care_transfer_fte", 0)
+        opening = w["opening_exposed_fte"]
+        protected = result["worker_roles"][j - 1]["insured_real_m"] * m["retail_price"] if opening else 0
+        require(
+            0 <= matched <= min(m.get("care_posts_fte", 0), opening - w["returning_fte"]) + 1e-6,
+            "duplicate transfer",
+        )
+        equal("paid transfers", w.get("care_transfer_fte", 0), matched)
+        paid = matched * protected / opening if opening else 0
+        equal("earnings replaced", s["replaced_m"], min(paid, gross - s["registered_loss_m"]))
+        equal("indexed loss", s["loss_m"] + s["replaced_m"], gross)
+        unplaced = prior_exposed * s["loss_m"] / gross if gross else prior_exposed
+        equal("national offset", s["offset_m"], unplaced * p["improvement_iqd"] / unit)
+        equal("national floor", s["floor_gap_m"], unplaced * p["basic_gap_m"] / n)
         equal("all private earnings", total("private_pay"), w["private_pay_m"])
         linked = register.prepare(
             "%d-%02d" % key, w, p, list(regional.values()), list(groups.values()), rate

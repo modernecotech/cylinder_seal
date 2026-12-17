@@ -76,6 +76,7 @@ class Policy:
     provision: tuple = ()
     maintain_housing: bool = True
     care_after_opening: bool = False
+    care_staffing: dict | None = None
     routine_tools: bool = False
     routine_time_off: float = 0
     local_service_tools: bool = False
@@ -207,6 +208,23 @@ class Policy:
                 "service equipment needs physical care provision")
         check(self.routine_time_off, "share of routine savings taken as shorter shifts", 0, 1)
         require(not self.routine_time_off or self.routine_tools, "shorter shifts need measured routine savings")
+        if self.care_staffing is not None:
+            from .provision import staffing_terms
+
+            require(
+                isinstance(self.care_staffing, dict)
+                and self.care_staffing.keys() == staffing_terms().keys()
+                and {"care", "water", "power", "housing"} <= set(self.provision)
+                and self.handover is not None,
+                "care recruitment needs full national settlement",
+            )
+            for field, value in self.care_staffing.items():
+                if field in ("seasonal_water", "paid_transfers"):
+                    require(type(value) is bool, field)
+                elif field == "mentor_hours":
+                    require(check(value, field) > 0, "positive mentoring time")
+                else:
+                    check(value, field, 0, 1)
         if self.provision:
             require(
                 self.feedback
@@ -480,6 +498,8 @@ class Settlement:
             }
             if rule.provision:
                 d.p["measure_provision"] = True
+                if rule.care_staffing:
+                    d.p["seasonal_water"] = rule.care_staffing["seasonal_water"]
                 if t > 1:
                     if "water" in rule.provision:
                         # A year-round plant produces one twelfth of its capacity in the peak month.
@@ -496,7 +516,8 @@ class Settlement:
                         for month in self.physics:
                             spare = min(
                                 month["spill_mm3"],
-                                d.t["abstraction_cap_km3"] * 1000 / 12 - month["withdrawn_mm3"],
+                                month.get("water_schedule_mm3", d.t["abstraction_cap_km3"] * 1000 / 12)
+                                - month["withdrawn_mm3"],
                             )
                             gaps.append(12 * (month["water_short_mm3"] - max(0, spare)) + growth)
                         # New installations run at the programme commissioning
@@ -883,14 +904,21 @@ class Settlement:
 
     def service_access(self, physics, paid, payroll_cover, supplied=1):
         anchor = self.data.a["household"]
+        connection = min(anchor["water_connection"], anchor["grid_connection"])
+        wet = 1 - physics["water_short_mm3"] / physics["water_need_mm3"]
+        if self.policy.care_staffing:
+            # Prior commissioned, occupied-home upgrades go first to premises
+            # lacking connections. Irrigation deficits are separate.
+            connection = self.contracts.connection
+            wet = 1 - physics["municipal_short_mm3"] / max(1e-12, physics["municipal_need_mm3"])
         return (
             min(self.service_target, paid)
             * self.policy.staff
             * payroll_cover
             * supplied
             * physics["essential_ratio"]
-            * (1 - physics["water_short_mm3"] / physics["water_need_mm3"])
-            * min(anchor["water_connection"], anchor["grid_connection"])
+            * wet
+            * connection
         )
 
     def budget(self, pay, month, physics, service_fx):
@@ -952,7 +980,14 @@ class Settlement:
                     service_fx,
                     preview=True,
                 )
-                require(amount <= room + 1e-6, "unfunded care supplement")
+                hire = preview.get("care_hire_pay_m", 0)
+                require(amount + hire <= room + 1e-6, "unfunded care supplement")
+                if rule.care_staffing:
+                    care["care_hire_pay_m"] = hire
+                bills["salary"] += hire
+                obligations += hire
+                room -= hire
+                recurring = max(0, recurring - hire)
                 care["extra_care_m"] = amount
                 bills["services"] += amount
                 obligations += amount
@@ -1198,7 +1233,8 @@ class Settlement:
         # Private offers can be declined. An optional restart draws only
         # opening firm cash for otherwise unfunded maintenance work.
         wage = d.p["wage_usd_y"] / 12e6
-        public_posts = min(self.offers, (r["salary_m"] + r["salary_gap_m"]) / wage)
+        hire = r.get("care_hire_pay_m", 0)
+        public_posts = min(self.offers, (r["salary_m"] + r["salary_gap_m"] - hire) / wage)
         private_posts = self.offers - public_posts
         offered = self.offers
         if self.production:
@@ -1207,6 +1243,7 @@ class Settlement:
             public_posts *= 1 - self.production.public
             if r["reassigned_h"]:
                 public_posts += r["reassigned_h"] * 12 / (self.production.hours * payroll_cover)
+            public_posts += r.get("care_posts_fte", 0)
             offered = public_posts + private_posts * self.production.required_ratio
         willing = min(offered - public_posts, private_posts * self.take_up)
         available_pay = max(0, self.firm_cash + balances["firms"])
