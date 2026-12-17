@@ -6,7 +6,7 @@ The [settlement](iraq/life/settlement.py) and [resident accounts](iraq/life/hous
 
 ## When paid work changes
 
-The standard comparison also settles [the managed handover](HANDOVER.md). It follows individual contracts within private payroll, counts only delivered orders toward the common share and carries wage, pension and bridge arrears separately. Available employer cash pays protected claims and purchases voluntarily offered personal FX. The paid sale enters closing national FX once. Retained personal dollars stay outside this account. A payroll conversion of an existing export receipt reallocates the same proceeds. Neither exchange increases domestic issue. Run `python3 -B national --handover --out worker-run` for all transactions.
+The standard comparison also settles [the managed handover](HANDOVER.md). It reconciles the entire private and public payroll, counts only delivered orders toward the common share and carries salary, pension and bridge arrears separately. Each month covers the complete population across all governorates in the model. Available employer cash pays protected claims and purchases voluntarily offered personal FX. The paid sale enters closing national FX once. Retained personal dollars stay outside this account. A payroll conversion of an existing export receipt reallocates the same proceeds. Neither exchange increases domestic issue. Run `python3 -B national --handover --out worker-run` for all transactions.
 
 ## Basket first in the national model
 

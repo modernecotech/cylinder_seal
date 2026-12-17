@@ -51,9 +51,7 @@ with tempfile.TemporaryDirectory() as folder:
         raise SystemExit("fixed-order comparison changed")
     print("Standalone task, power, service and fixed-order accounts completed through 2050")
     worker=json.loads(subprocess.check_output(cmd[:5]+["--handover"],cwd=root))
-    if not worker["domestic"]["personal_conversion_bn"] or not worker["domestic"]["worker_payroll_bn"]:
-        raise SystemExit("missing worker ledger or FX conversion")
-    panel = worker["december_per_resident"]
-    if len(panel) != 10 or len({round(r["common_iqd"],6) for r in panel}) != 1:
-        raise SystemExit("missing or unequal common order")
-    print("Standalone worker transition and resident FX completed through 2050")
+    country=worker["december_iraq"]
+    if abs(country["people"]-worker["programme"]["population"])>0.01 or not country["payroll_m"]:
+        raise SystemExit("national population or payroll missing")
+    print("Standalone national transition and resident FX completed through 2050")

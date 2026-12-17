@@ -129,16 +129,16 @@ def main(args=None):
             (a.out / "terms.json").write_text(json.dumps(terms, allow_nan=False, indent=2) + "\n")
         i = (a.year or 2050) - 2026
         matched = result["programme_annual"][i - 1]
-        panel = {}
+        transition = {}
         if "programme_worker_roles" in result:
             from .life.handover_report import december
 
-            panel = {"december_per_resident": list(december(result, 2026 + i))}
+            transition = {"december_iraq": december(result, 2026 + i)}
         print(
             json.dumps(
                 {
                     **(dict(security=security, offers=offers) if security else {}),
-                    **panel,
+                    **transition,
                     "domestic": result["national"][i],
                     "prices": [row for row in result["prices"] if row["year"] == 2026 + i],
                     "programme_currency": "Constant 2024 USD million, 1,300 IQD per USD. Per-resident IQD amounts are monthly.",

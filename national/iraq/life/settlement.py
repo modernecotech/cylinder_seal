@@ -1700,7 +1700,7 @@ class Settlement:
                 protected_cash = self.handover.settle(
                     self, month, pay, r, earned,
                     f["citizen"] / 12 + r["common_dividend_m"] + self.resident_due + benefit,
-                    liquidity,
+                    liquidity, (wage, public_posts, private_posts, willing, paid_posts),
                 )
                 closing += r["personal_conversion_m"]
                 s["fx"] = max(0, closing)

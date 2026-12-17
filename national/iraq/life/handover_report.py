@@ -1,44 +1,43 @@
-"""One named-worker comparison in the standard national build."""
+"""Full-population transition in the standard national build."""
 
 import csv
 import json
+from math import fsum
 from pathlib import Path
 
 from . import handover_terms, replay
-from .handover import LEDGERS
+from .handover import LEDGERS, REGIONS
 
 FILES = (
     "handover.html",
     "handover_terms.json",
-    *(k + ".csv" for k in (*LEDGERS, "handover_monthly", "handover_fx")),
+    *(k + ".csv" for k in (*LEDGERS, REGIONS, "handover_monthly", "handover_fx")),
 )
 
 
-def december(run, year):
-    """Keep the four streams visible in single-case JSON without printing 24 years."""
-    fields = """person region status paid_h common_iqd base_iqd growth_iqd care_iqd service_real_iqd
-                domestic_earned_iqd transition_iqd outstanding_iqd distribution_iqd
-                foreign_wage_usd remittance_usd sold_usd rate converted_iqd closing_usd closing_iqd
-                covered_share missing_goods physical_access""".split()
+def national_rows(run):
     for rows in zip(*(run["programme_" + k] for k in LEDGERS), strict=True):
-        if (rows[0]["year"], rows[0]["month"]) == (year, 12):
-            item = {k: v for r in rows for k, v in r.items()}
-            yield {k: item[k] for k in fields}
+        yield {k: v for row in rows for k, v in row.items()}
+
+
+def december(run, year):
+    return next(r for r in national_rows(run) if r["year"] == year and r["month"] == 12)
 
 
 def reader(run):
-    groups = {}
-    fields = """status original_h training_h transfer_h base_iqd growth_iqd common_iqd care_iqd optional_iqd service_real_iqd local_price
-        need_iqd covered_share gap_iqd missing_goods opening_iqd domestic_earned_iqd transition_iqd
-        converted_iqd pension_iqd rights_iqd distribution_iqd gain_dividend_iqd ordinary_spent_iqd closing_iqd
-        outstanding_iqd opening_usd foreign_wage_usd remittance_usd sold_usd closing_usd rate""".split()
-    for rows in zip(*(run["programme_" + k] for k in LEDGERS), strict=True):
-        item = {k: v for r in rows for k, v in r.items()}
-        groups.setdefault(item["person"], []).append(
-            [round(item[k], 4) if isinstance(item[k], float) else item[k] for k in fields]
+    areas = {}
+    for a in run["programme_" + REGIONS]:
+        areas.setdefault(a["area"], []).append(
+            [round(a["people"], 4), round(a["coverage"], 8), a["financial_coverage"]]
         )
     data = json.dumps(
-        dict(panel=handover_terms()["policy"]["handover"]["panel"], fields=fields, rows=groups),
+        dict(
+            months=[
+                {k: round(v, 6) if isinstance(v, float) else v for k, v in row.items()}
+                for row in national_rows(run)
+            ],
+            areas=areas,
+        ),
         allow_nan=False,
         separators=(",", ":"),
     )
@@ -46,12 +45,12 @@ def reader(run):
         Path(__file__)
         .with_name("handover.html")
         .read_text()
-        .replace("__PANEL__", data.replace("<", r"\u003c"))
+        .replace("__IRAQ__", data.replace("<", r"\u003c"))
     )
 
 
 def tables(run):
-    for k in LEDGERS:
+    for k in (*LEDGERS, REGIONS):
         yield k, run["programme_" + k]
     yield "handover_monthly", run["programme_monthly"]
     yield "handover_fx", run["programme_foreign_account"]
@@ -79,4 +78,8 @@ def verify(folder):
                     raise ValueError("worker replay mismatch " + name)
     if reader(run) != (folder / "handover.html").read_text():
         raise ValueError("worker reader mismatch")
-    return len(run["programme_worker_roles"])
+    return dict(
+        transition_months=len(run["programme_worker_roles"]),
+        governorate_months=len(run["programme_regional_provision"]),
+        resident_months=round(fsum(r["people"] for r in run["programme_resident_provision"])),
+    )

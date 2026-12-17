@@ -1,10 +1,12 @@
 # Can Iraq make paid work a choice?
 
+**Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
+
 **This is the current model guide.** Start with the [baseline and scale audit](../docs/iraq-calibration.md). The main case uses assumed buyers, programme costs and production schedules. Funding 288 monthly orders leaves physical access unverified. Public care covers about 17% of estimated need at the end of the reference run.
 
 | Task | Entry point |
 | --- | --- |
-| Follow [a worker through automation](HANDOVER.md) | `python3 -B national --handover --out worker-run` or [download the resident reader](../docs/iraq-worker-transition.html) |
+| Follow [the national transition through automation](HANDOVER.md) | `python3 -B national --handover --out worker-run` or [download the national timeline](../docs/iraq-worker-transition.html) |
 | Reproduce the reference | `python3 -B national --economy --terms docs/data/transition-terms.json` |
 | Check the opening, demographics, trade flows and buyer stresses | `python3 -B scripts/calibration.py --check` |
 | Test orders and access with private observations | [Field checks, budgets and appeals](FIELDWORK.md) |
@@ -29,7 +31,7 @@ python3 -B national
 python3 -B national --audit
 ```
 
-Open `national/output/iraq/index.html`. The build also runs the worker transition and publishes the four monthly ledgers, their terms and `handover.html`. The audit replays each of the 2,880 resident months. Both national readers and the single-case command open on **Basket first**. Keep the generated `parts/` directory alongside the HTML files, including when copying the offline readers. Choose Plan 054 to revisit the previous care budget. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
+Open `national/output/iraq/index.html`. The build runs the national transition and publishes its four monthly ledgers, regional provision, terms and `handover.html`. The audit reconciles 288 national months and 5,184 governorate months against the entire population and payroll. Both national readers and the single-case command open on **Basket first**. Keep the generated `parts/` directory alongside the HTML files, including when copying the offline readers. Choose Plan 054 to revisit the previous care budget. Compare **Services at actual input cost** to isolate the investment and care budget changes. Select **Iraqi AI, robotics and human development** for the earlier service rules. Compare the earlier plan with the same savings withdrawals to isolate changes in policy. Choose **Higher resident payment** to see how earlier income competes with funding public work. This combines [domestic machinery production](SOURCING.md) and [early foreign credit](FOREIGN_EXCHANGE.md) with [electricity expansion, AI, robotics and the service economy](PRODUCTIVITY.md). Compare real growth, paid hours, services delivered and household purchases. Use the year slider to inspect construction and commissioning.
 
 Select any row under **Compare rules and supply pressures** to trace what backs each credit, how public and supplier retirement work and how much remains outstanding. Compare [the three ownership arrangements](PROSPERITY.md) or choose another condition. All 91 conditions run under ten population paths. **Full national study** opens `full.html` with programme tables, research and price controls. The build uses four workers by default. Use `--jobs 1` to reduce parallelism. If you downloaded the comparison, unzip it and open `index.html`.
 

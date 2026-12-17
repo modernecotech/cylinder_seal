@@ -1,130 +1,95 @@
-# What happens to a worker when a machine takes over?
+# How Iraq can protect income while paid hours fall
 
-[Download the offline timeline](../docs/iraq-worker-transition.html) · [Compare 18 cases](../docs/data/iraq-worker-cases.csv) · [Trace each cohort](../docs/data/iraq-worker-cohorts.csv) · [Compare household groups](../docs/data/iraq-worker-groups.csv) · [Reconcile annual accounts](../docs/data/iraq-worker-annual.csv)
+[National timeline](../docs/iraq-worker-transition.html) · [21 national runs](../docs/data/iraq-worker-cases.csv) · [Every month](../docs/data/iraq-worker-monthly.csv) · [Annual funding and FX](../docs/data/iraq-worker-annual.csv) · [Governorate totals](../docs/data/iraq-worker-regions.csv)
 
-The managed handover is a standard national comparison built on [Basket first](README.md). It tests a policy. The universal share and service rules are equal from the first month. Earnings, accrued claims, voluntary foreign income and temporary protection can differ. A higher salary, a spouse’s income or a dividend never removes the common entitlement.
+**The unit of analysis is Iraq.** Every month uses the full population, national payroll, hours of work, delivered production and foreign accounts of that simulation. There is no sample size, household multiplier or list of fictional jobs. A run with fewer residents uses its own demographic path. Payroll and orders change inside the [national settlement](SETTLEMENT.md).
 
-**The central uncertainty is how much additional output people can depend on.** In this simulation, an Iraqi packing worker loses paid shifts and eventually lives on the common order without a wage or a transition payment. With only minimum orders counted, the same worker still needs protection in 2050. Neither case verifies real access. Public care reaches only 17.2% of modelled national need in 2050.
+The managed transition covers 48,671,649 residents in 2027 and 64,492,848 in 2050. That represents 16.47 billion resident-months over 24 years. The model carries unrounded population estimates through the accounts. Every resident has the same claim on the common order from the first month, including people who have never worked. Care costs remain a separate entitlement. Total incomes can differ.
 
-## One worker, three other residents
+## What the national bill looks like
 
-A Nineveh packer starts with 150 hours and 620,000 IQD each month. In January 2027 the firm gives notice. The manufacturing task first releases hours in January 2028. The worker chooses income protection. By June the shift is down to 75 hours. The sales and payroll accounts use the same price index.
-
-| June 2028 per person | Packer | Student | Unpaid carer | Foreign translator |
-| --- | ---: | ---: | ---: | ---: |
-| Common domestic order, IQD | 257,771 | 257,771 | 257,771 | 257,771 |
-| Domestic earnings, IQD | 387,867 | 0 | 0 | 0 |
-| Employer bridge, IQD | 387,867 | 0 | 0 | 0 |
-| Foreign earnings or remittances, USD | 0 | 0 | 80 | 1,200 |
-| Voluntary exchange, USD sold | 0 | 0 | 20 | 420 |
-| Resulting wallet credit, IQD | 0 | 0 | 26,000 | 546,000 |
-
-The table isolates selected flows. The reader also shows distributions, pensions, old rights, ordinary purchases, balances and the additional care payment for the disability or care group. Care responsibilities and care-benefit eligibility are separate facts.
-
-## Which rule can support a handover?
-
-Each row below reruns the coupled economy. Costs are cumulative employer payments for the weighted examples in billions of model dollars at 1,300 IQD per USD. Employers pay IQD. These costs are separate from the international equipment loan.
-
-| Scenario | Support 2027–50 | Cohorts still due in December 2050 | What changes |
+| National run | Cumulative protection, $bn equivalent | Due in December 2050, $bn equivalent | Continuous financial coverage without further support through 2050 |
 | --- | ---: | ---: | --- |
-| Managed handover | 4.83 | 0 | Share complete additional baskets according to net hours released |
-| Minimum only | 8.51 | 3 | Preserve the whole transition gap beyond basic provision |
-| Count all deliveries | 4.47 | 0 | Include even discretionary family orders in the taper |
-| Gradual installation | 3.70 | 2 | Modest technology path and a 36-month ramp |
-| Fast installation | 5.00 | 0 | Full exposure as soon as the equipment operates |
-| No paid learning uptake | 6.69 | 0 | The assembly worker declines training |
-| Half taper | 5.73 | 0 | Each additional real IQD replaces 0.50 IQD of protection |
-| Quarter taper | 6.76 | 1 | Each replaces 0.25 IQD |
-| No additional family demand | 7.67 | 3 | No additional deliveries qualify for sharing |
+| Complete additional baskets shared by net time saved | 1,465.36 | 0 | From March 2050 |
+| Minimum and usable services only | 1,830.90 | 3.46 | Still pending |
+| Count all additional orders in the taper | 1,404.53 | 0 | From March 2049 |
+| Half taper | 1,646.16 | 1.57 | Still pending |
+| Half the potential buyers | 1,639.17 | 0.24 | Still pending |
+| No additional family deliveries | 1,619.27 | 2.59 | Still pending |
 
-A low support bill can mean few hours were released. Read the cost alongside remaining hours, unmet needs and earnings. In the managed comparison, the last month with a claim is December 2030 for the assembly worker, December 2031 for the technician, February 2043 for the grower, February 2044 for the packer and February 2045 for the driver. A later loss of supply can restart protection. The voluntary reduction and the four people outside domestic payroll have no transition claim.
+Payments use existing IQD. Dollar equivalents use the model’s fixed 1,300 IQD per dollar. They are domestic transfers, separate from the foreign equipment loan. The annual bill peaks at $116.82 billion equivalent in 2038. The rise reflects both the number of hours lost and the earnings attached to those hours. Protection follows prior realised pay, which can increase sharply when rising private earnings are spread over fewer hours. The result is sensitive to that assumption.
 
-With no new buyers the economy stops in January 2050 when protected inputs require another $644.921 million. The case table records the stop. There are no invented end balances or convergence dates for that path.
+The managed run pays about $1.465 trillion equivalent over 2027–50. Only $57.59 billion can be attributed to the separately tracked food-processing gains. The remaining $1.408 trillion draws on other producer liquidity. A positive balance in a consolidated account cannot demonstrate that every individual employer could pay. A national insurance pool, its collection rules and enforceable rights would be necessary for this arrangement.
 
-## How the four records fit together
+In the no-new-buyers case, protected inputs require another $655.371 million of FX in January 2050. That run stops and the scenario file leaves the unavailable results blank. The other 20 cases produce 480 annual records.
 
-The [opening panel](iraq/life/data/worker_cohorts.csv) consists of ten synthetic contracts or circumstances, weighted to represent 126,000 people within the existing household groups. Weights, employers, roles, ages, choices, locations, earnings and currency elections are illustrative. There is no linked Iraqi personnel register. The fixed panel ages over 24 years and has no births, deaths or unplanned job changes. Its sample weights cannot estimate a nationwide compensation budget.
+## What changes when hours disappear
 
-| Monthly ledger | What to inspect |
-| --- | --- |
-| `worker_roles` | Opening role, age, sector, household group, region, care duty, planned release, actual task saving, notice, choice, paid learning, new hours and unpaid wages |
-| `resident_provision` | Basic order, shared growth, care, elective orders, local price, usable services, coverage, lost deliveries, ordinary IQD flows and closing balance |
-| `transition_support` | Lost earnings protection due, old claims, payment, outstanding amount, separate opening wages, contract rights and pensions |
-| `personal_fx` | Opening USD, foreign wages, remittances, elected sale, actual sale, IQD credit, rate and retained USD |
+The model starts with **9.74 million full-time equivalents of paid work**. One equivalent represents 1,600 annual hours. The December 2050 figure is 4.35 million. Several people can share that work, so the number of employed or displaced individuals cannot be inferred from these figures.
 
-Join on `year`, `month` and `person`. Each amount is per person. Multiply by `people` once to recover the weighted flow. For a group comparison use the household group plus region and keep repeated residents separate. Each group retains its non-panel population. The panel starts with no assigned cash or USD, leaving pre-existing group savings with other residents.
+1. The [production model](iraq/life/productivity.py) schedules equipment before it operates. Service contracts, grid operation and maintenance require hours. A planned saving cannot trigger payment.
+2. Compare previously funded private hours with the new workload. Remove voluntary reductions and unfunded vacancies. Only previously paid hours lost within the net private saving can enter protection. Public employees retain their existing salary appropriation. The accounts show public hours reassigned to services, salary arrears and pension arrears separately.
+3. Value newly lost work at the preceding month’s full private payroll per paid equivalent in real terms. Add that amount to the national insured earnings balance. Returning work reduces exposure and insured earnings proportionally. The transfer rate controls take-up when funded work reopens.
+4. Record paid learning within the protection bill. The default assigns six months of learning support to new losses. The comparison with zero take-up changes the use of the payment. The model has no evidence for a separate productivity bonus from completing a course.
+5. Index the remaining insured earnings to current prices. Reduce protection by the selected fraction of the real improvement in common provision since the hours were lost. Preserve the remaining basic gap up to the insured loss. There is no calendar expiry. A shock can reopen payments.
 
-### 1. Notice before any lost hours
+The annual comparison uses paid hours throughout Iraq. It cannot identify which specific worker accepted a transfer or received a promotion. Individual payroll histories, consent, insurance decisions and benefit appeals would require administrative records. The model uses the full underlying household accounts to allocate existing wages and preserve care eligibility. Their national totals must reconcile each month.
 
-An opening role can be employed, contracted, self-employed or an enterprise. A notice records the proposed task change before any release. The worker’s choice is an input made before assignment. A worker can accept shorter hours, select protection, learn, transfer or voluntarily reduce hours. The default transition takes twelve months after the task starts saving time. A shared task releases the observed saved proportion. A dedicated line can replace a full shift only within the remaining task hours. Contracts draw in panel order from one monthly pool per task. Technical roles draw from the shared operating and maintenance hours. New roles have no opening earnings.
+## Domestic provision and regional access
 
-The assembly worker has six months of learning at 80% of the previous hourly rate on released hours. The transfer rate defaults to the old rate. Unfilled technical hours cannot be booked as a paid transfer. Private payroll funds earnings including courses and transfers within each group’s existing wage allocation. Pensions use their existing group allocation. Unpaid amounts carry forward. The panel assigns existing jobs and pay within the national totals. It does not simulate a separate labour market or national training infrastructure.
+Each resident’s common order combines the basic domestic delivery and a share of additional delivered output. A purchase rebate cannot lower the next basic entitlement. The [issuer](iraq/life/issuance.py) clears the basic order and old claims first. It records each additional delivery once.
 
-### 2. Divide domestic deliveries only once
-
-The [issuer](iraq/life/issuance.py) serves the current basket and outstanding claims before additional family orders. Each delivery credit settles against its purchase immediately. This produces no extra cash balance. Household shopping rebates cannot reduce a later universal entitlement in this run. A separately priced care supplement follows the existing eligibility rule.
-
-The default growth policy divides the already delivered additional order into a common part and an elective remainder. Let each positive basket weight be the required share of a category. For each category divide the value actually delivered on additional orders by its required share. The smallest result is the value that fits the complete basket mix. If one required line is absent the result is zero.
+Divide each additional category’s actual sales by its positive share of the basket. The smallest ratio gives the value delivered in the complete mix. If a required category is missing, the complete additional value is zero.
 
 ```text
-net hours share = max(0, saved hours − operation and maintenance hours) / gross hours
-shared growth   = complete additional basket value × net hours share
-common IQD      = basic order IQD + shared growth per resident in IQD
+net hours share  = max(0, saved hours − operating and maintenance hours) / gross work hours
+shared output    = complete additional value × net hours share
+common IQD       = (basic delivery + shared output) × 1,300,000,000 / population
 ```
 
-Zero gross hours give zero shared growth. **This allocation rule is a design choice.** Saved hours describe the national production schedule. They cannot establish the causal contribution of a particular machine. The calculation uses delivered category values and assumes equal allocation within groups. Neither unfilled orders nor hours on their own create money. Residents can decline orders. The zero-demand comparison removes all additional purchases together. Individual shopping choices within a cohort remain unobserved.
+Delivery values here use millions of model dollars. The sharing formula is a policy choice. The remainder is elective spending. Current deliveries, care, old claims and elective spending must reconcile to recorded issuance. There is no second cash credit on a purchase already settled by delivery.
 
-The model reaches 97.1% net time released in 2050. In December the common amount is 3,472,108 IQD, of which only 244,034 IQD is the basic order. The growth portion depends on the extraordinary output and household demand assumptions in [the scale review](../docs/iraq-calibration.md). A smaller realised delivery lowers the share immediately.
+**The December 2050 common order of 3,723,480 IQD contains only 245,830 IQD of basic delivery.** The remaining 3,477,650 IQD depends on additional production, demand and a 97.1% net saving of hours. Those assumptions are exceptionally ambitious. The [scale review](../docs/iraq-calibration.md) explains the evidence limits.
 
-### 3. Replace involuntary loss without a deadline
+The 18 areas in the [national geographic file](inputs/governorates.csv) cover 46,118,793 residents at the 2024 census anchor. Each area keeps its census population share as the national population changes. This is the repository’s geographic resolution. Regional migration and differing growth rates remain unknown.
 
-Before the first involuntary change, record the last month’s common order, care supplement and usable services at local constant prices. Compare the current real bundle with that reference each month. Reprice only the positive difference at the current local quote. Lost earnings compare chosen hours at the old indexed rate with current contracted pay including learning and transfers.
+The audit checks every area against its own price and service terms. The basic test excludes extra orders, earned income, support and dividends. A delay beyond the agreed waiting period or a failed quality check removes the service value. Missing basic orders and physical food or clothing shortages prevent a pass. A 25% premium in Nineveh or a 30-day wait against seven agreed days in Anbar produces 288 months with a local shortfall even when national financing clears.
 
-```text
-tapered amount = max(0, lost earnings − taper × real improvement at today's prices)
-essential gap  = max(0, local need − basic order − care − usable services − contracted pay)
-bridge due     = min(lost earnings, max(tapered amount, essential gap))
-```
+The provision benchmark for lost work uses the prior month’s real delivery in each area, weighted by newly exposed hours and continuing protection. The model uses census shares for regional exposure because regional employment loss records are absent. The taper uses the positive real improvement repriced locally. Its rate ranges from zero to one. The national account does not establish that every individual received their due.
 
-The taper ranges from zero to one. A small rise in usable provision cannot reduce the benefit by more than that rise. A voluntary reduction has zero compensable loss. Private savings, foreign earnings, variable dividends and the elective remainder stay outside the taper. Arrears remain claims even after new eligibility ends.
+`financial_from` requires all regions and all protected orders to pass continuously through December 2050. `independent_from` also requires no further protection payments or outstanding claims. A blank means the condition was not sustained. Even when both tests pass, **physical access remains unverified**. The reference assumes the national price and service amount where local information is absent. National public care meets only 17.2% of modelled need in 2050. [Field verification](FIELDWORK.md) remains necessary.
 
-The [settlement](iraq/life/settlement.py) reserves invoices, outstanding equipment principal, payroll and prior commitments. Remaining opening producer liquidity pays accrued wage and contract claims first, the current and unpaid bridge second and voluntary FX purchases third. Insufficient funds are allocated proportionally within a priority. A failed FX sale leaves the resident’s dollars in place. Transfers enter closing household cash for the next month’s orders. The ordinary spending rate follows the household group. The model has a pooled producer account, so insolvency and insurance by individual firm remain open questions.
+## Funding, ownership and two currencies
 
-The gain statement traces an identifiable saving from delivered food processing after servicing and replacement. First remove the price benefit already received at checkout. Limit the remainder to settled operating funds after imports, investment, debt service and prior ownership claims. Match renewal needs, worker protection, the common return at the resident ownership rate and funded public projects in that order. Leave any unmatched value unassigned. These are attributions within existing flows. The resident return is reserved once and paid next month. `gain_dividend_iqd` is part of `distribution_iqd`. In the managed run, $3.88bn equivalent of the $4.83bn worker payments matches these gains. The balance requires other producer cash.
+After imports, operating bills, capital orders, loan service, payroll reserves and prior claims, available opening producer cash first pays outstanding worker rights, then protection and finally voluntary personal FX sales. A missed claim carries forward. Public salary and pension arrears retain their own Treasury accounts.
 
-### 4. Close two currency accounts
+The gain account starts with savings on actual processed output after servicing and replacement. It deducts price benefits at checkout, checks available settled earnings and matches renewal, worker protection, the resident return and paid public projects once. The common return is paid the following month. `gain_dividend_m` is included in `distribution_m`. The dividend never determines basic eligibility.
 
-Foreign wages and remittances enter private USD balances. A resident normally offers a chosen fraction of new receipts. A dated election can replace that instruction, including a sale out of savings or a zero sale. A dealer uses available producer IQD. Each settled dollar reduces personal USD, credits 1,300 IQD once and enters closing available national FX once. There is no promise to exchange IQD back into dollars. The rate is an assumption.
+The 2024 national FX inputs use World Bank World Development Indicators for Iraq. [Personal remittances received](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=IQ) totalled [$696.3 million](https://www.analyzeit.si/data/iraq/personal-remittances-received-current-usd). That already includes [$631.8 million](https://statisticsoftheworld.com/series/WB.L.WDI.BX.TRF.PWKR.CD.A/iraq) of [personal transfers](https://data.worldbank.org/indicator/BX.TRF.PWKR.CD?locations=IQ). Following the [series definition](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.TRF.PWKR.CD.DT), the $64.5 million difference serves as the employee-compensation proxy. Receipts can include transfers in kind. Treating the full amount as available currency and holding 2024 receipts constant over the simulation are assumptions.
 
-Over the simulation the panel receives $2,269.44m, sells $780.64m and retains $1,488.80m. The annual FX identity adds sold dollars to opening reserves, export receipts and net financing, then deducts imports and foreign returns. Retained dollars never enter reserves. A seller’s collected export receipts already appear in exports. Subtract direct imported inputs after domestic replacement and selling fees. For tracing, match positive net receipts to existing payroll first, then record the remainder. The payroll exchange has both USD and IQD denominations. It is an allocation of existing receipts inside consolidated accounts. The study cannot identify the actual exporter employing a given worker.
+The run starts with zero recorded private FX and no voluntary sale instructions. Gross inflows accumulate to $16.7112bn before any private foreign spending. Private outflows and opening deposits are unknown, so this balance describes the simulated account only. A sale can draw on previous savings. It reduces the private balance, credits IQD once at the model rate and adds only actual dollars acquired to available national FX. With all new receipts offered, the dealer purchases $16.6532bn over the simulation. Unfilled orders leave the FX with its owners. There is no guaranteed reverse conversion.
 
-## When can people rely on the common provision?
+Exporter receipts already enter national exports. Deduct direct imported inputs after local replacement and selling fees. The account matches positive net collections to existing payroll first and records the remaining balance. This is an attribution of consolidated proceeds. It creates neither another sale nor additional digital IQD.
 
-The conservative test compares the base order, care supplement and usable services with local needs including the personal allowance. The separate `common_coverage` includes shared growth. A failed service-quality check or a wait beyond the agreed days removes the service value. The test also rejects a missing basic payment or a short physical food or clothing order. Extra purchases and financial balances cannot repair those tests.
-
-`financial_from` is the first month of the final uninterrupted successful run through December 2050. `independent_from` additionally requires no bridge payment or outstanding bridge claim. The group table requires every cohort in that group to pass, using the latest start date. Its last-month amounts and hours are weighted means per example resident. A blank means the condition failed at the end. Someone may still choose to earn a wage. A 25% price premium in Nineveh or a 30-day wait against seven agreed days in Anbar each causes 288 failed cohort-months. A lost food line in June 2035 fails all ten cohorts that month.
-
-Absent local evidence, the calculation assumes the national price and service value while labelling access **unverified**. The regional scenarios are stresses applied to an entire service bundle. They cannot certify housing, travel, service quality, actual consent, waiting times or individual access. [Field evidence](FIELDWORK.md) is still needed.
-
-## Reproduce or change the terms
-
-Run from the repository root with Python 3.13. Choose fresh output directories.
+## Reproduce the whole country
 
 ```sh
-python3 -B national --handover --out worker-run
-python3 -B national --economy --terms worker-run/terms.json --out worker-replay
+python3 -B national --handover --year 2038
+python3 -B national --handover --out iraq-transition
+python3 -B national --economy --terms iraq-transition/terms.json --out iraq-replay
 python3 -B scripts/worker_transition.py --check
 ```
 
-Use `python3 -B national --handover --year 2028` to inspect December 2028 under `december_per_resident`. The single case includes the four tables with a `programme_` prefix, transactions and the underlying statements. The complete national build writes the same four tables without the prefix alongside `handover_monthly.csv`, `handover_fx.csv`, `handover_terms.json` and `handover.html`. Run `python3 -B national --audit` after building. The public [yearly table](../docs/data/iraq-worker-annual.csv) uses millions of model dollars for flows, except `export_payroll_iqd_m` in millions of IQD. Basic and growth IQD are per person in December. Opening and closing FX and remaining claims are stocks.
+The single-case JSON shows `december_iraq`. The four monthly ledgers are joined on year and month, with a separate regional detail.
 
-To test an alternative, edit a copy of `worker-run/terms.json`. Under `policy.handover` set `share_basis` to `minimum`, `balanced` or `all`. Set `taper` to 0.5 for a half taper. For a translator who sells $1,600 from current and saved receipts in February and keeps everything in March, replace `fx_sales` with the following object.
+| Ledger | National quantities |
+| --- | --- |
+| `worker_roles` | Paid work, public and private pay, released and returning hours, learning, reassignment and insured earnings |
+| `resident_provision` | Population, common order, care, ordinary spending, wallet balances, unmet needs and access |
+| `transition_support` | Indexed loss, prior rights, taper, employer funds, paid support and unpaid obligations |
+| `personal_fx` | Opening USD, employee compensation, transfers, offers, settled sales, IQD received and retained USD |
+| `regional_provision` | All 5,184 area-months, population, local quote, service access, waiting assumptions and costs |
 
-```json
-{
-  "2027-02": {"remote": 1600},
-  "2027-03": {"remote": 0}
-}
-```
+Single-case tables use the `programme_` prefix. The full build includes the same ledgers, `handover_monthly.csv`, `handover_fx.csv`, `handover_terms.json` and `handover.html`. The full audit replays them. The [generator](../scripts/worker_transition.py) writes the four published CSVs and offline reader. The annual table gives December stocks, monthly per-resident IQD in December, annual hours and annual flows. Monetary columns ending in `_m` are millions of model dollars except explicit IQD columns.
 
-The [case generator](../scripts/worker_transition.py) contains the dated physical shock, regional price and access inputs, adoption, training, transfer wages, export orders, collections and imported component stresses. Run without `--check` to rebuild the published CSVs and offline timeline. With Playwright and Chromium installed, run `node scripts/check_handover.cjs` to exercise all resident months.
+The terms reject partial-population inputs. Set `policy.handover.share_basis` to `balanced`, `minimum` or `all`. Set `convert_share` for a national offer rate or supply dated aggregate sale requests in millions of USD using `fx_sales_m`. The dated requests replace that month’s standing instruction. Run `node scripts/check_handover.cjs` with Playwright and Chromium to check offline navigation.

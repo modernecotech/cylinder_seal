@@ -18,7 +18,7 @@ def default_terms():
 
 
 def handover_terms():
-    """Basket first with named contracts, employer protection and resident FX."""
+    """Basket first with the full national payroll, employer protection and resident FX."""
     from .handover import terms
 
     case = default_terms()
@@ -247,7 +247,8 @@ def coupled(
     book.stream.close()
     if book.handover:
         result.update(worker_roles=book.handover.work, resident_provision=book.handover.provision,
-                      transition_support=book.handover.support, personal_fx=book.handover.fx)
+                      transition_support=book.handover.support, personal_fx=book.handover.fx,
+                      regional_provision=book.handover.regions)
     if book.policy.documented_orders is not None:
         result["field_results"] = book.field_results
         result["field_collections"] = book.field_collections

@@ -1794,7 +1794,7 @@ def audit(folder):
             equal("carried plant", float(last["closing_plant"]), float(r["plant"]))
     from .life.handover_report import FILES, verify as verify_handover
 
-    worker_months = verify_handover(folder)
+    transition_counts = verify_handover(folder)
     manifest = json.loads((folder / "checksums.json").read_bytes())
     for file in (
         *FILES,
@@ -1827,7 +1827,7 @@ def audit(folder):
         technology_years=schedules,
         matched_years=len(matched),
         settled_months=len(months),
-        worker_months=worker_months,
+        **transition_counts,
         household_orders=len(deliveries),
         venture_seasons=len(seasons),
         orders=len(orders),

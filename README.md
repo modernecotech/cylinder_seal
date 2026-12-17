@@ -3,21 +3,27 @@ Cylinder Seal
 
 **How can Iraq make paid work a choice while becoming more productive and internationally competitive?**
 
-Imagine an Iraqi date processor installs a packing line that doubles output with half the labour. What happens to the family whose shifts disappear? Cylinder Seal proposes that every resident retain access to essentials, share in the returns from publicly financed production and gain time to study, care for relatives, start a business or simply enjoy life.
+Iraq’s transition has to work for every resident. When production rises and paid hours fall, the national accounts must show what households receive, how lost earnings are protected and what the country can afford to import.
 
 **[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
 
-**What happens to the packing worker?** In the [worker transition](national/HANDOVER.md), the processor gives notice in January 2027. In June 2028 the worker has half a shift, 387,867 IQD in earnings and 387,867 IQD in transition support. The worker, student and unpaid carer each receive the same 257,771 IQD for domestic orders that month. Care costs have a separate supplement. Residents can keep foreign earnings in dollars or sell them for IQD.
+**What does the transition cost across Iraq?** The [national handover](national/HANDOVER.md) settles the full payroll and domestic provision for **48.67 million residents in 2027**, rising to **64.49 million in 2050**. The managed case pays **$1.465 trillion equivalent in IQD** over 24 years to protect lost private earnings. Payments peak at **$116.82 billion in 2038**. Public salary commitments remain on the public payroll.
 
-[Download the offline resident timeline](docs/iraq-worker-transition.html) · [Compare 18 cases](docs/data/iraq-worker-cases.csv) · [Follow each cohort](docs/data/iraq-worker-cohorts.csv) · [Check yearly costs, gains and FX](docs/data/iraq-worker-annual.csv)
+[Download the national timeline](docs/iraq-worker-transition.html) · [21 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [Every governorate in the model](docs/data/iraq-worker-regions.csv)
 
-| Which additional deliveries can reduce support? | Worker support over 2027–50, $bn equivalent | Cohorts still needing support in December 2050 |
-| --- | ---: | ---: |
-| Basic order and services alone | 8.51 | 3 |
-| Complete additional baskets shared in proportion to net hours saved | 4.83 | 0 |
-| Every additional family delivery | 4.47 | 0 |
+| Year | Population, millions | Paid work, millions of full-time equivalents | Annual public and private payroll, $bn | Annual transition support, $bn | December common order, IQD per resident |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 48.67 | 9.74 | 84.77 | 0.00 | 240,496 |
+| 2030 | 51.16 | 4.82 | 114.97 | 27.61 | 282,500 |
+| 2035 | 55.02 | 2.14 | 219.10 | 107.89 | 280,407 |
+| 2038 | 57.17 | 2.13 | 351.29 | 116.82 | 328,950 |
+| 2040 | 58.53 | 2.26 | 542.91 | 103.11 | 600,575 |
+| 2045 | 61.69 | 2.93 | 1,276.76 | 54.28 | 1,566,040 |
+| 2050 | 64.49 | 4.35 | 2,960.66 | 0.33 | 3,723,480 |
 
-These costs cover **126,000 illustrative residents** across ten cohorts. They cannot be extrapolated to the country. In the middle case the packing worker receives the last supplement in February 2044. By December 2050 the common order includes 244,034 IQD for the basic basket and 3,228,074 IQD from additional deliveries. The second amount depends on simulated demand, delivery and a very high **97.1%** net saving of work hours. It can fall back to zero. A 25% local price increase leaves the Nineveh example short of the minimum in every month.
+Paid work measures December hours converted to full-time equivalents. The model cannot count individual workers from these hours. Every resident has the same domestic order rule. In December 2050 the model delivers **245,830 IQD for the basic order** and **3,477,650 IQD from shared additional output**. The latter depends on exceptionally high domestic demand and a 97.1% net saving of work hours. Physical access remains unverified.
+
+In the managed case, extra protection falls to zero from March 2050. Counting only the minimum and usable services leaves **$3.46bn equivalent due in December 2050 alone**. These are alternative national runs. The Basket first reference below retains its own spending and price path.
 
 **How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
 

@@ -1,134 +1,67 @@
-"""Named, weighted contracts inside the national payroll and the same monthly settlement."""
+"""Iraq-wide settlement of released work, domestic provision and personal FX.
 
-from collections import Counter
-import csv
+Amounts ending in _m use millions of model dollars unless explicitly IQD.
+Paid hours are observed by the engine as full-time equivalents, never headcounts.
+"""
+
+from collections import defaultdict
 from math import fsum
 
 from inputs.transition import require
-from .catalogue import DATA, check
+from .catalogue import check
+
+LEDGERS = ("worker_roles", "resident_provision", "transition_support", "personal_fx")
+REGIONS = "regional_provision"
 
 
 def terms():
-    with (DATA / "worker_cohorts.csv").open() as stream:
-        panel = list(csv.DictReader(stream))
-    for row in panel:
-        for k in (
-            "age_2027",
-            "people",
-            "monthly_iqd",
-            "hours",
-            "plan_year",
-            "foreign_wage_usd",
-            "remittance_usd",
-            "pension_iqd",
-            "opening_wages_iqd",
-            "contract_right_iqd",
-        ):
-            row[k] = int(row[k])
-        row["convert_share"] = float(row["convert_share"])
+    # WDI 2024 Iraq receipts. The broader series includes personal transfers.
     return dict(
-        panel=panel,
+        scope="Iraq",
+        share_basis="balanced",
         taper=1,
         training_months=6,
-        learning_pay=0.8,
-        transfer_pay=1,
-        voluntary_hours=0.5,
-        adoption_months=12,
+        training_uptake=1,
+        transfer_uptake=1,
+        transfer_receipts_m=631.8,
+        total_receipts_m=696.3,
         fx_factor=1,
-        share_basis="balanced",
-        fx_sales={},
+        convert_share=0,
+        fx_sales_m={},
+        initial_worker_rights_m=0,
         local={},
-        decline_training=False,
     )
 
 
 def validate(rule):
-    require(isinstance(rule, dict) and rule.keys() == terms().keys(), "transition terms")
-    for k in ("taper", "learning_pay", "voluntary_hours"):
-        check(rule[k], k, 0, 1)
+    require(
+        isinstance(rule, dict) and rule.keys() == terms().keys() and rule["scope"] == "Iraq",
+        "transition requires whole-country terms",
+    )
     require(rule["share_basis"] in ("minimum", "balanced", "all"), "additional delivery rule")
-    for k in ("training_months", "adoption_months"):
-        check(rule[k], k, 1, integer=True)
-    for k in ("transfer_pay", "fx_factor"):
+    for k in ("training_uptake", "transfer_uptake", "convert_share", "taper"):
+        check(rule[k], k, 0, 1)
+    for k in ("fx_factor", "transfer_receipts_m", "total_receipts_m", "initial_worker_rights_m"):
         check(rule[k], k)
-    require(type(rule["decline_training"]) is bool, "training choice")
-    require(isinstance(rule["panel"], list) and rule["panel"], "missing worker panel")
-    seen = set()
-    fields = terms()["panel"][0].keys()
-    for c in rule["panel"]:
-        require(isinstance(c, dict) and c.keys() == fields, "worker fields")
-        name = c["person"]
-        require(
-            isinstance(name, str) and name.isidentifier() and name not in seen,
-            "duplicate or invalid worker",
-        )
-        seen.add(name)
-        for key in ("region", "group", "sector", "role"):
-            require(isinstance(c[key], str) and c[key].strip(), "missing " + key)
-        require(c["care"] in ("yes", "no"), "care responsibility")
-        require(
-            c["contract"] in ("employee", "contract", "self-employed", "enterprise", "none", "foreign"),
-            "contract type",
-        )
-        check(c["people"], "cohort weight", 1, integer=True)
-        check(c["age_2027"], "opening age", 0, integer=True)
-        check(c["convert_share"], "voluntary conversion", 0, 1)
-        for k in (
-            "monthly_iqd",
-            "hours",
-            "foreign_wage_usd",
-            "remittance_usd",
-            "pension_iqd",
-            "opening_wages_iqd",
-            "contract_right_iqd",
-        ):
-            check(c[k], k)
-        require(
-            c["choice"] in ("none", "voluntary", "shorter", "displaced", "learn", "transfer"),
-            "role choice",
-        )
-        if c["choice"] == "none":
-            require(
-                c["contract"] in ("none", "foreign")
-                and not c["hours"]
-                and not c["monthly_iqd"]
-                and not c["task"]
-                and not c["plan_year"],
-                "inactive role",
-            )
-        else:
-            check(c["plan_year"], "notice year", 2027, 2050, integer=True)
-            require(
-                c["contract"] not in ("none", "foreign")
-                and c["task"]
-                and c["hours"]
-                and c["monthly_iqd"],
-                "missing opening job",
-            )
-            if c["choice"] in ("transfer", "learn"):
-                require(c["new_role"], "missing new role")
-    require(isinstance(rule["fx_sales"], dict), "FX elections")
+    require(rule["total_receipts_m"] >= rule["transfer_receipts_m"], "overlapping foreign receipts")
+    check(rule["training_months"], "training months", 1, integer=True)
+    require(isinstance(rule["fx_sales_m"], dict), "voluntary sales")
     calendar = {f"{y}-{m:02d}" for y in range(2027, 2051) for m in range(1, 13)}
-    for date, orders in rule["fx_sales"].items():
+    for date, amount in rule["fx_sales_m"].items():
+        require(date in calendar, "election month")
+        check(amount, "elected FX")
+    require(isinstance(rule["local"], dict), "access terms")
+    for v in rule["local"].values():
         require(
-            date in calendar and isinstance(orders, dict) and orders.keys() <= seen,
-            "FX election month or person",
+            isinstance(v, dict)
+            and v.keys() == {"price", "access", "wait_days", "agreed_days", "quality"},
+            "regional terms",
         )
-        for requested in orders.values():
-            check(requested, "FX election")
-    require(isinstance(rule["local"], dict), "local service terms")
-    for region, values in rule["local"].items():
-        require(
-            region in {c["region"] for c in rule["panel"]}
-            and isinstance(values, dict)
-            and values.keys() == {"price", "access", "wait_days", "agreed_days", "quality"},
-            "regional evidence",
-        )
-        require(check(values["price"], "local quote") > 0, "zero price")
-        check(values["access"], "service availability", 0, 1)
+        require(check(v["price"], "local quote") > 0, "zero price")
+        check(v["access"], "usable services", 0, 1)
         for k in ("wait_days", "agreed_days"):
-            check(values[k], k)
-        require(type(values["quality"]) is bool, "service quality")
+            check(v[k], k)
+        require(type(v["quality"]) is bool, "service quality")
 
 
 def production_share(deliveries, mix, gross, saved, support):
@@ -164,360 +97,296 @@ def exchange(opening, foreign_wage, remittance, share, rate, filled=1, *, electe
     )
 
 
+def national_exchange(rule, date, opening, rate, available):
+    """Aggregate personal ledger. Keep unsold private FX outside national reserves."""
+    factor = rule["fx_factor"] / 12
+    transfers = rule["transfer_receipts_m"] * factor
+    wages = (rule["total_receipts_m"] - rule["transfer_receipts_m"]) * factor
+    args = (opening, wages, transfers, rule["convert_share"], rate)
+    election = rule["fx_sales_m"].get(date)
+    order = exchange(*args, elected=election)["requested_usd"]
+    fx = exchange(*args, min(1, available / order) if order else 1, elected=election)
+    return {k if k == "rate" else k + "_m": v for k, v in fx.items()}
+
+
 class Handover:
     def __init__(self, rule):
         self.rule = rule
-        self.people = rule["panel"]
-        self.state = {
-            c["person"]: dict(
-                usd=0,
-                iqd=0,
-                owed=0,
-                unpaid=0,
-                pension=0,
-                first=None,
-                prior=None,
-                notice=None,
-                wage_right=c["opening_wages_iqd"],
-                contract_right=c["contract_right_iqd"],
-            )
-            for c in self.people
-        }
-        self.work, self.provision, self.support, self.fx = [], [], [], []
-        self.dates = set()
+        self.work, self.provision, self.support, self.fx, self.regions = [], [], [], [], []
+        self.usd = self.owed = self.prior_gain = 0
+        self.rights = rule["initial_worker_rights_m"]
+        self.exposed = self.lost_pay = 0
+        self.students = []
+        self.previous = None
 
-    def work_month(self, book, c, state, period, remaining):
-        rule = self.rule
-        choice = c["choice"]
-        pay = c["monthly_iqd"]
-        scheduled = c["hours"]
-        task = book.production.service["by_task"].get(c["task"])
-        require(task is not None or choice == "none", "unknown task")
-        potential = 0
-        if task:
-            potential = task["saved_h"] / max(1, task["gross_h"])
-            if book.case["year"] >= c["plan_year"] and state["notice"] is None:
-                # Publish intentions first. No paid contract changes this month.
-                state["notice"] = period
-        ready = state["notice"] is not None and period > state["notice"]
-        voluntary = choice == "voluntary" and ready
-        if choice == "learn" and rule["decline_training"]:
-            choice = "displaced"
-        # Dedicated lines can replace a whole shift only if the actual task
-        # fleet has saved that many hours. Shared workflows shorten each shift.
-        shift = 0
-        if ready and not voluntary and potential > 0:
-            fraction = potential if choice == "shorter" else 1
-            first_available = state.setdefault("first_available", period)
-            progress = min(1, (period - first_available + 1) / rule["adoption_months"])
-            shift = min(scheduled * fraction * progress, max(0, remaining[c["task"]]) / c["people"])
-            remaining[c["task"]] -= shift * c["people"]
-        if shift and state["first"] is None:
-            state["first"] = period
-            state["reference"] = state["prior"]
-        elapsed = period - state["first"] if state["first"] is not None else 0
-        studying = choice == "learn" and elapsed < rule["training_months"]
-        learning = shift if studying else 0
-        transfer = 0
-        if choice == "transfer" or (choice == "learn" and not studying):
-            transfer = min(shift, max(0, remaining["technical"]) / c["people"])
-            remaining["technical"] -= transfer * c["people"]
-        chosen = scheduled * (rule["voluntary_hours"] if voluntary else 1)
-        hours = chosen - shift
-        wage = pay / scheduled if scheduled else 0
-        training = learning * wage * rule["learning_pay"]
-        new = transfer * wage * rule["transfer_pay"]
-        earned = hours * wage + new + training
-        loss = max(0, chosen * wage - earned) if shift else 0
-        status = (
-            "outside domestic payroll"
-            if not scheduled
-            else "voluntary reduction"
-            if voluntary
-            else "paid learning"
-            if learning
-            else "new role"
-            if transfer
-            else "displaced"
-            if shift and not hours
-            else "reduced hours"
-            if shift
-            else "notice"
-            if state["notice"]
-            else "existing role"
-        )
-        return dict(
-            status=status,
-            notice_month=state["notice"],
-            first_change=state["first"],
-            expected_release_h=scheduled
-            if c["choice"] in ("learn", "transfer", "displaced")
-            else scheduled * potential,
-            realised_task_share=potential,
-            opening_hours=scheduled,
-            chosen_h=chosen,
-            original_h=hours,
-            released_h=shift,
-            training_h=learning,
-            transfer_h=transfer,
-            paid_h=hours + learning + transfer,
-            opening_real_iqd=pay,
-            learning_real_iqd=training,
-            new_role_real_iqd=new,
-            contracted_real_iqd=earned,
-            loss_real_iqd=loss,
-        )
-
-    def settle(self, book, month, post, row, earned, dividend, capacity):
-        """Close after delivery. Transfers enter next month's opening wallet."""
-        year = book.case["year"]
-        date = (year, month)
-        require(date not in self.dates, "repeated handover settlement")
-        self.dates.add(date)
-        period = (year - 2027) * 12 + month
-        fx = book.data.fx
-        unit = fx * 1e6
-        price = row["retail_price"]
-        groups = book.residents.groups
-        statements = book.residents.statements[-len(groups) :]
-        inputs = {
-            h["group"]: (h, s, w)
-            for h, s, (_, w) in zip(groups, statements, book.residents.rates, strict=True)
-        }
-        remaining = {k: r["saved_h"] / 12 for k, r in book.production.service["by_task"].items()}
-        remaining["technical"] = book.production.support / 12
+    def workforce(self, book, row, ident, earned, jobs):
+        """Trace the entire national payroll. Only previously funded work can be lost."""
         prod = book.production
+        unit = prod.hours / 12
+        contractual, public, private, willing, paid = jobs
+        public_paid = paid - min(willing, earned / contractual)
+        private_paid = paid - public_paid
+        voluntary = min(private, private * book.take_up)
+        # Replacement of expected future labour is not an involuntary loss.
+        # Exclude withdrawals, unfilled jobs and unpaid payroll. Reopened work
+        # goes first to those with a protected claim who choose reassignment.
+        prior = self.previous
+        released = returned = lost = 0
+        opening = self.exposed
+        if prior:
+            # Public hours still have their own salary appropriation. Only
+            # net savings in the private workload can displace private pay.
+            replaced = (
+                max(0, (prod.gross - prod.public_hours) * prod.private - prod.support) / prod.hours
+            )
+            released = min(replaced, max(0, min(prior["private_paid_fte"], voluntary) - willing))
+            returned = min(
+                self.exposed,
+                max(0, private_paid - prior["private_accepted_fte"]) * self.rule["transfer_uptake"],
+            )
+            if opening:
+                remaining = (opening - returned) / opening
+                self.lost_pay *= remaining
+                self.students = [v * remaining for v in self.students]
+            if released:
+                lost = released * prior["private_pay_m"] / prior["private_paid_fte"] / prior["price"]
+        self.exposed += released - returned
+        self.lost_pay += lost
+        self.students.append(released * self.rule["training_uptake"])
+        if len(self.students) > self.rule["training_months"]:
+            self.students.pop(0)
+        public_retained = max(0, book.offers - private - public)
+        result = ident | dict(
+            conventional_fte=book.offers,
+            public_offered_fte=public,
+            public_paid_fte=public_paid,
+            public_retained_fte=public_retained,
+            private_accepted_fte=willing,
+            private_paid_fte=private_paid,
+            declined_fte=private - voluntary,
+            paid_fte=paid,
+            paid_h=paid * unit,
+            full_time_month_h=unit,
+            price=row["retail_price"],
+            work_h=prod.gross / 12,
+            saved_h=prod.saved / 12,
+            operation_h=prod.support / 12,
+            reassigned_h=row["reassigned_h"],
+            prior_paid_fte=prior["private_paid_fte"] if prior else 0,
+            opening_exposed_fte=opening,
+            released_fte=released,
+            returning_fte=returned,
+            learning_fte=fsum(self.students),
+            exposed_fte=self.exposed,
+            new_lost_real_m=lost,
+            insured_real_m=self.lost_pay,
+            private_pay_m=earned,
+            public_pay_m=row["salary_m"],
+            payroll_m=earned + row["salary_m"],
+            salary_arrears_m=row["salary_arrears_m"],
+            salary_repaid_m=row["salary_catchup_m"],
+            pensions_m=row["pensions_m"],
+            pension_arrears_m=book.arrears["pensions"],
+            private_pay_gap_m=max(0, willing * contractual - earned),
+        )
+        self.previous = result
+        self.work.append(result)
+        return result
+
+    def delivery(self, book, ident, row, statements, dividend):
+        unit = book.data.fx * 1e6
+        n = book.people
+        prod = book.production
+        price = row["retail_price"]
         matched, released, growth = production_share(
             book.issuer.additional_batch, book.issuer.basic, prod.gross, prod.saved, prod.support
         )
-        basis = self.rule["share_basis"]
-        shared = {"minimum": 0, "balanced": growth, "all": row["family_issue_m"]}[basis]
+        shared = {"minimum": 0, "balanced": growth, "all": row["family_issue_m"]}[
+            self.rule["share_basis"]
+        ]
+        elective = row["family_issue_m"] - shared
         row.update(
             whole_additional_m=matched,
             net_hours_share=released,
             shared_delivery_m=shared,
-            elective_delivery_m=row["family_issue_m"] - shared,
+            elective_delivery_m=elective,
         )
-        growth_iqd = shared * unit / book.people
-        private = Counter()
-        pensions = Counter()
-        weights = Counter()
-        pending = []
-        for c in self.people:
-            name = c["person"]
-            state = self.state[name]
-            key = c["group"]
-            require(
-                key in inputs and c["region"] in {a["area"] for a in book.data.areas},
-                "unknown worker location or group",
+        # Remove only the separate, eligible care supplement.
+        care = (
+            fsum(
+                s["people"] * s["current_issue_iqd"] * s["care_cost_iqd"] * price / s["entitlement_iqd"]
+                for s in statements
+                if s["entitlement_iqd"]
             )
-            _, s, _ = inputs[key]
-            count = c["people"]
-            weights[key] += count
-            require(weights[key] <= s["people"], "worker sample exceeds household group")
-            ident = dict(
-                year=year, month=month, person=name, people=count, region=c["region"], group=key
-            )
-            work = self.work_month(book, c, state, period, remaining)
-            # Pay named contracts from their own group's existing payroll,
-            # leaving the rest with workers outside the example panel.
-            wage = work["contracted_real_iqd"] * price
-            private[key] += (wage + state["unpaid"]) * count / unit
-            pensions[key] += (c["pension_iqd"] + state["pension"]) * count / unit
-            loc = self.rule["local"].get(c["region"])
+            / unit
+        )
+        basic = row["current_issue_m"] - care
+        base = basic * unit / n
+        growth_iqd = shared * unit / n
+        direct = fsum(s["people"] * s["direct_iqd"] for s in statements) / n
+        need = (
+            fsum(s["people"] * (s["required_iqd"] / price - s["care_cost_iqd"]) for s in statements) / n
+        )
+        areas = book.data.areas
+        census = book.data.a["census"]["people"]
+        require(
+            self.rule["local"].keys() <= {a["area"] for a in areas} | {"Iraq"}, "unknown governorate"
+        )
+        gap = improvement = 0
+        for a in areas:
+            name = a["area"]
+            loc = self.rule["local"].get(name, self.rule["local"].get("Iraq"))
             on_time = not loc or loc["wait_days"] <= loc["agreed_days"]
             usable = 1 if not loc else loc["access"] * int(on_time and loc["quality"])
             quote = price * (loc["price"] if loc else 1)
-            # Existing disability costs remain a supplement. The base and
-            # optional local delivery are the same per person in all groups.
-            paid = s["current_issue_iqd"]
-            care = (
-                paid * s["care_cost_iqd"] * price / s["entitlement_iqd"] if s["entitlement_iqd"] else 0
-            )
-            direct = s["direct_iqd"]
-            local = direct * usable
-            need = (s["required_iqd"] / price + direct) * quote
-            base = paid - care
-            benefit = paid + local * quote
-            extra = s["family_iqd"]
-            covered = min(1, benefit / need)
-            # This partitions the already delivered order. An optional
-            # purchase, a price rise or an unfilled offer cannot lift the floor.
-            common = (benefit + growth_iqd) / quote
-            reference = state.get("reference", common)
-            gap = max(0, need - benefit - work["contracted_real_iqd"] * price)
-            loss = work["loss_real_iqd"] * price
-            due = max(
-                min(gap, loss), bridge(loss, common * quote, reference * quote, self.rule["taper"])
-            )
-            state["prior"] = common
-            provision = dict(
-                base_iqd=base,
-                growth_iqd=growth_iqd,
-                common_iqd=base + growth_iqd,
-                care_iqd=care,
-                optional_iqd=extra - growth_iqd,
-                service_real_iqd=local,
-                national_price=price,
-                local_price=quote,
-                need_iqd=need,
-                covered_share=covered,
-                common_coverage=min(1, (benefit + growth_iqd) / need),
-                service_access=usable,
-                missed_iqd=max(0, s["entitlement_iqd"] - paid),
-                gap_iqd=max(0, need - benefit),
-                local_evidence="assumed" if loc else "unknown",
-                wait_days=loc["wait_days"] if loc else None,
-                agreed_days=loc["agreed_days"] if loc else None,
-                quality=loc["quality"] if loc else None,
-                reference_real_iqd=reference,
-                delivered_real_iqd=common,
-            )
-            pending.append((c, state, ident, work, provision, due))
-        # Preserve old claims even in a cash shock. Settle current payroll
-        # pro rata when the private wage envelope itself becomes constrained.
-        wages = {k: min(1, earned * inputs[k][2] / v) if v else 1 for k, v in private.items()}
-        claims = bridge_bill = exchange_bill = 0
-        elections = self.rule["fx_sales"].get(f"{year}-{month:02d}", {})
-        factor = self.rule["fx_factor"]
-
-        def sale(c, state, fill=1):
-            return exchange(
-                state["usd"],
-                c["foreign_wage_usd"] * factor,
-                c["remittance_usd"] * factor,
-                c["convert_share"],
-                fx,
-                fill,
-                elected=elections.get(c["person"]),
-            )
-
-        for c, state, ident, work, p, due in pending:
-            n = c["people"] / unit
-            claims += n * (state["wage_right"] + state["contract_right"])
-            bridge_bill += n * (state["owed"] + due)
-            exchange_bill += c["people"] * sale(c, state)["requested_usd"] / 1e6
-
-        def fill(bill):
-            nonlocal capacity
-            released = min(bill, capacity)
-            capacity -= released
-            return released / bill if bill else 1
-
-        rights_rate = fill(claims)
-        support_rate = fill(bridge_bill)
-        conversion_rate = fill(exchange_bill)
-        receipts = Counter()
-        salary = Counter()
-        for c, state, ident, work, p, due in pending:
-            k = c["group"]
-            h, s, _ = inputs[k]
-            count = c["people"]
-            earned_due = work["contracted_real_iqd"] * price + state["unpaid"]
-            paid = earned_due * wages[k]
-            old_wage = state["wage_right"] * rights_rate
-            contract = state["contract_right"] * rights_rate
-            retirement = state["pension"] + c["pension_iqd"]
-            funding = (
-                row["pensions_m"] * h["people"] / book.people
-                + s["pensions_catchup_iqd"] * h["people"] / unit
-            )
-            pension = retirement * min(1, funding / pensions[k]) if pensions[k] else 0
-            account = sale(c, state, conversion_rate)
-            supplement = (due + state["owed"]) * support_rate
-            added = old_wage + contract + supplement + account["converted_iqd"]
-            receipts[k] += added * count / unit
-            salary[k] += paid * count / unit
-            equal = dividend * unit / book.people
-            # Matched IQD clears against the delivery immediately. Ordinary
-            # spending uses the group's observed draw on available cash.
-            cash = state["iqd"] + paid + pension + equal
-            wallet = s["opening_iqd"] + s["other_income_iqd"]
-            spent = cash * min(1, s["ordinary_spent_iqd"] / wallet) if wallet else 0
-            closing = cash - spent + added
-            self.work.append(
-                ident
-                | dict(
-                    age=c["age_2027"] + year - 2027,
-                    sector=c["sector"],
-                    task=c["task"],
-                    role=c["role"],
-                    care=c["care"],
-                    choice=c["choice"],
-                    contract=c["contract"],
-                    new_role=c["new_role"],
-                    domestic_earned_iqd=paid,
-                    prior_unpaid_iqd=state["unpaid"],
-                    unpaid_iqd=earned_due - paid,
-                )
-                | work
-            )
-            self.provision.append(
-                ident
-                | p
-                | dict(
-                    opening_iqd=state["iqd"],
-                    domestic_earned_iqd=paid,
-                    gain_dividend_iqd=getattr(self, "prior_gain", 0) * unit / book.people,
-                    transition_iqd=supplement,
-                    converted_iqd=account["converted_iqd"],
-                    pension_iqd=pension,
-                    rights_iqd=old_wage + contract,
-                    distribution_iqd=equal,
-                    ordinary_spent_iqd=spent,
-                    settled_orders_iqd=p["common_iqd"] + p["care_iqd"] + p["optional_iqd"],
-                    closing_iqd=closing,
+            share = a["residents"] / census
+            population = n * share
+            access = direct * usable
+            cost = (need + direct) * quote
+            benefit = base + access * quote
+            short = max(0, cost - benefit)
+            real = (benefit + growth_iqd) / quote
+            # Compare to the real provision in force before hours were lost.
+            reference = self.reference.get(name, real)
+            improvement += share * max(0, real - reference) * quote
+            gap += share * short
+            self.regions.append(
+                dict(
+                    year=ident["year"],
+                    month=ident["month"],
+                    area=name,
+                    people=population,
+                    census_people=a["residents"],
+                    local_price=quote,
+                    need_iqd=cost,
+                    base_iqd=base,
+                    growth_iqd=growth_iqd,
+                    common_iqd=base + growth_iqd,
+                    service_real_iqd=access,
+                    coverage=min(1, benefit / cost),
+                    gap_iqd=short,
+                    common_coverage=min(1, real * quote / cost),
+                    delivered_real_iqd=real,
+                    reference_real_iqd=reference,
+                    service_access=usable,
+                    wait_days=loc["wait_days"] if loc else None,
+                    agreed_days=loc["agreed_days"] if loc else None,
+                    quality=loc["quality"] if loc else None,
+                    local_evidence="scenario" if loc else "unknown",
                 )
             )
-            self.support.append(
-                ident
-                | dict(
-                    due_iqd=due,
-                    opening_claim_iqd=state["owed"],
-                    paid_iqd=supplement,
-                    outstanding_iqd=state["owed"] + due - supplement,
-                    opening_wages_iqd=state["wage_right"],
-                    wage_right_paid_iqd=old_wage,
-                    opening_contract_iqd=state["contract_right"],
-                    contract_paid_iqd=contract,
-                    prior_pension_iqd=state["pension"],
-                    pension_due_iqd=retirement,
-                    pension_paid_iqd=pension,
-                    pension_unpaid_iqd=retirement - pension,
-                    taper=self.rule["taper"],
-                )
+        return ident | dict(
+            base_iqd=base,
+            growth_iqd=growth_iqd,
+            common_iqd=base + growth_iqd,
+            basic_m=basic,
+            care_m=care,
+            shared_m=shared,
+            elective_m=elective,
+            catchup_m=row["claim_issue_m"],
+            settled_orders_m=row["issued_m"],
+            national_price=price,
+            service_real_iqd=direct,
+            basic_gap_m=gap * n / unit,
+            improvement_iqd=improvement,
+            distribution_m=dividend,
+            gain_dividend_m=self.prior_gain,
+        )
+
+    def settle(self, book, month, post, row, earned, dividend, capacity, jobs):
+        year = book.case["year"]
+        require((year - 2027) * 12 + month == len(self.work) + 1, "transition calendar")
+        rate = book.data.fx
+        unit = rate * 1e6
+        groups = book.residents.groups
+        statements = book.residents.statements[-len(groups) :]
+        ident = dict(year=year, month=month, people=book.people)
+        work = self.workforce(book, row, ident, earned, jobs)
+        # The exposed hours carry their preceding national provision benchmark.
+        # New losses add entitlement; proportional returns leave the mean unchanged.
+        continuing = work["opening_exposed_fte"] - work["returning_fte"]
+        self.reference = {}
+        if self.regions and self.exposed:
+            for area in self.regions[-len(book.data.areas) :]:
+                self.reference[area["area"]] = (
+                    area["reference_real_iqd"] * continuing
+                    + area["delivered_real_iqd"] * work["released_fte"]
+                ) / self.exposed
+        p = self.delivery(book, ident, row, statements, dividend)
+        loss = self.lost_pay * p["national_price"]
+        offset = p["improvement_iqd"] * self.exposed / unit
+        gap = p["basic_gap_m"] * self.exposed / book.people
+        due = min(loss, max(gap, bridge(loss, offset, 0, self.rule["taper"])))
+        rights = min(capacity, self.rights)
+        paid = min(capacity - rights, self.owed + due)
+        account = national_exchange(
+            self.rule, f"{year}-{month:02d}", self.usd, rate, capacity - rights - paid
+        )
+        converted = account["sold_usd_m"]
+        self.fx.append(ident | account)
+        self.usd = account["closing_usd_m"]
+        # Learning is a use of the existing payment, not another payroll.
+        training = (
+            min(due, max(0, paid - self.owed)) * work["learning_fte"] / self.exposed
+            if self.exposed
+            else 0
+        )
+        self.support.append(
+            ident
+            | dict(
+                opening_rights_m=self.rights,
+                rights_paid_m=rights,
+                rights_outstanding_m=self.rights - rights,
+                loss_m=loss,
+                offset_m=offset,
+                floor_gap_m=gap,
+                opening_claim_m=self.owed,
+                due_m=due,
+                paid_m=paid,
+                training_paid_m=training,
+                outstanding_m=self.owed + due - paid,
+                available_m=capacity,
+                taper=self.rule["taper"],
             )
-            self.fx.append(ident | account)
-            state.update(
-                usd=account["closing_usd"],
-                iqd=closing,
-                owed=state["owed"] + due - supplement,
-                unpaid=earned_due - paid,
-                pension=retirement - pension,
-                wage_right=state["wage_right"] - old_wage,
-                contract_right=state["contract_right"] - contract,
-            )
-        for k, (h, s, _) in inputs.items():
-            amount = receipts[k]
+        )
+        self.rights -= rights
+        self.owed = self.owed + due - paid
+        # Use the national wage distribution for employer claims. Personal FX
+        # is allocated by existing household population shares when disaggregating.
+        for h, s, (population, wage) in zip(groups, statements, book.residents.rates, strict=True):
+            amount = (rights + paid) * wage + converted * population
             h["received_m"] += amount
             h["balance_m"] += amount
             s["other_income_iqd"] += amount * unit / h["people"]
             s["closing_iqd"] += amount * unit / h["people"]
-        converted = exchange_bill * conversion_rate
-        post("prior worker rights", "firms", "households", claims * rights_rate)
-        post("transition insurance", "firms", "households", bridge_bill * support_rate)
+
+        def total(k):
+            return fsum(s[k + "_iqd"] * s["people"] for s in statements) / unit
+
+        p.update(
+            opening_wallet_m=total("opening"),
+            other_income_m=total("other_income"),
+            ordinary_spent_m=total("ordinary_spent"),
+            closing_wallet_m=total("closing"),
+            transition_m=paid,
+            conversion_m=converted,
+            payroll_m=work["payroll_m"],
+        )
+        self.provision.append(p)
+        post("prior worker rights", "firms", "households", rights)
+        post("transition insurance", "firms", "households", paid)
         post("personal FX conversion", "firms", "households", converted)
         post("personal FX acquired", "external", "dealer FX", converted)
         row.update(
             personal_fx_sold_m=converted,
             personal_conversion_m=converted,
-            worker_rights_m=claims * rights_rate,
-            worker_bridge_m=bridge_bill * support_rate,
-            worker_claim_m=bridge_bill * (1 - support_rate),
-            worker_payroll_m=fsum(salary.values()),
+            worker_rights_m=rights,
+            worker_bridge_m=paid,
+            worker_claim_m=self.owed,
+            worker_payroll_m=work["payroll_m"],
+            gain_dividend_paid_m=self.prior_gain,
         )
-        row["gain_dividend_paid_m"] = getattr(self, "prior_gain", 0)
-        return fsum(receipts.values())
+        return rights + paid + converted
 
     def gains(self, row, production, price, dividend, settled, earned, net_export, rate):
         # Attribute only delivered processing savings. The ten per cent
@@ -550,103 +419,94 @@ class Handover:
         self.prior_gain = row["gain_common_m"]
 
 
-LEDGERS = ("worker_roles", "resident_provision", "transition_support", "personal_fx")
-
-
 def audit(result, rule, rate):
-    """Rebuild individual claims, wallet changes and posted amounts independently."""
+    """Reconcile all people, contracted hours, orders, payroll and FX each month."""
     from iraq.audit import equal
     from .necessities import LINES
+    from model import table
 
-    panel = {c["person"]: c for c in rule["panel"]}
-    last = {}
-    by_month = {}
-    for rows in zip(*(result[k] for k in LEDGERS), strict=True):
-        w, p, s, f = rows
-        person = w["person"]
-        key = (w["year"], w["month"])
-        require(
-            person in panel
-            and all(
-                all(r[k] == w[k] for k in ("person", "year", "month", "people", "group", "region"))
-                for r in rows
-            ),
-            "mismatched transition ledgers",
-        )
-        c = panel[person]
-        require(all(w[k] == c[k] for k in ("group", "region", "people")), "changed cohort weights")
-        bucket = by_month.setdefault(key, {})
-        require(person not in bucket, "duplicate worker month")
-        bucket[person] = rows
-    statements = {(s["year"], s["month"], s["group"]): s for s in result["statements"]}
-    require(len(statements) == len(result["statements"]), "duplicate household statement")
-    population_by_month = Counter()
-    for (y, m, _), s in statements.items():
-        population_by_month[y, m] += s["people"]
-    goods = Counter()
-    seen = set()
-    for r in result["necessities"]:
-        identity = (r["year"], r["month"], r["group"])
-        item = (*identity, r["category"])
-        require(
-            identity in statements and item not in seen and r["category"] in LINES,
-            "invalid physical order",
-        )
-        seen.add(item)
-        equal("missing physical units", r["short_units"], max(0, r["required_units"] - r["local_units"]))
-        goods[identity] += int(r["short_units"] > 1e-6)
-    require(len(seen) == len(statements) * len(LINES), "missing protected goods")
-    prior_gain = 0
-    require(len(by_month) == len(result["monthly"]) == 288, "transition calendar")
-    for i, m in enumerate(result["monthly"]):
-        require((m["year"], m["month"]) == (2027 + i // 12, 1 + i % 12), "worker calendar")
-        key = (m["year"], m["month"])
-        people = by_month.get(key, {})
-        require(people.keys() == panel.keys(), "missing person month")
+    areas = {a["area"]: a["residents"] for a in table("governorates")}
+    census = sum(areas.values())
+    population = {a["year"]: a["population"] for a in result["annual"]}
+    monthly = result["monthly"]
+    require(len(monthly) == 288 and len(population) == 24, "national transition calendar")
 
-        def total(index, k):
-            return fsum(rows[index][k] * rows[0]["people"] for rows in people.values()) / 1e6
+    def index(name, field):
+        indexed = defaultdict(dict)
+        for r in result[name]:
+            key = (r["year"], r["month"])
+            require(r[field] not in indexed[key], "duplicate " + name)
+            indexed[key][r[field]] = r
+        require(len(indexed) == len(monthly), "incomplete " + name)
+        return indexed
 
+    areas_by_month = index(REGIONS, "area")
+    households = index("statements", "group")
+    goods = {}
+    for line in result["necessities"]:
+        key = (line["year"], line["month"], line["group"], line["category"])
+        require(key not in goods and line["category"] in LINES, "duplicate or unknown protected good")
+        equal("short units", line["short_units"], max(0, line["required_units"] - line["local_units"]))
+        goods[key] = line
+    require(len(goods) == len(result["statements"]) * len(LINES), "missing basic order")
+    prior_gain = prior_usd = prior_claim = prior_exposed = prior_loss = 0
+    rights = rule["initial_worker_rights_m"]
+    unit = 1e6 * rate
+    for j, (m, w, p, s, f) in enumerate(zip(monthly, *(result[k] for k in LEDGERS), strict=True)):
+        key = (2027 + j // 12, 1 + j % 12)
+        n = population[key[0]]
+        for r in (m, w, p, s, f):
+            require((r["year"], r["month"]) == key, "national transition calendar")
+            if r is not m:
+                equal("whole population", r["people"], n)
+        groups = households[key]
+        equal("all household statements", fsum(r["people"] for r in groups.values()), n)
+
+        def total(k):
+            return fsum(r[k + "_iqd"] * r["people"] for r in groups.values()) / unit
+
+        missing = 0
+        for group, h in groups.items():
+            care = h["care_cost_iqd"] * m["retail_price"]
+            paid = h["current_issue_iqd"]
+            equal(
+                "same basic amount",
+                p["base_iqd"],
+                paid * (1 - care / h["entitlement_iqd"]) if h["entitlement_iqd"] else 0,
+            )
+            equal("same additional order", h["family_iqd"], (p["shared_m"] + p["elective_m"]) * unit / n)
+            for k in LINES:
+                line = goods.get((*key, group, k))
+                require(line is not None, "missing basic order")
+                equal("all orders", line["people"], h["people"])
+                missing += int(line["short_units"] > 1e-6)
+        equal("current orders", p["basic_m"] + p["care_m"], m["current_issue_m"])
+        equal("additional orders", p["shared_m"] + p["elective_m"], m["family_issue_m"])
+        equal("prior orders", p["catchup_m"], m["claim_issue_m"])
+        equal("all issued", p["settled_orders_m"], total("issued"))
+        equal("issue booked once", p["settled_orders_m"], m["issued_m"])
+        equal("universal order", p["common_iqd"], p["base_iqd"] + p["growth_iqd"])
+        equal("per capita growth", p["growth_iqd"] * n / unit, p["shared_m"])
+        equal("total universal order", p["common_iqd"] * n / unit, p["basic_m"] + p["shared_m"])
         equal(
-            "seller receipts",
-            m["seller_collected_m"] - m["seller_inputs_m"] - m["seller_fees_m"],
-            m["seller_net_fx_m"] - m["seller_shortfall_m"],
+            "national wallet",
+            p["closing_wallet_m"] + p["ordinary_spent_m"],
+            p["opening_wallet_m"] + p["other_income_m"],
         )
-        equal(
-            "export payroll conversion", m["export_payroll_iqd_m"], m["export_payroll_exchange_m"] * rate
-        )
-        equal("transition support posting", total(2, "paid_iqd") / rate, m["worker_bridge_m"])
-        equal(
-            "earlier rights",
-            (total(2, "wage_right_paid_iqd") + total(2, "contract_paid_iqd")) / rate,
-            m["worker_rights_m"],
-        )
-        equal("personal cash sale", total(3, "sold_usd"), m["personal_conversion_m"])
-        equal("dealer receipt", total(3, "sold_usd"), m["personal_fx_sold_m"])
-        equal("sample payroll", total(0, "domestic_earned_iqd") / rate, m["worker_payroll_m"])
-        require(
-            m["worker_payroll_m"] <= m["private_earnings_m"] + 1e-6
-            and m["worker_cash_m"] <= m["worker_liquidity_m"] + 1e-6,
-            "unfunded worker payment",
-        )
-        equal(
-            "funded transfers",
-            m["worker_cash_m"],
-            m["worker_bridge_m"] + m["worker_rights_m"] + m["personal_conversion_m"],
-        )
-        equal(
-            "export split", m["seller_net_fx_m"], m["export_payroll_exchange_m"] + m["seller_other_fx_m"]
-        )
+        equal("all wallets", p["closing_wallet_m"], total("closing"))
+        equal("all cash income", p["other_income_m"], total("other_income"))
+        equal("all purchases", p["ordinary_spent_m"], total("ordinary_spent"))
+        equal("common investment gain", p["gain_dividend_m"], prior_gain)
+        equal("paid resident return", m["gain_dividend_paid_m"], prior_gain)
+        prior_gain = m["gain_common_m"]
         equal(
             "gain split",
             m["net_gain_m"],
-            sum(
+            fsum(
                 m["gain_" + k + "_m"]
-                for k in ("common", "workers", "public", "replacement", "unassigned")
+                for k in ("replacement", "workers", "public", "common", "unassigned")
             ),
         )
-        equal("prior common payout", m["gain_dividend_paid_m"], prior_gain)
-        prior_gain = m["gain_common_m"]
         require(
             min(
                 m["worker_bridge_m"] - m["gain_workers_m"],
@@ -659,175 +519,125 @@ def audit(result, rule, rate):
             "double assignment of gains",
         )
         equal(
-            "partition of deliveries",
-            m["family_issue_m"],
-            m["shared_delivery_m"] + m["elective_delivery_m"],
+            "net time released",
+            m["net_hours_share"],
+            max(0, w["saved_h"] - w["operation_h"]) / w["work_h"] if w["work_h"] else 0,
         )
-        expected_share = {
+        expected = {
             "minimum": 0,
             "balanced": m["whole_additional_m"] * m["net_hours_share"],
             "all": m["family_issue_m"],
-        }[rule["share_basis"]]
-        equal("allocation rule", m["shared_delivery_m"], expected_share)
+        }
+        equal("growth rule", p["shared_m"], expected[rule["share_basis"]])
+        require(-1e-6 <= m["whole_additional_m"] <= m["family_issue_m"] + 1e-6, "unmatched orders")
+        regional = areas_by_month[key]
+        require(regional.keys() == areas.keys(), "missing governorate")
+        equal("all governorates", fsum(a["people"] for a in regional.values()), n)
+        failed = 0
+        for name, a in regional.items():
+            equal("territorial population", a["people"], n * areas[name] / census)
+            equal("same regional share", a["common_iqd"], p["common_iqd"])
+            benefit = p["base_iqd"] + a["service_real_iqd"] * a["local_price"]
+            equal("local gap", a["gap_iqd"], max(0, a["need_iqd"] - benefit))
+            a["financial_coverage"] = a["gap_iqd"] < 1e-5 and m["physical_gap_m"] < 1e-6 and not missing
+            a["physical_access"] = "unverified" if a["financial_coverage"] else "short"
+            if not a["financial_coverage"]:
+                failed += a["people"]
+        equal(
+            "all local shortfalls",
+            p["basic_gap_m"],
+            fsum(a["gap_iqd"] * a["people"] for a in regional.values()) / unit,
+        )
+        p.update(
+            missing_goods=missing,
+            short_people=failed,
+            financial_coverage=failed == 0,
+            worst_coverage=min(a["coverage"] for a in regional.values()),
+            physical_access="short" if failed else "unverified",
+        )
+        equal("public pay", w["public_pay_m"], m["salary_m"])
+        equal("private pay", w["private_pay_m"], m["private_earnings_m"])
+        equal("whole payroll", m["worker_payroll_m"], m["salary_m"] + m["private_earnings_m"])
+        equal("payroll posted", w["payroll_m"], m["worker_payroll_m"])
+        equal("household payroll", p["payroll_m"], w["payroll_m"])
+        equal("paid FTE", w["paid_fte"], m["paid_jobs"])
+        equal(
+            "hours", w["paid_h"], (w["public_paid_fte"] + w["private_paid_fte"]) * w["full_time_month_h"]
+        )
+        equal("preserved salary", w["salary_arrears_m"], m["salary_arrears_m"])
+        equal("pensions", w["pensions_m"], m["pensions_m"])
+        equal("prior work", w["opening_exposed_fte"], prior_exposed)
+        equal("protected work", w["exposed_fte"], prior_exposed + w["released_fte"] - w["returning_fte"])
         require(
-            0 <= m["net_hours_share"] <= 1
-            and 0 <= m["whole_additional_m"] <= m["family_issue_m"] + 1e-5,
-            "unsupported production share",
+            w["released_fte"] <= w["prior_paid_fte"] + 1e-6
+            and w["released_fte"] * w["full_time_month_h"]
+            <= max(0, w["saved_h"] - w["operation_h"]) + 1e-5,
+            "unbacked displacement",
         )
-        common = next(iter(people.values()))[1]
-        population = population_by_month[key]
+        retained = 1 - w["returning_fte"] / prior_exposed if prior_exposed else 0
+        equal("insured earnings", w["insured_real_m"], prior_loss * retained + w["new_lost_real_m"])
+        prior_exposed, prior_loss = w["exposed_fte"], w["insured_real_m"]
+        require(0 <= w["learning_fte"] <= w["exposed_fte"] + 1e-6, "training outside lost hours")
         equal(
-            "growth per resident",
-            common["growth_iqd"] * population / (rate * 1e6),
-            m["shared_delivery_m"],
+            "private hours before release",
+            w["prior_paid_fte"],
+            result["worker_roles"][j - 1]["private_paid_fte"] if j else 0,
+        )
+        if w["released_fte"]:
+            prior = result["worker_roles"][j - 1]
+            equal(
+                "prior earnings released",
+                w["new_lost_real_m"],
+                w["released_fte"] * prior["private_pay_m"] / prior["private_paid_fte"] / prior["price"],
+            )
+        equal("national offset", s["offset_m"], prior_exposed * p["improvement_iqd"] / unit)
+        equal("national floor", s["floor_gap_m"], prior_exposed * p["basic_gap_m"] / n)
+        equal("indexed loss", s["loss_m"], prior_loss * m["retail_price"])
+        equal(
+            "taper",
+            s["due_m"],
+            min(s["loss_m"], max(s["floor_gap_m"], s["loss_m"] - rule["taper"] * s["offset_m"])),
+        )
+        equal("available employer cash", s["available_m"], m["worker_liquidity_m"])
+        equal("prior rights priority", s["rights_paid_m"], min(rights, s["available_m"]))
+        equal(
+            "protection priority",
+            s["paid_m"],
+            min(prior_claim + s["due_m"], s["available_m"] - s["rights_paid_m"]),
+        )
+        equal("prior support", s["opening_claim_m"], prior_claim)
+        equal("paid protection", p["transition_m"], m["worker_bridge_m"])
+        equal("carried support", prior_claim + s["due_m"], s["paid_m"] + s["outstanding_m"])
+        equal("preserved claims", s["opening_rights_m"], rights)
+        equal("contract balance", rights - s["rights_paid_m"], s["rights_outstanding_m"])
+        equal("rights posting", m["worker_rights_m"], s["rights_paid_m"])
+        equal("worker payment", s["paid_m"], m["worker_bridge_m"])
+        equal("carried worker debt", s["outstanding_m"], m["worker_claim_m"])
+        prior_claim, rights = s["outstanding_m"], s["rights_outstanding_m"]
+        equal("funded transfers", m["worker_cash_m"], s["paid_m"] + s["rights_paid_m"] + f["sold_usd_m"])
+        require(
+            m["worker_cash_m"] <= m["worker_liquidity_m"] + 1e-6
+            and -1e-6 <= s["training_paid_m"] <= s["paid_m"] + 1e-6,
+            "unfunded protection",
+        )
+        equal("prior private FX", f["opening_usd_m"], prior_usd)
+        expected = national_exchange(
+            rule, "%d-%02d" % key, prior_usd, rate, s["available_m"] - s["paid_m"] - s["rights_paid_m"]
+        )
+        for k, v in expected.items():
+            equal("private FX " + k, f[k], v)
+        prior_usd = f["closing_usd_m"]
+        equal("dealer FX", m["personal_fx_sold_m"], f["sold_usd_m"])
+        equal("personal cash sale", m["personal_conversion_m"], f["sold_usd_m"])
+        equal("single conversion", p["conversion_m"] * rate, f["converted_iqd_m"])
+        equal(
+            "seller receipts",
+            m["seller_collected_m"] - m["seller_inputs_m"] - m["seller_fees_m"],
+            m["seller_net_fx_m"] - m["seller_shortfall_m"],
         )
         equal(
-            "gain per resident",
-            common["gain_dividend_iqd"] * population / (rate * 1e6),
-            m["gain_dividend_paid_m"],
+            "export split", m["seller_net_fx_m"], m["export_payroll_exchange_m"] + m["seller_other_fx_m"]
         )
-        for person, (w, p, s, f) in people.items():
-            c = panel[person]
-            prior = last.get(person)
-            identity = (*key, w["group"])
-            require(identity in statements, "missing household statement")
-            statement = statements[identity]
-            equal("current basket", p["base_iqd"] + p["care_iqd"], statement["current_issue_iqd"])
-            equal("common share", p["common_iqd"], p["base_iqd"] + p["growth_iqd"])
-            equal("additional orders", p["optional_iqd"] + p["growth_iqd"], statement["family_iqd"])
-            require(min(p["growth_iqd"], p["optional_iqd"]) >= -1e-5, "overspent additional delivery")
-            equal("pension posted", p["pension_iqd"], s["pension_paid_iqd"])
-            equal("personal exchange rate", f["rate"], rate)
-            election = rule["fx_sales"].get("%d-%02d" % key, {}).get(person)
-            expected = exchange(
-                f["opening_usd"],
-                c["foreign_wage_usd"] * rule["fx_factor"],
-                c["remittance_usd"] * rule["fx_factor"],
-                c["convert_share"],
-                rate,
-                elected=election,
-            )
-            for field in ("foreign_wage_usd", "remittance_usd", "requested_usd"):
-                equal("personal receipt or election", f[field], expected[field])
-            equal("opening IQD", p["opening_iqd"], prior[1]["closing_iqd"] if prior else 0)
-            equal("opening personal FX", f["opening_usd"], prior[3]["closing_usd"] if prior else 0)
-            equal("carry support", s["opening_claim_iqd"], prior[2]["outstanding_iqd"] if prior else 0)
-            equal("carry payroll", w["prior_unpaid_iqd"], prior[0]["unpaid_iqd"] if prior else 0)
-            equal(
-                "carry pension", s["prior_pension_iqd"], prior[2]["pension_unpaid_iqd"] if prior else 0
-            )
-            equal("pension entitlement", s["pension_due_iqd"], s["prior_pension_iqd"] + c["pension_iqd"])
-            equal("pension credit", s["pension_due_iqd"], p["pension_iqd"] + s["pension_unpaid_iqd"])
-            for field, credit in (
-                ("opening_wages_iqd", "wage_right_paid_iqd"),
-                ("opening_contract_iqd", "contract_paid_iqd"),
-            ):
-                opening = c[
-                    "opening_wages_iqd" if field == "opening_wages_iqd" else "contract_right_iqd"
-                ]
-                equal(
-                    "rights survive", s[field], prior[2][field] - prior[2][credit] if prior else opening
-                )
-            equal("prior rights", p["rights_iqd"], s["wage_right_paid_iqd"] + s["contract_paid_iqd"])
-            equal("balance of time", w["chosen_h"], w["original_h"] + w["released_h"])
-            equal("paid hours", w["paid_h"], w["original_h"] + w["training_h"] + w["transfer_h"])
-            if w["released_h"]:
-                require(
-                    w["notice_month"] < w["first_change"] and w["realised_task_share"] > 0,
-                    "displacement before notice or operation",
-                )
-            equal(
-                "unpaid wage",
-                w["contracted_real_iqd"] * p["national_price"] + w["prior_unpaid_iqd"],
-                w["domestic_earned_iqd"] + w["unpaid_iqd"],
-            )
-            equal("paid wage", w["domestic_earned_iqd"], p["domestic_earned_iqd"])
-            equal("one conversion", f["sold_usd"] * rate, p["converted_iqd"])
-            equal("FX credited", p["converted_iqd"], f["converted_iqd"])
-            equal(
-                "resident USD",
-                f["closing_usd"],
-                f["opening_usd"] + f["foreign_wage_usd"] + f["remittance_usd"] - f["sold_usd"],
-            )
-            require(
-                -1e-7 <= f["sold_usd"] <= f["requested_usd"] + 1e-7 and f["closing_usd"] >= -1e-7,
-                "invalid FX draw",
-            )
-            require(
-                min(
-                    p["closing_iqd"],
-                    s["outstanding_iqd"],
-                    s["pension_unpaid_iqd"],
-                    w["unpaid_iqd"],
-                    p["transition_iqd"],
-                    p["ordinary_spent_iqd"],
-                    p["distribution_iqd"] - p["gain_dividend_iqd"],
-                )
-                >= -1e-5,
-                "invalid resident funds",
-            )
-            equal("transition credit", p["transition_iqd"], s["paid_iqd"])
-            equal("taper terms", s["taper"], rule["taper"])
-            equal("national price", p["national_price"], m["retail_price"])
-            protected = p["base_iqd"] + p["care_iqd"] + p["service_real_iqd"] * p["local_price"]
-            equal("physical budget gap", p["gap_iqd"], max(0, p["need_iqd"] - protected))
-            equal("basic cover", p["covered_share"], min(1, protected / p["need_iqd"]))
-            equal(
-                "usable share", p["delivered_real_iqd"], (protected + p["growth_iqd"]) / p["local_price"]
-            )
-            if w["first_change"] is not None:
-                reference = (
-                    prior[1]["reference_real_iqd"]
-                    if prior[0]["first_change"]
-                    else prior[1]["delivered_real_iqd"]
-                )
-                equal("pre-change standard", p["reference_real_iqd"], reference)
-            saved = max(0, p["delivered_real_iqd"] - p["reference_real_iqd"]) * p["local_price"]
-            loss = w["loss_real_iqd"] * p["national_price"]
-            floor = max(0, p["gap_iqd"] - w["contracted_real_iqd"] * p["national_price"])
-            equal("expected bridge", s["due_iqd"], min(loss, max(floor, loss - saved * rule["taper"])))
-            equal(
-                "carry unpaid bridge",
-                s["opening_claim_iqd"] + s["due_iqd"],
-                s["paid_iqd"] + s["outstanding_iqd"],
-            )
-            require(
-                -1e-6 <= s["due_iqd"] <= w["loss_real_iqd"] * p["national_price"] + 1e-6,
-                "invalid bridge",
-            )
-            for k in (
-                "base_iqd",
-                "growth_iqd",
-                "common_iqd",
-                "optional_iqd",
-                "distribution_iqd",
-                "gain_dividend_iqd",
-            ):
-                equal("equal share", p[k], common[k])
-            equal(
-                "delivered IQD",
-                p["settled_orders_iqd"],
-                p["common_iqd"] + p["care_iqd"] + p["optional_iqd"],
-            )
-            equal(
-                "individual wallet",
-                p["closing_iqd"] + p["ordinary_spent_iqd"],
-                sum(
-                    p[k + "_iqd"]
-                    for k in (
-                        "opening",
-                        "domestic_earned",
-                        "transition",
-                        "converted",
-                        "pension",
-                        "rights",
-                        "distribution",
-                    )
-                ),
-            )
-            p["missing_goods"] = goods[identity]
-            p["financial_coverage"] = (
-                p["covered_share"] >= 1 - 1e-9 and p["missed_iqd"] < 1e-5 and not p["missing_goods"]
-            )
-            p["physical_access"] = "short" if not p["financial_coverage"] else "unverified"
-            last[person] = (w, p, s, f)
+        equal(
+            "export payroll conversion", m["export_payroll_iqd_m"], m["export_payroll_exchange_m"] * rate
+        )

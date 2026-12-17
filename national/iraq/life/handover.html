@@ -22,56 +22,62 @@ tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-t
 </style>
 <main>
 <header>Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</header>
-<h1>Work and the common share</h1>
-<p>Follow one person in each of ten illustrative cohorts. Amounts are monthly per person. Each example shares the same domestic entitlement from the start.</p>
+<h1>Iraq’s transition through automation</h1>
+<p>Follow the whole country month by month. The common order reaches every resident under the same rule, regardless of paid work. All figures are model results.</p>
 <div class="controls">
-<select id="person" aria-label="Resident"></select>
 <button id="prev" aria-label="Previous month">←</button><output id="date"></output><button id="next" aria-label="Next month">→</button>
-<input type="range" value="17" min="0" max="287" id="month" aria-label="Month from January 2027">
+<input type="range" value="0" min="0" max="287" id="month" aria-label="Month from January 2027">
 </div>
 <div id="meta" aria-live="polite"></div><p id="work"></p>
 <section class="chart">
-<div class="flex"><h2>Monthly IQD</h2><small id="scale"></small></div>
-<div class="legend"><span style="color:#0c6e65">Domestic earnings</span><span style="color:#a44517">Transition support</span><span style="color:#4c5395">Common entitlement</span></div>
-<svg viewBox="0 0 900 110" preserveAspectRatio="none" role="img" aria-label="Monthly earnings, support and common entitlement over 24 years"></svg>
+<div class="flex"><h2>Work across Iraq</h2><small id="scale"></small></div>
+<div class="legend"><span style="color:#0c6e65">Paid work</span><span style="color:#a44517">Lost private work under protection</span></div>
+<svg viewBox="0 0 900 110" preserveAspectRatio="none" role="img" aria-label="Full-time equivalents from 2027 to 2050"></svg>
 <div class="flex"><small>2027</small><small>2035</small><small>2043</small><small>2050</small></div>
+<small>Each full-time equivalent (FTE) represents 1,600 annual hours. Several people may share those hours.</small>
 </section>
 <div class="grid">
-<article><h2>Provision</h2><table id="goods"></table><p><small>Shared growth comes from additional deliveries. The minimum test uses the basic order, care and usable services. Service value uses opening prices. The coverage test includes local prices and usable services.</small></p><div id="access"></div></article>
-<article><h2>IQD wallet</h2><table id="wallet"></table><p><small id="detail"></small></p></article>
-<article><h2>Foreign currency · USD</h2><table id="fx"></table><p><small id="rate"></small></p></article>
-<article><h2>Work and protection</h2><table id="hours"></table><p><small id="terms"></small></p></article>
+<article><h2>Common provision</h2><table id="goods"></table><p><small>Monthly IQD per resident. The additional share depends on complete deliveries and net hours saved. A separate supplement covers additional care costs.</small></p><div id="access"></div></article>
+<article><h2>National payroll and protection</h2><table id="wallet"></table><p><small>Millions of model dollars, payable in IQD. Training support is included in the bridge. Protected hours remain recorded if rising provision reduces the current payment to zero.</small></p></article>
+<article><h2>Household FX · USD million</h2><table id="fx"></table><p><small id="rate"></small></p></article>
+<article><h2>National IQD accounts</h2><table id="cash"></table><p><small>Trillions of IQD. Domestic delivery credits settle immediately at purchase. The wallet shows cash available for other spending.</small></p></article>
 </div>
-<footer>These are simulation records. The national model lacks verified local access and individual payroll data. A recorded payment alone cannot establish adequate living conditions.</footer>
+<section class="chart">
+<h2>All governorates in the model</h2>
+<small>National population is allocated using the 2024 census shares. Coverage tests the local cost of the basic order and usable services. Access remains unverified without local evidence.</small>
+<table id="places"></table>
+</section>
+<footer>Household FX and exporter receipts stay separate. The national insurance calculation uses full payroll and labour flows. Individual job histories cannot be inferred from these totals.</footer>
 </main>
 <script>
-const data=__PANEL__
+const data=__IRAQ__
 const el=id=>document.getElementById(id),fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})
-const person=el('person'),month=el('month')
-for(const p of data.panel)person.add(new Option(p.role+' · '+p.region,p.person))
+const month=el('month')
 function table(id,rows,d=0){
  const t=el(id);t.replaceChildren()
- for(const [label,n] of rows){const r=t.insertRow();r.insertCell().textContent=label;r.insertCell().textContent=typeof n==='number'?fmt(n,d):n}
+ for(const cells of rows){const r=t.insertRow()
+ for(const n of cells)r.insertCell().textContent=typeof n==='number'?fmt(n,d):n}
 }
 function draw(){
- const i=+month.value,p=data.panel[person.selectedIndex],list=data.rows[p.person],r=Object.fromEntries(data.fields.map((k,j)=>[k,list[i][j]]))
+ const i=+month.value,list=data.months,r=list[i]
  el('date').textContent=new Date(2027,i,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'})
  el('prev').disabled=!i;el('next').disabled=i===list.length-1
- el('meta').textContent=p.region+' · '+p.group+' · Age '+p.age_2027+' in 2027 · '+fmt(p.people)+' residents represented'
- el('work').textContent=p.role+' · '+r.status+(p.new_role?' · Proposed role — '+p.new_role:'')
- const cols=['domestic_earned_iqd','transition_iqd','common_iqd'].map(k=>data.fields.indexOf(k)),peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
- el('scale').textContent='Scale 0 to '+fmt(peak)
- document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517','#4c5395'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
- table('goods',[['Basic order',r.base_iqd],['Shared growth',r.growth_iqd],['Total common IQD',r.common_iqd],['Care supplement',r.care_iqd],['Optional family orders',r.optional_iqd],['Usable services · real IQD',r.service_real_iqd],['Local price index',fmt(r.local_price,3)],['Essential need · IQD',r.need_iqd],['Unmet · IQD',r.gap_iqd],['Minimum covered',fmt(100*r.covered_share,2)+'%']])
- el('access').textContent='Physical access unverified.'+(r.missing_goods?' Missing goods — '+r.missing_goods:'')
- table('wallet',[['Opening balance',r.opening_iqd],['Domestic earnings',r.domestic_earned_iqd],['Transition support',r.transition_iqd],['Pension',r.pension_iqd],['Accrued rights paid',r.rights_iqd],['Distributions',r.distribution_iqd],['FX converted',r.converted_iqd],['Ordinary purchases',-r.ordinary_spent_iqd],['Closing balance',r.closing_iqd]])
- el('detail').textContent='Distributions include '+fmt(r.gain_dividend_iqd)+' IQD attributed to automation gains. Domestic orders settled on delivery have no net wallet effect.'
- table('fx',[['Opening USD',r.opening_usd],['Foreign wages',r.foreign_wage_usd],['Remittances',r.remittance_usd],['Sold for IQD',-r.sold_usd],['Retained USD',r.closing_usd]],2)
- el('rate').textContent=fmt(r.rate,2)+' IQD per USD. A voluntary sale credits the IQD wallet once. Retained dollars stay private.'
- table('hours',[['Original role · hours',r.original_h],['Paid learning · hours',r.training_h],['New role · hours',r.transfer_h],['Unpaid support · IQD',fmt(r.outstanding_iqd)]],1)
- el('terms').textContent=p.plan_year?'Plan announced in '+p.plan_year+'. Path — '+p.choice+'. Support follows involuntary loss, usable provision and available funds.':'No planned domestic job change. Access to the common entitlement continues regardless of paid hours.'
+ el('meta').textContent=fmt(r.people)+' residents · '+fmt(r.common_iqd)+' IQD each in domestic orders'
+ el('work').textContent=fmt(r.paid_h/1e6,1)+' million paid hours · '+fmt(r.paid_fte/1e6,2)+' million FTE · '+fmt(r.exposed_fte/1e6,2)+' million FTE under protection'
+ const cols=['paid_fte','exposed_fte'],peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
+ el('scale').textContent='0 to '+fmt(peak/1e6,2)+' million FTE'
+ document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
+ table('goods',[['Basic order',r.base_iqd],['Shared growth',r.growth_iqd],['Common order · IQD',r.common_iqd],['Lowest regional coverage',fmt(100*r.worst_coverage,2)+'%'],['Residents below minimum',r.short_people]])
+ el('access').textContent='Physical access '+r.physical_access+'.'
+ table('wallet',[['Public salaries',r.public_pay_m],['Private earnings',r.private_pay_m],['Full payroll',r.payroll_m],['Pensions',r.pensions_m],['Bridge due',r.due_m],['Bridge paid',r.paid_m],['Of which paid learning',r.training_paid_m],['Unpaid bridge',r.outstanding_m]],2)
+ table('fx',[['Opening USD',r.opening_usd_m],['Foreign compensation',r.foreign_wage_usd_m],['Personal transfers',r.remittance_usd_m],['Offered for sale',r.requested_usd_m],['Actually sold',r.sold_usd_m],['Private balance',r.closing_usd_m]],2)
+ el('rate').textContent=fmt(r.rate)+' IQD per USD. The reference run assumes no voluntary sale instructions. Only settled sales enter national reserves.'
+ const tn=n=>n*r.rate/1e6
+ table('cash',[['Basic orders',tn(r.basic_m)],['Care supplement',tn(r.care_m)],['Shared growth',tn(r.shared_m)],['Additional orders',tn(r.elective_m)],['Prior claims delivered',tn(r.catchup_m)],['Total new issue',tn(r.settled_orders_m)],['Opening wallets',tn(r.opening_wallet_m)],['Cash received',tn(r.other_income_m)],['Ordinary spending',-tn(r.ordinary_spent_m)],['Closing wallets',tn(r.closing_wallet_m)]],3)
+ const places=Object.entries(data.areas).sort((a,b)=>b[1][i][0]-a[1][i][0])
+ table('places',[['Area','Residents','Coverage'],...places.map(([name,series])=>[name,fmt(series[i][0]),fmt(series[i][1]*100,1)+'%'+(series[i][2]?'':' *')]),['Iraq',fmt(r.people),r.financial_coverage?'Met':'Short']])
 }
-person.onchange=month.oninput=draw
+month.oninput=draw
 el('prev').onclick=()=>{month.stepDown();draw()};el('next').onclick=()=>{month.stepUp();draw()};draw()
 </script>
 </html>

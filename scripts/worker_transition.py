@@ -1,4 +1,4 @@
-"""Replay the national contract panel and its sensitivities."""
+"""Replay the Iraq-wide handover and its sensitivities."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -6,7 +6,7 @@ from math import fsum
 
 from render_readme import ROOT, table
 from iraq.life import handover_terms, replay
-from iraq.life.handover_report import reader
+from iraq.life.handover_report import reader, national_rows
 from iraq.life.security import assess
 from iraq.life.settlement import InputShortfall
 
@@ -16,11 +16,11 @@ def cases():
         ("Managed handover", {}),
         ("Minimum only", dict(share_basis="minimum")),
         ("Count all deliveries", dict(share_basis="all")),
-        ("Gradual installation", dict(task_profile="modest", adoption_months=36)),
-        ("Fast installation", dict(adoption_months=1)),
-        ("No paid learning uptake", dict(decline_training=True)),
+        ("Gradual installation", dict(task_profile="modest")),
+        ("Extensive automation", dict(task_profile="extensive")),
+        ("No paid learning uptake", dict(training_uptake=0)),
         ("Longer course", dict(training_months=18)),
-        ("Lower new wages", dict(transfer_pay=0.7)),
+        ("No voluntary transfers", dict(transfer_uptake=0)),
         ("Half taper", dict(taper=0.5)),
         ("Quarter taper", dict(taper=0.25)),
         ("Half buyer pool", dict(orders=50)),
@@ -38,6 +38,12 @@ def cases():
             dict(local=dict(Anbar=dict(price=1, access=1, wait_days=30, agreed_days=7, quality=True))),
         ),
         ("Missed food order", dict(basket_stock={"2035-06": {"Food and eating at home": 0}})),
+        ("Half of receipts offered", dict(convert_share=0.5)),
+        ("All receipts offered", dict(convert_share=1)),
+        (
+            "Higher prices nationwide",
+            dict(local=dict(Iraq=dict(price=1.25, access=1, wait_days=3, agreed_days=7, quality=True))),
+        ),
         ("No new buyers", dict(orders=0)),
     ):
         terms = handover_terms()
@@ -65,160 +71,117 @@ def sustained(rows, qualifies):
 
 
 def scenario(pair):
-    label, t = pair
+    label, terms = pair
+    try:
+        run = replay(**terms)
+    except InputShortfall as error:
+        return dict(case=label, stop=str(error)), [], [], []
+    rows = list(national_rows(run))
+    months = run["programme_monthly"]
+    local = run["programme_regional_provision"]
+
+    def total(key):
+        return fsum(r[key] for r in rows)
+
+    end = run["national"][-1]
+    claims = [r for r in rows if r["due_m"] > 1e-6]
     summary = dict(
         case=label,
         stop="",
-        short_months=None,
-        care_pct=None,
-        financial_failures=None,
-        support_usd_m=None,
-        claims_usd_m=None,
-        active_end=None,
-        panel_fx_usd_m=None,
-        converted_usd_m=None,
-        held_usd_m=None,
-        closing_reserves_bn=None,
-        noncrude_bn=None,
-        unpaid_wages_iqd_m=None,
+        opening_people=rows[0]["people"],
+        end_people=rows[-1]["people"],
+        resident_months=total("people"),
+        short_months=assess(run)["short_months"],
+        local_short_months=sum(not r["financial_coverage"] for r in rows),
+        short_resident_months=total("short_people"),
+        care_pct=end["care_need_share"] * 100,
+        financial_from=sustained(rows, lambda r: r["financial_coverage"]),
+        independent_from=sustained(
+            rows, lambda r: r["financial_coverage"] and max(r["paid_m"], r["outstanding_m"]) < 1e-6
+        ),
+        payroll_m=total("payroll_m"),
+        support_m=total("paid_m"),
+        training_in_support_m=total("training_paid_m"),
+        peak_protected_fte=max(r["exposed_fte"] for r in rows),
+        last_due=period(claims[-1]) if claims else "",
+        end_due_m=rows[-1]["due_m"],
+        end_outstanding_m=rows[-1]["outstanding_m"],
+        end_paid_fte=rows[-1]["paid_fte"],
+        base_iqd=rows[-1]["base_iqd"],
+        growth_iqd=rows[-1]["growth_iqd"],
+        common_iqd=rows[-1]["common_iqd"],
+        foreign_wages_m=total("foreign_wage_usd_m"),
+        transfers_m=total("remittance_usd_m"),
+        converted_m=total("sold_usd_m"),
+        held_m=rows[-1]["closing_usd_m"],
+        reserves_bn=end["closing_fx_bn"],
+        exports_bn=end["exports_bn"],
         physical_access="unverified",
     )
-    try:
-        run = replay(**t)
-    except InputShortfall as error:
-        return summary | dict(stop=str(error)), [], []
-    data = run["programme_resident_provision"]
-    months = run["programme_monthly"]
-    roles = run["programme_worker_roles"]
-    support = run["programme_transition_support"]
-    personal = run["programme_personal_fx"]
-    results = []
-    for c in t["policy"]["handover"]["panel"]:
-
-        def subset(rows):
-            return [r for r in rows if r["person"] == c["person"]]
-
-        checks, work, pay, foreign = map(subset, (data, roles, support, personal))
-        due = [r for r in pay if r["due_iqd"] > 1e-6]
-        results.append(
+    annual = []
+    areas = []
+    for y in run["national"][1:]:
+        year = y["year"]
+        block = [m for m in months if m["year"] == year]
+        people = [r for r in rows if r["year"] == year]
+        dec = people[-1]
+        fields = """whole_additional shared_delivery elective_delivery worker_payroll worker_bridge worker_rights personal_conversion process_saving price_pass
+        net_gain gain_replacement gain_workers gain_public gain_common gain_dividend_paid gain_unassigned
+        private_earnings seller_collected seller_inputs seller_fees seller_shortfall seller_net_fx export_payroll_exchange export_payroll_iqd seller_other_fx
+        exports imports foreign_returns net_financing bridge_draw bridge_principal bridge_interest"""
+        annual.append(
             dict(
                 case=label,
-                person=c["person"],
-                region=c["region"],
-                group=c["group"],
-                people=c["people"],
-                opening_role=c["role"],
-                choice=c["choice"],
-                first_notice=next((period(r) for r in work if r["notice_month"]), ""),
-                first_change=next((period(r) for r in work if r["first_change"]), ""),
-                first_due=period(due[0]) if due else "",
-                last_due=period(due[-1]) if due else "",
-                due_months=len(due),
-                total_support_iqd=fsum(r["paid_iqd"] for r in pay),
-                unpaid_support_iqd=pay[-1]["outstanding_iqd"],
-                last_due_iqd=pay[-1]["due_iqd"],
-                last_earned_iqd=work[-1]["domestic_earned_iqd"],
-                last_paid_h=work[-1]["paid_h"],
-                last_status=work[-1]["status"],
-                last_base_iqd=checks[-1]["base_iqd"],
-                last_growth_iqd=checks[-1]["growth_iqd"],
-                last_common_iqd=checks[-1]["common_iqd"],
-                last_optional_iqd=checks[-1]["optional_iqd"],
-                last_distribution_iqd=checks[-1]["distribution_iqd"],
-                last_fx_usd=foreign[-1]["closing_usd"],
-                minimum_pct=min(r["covered_share"] for r in checks) * 100,
-                missed_months=sum(not r["financial_coverage"] for r in checks),
-                financial_from=sustained(checks, lambda r: r["financial_coverage"]),
-                independent_from=sustained(
-                    checks,
-                    lambda r: r["financial_coverage"]
-                    and r["transition_iqd"] <= 1e-6
-                    and pay[(r["year"] - 2027) * 12 + r["month"] - 1]["outstanding_iqd"] <= 1e-6,
-                ),
-                physical_access="unverified",
+                year=year,
+                people=dec["people"],
+                paid_fte=dec["paid_fte"],
+                protected_fte=dec["exposed_fte"],
+                net_hours_share=block[0]["net_hours_share"],
+                basic_iqd=dec["base_iqd"],
+                growth_iqd=dec["growth_iqd"],
+                common_iqd=dec["common_iqd"],
+                unpaid_m=dec["outstanding_m"],
+                held_fx_m=dec["closing_usd_m"],
+                opening_fx_m=block[0]["opening_fx_m"],
+                closing_fx_m=block[-1]["reserves_m"],
+                care_pct=y["care_need_share"] * 100,
+                **{
+                    k: fsum(r[k] for r in people)
+                    for k in (
+                        "paid_h",
+                        "saved_h",
+                        "reassigned_h",
+                        "public_pay_m",
+                        "training_paid_m",
+                        "foreign_wage_usd_m",
+                        "remittance_usd_m",
+                        "basic_m",
+                        "care_m",
+                        "distribution_m",
+                    )
+                },
+                **{k + "_m": fsum(m[k + "_m"] for m in block) for k in fields.split()},
             )
         )
-    end = run["national"][-1]
-
-    def money(k):
-        return fsum(m[k] for m in months)
-
-    count = len(results)
-    summary.update(
-        short_months=assess(run)["short_months"],
-        care_pct=end["care_need_share"] * 100,
-        financial_failures=sum(r["missed_months"] for r in results),
-        support_usd_m=money("worker_bridge_m"),
-        claims_usd_m=months[-1]["worker_claim_m"],
-        active_end=sum(r["last_due_iqd"] > 1e-6 for r in results),
-        panel_fx_usd_m=fsum(
-            (f["foreign_wage_usd"] + f["remittance_usd"]) * f["people"] for f in personal
-        )
-        / 1e6,
-        converted_usd_m=money("personal_conversion_m"),
-        held_usd_m=fsum(f["closing_usd"] * f["people"] for f in personal[-count:]) / 1e6,
-        closing_reserves_bn=end["closing_fx_bn"],
-        noncrude_bn=end["exports_bn"],
-        unpaid_wages_iqd_m=fsum(r["unpaid_iqd"] * r["people"] for r in roles[-count:]) / 1e6,
-    )
-    by_year = []
-    if label == "Managed handover":
-        for y in run["national"][1:]:
-            block = [m for m in months if m["year"] == y["year"]]
-            fields = """whole_additional shared_delivery elective_delivery worker_payroll worker_bridge worker_rights personal_conversion process_saving price_pass
-            net_gain gain_replacement gain_workers gain_public gain_common gain_dividend_paid gain_unassigned
-            private_earnings seller_collected seller_inputs seller_fees seller_shortfall seller_net_fx export_payroll_exchange export_payroll_iqd seller_other_fx
-            exports imports foreign_returns net_financing bridge_draw bridge_principal bridge_interest"""
-            by_year.append(
-                dict(
-                    year=y["year"],
-                    opening_fx_m=block[0]["opening_fx_m"],
-                    closing_fx_m=block[-1]["reserves_m"],
-                    worker_claim_m=block[-1]["worker_claim_m"],
-                    net_hours_share=block[0]["net_hours_share"],
-                    basic_iqd=next(
-                        r["base_iqd"] for r in data if r["year"] == y["year"] and r["month"] == 12
-                    ),
-                    growth_iqd=next(
-                        r["growth_iqd"] for r in data if r["year"] == y["year"] and r["month"] == 12
-                    ),
-                    **{k + "_m": fsum(m[k + "_m"] for m in block) for k in fields.split()},
+        if label == "Managed handover":
+            for a in sorted({r["area"] for r in local}):
+                records = [r for r in local if r["area"] == a and r["year"] == year]
+                areas.append(
+                    dict(
+                        area=a,
+                        year=year,
+                        people=records[-1]["people"],
+                        common_iqd=dec["common_iqd"],
+                        annual_common_m=fsum(
+                            r["common_iqd"] * r["people"] / rfx
+                            for r, rfx in zip(records, [p["rate"] * 1e6 for p in people], strict=True)
+                        ),
+                        worst_coverage_pct=min(r["coverage"] for r in records) * 100,
+                        short_months=sum(not r["financial_coverage"] for r in records),
+                        physical_access="unverified",
+                    )
                 )
-            )
-    return summary, results, by_year
-
-
-def household_groups(rows):
-    """Everyone in the group must pass. The highest income cannot erase a failed order."""
-    for name in sorted({r["group"] for r in rows}):
-        members = [r for r in rows if r["group"] == name]
-        people = sum(r["people"] for r in members)
-
-        def jointly(field):
-            dates = [r[field] for r in members]
-            return max(dates) if all(dates) else ""
-
-        def mean(field):
-            return fsum(r[field] * r["people"] for r in members) / people
-
-        yield dict(
-            case=members[0]["case"],
-            group=name,
-            cohorts=len(members),
-            people=people,
-            worst_coverage_pct=min(r["minimum_pct"] for r in members),
-            failed_person_months=sum(r["people"] * r["missed_months"] for r in members),
-            financial_from=jointly("financial_from"),
-            independent_from=jointly("independent_from"),
-            still_due_people=sum(r["people"] for r in members if r["last_due_iqd"] > 1e-6),
-            last_monthly_due_iqd=mean("last_due_iqd"),
-            last_unpaid_iqd=mean("unpaid_support_iqd"),
-            last_paid_h=mean("last_paid_h"),
-            last_earned_iqd=mean("last_earned_iqd"),
-            last_common_iqd=mean("last_common_iqd"),
-            last_held_usd=mean("last_fx_usd"),
-            physical_access="unverified",
-        )
+    return summary, annual, areas, rows if label == "Managed handover" else []
 
 
 def main():
@@ -228,17 +191,19 @@ def main():
     args = parser.parse_args()
     with ProcessPoolExecutor(args.jobs) as pool:
         results = list(pool.map(scenario, cases()))
+    if not results[0][3]:
+        raise SystemExit("National handover incomplete: " + results[0][0]["stop"])
     for stem, rows in (
-        ("cases", [r for r, _, _ in results]),
-        ("cohorts", [item for _, rows, _ in results for item in rows]),
-        ("groups", [item for _, rows, _ in results for item in household_groups(rows)]),
-        ("annual", results[0][2]),
+        ("cases", [dict.fromkeys(results[0][0], "") | r[0] for r in results]),
+        ("annual", [a for r in results for a in r[1]]),
+        ("regions", results[0][2]),
+        ("monthly", results[0][3]),
     ):
         file = ROOT / "docs/data" / f"iraq-worker-{stem}.csv"
         body = table(rows)
         if args.check:
             if not file.exists() or file.read_text() != body:
-                raise SystemExit("Stale worker table " + stem)
+                raise SystemExit("Stale national table " + stem)
         else:
             file.write_text(body)
         print(file.name, len(rows))
@@ -246,7 +211,7 @@ def main():
     body = reader(replay(**handover_terms()))
     if args.check:
         if not page.exists() or page.read_text() != body:
-            raise SystemExit("Stale worker reader")
+            raise SystemExit("Stale national reader")
     else:
         page.write_text(body)
     print(page.name)
