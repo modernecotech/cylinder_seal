@@ -15,7 +15,7 @@ const assert = require("node:assert/strict");
     for (const width of [390,1280]) {
       await page.setViewportSize({width,height:900});
       assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
-      assert.match(await page.locator("#meta").innerText(), /48,671,649/);
+      assert.match(await page.locator("#meta").innerText(), /48,846,066/);
       assert.equal(await page.locator("polyline").count(), 2);
       if (process.env.PREVIEW) await page.screenshot({path:path.join(process.env.PREVIEW,"worker-"+width+".png")});
     }
@@ -29,7 +29,13 @@ const assert = require("node:assert/strict");
     await page.keyboard.press("End");
     assert.equal(await page.isDisabled("#next"), true);
     assert.match(await page.locator("#date").innerText(), /Dec 2050/);
-    assert.match(await page.locator("#meta").innerText(), /64,492,848/);
+    assert.match(await page.locator("#meta").innerText(), /71,928,750/);
+    assert.match(await page.locator("#goods").innerText(), /558,876/);
+    assert.match(await page.locator("#households").innerText(), /Lower income/);
+    assert.match(await page.locator("#households").innerText(), /71[.]93/);
+    assert.match(await page.locator("#ages").innerText(), /19,708,478/);
+    assert.match(await page.locator("#fund").innerText(), /3,541[.]91/);
+    assert.match(await page.locator("#surplus").innerText(), /30,922[.]01/);
     assert.match(await page.locator("#fx").innerText(),/16,711[.]20/);
     assert.match(await page.locator("#places").innerText(), /Nineveh/);
     const rows = await page.evaluate(() => {
@@ -39,7 +45,7 @@ const assert = require("node:assert/strict");
         slider.value=m;
         slider.dispatchEvent(new Event("input"));
         const table=document.querySelector("#places");
-        if(table.rows.length!==20 || /NaN|undefined|Infinity/.test(document.querySelector("main").textContent)) throw Error(m);
+        if(document.querySelector("#households").rows.length!==6 || document.body.scrollWidth>window.innerWidth || table.rows.length!==20 || /NaN|undefined|Infinity/.test(document.querySelector("main").textContent)) throw Error(m);
         count+=table.rows.length-2;
       }
       return count;

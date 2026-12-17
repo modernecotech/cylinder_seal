@@ -31,6 +31,7 @@ def books(initiatives, products, iqd_per_usd):
     require(isinstance(initiatives, list), "expected a list of field programmes")
     sources, buyers, results = set(), set(), []
     contracts = defaultdict(list)
+    lines, booked = {}, defaultdict(float)
     for project in initiatives:
         record(
             project,
@@ -109,7 +110,7 @@ def books(initiatives, products, iqd_per_usd):
             for order in offer["contracts"]:
                 record(
                     order,
-                    """order_ref lot_ref signed_year delivery_year requested_units plant_units
+                    """order_ref lot_ref facility capacity_ref line_units signed_year delivery_year requested_units plant_units
                                   materials_units skills_units power_units water_units""",
                 )
                 unique(sources, order["order_ref"])
@@ -118,7 +119,34 @@ def books(initiatives, products, iqd_per_usd):
                 year = check(
                     order["delivery_year"], "delivery year", max(2027, signed + 1), 2050, integer=True
                 )
-                units = min(quantity(order, k) for k in order if k.endswith("_units"))
+                line = identity(order["facility"]), year
+                capacity = quantity(order, "line_units")
+                evidence = identity(order["capacity_ref"]), product, offer["unit"], capacity
+                if line not in lines:
+                    unique(sources, order["capacity_ref"])
+                    lines[line] = evidence
+                require(lines[line] == evidence, "inconsistent annual facility record")
+                limits = {k: quantity(order, k) for k in order if k.endswith("_units")}
+                units = min(limits.values())
+                # Reservations use the same physical line across all proposals,
+                # even when a second distributor submits a different lot ID.
+                booked[line] += units
+                require(booked[line] <= capacity + 1e-8, "overbooked export line")
+                trace = dict(
+                    supplier=offer["supplier"],
+                    destination=offer["destination"],
+                    facility=order["facility"],
+                    capacity_ref=order["capacity_ref"],
+                    lot_ref=order["lot_ref"],
+                    market_file=offer["market_file"],
+                    trial_receipt=offer["trial"]["receipt"],
+                    repeat_receipt=offer["repeat"]["receipt"] if offer["repeat"] else None,
+                    rival_delivered=offer["rival_delivered"],
+                    delivered_quote=price + border,
+                    cost_per_unit=cost,
+                    unit=offer["unit"],
+                    **limits,
+                )
                 if (
                     offer["cleared"]
                     and len(paid) == 2
@@ -129,14 +157,23 @@ def books(initiatives, products, iqd_per_usd):
                     and units
                 ):
                     candidates.append(
-                        (product, signed, year, buyer, order["order_ref"], price, units * price / 1e9)
+                        (
+                            product,
+                            signed,
+                            year,
+                            buyer,
+                            order["order_ref"],
+                            price,
+                            trace,
+                            units * price / 1e9,
+                        )
                     )
         require(len(leads) <= funnel[-1], "buyers exceed qualified leads")
         surplus = incremental - costs - programme_cost
         approved = bool(candidates and surplus > 0)
         if approved:
-            for product, signed, year, buyer, ref, price, value in candidates:
-                contracts[product, year].append((signed, buyer, ref, price, value))
+            for product, signed, year, buyer, ref, price, trace, value in candidates:
+                contracts[product, year].append((signed, buyer, ref, price, trace, value))
         results.append(
             dict(
                 reference=project["reference"],
@@ -160,7 +197,7 @@ def documented(book, product, decision, delivery, bid):
     if book is None:
         return bid
     lots = book.get((product, delivery), ())
-    amount = fsum(value for signed, _, _, _, value in lots if signed < decision)
+    amount = fsum(value for signed, _, _, _, _, value in lots if signed < decision)
     # Existing price, availability and competitive tests can still lose an order.
     demand = min(bid["demand_bn"], amount)
     return bid | dict(demand_bn=demand, repeat_bn=min(demand, bid["repeat_bn"]))
@@ -176,14 +213,17 @@ def allocate(book, year, flows, previous):
         require(flow["sold_bn"] <= total + 1e-9, "collections exceed documented orders")
         if not total:
             continue
-        for _, buyer, ref, price, value in lots:
+        for _, buyer, ref, price, trace, value in lots:
             paid = flow["sold_bn"] * value / total
             current[product, buyer] += paid
             rows.append(
                 dict(
                     year=year,
                     product=product,
+                    buyer_id=buyer,
                     order_ref=ref,
+                    unit_price=price,
+                    **trace,
                     eligible_bn=value,
                     collected_bn=paid,
                     paid_units=paid * 1e9 / price,
@@ -198,4 +238,14 @@ def allocate(book, year, flows, previous):
         if flow.get("unit_price"):
             flow["repeat_units"] = flow["repeat_bn"] * 1e9 / flow["unit_price"]
             flow["new_units"] = flow["paid_units"] - flow["repeat_units"]
+    # Attribute exactly the repeat portion recognised by the national
+    # accounts, bounded by what each end buyer previously paid.
+    for row in rows:
+        k = row["product"]
+        key = k, row["buyer_id"]
+        ceiling = min(current[key], previous.get(key, 0))
+        share = row["collected_bn"] / current[key] if current[key] else 0
+        ratio = flows[k]["repeat_bn"] / repeats[k] if repeats[k] else 0
+        row["repeat_collected_bn"] = ceiling * share * ratio
+        row["new_collected_bn"] = row["collected_bn"] - row["repeat_collected_bn"]
     return current, rows

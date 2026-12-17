@@ -22,6 +22,7 @@ def handover_terms():
     from .handover import terms
 
     case = default_terms()
+    case["population"] = "wpp2024"
     case["policy"]["handover"] = terms()
     return case
 
@@ -246,6 +247,8 @@ def coupled(
     )
     book.stream.close()
     if book.handover:
+        if book.handover.register.history:
+            result["linked_residents"] = book.handover.register.history
         result.update(worker_roles=book.handover.work, resident_provision=book.handover.provision,
                       transition_support=book.handover.support, personal_fx=book.handover.fx,
                       regional_provision=book.handover.regions)
@@ -455,7 +458,16 @@ def replay(
     ventures=None,
 ):
     """Run a complete scenario without inheriting the opening national assumptions."""
-    p = settings(population, package, changes)
+    from .catalogue import PROJECTIONS
+
+    if population in PROJECTIONS:
+        if {"migration", "flow", "birthChange", "deathChange", "pop"}.intersection(changes or {}):
+            raise ValueError("Select either a dated population projection or demographic overrides")
+        p = settings("medium", package, changes)
+        p.projection = population
+        p.pop = PROJECTIONS[population]
+    else:
+        p = settings(population, package, changes)
     inactive = sorted({"recycle", "stockRate"}.intersection(changes or {}))
     if inactive:
         import warnings

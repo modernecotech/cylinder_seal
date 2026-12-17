@@ -23,7 +23,7 @@ tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-t
 <main>
 <header>Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</header>
 <h1>Iraq’s transition through automation</h1>
-<p>Follow the whole country month by month. The common order reaches every resident under the same rule, regardless of paid work. All figures are model results.</p>
+<p>Follow the whole country month by month. The basic order applies to everyone from the start. Each resident also receives the same variable cash dividend. These are model results. Local access and overseas orders remain unverified.</p>
 <div class="controls">
 <button id="prev" aria-label="Previous month">←</button><output id="date"></output><button id="next" aria-label="Next month">→</button>
 <input type="range" value="0" min="0" max="287" id="month" aria-label="Month from January 2027">
@@ -37,11 +37,22 @@ tr:last-child{font-weight:700}svg{display:block;width:100%;height:110px;margin-t
 <small>Each full-time equivalent (FTE) represents 1,600 annual hours. Several people may share those hours.</small>
 </section>
 <div class="grid">
-<article><h2>Common provision</h2><table id="goods"></table><p><small>Monthly IQD per resident. The additional share depends on complete deliveries and net hours saved. A separate supplement covers additional care costs.</small></p><div id="access"></div></article>
-<article><h2>National payroll and protection</h2><table id="wallet"></table><p><small>Millions of model dollars, payable in IQD. Training support is included in the bridge. Protected hours remain recorded if rising provision reduces the current payment to zero.</small></p></article>
+<article><h2>Common provision</h2><table id="goods"></table><p><small>Monthly IQD per resident. Only basic deliveries and usable services count toward the minimum. Cash dividends vary. Care supplements are separate.</small></p><div id="access"></div></article>
+<article><h2>National payroll and protection</h2><table id="wallet"></table><p><small>Millions of model dollars, payable in IQD. Training costs require provider records. The national estimate cannot identify individual claimants.</small></p></article>
+<article><h2>Employer insurance fund</h2><table id="fund"></table><p><small>USD million equivalent. Employers fund claims and aim to hold one more month at the current rate. Older claims are paid first.</small></p></article>
+<article><h2>What can be distributed?</h2><table id="surplus"></table><p><small>USD million equivalent. A claim on current net cash is paid next month. Prior savings releases stay separate. Saved time measures productivity.</small></p></article>
 <article><h2>Household FX · USD million</h2><table id="fx"></table><p><small id="rate"></small></p></article>
 <article><h2>National IQD accounts</h2><table id="cash"></table><p><small>Trillions of IQD. Domestic delivery credits settle immediately at purchase. The wallet shows cash available for other spending.</small></p></article>
 </div>
+<section class="chart">
+<h2>Who shares in the total?</h2>
+<small>Basic order plus dividend. The age split applies the same per-person amount to each age group. The household figure is a national mean.</small>
+<table id="ages"></table><p id="families"></p>
+<table id="households"></table>
+<small>Accounts use the model’s household classifications. Spending per person includes settled orders and ordinary wallet spending. The last row weights all residents equally. Differences in spending do not change the common entitlement.</small>
+<p id="spending"></p>
+<small>Population follows the 2024 UN medium projection at 2030, 2040 and 2050 with interpolation between anchors. Age shares are rounded.</small>
+</section>
 <section class="chart">
 <h2>All governorates in the model</h2>
 <small>National population is allocated using the 2024 census shares. Coverage tests the local cost of the basic order and usable services. Access remains unverified without local evidence.</small>
@@ -62,18 +73,28 @@ function draw(){
  const i=+month.value,list=data.months,r=list[i]
  el('date').textContent=new Date(2027,i,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'})
  el('prev').disabled=!i;el('next').disabled=i===list.length-1
- el('meta').textContent=fmt(r.people)+' residents · '+fmt(r.common_iqd)+' IQD each in domestic orders'
- el('work').textContent=fmt(r.paid_h/1e6,1)+' million paid hours · '+fmt(r.paid_fte/1e6,2)+' million FTE · '+fmt(r.exposed_fte/1e6,2)+' million FTE under protection'
+ el('meta').textContent=fmt(r.people)+' residents · '+fmt(r.base_iqd)+' IQD basic order + '+fmt(r.dividend_iqd)+' IQD cash dividend per person'
+ el('work').textContent=fmt(r.paid_h/1e6,1)+' million paid hours · '+fmt(r.paid_fte/1e6,2)+' million FTE · '+fmt(r.exposed_fte/1e6,2)+' million FTE under protection · '+fmt(r.net_hours_share*100,1)+'% net hours saved'
  const cols=['paid_fte','exposed_fte'],peak=Math.max(1,...cols.flatMap(c=>list.map(row=>row[c]))),x=j=>900*j/(list.length-1)
  el('scale').textContent='0 to '+fmt(peak/1e6,2)+' million FTE'
  document.querySelector('svg').innerHTML='<path d="M0 107H900 M0 3H900" stroke="#d5dbd6"/>'+cols.map((c,k)=>'<polyline fill="none" stroke="'+['#0c6e65','#a44517'][k]+'" stroke-width="2.6" points="'+list.map((a,j)=>x(j)+','+(107-104*a[c]/peak)).join(' ')+'"/>').join('')+'<path d="M'+x(i)+' 0v110" stroke="#172e35" stroke-width="2"/>'
- table('goods',[['Basic order',r.base_iqd],['Shared growth',r.growth_iqd],['Common order · IQD',r.common_iqd],['Lowest regional coverage',fmt(100*r.worst_coverage,2)+'%'],['Residents below minimum',r.short_people]])
+ table('goods',[['Basic order',r.base_iqd],['Net cash dividend',r.dividend_iqd],['Combined · IQD',r.common_iqd],['Lowest regional coverage',fmt(100*r.worst_coverage,2)+'%'],['Residents below minimum',r.short_people]])
  el('access').textContent='Physical access '+r.physical_access+'.'
- table('wallet',[['Public salaries',r.public_pay_m],['Private earnings',r.private_pay_m],['Full payroll',r.payroll_m],['Pensions',r.pensions_m],['Bridge due',r.due_m],['Bridge paid',r.paid_m],['Of which paid learning',r.training_paid_m],['Unpaid bridge',r.outstanding_m]],2)
- table('fx',[['Opening USD',r.opening_usd_m],['Foreign compensation',r.foreign_wage_usd_m],['Personal transfers',r.remittance_usd_m],['Offered for sale',r.requested_usd_m],['Actually sold',r.sold_usd_m],['Private balance',r.closing_usd_m]],2)
+ table('wallet',[['Public salaries',r.public_pay_m],['Private earnings',r.private_pay_m],['Full payroll',r.payroll_m],['Pensions',r.pensions_m],['Bridge due',r.due_m],['Bridge paid',r.paid_m],['Provider payments',r.training_cost_m],['Unpaid bridge',r.outstanding_m]],2)
+ table('fund',[['Opening reserve',r.opening_reserve_m],['Assessed',r.assessment_m],['Collected',r.contribution_m],['Uncollected',r.assessment_gap_m],['Claims paid',-r.paid_m],['Closing reserve',r.closing_reserve_m]],2)
+ table('surplus',[['Operating cash',r.free_operating_m],['Owner claims',-r.owner_due_m],['Other commitments',-r.return_deduction_m],['Unpaid senior claims',r.senior_unpaid_m],['Distributable cash',r.net_productive_m],['Resident share',fmt(100*r.dividend_rate,1)+'%'],['For next month',r.dividend_reserved_m],['Paid from prior surplus',r.dividend_m]],2)
+ table('fx',[['Opening USD',r.opening_usd_m],['Foreign compensation',r.foreign_wage_usd_m],['Personal transfers',r.remittance_usd_m],['Spent privately',r.spent_usd_m],['Offered for sale',r.requested_usd_m],['Actually sold',r.sold_usd_m],['Private balance',r.closing_usd_m]],2)
  el('rate').textContent=fmt(r.rate)+' IQD per USD. The reference run assumes no voluntary sale instructions. Only settled sales enter national reserves.'
  const tn=n=>n*r.rate/1e6
- table('cash',[['Basic orders',tn(r.basic_m)],['Care supplement',tn(r.care_m)],['Shared growth',tn(r.shared_m)],['Additional orders',tn(r.elective_m)],['Prior claims delivered',tn(r.catchup_m)],['Total new issue',tn(r.settled_orders_m)],['Opening wallets',tn(r.opening_wallet_m)],['Cash received',tn(r.other_income_m)],['Ordinary spending',-tn(r.ordinary_spent_m)],['Closing wallets',tn(r.closing_wallet_m)]],3)
+ table('cash',[['Basic orders',tn(r.basic_m)],['Care supplement',tn(r.care_m)],['Additional orders',tn(r.elective_m)],['Prior claims delivered',tn(r.catchup_m)],['Total new issue',tn(r.settled_orders_m)],['Opening wallets',tn(r.opening_wallet_m)],['Cash received',tn(r.other_income_m)],['Of which dividends',tn(r.dividend_m)],['Ordinary spending',-tn(r.ordinary_spent_m)],['Closing wallets',tn(r.closing_wallet_m)]],3)
+ table('ages',[['Age','Residents','IQD tn'],...[
+ ['0–14',r.children,r.child_common_m],['15–64',r.working_age,r.working_age_common_m],['65+',r.older,r.older_common_m],['All Iraq',r.people,r.common_m]
+ ].map(([label,n,v])=>[label,fmt(n),fmt(tn(v),3)])])
+ el('families').textContent=fmt(r.households_m,2)+' million households · '+fmt(r.mean_household_iqd)+' IQD per household on average.'
+ const groups=data.households[i],weight=k=>groups.reduce((sum,h)=>sum+h[1]*h[k],0)
+ const all=[...groups,['All Iraq',r.people,weight(2)/r.people,weight(3)/r.people]]
+ table('households',[['Households','People (m)','IQD each'],...all.map(([g,n,spent])=>[g.replace(' example',''),fmt(n/1e6,2),fmt(spent)])])
+ el('spending').textContent=fmt(weight(2)/1e12,3)+' trillion IQD spent nationwide, including '+fmt(weight(3)/1e12,3)+' trillion IQD from ordinary wallets.'
  const places=Object.entries(data.areas).sort((a,b)=>b[1][i][0]-a[1][i][0])
  table('places',[['Area','Residents','Coverage'],...places.map(([name,series])=>[name,fmt(series[i][0]),fmt(series[i][1]*100,1)+'%'+(series[i][2]?'':' *')]),['Iraq',fmt(r.people),r.financial_coverage?'Met':'Short']])
 }

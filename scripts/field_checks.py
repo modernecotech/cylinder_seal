@@ -5,21 +5,22 @@ from collections import Counter
 import json
 from pathlib import Path
 from render_readme import ROOT
-from iraq.life import default_terms, replay
+from iraq.life import default_terms, handover_terms, replay
 from iraq.life.access import local_checks
 from iraq.life.fieldwork import books
 from iraq.life.settlement import InputShortfall
 from iraq.life.trade import register
 
 
-def examine(initiatives, households):
+def examine(initiatives, households, *, handover=False):
+    factory = handover_terms if handover else default_terms
     rate = json.loads((ROOT / "national/inputs/anchors.json").read_bytes())["imf"]["iqd_per_usd"]
     _, evaluations = books(initiatives, register([]), rate)
-    result = dict(programmes=evaluations)
+    result = dict(scenario="Managed handover" if handover else "Basket first", programmes=evaluations)
     if not isinstance(households, list):
         raise ValueError("expected household observations")
     if households:
-        checks = local_checks(replay(**default_terms()), households)
+        checks = local_checks(replay(**factory()), households)
         result.update(
             sample_months=len(checks),
             offers=Counter(x["offer"] for x in checks),
@@ -28,14 +29,25 @@ def examine(initiatives, households):
             declined=Counter(k for x in checks for k in x["declined"]),
         )
     result["universal_access"] = "unverified"
-    terms = default_terms()
+    terms = factory()
     terms["policy"]["documented_orders"] = initiatives
     try:
         run = replay(**terms)
     except InputShortfall as exc:
         result["national_stop"] = str(exc)
     else:
-        result["orders"] = run["programme_field_collections"]
+        # Keep the new buyer, capacity and pilot references in private run files.
+        keys = (
+            "year",
+            "product",
+            "order_ref",
+            "eligible_bn",
+            "paid_units",
+            "collected_bn",
+            "repeat_collected_bn",
+            "new_collected_bn",
+        )
+        result["orders"] = [{k: row[k] for k in keys} for row in run["programme_field_collections"]]
         result["national_2050"] = {
             k: run["national"][-1][k] for k in ("exports_bn", "closing_fx_bn", "care_need_share")
         }
@@ -46,11 +58,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--initiatives", type=Path)
     parser.add_argument("--households", type=Path)
+    parser.add_argument(
+        "--handover",
+        action="store_true",
+        help="Use the national employer fund and dated population path",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
             examine(
-                *[json.loads(p.read_bytes()) if p else [] for p in (args.initiatives, args.households)]
+                *[json.loads(p.read_bytes()) if p else [] for p in (args.initiatives, args.households)],
+                handover=args.handover,
             ),
             indent=2,
         )

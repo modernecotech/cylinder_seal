@@ -16,8 +16,12 @@ FILES = (
 
 
 def national_rows(run):
-    for rows in zip(*(run["programme_" + k] for k in LEDGERS), strict=True):
-        yield {k: v for row in rows for k, v in row.items()}
+    funding = """free_operating_m owner_due_m renewal_reserve_m return_deduction_m
+        senior_unpaid_m net_productive_m dividend_rate dividend_reserved_m retained_release_m""".split()
+    for m, *rows in zip(
+        run["programme_monthly"], *(run["programme_" + k] for k in LEDGERS), strict=True
+    ):
+        yield {k: v for row in rows for k, v in row.items()} | {k: m[k] for k in funding}
 
 
 def december(run, year):
@@ -30,6 +34,17 @@ def reader(run):
         areas.setdefault(a["area"], []).append(
             [round(a["people"], 4), round(a["coverage"], 8), a["financial_coverage"]]
         )
+    households = [[] for _ in range(288)]
+    for s in run["programme_statements"]:
+        i = (s["year"] - 2027) * 12 + s["month"] - 1
+        households[i].append(
+            [
+                s["group"],
+                round(s["people"], 4),
+                round(s["spent_iqd"], 4),
+                round(s["ordinary_spent_iqd"], 4),
+            ]
+        )
     data = json.dumps(
         dict(
             months=[
@@ -37,6 +52,7 @@ def reader(run):
                 for row in national_rows(run)
             ],
             areas=areas,
+            households=households,
         ),
         allow_nan=False,
         separators=(",", ":"),

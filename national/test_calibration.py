@@ -19,6 +19,9 @@ def pilot():
     order = dict(
         order_ref="PO",
         lot_ref="line A",
+        facility="packaging line 1",
+        capacity_ref="certified 2045",
+        line_units=9000000,
         signed_year=2030,
         delivery_year=2045,
         requested_units=10000000,
@@ -179,15 +182,32 @@ class Evidence(unittest.TestCase):
         (row,) = r["programme_field_collections"]
         self.assertAlmostEqual(row["collected_bn"], sold[0]["sold_bn"])
 
+    def test_shared_capacity_cannot_be_relabelled(self):
+        orders = self.offer["contracts"]
+        orders.append(orders[0] | dict(order_ref="PO2", lot_ref="B2"))
+        with self.assertRaisesRegex(ValueError, "overbooked export line"):
+            self.evaluate()
+        orders[1]["line_units"] = 15000000
+        with self.assertRaisesRegex(ValueError, "inconsistent annual facility"):
+            self.evaluate()
+
     def test_customer_switch_and_expired_orders(self):
         orders = self.offer["contracts"]
-        orders.append(orders[0] | dict(order_ref="PO2", lot_ref="B2", delivery_year=2046))
+        orders.append(
+            orders[0]
+            | dict(order_ref="PO2", lot_ref="B2", capacity_ref="certified 2046", delivery_year=2046)
+        )
         book, _ = self.evaluate()
         product = self.offer["product"]
         first, _ = allocate(book, 2045, {product: dict(sold_bn=0.008, repeat_bn=0)}, {})
         flows = {product: dict(sold_bn=0.018, repeat_bn=0.016)}
         _, (row,) = allocate(book, 2046, flows, first)
         self.assertAlmostEqual(row["paid_units"], 4500000)
+        self.assertAlmostEqual(row["repeat_collected_bn"], 0.008)
+        self.assertAlmostEqual(row["new_collected_bn"], 0.010)
+        self.assertEqual(row["facility"], "packaging line 1")
+        self.assertEqual(row["repeat_receipt"], "R2")
+        self.assertEqual(row["rival_delivered"], 5)
         self.assertAlmostEqual(flows[product]["repeat_bn"], 0.008)
         allocate(book, 2046, flows, {(product, "unrelated"): 0.02})
         self.assertEqual(flows[product]["repeat_bn"], 0)

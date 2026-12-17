@@ -7,23 +7,23 @@ Iraq’s transition has to work for every resident. When production rises and pa
 
 **[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
 
-**What does the transition cost across Iraq?** The [national handover](national/HANDOVER.md) settles the full payroll and domestic provision for **48.67 million residents in 2027**, rising to **64.49 million in 2050**. The managed case pays **$1.465 trillion equivalent in IQD** over 24 years to protect lost private earnings. Payments peak at **$116.82 billion in 2038**. Public salary commitments remain on the public payroll.
+**How much of the transition can Iraqi producers fund?** The [national handover](national/HANDOVER.md) follows all residents, the full payroll and an employer insurance fund. In this scenario the fund collects **$1,806.73bn equivalent**, pays **$1,803.18bn** and holds **$3.54bn** at the end of 2050. Annual payments peak at **$116.02bn in 2038**. The simulation assumes employers can pool available cash across firms. The cost of protecting lost earnings persists through 2050.
 
-[Download the national timeline](docs/iraq-worker-transition.html) · [21 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [Every governorate in the model](docs/data/iraq-worker-regions.csv)
+[Download the national timeline](docs/iraq-worker-transition.html) · [25 national scenarios](docs/data/iraq-worker-cases.csv) · [Monthly accounts](docs/data/iraq-worker-monthly.csv) · [Annual costs and FX](docs/data/iraq-worker-annual.csv) · [All modelled governorates](docs/data/iraq-worker-regions.csv)
 
-| Year | Population, millions | Paid work, millions of full-time equivalents | Annual public and private payroll, $bn | Annual transition support, $bn | December common order, IQD per resident |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 2027 | 48.67 | 9.74 | 84.77 | 0.00 | 240,496 |
-| 2030 | 51.16 | 4.82 | 114.97 | 27.61 | 282,500 |
-| 2035 | 55.02 | 2.14 | 219.10 | 107.89 | 280,407 |
-| 2038 | 57.17 | 2.13 | 351.29 | 116.82 | 328,950 |
-| 2040 | 58.53 | 2.26 | 542.91 | 103.11 | 600,575 |
-| 2045 | 61.69 | 2.93 | 1,276.76 | 54.28 | 1,566,040 |
-| 2050 | 64.49 | 4.35 | 2,960.66 | 0.33 | 3,723,480 |
+| Year | Residents, millions | Paid work, million FTE | Employer contributions, $bn | Claims paid, $bn | Closing fund, $bn | Basic order, IQD each | Cash dividend, IQD each |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 48.85 | 9.74 | 0.00 | 0.00 | 0.00 | 240,496 | 3,455 |
+| 2030 | 51.94 | 4.77 | 29.53 | 28.21 | 2.34 | 284,606 | 0 |
+| 2035 | 57.08 | 2.22 | 104.99 | 104.73 | 8.72 | 280,875 | 6,729 |
+| 2038 | 60.17 | 2.23 | 116.35 | 116.02 | 9.67 | 280,266 | 37,876 |
+| 2040 | 62.22 | 2.37 | 111.97 | 112.19 | 9.35 | 279,175 | 86,205 |
+| 2045 | 67.08 | 3.01 | 87.65 | 88.23 | 7.32 | 267,454 | 234,127 |
+| 2050 | 71.93 | 4.36 | 41.79 | 42.70 | 3.54 | 251,691 | 558,876 |
 
-Paid work measures December hours converted to full-time equivalents. The model cannot count individual workers from these hours. Every resident has the same domestic order rule. In December 2050 the model delivers **245,830 IQD for the basic order** and **3,477,650 IQD from shared additional output**. The latter depends on exceptionally high domestic demand and a 97.1% net saving of work hours. Physical access remains unverified.
+Contributions and claims are annual IQD flows in model dollar equivalents. The remaining columns show December levels. A full-time equivalent (FTE) measures hours. The [population assumptions](national/HANDOVER.md#population-and-access) differ from the Basket first reference. Each resident receives the same basic order and the same variable dividend from the preceding month’s net operating cash. Optional family purchases and hours saved are separate. The minimum and the default bridge calculation exclude variable dividends.
 
-In the managed case, extra protection falls to zero from March 2050. Counting only the minimum and usable services leaves **$3.46bn equivalent due in December 2050 alone**. These are alternative national runs. The Basket first reference below retains its own spending and price path.
+**What remains at risk?** In the managed case, the financial minimum clears every month while public care covers **15.58% of modelled need in 2050**. Physical access remains unverified. The run with only documented new catalogue orders stops in January 2050, short **$726.48m in FX** for protected inputs. No verified customer contracts or personal payroll histories were supplied. These results depend on assumed export demand and employer liquidity.
 
 **How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
 

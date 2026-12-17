@@ -518,10 +518,20 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
         equal("resident cash paid once", n("resident_distribution_m"), due)
         deduction = 0
         if "worker_cash_m" in m:
-            deduction = (n("worker_bridge_m") + n("worker_rights_m") + n("personal_conversion_m")
+            deduction = (n("worker_contribution_m") + n("worker_fees_m")
+                         + n("worker_rights_m") + n("personal_conversion_m")
                          + n("renewal_reserve_m") + n("partnership_foreign_m") + float(m.get("bridge_draw_m", 0)))
             equal("committed cash before distributions", n("return_deduction_m"), deduction)
-        due = max(0, n("free_operating_m") - n("owner_due_m") - deduction) * rate
+        net = max(0, n("free_operating_m") - n("owner_due_m") - deduction)
+        if "worker_cash_m" in m:
+            equal("prior claims block", n("senior_unpaid_m"),
+                  n("worker_senior_m") + float(m.get("bridge_interest_arrears_m", 0)))
+            if n("senior_unpaid_m") > 1e-7:
+                net = 0
+            equal("net operating surplus", n("net_productive_m"), net)
+            equal("common return rate", n("dividend_rate"), rate)
+            equal("common return withheld", n("dividend_reserved_m"), net * rate)
+        due = net * rate
         if retained_payout or retained_payout is None:
             release = n("retained_release_m")
             if n("producer_available_m") > n("producer_open_m") + 1e-6:
@@ -544,6 +554,8 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
                 target = max(0, space - queue - arrears) if arrears < 1e-7 else 0
             else:
                 target = retained_payout * liquid
+            if float(m.get("senior_unpaid_m", 0)) > 1e-7:
+                target = 0
             equal("release target", n("release_target_m"), target)
             equal("retained release", release, min(room, target, liquid))
             due += release
@@ -2294,7 +2306,9 @@ def verify_wallets(result, rate):
     if "personal_conversion_m" in result["monthly"][0]:
         transfers.update({
             "prior worker rights": ("firms", "households", "worker_rights_m"),
-            "transition insurance": ("firms", "households", "worker_bridge_m"),
+            "transition assessment": ("firms", "transition fund", "worker_contribution_m"),
+            "transition insurance": ("transition fund", "households", "worker_bridge_m"),
+            "contract training": ("firms", "training providers", "worker_fees_m"),
             "personal FX conversion": ("firms", "households", "personal_conversion_m"),
             "personal FX acquired": ("external", "dealer FX", "personal_fx_sold_m"),
         })

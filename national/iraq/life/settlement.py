@@ -1707,10 +1707,19 @@ class Settlement:
                 # Free cash already reflects operating costs, imports, actual
                 # investment and loan service. Reserve unpaid replacement too.
                 renewal_gap = max(0, self.upkeep - other)
+                # Outstanding worker rights and late debt service suspend
+                # optional distributions, including releases from old cash.
+                r["senior_unpaid_m"] = r["worker_senior_m"] + r.get("bridge_interest_arrears_m", 0)
                 deduction = draw + partner_fx + protected_cash + renewal_gap
                 r.update(worker_cash_m=protected_cash, worker_liquidity_m=liquidity,
                          renewal_reserve_m=renewal_gap, return_deduction_m=deduction)
-            self.resident_due = self.resident_rate * max(0, free - self.pool.due - deduction)
+            distributable = max(0, free - self.pool.due - deduction)
+            if self.handover:
+                if r["senior_unpaid_m"] > 1e-7:
+                    distributable = 0
+                r.update(net_productive_m=distributable, dividend_rate=self.resident_rate,
+                         dividend_reserved_m=self.resident_rate * distributable)
+            self.resident_due = self.resident_rate * distributable
             # Reuse only opening retained cash still available after this
             # month's deficits, principal, payroll and contracted import cover.
             # This is a domestic liquidity provision. It cannot generate FX.
@@ -1738,6 +1747,8 @@ class Settlement:
                 target = max(0, spare - queue - self.unpaid) if self.unpaid < 1e-7 else 0
             else:
                 target = rule.retained_payout * liquid
+            if self.handover and r["senior_unpaid_m"] > 1e-7:
+                target = 0
             released = min(room, target, liquid)
             r.update(release_space_m=spare, release_queue_m=queue, release_target_m=target)
             r.update(producer_open_m=self.firm_cash, producer_reserve_m=reserve,

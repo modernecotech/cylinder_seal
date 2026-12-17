@@ -4,7 +4,7 @@ import unittest
 from math import fsum
 
 from iraq.life import handover_terms, replay
-from iraq.life.handover import LEDGERS, audit, bridge, exchange, production_share, validate
+from iraq.life.handover import LEDGERS, audit, bridge, exchange, production_share, validate, insurance
 from iraq.life.handover_report import december
 from model import table
 
@@ -13,6 +13,41 @@ def national_run(**changes):
     terms = handover_terms()
     terms["policy"]["handover"].update(changes)
     return replay(**terms)
+
+
+def entry(month, **change):
+    return (
+        dict(
+            month=month,
+            source="pay-" + month,
+            employer="P",
+            task="assembly",
+            hours=100,
+            earnings_iqd=700000,
+            choice="unchanged",
+            notice=None,
+            appeal="none",
+            provider=None,
+            completed=False,
+            foreign_wage_usd=0,
+            remittance_usd=0,
+            spent_usd=0,
+            sale_usd=0,
+            spent_iqd=0,
+        )
+        | change
+    )
+
+
+def linked(*months):
+    return dict(
+        resident_id="T",
+        group="Lower income",
+        area="Nineveh",
+        opening_iqd=0,
+        opening_usd=0,
+        months=list(months),
+    )
 
 
 class NationalHandover(unittest.TestCase):
@@ -38,7 +73,7 @@ class NationalHandover(unittest.TestCase):
             self.assertEqual({g["area"] for g in region}, areas)
             self.assertAlmostEqual(fsum(g["people"] for g in region), expected, places=5)
             self.assertTrue(all(g["common_iqd"] == r["common_iqd"] for g in region))
-            self.assertAlmostEqual(r["common_iqd"] * expected / 1.3e9, r["basic_m"] + r["shared_m"])
+            self.assertAlmostEqual(r["common_iqd"] * expected / 1.3e9, r["basic_m"] + r["dividend_m"])
             self.assertGreater(r["care_m"], 0)
             self.assertEqual(r["physical_access"], "unverified")
         self.assertGreater(december(self.scenario, 2027)["people"], 48e6)
@@ -54,25 +89,25 @@ class NationalHandover(unittest.TestCase):
             )
             self.assertGreaterEqual(s["paid_m"] + s["offset_m"] + 1e-6, s["loss_m"])
             self.assertAlmostEqual(p["transition_m"], s["paid_m"])
-            self.assertLessEqual(s["training_paid_m"], s["paid_m"] + 1e-6)
+            self.assertLessEqual(s["registered_paid_m"], s["paid_m"] + 1e-6)
             self.assertAlmostEqual(s["outstanding_m"], 0)
             self.assertLessEqual(m["worker_cash_m"], m["worker_liquidity_m"] + 1e-6)
             self.assertLessEqual(m["gain_dividend_paid_m"], m["resident_distribution_m"] + 1e-6)
         self.assertEqual(self.book["transition_support"][0]["due_m"], 0)
         self.assertGreater(max(r["exposed_fte"] for r in self.book["worker_roles"]), 3e6)
         self.assertGreater(fsum(m["worker_bridge_m"] for m in self.book["monthly"]), 1e6)
-        self.assertGreater(max(r["training_paid_m"] for r in self.book["transition_support"]), 0)
+        self.assertEqual(sum(r["training_cost_m"] for r in self.book["transition_support"]), 0)
 
     def test_growth_and_delivery_are_counted_once(self):
-        self.assertEqual(production_share([0, 20], [0.5, 0.5], 100, 100, 0)[2], 0)
-        self.assertEqual(production_share([10, 20], [0.5, 0.5], 100, 80, 80)[2], 0)
-        self.assertEqual(production_share([10, 20], [0.5, 0.5], 100, 80, 20), (20, 0.6, 12))
-        self.assertEqual(self.book["resident_provision"][0]["growth_iqd"], 0)
-        self.assertGreater(self.book["resident_provision"][-1]["growth_iqd"], 0)
+        self.assertEqual(production_share([0, 20], [0.5, 0.5], 100, 100, 0)[0], 0)
+        self.assertEqual(production_share([10, 20], [0.5, 0.5], 100, 80, 80)[1], 0)
+        self.assertEqual(production_share([10, 20], [0.5, 0.5], 100, 80, 20), (20, 0.6))
+        self.assertEqual(self.book["resident_provision"][0]["dividend_iqd"], 0)
+        self.assertGreater(self.book["resident_provision"][-1]["dividend_iqd"], 0)
         for p in self.book["resident_provision"]:
             self.assertAlmostEqual(
                 p["settled_orders_m"],
-                fsum(p[k + "_m"] for k in ("basic", "care", "shared", "elective", "catchup")),
+                fsum(p[k + "_m"] for k in ("basic", "care", "elective", "catchup")),
             )
             self.assertAlmostEqual(
                 p["opening_wallet_m"] + p["other_income_m"] - p["ordinary_spent_m"],
@@ -121,11 +156,25 @@ class NationalHandover(unittest.TestCase):
         self.assertEqual(exchange(30, 0, 10, 0.5, 1300, 0)["closing_usd"], 40)
         with self.assertRaises(ValueError):
             exchange(12, 0, 0, 0, 1300, elected=13)
-        run = national_run(fx_sales_m={"2027-02": 100}, initial_worker_rights_m=10)
+        person = linked(
+            entry("2027-01", foreign_wage_usd=100, remittance_usd=200),
+            entry("2027-02", sale_usd=200, spent_usd=75, spent_iqd=500000),
+        )
+        person["opening_usd"] = 25
+        run = national_run(register=[person], initial_worker_rights_m=10)
         first, second = run["programme_personal_fx"][:2]
         self.assertEqual(first["sold_usd_m"], 0)
-        self.assertAlmostEqual(second["closing_usd_m"], 696.3 / 6 - 100)
-        self.assertAlmostEqual(second["converted_iqd_m"], 130000)
+        self.assertAlmostEqual(second["closing_usd_m"], 696.3 / 6 - 250 / 1e6)
+        self.assertAlmostEqual(second["converted_iqd_m"], 0.26)
+        a, b = run["programme_linked_residents"]
+        self.assertEqual(a["closing_usd"], 325)
+        self.assertAlmostEqual(b["closing_usd"], 50)
+        self.assertAlmostEqual(b["closing_iqd"], 700000 * 2 + b["dividend_iqd"] + 260000 - 500000)
+        for s in run["programme_statements"]:
+            self.assertAlmostEqual(
+                s["linked_credit_iqd"] * s["people"],
+                260000 if s["year"] == 2027 and s["month"] == 2 and s["group"] == "Lower income" else 0,
+            )
         rights = run["programme_transition_support"]
         self.assertEqual(rights[0]["rights_outstanding_m"], 10)
         self.assertEqual(rights[1]["rights_paid_m"], 10)
@@ -161,20 +210,104 @@ class NationalHandover(unittest.TestCase):
         )
         self.assertAlmostEqual(records[-7]["short_people"], records[-7]["people"])
         self.assertGreater(records[-7]["missing_goods"], 0)
-        self.assertEqual(records[-7]["growth_iqd"], 0)
+        self.assertAlmostEqual(
+            records[-7]["dividend_m"], run["programme_monthly"][-8]["dividend_reserved_m"]
+        )
         self.assertGreater(run["programme_transition_support"][-7]["due_m"], 0)
 
     def test_convergence_is_conditional(self):
         self.assertEqual(bridge(100, 101, 100, 0.25), 99.75)
         self.assertEqual(bridge(100, 300, 100, 0.5), 0)
         self.assertEqual(bridge(100, 299, 100, 0.5), 0.5)
-        run = national_run(share_basis="minimum")
-        self.assertGreater(december(run, 2050)["due_m"], 0)
-        self.assertAlmostEqual(december(self.scenario, 2050)["due_m"], 0)
+        run = national_run(count_dividend=True)
+        end = december(self.scenario, 2050)
+        self.assertGreater(end["due_m"], 0)
+        self.assertLess(december(run, 2050)["due_m"], end["due_m"])
+
+    def test_dividend_is_lagged_cash_with_no_hours_multiplier(self):
+        last = 0
+        for m, p in zip(self.book["monthly"], self.book["resident_provision"], strict=True):
+            self.assertAlmostEqual(p["dividend_m"], last)
+            self.assertAlmostEqual(p["elective_m"], m["family_issue_m"])
+            self.assertAlmostEqual(p["dividend_m"] + p["basic_m"], p["common_m"])
+            last = m["dividend_rate"] * m["net_productive_m"]
+        m = self.book["monthly"][11]
+        self.assertEqual(m["net_hours_share"], 0)
+        self.assertGreater(m["dividend_paid_m"], 0)
+
+    def test_insurance_collection_and_insolvency(self):
+        self.assertEqual(insurance(self.rule, 10, 4, 9, 0)["outstanding_m"], 3)
+        r = national_run(collection_rate=0)
+        for m, s in zip(r["programme_monthly"], r["programme_transition_support"], strict=True):
+            self.assertEqual(s["paid_m"], 0)
+            if s["outstanding_m"]:
+                self.assertEqual(m["resident_due_m"], 0)
+        self.assertGreater(s["outstanding_m"], 0)
+
+    def test_worker_decision_provider_receipt_and_review(self):
+        person = linked(
+            entry("2027-12", notice="N"),
+            entry(
+                "2028-01",
+                choice="learning",
+                hours=0,
+                earnings_iqd=0,
+                appeal="filed",
+                provider="college",
+                completed=True,
+            ),
+            entry(
+                "2028-02",
+                choice="transferred",
+                employer="C",
+                task="maintenance",
+                appeal="upheld",
+                earnings_iqd=900000,
+            ),
+        )
+        provider = dict(provider="college", month="2028-01", places=1, cost_iqd=40000)
+        run = national_run(register=[person], providers=[provider])
+        a, b, c = run["programme_linked_residents"]
+        self.assertEqual(b["claim_ref"], a["notice"])
+        self.assertGreater(b["bridge_iqd"], 0)
+        self.assertAlmostEqual(b["closing_iqd"], a["closing_iqd"] + b["bridge_iqd"] + b["dividend_iqd"])
+        self.assertEqual(c["bridge_iqd"], 0)
+        s = run["programme_transition_support"][12]
+        self.assertEqual(s["completed"], 1)
+        self.assertAlmostEqual(s["registered_paid_m"], b["bridge_iqd"] / 1.3e9)
+        self.assertAlmostEqual(s["training_cost_m"], 40000 / 1.3e9)
+        with self.assertRaisesRegex(ValueError, "learning place"):
+            national_run(register=[person])
+        person["months"][0]["notice"] = None
+        with self.assertRaisesRegex(ValueError, "advance notice"):
+            national_run(register=[person], providers=[provider])
+
+    def test_holder_and_receipt_bounds(self):
+        for change in (
+            dict(sale_usd=1),
+            dict(spent_usd=1),
+            dict(foreign_wage_usd=6e6),
+            dict(spent_iqd=1e6),
+        ):
+            with self.subTest(change), self.assertRaises(ValueError):
+                national_run(register=[linked(entry("2027-01", **change))])
+        p = linked(entry("2027-01"))
+        with self.assertRaisesRegex(ValueError, "duplicate resident"):
+            national_run(register=[p, p])
+
+    def test_dated_denominators(self):
+        for y, pop in ((2030, 51937208), (2040, 62223211), (2050, 71928750)):
+            r = december(self.scenario, y)
+            self.assertAlmostEqual(r["people"], pop)
+            self.assertAlmostEqual(r["children"] + r["working_age"] + r["older"], pop)
+            self.assertAlmostEqual(r["mean_household_iqd"] * r["households_m"] / 1300, r["common_m"])
 
     def test_incomplete_population_payroll_and_double_counting_fail(self):
         for name, col in (
             ("transition_support", "paid_m"),
+            ("transition_support", "closing_reserve_m"),
+            ("transition_support", "contribution_m"),
+            ("resident_provision", "dividend_m"),
             ("personal_fx", "rate"),
             ("resident_provision", "people"),
             ("worker_roles", "payroll_m"),

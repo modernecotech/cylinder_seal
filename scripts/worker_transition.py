@@ -14,12 +14,18 @@ from iraq.life.settlement import InputShortfall
 def cases():
     for label, change in (
         ("Managed handover", {}),
-        ("Minimum only", dict(share_basis="minimum")),
-        ("Count all deliveries", dict(share_basis="all")),
+        ("Include dividend in taper", dict(count_dividend=True)),
+        ("Legacy birth path", dict(population="fall1")),
+        ("Census endpoint", dict(population="iraq2050")),
+        (
+            "Declining population stress",
+            dict(population="fall1", birthChange=-6, deathChange=5, migration=-300),
+        ),
+        ("Documented buyers only", dict(documented_orders=[])),
         ("Gradual installation", dict(task_profile="modest")),
         ("Extensive automation", dict(task_profile="extensive")),
-        ("No paid learning uptake", dict(training_uptake=0)),
-        ("Longer course", dict(training_months=18)),
+        ("No reserve", dict(reserve_cycles=0)),
+        ("Two reserve cycles", dict(reserve_cycles=2)),
         ("No voluntary transfers", dict(transfer_uptake=0)),
         ("Half taper", dict(taper=0.5)),
         ("Quarter taper", dict(taper=0.25)),
@@ -38,8 +44,9 @@ def cases():
             dict(local=dict(Anbar=dict(price=1, access=1, wait_days=30, agreed_days=7, quality=True))),
         ),
         ("Missed food order", dict(basket_stock={"2035-06": {"Food and eating at home": 0}})),
-        ("Half of receipts offered", dict(convert_share=0.5)),
-        ("All receipts offered", dict(convert_share=1)),
+        ("Half assessment collected", dict(collection_rate=0.5)),
+        ("No assessment collected", dict(collection_rate=0)),
+        ("80 percent wage replacement", dict(replacement_rate=0.8)),
         (
             "Higher prices nationwide",
             dict(local=dict(Iraq=dict(price=1.25, access=1, wait_days=3, agreed_days=7, quality=True))),
@@ -50,10 +57,12 @@ def cases():
         policy = terms["policy"]
         for k, v in change.items():
             target = (
-                policy["handover"]
+                terms
+                if k == "population"
+                else policy["handover"]
                 if k in policy["handover"]
                 else terms["changes"]
-                if k == "orders"
+                if k in ("orders", "birthChange", "deathChange", "migration")
                 else policy
             )
             target[k] = v
@@ -101,14 +110,21 @@ def scenario(pair):
         ),
         payroll_m=total("payroll_m"),
         support_m=total("paid_m"),
-        training_in_support_m=total("training_paid_m"),
+        contributions_m=total("contribution_m"),
+        closing_reserve_m=rows[-1]["closing_reserve_m"],
+        peak_unpaid_m=max(r["outstanding_m"] for r in rows),
+        training_cost_m=total("training_cost_m"),
+        training_completions=total("completed"),
+        linked_resident_months=total("linked_residents"),
+        dividend_paid_m=total("dividend_m"),
+        end_common_m=rows[-1]["common_m"],
         peak_protected_fte=max(r["exposed_fte"] for r in rows),
         last_due=period(claims[-1]) if claims else "",
         end_due_m=rows[-1]["due_m"],
         end_outstanding_m=rows[-1]["outstanding_m"],
         end_paid_fte=rows[-1]["paid_fte"],
         base_iqd=rows[-1]["base_iqd"],
-        growth_iqd=rows[-1]["growth_iqd"],
+        dividend_iqd=rows[-1]["dividend_iqd"],
         common_iqd=rows[-1]["common_iqd"],
         foreign_wages_m=total("foreign_wage_usd_m"),
         transfers_m=total("remittance_usd_m"),
@@ -125,7 +141,7 @@ def scenario(pair):
         block = [m for m in months if m["year"] == year]
         people = [r for r in rows if r["year"] == year]
         dec = people[-1]
-        fields = """whole_additional shared_delivery elective_delivery worker_payroll worker_bridge worker_rights personal_conversion process_saving price_pass
+        fields = """whole_additional dividend_paid net_productive dividend_reserved elective_delivery worker_payroll worker_bridge worker_rights personal_conversion process_saving price_pass
         net_gain gain_replacement gain_workers gain_public gain_common gain_dividend_paid gain_unassigned
         private_earnings seller_collected seller_inputs seller_fees seller_shortfall seller_net_fx export_payroll_exchange export_payroll_iqd seller_other_fx
         exports imports foreign_returns net_financing bridge_draw bridge_principal bridge_interest"""
@@ -138,8 +154,15 @@ def scenario(pair):
                 protected_fte=dec["exposed_fte"],
                 net_hours_share=block[0]["net_hours_share"],
                 basic_iqd=dec["base_iqd"],
-                growth_iqd=dec["growth_iqd"],
+                dividend_iqd=dec["dividend_iqd"],
                 common_iqd=dec["common_iqd"],
+                children=dec["children"],
+                working_age=dec["working_age"],
+                older=dec["older"],
+                households_m=dec["households_m"],
+                mean_household_iqd=dec["mean_household_iqd"],
+                opening_reserve_m=people[0]["opening_reserve_m"],
+                closing_reserve_m=dec["closing_reserve_m"],
                 unpaid_m=dec["outstanding_m"],
                 held_fx_m=dec["closing_usd_m"],
                 opening_fx_m=block[0]["opening_fx_m"],
@@ -152,7 +175,15 @@ def scenario(pair):
                         "saved_h",
                         "reassigned_h",
                         "public_pay_m",
-                        "training_paid_m",
+                        "training_cost_m",
+                        "completed",
+                        "contribution_m",
+                        "assessment_m",
+                        "due_m",
+                        "child_common_m",
+                        "working_age_common_m",
+                        "older_common_m",
+                        "common_m",
                         "foreign_wage_usd_m",
                         "remittance_usd_m",
                         "basic_m",

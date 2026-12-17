@@ -9,6 +9,7 @@ from math import fsum
 
 from inputs.transition import require
 from .catalogue import check
+from .register import Register
 
 LEDGERS = ("worker_roles", "resident_provision", "transition_support", "personal_fx")
 REGIONS = "regional_provision"
@@ -18,16 +19,18 @@ def terms():
     # WDI 2024 Iraq receipts. The broader series includes personal transfers.
     return dict(
         scope="Iraq",
-        share_basis="balanced",
+        count_dividend=False,
+        reserve_cycles=1,
+        collection_rate=1,
+        replacement_rate=1,
         taper=1,
-        training_months=6,
-        training_uptake=1,
+        register=[],
+        providers=[],
         transfer_uptake=1,
         transfer_receipts_m=631.8,
         total_receipts_m=696.3,
         fx_factor=1,
-        convert_share=0,
-        fx_sales_m={},
+        receipts_by_year={},
         initial_worker_rights_m=0,
         local={},
     )
@@ -38,18 +41,30 @@ def validate(rule):
         isinstance(rule, dict) and rule.keys() == terms().keys() and rule["scope"] == "Iraq",
         "transition requires whole-country terms",
     )
-    require(rule["share_basis"] in ("minimum", "balanced", "all"), "additional delivery rule")
-    for k in ("training_uptake", "transfer_uptake", "convert_share", "taper"):
+    require(type(rule["count_dividend"]) is bool, "dividend treatment")
+    for k in ("transfer_uptake", "collection_rate", "replacement_rate", "taper"):
         check(rule[k], k, 0, 1)
-    for k in ("fx_factor", "transfer_receipts_m", "total_receipts_m", "initial_worker_rights_m"):
+    for k in (
+        "fx_factor",
+        "transfer_receipts_m",
+        "total_receipts_m",
+        "initial_worker_rights_m",
+        "reserve_cycles",
+    ):
         check(rule[k], k)
     require(rule["total_receipts_m"] >= rule["transfer_receipts_m"], "overlapping foreign receipts")
-    check(rule["training_months"], "training months", 1, integer=True)
-    require(isinstance(rule["fx_sales_m"], dict), "voluntary sales")
-    calendar = {f"{y}-{m:02d}" for y in range(2027, 2051) for m in range(1, 13)}
-    for date, amount in rule["fx_sales_m"].items():
-        require(date in calendar, "election month")
-        check(amount, "elected FX")
+    require(isinstance(rule["receipts_by_year"], dict), "foreign income schedule")
+    for y, r in rule["receipts_by_year"].items():
+        require(
+            y in {str(i) for i in range(2027, 2051)}
+            and isinstance(r, dict)
+            and r.keys() == {"wages_m", "remittances_m", "source"},
+            "foreign income year",
+        )
+        require(isinstance(r["source"], str) and r["source"].strip(), "foreign income source")
+        check(r["wages_m"], "foreign wages")
+        check(r["remittances_m"], "personal transfers")
+    Register(rule)
     require(isinstance(rule["local"], dict), "access terms")
     for v in rule["local"].values():
         require(
@@ -65,11 +80,11 @@ def validate(rule):
 
 
 def production_share(deliveries, mix, gross, saved, support):
-    """Value of whole additional baskets attributed to net time released."""
+    """Separate delivery and time diagnostics. Neither sets a dividend."""
     whole = min(q / share for q, share in zip(deliveries, mix, strict=True) if share > 0)
     require(0 <= saved <= gross + 1e-5 and support >= 0 and whole >= 0, "invalid productive share")
     released = max(0, saved - support) / gross if gross else 0
-    return whole, released, whole * released
+    return whole, released
 
 
 def bridge(loss, common, reference, taper):
@@ -97,16 +112,57 @@ def exchange(opening, foreign_wage, remittance, share, rate, filled=1, *, electe
     )
 
 
-def national_exchange(rule, date, opening, rate, available):
-    """Aggregate personal ledger. Keep unsold private FX outside national reserves."""
+def national_exchange(rule, year, opening, rate, available, instructions):
+    """Only identified orders can sell FX. Unattributed receipts stay private."""
     factor = rule["fx_factor"] / 12
-    transfers = rule["transfer_receipts_m"] * factor
-    wages = (rule["total_receipts_m"] - rule["transfer_receipts_m"]) * factor
-    args = (opening, wages, transfers, rule["convert_share"], rate)
-    election = rule["fx_sales_m"].get(date)
-    order = exchange(*args, elected=election)["requested_usd"]
-    fx = exchange(*args, min(1, available / order) if order else 1, elected=election)
+    dated = rule["receipts_by_year"].get(str(year))
+    transfers = (dated["remittances_m"] if dated else rule["transfer_receipts_m"]) * factor
+    wages = (
+        dated["wages_m"] if dated else rule["total_receipts_m"] - rule["transfer_receipts_m"]
+    ) * factor
+    require(
+        instructions["foreign_wage"] <= wages + 1e-12
+        and instructions["remittance"] <= transfers + 1e-12,
+        "identified receipts exceed national totals",
+    )
+    order = instructions["sale"]
+    spent = instructions["spent"]
+    fx = exchange(
+        opening,
+        wages,
+        transfers,
+        0,
+        rate,
+        min(1, max(0, available) / order) if order else 1,
+        elected=order,
+    )
+    fx["closing_usd"] -= spent
+    require(fx["closing_usd"] >= -1e-9, "overdrawn private FX")
+    fx.update(
+        spent_usd=spent,
+        linked_wages_usd=instructions["foreign_wage"],
+        linked_transfers_usd=instructions["remittance"],
+    )
     return {k if k == "rate" else k + "_m": v for k, v in fx.items()}
+
+
+def insurance(rule, opening, prior_claim, due, available):
+    """An employer mutual. Uncollected assessments are recalculated from net needs."""
+    target = due * rule["reserve_cycles"]
+    assessment = max(0, prior_claim + due + target - opening)
+    collected = min(available, assessment * rule["collection_rate"])
+    paid = min(opening + collected, prior_claim + due)
+    return dict(
+        opening_reserve_m=opening,
+        target_reserve_m=target,
+        assessment_m=assessment,
+        contribution_m=collected,
+        assessment_gap_m=assessment - collected,
+        paid_m=paid,
+        prior_paid_m=min(prior_claim, paid),
+        closing_reserve_m=opening + collected - paid,
+        outstanding_m=prior_claim + due - paid,
+    )
 
 
 class Handover:
@@ -116,7 +172,9 @@ class Handover:
         self.usd = self.owed = self.prior_gain = 0
         self.rights = rule["initial_worker_rights_m"]
         self.exposed = self.lost_pay = 0
-        self.students = []
+        self.reserve = self.prior_dividend = 0
+        self.register = Register(rule)
+        self.usd = self.register.opening_m
         self.previous = None
 
     def workforce(self, book, row, ident, earned, jobs):
@@ -147,14 +205,10 @@ class Handover:
             if opening:
                 remaining = (opening - returned) / opening
                 self.lost_pay *= remaining
-                self.students = [v * remaining for v in self.students]
             if released:
                 lost = released * prior["private_pay_m"] / prior["private_paid_fte"] / prior["price"]
         self.exposed += released - returned
         self.lost_pay += lost
-        self.students.append(released * self.rule["training_uptake"])
-        if len(self.students) > self.rule["training_months"]:
-            self.students.pop(0)
         public_retained = max(0, book.offers - private - public)
         result = ident | dict(
             conventional_fte=book.offers,
@@ -176,7 +230,6 @@ class Handover:
             opening_exposed_fte=opening,
             released_fte=released,
             returning_fte=returned,
-            learning_fte=fsum(self.students),
             exposed_fte=self.exposed,
             new_lost_real_m=lost,
             insured_real_m=self.lost_pay,
@@ -198,19 +251,19 @@ class Handover:
         n = book.people
         prod = book.production
         price = row["retail_price"]
-        matched, released, growth = production_share(
+        matched, released = production_share(
             book.issuer.additional_batch, book.issuer.basic, prod.gross, prod.saved, prod.support
         )
-        shared = {"minimum": 0, "balanced": growth, "all": row["family_issue_m"]}[
-            self.rule["share_basis"]
-        ]
-        elective = row["family_issue_m"] - shared
+        shared = self.prior_dividend
+        elective = row["family_issue_m"]
         row.update(
             whole_additional_m=matched,
             net_hours_share=released,
-            shared_delivery_m=shared,
+            dividend_paid_m=shared,
             elective_delivery_m=elective,
         )
+        demo = book.data.p["national"]["cohorts"][ident["year"]]
+        children, working, older = demo["ages"]
         # Remove only the separate, eligible care supplement.
         care = (
             fsum(
@@ -222,7 +275,7 @@ class Handover:
         )
         basic = row["current_issue_m"] - care
         base = basic * unit / n
-        growth_iqd = shared * unit / n
+        dividend_iqd = shared * unit / n
         direct = fsum(s["people"] * s["direct_iqd"] for s in statements) / n
         need = (
             fsum(s["people"] * (s["required_iqd"] / price - s["care_cost_iqd"]) for s in statements) / n
@@ -245,7 +298,8 @@ class Handover:
             cost = (need + direct) * quote
             benefit = base + access * quote
             short = max(0, cost - benefit)
-            real = (benefit + growth_iqd) / quote
+            # The insured benchmark excludes variable cash unless explicitly tested.
+            real = (benefit + dividend_iqd * self.rule["count_dividend"]) / quote
             # Compare to the real provision in force before hours were lost.
             reference = self.reference.get(name, real)
             improvement += share * max(0, real - reference) * quote
@@ -260,8 +314,8 @@ class Handover:
                     local_price=quote,
                     need_iqd=cost,
                     base_iqd=base,
-                    growth_iqd=growth_iqd,
-                    common_iqd=base + growth_iqd,
+                    dividend_iqd=dividend_iqd,
+                    common_iqd=base + dividend_iqd,
                     service_real_iqd=access,
                     coverage=min(1, benefit / cost),
                     gap_iqd=short,
@@ -277,11 +331,21 @@ class Handover:
             )
         return ident | dict(
             base_iqd=base,
-            growth_iqd=growth_iqd,
-            common_iqd=base + growth_iqd,
+            dividend_iqd=dividend_iqd,
+            common_iqd=base + dividend_iqd,
             basic_m=basic,
             care_m=care,
-            shared_m=shared,
+            dividend_m=shared,
+            common_m=basic + shared,
+            children=children,
+            working_age=working,
+            older=older,
+            households_m=demo["households_m"],
+            mean_household_iqd=(basic + shared) * book.data.fx / demo["households_m"],
+            child_common_m=(basic + shared) * children / n,
+            working_age_common_m=(basic + shared) * working / n,
+            older_common_m=(basic + shared) * older / n,
+            net_hours_share=released,
             elective_m=elective,
             catchup_m=row["claim_issue_m"],
             settled_orders_m=row["issued_m"],
@@ -316,21 +380,29 @@ class Handover:
         loss = self.lost_pay * p["national_price"]
         offset = p["improvement_iqd"] * self.exposed / unit
         gap = p["basic_gap_m"] * self.exposed / book.people
-        due = min(loss, max(gap, bridge(loss, offset, 0, self.rule["taper"])))
-        rights = min(capacity, self.rights)
-        paid = min(capacity - rights, self.owed + due)
-        account = national_exchange(
-            self.rule, f"{year}-{month:02d}", self.usd, rate, capacity - rights - paid
+        date = f"{year}-{month:02d}"
+        for s, (_, wage) in zip(statements, book.residents.rates, strict=True):
+            s["private_pay_iqd"] = earned * wage * unit / s["people"]
+        linked = self.register.prepare(
+            date, work, p, self.regions[-len(book.data.areas) :], statements, rate
         )
+        insured = min(
+            loss, max(gap, bridge(loss * self.rule["replacement_rate"], offset, 0, self.rule["taper"]))
+        )
+        # Replace the corresponding portion of the estimate, never add it twice.
+        due = insured * (1 - linked["loss_m"] / loss if loss else 1) + linked["due_m"]
+        rights = min(capacity, self.rights)
+        fund = insurance(self.rule, self.reserve, self.owed, due, capacity - rights)
+        paid = fund["paid_m"]
+        self.reserve = fund["closing_reserve_m"]
+        free = capacity - rights - fund["contribution_m"]
+        fees = linked["fees_m"]
+        require(fees <= free, "training contract lacks employer funds")
+        account = national_exchange(self.rule, year, self.usd, rate, free - fees, linked)
         converted = account["sold_usd_m"]
         self.fx.append(ident | account)
         self.usd = account["closing_usd_m"]
-        # Learning is a use of the existing payment, not another payroll.
-        training = (
-            min(due, max(0, paid - self.owed)) * work["learning_fte"] / self.exposed
-            if self.exposed
-            else 0
-        )
+        credits, traced = self.register.close(fund, due, self.owed, account, rate)
         self.support.append(
             ident
             | dict(
@@ -342,19 +414,25 @@ class Handover:
                 floor_gap_m=gap,
                 opening_claim_m=self.owed,
                 due_m=due,
-                paid_m=paid,
-                training_paid_m=training,
-                outstanding_m=self.owed + due - paid,
+                **fund,
+                estimated_due_m=insured,
+                registered_loss_m=linked["loss_m"],
+                registered_due_m=linked["due_m"],
+                registered_paid_m=traced,
+                linked_residents=linked["count"],
+                learning_places=linked["places"],
+                completed=linked["completed"],
+                training_cost_m=fees,
                 available_m=capacity,
                 taper=self.rule["taper"],
             )
         )
         self.rights -= rights
         self.owed = self.owed + due - paid
-        # Use the national wage distribution for employer claims. Personal FX
-        # is allocated by existing household population shares when disaggregating.
-        for h, s, (population, wage) in zip(groups, statements, book.residents.rates, strict=True):
-            amount = (rights + paid) * wage + converted * population
+        # Only the unlinked insurance estimate follows the private payroll.
+        for h, s, (_, wage) in zip(groups, statements, book.residents.rates, strict=True):
+            amount = (rights + paid - traced) * wage + credits[h["group"]]
+            s["linked_credit_iqd"] = credits[h["group"]] * unit / h["people"]
             h["received_m"] += amount
             h["balance_m"] += amount
             s["other_income_iqd"] += amount * unit / h["people"]
@@ -363,6 +441,7 @@ class Handover:
         def total(k):
             return fsum(s[k + "_iqd"] * s["people"] for s in statements) / unit
 
+        self.register.check_balances(statements)
         p.update(
             opening_wallet_m=total("opening"),
             other_income_m=total("other_income"),
@@ -374,7 +453,9 @@ class Handover:
         )
         self.provision.append(p)
         post("prior worker rights", "firms", "households", rights)
-        post("transition insurance", "firms", "households", paid)
+        post("transition assessment", "firms", "transition fund", fund["contribution_m"])
+        post("transition insurance", "transition fund", "households", paid)
+        post("contract training", "firms", "training providers", fees)
         post("personal FX conversion", "firms", "households", converted)
         post("personal FX acquired", "external", "dealer FX", converted)
         row.update(
@@ -382,11 +463,14 @@ class Handover:
             personal_conversion_m=converted,
             worker_rights_m=rights,
             worker_bridge_m=paid,
+            worker_contribution_m=fund["contribution_m"],
+            worker_fees_m=fees,
+            worker_senior_m=self.owed + self.rights + work["private_pay_gap_m"],
             worker_claim_m=self.owed,
             worker_payroll_m=work["payroll_m"],
             gain_dividend_paid_m=self.prior_gain,
         )
-        return rights + paid + converted
+        return rights + fund["contribution_m"] + fees + converted
 
     def gains(self, row, production, price, dividend, settled, earned, net_export, rate):
         # Attribute only delivered processing savings. The ten per cent
@@ -408,7 +492,7 @@ class Handover:
             price_pass_m=rebate,
             net_gain_m=gain,
             gain_replacement_m=match(row["renewal_reserve_m"]),
-            gain_workers_m=match(row["worker_bridge_m"]),
+            gain_workers_m=match(row["worker_contribution_m"]),
             gain_common_m=match(min(dividend, remaining * rate)),
             gain_public_m=match(row["partnership_local_m"]),
             gain_unassigned_m=remaining,
@@ -417,6 +501,7 @@ class Handover:
             seller_other_fx_m=max(0, net_export - earned),
         )
         self.prior_gain = row["gain_common_m"]
+        self.prior_dividend = dividend
 
 
 def audit(result, rule, rate):
@@ -449,7 +534,10 @@ def audit(result, rule, rate):
         equal("short units", line["short_units"], max(0, line["required_units"] - line["local_units"]))
         goods[key] = line
     require(len(goods) == len(result["statements"]) * len(LINES), "missing basic order")
-    prior_gain = prior_usd = prior_claim = prior_exposed = prior_loss = 0
+    prior_dividend = reserve = 0
+    register = Register(rule)
+    prior_usd = register.opening_m
+    prior_gain = prior_claim = prior_exposed = prior_loss = 0
     rights = rule["initial_worker_rights_m"]
     unit = 1e6 * rate
     for j, (m, w, p, s, f) in enumerate(zip(monthly, *(result[k] for k in LEDGERS), strict=True)):
@@ -474,20 +562,20 @@ def audit(result, rule, rate):
                 p["base_iqd"],
                 paid * (1 - care / h["entitlement_iqd"]) if h["entitlement_iqd"] else 0,
             )
-            equal("same additional order", h["family_iqd"], (p["shared_m"] + p["elective_m"]) * unit / n)
+            equal("same additional order", h["family_iqd"], p["elective_m"] * unit / n)
             for k in LINES:
                 line = goods.get((*key, group, k))
                 require(line is not None, "missing basic order")
                 equal("all orders", line["people"], h["people"])
                 missing += int(line["short_units"] > 1e-6)
         equal("current orders", p["basic_m"] + p["care_m"], m["current_issue_m"])
-        equal("additional orders", p["shared_m"] + p["elective_m"], m["family_issue_m"])
+        equal("additional orders", p["elective_m"], m["family_issue_m"])
         equal("prior orders", p["catchup_m"], m["claim_issue_m"])
         equal("all issued", p["settled_orders_m"], total("issued"))
         equal("issue booked once", p["settled_orders_m"], m["issued_m"])
-        equal("universal order", p["common_iqd"], p["base_iqd"] + p["growth_iqd"])
-        equal("per capita growth", p["growth_iqd"] * n / unit, p["shared_m"])
-        equal("total universal order", p["common_iqd"] * n / unit, p["basic_m"] + p["shared_m"])
+        equal("universal order", p["common_iqd"], p["base_iqd"] + p["dividend_iqd"])
+        equal("per capita growth", p["dividend_iqd"] * n / unit, p["dividend_m"])
+        equal("total universal order", p["common_iqd"] * n / unit, p["basic_m"] + p["dividend_m"])
         equal(
             "national wallet",
             p["closing_wallet_m"] + p["ordinary_spent_m"],
@@ -509,7 +597,7 @@ def audit(result, rule, rate):
         )
         require(
             min(
-                m["worker_bridge_m"] - m["gain_workers_m"],
+                m["worker_contribution_m"] - m["gain_workers_m"],
                 m["partnership_local_m"] - m["gain_public_m"],
                 m["resident_due_m"] - m["retained_release_m"] - prior_gain,
                 m["process_saving_m"] - m["price_pass_m"] - m["net_gain_m"],
@@ -523,12 +611,20 @@ def audit(result, rule, rate):
             m["net_hours_share"],
             max(0, w["saved_h"] - w["operation_h"]) / w["work_h"] if w["work_h"] else 0,
         )
-        expected = {
-            "minimum": 0,
-            "balanced": m["whole_additional_m"] * m["net_hours_share"],
-            "all": m["family_issue_m"],
-        }
-        equal("growth rule", p["shared_m"], expected[rule["share_basis"]])
+        equal("cash from prior surplus", p["dividend_m"], prior_dividend)
+        equal("dividend payment", m["dividend_paid_m"], prior_dividend)
+        require(prior_dividend <= m["resident_distribution_m"] + 1e-6, "unpaid common dividend")
+        prior_dividend = m["resident_due_m"] - m["retained_release_m"]
+        equal("surplus reserve", prior_dividend, m["dividend_reserved_m"])
+        equal("productive return", prior_dividend, m["net_productive_m"] * m["dividend_rate"])
+        equal("whole population by age", n, p["children"] + p["working_age"] + p["older"])
+        equal("total common provision", p["common_m"], p["basic_m"] + p["dividend_m"])
+        equal(
+            "age accounts",
+            p["common_m"],
+            p["child_common_m"] + p["working_age_common_m"] + p["older_common_m"],
+        )
+        equal("household accounts", p["common_m"] * rate, p["households_m"] * p["mean_household_iqd"])
         require(-1e-6 <= m["whole_additional_m"] <= m["family_issue_m"] + 1e-6, "unmatched orders")
         regional = areas_by_month[key]
         require(regional.keys() == areas.keys(), "missing governorate")
@@ -577,7 +673,7 @@ def audit(result, rule, rate):
         retained = 1 - w["returning_fte"] / prior_exposed if prior_exposed else 0
         equal("insured earnings", w["insured_real_m"], prior_loss * retained + w["new_lost_real_m"])
         prior_exposed, prior_loss = w["exposed_fte"], w["insured_real_m"]
-        require(0 <= w["learning_fte"] <= w["exposed_fte"] + 1e-6, "training outside lost hours")
+
         equal(
             "private hours before release",
             w["prior_paid_fte"],
@@ -593,18 +689,40 @@ def audit(result, rule, rate):
         equal("national offset", s["offset_m"], prior_exposed * p["improvement_iqd"] / unit)
         equal("national floor", s["floor_gap_m"], prior_exposed * p["basic_gap_m"] / n)
         equal("indexed loss", s["loss_m"], prior_loss * m["retail_price"])
-        equal(
-            "taper",
-            s["due_m"],
-            min(s["loss_m"], max(s["floor_gap_m"], s["loss_m"] - rule["taper"] * s["offset_m"])),
+        equal("all private earnings", total("private_pay"), w["private_pay_m"])
+        linked = register.prepare(
+            "%d-%02d" % key, w, p, list(regional.values()), list(groups.values()), rate
         )
+        for k, field in (
+            ("count", "linked_residents"),
+            ("loss_m", "registered_loss_m"),
+            ("due_m", "registered_due_m"),
+            ("places", "learning_places"),
+            ("completed", "completed"),
+            ("fees_m", "training_cost_m"),
+        ):
+            equal("linked " + field, s[field], linked[k])
+        estimate = min(
+            s["loss_m"],
+            max(
+                s["floor_gap_m"], s["loss_m"] * rule["replacement_rate"] - rule["taper"] * s["offset_m"]
+            ),
+        )
+        equal("insurance estimate", s["estimated_due_m"], estimate)
+        unlinked = (1 - linked["loss_m"] / s["loss_m"]) if s["loss_m"] else 1
+        equal("taper", s["due_m"], estimate * unlinked + linked["due_m"])
         equal("available employer cash", s["available_m"], m["worker_liquidity_m"])
         equal("prior rights priority", s["rights_paid_m"], min(rights, s["available_m"]))
+        free = s["available_m"] - s["rights_paid_m"]
+        fund = insurance(rule, reserve, prior_claim, s["due_m"], free)
+        for k, v in fund.items():
+            equal("fund " + k, s[k], v)
         equal(
-            "protection priority",
-            s["paid_m"],
-            min(prior_claim + s["due_m"], s["available_m"] - s["rights_paid_m"]),
+            "reserve reconciliation", reserve + s["contribution_m"], s["closing_reserve_m"] + s["paid_m"]
         )
+        equal("employer collection", m["worker_contribution_m"], s["contribution_m"])
+        equal("training provider", m["worker_fees_m"], s["training_cost_m"])
+        reserve = s["closing_reserve_m"]
         equal("prior support", s["opening_claim_m"], prior_claim)
         equal("paid protection", p["transition_m"], m["worker_bridge_m"])
         equal("carried support", prior_claim + s["due_m"], s["paid_m"] + s["outstanding_m"])
@@ -613,17 +731,27 @@ def audit(result, rule, rate):
         equal("rights posting", m["worker_rights_m"], s["rights_paid_m"])
         equal("worker payment", s["paid_m"], m["worker_bridge_m"])
         equal("carried worker debt", s["outstanding_m"], m["worker_claim_m"])
-        prior_claim, rights = s["outstanding_m"], s["rights_outstanding_m"]
-        equal("funded transfers", m["worker_cash_m"], s["paid_m"] + s["rights_paid_m"] + f["sold_usd_m"])
-        require(
-            m["worker_cash_m"] <= m["worker_liquidity_m"] + 1e-6
-            and -1e-6 <= s["training_paid_m"] <= s["paid_m"] + 1e-6,
-            "unfunded protection",
+        equal(
+            "senior obligations",
+            m["worker_senior_m"],
+            s["outstanding_m"] + s["rights_outstanding_m"] + w["private_pay_gap_m"],
         )
+        equal(
+            "funded transfers",
+            m["worker_cash_m"],
+            s["contribution_m"] + s["rights_paid_m"] + f["sold_usd_m"] + s["training_cost_m"],
+        )
+        require(m["worker_cash_m"] <= m["worker_liquidity_m"] + 1e-6, "unfunded protection")
         equal("prior private FX", f["opening_usd_m"], prior_usd)
         expected = national_exchange(
-            rule, "%d-%02d" % key, prior_usd, rate, s["available_m"] - s["paid_m"] - s["rights_paid_m"]
+            rule, key[0], prior_usd, rate, free - s["contribution_m"] - s["training_cost_m"], linked
         )
+        credits, traced = register.close(fund, s["due_m"], prior_claim, expected, rate)
+        register.check_balances(groups.values())
+        equal("individual benefits", s["registered_paid_m"], traced)
+        for name, h in groups.items():
+            equal("linked household credit", h["linked_credit_iqd"] * h["people"], credits[name] * unit)
+        prior_claim, rights = s["outstanding_m"], s["rights_outstanding_m"]
         for k, v in expected.items():
             equal("private FX " + k, f[k], v)
         prior_usd = f["closing_usd_m"]
@@ -641,3 +769,6 @@ def audit(result, rule, rate):
         equal(
             "export payroll conversion", m["export_payroll_iqd_m"], m["export_payroll_exchange_m"] * rate
         )
+    require(
+        register.history == result.get("linked_residents", []), "individual accounts do not reconcile"
+    )

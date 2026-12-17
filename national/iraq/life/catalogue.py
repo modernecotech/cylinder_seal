@@ -89,8 +89,30 @@ def counts(p, t):
     )
 
 
+# WPP 2024 medium, million people, under-15 and 65+ shares. The separate
+# Iraq census sensitivity changes only the final total. See HANDOVER.md.
+PROJECTIONS = {"wpp2024": 71.928750, "iraq2050": 73.77}
+
+
+def projection(p, t, age_shares=(0, 0)):
+    anchors = (
+        (0, OPEN.pop, *age_shares),
+        (4, 51.937208, .329, .040),
+        (14, 62.223211, .301, .057),
+        (24, PROJECTIONS[p.projection], .274, .074),
+    )
+    for start, end in zip(anchors, anchors[1:]):
+        # Construction can look beyond 2050. Extend the last slope for planning only.
+        if start[0] <= t <= end[0] or (t > N and end[0] == N):
+            fraction = (t - start[0]) / (end[0] - start[0])
+            return tuple(mix(a, b, fraction) for a, b in zip(start[1:], end[1:], strict=True))
+    raise ValueError("Year outside dated projections")
+
+
 def population(p, t):
     """People in millions. 2024 counts are proxies at the synthetic 2026 opening."""
+    if getattr(p, "projection", None):
+        return projection(p, t)[0]
     if not p.flow:
         return OPEN.pop * (p.pop / OPEN.pop) ** (t / N)
     pop = OPEN.pop
@@ -126,6 +148,12 @@ def cohorts(p, opening_ages):
     path = {}
     for t in range(1, N + 1):
         row = residents(p, t)
+        if getattr(p, "projection", None):
+            fractions = tuple(opening_ages[i] / sum(opening_ages) for i in (0, 2))
+            pop, child, older = projection(p, t, fractions)
+            actual = [pop * 1e6 * v for v in (child, 1 - child - older, older)]
+            path[row["year"]] = row | dict(ages=actual, residual=sum(actual) - pop * 1e6)
+            continue
         base = sum(ages)
         young, working, old = ages
         ages = [young - young / 15, working + young / 15 - working / 50, old + working / 50]

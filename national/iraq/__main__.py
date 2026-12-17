@@ -37,7 +37,7 @@ def main(args=None):
         help="start with physical provision and Iraqi service equipment or supplied terms, test credit and scheduling, and reject missed baskets or unpaid bills",
     )
     parser.add_argument(
-        "--population", choices=life.PATHS, help="population and household path for --economy"
+        "--population", choices=(*life.PATHS, "wpp2024", "iraq2050"), help="population and household path for --economy"
     )
     parser.add_argument(
         "--programme-study",
