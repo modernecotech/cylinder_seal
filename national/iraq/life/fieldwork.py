@@ -1,0 +1,201 @@
+"""Admit documented customer orders in a separate, conservative national replay.
+
+All money is in 2024 USD except local_iqd. Source references must be checked
+outside the simulator. Never infer a buyer from the size of an audience.
+"""
+
+from collections import defaultdict
+from math import fsum
+
+from inputs.transition import require
+from .catalogue import check
+from .markets import identity
+
+
+def record(row, fields):
+    require(isinstance(row, dict) and row.keys() == set(fields.split()), f"expected {fields}")
+
+
+def unique(seen, value):
+    key = identity(value)
+    require(key not in seen, "duplicate source or claim")
+    seen.add(key)
+
+
+def quantity(row, key):
+    return check(row[key], key, 0)
+
+
+def books(initiatives, products, iqd_per_usd):
+    """One buyer/product attribution, one use of each reserved production lot."""
+    require(isinstance(initiatives, list), "expected a list of field programmes")
+    sources, buyers, results = set(), set(), []
+    contracts = defaultdict(list)
+    for project in initiatives:
+        record(
+            project,
+            """reference review_year channel objective outcome local_iqd foreign_usd
+                            reached aware trusted qualified offers""",
+        )
+        unique(sources, project["reference"])
+        cutoff = check(project["review_year"], "review year", 1, 2050, integer=True)
+        for key in ("channel", "objective", "outcome"):
+            identity(project[key])
+        funnel = [
+            check(project[k], k, integer=True) for k in ("reached", "aware", "trusted", "qualified")
+        ]
+        require(funnel == sorted(funnel, reverse=True), "inconsistent lead counts")
+        require(isinstance(project["offers"], list), "missing offer records")
+        programme_cost = quantity(project, "local_iqd") / iqd_per_usd + quantity(project, "foreign_usd")
+        receipts = repeat = incremental = costs = 0
+        leads, candidates = set(), []
+        for offer in project["offers"]:
+            record(
+                offer,
+                """buyer supplier destination product unit price rival_delivered unit_local unit_imports
+                           unit_service unit_freight unit_insurance duty delay_days daily_carry
+                           market_file cleared trial repeat comparison_ref comparison_usd contracts""",
+            )
+            product = offer["product"]
+            require(isinstance(product, str) and product in products, "unknown field product")
+            for key in ("supplier", "destination", "unit"):
+                identity(offer[key])
+            unique(sources, offer["market_file"])
+            unique(sources, offer["comparison_ref"])
+            require(type(offer["cleared"]) is bool, "market access decision missing")
+            buyer = identity(offer["buyer"])
+            leads.add(buyer)
+            require((buyer, product) not in buyers, "buyer already attributed")
+            buyers.add((buyer, product))
+            price = quantity(offer, "price")
+            item = products[product]
+            require(price > 0 and quantity(offer, "rival_delivered") > 0, "invalid quote")
+            if item.get("unit_price"):
+                require(
+                    price == item["unit_price"] and offer["unit"] == item["unit"],
+                    "catalogue unit mismatch",
+                )
+            border = (
+                quantity(offer, "unit_freight")
+                + quantity(offer, "unit_insurance")
+                + price * quantity(offer, "duty")
+                + quantity(offer, "daily_carry") * quantity(offer, "delay_days")
+            )
+            cost = border + sum(
+                quantity(offer, k) for k in ("unit_local", "unit_imports", "unit_service")
+            )
+            cash = 0
+            last = 0
+            paid = []
+            for stage in ("trial", "repeat"):
+                lot = offer[stage]
+                if lot is None:
+                    require(stage == "repeat", "missing trial")
+                    break
+                record(lot, "receipt year delivered returned collected_usd extra_cost_usd")
+                unique(sources, lot["receipt"])
+                last = check(lot["year"], "settled year", last or 1, cutoff, integer=True)
+                shipped = quantity(lot, "delivered")
+                accepted = shipped - quantity(lot, "returned")
+                collected = check(lot["collected_usd"], "net collection", 0, accepted * price)
+                paid.append(collected)
+                costs += shipped * cost + quantity(lot, "extra_cost_usd")
+                cash += collected
+                if stage == "repeat":
+                    repeat += collected
+            receipts += cash
+            incremental += cash - quantity(offer, "comparison_usd")
+            require(isinstance(offer["contracts"], list), "expected dated orders")
+            for order in offer["contracts"]:
+                record(
+                    order,
+                    """order_ref lot_ref signed_year delivery_year requested_units plant_units
+                                  materials_units skills_units power_units water_units""",
+                )
+                unique(sources, order["order_ref"])
+                unique(sources, order["lot_ref"])
+                signed = check(order["signed_year"], "signed after pilot", cutoff, 2049, integer=True)
+                year = check(
+                    order["delivery_year"], "delivery year", max(2027, signed + 1), 2050, integer=True
+                )
+                units = min(quantity(order, k) for k in order if k.endswith("_units"))
+                if (
+                    offer["cleared"]
+                    and len(paid) == 2
+                    and min(paid) > 0
+                    and price > cost
+                    and price + border <= offer["rival_delivered"]
+                    and cash > offer["comparison_usd"]
+                    and units
+                ):
+                    candidates.append(
+                        (product, signed, year, buyer, order["order_ref"], price, units * price / 1e9)
+                    )
+        require(len(leads) <= funnel[-1], "buyers exceed qualified leads")
+        surplus = incremental - costs - programme_cost
+        approved = bool(candidates and surplus > 0)
+        if approved:
+            for product, signed, year, buyer, ref, price, value in candidates:
+                contracts[product, year].append((signed, buyer, ref, price, value))
+        results.append(
+            dict(
+                reference=project["reference"],
+                channel=project["channel"],
+                objective=project["objective"],
+                outcome=project["outcome"],
+                paid_usd=receipts,
+                repeat_usd=repeat,
+                incremental_usd=incremental,
+                work_usd=programme_cost,
+                delivery_usd=costs,
+                surplus_usd=surplus,
+                eligible_orders_bn=fsum(c[-1] for c in candidates) if approved else 0,
+            )
+        )
+    return dict(contracts), results
+
+
+def documented(book, product, decision, delivery, bid):
+    """Limit both commissioning bids and sales to orders known at decision time."""
+    if book is None:
+        return bid
+    lots = book.get((product, delivery), ())
+    amount = fsum(value for signed, _, _, _, value in lots if signed < decision)
+    # Existing price, availability and competitive tests can still lose an order.
+    demand = min(bid["demand_bn"], amount)
+    return bid | dict(demand_bn=demand, repeat_bn=min(demand, bid["repeat_bn"]))
+
+
+def allocate(book, year, flows, previous):
+    """Apportion actual collections once. Only the same end buyer can renew."""
+    current = defaultdict(float)
+    rows = []
+    for product, flow in flows.items():
+        lots = book.get((product, year), ())
+        total = fsum(lot[-1] for lot in lots)
+        require(flow["sold_bn"] <= total + 1e-9, "collections exceed documented orders")
+        if not total:
+            continue
+        for _, buyer, ref, price, value in lots:
+            paid = flow["sold_bn"] * value / total
+            current[product, buyer] += paid
+            rows.append(
+                dict(
+                    year=year,
+                    product=product,
+                    order_ref=ref,
+                    eligible_bn=value,
+                    collected_bn=paid,
+                    paid_units=paid * 1e9 / price,
+                )
+            )
+    repeats = defaultdict(float)
+    for key, paid in current.items():
+        repeats[key[0]] += min(paid, previous.get(key, 0))
+    for product, flow in flows.items():
+        flow["repeat_bn"] = min(flow["repeat_bn"], repeats[product])
+        flow["new_bn"] = flow["sold_bn"] - flow["repeat_bn"]
+        if flow.get("unit_price"):
+            flow["repeat_units"] = flow["repeat_bn"] * 1e9 / flow["unit_price"]
+            flow["new_units"] = flow["paid_units"] - flow["repeat_units"]
+    return current, rows

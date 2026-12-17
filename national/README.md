@@ -1,5 +1,18 @@
 # Can Iraq make paid work a choice?
 
+**This is the current model guide.** Start with the [baseline and scale audit](../docs/iraq-calibration.md). The main case uses assumed buyers, programme costs and production schedules. Funding 288 monthly orders leaves physical access unverified. Public care covers about 17% of estimated need at the end of the reference run.
+
+| Task | Entry point |
+| --- | --- |
+| Reproduce the reference | `python3 -B national --economy --terms docs/data/transition-terms.json` |
+| Check the opening, demographics, trade flows and buyer stresses | `python3 -B scripts/calibration.py --check` |
+| Test orders and access with private observations | [Field checks, budgets and appeals](FIELDWORK.md) |
+| Rebuild a published result | [Table inventory and generation commands](../docs/data/README.md) |
+| Inspect earlier research | [Study guide](STUDIES.md) and [preserved archive](../archive/README.md) |
+| Explore payments separately | [Payment prototype](../docs/payment-scenarios.md) with Rust, mobile clients and database migrations |
+
+The national Python model reads local inputs. Its generated reports live in `national/output/`. The prototype dashboard, mobile apps and database have no live connection to these accounts. No simulation issues a spendable balance.
+
 **Start with domestic orders.** The main national run creates digital IQD for additional local goods and services as they reach residents. Follow the issuer, households and suppliers together in [the monthly accounts](SETTLEMENT.md). The earlier revenue-only rule is a comparison. No financial account or payment service is connected.
 
 [Project and family example](../README.md) · [Monthly accounts and assumptions](SETTLEMENT.md) · [Production catalogues](ECONOMY.md) · [Prior studies](STUDIES.md)

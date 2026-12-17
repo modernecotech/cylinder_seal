@@ -1,0 +1,67 @@
+# What would have to be true for Basket first to work?
+
+**The national accounts balance under the chosen assumptions. Iraq’s ability to deliver at this scale remains unverified.** The scenario takes non-crude receipts from $12.9bn to $2.62tn. It funds the basic order for 288 months, but public care supplies only 17.2% of estimated need in 2050. None of the proposed buyer groups provides independent evidence of paid orders.
+
+[National guide](../national/README.md) · [Field checks and decision rights](../national/FIELDWORK.md) · [Published data](data/README.md)
+
+## What is observed at the start?
+
+The first column combines observations and estimates dated 2024. The second uses the model’s synthetic 2026 opening. The third is the first simulated year. The differences span time and in some cases definitions. A dash means there is no comparable account. Money is in constant 2024 prices. [Download the units and sources](data/iraq-baseline.csv).
+
+| Measure | Iraq 2024 | Opening 2026 | Model 2027 | Basis |
+| --- | ---: | ---: | ---: | --- |
+{{baseline}}
+
+The [Ministry of Planning household survey](https://mop.gov.iq/archives/29726) reports 248,600 IQD per person per month. Multiplying by 12 and dividing by 1,300 gives the survey comparison above. The macro estimate uses private consumption of 84.8% less 23.4% of GDP, from [IMF report 25/183, table 1](https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf#page=30). Coverage, imputed services and the population denominator need harmonising before using either as a household target.
+
+{{opening}} The [opening ratios](../national/iraq/life/accounts.py) need an independently dated expenditure breakdown. Neither extra entry continues after opening. The first growth rate therefore spans a change in accounting composition.
+
+Gross reserves are a stock. The model starts with $40bn available for transactions. It provides no asset-by-asset explanation for the $60.3bn difference. Gross crude exports are receipts at the border. Treasury oil revenue is a separate fiscal flow after operating costs and the fiscal share. Do not add both. In each model year, closing FX equals opening FX plus crude and other export receipts, less all imports and remittances, plus net financing and outward investment income. Imported components and selling costs already enter imports. The [annual bridge](data/iraq-demography.csv) checks this identity alongside the GDP expenditure identity.
+
+## Why can population rise while births fall?
+
+The [census age groups](https://en.964media.com/storage/2025/11/lPXSYHZyvkuz2kR3ZiOPEmZQBT2sT2wj2oTp1.pdf#page=6) scale proportionally to 47.82m in 2026. The model reuses the [2024 health statistics, pp. 33–34](https://cosit.gov.iq/documents/environment/stat/Full%20Report/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%202024.pdf#page=33) as opening proxies, with 1,018,946 births inside Iraq and 149,066 deaths. It excludes births abroad. These are event counts. There is no age-specific fertility schedule, life table or observed migration series.
+
+In Basket first, annual births decline 1%, deaths grow 2.5% and migration is zero. Births still exceed deaths by about 532,000 in 2050. Each year one fifteenth of children and one fiftieth of working-age residents advance a band. Deaths are allocated by opening group size weighted by 0.001, 0.002 and 0.055. Net migration enters the middle band. Household size moves from the census ratio to four.
+
+The decline stress compounds births at −6% and deaths at +5% with 300,000 net departures each year. It deliberately combines extremes of the existing controls. Both cases rerun purchases, staffing, construction, care and trade. [All 48 years and annual balances](data/iraq-demography.csv) use people for age bands and flows, millions for residents and households, equivalent hours per adult for care, million cubic metres for water and GWh for electricity.
+
+| Case · year | Births m | Deaths m | Net migration m | 0–14 m | 15–64 m | 65+ m | People m | Households m | Purchases USD/person | Care met % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{{demography}}
+
+A smaller denominator alone can increase purchases per person. The unusually high age 65+ share also needs testing against single-year cohorts before estimating long-term staffing or care.
+
+## Who buys the output?
+
+{{scale}}
+
+| Largest 2050 lines · USD bn | Base pool | Capacity | Orders | Collected | Of which repeat | Foreign inputs | Selling costs | Implied paid volume |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+{{leaders}}
+
+[All 1,440 product years](data/iraq-scale.csv) include a proposed buyer test, investment, commissioning, quoted relative cost, reachable business, bids and wins, capacity, staffing, losses, inputs and collections. The base pool is the original 2050 spending assumption before access, competition, growth and technology adjustments. A bid is a value, not a distinct buyer. Payments after collection losses split into new and repeat sales. Add legacy receipts and programme exports once to reach the national total.
+
+A price converts a value into **equivalent units**. For example, the publishing line implies 1.53 billion subscriptions. A catalogue quote cannot establish that many distinct subscribers, or capacity to serve them. For travel use itinerary trips separately. The Iraqi input column measures replacement invoices and can contain imported parts. It cannot establish a complete local content share. Net FX subtracts foreign inputs and selling costs before capital, owner claims and taxes.
+
+No catalogue line yet has independent, matched evidence for the full chain of plant throughput, material bills, supplier qualifications, skilled shifts, electricity, water, certification, buyer commitments and collections. The [eleven-country experiment](iraq-outreach.md) is separate. The fixed offer produces $45.50m of retained producer margin before project costs against $146.68m of foreign work alone. Require a paid trial and an independently reviewed repeat order before expanding a commercial budget.
+
+## How much depends on buyers?
+
+The percentages vary only the size of the assumed buyer pools. The last two runs also turn off the four public project allocations. The empty book requires dated customer evidence for all new catalogue sales and investments, keeps the legacy path, and supplies no records. This is a downside test. Actual buyers may exist outside the supplied material.
+
+| 2050 case | Exports $bn | Investment $bn | Public projects $bn | FX stock $bn | Basic $/person | Optional $/person | Wallet $/person | Total $/person | Care % | Short months |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{{sensitivities}}
+
+{{stops}} The check reserves the rest of the year’s protected inputs. A failure leaves the remaining outcomes blank. This is the uncovered amount at that decision, without any conclusion about how much bridge funding would be sustainable.
+
+**Why can purchases rise as exports fall?** At 10% of the assumed pool, optional purchases rise about $4,893 per person, more than the $2,856 drop in wallet spending. These orders use the remaining domestic capacity after ordinary orders and investment. The smaller market also leaves much less investment and FX. Care stays near 17%. A policy ranked on purchases alone could reward a loss of productive capacity.
+
+Public use includes [science, technology, culture and environmental contracts](../national/iraq/life/prosperity.py). The reference spends $1,453bn on those projects in 2050, including $350bn abroad. At 10% it spends $32bn, with no foreign project work across the entire path. The model checks FX cover and scales work with paid experience. Other public use stays near $67bn. Turning these projects off in both cases leaves the household ranking reversed relative to exports. The experiment measures budget interactions and cannot establish the value of the research or any causal return from cultural exchange. [Full results including the public spending split](data/iraq-buyer-pools.csv).
+
+## Can a family decline paid work?
+
+The monthly checks cover financial claims and two illustrative orders. The reference still has a housing gap in 12 years and some unserved electricity and water demand in all 24. Those national shortages cannot identify the households affected. [Four household groups](data/iraq-group-months.csv) and [18 census areas](data/iraq-regional-provision.csv) are separate margins. Their intersection is unknown. The [local evidence check](../national/FIELDWORK.md) tests nine essentials for the same household in the same month, including combined affordability and the right to decline. There are no field observations in this release.
+
+Rebuild with `python3 -B scripts/calibration.py` from the repository root. Add `--check` to compare every published row with a fresh run. Edit [the source note](../scripts/calibration.md.in) and [calculation](../scripts/calibration.py) together when changing assumptions.

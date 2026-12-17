@@ -236,6 +236,9 @@ def coupled(
         settlement=book,
     )
     book.stream.close()
+    if book.policy.documented_orders is not None:
+        result["field_results"] = book.field_results
+        result["field_collections"] = book.field_collections
     if book.relationships:
         from .markets import verify
 

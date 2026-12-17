@@ -53,6 +53,7 @@ class Policy:
     basket_stock: dict | None = None
     invoice_payroll: bool = False
     international: dict | None = None
+    documented_orders: list | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
     invest_sales: bool = True
@@ -268,6 +269,9 @@ class Policy:
             require(self.basket_first and self.feedback and self.prosperity and self.family_return,
                     "open wallet needs funded family sales")
             markets.wallet_choice(self.open_wallet)
+        if self.documented_orders is not None:
+            require(self.demand_led and self.international is None,
+                    "use documented orders separately from hypothetical partnerships")
         if self.international is not None:
             require(self.feedback and self.prosperity and self.task_profile and self.demand_led,
                     "markets need public contracts and demand-led sales")
@@ -696,6 +700,20 @@ class Settlement:
                     v["new_units"] = v["paid_units"] - v["repeat_units"]
         if self.visitors:
             self.visitors.settle(flows[visitors.TRAVEL])
+        if trade.book is not None:
+            from .fieldwork import allocate
+
+            self.field_previous, paid_orders = allocate(
+                trade.book, self.case["year"], flows, self.field_previous
+            )
+            self.field_collections.extend(paid_orders)
+            if self.visitors:
+                routes = self.visitors.current
+                renewals = fsum(route["repeat_bn"] for route in routes)
+                if renewals:
+                    share = flows[visitors.TRAVEL]["repeat_bn"] / renewals
+                    for route in routes:
+                        route["repeat_bn"] *= share
         self.programme_exports = (self.f["visitor_exports"] + self.f["digital_exports"]) / 12
         self.exports = (self.legacy + fsum(v["sold_bn"] for v in flows.values())) * MONTH
         self.inputs = (0.28 * self.legacy + fsum(v["inputs_bn"] for v in flows.values())) * MONTH

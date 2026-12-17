@@ -7,6 +7,17 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **[Basket first](docs/data/transition-terms.json) is the main simulation.** It funds the basic order and meets two illustrative goods minimums in all 288 months. Actual household access remains unverified. Of the **$80,135** that an average resident buys in 2050, only **$1,970** comes from basic orders. The rest depends on optional orders, ordinary income and savings. Housing still falls 3.37 million homes short in 2031 and public care meets only 17.2% of estimated need in 2050. These are scenarios in constant 2024 prices.
 
+**How much of the growth is supported by evidence?** In Basket first, non-crude exports grow from $12.9bn in 2027 to $2,618bn in 2050. That requires 26% compound annual growth. The largest ten product lines supply 66% of those receipts. The model has no independently checked customer orders for them. With an empty order book for new catalogue sales, the simulation stops in January 2050 with a $643m gap in protected imports.
+
+| What planners can check | What remains uncertain |
+| --- | --- |
+| [2024 benchmarks and opening accounts](docs/iraq-calibration.md) | The starting FX balance is a scenario choice. The GDP bridge includes a $10.52bn reconciliation. |
+| [Population, services and trade by year](docs/data/iraq-demography.csv) | The same policy leads to 64.49m residents in the main case or 46.00m in a decline stress. Neither path uses age-specific fertility rates. |
+| [Investment, buyers and sales for 60 product lines](docs/data/iraq-scale.csv) | $822bn of simulated 2050 sales lack even a catalogue unit price. A quoted price alone cannot establish plant throughput or buyers. |
+| [Paid trials, local access and residents’ decision rights](national/FIELDWORK.md) | The tests need independent observations. No household-level access or real commercial return is established. |
+
+[Current model and commands](national/README.md) · [Which run produced each table?](docs/data/README.md) · [Earlier studies](national/STUDIES.md) · [Separate payment prototype](docs/payment-scenarios.md)
+
 **What can a family obtain without wages?** When optional food and clothing orders fall to zero, the [protected orders](docs/iraq-basic-orders.md) still deliver $16.46bn of food and $6.33bn of clothing nationally in 2050. The simulation estimates quantities from domestic sales at assumed unit prices. Blocking a food delivery in June 2035 now flags that month for all four household groups. Savings and later payments cannot erase it.
 
 **What happens when an Iraqi factory replaces an import?** In the [limestone trial](docs/iraq-basic-orders.md#one-limestone-plant), $83.2m of displaced imports still requires $8m of foreign inputs. After $13.8m in foreign profit payments, $61.4m remains for the next year. No additional IQD is issued for replacing the input.
@@ -50,7 +61,7 @@ In the open-wallet experiment, households receive part of the supplier cash that
 
 **Check what households actually received.** The last row shows a better trade balance while $65.53bn of household import orders go unfilled. Across all 95 experiments the modelled basic threshold holds, yet public care provision still meets only about 17% of estimated 2050 need.
 
-**Where to start.** Eight additional partnerships bring the total to 11 countries and 26 proposed buyer groups. The fixed programme collects $800.35m over 24 years and spends $146.68m abroad. With open wallets in 2050 it adds about $21m of retained national export FX over the same wallet policy without the programme. That covers less than 0.1% of the extra household import bill. The much larger effects in the table depend on the response of the whole catalogue. They require independent evidence before planning expenditure.
+**Where to start.** Eight additional partnerships bring the total to 11 countries and 26 proposed buyer groups. The fixed programme collects $800.35m over 24 years. Its $45.50m of producer margin after owner claims falls $101.18m short of the $146.68m spent abroad, even before Iraqi programme costs. With open wallets in 2050 it adds about $21m of retained national export FX over the same wallet policy without the programme. That covers less than 0.1% of the extra household import bill. The much larger effects in the table depend on the response of the whole catalogue. They require independent evidence before planning expenditure.
 
 ## How would Iraq win repeat customers abroad?
 
@@ -1879,6 +1890,8 @@ The accounts show what could fit under the assumed costs and demand. They cannot
 
 ## What changes for residents?
 
+**This section replays the earlier Shared prosperity case.** See [the current Basket first accounts](docs/iraq-calibration.md) for the reference figures.
+
 The population in this illustration grows from 47.8 million in 2026 to 64.5 million in 2050 even as births fall 1% a year. Dollar amounts use **constant 2024 US dollars**. The full study also shows constant 2026 dollars or prices rising at an assumed 4% a year. Changing the display leaves real purchases unchanged. These are scenarios, and the most ambitious ones depend on unproven rates of productivity growth and overseas sales.
 
 <!-- begin milestones -->
@@ -2170,7 +2183,7 @@ The hour columns are annual averages per adult. Learning and culture count equiv
 
 A household can place an order even if nobody has a paid job. Ordinary purchases and contracted services already use part of Iraqi production. The issuer pays for the basic basket against matching deliveries. After remaining investment, public work and supplier commitments clear, it checks the same ten categories again. It settles prior unpaid claims with their original recipients first. Only then can additional orders receive an equal amount per resident. A shortfall on those voluntary orders creates no debt.
 
-**In this simulation the basic basket falls short every month in 2027–31.** Current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
+**In the earlier family income experiment the basic basket falls short every month in 2027–31.** [Basket first](docs/iraq-calibration.md) subsequently changed the order of payment. In the earlier experiment, current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
 
 ![Monthly purchasing power for four residents through 2050, including early unfilled basic orders and later extra deliveries](docs/diagrams/iraq-family-income.svg)
 

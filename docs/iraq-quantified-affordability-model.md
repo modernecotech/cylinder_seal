@@ -158,7 +158,7 @@ The constrained base case is USD 115B over ten years.
 
 ## Constrained Base Cashflow
 
-Machine-readable table: [docs/data/iraq-affordability-model.csv](data/iraq-affordability-model.csv).
+Machine-readable table: [docs/data/historical/iraq-affordability-model.csv](data/historical/iraq-affordability-model.csv).
 
 USD billions unless stated otherwise.
 
@@ -212,7 +212,7 @@ reserves, and ramp timing.
 ## Revenue Generation Architecture
 
 Machine-readable table:
-[docs/data/iraq-revenue-generation-model.csv](data/iraq-revenue-generation-model.csv).
+[docs/data/historical/iraq-revenue-generation-model.csv](data/historical/iraq-revenue-generation-model.csv).
 
 The economic circle is incomplete if INDHC only spends oil money, borrows, and
 hopes that dividends appear later. It must build recurring revenue channels
@@ -256,7 +256,7 @@ retained earnings, and dividend policy afterward.
 ## Tourism Revenue And Second-Order Benefits
 
 Machine-readable table:
-[docs/data/iraq-tourism-revenue-benefits-model.csv](data/iraq-tourism-revenue-benefits-model.csv).
+[docs/data/historical/iraq-tourism-revenue-benefits-model.csv](data/historical/iraq-tourism-revenue-benefits-model.csv).
 
 Tourism deserves a separate treatment because it creates two different kinds of
 value:

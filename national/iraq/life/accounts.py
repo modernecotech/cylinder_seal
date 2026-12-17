@@ -258,6 +258,21 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                     trade.enable_visitors(settlement.visitors)
                 trade.visit_factor = settlement.case["visitors"] * trade.visitors.rule["demand_factor"]
         if live and settlement.policy.demand_led:
+            if t == 1 and settlement.policy.documented_orders is not None:
+                from .fieldwork import books
+
+                settlement.field_collections = []
+                settlement.field_previous = {}
+                trade.book, settlement.field_results = books(
+                    settlement.policy.documented_orders, trade.products, settlement.data.fx
+                )
+            if trade.book is not None:
+                # An expired order cannot generate a new customer's renewal.
+                for name in trade.products:
+                    buyers = {b for _, b, *_ in trade.book.get((name, demo["year"]), ())}
+                    trade.previous[name] = fsum(
+                        settlement.field_previous.get((name, b), 0) for b in sorted(buyers)
+                    )
             trade.feedback = settlement.policy.feedback
             trade.relationships = settlement.relationships
             trade.price_bids()

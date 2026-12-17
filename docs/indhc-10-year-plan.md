@@ -169,7 +169,7 @@ capital appreciation or one flagship sector. The constrained-base version is
 broken out in
 [Iraq Quantified Affordability And Cashflow Model](iraq-quantified-affordability-model.md)
 and the machine-readable revenue-channel table is
-[docs/data/iraq-revenue-generation-model.csv](data/iraq-revenue-generation-model.csv).
+[docs/data/historical/iraq-revenue-generation-model.csv](data/historical/iraq-revenue-generation-model.csv).
 
 The revenue base should include:
 
@@ -327,7 +327,7 @@ Tourism revenue model:
 | Second-order benefit tracked outside INDHC revenue | USD 6.6B | No | SME merchant sales, food supply chains, transport utilization, city services, tax base, bankability, repeat visits, and investment option value. |
 
 See
-[docs/data/iraq-tourism-revenue-benefits-model.csv](data/iraq-tourism-revenue-benefits-model.csv)
+[docs/data/historical/iraq-tourism-revenue-benefits-model.csv](data/historical/iraq-tourism-revenue-benefits-model.csv)
 for the machine-readable breakdown. The second-order layer is deliberately kept
 outside the dividend forecast. It is a national benefit dashboard, not booked
 subsidiary cash.

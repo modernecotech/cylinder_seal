@@ -4,6 +4,7 @@ from collections import defaultdict
 from math import fsum, inf
 from .catalogue import PRODUCTS, FORMATS, check, mix, N
 from .competition import delivered
+from .fieldwork import documented
 from .markets import unique_offers
 from .visitors import CHANNELS, TRAVEL, allocate
 
@@ -226,6 +227,7 @@ class Trade:
         self.p = p
         self.products = register(proposals)
         self.relationships = None
+        self.book = None
         self.visitors = None
         self.screen = False
         self.feedback = False
@@ -268,6 +270,7 @@ class Trade:
             if self.level[k]:
                 ordinary = market(p, s, t, lead, self.previous[k], 0, self.signals[k],
                                   feedback=self.feedback, relationships=self.relationships)
+                ordinary = documented(self.book, k, t + 2026, t + 2026, ordinary)
                 backing += min(self.level[k], ordinary["repeat_bn"])
         charge = sum(fixed.values())
         self.scale = min(1, (available + 0.10 * backing) / charge) if charge else 1
@@ -277,9 +280,11 @@ class Trade:
             level = self.level[k]
             m = market(p, s, t, lead, self.previous[k], self.scale if level else 0, self.signals[k],
                        feedback=self.feedback, relationships=self.relationships, record=self.orders)
+            m = documented(self.book, k, t + 2026, t + 2026, m)
             requested[k] = min(level, m["demand_bn"])
             if self.visitors and k == TRAVEL:
-                requested[k], m["repeat_bn"] = self.visitors.book(m, level, self.visit_factor)
+                factor = self.visit_factor if self.book is None else min(1, self.visit_factor)
+                requested[k], m["repeat_bn"] = self.visitors.book(m, level, factor)
             flows[k] = m
         combined = sum(v for k, v in requested.items() if self.products[k].get("factory"))
         share = min(1, factory_limit / combined) if combined else 1
@@ -338,9 +343,10 @@ class Trade:
                         self.signals[k],
                         feedback=self.feedback, relationships=self.relationships,
                     )
+                    prospect = documented(self.book, k, t + 2026, t + j + 2026, prospect)
                     forecast = prospect["demand_bn"]
                     if travel:
-                        forecast *= self.visit_factor
+                        forecast *= self.visit_factor if self.book is None else min(1, self.visit_factor)
                     prior = min(forecast, capacity)
             asks[k] = max(0, forecast - capacity) * s["capital"]
             if self.screen or "quote" in s:

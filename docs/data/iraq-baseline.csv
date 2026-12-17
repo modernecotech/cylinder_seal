@@ -1,0 +1,15 @@
+measure,unit,reported_2024,synthetic_2026,settlement_2027,comparison,source
+Residents,million,46.118793,47.815685,48.671649,Synthetic start,https://en.964media.com/storage/2025/11/lPXSYHZyvkuz2kR3ZiOPEmZQBT2sT2wj2oTp1.pdf
+Household purchases per person,USD/year,2294.769231,2714.213811,3224.619496,Survey annualised,https://mop.gov.iq/archives/29726
+GDP,USD bn,274.6,274.6,283.740943,Opening anchor,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Private consumption,USD bn,168.6044,129.781993,156.947548,Implied share vs household use,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Public consumption,USD bn,64.2564,56.832598,61.512562,Implied share vs public use,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Domestic investment,USD bn,38.1694,38.1694,103.339169,Share applied to GDP,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Non-oil GDP,IQD tn,217.7,,,No like-for-like output split,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Oil produced,million bbl/day,3.86,,,No volume series,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Oil exported,million bbl/day,3.37,,,No volume series,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Crude exports,USD bn,98.4,98.4,98.4,Opening anchor,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Other goods and services exported,USD bn,12.9,12.9,12.9,Opening anchor,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Imports,USD bn,107.9,107.9,149.358336,Opening anchor,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Central oil revenue,IQD tn,128.7,,111.80208,Treasury starts in 2027,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf
+Foreign reserves,USD bn,100.3,40,53.675497,Gross vs usable FX,https://www.imf.org/-/media/files/publications/cr/2025/english/1irqea2025001-source-pdf.pdf

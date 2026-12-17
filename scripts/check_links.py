@@ -7,7 +7,17 @@ from urllib.parse import unquote, urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 files=[*ROOT.glob("*.md"),*ROOT.glob("docs/*.md"),*ROOT.glob("national/*.md"),
        *ROOT.glob("national/*/README.md"),ROOT/"archive/README.md",*ROOT.glob("national/inputs/*.md")]
-errors=[]
+index = ROOT / "docs/data/README.md"
+files.append(index)
+index_text = index.read_text()
+errors = [
+    "Missing table in docs/data/README.md " + str(p.relative_to(ROOT))
+    for p in index.parent.rglob("*")
+    if p.suffix in {".csv", ".json"} and f"]({p.relative_to(index.parent)})" not in index_text
+]
+for name in re.findall(r"python3 -B (scripts/[^` ]+\.py)", index_text):
+    if not (ROOT / name).is_file():
+        errors.append("Missing data generator " + name)
 count=0
 for path in files:
     body=re.sub(r"```.*?```","",path.read_text(),flags=re.S)
