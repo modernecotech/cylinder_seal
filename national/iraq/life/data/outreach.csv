@@ -1,0 +1,18 @@
+id,partner,code,hs,imports_2024_usd_m,product,buyer,route,rival,unit,price,rival_price,prospects,contacts,trial,renewal
+sa-build,Saudi Arabia,SAU,940600,750.27337,Modular buildings & interiors,Resort developers,Building integrators,Imported modular cabins,building kit,100000,108000,500,40,2,8
+sa-hotel,Saudi Arabia,SAU,,,AI & software products,Independent hospitality operators,Hotel training schools,Existing booking systems,annual licence,10000,10500,3200,350,2,4
+kw-build,Kuwait,KWT,940600,30.99360,Modular buildings & interiors,Family recreation operators,Fit-out contractors,Local shade structures,building kit,100000,106000,95,12,1,2
+kw-play,Kuwait,KWT,,,Games & interactive media,Households buying league games,Independent sports clubs,Regional multiplayer titles,annual licence,30,28,200000,18000,1,1
+ke-pack,Kenya,KEN,842240,11.38283,Industrial machinery,Food processors,Maintenance depots,Imported packaging equipment,production line,1000000,1060000,9,2,1,1
+ke-cold,Kenya,KEN,,,Engineering & architecture,Produce storage cooperatives,Cold-chain designers,Regional engineering firms,design contract,500000,475000,100,12,1,1
+tr-pack,Türkiye,TUR,842240,258.20075,Industrial machinery,Food machinery distributors,Line installers,Existing wrapping systems,production line,1000000,1050000,180,25,1,1
+tr-sim,Türkiye,TUR,,,Cloud platforms & simulation,Packaging plant operators,Factory integrators,Industrial modelling platforms,enterprise contract,300000,312000,1000,100,1,1
+de-pack,Germany,DEU,842240,365.71471,Industrial machinery,Contract packers,Equipment dealers,European line builders,production line,1000000,980000,300,24,1,1
+de-dress,Germany,DEU,620442,343.98152,Clothing & footwear,Apparel retailers,Independent boutiques,Comparable cotton dresses,cotton dress,38,42,1500,130,600,3000
+de-media,Germany,DEU,,,"Film, animation & television",Cultural broadcasters,Film festivals,Other independent productions,screening licence,18000,19500,500,48,1,3
+jp-test,Japan,JPN,903180,992.14383,Photonics & industrial sensing,Quality laboratories,Instrument distributors,Local testing instruments,instrument kit,2500,2600,3000,300,5,25
+jp-research,Japan,JPN,,,Independent research & design labs,Industrial research groups,Joint laboratories,Contract research providers,materials study,100000,102000,1500,120,1,2
+kr-test,South Korea,KOR,903180,1372.56682,Photonics & industrial sensing,Electronics plants,Industrial agents,Alternative inspection systems,instrument kit,2500,2650,4000,320,8,30
+kr-ip,South Korea,KOR,,,Licensing & industrial IP,Vision systems manufacturers,Technical institutes,Alternative control libraries,licence agreement,1000000,970000,250,18,1,1
+gb-dress,United Kingdom,GBR,620442,209.33087,Clothing & footwear,Specialist clothing retailers,Design exhibitions,Imported cotton dresses,cotton dress,38,41,1000,100,500,2500
+gb-read,United Kingdom,GBR,,,"Books, publishing & information",Readers of translated catalogues,Independent publishers,Competing digital catalogues,paid subscription,100,95,2000000,120000,1,1

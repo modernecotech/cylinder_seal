@@ -30,13 +30,35 @@ Imagine an Iraqi date processor installs a packing line that doubles output with
 
 **How would we judge success?** Iraq’s [national plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf) targets 4.24% real GDP growth and a reduction of at least 30% in the unemployment rate from its starting level. Cylinder Seal also tracks months without adequate provision, real purchases per person, paid hours, care and human development. A fall in paid hours is a gain only if people can still live well.
 
+## Could Iraqi exports pay for wider household choice?
+
+**An export programme has to cover more than the household import bill.** Extra sales can require foreign components, distribution and new machinery. The model now compares those costs with the income actually collected, year by year. The 95 new tests leave Basket first as the reference.
+
+[Open the interactive comparisons](docs/iraq-export-markets.html) · [Read the eleven-country plan](docs/iraq-outreach.md) · [Inspect 2,280 annual results](docs/data/iraq-outreach.csv) · [Track each partner’s spending and collections](docs/data/iraq-outreach-projects.csv)
+
+In the open-wallet experiment, households receive part of the supplier cash that would have been retired. The cheaper import wins their discretionary bid. The distribution index starts at 130. Increasing it buys more commercial support across the export catalogue and raises selling costs. All figures below show **changes from the corresponding 2050 reference** in billions of 2024 US dollars.
+
+| Commercial response · distribution index | Extra non-crude export FX after direct costs | Extra household imports | Other import change | Trade balance change | Closing reserve change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standard · 130 | +1.06 | +22.14 | +1.96 | −23.04 | −151.55 |
+| Standard · 136 | +33.74 | +22.23 | +8.39 | +3.12 | −43.33 |
+| Standard · 140 | +57.90 | +22.29 | +13.21 | +22.40 | +33.31 |
+| Half · 170 | +41.27 | +27.09 | +11.89 | +2.28 | +138.90 |
+| None · 200 | −9.04 | +9.69 | −21.80 | +3.07 | −11.79 |
+
+![Annual trade balances turn positive before reserves recover. At index 136 the 2050 balance rises $3.1bn while reserves remain $43.3bn behind the reference.](docs/diagrams/iraq-trade-balance.svg)
+
+**Check what households actually received.** The last row shows a better trade balance while $65.53bn of household import orders go unfilled. Across all 95 experiments the modelled basic threshold holds, yet public care provision still meets only about 17% of estimated 2050 need.
+
+**Where to start.** Eight additional partnerships bring the total to 11 countries and 26 proposed buyer groups. The fixed programme collects $800.35m over 24 years and spends $146.68m abroad. With open wallets in 2050 it adds about $21m of retained national export FX over the same wallet policy without the programme. That covers less than 0.1% of the extra household import bill. The much larger effects in the table depend on the response of the whole catalogue. They require independent evidence before planning expenditure.
+
 ## How would Iraq win repeat customers abroad?
 
 An Iraqi date processor can sell a test batch to an Indian bakery, develop a filling with its laboratory and offer the machinery to package it. What counts as a sale? **A buyer must receive the order and pay.** An exhibition, a trade agreement and a second distributor can help reach the same buyer. Each invoice enters Iraq’s accounts once.
 
 [Explore 29 scenarios and the FX break-even calculator](docs/iraq-export-markets.html) · [Read the three-country plan](docs/iraq-international.md) · [Trace paid orders](docs/data/iraq-buyer-orders.csv) · [Compare all 696 scenario-years](docs/data/iraq-market-scenarios.csv)
 
-The **Three partnerships** experiment uses nine hypothetical buyer groups within existing Iraqi product markets. Each year it requests **4.03bn digital IQD** from funded Iraqi contracts and **$1.90m** in additional foreign costs. Basket first remains the national reference. All dollar figures use 2024 prices. Download the HTML file and open it locally to use the controls.
+The earlier **Three partnerships** experiment reserves those customer budgets in both the launch and no-programme cases. The [newer comparison](docs/iraq-outreach.md) leaves ordinary exporters free to reach them. The earlier study uses nine hypothetical buyer groups within existing Iraqi product markets. Each year it requests **4.03bn digital IQD** from funded Iraqi contracts and **$1.90m** in additional foreign costs. Basket first remains the national reference. All dollar figures use 2024 prices. Download the HTML file and open it locally to use the controls.
 
 | Proposed partner and offer | First payments in 2050 | Repeat payments | FX left after inputs, selling and foreign programme bills |
 | --- | ---: | ---: | ---: |

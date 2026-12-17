@@ -57,12 +57,15 @@ def validate(policy):
         return
     require(
         isinstance(policy, dict)
-        and set(policy) - {"fund", "wait_for_capacity"} == {"projects", "buyers", "response"},
+        and set(policy) - {"fund", "wait_for_capacity", "reinvestment"}
+        == {"projects", "buyers", "response"},
         "invalid portfolio",
     )
     check(policy["response"], "commercial response", 0, 1)
     require(type(policy.get("fund", True)) is bool, "invalid funding decision")
     require(type(policy.get("wait_for_capacity", False)) is bool, "invalid launch policy")
+    if policy.get("reinvestment") is not None:
+        check(policy["reinvestment"], "share of prior surplus for outreach", 0, 1)
     projects = policy["projects"]
     require(
         isinstance(projects, dict) and projects and isinstance(policy["buyers"], list), "missing markets"
@@ -146,6 +149,8 @@ def validate(policy):
             check(w, "credit share", 0, 1)
         require(abs(fsum(weights.values()) - 1) < 1e-10, "duplicate invoice attribution")
     require(list(customers(policy)), "missing customers")
+    if "reinvestment" in policy:
+        require(set(projects) == {b["project"] for b in customers(policy)}, "missing project buyers")
 
 
 def customers(policy):
@@ -169,6 +174,13 @@ class Relationships:
         self.fund = policy.get("fund", True)
         self.wait = policy.get("wait_for_capacity", False)
         self.ready = set()
+        self.outreach = "reinvestment" in policy
+        self.rate = policy.get("reinvestment")
+        self.first_response = {}
+        self.plans = []
+        self.scale = defaultdict(lambda: 1.0)
+        self.spent = defaultdict(float)
+        self.won = defaultdict(float)
         self.by_product = defaultdict(list)
         self.cohorts = {}
         for b in customers(policy):
@@ -185,7 +197,8 @@ class Relationships:
         active = {k: p for k, p in self.projects.items() if p["start"] <= year <= p["end"]}
         launch = {k: p for k, p in active.items() if not self.wait or (year, k) in self.ready}
         local, foreign = (
-            fsum(v[i] for p in launch.values() for v in p["lines"].values()) / 12 for i in (0, 1)
+            fsum(v[i] * self.scale[k, year] for k, p in launch.items() for v in p["lines"].values()) / 12
+            for i in (0, 1)
         )
         weights = book.policy.prosperity["weights"]
         domestic = row["partnership_local_m"] * fsum(
@@ -199,8 +212,13 @@ class Relationships:
         )
         for key, project in active.items():
             fraction = funded if key in launch else 0
-            self.funded[key, year] += fraction / 12
+            scale = self.scale[key, year]
+            if fraction and scale:
+                self.first_response.setdefault(key, year + project["lag"])
+            self.funded[key, year] += fraction * scale / 12
             for line, (iq, usd) in project["lines"].items():
+                iq, usd = iq * scale, usd * scale
+                self.spent[key, year] += (iq + usd) * fraction / 12
                 self.work.append(
                     dict(
                         year=year,
@@ -221,6 +239,8 @@ class Relationships:
                             if not self.fund
                             else "await capacity"
                             if key not in launch
+                            else "no follow-up bid"
+                            if not scale
                             else "contracted"
                             if funded == 1
                             else "cash shortfall"
@@ -237,8 +257,62 @@ class Relationships:
         )
         return cost
 
+    def plan_next(self, year, flows):
+        """Bid for follow-up work after payroll, upkeep, tax and owner claims close.
+
+        Retained margin is a signal for next year's request, never a cash
+        deposit. The monthly settlement must still fund every invoice.
+        """
+        for name, p in self.projects.items():
+            rows = [q for q in self.sales if q["year"] == year and q["project"] == name]
+            retained = 0
+            routes = []
+            for q in rows:
+                v = flows[q["product"]]
+                if v["sold_bn"]:
+                    retained += v["retained_margin_bn"] * q["collected_bn"] / v["sold_bn"] * 1000
+                b = self.cohorts[q["buyer_id"]]
+                if b["permitted"] and b["contacts"] and v["input_permission"] and v["capacity_bn"]:
+                    routes.append(max(0, b["buyers"] - self.won[b["id"]]) / b["contacts"])
+            base = fsum(sum(amounts) for amounts in p["lines"].values())
+            spent = self.spent[name, year]
+            requested = fsum(q["order_bn"] for q in rows)
+            shipped = fsum(q["delivered_bn"] for q in rows)
+            # When capacity binds, redirect attention to delivery. Extra
+            # promotions cannot serve more first-time buyers than remain.
+            delivered = shipped / requested if requested else 0
+            room = base * max(routes, default=0)
+            if not self.fund:
+                bid, reason = 0, "not funded"
+            elif year >= p["end"]:
+                bid, reason = 0, "complete"
+            elif self.rate is None:
+                bid, reason = base, "fixed"
+            elif year < self.first_response.get(name, year + 1):
+                bid, reason = base, "launch"
+            else:
+                bid = min(room, self.rate * max(0, retained) * delivered)
+                reason = "follow-up" if bid else "no qualifying earnings or remaining contacts"
+            self.scale[name, year + 1] = bid / base
+            self.plans.append(
+                dict(
+                    year=year,
+                    project=name,
+                    prior_scale=self.scale[name, year],
+                    work_paid_m=spent,
+                    collected_m=fsum(q["collected_bn"] for q in rows) * 1000,
+                    retained_margin_m=retained,
+                    margin_less_work_m=retained - spent,
+                    delivery_share=delivered,
+                    contact_room_m=room,
+                    next_bid_m=bid,
+                    first_response=self.first_response.get(name),
+                    decision=reason,
+                )
+            )
+
     def quote(self, product, year, pool, eligible):
-        """Carve identifiable budgets out of the existing market, even in the no-response control."""
+        """Allocate a shared pool once across buyer lists, subject to their own budgets."""
         buyers = self.by_product[product]
         budget = fsum(b["budget_m"] for b in buyers)
         share = min(1, pool * 1000 / budget)
@@ -254,7 +328,10 @@ class Relationships:
             retained = (
                 self.active[key] * b["renewal"] * min(1, b["rival"] / landed) if open_market else 0
             )
-            contacts = min(max(0, b["buyers"] - retained), b["contacts"] * funded)
+            # The wider trial tracks distinct first-time buyers across years.
+            # Expired subscriptions cannot later be claimed as new acquisitions.
+            known = self.won[key] if self.outreach else retained
+            contacts = min(max(0, b["buyers"] - known), b["contacts"] * funded)
             qualified = contacts * b["qualification"] * self.response
             trials = qualified * preference if open_market else 0
             limit = b["budget_m"] * share * 1e6 / landed
@@ -280,6 +357,7 @@ class Relationships:
                     budget_m=b["budget_m"] * share,
                     prior_paid_buyers=self.active[key],
                     funded_share=funded,
+                    **(dict(previously_acquired=known) if self.outreach else {}),
                     contacts=contacts,
                     qualified=qualified,
                     trial_buyers=trials,
@@ -341,6 +419,7 @@ class Relationships:
                 )
             )
             self.previous[key] = collected
+            self.won[key] += share * fraction * q["trial_order_units"] / b["trial_units"]
             self.sales.append(
                 q
                 | dict(
@@ -389,6 +468,11 @@ def verify(result, years, terms, fx):
     bills = {(r["year"], r["month"], r["project"], r["purpose"]): r for r in result["market_work"]}
     require(len(bills) == len(result["market_work"]), "duplicate work order")
     funds = defaultdict(float)
+    plans = {(r["project"], r["year"]): r for r in result.get("market_plans", ())}
+    first = {}
+    outreach = "reinvestment" in terms
+    if outreach:
+        require(len(plans) == len(result["market_plans"]), "duplicate follow-up bid")
     for m in result["monthly"]:
         year, month = m["year"], m["month"]
         local = foreign = 0
@@ -399,11 +483,17 @@ def verify(result, years, terms, fx):
                 row = bills.pop((year, month, key, line), None)
                 require(row is not None, "missing market work")
                 fraction = check(row["funded_share"], "work", 0, 1)
+                scale = plans[key, year]["prior_scale"] if outreach else 1
+                iq, usd = iq * scale, usd * scale
+                equal("local market bid", row["local_bid_m"], iq / 12)
+                equal("foreign market bid", row["foreign_bid_m"], usd / 12)
                 equal("domestic contract", row["domestic_iqd_m"], iq * fx * fraction / 12)
                 equal("foreign invoice", row["foreign_usd_m"], usd * fraction / 12)
                 local += row["domestic_iqd_m"] / fx
                 foreign += row["foreign_usd_m"]
-                funds[key, year] += fraction / len(p["lines"]) / 12
+                funds[key, year] += fraction * scale / len(p["lines"]) / 12
+                if fraction and scale:
+                    first.setdefault(key, year + p["lag"])
         equal("local market work", local, m["market_local_m"])
         equal("foreign market work", foreign, m["market_fx_m"])
         require(
@@ -419,6 +509,7 @@ def verify(result, years, terms, fx):
     orders = {(r["year"], r["buyer_id"]): r for r in result["buyer_orders"]}
     require(len(orders) == len(result["buyer_orders"]), "duplicate buyer order")
     previous = defaultdict(float)
+    acquired = defaultdict(float)
     for annual, _, flows, *_ in years[1:]:
         year = annual["year"]
         equal(
@@ -427,6 +518,8 @@ def verify(result, years, terms, fx):
             fsum(m["market_fx_m"] for m in result["monthly"] if m["year"] == year) / 1000,
         )
         totals = defaultdict(float)
+        budgets = defaultdict(float)
+        partners = defaultdict(list)
         for key, b in groups.items():
             q = orders.pop((year, key), None)
             require(q is not None and q["product"] == b["product"], "missing buyer order")
@@ -436,6 +529,17 @@ def verify(result, years, terms, fx):
             equal("past work", q["funded_share"], funds[project, year - projects[project]["lag"]])
             equal("eligible renewals", q["prior_paid_buyers"], previous[key])
             previous[key] = q["paid_buyers"]
+            if outreach:
+                equal("prior acquisitions", q["previously_acquired"], acquired[key])
+                require(
+                    q["contacts"]
+                    <= min(b["buyers"] - acquired[key], b["contacts"] * q["funded_share"]) + 1e-6,
+                    "unfunded or duplicate contacts",
+                )
+                acquired[key] += q["first_collected_bn"] * 1e9 / (b["price"] * b["trial_units"])
+                require(acquired[key] <= b["buyers"] + 1e-6, "buyer acquired twice")
+                budgets[product] += q["budget_m"] / 1000
+                partners[project].append(q)
             units = q["trial_order_units"] + q["repeat_order_units"]
             require(
                 units * access(b)[0] <= q["budget_m"] * 1e6 + 1e-6
@@ -471,6 +575,13 @@ def verify(result, years, terms, fx):
             q["retained_bn"] = paid - q["imports_bn"] - q["fees_bn"]
         for name, total in totals.items():
             v = flows[name]
+            if outreach:
+                require(budgets[name] <= v["unreached_bn"] + 1e-9, "overlapping pilot budgets")
+                equal(
+                    "remaining buyer pool",
+                    v["unreached_bn"],
+                    v["buyer_pool_bn"] - v["generic_repeat_bn"] - v["reached_bn"],
+                )
             equal("customer receipts", v["market_collected_bn"], total)
             require(
                 total <= v["sold_bn"] + 1e-9 and v["delivered_bn"] <= v["capacity_bn"] + 1e-9,
@@ -480,6 +591,50 @@ def verify(result, years, terms, fx):
                 "product dispatch",
                 v["delivered_bn"],
                 v["sold_bn"] + v["returned_bn"] + v["uncollected_bn"],
+            )
+        for name, rows in partners.items():
+            p = projects[name]
+            base = fsum(sum(cost) for cost in p["lines"].values())
+            plan = plans[name, year]
+            last = plans.get((name, year - 1), {})
+            equal("prior follow-up", plan["prior_scale"] * base, last.get("next_bid_m", base))
+            cost = funds[name, year] * base
+            equal("actual outreach cost", plan["work_paid_m"], cost)
+            retained = 0
+            for q in rows:
+                v = flows[q["product"]]
+                if v["sold_bn"]:
+                    retained += (
+                        (v["margin_bn"] - v["owner_accrual_bn"])
+                        * q["collected_bn"]
+                        / v["sold_bn"]
+                        * 1000
+                    )
+            equal("retained after ownership", plan["retained_margin_m"], retained)
+            equal("margin less commercial work", plan["margin_less_work_m"], retained - cost)
+            volume = fsum(q["order_bn"] for q in rows)
+            filled = fsum(q["delivered_bn"] for q in rows) / volume if volume else 0
+            equal("delivery signal", plan["delivery_share"], filled)
+            room = max(
+                (
+                    base * max(0, b["buyers"] - acquired[k]) / b["contacts"]
+                    for k, b in groups.items()
+                    if b["project"] == name
+                    and b["contacts"]
+                    and b["permitted"]
+                    and flows[b["product"]]["capacity_bn"]
+                    and flows[b["product"]]["input_permission"]
+                ),
+                default=0,
+            )
+            equal("follow-up prospects", plan["contact_room_m"], room)
+            expected = base
+            if terms["reinvestment"] is not None and year >= first.get(name, year + 1):
+                expected = min(room, max(0, retained) * terms["reinvestment"] * filled)
+            equal(
+                "follow-up bid",
+                plan["next_bid_m"],
+                expected if year < p["end"] and terms.get("fund", True) else 0,
             )
     require(not orders and not credits, "unmatched order or attribution")
 

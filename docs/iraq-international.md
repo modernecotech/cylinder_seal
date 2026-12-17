@@ -1,5 +1,7 @@
 # Building repeat demand for Iraqi products and expertise
 
+[See the updated eleven-country comparison](iraq-outreach.md) for the later experiment that leaves ordinary buyer access open, tracks first-time customers and compares household import bills with national export gains.
+
 [National overview](../README.md) · [Interactive comparison](iraq-export-markets.html) · [Annual accounts](data/iraq-market-scenarios.csv) · [Customer assumptions](../national/iraq/life/data/relationships.json)
 
 **Start commercial spending where a producer can deliver.** In these simulations, waiting for capacity saves $13.90m in foreign bills over 24 years and forgoes $3.77m of collections. It improves cumulative national export FX after direct costs by $4.81m compared with starting in 2027. It also delays the first payment by a year. Run a small paid trial before scaling any of these programmes.

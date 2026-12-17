@@ -37,6 +37,18 @@ def wallet_terms():
     return terms
 
 
+def outreach_terms(*, wallet=False, reinvestment=0.5, wider=True):
+    """Leave ordinary bids open and test additional sales to unreached customers."""
+    from .outreach import expand
+
+    terms = wallet_terms() if wallet else international_terms()
+    market = terms["policy"]["international"]
+    market.update(wait_for_capacity=True, reinvestment=reinvestment)
+    if wider:
+        expand(market)
+    return terms
+
+
 def shared_terms():
     """Historical Shared prosperity comparison, kept on its own calendar."""
     return json.loads(Path(__file__).with_name("prosperity.json").read_bytes())
@@ -229,6 +241,8 @@ def coupled(
 
         result.update(market_work=book.relationships.work, buyer_orders=book.relationships.sales,
                       market_attribution=book.relationships.credits)
+        if book.relationships.outreach:
+            result["market_plans"] = book.relationships.plans
         verify(result, book.years, book.policy.international, book.data.fx)
     result["claims"] = book.claims.events
     verify_claims(result, book.data.fx)

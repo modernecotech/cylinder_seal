@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
+<title id="title">Can a better trade year restore earlier reserve losses?</title>
+<desc id="desc">Both scenarios improve the trade balance by 2050. At index 136 closing reserves still trail Basket first. At 140 reserves end above the reference.</desc>
+<rect width="980" height="430" rx="15" fill="#f6f7f4"/>
+<g font-family="Arial,sans-serif" fill="#102e39">
+<text x="30" y="40" font-size="26" font-weight="bold">Can a better trade year restore earlier reserve losses?</text>
+<text x="30" y="71" font-size="17" >Change from Basket first, $bn at 2024 prices • Import wins the wallet bid • Standard response</text>
+<path d="M31 104h37" stroke="#9d421b" stroke-width="4"/>
+<text x="80" y="110" font-size="17" fill="#9d421b" font-weight="bold">Distribution index 136</text>
+<path d="M291 104h37" stroke="#00645b" stroke-width="4"/>
+<text x="340" y="110" font-size="17" fill="#00645b" font-weight="bold">Distribution index 140</text>
+<text x="31" y="157" font-size="19" font-weight="bold">Annual non-crude trade balance</text>
+<path d="M69 366.0h340" stroke="#c4cecc"/>
+<text x="59" y="371.0" font-size="14" text-anchor="end">-10</text>
+<path d="M69 316.0h340" stroke="#72858b"/>
+<text x="59" y="321.0" font-size="14" text-anchor="end">0</text>
+<path d="M69 266.0h340" stroke="#c4cecc"/>
+<text x="59" y="271.0" font-size="14" text-anchor="end">10</text>
+<path d="M69 216.0h340" stroke="#c4cecc"/>
+<text x="59" y="221.0" font-size="14" text-anchor="end">20</text>
+<path d="M69 191.0h340" stroke="#c4cecc"/>
+<text x="59" y="196.0" font-size="14" text-anchor="end">25</text>
+<text x="69.0" y="398" font-size="15" text-anchor="middle">2027</text>
+<text x="187.26086956521738" y="398" font-size="15" text-anchor="middle">2035</text>
+<text x="305.52173913043475" y="398" font-size="15" text-anchor="middle">2043</text>
+<text x="409.0" y="398" font-size="15" text-anchor="middle">2050</text>
+<polyline points="69.0,316.0 83.8,316.0 98.6,316.0 113.3,316.0 128.1,316.2 142.9,317.7 157.7,317.0 172.5,316.3 187.3,316.2 202.0,314.2 216.8,317.2 231.6,322.6 246.4,326.1 261.2,329.1 276.0,332.0 290.7,335.3 305.5,339.3 320.3,344.8 335.1,352.3 349.9,356.3 364.7,348.4 379.4,318.0 394.2,317.3 409.0,300.4" stroke="#9d421b" stroke-width="3.5" fill="none"/>
+<text x="416.0" y="306.395345467326" font-size="16" fill="#9d421b" font-weight="bold">+3.1</text>
+<polyline points="69.0,316.0 83.8,316.0 98.6,316.0 113.3,316.0 128.1,316.2 142.9,317.7 157.7,316.8 172.5,316.1 187.3,315.8 202.0,312.9 216.8,313.6 231.6,317.4 246.4,319.3 261.2,320.4 276.0,320.9 290.7,320.9 305.5,321.3 320.3,323.3 335.1,326.8 349.9,323.5 364.7,308.0 379.4,273.6 394.2,264.8 409.0,204.0" stroke="#00645b" stroke-width="3.5" fill="none"/>
+<text x="416.0" y="210.01986306985214" font-size="16" fill="#00645b" font-weight="bold">+22.4</text>
+<text x="511" y="157" font-size="19" font-weight="bold">Foreign reserves at year end</text>
+<path d="M549 366.0h340" stroke="#c4cecc"/>
+<text x="539" y="371.0" font-size="14" text-anchor="end">-50</text>
+<path d="M549 317.4h340" stroke="#c4cecc"/>
+<text x="539" y="322.3888888888889" font-size="14" text-anchor="end">-25</text>
+<path d="M549 268.8h340" stroke="#72858b"/>
+<text x="539" y="273.77777777777777" font-size="14" text-anchor="end">0</text>
+<path d="M549 220.2h340" stroke="#c4cecc"/>
+<text x="539" y="225.16666666666666" font-size="14" text-anchor="end">25</text>
+<path d="M549 191.0h340" stroke="#c4cecc"/>
+<text x="539" y="196.0" font-size="14" text-anchor="end">40</text>
+<text x="549.0" y="398" font-size="15" text-anchor="middle">2027</text>
+<text x="667.2608695652174" y="398" font-size="15" text-anchor="middle">2035</text>
+<text x="785.5217391304348" y="398" font-size="15" text-anchor="middle">2043</text>
+<text x="889.0" y="398" font-size="15" text-anchor="middle">2050</text>
+<polyline points="549.0,268.8 563.8,268.8 578.6,268.8 593.3,268.8 608.1,268.9 622.9,269.5 637.7,269.9 652.5,270.0 667.3,270.1 682.0,269.4 696.8,269.8 711.6,272.4 726.4,276.4 741.2,281.4 756.0,287.7 770.7,295.2 785.5,304.2 800.3,315.5 815.1,329.6 829.9,345.2 844.7,357.8 859.4,358.6 874.2,359.1 889.0,353.0" stroke="#9d421b" stroke-width="3.5" fill="none"/>
+<text x="896.0" y="359.0317486355384" font-size="16" fill="#9d421b" font-weight="bold">-43.3</text>
+<polyline points="549.0,268.8 563.8,268.8 578.6,268.8 593.3,268.8 608.1,268.9 622.9,269.5 637.7,269.8 652.5,269.9 667.3,269.8 682.0,268.6 696.8,267.7 711.6,268.2 726.4,269.5 741.2,271.2 756.0,273.1 770.7,275.0 785.5,277.1 800.3,280.0 815.1,284.2 829.9,287.1 844.7,284.0 859.4,267.5 874.2,247.6 889.0,204.0" stroke="#00645b" stroke-width="3.5" fill="none"/>
+<text x="896.0" y="210.01002626905958" font-size="16" fill="#00645b" font-weight="bold">+33.3</text>
+</g></svg>

@@ -357,6 +357,67 @@ def chart(annual):
     return "\n".join(out + ["</g></svg>", ""])
 
 
+def outreach_data():
+    """Embed compact annual series from the independently reproducible outreach study."""
+
+    def read(file):
+        with (ROOT / "docs" / "data" / file).open(newline="") as source:
+            return list(csv.DictReader(source))
+
+    def pack(file, groups, fields):
+        packed = {}
+        for r in read(file):
+            key = "|".join(r[k] for k in groups)
+            series = packed.setdefault(key, [])
+            if int(r["year"]) != 2027 + len(series):
+                raise ValueError("Out-of-order outreach study")
+            series.append([round(float(r[k]), 6) for k in fields])
+        if any(len(s) != 24 for s in packed.values()):
+            raise ValueError("Incomplete outreach study")
+        return packed
+
+    annual = pack(
+        "iraq-outreach.csv",
+        ["case", "response_pct", "distribution"],
+        [
+            "additional_retained_bn",
+            "additional_consumer_imports_bn",
+            "additional_other_imports_bn",
+            "balance_change_bn",
+            "reserves_change_bn",
+            "investment_change_bn",
+            "household_unmet_bn",
+            "delayed_elected_bn",
+            "annual_household_use_per_resident_usd",
+            "care_pct",
+            "missed_months_run",
+            "fees_bn",
+            "collected_m",
+            "foreign_work_m",
+            "export_gain_vs_wallet_bn",
+            "closing_fx_bn",
+            "lowest_opening_margin_run_bn",
+            "wallet_unfilled_bn",
+        ],
+    )
+    projects = pack(
+        "iraq-outreach-projects.csv",
+        ["case", "project"],
+        [
+            "domestic_iqd_m",
+            "foreign_m",
+            "collected_m",
+            "repeat_collected_m",
+            "retained_m",
+            "lost_capacity_m",
+            "retained_margin_m",
+            "next_bid_m",
+            "funded_months",
+        ],
+    )
+    return {"annual": annual, "projects": projects}
+
+
 def publication(jobs):
     cases = [*scenarios(), *trials()]
     with ProcessPoolExecutor(max_workers=jobs) as pool:
@@ -404,7 +465,11 @@ def publication(jobs):
     programmes = {
         name: details for (name, _), (_, _, details) in zip(cases, results, strict=True) if details
     }
-    data = json.dumps(dict(series=series, programmes=programmes), separators=(",", ":"), allow_nan=False)
+    data = json.dumps(
+        dict(series=series, programmes=programmes, **outreach_data()),
+        separators=(",", ":"),
+        allow_nan=False,
+    )
     template = (ROOT / "scripts" / "markets.html").read_text()
     files["iraq-export-markets.html"] = template.replace("__MARKETS__", data)
     return files

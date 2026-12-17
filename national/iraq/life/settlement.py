@@ -733,6 +733,8 @@ class Settlement:
         )
         self.money.maintenance = renewal / (self.upkeep / MONTH) if self.upkeep else 1
         self.pool.close(self.money.maintenance)
+        if self.relationships and self.relationships.outreach:
+            self.relationships.plan_next(self.case["year"], flows)
         additional = annual("venture_exports_m")
         foreign = annual("venture_foreign_m")
         market_fx = annual("market_fx_m") if self.relationships else 0

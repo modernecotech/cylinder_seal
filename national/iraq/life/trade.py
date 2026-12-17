@@ -1,7 +1,7 @@
 """Product markets with distinct orders, repeat sales and paid capacity."""
 
 from collections import defaultdict
-from math import inf
+from math import fsum, inf
 from .catalogue import PRODUCTS, FORMATS, check, mix, N
 from .competition import delivered
 from .markets import unique_offers
@@ -58,12 +58,14 @@ def market(p, s, t, lead, previous, support, signal, *, feedback=False, relation
     }.get(s.get("limit"), inf)
     usable = pool if reach and physical > 0 else 0
     quotes = []
-    if relationships and s["name"] in relationships.by_product:
-        portfolio, quotes = relationships.quote(s["name"], year, pool, usable > 0)
-        usable = max(0, usable - portfolio)
-        previous = max(0, previous - sum(relationships.previous[q["buyer_id"]] for q in quotes))
-        if record is not None:
-            record[s["name"]] = quotes
+    partners = relationships and s["name"] in relationships.by_product
+    if partners:
+        if not relationships.outreach:
+            portfolio, quotes = relationships.quote(s["name"], year, pool, usable > 0)
+            usable = max(0, usable - portfolio)
+        # Renewals on paid pilot orders are quoted separately in either policy.
+        previous = max(0, previous - fsum(relationships.previous[b["id"]]
+                                         for b in relationships.by_product[s["name"]]))
     channels = support * s.get("channel_pct", p.channel) / 100
     effective_channels = mix(support * p.channel / 100, channels, s.get("response", 1))
     service = support * p.service / 100
@@ -92,9 +94,17 @@ def market(p, s, t, lead, previous, support, signal, *, feedback=False, relation
     won = bid * win
     details = {}
     requested = repeat + won
+    if partners and relationships.outreach:
+        # Commercial teams can prospect only outside the ordinary sales funnel.
+        # Existing renewals, reached bids and pilot orders use one market budget.
+        remaining = max(0, usable - repeat - reached)
+        _, quotes = relationships.quote(s["name"], year, remaining, usable > 0)
+        details.update(unreached_bn=remaining, buyer_pool_bn=usable)
     if quotes:
+        if record is not None:
+            record[s["name"]] = quotes
         requested += sum(q["order_bn"] for q in quotes)
-        details = dict(market_request_bn=requested, generic_repeat_bn=repeat)
+        details.update(market_request_bn=requested, generic_repeat_bn=repeat)
         repeat += sum(q["repeat_bn"] for q in quotes)
     demand = min(physical, requested)
     if not p.open:

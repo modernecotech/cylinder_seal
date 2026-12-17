@@ -1,0 +1,1494 @@
+{
+  "population": "fall1",
+  "changes": {
+    "exportFund": 10,
+    "kit": 40,
+    "service": 200,
+    "outputPerMetre": 2500,
+    "invest": 52,
+    "robot": 45,
+    "eff": 6
+  },
+  "automation": 0.9,
+  "policy": {
+    "monthly_iqd": null,
+    "net_priority": true,
+    "shortage_export_share": 15,
+    "works_plan": {
+      "from_year": 2034,
+      "shortage_share": 60,
+      "fulfilled_share": 95,
+      "housing_priority": 95
+    },
+    "task_profile": "near",
+    "civil_hours_per_m": 20000,
+    "utility_bids": true,
+    "industry": {
+      "start": 2027,
+      "orders_bn": [
+        62,
+        67.0,
+        59.5,
+        33.0,
+        28.5
+      ],
+      "import_share": 0.85,
+      "build_years": 2,
+      "line_bn": 150,
+      "rate": 0.04,
+      "term": 8,
+      "cover_months": 10
+    },
+    "plan_equipment": true,
+    "sourcing": {
+      "raw_share": 0.12,
+      "advanced_share": 0.05,
+      "experience_bn": 50,
+      "elasticity": 0.12
+    },
+    "payout": 0.75,
+    "savings_from": 2034,
+    "savings_rate": 0.02,
+    "prosperity": {
+      "priority_share": 0.2,
+      "local_share": 0.02,
+      "ramp_months": 60,
+      "resident_share": 0.14,
+      "cover_months": 6,
+      "capacity_share": 0.09,
+      "foreign_share": 0.25,
+      "weights": {
+        "environment": 0.5,
+        "science": 0.2,
+        "technology": 0.15,
+        "culture": 0.15
+      }
+    },
+    "front_load": {
+      "through": 2031,
+      "advance": 0.25,
+      "works_years": 6,
+      "task_pct": 20,
+      "export_pct": 35,
+      "goods_share": 0.25
+    },
+    "service_push": {
+      "export_pct": 15,
+      "visitor_share": 0.02,
+      "product_share": 0.05,
+      "channel_pct": 180,
+      "response": 1,
+      "build_years": 3,
+      "occupancy": 0.65,
+      "people_per_room": 1.6,
+      "cost_factor": 1,
+      "demand_factor": 1
+    },
+    "competition": {
+      "allowance_pct": 20,
+      "irrigation_share": 0.02,
+      "factory_first_share": 0,
+      "power_cost": 1,
+      "freight_cost": 1,
+      "rival_price": 1,
+      "screen_exports": true
+    },
+    "family_orders": 1.0,
+    "family_return": 1.0,
+    "family_tooling": true,
+    "local_technology": {
+      "ramp_years": 8,
+      "order_fraction": 1,
+      "design_share": 0.25,
+      "qualification_cost": 0.2,
+      "annual_obsolescence": 0.2,
+      "scope_gain": 1,
+      "support_extra": 0.25,
+      "resident_return": 0.1,
+      "social_completion": 2034,
+      "paid_cover": 1,
+      "public_redeployment": 0.25
+    },
+    "spares_floor_m": 0,
+    "service_plan": {
+      "order_fx": true,
+      "fund_population": true,
+      "capacity": 1,
+      "materials_kg": null,
+      "payroll_only": true,
+      "care_share": 0.6,
+      "cover_all": true
+    },
+    "tooling_retention": 1,
+    "basket_first": true,
+    "invoice_payroll": true,
+    "remittance_lag": 0,
+    "import_fallback": 0.85,
+    "demand_led": true,
+    "feedback": true,
+    "retained_payout": null,
+    "international": {
+      "projects": {
+        "Jordan": {
+          "lead": "Amman commercial team and Iraqi food cooperatives",
+          "benefit": "Retail trials, co-produced family programmes and reciprocal study",
+          "activity": "Compare retail stores, stage family play days and pilot joint courses",
+          "start": 2027,
+          "end": 2050,
+          "lag": 1,
+          "lines": {
+            "Samples and testing": [
+              0.285,
+              0.09
+            ],
+            "Sales and aftercare": [
+              0.165,
+              0.135
+            ],
+            "Exchanges and labs": [
+              0.18,
+              0.06
+            ],
+            "Creative commissions and translation": [
+              0.18,
+              0.03
+            ],
+            "Partner staff": [
+              0.0,
+              0.165
+            ],
+            "Demonstrations and bookings": [
+              0.06,
+              0.06
+            ],
+            "Evaluation and complaints": [
+              0.06,
+              0.03
+            ]
+          }
+        },
+        "UAE": {
+          "lead": "Iraqi design and hotel technology consortium",
+          "benefit": "Local installation, maintenance training and shared designs",
+          "activity": "Test fashion sell-through, hotel software and climate-responsive designs",
+          "start": 2027,
+          "end": 2050,
+          "lag": 1,
+          "lines": {
+            "Samples and testing": [
+              0.3325,
+              0.105
+            ],
+            "Sales and aftercare": [
+              0.1925,
+              0.1575
+            ],
+            "Exchanges and labs": [
+              0.21,
+              0.07
+            ],
+            "Creative commissions and translation": [
+              0.21,
+              0.035
+            ],
+            "Partner staff": [
+              0.0,
+              0.1925
+            ],
+            "Demonstrations and bookings": [
+              0.07,
+              0.07
+            ],
+            "Evaluation and complaints": [
+              0.07,
+              0.035
+            ]
+          }
+        },
+        "India": {
+          "lead": "Iraqi date processors and engineering faculties",
+          "benefit": "Joint ingredient development, research access and maintained equipment",
+          "activity": "Run ingredient, materials and packaging line trials with local partners",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.3325,
+              0.105
+            ],
+            "Sales and aftercare": [
+              0.1925,
+              0.1575
+            ],
+            "Exchanges and labs": [
+              0.21,
+              0.07
+            ],
+            "Creative commissions and translation": [
+              0.21,
+              0.035
+            ],
+            "Partner staff": [
+              0.0,
+              0.1925
+            ],
+            "Demonstrations and bookings": [
+              0.07,
+              0.07
+            ],
+            "Evaluation and complaints": [
+              0.07,
+              0.035
+            ]
+          }
+        },
+        "Saudi Arabia": {
+          "lead": "Iraqi architects and hotel engineers",
+          "benefit": "Resort layouts and booking support",
+          "activity": "Fit a cabin and train the hotel team",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.76,
+              0.24
+            ],
+            "Sales and aftercare": [
+              0.44,
+              0.36
+            ],
+            "Exchanges and labs": [
+              0.48,
+              0.16
+            ],
+            "Creative commissions and translation": [
+              0.48,
+              0.08
+            ],
+            "Partner staff": [
+              0.0,
+              0.44
+            ],
+            "Demonstrations and bookings": [
+              0.16,
+              0.16
+            ],
+            "Evaluation and complaints": [
+              0.16,
+              0.08
+            ]
+          }
+        },
+        "Kuwait": {
+          "lead": "Iraqi clubs and designers",
+          "benefit": "Family venues and local leagues",
+          "activity": "Demonstrate shaded venues and co-produce a game",
+          "start": 2027,
+          "end": 2050,
+          "lag": 1,
+          "lines": {
+            "Samples and testing": [
+              0.19,
+              0.06
+            ],
+            "Sales and aftercare": [
+              0.11,
+              0.09
+            ],
+            "Exchanges and labs": [
+              0.12,
+              0.04
+            ],
+            "Creative commissions and translation": [
+              0.12,
+              0.02
+            ],
+            "Partner staff": [
+              0.0,
+              0.11
+            ],
+            "Demonstrations and bookings": [
+              0.04,
+              0.04
+            ],
+            "Evaluation and complaints": [
+              0.04,
+              0.02
+            ]
+          }
+        },
+        "Kenya": {
+          "lead": "Iraqi cold-chain engineers",
+          "benefit": "Local repair skills and less spoilage",
+          "activity": "Test packing equipment and a cold store",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.19,
+              0.06
+            ],
+            "Sales and aftercare": [
+              0.11,
+              0.09
+            ],
+            "Exchanges and labs": [
+              0.12,
+              0.04
+            ],
+            "Creative commissions and translation": [
+              0.12,
+              0.02
+            ],
+            "Partner staff": [
+              0.0,
+              0.11
+            ],
+            "Demonstrations and bookings": [
+              0.04,
+              0.04
+            ],
+            "Evaluation and complaints": [
+              0.04,
+              0.02
+            ]
+          }
+        },
+        "Türkiye": {
+          "lead": "Iraqi machine builders",
+          "benefit": "Interoperable plant controls",
+          "activity": "Compare throughput and simulate changeovers",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.76,
+              0.24
+            ],
+            "Sales and aftercare": [
+              0.44,
+              0.36
+            ],
+            "Exchanges and labs": [
+              0.48,
+              0.16
+            ],
+            "Creative commissions and translation": [
+              0.48,
+              0.08
+            ],
+            "Partner staff": [
+              0.0,
+              0.44
+            ],
+            "Demonstrations and bookings": [
+              0.16,
+              0.16
+            ],
+            "Evaluation and complaints": [
+              0.16,
+              0.08
+            ]
+          }
+        },
+        "Germany": {
+          "lead": "Iraqi manufacturing and creative chambers",
+          "benefit": "New lines and co-production rights",
+          "activity": "Test packers and dresses and license films",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.95,
+              0.3
+            ],
+            "Sales and aftercare": [
+              0.55,
+              0.45
+            ],
+            "Exchanges and labs": [
+              0.6,
+              0.2
+            ],
+            "Creative commissions and translation": [
+              0.6,
+              0.1
+            ],
+            "Partner staff": [
+              0.0,
+              0.55
+            ],
+            "Demonstrations and bookings": [
+              0.2,
+              0.2
+            ],
+            "Evaluation and complaints": [
+              0.2,
+              0.1
+            ]
+          }
+        },
+        "Japan": {
+          "lead": "Iraqi optics laboratories",
+          "benefit": "Joint metrology and local calibration",
+          "activity": "Validate inspection kits and contract studies",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.76,
+              0.24
+            ],
+            "Sales and aftercare": [
+              0.44,
+              0.36
+            ],
+            "Exchanges and labs": [
+              0.48,
+              0.16
+            ],
+            "Creative commissions and translation": [
+              0.48,
+              0.08
+            ],
+            "Partner staff": [
+              0.0,
+              0.44
+            ],
+            "Demonstrations and bookings": [
+              0.16,
+              0.16
+            ],
+            "Evaluation and complaints": [
+              0.16,
+              0.08
+            ]
+          }
+        },
+        "South Korea": {
+          "lead": "Iraqi controls institutes",
+          "benefit": "Shared inspection tools",
+          "activity": "Demonstrate a sensor kit and negotiate software rights",
+          "start": 2027,
+          "end": 2050,
+          "lag": 2,
+          "lines": {
+            "Samples and testing": [
+              0.76,
+              0.24
+            ],
+            "Sales and aftercare": [
+              0.44,
+              0.36
+            ],
+            "Exchanges and labs": [
+              0.48,
+              0.16
+            ],
+            "Creative commissions and translation": [
+              0.48,
+              0.08
+            ],
+            "Partner staff": [
+              0.0,
+              0.44
+            ],
+            "Demonstrations and bookings": [
+              0.16,
+              0.16
+            ],
+            "Evaluation and complaints": [
+              0.16,
+              0.08
+            ]
+          }
+        },
+        "United Kingdom": {
+          "lead": "Iraqi publishers and designers",
+          "benefit": "Translated catalogues and design partnerships",
+          "activity": "Test book renewals and garment returns",
+          "start": 2027,
+          "end": 2050,
+          "lag": 1,
+          "lines": {
+            "Samples and testing": [
+              0.38,
+              0.12
+            ],
+            "Sales and aftercare": [
+              0.22,
+              0.18
+            ],
+            "Exchanges and labs": [
+              0.24,
+              0.08
+            ],
+            "Creative commissions and translation": [
+              0.24,
+              0.04
+            ],
+            "Partner staff": [
+              0.0,
+              0.22
+            ],
+            "Demonstrations and bookings": [
+              0.08,
+              0.08
+            ],
+            "Evaluation and complaints": [
+              0.08,
+              0.04
+            ]
+          }
+        }
+      },
+      "buyers": [
+        {
+          "id": "jo-grocery",
+          "evidence": "Assumed cohort jo-grocery awaiting independent buyer list",
+          "project": "Jordan",
+          "destination": "Jordan",
+          "distributor": "Amman wholesalers",
+          "buyer": "Grocery branches",
+          "alternative": "Regional date snacks",
+          "product": "Branded packaged food",
+          "unit": "pack",
+          "price": 4,
+          "rival": 4.3,
+          "budget_m": 6,
+          "buyers": 400,
+          "contacts": 240,
+          "qualification": 0.5,
+          "trial_units": 3000,
+          "repeat_units": 6000,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0.24,
+          "documents": 0.04,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Amman wholesalers": 0.35,
+            "Diaspora retailers": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "jo-family",
+          "evidence": "Assumed cohort jo-family awaiting independent buyer list",
+          "project": "Jordan",
+          "destination": "Jordan",
+          "distributor": "Games platform",
+          "buyer": "Family accounts",
+          "alternative": "Local family games",
+          "product": "Games & interactive media",
+          "unit": "annual licence",
+          "price": 30,
+          "rival": 28,
+          "budget_m": 3,
+          "buyers": 100000,
+          "contacts": 60000,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 0.3,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Games platform": 0.35,
+            "Independent creators": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "jo-study",
+          "evidence": "Assumed cohort jo-study awaiting independent buyer list",
+          "project": "Jordan",
+          "destination": "Jordan",
+          "distributor": "University admissions",
+          "buyer": "Fee-paying applicants",
+          "alternative": "Regional courses",
+          "product": "Higher education & learning",
+          "unit": "student year",
+          "price": 10000,
+          "rival": 11500,
+          "budget_m": 5,
+          "buyers": 500,
+          "contacts": 360,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 100.0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "University admissions": 0.35,
+            "Alumni": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "ae-fashion",
+          "evidence": "Assumed cohort ae-fashion awaiting independent buyer list",
+          "project": "UAE",
+          "destination": "UAE",
+          "distributor": "Gulf boutiques",
+          "buyer": "Fashion retailers",
+          "alternative": "Imported designer lines",
+          "product": "Clothing & footwear",
+          "unit": "garment",
+          "price": 80,
+          "rival": 90,
+          "budget_m": 12,
+          "buyers": 300,
+          "contacts": 180,
+          "qualification": 0.5,
+          "trial_units": 200,
+          "repeat_units": 500,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 4.8,
+          "documents": 0.8,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Gulf boutiques": 0.35,
+            "Design collaborations": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "ae-design",
+          "evidence": "Assumed cohort ae-design awaiting independent buyer list",
+          "project": "UAE",
+          "destination": "UAE",
+          "distributor": "Design practices",
+          "buyer": "Building developers",
+          "alternative": "Local consultancies",
+          "product": "Engineering & architecture",
+          "unit": "contract",
+          "price": 500000,
+          "rival": 510000,
+          "budget_m": 14,
+          "buyers": 28,
+          "contacts": 16,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 5000.0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Design practices": 0.35,
+            "Joint design studios": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "ae-hotels",
+          "evidence": "Assumed cohort ae-hotels awaiting independent buyer list",
+          "project": "UAE",
+          "destination": "UAE",
+          "distributor": "Hospitality integrators",
+          "buyer": "Hotel operators",
+          "alternative": "Existing hotel systems",
+          "product": "AI & software products",
+          "unit": "site licence",
+          "price": 10000,
+          "rival": 9500,
+          "budget_m": 4,
+          "buyers": 400,
+          "contacts": 280,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 100.0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Hospitality integrators": 0.35,
+            "Training centres": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "in-fillings",
+          "evidence": "Assumed cohort in-fillings awaiting independent buyer list",
+          "project": "India",
+          "destination": "India",
+          "distributor": "Ingredient distributors",
+          "buyer": "Bakery plants",
+          "alternative": "Alternative fruit fillings",
+          "product": "Branded packaged food",
+          "unit": "pack",
+          "price": 4,
+          "rival": 4.5,
+          "budget_m": 24,
+          "buyers": 120,
+          "contacts": 70,
+          "qualification": 0.5,
+          "trial_units": 30000,
+          "repeat_units": 60000,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0.24,
+          "documents": 0.04,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Ingredient distributors": 0.35,
+            "Food research exchanges": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "in-labs",
+          "evidence": "Assumed cohort in-labs awaiting independent buyer list",
+          "project": "India",
+          "destination": "India",
+          "distributor": "University labs",
+          "buyer": "Materials companies",
+          "alternative": "Contract laboratories",
+          "product": "Independent research & design labs",
+          "unit": "paid study",
+          "price": 100000,
+          "rival": 103000,
+          "budget_m": 6,
+          "buyers": 60,
+          "contacts": 36,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 1000.0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "University labs": 0.35,
+            "Research exchange": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "in-equipment",
+          "evidence": "Assumed cohort in-equipment awaiting independent buyer list",
+          "project": "India",
+          "destination": "India",
+          "distributor": "Industrial service agents",
+          "buyer": "Packaging operators",
+          "alternative": "Established line suppliers",
+          "product": "Industrial machinery",
+          "unit": "line",
+          "price": 1000000,
+          "rival": 1020000,
+          "budget_m": 30,
+          "buyers": 30,
+          "contacts": 20,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 60000.0,
+          "documents": 10000.0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Industrial service agents": 0.35,
+            "Engineering demonstrators": 0.45
+          },
+          "testing": 0,
+          "delay": 0
+        },
+        {
+          "id": "sa-build",
+          "project": "Saudi Arabia",
+          "destination": "Saudi Arabia",
+          "distributor": "Building integrators",
+          "evidence": "Hypothetical prospect list sa-build",
+          "buyer": "Resort developers",
+          "alternative": "Imported modular cabins",
+          "product": "Modular buildings & interiors",
+          "unit": "building kit",
+          "price": 100000.0,
+          "rival": 108000.0,
+          "budget_m": 400.0,
+          "buyers": 500,
+          "contacts": 40,
+          "qualification": 0.5,
+          "trial_units": 2,
+          "repeat_units": 8,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 6000.0,
+          "documents": 1000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Building integrators": 0.35,
+            "Iraqi architects and hotel engineers": 0.45
+          }
+        },
+        {
+          "id": "sa-hotel",
+          "project": "Saudi Arabia",
+          "destination": "Saudi Arabia",
+          "distributor": "Hotel training schools",
+          "evidence": "Hypothetical prospect list sa-hotel",
+          "buyer": "Independent hospitality operators",
+          "alternative": "Existing booking systems",
+          "product": "AI & software products",
+          "unit": "annual licence",
+          "price": 10000.0,
+          "rival": 10500.0,
+          "budget_m": 128.0,
+          "buyers": 3200,
+          "contacts": 350,
+          "qualification": 0.5,
+          "trial_units": 2,
+          "repeat_units": 4,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 100.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Hotel training schools": 0.35,
+            "Iraqi architects and hotel engineers": 0.45
+          }
+        },
+        {
+          "id": "kw-build",
+          "project": "Kuwait",
+          "destination": "Kuwait",
+          "distributor": "Fit-out contractors",
+          "evidence": "Hypothetical prospect list kw-build",
+          "buyer": "Family recreation operators",
+          "alternative": "Local shade structures",
+          "product": "Modular buildings & interiors",
+          "unit": "building kit",
+          "price": 100000.0,
+          "rival": 106000.0,
+          "budget_m": 19.0,
+          "buyers": 95,
+          "contacts": 12,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 2,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 6000.0,
+          "documents": 1000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Fit-out contractors": 0.35,
+            "Iraqi clubs and designers": 0.45
+          }
+        },
+        {
+          "id": "kw-play",
+          "project": "Kuwait",
+          "destination": "Kuwait",
+          "distributor": "Independent sports clubs",
+          "evidence": "Hypothetical prospect list kw-play",
+          "buyer": "Households buying league games",
+          "alternative": "Regional multiplayer titles",
+          "product": "Games & interactive media",
+          "unit": "annual licence",
+          "price": 30.0,
+          "rival": 28.0,
+          "budget_m": 6.0,
+          "buyers": 200000,
+          "contacts": 18000,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 0.3,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Independent sports clubs": 0.35,
+            "Iraqi clubs and designers": 0.45
+          }
+        },
+        {
+          "id": "ke-pack",
+          "project": "Kenya",
+          "destination": "Kenya",
+          "distributor": "Maintenance depots",
+          "evidence": "Hypothetical prospect list ke-pack",
+          "buyer": "Food processors",
+          "alternative": "Imported packaging equipment",
+          "product": "Industrial machinery",
+          "unit": "production line",
+          "price": 1000000.0,
+          "rival": 1060000.0,
+          "budget_m": 9.0,
+          "buyers": 9,
+          "contacts": 2,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 60000.0,
+          "documents": 10000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Maintenance depots": 0.35,
+            "Iraqi cold-chain engineers": 0.45
+          }
+        },
+        {
+          "id": "ke-cold",
+          "project": "Kenya",
+          "destination": "Kenya",
+          "distributor": "Cold-chain designers",
+          "evidence": "Hypothetical prospect list ke-cold",
+          "buyer": "Produce storage cooperatives",
+          "alternative": "Regional engineering firms",
+          "product": "Engineering & architecture",
+          "unit": "design contract",
+          "price": 500000.0,
+          "rival": 475000.0,
+          "budget_m": 50.0,
+          "buyers": 100,
+          "contacts": 12,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 5000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Cold-chain designers": 0.35,
+            "Iraqi cold-chain engineers": 0.45
+          }
+        },
+        {
+          "id": "tr-pack",
+          "project": "Türkiye",
+          "destination": "Türkiye",
+          "distributor": "Line installers",
+          "evidence": "Hypothetical prospect list tr-pack",
+          "buyer": "Food machinery distributors",
+          "alternative": "Existing wrapping systems",
+          "product": "Industrial machinery",
+          "unit": "production line",
+          "price": 1000000.0,
+          "rival": 1050000.0,
+          "budget_m": 180.0,
+          "buyers": 180,
+          "contacts": 25,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 60000.0,
+          "documents": 10000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Line installers": 0.35,
+            "Iraqi machine builders": 0.45
+          }
+        },
+        {
+          "id": "tr-sim",
+          "project": "Türkiye",
+          "destination": "Türkiye",
+          "distributor": "Factory integrators",
+          "evidence": "Hypothetical prospect list tr-sim",
+          "buyer": "Packaging plant operators",
+          "alternative": "Industrial modelling platforms",
+          "product": "Cloud platforms & simulation",
+          "unit": "enterprise contract",
+          "price": 300000.0,
+          "rival": 312000.0,
+          "budget_m": 300.0,
+          "buyers": 1000,
+          "contacts": 100,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 3000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Factory integrators": 0.35,
+            "Iraqi machine builders": 0.45
+          }
+        },
+        {
+          "id": "de-pack",
+          "project": "Germany",
+          "destination": "Germany",
+          "distributor": "Equipment dealers",
+          "evidence": "Hypothetical prospect list de-pack",
+          "buyer": "Contract packers",
+          "alternative": "European line builders",
+          "product": "Industrial machinery",
+          "unit": "production line",
+          "price": 1000000.0,
+          "rival": 980000.0,
+          "budget_m": 300.0,
+          "buyers": 300,
+          "contacts": 24,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 60000.0,
+          "documents": 10000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Equipment dealers": 0.35,
+            "Iraqi manufacturing and creative chambers": 0.45
+          }
+        },
+        {
+          "id": "de-dress",
+          "project": "Germany",
+          "destination": "Germany",
+          "distributor": "Independent boutiques",
+          "evidence": "Hypothetical prospect list de-dress",
+          "buyer": "Apparel retailers",
+          "alternative": "Comparable cotton dresses",
+          "product": "Clothing & footwear",
+          "unit": "cotton dress",
+          "price": 38.0,
+          "rival": 42.0,
+          "budget_m": 171.0,
+          "buyers": 1500,
+          "contacts": 130,
+          "qualification": 0.5,
+          "trial_units": 600,
+          "repeat_units": 3000,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 2.28,
+          "documents": 0.38,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Independent boutiques": 0.35,
+            "Iraqi manufacturing and creative chambers": 0.45
+          }
+        },
+        {
+          "id": "de-media",
+          "project": "Germany",
+          "destination": "Germany",
+          "distributor": "Film festivals",
+          "evidence": "Hypothetical prospect list de-media",
+          "buyer": "Cultural broadcasters",
+          "alternative": "Other independent productions",
+          "product": "Film, animation & television",
+          "unit": "screening licence",
+          "price": 18000.0,
+          "rival": 19500.0,
+          "budget_m": 27.0,
+          "buyers": 500,
+          "contacts": 48,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 3,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 180.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Film festivals": 0.35,
+            "Iraqi manufacturing and creative chambers": 0.45
+          }
+        },
+        {
+          "id": "jp-test",
+          "project": "Japan",
+          "destination": "Japan",
+          "distributor": "Instrument distributors",
+          "evidence": "Hypothetical prospect list jp-test",
+          "buyer": "Quality laboratories",
+          "alternative": "Local testing instruments",
+          "product": "Photonics & industrial sensing",
+          "unit": "instrument kit",
+          "price": 2500.0,
+          "rival": 2600.0,
+          "budget_m": 187.5,
+          "buyers": 3000,
+          "contacts": 300,
+          "qualification": 0.5,
+          "trial_units": 5,
+          "repeat_units": 25,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 150.0,
+          "documents": 25.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Instrument distributors": 0.35,
+            "Iraqi optics laboratories": 0.45
+          }
+        },
+        {
+          "id": "jp-research",
+          "project": "Japan",
+          "destination": "Japan",
+          "distributor": "Joint laboratories",
+          "evidence": "Hypothetical prospect list jp-research",
+          "buyer": "Industrial research groups",
+          "alternative": "Contract research providers",
+          "product": "Independent research & design labs",
+          "unit": "materials study",
+          "price": 100000.0,
+          "rival": 102000.0,
+          "budget_m": 300.0,
+          "buyers": 1500,
+          "contacts": 120,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 2,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 1000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Joint laboratories": 0.35,
+            "Iraqi optics laboratories": 0.45
+          }
+        },
+        {
+          "id": "kr-test",
+          "project": "South Korea",
+          "destination": "South Korea",
+          "distributor": "Industrial agents",
+          "evidence": "Hypothetical prospect list kr-test",
+          "buyer": "Electronics plants",
+          "alternative": "Alternative inspection systems",
+          "product": "Photonics & industrial sensing",
+          "unit": "instrument kit",
+          "price": 2500.0,
+          "rival": 2650.0,
+          "budget_m": 300.0,
+          "buyers": 4000,
+          "contacts": 320,
+          "qualification": 0.5,
+          "trial_units": 8,
+          "repeat_units": 30,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 150.0,
+          "documents": 25.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Industrial agents": 0.35,
+            "Iraqi controls institutes": 0.45
+          }
+        },
+        {
+          "id": "kr-ip",
+          "project": "South Korea",
+          "destination": "South Korea",
+          "distributor": "Technical institutes",
+          "evidence": "Hypothetical prospect list kr-ip",
+          "buyer": "Vision systems manufacturers",
+          "alternative": "Alternative control libraries",
+          "product": "Licensing & industrial IP",
+          "unit": "licence agreement",
+          "price": 1000000.0,
+          "rival": 970000.0,
+          "budget_m": 250.0,
+          "buyers": 250,
+          "contacts": 18,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 10000.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Technical institutes": 0.35,
+            "Iraqi controls institutes": 0.45
+          }
+        },
+        {
+          "id": "gb-dress",
+          "project": "United Kingdom",
+          "destination": "United Kingdom",
+          "distributor": "Design exhibitions",
+          "evidence": "Hypothetical prospect list gb-dress",
+          "buyer": "Specialist clothing retailers",
+          "alternative": "Imported cotton dresses",
+          "product": "Clothing & footwear",
+          "unit": "cotton dress",
+          "price": 38.0,
+          "rival": 41.0,
+          "budget_m": 95.0,
+          "buyers": 1000,
+          "contacts": 100,
+          "qualification": 0.5,
+          "trial_units": 500,
+          "repeat_units": 2500,
+          "renewal": 0.72,
+          "returns": 0.03,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 2.28,
+          "documents": 0.38,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Design exhibitions": 0.35,
+            "Iraqi publishers and designers": 0.45
+          }
+        },
+        {
+          "id": "gb-read",
+          "project": "United Kingdom",
+          "destination": "United Kingdom",
+          "distributor": "Independent publishers",
+          "evidence": "Hypothetical prospect list gb-read",
+          "buyer": "Readers of translated catalogues",
+          "alternative": "Competing digital catalogues",
+          "product": "Books, publishing & information",
+          "unit": "paid subscription",
+          "price": 100.0,
+          "rival": 95.0,
+          "budget_m": 200.0,
+          "buyers": 2000000,
+          "contacts": 120000,
+          "qualification": 0.5,
+          "trial_units": 1,
+          "repeat_units": 1,
+          "renewal": 0.72,
+          "returns": 0.01,
+          "collection": 0.97,
+          "duty": 0,
+          "preference": 0,
+          "origin_verified": false,
+          "utilisation": 0,
+          "delivery": 0,
+          "documents": 1.0,
+          "delay": 0,
+          "testing": 0,
+          "permitted": true,
+          "channels": {
+            "Commercial office": 0.2,
+            "Independent publishers": 0.35,
+            "Iraqi publishers and designers": 0.45
+          }
+        }
+      ],
+      "response": 1,
+      "wait_for_capacity": true,
+      "reinvestment": 0.5
+    }
+  }
+}

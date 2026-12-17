@@ -28,6 +28,9 @@ footer{color:var(--grey);font-size:.88rem;margin-bottom:30px}
 @media(max-width:780px){.cards,.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.plots,.split{grid-template-columns:1fr;gap:6px}
 header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-columns:1fr}.cards{gap:9px}.cards>div{padding:10px}.cards strong{font-size:1.13rem}.plot{padding:10px}dl{font-size:.91rem}}
 @media(max-width:370px){.cards,.inputs{grid-template-columns:1fr}}
+#warning{max-width:none;background:var(--sand);border-left:4px solid var(--gold);padding:14px}
+summary{cursor:pointer;margin:18px 0 12px;color:var(--teal)}
+select:disabled{opacity:1;color:var(--grey);background:#f3f5f5}
 </style>
 <header><div>
 <mark>Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; • &nbsp; 2027–2050</mark>
@@ -35,8 +38,33 @@ header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-c
 <p>Follow an overseas order from first payment to repeat business. Compare the foreign cash it brings home with the cost of buying more goods abroad.</p>
 </div></header>
 <main>
+<section id="outreach">
+<small>01 &nbsp; Household choice and foreign cash</small>
+<h2>Can export growth cover the extra imports?</h2>
+<p>Compare each run with Basket first at the same commercial response. Open wallets receive a share of supplier cash. Households can buy an imported or Iraqi product, or save.</p>
+<div class="inputs">
+<label>Experiment<select id="experiment"></select></label>
+<label>Commercial response<select id="effect"></select></label>
+<label>Distribution index<select id="effort"></select></label>
+<label>Year<select id="period"></select></label>
+</div>
+<p class="note" id="explanation"></p>
+<div id="bridge" class="cards"></div>
+<p id="warning" role="status"></p>
+<div class="split"><dl id="reserves"></dl><dl id="provision"></dl></div>
+<p class="note">Subtract extra household and other imports from additional non-crude export cash after direct costs. All changes are relative to that year’s matched reference. Reserves include earlier years and financing. A higher distribution index increases selling costs. Response is the assumed effectiveness of commercial support.</p>
+<details id="countryDetail" open>
+<summary><strong>Explore the eleven partner programmes</strong></summary>
+<div class="split">
+<label>Funding rule<select id="funding"><option value="Eleven partners">Fixed annual work</option><option value="Earnings based">Earnings-based follow-up</option></select></label>
+<label>Partner<select id="partner"></select></label>
+</div>
+<p class="note" id="partnerNote"></p>
+<div class="split"><dl id="projectCosts"></dl><dl id="projectSales"></dl></div>
+</details>
+</section>
 <section>
-<small>01 &nbsp; National comparison</small>
+<small>02 &nbsp; Original 29 comparisons</small>
 <h2>Who supplies Iraqi households?</h2>
 <div class="controls"><label>Scenario<select id="scenario"></select></label><label>Year<select id="year"></select></label></div>
 <div class="cards" id="metrics" aria-live="polite"></div>
@@ -44,12 +72,12 @@ header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-c
 <figure class="plot"><figcaption>Non-crude exports · $bn</figcaption><div id="exports"></div></figure>
 <figure class="plot"><figcaption>Named Iraqi suppliers · $bn</figcaption><div id="bids"></div></figure>
 </div>
-<p class="note">The <b class="accent">solid line</b> is your scenario. The dashed line shows Basket first. The highlighted year applies throughout the page. Named supplier deliveries include inputs and equipment. They cannot be added to household spending.</p>
+<p class="note">The <b class="accent">solid line</b> is your scenario. The dashed line shows Basket first. This year applies to sections 02 through 04. Named supplier deliveries include inputs and equipment. They cannot be added to household spending.</p>
 <div class="split"><dl id="home"></dl><dl id="abroad"></dl></div>
 <p class="note">“Local” measures final purchases after direct imports. It includes imported components. The issuance share counts deliveries settled with new digital IQD. Wallet purchases use ordinary income and savings.</p>
 </section>
 <section>
-<small>02 &nbsp; Jordan · UAE · India</small>
+<small>03 &nbsp; Jordan · UAE · India</small>
 <h2>Do customers come back?</h2>
 <div class="controls"><label>Buyer programme<select id="country"></select></label><b id="selected"></b></div>
 <p id="scope" class="note"></p>
@@ -59,7 +87,7 @@ header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-c
 <p id="scenarioEffect"></p>
 </section>
 <section>
-<small>03 &nbsp; Adjustable trade test</small>
+<small>04 &nbsp; Adjustable trade test</small>
 <h2>How much new business would cover the imports?</h2>
 <p>This separate calculation tests a change in market share. Use millions of 2024 US dollars. Prices and avoided imported components are percentages of the displaced Iraqi sale value.</p>
 <form id="calculator">
@@ -69,11 +97,11 @@ header>div,main{padding:22px 12px}section{padding:17px}.controls{grid-template-c
 </form>
 <p class="note">Subtract imported components no longer needed from new finished imports. Add extra FX costs and subtract other savings. Divide a positive gap by the retained share of additional exports. Enter each expense once. This calculation leaves the national simulation unchanged.</p>
 </section>
-<footer>Illustrative simulations in constant 2024 prices. The 19 review cases and ten further experiments use the same national accounts. Buyer budgets, preferences and costs are hypotheses. No signed contracts, treaty eligibility or universal service access are implied.</footer>
+<footer>Illustrative simulations in constant 2024 prices. The 95 outreach tests and 29 original comparisons use the same national accounts. Buyer budgets, preferences and costs are hypotheses. No signed contracts, treaty eligibility or universal service access are implied.</footer>
 </main>
 <script>
 'use strict';
-const {series,programmes}=__MARKETS__;
+const {series,programmes,annual,projects}=__MARKETS__;
 const el=id=>document.getElementById(id);
 const num=(v,n=2)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
 const usd=(v,unit='m')=>(v<0?'−':'')+'$'+num(Math.abs(v))+unit;
@@ -84,6 +112,70 @@ options('country',['All three',...Object.keys(programmes['Three partnerships'])]
 el('scenario').value='Three partnerships';el('year').value='2050';
 function cards(id,rows){el(id).innerHTML=rows.map(([name,v])=>'<div>'+name+'<strong>'+v+'</strong></div>').join('')}
 function list(id,rows){el(id).innerHTML=rows.map(([name,v])=>'<div><dt>'+name+'</dt><dd>'+v+'</dd></div>').join('')}
+const runs=Object.keys(annual).map(k=>k.split('|'));
+options('experiment',[...new Set(runs.map(r=>r[0]))]);
+options('partner',[...new Set(Object.keys(projects).map(k=>k.split('|')[1]))]);
+options('period',Array.from({length:24},(_,i)=>i+2027));
+el('period').value='2050';
+el('experiment').value='Open wallet';
+el('partner').value='Saudi Arabia';
+function updateChoices(id,values,initial) {
+ const select=el(id), current=select.value || initial;
+ select.replaceChildren();
+ options(id,[...new Set(values)]);
+ if(values.includes(current))select.value=current;
+ select.disabled=select.options.length===1;
+}
+function partnerAccounts() {
+ const partner=el('partner').value, year=el('period').value;
+ const q=projects[el('funding').value+'|'+partner][Number(year)-2027];
+ el('partnerNote').textContent=partner+' in '+year+' • This separate comparison keeps the original household rule and distribution setting 130. Amounts are in millions.';
+ list('projectCosts',[['Local contracts',num(q[0])+'m IQD'],['Foreign bills',usd(q[1])],['Months with funded work',q[8]],['Bid for next year',usd(q[7])]]);
+ list('projectSales',[['Collected',usd(q[2])],['From returning buyers',usd(q[3])],['After direct and foreign costs',usd(q[4]-q[1])],['Orders unable to ship',usd(q[5])]]);
+}
+function bridge() {
+ const name=el('experiment').value, i=Number(el('period').value)-2027;
+ const available=runs.filter(r=>r[0]===name);
+ updateChoices('effect',available.map(r=>r[1]),'100');
+ const response=el('effect').value;
+ updateChoices('effort',available.filter(r=>r[1]===response).map(r=>r[2]),'136');
+ const k=name+'|'+response+'|'+el('effort').value;
+ const r=annual[k][i], cash=x=>usd(x,'bn');
+ const tested=available.filter(v=>v[1]===response);
+ const first=tested.find(v=>{const a=annual[v.join('|')][i];return a[0]>=Math.max(0,a[1]) && a[3]>=0 && a[4]>=0 && a[6]===0 && a[10]===0;});
+ const notes={
+ 'Reference':'Basket first without a new dividend or named customer programme.',
+ 'Open wallet':'The cheaper import wins the discretionary bid. No named pilot spending.',
+ 'Local service':'The Iraqi bid wins when its out-of-pocket maintenance charge falls to zero. This tests a quote, with no new service investment assumed.',
+ 'Three partners':'Jordan, UAE and India with fixed budgets. Normal exporters retain their ordinary opportunities.',
+ 'Eleven partners':'Eight further partner markets. Fixed work begins when a permitted product has capacity.',
+ 'Earnings based':'After initial results, the next bid follows retained margin, delivery and remaining prospects.',
+ 'Wallet and partners':'The import wins and all eleven programmes receive fixed work budgets.',
+ 'Wallet and earnings':'The import wins and the eleven programmes adjust their bids to prior results.',
+ 'No trial response':'The import wins. Named outreach has no commercial response. Ordinary sales can continue.',
+ 'Maintenance':'The Iraqi bid wins on maintenance with all eleven programmes on fixed budgets.',
+ 'Unpaid orders':'The import wins. Named deliveries consume resources but no buyer pays.'
+ };
+ el('explanation').textContent=notes[name];
+ cards('bridge',[['Extra export cash',cash(r[0])],['Extra household imports',cash(r[1])],['Other import change',cash(r[2])],['Trade balance change',cash(r[3])]]);
+ const problems=[];
+ if(r[0]<0)problems.push('Export income falls. Lower imports can conceal this loss.');
+ else if(r[0]<r[1])problems.push('Additional exports fall short of extra household imports.');
+ else if(r[3]<0)problems.push('Export gains cover household imports but leave a gap after other imports.');
+ else if(r[4]<0)problems.push('This year’s trade balance holds up, but reserves remain below the reference.');
+ else if(r[0]>0)problems.push('Extra export cash covers the import change and reserves match or exceed the reference.');
+ else problems.push('There is no additional export income in this comparison.');
+ if(r[6]>0)problems.push('Some household orders go unfilled.');
+ if(r[16]<0)problems.push('Opening cash falls short of protected commitments during this run.');
+ if(tested.length>1)problems.push(first?'First tested index covering both bills without lower reserves or unmet household imports in this year is '+first[2]+'.':'No tested index also preserves reserves and fills household imports in this year.');
+ el('warning').textContent=problems.join(' ');
+ list('reserves',[['Reserves at year end',cash(r[15])],['Reserve change',cash(r[4])],['Investment change',cash(r[5])],['Selling and other foreign fees',cash(r[11])],['Named pilot collections',usd(r[12])]]);
+ list('provision',[['Annual purchases per person',usd(r[8],'')],['Unfilled wallet orders',cash(r[17])],['Unmet household imports',cash(r[6])],['Public care needs met',pct(r[9])],['Missed basic months over 24 years',num(r[10],0)]]);
+ partnerAccounts();
+}
+for(const id of ['experiment','effect','effort','period']) el(id).onchange=bridge;
+for(const id of ['partner','funding']) el(id).onchange=partnerAccounts;
+bridge();
 function plot(id,k,selected,index){
  const ref=series['Basket first'], top=Math.max(1,...ref.concat(selected).map(r=>r[k]));
  const x=i=>10+i*400/23, y=v=>110-96*v/top;
