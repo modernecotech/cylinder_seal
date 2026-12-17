@@ -1,6 +1,15 @@
 pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            // Resolve the implementation published by Dagger directly. Keep the
+            // version in libs.versions.toml, shared with the compiler and runtime.
+            if (requested.id.id == "com.google.dagger.hilt.android") {
+                requested.version?.let { useModule("com.google.dagger:hilt-android-gradle-plugin:$it") }
+            }
+        }
+    }
     repositories {
-        google()
+        google { content { excludeGroup("com.google.dagger") } }
         mavenCentral()
         gradlePluginPortal()
     }

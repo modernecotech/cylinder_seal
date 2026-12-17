@@ -50,8 +50,13 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
       - run: bash scripts/check_bindings.sh
-      - working-directory: android
-        run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon :app:assembleDebug
+      - name: Assemble Android with a fresh cache and replay offline
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/gradle"
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+          ./gradlew --no-daemon --stacktrace --offline clean :app:assembleDebug
   ios:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
