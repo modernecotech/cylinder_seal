@@ -277,7 +277,8 @@ fn no_inputs_from_previous_solutions_and_no_early_output() {
     assert!(
         p.years[0].commissioned_mw == 0.
             && p.years[1].commissioned_mw == 0.
-            && p.years[2].commissioned_mw > 0.
+            && p.years[2].commissioned_mw == 0.
+            && p.years[3].commissioned_mw > 0.
     );
     assert!(p.lines.iter().any(|l| l.repeat_bn > 0.));
 }
@@ -826,6 +827,10 @@ fn opening_dispatch_tracks_national_weather_water_and_plant() {
         for (column, expected) in columns.iter().zip(r.unwrap().iter()) {
             let value = if column == "domestic_capacity_m" {
                 b.months[i].domestic_capacity_m
+            } else if column == "withdrawn_mm3" {
+                b.utilities[i].withdrawn_mm3 - b.utilities[i].task_water_mm3
+            } else if column == "spill_mm3" {
+                b.utilities[i].spill_mm3 + b.utilities[i].task_water_mm3
             } else {
                 observed[column].as_f64().unwrap()
             };
@@ -856,7 +861,13 @@ fn offpeak_reallocates_energy_and_stations_wait_for_commissioning() {
     for (m, f) in b.utilities[..12].iter().zip(&fixed.utilities) {
         assert_eq!(m.generation_gwh, f.generation_gwh);
         assert_eq!(f.shifted_gwh, 0.);
-        assert!((m.shifted_gwh + m.curtailed_gwh - f.curtailed_gwh).abs() < 1e-7);
+        assert!(
+            (m.shifted_gwh + m.curtailed_gwh + m.build_surplus_gwh
+                - f.curtailed_gwh
+                - f.build_surplus_gwh)
+                .abs()
+                < 1e-7
+        );
         assert!(m.capacity() >= f.capacity());
     }
     assert!(b.utilities[0].capacity() > fixed.utilities[0].capacity());
@@ -865,7 +876,8 @@ fn offpeak_reallocates_energy_and_stations_wait_for_commissioning() {
             .iter()
             .all(|r| r.commissioned_gwh.abs() < 1e-7)
     );
-    assert!(b.utilities[24].commissioned_gwh > 0.);
+    assert_eq!(b.utilities[24].commissioned_gwh, 0.);
+    assert!(b.utilities[36].commissioned_gwh > 0.);
     b.utilities[7].served_gwh += 1.;
     assert!(crate::utilities::audit(&b).is_err());
 }
@@ -884,24 +896,13 @@ fn water_shortage_protects_households_and_lowers_available_output() {
     assert!(hot.utilities[6].initial_load_gwh > b.utilities[6].initial_load_gwh);
     assert!(hot.years[0].power_ratio < b.years[0].power_ratio);
     // A higher peak increases the bid. Unfunded orders cannot enter the grid.
-    let grid_bid = |cooling| {
-        let c = country();
-        let mut e = c.grid.economy.clone();
-        e.cooling_demand = cooling;
-        c.inputs.utilities.target(
-            &e,
-            &crate::utilities::Year {
-                t: 2,
-                population_ratio: 1.,
-                oil_volume: 1.,
-                grid_mw: e.initial_grid_mw,
-                new_load: 0.,
-                installed_bn: 0.,
-            },
-        )
-    };
-    assert!(grid_bid(1.4) > grid_bid(1.));
-    assert_ne!(hot.years[2].commissioned_mw, b.years[2].commissioned_mw);
+    assert!(hot.power_stations[0].requested_mw > b.power_stations[0].requested_mw);
+    assert!(
+        hot.power_stations
+            .iter()
+            .zip(&b.power_stations)
+            .any(|(h, b)| (h.commissioned_mw - b.commissioned_mw).abs() > 1e-6)
+    );
 }
 
 #[test]
@@ -1108,6 +1109,68 @@ fn a_changed_supplement_share_cannot_remove_residents() {
                 - p * eligible)
                 .abs()
                 < 1e-6
+        );
+    }
+}
+
+#[test]
+fn paid_generation_requires_both_stages_and_a_commissioning_boundary() {
+    let c = country();
+    let (_, mut book) = c.replay(REFERENCE).unwrap();
+    let records: serde_json::Value =
+        serde_json::from_slice(include_bytes!("../tests/reference/opening-grid.json")).unwrap();
+    let first = &book.power_stations[0];
+    let compare = |expected: &serde_json::Value, actual: serde_json::Value| {
+        for (k, v) in expected.as_object().unwrap() {
+            let reference = v.as_f64().unwrap();
+            assert!(
+                (actual[k].as_f64().unwrap() - reference).abs() < 1e-7 + 1e-12 * reference.abs(),
+                "{k}"
+            );
+        }
+    };
+    compare(&records["annual"], serde_json::to_value(first).unwrap());
+    for (index, row) in records["monthly"].as_array().unwrap().iter().enumerate() {
+        compare(row, serde_json::to_value(&book.months[index]).unwrap());
+    }
+    let second = &book.power_stations[1];
+    assert!(second.prior_paid_m > 0. && second.prior_paid_m < second.prior_due_m);
+    assert_eq!(second.completed_mw, 0.);
+    assert_eq!(book.power_stations[2].completed_mw, first.started_mw);
+    assert_eq!(book.power_stations[3].commissioned_mw, first.started_mw);
+    assert_eq!(
+        book.power_stations[3 + c.inputs.utilities.stations.life()].retired_mw,
+        first.started_mw
+    );
+    book.power_stations[2].online_mw += 1.;
+    assert!(crate::power::audit(c, &book).is_err());
+}
+
+#[test]
+fn dry_months_do_not_consume_water_or_close_wetter_months() {
+    let c = edited(|e| e.river_inflow = 0.70);
+    let (_, book) = c.replay(REFERENCE).unwrap();
+    assert!(
+        book.utilities[12..24]
+            .iter()
+            .any(|u| u.task_room_mm3 < 1e-7)
+    );
+    assert!(
+        book.utilities[12..24]
+            .iter()
+            .any(|u| u.task_water_mm3 > 0.01)
+    );
+    assert!(
+        book.utilities
+            .iter()
+            .all(|u| u.task_water_mm3 <= u.task_room_mm3 + 1e-7)
+    );
+    for u in &book.utilities {
+        if u.task_room_mm3 < 1e-7 {
+            assert!(u.task_water_mm3 < 1e-7);
+        }
+        assert!(
+            u.build_gwh + u.shifted_gwh + u.care_grid_gwh + u.task_gwh <= u.task_room_gwh + 1e-6
         );
     }
 }

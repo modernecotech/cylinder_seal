@@ -611,7 +611,10 @@ pub fn audit(c: &Catalogue, b: &Ledger) -> Result<()> {
         ensure!(
             eq(equipment, y.task_capital_bn * 1000.)
                 && eq(power, mm.iter().map(|x| x.task_gwh).sum())
-                && eq(water, mm.iter().map(|x| x.task_water_mm3).sum())
+                && eq(
+                    water + b.power_stations[t].construction_mm3 + b.power_stations[t].cooling_mm3,
+                    mm.iter().map(|x| x.task_water_mm3).sum()
+                )
                 && eq(parts, mm.iter().map(|x| x.task_imports_m).sum()),
             "unpaid automation inputs {}",
             y.year

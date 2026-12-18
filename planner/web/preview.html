@@ -100,10 +100,16 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </section>
 <section id="utility-panel">
 <h2>Can the grid meet demand?</h2>
-<p>Monthly demand and supply in Iraq before dedicated equipment loads. Off-peak work uses power that would otherwise go unused.</p>
+<p>Monthly demand across Iraq after reserving electricity for operating machinery. Off-peak work uses power that would otherwise go unused.</p>
 <div><i class="swatch" style="background:#13746d"></i>Already served &nbsp; <i class="swatch" style="background:#68bba2"></i>Shifted off peak &nbsp; <i class="swatch" style="background:#c46832"></i>Unserved</div>
 <div id="dispatch-chart" role="img" aria-label="Monthly power balance"></div>
 <p id="dispatch-text"></p>
+<h3 id="grid-year"></h3>
+<div class="account-pair">
+<div id="grid-orders"></div>
+<div id="grid-payments"></div>
+</div>
+<p id="grid-note"></p>
 <small>Weather follows the national study’s Baghdad series. The utilities ledger shows water withdrawals after environmental releases, municipal demand and the water left for industry and farming.</small>
 </section>
 <section id="comparison">
@@ -170,7 +176,7 @@ function draw(){
         const task=r.task[0].toUpperCase()+r.task.slice(1)
         return '<div><span>'+task+'<b>'+fmt(rate,1)+'%</b></span><i class="track"><i class="saved '+(r.family==='robotics'?'robot':'')+'" style="width:'+rate+'%"></i></i></div>'
     }).join('')
-    el('work-note').textContent='The equipment used '+fmt(sum('task_gwh'),1)+' GWh and '+fmt(sum('task_water_mm3'),2)+' million m³ of water. Freed hours can support new work or time away. Actual leisure remains unverified.'
+    el('work-note').textContent='The equipment used '+fmt(sum('task_gwh'),1)+' GWh and '+fmt(sum('task_water_mm3')-result.power_stations.find(r=>r.year===year).construction_mm3-result.power_stations.find(r=>r.year===year).cooling_mm3,2)+' million m³ of water. Freed hours can support new work or time away. Actual leisure remains unverified.'
     el('supplier-totals').innerHTML=
         dollars('Machinery',y.source_machines_bn)+
         dollars('Factory inputs',y.source_factory_bn)+
@@ -223,6 +229,21 @@ function draw(){
         fmt(total('unserved_gwh'))+' GWh unmet. Water shortfall of '+fmt(Math.max(0,shortage),1)+' million m³.'
     el('dispatch-text').textContent=summary
     el('dispatch-chart').setAttribute('aria-label',summary)
+    const station=result.power_stations.find(r=>r.year===year)
+    el('grid-year').textContent='Power stations · '+year
+    el('grid-orders').innerHTML=
+        line('New capacity requested',station.requested_mw/1000,'GW')+
+        line('Construction started',station.started_mw/1000,'GW')+
+        line('Still under construction',station.pipeline_mw/1000,'GW')+
+        line('Commissioned this year',station.commissioned_mw/1000,'GW')+
+        line('Running across all new sites',station.running_mw/1000,'GW')
+    el('grid-payments').innerHTML=
+        line('Domestic construction',station.domestic_m*mm[0].rate/1e6,'tn IQD')+
+        line('Imported equipment',station.imported_m/1000,'bn USD')+
+        line('Remaining invoices',station.outstanding_m/1000,'bn USD¹')+
+        line('Operating imports',station.upkeep_fx_m,'m USD')+
+        line('Delivered to the grid',station.supply_gwh/1000,'TWh')
+    el('grid-note').textContent='¹ USD equivalent at 2024 prices. Two stages must be paid before a station can run the following year. Output is measured after storage and transmission losses. Project costs and locations remain unverified.'
     const gap=Math.max(...cash.map(r=>r.unfunded_cash_m))
     const unpaid=Math.max(...result.treasury.filter(r=>r.year===year).map(r=>r.arrears_m))
     const warnings=[]

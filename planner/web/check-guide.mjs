@@ -38,6 +38,12 @@ check('Another '+report.differentValues.length+' have the expected shape and dif
 check('The other '+report.missingOrIncomplete.length+' have missing records or fields')
 check(Object.keys(report.available).length+' replay ledgers')
 check(Object.keys(report.monthly).length+' comparable fields')
+const station=book.power_stations[0]
+const bn=m=>'$'+(m/1000).toFixed(2)+'bn'
+check('starts '+(station.started_mw/1000).toFixed(2)+' GW with a '+bn(station.capital_m)+' first payment, including '+bn(station.imported_m)+' of imports')
+check('second invoice totals '+bn(station.outstanding_m))
+check('Only '+bn(book.power_stations[1].prior_paid_m)+' clears during 2028')
+check('first new stations supply power in '+book.power_stations.find(r=>r.supply_gwh>0).year)
 const [, ...front]=(await readFile(join(process.argv[2],'frontier.csv'),'utf8')).trim().split(/\r?\n/)
 const outcomes=new Set(front.map(line=>JSON.stringify(line.split(',').slice(2,8).map(Number))))
 check(front.length+' frontier policies share '+outcomes.size+' distinct combinations')

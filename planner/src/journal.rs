@@ -151,6 +151,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "grid operators",
             m.task_grid_invoice_m,
         )?;
+        pay(
+            "station operations",
+            "firms",
+            "grid operators",
+            m.station_local_m,
+        )?;
         pay("services", "central", "firms", fiscal.services_m)?;
         pay(
             "off-peak electricity",

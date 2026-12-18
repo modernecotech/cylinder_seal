@@ -20,6 +20,7 @@ assert.equal(base.monthly.length,288)
 assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.necessities.length,2304)
+assert.equal(base.power_stations.length,24)
 assert.equal(base.production.length,2880)
 assert.equal(base.transition_support.length,288)
 assert.equal(base.personal_fx.length,288)
@@ -143,6 +144,15 @@ const ledgerMap={programme_worker_roles:"worker_roles",programme_resident_provis
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'necessities'}
 // The first complete operating year must be recomputed from source.
+const stationOrders=JSON.parse(await reference('opening-grid.json'))
+const sameInvoice=(expected,actual)=>{
+    for(const [field,value] of Object.entries(expected)){
+        assert(Number.isFinite(actual[field])&&Math.abs(value-actual[field])<1e-7+1e-12*Math.abs(value),'Opening station '+field)
+    }
+}
+sameInvoice(stationOrders.annual,base.power_stations[0])
+assert.equal(stationOrders.monthly.length,12)
+stationOrders.monthly.forEach((r,i)=>sameInvoice(r,base.monthly[i]))
 const openingRecords=JSON.parse(await reference("opening-records.json"))
 for (const name of ['programme_necessities','programme_worker_roles','programme_resident_provision','programme_automation']){
     const expected=openingRecords[name]

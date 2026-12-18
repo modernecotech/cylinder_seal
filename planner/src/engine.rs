@@ -219,6 +219,9 @@ pub struct Month {
     pub task_water_mm3: f64,
     pub task_imports_m: f64,
     pub task_grid_invoice_m: f64,
+    pub station_local_m: f64,
+    pub station_imports_m: f64,
+    pub task_build_gwh: f64,
     pub care_hire_h: f64,
     pub care_spare_h: f64,
     pub reassigned_h: f64,
@@ -758,6 +761,7 @@ pub struct Ledger {
     pub foreign: Vec<crate::settlement::Foreign>,
     pub industrial: Vec<crate::industry::Funding>,
     pub regions: Vec<crate::residents::Regional>,
+    pub power_stations: Vec<crate::power::Account>,
     pub necessities: Vec<crate::necessities::Statement>,
     pub deliveries: Vec<crate::residents::Delivery>,
     pub benefits: Vec<crate::residents::Benefit>,
@@ -845,6 +849,7 @@ impl Country {
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
         self.inputs.services.audit(&book)?;
         crate::utilities::audit(&book)?;
+        crate::power::audit(self, &book)?;
         crate::settlement::audit(&book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))

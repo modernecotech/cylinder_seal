@@ -51,10 +51,9 @@ impl Queue {
 pub struct Capital {
     sites: Queue,
     lines: Queue,
-    pub grid: f64,
+
     pub domestic: f64,
 
-    grid_orders: [f64; YEARS],
     local_orders: [f64; YEARS],
 
     pub purchased: f64,
@@ -72,21 +71,19 @@ pub struct Orders {
     pub trips: f64,
     pub export_cost: f64,
     pub site_cost: f64,
-    pub grid_cost: f64,
 
     pub local_cost: f64,
     pub site_fx: f64,
     pub export_fx: f64,
-    pub grid_fx: f64,
 
     pub local_fx: f64,
 }
 impl Orders {
     pub fn total(&self) -> f64 {
-        self.export_cost + self.site_cost + self.grid_cost + self.local_cost
+        self.export_cost + self.site_cost + self.local_cost
     }
     pub fn fx(&self) -> f64 {
-        self.site_fx + self.export_fx + self.grid_fx + self.local_fx
+        self.site_fx + self.export_fx + self.local_fx
     }
 }
 pub struct Context {
@@ -100,20 +97,19 @@ pub struct Context {
     pub demand: f64,
     pub local_fraction: f64,
     pub technology: f64,
-    pub power_need: f64,
+    pub station_bid: f64,
 }
 impl Capital {
     pub fn new(d: &Inputs, e: &Economy) -> Self {
         Self {
             sites: Queue::new(d.sites.len(), d.sites.iter().map(|s| s.lag).max().unwrap()),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
-            grid: e.initial_grid_mw,
+
             domestic: d
                 .design
                 .opening
                 .commissioned_plant(e.opening_non_oil_factor),
 
-            grid_orders: [0.; YEARS],
             local_orders: [0.; YEARS],
 
             purchased: 0.,
@@ -123,10 +119,7 @@ impl Capital {
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
         self.sites.open(t, 0.);
         self.lines.open(t, e.depreciation);
-        if t > 0 {
-            self.grid *= 1. - e.depreciation;
-        }
-        self.grid += self.grid_orders[t];
+
         if t > 0 {
             self.domestic += self.local_orders[t];
         }
@@ -274,23 +267,18 @@ impl Capital {
 
         let local = (c.demand - self.domestic).max(0.) * d.design.build.ratio
             + self.domestic * e.depreciation * d.design.build.ratio;
-        let grid = (c.power_need
-            - self.grid * (1. - e.depreciation).powi(2)
-            - self.grid_orders.iter().skip(t + 1).sum::<f64>() * (1. - e.depreciation))
-            .max(0.)
-            * e.usd_per_kw
-            / 1e6;
+
         let flexible = (c.budget - q.export_cost).max(0.);
         // Compare annual instalments on the outstanding site programme with
         // immediate orders. Rebid any unpaid share next year.
         let years = (YEARS - t) as f64;
         let annual_sites = sites / years.sqrt();
         // Close the forward grid deficit before allocating the residual budget.
-        q.grid_cost = grid.min(flexible);
-        let ratio = fill(flexible - q.grid_cost, annual_sites + local);
+        let reserve = c.station_bid.min(flexible);
+        let ratio = fill(flexible - reserve, annual_sites + local);
 
         q.local_cost = local * ratio;
-        let site_fraction = fill((flexible - q.grid_cost - q.local_cost).max(0.), sites);
+        let site_fraction = fill((flexible - reserve - q.local_cost).max(0.), sites);
         let progress = 1. - (1. - (t + 1) as f64 / YEARS as f64).powf(d.design.build.early);
         let share = (0.5 + (e.capital_import_share - 0.5) * progress) * (1. - c.local_fraction);
         for (a, s) in self.sites.assets.iter_mut().zip(&d.sites) {
@@ -300,7 +288,6 @@ impl Capital {
         }
         q.export_fx = q.export_cost * share;
         q.local_fx = q.local_cost * share;
-        q.grid_fx = q.grid_cost * share;
 
         q
     }
@@ -364,9 +351,7 @@ impl Capital {
         if t + 1 < YEARS {
             self.local_orders[t + 1] = q.local_cost * f / d.design.build.ratio;
         }
-        if t + 2 < YEARS {
-            self.grid_orders[t + 2] = q.grid_cost * f * 1e6 / e.usd_per_kw;
-        }
+
         self.purchased = self.purchased * (1. - e.depreciation) + q.total() * f;
     }
 }

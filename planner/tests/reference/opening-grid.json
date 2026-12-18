@@ -1,0 +1,88 @@
+{
+  "annual": {
+    "requested_mw": 79953.84860557823,
+    "started_mw": 52619.82499916444,
+    "completed_mw": 0,
+    "online_mw": 0,
+    "pipeline_mw": 52619.82499916444,
+    "retired_mw": 0,
+    "capital_m": 27789.42588710985,
+    "imported_m": 14030.329134512212,
+    "installation_h": 191621670.2125822,
+    "construction_mm3": 9.4715684998496
+  },
+  "monthly": [
+    {
+      "year": 2027,
+      "month": 1,
+      "task_build_gwh": 88.8406230496667,
+      "task_water_mm3": 0.7892973749874677
+    },
+    {
+      "year": 2027,
+      "month": 2,
+      "task_build_gwh": 88.8406230496667,
+      "task_water_mm3": 0.7892973749874677
+    },
+    {
+      "year": 2027,
+      "month": 3,
+      "task_build_gwh": 88.8406230496667,
+      "task_water_mm3": 0.7892973749874677
+    },
+    {
+      "year": 2027,
+      "month": 4,
+      "task_build_gwh": 77.65364011266315,
+      "task_water_mm3": 0.7892973749874661
+    },
+    {
+      "year": 2027,
+      "month": 5,
+      "task_build_gwh": 64.71987776254971,
+      "task_water_mm3": 0.7892973749874669
+    },
+    {
+      "year": 2027,
+      "month": 6,
+      "task_build_gwh": 49.7127641960059,
+      "task_water_mm3": 0.7892973749874653
+    },
+    {
+      "year": 2027,
+      "month": 7,
+      "task_build_gwh": 44.92051284960451,
+      "task_water_mm3": 0.7892973749874669
+    },
+    {
+      "year": 2027,
+      "month": 8,
+      "task_build_gwh": 44.442047184274394,
+      "task_water_mm3": 0.7892973749874653
+    },
+    {
+      "year": 2027,
+      "month": 9,
+      "task_build_gwh": 55.545488497172705,
+      "task_water_mm3": 0.7892973749874653
+    },
+    {
+      "year": 2027,
+      "month": 10,
+      "task_build_gwh": 71.24371913586,
+      "task_water_mm3": 0.7892973749874661
+    },
+    {
+      "year": 2027,
+      "month": 11,
+      "task_build_gwh": 88.8406230496667,
+      "task_water_mm3": 0.7892973749874677
+    },
+    {
+      "year": 2027,
+      "month": 12,
+      "task_build_gwh": 88.8406230496667,
+      "task_water_mm3": 0.7892973749874677
+    }
+  ]
+}

@@ -10,6 +10,7 @@ mod inputs;
 mod journal;
 mod necessities;
 mod places;
+mod power;
 mod production;
 mod residents;
 mod search;

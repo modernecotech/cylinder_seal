@@ -11,11 +11,11 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | Measure | National study | Rust development build |
 |---|---:|---:|
 | Residents | 71.93 million | 71.93 million |
-| Household purchases | $5,464bn | $2,033bn |
-| Investment | $4,728bn | $2,541bn |
-| Non-crude receipts | $1,516bn | $1,172bn |
-| Closing foreign reserves | $2,953bn | $6,375bn |
-| December dividend per resident | 2,395,530 IQD | 2,174,977 IQD |
+| Household purchases | $5,464bn | $2,529bn |
+| Investment | $4,728bn | $2,849bn |
+| Non-crude receipts | $1,516bn | $1,201bn |
+| Closing foreign reserves | $2,953bn | $7,017bn |
+| December dividend per resident | 2,395,530 IQD | 2,257,388 IQD |
 | Months with wider gaps in provision | 131 | 288 |
 
 The national check compares twelve measures in each year of all 32 configurations. **2,520 of 9,216 values agree**. For 2027 all 384 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. Most projected financial values diverge from 2028. Treat the table above as a diagnostic.
@@ -36,15 +36,19 @@ The calculation covers every resident. Only the additional care entitlement chan
 
 ### Where the paths separate
 
-The first differences across the 26 monthly measures appear in January 2028. Ordinary household orders are $5,215.87m in Rust and $5,179.61m in the study. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, grid construction stages, production routes and private registers remain incomplete.
+The first differences across the 26 monthly measures appear in January 2028. Ordinary household orders are $5,216.02m in Rust and $5,179.61m in the study. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, construction crew allocations, production routes and private registers remain incomplete.
 
-Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.73bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $1,134bn.
+Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.66bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $1,153bn.
 
 ### From the grid to household orders
 
 The 2026 domestic investment remaining after renewal enters 2027 plant at the study’s capital-to-output ratio. The gateway’s assumed 1.015 opening factor applies once. The `utilities` ledger uses monthly Baghdad temperatures from 2023–25 as the national study’s proxy for seasonal demand. It tracks imported power, generation linked to oil volume, losses, essential loads and off-peak work. The unmetered plant calculation uses the annual mean of monthly power and process-water availability. Only a shift that raises that month’s usable capacity adds output. A missed summer load can therefore coexist with a year-round production estimate.
 
-New grid orders respond to projected peak demand. They enter supply only after funding and commissioning two years later. The development calculation uses the opening fleet’s net energy per MW for new stations and estimates extra load from paid investment. The dedicated equipment register meters power used within the nonessential allocation and additional surplus generation. The service account can draw remaining usable surplus. The grid still lacks the study’s complete storage and staged construction model. Water availability is tested each month after environmental releases. Municipal and process demand precede irrigation. Changing `river_inflow`, `cooling_demand` or `flexible_power` reruns these calculations.
+New grid orders respond to observed peak loads, population, care and machinery demand, and the decline of existing supply. The calculation deducts stations under construction and those expected to remain in operation. `grid_load_per_investment` is now zero by default. It remains an optional stress for extra unmetered demand. The energy source file gives the construction price before the cost of local sourcing, imports and closure. Set `usd_per_kw` to override the source price.
+
+**When does a station actually deliver power?** The `power_stations` ledger separates the first 45% invoice from the remaining 55%. Existing unpaid stages have priority. Domestic funds, machinery purchases, installation hours, usable power and water must all clear. The 2027 reference plan starts 52.62 GW with a $27.79bn first payment, including $14.03bn of imports. The second invoice totals $33.96bn. Only $25.34bn clears during 2028. The remaining work finishes in 2029, so the first new stations supply power in 2030. Nameplate capacity remains distinct from electricity delivered after operating costs, auxiliary loads, storage losses and transmission. Operating life is 15 years. These are assumptions for the national grid route. No site or procurement award is verified.
+
+Equipment draws power from unused generation first. Any further draw reduces power available to ordinary producers. Flexible loads can use the remaining off-peak window. Task and construction water use the available monthly flow after environmental, household, process and farm allocations. A dry month cannot use a later month’s water. The ledger allocates annual power and water bills separately and cannot establish that any particular site has both resources in the same hour. Changing `river_inflow`, `cooling_demand` or `flexible_power` reruns the calculation.
 
 Only installed tooling can qualify a new supplier for import substitution. The study’s tooling share and capital-to-output convention determine how much can qualify. Coordination savings from the supplier bids apply to that part of the installed stock. Neither a desk nor a tooling order supplies products before installation.
 
@@ -70,7 +74,7 @@ node web/test-browser.mjs
 
 Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the imported price multiplier and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 24 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 25 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 26 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 
@@ -110,9 +114,9 @@ target/release/cylinder-plan assumptions > target/settings.json
 target/release/cylinder-plan --grid target/settings.json replay 991487 target/changed
 ```
 
-The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
+The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the current development search, 371 frontier policies share 371 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the current development search, 146 frontier policies share 146 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 

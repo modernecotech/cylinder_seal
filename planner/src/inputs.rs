@@ -76,7 +76,7 @@ pub struct Economy {
     pub river_inflow: f64,
     pub cooling_demand: f64,
     pub opening_non_oil_factor: f64,
-    pub usd_per_kw: f64,
+    pub usd_per_kw: Option<f64>,
     pub annual_maintenance: f64,
     pub depreciation: f64,
     pub resident_fx_sales_bn: f64,
@@ -172,7 +172,7 @@ impl Default for Economy {
             river_inflow: 1.,
             cooling_demand: 1.,
             opening_non_oil_factor: 1.015,
-            usd_per_kw: 1100.,
+            usd_per_kw: None,
             annual_maintenance: 0.03,
             depreciation: 0.04,
             resident_fx_sales_bn: 0.,
@@ -184,7 +184,8 @@ impl Default for Economy {
             care_retention: 0.98,
             care_completion: 0.9,
             care_take_up: 1.,
-            grid_load_per_investment: 0.35,
+            // Optional stress on top of metered demand. A financial investment is not a load.
+            grid_load_per_investment: 0.,
 
             public_service_scale: 1.,
             attainment_share: 1.,
@@ -213,7 +214,7 @@ impl Economy {
                 self.supplier_experience_bn,
                 self.annual_wage_usd.unwrap_or(1.),
                 self.initial_grid_mw,
-                self.usd_per_kw,
+                self.usd_per_kw.unwrap_or(1.),
                 self.people_per_home
             ]
             .iter()

@@ -1,0 +1,15 @@
+{
+ "defaults":{"strategy":"adaptive","research_m":35,"autonomy":0.7,"hurdle":1.2,"energy_hurdle":1.2,"inventory":2,"ownership":0.5,"energy":"flexible","power_m":950,"technology_m":500,
+ "equipment_hours":25000000,"equipment_gwh":500,"equipment_mm3":20,
+ "grid_hours":60000000,"grid_gwh":400,"grid_mm3":90,
+ "budget_m":10600,"service_m":7600,"margin":0.06,"dependent":0.4,"exposure":0.25,"interruption":0.28,"programme_first":false,"power_share":0.045,"water_share":0.025},
+ "plans":{
+  "imports":{"strategy":"imports","research_m":0,"inventory":0,"autonomy":0},
+  "repair":{"strategy":"repair","research_m":12,"inventory":2,"autonomy":0.4},
+  "selective":{"strategy":"selective","research_m":24,"inventory":1,"autonomy":0.55},
+  "broad":{"strategy":"broad","research_m":70,"inventory":2,"autonomy":0.85},
+  "adaptive":{},
+  "wait":{"energy":"firm"},
+  "grid":{"energy":"grid"}
+ }
+}

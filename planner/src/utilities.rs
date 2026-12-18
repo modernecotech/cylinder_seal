@@ -48,6 +48,7 @@ pub struct District {
     district_freshwater_m3: f64,
 }
 pub struct System {
+    pub stations: crate::power::Terms,
     district: Vec<District>,
     a: Resources,
     t: Technology,
@@ -58,7 +59,7 @@ pub struct Year {
     pub t: usize,
     pub population_ratio: f64,
     pub oil_volume: f64,
-    pub grid_mw: f64,
+
     pub new_load: f64,
     pub installed_bn: f64,
 }
@@ -78,6 +79,12 @@ pub struct Month {
     pub essential_short_gwh: f64,
     pub reserved_gwh: f64,
     pub offpeak_gwh: f64,
+    pub task_room_gwh: f64,
+    pub task_room_mm3: f64,
+    pub build_gwh: f64,
+    pub build_mm3: f64,
+    pub build_surplus_gwh: f64,
+    pub cooling_mm3: f64,
     pub task_gwh: f64,
     pub task_surplus_gwh: f64,
     pub task_water_mm3: f64,
@@ -105,19 +112,9 @@ pub struct Month {
     pub farm_mm3: f64,
 }
 impl Month {
-    pub fn flexible_gwh(&self) -> f64 {
-        (self.served_gwh - self.reserved_gwh + self.curtailed_gwh).max(0.)
-    }
     pub fn care_spare(&self) -> f64 {
         (self.curtailed_gwh - (self.offpeak_gwh - self.shifted_gwh - self.task_surplus_gwh).max(0.))
             .max(0.)
-    }
-    pub fn attend(&mut self, power: f64, water: f64) {
-        self.task_gwh = power;
-        self.task_surplus_gwh = self.curtailed_gwh.min(power);
-        self.curtailed_gwh -= self.task_surplus_gwh;
-        self.task_water_mm3 = water;
-        self.farm_mm3 -= water;
     }
     pub fn capacity(&self) -> f64 {
         self.installed_plant_m * self.uptime + self.shifted_capacity_m
@@ -131,6 +128,118 @@ pub struct Dispatch {
     pub municipal: f64,
     pub uptime: f64,
     pub capacity_bn: f64,
+    pub power_room: f64,
+    pub water_room: f64,
+}
+impl Dispatch {
+    pub fn connect(&mut self, a: &crate::power::Account) {
+        let net = a.supply_gwh / 12.;
+        let share = if self.water_room > 0. {
+            a.cooling_mm3 / self.water_room
+        } else {
+            0.
+        };
+        self.essential = 1.;
+        for m in &mut self.months {
+            let used = net.min((m.initial_load_gwh - m.initial_served_gwh).max(0.));
+            let priority = used.min(m.essential_short_gwh);
+            m.commissioned_gwh = net;
+            m.initial_served_gwh += used;
+            m.curtailed_gwh += net - used;
+            m.reserved_gwh += priority;
+            m.essential_short_gwh -= priority;
+            self.essential = self
+                .essential
+                .min(fill(m.reserved_gwh, m.essential_short_gwh + m.reserved_gwh));
+            self.power_room += net - priority;
+            m.task_room_gwh += net - priority;
+            m.cooling_mm3 = m.task_room_mm3 * share;
+        }
+    }
+    /// Project the metered peak to the earliest possible opening date.
+    /// Count current task demand once and exclude off-peak surplus from firm supply.
+    pub fn target(&self, growth: f64) -> f64 {
+        12. * self
+            .months
+            .iter()
+            .map(|m| {
+                let spare = (m.curtailed_gwh + m.shifted_gwh
+                    - (m.offpeak_gwh - m.task_surplus_gwh).max(0.))
+                .max(0.);
+                m.initial_load_gwh * growth + m.task_surplus_gwh - m.initial_served_gwh - spare
+                    + m.commissioned_gwh
+            })
+            .fold(0., f64::max)
+    }
+    pub fn build_room(&self, care: &[f64; 12]) -> (f64, f64) {
+        self.months
+            .iter()
+            .zip(care)
+            .fold((0., 0.), |(p, w), (m, c)| {
+                (
+                    p + (m.task_room_gwh - m.task_gwh - m.shifted_gwh - c).max(0.),
+                    w + (m.task_room_mm3 - m.task_water_mm3).max(0.),
+                )
+            })
+    }
+    /// Meter annual task orders across the months that can actually run them.
+    /// A month without water does not close the rest of the year. These are
+    /// separate resource bills, allocated on the national study's two profiles.
+    pub fn operate(&mut self, system: &System, e: &Economy, energy: f64, water: f64) {
+        let power_share = if self.power_room > 0. {
+            energy / self.power_room
+        } else {
+            0.
+        };
+        let water_share = if self.water_room > 0. {
+            water / self.water_room
+        } else {
+            0.
+        };
+        let mut uptime = 0.;
+        self.power = 0.;
+        for m in &mut self.months {
+            m.task_gwh = m.task_room_gwh * power_share;
+            m.task_surplus_gwh = m.curtailed_gwh.min(m.task_gwh);
+            m.curtailed_gwh -= m.task_surplus_gwh;
+            let displaced = m.task_gwh - m.task_surplus_gwh;
+            m.initial_served_gwh -= displaced;
+            m.task_water_mm3 = m.task_room_mm3 * water_share + m.cooling_mm3;
+            m.spill_mm3 -= m.task_water_mm3;
+            m.withdrawn_mm3 += m.task_water_mm3;
+            m.consumed_mm3 += m.task_water_mm3;
+            uptime += m
+                .process_water_ratio
+                .min(fill(m.initial_served_gwh, m.initial_load_gwh))
+                / 12.;
+            let window = (m.offpeak_gwh - m.task_surplus_gwh)
+                .max(0.)
+                .min(m.curtailed_gwh);
+            let shift = (window * e.flexible_power)
+                .min(
+                    (m.initial_load_gwh - m.initial_served_gwh - m.essential_short_gwh - displaced)
+                        .max(0.),
+                )
+                .min((m.task_room_gwh - m.task_gwh).max(0.));
+            m.shifted_gwh = shift;
+            m.shift_invoice_m = shift * system.t.grid_usd_kwh;
+            m.served_gwh = m.initial_served_gwh + shift;
+            m.unserved_gwh = (m.initial_load_gwh - m.served_gwh).max(0.);
+            m.curtailed_gwh -= shift;
+            self.power += m.served_gwh / m.initial_load_gwh / 12.;
+        }
+        self.uptime = uptime;
+        self.capacity_bn = 0.;
+        for m in &mut self.months {
+            m.uptime = uptime;
+            let gap = (m.process_water_ratio
+                - uptime.max(m.initial_served_gwh / m.initial_load_gwh))
+            .max(0.);
+            m.shifted_capacity_m =
+                m.installed_plant_m * gap.min(m.shifted_gwh / m.initial_load_gwh);
+            self.capacity_bn += m.capacity() / 1e3;
+        }
+    }
 }
 impl System {
     pub fn read(root: &Path) -> Result<Self> {
@@ -193,6 +302,7 @@ impl System {
             "invalid national utility inputs"
         );
         Ok(Self {
+            stations: crate::power::Terms::read(root)?,
             a,
             t,
             district,
@@ -200,24 +310,9 @@ impl System {
             heat,
         })
     }
-    fn generation(&self, e: &Economy, t: usize, oil: f64) -> (f64, f64) {
+    fn generation(&self, t: usize, oil: f64) -> f64 {
         let supply = (self.a.energy.federal_2023_twh + self.t.kri_twh) * 1000. / 12.;
-        // Existing national fleet and additional paid stations are distinct.
-        let inherited =
-            supply * (1. + self.t.grid_growth).powi(t as i32) * (1. - self.oil_share * (1. - oil));
-        let gwh_per_mw = supply * (1. - self.t.grid_loss) / e.initial_grid_mw;
-        (inherited, gwh_per_mw)
-    }
-    // Bid the residual peak requirement, including the retiring fleet. The
-    // capital queue subtracts commissioned and already-ordered MW once.
-    pub fn target(&self, e: &Economy, y: &Year) -> f64 {
-        let (incumbent, per_mw) = self.generation(e, y.t, y.oil_volume);
-        let peak = self.heat.iter().copied().fold(0., f64::max);
-        let demand = self.demand(e, y, peak);
-        let delivered =
-            (incumbent + self.a.energy.imports_2023_twh * 1000. / 12.) * (1. - self.t.grid_loss);
-        let baseline = e.initial_grid_mw * (1. - e.depreciation).powi(y.t as i32);
-        baseline + (demand + self.t.offpeak_gwh_y / 12. - delivered).max(0.) / per_mw
+        supply * (1. + self.t.grid_growth).powi(t as i32) * (1. - self.oil_share * (1. - oil))
     }
     fn demand(&self, e: &Economy, y: &Year, heat: f64) -> f64 {
         self.t.load_twh_y * 1000. / 12.
@@ -234,15 +329,13 @@ impl System {
         let process_need = w.industry_km3 * unit + self.district[y.t].district_freshwater_m3 / 12e6;
         let fixed = (municipal + w.industry_km3 - w.reuse_km3).max(0.);
         let swing = fill((t.abstraction_cap_km3 - fixed).max(0.), w.agriculture_km3);
-        let (generation, per_mw) = self.generation(e, y.t, y.oil_volume);
-        let inherited = e.initial_grid_mw * (1. - e.depreciation).powi(y.t as i32);
-        let additional = (y.grid_mw - inherited).max(0.) * per_mw;
+        let generation = self.generation(y.t, y.oil_volume);
         let imports = self.a.energy.imports_2023_twh * unit;
         let loss = (generation + imports) * t.grid_loss;
         let grid = generation + imports - loss;
         let offpeak = grid.min(t.offpeak_gwh_y / 12.);
         let mut months = [Month::default(); 12];
-        let (mut uptime, mut power, mut water, mut essential, mut local) =
+        let (mut power_room, mut water_room, mut water, mut essential, mut local) =
             (0., 0., 0., 1_f64, 1_f64);
         for (i, m) in months.iter_mut().enumerate() {
             let h = self.heat[i];
@@ -258,31 +351,33 @@ impl System {
             let process = process_need.min(remaining);
             let wet = fill(process, process_need);
             let load = self.demand(e, y, h);
-            let first = load.min(grid - offpeak + additional);
+            let first = load.min(grid - offpeak);
             let reserved = load * t.essential_fraction
                 + self.district[y.t].city_records_host_kwh / 12e6 * (1. - t.essential_fraction);
             let short = (reserved - first).max(0.);
-            let shift = (offpeak * e.flexible_power)
-                .min((load - first - short).max(0.))
-                .min((first - reserved).max(0.));
+            let curtailed = (grid - first).max(0.);
+            let task_room_gwh = (first - reserved).max(0.) + curtailed;
+            let task_room_mm3 = (fresh - eco - withdrawal)
+                .min(schedule - withdrawal)
+                .max(0.);
+            power_room += task_room_gwh;
+            water_room += task_room_mm3;
             *m = Month {
+                task_room_gwh,
+                task_room_mm3,
                 year: 2027 + y.t as u32,
                 month: i as u32 + 1,
                 installed_plant_m: y.installed_bn * unit,
                 generation_gwh: generation,
                 power_imports_gwh: imports,
                 network_loss_gwh: loss,
-                commissioned_gwh: additional,
+
                 initial_load_gwh: load,
                 initial_served_gwh: first,
                 essential_short_gwh: short,
                 reserved_gwh: reserved.min(first),
                 offpeak_gwh: offpeak,
-                shifted_gwh: shift,
-                shift_invoice_m: shift * t.grid_usd_kwh,
-                served_gwh: first + shift,
-                unserved_gwh: (load - first - shift).max(0.),
-                curtailed_gwh: (grid + additional - first - shift).max(0.),
+                curtailed_gwh: curtailed,
                 fresh_mm3: fresh,
                 eco_mm3: eco,
                 eco_gap_mm3: t.environment_km3 * unit - eco,
@@ -302,29 +397,19 @@ impl System {
                 ..Default::default()
             };
             water += wet / 12.;
-            uptime += wet.min(fill(first, load)) / 12.;
-            power += (first + shift) / load / 12.;
             essential = essential.min(fill(first, reserved));
             local = local.min(fill(served, municipal * unit));
         }
-        let mut capacity_bn = 0.;
-        for m in &mut months {
-            m.uptime = uptime;
-            let gap = (m.process_water_ratio
-                - uptime.max(m.initial_served_gwh / m.initial_load_gwh))
-            .max(0.);
-            m.shifted_capacity_m =
-                m.installed_plant_m * gap.min(m.shifted_gwh / m.initial_load_gwh);
-            capacity_bn += m.capacity() / 1e3;
-        }
         Dispatch {
             months,
-            power,
+            power: 0.,
             water,
             essential,
             municipal: local,
-            uptime,
-            capacity_bn,
+            uptime: 0.,
+            capacity_bn: 0.,
+            power_room,
+            water_room,
         }
     }
 }
@@ -346,7 +431,8 @@ pub fn audit(b: &Ledger) -> Result<()> {
                     u.network_loss_gwh
                         + u.served_gwh
                         + u.curtailed_gwh
-                        + u.task_surplus_gwh
+                        + u.build_surplus_gwh
+                        + u.task_gwh
                         + u.care_grid_gwh
                 )
                 && eq(
@@ -363,11 +449,20 @@ pub fn audit(b: &Ledger) -> Result<()> {
                 && u.withdrawn_mm3 <= u.water_schedule_mm3 + 1e-6
                 && u.farm_mm3 <= u.farm_need_mm3 + 1e-6
                 && u.spill_mm3 >= -1e-6
+                && eq(m.task_build_gwh, u.build_gwh)
                 && eq(m.task_gwh, u.task_gwh)
                 && eq(m.task_water_mm3, u.task_water_mm3)
                 && eq(m.shift_invoice_m, u.shift_invoice_m)
                 && eq(m.care_grid_gwh, u.care_grid_gwh)
-                && u.task_gwh - u.task_surplus_gwh <= u.served_gwh - u.reserved_gwh + 1e-6
+                && u.task_gwh <= u.task_room_gwh + 1e-6
+                && u.task_water_mm3 <= u.task_room_mm3 + 1e-6
+                && u.task_surplus_gwh <= u.task_gwh + 1e-6
+                && u.initial_served_gwh + 1e-6 >= u.reserved_gwh
+                && u.spill_mm3 >= -1e-6
+                && u.shifted_gwh + u.task_gwh + u.care_grid_gwh + u.build_gwh
+                    <= u.task_room_gwh + 1e-6
+                && u.build_surplus_gwh <= u.build_gwh + 1e-6
+                && u.shifted_gwh <= (u.offpeak_gwh - u.task_surplus_gwh).max(0.) + 1e-6
                 && u.farm_mm3 >= -1e-6
                 && u.curtailed_gwh >= -1e-6
                 && u.shifted_gwh >= 0.
