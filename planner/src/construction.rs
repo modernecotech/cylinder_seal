@@ -26,8 +26,9 @@ pub struct Project {
     pub value: f64,
     pub started: f64,
     ready: f64,
-    price: f64,
-    due: usize,
+    pub price: f64,
+    pub target: f64,
+    pub due: usize,
     queue: [(f64, f64); YEARS + 5],
 }
 pub struct Sites {
@@ -78,7 +79,14 @@ impl Sites {
     pub fn new(d: &Inputs, e: &Economy) -> Self {
         let p = &d.design.build;
         Self {
-            assets: d.sites.iter().map(|_| Project::default()).collect(),
+            assets: d
+                .sites
+                .iter()
+                .map(|s| Project {
+                    target: s.quantity,
+                    ..Project::default()
+                })
+                .collect(),
             adequate: stock(d, e),
             unpaid: e.inherited_unfinished_m * 1e6,
             completed: 0.,
@@ -136,7 +144,7 @@ impl Sites {
         let mut shared = 0.;
         let mut civil = 0.;
         for (i, (s, a)) in d.sites.iter().zip(&mut self.assets).enumerate() {
-            let backlog = (s.quantity - a.started).max(0.);
+            let backlog = (a.target - a.started).max(0.);
             let critical = network(&s.id) || social(&s.id);
             let qty = if i == home {
                 builds

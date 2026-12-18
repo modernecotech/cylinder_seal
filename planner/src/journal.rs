@@ -185,6 +185,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "external",
             f.partnership_foreign_m,
         )?;
+        pay(
+            "specialist tuition",
+            "firms",
+            "training providers",
+            m.specialist_paid_m,
+        )?;
         pay("pensions", "central", "households", fiscal.pensions_m)?;
         pay("transfers", "central", "households", fiscal.transfers_m)?;
         pay("salary", "central", "households", fiscal.salary_m)?;
@@ -439,7 +445,8 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         let bank = net("banks") - fiscal.interest_m - fiscal.prior_interest_m;
         let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
         ensure!(
-            eq(net("central"), 0.)
+            eq(net("training providers"), m.specialist_paid_m)
+                && eq(net("central"), 0.)
                 && eq(net("public programme"), 0.)
                 && eq(net("builders"), 0.)
                 && eq(net("tax payable"), withheld - tax_due)

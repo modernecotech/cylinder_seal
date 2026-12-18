@@ -1,6 +1,7 @@
 mod automation;
 mod claims;
 mod construction;
+mod credentials;
 mod data;
 mod desktop;
 mod economy;

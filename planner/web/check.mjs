@@ -2,6 +2,7 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {comparison} from './report.mjs'
+import {trace} from './ledger-calendar.mjs'
 import {fingerprints} from './ledger-contract.mjs'
 import {openSolver} from './solver.mjs'
 const path = new URL('../target/browser/',import.meta.url)
@@ -163,7 +164,7 @@ assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
-const ledgerMap={programme_market_work:"market_work",programme_buyer_orders:"buyer_orders",programme_market_plans:"market_plans",programme_market_attribution:"market_attribution",programme_claims:'claims',programme_processor_invoices:"processor_invoices",programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
+const ledgerMap={programme_gateway_skills:"gateway_skills",programme_gateway_works:"gateway_works",programme_market_work:"market_work",programme_buyer_orders:"buyer_orders",programme_market_plans:"market_plans",programme_market_attribution:"market_attribution",programme_claims:'claims',programme_processor_invoices:"processor_invoices",programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'gateway_lines',
     programme_attainment:'attainment',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'necessities'}
@@ -231,17 +232,48 @@ for(const [name,{rows,columns}] of Object.entries(openingMarkets)){
     commercialCells+=rows*Object.keys(columns).length
 }
 assert.equal(commercialCells,14446)
+// Match each named study course, while retaining the wider catalogue in
+// the all-years completeness check below. Additional records still count.
+const training=JSON.parse(await reference('opening-skills.json'))
+let credentials=0
+for(const [name,{key,ids,columns}] of Object.entries(training)){
+    const all=base[name].filter(row=>row.year===2027)
+    const index=new Map(all.map(row=>[row[key],row]))
+    assert.equal(index.size,all.length,'Duplicate '+name)
+    assert(ids.every(id=>index.has(id)),name+' missing study line')
+    assert.deepEqual(fingerprints(ids.map(id=>index.get(id)),Object.keys(columns)),columns,'Opening '+name)
+    credentials+=ids.length*Object.keys(columns).length
+}
+assert.equal(credentials,1085)
+const openingProducts=base.gateway_lines.filter(row=>row.year===2027)
+const byName=new Map(openingProducts.map(r=>[r.product,r]))
+assert.equal(openingProducts.length,byName.size)
+let productChecks=0
+for(const {ids,columns} of JSON.parse(await reference('opening-branches.json'))){
+    assert(ids.every(id=>byName.has(id)))
+    assert.deepEqual(fingerprints(ids.map(id=>byName.get(id)),Object.keys(columns)),columns,'Opening sector accounts')
+    productChecks+=ids.length*Object.keys(columns).length
+}
+assert.equal(productChecks,1527)
+const calendar=JSON.parse(await reference('calendar.json'))
+assert.deepEqual(Object.keys(calendar),Object.keys(inventory))
 const coverage={}
 for(const [name,expected] of Object.entries(inventory)){
     const rows=base.national?.[name]??base[ledgerMap[name]??name]
     const keys=new Set((rows??[]).flatMap(r=>Object.keys(r)))
     coverage[name]={expected:expected.rows,available:rows?.length??null,missingFields:expected.fields.filter(k=>!keys.has(k))}
+    const years=calendar[name]
+    assert.equal(Object.values(years).reduce((n,[count])=>n+count,0),expected.rows,name)
+    if(Array.isArray(rows)){
+        coverage[name].calendar=trace(rows,expected.fields,years)
+    }
     assert.deepEqual(Object.keys(digests[name]),expected.fields)
     if(rows?.length===expected.rows && !coverage[name].missingFields.length) {
         const actual=fingerprints(rows,expected.fields)
         const failed=expected.fields.filter(k=>actual[k]!==digests[name][k])
         coverage[name].changedColumns=failed
         if(failed.length) changed.push(name)
+        else assert.equal(coverage[name].calendar.different.length,0,'Stale calendar '+name)
     }
     if (!Array.isArray(rows) || rows.length!==expected.rows ||
         coverage[name].missingFields.length) tables.push(name)

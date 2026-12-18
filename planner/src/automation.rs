@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap as Map, path::Path};
 
 const N: usize = 12;
-const TASKS: [&str; N] = [
+pub const TASKS: [&str; N] = [
     "administration",
     "accounting",
     "law",
@@ -247,6 +247,17 @@ pub struct Offer {
     pub active_bn: f64,
     pub share: f64,
     pub scope: f64,
+}
+impl Offer {
+    pub fn saved_fractions(&self) -> [f64; N] {
+        self.rows.map(|q| {
+            if q.gross > 0. {
+                ((q.attempt - q.error - q.review) / q.gross).clamp(0., 1.)
+            } else {
+                0.
+            }
+        })
+    }
 }
 pub struct Resources {
     pub t: usize,

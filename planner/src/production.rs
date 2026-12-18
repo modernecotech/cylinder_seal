@@ -55,6 +55,7 @@ impl Queue {
     }
 }
 pub struct Capital {
+    pub credentials: crate::credentials::Academy,
     pub outreach: crate::markets::Campaign,
     pub sites: crate::construction::Sites,
     lines: Queue,
@@ -100,7 +101,7 @@ impl Orders {
 pub struct Context {
     pub t: usize,
     pub choice: Choice,
-    pub specialists_m: f64,
+
     pub capacity_ratio: f64,
     pub health: f64,
     pub budget: f64,
@@ -115,6 +116,7 @@ impl Capital {
         Self {
             sites: crate::construction::Sites::new(d, e),
             outreach: crate::markets::Campaign::new(&d.markets),
+            credentials: crate::credentials::Academy::new(d),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
 
             terminal: false,
@@ -132,6 +134,9 @@ impl Capital {
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
         self.domestic += self.sites.begin(d, e, t + 1);
         self.lines.open(t, e.depreciation);
+        for (i, a) in self.lines.assets.iter().enumerate() {
+            self.credentials.capacity(i, a.installed + a.pending);
+        }
 
         if t > 0 {
             self.domestic += self.local_orders[t];
@@ -172,8 +177,7 @@ impl Capital {
     pub fn orders(&mut self, d: &Inputs, e: &Economy, c: &Context) -> Orders {
         let t = c.t;
         let mut q = Orders::default();
-        let mut skills = [0.; 15];
-        let mut networks = vec![0.; d.sites.len()];
+
         let mut bids = 0.;
         let year = 2027 + t as u32;
         let experience = c.technology / d.design.opening.i;
@@ -315,28 +319,11 @@ impl Capital {
                 a.delivered = booking.peak + booking.quiet;
             }
             a.booking = booking;
-            let sector = &d.industries[p.sector];
-            skills[p.sector] += a.delivered * sector.specialists_per_bn;
-            networks[d.network[p.sector]] += a.delivered * sector.units_per_bn;
+            self.credentials.request(i, a.delivered);
         }
-        let staff_weight = d.industries.iter().map(|s| s.employed_2021).sum::<f64>();
-        // Additional qualified staff are shared across the actual requests.
-        let demand = skills.iter().sum::<f64>();
-        for (k, request) in skills.iter_mut().enumerate() {
-            let available = e.specialist_share * d.industries[k].employed_2021
-                + c.specialists_m
-                    * 1e6
-                    * if demand > 0. {
-                        *request / demand
-                    } else {
-                        d.industries[k].employed_2021 / staff_weight
-                    };
-            *request = fill(available, *request);
-        }
-        for (i, n) in networks.iter_mut().enumerate() {
-            *n = fill(self.sites.assets[i].installed, *n);
-        }
+        self.credentials.dispatch(d);
         for (i, p) in d.lines.iter().enumerate() {
+            let (skills, network) = self.credentials.fractions(d, i);
             let (parents, rest) = self.lines.assets.split_at_mut(i);
             let a = &mut rest[0];
             if let Source::Workshop {
@@ -362,10 +349,9 @@ impl Capital {
                 );
                 bids += a.ask;
             }
-            a.skill_gap = a.delivered * (1. - skills[p.sector]);
+            a.skill_gap = a.delivered * (1. - skills);
             a.delivered -= a.skill_gap;
-            a.network_gap =
-                a.delivered * (1. - networks[d.network[p.sector]].min(c.capacity_ratio));
+            a.network_gap = a.delivered * (1. - network.min(c.capacity_ratio));
             a.delivered -= a.network_gap;
             a.repeat = a.repeat.min(a.delivered);
             let (receipts, renewed, delivered_repeat) = if matches!(p.source, Source::Market { .. })
@@ -381,8 +367,8 @@ impl Capital {
                         generic_repeat: a.generic_repeat,
                         capacity: a.installed > 0.
                             && year >= p.opens
-                            && skills[p.sector] > 0.
-                            && networks[d.network[p.sector]] > 0.
+                            && skills > 0.
+                            && network > 0.
                             && c.capacity_ratio > 0.,
                     },
                 )
@@ -434,7 +420,7 @@ impl Capital {
             let target = if s.id == "homes" {
                 c.homes_needed
             } else {
-                s.quantity
+                a.target
             };
             let remaining = (target - a.started).max(0.);
             a.ask = remaining * s.cost / 1e9;
@@ -529,8 +515,12 @@ impl Capital {
                 ledger.lines.push(line);
             }
             self.lines.buy(i, t, p.lag, investment / p.cost);
+            let a = &self.lines.assets[i];
+            self.credentials.commit(i, a.installed + a.pending);
         }
 
+        self.credentials
+            .close::<DETAIL>(d, e, year, &mut self.sites, ledger);
         self.outreach.close::<DETAIL>(&d.markets, e, year, ledger);
         if t + 1 < YEARS {
             self.local_orders[t + 1] =

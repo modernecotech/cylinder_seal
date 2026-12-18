@@ -160,7 +160,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let mut dividend = 0.;
     let mut tax_payable = 0.;
     let mut mature = false;
-    let mut skilled = 0.;
+
     let mut health_progress = 0.;
     let mut school_progress = 0.;
     let mut adult_progress = 0.;
@@ -407,7 +407,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let context = Context {
             t,
             choice: c,
-            specialists_m: skilled,
+
             capacity_ratio: utilities,
             health,
             budget: annual_capital,
@@ -417,6 +417,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             technology,
             station_bid,
         };
+        capital.credentials.prepare(d, e, &capital.sites, &tasks);
         let mut q = capital.orders(d, e, &context);
         let inherited = open.legacy(year, e);
         let operating = inherited * e.existing_input_share * e.imported_price + q.inputs + q.fees;
@@ -1069,8 +1070,18 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 family: extra_issue * quote,
             };
             let merchant = movement.trace(e).merchant;
-            let cash_before_returns = margin + draw - contribution - merchant;
+
             let deduction = draw + renewal_gap + contribution + fiscal.new_credit_m / 1e3;
+            let available_for_course =
+                if opening_producer < 0. || arrears > 1e-10 || mutual.outstanding > 1e-10 {
+                    0.
+                } else {
+                    (margin + draw - merchant - deduction).max(0.)
+                };
+            let (specialist_bid_m, specialist_paid_m) =
+                capital.credentials.pay(month, available_for_course * 1e3);
+            let margin = margin - specialist_paid_m / 1e3;
+            let cash_before_returns = margin + draw - contribution - merchant;
             let net = margin + draw - merchant - deduction;
             let distributable =
                 if opening_producer < 0. || arrears > 1e-10 || mutual.outstanding > 1e-10 {
@@ -1170,6 +1181,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 let private_earnings_m = wages * 1e3 / 12.;
                 let export_payroll_exchange_m = private_earnings_m.min(seller_net_fx_m);
                 let row = Month {
+                    specialist_bid_m,
+                    specialist_paid_m,
                     equipment_imports_m: equipment_fx * 1e3,
                     seller_collected_m,
                     seller_inputs_m,
@@ -1744,7 +1757,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         if t >= 2 {
             adult_progress += education[t - 2] / YEARS as f64;
         }
-        skilled = skilled * retention + (r.completed_m + r.youth_m) * e.specialist_share;
+
         y.reference_hdi = r.hdi;
         y.reference_life = r.life;
         y.reference_assigned = r.assigned_m;
@@ -1769,6 +1782,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         // cost through the same commissioning boundary as the paid assets.
         tools_due = (y.tooling_bn - q.processors).max(0.) / 1.5;
         q.owner_ratio = if y.distributable_bn > 0. { share } else { 0. };
+        capital.credentials.adult_completion_share = if e.adult_tutorials && adults > 0. {
+            r.completed_m / adults
+        } else {
+            0.
+        };
         capital.settle::<DETAIL>(d, e, &context, &q, funded, ledger);
         if DETAIL {
             capital.sites.record(

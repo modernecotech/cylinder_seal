@@ -200,7 +200,36 @@ struct Job {
     progress: Arc<AtomicU32>,
     receiver: mpsc::Receiver<Result<Vec<Robust>>>,
 }
+// The UI changes one selection at a time. Keep only the last full replay.
+// Every assumptions edit opens a fresh immutable Country, even for the
+// same policy ID. Do not cache a failed or partially verified replay.
+struct View {
+    country: std::sync::Weak<Country>,
+    id: u32,
+    data: Arc<(Score, Ledger)>,
+}
+#[derive(Default)]
+struct Current(Option<View>);
+impl Current {
+    fn get(&mut self, country: &Arc<Country>, id: u32) -> Result<Arc<(Score, Ledger)>> {
+        let source = Arc::downgrade(country);
+        if let Some(v) = &self.0
+            && v.id == id
+            && v.country.ptr_eq(&source)
+        {
+            return Ok(Arc::clone(&v.data));
+        }
+        let data = Arc::new(country.replay(id)?);
+        self.0 = Some(View {
+            country: source,
+            id,
+            data: Arc::clone(&data),
+        });
+        Ok(data)
+    }
+}
 struct Planner {
+    view: Current,
     country: Arc<Country>,
     configured: crate::engine::Grid,
     shock: usize,
@@ -238,6 +267,7 @@ impl Planner {
         );
         let out = country.root.canonicalize()?.with_file_name("plans");
         Ok(Self {
+            view: Current::default(),
             configured: country.grid.clone(),
             shock: 0,
             original: results.clone(),
@@ -502,7 +532,7 @@ impl Planner {
             });
         });
     }
-    fn capabilities(&mut self, ui: &mut Ui, c: Choice, y: &Year, lines: &[Line]) {
+    fn capabilities(&mut self, ui: &mut Ui, c: Choice, y: &Year, path: &Ledger) {
         ui.columns(2, |cols| {
             panel().show(&mut cols[0], |ui| {
                 title(ui, "Find a resource, product or skill");
@@ -525,7 +555,40 @@ impl Planner {
             });
             panel().show(&mut cols[1], |ui| {
                 title(ui, &self.node);
-                if let Some(r) = lines
+                let branch=path.gateway_lines.iter().find(|r|r.product==self.node&&r.year==y.year);
+                if let Some(r)=branch{
+                    for (label,amount) in [
+                        ("Orders ready for staffing",r.requested_bn),
+                        ("Installed capacity",r.available_bn),
+                        ("Investment",r.investment_bn),("Collected exports",r.receipts_bn),("Repeat sales",r.repeat_bn),
+                        ("Imported inputs",r.imported_inputs_bn),("Net FX",r.net_fx_bn),
+                        ("Skills gap",r.skills_gap_bn),("Network gap",r.network_gap_bn)]{
+                        stat(ui,label,format!("${:.2}m",amount*1e3));
+                    }
+                    if let Some(training)=path.gateway_skills.iter().find(|q|q.product==self.node&&q.year==y.year){
+                        ui.collapsing("Training and staffing", |ui|{
+                            stat(ui,"Available specialists",format!("{:.1}",r.qualified));
+                            stat(ui,"Required for deliveries",format!("{:.1}",r.specialists_used));
+                            stat(ui,"Pending an instructor",format!("{:.1}",training.awaiting_mentor));
+                            stat(ui,"Pending a place",format!("{:.1}",training.awaiting_seat));
+                            stat(ui,"Unfunded places",format!("{:.1}",training.awaiting_funds));
+                            stat(ui,"Paid tuition",format!("${:.2}m",training.tuition_m));
+                            stat(ui,"Next year’s graduates",format!("{:.1}",training.qualified_next_year));
+                        });
+                    }
+                    let orders:Vec<_>=path.buyer_orders.iter().filter(|q|q.product==self.node&&q.year==y.year).collect();
+                    if !orders.is_empty(){
+                        ui.collapsing("Overseas programmes",|ui|{
+                            note(ui,"Hypothetical customers. Collections are included in this product’s receipts.");
+                            for q in orders{
+                                title(ui,&q.project);
+                                stat(ui,"Delivered",format!("${:.2}m",q.delivered_bn*1e3));
+                                stat(ui,"Collected",format!("${:.2}m",q.collected_bn*1e3));
+                                stat(ui,"Including repeats",format!("${:.2}m",q.repeat_collected_bn*1e3));
+                            }
+                        });
+                    }
+                } else if let Some(r) = path.lines
                     .iter()
                     .find(|r| r.pathway == c.pathway && r.year == y.year && r.product == self.node)
                 {
@@ -898,11 +961,11 @@ impl eframe::App for Planner {
         CentralPanel::default().frame(Frame::new().fill(PALE).inner_margin(23)).show(ctx, |ui| {
             let country = self.country.clone();
             let c = country.choice(self.id);
-            let (score,path)=match country.replay(self.id){
+            let view=match self.view.get(&country,self.id){
                 Ok(ledger)=>ledger,
                 Err(error)=>{ui.colored_label(ORANGE,format!("Ledger failed verification • {error}"));return;}
             };
-            let rows=&path.services;
+            let (score,path)=view.as_ref();let rows=&path.services;
             ui.horizontal(|ui| {
                 ui.label(RichText::new(TABS[self.tab]).strong().size(29.));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -947,11 +1010,40 @@ impl eframe::App for Planner {
                 ui.add_space(6.);
                 match self.tab {
                     0 => self.atlas(ui, c, y),
-                    3 => self.capabilities(ui, c, y,&path.lines),
+                    3 => self.capabilities(ui, c, y,path),
                     7 => self.decisions(ui, c),
                     tab => accounts(ui, tab, &mut self.year, &path.years, rows, &path.funding),
                 }
             });
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn verified_replay_is_shared_only_for_the_current_country_and_selection() {
+        let mut current = Current::default();
+        let path = std::path::Path::new("iraq");
+        let country = Arc::new(Country::open(path, crate::engine::Grid::default()).unwrap());
+        let first = current.get(&country, REFERENCE).unwrap();
+        assert!(Arc::ptr_eq(
+            &first,
+            &current.get(&country, REFERENCE).unwrap()
+        ));
+        let second = current.get(&country, REFERENCE - 1).unwrap();
+        assert!(!Arc::ptr_eq(&first, &second));
+        let adjusted =
+            Arc::new(Country::open(path, crate::shocks::change(&country.grid, 8)).unwrap());
+        let stress = current.get(&adjusted, REFERENCE - 1).unwrap();
+        assert!(!Arc::ptr_eq(&second, &stress));
+        assert_ne!(second.0.exports_bn, stress.0.exports_bn);
+        assert!(current.get(&country, COUNT).is_err());
+        assert!(Arc::ptr_eq(
+            &stress,
+            &current.get(&adjusted, REFERENCE - 1).unwrap()
+        ));
     }
 }

@@ -53,6 +53,10 @@ const inherited=book.construction.find(r=>r.year===2027&&r.id==='homes')
 check('pays $'+(inherited.finishing_bn*1000).toFixed(2)+'m to finish '+whole(inherited.pipeline_ready)+' inherited homes')
 check(whole(inherited.pipeline_unfunded)+' units still waiting')
 const total=(rows,key)=>rows.reduce((sum,row)=>sum+row[key],0)
+check('funds its first specialist courses in '+book.gateway_skills.find(q=>q.enrolled>0).year)
+check('pays $'+total(book.gateway_skills,'tuition_m').toFixed(2)+'m in tuition for '+whole(total(book.gateway_skills,'enrolled'))+' enrolments and '+whole(total(book.gateway_skills,'qualified_next_year'))+' projected completions')
+check('additional '+whole(total(book.gateway_skills,'supported_completions'))+' completions')
+check((book.gateway_lines.length/24)+' product accounts')
 const marketSpend=total(book.market_plans,'work_paid_m')
 const retained=total(book.market_plans,'retained_margin_m')
 const dollars=value=>'$'+value.toFixed(2)+'m'
@@ -64,6 +68,26 @@ check('Collected sales attributed to these offers | '+dollars(total(book.buyer_o
 check('Repeat sales included in those collections | '+dollars(total(book.buyer_orders,'repeat_collected_bn')*1e3))
 check('Producer margin after operating provisions and owner share | '+dollars(retained))
 check('Margin less programme cost | '+(retained<marketSpend?'−':'')+dollars(Math.abs(retained-marketSpend)))
+const importStress=solver.shock(9).grid
+assert.equal(importStress.economy.domestic_inputs_share,0.18)
+solver.open(importStress)
+const stressed=solver.replay(reference)
+check('first funded specialist courses move from '+book.gateway_skills.find(s=>s.enrolled>0).year+' to '+stressed.gateway_skills.find(s=>s.enrolled>0).year)
+for(const y of stressed.years.filter(y=>[2034,2035,2038,2045,2050].includes(y.year))){
+    check('| '+y.year+' | '+[y.exports_bn,y.investment_bn,y.closing_fx_bn].map(n=>'$'+n.toFixed(2)+'bn').join(' | ')+' |')
+}
+const missed=stressed.monthly.find(m=>m.overdue_m>1e-6)
+check('Debt arrears start in '+new Date(Date.UTC(missed.year,missed.month-1)).toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}))
+check('first go unfunded in '+stressed.gateway_skills.find(r=>r.awaiting_funds>1e-7).year)
+check('Closing FX in 2050 is '+dollars(1000*stressed.years.at(-1).closing_fx_bn))
+assert.equal(total(stressed.monthly.filter(m=>m.year===2050),'specialist_paid_m'),0)
+solver.open()
+const direct=solver.open().grid
+direct.economy.adult_tutorials=false
+solver.open(direct)
+const independent=solver.replay(reference)
+check('from '+money(book.years.at(-1).exports_bn)+' to '+money(independent.years.at(-1).exports_bn))
+assert.equal(total(independent.gateway_skills,'supported_completions'),0)
 const fields=new Map(Object.entries(report.monthly).map(([field,info])=>[field,288-info.matched]))
 for(const row of monthlyDiff){
     const [year,month,field,reference,native,delta]=row.split(',')

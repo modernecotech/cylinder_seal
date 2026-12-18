@@ -70,6 +70,10 @@ pub struct Economy {
     pub public_redeployment: f64,
     pub automation_efficiency: f64,
     pub specialist_share: f64,
+    pub specialist_completion: f64,
+    pub adult_tutorials: bool,
+    pub specialist_places: f64,
+    pub specialist_course_usd: f64,
     pub annual_wage_usd: Option<f64>,
     pub oil_share: f64,
     pub export_tax: f64,
@@ -176,7 +180,11 @@ impl Default for Economy {
             technology_share: 0.20,
             public_redeployment: 1.,
             automation_efficiency: 0.9,
-            specialist_share: 0.04,
+            specialist_share: 0.01,
+            specialist_completion: 0.85,
+            adult_tutorials: true,
+            specialist_places: 500.,
+            specialist_course_usd: 3000.,
             annual_wage_usd: None,
             oil_share: 0.95,
             export_tax: 0.35,
@@ -221,6 +229,13 @@ impl Default for Economy {
 }
 impl Economy {
     pub fn validate(&self) -> Result<()> {
+        ensure!(
+            self.specialist_places.is_finite()
+                && self.specialist_places >= 0.
+                && self.specialist_course_usd.is_finite()
+                && self.specialist_course_usd >= 0.,
+            "invalid tuition or capacity"
+        );
         ensure!(
             self.tool_raw_share >= 0.
                 && self.tool_advanced_share >= 0.
@@ -321,6 +336,7 @@ impl Economy {
                     self.public_redeployment,
                     self.automation_efficiency,
                     self.specialist_share,
+                    self.specialist_completion,
                     self.annual_maintenance,
                     self.depreciation
                 ]
@@ -377,6 +393,7 @@ record!(Site {
 });
 record!(Offer{terms:bool,name:String,year:u32,capital:f64,inputs:f64,pool:f64,reach:f64,cost:f64,gain:f64,unit_price:f64,reference_price:Option<f64>,loyalty:f64,factory:bool,eligibility:String,limit:Option<String>});
 record!(Industry {
+    task: String,
     industry: String,
     network: String,
     specialists_per_bn: f64,
@@ -511,6 +528,8 @@ record!(Supplier {
     day_usd: f64
 });
 record!(Service {
+    existing_operators: f64,
+    road_slots: f64,
     fee: f64,
     foreign_cost: f64,
     capital_per_annual_load: f64,
@@ -595,6 +614,9 @@ pub struct Product {
     pub source: Source,
 }
 pub struct Inputs {
+    pub freight_staff: f64,
+    pub road_rights_bn: f64,
+    pub task_for_sector: Vec<usize>,
     pub markets: crate::markets::Catalogue,
     pub materials: crate::materials::Atlas,
     pub programmes: crate::participation::Catalogue,
@@ -690,6 +712,8 @@ impl Inputs {
             "schools",
             "campuses",
             "sanitation",
+            "roads",
+            "rail",
             "transit",
         ] {
             let row = &sites[site(name)?];
@@ -705,6 +729,19 @@ impl Inputs {
                 && design.build.size > 0.
                 && (0.0..=100.).contains(&design.build.retire),
             "invalid national opening assumptions"
+        );
+        let task_for_sector = industries
+            .iter()
+            .map(|s| {
+                crate::automation::TASKS
+                    .iter()
+                    .position(|&t| t == s.task)
+                    .context("unmapped specialist task")
+            })
+            .collect::<Result<Vec<_>>>()?;
+        ensure!(
+            service.existing_operators >= 0. && service.road_slots >= 0.,
+            "invalid freight opening assets"
         );
         let network = industries
             .iter()
@@ -752,6 +789,11 @@ impl Inputs {
                 },
             });
         }
+        ensure!(
+            lines.iter().any(|l| l.name == "Logistics & distribution")
+                && lines.iter().any(|l| l.name == "Tourism & hospitality"),
+            "missing freight or visitor qualifications"
+        );
         let (sector_id, travel_pool, inputs) = travel.context("missing tourism line")?;
         let season: Season = serde_json::from_slice(&crate::data::read(root.join("policy.json"))?)?;
         let costs = tourism.per_annual_trip_usd;
@@ -982,6 +1024,9 @@ impl Inputs {
             lines,
             network,
             freight_growth: service.growth,
+            freight_staff: service.existing_operators,
+            road_rights_bn: service.road_slots * service.fee / 1e9,
+            task_for_sector,
             desk_saving,
             basket,
         })

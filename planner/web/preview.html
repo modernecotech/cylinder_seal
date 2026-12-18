@@ -90,6 +90,24 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p class="time-note" id="work-note"></p>
 </section>
 <div class="account-pair">
+<section>
+<h2>Which orders can Iraqi producers fill?</h2>
+<p id="training-year"></p>
+<div id="skill-bills"></div>
+<small>Annual amounts in billions of constant 2024 USD. Products include visitor and freight routes once. The skill and network gaps refer to orders with production capacity available.</small>
+</section>
+<section>
+<h2>Who can operate the new capacity?</h2>
+<p id="training-summary"></p>
+<div id="courses"></div>
+<small>Courses require instructors, a place and a payment. The estimate of assisted completions assumes some learners also finish a paid adult course. Each new qualification becomes available in the following year.</small>
+</section></div>
+<section>
+<h2>Where does paid investment need more infrastructure?</h2>
+<div class="wrap"><table><thead><tr><th>Network</th><th>Unit</th><th>Operating</th><th>Required</th><th>Started</th><th>Due</th><th>Still unfunded</th></tr></thead><tbody id="shared-networks"></tbody></table></div>
+<small>Requirements include capacity on order. Unfunded quantities include the opening plan and later additions. Restored rail replaces the equivalent purchase of new track.</small>
+</section>
+<div class="account-pair">
 <section><h2>What Iraqi suppliers deliver</h2>
 <p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
 <div id="supplier-totals"></div>
@@ -242,6 +260,21 @@ function draw(){
         line('Paid to foreign partners',aggregate(agreements,'partnership_foreign_m')/1000,'bn USD')+
         line('Total programme',aggregate(agreements,'partnership_m')/1000,'bn USD')+
         line('December import and debt cover',agreements.at(-1).partnership_floor_m/1000,'bn USD')
+    const branches=result.gateway_lines.filter(r=>r.year===year)
+    const skills=result.gateway_skills.filter(r=>r.year===year)
+    const works=result.gateway_works.filter(r=>r.year===year)
+    el('training-year').textContent=year+' · '+branches.length+' product accounts'
+    el('training-summary').textContent=year+' · $'+fmt(sum('specialist_paid_m'),2)+'m in paid tuition'
+    el('skill-bills').innerHTML=dollars('Orders ready for staffing',aggregate(branches,'requested_bn'))+
+        dollars('Awaiting specialists',aggregate(branches,'skills_gap_bn'))+dollars('Awaiting connections or power',aggregate(branches,'network_gap_bn'))+
+        dollars('Other missed deliveries',aggregate(branches,'other_gap_bn'))+dollars('Delivered',aggregate(branches,'delivered_bn'))+
+        dollars('Collected',aggregate(branches,'receipts_bn'))
+    el('courses').innerHTML=[['Available qualifications','available_specialists'],['Awaiting an instructor','awaiting_mentor'],['Awaiting a place','awaiting_seat'],['Awaiting payment','awaiting_funds'],['Enrolled','enrolled'],['Qualified for next year','qualified_next_year'],['Of which assisted','supported_completions']].map(([label,key])=>line(label,aggregate(skills,key),'')).join('')
+    el('shared-networks').replaceChildren(...works.map(w=>{
+        const row=document.createElement('tr')
+        for(const value of [w.network,w.unit,fmt(w.operating,2),fmt(w.required_operating,2),fmt(w.starts,2),w.starts>0?w.due:'—',fmt(w.next_unfunded_units,2)])row.insertCell().textContent=value
+        return row
+    }))
     const buyers=result.buyer_orders.filter(r=>r.year===year)
     const proposals=result.market_plans.filter(r=>r.year===year)
     const amount=key=>aggregate(buyers,key)*1e9

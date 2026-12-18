@@ -1605,3 +1605,94 @@ fn uncollected_exports_cannot_finance_renewals() {
     );
     assert!(b.market_attribution.iter().all(|x| x.credited_bn == 0.));
 }
+
+#[test]
+fn tuition_uses_paid_places_and_graduates_are_available_next_year() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let course = b.gateway_skills.iter().find(|r| r.enrolled > 0.).unwrap();
+    let next = b
+        .gateway_skills
+        .iter()
+        .find(|r| r.product == course.product && r.year == course.year + 1)
+        .unwrap();
+    assert!(course.tuition_m > 0. && course.qualified_next_year > 0.);
+    assert!(
+        (course.available_specialists + course.qualified_next_year - next.available_specialists)
+            .abs()
+            < 1e-9
+    );
+    assert!(
+        b.gateway_works
+            .iter()
+            .any(|n| n.required_operating > n.base_units && n.added_target > 0.)
+    );
+    assert!(
+        b.gateway_skills
+            .iter()
+            .any(|r| r.saved_fraction > 0. && r.capacity_bn > 0.)
+    );
+    b.months
+        .iter_mut()
+        .find(|m| m.specialist_paid_m > 0.)
+        .unwrap()
+        .specialist_paid_m = 0.;
+    assert!(crate::credentials::audit(&c.inputs, &c.grid.economy, &b).is_err());
+    let mut g = c.grid.clone();
+    g.economy.specialist_places = 0.;
+    let alt = Country::open(&c.root, g)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap()
+        .1;
+    assert!(alt.gateway_skills.iter().any(|r| r.awaiting_seat > 0.));
+    assert!(
+        alt.gateway_skills
+            .iter()
+            .all(|r| r.qualified_next_year == 0. && r.enrolled == 0.)
+    );
+    assert!(alt.months.iter().all(|m| m.specialist_paid_m == 0.));
+    assert!(alt.years.last().unwrap().exports_bn < b.years.last().unwrap().exports_bn);
+}
+
+#[test]
+fn product_credentials_require_paid_places_and_independent_network_access() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let mut g = c.grid.clone();
+    g.economy.adult_tutorials = false;
+    let without = Country::open(&c.root, g)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap()
+        .1;
+    assert!(
+        without
+            .gateway_skills
+            .iter()
+            .all(|r| r.supported_completions == 0.)
+    );
+    assert!(
+        b.gateway_skills
+            .iter()
+            .any(|r| r.supported_completions > 0.)
+    );
+    assert_ne!(
+        b.years.last().unwrap().exports_bn,
+        without.years.last().unwrap().exports_bn
+    );
+    let empty = b
+        .gateway_skills
+        .iter()
+        .find(|q| q.year == 2027 && q.product == "Logistics & distribution")
+        .unwrap();
+    assert_eq!(empty.available_specialists, c.inputs.freight_staff);
+    assert_eq!(b.gateway_lines.len(), b.gateway_skills.len());
+    assert!(
+        b.gateway_lines
+            .iter()
+            .all(|r| r.specialists_used <= r.qualified + 1e-7)
+    );
+    b.gateway_lines[0].delivered_bn += 1.;
+    assert!(crate::credentials::audit(&c.inputs, &c.grid.economy, &b).is_err());
+}

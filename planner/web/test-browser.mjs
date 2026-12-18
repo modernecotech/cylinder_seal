@@ -19,6 +19,7 @@ if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!
 if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
 if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
 if(!el('learning-year').textContent.includes('0.992')||el('materials-account').children.length!==7||!el('partnership-year').textContent.includes('2050'))throw Error('outcomes and partnership accounts')
+if(el('shared-networks').rows.length!==7||el('courses').children.length!==7||el('skill-bills').children.length!==6||!el('training-year').textContent.includes('105 product accounts'))throw Error('skills and network coverage')
 if(el('commercial-partners').rows.length!==11||!el('commercial-year').textContent.includes('2050')||el('commercial-cost').children.length!==5||el('commercial-sales').children.length!==5)throw Error('partner accounts')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 el('price').value='1.3'

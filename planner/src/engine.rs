@@ -166,6 +166,8 @@ pub struct Year {
 
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Month {
+    pub specialist_bid_m: f64,
+    pub specialist_paid_m: f64,
     pub market_local_m: f64,
     pub market_fx_m: f64,
     pub market_local_available_m: f64,
@@ -799,6 +801,9 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub gateway_lines: Vec<crate::credentials::Branch>,
+    pub gateway_skills: Vec<crate::credentials::Credential>,
+    pub gateway_works: Vec<crate::credentials::Works>,
     pub market_work: Vec<crate::markets::Work>,
     pub buyer_orders: Vec<crate::markets::Sale>,
     pub market_attribution: Vec<crate::markets::Credit>,
@@ -933,6 +938,7 @@ impl Country {
         crate::utilities::audit(&book)?;
         crate::power::audit(self, &book)?;
         crate::transport::audit(self, &book)?;
+        crate::credentials::audit(&self.inputs, &self.grid.economy, &book)?;
         crate::construction::audit(&book, &self.inputs, &self.grid.economy)?;
         crate::materials::audit(&book, &self.grid.economy)?;
         crate::participation::attainment(self, &mut book, id)?;

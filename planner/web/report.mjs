@@ -40,10 +40,16 @@ export function comparison(report){
     for(const [k,v] of Object.entries(report.fields))
         lines.push('| '+[label(k),v.matched,number(v.largestDifference)].join(' | ')+' |')
     lines.push('','## National ledgers','',
-        'A blank record count means that the native ledger is missing. Column values are compared only once the record count and required fields agree. A zero-row ledger still requires an implementation.',
-        '','| Ledger | Study records | Rust records | Missing fields | Changed columns |','|---|---:|---:|---:|---:|')
-    for(const [k,r] of tables)lines.push('| '+[label(k),number(r.expected),
-        r.available===null?'':number(r.available),r.missingFields.length,r.changedColumns?.length??'—'].join(' | ')+' |')
+        'A blank Rust count means there is no corresponding ledger. The calendar checks each year independently against the pinned study. The first discrepancy can be a different number of records, a missing field, an ordering difference or a changed value. A dash indicates that no comparison was available or that there were no differences. The complete column check separately tests the full time series, including row order.',
+        '','| Ledger | Study records | Rust records | Missing fields | Changed columns | Years matched | First discrepancy |','|---|---:|---:|---:|---:|---:|---|')
+    for(const [k,r] of tables){
+        const series=r.calendar
+        const first=series?.different[0]
+        const reason=first?first.year+' · '+(first.expected===first.actual?first.reason:first.expected+' study rows, '+first.actual+' Rust rows'):'—'
+        const years=series?.periods?series.agreed+' / '+series.periods:'—'
+        lines.push('| '+[label(k),number(r.expected),r.available===null?'':number(r.available),
+            r.missingFields.length,r.changedColumns?.length??'—',years,reason].join(' | ')+' |')
+    }
     lines.push('','[Detailed field inventory](native-check.json) · [Reproduction guide](../README.md)','')
     return lines.join('\n')
 }

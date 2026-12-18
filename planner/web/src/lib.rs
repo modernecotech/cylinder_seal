@@ -8,6 +8,8 @@ pub mod residents;
 pub mod claims;
 #[path = "../../src/construction.rs"]
 pub mod construction;
+#[path = "../../src/credentials.rs"]
+pub mod credentials;
 mod data;
 #[path = "../../src/economy.rs"]
 pub mod economy;
@@ -132,7 +134,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 let (score, b) = c.replay(arg)?;
                 Ok(json!({
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
-                    "market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
+                    "gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
                     "processors":b.processors,"processor_invoices":b.processor_invoices,
                     "equipment":b.equipment,"foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
