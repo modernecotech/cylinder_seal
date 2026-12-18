@@ -1,3 +1,4 @@
+mod automation;
 mod data;
 mod desktop;
 mod economy;

@@ -29,6 +29,7 @@ struct Technology {
     essential_fraction: f64,
     kri_twh: f64,
     grid_growth: f64,
+    grid_usd_kwh: f64,
     load_twh_y: f64,
     grid_loss: f64,
     environment_km3: f64,
@@ -75,7 +76,14 @@ pub struct Month {
     pub initial_load_gwh: f64,
     pub initial_served_gwh: f64,
     pub essential_short_gwh: f64,
+    pub reserved_gwh: f64,
+    pub offpeak_gwh: f64,
+    pub task_gwh: f64,
+    pub task_surplus_gwh: f64,
+    pub task_water_mm3: f64,
+    pub care_grid_gwh: f64,
     pub shifted_gwh: f64,
+    pub shift_invoice_m: f64,
     pub served_gwh: f64,
     pub unserved_gwh: f64,
     pub curtailed_gwh: f64,
@@ -97,6 +105,20 @@ pub struct Month {
     pub farm_mm3: f64,
 }
 impl Month {
+    pub fn flexible_gwh(&self) -> f64 {
+        (self.served_gwh - self.reserved_gwh + self.curtailed_gwh).max(0.)
+    }
+    pub fn care_spare(&self) -> f64 {
+        (self.curtailed_gwh - (self.offpeak_gwh - self.shifted_gwh - self.task_surplus_gwh).max(0.))
+            .max(0.)
+    }
+    pub fn attend(&mut self, power: f64, water: f64) {
+        self.task_gwh = power;
+        self.task_surplus_gwh = self.curtailed_gwh.min(power);
+        self.curtailed_gwh -= self.task_surplus_gwh;
+        self.task_water_mm3 = water;
+        self.farm_mm3 -= water;
+    }
     pub fn capacity(&self) -> f64 {
         self.installed_plant_m * self.uptime + self.shifted_capacity_m
     }
@@ -254,7 +276,10 @@ impl System {
                 initial_load_gwh: load,
                 initial_served_gwh: first,
                 essential_short_gwh: short,
+                reserved_gwh: reserved.min(first),
+                offpeak_gwh: offpeak,
                 shifted_gwh: shift,
+                shift_invoice_m: shift * t.grid_usd_kwh,
                 served_gwh: first + shift,
                 unserved_gwh: (load - first - shift).max(0.),
                 curtailed_gwh: (grid + additional - first - shift).max(0.),
@@ -318,7 +343,11 @@ pub fn audit(b: &Ledger) -> Result<()> {
                 && eq(u.initial_served_gwh + u.shifted_gwh, u.served_gwh)
                 && eq(
                     u.generation_gwh + u.power_imports_gwh + u.commissioned_gwh,
-                    u.network_loss_gwh + u.served_gwh + u.curtailed_gwh
+                    u.network_loss_gwh
+                        + u.served_gwh
+                        + u.curtailed_gwh
+                        + u.task_surplus_gwh
+                        + u.care_grid_gwh
                 )
                 && eq(
                     u.fresh_mm3 + u.reused_mm3,
@@ -329,10 +358,18 @@ pub fn audit(b: &Ledger) -> Result<()> {
                     u.municipal_need_mm3 - u.municipal_short_mm3 + u.process_need_mm3
                         - u.process_short_mm3
                         + u.farm_mm3
+                        + u.task_water_mm3
                 )
                 && u.withdrawn_mm3 <= u.water_schedule_mm3 + 1e-6
                 && u.farm_mm3 <= u.farm_need_mm3 + 1e-6
                 && u.spill_mm3 >= -1e-6
+                && eq(m.task_gwh, u.task_gwh)
+                && eq(m.task_water_mm3, u.task_water_mm3)
+                && eq(m.shift_invoice_m, u.shift_invoice_m)
+                && eq(m.care_grid_gwh, u.care_grid_gwh)
+                && u.task_gwh - u.task_surplus_gwh <= u.served_gwh - u.reserved_gwh + 1e-6
+                && u.farm_mm3 >= -1e-6
+                && u.curtailed_gwh >= -1e-6
                 && u.shifted_gwh >= 0.
                 && u.capacity() <= u.installed_plant_m + 1e-6,
             "utility reconciliation failed at {}-{}",

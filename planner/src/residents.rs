@@ -125,8 +125,12 @@ pub struct Orders {
 impl Orders {
     pub fn wallet(&self, request: f64) -> Mix {
         std::array::from_fn(|i| {
-            (self.wants[i] * request)
-                .min((self.available[i] - self.local[i] - self.optional[i]).max(0.))
+            (self.wants[i] * request).min((self.available[i] - self.local[i]).max(0.))
+        })
+    }
+    pub fn after_wallet(&self, bought: &Mix, paid: f64) -> Mix {
+        std::array::from_fn(|i| {
+            self.optional[i].min((self.available[i] - self.local[i] - bought[i] * paid).max(0.))
         })
     }
     // Retool only with paid installations. A switch of product does not grow total capacity.
@@ -370,7 +374,9 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
     {
         let y = &book.years[(m.year - 2027) as usize];
         let direct = m.direct_service_m * m.rate / y.residents_m;
-        let due = lines.iter().map(|d| d.protected_due_m).sum::<f64>() * m.rate / y.residents_m;
+        let due = (lines.iter().map(|d| d.protected_due_m).sum::<f64>() * m.rate / y.residents_m
+            - e.care_cost_iqd * e.care_supplement_share)
+            .max(0.);
         let short = lines
             .iter()
             .any(|l| l.domestic_m + 1e-6 < l.protected_due_m);
@@ -437,6 +443,94 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
                 agreed_days: loc.map(|l| l.agreed_days),
             });
         }
+        let regions = &book.regions[book.regions.len() - country.areas.len()..];
+        let people = y.residents_m * 1e6;
+        let i = book.provision.len();
+        let jobs = &book.work[i];
+        let terms = &country.inputs.fiscal;
+        let children = people * age_share(m.year, terms.child_share, [0.329, 0.301, 0.274]);
+        let older = people * age_share(m.year, terms.older_share, [0.040, 0.057, 0.074]);
+        let working_age = people - children - older;
+        let census = &country.inputs.design.population;
+        let opening = census.census / census.households;
+        let size = opening
+            + (country.inputs.design.build.size - opening) * (m.year - 2026) as f64 / YEARS as f64;
+        let households_m = y.residents_m / size;
+        let short_people = regions
+            .iter()
+            .filter(|r| !r.financial_coverage)
+            .map(|r| r.people)
+            .sum();
+        let basic = m.base_iqd * y.residents_m / m.rate;
+        let common = basic + m.resident_distribution_m;
+        let spent = (m.wallet_local_m + m.wallet_imported_m) * m.retail_price;
+        book.provision.push(Provision {
+            year: m.year,
+            month: m.month,
+            people,
+            base_iqd: m.base_iqd,
+            dividend_iqd: m.dividend_iqd,
+            common_iqd: m.base_iqd + m.dividend_iqd,
+            basic_m: basic,
+            care_m: (m.current_issue_m - basic).max(0.),
+            dividend_m: m.resident_distribution_m,
+            common_m: common,
+            children,
+            working_age,
+            older,
+            households_m,
+            mean_household_iqd: common * m.rate / households_m,
+            child_common_m: common * children / people,
+            working_age_common_m: common * working_age / people,
+            older_common_m: common * older / people,
+            net_hours_share: if jobs.work_h > 0. {
+                (jobs.saved_h - jobs.operation_h).max(0.) / jobs.work_h
+            } else {
+                0.
+            },
+            elective_m: m.family_issue_m,
+            catchup_m: m.claim_issue_m,
+            settled_orders_m: m.issued_m,
+            national_price: m.retail_price,
+            service_real_iqd: direct,
+            basic_gap_m: regions.iter().map(|a| a.gap_iqd * a.people).sum::<f64>() / m.rate / 1e6,
+            improvement_iqd: regions
+                .iter()
+                .map(|a| {
+                    (a.delivered_real_iqd - a.reference_real_iqd).max(0.) * a.local_price * a.people
+                })
+                .sum::<f64>()
+                / people,
+            distribution_m: m.resident_distribution_m,
+            // Only a traced food processing margin can enter this subset.
+            gain_dividend_m: 0.,
+            opening_wallet_m: m.opening_wallet_m,
+            other_income_m: jobs.private_pay_m
+                + book.treasury[i].household_m()
+                + m.personal_conversion_m
+                + payment.paid_m
+                + m.resident_distribution_m,
+            ordinary_spent_m: spent,
+            closing_wallet_m: m.savings_m,
+            transition_m: payment.paid_m,
+            conversion_m: m.personal_conversion_m,
+            payroll_m: jobs.payroll_m,
+            missing_goods: lines
+                .iter()
+                .filter(|d| {
+                    d.required_units
+                        .is_some_and(|r| d.delivered_units.unwrap_or(0.) + 1e-7 < r)
+                })
+                .count(),
+            short_people,
+            financial_coverage: short_people == 0.,
+            worst_coverage: regions.iter().map(|a| a.coverage).fold(1., f64::min),
+            physical_access: if short_people > 0. {
+                "short"
+            } else {
+                "unverified"
+            },
+        });
     }
 }
 
@@ -446,9 +540,14 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
         book.deliveries.len() == count * N
             && book.benefits.len() == count
             && book.personal_fx.len() == count
-            && book.regions.len() == count * 18,
+            && book.regions.len() == count * 18
+            && book.work.len() == count
+            && book.provision.len() == count,
         "incomplete resident accounts"
     );
+    let mut previous_fte = 0.;
+    let mut exposed = 0.;
+    let mut insured = 0.;
     let mut reserve = 0.;
     let mut pending = 0.;
     let mut held = e.opening_private_fx_bn * 1000.;
@@ -460,6 +559,76 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
         let b = &book.benefits[i];
         let fx = &book.personal_fx[i];
         let areas = &book.regions[i * 18..(i + 1) * 18];
+        let work = &book.work[i];
+        let share = &book.provision[i];
+        let paid = &book.treasury[i];
+        let pair = (m.year, m.month);
+        let carried = if exposed > 0. {
+            insured * (exposed - work.returning_fte) / exposed
+        } else {
+            0.
+        };
+        ensure!(
+            pair == (work.year, work.month)
+                && eq(work.private_pay_m, m.private_earnings_m)
+                && eq(work.public_pay_m, paid.salary_m)
+                && eq(work.payroll_m, work.private_pay_m + work.public_pay_m)
+                && eq(work.paid_h, work.paid_fte * work.full_time_month_h)
+                && eq(work.paid_fte, work.private_paid_fte + work.public_paid_fte)
+                && eq(work.care_posts_fte, m.care_posts_fte)
+                && eq(work.prior_paid_fte, previous_fte)
+                && eq(work.opening_exposed_fte, exposed)
+                && work.released_fte <= previous_fte + 1e-6
+                && work.returning_fte <= exposed + 1e-6
+                && eq(
+                    exposed + work.released_fte - work.returning_fte,
+                    work.exposed_fte
+                )
+                && eq(carried + work.new_lost_real_m, work.insured_real_m)
+                && eq(b.loss_m, work.insured_real_m * m.retail_price)
+                && eq(
+                    b.offset_m,
+                    share.improvement_iqd * work.exposed_fte / m.rate / 1e6
+                )
+                && eq(
+                    b.floor_gap_m,
+                    share.basic_gap_m * work.exposed_fte / share.people
+                ),
+            "unreconciled payroll or insurance entitlement at {}-{:02}",
+            m.year,
+            m.month
+        );
+        previous_fte = work.private_paid_fte;
+        exposed = work.exposed_fte;
+        insured = work.insured_real_m;
+        ensure!(
+            pair == (share.year, share.month)
+                && eq(
+                    share.people,
+                    share.children + share.working_age + share.older
+                )
+                && eq(share.basic_m + share.care_m, m.current_issue_m)
+                && eq(share.common_m, share.basic_m + m.resident_distribution_m)
+                && eq(
+                    share.common_m,
+                    share.child_common_m + share.working_age_common_m + share.older_common_m
+                )
+                && eq(
+                    share.common_iqd,
+                    share.common_m * m.rate * 1e6 / share.people
+                )
+                && eq(share.ordinary_spent_m, m.ordinary_filled_m * m.retail_price)
+                && eq(
+                    share.opening_wallet_m + share.other_income_m - share.ordinary_spent_m,
+                    share.closing_wallet_m
+                )
+                && eq(share.transition_m, b.paid_m)
+                && eq(share.conversion_m, fx.sold_usd_m)
+                && eq(share.payroll_m, work.payroll_m),
+            "unreconciled common share or resident wallet at {}-{:02}",
+            m.year,
+            m.month
+        );
         ensure!(
             goods.iter().all(|r| (r.year, r.month) == (m.year, m.month)
                 && r.domestic_m + r.imported_m <= r.protected_due_m + 1e-6
@@ -525,4 +694,153 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
         held = fx.closing_usd_m;
     }
     Ok(())
+}
+
+#[derive(Serialize)]
+pub struct Work {
+    pub year: u32,
+    pub month: u32,
+    pub people: f64,
+    pub conventional_fte: f64,
+    pub public_offered_fte: f64,
+    pub public_paid_fte: f64,
+    pub public_retained_fte: f64,
+    pub private_accepted_fte: f64,
+    pub private_paid_fte: f64,
+    pub declined_fte: f64,
+    pub paid_fte: f64,
+    pub paid_h: f64,
+    pub full_time_month_h: f64,
+    pub price: f64,
+    pub work_h: f64,
+    pub saved_h: f64,
+    pub operation_h: f64,
+    pub reassigned_h: f64,
+    pub prior_paid_fte: f64,
+    pub opening_exposed_fte: f64,
+    pub released_fte: f64,
+    pub returning_fte: f64,
+    pub exposed_fte: f64,
+    pub new_lost_real_m: f64,
+    pub insured_real_m: f64,
+    pub private_pay_m: f64,
+    pub public_pay_m: f64,
+    pub payroll_m: f64,
+    pub salary_arrears_m: f64,
+    pub salary_repaid_m: f64,
+    pub pensions_m: f64,
+    pub pension_arrears_m: f64,
+    pub private_pay_gap_m: f64,
+    pub care_posts_fte: f64,
+    pub care_transfer_fte: f64,
+}
+#[derive(Serialize)]
+pub struct Provision {
+    pub year: u32,
+    pub month: u32,
+    pub people: f64,
+    pub base_iqd: f64,
+    pub dividend_iqd: f64,
+    pub common_iqd: f64,
+    pub basic_m: f64,
+    pub care_m: f64,
+    pub dividend_m: f64,
+    pub common_m: f64,
+    pub children: f64,
+    pub working_age: f64,
+    pub older: f64,
+    pub households_m: f64,
+    pub mean_household_iqd: f64,
+    pub child_common_m: f64,
+    pub working_age_common_m: f64,
+    pub older_common_m: f64,
+    pub net_hours_share: f64,
+    pub elective_m: f64,
+    pub catchup_m: f64,
+    pub settled_orders_m: f64,
+    pub national_price: f64,
+    pub service_real_iqd: f64,
+    pub basic_gap_m: f64,
+    pub improvement_iqd: f64,
+    pub distribution_m: f64,
+    pub gain_dividend_m: f64,
+    pub opening_wallet_m: f64,
+    pub other_income_m: f64,
+    pub ordinary_spent_m: f64,
+    pub closing_wallet_m: f64,
+    pub transition_m: f64,
+    pub conversion_m: f64,
+    pub payroll_m: f64,
+    pub short_people: f64,
+    pub worst_coverage: f64,
+    pub missing_goods: usize,
+    pub financial_coverage: bool,
+    pub physical_access: &'static str,
+}
+pub fn age_share(year: u32, start: f64, [a, b, c]: [f64; 3]) -> f64 {
+    let t = year - 2026;
+    match t {
+        0..=4 => start + (a - start) * t as f64 / 4.,
+        5..=14 => a + (b - a) * (t - 4) as f64 / 10.,
+        _ => b + (c - b) * (t - 14) as f64 / 10.,
+    }
+}
+/// Real common provision in force before an earnings loss. The region
+/// mix is fixed by the census. Neither elective orders nor a future
+/// dividend can retire a claim against today's loss.
+#[derive(Default)]
+pub struct Benchmark {
+    prior: [f64; 18],
+    reference: [f64; 18],
+    active: bool,
+}
+impl Benchmark {
+    pub fn release(&mut self, exposed: f64, new: f64) {
+        self.active = exposed > 0.;
+        if self.active && new > 0. {
+            for (base, prev) in self.reference.iter_mut().zip(self.prior) {
+                *base = (*base * (exposed - new) + new * prev) / exposed;
+            }
+        }
+    }
+    pub fn value(
+        &mut self,
+        country: &crate::engine::Country,
+        base: f64,
+        due: f64,
+        direct: f64,
+        price: f64,
+    ) -> (f64, f64) {
+        let e = &country.grid.economy;
+        let mut result = (0., 0.);
+        let national = e.local.is_empty();
+        for (i, a) in country.areas.iter().enumerate() {
+            let loc = e.local.get(&a.id).or_else(|| e.local.get("Iraq"));
+            let quote = price * loc.map_or(1., |r| r.price);
+            let access = loc.map_or(1., |r| {
+                if r.quality && r.wait_days <= r.agreed_days {
+                    r.access
+                } else {
+                    0.
+                }
+            });
+            let delivered = base + direct * access * quote;
+            let real = delivered / quote;
+            self.prior[i] = real;
+            if !self.active {
+                self.reference[i] = real;
+            }
+            let weight = if national {
+                1.
+            } else {
+                a.residents / country.inputs.fiscal.census
+            };
+            result.0 += weight * (real - self.reference[i]).max(0.) * quote;
+            result.1 += weight * ((due + direct) * quote - delivered).max(0.);
+            if national {
+                break;
+            }
+        }
+        result
+    }
 }

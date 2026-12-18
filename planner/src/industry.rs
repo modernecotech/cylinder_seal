@@ -132,3 +132,176 @@ pub fn investment_target(value: f64, rate: f64, contracts: f64, kit: f64) -> f64
         need / (1. - rate * (1. - kit))
     }
 }
+
+/// Reopen only existing import invoices. All five users draw on the
+/// same tooling, and the local part draws on the same spare plant.
+/// Units are billions of 2024 USD equivalents per month.
+#[derive(Default, Debug, Clone, Copy)]
+pub struct Bids {
+    pub machines: f64,
+    pub factory: f64,
+    pub household: f64,
+    pub service: f64,
+    pub business: f64,
+}
+impl Bids {
+    pub fn total(self) -> f64 {
+        self.machines + self.factory + self.household + self.service + self.business
+    }
+    pub fn clear(self, qualified: f64, idle: f64, local: f64) -> Self {
+        let available = qualified.max(0.).min(idle.max(0.) / local);
+        let goods = self.machines + self.factory + self.household + self.service;
+        let ration = crate::production::fill(available, goods);
+        Self {
+            machines: self.machines * ration,
+            factory: self.factory * ration,
+            household: self.household * ration,
+            service: self.service * ration,
+            business: self.business.min((available - goods * ration).max(0.)),
+        }
+    }
+}
+
+#[derive(Serialize)]
+pub struct Sourcing {
+    pub year: u32,
+    pub month: u32,
+    pub source_service_m: f64,
+    pub source_qualified_m: f64,
+    pub source_spare_m: f64,
+    pub source_saved_m: f64,
+    pub source_raw_m: f64,
+    pub source_advanced_m: f64,
+    pub source_delivered_m: f64,
+    pub source_machines_orders_m: f64,
+    pub source_machines_m: f64,
+    pub source_machine_saving_m: f64,
+    pub source_household_m: f64,
+    pub source_household_saving_m: f64,
+    pub source_service_orders_m: f64,
+    pub source_household_orders_m: f64,
+    pub source_factory_orders_m: f64,
+    pub source_business_orders_m: f64,
+    pub source_factory_m: f64,
+    pub source_business_m: f64,
+    pub source_export_saving_m: f64,
+    pub source_extra_capital_m: f64,
+    pub source_prior_sales_m: f64,
+    pub source_factor: f64,
+    pub source_service_saving_m: f64,
+}
+impl From<&crate::engine::Month> for Sourcing {
+    fn from(m: &crate::engine::Month) -> Self {
+        Self {
+            year: m.year,
+            month: m.month,
+            source_service_m: m.source_service_m,
+            source_qualified_m: m.source_qualified_m,
+            source_spare_m: m.source_spare_m,
+            source_saved_m: m.source_saved_m,
+            source_raw_m: m.source_raw_m,
+            source_advanced_m: m.source_advanced_m,
+            source_delivered_m: m.source_delivered_m,
+            source_machines_orders_m: m.source_machines_orders_m,
+            source_machines_m: m.source_machines_m,
+            source_machine_saving_m: m.source_machine_saving_m,
+            source_household_m: m.source_household_m,
+            source_household_saving_m: m.source_household_saving_m,
+            source_service_orders_m: m.source_service_orders_m,
+            source_household_orders_m: m.source_household_orders_m,
+            source_factory_orders_m: m.source_factory_orders_m,
+            source_business_orders_m: m.source_business_orders_m,
+            source_factory_m: m.source_factory_m,
+            source_business_m: m.source_business_m,
+            source_export_saving_m: m.source_export_saving_m,
+            source_extra_capital_m: m.source_extra_capital_m,
+            source_prior_sales_m: m.source_prior_sales_m,
+            source_factor: m.source_factor,
+            source_service_saving_m: m.source_service_saving_m,
+        }
+    }
+}
+
+pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow::Result<()> {
+    let close = |a: f64, b: f64| (a - b).abs() <= 1e-6 + 1e-12 * b.abs();
+    let local = 1. - e.tool_raw_share - e.tool_advanced_share;
+    let mut previous = 0.;
+    anyhow::ensure!(
+        book.sourcing.len() == book.months.len(),
+        "missing sourcing records"
+    );
+    for (m, x) in book.months.iter().zip(&book.sourcing) {
+        let orders = [
+            (x.source_machines_m, x.source_machines_orders_m),
+            (x.source_service_m, x.source_service_orders_m),
+            (x.source_household_m, x.source_household_orders_m),
+            (x.source_factory_m, x.source_factory_orders_m),
+            (x.source_business_m, x.source_business_orders_m),
+        ];
+        let delivered = orders.iter().map(|p| p.0).sum::<f64>();
+        anyhow::ensure!(
+            (m.year, m.month) == (x.year, x.month)
+                && orders
+                    .iter()
+                    .all(|(n, ord)| *n >= -1e-7 && *n <= *ord + 1e-6)
+                && close(x.source_prior_sales_m, previous)
+                && close(delivered, x.source_delivered_m)
+                && close(
+                    x.source_machines_orders_m,
+                    m.other_investment_m * m.machinery_share
+                )
+                && close(
+                    x.source_machines_orders_m - x.source_machine_saving_m,
+                    m.capital_imports_m
+                        - book.foreign[((m.year - 2027) * 12 + m.month - 1) as usize]
+                            .industrial_imports_m
+                )
+                && close(delivered * local, x.source_saved_m)
+                && close(x.source_raw_m, delivered * e.tool_raw_share)
+                && close(x.source_advanced_m, delivered * e.tool_advanced_share)
+                && close(
+                    x.source_saved_m,
+                    x.source_household_saving_m
+                        + x.source_export_saving_m
+                        + x.source_service_saving_m
+                        + x.source_machine_saving_m
+                )
+                && close(x.source_saved_m, m.source_saved_m)
+                && delivered <= x.source_qualified_m + 1e-6
+                && x.source_saved_m + x.source_extra_capital_m * (1. - m.machinery_share)
+                    <= x.source_spare_m + 1e-6,
+            "incorrect import replacement at {}-{:02}",
+            m.year,
+            m.month
+        );
+        previous = x.source_saved_m;
+    }
+    for (y, period) in book
+        .years
+        .iter()
+        .zip(book.sourcing.as_chunks::<12>().0.iter())
+    {
+        let total = |f: fn(&Sourcing) -> f64| period.iter().map(f).sum::<f64>() / 1e3;
+        anyhow::ensure!(
+            close(y.source_machines_bn, total(|m| m.source_machines_m))
+                && close(
+                    y.source_machines_orders_bn,
+                    total(|m| m.source_machines_orders_m)
+                )
+                && close(y.source_factory_bn, total(|m| m.source_factory_m))
+                && close(y.source_business_bn, total(|m| m.source_business_m))
+                && close(y.source_household_bn, total(|m| m.source_household_m))
+                && close(y.source_service_bn, total(|m| m.source_service_m))
+                && close(
+                    y.investment_bn,
+                    y.growth_capital_bn
+                        + y.qualification_bn
+                        + y.renewal_paid_bn
+                        + y.industrial_order_bn
+                ),
+            "annual capital or supplier balance failed in {}",
+            y.year
+        );
+    }
+    Ok(())
+}

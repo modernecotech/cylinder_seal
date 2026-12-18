@@ -47,7 +47,7 @@ try{
         run(['--grid',join(root,'grid.json'),'replay',String(n),out])
         const score=JSON.parse(read(join(out,'score.json')))
         const [row]=sql('select * from scenarios where id='+n)
-        for(const key of ['hdi','net_fx_bn','min_fx_bn','completed_m','health_years_m','logistics_bn','household_bn','exports_bn','deferred_capital_bn','peak_arrears_bn'])close(score[key],row[key])
+        for(const key of ['hdi','net_fx_bn','min_fx_bn','completed_m','health_years_m','logistics_bn','household_bn','exports_bn','deferred_capital_bn','peak_arrears_bn','service_fx_gap_bn'])close(score[key],row[key])
         const months=numeric(read(join(out,'settlement.csv')))
         assert.equal(months.length,288)
         close(Math.min(...months.map(r=>+r.closing_fx_m))/1000,score.min_fx_bn)

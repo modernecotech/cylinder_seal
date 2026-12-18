@@ -1,3 +1,5 @@
+#[path = "../../src/automation.rs"]
+pub mod automation;
 #[path = "../../src/residents.rs"]
 pub mod residents;
 // Browser bindings. All economic logic is compiled from the desktop source.
@@ -114,7 +116,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
                     "household_deliveries":b.deliveries, "transition_support":b.benefits,
-                    "utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
+                    "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))
             }

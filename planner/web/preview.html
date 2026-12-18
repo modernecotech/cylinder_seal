@@ -32,7 +32,9 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 .money strong{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 #finance-warning{margin-top:12px}
 @media(max-width:800px){.account-pair{grid-template-columns:1fr}.money{font-size:13px}}
-#utility-panel{margin-top:18px}
+#utility-panel,#work-panel{margin-top:18px}.machines{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:16px}.machines span{display:flex;justify-content:space-between;align-items:baseline;gap:7px;font-size:14px}.machines b{font-weight:500;font-variant-numeric:tabular-nums}.machines i{display:block;height:8px;margin:5px 0;border-radius:2px}.machines .track{background:#e4eeec}.machines .saved{background:#14776c}.machines .robot{background:#9c5418}#task-mix{font-size:14px;color:#46576b}#work-summary{margin-top:18px}.time-note{border-inline-start:3px solid #14776c;padding-left:12px}
+@media(max-width:800px){.machines{grid-template-columns:1fr}}
+
 #dispatch-chart{display:grid;gap:5px;grid-template-columns:repeat(12,minmax(0,1fr));margin:18px 0 8px}
 .load-month{font-size:12px;text-align:center}.load-bars{height:103px;display:flex;flex-direction:column;justify-content:flex-end}
 .load-bars i{display:block}#dispatch-text{margin-top:15px}
@@ -64,7 +66,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </div>
 <div class="account-pair">
 <section><h2>Resident purchasing power</h2>
-<p>Annual flows across Iraq in trillions of digital IQD equivalent. Orders paid at delivery stay separate from cash residents can save.</p>
+<p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
 <div id="receipts"></div>
 </section>
 <section><h2>Public finances and service delivery</h2>
@@ -73,6 +75,23 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </section>
 </div>
 <div class="warning" id="finance-warning" role="status" hidden></div>
+<section id="work-panel">
+<h2>What does automation change for residents?</h2>
+<p id="work-summary"></p>
+<p>Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
+<div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
+<div class="machines" id="task-chart"></div>
+<p class="time-note" id="work-note"></p>
+</section>
+<div class="account-pair">
+<section><h2>What Iraqi suppliers deliver</h2>
+<p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
+<div id="supplier-totals"></div>
+</section>
+<section><h2>Who receives the common share?</h2>
+<p id="common-note"></p>
+<div id="common-totals"></div>
+</section></div>
 <section id="utility-panel">
 <h2>Can the grid meet demand?</h2>
 <p>Monthly demand and supply in Iraq before dedicated equipment loads. Off-peak work uses power that would otherwise go unused.</p>
@@ -86,7 +105,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
 <progress id="progress" aria-label="Plans completed" hidden></progress>
 <div id="alternatives" hidden>
-<p>These alternatives pass the basic and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Different policies can tie on all six measures. Every policy remains available below. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
+<p>These alternatives pass the basic order, service import and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Different policies can tie on all six measures. Every policy remains available below. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
 <div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest HDI</th><th>Mean HDI</th><th>Wider gap months</th><th>Purchases ($bn)</th><th>Final net FX ($bn)</th><th>Minimum reserves ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
@@ -121,8 +140,36 @@ function draw(){
     const line=(k,n,unit)=>'<div class="money"><span>'+k+'</span><strong>'+fmt(n,2)+' '+unit+'</strong></div>'
     const dinars=(k,millions)=>line(k,millions*mm[0].rate/1e6,'tn')
     const dollars=(k,billions)=>line(k,billions,'bn')
+    const common=result.resident_provision.filter(p=>p.year===year)
+    const dec=common.at(-1)
+    const tasks=result.automation.filter(r=>r.year===year)
+    el('work-summary').textContent=year+' · '+fmt(y.paid_fte_m,2)+' million paid full-time equivalents across Iraq. '+fmt(y.task_support_h/1e6,1)+' million hours went to technical support and '+fmt(sum('reassigned_h')/1e6,1)+' million public hours were reassigned to services.'
+    el('task-chart').innerHTML=tasks.map(r=>{
+        const rate=r.gross_h?100*r.saved_h/r.gross_h:0
+        const task=r.task[0].toUpperCase()+r.task.slice(1)
+        return '<div><span>'+task+'<b>'+fmt(rate,1)+'%</b></span><i class="track"><i class="saved '+(r.family==='robotics'?'robot':'')+'" style="width:'+rate+'%"></i></i></div>'
+    }).join('')
+    el('work-note').textContent='The equipment used '+fmt(sum('task_gwh'),1)+' GWh and '+fmt(sum('task_water_mm3'),2)+' million m³ of water. Freed hours can support new work or time away. Actual leisure remains unverified.'
+    el('supplier-totals').innerHTML=
+        dollars('Machinery',y.source_machines_bn)+
+        dollars('Factory inputs',y.source_factory_bn)+
+        dollars('Household purchases',y.source_household_bn)+
+        dollars('Service equipment',y.source_service_bn)+
+        dollars('Other business inputs',y.source_business_bn)+
+        dollars('Imported materials and parts', (sum('source_raw_m')+sum('source_advanced_m'))/1000)+
+        dollars('Net FX saved on these orders',sum('source_saved_m')/1000)
+    el('common-note').textContent='December '+year+' · Every resident receives the same domestic order and any funded dividend. Income from jobs and FX sales varies.'
+    el('common-totals').innerHTML=
+        line('Basic domestic order',dec.base_iqd,'IQD')+
+        line('Dividend from earlier surplus',dec.dividend_iqd,'IQD')+
+        line('Total per resident',dec.common_iqd,'IQD')+
+        line('Mean household total',dec.mean_household_iqd,'IQD')+
+        line('Residents under 15',dec.children/1e6,'million')+
+        line('Residents aged 15 to 64',dec.working_age/1e6,'million')+
+        line('Residents aged 65 and over',dec.older/1e6,'million')
     el('receipts').innerHTML=
-        dinars('Basic orders paid on delivery',sum('current_issue_m'))+
+        dinars('Basic orders paid on delivery',common.reduce((n,p)=>n+p.basic_m,0))+
+        dinars('Additional care entitlement',common.reduce((n,p)=>n+p.care_m,0))+
         dinars('Additional family orders',sum('family_issue_m'))+
         dinars('Public and private earnings',y.wages_bn*1000)+
         dinars('Pensions, transfers and catch-up pay',1000*(y.transfers_bn+y.pensions_bn+y.prior_support_bn))+
@@ -133,9 +180,9 @@ function draw(){
     el('finances').innerHTML=
         dollars('Treasury receipts',y.treasury_revenue_bn)+
         dollars('Public consumption',y.public_bn)+
-        dollars('Services delivered to residents',sum('direct_service_m')/1000)+
+        dollars('Services delivered to residents',(sum('direct_service_m')+sum('extra_care_m'))/1000)+
         dollars('Foreign inputs for services',y.service_imports_bn)+
-        dollars('FX saved on Iraqi equipment',sum('source_service_saving_m')/1000)+
+        dollars('FX saved on service equipment',sum('source_service_saving_m')/1000)+
         dollars('Unpaid public obligations',y.treasury_arrears_bn)+
         dollars('Treasury debt',y.treasury_debt_bn)+
         dollars('External bridge principal',y.debt_bn)
@@ -158,6 +205,7 @@ function draw(){
     const gap=Math.max(...cash.map(r=>r.unfunded_cash_m))
     const unpaid=Math.max(...result.treasury.filter(r=>r.year===year).map(r=>r.arrears_m))
     const warnings=[]
+    if(sum('service_fx_gap_m')>1e-6)warnings.push('Staffed services lack $'+fmt(sum('service_fx_gap_m'),2)+' million in foreign inputs.')
     if(gap>1e-6)warnings.push('Producer cash is short by up to $'+fmt(gap/1000,2)+' billion. The model has no financing for that gap.')
     if(unpaid>1e-6)warnings.push('Unpaid public bills peak at $'+fmt(unpaid/1000,2)+' billion.')
     const alert=el('finance-warning')

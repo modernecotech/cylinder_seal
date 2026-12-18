@@ -63,7 +63,7 @@ if (isMainThread) {
                 fx=Math.min(fx,score.min_fx_bn)
                 net=Math.min(net,score.net_fx_bn)
                 purchases=Math.min(purchases,score.household_bn)
-                pass &&= score.basic===0&&score.min_fx_bn>=-1e-9&&score.peak_arrears_bn<=1e-9
+                pass &&= score.basic===0&&score.min_fx_bn>=-1e-9&&score.peak_arrears_bn<=1e-9&&score.service_fx_gap_bn<=1e-9
             }
             assert.equal(pass,String(row.pass)==='true')
             for(const [key,value] of Object.entries({worst_hdi:low,mean_hdi:sum,wider_gaps:wider,min_fx_bn:fx,net_fx_bn:net,household_bn:purchases})){

@@ -11,14 +11,17 @@ const report=JSON.parse(readFileSync(new URL('../target/native-check.json',impor
 const test=`
 try{
 const first=result.years.at(-1).household_bn
+if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
+if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 el('price').value='1.3'
 el('settings').requestSubmit()
 if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')
 el('year').value=2027
 el('year').dispatchEvent(new Event('input'))
+if(!el('work-summary').textContent.includes('2027')||!el('common-note').textContent.includes('2027')||[...el('task-chart').querySelectorAll('.saved')].some(n=>n.style.width!=='0%'))throw Error('premature savings')
 if(el('selected').textContent!=='2027')throw Error('date field')
 if(el('dispatch-chart').children.length!==12||!el('dispatch-text').textContent.includes('2027'))throw Error('utility dispatch')
-if(el('receipts').children.length!==8 || el('finances').children.length!==8)throw Error('funding summaries')
+if(el('receipts').children.length!==9 || el('finances').children.length!==8)throw Error('funding summaries')
 el('test').value=8
 el('settings').requestSubmit()
 if(el('finance-warning').hidden||!el('finance-warning').textContent.includes('Unpaid public'))throw Error('missing public arrears')

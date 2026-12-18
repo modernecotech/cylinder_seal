@@ -34,6 +34,8 @@ for(const [key,label,format] of [
 const gaps=records.filter(([, ,key])=>key==='provision_gaps').reduce((n,[,,,v])=>n+Number(v),0)
 check('| Months with wider gaps in provision | '+gaps+' | '+book.score.wider+' |')
 check(whole(report.matches)+' of '+whole(report.records)+' values agree')
+check('Another '+report.differentValues.length+' have the expected shape and differing values')
+check('The other '+report.missingOrIncomplete.length+' have missing records or fields')
 check(Object.keys(report.available).length+' replay ledgers')
 check(Object.keys(report.monthly).length+' comparable fields')
 const [, ...front]=(await readFile(join(process.argv[2],'frontier.csv'),'utf8')).trim().split(/\r?\n/)

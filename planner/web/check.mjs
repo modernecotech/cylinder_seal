@@ -25,6 +25,10 @@ assert.equal(base.personal_fx.length,288)
 assert.equal(base.treasury.length,288)
 assert.equal(base.public_services.length,94*24)
 assert.equal(base.tasks.length,7*24)
+assert.equal(base.automation.length,12*24)
+assert.equal(base.sourcing.length,288)
+assert.equal(base.worker_roles.length,288)
+assert.equal(base.resident_provision.length,288)
 assert.equal(base.cash_checks.length,288)
 assert.equal(base.utilities.length,288)
 assert.equal(new Set(base.transactions.map(t=>t.transaction_id)).size,base.transactions.length)
@@ -76,6 +80,7 @@ for (const line of expected){
     const actual=plans.get(p)[Number(y)-2027][field]
     assert(Number.isFinite(actual),key)
     const delta=Math.abs(actual-Number(raw))
+    if (Number(y)===2027) assert(delta<=1e-7+Math.abs(Number(raw))*1e-12,'Opening year '+key)
     const row=fields.get(field) ?? {matched:0,total:0,largestDifference:0}
     row.total++
     if(delta<=1e-7+Math.abs(Number(raw))*1e-12) row.matched++
@@ -116,6 +121,7 @@ for(const [source,names] of Object.entries(statements)){
             const change=native-national
             if(Math.abs(change)<=1e-7+Math.abs(national)*1e-12) track.matched++
             else {
+                assert.notEqual(year,2027,`Opening month ${month} ${name} expected ${national}, got ${native}`)
                 track.firstDifference??={year,month,national,native,change}
                 track.largestDifference=Math.max(track.largestDifference,Math.abs(change))
                 monthlyRows.push([year,month,name,national,native,change].join(','))
@@ -131,10 +137,27 @@ assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
-const ledgerMap={programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
+const ledgerMap={programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
     programme_attainment:'services',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'household_deliveries'}
+// The first complete operating year must be recomputed from source.
+const openingRecords=JSON.parse(await reference("opening-records.json"))
+for (const name of ['programme_worker_roles','programme_resident_provision','programme_automation']){
+    const expected=openingRecords[name]
+    const computed=base[ledgerMap[name]].filter(r=>r.year===2027)
+    assert.equal(expected.length,12)
+    assert.equal(computed.length,expected.length)
+    for(const [index,row] of expected.entries()){
+        for(const key of inventory[name].fields){
+            const observed=row[key],actual=computed[index][key]
+            const label=name+'/'+index+'/'+key
+            assert(Object.hasOwn(row,key)&&Object.hasOwn(computed[index],key),label)
+            if(typeof observed==='number')assert(Math.abs(observed-actual)<=1e-7+1e-12*Math.abs(observed),label)
+            else assert.equal(actual,observed,label)
+        }
+    }
+}
 const coverage={}
 for(const [name,expected] of Object.entries(inventory)){
     const rows=base.national?.[name]??base[ledgerMap[name]??name]

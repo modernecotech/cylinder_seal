@@ -921,8 +921,8 @@ impl eframe::App for Planner {
                 )
             } else {
                 format!(
-                    "Funding or provision fails   /   Peak arrears ${:.3}bn   /   {} basic shortfalls",
-                    score.peak_arrears_bn, score.basic
+                    "Funding or provision fails   /   Peak arrears ${:.3}bn   /   Service import gap ${:.3}bn   /   {} basic shortfalls",
+                    score.peak_arrears_bn,score.service_fx_gap_bn, score.basic
                 )
             };
             ui.colored_label(if score.feasible() { TEAL } else { ORANGE }, caption);

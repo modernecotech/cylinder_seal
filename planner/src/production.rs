@@ -53,10 +53,10 @@ pub struct Capital {
     lines: Queue,
     pub grid: f64,
     pub domestic: f64,
-    pub technology: f64,
+
     grid_orders: [f64; YEARS],
     local_orders: [f64; YEARS],
-    tech_orders: [f64; YEARS],
+
     pub purchased: f64,
     pub operating: f64,
 }
@@ -65,25 +65,28 @@ pub struct Orders {
     pub receipts: f64,
     pub upkeep: f64,
     pub inputs: f64,
+    pub service_inputs: f64,
+    pub made_fraction: [f64; 2],
+    pub machinery_saving: f64,
     pub services: f64,
     pub trips: f64,
     pub export_cost: f64,
     pub site_cost: f64,
     pub grid_cost: f64,
-    pub tech_cost: f64,
+
     pub local_cost: f64,
     pub site_fx: f64,
     pub export_fx: f64,
     pub grid_fx: f64,
-    pub tech_fx: f64,
+
     pub local_fx: f64,
 }
 impl Orders {
     pub fn total(&self) -> f64 {
-        self.export_cost + self.site_cost + self.grid_cost + self.tech_cost + self.local_cost
+        self.export_cost + self.site_cost + self.grid_cost + self.local_cost
     }
     pub fn fx(&self) -> f64 {
-        self.site_fx + self.export_fx + self.grid_fx + self.tech_fx + self.local_fx
+        self.site_fx + self.export_fx + self.grid_fx + self.local_fx
     }
 }
 pub struct Context {
@@ -96,6 +99,7 @@ pub struct Context {
     pub homes_needed: f64,
     pub demand: f64,
     pub local_fraction: f64,
+    pub technology: f64,
     pub power_need: f64,
 }
 impl Capital {
@@ -108,10 +112,10 @@ impl Capital {
                 .design
                 .opening
                 .commissioned_plant(e.opening_non_oil_factor),
-            technology: 0.,
+
             grid_orders: [0.; YEARS],
             local_orders: [0.; YEARS],
-            tech_orders: [0.; YEARS],
+
             purchased: 0.,
             operating: 0.,
         }
@@ -124,9 +128,9 @@ impl Capital {
         }
         self.grid += self.grid_orders[t];
         if t > 0 {
-            self.domestic = self.domestic * (1. - e.depreciation) + self.local_orders[t];
+            self.domestic += self.local_orders[t];
         }
-        self.technology = self.technology * (1. - e.depreciation) + self.tech_orders[t];
+
         self.operating = self
             .sites
             .assets
@@ -149,7 +153,7 @@ impl Capital {
         let mut networks = vec![0.; d.sites.len()];
         let mut bids = 0.;
         let year = 2027 + t as u32;
-        let experience = self.technology / d.design.opening.i;
+        let experience = c.technology / d.design.opening.i;
         let freight = (1. + d.freight_growth).powi(t as i32);
         let market = (1. + e.annual_market_growth).powi(t as i32);
         let processing = c.choice.pathway & 1 != 0;
@@ -249,6 +253,7 @@ impl Capital {
             q.inputs += a.delivered * p.inputs * e.imported_price;
             if p.service {
                 q.services += receipts;
+                q.service_inputs += a.delivered * p.inputs * e.imported_price;
             }
             if matches!(p.source, Source::Route { .. }) {
                 q.trips += a.delivered * 1000. / p.price;
@@ -266,7 +271,7 @@ impl Capital {
             a.ask = remaining * s.cost / 1e9;
             sites += a.ask;
         }
-        let tech = c.budget * e.technology_share;
+
         let local = (c.demand - self.domestic).max(0.) * d.design.build.ratio
             + self.domestic * e.depreciation * d.design.build.ratio;
         let grid = (c.power_need
@@ -282,14 +287,10 @@ impl Capital {
         let annual_sites = sites / years.sqrt();
         // Close the forward grid deficit before allocating the residual budget.
         q.grid_cost = grid.min(flexible);
-        let ratio = fill(flexible - q.grid_cost, annual_sites + tech + local);
-        q.tech_cost = tech * ratio;
+        let ratio = fill(flexible - q.grid_cost, annual_sites + local);
 
         q.local_cost = local * ratio;
-        let site_fraction = fill(
-            (flexible - q.tech_cost - q.grid_cost - q.local_cost).max(0.),
-            sites,
-        );
+        let site_fraction = fill((flexible - q.grid_cost - q.local_cost).max(0.), sites);
         let progress = 1. - (1. - (t + 1) as f64 / YEARS as f64).powf(d.design.build.early);
         let share = (0.5 + (e.capital_import_share - 0.5) * progress) * (1. - c.local_fraction);
         for (a, s) in self.sites.assets.iter_mut().zip(&d.sites) {
@@ -300,7 +301,7 @@ impl Capital {
         q.export_fx = q.export_cost * share;
         q.local_fx = q.local_cost * share;
         q.grid_fx = q.grid_cost * share;
-        q.tech_fx = q.tech_cost * (1. - c.local_fraction);
+
         q
     }
     pub fn settle<const DETAIL: bool>(
@@ -318,7 +319,9 @@ impl Capital {
             let investment = a.ask * f;
             if DETAIL {
                 let collected = a.delivered * e.collections;
-                let imports = a.delivered * p.inputs * e.imported_price;
+                let bill = a.delivered * p.inputs * e.imported_price;
+                let made = bill * q.made_fraction[p.service as usize];
+                let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
                 ledger.lines.push(Line {
                     pathway: c.choice.pathway,
                     year: 2027 + t as u32,
@@ -332,6 +335,7 @@ impl Capital {
                     repeat_bn: a.repeat * e.collections,
                     investment_bn: investment,
                     imported_inputs_bn: imports,
+                    iraqi_inputs_bn: made,
                     skills_gap_bn: a.skill_gap,
                     network_gap_bn: a.network_gap,
                 });
@@ -349,14 +353,15 @@ impl Capital {
                     ordered: quantity,
                     commission_year: (2027 + t + s.lag) as u32,
                     available: self.sites.assets[i].installed,
-                    capital_iqd_tn: (spend - fx) * e.iqd_per_usd / 1e3,
-                    capital_fx_bn: fx * e.imported_price,
+                    capital_iqd_tn: (spend - fx + fx * e.imported_price * q.machinery_saving)
+                        * e.iqd_per_usd
+                        / 1e3,
+                    capital_fx_bn: fx * e.imported_price * (1. - q.machinery_saving),
                 });
             }
             self.sites.buy(i, t, s.lag, quantity);
         }
         if t + 1 < YEARS {
-            self.tech_orders[t + 1] = q.tech_cost * f;
             self.local_orders[t + 1] = q.local_cost * f / d.design.build.ratio;
         }
         if t + 2 < YEARS {

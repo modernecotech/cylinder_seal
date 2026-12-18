@@ -204,6 +204,10 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         );
         ensure!(
             eq(m.domestic_capacity_m, m.idle_m + m.domestic_used_m)
+                && eq(
+                    m.contract_bid_fx_m,
+                    m.service_imports_m + m.source_service_saving_m + m.service_fx_gap_m
+                )
                 && m.idle_m >= -1e-6
                 && m.ordinary_filled_m <= m.ordinary_orders_m + 1e-6
                 && eq(m.ordinary_filled_m, m.wallet_local_m + m.wallet_imported_m)
@@ -231,7 +235,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             eq(m.resident_distribution_m, payable)
                 && eq(m.dividend_reserved_m, m.net_productive_m * m.dividend_rate)
                 && eq(m.producer_opening_m, producer)
-                && b.contribution_m <= producer + 1e-6
+                && b.contribution_m <= producer.max(0.) + 1e-6
                 && eq(b.assessment_m, b.contribution_m + b.assessment_gap_m)
                 && (m.dividend_reserved_m == 0.
                     || (m.overdue_m <= 1e-6 && b.outstanding_m <= 1e-6)),

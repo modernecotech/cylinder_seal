@@ -202,7 +202,19 @@ fn no_buyers_no_receipts_no_repeats() {
             .all(|r| r.receipts_bn == 0. && r.repeat_bn == 0. && r.investment_bn == 0.)
     );
     assert!(s.deferred_capital_bn > 0.);
-    assert!(s.peak_arrears_bn > 0. && !s.feasible());
+    // Oil continues to pay down credit. Unpurchased service inputs
+    // still prevent a pass after the last dollar of reserves is used.
+    let short = p
+        .months
+        .iter()
+        .map(|m| (m.contract_bid_fx_m - m.service_imports_m - m.source_service_saving_m).max(0.))
+        .sum::<f64>()
+        / 1000.;
+    assert!(short > 0. && (s.service_fx_gap_bn - short).abs() < 1e-7 && !s.feasible());
+    let drawn = p.months.iter().map(|m| m.bridge_draw_m).sum::<f64>();
+    let paid = p.months.iter().map(|m| m.bridge_principal_m).sum::<f64>();
+    assert!(drawn > 0. && (drawn - paid - s.closing_debt_bn * 1000.).abs() < 1e-6);
+    assert!(s.peak_arrears_bn < 1e-9 && s.closing_debt_bn < 1e-9);
 }
 #[test]
 fn imported_shortfall_does_not_create_dinars_or_conceal_default() {
@@ -308,7 +320,7 @@ fn stressed_accounts_and_reference_totals() {
             exhausted.get_or_insert(index);
         }
     }
-    assert_eq!(exhausted, Some(9));
+    assert_eq!(exhausted, Some(10));
     assert_eq!(s.basic, 278);
     assert_eq!(b.months.iter().position(|m| m.basic == 0), Some(10));
     assert!(b.months.iter().all(|m| m.bridge_draw_m == 0.));
@@ -355,7 +367,7 @@ fn digital_issue_excludes_imports_and_each_draw_amortises_once() {
 fn absent_work_or_optional_demand_cannot_erase_physical_needs() {
     let c = edited(|e| {
         e.opening_fte_m = Some(0.);
-        e.care_fte_m = 0.;
+        e.care_take_up = 0.;
         e.optional_mix = Some([0., 0., 0., 0., 0., 1., 0., 0., 0., 0.]);
         e.basic_monthly_usd = Some(1.);
     });
@@ -890,4 +902,148 @@ fn water_shortage_protects_households_and_lowers_available_output() {
     };
     assert!(grid_bid(1.4) > grid_bid(1.));
     assert_ne!(hot.years[2].commissioned_mw, b.years[2].commissioned_mw);
+}
+
+#[test]
+fn income_investment_and_provision_reconcile_from_opening_balances() {
+    // Compare the joined replay. No settled values enter the simulation.
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let mut checks = 0;
+    for (source, fields) in [
+        (
+            &include_bytes!("../tests/reference/monthly.csv")[..],
+            "ordinary_orders_m ordinary_filled_m domestic_capacity_m idle_m bridge_draw_m bridge_interest_m bridge_principal_m bridge_debt_m",
+        ),
+        (
+            &include_bytes!("../tests/reference/domestic-inputs.csv")[..],
+            "private_use_m consumer_imports_m public_use_m service_imports_m investment_m capital_imports_m operating_imports_m current_issue_m issued_m retired_m issue_stock_m retail_price",
+        ),
+        (
+            &include_bytes!("../tests/reference/receipts.csv")[..],
+            "exports_m imports_m reserves_m net_productive_m dividend_reserved_m resident_distribution_m",
+        ),
+    ] {
+        let mut rows = csv::Reader::from_reader(source);
+        let columns = rows.headers().unwrap().clone();
+        for (i, row) in rows.records().take(12).enumerate() {
+            let r = row.unwrap();
+            let m = serde_json::to_value(&b.months[i]).unwrap();
+            for key in fields.split_whitespace() {
+                let a = m[key].as_f64().unwrap();
+                let x = r[columns.iter().position(|k| k == key).unwrap()]
+                    .parse::<f64>()
+                    .unwrap();
+                assert!(
+                    (a - x).abs() <= 1e-7 + x.abs() * 1e-12,
+                    "2027-{} {key}: {a} vs {x}",
+                    i + 1
+                );
+                checks += 1;
+            }
+        }
+    }
+    assert_eq!(checks, 312);
+    assert!(
+        b.cash_checks
+            .iter()
+            .all(|c| c.producer_difference_m.abs() < 1e-6)
+    );
+}
+
+#[test]
+fn qualified_staff_and_mentoring_cannot_be_borrowed_from_future_months() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let first = &b.months[0];
+    assert_eq!(first.care_posts_fte, 0.);
+    assert!((first.care_graduated_fte - 28325.68449951591).abs() < 1e-6);
+    let second = &b.months[1];
+    assert_eq!(second.care_qualified_fte, first.care_next_fte);
+    assert!((second.care_hire_pay_m - 20.536121262149035).abs() < 1e-7);
+    let no_training = edited(|e| {
+        e.care_completion = 0.;
+        e.public_redeployment = 0.;
+    })
+    .replay(REFERENCE)
+    .unwrap()
+    .1;
+    assert!(
+        no_training
+            .months
+            .iter()
+            .all(|m| m.care_posts_fte == 0. && m.extra_care_h == 0.)
+    );
+    assert_eq!(b.months[1].base_iqd, no_training.months[1].base_iqd);
+    b.months[1].care_qualified_fte += 1.;
+    assert!(crate::economy::reconcile(c, &b).is_err());
+}
+
+#[test]
+fn paid_task_vintages_and_handover_recompute_the_opening_year() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let reference: serde_json::Value =
+        serde_json::from_slice(include_bytes!("../tests/reference/opening-records.json")).unwrap();
+    let mut count = 0;
+    for (name, records) in [
+        (
+            "programme_worker_roles",
+            serde_json::to_value(&b.work[..12]).unwrap(),
+        ),
+        (
+            "programme_automation",
+            serde_json::to_value(&b.automation[..12]).unwrap(),
+        ),
+        (
+            "programme_resident_provision",
+            serde_json::to_value(&b.provision[..12]).unwrap(),
+        ),
+    ] {
+        let expected = reference[name].as_array().unwrap();
+        assert_eq!(expected.len(), 12);
+        for (index, row) in expected.iter().enumerate() {
+            for (key, x) in row.as_object().unwrap() {
+                let y = &records[index][key];
+                if let Some(number) = x.as_f64() {
+                    assert!(
+                        (y.as_f64().unwrap() - number).abs() < 1e-7 + 1e-12 * number.abs(),
+                        "{name} row {index} {key}"
+                    );
+                } else {
+                    assert_eq!(x, y, "{name} row {index} {key}");
+                }
+                count += 1;
+            }
+        }
+    }
+    assert_eq!(count, 12 * (35 + 46 + 40));
+}
+#[test]
+fn production_backing_does_not_count_the_same_order_or_worker_twice() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert!(b.work.iter().any(|w| w.released_fte > 0.));
+    assert!(b.work.iter().any(|w| w.reassigned_h > 0.));
+    assert!(b.months.iter().any(|m| m.source_machines_m > 1.));
+    let e = &c.grid.economy;
+    b.sourcing[10].source_saved_m += 1.;
+    assert!(crate::industry::audit(&b, e).is_err());
+    b.work[1].released_fte += 1.;
+    assert!(crate::residents::reconcile(&b, e).is_err());
+    b.months[12].task_water_mm3 += 0.1;
+    assert!(crate::automation::audit(&c.inputs.automation, &b).is_err());
+    let (_, other) = edited(|e| e.automation_efficiency = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        other
+            .years
+            .iter()
+            .all(|y| y.task_saved_h == 0. && y.task_capital_bn == 0.)
+    );
+    assert!(
+        other
+            .work
+            .iter()
+            .all(|w| w.reassigned_h == 0. && w.released_fte == 0.)
+    );
 }

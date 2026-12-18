@@ -13,6 +13,7 @@
   "district_loads.parquet": "82285b96e5e0fd1175cd2e4bac65ec818b795a2bf64e6bc7c82525a5d7c53254",
   "essentials.parquet": "43b92b0458544ab55575fbbf1d3c86a8e87d6e97da989efaaecd18fc03bf8b66",
   "national_terms.json": "1df3732c3d62344a2c589e433de164ea77a12fa82faaf7e90b5f2fb5ba47b459",
+  "network.json": "031212d90e8c8961988d9f393c21df50c113fe702575d112bd40cecd9f20f4ad",
   "offers.parquet": "53cbe91bbafd3af8a4ec76b353180007efd513f281c9669155e688d7a5864b18",
   "policy.json": "169a8d2c05e51e46eb7dba0dd41260a6073fc94819b1474306ca4a7685b9d3a7",
   "products.parquet": "dd99936fe3caaafb9425122b289cebac695614a8c25a26278fdcc0a2e2c3d9c4",
@@ -23,10 +24,12 @@
   "sites.parquet": "e446a8a3c14d0be50e04d46ece8e517191b38613cbba2e24e57c2e7004604c84",
   "society.json": "56b4186ba416dacbe4a85b47cb2ab3d21b3652b75954228901d1f46d337d7178",
   "supplier_bids.parquet": "cab7c9ae23c803f88ccd2f510ec57c611ed0695a1f57394d68dc33eaacc218b0",
+  "tasks.json": "c7e199eb27875544f116cb8ac18616e8e3ebd55712ecf520fb94ed3e3e8fb5ee",
   "technology.json": "0954d8e93a3475722605ed9c4c70feec891f6d962f52323badec408417eb91b9",
   "ventures.parquet": "e3cda05587d7325e6ac61cde9f3b9793a36bf9427564557d3815186bc6c001df",
   "visitor_economy.json": "0ab4fc8ae6d2ebe8f4c18a7c210b0fa67a69699f7b2192e9e56455f7e9802ec3",
   "weather.json": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064",
   "workload.json": "36a77275fc2db776332327485cbe2e4aa316f85b3073d6f8447bb451d19f1585",
-  "workshops.parquet": "466637e4bde22c7feaa4c57507792cb50f53eb75d167cb16c1ea3023b3d7889a"
+  "workshops.parquet": "466637e4bde22c7feaa4c57507792cb50f53eb75d167cb16c1ea3023b3d7889a",
+  "worlds.json": "5777d25efd5d5b0e9bf4b175c543096a30568e1cacd25f56f25b207520eec678"
 }

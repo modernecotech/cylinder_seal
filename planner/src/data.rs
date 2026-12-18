@@ -131,7 +131,10 @@ fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
     }
     Ok(w.into_inner()?)
 }
-const PUBLIC_INPUTS: [(&str, &str); 8] = [
+const PUBLIC_INPUTS: [(&str, &str); 11] = [
+    ("engine/technology/tasks.json", "tasks.json"),
+    ("development/network.json", "network.json"),
+    ("adaptive/worlds.json", "worlds.json"),
     ("inputs/weather.json", "weather.json"),
     ("inputs/workload.json", "workload.json"),
     ("inputs/site.json", "site.json"),

@@ -81,6 +81,7 @@ fn block(scores: &[Score], grid: &Grid) -> Result<RecordBatch> {
         net_fx_bn,
         min_fx_bn,
         peak_arrears_bn,
+        service_fx_gap_bn,
         deferred_capital_bn,
         exports_bn,
         closing_debt_bn,
@@ -182,6 +183,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("transactions", data::records(&path.transactions)?),
         ("cash_checks", data::records(&path.cash_checks)?),
         ("tasks", data::records(&path.tasks)?),
+        ("worker_roles", data::records(&path.work)?),
+        ("resident_provision", data::records(&path.provision)?),
+        ("automation", data::records(&path.automation)?),
+        ("sourcing", data::records(&path.sourcing)?),
         ("treasury", data::records(&path.treasury)?),
         ("personal_fx", data::records(&path.personal_fx)?),
         ("construction", data::records(&path.works)?),
@@ -213,14 +218,15 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         Some((&country.plans[c.hubs], id, end.residents_m, &country.root)),
     )?;
     let status = if s.feasible() {
-        "Clears the basic order and monthly closing FX and debt service tests."
+        "Covers the basic order, staffed service imports and monthly debt service with nonnegative closing FX."
     } else {
-        "Fails at least one basic order, debt service or closing FX test. The requested path cannot be counted as financed."
+        "Fails at least one basic order, staffed service import, debt service or closing FX test. The requested path cannot be counted as financed."
     };
     let (term, rate) = crate::economy::terms(country, c);
     let terms = format!(
-        "Equipment principal starts after the construction period. Emergency draws begin repayment the following month. Both amortise over {term} years, with {:.2}% annual interest on the opening balance. Peak arrears were ${:.3}bn and capital orders deferred across years totalled ${:.3}bn, including reorders.",
+        "Equipment principal starts after the construction period. Emergency draws begin repayment the following month. Both amortise over {term} years, with {:.2}% annual interest on the opening balance. Staffed service contracts lacked ${:.3}bn of FX. Peak arrears were ${:.3}bn and capital orders deferred across years totalled ${:.3}bn, including reorders.",
         rate * 100.,
+        s.service_fx_gap_bn,
         s.peak_arrears_bn,
         s.deferred_capital_bn
     );
@@ -229,7 +235,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         The 2050 population reaches {:.2} million. Annual household purchases reach ${:.0} per resident. The common December order is {:.0} IQD and the separate dividend is {:.0} IQD.\n\n\
         {} coordination centres, {} additional school rotations and the **{}** allocation produce a conditional HDI of {:.5}. There are {} months short of basics and {} with gaps in wider provision.\n\n\
         {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less unpaid principal and interest are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
-        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, household_deliveries.csv for orders, personal_fx.csv for conversions, transition_support.csv for insurance, regional_provision.csv for local access, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, utilities.csv for water and power, public_services.csv for service contracts, tasks.csv for shared AI bids, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
+        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, household_deliveries.csv for orders, personal_fx.csv for conversions, worker_roles.csv for payroll, resident_provision.csv for common orders, transition_support.csv for insurance, regional_provision.csv for local access, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, utilities.csv for water and power, public_services.csv for service contracts, tasks.csv for shared AI bids, automation.csv for dedicated equipment and work, sourcing.csv for paid import replacement, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
         c.pathway,
         end.residents_m,
         end.purchases_per_person,

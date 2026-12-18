@@ -145,7 +145,31 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             m.public_retired_m,
         )?;
         pay("interest", "central", "banks", fiscal.interest_m)?;
+        pay(
+            "task electricity",
+            "firms",
+            "grid operators",
+            m.task_grid_invoice_m,
+        )?;
         pay("services", "central", "firms", fiscal.services_m)?;
+        pay(
+            "off-peak electricity",
+            "firms",
+            "grid operators",
+            m.shift_invoice_m,
+        )?;
+        pay(
+            "public programme contribution",
+            "firms",
+            "public programme",
+            m.partnership_local_m,
+        )?;
+        pay(
+            "Iraqi public contracts",
+            "public programme",
+            "firms",
+            m.partnership_local_m,
+        )?;
         pay("pensions", "central", "households", fiscal.pensions_m)?;
         pay("transfers", "central", "households", fiscal.transfers_m)?;
         pay("salary", "central", "households", fiscal.salary_m)?;
@@ -185,13 +209,16 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "export costs",
             "firms",
             "external",
-            f.oil_cost_m + f.imported_inputs_m,
+            f.oil_cost_m + f.imported_inputs_m + m.source_export_saving_m
+                - m.source_factory_m
+                - m.source_business_m,
         )?;
         pay(
             "provider imports",
             "firms",
             "external",
-            f.service_imports_m + f.operating_imports_m,
+            f.service_imports_m + f.operating_imports_m + m.source_service_saving_m
+                - m.source_service_m,
         )?;
         pay(
             "private earnings",
@@ -239,13 +266,13 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "household imports",
             "firms",
             "external",
-            m.wallet_imported_m,
+            m.wallet_imported_m - m.source_household_m,
         )?;
         pay(
             "protected imports",
             "firms",
             "external",
-            m.consumer_imports_m - m.wallet_imported_m,
+            m.consumer_imports_m - m.wallet_imported_m + m.source_household_saving_m,
         )?;
         pay(
             "foreign loan interest",
@@ -312,14 +339,32 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         )?;
         let other = m.investment_m - f.industrial_order_m;
         let imported = m.capital_imports_m - f.industrial_imports_m;
+        pay(
+            "raw materials for local orders",
+            "firms",
+            "external",
+            m.source_raw_m,
+        )?;
+        pay(
+            "specialist components for local orders",
+            "firms",
+            "external",
+            m.source_advanced_m,
+        )?;
+        pay("Iraqi machinery", "builders", "firms", m.source_machines_m)?;
         pay("capital order", "firms", "builders", other)?;
         pay(
             "domestic construction",
             "builders",
             "firms",
-            other - imported,
+            other - imported - m.source_machine_saving_m,
         )?;
-        pay("machinery imports", "builders", "external", imported)?;
+        pay(
+            "machinery imports",
+            "builders",
+            "external",
+            imported + m.source_machine_saving_m - m.source_machines_m,
+        )?;
         pay("foreign returns", "firms", "external", m.foreign_returns_m)?;
         pay(
             "earmark resident distribution",
@@ -377,15 +422,19 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         // scopes explicitly without introducing a balancing transfer.
         cash += net("firms");
         let public_work = fiscal.services_m + fiscal.old_services_settled_m - m.service_imports_m;
-        let investment =
-            m.expansion_charge_m + m.sales_investment_m + m.equipment_draw_m - m.capital_imports_m;
+        let investment = m.equipment_draw_m - m.capital_imports_m;
         let credit = fiscal.new_credit_m - fiscal.repaid_credit_m;
-        let protected = m.essential_draw_m - (m.consumer_imports_m - m.wallet_imported_m);
+        let protected = m.essential_draw_m
+            - (m.consumer_imports_m - m.wallet_imported_m + m.source_household_saving_m);
         let losses = m.operating_loss_m + m.redemption_shortfall_m;
-        let difference =
-            public_work + investment + credit + protected + m.renewal_provision_m - losses;
+        let difference = net("firms") - retained;
         ensure!(
-            eq(net("firms"), retained + difference),
+            eq(net("firms"), retained)
+                && eq(cash, m.firm_cash_m)
+                && eq(net("firms"), m.firm_cash_change_m)
+                && eq(m.expansion_charge_m, m.capital_imports_m)
+                && eq(m.other_investment_m, other)
+                && eq(m.renewal_reserve_m, (m.renewal_provision_m - other).max(0.)),
             "unexplained producer cash at {year}-{month:02}"
         );
         book.cash_checks.push(CashCheck {

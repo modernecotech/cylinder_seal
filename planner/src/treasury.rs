@@ -52,6 +52,7 @@ struct Policy {
 
 pub struct Terms {
     pub jobs_m: f64,
+    pub participation: f64,
     pub savings: f64,
     pub wage: f64,
     pub salary: f64,
@@ -59,6 +60,7 @@ pub struct Terms {
     pub transfers: f64,
     pub connection: f64,
     pub child_share: f64,
+    pub older_share: f64,
     pub census: f64,
     services: f64,
     opening_debt: f64,
@@ -104,6 +106,7 @@ impl Terms {
             "invalid national public accounts"
         );
         Ok(Self {
+            participation: a.household.participation,
             jobs_m: (a.census.ages[1] + a.census.ages[2])
                 * a.household.participation
                 * (1. - a.household.unemployment)
@@ -120,6 +123,7 @@ impl Terms {
                 .water_connection
                 .min(a.household.grid_connection),
             child_share: a.census.ages[0] / a.census.people,
+            older_share: a.census.ages[2] / a.census.people,
             opening_debt: debt,
             rate: g.interest * 1e6 / fx / debt,
             buffer: p.cash_buffer_m,
@@ -233,6 +237,25 @@ impl Statement {
     }
 }
 impl State {
+    /// Additional service invoices require receipts after existing commitments.
+    pub fn uncommitted(&self, t: &Terms, e: &Economy, b: &Budget) -> f64 {
+        let oil = if e.remittance_lag {
+            self.oil_due
+        } else {
+            b.crude_m * 0.92 * e.oil_share
+        };
+        let tax = b.tax_due_m + (b.net_exports_m - b.upkeep_m).max(0.) * e.export_tax;
+        (oil + tax
+            - self.debt * t.rate / 12.
+            - b.services_m
+            - t.pensions
+            - t.transfers
+            - b.salary_m
+            - b.commitments_m
+            - self.arrears.iter().sum::<f64>()
+            - self.secured)
+            .max(0.)
+    }
     pub fn settle(&mut self, t: &Terms, e: &Economy, b: Budget) -> Statement {
         let allocated = b.crude_m * 0.92 * e.oil_share;
         let oil = if e.remittance_lag {
@@ -425,7 +448,10 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                         + x.salary_arrears_m
                 )
                 && eq(x.public_retired_m, m.public_retired_m)
-                && eq(m.public_use_m, x.salary_m + x.services_m)
+                && eq(
+                    m.public_use_m,
+                    x.salary_m + x.services_m + m.partnership_local_m
+                )
                 && eq(m.opening_wallet_m, wallet)
                 && eq(
                     m.savings_m,

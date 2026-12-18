@@ -102,6 +102,12 @@ struct Unit {
     fx: f64,
     quantity: f64,
     ordered: f64,
+    extra_units: f64,
+    extra_cost: f64,
+    extra_staff: f64,
+    extra_fx: f64,
+    extra_kwh: f64,
+    extra_machine: f64,
 }
 #[derive(Default)]
 pub struct Offer {
@@ -110,6 +116,7 @@ pub struct Offer {
     pub imports_m: f64,
     pub staff_h_m: f64,
     pub tool_m: f64,
+    pub care: CareQuote,
 }
 // Meter only the support routines eligible for additional paid cover in
 // service_tools. Direct care and remaining voluntary hours stay human.
@@ -133,6 +140,8 @@ fn supports_routine(id: &str) -> bool {
 #[derive(Default)]
 pub struct Delivered {
     pub months: f64,
+    pub extra: f64,
+    pub requests: f64,
     pub bid_m: f64,
     pub local_m: f64,
     pub saving_m: f64,
@@ -142,6 +151,7 @@ pub struct Request {
     pub residents_m: f64,
     pub opening_child_share: f64,
     pub accessible_m: f64,
+    pub connection: f64,
     pub automation: f64,
     pub power: f64,
     pub water: f64,
@@ -215,12 +225,8 @@ impl Catalogue {
         let participation = e.volunteer_hours.unwrap_or(p.volunteering);
         let mut out = Offer::default();
         // Same age interpolation as the national demographic projection.
-        let t = r.year - 2026;
-        let child = match t {
-            0..=4 => r.opening_child_share + (0.329 - r.opening_child_share) * t as f64 / 4.,
-            5..=14 => 0.329 + (0.301 - 0.329) * (t - 4) as f64 / 10.,
-            _ => 0.301 + (0.274 - 0.301) * (t - 14) as f64 / 10.,
-        };
+        let child =
+            crate::residents::age_share(r.year, r.opening_child_share, [0.329, 0.301, 0.274]);
         let factor = r.residents_m * (1. - child) / 12.;
         let needs = (6. * 0.175 + 20. * 0.15 + 5. * 0.475 + 4. * 0.20)
             * (0.75 + 0.5 * child / (1. - child))
@@ -295,7 +301,7 @@ impl Catalogue {
                     cost,
                     fx,
                     quantity,
-                    ordered: 0.,
+                    ..Default::default()
                 });
             }
             let care_budget = r.accessible_m * e.care_budget_share;
@@ -338,16 +344,68 @@ impl Catalogue {
                 out.staff_h_m += u.quantity * u.paid;
                 out.tool_m += u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
             }
+            let c = &mut out.care;
+            c.adults_m = factor * 12.;
+            c.need = needs * 52. * factor;
+            c.peak = p.energy * factor * r.power;
+            c.water = p.water * factor * r.water;
+            for (a, u) in self.lines.iter().zip(&out.items) {
+                c.peak -= u.quantity * u.kwh;
+                c.water -= u.quantity * a.water_l * 0.001;
+                if a.id == "learning_mentor" {
+                    c.mentors = u.quantity
+                }
+                if a.family == "care" {
+                    c.base += u.quantity * (a.paid_h + a.volunteer_h);
+                }
+            }
+            c.gap = (c.need * r.connection - c.base).max(0.);
+            // Additional contact comes from a separate staffed offer. The
+            // salary is already in payroll, so the input invoice excludes it.
+            for (a, u) in self
+                .lines
+                .iter()
+                .zip(&mut out.items)
+                .filter(|(a, _)| a.family == "care")
+            {
+                let h = a.paid_h + a.volunteer_h;
+                let n = c.gap / counts[0] / h;
+                let machine = (a.paid_h
+                    + if supports_routine(&a.id) {
+                        a.volunteer_h
+                    } else {
+                        0.
+                    })
+                    * a.automation
+                    * r.automation;
+                u.extra_units = n;
+                u.extra_staff = h - machine;
+                u.extra_machine = machine;
+                u.extra_kwh = a.power_kwh + machine * 0.25;
+                let inputs = a.material_kg * 0.30 * e.imported_price + machine * p.equipment_cost;
+                u.extra_cost = u.upkeep + u.lease + u.extra_kwh * 0.10 + a.water_l * 0.001 + inputs;
+                u.extra_fx = u.lease * 0.6 + inputs;
+                c.inputs += n * u.extra_cost;
+                c.fx += n * u.extra_fx;
+                c.staff += n * u.extra_staff;
+                c.energy += n * u.extra_kwh;
+                c.wet += n * a.water_l * 0.001;
+                c.tools += n * (u.lease * 0.6 + machine * p.equipment_cost);
+            }
             break;
         }
         out
     }
     pub fn close(&self, year: u32, offer: Offer, paid: Delivered, out: &mut Vec<Service>) {
+        let total_tools = offer.tool_m * paid.months + offer.care.tools * paid.extra;
         for (a, u) in self.lines.iter().zip(offer.items) {
             let n = u.quantity * paid.months;
             let tool = u.lease * 0.6 + u.machine * self.rules.equipment_cost;
-            let share = if offer.tool_m > 0. {
-                u.quantity * tool / offer.tool_m
+            let extra = u.extra_units * paid.extra;
+            let tools =
+                n * tool + extra * (u.lease * 0.6 + u.extra_machine * self.rules.equipment_cost);
+            let share = if total_tools > 0. {
+                tools / total_tools
             } else {
                 0.
             };
@@ -370,23 +428,23 @@ impl Catalogue {
                 method,
                 standard_lease_usd: u.standard,
                 lease_and_coordination_usd: u.lease + u.coordination,
-                ordered: u.ordered * 12e6,
-                delivered: n * quality * 1e6,
-                paid_h: n * u.paid * 1e6,
+                ordered: (u.ordered * 12. + u.extra_units * paid.requests) * 1e6,
+                delivered: (n + extra) * quality * 1e6,
+                paid_h: (n * u.paid + extra * u.extra_staff) * 1e6,
                 voluntary_h: n * u.voluntary * 1e6,
-                cost_m: n * u.cost,
-                imports_m: n * u.fx - share * paid.saving_m,
-                power_gwh: n * u.kwh,
-                water_mm3: n * a.water_l / 1000.,
-                material_t: n * a.material_kg * 1000.,
-                upkeep_m: n * u.upkeep,
-                lease_m: n * u.lease,
-                tool_order_m: n * tool,
+                cost_m: n * u.cost + extra * u.extra_cost,
+                imports_m: n * u.fx + extra * u.extra_fx - share * paid.saving_m,
+                power_gwh: n * u.kwh + extra * u.extra_kwh,
+                water_mm3: (n + extra) * a.water_l / 1000.,
+                material_t: (n + extra) * a.material_kg * 1000.,
+                upkeep_m: (n + extra) * u.upkeep,
+                lease_m: (n + extra) * u.lease,
+                tool_order_m: tools,
                 tool_bid_m: share * paid.bid_m,
                 tool_local_m: share * paid.local_m,
                 routine_h: n * u.routine * 1e6,
-                automation_m: n * u.machine * self.rules.equipment_cost,
-                machine_h: n * u.machine * 1e6,
+                automation_m: (n * u.machine + extra * u.extra_machine) * self.rules.equipment_cost,
+                machine_h: (n * u.machine + extra * u.extra_machine) * 1e6,
             });
         }
     }
@@ -423,7 +481,9 @@ impl Catalogue {
                 ),
                 (
                     lines.iter().map(|x| x.cost_m).sum::<f64>(),
-                    mm.iter().map(|m| m.direct_service_m).sum::<f64>(),
+                    mm.iter()
+                        .map(|m| m.direct_service_m + m.extra_care_m)
+                        .sum::<f64>(),
                 ),
                 (
                     lines.iter().map(|x| x.imports_m).sum(),
@@ -443,4 +503,121 @@ impl Catalogue {
         }
         Ok(())
     }
+}
+
+/// An offer for unmet hours after the ordinary service contracts.
+/// Work, orders and training are in millions until posted.
+#[derive(Default)]
+pub struct CareQuote {
+    pub adults_m: f64,
+    pub need: f64,
+    pub base: f64,
+    pub gap: f64,
+    pub mentors: f64,
+    pub inputs: f64,
+    pub fx: f64,
+    pub staff: f64,
+    pub energy: f64,
+    pub wet: f64,
+    pub tools: f64,
+    peak: f64,
+    water: f64,
+}
+#[derive(Default)]
+pub struct Staff {
+    pub qualified: f64,
+    prior: [f64; 12],
+    growth: f64,
+}
+impl CareQuote {
+    pub fn grid(&self, fraction: f64) -> f64 {
+        (self.energy * fraction - self.peak.max(0.)).max(0.)
+    }
+    pub fn purchase(
+        &self,
+        room: f64,
+        wage: f64,
+        eligible: f64,
+        fx: f64,
+        spare: f64,
+        power: f64,
+    ) -> f64 {
+        if self.gap <= 0. {
+            return 0.;
+        }
+        fill(room, self.inputs)
+            .min(fill(
+                room + spare * wage / 1600.,
+                self.inputs + self.staff * wage / 1600.,
+            ))
+            .min(fill(spare + eligible * 1600. / 12., self.staff))
+            .min(fill(fx, self.fx))
+            .min(fill(self.peak + power, self.energy))
+            .min(fill(self.water, self.wet))
+    }
+}
+impl Staff {
+    pub fn train(
+        &mut self,
+        month: usize,
+        mentors: f64,
+        vacancies: f64,
+        willing: f64,
+        e: &Economy,
+    ) -> f64 {
+        let k = month % 12;
+        if month >= 12 {
+            self.growth = self.growth.max(vacancies - self.prior[k]);
+        }
+        self.prior[k] = vacancies;
+        let keep = self.qualified * e.care_retention.powf(1. / 12.);
+        let places = if e.care_completion > 0. {
+            ((vacancies + self.growth).min(willing) - keep).max(0.) / e.care_completion
+        } else {
+            0.
+        };
+        let hours = (mentors * e.care_mentor_share)
+            .min(places.min((willing - keep).max(0.)) * e.care_mentor_hours);
+        self.qualified = keep + hours * e.care_completion / e.care_mentor_hours;
+        hours
+    }
+}
+
+/// Rebuild the skills register independently of the tender. A trainee is
+/// available for paid shifts only after the month of qualification.
+pub fn audit_care(book: &crate::engine::Ledger, e: &Economy, wage: f64) -> Result<()> {
+    let mut trained: f64 = 0.;
+    let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
+    for m in &book.months {
+        let graduated = m.care_training_h * e.care_completion / e.care_mentor_hours;
+        ensure!(
+            eq(trained, m.care_qualified_fte)
+                && m.care_training_h >= 0.
+                && m.care_training_h <= m.care_mentor_h * e.care_mentor_share + 1e-6
+                && eq(m.care_graduated_fte, graduated)
+                && m.care_posts_fte >= 0.
+                && m.care_posts_fte <= trained.min(m.care_willing_fte) + 1e-6
+                && eq(m.care_posts_fte, m.care_hire_h * 12. / 1600.)
+                && eq(
+                    m.care_hire_h,
+                    (m.extra_care_staff_h - m.care_spare_h).max(0.)
+                )
+                && m.reassigned_h <= m.available_service_h + 1e-6
+                && eq(m.care_hire_pay_m, m.care_posts_fte * wage / 12e6)
+                && m.extra_care_m + m.care_hire_pay_m <= m.care_room_m + 1e-6
+                && m.extra_care_fx_m <= m.extra_care_m + 1e-6
+                && eq(m.care_need_h, m.base_care_h + m.extra_care_h + m.care_gap_h),
+            "unfunded care, training or staff at {}-{:02}",
+            m.year,
+            m.month
+        );
+        trained = trained * e.care_retention.powf(1. / 12.) + graduated;
+        ensure!(
+            eq(trained, m.care_next_fte),
+            "incorrect closing qualifications at {}-{:02}",
+            m.year,
+            m.month
+        );
+    }
+    Ok(())
 }

@@ -49,6 +49,8 @@ pub struct Economy {
     pub care_cost_iqd: f64,
     pub care_supplement_share: f64,
     pub service_turns: f64,
+    pub supplier_experience_bn: f64,
+    pub supplier_elasticity: f64,
     pub tool_raw_share: f64,
     pub tool_advanced_share: f64,
     pub care_budget_share: f64,
@@ -61,7 +63,7 @@ pub struct Economy {
     pub supplier_redemption: f64,
     pub local_technology_share: f64,
     pub technology_share: f64,
-    pub robotics_share: f64,
+    pub public_redeployment: f64,
     pub automation_efficiency: f64,
     pub specialist_share: f64,
     pub annual_wage_usd: Option<f64>,
@@ -81,11 +83,17 @@ pub struct Economy {
     pub opening_homes_m: f64,
     pub people_per_home: f64,
     pub opening_fte_m: Option<f64>,
-    pub care_fte_m: f64,
+    pub care_mentor_hours: f64,
+    pub care_mentor_share: f64,
+    pub care_retention: f64,
+    pub care_completion: f64,
+    pub care_take_up: f64,
     pub grid_load_per_investment: f64,
-    pub base_care_share: f64,
+
     pub public_service_scale: f64,
     pub attainment_share: f64,
+    pub partnership_capacity_share: f64,
+    pub partnership_local_share: f64,
     pub existing_input_share: f64,
     pub annual_market_growth: f64,
 }
@@ -137,6 +145,8 @@ impl Default for Economy {
             care_supplement_share: 0.05,
             service_turns: 2.,
             // Equipment terms from the national resident-demand sourcing rule.
+            supplier_experience_bn: 50.,
+            supplier_elasticity: 0.12,
             tool_raw_share: 0.12,
             tool_advanced_share: 0.05,
             care_budget_share: 0.60,
@@ -148,9 +158,9 @@ impl Default for Economy {
             payroll_share: 0.25,
             return_share: 0.25,
             local_technology_share: 0.8,
-            technology_share: 0.08,
-            robotics_share: 0.7,
-            automation_efficiency: 0.7,
+            technology_share: 0.20,
+            public_redeployment: 1.,
+            automation_efficiency: 0.9,
             specialist_share: 0.04,
             annual_wage_usd: None,
             oil_share: 0.95,
@@ -169,11 +179,17 @@ impl Default for Economy {
             opening_homes_m: 8.1,
             people_per_home: 5.9,
             opening_fte_m: None,
-            care_fte_m: 4.7,
+            care_mentor_hours: 40.,
+            care_mentor_share: 1.,
+            care_retention: 0.98,
+            care_completion: 0.9,
+            care_take_up: 1.,
             grid_load_per_investment: 0.35,
-            base_care_share: 0.17,
+
             public_service_scale: 1.,
-            attainment_share: 0.25,
+            attainment_share: 1.,
+            partnership_capacity_share: 0.09,
+            partnership_local_share: 0.02,
             existing_input_share: 0.28,
             annual_market_growth: 0.03,
         }
@@ -193,6 +209,8 @@ impl Economy {
                 self.imported_price,
                 self.basic_monthly_usd.unwrap_or(1.),
                 self.service_turns,
+                self.care_mentor_hours,
+                self.supplier_experience_bn,
                 self.annual_wage_usd.unwrap_or(1.),
                 self.initial_grid_mw,
                 self.usd_per_kw,
@@ -201,6 +219,7 @@ impl Economy {
             .iter()
             .all(|x| *x > 0. && x.is_finite())
                 && [
+                    self.supplier_elasticity,
                     self.initial_reserves_bn,
                     self.private_fx_spending_bn,
                     self.opening_private_fx_bn,
@@ -222,7 +241,6 @@ impl Economy {
                     self.automation_efficiency,
                     self.resident_fx_sales_bn,
                     self.opening_fte_m.unwrap_or_default(),
-                    self.care_fte_m,
                     self.grid_load_per_investment,
                     self.public_service_scale,
                     self.choice_iqd,
@@ -236,7 +254,10 @@ impl Economy {
                     self.flexible_power,
                     self.oil_share,
                     self.export_tax,
-                    self.base_care_share,
+                    self.care_mentor_share,
+                    self.care_retention,
+                    self.care_completion,
+                    self.care_take_up,
                     self.care_budget_share,
                     self.care_supplement_share,
                     self.collection_rate,
@@ -245,6 +266,8 @@ impl Economy {
                     self.normal_use,
                     self.sales_tax,
                     self.attainment_share,
+                    self.partnership_local_share,
+                    self.partnership_capacity_share,
                     self.existing_input_share,
                     self.collections,
                     self.equipment_financed,
@@ -261,7 +284,8 @@ impl Economy {
                     self.return_share,
                     self.local_technology_share,
                     self.technology_share,
-                    self.robotics_share,
+                    self.public_redeployment,
+                    self.automation_efficiency,
                     self.specialist_share,
                     self.annual_maintenance,
                     self.depreciation
@@ -361,6 +385,10 @@ record!(Venture {
     parts_usd: f64,
     renew: f64
 });
+record!(Census {
+    census: f64,
+    households: f64
+});
 record!(Opening {
     year: u32,
     gdp: f64,
@@ -372,6 +400,9 @@ record!(Opening {
     i: f64
 });
 record!(Build {
+    eff: f64,
+    robot: f64,
+    lead: u32,
     hold: u32,
     domestic: f64,
     tooling: f64,
@@ -383,6 +414,7 @@ record!(Build {
 });
 #[derive(Deserialize)]
 pub struct Design {
+    pub population: Census,
     pub opening: Opening,
     pub build: Build,
     #[serde(rename = "householdTypes")]
@@ -476,6 +508,7 @@ pub struct Product {
 pub struct Inputs {
     pub utilities: crate::utilities::System,
     pub host: crate::workload::Host,
+    pub automation: crate::automation::Catalogue,
     pub fiscal: crate::treasury::Terms,
     pub services: crate::services::Catalogue,
     pub design: Design,
@@ -752,6 +785,7 @@ impl Inputs {
         Ok(Self {
             utilities,
             host,
+            automation: crate::automation::Catalogue::read(root)?,
             fiscal,
             services,
             design,
