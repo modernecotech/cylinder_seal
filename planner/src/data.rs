@@ -325,3 +325,7 @@ pub fn query(
             Ok(())
         })
 }
+
+pub fn read(path: impl AsRef<Path>) -> Result<Vec<u8>> {
+    Ok(fs::read(path)?)
+}

@@ -1,0 +1,48 @@
+// Run the offline development page in a clean Chrome profile at two widths.
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
+
+const page=readFileSync(new URL('../target/native-preview.html',import.meta.url),'utf8')
+const report=JSON.parse(readFileSync(new URL('../target/native-check.json',import.meta.url)))
+const test=`
+const first=result.years.at(-1).household_bn
+el('price').value='1.3'
+el('settings').requestSubmit()
+if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')
+el('year').value=2027
+el('year').dispatchEvent(new Event('input'))
+if(el('selected').textContent!=='2027')throw Error('date field')
+el('map').querySelector('polygon[data-index="2"]').dispatchEvent(new Event('click',{bubbles:true}))
+if(el('area').value!=='2')throw Error('map')
+for(let i of el('ledger').options){
+    el('ledger').value=i.value
+    draw()
+    if(el('rows').rows.length<2)throw Error(i.textContent)
+}
+el('grid').value='{"unexpected": 1}'
+el('settings').requestSubmit()
+if(!el('output').hidden || result)throw Error('invalid grid did not clear stale results')
+el('reset').click()
+if(result.years.at(-1).household_bn!==first)throw Error('reset')
+if(document.documentElement.scrollWidth>innerWidth)throw Error('page overflow')
+document.body.textContent='PASS ledgers '+el('ledger').options.length
+`
+const folder=mkdtempSync(join(tmpdir(),'test-cylinder-'))
+try{
+    const file=join(folder,'test.html')
+    writeFileSync(file,page.replace('</script>',()=>test+'</script>'))
+    for(const width of [500,1320]){
+        const rendered=execFileSync(process.env.CHROME??'google-chrome',[
+            '--headless','--no-first-run','--disable-background-networking','--disable-gpu',
+            '--user-data-dir='+folder+'/profile','--window-size='+width+',1060',
+            '--dump-dom','--virtual-time-budget=5000',pathToFileURL(file).href
+        ],{encoding:'utf8',maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe'],timeout:45000})
+        const count=Object.keys(report.available).length
+        assert(rendered.includes('<body>PASS ledgers '+count+'</body>'),'preview failed at width '+width)
+        console.log('Checked import price, calendar, map,',count,'ledgers, validation and reset at width',width)
+    }
+}finally{rmSync(folder,{recursive:true,force:true})}

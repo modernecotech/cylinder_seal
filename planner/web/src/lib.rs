@@ -1,0 +1,182 @@
+#[path = "../../src/residents.rs"]
+pub mod residents;
+// Browser bindings. All economic logic is compiled from the desktop source.
+mod data;
+#[path = "../../src/economy.rs"]
+pub mod economy;
+#[path = "../../src/engine.rs"]
+pub mod engine;
+#[path = "../../src/frontier.rs"]
+pub mod frontier;
+#[path = "../../src/graph.rs"]
+pub mod graph;
+#[path = "../../src/industry.rs"]
+pub mod industry;
+#[path = "../../src/inputs.rs"]
+pub mod inputs;
+#[path = "../../src/places.rs"]
+pub mod places;
+#[path = "../../src/production.rs"]
+pub mod production;
+#[path = "../../src/settlement.rs"]
+pub mod settlement;
+#[path = "../../src/shocks.rs"]
+pub mod shocks;
+
+use anyhow::{Context, Result, ensure};
+use engine::{COUNT, Country, Grid, POLICIES, STRESSES};
+use serde_json::{Value, json};
+use std::{cell::RefCell, path::Path};
+
+struct Session {
+    country: Country,
+    original: Grid,
+    policies: Vec<frontier::Robust>,
+    next: u32,
+    interval: [u32; 2],
+}
+
+thread_local! {
+    static BUFFER:RefCell<Vec<u8>>=const{RefCell::new(Vec::new())};
+    static SESSION:RefCell<Option<Session>>=const{RefCell::new(None)};
+}
+// A single worker owns this instance. Pointers are valid until the next call.
+#[unsafe(no_mangle)]
+pub extern "C" fn allocate(len: usize) -> *mut u8 {
+    BUFFER.with_borrow_mut(|v| {
+        v.resize(len, 0);
+        v.as_mut_ptr()
+    })
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn output() -> *const u8 {
+    BUFFER.with_borrow(|v| v.as_ptr())
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn request(action: u32, arg: u32) -> usize {
+    let input = BUFFER.with_borrow_mut(std::mem::take);
+    let reply = handle(action, arg, input).unwrap_or_else(|e| json!({"error":format!("{e:#}")}));
+    BUFFER.with_borrow_mut(|v| {
+        *v = serde_json::to_vec(&reply).unwrap();
+        v.len()
+    })
+}
+fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
+    let root = Path::new(".");
+    if action == 0 {
+        let boundary = arg as usize;
+        ensure!(boundary > 0 && boundary < input.len(), "empty input");
+        let bytes = input.split_off(boundary);
+        data::store(String::from_utf8(input)?, bytes);
+        SESSION.set(None);
+        return Ok(Value::Null);
+    }
+    if action == 1 {
+        let grid = if input.is_empty() {
+            Grid::default()
+        } else {
+            serde_json::from_slice(&input)?
+        };
+        let country = Country::open(root, grid.clone())?;
+        let v = json!({"grid":grid,"reference":engine::REFERENCE,"cases":shocks::CASES,
+            "areas":country.areas,"boundaries":places::boundaries(root,&country.areas)?,
+            "policies":POLICIES, "stresses":STRESSES, "networks":country.plans,"choices":COUNT,"priorities":engine::PRIORITIES,
+            "relationships":data::load::<graph::Link>(root,"relationships")?});
+        SESSION.set(Some(Session {
+            country,
+            original: grid,
+            policies: vec![],
+            next: 0,
+            interval: [0, POLICIES],
+        }));
+        return Ok(v);
+    }
+    SESSION.with_borrow_mut(|session| {
+        let s = session
+            .as_mut()
+            .context("open the national catalogue first")?;
+        let c = &mut s.country;
+        match action {
+            2 => {
+                let (score, b) = c.replay(arg)?;
+                Ok(json!({
+                    "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
+                    "foreign_account":b.foreign, "domestic_account":b.domestic,
+                    "industrial_funding":b.industrial, "regional_provision":b.regions,
+                    "household_deliveries":b.deliveries, "transition_support":b.benefits,
+                    "personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
+                    "construction":b.works, "settlement":b.funding.months
+                }))
+            }
+            3 => {
+                ensure!((arg as usize) < shocks::CASES.len(), "invalid test");
+                let grid = shocks::change(&s.original, arg as usize);
+                grid.validate()?;
+                c.grid = grid;
+                s.policies.clear();
+                s.next = 0;
+                Ok(json!({"grid":c.grid}))
+            }
+            4 => {
+                // A worker owns a continuous range of policies for all stresses.
+                ensure!(
+                    arg == s.next && arg < STRESSES,
+                    "unexpected comparison block"
+                );
+                let range: [u32; 2] = if input.is_empty() {
+                    [0, POLICIES]
+                } else {
+                    serde_json::from_slice(&input)?
+                };
+                let [start, end] = range;
+                ensure!(start < end && end <= POLICIES, "invalid policy interval");
+                if arg == 0 {
+                    s.interval = range;
+                }
+                ensure!(range == s.interval, "changed policy interval during search");
+                for j in start..end {
+                    let score = c.evaluate(arg * POLICIES + j);
+                    if arg == 0 {
+                        s.policies.push(frontier::Robust::new(score));
+                    } else {
+                        s.policies[(j - start) as usize].include(score);
+                    }
+                }
+                s.next += 1;
+                let mut result =
+                    json!({"completed":s.next*(end-start),"total":STRESSES*(end-start)});
+                if s.next == STRESSES {
+                    if end - start == POLICIES {
+                        result["frontier"] = json!(frontier::frontier(&s.policies));
+                    }
+                    result["policies"] = json!(s.policies);
+                    s.policies.clear();
+                    s.next = 0;
+                }
+                Ok(result)
+            }
+            5 => {
+                c.verify()?;
+                Ok(json!({"verified":engine::PATHS}))
+            }
+            6 => {
+                ensure!(arg < COUNT, "invalid scenario");
+                Ok(json!(c.evaluate(arg)))
+            }
+            7 => {
+                let policies: Vec<frontier::Robust> = serde_json::from_slice(&input)?;
+                ensure!(
+                    policies.len() == POLICIES as usize
+                        && policies.iter().enumerate().all(|(idx, p)| {
+                            p.policy as usize == idx
+                                && p.weakest_case < COUNT
+                                && p.weakest_case % POLICIES == p.policy
+                        }),
+                    "incomplete or duplicate search partitions"
+                );
+                Ok(json!(frontier::frontier(&policies)))
+            }
+            _ => anyhow::bail!("unsupported request"),
+        }
+    })
+}

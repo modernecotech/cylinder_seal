@@ -2,11 +2,28 @@
 use crate::{data::load, engine::YEARS};
 use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
-use std::{fs, path::Path};
+use std::path::Path;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
+    pub industry: crate::industry::Terms,
+    pub population_targets_m: [f64; 3],
+    pub local: std::collections::BTreeMap<String, crate::residents::Local>,
+    pub equipment_build_years: u32,
+    pub optional_mix: Option<crate::residents::Mix>,
+    pub foreign_wages_bn: f64,
+    pub remittances_bn: f64,
+    pub private_fx_spending_bn: f64,
+    pub opening_private_fx_bn: f64,
+    pub collection_rate: f64,
+    pub reserve_cycles: f64,
+    pub replacement_rate: f64,
+    pub taper: f64,
+    pub sales_tax: f64,
+    pub normal_use: f64,
+    pub price_response: f64,
+    pub price_reversion: f64,
     pub iqd_per_usd: f64,
     pub initial_reserves_bn: f64,
     pub oil_fraction: f64,
@@ -16,6 +33,9 @@ pub struct Economy {
     pub collections: f64,
     pub imported_price: f64,
     pub investment_share: f64,
+    pub mature_investment_share: f64,
+    pub investment_advance: f64,
+    pub withdrawal_from: u32,
     pub export_share: f64,
     pub equipment_financed: f64,
     pub essential_shortfall_financed: f64,
@@ -27,6 +47,8 @@ pub struct Economy {
     pub resident_orders_fraction: f64,
     pub savings_rate: f64,
     pub withdrawal_rate: f64,
+    pub payroll_share: f64,
+    pub return_share: f64,
     pub supplier_redemption: f64,
     pub local_technology_share: f64,
     pub technology_share: f64,
@@ -53,27 +75,49 @@ pub struct Economy {
 impl Default for Economy {
     fn default() -> Self {
         Self {
-            iqd_per_usd: 1310.,
+            industry: Default::default(),
+            population_targets_m: [51.937208, 62.223211, 71.928750],
+            local: Default::default(),
+            equipment_build_years: 2,
+            optional_mix: None,
+            foreign_wages_bn: 0.0645,
+            remittances_bn: 0.6318,
+            private_fx_spending_bn: 0.,
+            opening_private_fx_bn: 0.,
+            reserve_cycles: 1.,
+            collection_rate: 1.,
+            replacement_rate: 1.,
+            taper: 1.,
+            sales_tax: 0.15,
+            normal_use: 0.9,
+            price_response: 0.08,
+            price_reversion: 0.025,
+            iqd_per_usd: 1300.,
             initial_reserves_bn: 40.,
-            oil_fraction: 1.,
+            oil_fraction: 1_243_496_885. / 1_234_294_152.,
             oil_exit_year: 2050,
             existing_exports_fraction: 1.,
             new_orders_factor: 1.,
             collections: 0.97,
             imported_price: 1.,
-            investment_share: 0.42,
+            investment_share: 0.48,
+            mature_investment_share: 0.52,
+            investment_advance: 0.25,
+            withdrawal_from: 2034,
             export_share: 0.35,
-            equipment_financed: 0.68,
+            equipment_financed: 1.,
             essential_shortfall_financed: 1.,
-            reference_term_years: 12,
+            reference_term_years: 8,
             reference_interest: 0.04,
-            capital_import_share: 0.64,
+            capital_import_share: 0.4,
             domestic_inputs_share: 0.18,
             basic_monthly_usd: 185.,
-            resident_orders_fraction: 0.35,
-            savings_rate: 0.18,
-            withdrawal_rate: 0.12,
-            supplier_redemption: 0.5,
+            resident_orders_fraction: 1.,
+            savings_rate: 0.4,
+            withdrawal_rate: 0.02,
+            supplier_redemption: 1.,
+            payroll_share: 0.25,
+            return_share: 0.25,
             local_technology_share: 0.8,
             technology_share: 0.08,
             robotics_share: 0.7,
@@ -114,10 +158,19 @@ impl Economy {
             .all(|x| *x > 0. && x.is_finite())
                 && [
                     self.initial_reserves_bn,
+                    self.private_fx_spending_bn,
+                    self.opening_private_fx_bn,
+                    self.remittances_bn,
+                    self.foreign_wages_bn,
+                    self.reserve_cycles,
+                    self.resident_orders_fraction,
+                    self.price_response,
+                    self.price_reversion,
                     self.oil_fraction,
                     self.existing_exports_fraction,
                     self.new_orders_factor,
                     self.investment_share,
+                    self.mature_investment_share,
                     self.reference_interest,
                     self.automation_efficiency,
                     self.resident_fx_sales_bn,
@@ -131,18 +184,25 @@ impl Economy {
                 .all(|x| *x >= 0. && x.is_finite())
                 && [
                     self.base_care_share,
+                    self.collection_rate,
+                    self.taper,
+                    self.replacement_rate,
+                    self.normal_use,
+                    self.sales_tax,
                     self.attainment_share,
                     self.existing_input_share,
                     self.collections,
                     self.equipment_financed,
                     self.essential_shortfall_financed,
+                    self.investment_advance,
                     self.export_share,
                     self.capital_import_share,
                     self.domestic_inputs_share,
-                    self.resident_orders_fraction,
                     self.savings_rate,
                     self.withdrawal_rate,
                     self.supplier_redemption,
+                    self.payroll_share,
+                    self.return_share,
                     self.local_technology_share,
                     self.technology_share,
                     self.robotics_share,
@@ -152,8 +212,24 @@ impl Economy {
                 ]
                 .iter()
                 .all(|x| (0.0..=1.).contains(x))
+                && self
+                    .optional_mix
+                    .as_ref()
+                    .is_none_or(crate::residents::valid_mix)
+                && self.industry.validate()
+                && self
+                    .population_targets_m
+                    .iter()
+                    .all(|v| v.is_finite() && *v > 0.)
+                && self.local.values().all(|l| l.validate())
                 && self.annual_market_growth >= -1.
                 && self.annual_market_growth.is_finite()
+                && self.equipment_build_years > 0
+                && self
+                    .equipment_build_years
+                    .checked_add(24)
+                    .and_then(|n| n.checked_mul(12))
+                    .is_some()
                 && self.reference_term_years > 0
                 && self.reference_term_years.checked_mul(12).is_some(),
             "invalid economic inputs"
@@ -230,6 +306,7 @@ record!(Venture {
     renew: f64
 });
 record!(Opening {
+    year: u32,
     gdp: f64,
     oil: f64,
     x: f64,
@@ -238,15 +315,21 @@ record!(Opening {
     i: f64
 });
 record!(Build {
+    hold: u32,
+    early: f64,
     gap: f64,
     size: f64,
     retire: f64,
     ratio: f64
 });
-record!(Design {
-    opening: Opening,
-    build: Build
-});
+#[derive(Deserialize)]
+pub struct Design {
+    pub opening: Opening,
+    pub build: Build,
+    #[serde(rename = "householdTypes")]
+    pub household_types: [String; crate::residents::N],
+    pub shares: crate::residents::Shares,
+}
 record!(Levels {
     life_years: f64,
     expected_school_years: f64,
@@ -263,6 +346,7 @@ record!(Anchor {
     gni_ppp: f64
 });
 record!(Essential {
+    category: String,
     monthly_units: f64,
     unit_usd_2024: f64
 });
@@ -340,17 +424,20 @@ pub struct Inputs {
     pub network: Vec<usize>,
     pub freight_growth: f64,
     pub desk_saving: f64,
-    pub floor_usd: f64,
+    pub basket: crate::residents::Basket,
 }
 impl Inputs {
-    pub fn read(root: &Path) -> Result<Self> {
-        let design: Design = serde_json::from_slice(&fs::read(root.join("design.json"))?)?;
-        let dev: Development = serde_json::from_slice(&fs::read(root.join("development.json"))?)?;
+    pub fn read(root: &Path, e: &Economy) -> Result<Self> {
+        let design: Design = serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
+        let dev: Development =
+            serde_json::from_slice(&crate::data::read(root.join("development.json"))?)?;
         let tourism: Tourism =
-            serde_json::from_slice(&fs::read(root.join("visitor_economy.json"))?)?;
-        let service =
-            serde_json::from_slice::<Crossroads>(&fs::read(root.join("crossroads.json"))?)?.service;
-        let pop: Vec<Population> = load(root, "demography")?;
+            serde_json::from_slice(&crate::data::read(root.join("visitor_economy.json"))?)?;
+        let service = serde_json::from_slice::<Crossroads>(&crate::data::read(
+            root.join("crossroads.json"),
+        )?)?
+        .service;
+        let mut pop: Vec<Population> = load(root, "demography")?;
         ensure!(
             pop.len() == YEARS + 1
                 && pop
@@ -362,6 +449,26 @@ impl Inputs {
                         && p.age_25_plus > 0.),
             "invalid age structure"
         );
+        // National projection anchors determine the population. The annual
+        // schooling source supplies the age shares within that total.
+        let [a, b, c] = e.population_targets_m;
+        let anchors = [(2026, design.opening.pop), (2030, a), (2040, b), (2050, c)];
+        for r in &mut pop {
+            let window = anchors
+                .windows(2)
+                .find(|w| r.year <= w[1].0)
+                .context("population outside projection")?;
+            let (first, opening) = window[0];
+            let (last, closing) = window[1];
+            let total = (opening
+                + (closing - opening) * ((r.year - first) as f64 / (last - first) as f64))
+                * 1e6;
+            let ratio = total / r.total;
+            r.total = total;
+            r.age_5_24 *= ratio;
+            r.age_20_24 *= ratio;
+            r.age_25_plus *= ratio;
+        }
         let sites: Vec<Site> = load(root, "sites")?;
         let industries: Vec<Industry> = load(root, "sectors")?;
         let site = |id: &str| {
@@ -570,10 +677,7 @@ impl Inputs {
             .map(|b| ((b.local_days - b.covered_days) * b.day_usd - b.fee_usd).max(0.) / b.lot_usd)
             .sum::<f64>()
             / bids.len() as f64;
-        let floor_usd = load::<Essential>(root, "essentials")?
-            .into_iter()
-            .map(|r| r.monthly_units * r.unit_usd_2024)
-            .sum();
+        let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
             design,
             dev,
@@ -584,7 +688,7 @@ impl Inputs {
             network,
             freight_growth: service.growth,
             desk_saving,
-            floor_usd,
+            basket,
         })
     }
 }

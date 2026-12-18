@@ -1,0 +1,282 @@
+//! Monthly household circulation and the paired domestic ledger. Amounts in
+//! the solver are 2024 USD billions. Explicit statement columns use IQD millions.
+use crate::{engine::Month, inputs::Economy};
+use serde::Serialize;
+
+#[derive(Default)]
+pub struct Demand {
+    first: Option<f64>,
+    previous: f64,
+}
+impl Demand {
+    // Extra orders cannot serve as their own demand evidence next year.
+    pub fn close(&mut self, current: f64, ordinary: f64, people: f64) {
+        self.previous = (current + ordinary) / people;
+        self.first.get_or_insert(self.previous);
+    }
+    pub fn orders(&self, people: f64, factor: f64) -> f64 {
+        factor * (self.previous - self.first.unwrap_or_default()).max(0.) * people
+    }
+}
+
+pub struct Wallet {
+    pub opening: f64,
+    pub received: f64,
+    pub need: f64,
+}
+impl Wallet {
+    pub fn order(&self, spend_surplus: f64, withdraw: f64) -> (f64, f64) {
+        let balance = self.opening + self.received;
+        let extra = (self.received - self.need).max(0.) * spend_surplus;
+        let ordinary = balance.min(self.need + extra);
+        let free = (balance - self.received.max(ordinary)).max(0.);
+        (ordinary + free * withdraw, free * withdraw)
+    }
+}
+
+pub struct Circulation {
+    pub opening: f64,
+    pub saved: f64,
+    pub payroll: f64,
+    pub wallet: f64,
+    pub purchases: f64,
+    pub local: f64,
+    pub treasury_room: f64,
+    pub retained: f64,
+    pub family: f64,
+}
+pub struct Movement {
+    pub public: f64,
+    pub merchant: f64,
+    pub supplier: f64,
+    pub wages: f64,
+    pub spent: f64,
+    pub saved: f64,
+}
+impl Movement {
+    pub fn retired(&self) -> f64 {
+        self.public + self.merchant + self.supplier
+    }
+}
+impl Circulation {
+    pub fn trace(&self, e: &Economy) -> Movement {
+        // A tag identifies a share of existing wages. It adds no income.
+        let available = (self.opening - self.saved).max(0.);
+        let public = available.min(self.treasury_room.max(0.));
+        let wages = (available - public).min(self.payroll * e.payroll_share);
+        let held = self.saved + wages;
+        let spent = if self.wallet > 0. {
+            held.min(self.purchases * (held / self.wallet).min(1.))
+        } else {
+            0.
+        };
+        let returned = if self.purchases > 0. {
+            spent * (self.local / self.purchases).min(1.)
+        } else {
+            0.
+        };
+        let merchant = returned * (1. - e.sales_tax) * e.return_share;
+        let supplier = (available - public - wages)
+            .max(0.)
+            .min(self.retained.max(0.))
+            .min(self.family * (1. - e.sales_tax) * e.supplier_redemption);
+        Movement {
+            public,
+            merchant,
+            supplier,
+            wages,
+            spent,
+            saved: held - spent,
+        }
+    }
+}
+
+#[derive(Serialize)]
+pub struct Domestic {
+    pub year: u32,
+    pub month: u32,
+    pub private_use_real_iqd_m: f64,
+    pub consumer_imports_real_iqd_m: f64,
+    pub local_household_real_iqd_m: f64,
+    pub public_use_real_iqd_m: f64,
+    pub service_imports_real_iqd_m: f64,
+    pub local_public_real_iqd_m: f64,
+    pub local_investment_real_iqd_m: f64,
+    pub operating_imports_real_iqd_m: f64,
+    pub domestic_value_real_iqd_m: f64,
+    pub issued_nominal_iqd_m: f64,
+    pub current_issue_iqd_m: f64,
+    pub claim_issue_iqd_m: f64,
+    pub family_issue_iqd_m: f64,
+    pub family_retired_iqd_m: f64,
+    pub retired_nominal_iqd_m: f64,
+    pub outstanding_nominal_iqd_m: f64,
+}
+impl Domestic {
+    pub fn statement(m: &Month) -> Self {
+        let rate = m.rate;
+        let local = m.private_use_m - m.consumer_imports_m;
+        let public = m.public_use_m - m.service_imports_m;
+        let investment = m.investment_m - m.capital_imports_m;
+        Self {
+            year: m.year,
+            month: m.month,
+            private_use_real_iqd_m: m.private_use_m * rate,
+            consumer_imports_real_iqd_m: m.consumer_imports_m * rate,
+            local_household_real_iqd_m: local * rate,
+            public_use_real_iqd_m: m.public_use_m * rate,
+            service_imports_real_iqd_m: m.service_imports_m * rate,
+            local_public_real_iqd_m: public * rate,
+            local_investment_real_iqd_m: investment * rate,
+            operating_imports_real_iqd_m: m.operating_imports_m * rate,
+            domestic_value_real_iqd_m: (local + public + investment - m.operating_imports_m) * rate,
+            issued_nominal_iqd_m: (m.issued_m + m.interim_issue_m) * rate,
+            current_issue_iqd_m: m.current_issue_m * rate,
+            claim_issue_iqd_m: m.claim_issue_m * rate,
+            family_issue_iqd_m: m.family_issue_m * rate,
+            family_retired_iqd_m: m.family_retired_m * rate,
+            retired_nominal_iqd_m: m.retired_m * rate,
+            outstanding_nominal_iqd_m: m.issue_stock_m * rate,
+        }
+    }
+}
+
+/// External cash only. Domestic IQD, contract offers and unfilled orders
+/// never appear as foreign receipts.
+#[derive(Serialize)]
+pub struct Foreign {
+    pub year: u32,
+    pub month: u32,
+    pub opening_fx_m: f64,
+    pub crude_m: f64,
+    pub other_exports_m: f64,
+    pub imported_inputs_m: f64,
+    pub net_export_fx_m: f64,
+    pub personal_fx_sold_m: f64,
+    pub personal_conversion_m: f64,
+    pub consumer_imports_m: f64,
+    pub service_imports_m: f64,
+    pub operating_imports_m: f64,
+    pub capital_imports_m: f64,
+    pub foreign_returns_m: f64,
+    pub industrial_requested_m: f64,
+    pub industrial_order_m: f64,
+    pub industrial_imports_m: f64,
+    pub industrial_deferred_m: f64,
+    pub industrial_reallocated_m: f64,
+    pub industrial_available_m: f64,
+    pub industrial_cover_m: f64,
+    pub bridge_open_m: f64,
+    pub bridge_draw_m: f64,
+    pub bridge_interest_due_m: f64,
+    pub bridge_scheduled_m: f64,
+    pub bridge_interest_m: f64,
+    pub bridge_principal_m: f64,
+    pub bridge_debt_m: f64,
+    pub bridge_unused_m: f64,
+    pub bridge_principal_arrears_m: f64,
+    pub bridge_interest_arrears_m: f64,
+    pub net_financing_m: f64,
+    pub reserves_m: f64,
+    pub essential_gap_m: f64,
+}
+use anyhow::{Result, ensure};
+pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
+    let n = book.months.len();
+    ensure!(
+        book.domestic.len() == n && book.foreign.len() == n && book.benefits.len() == n,
+        "missing statements"
+    );
+    let mut tags = 0.;
+    let mut wallet = 0.;
+    let mut payable = 0.;
+    let mut producer = 0.;
+    let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
+    for (i, m) in book.months.iter().enumerate() {
+        let d = &book.domestic[i];
+        let f = &book.foreign[i];
+        let b = &book.benefits[i];
+        let when = (m.year, m.month);
+        ensure!(
+            when == (d.year, d.month) && when == (f.year, f.month) && when == (b.year, b.month),
+            "misdated ledger at {i}"
+        );
+        ensure!(
+            eq(m.opening_wallet_m, wallet)
+                && eq(wallet + m.household_cash_change_m, m.savings_m)
+                && m.savings_draw_m <= wallet + 1e-7
+                && m.savings_m >= -1e-7
+                && eq(m.tracked_open_m, tags)
+                && eq(
+                    tags + m.tracked_wages_m - m.tracked_spent_m,
+                    m.tracked_saved_m
+                )
+                && m.tracked_saved_m <= m.savings_m + 1e-6
+                && m.tracked_saved_m <= m.issue_stock_m + 1e-6
+                && m.retired_m <= m.issue_open_m + 1e-6
+                && m.family_retired_m + m.public_retired_m + m.tracked_open_m + m.tracked_wages_m
+                    <= m.issue_open_m + 1e-6
+                && eq(
+                    m.retired_m,
+                    m.public_retired_m + m.merchant_retired_m + m.family_retired_m
+                ),
+            "unbacked circulation or withdrawal at {i}"
+        );
+        ensure!(
+            eq(m.resident_distribution_m, payable)
+                && eq(m.dividend_reserved_m, m.net_productive_m * m.dividend_rate)
+                && eq(m.producer_opening_m, producer)
+                && b.contribution_m <= producer + 1e-6
+                && eq(b.assessment_m, b.contribution_m + b.assessment_gap_m)
+                && (m.dividend_reserved_m == 0.
+                    || (m.overdue_m <= 1e-6 && b.outstanding_m <= 1e-6)),
+            "unfunded distribution at {i}"
+        );
+        wallet = m.savings_m;
+        tags = m.tracked_saved_m;
+        payable = m.dividend_reserved_m;
+        producer = m.producer_close_m;
+        let fx = f.opening_fx_m + f.net_export_fx_m + f.personal_conversion_m + f.net_financing_m
+            - f.consumer_imports_m
+            - f.service_imports_m
+            - f.operating_imports_m
+            - f.capital_imports_m
+            - f.foreign_returns_m;
+        ensure!(
+            eq(fx, m.reserves_m)
+                && eq(f.reserves_m, m.reserves_m)
+                && eq(
+                    m.imports_m,
+                    f.consumer_imports_m
+                        + f.service_imports_m
+                        + f.operating_imports_m
+                        + f.capital_imports_m
+                        + f.imported_inputs_m
+                )
+                && eq(f.net_export_fx_m, m.exports_m - f.imported_inputs_m)
+                && eq(
+                    f.bridge_open_m + f.bridge_draw_m - f.bridge_principal_m,
+                    f.bridge_debt_m
+                )
+                && eq(
+                    d.domestic_value_real_iqd_m / m.rate + f.net_export_fx_m,
+                    m.private_use_m + m.public_use_m + m.investment_m + m.exports_m - m.imports_m
+                ),
+            "unreconciled domestic and foreign flows at {i}"
+        );
+    }
+    for (i, y) in book.years.iter().enumerate() {
+        let months = &book.months[i * 12..i * 12 + 12];
+        let total = |f: fn(&Month) -> f64| months.iter().map(f).sum::<f64>() / 1000.;
+        ensure!(
+            eq(total(|m| m.private_use_m), y.household_bn)
+                && eq(total(|m| m.investment_m), y.investment_bn)
+                && eq(total(|m| m.resident_distribution_m), y.dividend_bn)
+                && eq(total(|m| m.net_productive_m), y.distributable_bn)
+                && eq(months[11].savings_m * 0.001, y.savings_bn),
+            "annual statement mismatch at {}",
+            y.year
+        );
+    }
+    Ok(())
+}

@@ -82,6 +82,8 @@ pub struct Year {
     pub dividend_iqd: f64,
     pub care_pct: f64,
     pub paid_fte_m: f64,
+    pub released_fte_m: f64,
+    pub exposed_fte_m: f64,
     pub paid_h_per_resident: f64,
     pub supplier_deliveries_bn: f64,
     pub issued_iqd_tn: f64,
@@ -94,6 +96,10 @@ pub struct Year {
     pub imports_operating_bn: f64,
     pub wages_bn: f64,
     pub protection_bn: f64,
+    pub contribution_bn: f64,
+    pub reserve_bn: f64,
+    pub outstanding_claims_bn: f64,
+    pub personal_conversion_bn: f64,
     pub distributable_bn: f64,
     pub dividend_bn: f64,
     pub savings_bn: f64,
@@ -137,6 +143,37 @@ pub struct Month {
     pub deferral_m: f64,
     pub domestic_order_m: f64,
     pub imported_order_m: f64,
+    pub resident_distribution_m: f64,
+    pub dividend_reserved_m: f64,
+    pub dividend_rate: f64,
+    pub net_productive_m: f64,
+    pub producer_opening_m: f64,
+    pub producer_close_m: f64,
+    pub private_use_m: f64,
+    pub consumer_imports_m: f64,
+    pub public_use_m: f64,
+    pub service_imports_m: f64,
+    pub operating_imports_m: f64,
+    pub capital_imports_m: f64,
+    pub investment_m: f64,
+    pub sales_investment_m: f64,
+    pub sales_machinery_m: f64,
+    pub tracked_open_m: f64,
+    pub tracked_wages_m: f64,
+    pub tracked_spent_m: f64,
+    pub tracked_saved_m: f64,
+    pub public_retired_m: f64,
+    pub merchant_retired_m: f64,
+    pub family_retired_m: f64,
+    pub opening_wallet_m: f64,
+    pub savings_draw_m: f64,
+    pub savings_m: f64,
+    pub household_cash_change_m: f64,
+    pub family_orders_m: f64,
+    pub retail_price: f64,
+    pub next_price: f64,
+    pub wallet_local_m: f64,
+    pub wallet_imported_m: f64,
     pub issue_open_m: f64,
     pub issued_m: f64,
     pub retired_m: f64,
@@ -225,7 +262,7 @@ pub fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
             )?;
             check(
                 m.current_issue_m,
-                m.domestic_order_m,
+                m.domestic_order_m * m.retail_price,
                 year,
                 "domestic backing",
             )?;
@@ -338,7 +375,7 @@ impl Default for Grid {
             available_providers: [0.4, 0.6, 0.8, 1.],
             completion: [0.8, 0.95],
             added_life_years: [0.25, 0.5],
-            hub_overhead_usd_m: 1.,
+            hub_overhead_usd_m: 0.,
             mobile_usd_per_person_km: 0.025,
         }
     }
@@ -595,6 +632,13 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub domestic: Vec<crate::settlement::Domestic>,
+    pub foreign: Vec<crate::settlement::Foreign>,
+    pub industrial: Vec<crate::industry::Funding>,
+    pub regions: Vec<crate::residents::Regional>,
+    pub deliveries: Vec<crate::residents::Delivery>,
+    pub benefits: Vec<crate::residents::Benefit>,
+    pub personal_fx: Vec<crate::residents::PersonalFx>,
     pub works: Vec<Works>,
     pub years: Vec<Year>,
     pub months: Vec<Month>,
@@ -639,8 +683,15 @@ impl Country {
         grid.validate()?;
         let areas = data::load(root, "areas")?;
         let plans = places::plans(&areas)?;
+        ensure!(
+            grid.economy
+                .local
+                .keys()
+                .all(|name| name == "Iraq" || areas.iter().any(|a| a.id == *name)),
+            "unknown governorate"
+        );
         places::boundaries(root, &areas)?;
-        let inputs = crate::inputs::Inputs::read(root)?;
+        let inputs = crate::inputs::Inputs::read(root, &grid.economy)?;
         Ok(Self {
             root: root.to_owned(),
             areas,
@@ -660,7 +711,10 @@ impl Country {
         let mut book = Ledger::default();
         let score = crate::economy::settle::<true>(self, id, &mut book);
         audit(id % 32, &mut book.years, &book.months)?;
+        crate::residents::regions(self, &mut book);
+        crate::residents::reconcile(&book, &self.grid.economy)?;
         crate::economy::reconcile(self, &book)?;
+        crate::settlement::audit(&book)?;
         Ok((score, book))
     }
     pub fn verify(&self) -> Result<()> {

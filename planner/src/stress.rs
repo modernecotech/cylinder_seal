@@ -1,47 +1,13 @@
 //! Matched changes to national assumptions, independent of the service grid.
 use crate::{
     data,
-    engine::{Country, Grid, PATHS, REFERENCE},
+    engine::{Country, PATHS, REFERENCE},
 };
 use anyhow::{Context, Result};
 use serde::Serialize;
 use std::{fs, path::Path};
 
-pub const CASES: [&str; 9] = [
-    "As configured",
-    "No crude receipts",
-    "Half new demand",
-    "No new buyers",
-    "No equipment credit",
-    "Costlier imports (+50%)",
-    "No automation gain",
-    "No export receipts",
-    "No exports or loans",
-];
-pub fn change(grid: &Grid, k: usize) -> Grid {
-    let mut result = grid.clone();
-    let e = &mut result.economy;
-    match k {
-        0 => {}
-        1 => e.oil_fraction = 0.,
-        2 => e.new_orders_factor *= 0.5,
-        3 => e.new_orders_factor = 0.,
-        4 => e.equipment_financed = 0.,
-        5 => e.imported_price *= 1.5,
-        6 => e.automation_efficiency = 0.,
-        7 | 8 => {
-            e.new_orders_factor = 0.;
-            e.existing_exports_fraction = 0.;
-            e.oil_fraction = 0.;
-            if k == 8 {
-                e.equipment_financed = 0.;
-                e.essential_shortfall_financed = 0.;
-            }
-        }
-        _ => unreachable!(),
-    }
-    result
-}
+pub use crate::shocks::{CASES, change};
 #[derive(Serialize)]
 struct ResultRow {
     test: usize,

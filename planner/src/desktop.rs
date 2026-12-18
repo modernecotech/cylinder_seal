@@ -53,7 +53,7 @@ pub fn run(country: Country, results: Option<PathBuf>) -> Result<()> {
         ..Default::default()
     };
     eframe::run_native(
-        "Cylinder Seal | National planner",
+        "Cylinder Seal | National planner • Development build",
         options,
         Box::new(|cc| {
             cc.egui_ctx.set_visuals(Visuals::light());
@@ -319,7 +319,12 @@ impl Planner {
                 .color(WHITE)
                 .size(13.),
         );
-        ui.add_space(20.);
+        ui.label(
+            RichText::new("Development build • Results differ from the national study")
+                .color(GOLD)
+                .size(12.),
+        );
+        ui.add_space(8.);
         for (i, name) in TABS.iter().enumerate() {
             let active = self.tab == i;
             let t = RichText::new(format!("{:02}    {name}", i + 1))

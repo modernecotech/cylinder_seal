@@ -18,7 +18,7 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 ## Explore the country offline
 
-The [Rust desktop planner](../planner/README.md) builds a separate national projection directly from source inputs. It recalculates production, investment, monthly cash and public services for each of 1,048,576 combinations. Arrow, Parquet, local SQL and optional RustGIS maps work without a server. [See the atlas](../planner/atlas.png) and [compare the two engines](../planner/README.md#comparison-with-the-national-research-model). The Python studies below retain their original assumptions and results.
+The [native planner](../planner/README.md) is under development. Its desktop and browser targets share Rust code and use local Parquet inputs. The [national comparison](../planner/README.md#national-comparison) lists the remaining differences. The research studies below retain their original assumptions and results.
 
 ## Choose the calculation
 

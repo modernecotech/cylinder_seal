@@ -1,19 +1,26 @@
+#[cfg(not(target_arch = "wasm32"))]
 use crate::data::writer;
 use anyhow::{Result, ensure};
+#[cfg(not(target_arch = "wasm32"))]
 use arrow::{
     array::{ArrayRef, Float64Array, RecordBatch, StringArray},
     datatypes::{Field, Schema},
 };
+#[cfg(not(target_arch = "wasm32"))]
 use geoarrow_array::{
     GeoArrowArray,
     builder::{PointBuilder, PolygonBuilder},
 };
+#[cfg(not(target_arch = "wasm32"))]
 use geoarrow_schema::{Dimension, PointType, PolygonType};
+#[cfg(not(target_arch = "wasm32"))]
 use geoparquet::writer::{GeoParquetRecordBatchEncoder, GeoParquetWriterOptions};
 use serde::Deserialize;
-use std::{path::Path, sync::Arc};
+use std::path::Path;
+#[cfg(not(target_arch = "wasm32"))]
+use std::sync::Arc;
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, serde::Serialize, Debug)]
 pub struct Area {
     pub id: String,
     pub centre: String,
@@ -34,6 +41,7 @@ fn distance(a: &Area, b: &Area) -> f64 {
 
 pub const HUB_COUNTS: [usize; 4] = [1, 6, 12, 18];
 
+#[derive(serde::Serialize)]
 pub struct Plan {
     pub hub: Vec<usize>,
     pub km: Vec<f64>,
@@ -104,6 +112,7 @@ pub fn plans(areas: &[Area]) -> Result<Vec<Plan>> {
 }
 
 /// WKB GeoParquet, longitude then latitude, for native RustGIS and other readers.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn layer(
     path: &Path,
     areas: &[Area],
@@ -211,7 +220,7 @@ pub fn boundaries(root: &Path, areas: &[Area]) -> Result<Vec<Vec<[f64; 2]>>> {
         kind: String,
     }
     let data: Collection =
-        serde_json::from_slice(&std::fs::read(root.join("boundaries.geojson"))?)?;
+        serde_json::from_slice(&crate::data::read(root.join("boundaries.geojson"))?)?;
     ensure!(data.features.len() == areas.len(), "incomplete map");
     areas
         .iter()

@@ -280,7 +280,8 @@ impl Capital {
             (flexible - q.tech_cost - q.grid_cost - q.local_cost).max(0.),
             sites,
         );
-        let share = e.capital_import_share * (1. - c.local_fraction);
+        let progress = 1. - (1. - (t + 1) as f64 / YEARS as f64).powf(d.design.build.early);
+        let share = (0.5 + (e.capital_import_share - 0.5) * progress) * (1. - c.local_fraction);
         for (a, s) in self.sites.assets.iter_mut().zip(&d.sites) {
             a.ask *= site_fraction;
             q.site_cost += a.ask;

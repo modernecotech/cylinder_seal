@@ -1,4 +1,5 @@
-//! Dense ordinal grid in fixed order. Only a block and the policy minima stay resident.
+//! Search and Parquet output.
+pub use crate::frontier::{Robust, frontier};
 use crate::{data, engine::*, places};
 use anyhow::{Context, Result, ensure};
 use arrow::{
@@ -95,91 +96,6 @@ fn block(scores: &[Score], grid: &Grid) -> Result<RecordBatch> {
     )?)
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq)]
-pub struct Robust {
-    pub policy: u32,
-    pub weakest_case: u32,
-    pub worst_hdi: f64,
-    pub mean_hdi: f64,
-    pub wider_gaps: u32,
-    pub household_bn: f64,
-    pub net_fx_bn: f64,
-    pub min_fx_bn: f64,
-    pub pass: bool,
-}
-impl Robust {
-    fn new(s: Score) -> Self {
-        Self {
-            policy: s.id % POLICIES,
-            weakest_case: s.id,
-            worst_hdi: s.hdi,
-            mean_hdi: s.hdi / STRESSES as f64,
-            wider_gaps: s.wider,
-            household_bn: s.household_bn,
-            net_fx_bn: s.net_fx_bn,
-            min_fx_bn: s.min_fx_bn,
-            pass: s.feasible(),
-        }
-    }
-    fn include(&mut self, s: Score) {
-        if s.hdi < self.worst_hdi {
-            self.worst_hdi = s.hdi;
-            self.weakest_case = s.id;
-        }
-        self.mean_hdi += s.hdi / STRESSES as f64;
-        self.wider_gaps = self.wider_gaps.max(s.wider);
-        self.household_bn = self.household_bn.min(s.household_bn);
-        self.min_fx_bn = self.min_fx_bn.min(s.min_fx_bn);
-        self.net_fx_bn = self.net_fx_bn.min(s.net_fx_bn);
-        self.pass &= s.feasible();
-    }
-    fn dominates(&self, b: &Self) -> bool {
-        // Ignore sub-dollar FX roundoff and HDI beyond nine decimal places.
-        // Comparison uses rounded values only. Preserve the original metrics.
-        let a = [
-            self.worst_hdi,
-            self.mean_hdi,
-            -(self.wider_gaps as f64),
-            self.household_bn,
-            self.net_fx_bn,
-            self.min_fx_bn,
-        ];
-        let b = [
-            b.worst_hdi,
-            b.mean_hdi,
-            -(b.wider_gaps as f64),
-            b.household_bn,
-            b.net_fx_bn,
-            b.min_fx_bn,
-        ];
-        let key = |x: f64| (x * 1e9).round();
-        let mut better = false;
-        for (x, y) in a.into_iter().zip(b) {
-            if key(x) < key(y) {
-                return false;
-            }
-            better |= key(x) > key(y);
-        }
-        better
-    }
-}
-fn frontier(rows: &[Robust]) -> Vec<Robust> {
-    let mut out: Vec<Robust> = Vec::new();
-    for r in rows.iter().filter(|r| r.pass) {
-        if out.iter().any(|q| q.dominates(r)) {
-            continue;
-        }
-        out.retain(|q| !r.dominates(q));
-        out.push(*r);
-    }
-    out.sort_by(|a, b| {
-        b.worst_hdi
-            .total_cmp(&a.worst_hdi)
-            .then(a.policy.cmp(&b.policy))
-    });
-    out
-}
-
 pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Vec<Robust>> {
     fs::create_dir(out).context("Choose a fresh output directory")?;
     fs::write(
@@ -255,6 +171,13 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     let end = path.years.last().unwrap();
     for (label, bytes) in [
         ("services", data::records(&path.services)?),
+        ("foreign_account", data::records(&path.foreign)?),
+        ("domestic_account", data::records(&path.domestic)?),
+        ("industrial_funding", data::records(&path.industrial)?),
+        ("regional_provision", data::records(&path.regions)?),
+        ("household_deliveries", data::records(&path.deliveries)?),
+        ("transition_support", data::records(&path.benefits)?),
+        ("personal_fx", data::records(&path.personal_fx)?),
         ("construction", data::records(&path.works)?),
         ("economic_path", data::records(&path.years)?),
         ("production", data::records(&path.lines)?),
@@ -290,17 +213,17 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     };
     let (term, rate) = crate::economy::terms(country, c);
     let terms = format!(
-        "Each draw amortises over {term} years from the next month, with {:.2}% annual interest on the opening balance. Peak arrears were ${:.3}bn and capital orders deferred across years totalled ${:.3}bn, including reorders.",
+        "Equipment principal starts after the construction period. Emergency draws begin repayment the following month. Both amortise over {term} years, with {:.2}% annual interest on the opening balance. Peak arrears were ${:.3}bn and capital orders deferred across years totalled ${:.3}bn, including reorders.",
         rate * 100.,
         s.peak_arrears_bn,
         s.deferred_capital_bn
     );
     let text = format!(
-        "# Iraq • plan {id}\n\nNational path {} runs from 2027 to 2050. {status} Physical access and satisfaction remain unknown.\n\n\
+        "# Iraq • plan {id}\n\n**Development run.** The native equations still differ from the national study. These results are for testing only.\n\nNational path {} runs from 2027 to 2050. {status} Physical access and satisfaction remain unknown.\n\n\
         The 2050 population reaches {:.2} million. Annual household purchases reach ${:.0} per resident. The common December order is {:.0} IQD and the separate dividend is {:.0} IQD.\n\n\
         {} coordination centres, {} additional school rotations and the **{}** allocation produce a conditional HDI of {:.5}. There are {} months short of basics and {} with gaps in wider provision.\n\n\
         {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less unpaid principal and interest are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
-        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, settlement.csv for monthly cash under the chosen credit terms, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
+        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, domestic_account.csv and foreign_account.csv for paired flows, household_deliveries.csv for orders, personal_fx.csv for conversions, transition_support.csv for insurance, regional_provision.csv for local access, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
         c.pathway,
         end.residents_m,
         end.purchases_per_person,
