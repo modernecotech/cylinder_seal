@@ -1,6 +1,6 @@
 # Where Iraq can compete
 
-[Return to the national plan](../README.md#where-iraq-can-compete) · [Annual scenarios](data/iraq-competition.csv) · [Export decisions](data/iraq-competitive-exports.csv) · [Domestic orders](data/iraq-domestic-bids.csv) · [Editable assumptions](../national/iraq/life/data/competition.json)
+[Return to the national plan](../INVESTMENT_PLAN.md#where-iraq-can-compete) · [Annual scenarios](data/iraq-competition.csv) · [Export decisions](data/iraq-competitive-exports.csv) · [Domestic orders](data/iraq-domestic-bids.csv) · [Editable assumptions](../national/iraq/life/data/competition.json)
 
 Consider two bids from Wasit. A workshop proposes to assemble panels and inverters for Iraqi installations using imported cells and controls. Another proposal would manufacture complete solar products for foreign buyers. The first can justify a modest premium for domestic supply. The second needs a delivered offer that wins against an overseas competitor. A local order cannot count as a foreign customer.
 

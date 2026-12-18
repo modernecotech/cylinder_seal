@@ -92,16 +92,16 @@ Residents need education, transport, leisure, repairs and digital services in th
 
 ## Which plans merit another test?
 
-Across all 45 paths, 32 meet the basic order and the [settlement timing test](iraq/life/security.py). This checks Treasury arrears, equipment payments, repayment of the bridge and coverage of immediate invoices from opening FX. Every failed path stays in the [case register](../docs/data/iraq-gateway-cases.csv).
+Among the 47 paths on the same population calendar, 32 meet the basic order and the [settlement timing test](iraq/life/security.py). This checks Treasury arrears, equipment payments, repayment of the bridge and coverage of immediate invoices from opening FX. Every failed path stays in the [case register](../docs/data/iraq-gateway-cases.csv).
 
-Of those 32, the following paths have a trade-off or tie across four measures. A path leaves this table only if another performs at least as well on every measure and better on at least one. Compare more months with the four foundations together, fewer paid hours for the country, more tutoring hours and larger dividends actually paid. Figures are cumulative over 2027–2050 and compared at the precision shown. Dividends use constant 2024 USD equivalent. GDP carries no weight.
+Of those 32, the following paths have a trade-off or tie across four measures. A path leaves this table only if another performs at least as well on every measure and better on at least one. Compare more months with the four foundations together, more months passing the broader national supply test, more tutoring hours and larger dividends actually paid. Figures are cumulative over 2027–2050 and compared at the precision shown. The two month counts overlap. Paid hours are reported separately and carry no preference. Dividends use constant 2024 USD equivalent. GDP carries no weight.
 
-| National case | Months together | Paid hours bn | Tutoring hours m | Paid dividends $bn |
+| National case | Foundation months | Broader supply months | Tutoring hours m | Paid dividends $bn |
 | --- | ---: | ---: | ---: | ---: |
-| Combined build with earlier grid replacement | 157 | 392.92 | 1,096.34 | 1,842.95 |
-| Integrated build | 181 | 387.45 | 1,139.79 | 1,797.99 |
+| Combined build with earlier grid replacement | 157 | 155 | 1,096.34 | 1,842.95 |
+| Integrated build | 181 | 145 | 1,139.79 | 1,797.99 |
 
-These four choices are open to challenge. More tutoring may reflect a need for extra help. A fall in hours may reflect lost opportunities. Check voluntary choices, service quality, unequal access, unpaid work and direct life evaluations before recommending any path. The table cannot identify the happiest society.
+These four choices are open to challenge. More tutoring may reflect a need for extra help. A fall in hours may reflect lost opportunities. The lower-population run is reported separately because its national totals use a different denominator. Check voluntary choices, service quality, unequal access, unpaid work and direct life evaluations before recommending any path. The table cannot identify the happiest society.
 
 <!-- end social-comparison -->
 

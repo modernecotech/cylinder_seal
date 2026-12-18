@@ -65,12 +65,17 @@ def lead(offer, sources, project):
     return True
 
 
-def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None):
+def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None, evidence=None):
     """One buyer/product attribution, one use of each reserved production lot."""
     require(isinstance(initiatives, list), "expected a list of field programmes")
     sources, buyers, results = set(), set(), []
     if trials:
         sources.update(trials.sources)
+    if evidence is not None:
+        from .delivery_evidence import grid_packages
+        from .visitors import TRAVEL
+
+        grid_packages(evidence.grid_projects, sources)
     contracts = defaultdict(list)
     lines, booked = {}, defaultdict(float)
     for project in initiatives:
@@ -123,7 +128,8 @@ def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None):
             require(price > 0 and quantity(offer, "rival_delivered") > 0, "invalid quote")
             if item.get("unit_price"):
                 require(
-                    price == item["unit_price"] and offer["unit"] == item["unit"],
+                    (price == item["unit_price"] or (evidence is not None and product == TRAVEL))
+                    and offer["unit"] == item["unit"],
                     "catalogue unit mismatch",
                 )
             border = (
@@ -194,11 +200,11 @@ def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None):
                     "facility already reserved for production",
                 )
                 capacity = quantity(order, "line_units")
-                evidence = identity(order["capacity_ref"]), product, offer["unit"], capacity
+                reservation = identity(order["capacity_ref"]), product, offer["unit"], capacity
                 if line not in lines:
                     unique(sources, order["capacity_ref"])
-                    lines[line] = evidence
-                require(lines[line] == evidence, "inconsistent annual facility record")
+                    lines[line] = reservation
+                require(lines[line] == reservation, "inconsistent annual facility record")
                 limits = {k: quantity(order, k) for k in order if k.endswith("_units")}
                 units = min(limits.values())
                 # Reservations use the same physical line across all proposals,
@@ -294,6 +300,10 @@ def books(initiatives, products, iqd_per_usd, *, markets=None, trials=None):
                 eligible_orders_bn=fsum(c[-1] for c in candidates) if approved else 0,
             )
         )
+    if evidence is not None:
+        from .delivery_evidence import cleared
+
+        return cleared(contracts, evidence.delivery_records, sources), results
     return dict(contracts), results
 
 
@@ -362,6 +372,16 @@ def allocate(book, year, flows, previous):
         ratio = flows[k]["repeat_bn"] / repeats[k] if repeats[k] else 0
         row["repeat_collected_bn"] = ceiling * share * ratio
         row["new_collected_bn"] = row["collected_bn"] - row["repeat_collected_bn"]
+    # Itineraries have distinct prices. A generic catalogue price would
+    # undercount low-cost trips and break agreement with the customer ledger.
+    routed = [r for r in rows if "route" in r]
+    if routed:
+        flow = flows[routed[0]["product"]]
+        units = fsum(r["paid_units"] for r in routed)
+        repeat_units = fsum(r["repeat_collected_bn"] * 1e9 / r["unit_price"] for r in routed)
+        if units:
+            flow.update(unit_price=flow["sold_bn"] * 1e9 / units, paid_units=units,
+                        repeat_units=repeat_units, new_units=units - repeat_units)
     return current, rows
 
 

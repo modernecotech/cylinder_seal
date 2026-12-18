@@ -10,6 +10,8 @@ from freedom_reader import proposals, reader
 from render_readme import ROOT, table
 from iraq.life import gateway_terms, replay
 from iraq.life.catalogue import PRODUCTS, FORMATS
+from iraq.life.delivery_evidence import terms as evidence_terms
+from engine.technology.energy import PROFILE
 from iraq.life.freedom import account, capabilities
 from iraq.life.everyday import national_account, sharing_offers, tradeoffs, SHARING, NEEDS
 from iraq.life.visitors import ROUTES
@@ -20,6 +22,9 @@ from iraq.life.settlement import InputShortfall
 from worker_transition import sustained
 
 BASE = "Open Iraq"
+LOWER = "Lower population"
+EVIDENCE = "Documented delivery and commissioning"
+NO_GRID = "No documented grid projects"
 DUTY = "2% final import duty"
 SHOCK = "One disrupted oil year"
 
@@ -139,6 +144,11 @@ def cases():
                 p[k] = value
         yield name, t
     yield from social_cases()
+    yield LOWER, gateway_terms() | dict(population="fall1")
+    grid_only = gateway_terms()
+    grid_only["policy"]["grid_projects"] = []
+    yield NO_GRID, grid_only
+    yield EVIDENCE, evidence_terms()
 
 
 def total(rows, key):
@@ -295,7 +305,10 @@ def run(pair):
     try:
         r = replay(**t)
     except InputShortfall as exc:
-        return dict(case=name, stop=str(exc)), [], {}
+        detail = {}
+        if name == EVIDENCE:
+            detail["evidence"] = exc.closed_years
+        return dict(case=name, stop=str(exc)), [], detail
     security = assess(r)
     rows, start = annual(name, r)
     last = rows[-1]
@@ -310,6 +323,7 @@ def run(pair):
         basic_gaps=security["short_months"],
         arrears=security["treasury_arrears_months"],
         finance_and_order_pass=security["timing_test_passed"],
+        population_path=t["population"],
         care_gaps=security["months_short_care"],
         national_from=start or "Never",
         exposed=security["exposed_months"],
@@ -329,8 +343,27 @@ def run(pair):
         first_choice=next((x["year"] for x in rows if x["wallet_choice"] == "home"), "Never"),
     )
     detail = {}
+    if name == EVIDENCE:
+        detail["evidence"] = r["programme_evidence_years"]
     if name == BASE:
         detail = {k: r["programme_gateway_" + k] for k in ("lines", "skills", "works")}
+        rates = {r["year"]: r["rate"] for r in national_rows(r)}
+        detail["grid"] = []
+        for y in r["national"][1:]:
+            year = y["year"]
+            local = y["grid_capital_bn"] * 1000 - y["grid_build_fx_m"]
+            detail["grid"].append(dict(
+                year=year, proposal=f"National grid procurement {year}" if y["grid_started_mw"] else "",
+                started_mw=y["grid_started_mw"], pipeline_mw=y["grid_pipeline_mw"],
+                completed_mw=y["grid_completed_mw"], first_service_year=year + 1 if y["grid_completed_mw"] else "",
+                replacement_due=year + 1 + PROFILE["grid"]["life"] if y["grid_completed_mw"] else "",
+                operating_stock_mw=y["grid_online_mw"], delivered_gwh=y["task_grid_gwh"],
+                build_hours=y["grid_crew_h"], capital_bn=y["grid_capital_bn"],
+                local_iqd_bn=local * rates[year] / 1000, imported_usd_m=y["grid_build_fx_m"],
+                operation_hours=y["grid_operation_h"], upkeep_usd_m=y["grid_upkeep_m"],
+                foreign_upkeep_usd_m=y["grid_service_fx_m"], replacement_value_usd_m=y["grid_renewal_m"],
+                confirmed_projects=0,
+            ))
         detail.update(
             processors=r["processors"], markets=markets(r), suppliers=r["programme_domestic_bids"]
         )
@@ -707,9 +740,9 @@ These national figures track supply. One person can book many journeys and anoth
     )
     passed, options = tradeoffs(results)
     frontier = grid(
-        ["National case", "Months together", "Paid hours bn", "Tutoring hours m", "Paid dividends $bn"],
-        [[name, months, f"{work:,.2f}", f"{lessons:,.2f}", f"{dividend:,.2f}"]
-         for name, (months, work, lessons, dividend) in options.items()],
+        ["National case", "Foundation months", "Broader supply months", "Tutoring hours m", "Paid dividends $bn"],
+        [[name, months, supplied, f"{lessons:,.2f}", f"{dividend:,.2f}"]
+         for name, (months, supplied, lessons, dividend) in options.items()],
     )
     integrated = paths[INTEGRATED][-1]
     shock = paths[DISRUPTED]
@@ -727,13 +760,13 @@ These national figures track supply. One person can book many journeys and anoth
 
 ## Which plans merit another test?
 
-Across all {len(results)} paths, {passed} meet the basic order and the [settlement timing test](iraq/life/security.py). This checks Treasury arrears, equipment payments, repayment of the bridge and coverage of immediate invoices from opening FX. Every failed path stays in the [case register](../docs/data/iraq-gateway-cases.csv).
+Among the {len(results)-1} paths on the same population calendar, {passed} meet the basic order and the [settlement timing test](iraq/life/security.py). This checks Treasury arrears, equipment payments, repayment of the bridge and coverage of immediate invoices from opening FX. Every failed path stays in the [case register](../docs/data/iraq-gateway-cases.csv).
 
-Of those {passed}, the following paths have a trade-off or tie across four measures. A path leaves this table only if another performs at least as well on every measure and better on at least one. Compare more months with the four foundations together, fewer paid hours for the country, more tutoring hours and larger dividends actually paid. Figures are cumulative over 2027–2050 and compared at the precision shown. Dividends use constant 2024 USD equivalent. GDP carries no weight.
+Of those {passed}, the following paths have a trade-off or tie across four measures. A path leaves this table only if another performs at least as well on every measure and better on at least one. Compare more months with the four foundations together, more months passing the broader national supply test, more tutoring hours and larger dividends actually paid. Figures are cumulative over 2027–2050 and compared at the precision shown. The two month counts overlap. Paid hours are reported separately and carry no preference. Dividends use constant 2024 USD equivalent. GDP carries no weight.
 
 {frontier}
 
-These four choices are open to challenge. More tutoring may reflect a need for extra help. A fall in hours may reflect lost opportunities. Check voluntary choices, service quality, unequal access, unpaid work and direct life evaluations before recommending any path. The table cannot identify the happiest society."""
+These four choices are open to challenge. More tutoring may reflect a need for extra help. A fall in hours may reflect lost opportunities. The lower-population run is reported separately because its national totals use a different denominator. Check voluntary choices, service quality, unequal access, unpaid work and direct life evaluations before recommending any path. The table cannot identify the happiest society."""
     return intro, contrast
 
 
@@ -749,6 +782,7 @@ def publish(results):
         raise ValueError("Incomplete Iraq programme")
     for key in ("contracts", "routes"):
         detail[key] = [row for _, _, data in results for row in data.get(key, [])]
+    detail["evidence"] = next(data["evidence"] for r, _, data in results if r["case"] == EVIDENCE)
     detail["products"] = product_map(detail)
     detail["capabilities"] = capabilities(detail["lines"], detail["works"])
     targets = {
@@ -809,6 +843,63 @@ def publish(results):
     fiscal = f"""With zero duty, the local repair offer first wins in **{base["first_choice"]}**. The 2% comparison collects **{results[1][1][0]["customs_iqd_tn"]:.2f} trillion IQD** in 2027 and **{duty["customs_iqd_tn"]:.2f} trillion** over the run. The open case changes cumulative Treasury receipts by **{base["fiscal_iqd_tn"] - duty["fiscal_iqd_tn"]:+.2f} trillion IQD** including all downstream tax responses. This is a proxy on household imports. Neither path establishes current statutory revenue or the fiscal cost of abolishing every levy.
 
 Across 11 proposed destinations, the model collects **${total(markets, "sales_m"):.2f}m** over 24 years, including **${total(markets, "repeat_m"):.2f}m** in repeats. After attributed export inputs, selling costs and foreign programme work, **{sign} ${abs(margin):.2f}m** remains before **{total(markets, "local_work_iqd_m") / 1000:.2f}bn IQD** of domestic work. Adding a hypothetical 5% foreign duty on partner goods changes collections to **${abroad["partner_sales_m"]:.2f}m**. Full recognition and use of a hypothetical zero rate gives **${access["partner_sales_m"]:.2f}m**. These customers account for only a small part of the national projection."""
+    rows = {a["case"]: years for a, years, _ in results}
+    supported = detail["evidence"]
+    dated = {v["year"]: v for v in supported}
+    x = years[-1]
+    last = supported[-1]
+    other = rows[LOWER][-1]
+    until = last["year"]
+    matched = next(row for row in years if row["year"] == until)
+    comparison = grid(
+        ["National test", "Open Iraq ambition", "Documented delivery and commissioning"],
+        [
+            [f"Catalogue receipts in {until}, $bn", f"{matched['line_sales_bn']:,.2f}", f"{last['receipts_bn']:,.2f}"],
+            [f"Additional grid capacity in service in {until}, GW", f"{detail['grid'][until-2027]['operating_stock_mw']/1000:.2f}", f"{last['grid_online_mw']/1000:.2f}"],
+            [f"Closing FX in {until}, $bn", f"{matched['closing_fx_bn']:,.2f}", f"{last['closing_fx_bn']:,.2f}"],
+            ["2050 non-crude receipts", f"${x['exports_bn']:,.2f}bn", "Year incomplete" if until < 2050 else f"${by_name[EVIDENCE]['exports_bn']:,.2f}bn"],
+            ["Funding test", "Passes on assumed sales" if base["finance_and_order_pass"] else "Fails",
+             by_name[EVIDENCE]["stop"] or "See settlement results"],
+        ],
+    )
+    demography = grid(
+        ["2050 with the same economic rules", "WPP-based path", "Births falling 1% a year"],
+        [[label, *[f"{row[k]:,.{digits}f}" for row in (x, other)]]
+         for label, k, digits in (
+            ("Residents, millions", "residents_m", 2),
+            ("Household purchases, $bn", "household_bn", 1),
+            ("Annual purchases per resident, $", "purchases_per_person", 0),
+            ("Basic December order per resident, IQD", "base_iqd", 0),
+            ("Non-crude exports, $bn", "exports_bn", 1),
+            ("Service receipts, $bn", "service_exports_bn", 1),
+            ("Service FX after foreign operating costs, $bn", "net_services_bn", 1),
+         )],
+    )
+    headline = f"""**What could pay for the plan?** Use the documented path to assess what the submitted records support. The public register contains no accepted projects, deliveries or trials. Opening oil and existing non-crude activity remain scenario assumptions. Neither path establishes borrowing capacity.
+
+{comparison}
+
+The evidence run stops at the first invoice it cannot cover. A missing year has no projected income or reserve balance. The separate orders-only stress retains assumed grid and technology expansion. Its funding gap differs for that reason.
+
+{demography}
+
+Both demographic paths grow. They change population and age structure together. Purchases include wages and savings. Service earnings are part of non-crude exports and exclude capital and debt payments from the operating deduction."""
+    brief = headline + "\n\n" + brief
+    comparison_rows = grid(
+        ["Year", "Ambition receipts $bn", "Supported receipts $bn", "Ambition net $bn", "Supported net $bn", "Supported closing FX $bn"],
+        [[year, *(f"{val:,.3f}" for val in (row["line_sales_bn"], dated[year]["receipts_bn"],
+            total([r for r in detail["lines"] if r["year"] == year], "net_fx_bn"), dated[year]["net_fx_bn"],
+            dated[year]["closing_fx_bn"]))] for row in years if (year := row["year"]) in dated and year in (2027,2030,2035,2040,2045,until)],
+    )
+    g = detail["grid"]
+    shock_grid = by_name[NO_GRID]
+    engineering = f"""The assumed 2027 package starts **{g[0]["started_mw"]/1000:.2f} GW**. The first year alone needs **{g[0]["build_hours"]/1e6:.1f} million installation hours**, **{g[0]["local_iqd_bn"]/1000:.2f} trillion local IQD** and **${g[0]["imported_usd_m"]/1000:.2f}bn FX**. Completion of {g[2]["completed_mw"]/1000:.2f} GW at the end of 2029 contributes power from 2030. These are procurement requirements. No named site, connection or commissioning team has been confirmed for that package.
+
+**No documented grid projects** keeps the ambitious customers and technology assumptions but admits no unsupported additions to this grid programme. In 2050 non-crude receipts fall to **${shock_grid['exports_bn']:,.2f}bn**. The wider national supply test is never sustained. The run completes but fails the timing test.
+
+{comparison_rows}
+
+Receipts here cover the 60 catalogue lines only. The two net columns deduct foreign inputs and selling costs on those lines. National closing FX also reflects oil, inherited exports, imports, financing and other flows."""
     summary = freedom_summary(results)
     for path, blocks in (
         ("README.md", {"gateway": brief, "freedom": summary, "everyday": intro}),
@@ -819,6 +910,7 @@ Across 11 proposed destinations, the model collects **${total(markets, "sales_m"
             "national/GATEWAY.md",
             dict(
                 gateway=brief,
+                engineering=engineering,
                 cases=compare(cases),
                 industries=industries(detail),
                 budgets=budgets(years),

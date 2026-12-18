@@ -92,3 +92,60 @@ Earlier trial cash and energy do not enter GDP, issuer accounts or FX again. The
 An offer may include a `lead` object containing `programme` matching the project reference, `buyer` matching the end buyer, and four records named `reached`, `aware`, `trusted` and `qualified`. Each record needs a distinct source `reference` and a `year`. A commercial office introduction, documented response, independent assessment and consent to an offer can establish this sequence. They must be chronological and precede or coincide with the initial trial.
 
 The private report retains the programme’s social goal, measured outcome, local and foreign budgets, funnel counts and distinct traced buyers. Only linked, cleared offers with trial **and** repeat collections enter `traced_incremental_usd`. This amount subtracts the comparison and can be negative. Existing orders without channel evidence can still be real sales. They earn no outreach attribution. Later payments carry the channel only when a linked offer generated an eligible contract. These figures are subsets of receipts. A documented introduction alone cannot establish causation or prove that a sale would otherwise have been lost.
+
+## Documented delivery and commissioning
+
+Use the [two national paths](GATEWAY.md#what-can-iraq-finance) to distinguish what Iraq could attempt from what the submitted records support. The public evidence run has empty registers. It tests how much the ambition depends on unconfirmed business, technology and electricity. Zero supported sales tells us about the register. Iraq’s actual trade is not zero.
+
+Run either command from the repository root. The second reads one local JSON object. Keep it outside the repository. The command prints only aggregate years, the first funding failure if any and the result of the monthly financing test. Never publish a private simulation dump. The model can check accounting, dates, references and limits. A reviewer must authenticate the documents, ownership, reserved inputs, contract enforceability and actual payments.
+
+```sh
+python3 -B scripts/field_checks.py --gateway
+python3 -B scripts/field_checks.py --gateway /private/iraq-records.json
+```
+
+The empty input has the following structure. Supply all four top-level arrays and all three trial families as shown.
+
+```json
+{
+  "initiatives": [],
+  "trials": {"machines": [], "ai": [], "robotics": []},
+  "deliveries": [],
+  "sites": [],
+  "grid": []
+}
+```
+
+### When an order can pay for imports
+
+1. **Bid.** Use the programme and order records above for `initiatives` and the paid technology tests for `trials`. Each offer needs its FX cost split. An eligible signed contract can inform a bid only after its signing year. The available amount is bounded by the factory, materials, skills, power and water reserved for the same line. A known reservation for the following year may trigger paid tuition before a plant opens. Tuition still draws on available cash, mentors and seats. Qualified staff arrive after course completion.
+2. **Deliver.** Each item in `deliveries` supplies `order_ref`, unique `delivery_ref` and `receipt`, settlement `year`, units `delivered` and `returned`, `collected_usd` after refunds and boolean `verified`. Only the contract delivery year qualifies. A delayed payment needs separate evidence and is outside this version. Collections cannot exceed accepted units at the order price. A forecast never reads this later receipt.
+3. **Settle.** Cap the sale at the smaller of the backed order and the net receipt. The national model may realise less due to competition, staffing, equipment, utilities, working cash or collection losses. It charges national imported inputs and selling costs once. The private document is evidence for the transaction and never a second cash deposit. The earlier paid trials and programme expenses are historical tests outside the replay. The resulting cash is a conservative scenario, not a bank reconciliation.
+4. **Reconcile.** Every completed year's non-crude receipts must equal inherited trade plus catalogue sales. The separate visitor and digital programme cannot add assumed foreign fees. Oil and the inherited trade run-off use the same assumptions as Open Iraq. The published [evidence ledger](../docs/data/iraq-gateway-evidence.csv) retains completed years through the first failure. It never fills a stopped year with zero income. Closing FX is a national balance after other flows. Catalogue net FX excludes investment and debt service.
+
+### When a grid package can supply electricity
+
+Each item in `grid` represents one additional project. Use distinct evidence references, including distinct reservations for separate projects using the same substation. An empty register leaves the existing electricity system in place and adds no capacity under this procurement programme.
+
+| Record fields | How they enter the calculation |
+| --- | --- |
+| `project`, `site`, `funding_ref`, `equipment_ref`, `crew_ref` | Name the package and location. Identify the financing, equipment allocation and workforce. |
+| `connection_ref`, `acceptance_ref`, `replacement_ref`, `accepted` | Supply the network reservation, acceptance decision, renewal plan and boolean decision. Rejected packages cannot start. |
+| `start`, `online`, `nameplate_mw`, `connected_mw` | Start year and earliest operating year. Count at most the smaller of nameplate and connected power. Each new stage competes for the same national resources. |
+| `local_m`, `fx_m`, `hours` | Separate total local and foreign construction allocations in millions of constant 2024 USD equivalent and installation hours. Both stage invoices consume those allocations. |
+| `annual_upkeep_m`, `annual_fx_m`, `annual_hours` | Annual operating budget, its foreign component and staff hours. They limit how much can run. The national accounts must also fund actual operating invoices. |
+
+The existing [power calculation](engine/technology/energy.py) prices each stage, including imports, closure provision and site work. Eligible packages compete in project identifier order after demand and the national budget are known. A cost increase can leave a partially funded stage unfinished. Completion requires the final invoice and the connection date. A December completion first supplies power the following year. Retirement follows the technology life. Replacement capacity needs its own funded package. The [annual procurement ledger](../docs/data/iraq-gateway-grid.csv) shows requirements in the ambition case. Its year labels are planning lots. Annual construction bills can cover several lots. A replacement value is neither a purchase nor an additional reserve.
+
+### What a visitor route must prove
+
+For tourism use the catalogue unit `general visitor trips` with the itinerary price from the [route register](iraq/life/data/visitor_economy.json). One site-year backs one order. Each `sites` entry must identify the exact `route`, `site`, `order_ref`, `approved_year`, operating `year`, first open year `opened` and local `consent` (boolean).
+
+| Evidence | Fields |
+| --- | --- |
+| Booking history, funded facilities, water reservation, staff, access and local decision | `booking_ref`, `construction_ref`, `water_ref`, `staff_ref`, `access_ref`, `consent_ref` |
+| Annual trip capacities | `measured_trips`, `funded_trips`, `access_trips` including transport and conservation limits, `staff_trips` |
+| Water | `water_m3` and `water_per_night` in cubic metres per guest night |
+| Seasons | `rooms`, `guests_per_room`, `peak_days`, `peak_occupancy`, `other_occupancy` as fractions, `peak_resident_nights` and `other_resident_nights` |
+
+Use the lowest supported throughput. In each season subtract reserved resident guest nights before dividing the remaining guest nights by stay length and the season’s share of trips. The model also checks operating rooms built with national funds and protects resident peak access. A receipt for one itinerary cannot move to another route. The ambition run builds the proposed mix of routes. The documented run bids only for the gap between known orders and rooms already built or ordered on each specific route. When several routes share a settlement, they scale together to preserve customer shares. Seasonal measurements, consent, site carrying capacity and transport reservations require independent review. The 155 million trip experiment has no such evidence behind it.

@@ -36,8 +36,8 @@ The [earlier results and books](EARLIER_STUDIES.md#exploring-the-results) use di
 
 ## Investment, production and trade
 
-- [Current investment and production guide](README.md#iraqs-economy-on-one-page) · [Annual invoices](docs/data/iraq-sector-invoices.csv) · [Proposed sites](docs/data/iraq-sector-sites.csv)
-- The earlier Shared prosperity comparison, [Industrialisation and tertiary industry](README.md#industrialisation-and-tertiary-industry) sets out annual Iraqi investments, locations, buyers and tests through 2050. The [procurement guide](docs/iraq-industrial-plan.md) and [regional project register](docs/data/iraq-projects.csv) show the corresponding domestic and foreign costs.
+- [Current investment and production guide](SECTOR_GUIDE.md#iraqs-economy-on-one-page) · [Annual invoices](docs/data/iraq-sector-invoices.csv) · [Proposed sites](docs/data/iraq-sector-sites.csv)
+- The earlier Shared prosperity comparison, [Industrialisation and tertiary industry](INVESTMENT_PLAN.md#industrialisation-and-tertiary-industry) sets out annual Iraqi investments, locations, buyers and tests through 2050. The [procurement guide](docs/iraq-industrial-plan.md) and [regional project register](docs/data/iraq-projects.csv) show the corresponding domestic and foreign costs.
 - [How money moves through a business](docs/business-value-chain-charts.md) and [how payments move through the system](docs/system-and-financial-flow-diagrams.md) illustrate the proposed arrangements.
 - [Choosing projects](docs/project-pipeline-and-investment-gates.md), [deciding when to start](docs/national-program-sequencing-and-dependency-control.md) and [tracking costs and benefits](docs/national-economic-operating-logic.md) explain the investment process.
 - [How much Iraq could afford](docs/iraq-quantified-affordability-model.md), [risks to public finances](docs/fiscal-stress-and-contingent-liability-model.md) and [inflation, trade and foreign currency](docs/macro-monetary-fx-stability.md) examine funding constraints.

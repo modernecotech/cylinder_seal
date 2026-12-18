@@ -197,14 +197,14 @@ def tradeoffs(results):
     """Retain every distinct trade-off and ties. No weights or GDP objective."""
     figures = {}
     for summary, years, _ in results:
-        if not summary.get("finance_and_order_pass"):
+        if not summary.get("finance_and_order_pass") or summary.get("population_path", "wpp2024") != "wpp2024":
             continue
         require([y["year"] for y in years] == list(range(2027, 2051)), "incomplete social comparison")
-        # Use published precision for reproducibility. Minimise paid workload
-        # alongside longer continuity, more tutoring and higher paid dividends.
+        # A fall in hours cannot establish greater agency. Compare continuity
+        # of supply instead, keeping the same population in each comparison.
         figures[summary["case"]] = (
             sum(y["foundation_months"] for y in years),
-            -round(fsum(y["paid_mh"] for y in years) / 1000, 2),
+            -sum(y["provision_gaps"] for y in years),
             round(fsum(y["tutoring_mh"] for y in years), 2),
             round(fsum(y["paid_dividend_bn"] for y in years), 2),
         )
@@ -213,8 +213,8 @@ def tradeoffs(results):
         return other != current and all(a >= b for a, b in zip(other, current, strict=True))
 
     return len(figures), {
-        case: (months, -work, tutoring, dividend)
+        case: (months, 288 + gaps, tutoring, dividend)
         for case, point in figures.items()
-        for months, work, tutoring, dividend in [point]
+        for months, gaps, tutoring, dividend in [point]
         if not any(better(other, point) for other in figures.values())
     }

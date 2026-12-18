@@ -227,7 +227,7 @@ class Trade:
         self.p = p
         self.products = register(proposals)
         self.relationships = None
-        self.book = None
+        self.book = self.reservations = None
         self.visitors = None
         self.screen = False
         self.gateway = None
@@ -285,7 +285,11 @@ class Trade:
             requested[k] = min(level, m["demand_bn"])
             if self.visitors and k == TRAVEL:
                 factor = self.visit_factor if self.book is None else min(1, self.visit_factor)
-                requested[k], m["repeat_bn"] = self.visitors.book(m, level, factor)
+                if self.reservations is not None:
+                    lots = self.book.get((TRAVEL, t + 2026), ())
+                    requested[k], m["repeat_bn"] = self.visitors.documented(m, t + 2026, factor, lots)
+                else:
+                    requested[k], m["repeat_bn"] = self.visitors.book(m, level, factor)
             flows[k] = m
         if self.gateway:
             self.gateway.dispatch(requested)
@@ -346,12 +350,18 @@ class Trade:
                         self.signals[k],
                         feedback=self.feedback, relationships=self.relationships,
                     )
-                    prospect = documented(self.book, k, t + 2026, t + j + 2026, prospect)
+                    bids = self.book if self.reservations is None else self.reservations
+                    prospect = documented(bids, k, t + 2026, t + j + 2026, prospect)
                     forecast = prospect["demand_bn"]
                     if travel:
                         forecast *= self.visit_factor if self.book is None else min(1, self.visit_factor)
                     prior = min(forecast, capacity)
-            asks[k] = max(0, forecast - capacity) * s["capital"]
+            rate = s["capital"]
+            if travel and self.reservations is not None:
+                asks[k] = self.visitors.propose(t + 2026, forecast, self.reservations, coverage)
+                rate = self.visitors.bid_rate
+            else:
+                asks[k] = max(0, forecast - capacity) * rate
             if self.screen or "quote" in s:
                 # Test a bid at commissioning against the same-quality foreign offer.
                 # Current contracts keep their operating costs and collection risk.
@@ -363,7 +373,7 @@ class Trade:
                     asks[k] = 0
             score[k] = (
                 1 - s["inputs"] - 0.02 * v["channels"] - 0.018 * v["service"] - 0.017 * v["terms"]
-            ) / s["capital"]
+            ) / rate
             if net_priority and asks[k]:
                 # The extra unit must win a new buyer. Use the terms at commissioning
                 # and the collection rate observed now, without anticipating shocks.
@@ -373,7 +383,7 @@ class Trade:
                     - support_cost(p, s) * self.scale
                     - selling_cost(prospect, 1, 1)
                 )
-                score[k] = margin / s["capital"]
+                score[k] = margin / rate
                 if self.screen:
                     # Charge the export pool's annual renewal provision on a new line.
                     score[k] -= 0.05
@@ -414,5 +424,8 @@ class Trade:
         for k, value in paid.items():
             flows[k]["investment_bn"] = value
             lag = self.visitors.rule["build_years"] if self.visitors and k == TRAVEL else p.lag
-            self.queue[k, t + lag] += value / self.products[k]["capital"]
+            rate = self.products[k]["capital"]
+            if k == TRAVEL and self.reservations is not None:
+                rate = self.visitors.bid_rate
+            self.queue[k, t + lag] += value / rate
         return limit

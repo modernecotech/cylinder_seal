@@ -97,6 +97,9 @@ class Visitors:
                 k: v * rule["cost_factor"] * self.slots[r.name] / 1e9 for k, v in costs.items()
             }
         self.capital = fsum(v for costs in self.costs.values() for v in costs.values())
+        self.live = Counter()
+        self.pipeline = {}
+        self.bids = None
         self.previous = Counter()
         self.records = []
 
@@ -123,6 +126,66 @@ class Visitors:
         return (fsum(row["booked_bn"] for row in self.current),
                 fsum(row["repeat_bn"] for row in self.current))
 
+    def propose(self, year, forecast, orders, coverage):
+        """Buy only the shortfall on the route named by each known reservation."""
+        due = year + self.rule["build_years"]
+        demand = Counter()
+        for signed, _, _, price, trace, value in orders.get((TRAVEL, due), ()):
+            if signed < year:
+                demand[trace["route"]] += value
+        total = fsum(demand.values())
+        share = min(1, forecast / total) if total else 0
+        self.bids = {}
+        for route in ROUTES:
+            name = route.name
+            installed = self.live[name]
+            pending = fsum(orders[name] for orders in self.pipeline.values())
+            required = share * demand[name] * 1e9 / route.price
+            self.bids[name] = max(0, required - installed - pending)
+            self.live[name] *= 1 - 0.05 * (1 - coverage)
+        self.ask = fsum(
+            self.bids[k] * fsum(self.costs[k].values()) / self.slots[k] for k in self.bids
+        )
+        capacity = fsum(self.bids[r.name] * r.price / 1e9 for r in ROUTES)
+        self.bid_rate = self.ask / capacity if capacity else self.capital
+        return self.ask
+
+    def documented(self, offer, year, demand_factor, lots):
+        """Preserve the itinerary and lot shares used to apportion national cash."""
+        self.live.update(self.pipeline.pop(year, {}))
+        demand = Counter()
+        for _, _, _, price, trace, amount in lots:
+            demand[trace["route"]] += amount * 1e9 / price
+        total = fsum(r.price * demand[r.name] / 1e9 for r in ROUTES)
+        share = min(1, offer["demand_bn"] / total) * demand_factor if total else 0
+        self.current = []
+        for r in ROUTES:
+            requests = demand[r.name] * share
+            slots = self.live[r.name]
+            self.current.append(dict(
+                route=r.name, requested_trips=requests, available_trips=slots,
+                open_rooms=slots * r.nights / self.nights_per_room,
+            ))
+        # A booking lost on one route cannot become a sale to a different
+        # customer. The existing settlement allocates each title pro rata.
+        fill = 1
+        for r, row in zip(ROUTES, self.current, strict=True):
+            slots, requests = row["available_trips"], row["requested_trips"]
+            for have, need in ((slots * self.peak * (1 - self.reserved), requests * r.peak_share),
+                               (slots * (1 - self.peak), requests * (1 - r.peak_share)),
+                               (self.limits[r.name], requests)):
+                if need:
+                    fill = min(fill, have / need)
+        booked = total * share * fill
+        repeat = min(booked, offer["repeat_bn"])
+        for r, row in zip(ROUTES, self.current, strict=True):
+            trips = row["requested_trips"] * fill
+            value = trips * r.price / 1e9
+            row.update(peak_bookings=trips * r.peak_share, other_bookings=trips * (1 - r.peak_share),
+                       booked_bn=value, repeat_bn=min(self.previous[r.name], repeat * value / booked)
+                       if booked else 0)
+        return booked, fsum(r["repeat_bn"] for r in self.current)
+
     def settle(self, flow):
         """Apply the national operating and collection losses to actual bookings once."""
         total = fsum(row["booked_bn"] for row in self.current)
@@ -146,7 +209,14 @@ class Visitors:
     def record(self, year, flow):
         """Capital components and trip receipts are subsets of the same export account."""
         units = flow["investment_bn"] / self.capital
+        if self.bids is not None:
+            require(flow["investment_bn"] <= self.ask + 1e-8, "unsupported visitor investment")
+            fill = flow["investment_bn"] / self.ask if self.ask else 0
+            starts = {k: v * fill for k, v in self.bids.items()}
+            self.pipeline[year + self.rule["build_years"]] = starts
         for r, row in zip(ROUTES, self.current, strict=True):
+            if self.bids is not None:
+                units = starts[r.name] / self.slots[r.name]
             costs = {k + "_bn": units * cost for k, cost in self.costs[r.name].items()}
             self.records.append(dict(
                 year=year, **row, **costs, capital_bn=fsum(costs.values()),

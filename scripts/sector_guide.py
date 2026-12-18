@@ -1121,7 +1121,7 @@ def publication(run, annual, lines, launch, home, exports, routes):
     sites = regional(tables, lines)
     groups, regions = access_accounts(tables, run)
     text = (HERE / "sectors.md.in").read_text().format_map(tables).strip()
-    page = ROOT / "README.md"
+    page = ROOT / "SECTOR_GUIDE.md"
     # Keep the yearly invoice ledger compact. Proposal text lives in the guide.
     ledger = [{k: v for k, v in line.items() if k != "action"} for line in lines]
     for row in ledger:

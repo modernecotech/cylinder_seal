@@ -82,8 +82,27 @@ def examine(initiatives, households, *, handover=False, trials=None):
     return result
 
 
+def reviewed_gateway(data=None):
+    """Release only aggregate national indicators, even if the run stops early."""
+    from iraq.life.delivery_evidence import terms
+    from iraq.life.security import assess
+
+    inputs = terms(data)
+    result = dict(scenario="Documented delivery and commissioning", universal_access="unverified")
+    try:
+        run = replay(**inputs)
+    except InputShortfall as exc:
+        result.update(national_stop=str(exc), completed=exc.closed_years, finance_and_order_pass=False)
+    else:
+        result.update(finance_and_order_pass=assess(run)["timing_test_passed"],
+                      completed=run["programme_evidence_years"])
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gateway", nargs="?", const="", metavar="REGISTER",
+                        help="Run Open Iraq with reviewed records, empty when no path is given")
     parser.add_argument("--initiatives", type=Path)
     parser.add_argument("--households", type=Path)
     parser.add_argument(
@@ -95,6 +114,14 @@ if __name__ == "__main__":
         help="Use the national employer fund and dated population path",
     )
     args = parser.parse_args()
+    if args.gateway is not None:
+        if args.initiatives or args.households or args.handover or args.trials:
+            parser.error("Supply one complete gateway register")
+        data = json.loads(Path(args.gateway).read_bytes()) if args.gateway else None
+        if args.gateway and not isinstance(data, dict):
+            parser.error("Expected a gateway JSON object")
+        print(json.dumps(reviewed_gateway(data), indent=2))
+        raise SystemExit(0)
     print(
         json.dumps(
             examine(

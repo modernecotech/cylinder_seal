@@ -577,7 +577,7 @@
         <nav>
           <strong class="tag">Cylinder Seal &nbsp; / &nbsp; Iraq 2027–2050</strong>
           <div>
-            <a href="#compare">12 stories</a> &nbsp; <a href="#ideas">12 proposals</a> &nbsp;
+            <a href="#compare">13 stories</a> &nbsp; <a href="#ideas">12 proposals</a> &nbsp;
             <a href="#industry">60 industries</a>
           </div>
         </nav>
@@ -589,8 +589,9 @@
               opens at sunset. What could Iraq change today, and which investments would pay off later?
             </p>
             <p class="small">
-              Explore ten everyday priorities for all residents, including people who have never
-              been on a payroll. Measure access and time alongside income.
+              Can everyone obtain what they need, choose whether to work and control their time?
+              Compare access, quality and security. The simulation cannot measure freely chosen time
+              or satisfaction without direct evidence.
             </p>
           </div>
         </div>
@@ -599,12 +600,22 @@
     <main class="wrap">
       <section id="compare">
         <span class="tag">01 &nbsp; / &nbsp; Read the national accounts</span>
-        <h2>Twelve questions about everyday prosperity</h2>
+        <h2>Thirteen questions about everyday prosperity</h2>
         <p class="intro">
           Choose a story to compare two national simulations. Each follows Iraq’s population month by
           month. These are conditional scenarios. The buyers, skills and infrastructure they require
           still need evidence.
         </p>
+        <div class="panel" id="evidence">
+          <span class="tag">What could actually fund the plan?</span>
+          <p>Open Iraq assumes customers, projects and rapid learning. The documented path uses
+            the same population but requires records of paid business, inputs and commissioned
+            projects. Its public registers are empty. Existing trade and oil are model assumptions.</p>
+          <label>Compare completed years<select id="proofYear"></select></label>
+          <table id="proof" aria-label="Ambition and documented results"></table>
+          <p id="proofStop" class="small"></p>
+          <a href="[[SRC]]national/FIELDWORK.md#documented-delivery-and-commissioning">What evidence would change the result?</a>
+        </div>
         <div class="options" id="tabs"></div>
         <article>
           <h3 id="question"></h3>
@@ -868,6 +879,8 @@
       const $ = (id) => document.getElementById(id),
         names = Object.keys(data.series);
       const units = {
+        residents_m: ["Whole population", "million people", 2],
+        household_bn: ["National household purchases", "bn 2024 USD", 1],
         homes_pct: ["Adequate homes in December", "per 100 households", 2],
         foundation_months: ["Basic order, homes, power and water together", "months", 0],
         tutoring_mh: ["Tutoring delivered", "million learner hours", 2],
@@ -910,11 +923,22 @@
           ["Months with basic order, homes, power and water", "foundation_months", 0],
           ["People with access to all ten, %", null],
           ["Life evaluation, 0–10", null],
-          ["Paid hours per resident", "paid_h_per_resident", 1],
+          ["Time residents control", null],
+          ["Paid workload per resident, hours", "paid_h_per_resident", 1],
           ["Community activities per adult, hours", "civic_h_per_adult", 2],
           ["Local public service contracts, IQD billion", "local_services_iqd_bn", 2],
           ["Imported public service inputs, USD million", "services_fx_m", 2],
           ["Alternative methods selected", "new_methods", 0],
+        ],
+        "Population and provision": [
+          ["Residents, millions", "residents_m", 2],
+          ["Total household purchases, USD bn", "household_bn", 2],
+          ["Annual purchases per resident, USD", "purchases_per_person", 0],
+          ["Households short of housing", "housing_gap", 0],
+          ["Basic order in December, IQD", "base_iqd", 0],
+          ["Access to all ten, %", null],
+          ["Total service exports, USD bn", "service_exports_bn", 1],
+          ["Service FX after foreign operating costs, USD bn", "net_services_bn", 1],
         ],
         "Services and tourism": [
           ["Resident leisure spending, USD bn", "resident_activities_bn", 2],
@@ -987,6 +1011,8 @@
         ],
       };
       const captions = {
+        "Population and provision":
+          "The same economic rules apply to different age structures and totals. Household spending includes wages and savings. The model does not observe individual access.",
         "Everyday life":
           "Each category shows one indicator. Repeated uses can belong to one person. National supply cannot establish individual access or satisfaction. The calculator below accepts independent counts.",
         "Services and tourism":
@@ -1403,6 +1429,28 @@
         $("accessInputs").oninput = update;
         update();
       }
+      function evidenceTable() {
+        const box = $("proofYear"), ambition = data.series["Open Iraq"];
+        const tested = data.series["Documented delivery and commissioning"];
+        for (const row of data.evidence) opt(box, row.year, row.year);
+        box.value = data.evidence.at(-1).year;
+        box.onchange = () => {
+          const i = Number(box.value) - 2027;
+          const evidence = data.evidence[i], out = $("proof");
+          out.replaceChildren();
+          addRow(out, [box.value, "Ambition", "Documented"], true);
+          for (const [label, a, b] of [
+            ["New catalogue receipts, USD bn", "line_sales_bn", "receipts_bn"],
+            ["Service receipts, USD bn", "service_exports_bn", "service_exports_bn"],
+            ["Grid completed at year end, MW", "commissioned_mw", "grid_completed_mw"],
+            ["Closing FX, USD bn", "closing_fx_bn", "closing_fx_bn"],
+          ]) addRow(out, [label, money(ambition[a][i], 2), money(Number(evidence[b]), 2)]);
+        };
+        box.onchange();
+        asText("proofStop", tested.stop ? "Documented path stopped. " + tested.stop +
+          ". Later balances remain unknown. Other scenarios below test policy assumptions." : "All years settled.");
+      }
+      evidenceTable();
       accessCalculator();
       controls();
       loadQuestion(0);

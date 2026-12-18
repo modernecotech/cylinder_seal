@@ -119,7 +119,8 @@ class WholeCountry(TestCase):
         for year in self.country["national"][1:]:
             values = self.inputs(year)
             rows.append(dict(
-                year=year["year"], **national_account(**values),
+                year=year["year"], provision_gaps=sum(not x["provision_met"] for x in values["period"]),
+                **national_account(**values),
                 **account(year, values["period"], values["months"]),
             ))
 
@@ -130,11 +131,14 @@ class WholeCountry(TestCase):
         baseline = path("Current")
         _, kept = tradeoffs([baseline, path("Tie"), path("Shorter", {"paid_mh": 0}, False)])
         self.assertEqual(set(kept), {"Current", "Tie"})
-        less_work = path("Less work", {"paid_mh": rows[-1]["paid_mh"] - 100})
+        _, kept = tradeoffs([baseline, path("Fewer hours", {"paid_mh": 0})])
+        self.assertEqual(set(kept), {"Current", "Fewer hours"})
+        more_access = path("Provision", {"foundation_months": 12})
+        more_access[1][0] = rows[0] | {"foundation_months": 1}
         more_tuition = path("Learning", {"tutoring_mh": rows[-1]["tutoring_mh"] + 1})
-        count, kept = tradeoffs([baseline, less_work, more_tuition])
+        count, kept = tradeoffs([baseline, more_access, more_tuition])
         self.assertEqual(count, 3)
-        self.assertEqual(set(kept), {"Less work", "Learning"})
+        self.assertEqual(set(kept), {"Provision", "Learning"})
 
     def test_reject_missing_service_duplicate_route_and_unearned_sales(self):
         values = self.inputs(self.country["national"][-1])

@@ -112,7 +112,8 @@ def production(data, state, case, year):
         if k == "tourism":
             # Peak demand must leave room for residents at shared facilities.
             peak = p["visitor_peak_share"]
-            demanded = service * case["visitors"]
+            documented_only = p.get("national", {}).get("documented_only", False)
+            demanded = service * case["visitors"] * (0.52 if documented_only else 1)
             limit = service * p["peak_capacity_share"] * (1 - p["resident_reservation"])
             f["peak_visits"] = min(demanded * peak, limit)
             f["visitor_nights"] = min(service, demanded * (1 - peak) + f["peak_visits"])
@@ -121,7 +122,7 @@ def production(data, state, case, year):
             f["wash"] *= occupancy
             f["process"] *= occupancy
             f["fee"] *= occupancy
-            f["visitor_exports"] = f["fee"] * 0.48
+            f["visitor_exports"] = 0 if documented_only else f["fee"] * 0.48
             f["commission"] = f["fee"] * 0.075
             f["operating_fx"] += f["commission"]
         if k == "culture":

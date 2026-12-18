@@ -1,4 +1,6 @@
-# Can Iraq make paid work a choice?
+# What makes life better in Iraq?
+
+Start with [household access, security and choice](EVERYDAY.md). Test quality, time residents control and the option to decline paid work or purchases. A fall in paid hours can reflect a lost job. Leave leisure and satisfaction unknown without direct observations. Assess funding against the [documented national path](GATEWAY.md#what-can-iraq-finance) alongside the full ambition.
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 
@@ -73,7 +75,7 @@ Choose **Physical provision** to test new housing, peak water and electricity ne
 
 Select **Basket first** or **First claim on Iraqi production** and set the year to 2027. Check months short, unfilled wallet orders, invoice payroll and the foreign equipment account against Plan 054. The [transition comparison](../docs/transition-income.md) tests earlier access to essentials alongside investment, take-up of private shifts and foreign borrowing.
 
-The [national sector guide](../README.md#iraqs-economy-on-one-page) follows Basket First from household orders through procurement and export receipts. Edit the [page template](iraq/planning/sectors.md.in) or [market proposals](iraq/planning/markets.csv), then run `python3 -B scripts/sector_guide.py` from the repository root. Run it with `--check` to verify the README tables, financing chart and annual invoice and export registers against a fresh settlement.
+The [national sector guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page) follows Basket First from household orders through procurement and export receipts. Edit the [page template](iraq/planning/sectors.md.in) or [market proposals](iraq/planning/markets.csv), then run `python3 -B scripts/sector_guide.py` from the repository root. Run it with `--check` to verify the README tables, financing chart and annual invoice and export registers against a fresh settlement.
 
 Open the [scenario reader](../docs/iraq-scenarios.html) locally and move the investment year slider. For each feedback scenario, it shows the shortfall the model saw, the cost and potential benefit of expanding capacity, the extra work paid for and the new shortfall. Rebuild it with `python3 -B scripts/review_stresses.py`. The [method](SETTLEMENT.md#how-the-plan-responds-to-shortages) explains the inputs and limitations.
 
@@ -102,7 +104,7 @@ Select **Family income from additional Iraqi deliveries** under **Economic condi
 
 ## Plan annual production and services
 
-Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. This workbook uses Shared prosperity for the earlier industrial comparisons. The [Basket first guide](../README.md#iraqs-economy-on-one-page) and [invoices](../docs/data/iraq-sector-invoices.csv) follow the opening case. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.
+Run `python3 -B scripts/industrial_plan.py` from the repository root and open `national/output/industrial-plan.html`. This workbook uses Shared prosperity for the earlier industrial comparisons. The [Basket first guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page) and [invoices](../docs/data/iraq-sector-invoices.csv) follow the opening case. The [delivery plan](../docs/iraq-industrial-plan.md) maps the default annual accounts to local digital IQD purchases and imported equipment, controls and parts. The [first tenders](iraq/planning/launch.csv) and [annual decisions](iraq/planning/calendar.csv) are proposed allocations within those totals. This reporting step leaves the national settlement unchanged.
 
 Open **Visitor economy** in the same reader for the [tourism and export programme](../docs/iraq-visitor-economy.md). Choose a year, a route or a product. The two investment offers use the earlier construction calendar. The [full set of comparisons](../docs/data/iraq-service-comparison.csv) includes the current calendar and adverse conditions. The larger investment offer is also available as **Iraqi products, culture and visitor routes** in the national comparison. Its [assumptions](iraq/life/data/visitor_economy.json) cover destination limits, costs, selling effort and investment priority.
 

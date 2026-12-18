@@ -54,6 +54,11 @@ class Production:
         self.progress = Progress(rule.technology_progress) if rule.technology_progress else None
         self.tasks = tasks.opening()
         self.grid = energy.opening()
+        self.projects = None
+        if rule.grid_projects is not None:
+            from .delivery_evidence import grid_packages
+
+            self.projects = grid_packages(rule.grid_projects)
         self.policy, worlds, self.power = terms()
         self.hours = self.policy["hours"]
         self.world = worlds["defaults"]
@@ -73,6 +78,7 @@ class Production:
             policy,
             limits,
             grid_demand_gwh=self.demand_gwh if build else None,
+            packages=None if self.projects is None else self.projects.get(self.world["year"], []),
             operating_limits=self.operating_limits if build else None,
         )
 
@@ -625,6 +631,11 @@ class Production:
             required_work_h=self.gross - self.saved + self.support + reassigned + hired,
         )
         if book.policy.gateway:
+            y.update(grid_build_fx_m=build["input_m"] - grid["input_m"],
+                     grid_crew_h=build["hours"] - grid["hours"],
+                     grid_upkeep_m=grid["upkeep_m"], grid_service_fx_m=grid["input_m"],
+                     grid_operation_h=grid["hours"], grid_renewal_m=build["renewal_m"],
+                     grid_unmatched_mw=build.get("unmatched_mw", 0))
             y.update(private_offered_h=max(0, book.offers * self.hours - self.public_hours))
         if book.policy.dispatch_work:
             y.update(task_requested_h=self.requested, task_public_h=self.public_hours,

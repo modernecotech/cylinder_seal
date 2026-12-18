@@ -93,7 +93,7 @@ def _quote(kind, w, autonomy):
     return cap, op, flow, price
 
 
-def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits=None):
+def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits=None, packages=None):
     """Maintain the fleet, finish existing stages, then place this year's orders.
 
     A national shortfall procures net supply for an unmet load. The separate
@@ -212,6 +212,19 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
             decisions.append(k + " fails delivered cost test")
         else:
             eligible.append(k)
+    def supported(package, cap, op):
+        # Project approvals are ceilings on actual invoices, never extra funds.
+        # A missing reservation cannot be borrowed from a different site.
+        bounds = [package["connected_mw"], package["nameplate_mw"]]
+        for field, per_mw in (
+            ("local_m", cap["cash_m"] - cap["fx_m"]), ("fx_m", cap["fx_m"]),
+            ("hours", cap["hours"]), ("annual_hours", op["hours"]),
+            ("annual_upkeep_m", op["cash_m"]), ("annual_fx_m", op["fx_m"]),
+        ):
+            if per_mw > 0:
+                bounds.append(package[field] / per_mw)
+        return min(bounds)
+
     # Installed units have finite calendar lives even if operation is interrupted.
     fleet = []
     for plant in state["fleet"]:
@@ -227,7 +240,10 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
         service = w["parts"] if k == "grid" or w["domestic"] else 0
         if not flow["supply_gwh"]:
             service = 0
-        running = pay(q * service, op, "upkeep_m")
+        potential = q * service
+        if "package" in plant:
+            potential = min(potential, supported(plant["package"], dict(cash_m=0, fx_m=0, hours=0), op))
+        running = pay(potential, op, "upkeep_m")
         result["offline_mw"] += q - running
         result["deferred_m"] += (q - running) * op["cash_m"]
         for field, value in flow.items():
@@ -248,9 +264,22 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
         phases = PROFILE[kind]["stages"]
         due = order["due"]
         active = kind == "grid" or (w["domestic"] and w["quality"] > 0)
-        done = pay(
-            min(due, order["mw"] * w["parts"]) if active else 0, cap, "capital_m"
-        )
+        payable = min(due, order["mw"] * w["parts"]) if active else 0
+        package = order.get("package")
+        if package:
+            # Reprice each unpaid stage. A cost shock can strand a partially
+            # built project until the remaining work fits the reservation.
+            if order["stage"] == len(phases) - 1 and year + 1 < package["online"]:
+                payable = 0
+            for k, per_mw in (("local_m", cap["cash_m"] - cap["fx_m"]),
+                              ("fx_m", cap["fx_m"]), ("hours", cap["hours"])):
+                if per_mw:
+                    payable = min(payable, package[k] / per_mw)
+        done = pay(payable, cap, "capital_m")
+        if package:
+            package["local_m"] = max(0, package["local_m"] - done * (cap["cash_m"] - cap["fx_m"]))
+            for k in ("fx_m", "hours"):
+                package[k] = max(0, package[k] - done * cap[k])
         order["spent"] += done * cap["cash_m"]
         result["build_mm3"] += done * cap["mm3"]
         order["due"] -= done
@@ -263,6 +292,7 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
                         "kind": kind,
                         "mw": order["mw"],
                         "retire": year + 1 + PROFILE[kind]["life"],
+                        **({"package": package} if package else {}),
                         "closure": order["spent"]
                         * PROFILE["closure_share"]
                         / (1 + PROFILE["closure_share"]),
@@ -299,6 +329,10 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
             committed += sum(v["mw"] for v in orders)
             delivered = quotes[kind][2]["supply_gwh"] * w["parts"]
             request = max(0, grid_demand_gwh / delivered - committed)
+            if packages is not None:
+                provision = sum(supported(pkg, cap, op) for pkg in packages)
+                result["unmatched_mw"] = max(0, request - provision)
+                request = min(request, provision)
             result["requested_mw"] = request
             # Stage payments, on-site resources and parts still have to clear.
             q = min(
@@ -308,15 +342,16 @@ def step(state, world, policy, limits, *, grid_demand_gwh=None, operating_limits
         if q > 1e-8:
             result["started_mw"] = q
             decisions.append("Start " + kind)
-            advance(
-                {
-                    "kind": kind,
-                    "mw": q,
-                    "stage": 0,
-                    "due": q * t["stages"][0],
-                    "spent": 0.0,
-                }
-            )
+            for pkg in ([None] if packages is None else packages):
+                size = min(q, supported(pkg, cap, op)) if pkg else q
+                if size > 0:
+                    order = dict(kind=kind, mw=size, stage=0, due=size * t["stages"][0], spent=0.)
+                    if pkg:
+                        order["package"] = pkg.copy()
+                    advance(order)
+                    q -= size
+                if not q:
+                    break
         else:
             if grid_demand_gwh is not None and not result["requested_mw"]:
                 decisions.append("Existing or committed supply covers demand")

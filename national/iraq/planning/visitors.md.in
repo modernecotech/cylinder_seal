@@ -2,7 +2,7 @@
 
 A family visiting Mosul could book a courtyard room, join a workshop and buy a garment. One package covers the stay and included activities. A subsequent clothing order shipped to the family's home abroad is a separate sale. An overseas museum can buy an interactive exhibition even when its customers never travel. The model allows all three kinds of business. It does not assume that a visit produces a later export.
 
-[Compare the strategies](../README.md#iraqi-products-and-visitor-routes) · [Annual results for every case](data/iraq-service-comparison.csv) · [Nine visitor routes](data/iraq-visitor-routes.csv) · [Export businesses](data/iraq-product-markets.csv)
+[Compare the strategies](../INVESTMENT_PLAN.md#iraqi-products-and-visitor-routes) · [Annual results for every case](data/iraq-service-comparison.csv) · [Nine visitor routes](data/iraq-visitor-routes.csv) · [Export businesses](data/iraq-product-markets.csv)
 
 ## What to commission
 

@@ -107,6 +107,8 @@ def qualify(config, state, year, sectors):
         if bid and 0 <= years and year < expiry:
             # Match a falling overseas price instead of losing market share.
             accepted = min(qualified, config["shock"]["foreign_buyers"])
+        if config.get("documented_only"):
+            accepted = 0
         fraction = accepted / s["capacity"] if s["capacity"] else 0
         s["digital_units"] = accepted
         if bid:

@@ -647,12 +647,12 @@ def main():
             "Refresh the front page with scripts/render_readme.py before building the plan"
         )
     outputs, html, front = publication(run)
-    readme = ROOT / "README.md"
+    readme = ROOT / "INVESTMENT_PLAN.md"
     current = readme.read_text()
     refreshed = replace_tables(current, front)
     if current != refreshed:
         if args.check:
-            raise SystemExit("Stale investment plan in README.md")
+            raise SystemExit("Stale investment plan in INVESTMENT_PLAN.md")
         readme.write_text(refreshed)
     for name, content in outputs.items():
         file = DOCS / name

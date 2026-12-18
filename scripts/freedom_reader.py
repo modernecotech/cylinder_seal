@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parent / "national"))
 from iraq.life.everyday import NEEDS
 
 YEARS = list(range(2027, 2051))
-MEASURES = """residents_m paid_fte_m dividend_iqd exports_bn care_gap_hours_m
+MEASURES = """household_bn line_sales_bn closing_fx_bn commissioned_mw residents_m paid_fte_m dividend_iqd exports_bn care_gap_hours_m
 care_unpowered_gwh supplier_deliveries_bn purchases_per_person base_iqd care_pct line_repeat_bn
 imports_bn short_months provision_gaps paid_h_per_resident available_pct unused_private_mh
 declined_private_mh unserved_task_mh assigned_private_mh saved_mh support_mh
@@ -90,7 +90,10 @@ def reader(files):
     for p in data["proposals"]:
         if p["product"] not in names or p["indicator"] not in measures:
             raise ValueError("Missing proposal evidence")
-    data.update(series=series, products=products, needs=NEEDS)
+    evidence = read("evidence")
+    if [int(row["year"]) for row in evidence] != YEARS[:len(evidence)] or not evidence:
+        raise ValueError("Missing completed evidence years")
+    data.update(series=series, products=products, needs=NEEDS, evidence=evidence)
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     template = (HERE / "freedom.html").read_text()
     return template.replace(

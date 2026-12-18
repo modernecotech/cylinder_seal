@@ -171,6 +171,21 @@
       "ask": "Ask workers and resident trustees to reconcile the month of reservation with the next month’s payment. Identify any other claim on the same surplus.",
       "test": "Test alternative sharing rules against the same investment, payroll and debt schedules. Publish both the gains and any missed essentials.",
       "product": "Licensing & industrial IP"
+    },
+    {
+      "theme": "Population",
+      "title": "What changes when the population grows more slowly?",
+      "a": "Open Iraq",
+      "b": "Lower population",
+      "first": "residents_m",
+      "second": "household_bn",
+      "year": 2050,
+      "view": "Population and provision",
+      "lead": "Keep the same economic rules. Compare the WPP-based population path with a 1% annual fall in births. Both populations grow.",
+      "finding": "The lower path has fewer residents and higher total household purchases in 2050. That combination raises the average further. The population and age structure both change.",
+      "ask": "How many households can obtain a suitable home, a place in school and medicine when they need it?",
+      "test": "Compare total demand, household access and local shortages. A higher average alone cannot establish better lives.",
+      "product": "Modular buildings & interiors"
     }
   ],
   "proposals": [

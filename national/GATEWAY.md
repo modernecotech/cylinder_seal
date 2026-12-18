@@ -10,6 +10,30 @@ Open Iraq is a national design exercise. Every run follows the whole population,
 
 <!-- begin gateway -->
 
+**What could pay for the plan?** Use the documented path to assess what the submitted records support. The public register contains no accepted projects, deliveries or trials. Opening oil and existing non-crude activity remain scenario assumptions. Neither path establishes borrowing capacity.
+
+| National test | Open Iraq ambition | Documented delivery and commissioning |
+| --- | ---: | ---: |
+| Catalogue receipts in 2049, $bn | 1,206.90 | 0.00 |
+| Additional grid capacity in service in 2049, GW | 150.81 | 0.00 |
+| Closing FX in 2049, $bn | 2,508.55 | 0.00 |
+| 2050 non-crude receipts | $1,446.28bn | Year incomplete |
+| Funding test | Passes on assumed sales | 2050-01 needs an additional USD 718.840m to cover protected production inputs |
+
+The evidence run stops at the first invoice it cannot cover. A missing year has no projected income or reserve balance. The separate orders-only stress retains assumed grid and technology expansion. Its funding gap differs for that reason.
+
+| 2050 with the same economic rules | WPP-based path | Births falling 1% a year |
+| --- | ---: | ---: |
+| Residents, millions | 71.93 | 64.49 |
+| Household purchases, $bn | 3,816.5 | 3,950.4 |
+| Annual purchases per resident, $ | 53,059 | 61,253 |
+| Basic December order per resident, IQD | 239,335 | 236,980 |
+| Non-crude exports, $bn | 1,446.3 | 1,485.8 |
+| Service receipts, $bn | 911.7 | 925.4 |
+| Service FX after foreign operating costs, $bn | 802.2 | 814.3 |
+
+Both demographic paths grow. They change population and age structure together. Purchases include wages and savings. Service earnings are part of non-crude exports and exclude capital and debt payments from the operating deduction.
+
 The recovery case covers the basic order in **288 of 288 months**. Its broader national supply test holds continuously from **2039-02**. That wider test includes targeted support and the public service budget. Repeating the disrupted oil year leaves **2 months** below the basic order. Local access remains unverified.
 
 | Year | Residents m | Iraqi machinery¹ | Non-crude $bn | Basic IQD | Dividend IQD | Service exports $bn | Paid FTE m |
@@ -30,6 +54,33 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 <!-- end gateway -->
 
 [Who gets the next hour?](FREEDOM.md) documents the hours and distribution experiments, the industry capability register and the public budget tests. The reference path is unchanged.
+
+## What can Iraq finance?
+
+<!-- begin engineering -->
+
+The assumed 2027 package starts **42.44 GW**. The first year alone needs **154.6 million installation hours**, **14.43 trillion local IQD** and **$11.32bn FX**. Completion of 42.44 GW at the end of 2029 contributes power from 2030. These are procurement requirements. No named site, connection or commissioning team has been confirmed for that package.
+
+**No documented grid projects** keeps the ambitious customers and technology assumptions but admits no unsupported additions to this grid programme. In 2050 non-crude receipts fall to **$103.52bn**. The wider national supply test is never sustained. The run completes but fails the timing test.
+
+| Year | Ambition receipts $bn | Supported receipts $bn | Ambition net $bn | Supported net $bn | Supported closing FX $bn |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2027 | 0.000 | 0.000 | 0.000 | 0.000 | 55.413 |
+| 2030 | 0.000 | 0.000 | 0.000 | 0.000 | 30.587 |
+| 2035 | 1.462 | 0.000 | 0.480 | 0.000 | 1.377 |
+| 2040 | 136.625 | 0.000 | 116.183 | 0.000 | 4.628 |
+| 2045 | 588.101 | 0.000 | 514.617 | 0.000 | 0.000 |
+| 2049 | 1,206.895 | 0.000 | 1,050.958 | 0.000 | 0.000 |
+
+Receipts here cover the 60 catalogue lines only. The two net columns deduct foreign inputs and selling costs on those lines. National closing FX also reflects oil, inherited exports, imports, financing and other flows.
+
+<!-- end engineering -->
+
+[Evidence through the last completed year](../docs/data/iraq-gateway-evidence.csv) · [Grid procurement and replacement](../docs/data/iraq-gateway-grid.csv) · [Private register instructions](FIELDWORK.md#documented-delivery-and-commissioning)
+
+The [population comparison](../docs/data/iraq-gateway-annual.csv) holds the bids, credit rules, policy settings and technology calendar fixed. Open Iraq uses the [WPP-based anchors](HANDOVER.md). Lower population uses the existing fall1 age progression with births falling 1% per year. These are alternative paths, not confidence intervals. Lower population stays outside the comparison of cumulative national service volumes.
+
+**Scope of new industries.** The [product register](../docs/data/iraq-gateway-products.csv) contains three civil space lines. Commercial space launch services covers payload coordination through licensed partners. Satellite services and Earth observation would use imagery for farms, flooding and urban planning. Orbital research and space travel would begin with university placements through external providers. All three have zero capital and sales in Open Iraq. None assumes an operating Iraqi launch facility. The separate defence line is excluded by design.
 
 ## What already exists
 
@@ -235,6 +286,9 @@ Domestic and imported capital are two parts of total investment. Works and techn
 | Order-led with half visitor demand | 1,009.6 | 51,217 | 0 | 145 | 0 | 0 | 1.47 | 2039-02 |
 | Integrated build | 1,521.6 | 62,357 | 0 | 143 | 0 | 0 | 4.12 | 2039-02 |
 | Integrated build under disruption | 1,547.6 | 55,933 | 2 | 147 | 0 | 0 | 2.36 | 2046-09 |
+| Lower population | 1,485.8 | 61,253 | 0 | 143 | 0 | 0 | 2.04 | 2039-01 |
+| No documented grid projects | 103.5 | 8,546 | 0 | 288 | 0 | 20 | -1.50 | Never |
+| Documented delivery and commissioning | — | — | — | — | — | — | — | 2050-01 needs an additional USD 718.840m to cover protected production inputs |
 
 <!-- end cases -->
 

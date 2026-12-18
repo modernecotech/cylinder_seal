@@ -8,11 +8,17 @@ const { chromium } = require("playwright"),
       errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(pathToFileURL(__dirname + "/../docs/iraq-freedom.html").href);
-    assert.equal(await page.locator("#tabs button").count(), 12);
+    assert.equal(await page.locator("#tabs button").count(), 13);
     assert.equal(await page.locator("#industry option").count(), 60);
-    assert.equal(await page.locator("#caseB option").count(), 45);
+    assert.equal(await page.locator("#caseB option").count(), 48);
     assert.equal(await page.locator("#view").inputValue(), "Everyday life");
     assert.match(await page.locator("#comparison").innerText(), /Medicine.*\s+Unknown\s+Unknown/);
+    assert.equal(await page.locator("#proofYear option").count(), 23);
+    assert.match(await page.locator("#proofStop").innerText(), /718.840/);
+    await page.selectOption("#proofYear", "2029");
+    assert.match(await page.locator("#proof").innerText(), /42,442.54\s+0.00/);
+    await page.locator("#tabs button").last().click();
+    assert.match(await page.locator("#comparison").innerText(), /71.93\s+64.49/);
     await page.locator("#access summary").click();
     const counts = page.locator("#accessInputs input");
     const result = page.locator("#accessResult");
@@ -68,6 +74,7 @@ const { chromium } = require("playwright"),
             document.querySelector("#plot").hidden !==
             [
               "No documented orders",
+              "Documented delivery and commissioning",
               "Four fifths from opening",
               "Earlier AI with four fifths from opening",
             ].includes(s.value)

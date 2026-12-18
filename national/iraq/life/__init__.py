@@ -304,6 +304,10 @@ def coupled(
         result.update(worker_roles=book.handover.work, resident_provision=book.handover.provision,
                       transition_support=book.handover.support, personal_fx=book.handover.fx,
                       regional_provision=book.handover.regions)
+    if book.policy.delivery_records is not None:
+        from .delivery_evidence import closed_years
+
+        result["evidence_years"] = closed_years(book)
     if book.policy.documented_orders is not None:
         result["field_results"] = book.field_results
         result["field_collections"] = book.field_collections

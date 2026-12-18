@@ -14,7 +14,7 @@ The [financing data](../docs/data/iraq-credit.csv) contain two groups. The last 
 
 ## Bringing the same factory bids forward
 
-The [early schedule](../README.md#front-loading-the-transition) also changes the timing of other investment, the mix of goods and service bids and the import cover used for borrowing. Compare the [288 monthly foreign statements](../docs/data/iraq-early-fx-monthly.csv) with the matching [domestic statements](../docs/data/iraq-early-domestic-monthly.csv). The annual [investment timing tests](../docs/data/iraq-timing.csv) include changes to factory dates alone and to the credit trigger alone.
+The [early schedule](../INVESTMENT_PLAN.md#front-loading-the-transition) also changes the timing of other investment, the mix of goods and service bids and the import cover used for borrowing. Compare the [288 monthly foreign statements](../docs/data/iraq-early-fx-monthly.csv) with the matching [domestic statements](../docs/data/iraq-early-domestic-monthly.csv). The annual [investment timing tests](../docs/data/iraq-timing.csv) include changes to factory dates alone and to the credit trigger alone.
 
 The early schedule draws $72.43bn on the same $100bn line and pays $15.94bn in interest. At the end of 2031 it holds $28.08bn in foreign cash against $62.57bn of outstanding principal. Cash less principal is −$34.49bn. A larger bank balance can therefore accompany a larger net debt position. The [annual schedule](../docs/iraq-industrial-plan.md#earlier-schedule-in-the-accounts) tracks payments until the final cohort repays in 2040.
 

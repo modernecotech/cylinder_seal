@@ -59,6 +59,8 @@ class Policy:
     invoice_payroll: bool = False
     international: dict | None = None
     documented_orders: list | None = None
+    grid_projects: list | None = None
+    delivery_records: dict | None = None
     production_trials: dict | None = None
     gateway: dict | None = None
     handover: dict | None = None
@@ -327,6 +329,20 @@ class Policy:
             require(self.basket_first and self.prosperity and self.task_profile and self.monthly_iqd is None
                     and self.family_orders is not None and self.feedback, "handover requires a production basket")
             validate_handover(self.handover)
+        if self.grid_projects is not None:
+            from .delivery_evidence import grid_packages
+
+            require(self.gateway is not None, "grid packages require the gateway")
+            grid_packages(self.grid_projects)
+        if self.delivery_records is not None:
+            from .fieldwork import record
+
+            record(self.delivery_records, "deliveries sites")
+            require(self.grid_projects is not None and self.documented_orders is not None
+                    and self.service_push and self.production_trials
+                    and self.production_trials.keys() == {"ai", "robotics", "machines"}
+                    and all(isinstance(v, list) for v in self.delivery_records.values()),
+                    "incomplete national evidence registers")
         if self.documented_orders is not None:
             require(self.demand_led and self.international is None,
                     "use documented orders separately from hypothetical partnerships")
@@ -480,6 +496,8 @@ class Settlement:
             "choice": data.p["choice"] | {"sovereign_cap_m": data.p["bank_net_limit_m"]}
         }
         self.t = t = case["year"] - OPEN.year
+        if self.policy.delivery_records is not None:
+            d.p["national"] = d.p["national"] | {"documented_only": True}
         self.take_up = self.policy.take_up if case["year"] >= self.policy.take_up_from else 1
         if self.policy.gateway and self.policy.gateway.get("flexible_hours"):
             # Workers willing to adjust their offer use only last year's
@@ -677,7 +695,14 @@ class Settlement:
             self.resident_rate = prosperity.resident_share(self.policy.prosperity, self.years[-1][0])
         # Resume the planner only when this year's bids and service capacities
         # are known. It calls clear(), then commissions only paid investment.
-        self.years.append(next(self.stream))
+        try:
+            self.years.append(next(self.stream))
+        except InputShortfall as exc:
+            if self.policy.gateway:
+                from .delivery_evidence import closed_years
+
+                exc.closed_years = closed_years(self)
+            raise
         self.wallets = self.residents.close()
 
     def clear(self, plant, trade, flows, supplier):

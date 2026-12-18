@@ -193,11 +193,18 @@ class Gateway:
         for (product, due), amount in trade.queue.items():
             if due >= t:
                 self.opening[product] += amount
+        # A signed and input-reserved order can pay to train before the plant
+        # opens. It cannot create installed capacity or bypass course completion.
+        self.training_target = self.opening.copy()
+        for (product, year), lots in (trade.reservations or {}).items():
+            if year == 2026 + t + 1:
+                reserved = fsum(v for signed, *_, v in lots if signed < year - 1)
+                self.training_target[product] = max(self.opening[product], reserved)
         self.short = {}
         gaps = Counter()
         mentors = Counter()
         for k, name in self.branches.items():
-            self.short[k] = max(0, self.opening[k] * self.need_per_bn[name] - self.qualified[k])
+            self.short[k] = max(0, self.training_target[k] * self.need_per_bn[name] - self.qualified[k])
             gaps[name] += self.short[k]
             mentors[name] += self.qualified[k]
         seats = self.available["campuses"] * self.rule["places_per_campus"]
@@ -301,7 +308,7 @@ class Gateway:
         self.training = Counter()
         for k, name in self.branches.items():
             start = self.guided[k] * fill * funded
-            required = self.opening[k] * self.need_per_bn[name]
+            required = self.training_target[k] * self.need_per_bn[name]
             self.training[k] = start * self.rule["completion"]
             task = INDUSTRIES[name]["task"]
             self.skills.append(
