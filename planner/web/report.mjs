@@ -1,5 +1,5 @@
 // Render the independent comparison. The browser solver never loads this report.
-const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:6})
+const number=n=>n!==0&&Math.abs(n)<1e-5?n.toExponential(5):n.toLocaleString('en-US',{maximumFractionDigits:6})
 const month=({year,month})=>year+'-'+String(month).padStart(2,'0')
 const label=name=>'`'+name+'`'
 
@@ -40,7 +40,7 @@ export function comparison(report){
     for(const [k,v] of Object.entries(report.fields))
         lines.push('| '+[label(k),v.matched,number(v.largestDifference)].join(' | ')+' |')
     lines.push('','## National ledgers','',
-        'A blank Rust count means there is no corresponding ledger. The calendar checks each year independently against the pinned study. The first discrepancy can be a different number of records, a missing field, an ordering difference or a changed value. A dash indicates that no comparison was available or that there were no differences. The complete column check separately tests the full time series, including row order.',
+        'A blank Rust count means there is no corresponding ledger. The calendar checks each year independently against the pinned study. The first discrepancy can be a different number of records, a missing field, an ordering difference or a changed value. A dash indicates that no comparison was available or that there were no differences. The column check compares the full time series, including row order, for each available field when record counts agree. Missing fields still block release.',
         '','| Ledger | Study records | Rust records | Missing fields | Changed columns | Years matched | First discrepancy |','|---|---:|---:|---:|---:|---:|---|')
     for(const [k,r] of tables){
         const series=r.calendar

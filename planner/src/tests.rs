@@ -1934,3 +1934,23 @@ fn household_issue_and_optional_orders_are_distinct_postings() {
             < 1e-7
     );
 }
+
+#[test]
+fn programme_flows_and_closing_stocks_reconcile_separately() {
+    let (_, book) = country().replay(REFERENCE).unwrap();
+    assert_eq!(book.programme_annual.len(), 24);
+    for (i, y) in book.programme_annual.iter().enumerate() {
+        let ms = &book.months[i * 12..(i + 1) * 12];
+        let end = &ms[11];
+        assert_eq!(y.reserves, end.reserves_m);
+        assert_eq!(y.issue_stock_m, end.issue_stock_m);
+        let net = ms.iter().map(|m| m.issued_m - m.retired_m).sum::<f64>();
+        assert!((y.issue_stock_m - ms[0].issue_open_m - net).abs() < 1e-5);
+        assert!((y.covered - y.direct - y.cash).abs() < 1e-9);
+        assert!((y.guarantee_due_m - y.guarantee_paid_m - y.guarantee_gap_m).abs() < 1e-5);
+        assert!((y.cash_failed_people + y.access_unknown_people - y.population).abs() < 1e-5);
+        assert_eq!(y.first_gap_month.is_none(), y.worst_cash_group.is_none());
+    }
+    assert!((book.programme_annual[0].water - 48750.03433164834).abs() < 1e-6);
+    assert!((book.programme_annual[0].guarantee_iqd - 226248.64870759076).abs() < 1e-6);
+}

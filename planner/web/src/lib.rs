@@ -1,4 +1,6 @@
 #![recursion_limit = "256"]
+#[path = "../../src/annual.rs"]
+mod annual;
 #[path = "../../src/automation.rs"]
 pub mod automation;
 #[path = "../../src/residents.rs"]
@@ -144,7 +146,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 let (score, b) = c.replay(arg)?;
                 Ok(json!({
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
-                    "trade":b.trade,"gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
+                    "programme_annual":b.programme_annual,"trade":b.trade,"gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
                     "processors":b.processors,"processor_invoices":b.processor_invoices,
                     "equipment":b.equipment,"foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial,"households":b.households,"statements":b.statements,"programme_regions":b.programme_regions,"machine_tools":b.machine_tools,"domestic_bids":b.domestic_bids,"makers":b.makers,"maker_sites":b.maker_sites,"applications":b.applications,"firms":b.firms,"project_funding":b.project_funding,"supply":b.supply,"retirements":b.retirements, "regional_provision":b.regions,

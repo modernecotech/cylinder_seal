@@ -30,6 +30,14 @@ The reference contains 51 ledgers. Three match in full. These are the shared-hos
 
 A further 5,715 opening fields agree across housing and other construction, expenditure by category, prices, cultural activities, material exposures, processing plants, attainment and the foreign account. The full monthly comparison still finds 10,754 differences over 2027–2050.
 
+### How to read the annual accounts
+
+Use `programme_annual` to check programme payments, investment, water, services, household coverage and outstanding digital IQD. Its 24 rows each combine 12 monthly settlements. Add annual payments across years, but take balances from the end of the period. For example, the change in outstanding IQD is the year’s issuance less retirement. Construction water is already included in the machinery and grid meter.
+
+The programme statement currently implements 132 of the study’s 262 fields. It leaves the worst affected group blank in a year with no material cash gap. The archived study can assign that label on the basis of a tiny rounding difference. Local access remains unknown even in a year with every basic payment settled.
+
+The study and the Rust solver give different results for insurance and wages. In January 2030 the native model pays about $179.67m less in transition insurance and $1.38m less in private earnings. Other receipts and purchases also change. The combined household balance grows by $178.27m less than in the study. A personal income commitment cannot be inferred from either calculation.
+
 ### How do homes become available?
 
 The opening calculation uses the study’s census household size and an assumed shortfall of 2.3 million homes. Its inherited project scenario counts one million additional homes at opening and one million needing work. The split, unit costs and occupancy dates require a project register. Set `inherited_ready_m` and `inherited_unfinished_m` to zero to test complete overlap with existing stock.
@@ -184,7 +192,7 @@ node web/test-offline.mjs target/comparison
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 57 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 58 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 

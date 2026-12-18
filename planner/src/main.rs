@@ -1,3 +1,4 @@
+mod annual;
 mod automation;
 mod claims;
 mod construction;

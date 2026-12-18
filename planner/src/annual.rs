@@ -1,0 +1,416 @@
+//! Nationwide programme statements. Add flows over exactly twelve
+//! settlements and report closing balances once, including December arrears.
+use crate::engine::{Country, Ledger};
+use anyhow::{Result, ensure};
+use serde::Serialize;
+#[derive(Serialize)]
+pub struct Statement {
+    pub year: u32,
+    pub package: &'static str,
+    pub scenario: &'static str,
+    pub rights: &'static str,
+    pub ownership: f64,
+    pub first_gap_month: Option<u32>,
+    pub worst_cash_group: Option<&'static str>,
+    pub fx: f64,
+    pub exports: f64,
+    pub training: f64,
+    pub overlap: f64,
+    pub protection: f64,
+    pub fx_capital: f64,
+    pub sales_investment_m: f64,
+    pub sales_machinery_m: f64,
+    pub investment_m: f64,
+    pub issued_m: f64,
+    pub claim_issue_m: f64,
+    pub family_retired_m: f64,
+    pub family_issue_m: f64,
+    pub family_orders_m: f64,
+    pub public_retired_m: f64,
+    pub merchant_retired_m: f64,
+    pub tracked_wages_m: f64,
+    pub tracked_spent_m: f64,
+    pub savings_orders_m: f64,
+    pub retired_m: f64,
+    pub bank_loss: f64,
+    pub service_gap: f64,
+    pub financing: f64,
+    pub revenue: f64,
+    pub existing: f64,
+    pub service_paid_m: f64,
+    pub programme_tax_m: f64,
+    pub oil_receipts_m: f64,
+    pub crude_m: f64,
+    pub oil_cost_m: f64,
+    pub tax_m: f64,
+    pub unmet_service_m: f64,
+    pub unpaid_salary_m: f64,
+    pub unmet_essentials_m: f64,
+    pub experiences_m: f64,
+    pub voluntary_saving_m: f64,
+    pub enterprise_saving_m: f64,
+    pub contract: f64,
+    pub held: f64,
+    pub operating_reserve: f64,
+    pub draw: f64,
+    pub fund: f64,
+    pub renewal: f64,
+    pub public_renewal: f64,
+    pub renewal_due: f64,
+    pub lapsed: f64,
+    pub maintenance_deferred: f64,
+    pub unprovided: f64,
+    pub worker: f64,
+    pub unsubsidised: f64,
+    pub operating_gap: f64,
+    pub places: f64,
+    pub visitor_nights: f64,
+    pub cultural_visits: f64,
+    pub food_saved: f64,
+    pub discharge: f64,
+    pub solar: f64,
+    pub digital_exports_m: f64,
+    pub substitution_m: f64,
+    pub desal_mm3: f64,
+    pub brine_mm3: f64,
+    pub gas_gwh: f64,
+    pub active_capital_m: f64,
+    pub population: f64,
+    pub children: f64,
+    pub working_age: f64,
+    pub older: f64,
+    pub households_m: f64,
+    pub household_size: f64,
+    pub income: f64,
+    pub bank_cash: f64,
+    pub debt: f64,
+    pub reserves: f64,
+    pub arrears: f64,
+    pub additional_grid_m: f64,
+    pub grid_debt_m: f64,
+    pub public_debt_total_m: f64,
+    pub workshop_sales_m: f64,
+    pub workshop_jobs: f64,
+    pub project_overdue_m: f64,
+    pub committed: f64,
+    pub dividend: f64,
+    pub capital_per_person: f64,
+    pub water: f64,
+    pub water_short: f64,
+    pub unserved_gwh: f64,
+    pub load: f64,
+    pub reliability: f64,
+    pub peak_short_gwh: f64,
+    pub peak_water_short_mm3: f64,
+    pub equipment_local: f64,
+    pub equipment_price: f64,
+    pub equipment_saving_m: f64,
+    pub equipment_renewal_m: f64,
+    pub equipment_idle: f64,
+    pub equipment_rival: f64,
+    pub payroll_m: f64,
+    pub salary_arrears_m: f64,
+    pub guarantee_due_m: f64,
+    pub guarantee_paid_m: f64,
+    pub guarantee_catchup_m: f64,
+    pub family_iqd: f64,
+    pub real_family_iqd: f64,
+    pub tracked_saved_m: f64,
+    pub outside_stock_m: f64,
+    pub retail_index: f64,
+    pub inflation: f64,
+    pub real_credit_iqd: f64,
+    pub savings_spent_m: f64,
+    pub issue_stock_m: f64,
+    pub guarantee_gap_m: f64,
+    pub living_gap_m: f64,
+    pub guarantee_iqd: f64,
+    pub required_iqd: f64,
+    pub choice_iqd: f64,
+    pub direct: f64,
+    pub cash: f64,
+    pub covered: f64,
+    pub cash_failed_people: f64,
+    pub cash_failed_households: f64,
+    pub access_unknown_people: f64,
+    pub access_unknown_households: f64,
+    pub worst_gap_iqd: f64,
+    pub oil_due_m: f64,
+    pub support_paid_m: f64,
+}
+pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
+    ensure!(b.programme_annual.is_empty(), "duplicate annual settlement");
+    for (t, y) in b.years.iter().enumerate() {
+        let year = y.year;
+        let p = &b.provision[12 * t];
+        let ms = &b.months[12 * t..12 * (t + 1)];
+        let ts = &b.treasury[12 * t..12 * (t + 1)];
+        let us = &b.utilities[12 * t..12 * (t + 1)];
+        // A policy can make a reporting label empty. Only count the
+        // statements actually issued this year and verify the full population.
+        let hs = &b.households[b.households.partition_point(|r| r.year < year)
+            ..b.households.partition_point(|r| r.year <= year)];
+        let statements = &b.statements[b.statements.partition_point(|r| r.year < year)
+            ..b.statements.partition_point(|r| r.year <= year)];
+        ensure!(
+            !hs.is_empty()
+                && (hs.iter().map(|r| r.people).sum::<f64>() - p.people).abs() < 1e-5
+                && statements.len() == 12 * hs.len()
+                && statements
+                    .chunks_exact(hs.len())
+                    .enumerate()
+                    .all(|(m, rows)| rows.iter().all(|r| r.month == m as u32 + 1)
+                        && (rows.iter().map(|r| r.people).sum::<f64>() - p.people).abs() < 1e-5),
+            "incomplete household book {year}"
+        );
+        let fs: Vec<_> = b.firms.iter().filter(|r| r.year == year).collect();
+        let projects = &b.project_funding[t];
+        let equipment = &b.equipment[t];
+        let people = p.people;
+        let size = y.residents_m / p.households_m;
+        let last = &ms[11];
+        let fiscal = &ts[11];
+        let scale = ms[0].rate / (12. * y.residents_m);
+        let rate = ms[0].rate * 1e6;
+        let due = statements
+            .iter()
+            .map(|r| r.required_iqd * r.people)
+            .sum::<f64>()
+            / rate;
+        let paid = ms.iter().map(|r| r.current_issue_m).sum::<f64>();
+        let direct = ms.iter().map(|r| r.direct_service_m).sum::<f64>();
+        let gap = statements
+            .iter()
+            .map(|r| r.no_earnings_gap_iqd * r.people)
+            .sum::<f64>()
+            / rate;
+        let total = due + direct;
+        let failed = hs
+            .iter()
+            .filter(|h| h.months_short > 0)
+            .map(|h| h.people)
+            .sum::<f64>();
+        let worst = hs
+            .iter()
+            .filter(|h| h.people > 0.)
+            .reduce(|a, z| {
+                if z.zero_earnings_gap_iqd_month > a.zero_earnings_gap_iqd_month {
+                    z
+                } else {
+                    a
+                }
+            })
+            .unwrap();
+        let load = us
+            .iter()
+            .map(|u| {
+                u.initial_load_gwh
+                    + u.task_surplus_gwh
+                    + u.build_surplus_gwh
+                    + u.shop_surplus_gwh
+                    + u.care_grid_gwh
+            })
+            .sum::<f64>();
+        let unserved = us.iter().map(|u| u.unserved_gwh).sum::<f64>();
+        let first_gap_month = statements
+            .chunks_exact(hs.len())
+            .position(|chunk| {
+                chunk
+                    .iter()
+                    .map(|r| r.no_earnings_gap_iqd * r.people)
+                    .sum::<f64>()
+                    / rate
+                    > 1e-7
+            })
+            .map(|i| i as u32 + 1);
+        ensure!(
+            total > 0. && (due - paid - gap).abs() < 1e-6 + 1e-10 * due,
+            "unbalanced annual order {year}"
+        );
+        let row = Statement {
+            year,
+            package: "integrated",
+            scenario: "reference",
+            ownership: 1.,
+            rights: "limited",
+            first_gap_month,
+            // Do not name a group on a rounding residual when every claim cleared.
+            worst_cash_group: first_gap_month.map(|_| worst.group),
+            fx: ms.iter().map(|r| r.imports_m).sum::<f64>(),
+            exports: ms.iter().map(|r| r.exports_m).sum::<f64>(),
+            training: ms.iter().map(|r| r.programme_training_m).sum::<f64>(),
+            overlap: ms.iter().map(|r| r.programme_overlap_m).sum::<f64>(),
+            protection: ms.iter().map(|r| r.programme_protection_m).sum::<f64>(),
+            fx_capital: ms.iter().map(|r| r.programme_machinery_m).sum::<f64>(),
+            sales_investment_m: ms.iter().map(|r| r.sales_investment_m).sum::<f64>(),
+            sales_machinery_m: ms.iter().map(|r| r.sales_machinery_m).sum::<f64>(),
+            investment_m: ms.iter().map(|r| r.investment_m).sum::<f64>(),
+            issued_m: ms.iter().map(|r| r.issued_m).sum::<f64>(),
+            claim_issue_m: ms.iter().map(|r| r.claim_issue_m).sum::<f64>(),
+            family_retired_m: ms.iter().map(|r| r.family_retired_m).sum::<f64>(),
+            family_issue_m: ms.iter().map(|r| r.family_issue_m).sum::<f64>(),
+            family_orders_m: ms.iter().map(|r| r.family_orders_m).sum::<f64>(),
+            public_retired_m: ms.iter().map(|r| r.public_retired_m).sum::<f64>(),
+            merchant_retired_m: ms.iter().map(|r| r.merchant_retired_m).sum::<f64>(),
+            tracked_wages_m: ms.iter().map(|r| r.tracked_wages_m).sum::<f64>(),
+            tracked_spent_m: ms.iter().map(|r| r.tracked_spent_m).sum::<f64>(),
+            savings_orders_m: ms.iter().map(|r| r.savings_orders_m).sum::<f64>(),
+            retired_m: ms.iter().map(|r| r.retired_m).sum::<f64>(),
+            bank_loss: ts.iter().map(|r| r.bank_loss_m).sum::<f64>(),
+            service_gap: ts.iter().map(|r| r.service_gap_m).sum::<f64>(),
+            financing: ts.iter().map(|r| r.financing_m).sum::<f64>(),
+            revenue: ts.iter().map(|r| r.revenue_m).sum::<f64>(),
+            existing: ts.iter().map(|r| r.obligations_m).sum::<f64>(),
+            service_paid_m: ts.iter().map(|r| r.services_m).sum::<f64>(),
+            programme_tax_m: fs.iter().map(|r| r.tax).sum::<f64>(),
+            oil_receipts_m: ts.iter().map(|r| r.oil_m).sum::<f64>(),
+            crude_m: ts.iter().map(|r| r.crude_m).sum::<f64>(),
+            oil_cost_m: ts.iter().map(|r| r.oil_cost_m).sum::<f64>(),
+            tax_m: ts.iter().map(|r| r.tax_m).sum::<f64>(),
+            unmet_service_m: ts.iter().map(|r| r.service_gap_m).sum::<f64>(),
+            unpaid_salary_m: ts.iter().map(|r| r.salary_gap_m).sum::<f64>(),
+            unmet_essentials_m: hs.iter().map(|r| r.unmet_essentials_m).sum::<f64>(),
+            experiences_m: hs.iter().map(|r| r.experiences_m).sum::<f64>(),
+            voluntary_saving_m: hs.iter().map(|r| r.voluntary_saving_m).sum::<f64>(),
+            enterprise_saving_m: hs.iter().map(|r| r.enterprise_saving_m).sum::<f64>(),
+            contract: fs.iter().map(|r| r.contract).sum::<f64>(),
+            held: fs.iter().map(|r| r.held).sum::<f64>(),
+            operating_reserve: fs.iter().map(|r| r.closing_reserve).sum::<f64>(),
+            draw: fs.iter().map(|r| r.draw).sum::<f64>(),
+            fund: fs.iter().map(|r| r.closing_fund).sum::<f64>(),
+            renewal: fs.iter().map(|r| r.renewal_paid).sum::<f64>(),
+            public_renewal: fs.iter().map(|r| r.public_renewal).sum::<f64>(),
+            renewal_due: fs.iter().map(|r| r.renewal_due).sum::<f64>(),
+            lapsed: fs.iter().map(|r| r.lapsed).sum::<f64>(),
+            maintenance_deferred: fs.iter().map(|r| r.deferred_upkeep).sum::<f64>(),
+            unprovided: fs.iter().map(|r| r.unprovided).sum::<f64>(),
+            worker: fs.iter().map(|r| r.worker).sum::<f64>(),
+            unsubsidised: fs.iter().map(|r| r.unsubsidised).sum::<f64>(),
+            operating_gap: fs.iter().map(|r| r.operating_gap).sum::<f64>(),
+            places: fs.iter().map(|r| r.places).sum::<f64>(),
+            visitor_nights: fs.iter().map(|r| r.visitor_nights).sum::<f64>(),
+            cultural_visits: fs.iter().map(|r| r.cultural_visits).sum::<f64>(),
+            food_saved: fs.iter().map(|r| r.food_saved_t).sum::<f64>(),
+            discharge: fs.iter().map(|r| r.discharge).sum::<f64>(),
+            solar: fs.iter().map(|r| r.solar).sum::<f64>(),
+            digital_exports_m: fs.iter().map(|r| r.digital_exports).sum::<f64>(),
+            substitution_m: fs.iter().map(|r| r.substitution).sum::<f64>(),
+            desal_mm3: fs.iter().map(|r| r.desal).sum::<f64>(),
+            brine_mm3: fs.iter().map(|r| r.brine).sum::<f64>(),
+            gas_gwh: fs.iter().map(|r| r.gas).sum::<f64>(),
+            active_capital_m: fs.iter().map(|r| r.capital_stock_m).sum::<f64>(),
+            population: people,
+            children: p.children,
+            working_age: p.working_age,
+            older: p.older,
+            households_m: p.households_m,
+            household_size: size,
+            income: hs.iter().map(|r| r.received_m).sum::<f64>() / y.residents_m,
+            bank_cash: fiscal.bank_cash_m,
+            debt: fiscal.debt_m,
+            reserves: last.reserves_m,
+            arrears: fiscal.arrears_m,
+            additional_grid_m: projects.infra_capital_m,
+            grid_debt_m: projects.infra_closing_m,
+            public_debt_total_m: fiscal.debt_m + projects.infra_closing_m,
+            workshop_sales_m: projects.sales_m,
+            workshop_jobs: projects.service_jobs,
+            project_overdue_m: projects.overdue_m,
+            committed: ms.iter().map(|m| m.programme_capital_m).sum(),
+            dividend: ms
+                .iter()
+                .map(|m| m.programme_dividend_m + m.resident_distribution_m)
+                .sum(),
+            capital_per_person: fs.iter().map(|r| r.capital_stock_m).sum::<f64>() / y.residents_m,
+            // task_water_mm3 already includes construction after the station meter.
+            water: us
+                .iter()
+                .map(|u| {
+                    u.municipal_need_mm3
+                        + u.process_need_mm3
+                        + u.farm_need_mm3
+                        + u.task_water_mm3
+                        + u.shop_mm3
+                })
+                .sum(),
+            water_short: us
+                .iter()
+                .map(|u| {
+                    u.municipal_short_mm3
+                        + u.process_short_mm3
+                        + (u.farm_need_mm3 - u.farm_mm3).max(0.)
+                })
+                .sum(),
+            unserved_gwh: unserved,
+            load,
+            reliability: if load > 0. { 1. - unserved / load } else { 1. },
+            peak_short_gwh: us.iter().map(|u| u.unserved_gwh).fold(0., f64::max),
+            peak_water_short_mm3: us
+                .iter()
+                .map(|u| {
+                    u.municipal_short_mm3
+                        + u.process_short_mm3
+                        + (u.farm_need_mm3 - u.farm_mm3).max(0.)
+                })
+                .fold(0., f64::max),
+            equipment_local: equipment.domestic,
+            equipment_price: equipment.price_usd,
+            equipment_saving_m: equipment.saved_m,
+            equipment_renewal_m: equipment.renewal_m,
+            equipment_idle: equipment.idle_slots,
+            equipment_rival: equipment.rival_usd,
+            payroll_m: ms
+                .iter()
+                .zip(ts)
+                .map(|(m, r)| m.private_earnings_m + r.salary_m)
+                .sum(),
+            salary_arrears_m: fiscal.salary_arrears_m,
+            guarantee_due_m: due,
+            guarantee_paid_m: paid,
+            guarantee_catchup_m: ms.iter().map(|m| m.claim_issue_m).sum(),
+            family_iqd: ms.iter().map(|m| m.family_issue_m).sum::<f64>() * scale,
+            real_family_iqd: ms
+                .iter()
+                .map(|m| m.family_issue_m / m.retail_price)
+                .sum::<f64>()
+                * scale,
+            tracked_saved_m: last.tracked_saved_m,
+            outside_stock_m: last.issue_stock_m - last.tracked_saved_m,
+            retail_index: last.next_price,
+            inflation: last.next_price / ms[0].retail_price - 1.,
+            real_credit_iqd: ms
+                .iter()
+                .map(|m| m.current_issue_m / m.retail_price)
+                .sum::<f64>()
+                * scale,
+            savings_spent_m: statements
+                .iter()
+                .map(|s| s.savings_spent_iqd * s.people)
+                .sum::<f64>()
+                / rate,
+            issue_stock_m: last.issue_stock_m,
+            guarantee_gap_m: gap,
+            living_gap_m: gap,
+            guarantee_iqd: paid * scale,
+            required_iqd: due * scale,
+            choice_iqd: c.grid.economy.choice_iqd,
+            direct: direct / total,
+            cash: paid / total,
+            covered: ((direct + paid) / total).min(1.),
+            cash_failed_people: failed,
+            cash_failed_households: failed / size,
+            access_unknown_people: (people - failed).max(0.),
+            access_unknown_households: (people - failed).max(0.) / size,
+            worst_gap_iqd: worst.zero_earnings_gap_iqd_month,
+            oil_due_m: fiscal.oil_due_m,
+            support_paid_m: ts.iter().map(|r| r.pensions_m + r.transfers_m).sum(),
+        };
+        ensure!(
+            (row.issue_stock_m - ms[0].issue_open_m - row.issued_m + row.retired_m).abs()
+                < 1e-6 + 1e-10 * row.issued_m,
+            "annual stock and flow mismatch {year}"
+        );
+        b.programme_annual.push(row);
+    }
+    Ok(())
+}

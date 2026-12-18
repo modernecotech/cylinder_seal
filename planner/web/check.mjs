@@ -20,6 +20,7 @@ const base = solver.replay(id)
 assert.deepEqual(base.score,solver.score(id))
 assert.equal(base.monthly.length,288)
 assert.equal(base.trade.length,25*72)
+assert.equal(base.programme_annual.length,24)
 assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.necessities.length,2304)
@@ -282,6 +283,13 @@ for(const [name,expected] of Object.entries(inventory)){
         }
     }
     assert.deepEqual(Object.keys(digests[name]),expected.fields)
+    if(rows?.length===expected.rows && coverage[name].missingFields.length) {
+        // Report mismatches in implemented fields too. This table still
+        // counts as incomplete until every required field is available.
+        const present=expected.fields.filter(k=>keys.has(k))
+        const actual=fingerprints(rows,present)
+        coverage[name].changedColumns=present.filter(k=>actual[k]!==digests[name][k])
+    }
     if(rows?.length===expected.rows && !coverage[name].missingFields.length) {
         const actual=fingerprints(rows,expected.fields)
         const failed=expected.fields.filter(k=>actual[k]!==digests[name][k])

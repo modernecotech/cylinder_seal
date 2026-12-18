@@ -842,6 +842,7 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub programme_annual: Vec<crate::annual::Statement>,
     pub trade: Vec<crate::trade::ProductAccount>,
     pub households: Vec<crate::wallets::Annual>,
     pub statements: Vec<crate::wallets::Statement>,
@@ -1001,6 +1002,7 @@ impl Country {
         crate::participation::audit(&book)?;
         crate::equipment::audit(&book, &self.inputs.services.equipment)?;
         crate::settlement::audit(&book)?;
+        crate::annual::close(self, &mut book)?;
         crate::trade::post(&self.inputs, &self.grid.economy, &mut book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))
