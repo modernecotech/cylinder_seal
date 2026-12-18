@@ -22,6 +22,14 @@ if(!el('learning-year').textContent.includes('0.992')||el('materials-account').c
 if(el('shared-networks').rows.length!==7||el('courses').children.length!==7||el('skill-bills').children.length!==6||!el('training-year').textContent.includes('72 product accounts'))throw Error('skills and network coverage')
 if(el('commercial-partners').rows.length!==11||!el('commercial-year').textContent.includes('2050')||el('commercial-cost').children.length!==5||el('commercial-sales').children.length!==5)throw Error('partner accounts')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
+if(el('workshops').rows.length!==6||!el('enterprise-year').textContent.includes('6 venture proposals'))throw Error('industrial lines')
+el('ventures').value='39'
+el('procurement').value='assembly'
+el('ventures').dispatchEvent(new Event('change',{bubbles:true}))
+el('settings').requestSubmit()
+if(!el('training-year').textContent.includes('105 product accounts')||!el('enterprise-year').textContent.includes('39 venture proposals')||result.grid.economy.machines.procurement!=='assembly')throw Error('industry options')
+el('reset').click()
+if(el('ventures').value!=='6'||el('procurement').value!=='managed')throw Error('reset industry')
 el('price').value='1.3'
 el('settings').requestSubmit()
 if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')

@@ -52,6 +52,10 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <label>Import price factor<input type="number" min="0" step="any" id="price" required></label>
 <button>Recalculate</button>
 </form>
+<div class="bar" id="industrial-options">
+<label>Equipment strategy<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
+<label>New ventures<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
+</div>
 <details><summary>All national inputs and service assumptions</summary>
 <p>These settings apply at the start of the run. The two factors above override their matching JSON fields. The selected economic test runs last.</p>
 <textarea id="grid" aria-label="Simulation settings"></textarea>
@@ -117,6 +121,15 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="common-note"></p>
 <div id="common-totals"></div>
 </section></div>
+<div class="account-pair">
+<section><h2>Can Iraqi workshops supply the next round of equipment?</h2>
+<p id="workshop-year"></p>
+<div class="wrap"><table><thead><tr><th>Line</th><th>Area</th><th>Orders</th><th>Delivered</th><th>Using Iraqi tools</th><th>New capital</th><th>Power, GWh</th></tr></thead><tbody id="workshops"></tbody></table></div>
+<small>Values in billions of 2024 USD, except power. Output made on Iraqi tools is part of deliveries. New capital must be commissioned before it can supply future orders.</small>
+</section>
+<section><h2>How do local orders support new businesses?</h2>
+<p id="enterprise-year"></p><div id="enterprise-orders"></div>
+<small>These are allocations inside the national accounts. A repeat payment is part of the venture’s sales. Buyer demand and site readiness still need field evidence.</small></section></div>
 <div class="account-pair">
 <section><h2>Who visits Iraq?</h2>
 <p id="trip-summary"></p>
@@ -260,6 +273,21 @@ function draw(){
         line('Paid to foreign partners',aggregate(agreements,'partnership_foreign_m')/1000,'bn USD')+
         line('Total programme',aggregate(agreements,'partnership_m')/1000,'bn USD')+
         line('December import and debt cover',agreements.at(-1).partnership_floor_m/1000,'bn USD')
+    const tools=result.machine_tools.filter(r=>r.year===year)
+    const offers=result.makers.filter(r=>r.year===year)
+    const bids=result.domestic_bids.filter(r=>r.year===year)
+    el('workshop-year').textContent=year+' · '+tools.length+' equipment lines · '+fmt(aggregate(tools,'water_mm3'),3)+' million m³ of water'
+    el('workshops').replaceChildren(...tools.map(t=>{
+        const row=document.createElement('tr')
+        for(const val of [t.line,t.area,t.requested_bn,t.delivered_bn,t.made_on_iraqi_tools_bn,t.capital_bn,t.power_gwh])
+            row.insertCell().textContent=typeof val==='number'?fmt(val,3):val
+        return row
+    }))
+    el('enterprise-year').textContent=year+' · '+bids.length+' supplier lines and '+offers.length+' venture proposals'
+    el('enterprise-orders').innerHTML=dollars('Domestic supplier orders',aggregate(bids,'requested_bn'))+
+        dollars('Supplier deliveries',aggregate(bids,'filled_bn'))+dollars('FX saved on supplies',aggregate(bids,'saved_fx_bn'))+
+        dollars('Venture investment',aggregate(offers,'investment_bn'))+dollars('Venture sales',aggregate(offers,'sold_bn'))+
+        dollars('Venture net FX',aggregate(offers,'net_bn'))
     const branches=result.gateway_lines.filter(r=>r.year===year)
     const skills=result.gateway_skills.filter(r=>r.year===year)
     const works=result.gateway_works.filter(r=>r.year===year)
@@ -466,6 +494,7 @@ function solve(){
         const g=JSON.parse(el('grid').value)
         g.economy.new_orders_factor=Number(el('demand').value)
         g.economy.imported_price=Number(el('price').value)
+        syncIndustry(g)
         solver.open(g)
         const {grid}=solver.shock(+el('test').value)
         result={...solver.replay(Number(el('plan').value)),grid}
@@ -478,6 +507,18 @@ function show(){
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
     el('output').hidden=false
     draw()
+}
+function syncIndustry(g){
+    el('procurement').value=g.economy?.machines?.procurement??'managed'
+    el('ventures').value=g.economy?.all_ventures?'39':'6'
+}
+el('industrial-options').onchange=()=>{
+    try{
+        const g=JSON.parse(el('grid').value)
+        g.economy.machines={...g.economy.machines,procurement:el('procurement').value}
+        g.economy.all_ventures=el('ventures').value==='39'
+        el('grid').value=JSON.stringify(g,null,2)
+    }catch{el('status').textContent='Correct the national input settings before changing industry options.'}
 }
 function reset(){
     el('test').value=0;el('grid').value=JSON.stringify(data.grid,null,2)
@@ -578,7 +619,7 @@ function save(data,name){
 }
 el('download').onclick=()=>save(result,'iraq-'+result?.score.id)
 el('save-search').onclick=()=>save(comparison,'iraq-policy-search')
-for(const id of ['settings','grid'])el(id).addEventListener('input',()=>{
+for(const id of ['settings','grid','industrial-options'])el(id).addEventListener('input',()=>{
     el('download').disabled=true
     el('status').textContent='Assumptions changed. Recalculate to update these results.'
     clearSearch('Settings changed. Recalculate to apply them.')
