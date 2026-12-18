@@ -11,6 +11,14 @@ const report=JSON.parse(readFileSync(new URL('../target/native-check.json',impor
 const test=`
 try{
 const first=result.years.at(-1).household_bn
+const products=el('product-offer')
+if(products.length!==72 || el('food-relief').children.length!==3 || !el('food-example').textContent.includes('7.5'))throw Error('consumer processing and trade')
+products.value='Logistics & distribution'
+products.dispatchEvent(new Event('change'))
+if(el('buyer-offers').children.length!==2 || el('product-receipts').children.length!==5)throw Error('specific contracts')
+products.selectedIndex=0
+products.dispatchEvent(new Event('change'))
+if(el('buyer-offers').children.length!==4 || !el('market-comparison').textContent.includes('2050'))throw Error('export bids')
 if(el('download').disabled||!el('download').getClientRects().length)throw Error('save control not accessible')
 el('price').dispatchEvent(new Event('input',{bubbles:true}))
 if(!el('download').disabled)throw Error('can export stale assumptions')

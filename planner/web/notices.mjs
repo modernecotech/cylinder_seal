@@ -1,9 +1,10 @@
-// Build-time licence inventory for a desktop release, including build dependencies.
+// Build-time licence inventory for desktop and browser releases, including build dependencies.
 import {execFileSync} from 'node:child_process'
 import {readdirSync,readFileSync} from 'node:fs'
 import {dirname,join} from 'node:path'
-const host=execFileSync('rustc',['-vV'],{encoding:'utf8'}).match(/^host: (.+)$/m)[1]
-const metadata=JSON.parse(execFileSync('cargo',['metadata','--format-version','1','--locked','--offline','--filter-platform',host],{maxBuffer:64*1024*1024}))
+const web=process.argv[2]==='--web'
+const host=web?'wasm32-unknown-unknown':execFileSync('rustc',['-vV'],{encoding:'utf8'}).match(/^host: (.+)$/m)[1]
+const metadata=JSON.parse(execFileSync('cargo',['metadata','--format-version','1','--locked','--offline','--filter-platform',host,...(web?['--manifest-path','web/Cargo.toml']:[])],{maxBuffer:64*1024*1024}))
 console.log('Cylinder Seal • Iraq offline national planner')
 console.log('geoBoundaries and Wikimedia Commons, IRQ-ADM1-90741666, CC0 1.0')
 console.log('https://www.geoboundaries.org/api/current/gbOpen/IRQ/ADM1/')

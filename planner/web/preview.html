@@ -38,7 +38,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 #dispatch-chart{display:grid;gap:5px;grid-template-columns:repeat(12,minmax(0,1fr));margin:18px 0 8px}
 .load-month{font-size:12px;text-align:center}.load-bars{height:103px;display:flex;flex-direction:column;justify-content:flex-end}
 .load-bars i{display:block}#dispatch-text{margin-top:15px}
-#comparison{margin:18px 0}progress{width:100%;accent-color:#08756e}#save-search{margin-top:12px}
+#product-offer{width:100%;max-width:36rem}#product-bids{margin:0 0 20px}#market-comparison{margin-top:12px}#comparison{margin:18px 0}progress{width:100%;accent-color:#08756e}#save-search{margin-top:12px}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
 <main>
@@ -92,6 +92,12 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
 <div class="machines" id="task-chart"></div>
 <p class="time-note" id="work-note"></p>
+<details>
+<summary>How much does automation take off a family’s food bill?</summary>
+<p id="food-example"></p>
+<div class="account-pair"><div id="food-investment"></div><div id="food-relief"></div></div>
+<small>Annual national totals in billions of 2024 USD. Only completed processing on ordinary purchases earns the discount. The common order remains separate. A machine enters service the year after purchase and runs for ten years. The model buys no new food machines in its final year.</small>
+</details>
 </section>
 <div class="account-pair">
 <section>
@@ -190,6 +196,13 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </section></div>
 <section aria-labelledby="commercial-heading">
 <h2 id="commercial-heading">What did overseas buyers pay?</h2>
+<details id="product-bids">
+<summary>Follow a product from a competing offer to collected sales</summary>
+<label>Product or service<select id="product-offer"></select></label>
+<p id="market-comparison"></p>
+<div class="account-pair"><div id="buyer-offers"></div><div id="product-receipts"></div></div>
+<small>Annual amounts in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
+</details>
 <p id="commercial-year"></p>
 <div class="account-pair">
 <div id="commercial-sales"></div>
@@ -229,6 +242,22 @@ options('test',data.cases)
 options('area',data.areas.map(a=>a.id))
 const charts=[['exports_bn','Non-crude receipts','#187f78'],['imports_bn','Imports','#bc611a'],['draw_bn','Borrowing','#444475']]
 el('legend').innerHTML=charts.map(([,name,c])=>'<span><i class="swatch" style="background:'+c+'"></i>'+name+'</span>').join('')
+function productBid(){
+    const year=Number(el('year').value)
+    const r=result.trade.find(row=>row.year===year&&row.product===el('product-offer').value)
+    const amount=(title,key)=>'<div class="money"><span>'+title+'</span><strong>$'+fmt(r[key],4)+'bn</strong></div>'
+    const ratio=r.commissioning_ratio
+    const quoted=Number.isFinite(ratio)
+    const comparison=quoted ? 'The Iraqi bid for '+(r.due_year??'opening')+' is '+fmt(100*ratio,1)+'% of the competing price. '+(ratio>1?'The higher quote rules out expansion this year.':'Expansion still requires orders and finance.') : 'This line has no comparable commissioning quote.'
+    el('market-comparison').textContent=year+' · '+comparison
+    el('buyer-offers').innerHTML=quoted?
+        amount('Contested budget','contested_bn')+amount('Budget reached','reached_bn')+
+        amount('Bids submitted','bids_bn')+amount('Bids won','won_bn') :
+        amount('Orders','demand_bn')+amount('Available output','capacity_bn')
+    el('product-receipts').innerHTML=amount('New investment','investment_bn')+amount('Delivered','delivered_bn')+
+        amount('Collected','sold_bn')+amount('Of which repeats','repeat_bn')+amount('Net FX','net_bn')
+}
+el('product-offer').onchange=productBid
 function draw(){
     const year=Number(el('year').value)
     el('selected').textContent=year
@@ -241,6 +270,10 @@ function draw(){
     const line=(k,n,unit)=>'<div class="money"><span>'+k+'</span><strong>'+fmt(n,2)+' '+unit+'</strong></div>'
     const dinars=(k,millions)=>line(k,millions*mm[0].rate/1e6,'tn')
     const dollars=(k,billions)=>line(k,billions,'bn')
+    el('food-investment').innerHTML=dollars('New equipment purchases',y.food_tools_bn)+dollars('Food orders',y.food_orders_bn)+dollars('Processed',y.automated_bn)
+    el('food-relief').innerHTML=dollars('Processing gain',y.food_cost_gain_bn)+dollars('Family discounts',y.food_rebate_bn)+dollars('Remaining gain',y.food_cost_gain_bn-y.food_rebate_bn)
+    el('food-example').textContent=year+' · '+(y.automated_bn>0?'The assumed cost saving gives households $'+(y.food_rebate_bn/y.automated_bn*100).toFixed(2)+' back per $100 of eligible processed food.':'No orders earned the processing discount this year.')
+    productBid()
     const common=result.resident_provision.filter(p=>p.year===year)
     const dec=common.at(-1)
     const routes=result.visitor_routes.filter(r=>r.year===year)
@@ -505,6 +538,10 @@ function show(){
     el('download').disabled=false
     if(!el('ledger').length)options('ledger',Object.keys(result).filter(k=>Array.isArray(result[k])).map(k=>k.replaceAll('_',' ')))
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
+    const products=el('product-offer')
+    const retained=products.value
+    products.replaceChildren(...result.trade.filter(r=>r.year===2027).map(r=>new Option(r.product,r.product)))
+    if([...products.options].some(o=>o.value===retained))products.value=retained
     el('output').hidden=false
     draw()
 }

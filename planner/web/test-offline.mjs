@@ -4,12 +4,13 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 
 const require=createRequire(new URL('../target/browser-tests/package.json',import.meta.url))
 const {chromium}=require('playwright-core')
 const directory=process.argv[2]
 assert(directory,'Pass the output directory of cylinder-plan search')
-const preview=new URL('../target/native-preview.html',import.meta.url)
+const preview=process.argv[3]?pathToFileURL(process.argv[3]):new URL('../target/native-preview.html',import.meta.url)
 const browser=await chromium.launch({
     executablePath:process.env.CHROME??'/usr/bin/google-chrome',
     chromiumSandbox:true,

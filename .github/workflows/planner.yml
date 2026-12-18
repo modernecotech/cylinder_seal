@@ -10,6 +10,8 @@ permissions:
   contents: read
 jobs:
   national-planner:
+    outputs:
+      ready: ${{ steps.contract.outputs.ready }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -62,3 +64,29 @@ jobs:
           name: cylinder-plan-linux-x86_64
           path: ${{ runner.temp }}/cylinder-plan-linux-x86_64.tar.gz
           if-no-files-found: error
+      - name: Test the release page without network access
+        if: steps.contract.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          node web/pages.mjs "$RUNNER_TEMP/planner-pages"
+          npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
+          node web/test-offline.mjs target/comparison "$RUNNER_TEMP/planner-pages/index.html"
+      - name: Upload only the checked page and dependency notices
+        if: steps.contract.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/planner-pages
+  publish-planner:
+    needs: national-planner
+    if: needs.national-planner.outputs.ready == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    concurrency: cylinder-seal-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the verified national planner
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
