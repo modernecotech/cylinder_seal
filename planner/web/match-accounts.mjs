@@ -38,7 +38,10 @@ try{
         const file=name==='years'?'economic_path':name
         const csv=rows(await readFile(join(directory,file+'.csv'),'utf8'))
         const keys=csv.next().value
-        assert.deepEqual([...keys].sort(),Object.keys(entries[0]).sort(),name)
+        if(entries.length===0){
+            assert.equal(name,'claims')
+            assert.deepEqual(keys,['year','month','due','group','kind','created_m','paid_m'])
+        }else assert.deepEqual([...keys].sort(),Object.keys(entries[0]).sort(),name)
         let i=0
         for(const row of csv){
             const entry=entries[i++]

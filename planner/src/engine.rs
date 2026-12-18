@@ -36,6 +36,16 @@ pub struct Line {
 }
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Year {
+    pub experiences_bn: f64,
+    pub adequate_homes_stock: f64,
+    pub retired_homes: f64,
+    pub finishing_bn: f64,
+    pub housing_paid_bn: f64,
+    pub programmes_bn: f64,
+    pub plant_paid_bn: f64,
+    pub local_input_saving_bn: f64,
+    pub tooling_bn: f64,
+    pub annual_building_works_bn: f64,
     pub pathway: u32,
     pub year: u32,
     pub residents_m: f64,
@@ -155,6 +165,11 @@ pub struct Year {
 
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Month {
+    pub processor_pending_m: f64,
+    pub processor_asset_parts_m: f64,
+    pub processor_export_parts_m: f64,
+    pub local_export_saving_m: f64,
+    pub local_capital_saving_m: f64,
     pub pathway: u32,
     pub year: u32,
     pub month: u32,
@@ -748,6 +763,27 @@ pub struct Finance {
 }
 #[derive(Serialize)]
 pub struct Works {
+    pub population_case: &'static str,
+    pub package: &'static str,
+    pub currency: &'static str,
+    pub id: String,
+    pub asset: String,
+    pub unit: String,
+    pub price_usd: f64,
+    pub starts: f64,
+    pub due_year: u32,
+    pub ready: f64,
+    pub cumulative: f64,
+    pub operational: f64,
+    pub investment_bn: f64,
+    pub civil_bn: f64,
+    pub operating_screen_bn: f64,
+    pub uncovered_bn: f64,
+    pub finishing_bn: Option<f64>,
+    pub pipeline_ready: Option<f64>,
+    pub after_december_service: Option<f64>,
+    pub pipeline_unfunded: Option<f64>,
+    pub pipeline_waiting: Option<f64>,
     pub year: u32,
     pub site: String,
     pub ordered: f64,
@@ -758,6 +794,13 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub claims: Vec<crate::claims::Event>,
+    pub processors: Vec<crate::materials::Processor>,
+    pub processor_invoices: Vec<crate::materials::Invoice>,
+    pub opportunities: Vec<crate::materials::Exposure>,
+    pub prices: Vec<crate::participation::Price>,
+    pub activities: Vec<crate::participation::Activity>,
+    pub uses: Vec<crate::participation::Use>,
     pub utilities: Vec<crate::utilities::Month>,
     pub transactions: Vec<crate::journal::Payment>,
     pub cash_checks: Vec<crate::journal::CashCheck>,
@@ -786,6 +829,7 @@ pub struct Ledger {
     pub months: Vec<Month>,
     pub lines: Vec<Line>,
     pub services: Vec<Outcome>,
+    pub attainment: Vec<crate::participation::Attainment>,
     pub funding: Finance,
 }
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
@@ -817,6 +861,7 @@ impl Score {
     }
 }
 pub struct Country {
+    pub joint_bids: Option<[f64; YEARS * 12]>,
     pub root: PathBuf,
     pub areas: Vec<Area>,
     pub plans: Vec<Plan>,
@@ -838,13 +883,22 @@ impl Country {
         );
         places::boundaries(root, &areas)?;
         let inputs = crate::inputs::Inputs::read(root, &grid.economy)?;
-        Ok(Self {
+        let mut country = Self {
+            joint_bids: None,
             root: root.to_owned(),
             areas,
             plans,
             inputs,
             grid,
-        })
+        };
+        // Price the common work programme from the same unsolved inputs,
+        // before switching any of the optional production pathways on.
+        let mut base = Ledger::default();
+        crate::economy::settle::<true>(&country, REFERENCE - 31, &mut base);
+        country.joint_bids = Some(std::array::from_fn(|i| {
+            base.foreign[i].partnership_foreign_m / country.inputs.dev.foreign_share / 1000.
+        }));
+        Ok(country)
     }
     pub fn choice(&self, id: u32) -> Choice {
         Choice::decode(id, &self.grid)
@@ -862,10 +916,15 @@ impl Country {
         crate::residents::reconcile(&book, &self.grid.economy)?;
         crate::economy::reconcile(self, &book)?;
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
+        crate::claims::post(self, &mut book)?;
         self.inputs.services.audit(&book)?;
         crate::utilities::audit(&book)?;
         crate::power::audit(self, &book)?;
         crate::transport::audit(self, &book)?;
+        crate::construction::audit(&book, &self.inputs, &self.grid.economy)?;
+        crate::materials::audit(&book, &self.grid.economy)?;
+        crate::participation::attainment(self, &mut book, id)?;
+        crate::participation::audit(&book)?;
         crate::equipment::audit(&book, &self.inputs.services.equipment)?;
         crate::settlement::audit(&book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;

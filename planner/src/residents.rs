@@ -11,6 +11,8 @@ pub const N: usize = 10;
 pub type Mix = [f64; N];
 #[derive(Deserialize)]
 pub struct Shares {
+    pub public_start: [f64; 5],
+    pub public_end: [f64; 5],
     pub household_start: Mix,
     pub household_end: Mix,
 }
@@ -109,12 +111,19 @@ impl Basket {
             due,
             local_total,
             optional_total: optional.iter().sum(),
-            potential,
         }
     }
 }
 pub fn valid_mix(m: &Mix) -> bool {
     m.iter().all(|s| s.is_finite() && *s >= 0.) && (m.iter().sum::<f64>() - 1.).abs() < 1e-9
+}
+#[derive(Default)]
+pub struct Retarget {
+    pub forward: Mix,
+    pub released: Mix,
+    pub supply: Mix,
+    pub basic: Mix,
+    pub extra: Mix,
 }
 pub struct Orders {
     pub wants: Mix,
@@ -125,7 +134,6 @@ pub struct Orders {
     pub due: f64,
     pub local_total: f64,
     pub optional_total: f64,
-    pub potential: f64,
 }
 impl Orders {
     pub fn wallet(&self, request: f64) -> Mix {
@@ -138,35 +146,85 @@ impl Orders {
             self.optional[i].min((self.available[i] - self.local[i] - bought[i] * paid).max(0.))
         })
     }
-    // Retool only with paid installations. A switch of product does not grow total capacity.
+}
+
+#[derive(Default)]
+pub struct Shortages {
+    pub basic: Mix,
+    pub family: Mix,
+    pub pressure: f64,
+}
+impl Shortages {
+    pub fn settle(
+        &mut self,
+        orders: &Orders,
+        fill: f64,
+        optional: Mix,
+        extra: f64,
+        family: f64,
+        pool: f64,
+    ) {
+        self.pressure = self.pressure.max(if pool > 0. {
+            orders.due / pool
+        } else {
+            f64::INFINITY
+        });
+        for (i, amount) in optional.into_iter().enumerate() {
+            self.basic[i] += (orders.requested[i] - orders.local[i] * fill).max(0.) / 12.;
+            self.family[i] += (orders.wants[i] * family - amount * extra).max(0.) / 12.;
+        }
+    }
+    // Paid tooling follows real, unmet orders. Ahead of the next year we
+    // can move idle capacity towards the published protected mix.
     pub fn retarget(
         &self,
+        t: usize,
+        basket: &Basket,
         supply: Mix,
         tooling: f64,
         capacity: f64,
-        wallet: f64,
-        bought: Mix,
-    ) -> Mix {
+    ) -> Retarget {
+        let mut result = Retarget {
+            supply,
+            ..Default::default()
+        };
         if capacity <= 0. || tooling <= 0. {
-            return supply;
+            return result;
         }
-        let basic: Mix = std::array::from_fn(|i| (self.requested[i] - self.local[i]).max(0.));
-        let discretionary: Mix = std::array::from_fn(|i| {
-            (self.wants[i] * (self.potential + wallet) - self.optional[i] - bought[i]).max(0.)
-        });
-        let mut next = supply;
         let mut room = tooling.min(capacity);
-        for claims in [basic, discretionary] {
+        for (claims, funded, eligible) in [
+            (self.basic, &mut result.basic, true),
+            (self.family, &mut result.extra, t + 1 < YEARS),
+        ] {
             let total = claims.iter().sum::<f64>();
-            if total > 0. {
+            if eligible && total > 1e-9 {
                 let used = room.min(total);
                 for i in 0..N {
-                    next[i] += used / capacity * (claims[i] / total - supply[i]);
+                    funded[i] = used * claims[i] / total;
+                    result.supply[i] += used / capacity * (claims[i] / total - supply[i]);
                 }
                 room -= used;
             }
         }
-        next
+        if room <= 0. || !self.pressure.is_finite() || t + 1 >= YEARS {
+            return result;
+        }
+        let change: Mix = std::array::from_fn(|i| {
+            let current =
+                basket.start[i] + (basket.end[i] - basket.start[i]) * (t + 1) as f64 / YEARS as f64;
+            (self.pressure * current.max(basket.end[i]) - result.supply[i]) * capacity
+        });
+        let need = change.iter().map(|a| a.max(0.)).sum::<f64>();
+        let spare = change.iter().map(|a| (-a).max(0.)).sum::<f64>();
+        let moved = room.min(need).min(spare);
+        if moved > 0. {
+            for (i, gap) in change.into_iter().enumerate() {
+                result.forward[i] = moved * gap.max(0.) / need;
+                result.released[i] = moved * (-gap).max(0.) / spare;
+                result.supply[i] += (result.forward[i] - result.released[i]) / capacity;
+            }
+        }
+        result
     }
 }
 #[derive(Serialize)]

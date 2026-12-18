@@ -3,6 +3,10 @@ pub mod automation;
 #[path = "../../src/residents.rs"]
 pub mod residents;
 // Browser bindings. All economic logic is compiled from the desktop source.
+#[path = "../../src/claims.rs"]
+pub mod claims;
+#[path = "../../src/construction.rs"]
+pub mod construction;
 mod data;
 #[path = "../../src/economy.rs"]
 pub mod economy;
@@ -20,8 +24,12 @@ pub mod industry;
 pub mod inputs;
 #[path = "../../src/journal.rs"]
 pub mod journal;
+#[path = "../../src/materials.rs"]
+pub mod materials;
 #[path = "../../src/necessities.rs"]
 mod necessities;
+#[path = "../../src/participation.rs"]
+pub mod participation;
 #[path = "../../src/places.rs"]
 pub mod places;
 #[path = "../../src/power.rs"]
@@ -121,6 +129,8 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 let (score, b) = c.replay(arg)?;
                 Ok(json!({
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
+                    "claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
+                    "processors":b.processors,"processor_invoices":b.processor_invoices,
                     "equipment":b.equipment,"foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
                     "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,

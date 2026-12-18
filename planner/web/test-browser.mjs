@@ -18,6 +18,7 @@ if(el('sold-abroad').children.length!==4||el('paid-locally').children.length!==4
 if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!==9||!el('trip-summary').textContent.includes('2050'))throw Error('route accounts')
 if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
 if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
+if(!el('learning-year').textContent.includes('0.992')||el('materials-account').children.length!==7||!el('partnership-year').textContent.includes('2050'))throw Error('outcomes and partnership accounts')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 el('price').value='1.3'
 el('settings').requestSubmit()
@@ -42,12 +43,23 @@ el('grid').value=JSON.stringify(stress)
 el('settings').requestSubmit()
 if(el('finance-warning').hidden||!el('finance-warning').textContent.includes('Producer cash'))throw Error('missing funding gap')
 el('reset').click()
+el('year').value=2027
+draw()
+if(!el('homes-account').textContent.includes('23,678')||!el('homes-account').textContent.includes('976,322')||!el('partnership-year').textContent.includes('0 months'))throw Error('inherited housing and paid contracts')
 el('map').querySelector('polygon[data-index="2"]').dispatchEvent(new Event('click',{bubbles:true}))
 if(el('area').value!=='2')throw Error('map')
 for(let i of el('ledger').options){
     el('ledger').value=i.value
     draw()
     if(el('rows').rows.length<2)throw Error(i.textContent)
+    if(i.textContent==='processor invoices'){
+        if(!el('rows').textContent.includes('No entries in 2027'))throw Error('early invoice')
+        el('year').value=2040
+        draw()
+        if(!el('rows').textContent.includes('Cement'))throw Error('missing local invoice')
+        el('year').value=2027
+        draw()
+    }
 }
 el('grid').value='{"unexpected": 1}'
 el('settings').requestSubmit()

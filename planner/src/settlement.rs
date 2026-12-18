@@ -145,6 +145,23 @@ impl Domestic {
 /// never appear as foreign receipts.
 #[derive(Serialize)]
 pub struct Foreign {
+    pub partnership_m: f64,
+    pub partnership_domestic_m: f64,
+    pub partnership_displaced_m: f64,
+    pub partnership_bills_m: f64,
+    pub partnership_local_m: f64,
+    pub partnership_foreign_m: f64,
+    pub partnership_floor_m: f64,
+    pub partnership_ready_m: f64,
+    pub partnership_experience: u32,
+    pub partnership_cash_m: f64,
+    pub partnership_fx_m: f64,
+    pub partnership_open: u32,
+    pub joint_bid_m: Option<f64>,
+    pub processor_pending_m: f64,
+    pub processor_returns_m: f64,
+    pub local_export_saving_m: f64,
+    pub local_capital_saving_m: f64,
     pub year: u32,
     pub month: u32,
     pub source_service_m: f64,
@@ -225,12 +242,38 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
     let mut wallet = book.months.first().map_or(0., |m| m.opening_wallet_m);
     let mut payable = 0.;
     let mut producer = 0.;
+    let mut experience = 0;
     let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
     for (i, m) in book.months.iter().enumerate() {
         let d = &book.domestic[i];
         let f = &book.foreign[i];
         let b = &book.benefits[i];
         let when = (m.year, m.month);
+        let international = f.partnership_m - f.partnership_domestic_m;
+        ensure!(
+            eq(
+                f.partnership_local_m + f.partnership_foreign_m,
+                f.partnership_m
+            ) && eq(f.partnership_local_m, m.partnership_local_m)
+                && f.partnership_domestic_m >= 0.
+                && f.partnership_m <= f.partnership_cash_m + 1e-6
+                && f.partnership_experience == experience
+                && f.joint_bid_m
+                    .is_some_and(|offer| international <= offer + 1e-6)
+                && international >= -1e-6
+                && international - f.partnership_foreign_m <= f.partnership_ready_m + 1e-6
+                && (f.partnership_foreign_m == 0.
+                    || (f.partnership_open == 1
+                        && f.partnership_fx_m + 1e-6
+                            >= f.partnership_floor_m + f.partnership_foreign_m
+                        && m.bridge_draw_m == 0.)),
+            "unfunded joint work in {}-{}",
+            m.year,
+            m.month
+        );
+        if f.partnership_foreign_m > 1e-7 {
+            experience += 1;
+        }
         ensure!(
             when == (d.year, d.month) && when == (f.year, f.month) && when == (b.year, b.month),
             "misdated ledger at {i}"
@@ -281,12 +324,18 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
 
         // The conversion is a use of non-crude receipts, never an extra
         // receipt or an addition to the resident's private earnings.
-        let net = f.other_exports_m - f.imported_inputs_m - f.fees_m;
+        let net = f.other_exports_m - f.imported_inputs_m - f.local_export_saving_m - f.fees_m;
         let payroll = net.max(0.).min(m.private_earnings_m);
         ensure!(
             eq(f.seller_collected_m, f.other_exports_m)
                 && eq(f.seller_collected_m + f.crude_m, m.exports_m)
-                && eq(f.seller_inputs_m, f.imported_inputs_m)
+                && eq(
+                    f.seller_inputs_m,
+                    f.imported_inputs_m + f.local_export_saving_m
+                )
+                && eq(f.local_export_saving_m, m.local_export_saving_m)
+                && eq(f.local_capital_saving_m, m.local_capital_saving_m)
+                && eq(f.processor_pending_m, m.processor_pending_m)
                 && eq(f.seller_fees_m, f.fees_m)
                 && eq(f.seller_shortfall_m, (-net).max(0.))
                 && eq(f.seller_net_fx_m, net.max(0.))

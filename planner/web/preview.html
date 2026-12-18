@@ -131,6 +131,32 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="grid-note"></p>
 <small>Weather follows the national study’s Baghdad series. The utilities ledger shows water withdrawals after environmental releases, municipal demand and the water left for industry and farming.</small>
 </section>
+<div class="account-pair">
+<section>
+<h2>When can families move in?</h2>
+<p id="homes-year"></p>
+<div id="homes-account"></div>
+<small>Opening homes are in the initial stock. Finishing an inherited unit counts once at handover. New starts enter the stock only in their delivery year. This scenario assumes service readiness. The actual register remains unverified.</small>
+</section>
+<section>
+<h2>Which services support the HDI result?</h2>
+<p id="learning-year"></p>
+<div id="learning-account"></div>
+<small>Annual contracts need funding in all twelve months. A funded place does not prove attendance or quality. The benchmark extrapolates Norway’s past gains and remains a scenario.</small>
+</section></div>
+<div class="account-pair">
+<section>
+<h2>What did local processors replace?</h2>
+<p id="materials-year"></p>
+<div id="materials-account"></div>
+<small>Figures in millions of constant 2024 US dollars. Each processor can only claim the part of a paid invoice that earlier suppliers left open. Imported inputs reduce the FX saving.</small>
+</section>
+<section>
+<h2>Where do public contracts go?</h2>
+<p id="partnership-year"></p>
+<div id="partnership-account"></div>
+<small>Domestic work is valued at the model exchange rate. Overseas contracts require available foreign currency. Programme funding alone earns no export income.</small>
+</section></div>
 <section id="comparison">
 <div class="bar"><h2>Compare national policies</h2><button id="compare">Run all 1,048,576 plans</button></div>
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
@@ -177,6 +203,32 @@ function draw(){
     const lanes=result.freight.filter(r=>r.year===year)
     const work=result.transit_work.filter(r=>r.year===year)
     const aggregate=(items,key)=>items.reduce((n,r)=>n+r[key],0)
+    const homes=result.construction.find(r=>r.id==='homes'&&r.year===year)
+    const repairs=result.construction.find(r=>r.id==='repairs'&&r.year===year)
+    const headcount=(label,n)=>line(label,Math.round(n),'')
+    el('homes-year').textContent=year+' · '+fmt(y.adequate_homes_stock)+' adequate homes at year end'
+    el('homes-account').innerHTML=headcount('Inherited units finished',homes.pipeline_ready)+
+        headcount('Inherited units still unfunded',homes.pipeline_unfunded)+headcount('Existing homes restored',repairs.ready)+
+        headcount('New homes handed over',homes.ready-homes.pipeline_ready)+headcount('New starts due in '+homes.due_year,homes.starts)+
+        headcount('Homes retired',y.retired_homes)+headcount('Remaining shortage',y.housing_gap)+
+        line('Housing investment',y.housing_paid_bn,'bn USD')
+    const attainment=result.attainment[year-2027]
+    el('learning-year').textContent=year+' · Conditional HDI '+attainment.hdi.toFixed(3)+' against a '+attainment.goal.toFixed(3)+' planning benchmark'
+    el('learning-account').innerHTML=line('Funded service contracts',attainment.paid_iqd_tn,'tn IQD')+
+        line('Assigned to delivery',attainment.assigned_iqd_tn,'tn IQD')+line('Health service reach',attainment.health_reach_m,'million')+
+        line('Young students enrolled',attainment.youth_enrolled_m,'million')+line('Returning adults',attainment.returning_m,'million')+
+        line('Adult completions',attainment.completions_m,'million')+line('Mean schooling',attainment.mean_school_years,'years')+line('Life expectancy',attainment.life_years,'years')
+    const plants=result.processors.filter(r=>r.year===year)
+    el('materials-year').textContent=year+' · '+fmt(aggregate(plants,'plant_paid_bn')*1000,2)+' million USD invested in new processing capacity'
+    el('materials-account').innerHTML=plants.map(r=>line(r.resource,(r.avoided_bn-r.imported_bn-r.foreign_returns_bn)*1000,'m')).join('')+
+        line('Total imports displaced',aggregate(plants,'avoided_bn')*1000,'m')+line('Imported parts',aggregate(plants,'imported_bn')*1000,'m')+
+        line('Net FX saving',y.local_input_saving_bn*1000,'m')
+    const agreements=result.foreign_account.filter(r=>r.year===year)
+    el('partnership-year').textContent=year+' · '+agreements.filter(r=>r.partnership_foreign_m>0).length+' months with paid international work'
+    el('partnership-account').innerHTML=line('Paid to Iraqi providers',aggregate(agreements,'partnership_local_m')/1000,'bn USD')+
+        line('Paid to foreign partners',aggregate(agreements,'partnership_foreign_m')/1000,'bn USD')+
+        line('Total programme',aggregate(agreements,'partnership_m')/1000,'bn USD')+
+        line('December import and debt cover',agreements.at(-1).partnership_floor_m/1000,'bn USD')
     el('trip-summary').textContent=year+' · '+fmt(aggregate(routes,'trips')/1e6,2)+' million trips, '+fmt(aggregate(routes,'open_rooms'))+' open rooms and $'+fmt(aggregate(routes,'sales_bn'),2)+'bn in collected receipts.'
     el('visitor-flows').replaceChildren(...routes.map(r=>{
         const row=document.createElement('div')
@@ -326,7 +378,12 @@ function draw(){
     const values=Object.values(result).filter(Array.isArray)[+el('ledger').value].filter(r=>r.year===year)
     const table=el('rows')
     table.replaceChildren()
-    if(!values.length)return
+    if(!values.length){
+        const heading=table.createTHead().insertRow().appendChild(document.createElement('th'))
+        heading.textContent=el('ledger').selectedOptions[0].textContent
+        table.createTBody().insertRow().insertCell().textContent='No entries in '+year+'.'
+        return
+    }
     const header=table.createTHead().insertRow()
     for(const name of Object.keys(values[0]))header.appendChild(document.createElement('th')).textContent=name.replaceAll('_',' ')
     const body=table.createTBody()

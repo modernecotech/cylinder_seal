@@ -490,7 +490,13 @@ impl Catalogue {
                 ),
                 (
                     lines.iter().map(|x| x.imports_m).sum(),
-                    mm.iter().map(|m| m.service_imports_m).sum(),
+                    mm.iter()
+                        .map(|m| {
+                            m.service_imports_m
+                                - book.foreign[((m.year - 2027) * 12 + m.month - 1) as usize]
+                                    .partnership_foreign_m
+                        })
+                        .sum(),
                 ),
                 (
                     lines.iter().map(|x| x.paid_h).sum(),

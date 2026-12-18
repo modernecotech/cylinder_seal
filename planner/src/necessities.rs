@@ -35,7 +35,7 @@ pub struct Statement {
 // The original reporting schedule transfers eligibility out of "other" first.
 // If the scenario extends eligibility further, keep the original ratio between
 // the remaining two labels. No reporting split can limit eligibility.
-fn distribution([low, other, high]: [f64; 3], eligible: f64) -> [f64; 4] {
+pub(crate) fn distribution([low, other, high]: [f64; 3], eligible: f64) -> [f64; 4] {
     let remaining = if eligible > other {
         (1. - eligible) / (low + high)
     } else {

@@ -52,7 +52,7 @@ impl Queue {
     }
 }
 pub struct Capital {
-    sites: Queue,
+    pub sites: crate::construction::Sites,
     lines: Queue,
 
     pub domestic: f64,
@@ -71,7 +71,7 @@ pub struct Orders {
     pub service_inputs: f64,
     pub fees: f64,
     pub made_fraction: [f64; 2],
-    pub machinery_saving: f64,
+
     pub services: f64,
     pub trips: f64,
     pub export_cost: f64,
@@ -82,6 +82,7 @@ pub struct Orders {
     pub export_fx: f64,
 
     pub local_fx: f64,
+    pub processors: f64,
 }
 impl Orders {
     pub fn total(&self) -> f64 {
@@ -107,7 +108,7 @@ pub struct Context {
 impl Capital {
     pub fn new(d: &Inputs, e: &Economy) -> Self {
         Self {
-            sites: Queue::new(d.sites.len(), d.sites.iter().map(|s| s.lag).max().unwrap()),
+            sites: crate::construction::Sites::new(d, e),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
 
             terminal: false,
@@ -123,7 +124,7 @@ impl Capital {
         }
     }
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
-        self.sites.open(t, 0.);
+        self.domestic += self.sites.begin(d, e, t + 1);
         self.lines.open(t, e.depreciation);
 
         if t > 0 {
@@ -135,8 +136,25 @@ impl Capital {
             .assets
             .iter()
             .zip(&d.sites)
-            .map(|(a, s)| a.installed * s.cost * s.operations / 1e9)
+            .map(|(a, s)| a.value * s.operations)
             .sum();
+    }
+    pub fn scale_exports(&mut self, fraction: f64) {
+        for a in &mut self.lines.assets {
+            a.ask *= fraction;
+        }
+    }
+    pub fn site_bid(&self, index: usize) -> f64 {
+        self.sites.assets[index].ask
+    }
+    pub fn delivered(&self, index: usize) -> f64 {
+        self.lines.assets[index].delivered
+    }
+    pub fn repeat(&self, index: usize) -> f64 {
+        self.lines.assets[index].repeat
+    }
+    pub fn operational(&self, index: usize) -> f64 {
+        self.sites.assets[index].installed
     }
     pub fn units(&self, d: &Inputs, key: &str) -> f64 {
         self.sites.assets[d.sites.iter().position(|s| s.id == key).unwrap()].installed
@@ -368,7 +386,7 @@ impl Capital {
             } else {
                 s.quantity
             };
-            let remaining = (target - a.installed - a.pending).max(0.);
+            let remaining = (target - a.started).max(0.);
             a.ask = remaining * s.cost / 1e9;
             sites += a.ask;
         }
@@ -440,27 +458,10 @@ impl Capital {
             }
             self.lines.buy(i, t, p.lag, investment / p.cost);
         }
-        for (i, s) in d.sites.iter().enumerate() {
-            let quantity = self.sites.assets[i].ask * f * 1e9 / s.cost;
-            if DETAIL {
-                let spend = self.sites.assets[i].ask * f;
-                let fx = spend * (1. - s.civil) * (1. - c.local_fraction);
-                ledger.works.push(crate::engine::Works {
-                    year: 2027 + t as u32,
-                    site: s.id.clone(),
-                    ordered: quantity,
-                    commission_year: (2027 + t + s.lag) as u32,
-                    available: self.sites.assets[i].installed,
-                    capital_iqd_tn: (spend - fx + fx * e.imported_price * q.machinery_saving)
-                        * e.iqd_per_usd
-                        / 1e3,
-                    capital_fx_bn: fx * e.imported_price * (1. - q.machinery_saving),
-                });
-            }
-            self.sites.buy(i, t, s.lag, quantity);
-        }
+
         if t + 1 < YEARS {
-            self.local_orders[t + 1] = q.local_cost * f / d.design.build.ratio;
+            self.local_orders[t + 1] =
+                (q.local_cost * f - q.processors).max(0.) / d.design.build.ratio;
         }
 
         self.purchased = self.purchased * (1. - e.depreciation) + q.total() * f;

@@ -147,7 +147,9 @@ const PUBLIC_INPUTS: [(&str, &str); 13] = [
     ("society/design.json", "society.json"),
     ("iraq/design.json", "national_terms.json"),
 ];
-const SETTINGS: [&str; 5] = [
+const SETTINGS: [&str; 7] = [
+    "links.json",
+    "activities.json",
     "desert.json",
     "design.json",
     "development.json",

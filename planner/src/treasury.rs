@@ -54,6 +54,7 @@ struct Policy {
 
 pub struct Terms {
     pub reporting_shares: [f64; 3],
+    pub wage_weights: [f64; 4],
     pub jobs_m: f64,
     pub participation: f64,
     pub savings: f64,
@@ -79,6 +80,14 @@ impl Terms {
         let a: Anchors = serde_json::from_slice(&crate::data::read(root.join("anchors.json"))?)?;
         let p: Policy = serde_json::from_slice(&crate::data::read(root.join("policy.json"))?)?;
 
+        let mut wage_weights = [0.; 4];
+        for (i, name) in crate::necessities::LABELS.into_iter().enumerate() {
+            wage_weights[i] = p
+                .reported
+                .get(name)
+                .ok_or_else(|| anyhow::anyhow!("missing reporting share for {name}"))?[1];
+            ensure!(wage_weights[i] > 0., "invalid earnings share");
+        }
         let mut reporting_shares = [0.; 3];
         for (weight, name) in reporting_shares.iter_mut().zip(crate::necessities::LABELS) {
             *weight = p
@@ -122,6 +131,7 @@ impl Terms {
         );
         Ok(Self {
             reporting_shares,
+            wage_weights,
             participation: a.household.participation,
             jobs_m: (a.census.ages[1] + a.census.ages[2])
                 * a.household.participation
@@ -464,10 +474,7 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                         + x.salary_arrears_m
                 )
                 && eq(x.public_retired_m, m.public_retired_m)
-                && eq(
-                    m.public_use_m,
-                    x.salary_m + x.services_m + m.partnership_local_m
-                )
+                && eq(m.public_use_m, x.salary_m + x.services_m + f.partnership_m)
                 && eq(m.opening_wallet_m, wallet)
                 && eq(
                     m.savings_m,

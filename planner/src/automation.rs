@@ -81,6 +81,7 @@ struct Task {
     life: usize,
     public: f64,
     private: f64,
+    build: f64,
     service: f64,
     offers: [Profile; YEARS],
 }
@@ -179,6 +180,7 @@ impl Catalogue {
                 spec,
                 life,
                 private: mix(&scope.private_mix),
+                build: weight("build"),
                 public: mix(&scope.public_mix),
                 service: weight("service"),
                 offers,
@@ -239,6 +241,7 @@ pub struct Offer {
     pub support_h: f64,
     pub public: f64,
     pub private: f64,
+    pub build: f64,
     pub service: f64,
     pub grid_m: f64,
     pub active_bn: f64,
@@ -365,6 +368,7 @@ impl Fleet {
                 0.
             };
             a.private += rate * item.private * a.scope;
+            a.build += rate * item.build * a.scope;
             a.public += rate * item.public * a.scope;
             a.service += rate * item.service * a.scope;
         }

@@ -1,4 +1,5 @@
 {
+  "activities.json": "6aba5ebbf20b653c57d74a134379979ed80358b2b34f554abc87a3971ad1c464",
   "activities.parquet": "b318641c49154ac6771dc1c91f699d80d719c9e6f41f32cdf48d93f1c55895c3",
   "anchors.json": "310b73d6f893aab9d1c79dbaa399303067dcdf434ed0a1a9b9782512dd79d239",
   "areas.parquet": "33c6a4109a29e1e1e7ff9167cbe0d4cb33c011019111d633fad1f0df4e7f9108",
@@ -14,6 +15,7 @@
   "energy.json": "0cf34ebe4763301cf65e474459af1eb96f1ad5aaeafa04974d00ac26c040670a",
   "essentials.parquet": "43b92b0458544ab55575fbbf1d3c86a8e87d6e97da989efaaecd18fc03bf8b66",
   "industry_inputs.parquet": "f0f622b7b23e4fd1284633be74ceb704fcae20ca7cc7f00808a40c730b32f577",
+  "links.json": "bfdf2a6b6056f452da17427bc73b1bbc9fc2eb800642f9bec365fc5e4b3287eb",
   "national_terms.json": "1df3732c3d62344a2c589e433de164ea77a12fa82faaf7e90b5f2fb5ba47b459",
   "network.json": "031212d90e8c8961988d9f393c21df50c113fe702575d112bd40cecd9f20f4ad",
   "offers.parquet": "53cbe91bbafd3af8a4ec76b353180007efd513f281c9669155e688d7a5864b18",

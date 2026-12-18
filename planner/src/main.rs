@@ -1,4 +1,6 @@
 mod automation;
+mod claims;
+mod construction;
 mod data;
 mod desktop;
 mod economy;
@@ -9,7 +11,9 @@ mod graph;
 mod industry;
 mod inputs;
 mod journal;
+mod materials;
 mod necessities;
+mod participation;
 mod places;
 mod power;
 mod production;

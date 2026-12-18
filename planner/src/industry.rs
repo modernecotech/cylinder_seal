@@ -252,7 +252,7 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
                 )
                 && close(
                     x.source_machines_orders_m - x.source_machine_saving_m,
-                    m.capital_imports_m
+                    m.capital_imports_m + m.local_capital_saving_m
                         - book.foreign[((m.year - 2027) * 12 + m.month - 1) as usize]
                             .industrial_imports_m
                 )

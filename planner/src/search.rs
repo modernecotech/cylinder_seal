@@ -172,6 +172,17 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     let end = path.years.last().unwrap();
     for (label, bytes) in [
         ("services", data::records(&path.services)?),
+        ("claims", data::records(&path.claims)?),
+        ("attainment", data::records(&path.attainment)?),
+        ("activities", data::records(&path.activities)?),
+        ("uses", data::records(&path.uses)?),
+        ("prices", data::records(&path.prices)?),
+        ("opportunities", data::records(&path.opportunities)?),
+        ("processors", data::records(&path.processors)?),
+        (
+            "processor_invoices",
+            data::records(&path.processor_invoices)?,
+        ),
         ("equipment", data::records(&path.equipment)?),
         ("foreign_account", data::records(&path.foreign)?),
         ("domestic_account", data::records(&path.domestic)?),
@@ -201,6 +212,40 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("settlement", data::records(&credit.months)?),
         ("monthly", data::records(&path.months)?),
     ] {
+        if bytes.is_empty() {
+            // Header-only CSV and zero-row Parquet must describe the same ledger.
+            // No placeholder event belongs in an economic account.
+            use arrow::datatypes::DataType::{Float64, Int64, Utf8};
+            let (names, strings) = match label {
+                "claims" => ("year,month,due,group,kind,created_m,paid_m", 3),
+                "processor_invoices" => (
+                    "year,month,resource,channel,buyer,ordered_lots,returned_lots,accepted_units,unit_usd,opening_bill_m,displaced_m,remaining_bill_m,imported_parts_m,local_and_repair_m,remitted_m,saving_m",
+                    3,
+                ),
+                _ => anyhow::bail!("unexpected empty ledger {label}"),
+            };
+            let fields = names
+                .split(',')
+                .enumerate()
+                .map(|(index, name)| {
+                    Field::new(
+                        name,
+                        if index < 2 {
+                            Int64
+                        } else if index < 2 + strings {
+                            Utf8
+                        } else {
+                            Float64
+                        },
+                        true,
+                    )
+                })
+                .collect::<Vec<_>>();
+            let schema = Arc::new(Schema::new(fields));
+            data::writer(&out.join(format!("{label}.parquet")), schema)?.close()?;
+            fs::write(out.join(format!("{label}.csv")), format!("{names}\n"))?;
+            continue;
+        }
         fs::write(out.join(format!("{label}.csv")), &bytes)?;
         data::convert(&bytes, &out.join(format!("{label}.parquet")))?;
     }

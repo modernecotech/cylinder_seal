@@ -32,6 +32,8 @@ pub struct Economy {
     pub new_orders_factor: f64,
     pub collections: f64,
     pub imported_price: f64,
+    pub processor_expansion: f64,
+    pub processor_returns: f64,
     pub investment_share: f64,
     pub mature_investment_share: f64,
     pub investment_advance: f64,
@@ -80,8 +82,13 @@ pub struct Economy {
     pub annual_maintenance: f64,
     pub depreciation: f64,
     pub resident_fx_sales_bn: f64,
-    pub opening_homes_m: f64,
-    pub people_per_home: f64,
+    pub opening_homes_m: Option<f64>,
+    pub inherited_ready_m: f64,
+    pub inherited_unfinished_m: f64,
+    pub finishing_usd: f64,
+    pub serviced_home_usd: f64,
+    pub experience_share: f64,
+    pub people_per_home: Option<f64>,
     pub opening_fte_m: Option<f64>,
     pub care_mentor_hours: f64,
     pub care_mentor_share: f64,
@@ -127,6 +134,8 @@ impl Default for Economy {
             new_orders_factor: 1.,
             collections: 0.97,
             imported_price: 1.,
+            processor_expansion: 0.05,
+            processor_returns: 0.,
             investment_share: 0.48,
             mature_investment_share: 0.52,
             investment_advance: 0.25,
@@ -178,8 +187,13 @@ impl Default for Economy {
             annual_maintenance: 0.03,
             depreciation: 0.04,
             resident_fx_sales_bn: 0.,
-            opening_homes_m: 8.1,
-            people_per_home: 5.9,
+            opening_homes_m: None,
+            inherited_ready_m: 1.,
+            inherited_unfinished_m: 1.,
+            finishing_usd: 27500.,
+            serviced_home_usd: 30000.,
+            experience_share: 0.30,
+            people_per_home: None,
             opening_fte_m: None,
             care_mentor_hours: 40.,
             care_mentor_share: 1.,
@@ -220,11 +234,14 @@ impl Economy {
                 self.annual_wage_usd.unwrap_or(1.),
                 self.initial_grid_mw,
                 self.usd_per_kw.unwrap_or(1.),
-                self.people_per_home
+                self.finishing_usd,
+                self.serviced_home_usd,
+                self.people_per_home.unwrap_or(1.)
             ]
             .iter()
             .all(|x| *x > 0. && x.is_finite())
                 && [
+                    self.processor_expansion,
                     self.supplier_elasticity,
                     self.initial_reserves_bn,
                     self.private_fx_spending_bn,
@@ -253,11 +270,15 @@ impl Economy {
                     self.choice_iqd,
                     self.care_cost_iqd,
                     self.volunteer_hours.unwrap_or_default(),
-                    self.opening_homes_m
+                    self.inherited_ready_m,
+                    self.inherited_unfinished_m,
+                    self.opening_homes_m.unwrap_or_default()
                 ]
                 .iter()
                 .all(|x| *x >= 0. && x.is_finite())
                 && [
+                    self.experience_share,
+                    self.processor_returns,
                     self.flexible_power,
                     self.freight_on_time.unwrap_or_default(),
                     self.oil_share,
@@ -326,9 +347,9 @@ impl Economy {
     }
 }
 macro_rules! record {
-    ($name:ident {$($key:ident : $ty:ty),*}) => {
+    ($name:ident {$( $(#[$attr:meta])* $key:ident : $ty:ty),*}) => {
         #[derive(Deserialize)]
-        pub struct $name { $(pub $key:$ty),* }
+        pub struct $name { $( $(#[$attr])* pub $key:$ty),* }
     };
 }
 record!(Population {
@@ -339,6 +360,9 @@ record!(Population {
     age_25_plus: f64
 });
 record!(Site {
+    name: String,
+    unit: String,
+    output: f64,
     id: String,
     quantity: f64,
     cost: f64,
@@ -413,6 +437,14 @@ record!(Opening {
     i: f64
 });
 record!(Build {
+    price: f64,
+    recover: f64,
+    learning: f64,
+    #[serde(rename = "buildShare")]
+    build_share: f64,
+    attend: f64,
+    #[serde(rename = "reachRights")]
+    reach_rights: f64,
     channel: f64,
     service: f64,
     terms: f64,
@@ -435,6 +467,8 @@ pub struct Design {
     pub build: Build,
     #[serde(rename = "householdTypes")]
     pub household_types: [String; crate::residents::N],
+    #[serde(rename = "civicTypes")]
+    pub public_types: [String; 5],
     pub shares: crate::residents::Shares,
 }
 record!(Levels {
@@ -442,7 +476,13 @@ record!(Levels {
     expected_school_years: f64,
     mean_school_years: f64
 });
+record!(Peer {
+    hdi: f64,
+    hdi_2000: f64
+});
 record!(Development {
+    foreign_share: f64,
+    norway: Peer,
     iraq: Anchor,
     reference_outcomes: Levels
 });
@@ -550,6 +590,8 @@ pub struct Product {
     pub source: Source,
 }
 pub struct Inputs {
+    pub materials: crate::materials::Atlas,
+    pub programmes: crate::participation::Catalogue,
     pub utilities: crate::utilities::System,
     pub host: crate::workload::Host,
     pub automation: crate::automation::Catalogue,
@@ -615,6 +657,10 @@ impl Inputs {
             r.age_20_24 *= ratio;
             r.age_25_plus *= ratio;
         }
+        ensure!(
+            dev.foreign_share > 0. && dev.foreign_share < 1.,
+            "invalid joint contract split"
+        );
         let sites: Vec<Site> = load(root, "sites")?;
         let industries: Vec<Industry> = load(root, "sectors")?;
         let site = |id: &str| {
@@ -914,6 +960,8 @@ impl Inputs {
             / bids.len() as f64;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
+            materials: crate::materials::Atlas::read(root, &sites, &lines, &design)?,
+            programmes: crate::participation::Catalogue::read(root, &sites, &lines)?,
             utilities,
             host,
             automation: crate::automation::Catalogue::read(root)?,

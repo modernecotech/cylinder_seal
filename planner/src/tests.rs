@@ -20,6 +20,15 @@ fn all_areas_all_periods_no_sample() {
         assert_eq!(p.lines.len(), 24 * (60 + 9 + 6 + 6 + 39));
         assert!((p.years[23].residents_m - 71.928750).abs() < 1e-8);
         assert_eq!(s, c.evaluate(REFERENCE - 31 + i));
+        assert!(
+            (p.months
+                .iter()
+                .map(|m| m.reserves_m / 1e3)
+                .fold(f64::INFINITY, f64::min)
+                - s.min_fx_bn)
+                .abs()
+                < 1e-8
+        );
         for y in p.years {
             assert!((y.household_bn * 1000. / y.residents_m - y.purchases_per_person).abs() < 1e-6);
         }
@@ -137,6 +146,12 @@ fn replay_export_keeps_whole_map_and_all_accounts() {
             n
         );
     }
+    let claims = ParquetRecordBatchReaderBuilder::try_new(
+        fs::File::open(out.join("claims.parquet")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(claims.metadata().file_metadata().num_rows(), 0);
+    assert_eq!(claims.schema().fields().len(), 7);
     let geo = ParquetRecordBatchReaderBuilder::try_new(
         fs::File::open(out.join("access.geoparquet")).unwrap(),
     )
@@ -1362,4 +1377,141 @@ fn maintenance_contracts_require_qualification_a_winning_price_and_payment() {
     let overlapping = book.months[0].equipment_imports_m;
     book.months[0].source_household_orders_m += overlapping;
     assert!(crate::equipment::audit(&book, terms).is_err());
+}
+
+#[test]
+fn inherited_homes_require_finishing_and_do_not_become_new_starts() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.works.len(), 800);
+    let y = &b.years[0];
+    assert!((y.finishing_bn - 0.6511507057670934).abs() < 1e-8);
+    assert!((y.housing_gap - 1603552.9948533606).abs() < 1e-4);
+    let opening = b
+        .works
+        .iter()
+        .find(|w| w.year == 2027 && w.id == "homes")
+        .unwrap();
+    assert_eq!(opening.starts, 0.);
+    assert!((opening.ready - 23678.20748244).abs() < 1e-6);
+    let (_, no_funds) = edited(|e| e.investment_share = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(no_funds.years.iter().all(|r| r.finishing_bn == 0.));
+    let (_, finished) = edited(|e| {
+        e.inherited_ready_m = 2.;
+        e.inherited_unfinished_m = 0.;
+    })
+    .replay(REFERENCE)
+    .unwrap();
+    assert!(finished.years[0].housing_gap < y.housing_gap && finished.years[0].finishing_bn == 0.);
+    b.works
+        .iter_mut()
+        .find(|w| w.year == 2027 && w.id == "homes")
+        .unwrap()
+        .ready += 1.;
+    assert!(crate::construction::audit(&b, &c.inputs, &c.grid.economy).is_err());
+}
+#[test]
+fn processing_savings_need_net_accepted_output_and_a_remaining_invoice() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.opportunities.len(), 1875);
+    assert_eq!(b.processors.len(), 100);
+    for (resource, start) in [
+        ("Cement", 2029),
+        ("Gypsum", 2029),
+        ("Steel", 2031),
+        ("Ammonia and urea industry", 2031),
+    ] {
+        let r = b
+            .processors
+            .iter()
+            .find(|r| r.resource == resource && r.plant_paid_bn > 0.)
+            .unwrap();
+        assert_eq!((r.year, r.opening_year), (start, Some(start + 3)));
+        assert!(b.processor_invoices.iter().any(|r| r.resource == resource
+            && r.year >= start + 3
+            && r.saving_m > 0.
+            && r.saving_m < r.displaced_m));
+    }
+    let (_, rejected) = edited(|e| e.processor_returns = 1.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(rejected.processor_invoices.is_empty());
+    assert!(rejected.years.iter().all(|y| y.local_input_saving_bn == 0.));
+    let (_, off) = edited(|e| e.processor_expansion = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(off.processor_invoices.is_empty());
+    assert!(
+        b.years
+            .iter()
+            .zip(&off.years)
+            .all(|(x, y)| x.year >= 2029 || x.closing_fx_bn == y.closing_fx_bn)
+    );
+    b.processor_invoices[0].displaced_m *= 2.;
+    assert!(crate::materials::audit(&b, &c.grid.economy).is_err());
+}
+#[test]
+fn paid_outings_reallocate_existing_use_and_joint_programmes_cannot_borrow() {
+    let c = country();
+    let (s, mut b) = c.replay(REFERENCE).unwrap();
+    let (alternative, no_outings) = edited(|e| e.experience_share = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert_eq!(s, alternative);
+    assert!(b.uses[23].use_bn > no_outings.uses[23].use_bn);
+    assert_eq!(b.uses.len(), 471);
+    assert!((b.uses[15].use_bn - 38.590047113276206).abs() < 1e-8);
+    assert_eq!(b.activities.len(), 350);
+    assert_eq!(b.prices.len(), 75);
+    assert_eq!(b.attainment.len(), 24);
+    assert!(
+        b.attainment
+            .iter()
+            .all(|r| r.goal == 0.992 && r.hdi.is_finite())
+    );
+    let p = b
+        .foreign
+        .iter_mut()
+        .find(|f| f.partnership_foreign_m > 0.)
+        .unwrap();
+    p.partnership_fx_m = p.partnership_floor_m;
+    assert!(crate::settlement::audit(&b).is_err());
+    b.uses[15].use_bn += 1.;
+    assert!(crate::participation::audit(&b).is_err());
+}
+
+#[test]
+fn national_arrears_reconcile_and_care_claims_never_cross_eligibility() {
+    let c = country();
+    let q = Country::open(&c.root, crate::stress::change(&c.grid, 8)).unwrap();
+    let (_, b) = q.replay(REFERENCE).unwrap();
+    let mut public = 0.;
+    let mut protected = 0.;
+    let mut care = 0.;
+    for event in b.claims {
+        let net = event.created_m - event.paid_m;
+        match event.kind {
+            "salary" | "pensions" | "transfers" => public += net,
+            "base" => protected += net,
+            "care" => {
+                assert_eq!(event.group, crate::necessities::LABELS[3]);
+                care += net;
+            }
+            _ => panic!("unclassified right"),
+        }
+    }
+    let x = b.treasury.last().unwrap();
+    assert!(public > 0. && protected > 0. && care > 0.);
+    assert!(
+        (public - x.salary_arrears_m - x.pension_arrears_m - x.transfer_arrears_m).abs() < 1e-5
+    );
+    let missed = b
+        .deliveries
+        .iter()
+        .map(|d| (d.protected_due_m - d.domestic_m - d.imported_m).max(0.) * d.price_index)
+        .sum::<f64>();
+    assert!((protected + care - missed).abs() < 1e-5);
 }

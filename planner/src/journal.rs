@@ -171,13 +171,19 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "public programme contribution",
             "firms",
             "public programme",
-            m.partnership_local_m,
+            f.partnership_m,
         )?;
         pay(
             "Iraqi public contracts",
             "public programme",
             "firms",
             m.partnership_local_m,
+        )?;
+        pay(
+            "international public contracts",
+            "public programme",
+            "external",
+            f.partnership_foreign_m,
         )?;
         pay("pensions", "central", "households", fiscal.pensions_m)?;
         pay("transfers", "central", "households", fiscal.transfers_m)?;
@@ -219,7 +225,8 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "export costs",
             "firms",
             "external",
-            f.oil_cost_m + f.imported_inputs_m + m.source_export_saving_m
+            f.oil_cost_m + f.imported_inputs_m - m.processor_export_parts_m
+                + m.source_export_saving_m
                 - m.source_factory_m
                 - m.source_business_m,
         )?;
@@ -227,7 +234,9 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "provider imports",
             "firms",
             "external",
-            f.service_imports_m + f.operating_imports_m + m.source_service_saving_m
+            f.service_imports_m - f.partnership_foreign_m
+                + f.operating_imports_m
+                + m.source_service_saving_m
                 - m.source_service_m,
         )?;
         // Convert through the same clearing account as personal FX. The
@@ -362,7 +371,13 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             m.family_retired_m,
         )?;
         let other = m.investment_m - f.industrial_order_m;
-        let imported = m.capital_imports_m - f.industrial_imports_m;
+        let imported = m.capital_imports_m - f.industrial_imports_m - m.processor_asset_parts_m;
+        pay(
+            "processor parts",
+            "firms",
+            "external",
+            m.processor_asset_parts_m + m.processor_export_parts_m,
+        )?;
         pay(
             "raw materials for local orders",
             "firms",
@@ -414,6 +429,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
         ensure!(
             eq(net("central"), 0.)
+                && eq(net("public programme"), 0.)
                 && eq(net("builders"), 0.)
                 && eq(net("tax payable"), withheld - tax_due)
                 && eq(net("exchange"), 0.)
@@ -456,7 +472,10 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             eq(net("firms"), retained)
                 && eq(cash, m.firm_cash_m)
                 && eq(net("firms"), m.firm_cash_change_m)
-                && eq(m.expansion_charge_m, m.capital_imports_m)
+                && eq(
+                    m.expansion_charge_m,
+                    m.capital_imports_m + m.local_capital_saving_m
+                )
                 && eq(m.other_investment_m, other)
                 && eq(m.renewal_reserve_m, (m.renewal_provision_m - other).max(0.)),
             "unexplained producer cash at {year}-{month:02}"

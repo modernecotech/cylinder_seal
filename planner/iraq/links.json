@@ -1,0 +1,90 @@
+{
+  "Branded packaged food": {
+    "asset": "food",
+    "use": "Food and eating at home"
+  },
+  "Modular buildings & interiors": {
+    "asset": "homes",
+    "use": "Housing services and regular repairs"
+  },
+  "Consumer brands & appliances": {
+    "asset": "upgrades",
+    "use": "Appliances, furniture and home systems"
+  },
+  "Environmental technology": {
+    "asset": "sanitation",
+    "use": "Neighbourhoods, mobility and sanitation"
+  },
+  "Batteries & storage packs": {
+    "asset": "transit",
+    "use": "Transport and travel within Iraq"
+  },
+  "Industrial machinery": {
+    "asset": "factories",
+    "use": "Appliances, furniture and home systems"
+  },
+  "Cooling, drives & power electronics": {
+    "asset": "schools",
+    "use": "Appliances, furniture and home systems"
+  },
+  "Packaging & reusable containers": {
+    "asset": "food",
+    "use": "Food and eating at home"
+  },
+  "Engineered components": {
+    "asset": "factories",
+    "use": "Appliances, furniture and home systems"
+  },
+  "Solar cells & panels": {
+    "asset": "clinics",
+    "use": "Housing services and regular repairs"
+  },
+  "Beauty, fragrances & personal care": {
+    "asset": "centres",
+    "use": "Personal care, childcare and household help"
+  },
+  "Clothing & footwear": {
+    "asset": "factories",
+    "use": "Clothing and footwear"
+  },
+  "Rebuilt industrial products": {
+    "asset": "repairs",
+    "use": "Housing services and regular repairs"
+  },
+  "Textiles & technical fabrics": {
+    "asset": "beds",
+    "use": "Clothing and footwear"
+  },
+  "Specialty finished chemical products": {
+    "asset": "sanitation",
+    "use": "Neighbourhoods, mobility and sanitation"
+  },
+  "Railways & rolling stock": {
+    "asset": "rail",
+    "use": "Transport and travel within Iraq"
+  },
+  "Road vehicles & mobility": {
+    "asset": "roads",
+    "use": "Transport and travel within Iraq"
+  },
+  "Jewellery, craft & luxury products": {
+    "asset": "offices",
+    "use": "Culture, outings, sports and eating out"
+  },
+  "Toys, musical instruments & sports goods": {
+    "asset": "parks",
+    "use": "Culture, recreation, sport and nature"
+  },
+  "Microchips & semiconductor packaging": {
+    "asset": "digital",
+    "use": "Digital access and subscriptions"
+  },
+  "Printed circuits & electronic assemblies": {
+    "asset": "digital",
+    "use": "Digital access and subscriptions"
+  },
+  "Photonics & industrial sensing": {
+    "asset": "campuses",
+    "use": "Education and research"
+  }
+}
