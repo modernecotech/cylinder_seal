@@ -341,6 +341,10 @@ class Production:
         civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
         if "finishing" in bids:
             civil += bids["finishing"] * next(w["civil"] for w in WORKS if w["id"] == "homes")
+        if "cement_works" in bids:
+            from .housing_cement import CIVIL
+
+            civil += bids["cement_works"]*CIVIL
         manual = 1 - self.service["rates"]["build"] * book.eligibility
         return civil * 1000 * book.policy.civil_hours_per_m * manual
 
@@ -360,6 +364,10 @@ class Production:
             awards[key] = paid
             balance = max(0, balance - paid)
             hours = max(0, hours - unit * paid)
+        if (book.policy.housing_plan or {}).get("cement"):
+            book.sites.cement.reserve(book.sites, y, awards)
+            balance = max(0, y["network_paid_bn"] - fsum(awards.values()))
+            hours = max(0, y["task_build_pool_h"] - y["task_setup_h"] - self.site_hours(book, awards))
         work = self.site_hours(book, other)
         cost = fsum(other.values())
         share = min(1, balance / cost if cost else 1, hours / work if work else 1)

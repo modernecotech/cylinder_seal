@@ -231,7 +231,9 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
     if settlement is not None:
         settlement.processors = processors
     places = Places(p, settlement.policy.housing_plan if settlement else None)
-    if settlement is not None and settlement.accommodation:
+    if places.cement and any(plant["resource"] == "Cement" for plant in processors.plants):
+        raise ValueError("cement cannot also replace generic imports in the housing trial")
+    if settlement is not None and (settlement.accommodation or places.cement):
         settlement.sites = places
     buffer, plant, supplier, trial, prior = p.fx, DOMESTIC, 0, 0, {}
     failure = None
@@ -460,6 +462,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             t, demo, home - tooling, coverage, works_share=works_share, housing_priority=priority,
             network=network,
         )
+        if live and places.cement:
+            assets["cement_works"] = places.cement.asset(y)
         use = y["annual_real_consumption_bn"]
         interim = y.get("interim_use_bn", 0)
         projects = y.get("partnership_bn", 0) + interim

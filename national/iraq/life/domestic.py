@@ -48,6 +48,11 @@ class Places:
         self.value = defaultdict(float)
         self.queue = defaultdict(float)
         self.costs = defaultdict(float)
+        self.cement = None
+        if housing_plan and "cement" in housing_plan:
+            from .housing_cement import Cement
+
+            self.cement = Cement(housing_plan["cement"])
         self.pipeline = None
         if housing_plan and "pipeline" in housing_plan:
             from .housing_pipeline import Pipeline

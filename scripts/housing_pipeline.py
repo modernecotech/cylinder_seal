@@ -46,9 +46,7 @@ def programme(name, count, fraction, priority):
     return dict(projects=lines, finish_first=priority)
 
 
-def trial(args, register=None):
-    pct, mode, name, count, fraction, priority, draw = args
-    rule = register if register is not None else programme(name, count, fraction, priority)
+def terms(pct, mode, draw, rule):
     t = housing.terms(housing.SHOCK, pct, housing.FLAT, draw)
     t["policy"]["housing_plan"]["pipeline"] = rule
     if mode == interim.EMPTY:
@@ -56,6 +54,13 @@ def trial(args, register=None):
     else:
         service = dict(places=None, phased_repairs=True, mutual=True, rent_iqd=interim.RENT)
     t["policy"]["interim_housing"] = service
+    return t
+
+
+def trial(args, register=None):
+    pct, mode, name, count, fraction, priority, draw = args
+    rule = register if register is not None else programme(name, count, fraction, priority)
+    t = terms(pct, mode, draw, rule)
     run = replay(**t)
     label = ("Finish first" if priority else "Repair first") if fraction or register else "No new bill"
     key = f"{pct}% / {mode} / {count} / {name} / {fraction:.0%} / {label}"

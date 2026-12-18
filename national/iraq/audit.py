@@ -2391,7 +2391,7 @@ def verify_accommodation(years, months, annual, ledger, rate):
         equal("public purchases", fsum(u["use_bn"] for u in uses if u["payer"] == "public"), y["public_bn"])
 
 
-def verify_pipeline(years, rule, rate):
+def verify_pipeline(years, rule, rate, cement=None):
     """Reconstruct project invoices independently of the national starts queue."""
     from math import fsum
 
@@ -2413,11 +2413,23 @@ def verify_pipeline(years, rule, rate):
         equal("finishing paid", y["finishing_bn"], paid)
         if paid < 0 or paid > tender + 1e-7:
             raise ValueError("unfunded completion or repeat invoice")
-        if paid < tender - 1e-7 and (row["starts"] > 1e-6 or
-                                    (rule["finish_first"] and assets["repairs"]["starts"] > 1e-6)):
+        finish_bid = y["cement_finishing_bid_bn"] if cement else paid
+        starts = y["cement_homes_bid_bn"] if cement else row["starts"]
+        repairs = y["cement_repairs_bid_bn"] if cement else assets["repairs"]["investment_bn"]
+        later_repair = repairs if cement else assets["repairs"]["starts"]
+        if finish_bid < tender - 1e-7 and (starts > 1e-6 or (rule["finish_first"] and later_repair > 1e-6)):
             raise ValueError("skipped opening construction award")
-        if not rule["finish_first"] and paid > 1e-7:
-            equal("earlier repair award", assets["repairs"]["investment_bn"], y["repair_bid_bn"])
+        if not rule["finish_first"] and finish_bid > 1e-7:
+            equal("earlier repair award", repairs, y["repair_bid_bn"])
+        if cement:
+            for label, budget in (("finishing_request", finish_bid), ("finishing", paid)):
+                cash = budget*1e9
+                units = 0
+                for r in eligible:
+                    bill = min(cash, remaining[r["project"]]*r["balance_usd"])
+                    units += bill/r["balance_usd"]
+                    cash -= bill
+                equal("cement for existing projects", y["cement_"+label+"_t"], units*cement["finishing_t"])
         equal("finishing invoice split", y["finishing_local_iqd_bn"]/rate + y["finishing_fx_bn"], paid)
         equal("finishing imports", y["finishing_fx_bn"],
               paid*y["housing_fx_bn"]/y["housing_paid_bn"] if y["housing_paid_bn"] else 0)
@@ -2445,7 +2457,7 @@ def verify_housing(years, months, policy, settings, rate):
 
     plan = policy.housing_plan
     if plan and "pipeline" in plan:
-        verify_pipeline(years, plan["pipeline"], rate)
+        verify_pipeline(years, plan["pipeline"], rate, plan.get("cement"))
     specs = {w["id"]: w for w in WORKS if w["id"] in ("homes", "repairs")}
     queue = defaultdict(float)
     stock = years[0][0]["adequate_homes_stock"]
@@ -2456,6 +2468,7 @@ def verify_housing(years, months, policy, settings, rate):
         equal("additional opening homes", stock, (OPEN.pop / HH - settings.gap)*1e6 + added)
         available = min(available, max(0, settings.gap*1e6 - added))
     estimate = 0
+    kilns = defaultdict(float)
     for i, (y, assets, *_) in enumerate(years[1:], 1):
         year = OPEN.year + i
         span = months[(i-1)*12:i*12]
@@ -2512,6 +2525,86 @@ def verify_housing(years, months, policy, settings, rate):
                   - m.get("local_capital_saving_m", 0) for m in span)/1000 - y["task_grid_imports_bn"]
         equal("housing allocated imports", y["housing_fx_bn"], cost * fx / capital if capital > 0 else 0)
         equal("housing two currencies", y["housing_local_iqd_bn"]/rate + y["housing_fx_bn"], cost)
+        if "cement" in plan:
+            verify_cement(y, assets, plan, kilns, rate, fx/capital if capital > 0 else 0)
+
+
+def verify_cement(y, assets, plan, kilns, rate, fx_share):
+    """Rebuild matching, plant vintages and both currencies from paid works."""
+    from math import fsum
+    from .life.catalogue import OPEN, N
+    from .life.housing_cement import PLANT, CIVIL
+
+    rule, year = plan["cement"], y["year"]
+    supply = rule["net_mt"]*1e6
+    live = fsum(v for k, v in kilns.items() if k <= year < k+PLANT["life"])
+    future = fsum(v for k, v in kilns.items() if k > year)
+    operating = y["utilisation_limit"] if rule["supply"] == "utilities" else 1
+    available = (supply+live)*operating
+    equal("cement availability", y["cement_uptime"], operating)
+    equal("cement plant in service", y["cement_live_t"], live)
+    equal("cement ordered", y["cement_pending_t"], future)
+    equal("cement usable", y["cement_available_t"], available)
+    sequence = ["repairs", "homes"]
+    if "pipeline" in plan:
+        sequence.insert(0 if plan["pipeline"]["finish_first"] else 1, "finishing")
+    requested = used = bids = 0
+    for key in sequence:
+        bid = y["cement_" + key + "_bid_bn"]
+        need = y["cement_" + key + "_request_t"]
+        sent = y["cement_" + key + "_t"]
+        if key != "finishing":
+            asset = assets[key]
+            equal("cement for bid", need, bid*1e9/asset["price_usd"]*rule[key+"_t"])
+            equal("cement in housing", sent, asset["starts"]*rule[key+"_t"])
+            actual = asset["starts"]*asset["price_usd"]/1e9
+            quote = y["repair_bid_bn" if key == "repairs" else "home_bid_bn"]
+        else:
+            actual = y["finishing_bn"]
+            quote = y["finishing_bid_bn"]
+        if not 0 <= actual <= bid+1e-7 or bid > quote+1e-7 or min(need, sent) < 0:
+            raise ValueError("cement order outside paid works")
+        if not rule[key+"_t"]:
+            equal("no cement required", bid, actual)
+        equal("cement priority", sent, min(need, max(0, available-used)))
+        requested += need
+        used += sent
+        bids += bid
+    released = max(0, bids-y["housing_paid_bn"])
+    equal("cement needed", y["cement_demand_t"], requested)
+    equal("cement short", y["cement_gap_t"], max(0, requested-used))
+    equal("cement used", y["cement_used_t"], used)
+    existing = min(used, supply*operating)
+    equal("existing producers", y["cement_existing_t"], existing)
+    equal("additional production", y["cement_new_t"], used-existing)
+    equal("orders displaced", y["cement_displaced_bn"], released)
+    cost = PLANT["capital_bn"]*1e9/(PLANT["yield_fraction"]*PLANT["capacity"])
+    due = year+PLANT["lead"]
+    need = max(0, requested-supply-live-future) if rule["expand"] and due <= OPEN.year+N else 0
+    added = min(need, released*1e9/cost)
+    paid = added*cost/1e9
+    row = assets["cement_works"]
+    equal("cement installation price", row["price_usd"], cost)
+    equal("cement capacity delivered", row["cumulative"], fsum(v for k, v in kilns.items() if k <= year))
+    equal("cement starts", row["starts"], added)
+    equal("cement additional capacity", y["cement_added_t"], added)
+    equal("cement commissioning", row["due_year"], due)
+    equal("cement scheduled", y["cement_due"], due)
+    equal("cement commissioned", row["ready"], kilns[year])
+    equal("cement operating", row["operational"], live)
+    equal("cement funded", row["investment_bn"], paid)
+    equal("cement works", y["cement_works_bn"], paid)
+    equal("cement civil", row["civil_bn"], paid*CIVIL)
+    equal("cement imported equipment", y["cement_capital_fx_bn"], paid*fx_share)
+    equal("cement local equipment", y["cement_capital_local_iqd_bn"], paid*(1-fx_share)*rate)
+    lots = (used-existing)/PLANT["yield_fraction"]/1e9
+    equal("imported cement inputs", y["cement_parts_fx_bn"], lots*PLANT["imported"])
+    equal("domestic inputs", y["cement_running_local_iqd_bn"], lots*(PLANT["local"]+PLANT["repair"])*rate)
+    if (paid+y["housing_paid_bn"] > y["network_paid_bn"]+1e-7
+            or y["cement_parts_fx_bn"] > y["housing_fx_bn"]+1e-7
+            or y["cement_running_local_iqd_bn"] > y["housing_local_iqd_bn"]+1e-6):
+        raise ValueError("cement outside the funded construction package")
+    kilns[due] += added
 
 
 def verify_rescheduling(y, months, share, technology, bids=None):

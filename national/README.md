@@ -24,6 +24,7 @@ The [front-page comparison](../README.md#which-national-scenario-am-i-reading) u
 | [If new customers take longer](FX_CONTINUITY.md) | What could earlier FX saving protect, what would households give up and when would the plan fail? | `python3 -B scripts/fx_continuity.py` |
 | [Protect the opening household order](SUPPLY_RESPONSE.md) | Which products fall short during an oil disruption and can voluntary off-peak work and early tooling help? | `python3 -B scripts/supply_response.py` |
 | [What is already built or underway?](HOUSING_PIPELINE.md) | Reconcile opening homes, cost to finish, handovers, affordability of temporary housing and new orders. | `python3 -B scripts/housing_pipeline.py` |
+| [What can existing cement works supply?](HOUSING_CEMENT.md) | Compare finishing, repairs, new designs and the cost and timing of adding capacity. | `python3 -B scripts/housing_cement.py` |
 | [When can housing catch up?](HOUSING.md) | Follow each paid repair and new build to handover, with the local and foreign costs. | `python3 -B scripts/housing_continuity.py` |
 | [Where can families stay during construction?](ACCOMMODATION.md) | Compare occupied leases, earlier repairs, remaining gaps and digital IQD funding. | `python3 -B scripts/interim_housing.py` |
 | **Basket first** | The default reference for both national readers and the dashboard export. Can production cover the household order without wages? | `python3 -B national --economy` |

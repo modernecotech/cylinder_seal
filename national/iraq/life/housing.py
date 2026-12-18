@@ -10,8 +10,12 @@ LEAD = STANDARD["homes"]["lag"]
 
 
 def validate(plan):
-    require(isinstance(plan, dict) and plan.keys() - {"pipeline"} == {"ahead", "recovery", "offer"},
+    require(isinstance(plan, dict) and plan.keys() - {"pipeline", "cement"} == {"ahead", "recovery", "offer"},
             "invalid housing plan")
+    if "cement" in plan:
+        from .housing_cement import validate as validate_cement
+
+        validate_cement(plan["cement"])
     if "pipeline" in plan:
         from .housing_pipeline import validate as validate_pipeline
 
@@ -88,6 +92,11 @@ def funding(year, assets, months, rate):
     imported = paid * max(0, foreign) / pool if pool > 0 else 0
     year.update(housing_paid_bn=paid, housing_fx_bn=imported,
                 housing_local_iqd_bn=(paid - imported) * rate)
+    if "cement_works" in assets:
+        from .housing_cement import funding as cement_funding
+
+        require(paid + year["cement_works_bn"] <= pool + 1e-7, "cement capital not funded")
+        cement_funding(year, max(0, foreign)/pool if pool > 0 else 0, rate)
     if "finishing_bn" in assets["homes"]:
         finish = assets["homes"]["finishing_bn"]
         share = imported/paid if paid else 0

@@ -36,6 +36,12 @@ The everyday-life figures below retain the earlier baseline for comparison. They
 
 <!-- end housing-pipeline -->
 
+<!-- begin housing-cement -->
+
+**Can Iraq supply the building sites?** [The cement comparison](national/HOUSING_CEMENT.md) follows work from Iraqi plants to housing orders. With one million homes ready and one million unfinished, testing 20 instead of 40 tonnes per new home reduces modelled plant investment from **$7.93bn to $2.83bn** and temporary leasing by **36.8 million household-months**. Both cases start with the same 10 million tonne annual offer and allow expansion. The lighter design needs engineering and cost checks. A national surplus still needs contracts and transport to reach each site.
+
+<!-- end housing-cement -->
+
 <!-- begin everyday -->
 
 **Start with the household.** In January 2027 the model settles the basic order without wages but starts **2.30 million homes short**. Giving repairs and housing first call on funded building work closes the shortage in December 2035 instead of December 2038. That raises the months with the basic order, housing, water and essential electricity together from **145 to 181 out of 288**.
