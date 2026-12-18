@@ -520,10 +520,7 @@ impl Academy {
                 row.reserved_bn = Some(d.road_rights_bn);
                 shared = (shared - d.road_rights_bn).max(0.);
             }
-            if matches!(
-                p.source,
-                Source::Workshop { .. } | Source::Venture { .. } | Source::Local { .. }
-            ) {
+            if matches!(p.source, Source::Workshop { .. } | Source::Maker { .. }) {
                 row.additional_factory = Some(!p.service);
             }
             row.network_units = shared * industry.units_per_bn;

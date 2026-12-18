@@ -822,6 +822,8 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub makers: Vec<crate::makers::Contract>,
+    pub maker_sites: Vec<crate::makers::Location>,
     pub applications: Vec<crate::projects::Application>,
     pub firms: Vec<crate::projects::Firm>,
     pub project_funding: Vec<crate::projects::Funding>,

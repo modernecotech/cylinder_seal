@@ -101,6 +101,10 @@ pub struct Economy {
     pub care_retention: f64,
     pub care_completion: f64,
     pub care_take_up: f64,
+    pub all_ventures: bool,
+    pub desert_consent: bool,
+    pub reclaimed_water: f64,
+    pub buyer_waits: bool,
     pub transfer_uptake: f64,
     pub grid_load_per_investment: f64,
     pub freight_on_time: Option<f64>,
@@ -213,6 +217,10 @@ impl Default for Economy {
             care_retention: 0.98,
             care_completion: 0.9,
             care_take_up: 1.,
+            all_ventures: false,
+            desert_consent: true,
+            reclaimed_water: 1.,
+            buyer_waits: true,
             transfer_uptake: 1.,
             // Optional stress on top of metered demand. A financial investment is not a load.
             grid_load_per_investment: 0.,
@@ -262,6 +270,7 @@ impl Economy {
             .iter()
             .all(|x| *x > 0. && x.is_finite())
                 && [
+                    self.reclaimed_water,
                     self.processor_expansion,
                     self.supplier_elasticity,
                     self.initial_reserves_bn,
@@ -434,6 +443,8 @@ record!(Lane {
     alternative: f64
 });
 record!(Venture {
+    unit: String,
+    buyer: String,
     source: String,
     offer: String,
     industry: String,
@@ -594,13 +605,8 @@ pub enum Source {
         landed: f64,
         alternative: f64,
     },
-    Venture {
-        parent: usize,
-        conversion: f64,
-    },
-    Local {
-        site: usize,
-        conversion: f64,
+    Maker {
+        index: usize,
     },
 }
 pub struct Product {
@@ -625,6 +631,7 @@ pub struct Inputs {
     pub programmes: crate::participation::Catalogue,
     pub utilities: crate::utilities::System,
     pub projects: crate::projects::Catalogue,
+    pub makers: crate::makers::Catalogue,
     pub host: crate::workload::Host,
     pub automation: crate::automation::Catalogue,
     pub fiscal: crate::treasury::Terms,
@@ -900,6 +907,8 @@ impl Inputs {
                 },
             });
         }
+        let mut makers = crate::makers::Catalogue::read(root, &sites, &services)?;
+        makers.load(root, &mut lines, e, sector)?;
         for w in load::<Workshop>(root, "workshops")? {
             let parent = lines
                 .iter()
@@ -938,44 +947,6 @@ impl Inputs {
                     landed,
                     alternative: w.alternative_usd,
                 },
-            });
-        }
-        for v in load::<Venture>(root, "ventures")? {
-            let conversion = if v.price_usd <= v.rival_usd {
-                v.win * v.units_per_contract / v.source_units_per_bid
-            } else {
-                0.
-            };
-            let source = if let Some(parent) = lines.iter().position(|p| p.name == v.source) {
-                Source::Venture { parent, conversion }
-            } else {
-                let id = match v.source.as_str() {
-                    "solar" => "digital",
-                    "growing" => "food",
-                    "culture" => "site-1",
-                    "training" => "campuses",
-                    "workshops" => "factories",
-                    "ecology" => "habitat",
-                    "depots" => "rail",
-                    _ => anyhow::bail!("unknown source {}", v.source),
-                };
-                Source::Local {
-                    site: site(id)?,
-                    conversion,
-                }
-            };
-            lines.push(Product {
-                name: v.offer,
-                sector: sector(&v.industry)?,
-                opens: 2028,
-                price: v.price_usd,
-                cost: v.capital_usd / v.price_usd,
-                inputs: v.parts_usd / v.price_usd,
-                lag: 1,
-                renew: v.renew,
-                service: v.factory == 0,
-                buyer_terms: true,
-                source,
             });
         }
         ensure!(
@@ -1017,6 +988,7 @@ impl Inputs {
             programmes: crate::participation::Catalogue::read(root, &sites, &lines)?,
             utilities,
             projects: crate::projects::Catalogue::read(root)?,
+            makers,
             host,
             automation: crate::automation::Catalogue::read(root)?,
             fiscal,

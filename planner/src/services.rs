@@ -420,9 +420,24 @@ impl Catalogue {
         }
         out
     }
-    pub fn close(&self, year: u32, offer: Offer, paid: Delivered, out: &mut Vec<Service>) {
+    pub fn index(&self, id: &str) -> Option<usize> {
+        self.lines.iter().position(|a| a.id == id)
+    }
+    pub fn service_count(&self) -> usize {
+        self.lines.len()
+    }
+    pub fn quantity(&self, i: usize, offer: &Offer, paid: &Delivered) -> f64 {
+        let u = &offer.items[i];
+        let quality = if self.lines[i].maintenance_usd + u.coordination > 0. {
+            0.5 + 0.5 * self.rules.maintenance
+        } else {
+            1.
+        };
+        (u.quantity * paid.months + u.extra_units * paid.extra) * quality * 1e6
+    }
+    pub fn close(&self, year: u32, offer: &Offer, paid: &Delivered, out: &mut Vec<Service>) {
         let total_tools = offer.tool_m * paid.months + offer.care.tools * paid.extra;
-        for (a, u) in self.lines.iter().zip(offer.items) {
+        for (i, (a, u)) in self.lines.iter().zip(&offer.items).enumerate() {
             let n = u.quantity * paid.months;
             let tool = u.lease * 0.6 + u.machine * self.rules.equipment_cost;
             let extra = u.extra_units * paid.extra;
@@ -438,11 +453,6 @@ impl Catalogue {
             } else {
                 "Standard".into()
             };
-            let quality = if a.maintenance_usd + u.coordination > 0. {
-                0.5 + 0.5 * self.rules.maintenance
-            } else {
-                1.
-            };
             out.push(Service {
                 year,
                 activity: a.id.clone(),
@@ -453,7 +463,7 @@ impl Catalogue {
                 standard_lease_usd: u.standard,
                 lease_and_coordination_usd: u.lease + u.coordination,
                 ordered: (u.ordered * 12. + u.extra_units * paid.requests) * 1e6,
-                delivered: (n + extra) * quality * 1e6,
+                delivered: self.quantity(i, offer, paid),
                 paid_h: (n * u.paid + extra * u.extra_staff) * 1e6,
                 voluntary_h: n * u.voluntary * 1e6,
                 cost_m: n * u.cost + extra * u.extra_cost,

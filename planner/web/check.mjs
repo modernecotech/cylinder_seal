@@ -27,7 +27,11 @@ assert.equal(base.visitor_routes.length,216)
 assert.equal(base.freight.length,144)
 assert.equal(base.equipment.length,24)
 assert.equal(base.transit_work.length,144)
-assert.equal(base.production.length,2880)
+assert.equal(base.production.length,87*24)
+assert.equal(base.makers.length,6*24)
+assert.equal(base.maker_sites.length,938)
+assert.equal(base.gateway_lines.length,72*24)
+assert.equal(base.gateway_skills.length,72*24)
 assert.equal(base.transition_support.length,288)
 assert.equal(base.personal_fx.length,288)
 assert.equal(base.treasury.length,288)
@@ -167,7 +171,7 @@ const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isA
 const ledgerMap={programme_gateway_skills:"gateway_skills",programme_gateway_works:"gateway_works",programme_market_work:"market_work",programme_buyer_orders:"buyer_orders",programme_market_plans:"market_plans",programme_market_attribution:"market_attribution",programme_claims:'claims',programme_processor_invoices:"processor_invoices",programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'gateway_lines',
     programme_attainment:'attainment',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
-    programme_applications:"applications",programme_firms:"firms",programme_funding:"project_funding",programme_supply:"supply",programme_retirements:"retirements",programme_necessities:'necessities'}
+    programme_makers:"makers",programme_maker_sites:"maker_sites",programme_applications:"applications",programme_firms:"firms",programme_funding:"project_funding",programme_supply:"supply",programme_retirements:"retirements",programme_necessities:'necessities'}
 // The first complete operating year must be recomputed from source.
 const stationOrders=JSON.parse(await reference('opening-grid.json'))
 const sameInvoice=(expected,actual)=>{

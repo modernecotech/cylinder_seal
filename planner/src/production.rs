@@ -59,6 +59,7 @@ pub struct Capital {
     pub outreach: crate::markets::Campaign,
     pub sites: crate::construction::Sites,
     lines: Queue,
+    makers: crate::makers::Network,
 
     pub domestic: f64,
     terminal: bool,
@@ -116,6 +117,7 @@ impl Capital {
             sites: crate::construction::Sites::new(d, e),
             outreach: crate::markets::Campaign::new(&d.markets),
             credentials: crate::credentials::Academy::new(d),
+            makers: crate::makers::Network::new(&d.makers),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
 
             terminal: false,
@@ -139,6 +141,29 @@ impl Capital {
         if t > 0 {
             self.domestic += self.local_orders[t];
         }
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn referrals<const DETAIL: bool>(
+        &mut self,
+        d: &Inputs,
+        e: &Economy,
+        year: u32,
+        grid: f64,
+        offer: &crate::services::Offer,
+        paid: &crate::services::Delivered,
+        b: &mut crate::engine::Ledger,
+    ) {
+        self.makers.close::<DETAIL>(
+            d,
+            e,
+            year,
+            grid,
+            &self.sites,
+            offer,
+            paid,
+            |i| self.lines.assets[i].paid * 1e9 / d.lines[i].price * d.lines[i].renew,
+            b,
+        )
     }
     pub fn scale_exports(&mut self, fraction: f64) {
         for a in &mut self.lines.assets {
@@ -186,7 +211,7 @@ impl Capital {
         // before overwriting any parent's volume.
         for (i, p) in d.lines.iter().enumerate() {
             let old = &self.lines.assets[i];
-            let units = |j: usize| self.lines.assets[j].prior_paid / d.lines[j].price;
+
             let mut booking = crate::transport::Booking::default();
             let potential = match p.source {
                 Source::Market {
@@ -249,10 +274,7 @@ impl Capital {
                     }
                     0.
                 }
-                Source::Venture { parent, conversion } => units(parent) * conversion * p.price,
-                Source::Local { site, conversion } => {
-                    self.sites.assets[site].installed * conversion * p.price / 1e9
-                }
+                Source::Maker { .. } => 0.,
             };
             // A repeat occupies a place in the same book. Only collected prior
             // business can renew. New awards depend on unserved demand.
@@ -263,6 +285,10 @@ impl Capital {
             let (orders, repeat) = match p.source {
                 Source::Freight { .. } | Source::Workshop { .. } => {
                     (booking.returning + booking.fresh, booking.returning)
+                }
+                Source::Maker { index } => {
+                    self.makers
+                        .bid(&d.makers, index, old.prior_paid, e.new_orders_factor)
                 }
                 _ => (repeat + trials, repeat),
             };
@@ -503,6 +529,22 @@ impl Capital {
                 };
                 crate::transport::post(ledger, d, e, p, &line, a.booking);
                 ledger.lines.push(line);
+            }
+            if let Source::Maker { index } = p.source {
+                self.makers.sell::<DETAIL>(
+                    &d.makers,
+                    e,
+                    index,
+                    a.orders,
+                    a.prior_paid,
+                    a.paid,
+                    a.renewed,
+                    a.delivered,
+                    ledger.lines.last(),
+                    margin,
+                    margin - after_claims,
+                    &mut ledger.makers,
+                );
             }
             self.lines.buy(i, t, p.lag, investment / p.cost);
             let a = &self.lines.assets[i];

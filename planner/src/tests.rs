@@ -17,7 +17,7 @@ fn all_areas_all_periods_no_sample() {
         let (s, p) = c.replay(REFERENCE - 31 + i).unwrap();
         assert_eq!(p.months.len(), 288);
         assert_eq!(p.years.len(), 24);
-        assert_eq!(p.lines.len(), 24 * (60 + 9 + 6 + 6 + 39));
+        assert_eq!(p.lines.len(), 24 * (60 + 9 + 6 + 6 + 6));
         assert!((p.years[23].residents_m - 71.928750).abs() < 1e-8);
         assert_eq!(s, c.evaluate(REFERENCE - 31 + i));
         assert!(
@@ -1746,4 +1746,48 @@ fn transfer_decisions_are_voluntary_and_do_not_extinguish_insurance() {
     assert!(with.work.windows(2).any(|w| w[0].care_transfer_fte > 0.
         && w[1].opening_exposed_fte > 0.
         && w[1].insured_real_m > 0.));
+}
+
+#[test]
+fn maker_receipts_require_completed_host_work_and_unique_first_payments() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.makers.len(), 144);
+    assert_eq!(b.maker_sites.len(), 938);
+    assert_eq!(b.gateway_lines.len(), 1728);
+    assert!(b.makers.iter().any(|r| r.stage > 1 && r.first_paid > 0.));
+    let check = |b: &Ledger| crate::makers::audit(&c.inputs, &c.grid.economy, b);
+    b.maker_sites[0].delivered += 10.;
+    assert!(check(&b).is_err());
+    b.maker_sites[0].delivered -= 10.;
+    check(&b).unwrap();
+    b.makers
+        .iter_mut()
+        .find(|r| r.stage > 1 && r.paid > 0.)
+        .unwrap()
+        .source_units += 1.;
+    assert!(check(&b).is_err());
+    let (_, none) = edited(|e| e.desert_consent = false)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        none.maker_sites.is_empty()
+            && none
+                .makers
+                .iter()
+                .all(|r| r.sold_bn == 0. && r.investment_bn == 0.)
+    );
+    let (_, dry) = edited(|e| e.reclaimed_water = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(dry.maker_sites.iter().all(|r| r.reuse_m3 == 0.));
+    assert!(dry.maker_sites.iter().any(|r| r.ha > 0.));
+    let (_, leave) = edited(|e| e.buyer_waits = false).replay(REFERENCE).unwrap();
+    assert!(leave.makers.iter().all(|r| r.carried == 0.));
+    let broader = edited(|e| e.all_ventures = true);
+    let (score, all) = broader.replay(REFERENCE).unwrap();
+    assert_eq!(score, broader.evaluate(REFERENCE));
+    assert_eq!(all.makers.len(), 39 * 24);
+    assert_eq!(all.lines.len(), 120 * 24);
+    assert_eq!(all.gateway_skills.len(), 105 * 24);
 }

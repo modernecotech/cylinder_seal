@@ -1972,7 +1972,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             ledger.equipment.push(equipment.finish());
             crate::projects::supply(ledger, &d.projects);
             d.services
-                .close(year, offer, contracts, &mut ledger.public_services);
+                .close(year, &offer, &contracts, &mut ledger.public_services);
+        }
+        capital.referrals::<DETAIL>(d, e, year, y.grid_mw, &offer, &contracts, ledger);
+        if DETAIL {
             // The integrated pathway meters AI through its dedicated fleet.
             // Reprice shared-host bids, without a second enrolment for those tasks.
             d.host.bids(
@@ -2022,6 +2025,7 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
         );
     }
     crate::projects::audit(ledger, &d.projects)?;
+    crate::makers::audit(d, e, ledger)?;
     crate::automation::audit(&d.automation, ledger)?;
     crate::industry::audit(ledger, e)?;
     crate::services::audit_care(ledger, e, e.annual_wage_usd.unwrap_or(d.fiscal.wage))?;

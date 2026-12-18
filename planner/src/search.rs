@@ -196,6 +196,8 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("equipment", data::records(&path.equipment)?),
         ("foreign_account", data::records(&path.foreign)?),
         ("domestic_account", data::records(&path.domestic)?),
+        ("makers", data::records(&path.makers)?),
+        ("maker_sites", data::records(&path.maker_sites)?),
         ("applications", data::records(&path.applications)?),
         ("firms", data::records(&path.firms)?),
         ("project_funding", data::records(&path.project_funding)?),
@@ -237,8 +239,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                 "processor_invoices" => {
                     "year,month,resource,channel,buyer,ordered_lots,returned_lots,accepted_units,unit_usd,opening_bill_m,displaced_m,remaining_bill_m,imported_parts_m,local_and_repair_m,remitted_m,saving_m"
                 }
-                "firms" | "retirements" => {
-                    empty = if label == "firms" {
+                "maker_sites" | "firms" | "retirements" => {
+                    empty = if label == "maker_sites" {
+                        data::records(&[crate::makers::Location::default()])?
+                    } else if label == "firms" {
                         data::records(&[crate::projects::Firm::default()])?
                     } else {
                         data::records(&[crate::projects::Retirement::default()])?
@@ -271,6 +275,11 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                                 | "scenario"
                                 | "id"
                                 | "rights"
+                                | "place"
+                                | "use"
+                                | "asset"
+                                | "activity"
+                                | "unit"
                         ) {
                             Utf8
                         } else {
