@@ -13,6 +13,7 @@
   "district_loads.parquet": "82285b96e5e0fd1175cd2e4bac65ec818b795a2bf64e6bc7c82525a5d7c53254",
   "energy.json": "0cf34ebe4763301cf65e474459af1eb96f1ad5aaeafa04974d00ac26c040670a",
   "essentials.parquet": "43b92b0458544ab55575fbbf1d3c86a8e87d6e97da989efaaecd18fc03bf8b66",
+  "industry_inputs.parquet": "f0f622b7b23e4fd1284633be74ceb704fcae20ca7cc7f00808a40c730b32f577",
   "national_terms.json": "1df3732c3d62344a2c589e433de164ea77a12fa82faaf7e90b5f2fb5ba47b459",
   "network.json": "031212d90e8c8961988d9f393c21df50c113fe702575d112bd40cecd9f20f4ad",
   "offers.parquet": "53cbe91bbafd3af8a4ec76b353180007efd513f281c9669155e688d7a5864b18",

@@ -182,6 +182,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     } else {
         0.
     };
+    let equipment_terms = &d.services.equipment;
+    let mut trained_places = 0.;
+    let campus_m = d.sites.iter().find(|s| s.id == "campuses").unwrap().cost / 1e6;
+    let mut campus_stock = [0.; YEARS];
     let managed = c.pathway & 4 != 0;
     for t in 0..YEARS {
         let previous = &d.pop[t];
@@ -195,6 +199,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let age = (t + 1) as f64 / YEARS as f64;
         let size = e.people_per_home + (build.size - e.people_per_home) * age;
         capital.open(t, d, e);
+        let mut equipment =
+            equipment_terms.quote(year, pop.total, trained_places, e.imported_price);
+        campus_stock[t] = capital.units(d, "campuses") * campus_m;
         capital.domestic += factories_due[t];
         // Only paid domestic tooling and launched factories can qualify to
         // replace imports. Use the study's 1.5 capital/output convention.
@@ -692,7 +699,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // Give the launch and confirmed construction bids first call on
             // installation capacity after essentials. Apply the national
             // import fallback only to unfilled local orders.
-            let ordinary_need = (desired_wallet * imported_need - replacement).max(0.);
+            // A maintenance contract is inside the household order. Reserve
+            // its foreign portion before reallocating the remaining wallet.
+            let ordinary_need = (desired_wallet * imported_need - replacement)
+                .max(equipment.foreign_bn.min(desired_wallet / 12.) * 12.);
             let local_demand = (desired_wallet - ordinary_need).max(0.);
             let booked_plant = (remaining_plant - domestic_basic / 12.).max(0.);
             let launch = requested * local_share;
@@ -808,6 +818,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let paid_local = wallet * delivered / 12.;
             let foreign_wallet = (wallet_imports / 12.).min(fx.max(0.));
             fx -= foreign_wallet;
+            let equipment_fx = equipment.settle(paid_local, foreign_wallet);
             paid_wallet += paid_local + foreign_wallet;
             paid_ordinary += paid_local;
             for (n, v) in wallet_lines.iter().enumerate() {
@@ -863,7 +874,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 machines: other_paid * kit,
                 factory: (q.inputs - q.service_inputs).max(0.) / 12.,
                 service: tool_bid,
-                household: foreign_wallet,
+                household: (foreign_wallet - equipment_fx).max(0.),
                 business: q.service_inputs / 12.,
             };
             let mut made = bids.clear(qualified_tools, spare, domestic_share);
@@ -1051,7 +1062,26 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 }
                 ledger.benefits.push(support);
                 ledger.personal_fx.push(exchange);
+
+                // Attribute only non-crude collections remaining after the
+                // exporter's own invoices. Payroll is already a paid flow.
+                let seller_collected_m = exports * 1e3 / 12.;
+                let seller_inputs_m = ((operating - q.fees) / 12. - export_saving) * 1e3;
+                let seller_fees_m = q.fees * 1e3 / 12.;
+                let seller_balance = seller_collected_m - seller_inputs_m - seller_fees_m;
+                let seller_net_fx_m = seller_balance.max(0.);
+                let private_earnings_m = wages * 1e3 / 12.;
+                let export_payroll_exchange_m = private_earnings_m.min(seller_net_fx_m);
                 let row = Month {
+                    equipment_imports_m: equipment_fx * 1e3,
+                    seller_collected_m,
+                    seller_inputs_m,
+                    seller_fees_m,
+                    seller_net_fx_m,
+                    seller_shortfall_m: (-seller_balance).max(0.),
+                    export_payroll_exchange_m,
+                    export_payroll_iqd_m: export_payroll_exchange_m * e.iqd_per_usd,
+                    seller_other_fx_m: seller_net_fx_m - export_payroll_exchange_m,
                     dividend_rate: share,
                     net_productive_m: distributable * 1e3,
                     dividend_reserved_m: dividend * 1e3,
@@ -1067,7 +1097,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     household_cash_change_m: (receipts - debit) * 1e3,
                     savings_orders_m: withdrawal * 1e3,
                     savings_draw_m: (opening_wallet - savings).max(0.) * 1e3,
-                    private_earnings_m: wages * 1e3 / 12.,
+                    private_earnings_m,
                     savings_m: savings * 1e3,
                     private_use_m: (consumed + foreign_wallet + imported * e.imported_price) * 1e3,
                     consumer_imports_m: (foreign_wallet - household + imported * e.imported_price)
@@ -1212,12 +1242,45 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 ledger.foreign.push(crate::settlement::Foreign {
                     year,
                     month: month as u32 + 1,
+                    source_service_m: row.source_service_m,
+                    source_qualified_m: row.source_qualified_m,
+                    source_spare_m: row.source_spare_m,
+                    source_saved_m: row.source_saved_m,
+                    source_raw_m: row.source_raw_m,
+                    source_advanced_m: row.source_advanced_m,
+                    source_delivered_m: row.source_delivered_m,
+                    source_machines_orders_m: row.source_machines_orders_m,
+                    source_machines_m: row.source_machines_m,
+                    source_machine_saving_m: row.source_machine_saving_m,
+                    source_household_m: row.source_household_m,
+                    source_household_saving_m: row.source_household_saving_m,
+                    source_service_orders_m: row.source_service_orders_m,
+                    source_household_orders_m: row.source_household_orders_m,
+                    source_factory_orders_m: row.source_factory_orders_m,
+                    source_business_orders_m: row.source_business_orders_m,
+                    source_factory_m: row.source_factory_m,
+                    source_business_m: row.source_business_m,
+                    source_export_saving_m: row.source_export_saving_m,
+                    source_extra_capital_m: row.source_extra_capital_m,
+                    source_prior_sales_m: row.source_prior_sales_m,
+                    source_factor: row.source_factor,
+                    source_service_saving_m: row.source_service_saving_m,
+                    seller_collected_m: row.seller_collected_m,
+                    seller_inputs_m: row.seller_inputs_m,
+                    seller_fees_m: row.seller_fees_m,
+                    seller_shortfall_m: row.seller_shortfall_m,
+                    seller_net_fx_m: row.seller_net_fx_m,
+                    export_payroll_exchange_m: row.export_payroll_exchange_m,
+                    seller_other_fx_m: row.seller_other_fx_m,
+                    export_payroll_iqd_m: row.export_payroll_iqd_m,
+                    denied_m: ((wallet_imports / 12. - foreign_wallet).max(0.) + service_fx_gap)
+                        * 1e3,
                     opening_fx_m: row.opening_fx_m,
                     crude_m: oil * 1e3 / 12.,
-                    other_exports_m: exports * 1e3 / 12.,
+                    other_exports_m: seller_collected_m,
                     oil_cost_m: fiscal.oil_cost_m,
                     fees_m: row.fees_m,
-                    imported_inputs_m: ((operating - q.fees) / 12. - export_saving) * 1e3,
+                    imported_inputs_m: seller_inputs_m,
                     net_export_fx_m: (sales - trade_inputs) * 1e3,
                     personal_fx_sold_m: row.personal_conversion_m,
                     personal_conversion_m: row.personal_conversion_m,
@@ -1530,7 +1593,12 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         if t + 1 < YEARS {
             factories_due[t + 1] += purchased_kit / d.design.build.ratio;
         }
+        let expired = t
+            .checked_sub(equipment_terms.life())
+            .map_or(0., |i| campus_stock[i]);
+        trained_places = equipment_terms.places(campus_stock[t], expired, contracts.months / 12.);
         if DETAIL {
+            ledger.equipment.push(equipment.finish());
             d.services
                 .close(year, offer, contracts, &mut ledger.public_services);
             // The integrated pathway meters AI through its dedicated fleet.

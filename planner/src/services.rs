@@ -50,10 +50,12 @@ struct Alternative {
 }
 #[derive(Deserialize)]
 struct National {
+    equipment: crate::equipment::Terms,
     annual_basket_usd_resident: f64,
 }
 
 pub struct Catalogue {
+    pub equipment: crate::equipment::Terms,
     lines: Vec<Activity>,
     alternatives: BTreeMap<String, String>,
     rules: Defaults,
@@ -218,6 +220,7 @@ impl Catalogue {
             alternatives,
             rules,
             annual_basket: national.annual_basket_usd_resident,
+            equipment: national.equipment.load(root)?,
         })
     }
     pub fn quote(&self, e: &Economy, r: &Request) -> Offer {

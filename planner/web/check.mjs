@@ -23,6 +23,7 @@ assert.equal(base.necessities.length,2304)
 assert.equal(base.power_stations.length,24)
 assert.equal(base.visitor_routes.length,216)
 assert.equal(base.freight.length,144)
+assert.equal(base.equipment.length,24)
 assert.equal(base.transit_work.length,144)
 assert.equal(base.production.length,2880)
 assert.equal(base.transition_support.length,288)
@@ -40,6 +41,18 @@ assert.equal(new Set(base.transactions.map(t=>t.transaction_id)).size,base.trans
 assert.ok(base.transactions.length>0 && base.transactions.every(t=>t.usd_m>0))
 assert.equal(base.monthly[0].opening_wallet_m,3200)
 assert.ok(Math.abs(base.treasury[0].debt_m-130185.69421878582)<1e-7)
+const [exportHead,...exportRows]=(await reference('opening-exporter.csv')).trim().split(/\r?\n/)
+const exportFields=exportHead.split(',')
+assert.equal(exportRows.length,12)
+assert.equal(exportFields.length,32)
+for(const [i,row] of exportRows.entries()){
+    const values=row.split(',')
+    assert.equal(values.length,exportFields.length)
+    for(const [j,name] of exportFields.entries()){
+        const n=Number(values[j])
+        assert(Math.abs(base.foreign_account[i][name]-n)<1e-7+1e-12*Math.abs(n),name+' at '+i)
+    }
+}
 const [fxHead,...fxRows]=(await reference('personal-fx.csv')).trim().split(/\r?\n/)
 assert.equal(fxRows.length,288)
 for(const [i,observed] of fxRows.entries()){
@@ -142,7 +155,7 @@ assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
-const ledgerMap={programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
+const ledgerMap={programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
     programme_attainment:'services',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'necessities'}

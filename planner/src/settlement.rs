@@ -147,6 +147,38 @@ impl Domestic {
 pub struct Foreign {
     pub year: u32,
     pub month: u32,
+    pub source_service_m: f64,
+    pub source_qualified_m: f64,
+    pub source_spare_m: f64,
+    pub source_saved_m: f64,
+    pub source_raw_m: f64,
+    pub source_advanced_m: f64,
+    pub source_delivered_m: f64,
+    pub source_machines_orders_m: f64,
+    pub source_machines_m: f64,
+    pub source_machine_saving_m: f64,
+    pub source_household_m: f64,
+    pub source_household_saving_m: f64,
+    pub source_service_orders_m: f64,
+    pub source_household_orders_m: f64,
+    pub source_factory_orders_m: f64,
+    pub source_business_orders_m: f64,
+    pub source_factory_m: f64,
+    pub source_business_m: f64,
+    pub source_export_saving_m: f64,
+    pub source_extra_capital_m: f64,
+    pub source_prior_sales_m: f64,
+    pub source_factor: f64,
+    pub source_service_saving_m: f64,
+    pub seller_collected_m: f64,
+    pub seller_inputs_m: f64,
+    pub seller_fees_m: f64,
+    pub seller_shortfall_m: f64,
+    pub seller_net_fx_m: f64,
+    pub export_payroll_exchange_m: f64,
+    pub seller_other_fx_m: f64,
+    pub export_payroll_iqd_m: f64,
+    pub denied_m: f64,
     pub opening_fx_m: f64,
     pub crude_m: f64,
     pub oil_cost_m: f64,
@@ -246,6 +278,56 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         tags = m.tracked_saved_m;
         payable = m.dividend_reserved_m;
         producer = m.producer_close_m;
+
+        // The conversion is a use of non-crude receipts, never an extra
+        // receipt or an addition to the resident's private earnings.
+        let net = f.other_exports_m - f.imported_inputs_m - f.fees_m;
+        let payroll = net.max(0.).min(m.private_earnings_m);
+        ensure!(
+            eq(f.seller_collected_m, f.other_exports_m)
+                && eq(f.seller_collected_m + f.crude_m, m.exports_m)
+                && eq(f.seller_inputs_m, f.imported_inputs_m)
+                && eq(f.seller_fees_m, f.fees_m)
+                && eq(f.seller_shortfall_m, (-net).max(0.))
+                && eq(f.seller_net_fx_m, net.max(0.))
+                && eq(f.export_payroll_exchange_m, payroll)
+                && eq(f.export_payroll_iqd_m, payroll * m.rate)
+                && eq(f.seller_other_fx_m, net.max(0.) - payroll)
+                && f.denied_m >= -1e-6
+                && f.denied_m + 1e-6 >= m.service_fx_gap_m
+                && eq(f.seller_collected_m, m.seller_collected_m)
+                && eq(f.seller_inputs_m, m.seller_inputs_m)
+                && eq(f.seller_fees_m, m.seller_fees_m)
+                && eq(f.seller_shortfall_m, m.seller_shortfall_m)
+                && eq(f.seller_net_fx_m, m.seller_net_fx_m)
+                && eq(f.export_payroll_exchange_m, m.export_payroll_exchange_m)
+                && eq(f.seller_other_fx_m, m.seller_other_fx_m)
+                && eq(f.export_payroll_iqd_m, m.export_payroll_iqd_m)
+                && eq(f.source_service_m, m.source_service_m)
+                && eq(f.source_qualified_m, m.source_qualified_m)
+                && eq(f.source_spare_m, m.source_spare_m)
+                && eq(f.source_saved_m, m.source_saved_m)
+                && eq(f.source_raw_m, m.source_raw_m)
+                && eq(f.source_advanced_m, m.source_advanced_m)
+                && eq(f.source_delivered_m, m.source_delivered_m)
+                && eq(f.source_machines_orders_m, m.source_machines_orders_m)
+                && eq(f.source_machines_m, m.source_machines_m)
+                && eq(f.source_machine_saving_m, m.source_machine_saving_m)
+                && eq(f.source_household_m, m.source_household_m)
+                && eq(f.source_household_saving_m, m.source_household_saving_m)
+                && eq(f.source_service_orders_m, m.source_service_orders_m)
+                && eq(f.source_household_orders_m, m.source_household_orders_m)
+                && eq(f.source_factory_orders_m, m.source_factory_orders_m)
+                && eq(f.source_business_orders_m, m.source_business_orders_m)
+                && eq(f.source_factory_m, m.source_factory_m)
+                && eq(f.source_business_m, m.source_business_m)
+                && eq(f.source_export_saving_m, m.source_export_saving_m)
+                && eq(f.source_extra_capital_m, m.source_extra_capital_m)
+                && eq(f.source_prior_sales_m, m.source_prior_sales_m)
+                && eq(f.source_factor, m.source_factor)
+                && eq(f.source_service_saving_m, m.source_service_saving_m),
+            "incorrect seller receipts, sourcing or payroll exchange at {i}"
+        );
         let fx = f.opening_fx_m + f.net_export_fx_m + f.personal_conversion_m + f.net_financing_m
             - f.consumer_imports_m
             - f.service_imports_m

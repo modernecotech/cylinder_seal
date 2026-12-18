@@ -161,6 +161,15 @@ pub struct Month {
     pub basic: u32,
     pub provision: u32,
     pub rate: f64,
+    pub equipment_imports_m: f64,
+    pub seller_collected_m: f64,
+    pub seller_inputs_m: f64,
+    pub seller_fees_m: f64,
+    pub seller_shortfall_m: f64,
+    pub seller_net_fx_m: f64,
+    pub export_payroll_exchange_m: f64,
+    pub seller_other_fx_m: f64,
+    pub export_payroll_iqd_m: f64,
     pub opening_fx_m: f64,
     pub exports_m: f64,
     pub imports_m: f64,
@@ -766,6 +775,7 @@ pub struct Ledger {
     pub visitor_routes: Vec<crate::transport::Visit>,
     pub freight: Vec<crate::transport::Shipment>,
     pub transit_work: Vec<crate::transport::Work>,
+    pub equipment: Vec<crate::equipment::Statement>,
     pub power_stations: Vec<crate::power::Account>,
     pub necessities: Vec<crate::necessities::Statement>,
     pub deliveries: Vec<crate::residents::Delivery>,
@@ -856,6 +866,7 @@ impl Country {
         crate::utilities::audit(&book)?;
         crate::power::audit(self, &book)?;
         crate::transport::audit(self, &book)?;
+        crate::equipment::audit(&book, &self.inputs.services.equipment)?;
         crate::settlement::audit(&book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))

@@ -3,6 +3,7 @@ mod data;
 mod desktop;
 mod economy;
 mod engine;
+mod equipment;
 mod frontier;
 mod graph;
 mod industry;

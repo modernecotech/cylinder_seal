@@ -20,7 +20,7 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 
 The national check compares twelve measures in each year of all 32 configurations. **2,520 of 9,216 values agree**. For 2027 all 384 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. Most projected financial values diverge from 2028. Treat the table above as a diagnostic.
 
-The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 12 have the expected shape and differing values. The other 37 have missing records or fields. The release check requires a complete match.
+The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 13 have the expected shape and differing values. The other 36 have missing records or fields. The release check requires a complete match.
 
 ### What the opening year establishes
 
@@ -41,6 +41,20 @@ The nine visitor routes replace the general tourism line. The six freight lanes 
 * `visitor_routes` divides each paid investment among rooms, transfers, water and waste services, power, site access and training. Construction takes three years. The model reserves 20% of peak capacity for residents and manages bookings in each season separately. The expansion option lets developers propose additional sites in response to demand. Only commissioned capacity serves visitors.
 * `freight` compares the price including border time and delays with each rival route. The [makers study](../scripts/makers.py) assumes two hours at the border and 98% on-time delivery. Set `border_hours` and `freight_on_time` to null for catalogue terms, or try 48 hours and 65%. Rail freight requires a cumulative $930m in commissioned rehabilitation work under the [gateway assumption](../national/iraq/life/gateway.py). This is a spending proxy for readiness.
 * `transit_work` prices advance booking and only the work time beyond an ordinary transfer. Shared processing bids begin after a paid rail shipment. Each job needs a suitable paid load on its own lane, a competitive price and installed equipment. The operator pays Iraqi suppliers as well as foreign ones. Line-level payroll, upkeep, tax and owner amounts are estimates within existing national accounts. The owner attribution uses the line’s fraction of export receipts and cannot exceed its positive margin. It creates no second payment.
+
+### Which receipts pay wages?
+
+In January 2027, the model collects $1,075m in non-crude exports. Imported inputs cost $301m and there are no selling fees yet. The employer sells the $774m balance for 1.0062 trillion IQD at 1,300 IQD per dollar. This funds part of the existing private payroll. The exchange has two entries in `transactions`, one in each currency. It leaves the reserve total unchanged and creates no payable household order. Personal FX sales remain separate.
+
+Each month the export account deducts foreign inputs after local sourcing and then deducts selling costs. An uncovered cost is recorded as a shortfall. Firms can exchange at most their positive net receipts and actual private wages. The remainder stays available for other uses. This is an attribution within the national producer account. It cannot identify a particular firm or foreign buyer.
+
+### Household equipment contracts
+
+The study orders an annual maintenance service for five out of every hundred residents. In January 2027 the $40.705m imported service is inside the $5,381.231m paid household import bill. This leaves $5,340.526m for ordinary supplier bids. The payment includes a 40% renewal reserve. Neither the reserve nor the supplier order creates another purchase.
+
+The `equipment` table distinguishes orders, delivered service years, idle places, running costs, renewals and unmet needs. The study's local quote is $100 and its foreign quote starts at $200. Production qualifies from 2031 if the domestic quote beats the foreign one. A tie releases the place. No paid wallet order means no delivery.
+
+**Training assumption.** The study uses a separate technical college programme. The native build estimates available places from commissioned higher education and technical campuses at the [shared laboratory offer](../national/inputs/industries.csv) of 65 places per $1m. It applies the funded service fraction, a ten-year life and a one-year delay. Each place can support 100 contracts. Treating the full campus budget as laboratory capacity is optimistic. In 2050 the native path covers all 3.60 million contracts locally. The study covers only 0.68 million locally. A campus opening cannot establish actual training or production capacity.
 
 ### Where the paths separate
 
@@ -82,7 +96,7 @@ node web/test-browser.mjs
 
 Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the imported price multiplier and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 28 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 29 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 26 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 

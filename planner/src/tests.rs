@@ -1286,3 +1286,80 @@ fn paid_freight_precedes_work_and_total_cargo_is_never_receipts() {
     b.transit_work.last_mut().unwrap().suitable += 1.;
     assert!(crate::transport::audit(c, &b).is_err());
 }
+
+#[test]
+fn non_crude_exchange_funds_only_existing_payroll_once() {
+    let (_, mut b) = country().replay(REFERENCE).unwrap();
+    let mut csv = csv::Reader::from_reader(
+        include_bytes!("../tests/reference/opening-exporter.csv").as_slice(),
+    );
+    let header = csv.headers().unwrap().clone();
+    assert_eq!(header.len(), 32);
+    let expected = csv.records().collect::<Result<Vec<_>, _>>().unwrap();
+    assert_eq!(expected.len(), 12);
+    for (i, row) in expected.iter().enumerate() {
+        let fx = serde_json::to_value(&b.foreign[i]).unwrap();
+        for (k, x) in header.iter().zip(row) {
+            let value = x.parse::<f64>().unwrap();
+            assert!(
+                (value - fx[k].as_f64().unwrap()).abs() < 1e-7 + value.abs() * 1e-12,
+                "{k} at {i}"
+            );
+        }
+    }
+    for (m, f) in b.months.iter().zip(&b.foreign) {
+        let amount = |name: &str, currency: &str| {
+            b.transactions
+                .iter()
+                .filter(|p| p.year == m.year && p.month == m.month && p.item == name)
+                .map(|p| {
+                    assert_eq!(p.currency, currency);
+                    p.usd_m
+                })
+                .sum::<f64>()
+        };
+        let sold = amount("export payroll FX sale", "USD");
+        let bought = amount("export payroll IQD settlement", "IQD");
+        assert!((sold - bought).abs() < 1e-7);
+        assert!((sold - f.export_payroll_exchange_m).abs() < 1e-7);
+        assert!((amount("private earnings", "IQD") - m.private_earnings_m).abs() < 1e-7);
+        assert!(sold <= m.private_earnings_m + 1e-7 && sold <= f.seller_net_fx_m + 1e-7);
+    }
+    assert!(b.foreign.iter().any(|f| f.seller_other_fx_m > 0.));
+    b.foreign[0].export_payroll_iqd_m += 1.;
+    assert!(crate::settlement::audit(&b).is_err());
+}
+
+#[test]
+fn maintenance_contracts_require_qualification_a_winning_price_and_payment() {
+    let c = country();
+    let terms = &c.inputs.services.equipment;
+    let pop = c.inputs.pop[5].total;
+    let places = terms.places(1000., 0., 1.);
+    assert_eq!(terms.places(1000., 1000., 1.), 0.);
+    assert_eq!(terms.places(1000., 0., 0.), 0.);
+    // The study specifies a USD 200 import and USD 100 local bid.
+    let early = terms.quote(2030, pop, places, 1.);
+    assert_eq!(early.local_bn, 0.);
+    let tie = terms.quote(2031, pop, places, 0.5);
+    assert_eq!(tie.local_bn, 0.);
+    let mut award = terms.quote(2031, pop, places, 1.);
+    assert!(award.local_bn > 0.);
+    assert_eq!(award.foreign_bn, 0.);
+    for _ in 0..12 {
+        award.settle(award.local_bn / 2., 0.);
+    }
+    let partial = award.finish();
+    assert!((partial.domestic - partial.required * 0.5).abs() < 1e-6);
+    assert!((partial.unmet - partial.domestic).abs() < 1e-6);
+    assert!((partial.payment_m - partial.domestic * 100. / 1e6).abs() < 1e-6);
+    assert!((partial.renewal_m - 0.4 * partial.payment_m).abs() < 1e-6);
+
+    let (_, mut book) = c.replay(REFERENCE).unwrap();
+    assert!(book.equipment.iter().any(|r| r.domestic > 0.));
+    assert!(book.equipment.iter().any(|r| r.imported > 0.));
+    assert!((book.months[0].equipment_imports_m - 40.70505485276911).abs() < 1e-7);
+    let overlapping = book.months[0].equipment_imports_m;
+    book.months[0].source_household_orders_m += overlapping;
+    assert!(crate::equipment::audit(&book, terms).is_err());
+}

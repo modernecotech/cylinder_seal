@@ -69,12 +69,15 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             if amount < 1e-7 {
                 return Ok(());
             }
-            let currency =
-                if payer == "external" || recipient == "external" || payer == "personal FX" {
-                    "USD"
-                } else {
-                    "IQD"
-                };
+            let currency = if payer == "external"
+                || recipient == "external"
+                || payer == "personal FX"
+                || recipient == "exchange"
+            {
+                "USD"
+            } else {
+                "IQD"
+            };
             book.transactions.push(Payment {
                 package: "integrated",
                 scenario: "reference",
@@ -226,6 +229,20 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "external",
             f.service_imports_m + f.operating_imports_m + m.source_service_saving_m
                 - m.source_service_m,
+        )?;
+        // Convert through the same clearing account as personal FX. The
+        // local leg returns to the employer before the payroll is paid once.
+        pay(
+            "export payroll FX sale",
+            "firms",
+            "exchange",
+            f.export_payroll_exchange_m,
+        )?;
+        pay(
+            "export payroll IQD settlement",
+            "exchange",
+            "firms",
+            f.export_payroll_iqd_m / m.rate,
         )?;
         pay(
             "private earnings",

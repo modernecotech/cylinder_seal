@@ -74,6 +74,12 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <div id="finances"></div>
 </section>
 </div>
+<section id="exporter">
+<h2>How export earnings fund wages</h2>
+<p id="exporter-year"></p>
+<div class="account-pair"><div id="sold-abroad"></div><div id="paid-locally"></div></div>
+<small>These conversions fund part of the private earnings above. The exchange moves existing money. The payroll and the export sale each count once. Oil and personal FX sales have separate accounts.</small>
+</section>
 <div class="warning" id="finance-warning" role="status" hidden></div>
 <section id="work-panel">
 <h2>What does automation change for residents?</h2>
@@ -87,6 +93,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <section><h2>What Iraqi suppliers deliver</h2>
 <p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
 <div id="supplier-totals"></div>
+<small id="maintenance"></small>
 </section>
 <section><h2>Who receives the common share?</h2>
 <p id="common-note"></p>
@@ -222,6 +229,8 @@ function draw(){
         dollars('Other business inputs',y.source_business_bn)+
         dollars('Imported materials and parts', (sum('source_raw_m')+sum('source_advanced_m'))/1000)+
         dollars('Net FX saved on these orders',sum('source_saved_m')/1000)
+    const kit=result.equipment.find(r=>r.year===year)
+    el('maintenance').textContent=year+' · Household equipment service years include '+fmt(kit.domestic)+' local and '+fmt(kit.imported)+' imported, with '+fmt(kit.unmet)+' unfilled. Training places are estimated from commissioned campuses. Contracted imports cannot receive another supplier bid.'
     el('common-note').textContent='December '+year+' · Every resident receives the same domestic order and any funded dividend. Income from jobs and FX sales varies.'
     el('common-totals').innerHTML=
         line('Basic domestic order',dec.base_iqd,'IQD')+
@@ -241,6 +250,19 @@ function draw(){
         dinars('Equal resident dividends',y.dividend_bn*1000)+
         dinars('Voluntary FX conversions',sum('personal_conversion_m'))+
         dinars('Change in wallet balances',sum('household_cash_change_m'))
+    const foreign=result.foreign_account.filter(f=>f.year===year)
+    const seller=k=>aggregate(foreign,k)/1000
+    el('exporter-year').textContent=year+' · Billions of constant 2024 US dollars, with domestic payroll in trillions of IQD.'
+    el('sold-abroad').innerHTML=
+        dollars('Non-crude receipts',seller('seller_collected_m'))+
+        dollars('Imported inputs after local sourcing',seller('seller_inputs_m'))+
+        dollars('Selling costs',seller('seller_fees_m'))+
+        dollars('Uncovered costs in loss months',seller('seller_shortfall_m'))
+    el('paid-locally').innerHTML=
+        dollars('Net FX in surplus months',seller('seller_net_fx_m'))+
+        dollars('FX sold for local payroll',seller('export_payroll_exchange_m'))+
+        dollars('FX left for other uses',seller('seller_other_fx_m'))+
+        line('Private wages financed this way',aggregate(foreign,'export_payroll_iqd_m')/1e6,'tn IQD')
     el('finances').innerHTML=
         dollars('Treasury receipts',y.treasury_revenue_bn)+
         dollars('Public consumption',y.public_bn)+
