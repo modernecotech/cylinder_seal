@@ -571,6 +571,8 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
             opening_wallet_m: m.opening_wallet_m,
             other_income_m: jobs.private_pay_m
                 + book.treasury[i].household_m()
+                + m.programme_protection_m
+                + m.programme_dividend_m
                 + m.personal_conversion_m
                 + payment.paid_m
                 + m.resident_distribution_m,
@@ -621,6 +623,16 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
         let share = &book.provision[i];
         let paid = &book.treasury[i];
         let pair = (m.year, m.month);
+        let covered = if exposed > 0. {
+            work.care_transfer_fte * insured * m.retail_price / exposed
+        } else {
+            0.
+        };
+        let remaining = if work.insured_real_m > 0. {
+            (1. - covered / (work.insured_real_m * m.retail_price)).clamp(0., 1.)
+        } else {
+            1.
+        };
         let carried = if exposed > 0. {
             insured * (exposed - work.returning_fte) / exposed
         } else {
@@ -643,14 +655,20 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
                     work.exposed_fte
                 )
                 && eq(carried + work.new_lost_real_m, work.insured_real_m)
-                && eq(b.loss_m, work.insured_real_m * m.retail_price)
+                && eq(work.care_transfer_fte, m.care_transfer_fte)
+                && work.care_transfer_fte <= exposed - work.returning_fte + 1e-6
+                && eq(b.replaced_m, covered)
+                && eq(
+                    b.loss_m + b.replaced_m,
+                    work.insured_real_m * m.retail_price
+                )
                 && eq(
                     b.offset_m,
-                    share.improvement_iqd * work.exposed_fte / m.rate / 1e6
+                    remaining * share.improvement_iqd * work.exposed_fte / m.rate / 1e6
                 )
                 && eq(
                     b.floor_gap_m,
-                    share.basic_gap_m * work.exposed_fte / share.people
+                    remaining * share.basic_gap_m * work.exposed_fte / share.people
                 ),
             "unreconciled payroll or insurance entitlement at {}-{:02}",
             m.year,

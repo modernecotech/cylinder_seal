@@ -46,13 +46,9 @@ impl Terms {
         );
         Ok(self)
     }
-    // A commissioning proxy until the planner carries the study's college
-    // contracts. No completed seat can qualify an order in its training year.
+    #[cfg(test)]
     pub fn places(&self, commissioned_m: f64, expired_m: f64, served: f64) -> f64 {
         (commissioned_m - expired_m).max(0.) * self.places_per_m * served
-    }
-    pub fn life(&self) -> usize {
-        self.life as usize
     }
     pub fn quote(&self, year: u32, people: f64, places: f64, price: f64) -> Contract {
         let required = people * self.per_resident;

@@ -149,18 +149,59 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         )?;
         pay("interest", "central", "banks", fiscal.interest_m)?;
         pay(
-            "task electricity",
+            "grid and task service",
             "firms",
-            "grid operators",
-            m.task_grid_invoice_m,
+            "technology providers",
+            m.task_local_service_m + m.station_local_m,
+        )?;
+        pay("credit interest", "firms", "banks", m.project_interest_m)?;
+        pay("services", "central", "firms", fiscal.services_m)?;
+        pay(
+            "renewal contributions",
+            "firms",
+            "replacement fund",
+            m.programme_deposit_m,
         )?;
         pay(
-            "station operations",
+            "renewal purchases",
+            "replacement fund",
             "firms",
-            "grid operators",
-            m.station_local_m,
+            m.programme_renewal_m,
         )?;
-        pay("services", "central", "firms", fiscal.services_m)?;
+        pay(
+            "reserve deposit",
+            "firms",
+            "operating reserves",
+            m.programme_reserve_m,
+        )?;
+        pay(
+            "reserve use",
+            "operating reserves",
+            "firms",
+            m.programme_draw_m,
+        )?;
+        pay(
+            "citizen distribution",
+            "firms",
+            "households",
+            m.programme_dividend_m,
+        )?;
+        pay("capital", "central", "firms", m.programme_capital_m)?;
+        pay("training", "central", "firms", m.programme_training_m)?;
+        pay("overlap", "central", "firms", m.programme_overlap_m)?;
+        pay("contract", "central", "firms", m.contract_paid_m)?;
+        pay(
+            "protection",
+            "central",
+            "households",
+            m.programme_protection_m,
+        )?;
+        pay(
+            "programme machinery",
+            "firms",
+            "external",
+            m.programme_machinery_m,
+        )?;
         pay(
             "off-peak electricity",
             "firms",
@@ -387,8 +428,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "IQD issuer",
             m.family_retired_m,
         )?;
-        let other = m.investment_m - f.industrial_order_m;
-        let imported = m.capital_imports_m - f.industrial_imports_m - m.processor_asset_parts_m;
+        let other =
+            m.investment_m - f.industrial_order_m - m.programme_capital_m - m.programme_renewal_m;
+        let imported = m.capital_imports_m
+            - m.programme_machinery_m
+            - f.industrial_imports_m
+            - m.processor_asset_parts_m;
         pay(
             "processor parts",
             "firms",
@@ -442,7 +487,8 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         }
         let net = |a: &str| flows.get(a).copied().unwrap_or_default();
         let fx = -net("external") - net("personal FX");
-        let bank = net("banks") - fiscal.interest_m - fiscal.prior_interest_m;
+        let bank =
+            net("banks") - m.project_interest_m - fiscal.interest_m - fiscal.prior_interest_m;
         let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
         ensure!(
             eq(net("training providers"), m.specialist_paid_m)

@@ -82,6 +82,7 @@ struct Task {
     public: f64,
     private: f64,
     build: f64,
+    operating: f64,
     service: f64,
     offers: [Profile; YEARS],
 }
@@ -181,6 +182,7 @@ impl Catalogue {
                 life,
                 private: mix(&scope.private_mix),
                 build: weight("build"),
+                operating: weight("operating"),
                 public: mix(&scope.public_mix),
                 service: weight("service"),
                 offers,
@@ -242,6 +244,7 @@ pub struct Offer {
     pub public: f64,
     pub private: f64,
     pub build: f64,
+    pub operating: f64,
     pub service: f64,
     pub grid_m: f64,
     pub active_bn: f64,
@@ -249,6 +252,15 @@ pub struct Offer {
     pub scope: f64,
 }
 impl Offer {
+    pub fn controlled(&self) -> [f64; N] {
+        self.rows.map(|q| {
+            if q.installed > 0. {
+                q.managed / q.installed
+            } else {
+                0.
+            }
+        })
+    }
     pub fn saved_fractions(&self) -> [f64; N] {
         self.rows.map(|q| {
             if q.gross > 0. {
@@ -380,6 +392,7 @@ impl Fleet {
             };
             a.private += rate * item.private * a.scope;
             a.build += rate * item.build * a.scope;
+            a.operating += rate * item.operating * a.scope;
             a.public += rate * item.public * a.scope;
             a.service += rate * item.service * a.scope;
         }

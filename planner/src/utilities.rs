@@ -53,7 +53,20 @@ pub struct System {
     a: Resources,
     t: Technology,
     oil_share: f64,
-    heat: [f64; 12],
+    pub heat: [f64; 12],
+}
+#[derive(Default, Debug)]
+pub struct Effects {
+    pub gas: f64,
+    pub loss_cut: f64,
+    pub solar: f64,
+    pub savings: f64,
+    pub wash: f64,
+    pub leaks: f64,
+    pub reuse: f64,
+    pub farm: f64,
+    pub process: [f64; 12],
+    pub desal: [f64; 12],
 }
 pub struct Year {
     pub t: usize,
@@ -71,6 +84,9 @@ pub struct Month {
     pub uptime: f64,
     pub shifted_capacity_m: f64,
     pub generation_gwh: f64,
+    pub programme_solar_gwh: f64,
+    pub programme_gas_gwh: f64,
+    pub programme_desal_mm3: f64,
     pub power_imports_gwh: f64,
     pub network_loss_gwh: f64,
     pub commissioned_gwh: f64,
@@ -319,7 +335,13 @@ impl System {
             * (y.population_ratio * (0.72 + 0.28 * heat * e.cooling_demand) + y.new_load)
             + self.district[y.t.min(crate::engine::YEARS - 1)].city_records_host_kwh / 12e6
     }
+    pub fn water_growth(&self, change: f64) -> f64 {
+        self.a.water.municipal_km3 * 1000. * change
+    }
     pub fn dispatch(&self, e: &Economy, y: &Year) -> Dispatch {
+        self.supply(e, y, &Effects::default())
+    }
+    pub fn supply(&self, e: &Economy, y: &Year, x: &Effects) -> Dispatch {
         let w = &self.a.water;
         let t = &self.t;
         let unit = 1000. / 12.;
@@ -329,20 +351,25 @@ impl System {
         let process_need = w.industry_km3 * unit + self.district[y.t].district_freshwater_m3 / 12e6;
         let fixed = (municipal + w.industry_km3 - w.reuse_km3).max(0.);
         let swing = fill((t.abstraction_cap_km3 - fixed).max(0.), w.agriculture_km3);
-        let generation = self.generation(y.t, y.oil_volume);
+        let generation = self.generation(y.t, y.oil_volume) + x.gas / 12.;
         let imports = self.a.energy.imports_2023_twh * unit;
-        let loss = (generation + imports) * t.grid_loss;
+        let loss = (generation + imports) * (t.grid_loss - x.loss_cut).max(0.);
         let grid = generation + imports - loss;
-        let offpeak = grid.min(t.offpeak_gwh_y / 12.);
+        let municipal = (municipal - x.leaks / 1000.).max(0.);
+        let process_need = process_need + x.wash / 12.;
         let mut months = [Month::default(); 12];
         let (mut power_room, mut water_room, mut water, mut essential, mut local) =
             (0., 0., 0., 1_f64, 1_f64);
         for (i, m) in months.iter_mut().enumerate() {
             let h = self.heat[i];
             let farm = w.agriculture_km3 * (0.8 + 0.2 * h);
+            let solar = x.solar * (0.8 + 0.2 * h) / 12.;
+            let grid = grid + solar;
+            let offpeak = grid.min(t.offpeak_gwh_y / 12.);
             let schedule = (t.abstraction_cap_km3 + swing * (farm - w.agriculture_km3)) * unit;
+            let farm = (farm - x.farm * (0.8 + 0.2 * h) / 1000.).max(0.);
             let demand = (municipal + farm) * unit + process_need;
-            let reuse = w.reuse_km3 * unit;
+            let reuse = w.reuse_km3 * unit + x.reuse / 12. + x.desal[i];
             let available = (fresh - eco).min(schedule) + reuse;
             let served = available.min(demand);
             let withdrawal = (served - reuse).max(0.);
@@ -350,7 +377,7 @@ impl System {
             let remaining = (served - municipal * unit).max(0.);
             let process = process_need.min(remaining);
             let wet = fill(process, process_need);
-            let load = self.demand(e, y, h);
+            let load = self.demand(e, y, h) + x.process[i] - x.savings * h / 12.;
             let first = load.min(grid - offpeak);
             let reserved = load * t.essential_fraction
                 + self.district[y.t].city_records_host_kwh / 12e6 * (1. - t.essential_fraction);
@@ -368,7 +395,9 @@ impl System {
                 year: 2027 + y.t as u32,
                 month: i as u32 + 1,
                 installed_plant_m: y.installed_bn * unit,
-                generation_gwh: generation,
+                generation_gwh: generation + solar,
+                programme_solar_gwh: solar,
+                programme_gas_gwh: x.gas / 12.,
                 power_imports_gwh: imports,
                 network_loss_gwh: loss,
 
@@ -383,7 +412,8 @@ impl System {
                 eco_gap_mm3: t.environment_km3 * unit - eco,
                 water_schedule_mm3: schedule,
                 withdrawn_mm3: withdrawal,
-                reused_mm3: reuse,
+                reused_mm3: reuse.min(served) - x.desal[i].min(served),
+                programme_desal_mm3: x.desal[i].min(served),
                 spill_mm3: fresh - eco - withdrawal,
                 returns_mm3: served * t.return_share,
                 consumed_mm3: served * (1. - t.return_share),
@@ -436,11 +466,11 @@ pub fn audit(b: &Ledger) -> Result<()> {
                         + u.care_grid_gwh
                 )
                 && eq(
-                    u.fresh_mm3 + u.reused_mm3,
+                    u.fresh_mm3 + u.reused_mm3 + u.programme_desal_mm3,
                     u.eco_mm3 + u.spill_mm3 + u.returns_mm3 + u.consumed_mm3
                 )
                 && eq(
-                    u.withdrawn_mm3 + u.reused_mm3,
+                    u.withdrawn_mm3 + u.reused_mm3 + u.programme_desal_mm3,
                     u.municipal_need_mm3 - u.municipal_short_mm3 + u.process_need_mm3
                         - u.process_short_mm3
                         + u.farm_mm3

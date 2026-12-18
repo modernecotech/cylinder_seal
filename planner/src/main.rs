@@ -19,6 +19,7 @@ mod participation;
 mod places;
 mod power;
 mod production;
+mod projects;
 mod residents;
 mod search;
 mod services;

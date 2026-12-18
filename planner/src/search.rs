@@ -196,6 +196,11 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("equipment", data::records(&path.equipment)?),
         ("foreign_account", data::records(&path.foreign)?),
         ("domestic_account", data::records(&path.domestic)?),
+        ("applications", data::records(&path.applications)?),
+        ("firms", data::records(&path.firms)?),
+        ("project_funding", data::records(&path.project_funding)?),
+        ("supply", data::records(&path.supply)?),
+        ("retirements", data::records(&path.retirements)?),
         ("industrial_funding", data::records(&path.industrial)?),
         ("regional_provision", data::records(&path.regions)?),
         ("visitor_routes", data::records(&path.visitor_routes)?),
@@ -226,23 +231,47 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             // Header-only CSV and zero-row Parquet must describe the same ledger.
             // No placeholder event belongs in an economic account.
             use arrow::datatypes::DataType::{Float64, Int64, Utf8};
-            let (names, strings) = match label {
-                "claims" => ("year,month,due,group,kind,created_m,paid_m", 3),
-                "processor_invoices" => (
-                    "year,month,resource,channel,buyer,ordered_lots,returned_lots,accepted_units,unit_usd,opening_bill_m,displaced_m,remaining_bill_m,imported_parts_m,local_and_repair_m,remitted_m,saving_m",
-                    3,
-                ),
+            let empty;
+            let names = match label {
+                "claims" => "year,month,due,group,kind,created_m,paid_m",
+                "processor_invoices" => {
+                    "year,month,resource,channel,buyer,ordered_lots,returned_lots,accepted_units,unit_usd,opening_bill_m,displaced_m,remaining_bill_m,imported_parts_m,local_and_repair_m,remitted_m,saving_m"
+                }
+                "firms" | "retirements" => {
+                    empty = if label == "firms" {
+                        data::records(&[crate::projects::Firm::default()])?
+                    } else {
+                        data::records(&[crate::projects::Retirement::default()])?
+                    };
+                    std::str::from_utf8(&empty)?
+                        .lines()
+                        .next()
+                        .context("missing schema")?
+                }
                 _ => anyhow::bail!("unexpected empty ledger {label}"),
             };
             let fields = names
                 .split(',')
-                .enumerate()
-                .map(|(index, name)| {
+                .map(|name| {
                     Field::new(
                         name,
-                        if index < 2 {
+                        if matches!(name, "year" | "month")
+                            || (label == "retirements" && name == "installed")
+                        {
                             Int64
-                        } else if index < 2 + strings {
+                        } else if matches!(
+                            name,
+                            "due"
+                                | "group"
+                                | "kind"
+                                | "resource"
+                                | "channel"
+                                | "buyer"
+                                | "package"
+                                | "scenario"
+                                | "id"
+                                | "rights"
+                        ) {
                             Utf8
                         } else {
                             Float64
@@ -296,7 +325,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         The 2050 population reaches {:.2} million. Annual household purchases reach ${:.0} per resident. The common December order is {:.0} IQD and the separate dividend is {:.0} IQD.\n\n\
         {} coordination centres, {} additional school rotations and the **{}** allocation produce a conditional HDI of {:.5}. There are {} months short of basics and {} with gaps in wider provision.\n\n\
         {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less unpaid principal and interest are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
-        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, equipment.csv for household maintenance contracts, household_deliveries.csv for orders, necessities.csv for protected quantities by entitlement, personal_fx.csv for conversions, worker_roles.csv for payroll, resident_provision.csv for common orders, transition_support.csv for insurance, regional_provision.csv for local access, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, visitor_routes.csv for room bookings and expansion, freight.csv for paid loads, transit_work.csv for processing fees, utilities.csv for water and power, power_stations.csv for construction, storage, operating bills and retirements, public_services.csv for service contracts, tasks.csv for shared AI bids, automation.csv for dedicated equipment and work, sourcing.csv for paid import replacement, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
+        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, equipment.csv for household maintenance contracts, household_deliveries.csv for orders, necessities.csv for protected quantities by entitlement, personal_fx.csv for conversions, worker_roles.csv for payroll, resident_provision.csv for common orders, transition_support.csv for insurance, regional_provision.csv for local access, applications.csv for project bids and commissioning, project_funding.csv for national FX, firms.csv for operator cash and renewals, retirements.csv for end-of-life material, supply.csv for physical balances, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, visitor_routes.csv for room bookings and expansion, freight.csv for paid loads, transit_work.csv for processing fees, utilities.csv for water and power, power_stations.csv for construction, storage, operating bills and retirements, public_services.csv for service contracts, tasks.csv for shared AI bids, automation.csv for dedicated equipment and work, sourcing.csv for paid import replacement, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
         c.pathway,
         end.residents_m,
         end.purchases_per_person,

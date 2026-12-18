@@ -66,7 +66,6 @@ pub struct Capital {
     local_orders: [f64; YEARS],
 
     pub purchased: f64,
-    pub operating: f64,
 }
 #[derive(Default)]
 pub struct Orders {
@@ -128,7 +127,6 @@ impl Capital {
             local_orders: [0.; YEARS],
 
             purchased: 0.,
-            operating: 0.,
         }
     }
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
@@ -141,14 +139,6 @@ impl Capital {
         if t > 0 {
             self.domestic += self.local_orders[t];
         }
-
-        self.operating = self
-            .sites
-            .assets
-            .iter()
-            .zip(&d.sites)
-            .map(|(a, s)| a.value * s.operations)
-            .sum();
     }
     pub fn scale_exports(&mut self, fraction: f64) {
         for a in &mut self.lines.assets {

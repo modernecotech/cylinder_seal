@@ -19,6 +19,7 @@ struct Census {
 }
 #[derive(Deserialize)]
 struct Household {
+    monthly_spending_iqd_person: f64,
     participation: f64,
     water_connection: f64,
     grid_connection: f64,
@@ -57,6 +58,7 @@ pub struct Terms {
     pub wage_weights: [f64; 4],
     pub jobs_m: f64,
     pub participation: f64,
+    pub spending_usd: f64,
     pub savings: f64,
     pub wage: f64,
     pub salary: f64,
@@ -137,6 +139,7 @@ impl Terms {
                 * a.household.participation
                 * (1. - a.household.unemployment)
                 / 1e6,
+            spending_usd: a.household.monthly_spending_iqd_person * 12. / fx,
             savings: p.household_savings_m,
             wage: p.wage_usd_y,
             salary: g.salary * monthly,
@@ -190,6 +193,7 @@ pub struct Budget {
     pub net_exports_m: f64,
     pub upkeep_m: f64,
     pub tax_due_m: f64,
+    pub programme_tax_m: f64,
     pub salary_m: f64,
     pub services_m: f64,
     pub redeemable_m: f64,
@@ -263,6 +267,17 @@ impl Statement {
     }
 }
 impl State {
+    pub fn bank_cash(&self) -> f64 {
+        self.bank
+    }
+    pub fn authority(&self, t: &Terms, receipts: f64, service: f64) -> (f64, f64) {
+        let arrears = self.arrears.iter().sum::<f64>();
+        let continuing = t.salary + t.transfers + t.pensions + t.services.max(service);
+        (
+            (receipts - 12. * continuing - self.debt * t.rate - arrears).max(0.),
+            arrears,
+        )
+    }
     /// Additional service invoices require receipts after existing commitments.
     pub fn uncommitted(&self, t: &Terms, e: &Economy, b: &Budget) -> f64 {
         let oil = if e.remittance_lag {
@@ -270,7 +285,8 @@ impl State {
         } else {
             b.crude_m * 0.92 * e.oil_share
         };
-        let tax = b.tax_due_m + (b.net_exports_m - b.upkeep_m).max(0.) * e.export_tax;
+        let tax =
+            b.tax_due_m + b.programme_tax_m + (b.net_exports_m - b.upkeep_m).max(0.) * e.export_tax;
         (oil + tax
             - self.debt * t.rate / 12.
             - b.services_m
@@ -289,7 +305,7 @@ impl State {
         } else {
             allocated
         };
-        let levy = (b.net_exports_m - b.upkeep_m).max(0.) * e.export_tax;
+        let levy = b.programme_tax_m + (b.net_exports_m - b.upkeep_m).max(0.) * e.export_tax;
         let tax = b.tax_due_m + levy;
         let revenue = oil + tax;
         let debt = self.debt;
@@ -474,12 +490,30 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                         + x.salary_arrears_m
                 )
                 && eq(x.public_retired_m, m.public_retired_m)
-                && eq(m.public_use_m, x.salary_m + x.services_m + f.partnership_m)
+                && eq(
+                    m.public_use_m,
+                    x.salary_m
+                        + x.services_m
+                        + f.partnership_m
+                        + m.contract_paid_m
+                        + m.programme_training_m
+                        + m.programme_overlap_m
+                )
+                && eq(
+                    x.commitments_m,
+                    m.programme_capital_m
+                        + m.contract_paid_m
+                        + m.programme_protection_m
+                        + m.programme_training_m
+                        + m.programme_overlap_m
+                )
                 && eq(m.opening_wallet_m, wallet)
                 && eq(
                     m.savings_m,
                     wallet
                         + x.household_m()
+                        + m.programme_protection_m
+                        + m.programme_dividend_m
                         + m.private_earnings_m
                         + book.benefits[i].paid_m
                         + m.resident_distribution_m

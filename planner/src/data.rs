@@ -26,6 +26,8 @@ pub const TABLES: &[&str] = &[
     "district_loads",
     "activities",
     "industry_inputs",
+    "governorates",
+    "climate",
     "sectors",
     "resources",
     "products",
@@ -172,6 +174,7 @@ pub fn pack(src: &Path, root: &Path) -> Result<()> {
                     .collect::<csv::Result<Vec<_>>>()?;
                 records(&loads)?
             }
+            "governorates" | "climate" => fs::read(src.join(format!("inputs/{name}.csv")))?,
             "industry_inputs" => fs::read(src.join("inputs/industries.csv"))?,
             "activities" => fs::read(src.join("society/activities.csv"))?,
             "corridors" => json_rows(

@@ -452,11 +452,12 @@ function draw(){
         return
     }
     const header=table.createTHead().insertRow()
-    for(const name of Object.keys(values[0]))header.appendChild(document.createElement('th')).textContent=name.replaceAll('_',' ')
+    const fields=new Set(values.flatMap(row=>Object.keys(row)))
+    for(const name of fields)header.appendChild(document.createElement('th')).textContent=name.replaceAll('_',' ')
     const body=table.createTBody()
     for(const row of values){
         const tr=body.insertRow()
-        for(const v of Object.values(row)) tr.insertCell().textContent=typeof v==='number'?fmt(v,4):v??'—'
+        for(const field of fields){const v=row[field];tr.insertCell().textContent=typeof v==='number'?fmt(v,4):v??'—'}
     }
 }
 function solve(){

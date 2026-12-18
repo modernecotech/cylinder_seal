@@ -1696,3 +1696,54 @@ fn product_credentials_require_paid_places_and_independent_network_access() {
     b.gateway_lines[0].delivered_bn += 1.;
     assert!(crate::credentials::audit(&c.inputs, &c.grid.economy, &b).is_err());
 }
+
+#[test]
+fn integrated_projects_require_funded_vintages_and_balance_all_cashflows() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let check = |b: &Ledger| crate::projects::audit(b, &c.inputs.projects);
+    check(&b).unwrap();
+    assert_eq!(b.applications.len(), 13 * 24);
+    assert_eq!(b.project_funding.len(), 24);
+    assert_eq!(b.supply.len(), 24 + b.firms.len());
+    assert_eq!(b.project_funding[0].purchase_imports_m, 0.);
+    assert!((b.project_funding[1].purchase_imports_m - 914.1496764811197).abs() < 1e-6);
+    assert!((b.months[12].programme_net_jobs + 3896.1440270181956).abs() < 1e-6);
+    b.months[12].programme_machinery_m += 1.;
+    assert!(check(&b).is_err());
+    b.months[12].programme_machinery_m -= 1.;
+    b.treasury[12].new_credit_m += 1.;
+    assert!(check(&b).is_err());
+    b.treasury[12].new_credit_m -= 1.;
+    b.firms[1].closing_fund += 1.;
+    assert!(check(&b).is_err());
+    b.firms[1].closing_fund -= 1.;
+    b.retirements[0].retired_t += 1.;
+    assert!(check(&b).is_err());
+    b.retirements[0].retired_t -= 1.;
+    check(&b).unwrap();
+    b.supply[1].home_use += 1.;
+    assert!(check(&b).is_err());
+}
+
+#[test]
+fn transfer_decisions_are_voluntary_and_do_not_extinguish_insurance() {
+    let c = country();
+    let mut grid = c.grid.clone();
+    grid.economy.transfer_uptake = 0.;
+    let (_, without) = Country::open(&c.root, grid)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap();
+    let (_, with) = c.replay(REFERENCE).unwrap();
+    assert!(
+        without
+            .work
+            .iter()
+            .all(|w| w.care_transfer_fte == 0. && w.returning_fte == 0.)
+    );
+    assert!(without.work.iter().any(|w| w.insured_real_m > 0.));
+    assert!(with.work.windows(2).any(|w| w[0].care_transfer_fte > 0.
+        && w[1].opening_exposed_fte > 0.
+        && w[1].insured_real_m > 0.));
+}

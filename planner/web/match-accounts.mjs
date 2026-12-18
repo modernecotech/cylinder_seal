@@ -41,7 +41,7 @@ try{
         if(entries.length===0){
             assert.equal(name,'claims')
             assert.deepEqual(keys,['year','month','due','group','kind','created_m','paid_m'])
-        }else assert.deepEqual([...keys].sort(),Object.keys(entries[0]).sort(),name)
+        }else assert.deepEqual([...keys].sort(),[...new Set(entries.flatMap(row=>Object.keys(row)))].sort(),name)
         let i=0
         for(const row of csv){
             const entry=entries[i++]
@@ -50,7 +50,7 @@ try{
                 const v=entry[keys[k]],text=row[k]
                 const equal=typeof v==='number'?
                     text.trim()!=='' && Number.isFinite(v) && Math.abs(v-Number(text))<=1e-7+1e-12*Math.abs(v):
-                    text===(v===null?'':String(v))
+                    text===(v===null || (v===undefined && name==='firms' && keys[k]==='denied_visits' && entry.id!=='tourism')?'':String(v))
                 if(!equal)throw Error(name+' row '+i+' '+keys[k]+' desktop '+text+' browser '+v)
                 fields++
             }

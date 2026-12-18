@@ -253,6 +253,7 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
                 && close(
                     x.source_machines_orders_m - x.source_machine_saving_m,
                     m.capital_imports_m + m.local_capital_saving_m
+                        - m.programme_machinery_m
                         - book.foreign[((m.year - 2027) * 12 + m.month - 1) as usize]
                             .industrial_imports_m
                 )
@@ -298,6 +299,11 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
                         + y.qualification_bn
                         + y.renewal_paid_bn
                         + y.industrial_order_bn
+                        + book.months.as_chunks::<12>().0[(y.year - 2027) as usize]
+                            .iter()
+                            .map(|r| r.programme_capital_m + r.programme_renewal_m)
+                            .sum::<f64>()
+                            / 1e3
                 ),
             "annual capital or supplier balance failed in {}",
             y.year

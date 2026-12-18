@@ -110,6 +110,8 @@ struct Unit {
     extra_fx: f64,
     extra_kwh: f64,
     extra_machine: f64,
+    extra_routine: f64,
+    installed: f64,
 }
 #[derive(Default)]
 pub struct Offer {
@@ -122,21 +124,40 @@ pub struct Offer {
 }
 // Meter only the support routines eligible for additional paid cover in
 // service_tools. Direct care and remaining voluntary hours stay human.
-fn supports_routine(id: &str) -> bool {
-    matches!(
-        id,
-        "care_meals"
-            | "care_aids"
-            | "care_directory"
-            | "learning_caption"
-            | "food_grading"
-            | "food_order"
-            | "circular_collection"
-            | "energy_audit"
-            | "mobility_dispatch"
-            | "heritage_archive"
-            | "digital_translation"
-            | "civic_notice"
+fn specialist(a: &Activity) -> (usize, bool) {
+    let job = match a.id.as_str() {
+        "care_meals" | "mobility_dispatch" => "transport",
+        "care_aids" | "food_grading" => "manufacturing",
+        "care_directory"
+        | "food_order"
+        | "circular_collection"
+        | "digital_translation"
+        | "civic_notice" => "administration",
+        "learning_caption" => "teaching",
+        "energy_audit" => "accounting",
+        "heritage_archive" => "design",
+        _ => "",
+    };
+    let task = if job.is_empty() {
+        match a.family.as_str() {
+            "care" => "care",
+            "learning" => "teaching",
+            "culture" | "heritage" => "design",
+            "ecology" | "food" => "farming",
+            "cooling" => "construction",
+            "circular" | "energy" => "manufacturing",
+            "mobility" => "transport",
+            _ => "administration",
+        }
+    } else {
+        job
+    };
+    (
+        crate::automation::TASKS
+            .iter()
+            .position(|k| *k == task)
+            .unwrap(),
+        !job.is_empty(),
     )
 }
 #[derive(Default)]
@@ -155,6 +176,8 @@ pub struct Request {
     pub accessible_m: f64,
     pub connection: f64,
     pub automation: f64,
+    pub specialist: [f64; 12],
+    pub installed: [f64; 12],
     pub power: f64,
     pub water: f64,
 }
@@ -265,19 +288,18 @@ impl Catalogue {
                 };
                 let lease = standard / turns;
                 let upkeep = (a.maintenance_usd + coordination) * p.maintenance;
-                let machine = a.paid_h * a.automation * r.automation;
+                let (job, eligible) = specialist(a);
+                let rate = if eligible { r.specialist[job] } else { 0. };
+                let original = a.paid_h * a.automation * r.automation;
+                let machine = original.max(a.paid_h * a.automation * rate);
                 let delegate = if participation > 0. {
                     (a.paid_h - machine) * p.local * 0.45
                 } else {
                     0.
                 };
                 let volunteer = a.volunteer_h + delegate;
-                let routine = if supports_routine(&a.id) {
-                    a.volunteer_h * paid_cover * a.automation * r.automation
-                } else {
-                    0.
-                };
-                let machine = machine + routine;
+                let machine = machine + a.volunteer_h * paid_cover * a.automation * rate;
+                let routine = machine - original;
                 let paid = a.paid_h - machine - delegate + volunteer * paid_cover;
                 let voluntary = volunteer * (1. - paid_cover);
                 let kwh = a.power_kwh + machine * 0.25;
@@ -300,6 +322,7 @@ impl Catalogue {
                     voluntary,
                     machine,
                     routine,
+                    installed: r.installed[job],
                     kwh,
                     cost,
                     fx,
@@ -345,7 +368,8 @@ impl Catalogue {
                 out.cost_m += u.quantity * u.cost;
                 out.imports_m += u.quantity * u.fx;
                 out.staff_h_m += u.quantity * u.paid;
-                out.tool_m += u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
+                out.tool_m +=
+                    u.installed * u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
             }
             let c = &mut out.care;
             c.adults_m = factor * 12.;
@@ -373,14 +397,11 @@ impl Catalogue {
             {
                 let h = a.paid_h + a.volunteer_h;
                 let n = c.gap / counts[0] / h;
-                let machine = (a.paid_h
-                    + if supports_routine(&a.id) {
-                        a.volunteer_h
-                    } else {
-                        0.
-                    })
-                    * a.automation
-                    * r.automation;
+                let (job, eligible) = specialist(a);
+                let rate = if eligible { r.specialist[job] } else { 0. };
+                let machine =
+                    (a.paid_h * r.automation.max(rate) + a.volunteer_h * rate) * a.automation;
+                u.extra_routine = (machine - a.paid_h * r.automation * a.automation).max(0.);
                 u.extra_units = n;
                 u.extra_staff = h - machine;
                 u.extra_machine = machine;
@@ -393,7 +414,7 @@ impl Catalogue {
                 c.staff += n * u.extra_staff;
                 c.energy += n * u.extra_kwh;
                 c.wet += n * a.water_l * 0.001;
-                c.tools += n * (u.lease * 0.6 + machine * p.equipment_cost);
+                c.tools += u.installed * n * (u.lease * 0.6 + machine * p.equipment_cost);
             }
             break;
         }
@@ -408,7 +429,7 @@ impl Catalogue {
             let tools =
                 n * tool + extra * (u.lease * 0.6 + u.extra_machine * self.rules.equipment_cost);
             let share = if total_tools > 0. {
-                tools / total_tools
+                tools * u.installed / total_tools
             } else {
                 0.
             };
@@ -445,7 +466,7 @@ impl Catalogue {
                 tool_order_m: tools,
                 tool_bid_m: share * paid.bid_m,
                 tool_local_m: share * paid.local_m,
-                routine_h: n * u.routine * 1e6,
+                routine_h: (n * u.routine + extra * u.extra_routine) * 1e6,
                 automation_m: (n * u.machine + extra * u.extra_machine) * self.rules.equipment_cost,
                 machine_h: (n * u.machine + extra * u.extra_machine) * 1e6,
             });
@@ -505,7 +526,7 @@ impl Catalogue {
             ] {
                 ensure!(
                     (a - b).abs() < 1e-6 + 1e-12 * b.abs(),
-                    "service settlement mismatch in {}",
+                    "service settlement mismatch in {}: contracts {a} vs monthly {b}",
                     book.years[i].year
                 );
             }
@@ -612,7 +633,13 @@ pub fn audit_care(book: &crate::engine::Ledger, e: &Economy, wage: f64) -> Resul
                     (m.extra_care_staff_h - m.care_spare_h).max(0.)
                 )
                 && m.reassigned_h <= m.available_service_h + 1e-6
-                && eq(m.care_hire_pay_m, m.care_posts_fte * wage / 12e6)
+                && eq(
+                    m.care_hire_pay_m,
+                    m.care_posts_fte * wage / 12e6 + m.care_premium_m
+                )
+                && m.care_transfer_fte <= m.care_openings_fte.min(m.care_candidates_fte) + 1e-6
+                && m.care_openings_fte <= m.care_posts_fte + 1e-6
+                && m.care_premium_m >= 0.
                 && m.extra_care_m + m.care_hire_pay_m <= m.care_room_m + 1e-6
                 && m.extra_care_fx_m <= m.extra_care_m + 1e-6
                 && eq(m.care_need_h, m.base_care_h + m.extra_care_h + m.care_gap_h),

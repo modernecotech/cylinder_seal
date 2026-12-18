@@ -324,11 +324,17 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
 
         // The conversion is a use of non-crude receipts, never an extra
         // receipt or an addition to the resident's private earnings.
-        let net = f.other_exports_m - f.imported_inputs_m - f.local_export_saving_m - f.fees_m;
+        let net = f.other_exports_m
+            - m.programme_exports_m
+            - f.imported_inputs_m
+            - f.local_export_saving_m
+            - f.fees_m;
         let payroll = net.max(0.).min(m.private_earnings_m);
         ensure!(
-            eq(f.seller_collected_m, f.other_exports_m)
-                && eq(f.seller_collected_m + f.crude_m, m.exports_m)
+            eq(
+                f.seller_collected_m + m.programme_exports_m,
+                f.other_exports_m
+            ) && eq(f.other_exports_m + f.crude_m, m.exports_m)
                 && eq(
                     f.seller_inputs_m,
                     f.imported_inputs_m + f.local_export_saving_m
