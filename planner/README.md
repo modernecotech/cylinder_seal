@@ -11,16 +11,16 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | Measure | National study | Rust development build |
 |---|---:|---:|
 | Residents | 71.93 million | 71.93 million |
-| Household purchases | $5,464bn | $2,938bn |
-| Investment | $4,728bn | $3,180bn |
+| Household purchases | $5,464bn | $2,941bn |
+| Investment | $4,728bn | $3,181bn |
 | Non-crude receipts | $1,516bn | $1,284bn |
-| Closing foreign reserves | $2,953bn | $4,526bn |
-| December dividend per resident | 2,395,530 IQD | 1,586,541 IQD |
+| Closing foreign reserves | $2,953bn | $4,529bn |
+| December dividend per resident | 2,395,530 IQD | 1,587,884 IQD |
 | Months with wider gaps in provision | 131 | 288 |
 
 The national check compares twelve measures in each year of all 32 configurations. **2,520 of 9,216 values agree**. For 2027 all 384 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. Most projected financial values diverge from 2028. Treat the table above as a diagnostic.
 
-The reference contains 51 ledgers. Three match in full. These are the shared-host task quotes, personal FX records with an empty private register, and the empty unpaid-claims ledger. Another 21 have the expected shape and differing values. The other 27 have missing records or fields. The release check requires a complete match.
+The reference contains 51 ledgers. Three match in full. These are the shared-host task quotes, personal FX records with an empty private register, and the empty unpaid-claims ledger. Another 25 have the expected shape and differing values. The other 23 have missing records or fields. The release check requires a complete match.
 
 ### What the opening year establishes
 
@@ -39,7 +39,7 @@ The 2027 scenario pays $651.15m to finish 23,678 inherited homes at $27,500 per 
 ### Who pays for processing and public services?
 
 * `opportunities` maps 75 resource entries to potential bills. Exposure alone earns no income. `processors` covers four bids for additional cement, gypsum, steel and nitrogen production. At the study’s five percent expansion, cement and gypsum secure funding in 2029 and the other two in 2031. Production waits three years. Changing `processor_expansion` or `processor_returns` changes the investment test. Rejected lots still use imported parts.
-* `processor_invoices` follows 632 paid substitutions. The remaining invoice falls after each accepted delivery. Cumulative net FX saved is $3.91bn after imported parts. The accounts assign the saving to the original invoice month. Firms can reuse it from the next year. Gross displaced imports and the resulting net saving must never be added together.
+* `processor_invoices` follows 636 paid substitutions. The remaining invoice falls after each accepted delivery. Cumulative net FX saved is $3.91bn after imported parts. The accounts assign the saving to the original invoice month. Firms can reuse it from the next year. Gross displaced imports and the resulting net saving must never be added together.
 * `uses` and `activities` allocate existing household and public spending. By default, 30% of ordinary wallet purchases go to outings. Changing `experience_share` reallocates household spending. The 14 activities need available venues, visitor bookings or domestic budgets, and attributed royalties remain within the parent’s receipts. `prices` shows the same expenditure in 2024, 2026 and nominal dollars under the study’s 4% annual price assumption.
 * `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs with the five pathways off prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. The reference plan pays an overseas partner in 100 months.
 * `attainment` follows paid health services, formal adult study, youth enrolment and measured funding gaps. This scenario reaches a conditional 0.994 HDI against a 0.992 benchmark derived from Norway’s historical series. That result depends on assumed provider participation and life expectancy gains. It does not establish how long people will live, how much they will learn or Norway’s actual 2050 score.
@@ -57,6 +57,26 @@ The nine visitor routes replace the general tourism line. The six freight lanes 
 * `visitor_routes` divides each paid investment among rooms, transfers, water and waste services, power, site access and training. Construction takes three years. The model reserves 20% of peak capacity for residents and manages bookings in each season separately. The expansion option lets developers propose additional sites in response to demand. Only commissioned capacity serves visitors.
 * `freight` compares the price including border time and delays with each rival route. The [makers study](../scripts/makers.py) assumes two hours at the border and 98% on-time delivery. Set `border_hours` and `freight_on_time` to null for catalogue terms, or try 48 hours and 65%. Rail freight requires a cumulative $930m in commissioned rehabilitation work under the [gateway assumption](../national/iraq/life/gateway.py). This is a spending proxy for readiness.
 * `transit_work` prices advance booking and only the work time beyond an ordinary transfer. Shared processing bids begin after a paid rail shipment. Each job needs a suitable paid load on its own lane, a competitive price and installed equipment. The operator pays Iraqi suppliers as well as foreign ones. Line-level payroll, upkeep, tax and owner amounts are estimates within existing national accounts. The owner attribution uses the line’s fraction of export receipts and cannot exceed its positive margin. It creates no second payment.
+
+### Does overseas promotion pay for itself?
+
+The native plan tests 11 partner programmes with 26 hypothetical buyer lists. These are proposals. No confirmed purchase orders have been supplied. The opening 14,446 fields for 2027 match the study, when there are no funded contacts or sales. The first paid overseas campaign in this run starts in 2032 and the first collections arrive in 2033.
+
+| National total for 2027–2050 | Development run |
+|---|---:|
+| Local work within existing public contracts | 67.60bn IQD |
+| Overseas programme costs | $31.87m |
+| Combined programme cost at the scenario exchange rate | $83.87m |
+| Collected sales attributed to these offers | $13.43m |
+| Repeat sales included in those collections | $2.21m |
+| Producer margin after operating provisions and owner share | $1.82m |
+| Margin less programme cost | −$82.06m |
+
+The participating producers do not recover the programme cost in this run. Revenue attributed to an introduction is already part of export receipts. Its value cannot establish what buyers would have spent without that introduction. Test the same national plan with `fund_outreach` set to false to measure the difference. Existing distribution remains open in that comparison.
+
+* `market_work` itemises seven work purposes per partner per month. Half the domestic programme covers eligible science, technology and cultural work under the study assumptions. It is already paid. Overseas work uses remaining producer cash and FX after other orders. A funded programme waits its specified lag before approaching buyers.
+* `buyer_orders` reserves the remaining market after ordinary orders. Alternative routes cannot multiply a buyer budget. The landed offer accounts for delivery, documents, testing, delays and duties. Only verified origin can activate a duty preference. Capacity and staffing determine how much the producer delivers. Returns and non-payment reduce actual receipts. Previous paying customers can renew. Acquisition cannot count them twice.
+* `market_attribution` splits the same collected invoice between introducers. `market_plans` compares costs with sales and estimates the margin attributable to those customers after input costs, selling fees, upkeep, a payroll provision, tax and the common share on positive distributable earnings. These are allocations of existing flows. Setting `outreach_reinvestment` changes the share of qualifying margin requested for follow-up campaigns, initially 50%. Delivery and remaining prospects determine whether that request can grow. Every bid still has to clear the monthly funding test.
 
 ### Which receipts pay wages?
 
@@ -76,7 +96,7 @@ The `equipment` table distinguishes orders, delivered service years, idle places
 
 The first differences across the 48 monthly measures appear in January 2028. Ordinary household orders are $5,179.80m in Rust and $5,179.61m in the study. In the same month Rust puts private earnings at $3,100.93m against $3,098.10m. December’s closing household wallet and January’s opening price agree. The first month with different non-crude collections is January 2030. The earlier earnings gap therefore cannot be explained by differing buyer receipts alone. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, construction crew allocations, production routes and private registers remain incomplete.
 
-Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.67bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $222bn.
+Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.67bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $225bn.
 
 ### From the grid to household orders
 
@@ -121,7 +141,7 @@ node web/test-offline.mjs target/comparison
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 37 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 41 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 

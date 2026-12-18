@@ -7,6 +7,9 @@ use crate::{
 
 #[derive(Default, Clone)]
 struct Asset {
+    paid: f64,
+    renewed: f64,
+    generic_repeat: f64,
     fees: f64,
     prior_paid: f64,
     booking: crate::transport::Booking,
@@ -52,6 +55,7 @@ impl Queue {
     }
 }
 pub struct Capital {
+    pub outreach: crate::markets::Campaign,
     pub sites: crate::construction::Sites,
     lines: Queue,
 
@@ -65,6 +69,7 @@ pub struct Capital {
 }
 #[derive(Default)]
 pub struct Orders {
+    pub owner_ratio: f64,
     pub receipts: f64,
     pub upkeep: f64,
     pub inputs: f64,
@@ -109,6 +114,7 @@ impl Capital {
     pub fn new(d: &Inputs, e: &Economy) -> Self {
         Self {
             sites: crate::construction::Sites::new(d, e),
+            outreach: crate::markets::Campaign::new(&d.markets),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
 
             terminal: false,
@@ -179,7 +185,7 @@ impl Capital {
             >= crate::transport::RAIL_REHAB_BN;
         // Capture last year's paid business before any parent's current delivery changes.
         for a in &mut self.lines.assets {
-            a.prior_paid = a.delivered * e.collections;
+            a.prior_paid = a.paid;
         }
         let expand = c.choice.pathway & 8 != 0;
         // Source units are last year's delivered units. Finish discovering orders
@@ -266,7 +272,24 @@ impl Capital {
                 }
                 _ => (repeat + trials, repeat),
             };
+            // New customer programmes compete only for the still-unallocated
+            // part of the product budget. Repeat business is already reserved.
+            let eligible = year >= p.opens && book > 0.;
+            let (additional, retained) = self.outreach.quote(
+                &d.markets,
+                t,
+                i,
+                if eligible {
+                    (book - orders).max(0.)
+                } else {
+                    0.
+                },
+                eligible,
+            );
             let a = &mut self.lines.assets[i];
+            a.generic_repeat = repeat;
+            let orders = orders + additional;
+            let repeat = repeat + retained;
             a.ask = if p.opens <= year.saturating_add(p.lag as u32)
                 && e.collections > p.inputs * e.imported_price
             {
@@ -345,6 +368,34 @@ impl Capital {
                 a.delivered * (1. - networks[d.network[p.sector]].min(c.capacity_ratio));
             a.delivered -= a.network_gap;
             a.repeat = a.repeat.min(a.delivered);
+            let (receipts, renewed, delivered_repeat) = if matches!(p.source, Source::Market { .. })
+            {
+                self.outreach.collect(
+                    &d.markets,
+                    e,
+                    crate::markets::Delivery {
+                        t,
+                        line: i,
+                        ordered: a.orders,
+                        delivered: a.delivered,
+                        generic_repeat: a.generic_repeat,
+                        capacity: a.installed > 0.
+                            && year >= p.opens
+                            && skills[p.sector] > 0.
+                            && networks[d.network[p.sector]] > 0.
+                            && c.capacity_ratio > 0.,
+                    },
+                )
+            } else {
+                (
+                    a.delivered * e.collections,
+                    a.repeat * e.collections,
+                    a.repeat,
+                )
+            };
+            a.paid = receipts;
+            a.renewed = renewed;
+            a.repeat = delivered_repeat;
             // Channel and after-sales capacity are purchased for the installed
             // line. Acquisition applies once to new deliveries. A failed
             // collection does not undo service already supplied to a buyer.
@@ -359,7 +410,6 @@ impl Capital {
                 + 0.03 * channels * (a.delivered - a.repeat)
                 + a.delivered * (0.01 * service + 0.015 * terms);
             q.fees += a.fees;
-            let receipts = a.delivered * e.collections;
             q.upkeep += 0.05 * p.cost * a.installed;
             q.receipts += receipts;
             q.inputs += a.delivered * p.inputs * e.imported_price;
@@ -427,14 +477,35 @@ impl Capital {
         ledger: &mut crate::engine::Ledger,
     ) {
         let t = c.t;
+        let year = 2027 + t as u32;
         for (i, p) in d.lines.iter().enumerate() {
             let a = &self.lines.assets[i];
             let investment = a.ask * f;
+            let collected = a.paid;
+            let bill = a.delivered * p.inputs * e.imported_price;
+            let made = bill * q.made_fraction[p.service as usize];
+            let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
+            let operating = collected - bill - a.fees;
+            let upkeep = 0.05 * p.cost * a.installed;
+            let margin = operating
+                - upkeep
+                - 0.25 * operating.max(0.)
+                - e.export_tax * (operating - upkeep).max(0.);
+            let after_claims = margin - margin.max(0.) * q.owner_ratio;
+            self.outreach.post::<DETAIL>(
+                &d.markets,
+                ledger,
+                crate::markets::Invoice {
+                    index: i,
+                    year,
+                    paid: collected,
+                    delivered: a.delivered,
+                    imported: imports,
+                    fees: a.fees,
+                    after_claims,
+                },
+            );
             if DETAIL {
-                let collected = a.delivered * e.collections;
-                let bill = a.delivered * p.inputs * e.imported_price;
-                let made = bill * q.made_fraction[p.service as usize];
-                let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
                 let line = Line {
                     pathway: c.choice.pathway,
                     year: 2027 + t as u32,
@@ -446,7 +517,8 @@ impl Capital {
                     receipts_bn: collected,
                     net_fx_bn: collected - imports - a.fees,
                     fees_bn: a.fees,
-                    repeat_bn: a.repeat * e.collections,
+                    repeat_bn: a.renewed,
+                    delivered_repeat_bn: a.repeat,
                     investment_bn: investment,
                     imported_inputs_bn: imports,
                     iraqi_inputs_bn: made,
@@ -459,6 +531,7 @@ impl Capital {
             self.lines.buy(i, t, p.lag, investment / p.cost);
         }
 
+        self.outreach.close::<DETAIL>(&d.markets, e, year, ledger);
         if t + 1 < YEARS {
             self.local_orders[t + 1] =
                 (q.local_cost * f - q.processors).max(0.) / d.design.build.ratio;

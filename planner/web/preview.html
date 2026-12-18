@@ -157,6 +157,19 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <div id="partnership-account"></div>
 <small>Domestic work is valued at the model exchange rate. Overseas contracts require available foreign currency. Programme funding alone earns no export income.</small>
 </section></div>
+<section aria-labelledby="commercial-heading">
+<h2 id="commercial-heading">What did overseas buyers pay?</h2>
+<p id="commercial-year"></p>
+<div class="account-pair">
+<div id="commercial-sales"></div>
+<div id="commercial-cost"></div>
+</div>
+<details><summary>See each partner’s orders and costs</summary>
+<div class="wrap"><table><thead><tr><th>Partner</th><th>Orders</th><th>Delivered</th><th>Collected</th><th>Of which repeats</th><th>Work paid</th><th>Next bid</th></tr></thead><tbody id="commercial-partners"></tbody></table></div>
+<small>Annual amounts in constant 2024 USD. The next bid competes for funding again.</small>
+</details>
+<small>These are hypothetical prospect lists. Collected payments already appear in national exports. Local work uses a share of paid contracts. Foreign invoices reduce FX. A buyer may have several introductions, each sharing credit for the same sale.</small>
+</section>
 <section id="comparison">
 <div class="bar"><h2>Compare national policies</h2><button id="compare">Run all 1,048,576 plans</button></div>
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
@@ -229,6 +242,27 @@ function draw(){
         line('Paid to foreign partners',aggregate(agreements,'partnership_foreign_m')/1000,'bn USD')+
         line('Total programme',aggregate(agreements,'partnership_m')/1000,'bn USD')+
         line('December import and debt cover',agreements.at(-1).partnership_floor_m/1000,'bn USD')
+    const buyers=result.buyer_orders.filter(r=>r.year===year)
+    const proposals=result.market_plans.filter(r=>r.year===year)
+    const amount=key=>aggregate(buyers,key)*1e9
+    const collected=amount('collected_bn')
+    const margin=aggregate(proposals,'retained_margin_m')*1e6
+    const expense=aggregate(proposals,'work_paid_m')*1e6
+    el('commercial-year').textContent=year+' · '+proposals.length+' partner programmes · '+buyers.filter(b=>b.collected_bn>0).length+' of '+buyers.length+' buyer lists with paid orders'
+    const money=(label,value)=>line(label,value,'USD')
+    el('commercial-sales').innerHTML=money('Requested',amount('order_bn'))+money('Delivered',amount('delivered_bn'))+
+        money('Returns and non-payment',amount('returned_bn')+amount('unpaid_bn'))+money('Collected',collected)+money('Of which repeat sales',amount('repeat_collected_bn'))
+    el('commercial-cost').innerHTML=line('Local contract work',sum('market_local_m')*mm[0].rate,'m IQD')+
+        money('Overseas work',sum('market_fx_m')*1e6)+money('Retained producer margin',margin)+
+        money('Margin less all programme costs',margin-expense)+money('Next year’s request',aggregate(proposals,'next_bid_m')*1e6)
+    el('commercial-partners').replaceChildren(...proposals.map(p=>{
+        const orders=buyers.filter(r=>r.project===p.project)
+        const row=document.createElement('tr')
+        row.insertCell().textContent=p.project
+        const figures=['order_bn','delivered_bn','collected_bn','repeat_collected_bn'].map(k=>aggregate(orders,k)*1e9)
+        for(const value of [...figures,p.work_paid_m*1e6,p.next_bid_m*1e6])row.insertCell().textContent=fmt(value,2)
+        return row
+    }))
     el('trip-summary').textContent=year+' · '+fmt(aggregate(routes,'trips')/1e6,2)+' million trips, '+fmt(aggregate(routes,'open_rooms'))+' open rooms and $'+fmt(aggregate(routes,'sales_bn'),2)+'bn in collected receipts.'
     el('visitor-flows').replaceChildren(...routes.map(r=>{
         const row=document.createElement('div')

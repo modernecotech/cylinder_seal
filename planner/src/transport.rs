@@ -261,7 +261,12 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
         let months = &b.foreign[12 * t..12 * (t + 1)];
         ensure!(
             eq(
-                lines.iter().map(|l| l.fees_bn).sum(),
+                lines.iter().map(|l| l.fees_bn).sum::<f64>()
+                    + b.months[t * 12..(t + 1) * 12]
+                        .iter()
+                        .map(|m| m.market_fx_m)
+                        .sum::<f64>()
+                        / 1e3,
                 months.iter().map(|m| m.fees_m).sum::<f64>() / 1000.
             ),
             "unreconciled selling expenses in {}",
@@ -276,11 +281,11 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
             let channel = d.design.build.channel / 100.;
             let support = d.design.build.service / 100.;
             let recurring = r.capacity_bn * (0.012 * channel + 0.008 * support + 0.002 * terms);
-            let repeat = if e.collections > 0. {
-                r.repeat_bn / e.collections
-            } else {
-                0.
-            };
+            let repeat = r.delivered_repeat_bn;
+            ensure!(
+                repeat <= r.delivered_bn + 1e-9 && r.repeat_bn <= repeat * e.collections + 1e-9,
+                "repeat receipts exceed delivered orders"
+            );
             let variable = 0.03 * channel * (r.delivered_bn - repeat)
                 + r.delivered_bn * (0.01 * support + 0.015 * terms);
             ensure!(

@@ -11,6 +11,7 @@ mod graph;
 mod industry;
 mod inputs;
 mod journal;
+mod markets;
 mod materials;
 mod necessities;
 mod participation;

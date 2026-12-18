@@ -1,0 +1,69 @@
+{
+  "source": "Additional proposals in national/iraq/life/outreach.py. Hypotheses only. Annual costs in USD millions at constant prices.",
+  "programmes": [
+    {
+      "project": "Saudi Arabia",
+      "lead": "Iraqi architects and hotel engineers",
+      "benefit": "Resort layouts and booking support",
+      "activity": "Fit a cabin and train the hotel team",
+      "lag": 2,
+      "bid_m": 4
+    },
+    {
+      "project": "Kuwait",
+      "lead": "Iraqi clubs and designers",
+      "benefit": "Family venues and local leagues",
+      "activity": "Demonstrate shaded venues and co-produce a game",
+      "lag": 1,
+      "bid_m": 1
+    },
+    {
+      "project": "Kenya",
+      "lead": "Iraqi cold-chain engineers",
+      "benefit": "Local repair skills and less spoilage",
+      "activity": "Test packing equipment and a cold store",
+      "lag": 2,
+      "bid_m": 1
+    },
+    {
+      "project": "Türkiye",
+      "lead": "Iraqi machine builders",
+      "benefit": "Interoperable plant controls",
+      "activity": "Compare throughput and simulate changeovers",
+      "lag": 2,
+      "bid_m": 4
+    },
+    {
+      "project": "Germany",
+      "lead": "Iraqi manufacturing and creative chambers",
+      "benefit": "New lines and co-production rights",
+      "activity": "Test packers and dresses and license films",
+      "lag": 2,
+      "bid_m": 5
+    },
+    {
+      "project": "Japan",
+      "lead": "Iraqi optics laboratories",
+      "benefit": "Joint metrology and local calibration",
+      "activity": "Validate inspection kits and contract studies",
+      "lag": 2,
+      "bid_m": 4
+    },
+    {
+      "project": "South Korea",
+      "lead": "Iraqi controls institutes",
+      "benefit": "Shared inspection tools",
+      "activity": "Demonstrate a sensor kit and negotiate software rights",
+      "lag": 2,
+      "bid_m": 4
+    },
+    {
+      "project": "United Kingdom",
+      "lead": "Iraqi publishers and designers",
+      "benefit": "Translated catalogues and design partnerships",
+      "activity": "Test book renewals and garment returns",
+      "lag": 1,
+      "bid_m": 2
+    }
+  ]
+}

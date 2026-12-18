@@ -163,7 +163,7 @@ assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
-const ledgerMap={programme_claims:'claims',programme_processor_invoices:"processor_invoices",programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
+const ledgerMap={programme_market_work:"market_work",programme_buyer_orders:"buyer_orders",programme_market_plans:"market_plans",programme_market_attribution:"market_attribution",programme_claims:'claims',programme_processor_invoices:"processor_invoices",programme_equipment:'equipment',programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
     programme_attainment:'attainment',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'necessities'}
@@ -222,6 +222,15 @@ for(const [name,groups] of Object.entries(openingDevelopment)){
     }
 }
 assert.equal(openingCells,5715)
+const openingMarkets=JSON.parse(await reference('opening-markets.json'))
+let commercialCells=0
+for(const [name,{rows,columns}] of Object.entries(openingMarkets)){
+    const opening=base[name].filter(r=>r.year===2027)
+    assert.equal(opening.length,rows)
+    assert.deepEqual(fingerprints(opening,Object.keys(columns)),columns,'Opening offers in '+name)
+    commercialCells+=rows*Object.keys(columns).length
+}
+assert.equal(commercialCells,14446)
 const coverage={}
 for(const [name,expected] of Object.entries(inventory)){
     const rows=base.national?.[name]??base[ledgerMap[name]??name]

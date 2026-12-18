@@ -1,0 +1,445 @@
+{
+  "projects": {
+    "Jordan": {
+      "lead": "Amman commercial team and Iraqi food cooperatives",
+      "benefit": "Retail trials, co-produced family programmes and reciprocal study",
+      "activity": "Compare retail stores, stage family play days and pilot joint courses",
+      "start": 2027,
+      "end": 2050,
+      "lag": 1,
+      "lines": {
+        "Samples and testing": [
+          0.285,
+          0.09
+        ],
+        "Sales and aftercare": [
+          0.165,
+          0.135
+        ],
+        "Exchanges and labs": [
+          0.18,
+          0.06
+        ],
+        "Creative commissions and translation": [
+          0.18,
+          0.03
+        ],
+        "Partner staff": [
+          0.0,
+          0.165
+        ],
+        "Demonstrations and bookings": [
+          0.06,
+          0.06
+        ],
+        "Evaluation and complaints": [
+          0.06,
+          0.03
+        ]
+      }
+    },
+    "UAE": {
+      "lead": "Iraqi design and hotel technology consortium",
+      "benefit": "Local installation, maintenance training and shared designs",
+      "activity": "Test fashion sell-through, hotel software and climate-responsive designs",
+      "start": 2027,
+      "end": 2050,
+      "lag": 1,
+      "lines": {
+        "Samples and testing": [
+          0.3325,
+          0.105
+        ],
+        "Sales and aftercare": [
+          0.1925,
+          0.1575
+        ],
+        "Exchanges and labs": [
+          0.21,
+          0.07
+        ],
+        "Creative commissions and translation": [
+          0.21,
+          0.035
+        ],
+        "Partner staff": [
+          0.0,
+          0.1925
+        ],
+        "Demonstrations and bookings": [
+          0.07,
+          0.07
+        ],
+        "Evaluation and complaints": [
+          0.07,
+          0.035
+        ]
+      }
+    },
+    "India": {
+      "lead": "Iraqi date processors and engineering faculties",
+      "benefit": "Joint ingredient development, research access and maintained equipment",
+      "activity": "Run ingredient, materials and packaging line trials with local partners",
+      "start": 2027,
+      "end": 2050,
+      "lag": 2,
+      "lines": {
+        "Samples and testing": [
+          0.3325,
+          0.105
+        ],
+        "Sales and aftercare": [
+          0.1925,
+          0.1575
+        ],
+        "Exchanges and labs": [
+          0.21,
+          0.07
+        ],
+        "Creative commissions and translation": [
+          0.21,
+          0.035
+        ],
+        "Partner staff": [
+          0.0,
+          0.1925
+        ],
+        "Demonstrations and bookings": [
+          0.07,
+          0.07
+        ],
+        "Evaluation and complaints": [
+          0.07,
+          0.035
+        ]
+      }
+    }
+  },
+  "buyers": [
+    {
+      "id": "jo-grocery",
+      "evidence": "Assumed cohort jo-grocery awaiting independent buyer list",
+      "project": "Jordan",
+      "destination": "Jordan",
+      "distributor": "Amman wholesalers",
+      "buyer": "Grocery branches",
+      "alternative": "Regional date snacks",
+      "product": "Branded packaged food",
+      "unit": "pack",
+      "price": 4,
+      "rival": 4.3,
+      "budget_m": 6,
+      "buyers": 400,
+      "contacts": 240,
+      "qualification": 0.5,
+      "trial_units": 3000,
+      "repeat_units": 6000,
+      "renewal": 0.72,
+      "returns": 0.03,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0.24,
+      "documents": 0.04,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Amman wholesalers": 0.35,
+        "Diaspora retailers": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "jo-family",
+      "evidence": "Assumed cohort jo-family awaiting independent buyer list",
+      "project": "Jordan",
+      "destination": "Jordan",
+      "distributor": "Games platform",
+      "buyer": "Family accounts",
+      "alternative": "Local family games",
+      "product": "Games & interactive media",
+      "unit": "annual licence",
+      "price": 30,
+      "rival": 28,
+      "budget_m": 3,
+      "buyers": 100000,
+      "contacts": 60000,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.01,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0,
+      "documents": 0.3,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Games platform": 0.35,
+        "Independent creators": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "jo-study",
+      "evidence": "Assumed cohort jo-study awaiting independent buyer list",
+      "project": "Jordan",
+      "destination": "Jordan",
+      "distributor": "University admissions",
+      "buyer": "Fee-paying applicants",
+      "alternative": "Regional courses",
+      "product": "Higher education & learning",
+      "unit": "student year",
+      "price": 10000,
+      "rival": 11500,
+      "budget_m": 5,
+      "buyers": 500,
+      "contacts": 360,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.01,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0,
+      "documents": 100.0,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "University admissions": 0.35,
+        "Alumni": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "ae-fashion",
+      "evidence": "Assumed cohort ae-fashion awaiting independent buyer list",
+      "project": "UAE",
+      "destination": "UAE",
+      "distributor": "Gulf boutiques",
+      "buyer": "Fashion retailers",
+      "alternative": "Imported designer lines",
+      "product": "Clothing & footwear",
+      "unit": "garment",
+      "price": 80,
+      "rival": 90,
+      "budget_m": 12,
+      "buyers": 300,
+      "contacts": 180,
+      "qualification": 0.5,
+      "trial_units": 200,
+      "repeat_units": 500,
+      "renewal": 0.72,
+      "returns": 0.03,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 4.8,
+      "documents": 0.8,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Gulf boutiques": 0.35,
+        "Design collaborations": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "ae-design",
+      "evidence": "Assumed cohort ae-design awaiting independent buyer list",
+      "project": "UAE",
+      "destination": "UAE",
+      "distributor": "Design practices",
+      "buyer": "Building developers",
+      "alternative": "Local consultancies",
+      "product": "Engineering & architecture",
+      "unit": "contract",
+      "price": 500000,
+      "rival": 510000,
+      "budget_m": 14,
+      "buyers": 28,
+      "contacts": 16,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.01,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0,
+      "documents": 5000.0,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Design practices": 0.35,
+        "Joint design studios": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "ae-hotels",
+      "evidence": "Assumed cohort ae-hotels awaiting independent buyer list",
+      "project": "UAE",
+      "destination": "UAE",
+      "distributor": "Hospitality integrators",
+      "buyer": "Hotel operators",
+      "alternative": "Existing hotel systems",
+      "product": "AI & software products",
+      "unit": "site licence",
+      "price": 10000,
+      "rival": 9500,
+      "budget_m": 4,
+      "buyers": 400,
+      "contacts": 280,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.01,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0,
+      "documents": 100.0,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Hospitality integrators": 0.35,
+        "Training centres": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "in-fillings",
+      "evidence": "Assumed cohort in-fillings awaiting independent buyer list",
+      "project": "India",
+      "destination": "India",
+      "distributor": "Ingredient distributors",
+      "buyer": "Bakery plants",
+      "alternative": "Alternative fruit fillings",
+      "product": "Branded packaged food",
+      "unit": "pack",
+      "price": 4,
+      "rival": 4.5,
+      "budget_m": 24,
+      "buyers": 120,
+      "contacts": 70,
+      "qualification": 0.5,
+      "trial_units": 30000,
+      "repeat_units": 60000,
+      "renewal": 0.72,
+      "returns": 0.03,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0.24,
+      "documents": 0.04,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Ingredient distributors": 0.35,
+        "Food research exchanges": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "in-labs",
+      "evidence": "Assumed cohort in-labs awaiting independent buyer list",
+      "project": "India",
+      "destination": "India",
+      "distributor": "University labs",
+      "buyer": "Materials companies",
+      "alternative": "Contract laboratories",
+      "product": "Independent research & design labs",
+      "unit": "paid study",
+      "price": 100000,
+      "rival": 103000,
+      "budget_m": 6,
+      "buyers": 60,
+      "contacts": 36,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.01,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 0,
+      "documents": 1000.0,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "University labs": 0.35,
+        "Research exchange": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    },
+    {
+      "id": "in-equipment",
+      "evidence": "Assumed cohort in-equipment awaiting independent buyer list",
+      "project": "India",
+      "destination": "India",
+      "distributor": "Industrial service agents",
+      "buyer": "Packaging operators",
+      "alternative": "Established line suppliers",
+      "product": "Industrial machinery",
+      "unit": "line",
+      "price": 1000000,
+      "rival": 1020000,
+      "budget_m": 30,
+      "buyers": 30,
+      "contacts": 20,
+      "qualification": 0.5,
+      "trial_units": 1,
+      "repeat_units": 1,
+      "renewal": 0.72,
+      "returns": 0.03,
+      "collection": 0.97,
+      "duty": 0,
+      "preference": 0,
+      "origin_verified": false,
+      "utilisation": 0,
+      "delivery": 60000.0,
+      "documents": 10000.0,
+      "permitted": true,
+      "channels": {
+        "Commercial office": 0.2,
+        "Industrial service agents": 0.35,
+        "Engineering demonstrators": 0.45
+      },
+      "testing": 0,
+      "delay": 0
+    }
+  ],
+  "response": 1
+}

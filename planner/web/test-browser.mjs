@@ -19,6 +19,7 @@ if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!
 if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
 if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
 if(!el('learning-year').textContent.includes('0.992')||el('materials-account').children.length!==7||!el('partnership-year').textContent.includes('2050'))throw Error('outcomes and partnership accounts')
+if(el('commercial-partners').rows.length!==11||!el('commercial-year').textContent.includes('2050')||el('commercial-cost').children.length!==5||el('commercial-sales').children.length!==5)throw Error('partner accounts')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 el('price').value='1.3'
 el('settings').requestSubmit()
@@ -31,6 +32,7 @@ if(!el('exporter-year').textContent.includes('2027')||!el('sold-abroad').textCon
 if(!el('freight-summary').textContent.includes('2027 · 0 paid loads')||!el('trip-summary').textContent.includes('2027 · 0 million trips'))throw Error('sales before commissioning')
 if(el('grid-orders').children.length!==5||el('grid-payments').children.length!==5||!el('grid-year').textContent.includes('2027'))throw Error('station flows')
 if(el('goods').children.length!==2||!el('goods-period').textContent.includes('2027')||!el('goods').textContent.includes('kg of staple mix'))throw Error('physical order reconciliation')
+if(!el('commercial-year').textContent.includes('0 of 26')||!el('commercial-sales').textContent.includes('Collected0 USD'))throw Error('unfunded outreach')
 if(el('selected').textContent!=='2027')throw Error('date field')
 if(el('dispatch-chart').children.length!==12||!el('dispatch-text').textContent.includes('2027'))throw Error('utility dispatch')
 if(el('receipts').children.length!==9 || el('finances').children.length!==8)throw Error('funding summaries')

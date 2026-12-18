@@ -31,6 +31,8 @@ pub struct Economy {
     pub existing_exports_fraction: f64,
     pub new_orders_factor: f64,
     pub collections: f64,
+    pub fund_outreach: bool,
+    pub outreach_reinvestment: f64,
     pub imported_price: f64,
     pub processor_expansion: f64,
     pub processor_returns: f64,
@@ -133,6 +135,8 @@ impl Default for Economy {
             existing_exports_fraction: 1.,
             new_orders_factor: 1.,
             collections: 0.97,
+            fund_outreach: true,
+            outreach_reinvestment: 0.5,
             imported_price: 1.,
             processor_expansion: 0.05,
             processor_returns: 0.,
@@ -299,6 +303,7 @@ impl Economy {
                     self.partnership_capacity_share,
                     self.existing_input_share,
                     self.collections,
+                    self.outreach_reinvestment,
                     self.equipment_financed,
                     self.essential_shortfall_financed,
                     self.investment_advance,
@@ -590,6 +595,7 @@ pub struct Product {
     pub source: Source,
 }
 pub struct Inputs {
+    pub markets: crate::markets::Catalogue,
     pub materials: crate::materials::Atlas,
     pub programmes: crate::participation::Catalogue,
     pub utilities: crate::utilities::System,
@@ -960,6 +966,7 @@ impl Inputs {
             / bids.len() as f64;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
+            markets: crate::markets::Catalogue::read(root, &lines)?,
             materials: crate::materials::Atlas::read(root, &sites, &lines, &design)?,
             programmes: crate::participation::Catalogue::read(root, &sites, &lines)?,
             utilities,

@@ -37,6 +37,7 @@ pub const TABLES: &[&str] = &[
     "offers",
     "supplier_bids",
     "essentials",
+    "outreach",
     "relationships",
 ];
 pub fn writer(file: &Path, schema: Arc<Schema>) -> Result<ArrowWriter<File>> {
@@ -147,7 +148,9 @@ const PUBLIC_INPUTS: [(&str, &str); 13] = [
     ("society/design.json", "society.json"),
     ("iraq/design.json", "national_terms.json"),
 ];
-const SETTINGS: [&str; 7] = [
+const SETTINGS: [&str; 9] = [
+    "relationships.json",
+    "overseas.json",
     "links.json",
     "activities.json",
     "desert.json",
@@ -185,6 +188,7 @@ pub fn pack(src: &Path, root: &Path) -> Result<()> {
             }
             _ => {
                 let file = match name {
+                    "outreach" => "outreach",
                     "products" => "branches",
                     "resources" => "Iraq_Resource_Atlas",
                     "sectors" => "industries",

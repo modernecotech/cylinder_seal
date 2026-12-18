@@ -172,6 +172,13 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     let end = path.years.last().unwrap();
     for (label, bytes) in [
         ("services", data::records(&path.services)?),
+        ("buyer_orders", data::records(&path.buyer_orders)?),
+        ("market_work", data::records(&path.market_work)?),
+        ("market_plans", data::records(&path.market_plans)?),
+        (
+            "market_attribution",
+            data::records(&path.market_attribution)?,
+        ),
         ("claims", data::records(&path.claims)?),
         ("attainment", data::records(&path.attainment)?),
         ("activities", data::records(&path.activities)?),

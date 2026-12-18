@@ -1007,10 +1007,32 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             fx -= family_inputs;
             let operating_inputs = operating_inputs + family_inputs;
             let consumed = consumed + extra_issue;
-            let margin =
-                receipts_net - partner_fx + saved + extra_issue * price * (1. - e.sales_tax)
-                    - family_inputs
-                    - gross_equipment;
+            // Commit only remaining FX and existing producer cash, after
+            // equipment, resident orders and prior obligations. The earmarked
+            // Iraqi portion reuses a paid public contract without a new issue.
+            let market_cash = opening_producer
+                .min(flexible_cash - loan - extra + reassigned - added - partner_fx)
+                .min(fx)
+                .max(0.);
+            let outreach = capital.outreach.commission::<DETAIL>(
+                &d.markets,
+                e,
+                crate::markets::Terms {
+                    index: i,
+                    local_bn: partnership,
+                    available_bn: market_cash,
+                },
+                ledger,
+            );
+            let market_fx = outreach.fx_m / 1000.;
+            fx -= market_fx;
+            y.net_non_crude_bn -= market_fx;
+            let trade_inputs = trade_inputs + market_fx;
+            let margin = receipts_net - partner_fx - market_fx
+                + saved
+                + extra_issue * price * (1. - e.sales_tax)
+                - family_inputs
+                - gross_equipment;
             let renewal_gap = (renewal - other_paid).max(0.);
             let imports = trade_inputs
                 + task_fx
@@ -1142,7 +1164,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 // exporter's own invoices. Payroll is already a paid flow.
                 let seller_collected_m = exports * 1e3 / 12.;
                 let seller_inputs_m = ((operating - q.fees) / 12. - export_saving) * 1e3;
-                let seller_fees_m = q.fees * 1e3 / 12.;
+                let seller_fees_m = q.fees * 1e3 / 12. + outreach.fx_m;
                 let seller_balance = seller_collected_m - seller_inputs_m - seller_fees_m;
                 let seller_net_fx_m = seller_balance.max(0.);
                 let private_earnings_m = wages * 1e3 / 12.;
@@ -1216,7 +1238,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     task_imports_m: tasks.imports_m / 12.,
                     station_local_m: station.upkeep_local_m / 12.,
                     station_imports_m: station.upkeep_fx_m / 12.,
-                    fees_m: q.fees * 1000. / 12.,
+                    fees_m: seller_fees_m,
+                    market_local_m: outreach.local_m,
+                    market_fx_m: outreach.fx_m,
+                    market_local_available_m: outreach.domestic_room_m,
+                    market_fx_available_m: outreach.foreign_room_m,
                     task_grid_invoice_m: task_grid * 1e3,
                     extra_care_m: care_cost,
                     extra_care_fx_m: care_imports,
@@ -1742,6 +1768,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         // These local plant orders open next year. Carry the qualification
         // cost through the same commissioning boundary as the paid assets.
         tools_due = (y.tooling_bn - q.processors).max(0.) / 1.5;
+        q.owner_ratio = if y.distributable_bn > 0. { share } else { 0. };
         capital.settle::<DETAIL>(d, e, &context, &q, funded, ledger);
         if DETAIL {
             capital.sites.record(

@@ -1,0 +1,93 @@
+{
+  "market_work": {
+    "rows": 924,
+    "columns": {
+      "year": "176438388df78dd9500b492f4f01809ca55272f17451dcae4455817eadae346f",
+      "month": "a4ef2f49d2e26ca5e7bb8c6589a1d2157a707f372d9b1121a2ca330e18f84f90",
+      "project": "dcfa23c628e5eb9151dd6e34ebe4e6d664e9b419906d89ef5c2e7d68ff821237",
+      "purpose": "f6de0e5b909b507e1f3d1efd585cf4f3f0e45f16f96f81c670b1327c813b716f",
+      "lead": "a82ba724c91e2e02e9351e6bfec58885370d577975f09d070c9957e82725ee73",
+      "activity": "1a9a54b5f42c03a2ad700330ee5c1b7eb39f6dbcf9f727f2a04527e178ace52e",
+      "partner_benefit": "9aef470ebb37b868d8ea78590baa60db16d3b449b5ffb7c88b1cf3dfe16b72a4",
+      "local_bid_m": "54f2044aa923bb74932a74debd1759895064a33f3646feb4c07262a2df526736",
+      "foreign_bid_m": "cd3c483a3f60aae9bff31710e1b9e76ebd8ead9a4605599252620ae4c9b5fd9e",
+      "funded_share": "e2690d85858011be129c55979a28e5a651ce4f964ffbf5df90079d5ecefd6eb1",
+      "domestic_iqd_m": "e2690d85858011be129c55979a28e5a651ce4f964ffbf5df90079d5ecefd6eb1",
+      "foreign_usd_m": "e2690d85858011be129c55979a28e5a651ce4f964ffbf5df90079d5ecefd6eb1",
+      "earliest_response": "94086147caecfa0ac911a26c60e95335db2e4db5aa17ee7d5d6abe12512da661",
+      "decision": "4bac3e4c8d627aab25938224c5376ae5d35994a3db916af354f269a66488baa6"
+    }
+  },
+  "buyer_orders": {
+    "rows": 26,
+    "columns": {
+      "year": "e7bbd0bd2903fb42af2edee14bb7c5571290425811e5131e35169caa675303a4",
+      "buyer_id": "59138f7f4ffb7a5b74bc73189deb6c2ebfecdaec237b2a8e4a2dada850d952c1",
+      "project": "2c023e393a4d949a3493eb956e15ebb94140b04f8c0890fbf77852e572794a2a",
+      "product": "31a7ad2aac42d3134734663bd48eefc2bc6ebc09b37297718cdd728a04e9edc5",
+      "buyer": "86eb1b90151806831e2d372214e1266c96e59fc8cc67fdaac098860e6b0af089",
+      "destination": "2c023e393a4d949a3493eb956e15ebb94140b04f8c0890fbf77852e572794a2a",
+      "distributor": "d7456b5ef9900d0fe1030299c09bb5cd9160ac69cc4cf2564d16a845e9872b8f",
+      "alternative": "862ff21cd154b1ee9f3a35800af7229955beda9c9236d0f55ac735cb1af57288",
+      "evidence": "6d276d172ad8f6dc19b5ea374b80cf97411a26f079fa927c867159636c364b32",
+      "unit": "955326b2735defcc9e15553dfbe8aff6279c4075d8943a8b48c7531b66b9f108",
+      "price": "5b6b659552538e61a1a9a679c8b0e9e20945524a9813aaa0a41fdf03749908e6",
+      "rival": "b172c1f0fa5e00de400948552836e0d358e04a34362295b6359067a3b2d501e1",
+      "landed": "a670186b1226fba51b93b41ea0c6c9f5a2592445e62219dc6c916a174deb389a",
+      "duty": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "avoided_duty_per_unit": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "budget_m": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "prior_paid_buyers": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "funded_share": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "previously_acquired": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "contacts": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "qualified": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "trial_buyers": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "renewal_buyers": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "trial_order_units": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "repeat_order_units": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "order_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "repeat_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "loss": "ef7a00ef8de2f1fdc22b7fbe0b2cbcde9ced69796f9d1c05e251bc14a9d658c4",
+      "delivery_share": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "delivered_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "returned_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "unpaid_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "paid_buyers": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "collected_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "repeat_collected_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "first_collected_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "paid_units": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "lost_capacity_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "imports_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "fees_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6",
+      "retained_bn": "4a5b1df7e6be79bfa38eb96bcebc6692ba171b74cf9d26567b4418cfc2fcb6e6"
+    }
+  },
+  "market_attribution": {
+    "rows": 78,
+    "columns": {
+      "year": "160b33855d6ffa0bdc1d9b98c6ff436409582f75d77612dbb4e4edcc7c67eed1",
+      "buyer_id": "5cf0d9ef21eb22cdf52388476e5d425263d4146d1249dbca0b32272449a2b140",
+      "channel": "2f69947d62039b212b084907efe2833bd2faf2f27256a3288c3f8bb6eb957c7a",
+      "credited_bn": "20b96030df586659c6ef872d42714551564b59b07b46e3979ae1a6f48b74208d"
+    }
+  },
+  "market_plans": {
+    "rows": 11,
+    "columns": {
+      "year": "5a486e5cdc9a2b99203b51bf1f71cb77898b57385e6eec44b34eb9d27de24629",
+      "project": "0656bbd0417048e56cbd922ad3c5f41c63d923610e4f133d83a41c2eff7a2198",
+      "prior_scale": "eed2e4cffb7fff5004f81e9ee3178daa68017a3189b425ff7d105be606866693",
+      "work_paid_m": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "collected_m": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "retained_margin_m": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "margin_less_work_m": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "delivery_share": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "contact_room_m": "b0247402bd69ef8a0de9be48ed7c1e2af3e72d6192a6842ee548f55d3bfef5f5",
+      "next_bid_m": "8bdf577877310843c9d77bba7e3e41d99fc5e9b4a847715964a9e3bd3aa0c8ed",
+      "first_response": "cc6402ec0cdf7f146def8004ac81e56041ab0c490efd3e898c6f0dc83e64f908",
+      "decision": "97ddb982b03c40d31691ed5faed2759183d4e58f511baf29e3118e8e35d7bac5"
+    }
+  }
+}

@@ -27,6 +27,7 @@ pub struct Line {
     pub receipts_bn: f64,
     pub net_fx_bn: f64,
     pub repeat_bn: f64,
+    pub delivered_repeat_bn: f64,
     pub investment_bn: f64,
     pub imported_inputs_bn: f64,
     pub fees_bn: f64,
@@ -165,6 +166,10 @@ pub struct Year {
 
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Month {
+    pub market_local_m: f64,
+    pub market_fx_m: f64,
+    pub market_local_available_m: f64,
+    pub market_fx_available_m: f64,
     pub processor_pending_m: f64,
     pub processor_asset_parts_m: f64,
     pub processor_export_parts_m: f64,
@@ -794,6 +799,10 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub market_work: Vec<crate::markets::Work>,
+    pub buyer_orders: Vec<crate::markets::Sale>,
+    pub market_attribution: Vec<crate::markets::Credit>,
+    pub market_plans: Vec<crate::markets::Bid>,
     pub claims: Vec<crate::claims::Event>,
     pub processors: Vec<crate::materials::Processor>,
     pub processor_invoices: Vec<crate::materials::Invoice>,
@@ -918,6 +927,9 @@ impl Country {
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
         crate::claims::post(self, &mut book)?;
         self.inputs.services.audit(&book)?;
+        self.inputs
+            .markets
+            .audit(&book, &self.grid.economy, &self.inputs.lines)?;
         crate::utilities::audit(&book)?;
         crate::power::audit(self, &book)?;
         crate::transport::audit(self, &book)?;

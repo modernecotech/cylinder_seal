@@ -1515,3 +1515,93 @@ fn national_arrears_reconcile_and_care_claims_never_cross_eligibility() {
         .sum::<f64>();
     assert!((protected + care - missed).abs() < 1e-5);
 }
+
+#[test]
+fn overseas_buyers_pay_once_and_renew_only_after_collection() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(
+        (
+            b.market_work.len(),
+            b.market_plans.len(),
+            b.buyer_orders.len(),
+            b.market_attribution.len()
+        ),
+        (24 * 12 * 11 * 7, 24 * 11, 24 * 26, 24 * 26 * 3)
+    );
+    let open = b
+        .market_work
+        .iter()
+        .find(|x| x.funded_share > 0.)
+        .unwrap()
+        .year;
+    assert!(
+        b.buyer_orders
+            .iter()
+            .filter(|x| x.year <= open)
+            .all(|x| x.collected_bn == 0.)
+    );
+    assert!(
+        b.buyer_orders
+            .iter()
+            .any(|x| x.collected_bn > 0. && x.collected_bn < x.delivered_bn)
+    );
+    assert!(b.buyer_orders.iter().any(|x| x.repeat_collected_bn > 0.));
+    assert!(
+        b.market_plans
+            .iter()
+            .any(|x| x.collected_m > 0. && x.next_bid_m > 0.)
+    );
+    b.market_attribution[0].credited_bn += 1.;
+    assert!(
+        c.inputs
+            .markets
+            .audit(&b, &c.grid.economy, &c.inputs.lines)
+            .is_err()
+    );
+    let mut grid = c.grid.clone();
+    grid.economy.fund_outreach = false;
+    let no = Country::open(&c.root, grid)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap()
+        .1;
+    assert!(
+        no.market_plans
+            .iter()
+            .all(|x| x.work_paid_m == 0. && x.collected_m == 0. && x.next_bid_m == 0.)
+    );
+    assert!(
+        no.months
+            .iter()
+            .all(|x| x.market_fx_m == 0. && x.market_local_m == 0.)
+    );
+    assert!(
+        no.buyer_orders
+            .iter()
+            .all(|x| x.delivered_bn == 0. && x.collected_bn == 0.)
+    );
+    assert!(no.years.last().unwrap().exports_bn > 0.);
+    assert_ne!(
+        b.years.last().unwrap().closing_fx_bn,
+        no.years.last().unwrap().closing_fx_bn
+    );
+}
+
+#[test]
+fn uncollected_exports_cannot_finance_renewals() {
+    let c = country();
+    let mut grid = c.grid.clone();
+    grid.economy.collections = 0.;
+    let b = Country::open(&c.root, grid)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap()
+        .1;
+    assert!(
+        b.buyer_orders
+            .iter()
+            .all(|x| x.collected_bn == 0. && x.repeat_collected_bn == 0.)
+    );
+    assert!(b.market_attribution.iter().all(|x| x.credited_bn == 0.));
+}
