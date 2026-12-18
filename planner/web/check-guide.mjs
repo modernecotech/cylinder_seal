@@ -3,10 +3,12 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
+import {comparison} from './report.mjs'
 import {openSolver} from './solver.mjs'
 
 const guide=await readFile(new URL('../README.md',import.meta.url),'utf8')
 const report=JSON.parse(await readFile(new URL('../target/native-check.json',import.meta.url),'utf8'))
+assert.equal(await readFile(new URL('../target/national-check.md',import.meta.url),'utf8'),comparison(report),'Stale national report')
 const directory=new URL('../target/browser/',import.meta.url)
 const solver=await openSolver(name=>readFile(new URL(name,directory)))
 const {reference}=solver.open()
@@ -37,7 +39,19 @@ check(whole(report.matches)+' of '+whole(report.records)+' values agree')
 check('Another '+report.differentValues.length+' have the expected shape and differing values')
 check('The other '+report.missingOrIncomplete.length+' have missing records or fields')
 check(Object.keys(report.available).length+' replay ledgers')
-check(Object.keys(report.monthly).length+' comparable fields')
+const nMonthly=Object.keys(report.monthly).length
+check(nMonthly+' comparable fields')
+check((12*nMonthly)+' monthly comparisons for 2027')
+const monthlyDiff=(await readFile(new URL('../target/monthly-differences.csv',import.meta.url),'utf8')).trim().split(/\r?\n/).slice(1)
+const fields=new Map(Object.entries(report.monthly).map(([field,info])=>[field,288-info.matched]))
+for(const row of monthlyDiff){
+    const [year,month,field,reference,native,delta]=row.split(',')
+    assert(year>2027 && year<=2050 && month>=1 && month<=12 && fields.has(field))
+    assert.equal(+native-Number(reference),Number(delta))
+    fields.set(field,fields.get(field)-1)
+}
+assert([...fields.values()].every(n=>n===0),'Missing, extra or stale monthly differences')
+
 const station=book.power_stations[0]
 const bn=m=>'$'+(m/1000).toFixed(2)+'bn'
 check('starts '+(station.started_mw/1000).toFixed(2)+' GW with a '+bn(station.capital_m)+' first payment, including '+bn(station.imported_m)+' of imports')

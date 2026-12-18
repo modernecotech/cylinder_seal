@@ -24,7 +24,7 @@ The reference contains 51 ledgers. Two match in full, the shared-host task quote
 
 ### What the opening year establishes
 
-* The integrated Rust replay calculates all 312 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
+* The integrated Rust replay calculates all 576 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
 * The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
 * The common January order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.
 
@@ -58,7 +58,7 @@ The `equipment` table distinguishes orders, delivered service years, idle places
 
 ### Where the paths separate
 
-The first differences across the 26 monthly measures appear in January 2028. Ordinary household orders are $5,216.02m in Rust and $5,179.61m in the study. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, construction crew allocations, production routes and private registers remain incomplete.
+The first differences across the 48 monthly measures appear in January 2028. Ordinary household orders are $5,216.02m in Rust and $5,179.61m in the study. In the same month Rust puts private earnings at $2,682.28m against $3,098.10m. December’s closing household wallet and January’s opening price agree. The first month with different non-crude collections is January 2030. The earlier earnings gap therefore cannot be explained by differing buyer receipts alone. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, construction crew allocations, production routes and private registers remain incomplete.
 
 Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.66bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $1,173bn.
 
@@ -96,9 +96,18 @@ node web/test-browser.mjs
 
 Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the imported price multiplier and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
+To test the full offline session in Chrome, run the native search below first. Install the optional browser driver into the ignored test directory. The driver is used only by this test.
+
+```sh
+npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
+node web/test-offline.mjs target/comparison
+```
+
+The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
+
 The desktop and browser check in `web/match-accounts.mjs` compares the 29 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
-The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 26 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
+The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 
 ## Follow a payment or an order
 

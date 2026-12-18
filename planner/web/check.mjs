@@ -1,6 +1,7 @@
 // Test harness only. Expected outputs never enter the planner or its input catalogue.
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {comparison} from './report.mjs'
 import {fingerprints} from './ledger-contract.mjs'
 import {openSolver} from './solver.mjs'
 const path = new URL('../target/browser/',import.meta.url)
@@ -116,14 +117,22 @@ for (const row of fields.values()) assert.equal(row.total,768)
 const monthly={}
 const monthlyRows=['year,month,field,national,native,native_minus_national']
 const statements={
+    'income.csv':["private_earnings_m","opening_wallet_m","household_cash_change_m","savings_m","firm_cash_change_m","firm_cash_m","care_hire_pay_m","care_posts_fte","contract_paid_h","direct_service_m","equipment_imports_m","source_household_orders_m","seller_collected_m","seller_inputs_m","seller_fees_m","seller_shortfall_m","seller_net_fx_m","seller_other_fx_m","export_payroll_exchange_m","export_payroll_iqd_m","task_imports_m","task_gwh"],
     'monthly.csv':['ordinary_orders_m','ordinary_filled_m','domestic_capacity_m','idle_m','bridge_draw_m','bridge_interest_m','bridge_principal_m','bridge_debt_m'],
     'domestic-inputs.csv':['private_use_m','consumer_imports_m','public_use_m','service_imports_m','investment_m','capital_imports_m','operating_imports_m','current_issue_m','issued_m','retired_m','issue_stock_m','retail_price'],
     'receipts.csv':['exports_m','imports_m','reserves_m','net_productive_m','dividend_reserved_m','resident_distribution_m']
 }
+const digests=JSON.parse(await reference('columns.json'))
+const pinnedMonthly=digests.programme_monthly
 for(const [source,names] of Object.entries(statements)){
     const [head,...lines]=(await reference(source)).trim().split(/\r?\n/)
     const columns=head.split(',')
     assert.equal(lines.length,base.monthly.length)
+    if(source==='income.csv'){
+        const records=lines.map(line=>Object.fromEntries(line.split(',').map((x,i)=>[columns[i],Number(x)])))
+        const actual=fingerprints(records,columns)
+        for(const k of columns)assert.equal(actual[k],pinnedMonthly[k],'Unverified national income column '+k)
+    }
     for(const name of names){
         assert(columns.includes(name)&&!(name in monthly),name)
         const column=columns.indexOf(name)
@@ -147,10 +156,9 @@ for(const [source,names] of Object.entries(statements)){
         }
     }
 }
-await writeFile(new URL('../monthly-differences.csv',path),monthlyRows.join('\n')+'\n')
+assert.equal(Object.keys(monthly).length,48)
 const inventory=JSON.parse(await reference('tables.json'))
 assert.equal(Object.keys(inventory).length,51)
-const digests=JSON.parse(await reference('columns.json'))
 assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
@@ -217,7 +225,9 @@ for(const [name,expected] of Object.entries(inventory)){
 const matches=Array.from(fields.values()).reduce((s,v)=>s+v.matched,0)
 const report={available,coverage,monthly,records:keys.size,matches,fields:Object.fromEntries(fields),missingOrIncomplete:tables,differentValues:changed,
     referencePlan:id,releaseReady:monthlyRows.length===1&&matches===keys.size&&tables.length===0&&changed.length===0}
+await writeFile(new URL('../monthly-differences.csv',path),monthlyRows.join('\n')+'\n')
 await writeFile(new URL('../national-differences.csv',path),differences.join('\n')+'\n')
+await writeFile(new URL('../national-check.md',path),comparison(report))
 await writeFile(new URL('../native-check.json',path),JSON.stringify(report,null,2)+'\n')
 console.log('Wasm verified all 32 configurations across',info.cases.length,'economic cases, plus custom inputs.')
 console.log(matches,'of',keys.size,'national values matched.',tables.length,'of 51 national tables have missing records or fields.')
