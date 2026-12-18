@@ -68,6 +68,8 @@ class Sourcing:
         kit,
         unfunded,
         foreign_cash,
+        pending=0,
+        renewal=0,
         water=0,
         service=0,
         import_machines=False,
@@ -110,12 +112,17 @@ class Sourcing:
         # A new line that could not afford a fully imported machine may
         # still buy an Iraqi one. Reserve installation and its FX inputs.
         imported = t["raw_share"] + t["advanced_share"]
+        fx = max(0, foreign_cash + filled * share)
+        if pending:
+            # Apply only the still-unfunded balance to realised FX savings.
+            # Let Iraqi builders complete renewals before optional expansion.
+            fx -= min(pending, max(0, fx - renewal * kit * imported))
         extra = (
             min(
                 max(0, unfunded),
                 max(0, qualified - filled + fsum(dedicated.values())) / kit,
                 max(0, idle - filled * share) / (1 - kit * imported),
-                max(0, foreign_cash + filled * share) / (kit * imported)
+                fx / (kit * imported)
                 if imported
                 else float("inf"),
             )

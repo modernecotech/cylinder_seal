@@ -61,6 +61,8 @@ class Policy:
     documented_orders: list | None = None
     grid_projects: list | None = None
     delivery_records: dict | None = None
+    continuity_fx_m: tuple | None = None
+    continuity_rule: str | None = None
     production_trials: dict | None = None
     gateway: dict | None = None
     handover: dict | None = None
@@ -343,6 +345,16 @@ class Policy:
                     and self.production_trials.keys() == {"ai", "robotics", "machines"}
                     and all(isinstance(v, list) for v in self.delivery_records.values()),
                     "incomplete national evidence registers")
+        require(self.continuity_rule in (None, "trailing", "phaseout"), "invalid FX response")
+        if self.continuity_fx_m is not None or self.continuity_rule:
+            require(self.delivery_records is not None and self.industry and self.sourcing,
+                    "continuity needs national evidence and equipment accounts")
+        if self.continuity_fx_m is not None:
+            require(not self.continuity_rule and isinstance(self.continuity_fx_m, tuple)
+                    and len(self.continuity_fx_m) == 12 * N,
+                    "continuity needs a complete national evidence schedule")
+            for target in self.continuity_fx_m:
+                check(target, "FX continuity balance")
         if self.documented_orders is not None:
             require(self.demand_led and self.international is None,
                     "use documented orders separately from hypothetical partnerships")
@@ -433,6 +445,8 @@ class Settlement:
     def __init__(self, p, policy, proposals, plants, ventures=None):
         self.portfolio = None if ventures is None else Portfolio(ventures)
         self.p, self.policy = p, policy
+        self.closed_fx = []
+        self.fx_targets = [] if policy.continuity_rule else policy.continuity_fx_m
         self.relationships = markets.Relationships(policy.international) if policy.international else None
         self.handover = None
         if policy.handover is not None:
@@ -702,6 +716,7 @@ class Settlement:
                 from .delivery_evidence import closed_years
 
                 exc.closed_years = closed_years(self)
+                exc.closed_fx = self.closed_fx
             raise
         self.wallets = self.residents.close()
 
@@ -843,6 +858,13 @@ class Settlement:
         self.lines.open(t)
         if self.policy.demand_led:
             self.lines.food = self.issuer.wants[0]
+        if self.policy.continuity_rule:
+            from .fx_continuity import update
+
+            self.fx_targets.extend(update(
+                self.policy.continuity_rule, t, self.years[-1][0], hold=p.hold,
+                kit=p.kit / 100, oil=self.oil, legacy=self.legacy,
+            ))
         self.parent_sales = {k: v["sold_bn"] * MONTH * 1e6 for k, v in flows.items()}
         for month, physics in enumerate(self.physics, 1):
             self.months.append(self.month(month, physics))
@@ -1540,6 +1562,15 @@ class Settlement:
             )
             funds -= debt_service
             available -= debt_service
+        pending = 0
+        if self.fx_targets is not None:
+            # An end-of-month cash objective, never a second FX account.
+            # Current contracts, resident orders, debt and renewal go first.
+            target = self.fx_targets[(self.t - 1) * 12 + month - 1]
+            held = min(target, max(0, available - cleared - self.upkeep * kit))
+            r.update(continuity_target_m=target, continuity_held_m=held)
+            available -= held
+            pending = target - held
         other = max(0, min(wanted, remaining / (1 - kit), (available - cleared) / kit, funds))
         if self.industry:
             other, industrial, imported, draw = self.industry.order(
@@ -1711,6 +1742,7 @@ class Settlement:
                 kit=kit,
                 unfunded=min(wanted, funds) - other - displacement,
                 foreign_cash=available - cleared - foreign - other * kit - partner_fx,
+                pending=pending, renewal=max(0, self.upkeep - other),
                 water=physics["farm_mm3"],
                 service=r.get("service_tool_bid_m", 0),
                 import_machines=bool(rule.technology_progress and rule.technology_progress["procurement"] == "import_all"),
@@ -2120,6 +2152,10 @@ class Settlement:
         if self.policy.outward:
             outward.close(self, y)
         external.separate(y, [m for m, _ in self.months])
+        if self.policy.delivery_records is not None:
+            from .fx_continuity import close_year
+
+            self.closed_fx.extend(close_year(y, [m for m, _ in self.months]))
         y.update(producer_cash_bn=self.firm_cash / 1000)
         y.update(
             activity_queue_m=sum(v["capacity_queue_m"] for v in activities.values()),

@@ -842,7 +842,7 @@ def verify_processors(years, months, invoices, plants):
             equal("annual processor saving", years[year - 2026][0]["local_input_saving_bn"], total / 1000)
 
 
-def verify_external(y, months, terms, prior, *, outward=None):
+def verify_external(y, months, terms, prior, *, outward=None, continuity=None):
     """Rebuild domestic use, external cash, and each construction cohort's debt schedule."""
     from .life.external import HOME_FLOWS, CREDIT_FLOWS, CREDIT_STOCKS, CREDIT_FIELDS
 
@@ -996,23 +996,20 @@ def verify_external(y, months, terms, prior, *, outward=None):
             - protected
             - max(0, protected - receipts) * (12 - int(m["month"]))
         )
-        equal(
-            "available FX before loan",
-            own,
-            max(
-                0,
-                cash
-                - n("service_imports_m")
-                - float(m.get("source_service_saving_m", 0))
-                + float(m.get("partnership_foreign_m", 0))
-                - n("household_imports_m")
-                - float(m.get("local_use_saving_m", 0))
-                - float(m.get("source_household_saving_m", 0))
-                - paid
-                - cost
-                - normal * n("machinery_share"),
-            ),
+        cash -= (
+            n("service_imports_m") + float(m.get("source_service_saving_m", 0))
+            - float(m.get("partnership_foreign_m", 0))
+            + n("household_imports_m") + float(m.get("local_use_saving_m", 0))
+            + float(m.get("source_household_saving_m", 0)) + paid + cost
         )
+        if continuity is not None:
+            target = continuity[(year - 2027) * 12 + int(m["month"]) - 1]
+            renewal = _number(y, "upkeep_bn") * 1000 / 12 * n("machinery_share")
+            held = min(target, max(0, cash - renewal))
+            equal("continuity objective", n("continuity_target_m"), target)
+            equal("continuity after current bills", n("continuity_held_m"), held)
+            cash -= held
+        equal("available FX before loan", own, max(0, cash - normal * n("machinery_share")))
         draw = n("bridge_draw_m")
         equal("equipment credit", draw, min(remaining, max(0, invoice - max(0, own - cover))))
         if invoice > own + draw + 1e-6 or draw > invoice + 1e-6:

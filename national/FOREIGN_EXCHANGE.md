@@ -4,6 +4,8 @@ An Iraqi household can buy locally supplied food, care or software with digital 
 
 The [monthly settlement](iraq/life/settlement.py) now produces separate domestic and foreign statements. The [construction and credit model](iraq/life/external.py) tests whether an international buyer credit can cover this timing gap. The experiment leaves ordinary household entitlements independent of employment, export sales and borrowing.
 
+For the [no-new-sales stress test](FX_CONTINUITY.md), follow the separate monthly ledger through the oil phase-out. It shows when equipment debt is repaid, how much FX remains for orders and how earlier saving affects housing and household use.
+
 ## Follow the Shared prosperity case
 
 The [front page](../README.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.

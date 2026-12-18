@@ -69,6 +69,7 @@ jobs:
       - run: python3 -B scripts/technology_transition.py --check
       - run: python3 -B scripts/machine_tools.py --check
       - run: python3 -B scripts/gateway.py --check
+      - run: python3 -B scripts/fx_continuity.py --check
       - run: python3 -B scripts/briefing.py --check
       - run: python3 -B scripts/resident_demand.py --check
       - run: python3 -B scripts/render_readme.py --check

@@ -173,3 +173,113 @@ class Evidence(TestCase):
         self.assertEqual([r["year"] for r in rows], list(range(2027, 2050)))
         self.assertTrue(all(r["receipts_bn"] == r["grid_online_mw"] == 0 for r in rows))
         self.assertGreater(rows[0]["legacy_bn"], 0)
+
+    def test_fx_plan_releases_each_bill_once_and_cannot_create_cash(self):
+        from math import fsum
+        from iraq.audit import verify_external
+        from iraq.life.fx_continuity import requirements, schedule
+        from iraq.life.security import assess
+
+        with self.assertRaises(InputShortfall) as failed:
+            replay(**terms())
+        failure = failed.exception
+        needs = requirements(failure)
+        gaps, repeat, inputs = needs
+        self.assertAlmostEqual(inputs, failure.fx_gap_m)
+        first = next(i for i, gap in enumerate(gaps) if gap)
+        self.assertTrue(all(g >= 0 for g in gaps))
+        start = 2032
+        plan = schedule(needs, start, carry=True)
+        self.assertEqual(len(plan), 288)
+        self.assertFalse(any(plan[:12 * (start - 2027)]))
+        cycle = inputs + fsum(repeat)
+        self.assertAlmostEqual(plan[first-1], fsum(gaps) + 2 * cycle)
+        self.assertAlmostEqual(plan[first-1] - plan[first], gaps[first])
+        self.assertAlmostEqual(plan[-13] - plan[-12], inputs + repeat[0])
+        self.assertAlmostEqual(plan[-1], cycle)
+        self.assertEqual(schedule(needs, start)[-1], 0)
+        with self.assertRaises(ValueError):
+            schedule(needs, 2045)
+        with self.assertRaises(ValueError):
+            requirements(InputShortfall("producer cash", period="2050-01"))
+        failure.closed_fx[3]["opening_m"] += 1
+        with self.assertRaises(ValueError):
+            requirements(failure)
+
+        country = terms()
+        country["policy"]["continuity_fx_m"] = plan
+        run = replay(**country)
+        check = assess(run)
+        self.assertTrue(check["timing_test_passed"])
+        self.assertFalse(check["universal_access_verified"])
+        months = run["programme_monthly"]
+        self.assertEqual(len(months), 288)
+        self.assertTrue(all(m["continuity_held_m"] <= m["reserves_m"] + 1e-6 for m in months))
+        self.assertAlmostEqual(fsum(m["exports_m"] for m in months[-12:]), 0)
+        self.assertGreater(fsum(m["imports_m"] for m in months[-12:]), 0)
+        self.assertAlmostEqual(months[-12]["opening_fx_m"] - months[-1]["reserves_m"],
+                               fsum(m["imports_m"] for m in months[-12:]))
+        self.assertAlmostEqual(fsum(m["bridge_draw_m"] for m in months),
+                               fsum(m["bridge_principal_m"] for m in months))
+        i = (start - 2027) * 12
+        months[i]["continuity_held_m"] += 1
+        prior = {y["year"]: y for y in run["national"][1:] if y["year"] < start}
+        with self.assertRaisesRegex(ValueError, "continuity after current bills"):
+            verify_external(run["national"][start-2026], months[i:i+12], self.policy["industry"],
+                            prior, continuity=plan)
+
+    def test_fx_objective_requires_complete_finite_amounts_and_evidence(self):
+        for bad in ((0,) * 287, (0,) * 287 + (-1,), (0,) * 287 + (float("nan"),)):
+            with self.assertRaises(ValueError):
+                Policy(**self.policy, continuity_fx_m=bad)
+        with self.assertRaises(ValueError):
+            Policy(**gateway_terms()["policy"], continuity_fx_m=(0,) * 288)
+
+    def test_local_machine_savings_protect_renewal_before_extra_expansion(self):
+        from iraq.life.sourcing import Sourcing
+
+        def bid(target, renewal):
+            source = Sourcing(dict(raw_share=0.15, advanced_share=0.05, experience_bn=1, elasticity=0))
+            source.open(None, {})
+            return source.clear({}, 200, 200, 0, 0, 10, True, kit=0.5, unfunded=100, foreign_cash=0,
+                                pending=target, renewal=renewal)
+
+        self.assertAlmostEqual(bid(0, 0), 80)
+        self.assertAlmostEqual(bid(6, 0), 20)
+        self.assertAlmostEqual(bid(9, 0), 0)
+        self.assertAlmostEqual(bid(9, 30), 30)
+        self.assertAlmostEqual(bid(9, 100), 80)
+
+    def test_annual_review_uses_only_closed_bills_and_the_current_run_rate(self):
+        from iraq.life.fx_continuity import N, update
+        from iraq.life.everyday import sharing_offers
+        from iraq.life.security import assess
+
+        t = terms()
+        policy = t["policy"]
+        policy["continuity_rule"] = "phaseout"
+        policy["gateway"]["shelter_first"] = True
+        policy["service_plan"]["alternatives"] = sharing_offers(2)
+        with self.assertRaises(ValueError):
+            Policy(**policy, continuity_fx_m=(0,) * (12 * N))
+        r = replay(**t)
+        score = assess(r)
+        self.assertTrue(score["timing_test_passed"])
+        self.assertFalse(score["universal_access_verified"])
+        bills = r["programme_closed_fx"]
+        self.assertFalse(any(m["target_m"] for m in bills[:48]))
+        self.assertGreater(bills[48]["target_m"], 0)
+        for i, y in enumerate(r["national"][1:], 1):
+            prior = r["national"][i - 1]
+            inputs = dict(hold=4, kit=0.4, oil=y["oil_bn"], legacy=y["legacy_bn"])
+            targets = update("phaseout", i, prior, **inputs)
+            for m, target in zip(bills[12*(i-1):12*i], targets, strict=True):
+                self.assertAlmostEqual(m["target_m"], target)
+            if i == 1:
+                continue
+            use = 1000 * (prior["use_imports_bn"] + prior["essential_gap_bn"])
+            self.assertEqual(update("trailing", i, prior, **inputs), (use,) * 12)
+            if i == N:
+                repeat = use + 400 * prior["upkeep_bn"]
+                self.assertAlmostEqual(targets[-1], repeat)
+                self.assertAlmostEqual(targets[0] - targets[-1], repeat * 11 / 12)

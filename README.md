@@ -21,7 +21,7 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 | What could a family count on? | [Time and income](#who-gets-the-next-hour) · [Protection during automation](#paying-for-the-managed-handover) · [Homes, water and care](#can-every-household-actually-use-the-essentials) |
 | What happens as productivity grows? | [Work and growth](#growth-and-the-choice-to-work) · [Human development](#iraqi-ai-robotics-and-human-development) · [New industries](#how-one-iraqi-industry-can-finance-another) |
 | What could Iraq build and sell? | [Sector guide](SECTOR_GUIDE.md#iraqs-economy-on-one-page) · [Factory catalogue](SECTOR_GUIDE.md#what-iraqi-factories-would-make) · [AI and robotics](#what-changes-if-iraq-makes-and-manages-ai-systems-and-robots) · [Overseas buyers](#how-would-iraq-win-repeat-customers-abroad) |
-| How would Iraq pay for it? | [Digital dinars](#digital-iqd-for-domestic-purchases) · [Investment calendar](INVESTMENT_PLAN.md#annual-investment-plan) · [Imports, loans and repayments](#imports-and-fx-loans) |
+| How would Iraq pay for it? | [Digital dinars](#digital-iqd-for-domestic-purchases) · [Investment calendar](INVESTMENT_PLAN.md#annual-investment-plan) · [Imports, loans and repayments](#imports-and-fx-loans) · [If export sales fall short](national/FX_CONTINUITY.md) |
 | How can I check the results? | [Scenario guide](#which-national-scenario-am-i-reading) · [Evidence still needed](#what-would-need-to-be-demonstrated) · [Data and commands](#run-the-comparison) |
 
 **How to read the numbers.** The opening scenario, **Open Iraq**, follows the whole country month by month from 2027 to 2050. It tests what could happen if Iraq can secure the assumed inputs, skilled staff and paying customers. The [payment prototype](docs/payment-scenarios.md) runs separately.
@@ -121,6 +121,14 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 <!-- end gateway -->
 
 **Stress tests.** Of the [48 Open Iraq scenarios](docs/data/iraq-gateway-cases.csv), 44 reach the end of 2050. Four stop in January 2050 because Iraq lacks foreign currency for essential production inputs. Finishing a run can still leave households short of essentials. [Compare the assumptions and shortfalls](national/GATEWAY.md#what-could-change-the-decision).
+
+<!-- begin fx-continuity -->
+
+**What if export customers arrive late?** The [annual FX review](national/FX_CONTINUITY.md) uses last year's orders, equipment renewal costs and the planned oil decline to decide what Iraq can afford to reinvest. With housing priority and shared facilities, the central stress test covers all 288 basic orders without new catalogue sales. Equipment debt is repaid. Remaining FX covers 14.2 months at the final import rate.
+
+Household purchases through 2049 fall 13.9% against the unchanged evidence case. The national housing shortage stays closed from 2048 through 2050, while power and care gaps remain. An opening oil disruption leaves 74 months with missed basics.
+
+<!-- end fx-continuity -->
 
 [![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 

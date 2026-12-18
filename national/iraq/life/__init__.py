@@ -308,6 +308,7 @@ def coupled(
         from .delivery_evidence import closed_years
 
         result["evidence_years"] = closed_years(book)
+        result["closed_fx"] = book.closed_fx
     if book.policy.documented_orders is not None:
         result["field_results"] = book.field_results
         result["field_collections"] = book.field_collections
@@ -365,7 +366,7 @@ def coupled(
         verify_external(
             y, months, book.policy.industry,
             {v["year"]: v for v, *_ in book.years[1 : i + 1]},
-            outward=book.policy.outward,
+            outward=book.policy.outward, continuity=book.fx_targets,
         )
         if book.policy.prosperity:
             partnership = verify_prosperity(

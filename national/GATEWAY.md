@@ -57,6 +57,8 @@ The recovery case covers the basic order in **288 of 288 months**. Its broader n
 
 ## What can Iraq finance?
 
+The [FX continuity comparison](FX_CONTINUITY.md) follows the stopped evidence case back to its first unfilled import orders. It tests whether saving FX earlier can protect basic purchases and housing as oil receipts end. It keeps all new buyer, grid and technology registers empty.
+
 <!-- begin engineering -->
 
 The assumed 2027 package starts **42.44 GW**. The first year alone needs **154.6 million installation hours**, **14.43 trillion local IQD** and **$11.32bn FX**. Completion of 42.44 GW at the end of 2029 contributes power from 2030. These are procurement requirements. No named site, connection or commissioning team has been confirmed for that package.
