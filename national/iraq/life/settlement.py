@@ -92,6 +92,7 @@ class Policy:
     feedback: bool = False
     provision: tuple = ()
     maintain_housing: bool = True
+    housing_plan: dict | None = None
     care_after_opening: bool = False
     care_staffing: dict | None = None
     routine_tools: bool = False
@@ -359,7 +360,14 @@ class Policy:
             require(self.task_profile and "power" in self.provision, "load shifting needs metered power")
         if self.forward_tools:
             require(self.basket_first, "tool planning needs protected orders")
-        require(self.continuity_rule in (None, "trailing", "phaseout"), "invalid FX response")
+        if self.housing_plan is not None:
+            from .housing import validate as validate_housing
+
+            validate_housing(self.housing_plan)
+            require(self.maintain_housing and "housing" in self.provision and self.dispatch_work
+                    and self.civil_hours_per_m is not None and (self.gateway or {}).get("shelter_first"),
+                    "housing plan requires funded works and repair priority")
+        require(self.continuity_rule in (None, "trailing", "phaseout", "construction"), "invalid FX response")
         if self.continuity_fx_m is not None or self.continuity_rule:
             require(self.delivery_records is not None and self.industry and self.sourcing,
                     "continuity needs national evidence and equipment accounts")
@@ -872,11 +880,19 @@ class Settlement:
         self.lines.open(t)
         if self.policy.demand_led:
             self.lines.food = self.issuer.wants[0]
+        review = {}
         if self.policy.continuity_rule:
-            from .fx_continuity import update
+            from .fx_continuity import construction_review, update
 
+            prior = self.years[-1][0]
+            rule = self.policy.continuity_rule
+            if rule == "construction":
+                estimate = construction_review(t, prior, prior.get("order_estimate_bn", 0), p.delay)
+                review["order_estimate_bn"] = estimate
+                prior = dict(prior, use_imports_bn=estimate, essential_gap_bn=0)
+                rule = "phaseout"
             self.fx_targets.extend(update(
-                self.policy.continuity_rule, t, self.years[-1][0], hold=p.hold,
+                rule, t, prior, hold=p.hold,
                 kit=p.kit / 100, oil=self.oil, legacy=self.legacy,
             ))
         self.parent_sales = {k: v["sold_bn"] * MONTH * 1e6 for k, v in flows.items()}
@@ -943,6 +959,7 @@ class Settlement:
             public_bn=annual("public_use_m"),
             inventory_bn=0,
             opening_adjustment_bn=0,
+            **review,
             investment_bn=investment,
             industrial_order_bn=industrial,
             sales_investment_bn=annual("sales_investment_m"),

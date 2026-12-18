@@ -1,6 +1,7 @@
 """Paid projects enter service only at delivery. Activity revenue is a subset of use."""
 
 from collections import defaultdict
+from . import housing
 from .catalogue import (
     WORKS,
     FORMATS,
@@ -38,8 +39,9 @@ def requirements(p):
 
 
 class Places:
-    def __init__(self, p):
+    def __init__(self, p, housing_plan=None):
         self.p = p
+        self.housing_plan = housing_plan
         self.stock = (OPEN.pop / HH - p.gap) * 1e6
         self.started = defaultdict(float)
         self.active = defaultdict(float)
@@ -74,7 +76,14 @@ class Places:
         ready = self.active["factories"] + self.queue["factories", t]
         return ready * self.p.operatingCoverage / 100 * self.p.outputPerMetre / 1e9
 
+    def lead(self, w, t):
+        offer = housing.tender(self.housing_plan, t) if w["id"] == "homes" else None
+        return (int(offer["years"]) if offer else w["lag"]) + self.p.delay
+
     def price(self, w, t):
+        offer = housing.tender(self.housing_plan, t) if w["id"] == "homes" else None
+        if offer:
+            return offer["unit_usd"] * (1 - offer["annual_saving"]) ** (OPEN.year + t - offer["first"])
         p = self.p
         return (p.price * 1000 if w["id"] == "homes" else w["cost"]) * (
             1 - p.learning / 100 * min(1, p.robot / 12)
@@ -100,7 +109,9 @@ class Places:
 
     def shelter_bids(self, t, coverage):
         """Quote only shortages remaining at delivery, net of orders in the pipeline."""
-        specs = {w["id"]: w for w in WORKS if w["id"] in ("homes", "repairs")}
+        if self.housing_plan:
+            return housing.bids(self, t, coverage)
+        specs = housing.STANDARD
         retire = self.p.retire / 100
         future = self.stock * (1 - retire - (1 - coverage) * 0.01)
         bids = {}
@@ -125,6 +136,8 @@ class Places:
         network = network or {}
         shelter = self.shelter_bids(t, coverage) if "homes" in network else {}
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
+        if self.housing_plan:
+            self.targets["repairs"] += retired * self.housing_plan["recovery"]
         self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
         requests = {}
@@ -142,7 +155,7 @@ class Places:
             income += self.costs[k, t] * w["output"] * available_share
             price = self.price(w, t)
             prices[k] = price
-            end = t + w["lag"] + p.delay
+            end = t + self.lead(w, t)
             stretch = 1 if k in ("upgrades", "repairs") else 1 + 0.025 * max(0, end - N)
             qty = max(0, self.targets[k] * stretch - self.started[k])
             if k in shelter:
@@ -180,7 +193,7 @@ class Places:
             spend = {"homes": homes, "repairs": repairs}.get(k, spend)
             spend += network.get(k, 0)
             starts = spend * 1e9 / prices[k]
-            end = t + w["lag"] + p.delay
+            end = t + self.lead(w, t)
             self.started[k] += starts
             self.queue[k, end] += starts
             self.costs[k, end] += spend

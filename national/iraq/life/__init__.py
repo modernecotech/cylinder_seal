@@ -393,6 +393,10 @@ def coupled(
             before.get("retail_index", 1),
         )
         fx, payable, unpaid = annual["reserves"], annual["oil_due_m"], annual["guarantee_arrears_m"]
+    if book.policy.housing_plan or book.policy.continuity_rule == "construction":
+        from iraq.audit import verify_housing
+
+        verify_housing(book.years, result["monthly"], book.policy, p, book.data.fx)
     if book.visitors:
         from iraq.audit import verify_visitors
 

@@ -230,7 +230,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
     processors = Suppliers([] if plants is None else plants)
     if settlement is not None:
         settlement.processors = processors
-    places = Places(p)
+    places = Places(p, settlement.policy.housing_plan if settlement else None)
     buffer, plant, supplier, trial, prior = p.fx, DOMESTIC, 0, 0, {}
     failure = None
     for t in range(N + 1):
@@ -555,6 +555,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                 settlement.shops.close(settlement.competition, y, source)
         if live:
             settlement.close(y, activities, uses)
+            if settlement.policy.housing_plan:
+                from .housing import funding
+
+                funding(y, assets, [m for m, _ in settlement.months], settlement.data.fx)
             if trade.gateway:
                 trade.gateway.plan(t, trade, places, y, assets, flows)
         if t:

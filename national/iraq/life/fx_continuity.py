@@ -81,6 +81,21 @@ def schedule(needs, start, *, carry=False):
     return tuple(build + release + last)
 
 
+def construction_review(t, prior, last, delay):
+    """Phase a revision to projected import orders over a conventional home build.
+
+    Current invoices are always due in full. Only the projection used to
+    reserve cash for later years changes. A new tender cannot shrink the
+    planning window for construction already in progress.
+    """
+    from .housing import LEAD
+
+    if t == 1:
+        return 0
+    observed = prior["use_imports_bn"] + prior["essential_gap_bn"]
+    return observed if t == 2 else last + (observed - last) / (LEAD + delay)
+
+
 def update(rule, t, prior, *, hold, kit, oil, legacy):
     """Twelve month-end objectives using only information available this January.
 

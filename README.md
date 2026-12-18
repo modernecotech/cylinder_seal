@@ -136,6 +136,12 @@ Household purchases through 2049 fall 13.9% against the unchanged evidence case.
 
 <!-- end supply-response -->
 
+<!-- begin housing -->
+
+**When could housing catch up?** At 75% off-peak take-up under the same oil shock, [earlier orders, repairs and a phased FX review](national/HOUSING.md) cut year-ends with too few homes from 22 to 15 at existing prices. A hypothetical one-year build at a fixed $30,000 brings that down to 6. At 10% take-up the same offer still leaves 1.98 million homes missing in 2050.
+
+<!-- end housing -->
+
 [![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 
 [**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Investment sequence](national/GATEWAY.md#how-to-sequence-the-investments)

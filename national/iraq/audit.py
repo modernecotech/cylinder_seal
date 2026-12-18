@@ -2333,6 +2333,73 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
     )
 
 
+def verify_housing(years, months, policy, settings, rate):
+    """Rebuild housing stock, paid vintages and the reserve from closed national records."""
+    from math import fsum
+    from .life.catalogue import OPEN, WORKS
+    from .life.fx_continuity import update
+
+    plan = policy.housing_plan
+    specs = {w["id"]: w for w in WORKS if w["id"] in ("homes", "repairs")}
+    queue = defaultdict(float)
+    stock = years[0][0]["adequate_homes_stock"]
+    available = min(settings.recover, settings.gap) * 1e6
+    estimate = 0
+    for i, (y, assets, *_) in enumerate(years[1:], 1):
+        year = OPEN.year + i
+        span = months[(i-1)*12:i*12]
+        if policy.continuity_rule == "construction":
+            prior = years[i-1][0]
+            if i > 1:
+                actual = prior["use_imports_bn"] + prior["essential_gap_bn"]
+                lag = specs["homes"]["lag"] + settings.delay
+                estimate = actual if i == 2 else ((lag-1) * estimate + actual) / lag
+            equal("import estimate from closed orders", y["order_estimate_bn"], estimate)
+            targets = update("phaseout", i, dict(prior, use_imports_bn=estimate, essential_gap_bn=0),
+                             hold=settings.hold, kit=settings.kit/100, oil=y["oil_bn"], legacy=y["legacy_bn"])
+            for m, target in zip(span, targets, strict=True):
+                equal("construction reserve", m["continuity_target_m"], target)
+        if not plan:
+            continue
+        coverage = min(1, y["renewal_paid_bn"]/y["upkeep_bn"]) if y["upkeep_bn"] else 1
+        retired = stock * (settings.retire/100 + (1-coverage)*.01)
+        equal("housing retired", y["retired_homes"], retired)
+        available += retired * plan["recovery"]
+        stock -= retired
+        for k, w in specs.items():
+            row = assets[k]
+            lag = w["lag"] + settings.delay
+            cost = settings.price * 1000 if k == "homes" else w["cost"]
+            price = cost * (1 - settings.learning/100 * min(1, settings.robot/12)) ** (i-1)
+            offer = plan["offer"]
+            if k == "homes" and offer and year >= offer["first"]:
+                lag = offer["years"] + settings.delay
+                price = offer["unit_usd"] * (1-offer["annual_saving"]) ** (year-offer["first"])
+            equal("serviced price", row["price_usd"], price)
+            equal("housing delivery year", row["due_year"], year+lag)
+            paid = row["investment_bn"]
+            if paid < 0 or paid > y["home_bid_bn" if k == "homes" else "repair_bid_bn"] + 1e-7:
+                raise ValueError("housing outside tender")
+            equal("funded housing starts", row["starts"]*price/1e9, paid)
+            queue[k, year+lag] += row["starts"]
+            equal("housing ready", row["ready"], queue[k, year])
+            stock += queue[k, year]
+        available -= assets["repairs"]["starts"]
+        if available < -1e-6:
+            raise ValueError("restoration exceeds uncommitted repairable stock")
+        equal("commissioned homes", stock, y["adequate_homes_stock"])
+        equal("housing gap", max(0, y["households_m"]*1e6 - stock), y["remaining_gap"])
+        cost = fsum(assets[k]["investment_bn"] for k in specs)
+        equal("housing paid once", cost, y["housing_paid_bn"])
+        if cost > y["network_paid_bn"] + 1e-7:
+            raise ValueError("housing exceeds funded network")
+        capital = fsum(m["other_investment_m"] for m in span)/1000 - y["task_capital_bn"] - y["grid_capital_bn"]
+        fx = fsum(m["other_investment_m"]*m["machinery_share"] - m.get("source_machine_saving_m", 0)
+                  - m.get("local_capital_saving_m", 0) for m in span)/1000 - y["task_grid_imports_bn"]
+        equal("housing allocated imports", y["housing_fx_bn"], cost * fx / capital if capital > 0 else 0)
+        equal("housing two currencies", y["housing_local_iqd_bn"]/rate + y["housing_fx_bn"], cost)
+
+
 def verify_rescheduling(y, months, share, technology, bids=None):
     """Check the off-peak balance after service, workshop and construction dispatch."""
     from math import fsum

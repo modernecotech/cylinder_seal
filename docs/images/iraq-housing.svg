@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 526" role="img" aria-labelledby="title desc">
+<title id="title">How many adequate homes are missing at each year-end?</title>
+<desc id="desc">Iraq, 2027 to 2050 under an oil disruption. Each chart compares current procurement, earlier orders with repairs and phased reserves, and a fixed price construction offer. Annual numbers are available in the linked accounts.</desc>
+<rect width="1120" height="526" fill="#f7f8f5"/>
+<text x="34.0" y="46" font-family="DejaVu Sans,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#16394b">When does Iraq have enough homes?</text>
+<text x="34.0" y="80" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#16394b">Missing homes in millions each December   /   Opening oil disruption, matched equipment borrowing</text>
+<path d="M36 118H64" stroke="#a84824" stroke-width="4"/>
+<text x="74.0" y="124" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#a84824">Prior policy</text>
+<path d="M248 118H276" stroke="#315892" stroke-width="4"/>
+<text x="286.0" y="124" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#315892">Earlier orders, repairs and FX review</text>
+<path d="M655 118H683" stroke="#007365" stroke-width="4"/>
+<text x="693.0" y="124" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#007365">Plus a fixed $30,000 one-year build</text>
+<text x="70.0" y="177" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#16394b">10% off-peak take-up</text>
+<path d="M70 415H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="421" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">0</text>
+<path d="M70 373H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="379" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">1</text>
+<path d="M70 331H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="337" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">2</text>
+<path d="M70 289H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="295" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">3</text>
+<path d="M70 247H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="253" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">4</text>
+<path d="M70 205H514" stroke="#cbdad8" stroke-width="1"/>
+<text x="57.0" y="211" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">5</text>
+<text x="70.0" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2027</text>
+<text x="185.8" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2033</text>
+<text x="301.7" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2039</text>
+<text x="417.5" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2045</text>
+<text x="514.0" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2050</text>
+<polyline fill="none" stroke="#a84824" stroke-width="3.7" stroke-linejoin="round" points="70.00,304.89 89.30,291.22 108.61,299.28 127.91,319.05 147.22,320.33 166.52,338.01 185.83,352.22 205.13,369.04 224.43,401.13 243.74,392.48 263.04,374.07 282.35,355.20 301.65,335.85 320.96,346.00 340.26,325.99 359.57,344.93 378.87,323.62 398.17,337.55 417.48,314.85 436.78,303.69 456.09,279.59 475.39,269.50 494.70,243.86 514.00,218.65"/>
+<polyline fill="none" stroke="#315892" stroke-width="3.7" stroke-linejoin="round" points="70.00,304.89 89.30,291.22 108.61,299.28 127.91,321.50 147.22,322.88 166.52,341.28 185.83,348.71 205.13,366.16 224.43,399.08 243.74,394.59 263.04,376.16 282.35,357.28 301.65,343.72 320.96,355.64 340.26,338.57 359.57,349.77 378.87,331.62 398.17,335.36 417.48,316.05 436.78,310.81 456.09,294.26 475.39,286.74 494.70,265.85 514.00,249.23"/>
+<polyline fill="none" stroke="#007365" stroke-width="3.7" stroke-linejoin="round" points="70.00,304.89 89.30,291.22 108.61,299.28 127.91,321.50 147.22,378.04 166.52,399.70 185.83,415.00 205.13,415.00 224.43,415.00 243.74,415.00 263.04,415.00 282.35,396.15 301.65,415.00 320.96,407.51 340.26,415.00 359.57,411.54 378.87,415.00 398.17,400.48 417.48,404.18 436.78,385.61 456.09,384.76 475.39,363.60 494.70,354.74 514.00,331.99"/>
+<text x="620.0" y="177" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#16394b">75% off-peak take-up</text>
+<path d="M620 415H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="421" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">0</text>
+<path d="M620 373H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="379" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">1</text>
+<path d="M620 331H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="337" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">2</text>
+<path d="M620 289H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="295" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">3</text>
+<path d="M620 247H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="253" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">4</text>
+<path d="M620 205H1064" stroke="#cbdad8" stroke-width="1"/>
+<text x="607.0" y="211" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#16394b">5</text>
+<text x="620.0" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2027</text>
+<text x="735.8" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2033</text>
+<text x="851.7" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2039</text>
+<text x="967.5" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2045</text>
+<text x="1064.0" y="444" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#16394b">2050</text>
+<polyline fill="none" stroke="#a84824" stroke-width="3.7" stroke-linejoin="round" points="620.00,304.89 639.30,298.70 658.61,322.07 677.91,318.88 697.22,327.01 716.52,344.57 735.83,362.21 755.13,380.77 774.43,414.31 793.74,410.66 813.04,392.15 832.35,384.04 851.65,364.54 870.96,387.09 890.26,366.86 909.57,399.11 928.87,377.50 948.17,400.38 967.48,377.33 986.78,386.09 1006.09,393.84 1025.39,415.00 1044.70,405.38 1064.00,415.00"/>
+<polyline fill="none" stroke="#315892" stroke-width="3.7" stroke-linejoin="round" points="620.00,304.89 639.30,298.70 658.61,322.07 677.91,321.35 697.22,329.65 716.52,347.90 735.83,358.28 755.13,380.54 774.43,413.65 793.74,411.76 813.04,396.12 832.35,388.82 851.65,380.98 870.96,409.31 890.26,409.50 909.57,415.00 928.87,415.00 948.17,415.00 967.48,415.00 986.78,415.00 1006.09,415.00 1025.39,415.00 1044.70,415.00 1064.00,415.00"/>
+<polyline fill="none" stroke="#007365" stroke-width="3.7" stroke-linejoin="round" points="620.00,304.89 639.30,298.70 658.61,322.07 677.91,321.35 697.22,384.63 716.52,411.06 735.83,415.00 755.13,415.00 774.43,415.00 793.74,415.00 813.04,415.00 832.35,415.00 851.65,415.00 870.96,415.00 890.26,415.00 909.57,415.00 928.87,415.00 948.17,415.00 967.48,415.00 986.78,415.00 1006.09,415.00 1025.39,415.00 1044.70,415.00 1064.00,415.00"/>
+<text x="34.0" y="491" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#16394b">A zero gap means enough homes nationally. Local access and quality still need checking.</text>
+</svg>

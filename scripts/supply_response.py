@@ -173,7 +173,7 @@ def publish(results):
     brief = f"""**Which orders were missed?** The shortfall was in culture, outings, sport and dining. [The domestic supply test](national/SUPPLY_RESPONSE.md) shifts electricity use and redirects paid tooling. It clears all {small['months_closed']} monthly orders in a national replay with the same total borrowing and 10% take-up of unused off-peak power. That assumes flexible work is available. The run still ends {matched['housing_short_2050']/1e6:.2f} million homes short."""
     guide = f"""# Can Iraq protect the first household order during an oil shock?
 
-[Annual FX review](FX_CONTINUITY.md) · [All {len(rows)} national cases](../docs/data/iraq-response-cases.csv) · [Monthly accounts](../docs/data/iraq-response-months.csv) · [Product changes](../docs/data/iraq-response-tools.csv)
+[Annual FX review](FX_CONTINUITY.md) · [Housing choices](HOUSING.md) · [All {len(rows)} national cases](../docs/data/iraq-response-cases.csv) · [Monthly accounts](../docs/data/iraq-response-months.csv) · [Product changes](../docs/data/iraq-response-tools.csv)
 
 **Test rescheduling before borrowing more.** In this simulation, households receive the full common order every month when producers move work into 10% of the unused off-peak electricity window and redirect some paid tooling. The result survives a replay with the original total borrowing. Eligibility for the common order stays independent of employment. The equipment, consent and metered use needed for this response have yet to be established.
 
