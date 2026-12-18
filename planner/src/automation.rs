@@ -309,7 +309,7 @@ impl Fleet {
                 0.
             };
             q.effort = if self.reference[j] > 0. {
-                (1. + self.experience[j] / self.reference[j]).powf(0.9_f64.log2())
+                libm::pow(1. + self.experience[j] / self.reference[j], libm::log2(0.9))
             } else {
                 1.
             };

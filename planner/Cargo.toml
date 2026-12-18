@@ -11,6 +11,8 @@ publish = false
 [workspace]
 
 [dependencies]
+# Use the same transcendental functions in native and Wasm paths.
+libm = "0.2.16"
 anyhow = "1"
 arrow = { version = "60.2", default-features = false, features = ["csv"] }
 clap = { version = "4", features = ["derive"] }

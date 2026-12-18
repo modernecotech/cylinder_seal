@@ -317,9 +317,10 @@ pub fn next_price(
     };
     let utilisation = if capacity > 0. { used / capacity } else { 0. };
     price
-        * (e.price_response * (utilisation - e.normal_use + rationed)
-            - e.price_reversion * price.ln())
-        .exp()
+        * libm::exp(
+            e.price_response * (utilisation - e.normal_use + rationed)
+                - e.price_reversion * libm::log(price),
+        )
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]

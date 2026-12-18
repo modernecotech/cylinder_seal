@@ -417,8 +417,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let operating = inherited * e.existing_input_share * e.imported_price + q.inputs + q.fees;
         let exports = inherited + q.receipts;
         let domestic_share = 1. - e.tool_raw_share - e.tool_advanced_share;
-        let source_factor =
-            (1. + supplier_experience / e.supplier_experience_bn).powf(e.supplier_elasticity);
+        let source_factor = libm::pow(
+            1. + supplier_experience / e.supplier_experience_bn,
+            e.supplier_elasticity,
+        );
         let mut y = Year {
             source_experience_bn: supplier_experience,
             source_factor,
@@ -472,7 +474,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let mut min_service: f64 = 1.;
         let fx_quote = q.fx() * e.imported_price;
         let fixed_domestic = q.total() - q.fx();
-        let progress = 1. - (1. - age).powf(build.early);
+        let progress = 1. - libm::pow(1. - age, build.early);
         let machinery = 0.5 + (e.capital_import_share - 0.5) * progress;
         let deflator = 1. - machinery + machinery * e.imported_price;
         let kit = machinery * e.imported_price / deflator;
@@ -677,7 +679,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             );
             let desired_wallet = nominal * 12. / price;
             wallet_orders += nominal;
-            let scale = 1. - (1. - age).powf(build.early);
+            let scale = 1. - libm::pow(1. - age, build.early);
             let imported_need = open.use_imports();
             // Faster delivery and repairs can help commissioned suppliers replace
             // imports. Do not apply a bid saving to the entire national stock.

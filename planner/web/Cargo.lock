@@ -163,6 +163,7 @@ dependencies = [
  "anyhow",
  "bytes",
  "csv",
+ "libm",
  "parquet",
  "petgraph",
  "serde",

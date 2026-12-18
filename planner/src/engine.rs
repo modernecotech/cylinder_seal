@@ -704,8 +704,8 @@ impl History {
         let mean = y.mean_school_years + self.stock / y.adults;
         let expected = y.expected_school_years + 20. * youth / y.students;
         let education = ((expected / 18.).clamp(0., 1.) + (mean / 15.).clamp(0., 1.)) / 2.;
-        let income = (y.gni_ppp_proxy.clamp(100., 75000.) / 100.).ln() / 750_f64.ln();
-        let hdi = (((life - 20.) / 65.).clamp(0., 1.) * education * income).cbrt();
+        let income = libm::log(y.gni_ppp_proxy.clamp(100., 75000.) / 100.) / libm::log(750.);
+        let hdi = libm::cbrt(((life - 20.) / 65.).clamp(0., 1.) * education * income);
         let logistics = fixed + (health + youth + adults) * travel;
         let assigned = fixed + health * clinic + (youth + adults) * school;
         Outcome {

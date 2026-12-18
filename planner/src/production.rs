@@ -387,7 +387,7 @@ impl Capital {
 
         q.local_cost = local * ratio;
         let site_fraction = fill((flexible - reserve - q.local_cost).max(0.), sites);
-        let progress = 1. - (1. - (t + 1) as f64 / YEARS as f64).powf(d.design.build.early);
+        let progress = 1. - libm::pow(1. - (t + 1) as f64 / YEARS as f64, d.design.build.early);
         let share = (0.5 + (e.capital_import_share - 0.5) * progress) * (1. - c.local_fraction);
         for (a, s) in self.sites.assets.iter_mut().zip(&d.sites) {
             a.ask *= site_fraction;

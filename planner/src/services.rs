@@ -570,7 +570,7 @@ impl Staff {
             self.growth = self.growth.max(vacancies - self.prior[k]);
         }
         self.prior[k] = vacancies;
-        let keep = self.qualified * e.care_retention.powf(1. / 12.);
+        let keep = self.qualified * libm::pow(e.care_retention, 1. / 12.);
         let places = if e.care_completion > 0. {
             ((vacancies + self.growth).min(willing) - keep).max(0.) / e.care_completion
         } else {
@@ -611,7 +611,7 @@ pub fn audit_care(book: &crate::engine::Ledger, e: &Economy, wage: f64) -> Resul
             m.year,
             m.month
         );
-        trained = trained * e.care_retention.powf(1. / 12.) + graduated;
+        trained = trained * libm::pow(e.care_retention, 1. / 12.) + graduated;
         ensure!(
             eq(trained, m.care_next_fte),
             "incorrect closing qualifications at {}-{:02}",
