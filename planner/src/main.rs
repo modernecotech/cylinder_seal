@@ -16,6 +16,7 @@ mod settlement;
 mod shocks;
 mod stress;
 mod treasury;
+mod utilities;
 mod workload;
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};

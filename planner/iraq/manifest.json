@@ -10,6 +10,7 @@
   "desert.json": "88be1281e73814e443005d10e02d2556d52566a380632dab72e0c00398aa9b67",
   "design.json": "e8c822de96b57f1ebdde7bdfa990eb6af9d5e7c294a4f36ba26a7b806b5bb174",
   "development.json": "d0451171dad7a3df08c433f5cc076b01803ca28568321db86395fb6dfedd12b0",
+  "district_loads.parquet": "82285b96e5e0fd1175cd2e4bac65ec818b795a2bf64e6bc7c82525a5d7c53254",
   "essentials.parquet": "43b92b0458544ab55575fbbf1d3c86a8e87d6e97da989efaaecd18fc03bf8b66",
   "national_terms.json": "1df3732c3d62344a2c589e433de164ea77a12fa82faaf7e90b5f2fb5ba47b459",
   "offers.parquet": "53cbe91bbafd3af8a4ec76b353180007efd513f281c9669155e688d7a5864b18",
@@ -25,6 +26,7 @@
   "technology.json": "0954d8e93a3475722605ed9c4c70feec891f6d962f52323badec408417eb91b9",
   "ventures.parquet": "e3cda05587d7325e6ac61cde9f3b9793a36bf9427564557d3815186bc6c001df",
   "visitor_economy.json": "0ab4fc8ae6d2ebe8f4c18a7c210b0fa67a69699f7b2192e9e56455f7e9802ec3",
+  "weather.json": "be29e9f516a17abdda24afc824be0f1d76bff8d3a2425c17cd930955c799d064",
   "workload.json": "36a77275fc2db776332327485cbe2e4aa316f85b3073d6f8447bb451d19f1585",
   "workshops.parquet": "466637e4bde22c7feaa4c57507792cb50f53eb75d167cb16c1ea3023b3d7889a"
 }

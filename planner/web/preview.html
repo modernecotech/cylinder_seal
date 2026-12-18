@@ -32,6 +32,10 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 .money strong{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 #finance-warning{margin-top:12px}
 @media(max-width:800px){.account-pair{grid-template-columns:1fr}.money{font-size:13px}}
+#utility-panel{margin-top:18px}
+#dispatch-chart{display:grid;gap:5px;grid-template-columns:repeat(12,minmax(0,1fr));margin:18px 0 8px}
+.load-month{font-size:12px;text-align:center}.load-bars{height:103px;display:flex;flex-direction:column;justify-content:flex-end}
+.load-bars i{display:block}#dispatch-text{margin-top:15px}
 #comparison{margin:18px 0}progress{width:100%;accent-color:#08756e}#save-search{margin-top:12px}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
@@ -69,13 +73,21 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </section>
 </div>
 <div class="warning" id="finance-warning" role="status" hidden></div>
+<section id="utility-panel">
+<h2>Can the grid meet demand?</h2>
+<p>Monthly demand and supply in Iraq before dedicated equipment loads. Off-peak work uses power that would otherwise go unused.</p>
+<div><i class="swatch" style="background:#13746d"></i>Already served &nbsp; <i class="swatch" style="background:#68bba2"></i>Shifted off peak &nbsp; <i class="swatch" style="background:#c46832"></i>Unserved</div>
+<div id="dispatch-chart" role="img" aria-label="Monthly power balance"></div>
+<p id="dispatch-text"></p>
+<small>Weather follows the national study’s Baghdad series. The utilities ledger shows water withdrawals after environmental releases, municipal demand and the water left for industry and farming.</small>
+</section>
 <section id="comparison">
 <div class="bar"><h2>Compare national policies</h2><button id="compare">Run all 1,048,576 plans</button></div>
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
 <progress id="progress" aria-label="Plans completed" hidden></progress>
 <div id="alternatives" hidden>
-<p>These alternatives pass the basic and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Each involves a trade-off. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
-<div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest HDI</th><th>Mean HDI</th><th>Wider gap months</th><th>Final net FX ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
+<p>These alternatives pass the basic and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Different policies can tie on all six measures. Every policy remains available below. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
+<div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest HDI</th><th>Mean HDI</th><th>Wider gap months</th><th>Purchases ($bn)</th><th>Final net FX ($bn)</th><th>Minimum reserves ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
 </section>
@@ -127,6 +139,22 @@ function draw(){
         dollars('Unpaid public obligations',y.treasury_arrears_bn)+
         dollars('Treasury debt',y.treasury_debt_bn)+
         dollars('External bridge principal',y.debt_bn)
+    const dispatch=result.utilities.filter(r=>r.year===year)
+    const total=k=>dispatch.reduce((v,m)=>v+m[k],0)
+    const peak=Math.max(...dispatch.map(r=>r.initial_load_gwh))
+    const labels='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+    const bar=(amount,color)=>'<i style="height:'+100*amount/peak+'%;background:'+color+'"></i>'
+    el('dispatch-chart').innerHTML=dispatch.map((r,i)=>{
+        const label=labels[i]+' · '+fmt(r.initial_load_gwh)+' GWh requested · '+fmt(r.unserved_gwh)+' GWh unmet'
+        return '<div class="load-month" title="'+label+'"><div class="load-bars">'+bar(r.unserved_gwh,'#c46832')+
+            bar(r.shifted_gwh,'#68bba2')+bar(r.initial_served_gwh,'#13746d')+'</div>'+labels[i]+'</div>'
+    }).join('')
+    const share=100*total('served_gwh')/total('initial_load_gwh')
+    const shortage=total('municipal_short_mm3')+total('process_short_mm3')+total('farm_need_mm3')-total('farm_mm3')
+    const summary=year+' · '+fmt(share,1)+'% of electricity demand served. '+fmt(total('shifted_gwh'))+' GWh shifted off peak. '+
+        fmt(total('unserved_gwh'))+' GWh unmet. Water shortfall of '+fmt(Math.max(0,shortage),1)+' million m³.'
+    el('dispatch-text').textContent=summary
+    el('dispatch-chart').setAttribute('aria-label',summary)
     const gap=Math.max(...cash.map(r=>r.unfunded_cash_m))
     const unpaid=Math.max(...result.treasury.filter(r=>r.year===year).map(r=>r.arrears_m))
     const warnings=[]
@@ -204,10 +232,11 @@ function clearSearch(note){
 }
 function finishSearch(policies){
     const frontier=solver.frontier(policies)
-    comparison={grid:result.grid,policies,frontier}
+    const outcomes=new Set(frontier.map(p=>JSON.stringify([p.worst_hdi,p.mean_hdi,p.wider_gaps,p.household_bn,p.net_fx_bn,p.min_fx_bn]))).size
+    comparison={grid:result.grid,policies,frontier,distinctOutcomes:outcomes}
     stop()
     const pass=policies.filter(p=>p.pass).length
-    el('search-note').textContent=fmt(data.choices)+' plans checked · '+fmt(pass)+' policies passed all stresses · '+frontier.length+' alternatives'
+    el('search-note').textContent=fmt(data.choices)+' plans checked · '+fmt(pass)+' policies passed the basic and FX tests · '+fmt(frontier.length)+' frontier alternatives · '+fmt(outcomes)+' distinct outcomes'
     el('save-search').hidden=false
     el('alternatives').hidden=!frontier.length
     for(const p of frontier){
@@ -221,7 +250,7 @@ function finishSearch(policies){
             el('status').scrollIntoView({block:'center'})
         }
         tr.insertCell().append(button)
-        for(const v of [p.policy,p.worst_hdi.toFixed(4),p.mean_hdi.toFixed(4),p.wider_gaps,fmt(p.net_fx_bn,1)]){
+        for(const v of [p.policy,p.worst_hdi.toFixed(4),p.mean_hdi.toFixed(4),p.wider_gaps,fmt(p.household_bn,1),fmt(p.net_fx_bn,1),fmt(p.min_fx_bn,1)]){
             tr.insertCell().textContent=v
         }
     }

@@ -104,7 +104,10 @@ impl Capital {
             sites: Queue::new(d.sites.len(), d.sites.iter().map(|s| s.lag).max().unwrap()),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
             grid: e.initial_grid_mw,
-            domestic: d.design.opening.plant(),
+            domestic: d
+                .design
+                .opening
+                .commissioned_plant(e.opening_non_oil_factor),
             technology: 0.,
             grid_orders: [0.; YEARS],
             local_orders: [0.; YEARS],
@@ -120,7 +123,9 @@ impl Capital {
             self.grid *= 1. - e.depreciation;
         }
         self.grid += self.grid_orders[t];
-        self.domestic = self.domestic * (1. - e.depreciation) + self.local_orders[t];
+        if t > 0 {
+            self.domestic = self.domestic * (1. - e.depreciation) + self.local_orders[t];
+        }
         self.technology = self.technology * (1. - e.depreciation) + self.tech_orders[t];
         self.operating = self
             .sites

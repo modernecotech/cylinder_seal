@@ -23,6 +23,7 @@ use std::{
 
 pub const TABLES: &[&str] = &[
     "areas",
+    "district_loads",
     "activities",
     "sectors",
     "resources",
@@ -130,7 +131,8 @@ fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
     }
     Ok(w.into_inner()?)
 }
-const PUBLIC_INPUTS: [(&str, &str); 7] = [
+const PUBLIC_INPUTS: [(&str, &str); 8] = [
+    ("inputs/weather.json", "weather.json"),
     ("inputs/workload.json", "workload.json"),
     ("inputs/site.json", "site.json"),
     ("inputs/technology.json", "technology.json"),
@@ -153,6 +155,12 @@ pub fn pack(src: &Path, root: &Path) -> Result<()> {
         let bytes = match name {
             "relationships" => records(&crate::graph::relationships(root)?)?,
             "areas" => areas(src)?,
+            "district_loads" => {
+                let loads = csv::Reader::from_path(src.join("inputs/existing-city.csv"))?
+                    .deserialize::<crate::utilities::District>()
+                    .collect::<csv::Result<Vec<_>>>()?;
+                records(&loads)?
+            }
             "activities" => fs::read(src.join("society/activities.csv"))?,
             "corridors" => json_rows(
                 &fs::read(inputs.join("crossroads.json"))?,

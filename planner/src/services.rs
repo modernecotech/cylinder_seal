@@ -49,28 +49,11 @@ struct Alternative {
     method: String,
 }
 #[derive(Deserialize)]
-struct Technology {
-    essential_fraction: f64,
-    environment_km3: f64,
-    abstraction_cap_km3: f64,
-}
-#[derive(Deserialize)]
-struct Water {
-    municipal_km3: f64,
-    renewable_km3: f64,
-}
-#[derive(Deserialize)]
-struct Resources {
-    water: Water,
-}
-#[derive(Deserialize)]
 struct National {
     annual_basket_usd_resident: f64,
 }
 
 pub struct Catalogue {
-    pub essential_fraction: f64,
-    pub municipal_capacity: f64,
     lines: Vec<Activity>,
     alternatives: BTreeMap<String, String>,
     rules: Defaults,
@@ -166,20 +149,6 @@ pub struct Request {
 
 impl Catalogue {
     pub fn read(root: &Path) -> Result<Self> {
-        let plant =
-            serde_json::from_slice::<Technology>(&data::read(root.join("technology.json"))?)?;
-        let water =
-            serde_json::from_slice::<Resources>(&data::read(root.join("anchors.json"))?)?.water;
-        ensure!(
-            plant.essential_fraction > 0.
-                && plant.essential_fraction < 1.
-                && water.municipal_km3 > 0.,
-            "invalid utility reservations"
-        );
-        let municipal_capacity = (water.renewable_km3 - plant.environment_km3)
-            .max(0.)
-            .min(plant.abstraction_cap_km3)
-            / water.municipal_km3;
         let mut lines = data::load::<Activity>(root, "activities")?;
         lines.retain(|a| !a.reference_only);
         let rules =
@@ -235,8 +204,6 @@ impl Catalogue {
             "invalid service offer"
         );
         Ok(Self {
-            essential_fraction: plant.essential_fraction,
-            municipal_capacity,
             lines,
             alternatives,
             rules,

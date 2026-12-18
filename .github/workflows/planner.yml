@@ -40,6 +40,7 @@ jobs:
           node web/test-browser.mjs
           target/release/cylinder-plan search target/comparison
           node web/verify-search.mjs target/release/cylinder-plan target/comparison
+          node web/check-guide.mjs target/comparison
           node web/match-search.mjs target/comparison
       - name: Check national equivalence before packaging
         id: contract

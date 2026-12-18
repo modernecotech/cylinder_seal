@@ -26,6 +26,7 @@ assert.equal(base.treasury.length,288)
 assert.equal(base.public_services.length,94*24)
 assert.equal(base.tasks.length,7*24)
 assert.equal(base.cash_checks.length,288)
+assert.equal(base.utilities.length,288)
 assert.equal(new Set(base.transactions.map(t=>t.transaction_id)).size,base.transactions.length)
 assert.ok(base.transactions.length>0 && base.transactions.every(t=>t.usd_m>0))
 assert.equal(base.monthly[0].opening_wallet_m,3200)
@@ -86,6 +87,43 @@ assert.equal(plans.size,32)
 assert.equal(keys.size,9216)
 assert.equal(fields.size,12)
 for (const row of fields.values()) assert.equal(row.total,768)
+// The annual totals hide the order in which differences begin. Follow
+// comparable fields in the integrated reference replay, independently of
+// unit tests that supply the same invoices to isolated calculations.
+const monthly={}
+const monthlyRows=['year,month,field,national,native,native_minus_national']
+const statements={
+    'monthly.csv':['ordinary_orders_m','ordinary_filled_m','domestic_capacity_m','idle_m','bridge_draw_m','bridge_interest_m','bridge_principal_m','bridge_debt_m'],
+    'domestic-inputs.csv':['private_use_m','consumer_imports_m','public_use_m','service_imports_m','investment_m','capital_imports_m','operating_imports_m','current_issue_m','issued_m','retired_m','issue_stock_m','retail_price'],
+    'receipts.csv':['exports_m','imports_m','reserves_m','net_productive_m','dividend_reserved_m','resident_distribution_m']
+}
+for(const [source,names] of Object.entries(statements)){
+    const [head,...lines]=(await reference(source)).trim().split(/\r?\n/)
+    const columns=head.split(',')
+    assert.equal(lines.length,base.monthly.length)
+    for(const name of names){
+        assert(columns.includes(name)&&!(name in monthly),name)
+        const column=columns.indexOf(name)
+        const track=monthly[name]={matched:0,firstDifference:null,largestDifference:0}
+        for(const [index,line] of lines.entries()){
+            const values=line.split(',')
+            const actual=base.monthly[index]
+            const {year,month}=actual
+            assert.equal(Number(values[0]),year)
+            assert.equal(Number(values[1]),month)
+            const national=Number(values[column]), native=actual[name]
+            assert(values[column].trim() && Number.isFinite(national) && Number.isFinite(native),name)
+            const change=native-national
+            if(Math.abs(change)<=1e-7+Math.abs(national)*1e-12) track.matched++
+            else {
+                track.firstDifference??={year,month,national,native,change}
+                track.largestDifference=Math.max(track.largestDifference,Math.abs(change))
+                monthlyRows.push([year,month,name,national,native,change].join(','))
+            }
+        }
+    }
+}
+await writeFile(new URL('../monthly-differences.csv',path),monthlyRows.join('\n')+'\n')
 const inventory=JSON.parse(await reference('tables.json'))
 assert.equal(Object.keys(inventory).length,51)
 const digests=JSON.parse(await reference('columns.json'))
@@ -113,13 +151,14 @@ for(const [name,expected] of Object.entries(inventory)){
         coverage[name].missingFields.length) tables.push(name)
 }
 const matches=Array.from(fields.values()).reduce((s,v)=>s+v.matched,0)
-const report={available,coverage,records:keys.size,matches,fields:Object.fromEntries(fields),missingOrIncomplete:tables,differentValues:changed,
-    referencePlan:id,releaseReady:matches===keys.size&&tables.length===0&&changed.length===0}
+const report={available,coverage,monthly,records:keys.size,matches,fields:Object.fromEntries(fields),missingOrIncomplete:tables,differentValues:changed,
+    referencePlan:id,releaseReady:monthlyRows.length===1&&matches===keys.size&&tables.length===0&&changed.length===0}
 await writeFile(new URL('../national-differences.csv',path),differences.join('\n')+'\n')
 await writeFile(new URL('../native-check.json',path),JSON.stringify(report,null,2)+'\n')
-console.log('Wasm verified all 32 configurations across nine stresses, plus custom inputs.')
+console.log('Wasm verified all 32 configurations across',info.cases.length,'economic cases, plus custom inputs.')
 console.log(matches,'of',keys.size,'national values matched.',tables.length,'of 51 national tables have missing records or fields.')
 console.log(changed.length,'additional ledgers differ in content.')
+console.log(monthlyRows.length-1,'monthly differences across',Object.keys(monthly).length,'fields for the reference plan.')
 if(process.argv.includes('--release') && !report.releaseReady) {
     throw new Error('Publication blocked. Inspect target/native-check.json for the outstanding national differences.')
 }

@@ -1,5 +1,5 @@
 use crate::engine::Grid;
-pub const CASES: [&str; 9] = [
+pub const CASES: [&str; 10] = [
     "As configured",
     "No crude receipts",
     "Half new demand",
@@ -9,6 +9,7 @@ pub const CASES: [&str; 9] = [
     "No automation gain",
     "No export receipts",
     "No exports or loans",
+    "Additional imported inputs (18% before localisation)",
 ];
 pub fn change(grid: &Grid, k: usize) -> Grid {
     let mut result = grid.clone();
@@ -30,6 +31,7 @@ pub fn change(grid: &Grid, k: usize) -> Grid {
                 e.essential_shortfall_financed = 0.;
             }
         }
+        9 => e.domestic_inputs_share = 0.18,
         _ => unreachable!(),
     }
     result

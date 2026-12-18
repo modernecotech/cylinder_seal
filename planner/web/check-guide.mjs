@@ -1,0 +1,42 @@
+// Fail if the planner guide quotes an older native calculation or search.
+// This check reads comparison files in tests only. It never writes solver inputs.
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {openSolver} from './solver.mjs'
+
+const guide=await readFile(new URL('../README.md',import.meta.url),'utf8')
+const report=JSON.parse(await readFile(new URL('../target/native-check.json',import.meta.url),'utf8'))
+const directory=new URL('../target/browser/',import.meta.url)
+const solver=await openSolver(name=>readFile(new URL(name,directory)))
+const {reference}=solver.open()
+const book=solver.replay(reference)
+const path=reference%32
+const records=(await readFile(new URL('../tests/reference/annual.csv',import.meta.url),'utf8'))
+    .trim().split(/\r?\n/).slice(1).map(line=>line.split(',')).filter(([p])=>Number(p)===path)
+const final=Object.fromEntries(records.filter(([,year])=>year==='2050').map(([, ,key,n])=>[key,Number(n)]))
+const last=book.years.at(-1)
+const whole=n=>Math.round(n).toLocaleString('en-US')
+const money=n=>'$'+whole(n)+'bn'
+function check(text){
+    assert(guide.includes(text),'Refresh the national comparison in planner/README.md. Expected '+text)
+}
+for(const [key,label,format] of [
+    ['residents_m','Residents',n=>n.toFixed(2)+' million'],
+    ['household_bn','Household purchases',money],
+    ['investment_bn','Investment',money],
+    ['exports_bn','Non-crude receipts',money],
+    ['closing_fx_bn','Closing foreign reserves',money],
+    ['dividend_iqd','December dividend per resident',n=>whole(n)+' IQD'],
+]){
+    check('| '+label+' | '+format(final[key])+' | '+format(last[key])+' |')
+}
+const gaps=records.filter(([, ,key])=>key==='provision_gaps').reduce((n,[,,,v])=>n+Number(v),0)
+check('| Months with wider gaps in provision | '+gaps+' | '+book.score.wider+' |')
+check(whole(report.matches)+' of '+whole(report.records)+' values agree')
+check(Object.keys(report.available).length+' replay ledgers')
+check(Object.keys(report.monthly).length+' comparable fields')
+const [, ...front]=(await readFile(join(process.argv[2],'frontier.csv'),'utf8')).trim().split(/\r?\n/)
+const outcomes=new Set(front.map(line=>JSON.stringify(line.split(',').slice(2,8).map(Number))))
+check(front.length+' frontier policies share '+outcomes.size+' distinct combinations')
+console.log('Verified the guide against the reference, replay and search.')

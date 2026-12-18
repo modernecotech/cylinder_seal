@@ -659,6 +659,7 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub utilities: Vec<crate::utilities::Month>,
     pub transactions: Vec<crate::journal::Payment>,
     pub cash_checks: Vec<crate::journal::CashCheck>,
     pub tasks: Vec<crate::workload::Task>,
@@ -748,6 +749,7 @@ impl Country {
         crate::economy::reconcile(self, &book)?;
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
         self.inputs.services.audit(&book)?;
+        crate::utilities::audit(&book)?;
         crate::settlement::audit(&book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))

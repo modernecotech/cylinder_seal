@@ -215,6 +215,7 @@ fn imported_shortfall_does_not_create_dinars_or_conceal_default() {
             e.essential_shortfall_financed = allow;
             e.equipment_financed = 0.;
             e.basic_monthly_usd = Some(400.);
+            e.domestic_inputs_share = 0.18;
         });
         let (s, p) = c.replay(REFERENCE).unwrap();
         assert!(!s.feasible() && s.deferred_capital_bn > 0.);
@@ -296,7 +297,7 @@ fn stressed_accounts_and_reference_totals() {
     assert!(end.real_gdp_bn.is_finite() && end.reference_hdi.is_finite());
     let q = Country::open(&c.root, crate::stress::change(&c.grid, 8)).unwrap();
     let (s, b) = q.replay(REFERENCE).unwrap();
-    // Four months of service, household and equipment imports use the
+    // Service, household and equipment imports use the
     // opening reserves. Reconstruct the exhaustion date independently.
     let mut fx = b.months[0].opening_fx_m;
     let mut exhausted = None;
@@ -307,9 +308,9 @@ fn stressed_accounts_and_reference_totals() {
             exhausted.get_or_insert(index);
         }
     }
-    assert_eq!(exhausted, Some(3));
-    assert_eq!(s.basic, 284);
-    assert_eq!(b.months.iter().position(|m| m.basic == 0), Some(4));
+    assert_eq!(exhausted, Some(9));
+    assert_eq!(s.basic, 278);
+    assert_eq!(b.months.iter().position(|m| m.basic == 0), Some(10));
     assert!(b.months.iter().all(|m| m.bridge_draw_m == 0.));
 }
 
@@ -799,4 +800,94 @@ fn every_posting_identifies_both_parties_and_preserves_currency() {
     tampered.cash_checks.clear();
     tampered.months[180].expansion_charge_m += 1.;
     assert!(crate::journal::post(&mut tampered, &country().grid.economy).is_err());
+}
+
+#[test]
+fn opening_dispatch_tracks_national_weather_water_and_plant() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let mut reader =
+        csv::Reader::from_reader(include_bytes!("../tests/reference/dispatch.csv").as_slice());
+    let columns = reader.headers().unwrap().clone();
+    let mut count = 0;
+    for (i, r) in reader.records().enumerate() {
+        let observed = serde_json::to_value(b.utilities[i]).unwrap();
+        for (column, expected) in columns.iter().zip(r.unwrap().iter()) {
+            let value = if column == "domestic_capacity_m" {
+                b.months[i].domestic_capacity_m
+            } else {
+                observed[column].as_f64().unwrap()
+            };
+            assert!(
+                (value - expected.parse::<f64>().unwrap()).abs() < 1e-7,
+                "{column} at month {} got {value} expected {expected}",
+                i + 1
+            );
+        }
+        count += 1;
+    }
+    assert_eq!(count, 12);
+    let january = &b.months[0];
+    assert!((january.private_use_m - 13269.703906539595).abs() < 1e-7);
+    assert!((january.basket_fallback_m - 3396.5584684669325).abs() < 1e-7);
+    assert_eq!(january.operating_imports_m, 0.);
+    let (_, extra) = edited(|e| e.domestic_inputs_share = 0.18)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(extra.months[0].operating_imports_m > 0.);
+    assert!(extra.months[0].reserves_m < january.reserves_m);
+}
+
+#[test]
+fn offpeak_reallocates_energy_and_stations_wait_for_commissioning() {
+    let (_, mut b) = country().replay(REFERENCE).unwrap();
+    let (_, fixed) = edited(|e| e.flexible_power = 0.).replay(REFERENCE).unwrap();
+    for (m, f) in b.utilities[..12].iter().zip(&fixed.utilities) {
+        assert_eq!(m.generation_gwh, f.generation_gwh);
+        assert_eq!(f.shifted_gwh, 0.);
+        assert!((m.shifted_gwh + m.curtailed_gwh - f.curtailed_gwh).abs() < 1e-7);
+        assert!(m.capacity() >= f.capacity());
+    }
+    assert!(b.utilities[0].capacity() > fixed.utilities[0].capacity());
+    assert!(
+        b.utilities[..24]
+            .iter()
+            .all(|r| r.commissioned_gwh.abs() < 1e-7)
+    );
+    assert!(b.utilities[24].commissioned_gwh > 0.);
+    b.utilities[7].served_gwh += 1.;
+    assert!(crate::utilities::audit(&b).is_err());
+}
+
+#[test]
+fn water_shortage_protects_households_and_lowers_available_output() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, dry) = edited(|e| e.river_inflow = 0.32).replay(REFERENCE).unwrap();
+    let d = &dry.utilities[0];
+    assert_eq!(d.municipal_short_mm3, 0.);
+    assert!(d.process_short_mm3 > 0. && d.farm_mm3 == 0.);
+    assert!(dry.months[0].domestic_capacity_m < b.months[0].domestic_capacity_m);
+    let (_, hot) = edited(|e| e.cooling_demand = 1.4)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(hot.utilities[6].initial_load_gwh > b.utilities[6].initial_load_gwh);
+    assert!(hot.years[0].power_ratio < b.years[0].power_ratio);
+    // A higher peak increases the bid. Unfunded orders cannot enter the grid.
+    let grid_bid = |cooling| {
+        let c = country();
+        let mut e = c.grid.economy.clone();
+        e.cooling_demand = cooling;
+        c.inputs.utilities.target(
+            &e,
+            &crate::utilities::Year {
+                t: 2,
+                population_ratio: 1.,
+                oil_volume: 1.,
+                grid_mw: e.initial_grid_mw,
+                new_load: 0.,
+                installed_bn: 0.,
+            },
+        )
+    };
+    assert!(grid_bid(1.4) > grid_bid(1.));
+    assert_ne!(hot.years[2].commissioned_mw, b.years[2].commissioned_mw);
 }

@@ -28,6 +28,8 @@ pub mod settlement;
 pub mod shocks;
 #[path = "../../src/treasury.rs"]
 pub mod treasury;
+#[path = "../../src/utilities.rs"]
+pub mod utilities;
 #[path = "../../src/workload.rs"]
 pub mod workload;
 
@@ -112,7 +114,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
                     "household_deliveries":b.deliveries, "transition_support":b.benefits,
-                    "transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
+                    "utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))
             }

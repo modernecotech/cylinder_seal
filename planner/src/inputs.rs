@@ -70,6 +70,10 @@ pub struct Economy {
     pub remittance_lag: bool,
     pub receipt_bridge: bool,
     pub initial_grid_mw: f64,
+    pub flexible_power: f64,
+    pub river_inflow: f64,
+    pub cooling_demand: f64,
+    pub opening_non_oil_factor: f64,
     pub usd_per_kw: f64,
     pub annual_maintenance: f64,
     pub depreciation: f64,
@@ -123,7 +127,9 @@ impl Default for Economy {
             reference_term_years: 8,
             reference_interest: 0.04,
             capital_import_share: 0.4,
-            domestic_inputs_share: 0.18,
+            // Optional additional foreign content. The national reference
+            // charges specific foreign invoices, with no blanket second bill.
+            domestic_inputs_share: 0.,
             import_fallback: 0.85,
             basic_monthly_usd: None,
             choice_iqd: 20000.,
@@ -152,6 +158,10 @@ impl Default for Economy {
             remittance_lag: false,
             receipt_bridge: true,
             initial_grid_mw: 28000.,
+            flexible_power: 0.75,
+            river_inflow: 1.,
+            cooling_demand: 1.,
+            opening_non_oil_factor: 1.015,
             usd_per_kw: 1100.,
             annual_maintenance: 0.03,
             depreciation: 0.04,
@@ -200,6 +210,9 @@ impl Economy {
                     self.resident_orders_fraction,
                     self.price_response,
                     self.price_reversion,
+                    self.river_inflow,
+                    self.cooling_demand,
+                    self.opening_non_oil_factor,
                     self.oil_fraction,
                     self.existing_exports_fraction,
                     self.new_orders_factor,
@@ -220,6 +233,7 @@ impl Economy {
                 .iter()
                 .all(|x| *x >= 0. && x.is_finite())
                 && [
+                    self.flexible_power,
                     self.oil_share,
                     self.export_tax,
                     self.base_care_share,
@@ -360,6 +374,7 @@ record!(Opening {
 record!(Build {
     hold: u32,
     domestic: f64,
+    tooling: f64,
     early: f64,
     gap: f64,
     size: f64,
@@ -459,6 +474,7 @@ pub struct Product {
     pub source: Source,
 }
 pub struct Inputs {
+    pub utilities: crate::utilities::System,
     pub host: crate::workload::Host,
     pub fiscal: crate::treasury::Terms,
     pub services: crate::services::Catalogue,
@@ -475,6 +491,7 @@ pub struct Inputs {
 }
 impl Inputs {
     pub fn read(root: &Path, e: &Economy) -> Result<Self> {
+        let utilities = crate::utilities::System::read(root)?;
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
         let services = crate::services::Catalogue::read(root)?;
@@ -717,6 +734,10 @@ impl Inputs {
                     && (0.0..=1.).contains(&p.renew)),
             "invalid catalogue"
         );
+        ensure!(
+            (0.0..=100.).contains(&design.build.tooling),
+            "invalid national tooling share"
+        );
         let bids = load::<Supplier>(root, "supplier_bids")?;
         ensure!(
             !bids.is_empty() && bids.iter().all(|b| b.lot_usd > 0.),
@@ -729,6 +750,7 @@ impl Inputs {
             / bids.len() as f64;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
+            utilities,
             host,
             fiscal,
             services,

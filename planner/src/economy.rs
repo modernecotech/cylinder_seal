@@ -12,6 +12,16 @@ impl crate::inputs::Opening {
     pub fn plant(&self) -> f64 {
         self.gdp - 0.92 * self.oil - 0.72 * self.x
     }
+    // Carry the opening year's paid renewal and domestic expansion across
+    // the boundary once, before the first forward month (accounts.trajectory).
+    pub fn commissioned_plant(&self, factor: f64) -> f64 {
+        let base = self.plant();
+        let renewal = 0.07 * (base + 0.92 * self.oil);
+        let coverage = fill(self.i, renewal);
+        (base * (1. + 0.005 * coverage) * (1. - 0.05 * (1. - coverage))
+            + (self.i - renewal).max(0.) / 3.)
+            * factor
+    }
     fn use_imports(&self) -> f64 {
         1. - (self.plant() - 0.5 * self.i) / (self.gdp - self.i - self.oil - self.x + self.imp)
     }
@@ -99,6 +109,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     };
     let mut capital = Capital::new(d, e);
     let mut unused = e.industry.line_bn * e.equipment_financed;
+    let mut supplier_tools: f64 = 0.;
+    let mut tools_due = 0.;
     let mut factories_due = [0.; YEARS];
     let mut history = History::default();
     let mut s = Score {
@@ -171,6 +183,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let size = e.people_per_home + (build.size - e.people_per_home) * age;
         capital.open(t, d, e);
         capital.domestic += factories_due[t];
+        // Only paid domestic tooling and launched factories can qualify to
+        // replace imports. Use the study's 1.5 capital/output convention.
+        supplier_tools = supplier_tools * (1. - e.depreciation)
+            + tools_due
+            + factories_due[t] * build.ratio * build.tooling / 100. / 1.5;
         let commissioned = capital.grid - grid * if t == 0 { 1. } else { 1. - e.depreciation };
         grid = capital.grid;
         let homes =
@@ -188,26 +205,34 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         // Installed AI and machinery augment active plant. The same machines
         // cannot raise productivity on every subsequently added plant for free.
         let productivity = 1. + e.automation_efficiency * technology / open.i;
-        let power_need = e.initial_grid_mw
-            * (residents / initial_residents
-                + capital.purchased / open.gdp * e.grid_load_per_investment);
-        let power = fill(grid, power_need);
-        let water = fill(
-            initial_residents + capital.reach(d, "sanitation") * residents,
-            residents,
-        );
-        // The essential load is dispatched first. Remaining grid capacity
-        // serves industry. Municipal withdrawals precede irrigation.
-        let priority = d.services.essential_fraction;
-        let essential_power = fill(grid, power_need * priority);
-        let municipal = fill(d.services.municipal_capacity * terms.census, pop.total);
-        let industrial_power = fill(
-            (grid - power_need * priority).max(0.),
-            power_need * (1. - priority),
-        );
-        let utilities = industrial_power.min(water);
-        let productive = capital.domestic * productivity * (1. + desk);
-        let capacity = productive * utilities;
+        let held = open.year + build.hold;
+        let oil_at = |year: u32| {
+            if year >= e.oil_exit_year {
+                0.
+            } else if year <= held {
+                e.oil_fraction
+            } else {
+                e.oil_fraction * (e.oil_exit_year - year) as f64 / (e.oil_exit_year - held) as f64
+            }
+        };
+        let oil = open.oil * oil_at(year);
+        let power_plan = crate::utilities::Year {
+            t,
+            population_ratio: pop.total / terms.census,
+            oil_volume: oil_at(year),
+            grid_mw: grid,
+            new_load: capital.purchased / open.gdp * e.grid_load_per_investment,
+            // Bids for faster coordination affect the qualified fraction only.
+            installed_bn: (capital.domestic + desk * supplier_tools.min(capital.domestic))
+                * productivity,
+        };
+        let dispatch = d.utilities.dispatch(e, &power_plan);
+        let essential_power = dispatch.essential;
+        let municipal = dispatch.municipal;
+        let power = dispatch.power;
+        let water = dispatch.water;
+        let utilities = dispatch.uptime;
+        let capacity = dispatch.capacity_bn;
         let care = (e.base_care_share + (1. - e.base_care_share) * capital.reach(d, "centres"))
             .min(1.)
             * utilities;
@@ -321,23 +346,21 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             },
             demand: need_local.max(basic + desired_wallet + family + backlog) / productivity,
             local_fraction: local,
-            power_need: e.initial_grid_mw
-                * (d.pop[(t + 3).min(YEARS)].total / 1e6 / initial_residents
-                    + (capital.purchased * (1. - e.depreciation).powi(2)
+            power_need: d.utilities.target(
+                e,
+                &crate::utilities::Year {
+                    t: t + 2,
+                    population_ratio: d.pop[(t + 3).min(YEARS)].total / terms.census,
+                    new_load: (capital.purchased * (1. - e.depreciation).powi(2)
                         + annual_capital * (2. - e.depreciation))
                         / open.gdp
-                        * e.grid_load_per_investment),
+                        * e.grid_load_per_investment,
+                    oil_volume: oil_at(year + 2),
+                    ..power_plan
+                },
+            ),
         };
         let q = capital.orders(d, e, &context);
-        let held = open.year + build.hold;
-        let oil = if year >= e.oil_exit_year {
-            0.
-        } else if year <= held {
-            open.oil * e.oil_fraction
-        } else {
-            open.oil * e.oil_fraction * (e.oil_exit_year - year) as f64
-                / (e.oil_exit_year - held) as f64
-        };
         let inherited = open.legacy(year, e);
         let operating = inherited * e.existing_input_share * e.imported_price + q.inputs;
         let exports = inherited + q.receipts;
@@ -397,7 +420,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let cost_index = local_share + e.industry.import_share * e.imported_price;
         let mut industrial_local = 0.;
         let mut deferred = 0.;
-        for month in 0..12 {
+        for (month, utility) in dispatch.months.iter().enumerate() {
+            let capacity = utility.capacity() * 12. / 1e3;
             let exchange = crate::residents::exchange(
                 year,
                 month as u32 + 1,
@@ -526,9 +550,16 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             wallet_orders += nominal;
             let scale = 1. - (1. - age).powf(build.early);
             let imported_need = open.use_imports();
+            // Faster delivery and repairs can help commissioned suppliers replace
+            // imports. Do not apply a bid saving to the entire national stock.
+            let supplier_room = (supplier_tools
+                * (1. + desk)
+                * productivity
+                * fill(capacity, power_plan.installed_bn))
+            .min(capacity);
             let replacement =
                 (desired_wallet * (imported_need - build.domestic / 100.).max(0.) * scale)
-                    .min((capacity - open.plant()).max(0.));
+                    .min(supplier_room);
             // Give the launch and confirmed construction bids first call on
             // installation capacity after essentials. Apply the national
             // import fallback only to unfilled local orders.
@@ -626,7 +657,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // qualified tool invoices against spare capacity, preserving the
             // foreign parts and never changing the gross service bill.
             let domestic_share = 1. - e.tool_raw_share - e.tool_advanced_share;
-            let qualified = (capacity - open.plant() - replacement).max(0.) / 12.;
+            let qualified = (supplier_room - replacement).max(0.) / 12.;
             let made = tool_bid.min(qualified).min(idle / domestic_share);
             let saving = made * domestic_share;
             let service_fx = service_gross - saving;
@@ -923,6 +954,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 });
                 ledger.funding.months.push(Cash::from(&row));
                 ledger.treasury.push(fiscal);
+                ledger.utilities.push(*utility);
                 ledger.months.push(row);
             }
         }
@@ -1009,6 +1041,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             wallet_orders,
             wallet_filled,
         );
+        // These local plant orders open next year. Carry the qualification
+        // cost through the same commissioning boundary as the paid assets.
+        tools_due = q.local_cost * funded * build.tooling / 100. / 1.5;
         capital.settle::<DETAIL>(d, e, &context, &q, funded, ledger);
         capital.purchased += requested * 12. - deferred / cost_index + purchased_kit;
         if t + 1 < YEARS {
