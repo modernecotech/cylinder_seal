@@ -437,6 +437,7 @@ record!(Anchor {
     gni_ppp: f64
 });
 record!(Essential {
+    unit: String,
     category: String,
     monthly_units: f64,
     unit_usd_2024: f64

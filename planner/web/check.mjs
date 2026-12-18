@@ -19,6 +19,7 @@ assert.deepEqual(base.score,solver.score(id))
 assert.equal(base.monthly.length,288)
 assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
+assert.equal(base.necessities.length,2304)
 assert.equal(base.production.length,2880)
 assert.equal(base.transition_support.length,288)
 assert.equal(base.personal_fx.length,288)
@@ -140,13 +141,13 @@ const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isA
 const ledgerMap={programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
     programme_attainment:'services',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
-    programme_funding:'industrial_funding',programme_necessities:'household_deliveries'}
+    programme_funding:'industrial_funding',programme_necessities:'necessities'}
 // The first complete operating year must be recomputed from source.
 const openingRecords=JSON.parse(await reference("opening-records.json"))
-for (const name of ['programme_worker_roles','programme_resident_provision','programme_automation']){
+for (const name of ['programme_necessities','programme_worker_roles','programme_resident_provision','programme_automation']){
     const expected=openingRecords[name]
     const computed=base[ledgerMap[name]].filter(r=>r.year===2027)
-    assert.equal(expected.length,12)
+    assert.equal(expected.length,name==="programme_necessities"?96:12)
     assert.equal(computed.length,expected.length)
     for(const [index,row] of expected.entries()){
         for(const key of inventory[name].fields){

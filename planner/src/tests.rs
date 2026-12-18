@@ -986,6 +986,10 @@ fn paid_task_vintages_and_handover_recompute_the_opening_year() {
     let mut count = 0;
     for (name, records) in [
         (
+            "programme_necessities",
+            serde_json::to_value(&b.necessities[..96]).unwrap(),
+        ),
+        (
             "programme_worker_roles",
             serde_json::to_value(&b.work[..12]).unwrap(),
         ),
@@ -999,7 +1003,14 @@ fn paid_task_vintages_and_handover_recompute_the_opening_year() {
         ),
     ] {
         let expected = reference[name].as_array().unwrap();
-        assert_eq!(expected.len(), 12);
+        assert_eq!(
+            expected.len(),
+            if name == "programme_necessities" {
+                96
+            } else {
+                12
+            }
+        );
         for (index, row) in expected.iter().enumerate() {
             for (key, x) in row.as_object().unwrap() {
                 let y = &records[index][key];
@@ -1015,7 +1026,7 @@ fn paid_task_vintages_and_handover_recompute_the_opening_year() {
             }
         }
     }
-    assert_eq!(count, 12 * (35 + 46 + 40));
+    assert_eq!(count, 12 * (35 + 46 + 40 + 8 * 13));
 }
 #[test]
 fn production_backing_does_not_count_the_same_order_or_worker_twice() {
@@ -1046,4 +1057,57 @@ fn production_backing_does_not_count_the_same_order_or_worker_twice() {
             .iter()
             .all(|w| w.reassigned_h == 0. && w.released_fte == 0.)
     );
+}
+
+#[test]
+fn domestic_quantities_exclude_imports_and_optional_issues() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.necessities.len(), 2304);
+    for (batch, deliveries) in b
+        .necessities
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .zip(b.deliveries.as_chunks::<10>().0.iter())
+    {
+        for (group, order) in batch
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(deliveries.iter().filter(|o| o.required_units.is_some()))
+        {
+            assert_eq!(group[0].current_order_iqd, group[2].current_order_iqd);
+            assert!(group[3].current_order_iqd >= group[0].current_order_iqd);
+            let units = group.iter().map(|r| r.local_units * r.people).sum::<f64>()
+                / (order.people_m * 1e6);
+            assert!((order.domestic_units.unwrap() - units).abs() < 1e-8);
+        }
+    }
+    b.necessities[1].current_order_iqd += 1.;
+    assert!(crate::necessities::audit(c, &b).is_err());
+}
+#[test]
+fn a_changed_supplement_share_cannot_remove_residents() {
+    for eligible in [0., 0.4, 0.8, 1.] {
+        let c = edited(|e| e.care_supplement_share = eligible);
+        let (_, b) = c.replay(REFERENCE).unwrap();
+        let p = b.provision[0].people;
+        let food: Vec<_> = b
+            .necessities
+            .iter()
+            .filter(|r| r.year == 2027 && r.month == 1 && r.category == b.necessities[0].category)
+            .collect();
+        assert!((food.iter().map(|r| r.people).sum::<f64>() - p).abs() < 1e-6);
+        assert!(
+            (food
+                .iter()
+                .filter(|r| r.group == crate::necessities::LABELS[3])
+                .map(|r| r.people)
+                .sum::<f64>()
+                - p * eligible)
+                .abs()
+                < 1e-6
+        );
+    }
 }

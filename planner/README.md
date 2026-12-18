@@ -20,13 +20,19 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 
 The national check compares twelve measures in each year of all 32 configurations. **2,520 of 9,216 values agree**. For 2027 all 384 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. Most projected financial values diverge from 2028. Treat the table above as a diagnostic.
 
-The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 8 have the expected shape and differing values. The other 41 have missing records or fields. The release check requires a complete match.
+The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 9 have the expected shape and differing values. The other 40 have missing records or fields. The release check requires a complete match.
 
 ### What the opening year establishes
 
 * The integrated Rust replay calculates all 312 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
-* The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 1,452 fields in the dedicated automation, worker and provision records.
+* The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
 * The common January order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.
+
+### What the common order buys
+
+The replay records every month’s food and clothing invoices in `necessities.csv`. It divides the qualifying domestic amount by the local unit price. An import can help meet the wider household budget, while the domestic quantity check uses only the current domestic order. Recorded quantities leave access at home unknown. Food is measured as a staple mix and clothing as monthly upkeep. These measures do not establish nutritional adequacy or quality.
+
+The calculation covers every resident. Only the additional care entitlement changes the amount per person. For comparison with the national study, four reporting labels split the two entitlements using the national policy shares. The care share comes out of the “other households” share first. Above that share the remaining two labels shrink proportionally. These labels never determine production or eligibility. Each line must reconcile to the full population, quantities and IQD paid.
 
 ### Where the paths separate
 
@@ -64,7 +70,7 @@ node web/test-browser.mjs
 
 Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the imported price multiplier and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 23 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 24 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 26 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 

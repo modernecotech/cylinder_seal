@@ -8,6 +8,7 @@ mod graph;
 mod industry;
 mod inputs;
 mod journal;
+mod necessities;
 mod places;
 mod production;
 mod residents;

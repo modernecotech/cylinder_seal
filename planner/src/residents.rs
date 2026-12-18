@@ -26,11 +26,13 @@ pub struct Basket {
     pub end: Mix,
     pub minimum: Mix,
     pub unit_price: Mix,
+    pub units: [String; N],
 }
 impl Basket {
     pub fn read(design: &Design, lines: Vec<Essential>) -> Result<Self> {
         let start = design.shares.household_start.map(|v| v / 100.);
         let end = design.shares.household_end.map(|v| v / 100.);
+        let mut units: [String; N] = Default::default();
         let mut minimum = [0.; N];
         let mut unit_price = [0.; N];
         for line in lines {
@@ -43,6 +45,8 @@ impl Basket {
                 minimum[i] == 0. && line.monthly_units > 0. && line.unit_usd_2024 > 0.,
                 "invalid physical order"
             );
+            ensure!(!line.unit.is_empty(), "missing physical unit");
+            units[i] = line.unit;
             minimum[i] = line.monthly_units;
             unit_price[i] = line.unit_usd_2024;
         }
@@ -59,6 +63,7 @@ impl Basket {
             end,
             minimum,
             unit_price,
+            units,
         })
     }
     pub fn plan(
@@ -515,13 +520,7 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
             transition_m: payment.paid_m,
             conversion_m: m.personal_conversion_m,
             payroll_m: jobs.payroll_m,
-            missing_goods: lines
-                .iter()
-                .filter(|d| {
-                    d.required_units
-                        .is_some_and(|r| d.delivered_units.unwrap_or(0.) + 1e-7 < r)
-                })
-                .count(),
+            missing_goods: crate::necessities::post(country, m, lines, &mut book.necessities),
             short_people,
             financial_coverage: short_people == 0.,
             worst_coverage: regions.iter().map(|a| a.coverage).fold(1., f64::min),

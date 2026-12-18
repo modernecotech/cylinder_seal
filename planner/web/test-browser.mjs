@@ -19,6 +19,7 @@ if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')
 el('year').value=2027
 el('year').dispatchEvent(new Event('input'))
 if(!el('work-summary').textContent.includes('2027')||!el('common-note').textContent.includes('2027')||[...el('task-chart').querySelectorAll('.saved')].some(n=>n.style.width!=='0%'))throw Error('premature savings')
+if(el('goods').children.length!==2||!el('goods-period').textContent.includes('2027')||!el('goods').textContent.includes('kg of staple mix'))throw Error('physical order reconciliation')
 if(el('selected').textContent!=='2027')throw Error('date field')
 if(el('dispatch-chart').children.length!==12||!el('dispatch-text').textContent.includes('2027'))throw Error('utility dispatch')
 if(el('receipts').children.length!==9 || el('finances').children.length!==8)throw Error('funding summaries')

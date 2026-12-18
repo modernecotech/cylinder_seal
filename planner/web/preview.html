@@ -92,6 +92,12 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="common-note"></p>
 <div id="common-totals"></div>
 </section></div>
+<section id="goods-panel">
+<h2>What can the common order buy?</h2>
+<p id="goods-period"></p>
+<div id="goods"></div>
+<small>Domestic deliveries only. The common order excludes the care supplement, optional purchases, wages and dividends. A national invoice cannot confirm access at home or nutritional adequacy.</small>
+</section>
 <section id="utility-panel">
 <h2>Can the grid meet demand?</h2>
 <p>Monthly demand and supply in Iraq before dedicated equipment loads. Off-peak work uses power that would otherwise go unused.</p>
@@ -142,6 +148,21 @@ function draw(){
     const dollars=(k,billions)=>line(k,billions,'bn')
     const common=result.resident_provision.filter(p=>p.year===year)
     const dec=common.at(-1)
+    const goods=result.necessities.filter(r=>r.year===year&&r.month===12)
+    const minimums=goods.filter((r,i)=>goods.findIndex(g=>g.category===r.category)===i)
+    el('goods-period').textContent='December '+year+' · Modelled units per resident compared with the monthly minimum.'
+    el('goods').replaceChildren(...minimums.map(r=>{
+        const row=document.createElement('div')
+        row.className='money'
+        const label=document.createElement('span'), figure=document.createElement('strong')
+        label.textContent=r.category+' · '+r.unit
+        const invoice=result.household_deliveries.find(d=>d.year===year&&d.month===12&&d.category===r.category)
+        const total=result.household_deliveries.filter(d=>d.year===year&&d.month===12).reduce((sum,d)=>sum+d.domestic_m,0)
+        const quantity=total>0 ? dec.base_iqd/r.unit_iqd*invoice.domestic_m/total : 0
+        figure.textContent=fmt(quantity,2)+' / '+fmt(r.required_units,2)
+        row.append(label,figure)
+        return row
+    }))
     const tasks=result.automation.filter(r=>r.year===year)
     el('work-summary').textContent=year+' · '+fmt(y.paid_fte_m,2)+' million paid full-time equivalents across Iraq. '+fmt(y.task_support_h/1e6,1)+' million hours went to technical support and '+fmt(sum('reassigned_h')/1e6,1)+' million public hours were reassigned to services.'
     el('task-chart').innerHTML=tasks.map(r=>{

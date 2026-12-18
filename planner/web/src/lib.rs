@@ -18,6 +18,8 @@ pub mod industry;
 pub mod inputs;
 #[path = "../../src/journal.rs"]
 pub mod journal;
+#[path = "../../src/necessities.rs"]
+mod necessities;
 #[path = "../../src/places.rs"]
 pub mod places;
 #[path = "../../src/production.rs"]
@@ -115,7 +117,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
                     "foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
-                    "household_deliveries":b.deliveries, "transition_support":b.benefits,
+                    "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
                     "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))

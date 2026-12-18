@@ -758,6 +758,7 @@ pub struct Ledger {
     pub foreign: Vec<crate::settlement::Foreign>,
     pub industrial: Vec<crate::industry::Funding>,
     pub regions: Vec<crate::residents::Regional>,
+    pub necessities: Vec<crate::necessities::Statement>,
     pub deliveries: Vec<crate::residents::Delivery>,
     pub benefits: Vec<crate::residents::Benefit>,
     pub personal_fx: Vec<crate::residents::PersonalFx>,
@@ -838,6 +839,7 @@ impl Country {
         let score = crate::economy::settle::<true>(self, id, &mut book);
         audit(id % 32, &mut book.years, &book.months)?;
         crate::residents::regions(self, &mut book);
+        crate::necessities::audit(self, &book)?;
         crate::residents::reconcile(&book, &self.grid.economy)?;
         crate::economy::reconcile(self, &book)?;
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
