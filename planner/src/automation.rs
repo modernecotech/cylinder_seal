@@ -643,7 +643,12 @@ pub fn audit(c: &Catalogue, b: &Ledger) -> Result<()> {
                     water + b.power_stations[t].construction_mm3 + b.power_stations[t].cooling_mm3,
                     mm.iter().map(|x| x.task_water_mm3).sum()
                 )
-                && eq(parts, mm.iter().map(|x| x.task_imports_m).sum()),
+                && eq(
+                    parts,
+                    mm.iter()
+                        .map(|x| x.task_imports_m - x.station_imports_m)
+                        .sum()
+                ),
             "unpaid automation inputs {}",
             y.year
         );

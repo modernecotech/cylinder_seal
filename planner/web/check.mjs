@@ -47,6 +47,18 @@ assert.equal(base.tasks.length,7*24)
 assert.equal(base.automation.length,12*24)
 assert.equal(base.sourcing.length,288)
 assert.equal(base.worker_roles.length,288)
+assert(Math.abs(base.years[2].retrofit_bn-10.138390596123914)<1e-8)
+assert(Math.abs(base.transition_support[36].paid_m-1672.715740929356)<1e-6)
+assert(Math.abs(base.power_stations[2].requested_mw-30630.868249730585)<1e-4)
+assert(base.trade.some(r=>r.commissioning_ratio>1 && r.prospective_bn>0))
+for (const r of base.trade) {
+    if(r.commissioning_ratio>1)assert.equal(r.investment_bn,0,r.product)
+    assert(r.bids_bn<=r.reached_bn+1e-8 && r.won_bn<=r.bids_bn+1e-8)
+}
+for (const y of base.years) {
+    const rebate=base.households.filter(r=>r.year===y.year).reduce((v,r)=>v+r.rebate_m,0)
+    assert(Math.abs(rebate-y.food_rebate_bn*1000)<1e-6)
+}
 assert.equal(base.resident_provision.length,288)
 assert.equal(base.cash_checks.length,288)
 assert.equal(base.utilities.length,288)
@@ -90,6 +102,11 @@ for(const [setting,value] of Object.entries({new_orders_factor:0.34, imported_pr
     solver.open({...grid,economy:{...grid.economy,[setting]:value}})
     assert.notEqual(solver.score(id).household_bn,base.score.household_bn,setting)
 }
+solver.open({...grid,economy:{...grid.economy,opening_fte_m:0,care_take_up:0}})
+const idle=solver.replay(id).monthly[0]
+assert.equal(idle.private_earnings_m,0)
+assert.equal(idle.export_payroll_exchange_m,0)
+assert(idle.current_issue_m>0 && idle.seller_other_fx_m>0)
 assert.throws(()=>solver.open({...grid,economy:{...grid.economy,unknown:0}}))
 solver.open(grid)
 for (const [index] of info.cases.entries()) {

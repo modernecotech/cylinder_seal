@@ -256,7 +256,13 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 let experiences = gross * e.experience_share;
                 let goods = gross - experiences;
                 let missed = (essentials - purchases).max(0.);
-                let unfilled = (request - gross).max(0.);
+                let relief = if order > 0. {
+                    m.food_rebate_m * price * request / order
+                } else {
+                    0.
+                };
+                h.rebate_m += relief / price;
+                let unfilled = (request - gross - relief).max(0.);
                 let before = tags[i];
                 let tagged = m.tracked_wages_m * earnings_share;
 
@@ -327,6 +333,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                     tracked_wages_iqd: tagged * scale,
                     tracked_spent_iqd: returned * scale,
                     tracked_saved_iqd: tags[i] * scale,
+                    food_rebate_iqd: relief * scale,
                     ordinary_spent_iqd: gross * scale,
                     savings_order_iqd: draw * scale,
                     savings_spent_iqd: draw * fraction * scale,
@@ -372,6 +379,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
             h.guaranteed_iqd_month = h.guarantee_m * per * e.iqd_per_usd / 12.;
             h.zero_earnings_gap_iqd_month = h.losses_m * per * e.iqd_per_usd / 12.;
             h.wallet_iqd_person = h.balance_m * per * e.iqd_per_usd;
+            h.bill_relief_usd_person += h.rebate_m * per;
             h.basket_usd = (c.inputs.services.annual_basket - h.bill_relief_usd_person) * prices;
             h.price_index = h.basket_usd / c.inputs.services.annual_basket;
             ensure!(h.price_index > 0., "nonpositive basket quote");

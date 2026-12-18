@@ -475,6 +475,14 @@ record!(Opening {
     i: f64
 });
 record!(Build {
+    edge: f64,
+    rival: f64,
+    reaction: f64,
+    uplift: f64,
+    contest: f64,
+    food: f64,
+    medical: f64,
+    lag: usize,
     price: f64,
     recover: f64,
     learning: f64,
@@ -518,7 +526,12 @@ record!(Peer {
     hdi: f64,
     hdi_2000: f64
 });
+record!(Modernisation {
+    robot: f64,
+    eff: f64
+});
 record!(Development {
+    investment: Modernisation,
     foreign_share: f64,
     norway: Peer,
     iraq: Anchor,
@@ -582,11 +595,16 @@ record!(Tourism{policy:VisitorPolicy,routes:Vec<Route>,per_annual_trip_usd:TripC
 pub enum Source {
     Market {
         pool: f64,
-        advantage: f64,
+        reach: f64,
+        cost: f64,
+        price_ratio: f64,
+        profile: Option<usize>,
+        food: bool,
         gain: f64,
         medical: bool,
     },
     Route {
+        parent: usize,
         share: f64,
         annual_slots: f64,
         nights: f64,
@@ -661,9 +679,19 @@ impl Inputs {
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
         let services = crate::services::Catalogue::read(root)?;
-        let design: Design = serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
+        let mut design: Design =
+            serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
         let dev: Development =
             serde_json::from_slice(&crate::data::read(root.join("development.json"))?)?;
+        // The national development policy overrides the generic construction
+        // catalogue. Its robot allocation is an offer against paid growth.
+        let modern = &dev.investment;
+        ensure!(
+            (0.0..=100.).contains(&modern.robot) && modern.eff.is_finite() && modern.eff >= 0.,
+            "invalid development investment policy"
+        );
+        design.build.robot = modern.robot;
+        design.build.eff = modern.eff;
         let tourism: Tourism =
             serde_json::from_slice(&crate::data::read(root.join("visitor_economy.json"))?)?;
         let mut service = serde_json::from_slice::<Crossroads>(&crate::data::read(
@@ -744,6 +772,9 @@ impl Inputs {
         ensure!(
             design.opening.gdp > design.opening.oil
                 && design.opening.i > 0.
+                && design.build.lag > 0
+                && design.build.rival < 100.
+                && design.build.reaction < 100.
                 && design.build.ratio > 0.
                 && design.build.size > 0.
                 && (0.0..=100.).contains(&design.build.retire),
@@ -766,6 +797,7 @@ impl Inputs {
             .iter()
             .map(|i| site(&i.network))
             .collect::<Result<Vec<_>>>()?;
+        let suppliers = crate::suppliers::Catalogue::read(root, e)?;
         let branches: Vec<Branch> = load(root, "products")?;
         let mut lines = Vec::new();
         let mut travel = None;
@@ -782,10 +814,11 @@ impl Inputs {
             };
             let visitors = o.limit.as_deref() == Some("visitors");
             if visitors {
-                travel = Some((industry, o.pool * o.reach, o.inputs));
+                travel = Some((industry, lines.len(), o.inputs));
             }
             // Visitor routes replace the general tourism line. Do not sell the same trip twice.
             // The six freight lanes settle the logistics catalogue line.
+            let profile = suppliers.terms(&o.name);
             let eligible = matches!(o.eligibility.as_str(), "ordinary" | "access")
                 && !visitors
                 && o.name != "Logistics & distribution";
@@ -796,13 +829,17 @@ impl Inputs {
                 price: o.unit_price,
                 cost: o.capital,
                 inputs: o.inputs,
-                lag: 2,
+                lag: design.build.lag,
                 renew: o.loyalty,
                 service: !o.factory,
                 buyer_terms: o.terms,
                 source: Source::Market {
-                    pool: o.pool * o.reach / price_ratio,
-                    advantage: 1. / (o.cost * price_ratio),
+                    pool: o.pool,
+                    reach: o.reach,
+                    cost: o.cost,
+                    price_ratio,
+                    profile,
+                    food: o.limit.as_deref() == Some("food"),
                     gain: o.gain,
                     medical: o.eligibility == "access" || o.limit.as_deref() == Some("patients"),
                 },
@@ -813,7 +850,7 @@ impl Inputs {
                 && lines.iter().any(|l| l.name == "Tourism & hospitality"),
             "missing freight or visitor qualifications"
         );
-        let (sector_id, travel_pool, inputs) = travel.context("missing tourism line")?;
+        let (sector_id, parent, inputs) = travel.context("missing tourism line")?;
         let season: Season = serde_json::from_slice(&crate::data::read(root.join("policy.json"))?)?;
         let costs = tourism.per_annual_trip_usd;
         ensure!(
@@ -865,7 +902,8 @@ impl Inputs {
                 service: true,
                 buyer_terms: false,
                 source: Source::Route {
-                    share: travel_pool * weight / 100.,
+                    parent,
+                    share: weight / 100.,
                     annual_slots: slots * price / 1e9,
                     nights,
                     room_year,
@@ -979,7 +1017,7 @@ impl Inputs {
             (0.0..=100.).contains(&design.build.tooling),
             "invalid national tooling share"
         );
-        let suppliers = crate::suppliers::Catalogue::read(root, e)?;
+
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
             markets: crate::markets::Catalogue::read(root, &lines)?,

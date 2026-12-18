@@ -50,13 +50,14 @@ impl Default for Policy {
     }
 }
 #[derive(Deserialize)]
-struct Profile {
+pub struct Profile {
     name: String,
     products: Vec<String>,
     terms: [f64; 8],
 }
 #[derive(Deserialize)]
 struct Rules {
+    screen_exports: bool,
     irrigation_share: f64,
     power_cost: f64,
     freight_cost: f64,
@@ -119,6 +120,7 @@ struct Product {
     food: bool,
 }
 pub struct Catalogue {
+    profiles: Vec<Profile>,
     lines: Vec<Product>,
     recipes: [[f64; N]; 10],
     split: [f64; 2],
@@ -244,6 +246,7 @@ impl Catalogue {
             recipes,
             split,
             policy: o.policy,
+            profiles: o.profiles,
             spec,
             years,
             factor,
@@ -350,7 +353,83 @@ struct Line {
     sale: Bid,
     plant: Machine,
 }
+#[derive(Clone, Copy, Default)]
+pub struct Site {
+    route: f64,
+    outage: f64,
+    solar: f64,
+    scarcity: f64,
+    digital: f64,
+    cold: f64,
+}
+#[derive(Clone, Copy, Default)]
+pub struct Terms {
+    pub fixed: f64,
+    pub external: f64,
+    pub freight: f64,
+    pub power: f64,
+    pub water: f64,
+    pub saving: f64,
+    pub rival: f64,
+}
+impl Terms {
+    pub fn delivered(self, base: f64) -> f64 {
+        ((1. - self.fixed) * base
+            + self.fixed * self.external
+            + self.freight
+            + self.power
+            + self.water
+            - self.saving)
+            .max(0.)
+            / self.rival
+    }
+}
+impl Catalogue {
+    pub fn terms(&self, product: &str) -> Option<usize> {
+        self.profiles
+            .iter()
+            .position(|profile| profile.products.iter().any(|s| s == product))
+    }
+    pub fn screen(&self) -> bool {
+        self.policy.screen_exports
+    }
+    pub fn quote(&self, profile: Option<usize>, s: Site, rival: f64, prior: f64) -> Terms {
+        let Some(i) = profile else {
+            return Terms {
+                rival: 1.,
+                ..Terms::default()
+            };
+        };
+        let p = &self.profiles[i];
+        let [
+            fixed,
+            external,
+            freight,
+            energy,
+            water,
+            local,
+            corridor,
+            tech,
+        ] = p.terms;
+        Terms {
+            fixed,
+            external,
+            rival,
+            freight: (freight * self.policy.freight_cost - corridor * s.route).max(0.),
+            power: energy * (self.policy.power_cost * (1. + 2. * s.outage - 0.25 * s.solar) - 1.),
+            water: water * s.scarcity,
+            saving: local * prior
+                + tech * s.digital
+                + if p.name == "Food and growing systems" {
+                    0.06 * s.cold
+                } else {
+                    0.
+                },
+        }
+    }
+}
 pub struct Industry {
+    pub site: Site,
     lines: Vec<Line>,
     sequence: [usize; N],
     water: f64,
@@ -417,6 +496,7 @@ impl Industry {
             lines: (0..N).map(|_| Line::default()).collect(),
             sequence: std::array::from_fn(|i| i),
             water: 0.,
+            site: Site::default(),
             desk,
         }
     }
@@ -464,6 +544,14 @@ impl Industry {
             - 0.75)
             * 4.)
             .clamp(0., 1.);
+        self.site = Site {
+            route,
+            outage,
+            solar,
+            scarcity,
+            digital,
+            cold,
+        };
         self.water = 0.;
         for (i, l) in self.lines.iter_mut().enumerate() {
             let q = &c.lines[i];

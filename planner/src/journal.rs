@@ -63,10 +63,10 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 "invalid {item} at {year}-{month}"
             );
             // Never book an unfunded request or fabricate empty counterparties.
-            // Use the national ledger verification precision for the
-            // presence of a posting. Cancellation noise in e.g. a final
-            // repayment must not create platform-dependent transactions.
-            if amount < 1e-7 {
+            // Amounts are in millions of dollars. Keep sub-cent postings:
+            // suppressing a recurring nine-cent payment can accumulate to a
+            // real producer cash discrepancy over the national calendar.
+            if amount < 1e-9 {
                 return Ok(());
             }
             let currency = if payer == "external"
@@ -351,7 +351,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "household purchases",
             "households",
             "firms",
-            m.ordinary_filled_m * m.retail_price,
+            (m.ordinary_filled_m - m.food_rebate_m) * m.retail_price,
         )?;
         pay(
             "household imports",
@@ -573,7 +573,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 )
                 && eq(m.other_investment_m, other)
                 && eq(m.renewal_reserve_m, (m.renewal_provision_m - other).max(0.)),
-            "unexplained producer cash at {year}-{month:02}"
+            "unexplained producer cash at {year}-{month:02} net {difference}, stock {}, change {}, kit {}, other {}, reserve {}",
+            cash - m.firm_cash_m,
+            net("firms") - m.firm_cash_change_m,
+            m.expansion_charge_m - m.capital_imports_m - m.local_capital_saving_m,
+            m.other_investment_m - other,
+            m.renewal_reserve_m - (m.renewal_provision_m - other).max(0.)
         );
         book.cash_checks.push(CashCheck {
             year,

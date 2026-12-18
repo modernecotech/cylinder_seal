@@ -5,8 +5,133 @@ use crate::{
     inputs::{Economy, Inputs, Source},
 };
 
+// Each customer budget can support renewals, competitive bids and
+// residual outreach once. Estimate the bid again at commissioning using
+// only the current physical site and terms. No future receipts are booked.
+#[derive(Default, Clone, Copy)]
+struct MarketBid {
+    quote: crate::suppliers::Terms,
+    pool: f64,
+    repeat: f64,
+    contested: f64,
+    reached: f64,
+    bids: f64,
+    won: f64,
+    orders: f64,
+    relative: f64,
+    channels: f64,
+    service: f64,
+    terms: f64,
+}
+impl MarketBid {
+    fn quote(
+        d: &Inputs,
+        e: &Economy,
+        c: &Context,
+        p: &crate::inputs::Product,
+        old: &Asset,
+        ahead: usize,
+    ) -> Self {
+        let Source::Market {
+            pool,
+            reach,
+            cost,
+            price_ratio,
+            profile,
+            gain,
+            food,
+            medical,
+        } = p.source
+        else {
+            unreachable!()
+        };
+        let plan = &d.design.build;
+        let t = (c.t + 1 + ahead) as i32;
+        let year = 2026 + t;
+        let start = (if p.name == "Tourism & hospitality" {
+            2029
+        } else {
+            p.opens
+        })
+        .saturating_sub(if c.qualified { plan.lead } else { 0 })
+        .max(2029);
+        let entry = if start <= 2050 {
+            ((year - start as i32 + 1) as f64 / (2051 - start) as f64).clamp(0., 1.)
+        } else {
+            0.
+        };
+        let support = if old.installed > 0. || ahead > 0 {
+            1.
+        } else {
+            0.
+        };
+        let channels = support * plan.channel / 100.;
+        let service = support * plan.service / 100.;
+        let terms = if p.buyer_terms {
+            support * plan.terms / 100.
+        } else {
+            0.
+        };
+        let quote = d
+            .suppliers
+            .quote(profile, c.site, e.machines.rival_price, old.sourced);
+        let edge = plan.edge / 100. * (plan.robot / 10.).min(1.);
+        let base = cost * ((1. - gain - edge) / (1. - plan.rival / 100.)).powi(t);
+        let relative = quote.delivered(base / (1. - plan.reaction / 100.)) * price_ratio;
+        let competitive = ((1.18 - relative) / 0.28).clamp(0., 1.);
+        let effect = plan.uplift / 100.;
+        let physical = if medical {
+            if year < 2035 {
+                0.
+            } else {
+                plan.medical * 6.5 * c.health
+            }
+        } else if food {
+            plan.food * 4.
+        } else {
+            f64::INFINITY
+        };
+        // The catalogue is denominated in 2050 buyer budgets.
+        let pool = if entry > 0. && physical > 0. && e.annual_market_growth > -1. {
+            pool * e.new_orders_factor * (1. + e.annual_market_growth).powi(year - 2050)
+        } else {
+            0.
+        };
+        let loyalty = (p.renew + effect * (0.16 * service + 0.035 * terms) + 0.2 * (1. - relative))
+            .clamp(0., 1.)
+            * (0.35 + 0.65 * competitive);
+        let repeat = (old.prior_paid * loyalty).min(pool).min(physical);
+        let contested = (pool - repeat) * plan.contest / 100.;
+        let reached = contested * (entry * reach * (1. + 1.75 * channels * effect)).min(1.);
+        let bids = reached * (0.6 + effect * (0.12 * service + 0.08 * channels)).min(1.);
+        let won = bids
+            * (0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1. - relative))
+                .clamp(0., 1.)
+            * competitive;
+        let orders = (repeat + won).min(physical);
+        Self {
+            quote,
+            pool,
+            repeat,
+            contested,
+            reached,
+            bids,
+            won,
+            orders,
+            relative,
+            channels,
+            service,
+            terms,
+        }
+    }
+}
+
 #[derive(Default, Clone)]
 struct Asset {
+    tender: MarketBid,
+    prospective: f64,
+    ratio: Option<f64>,
+    sourced: f64,
     paid: f64,
     renewed: f64,
     generic_repeat: f64,
@@ -65,6 +190,7 @@ pub struct Capital {
     terminal: bool,
 
     local_orders: [f64; YEARS],
+    wear: f64,
 
     pub purchased: f64,
 }
@@ -89,6 +215,7 @@ pub struct Orders {
 
     pub local_fx: f64,
     pub processors: f64,
+    pub forward_tools: f64,
 }
 impl Orders {
     pub fn total(&self) -> f64 {
@@ -99,6 +226,8 @@ impl Orders {
     }
 }
 pub struct Context {
+    pub site: crate::suppliers::Site,
+    pub qualified: bool,
     pub t: usize,
     pub choice: Choice,
 
@@ -108,7 +237,7 @@ pub struct Context {
     pub homes_needed: f64,
     pub demand: f64,
     pub local_fraction: f64,
-    pub technology: f64,
+
     pub station_bid: f64,
 }
 impl Capital {
@@ -127,13 +256,14 @@ impl Capital {
                 .commissioned_plant(e.opening_non_oil_factor),
 
             local_orders: [0.; YEARS],
+            wear: 0.,
 
             purchased: 0.,
         }
     }
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
         self.domestic += self.sites.begin(d, e, t + 1);
-        self.lines.open(t, e.depreciation);
+        self.lines.open(t, self.wear);
         for (i, a) in self.lines.assets.iter().enumerate() {
             self.credentials.capacity(i, a.installed + a.pending);
         }
@@ -165,7 +295,8 @@ impl Capital {
             b,
         )
     }
-    pub fn scale_exports(&mut self, fraction: f64) {
+    pub fn scale_exports(&mut self, fraction: f64, coverage: f64) {
+        self.wear = 0.05 * (1. - coverage);
         for a in &mut self.lines.assets {
             a.ask *= fraction;
         }
@@ -195,9 +326,7 @@ impl Capital {
 
         let mut bids = 0.;
         let year = 2027 + t as u32;
-        let experience = c.technology / d.design.opening.i;
 
-        let market = (1. + e.annual_market_growth).powi(t as i32);
         let processing = c.choice.pathway & 1 != 0 && self.terminal;
         let rail = d.sites.iter().position(|s| s.id == "rail").unwrap();
         let reopened = self.sites.assets[rail].installed * d.sites[rail].cost / 1e9 + 1e-9
@@ -213,27 +342,41 @@ impl Capital {
             let old = &self.lines.assets[i];
 
             let mut booking = crate::transport::Booking::default();
-            let potential = match p.source {
-                Source::Market {
-                    pool,
-                    advantage,
-                    gain,
-                    medical,
-                } => {
-                    let quality = advantage * (1. + gain * (t as f64 + experience));
-                    let reach = quality / (1. + quality);
-                    pool * market * reach * if medical { c.health } else { 1. }
+            let mut tender = MarketBid::default();
+            let mut commissioning = None;
+            let mut freight_order = None;
+            match p.source {
+                Source::Market { .. } => {
+                    if p.opens != u32::MAX {
+                        tender = MarketBid::quote(d, e, c, p, old, 0);
+                        commissioning = Some(MarketBid::quote(d, e, c, p, old, p.lag));
+                    }
                 }
                 Source::Route {
+                    parent,
                     share,
                     annual_slots,
                     ..
                 } => {
-                    if expand {
-                        share * market
-                    } else {
-                        (share * market).min(annual_slots)
-                    }
+                    // Share a single visitor budget. Route availability limits
+                    // the offer independently of the national cost comparison.
+                    let route_bid = |ahead| {
+                        let mut bid = MarketBid::quote(d, e, c, &d.lines[parent], old, ahead);
+                        bid.pool *= share;
+                        bid.contested *= share;
+                        bid.reached *= share;
+                        bid.bids *= share;
+                        bid.won *= share;
+                        bid.repeat = bid.repeat.min(bid.pool);
+                        bid.orders = (bid.repeat + bid.won).min(bid.pool);
+                        if !expand {
+                            bid.orders = bid.orders.min(annual_slots);
+                        }
+                        bid.repeat = bid.repeat.min(bid.orders);
+                        bid
+                    };
+                    tender = route_bid(0);
+                    commissioning = Some(route_bid(p.lag));
                 }
                 Source::Freight {
                     loads,
@@ -243,6 +386,21 @@ impl Capital {
                     ..
                 } => {
                     booking.open = year >= p.opens && (!rail || reopened);
+                    if year + p.lag as u32 >= p.opens
+                        && (!rail || reopened)
+                        && landed <= alternative
+                    {
+                        let future_pool = loads
+                            * (1. + d.freight_growth).powi((year + p.lag as u32 - p.opens) as i32)
+                            * p.price
+                            / 1e9
+                            * e.new_orders_factor;
+                        let returning = (old.prior_paid * p.renew).min(future_pool);
+                        freight_order = Some(
+                            returning
+                                + (future_pool - returning) * (1. - landed / alternative) * p.renew,
+                        );
+                    }
                     if booking.open {
                         booking.pool =
                             loads * (1. + d.freight_growth).powi((year - p.opens) as i32) * p.price
@@ -255,7 +413,6 @@ impl Capital {
                                 * p.renew;
                         }
                     }
-                    0.
                 }
                 Source::Workshop {
                     parent,
@@ -272,17 +429,14 @@ impl Capital {
                         booking.fresh =
                             (booking.pool - booking.returning) * (1. - landed / alternative);
                     }
-                    0.
                 }
-                Source::Maker { .. } => 0.,
+                Source::Maker { .. } => (),
             };
             // A repeat occupies a place in the same book. Only collected prior
             // business can renew. New awards depend on unserved demand.
-            let book = potential * e.new_orders_factor;
-            let repeat = (old.prior_paid * p.renew).min(book);
-            let trials = (book - repeat) * (1. + experience)
-                / (1. + experience + (p.opens.saturating_sub(year) as f64) + p.cost);
+            let book = tender.pool;
             let (orders, repeat) = match p.source {
+                Source::Market { .. } | Source::Route { .. } => (tender.orders, tender.repeat),
                 Source::Freight { .. } | Source::Workshop { .. } => {
                     (booking.returning + booking.fresh, booking.returning)
                 }
@@ -290,17 +444,22 @@ impl Capital {
                     self.makers
                         .bid(&d.makers, index, old.prior_paid, e.new_orders_factor)
                 }
-                _ => (repeat + trials, repeat),
             };
             // New customer programmes compete only for the still-unallocated
             // part of the product budget. Repeat business is already reserved.
-            let eligible = year >= p.opens && book > 0.;
+            let eligible = (year >= p.opens || commissioning.is_some()) && book > 0.;
             let (additional, retained) = self.outreach.quote(
                 &d.markets,
                 t,
                 i,
                 if eligible {
-                    (book - orders).max(0.)
+                    (book
+                        - if commissioning.is_some() {
+                            tender.reached + repeat
+                        } else {
+                            orders
+                        })
+                    .max(0.)
                 } else {
                     0.
                 },
@@ -310,17 +469,27 @@ impl Capital {
             a.generic_repeat = repeat;
             let orders = orders + additional;
             let repeat = repeat + retained;
-            a.ask = if p.opens <= year.saturating_add(p.lag as u32)
+            a.tender = tender;
+            a.ratio = commissioning.map(|o| o.relative);
+            let forecast =
+                commissioning.map_or(freight_order.unwrap_or(orders), |o| o.orders + additional);
+            a.prospective = (forecast - a.installed - a.pending).max(0.) * p.cost;
+            a.ask = if (commissioning.is_some() || p.opens <= year.saturating_add(p.lag as u32))
+                && (!d.suppliers.screen() || a.ratio.is_none_or(|r| r <= 1.))
                 && e.collections > p.inputs * e.imported_price
             {
-                (orders - a.installed * (1. - e.depreciation) - a.pending).max(0.) * p.cost
+                a.prospective
             } else {
                 0.
             };
             if !matches!(p.source, Source::Workshop { .. }) {
                 bids += a.ask;
             }
-            a.orders = if year >= p.opens { orders } else { 0. };
+            a.orders = if eligible || year >= p.opens {
+                orders
+            } else {
+                0.
+            };
             a.repeat = repeat;
             a.delivered = a.orders.min(a.installed);
             if let Source::Route {
@@ -360,9 +529,9 @@ impl Capital {
                         * (1. - landed / alternative).max(0.);
                 a.repeat = repeat;
                 a.delivered = a.delivered.min(accessible);
-                a.ask = a.ask.min(
-                    (accessible - a.installed * (1. - e.depreciation) - a.pending).max(0.) * p.cost,
-                );
+                a.ask = a
+                    .ask
+                    .min((accessible - a.installed - a.pending).max(0.) * p.cost);
                 bids += a.ask;
             }
             a.skill_gap = a.delivered * (1. - skills);
@@ -382,7 +551,14 @@ impl Capital {
                         delivered: a.delivered,
                         generic_repeat: a.generic_repeat,
                         capacity: a.installed > 0.
-                            && year >= p.opens
+                            && year
+                                >= p.opens
+                                    .saturating_sub(if c.qualified {
+                                        d.design.build.lead
+                                    } else {
+                                        0
+                                    })
+                                    .max(2029)
                             && skills > 0.
                             && network > 0.
                             && c.capacity_ratio > 0.,
@@ -481,11 +657,12 @@ impl Capital {
         let t = c.t;
         let year = 2027 + t as u32;
         for (i, p) in d.lines.iter().enumerate() {
-            let a = &self.lines.assets[i];
+            let a = &mut self.lines.assets[i];
             let investment = a.ask;
             let collected = a.paid;
             let bill = a.delivered * p.inputs * e.imported_price;
             let made = bill * q.made_fraction[p.service as usize];
+            a.sourced = if bill > 0. { made / bill } else { 0. };
             let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
             let operating = collected - bill - a.fees;
             let upkeep = 0.05 * p.cost * a.installed;
@@ -509,6 +686,23 @@ impl Capital {
             );
             if DETAIL {
                 let line = Line {
+                    contested_bn: a.tender.contested,
+                    reached_bn: a.tender.reached,
+                    bids_bn: a.tender.bids,
+                    won_bn: a.tender.won,
+                    relative_cost: a.tender.relative,
+                    channels: a.tender.channels,
+                    service: a.tender.service,
+                    terms: a.tender.terms,
+                    quote_fixed: a.tender.quote.fixed,
+                    quote_external: a.tender.quote.external,
+                    quote_freight: a.tender.quote.freight,
+                    quote_water: a.tender.quote.water,
+                    quote_power: a.tender.quote.power,
+                    quote_saving: a.tender.quote.saving,
+                    quote_rival: a.tender.quote.rival,
+                    commissioning_ratio: a.ratio,
+                    prospective_bn: a.prospective,
                     capital_bid_bn: a.ask,
                     owner_accrual_bn: margin - after_claims,
                     pathway: c.choice.pathway,
@@ -562,7 +756,11 @@ impl Capital {
             .close::<DETAIL>(d, e, year, &mut self.sites, ledger);
         self.outreach.close::<DETAIL>(&d.markets, e, year, ledger);
         if t + 1 < YEARS {
-            self.local_orders[t + 1] = (q.local_cost - q.processors).max(0.) / d.design.build.ratio;
+            // Dedicated processors are part of national plant. They enter
+            // the qualified supplier stock separately, never a second
+            // investment invoice. Forward orders have no capacity yet.
+            self.local_orders[t + 1] =
+                (q.local_cost - q.forward_tools).max(0.) / d.design.build.ratio;
         }
 
         self.purchased = self.purchased * (1. - e.depreciation) + q.total();

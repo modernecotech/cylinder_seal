@@ -290,7 +290,13 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                 )
                 && m.idle_m >= -1e-6
                 && m.ordinary_filled_m <= m.ordinary_orders_m + 1e-6
-                && eq(m.ordinary_filled_m, m.wallet_local_m + m.wallet_imported_m)
+                && eq(
+                    m.ordinary_filled_m,
+                    m.wallet_local_m + m.wallet_imported_m + m.food_rebate_m
+                )
+                && m.automated_m <= m.food_orders_m.min(m.food_capacity_m) + 1e-6
+                && eq(m.food_cost_gain_m, m.automated_m * 0.10)
+                && eq(m.food_rebate_m, m.food_cost_gain_m * 0.75)
                 && eq(m.opening_wallet_m, wallet)
                 && eq(wallet + m.household_cash_change_m, m.savings_m)
                 && m.savings_draw_m <= wallet + 1e-7

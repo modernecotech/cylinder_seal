@@ -191,8 +191,12 @@ impl Sites {
         let network_paid = pay(shared, if shared > 0. { civil / shared } else { 0. });
         let housing = self.finishing + self.assets[repair].ask + self.assets[home].ask;
         let free = (b.budget - housing - network_paid).max(0.);
-        y.retrofit_bn = b.upgrade.min(free);
-        let room = (free - y.retrofit_bn).max(0.);
+        // Food automation has first call on the remaining technology
+        // allocation. Its equipment cannot also pay for plant retrofits.
+        let tools_left = b.upgrade.min(free);
+        y.food_tools_bn = y.food_tools_bn.min(tools_left);
+        y.retrofit_bn = y.retrofit_bn.min(tools_left - y.food_tools_bn);
+        let room = (free - y.retrofit_bn - y.food_tools_bn).max(0.);
         let exports = b.export.min(room * e.export_share);
         let local = room - exports;
         y.tooling_bn = local * tools;
@@ -222,7 +226,7 @@ impl Sites {
         y.housing_gap = (d.pop[t].total / size(d, e, t) - self.adequate).max(0.);
         Award {
             exports,
-            domestic: (b.budget - paid - exports - y.retrofit_bn).max(0.),
+            domestic: (b.budget - paid - exports - y.retrofit_bn - y.food_tools_bn).max(0.),
             civil: civil_paid,
             expansion: if b.export > 0. {
                 exports / b.export

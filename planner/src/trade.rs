@@ -10,6 +10,24 @@ use serde::Serialize;
 
 #[derive(Default, Serialize)]
 pub struct ProductAccount {
+    pub contested_bn: f64,
+    pub reached_bn: f64,
+    pub bids_bn: f64,
+    pub won_bn: f64,
+    pub relative_cost: f64,
+    pub channels: f64,
+    pub service: f64,
+    pub terms: f64,
+    pub quote_fixed: f64,
+    pub quote_external: f64,
+    pub quote_freight: f64,
+    pub quote_water: f64,
+    pub quote_power: f64,
+    pub quote_saving: f64,
+    pub quote_rival: f64,
+    pub commissioning_ratio: Option<f64>,
+    pub prospective_bn: f64,
+
     pub year: u32,
     pub product: String,
     pub package: &'static str,
@@ -80,6 +98,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
     }
     let width = names.len();
     let mut stock = vec![0.; d.lines.len()];
+    let mut wear = 0.;
     let mut queue = vec![vec![0.; d.lines.len()]; b.years.len()];
     let empty = |year| {
         names
@@ -102,7 +121,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
         for (i, (l, p)) in lines.iter().zip(&d.lines).enumerate() {
             let r = &mut rows[parent[i]];
             let ready = queue[t][i];
-            stock[i] = stock[i] * (1. - e.depreciation) + ready;
+            stock[i] = stock[i] * (1. - wear) + ready;
             ensure!(
                 l.product == p.name && l.year == year && eq(stock[i], l.capacity_bn),
                 "unfunded production {} {year}",
@@ -110,6 +129,42 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             );
             if let Some(due) = queue.get_mut(t + p.lag) {
                 due[i] += l.investment_bn / p.cost;
+            }
+            if r.product == p.name {
+                r.contested_bn = l.contested_bn;
+                r.reached_bn = l.reached_bn;
+                r.bids_bn = l.bids_bn;
+                r.won_bn = l.won_bn;
+                r.relative_cost = l.relative_cost;
+                r.channels = l.channels;
+                r.service = l.service;
+                r.terms = l.terms;
+                r.quote_fixed = l.quote_fixed;
+                r.quote_external = l.quote_external;
+                r.quote_freight = l.quote_freight;
+                r.quote_water = l.quote_water;
+                r.quote_power = l.quote_power;
+                r.quote_saving = l.quote_saving;
+                r.quote_rival = l.quote_rival;
+                r.commissioning_ratio = l.commissioning_ratio;
+                r.prospective_bn = l.prospective_bn;
+            }
+            if matches!(p.source, Source::Route { .. }) {
+                r.due_year = Some(year + p.lag as u32);
+                r.contested_bn += l.contested_bn;
+                r.reached_bn += l.reached_bn;
+                r.bids_bn += l.bids_bn;
+                r.won_bn += l.won_bn;
+                r.prospective_bn += l.prospective_bn;
+                r.commissioning_ratio = l.commissioning_ratio;
+                r.relative_cost = l.relative_cost;
+                r.quote_fixed = l.quote_fixed;
+                r.quote_external = l.quote_external;
+                r.quote_freight = l.quote_freight;
+                r.quote_power = l.quote_power;
+                r.quote_water = l.quote_water;
+                r.quote_saving = l.quote_saving;
+                r.quote_rival = l.quote_rival;
             }
             r.capacity_bn += l.capacity_bn;
             r.commissioned_bn += ready;
@@ -146,6 +201,11 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             r.levy_provision_bn += e.export_tax * (operating - upkeep).max(0.);
             r.owner_accrual_bn += l.owner_accrual_bn;
         }
+        wear = if y.upkeep_bn > 0. {
+            0.05 * (1. - (y.renewal_paid_bn / y.upkeep_bn).min(1.))
+        } else {
+            0.
+        };
         for s in b.buyer_orders.iter().filter(|s| s.year == year) {
             let ix = names
                 .iter()

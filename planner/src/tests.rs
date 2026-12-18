@@ -1343,7 +1343,27 @@ fn non_crude_exchange_funds_only_existing_payroll_once() {
         assert!((amount("private earnings", "IQD") - m.private_earnings_m).abs() < 1e-7);
         assert!(sold <= m.private_earnings_m + 1e-7 && sold <= f.seller_net_fx_m + 1e-7);
     }
-    assert!(b.foreign.iter().any(|f| f.seller_other_fx_m > 0.));
+    // The national reference can use all net receipts for payroll. Test
+    // the unconverted balance in a full-country run with no initial jobs.
+    for f in &b.foreign {
+        assert!(
+            (f.seller_other_fx_m + f.export_payroll_exchange_m - f.seller_net_fx_m.max(0.)).abs()
+                < 1e-7
+        );
+    }
+    let (_, idle) = edited(|e| {
+        e.opening_fte_m = Some(0.);
+        e.care_take_up = 0.;
+    })
+    .replay(REFERENCE)
+    .unwrap();
+    let f = &idle.foreign[0];
+    assert_eq!(idle.work[0].private_paid_fte, 0.);
+    assert_eq!(idle.months[0].private_earnings_m, 0.);
+    assert!(idle.months[0].current_issue_m > 0.);
+    assert!(f.seller_other_fx_m > 0.);
+    assert_eq!(f.export_payroll_exchange_m, 0.);
+    assert_eq!(f.seller_other_fx_m, f.seller_net_fx_m);
     b.foreign[0].export_payroll_iqd_m += 1.;
     assert!(crate::settlement::audit(&b).is_err());
 }
@@ -1953,4 +1973,79 @@ fn programme_flows_and_closing_stocks_reconcile_separately() {
     }
     assert!((book.programme_annual[0].water - 48750.03433164834).abs() < 1e-6);
     assert!((book.programme_annual[0].guarantee_iqd - 226248.64870759076).abs() < 1e-6);
+}
+
+#[test]
+fn modernisation_changes_work_through_paid_plant_and_not_the_dividend_rule() {
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    // Independently recorded reference amounts in 2024 USD bn and USD m.
+    assert!((b.years[2].retrofit_bn - 10.138390596123914).abs() < 1e-8);
+    assert!((b.benefits[36].paid_m - 1672.715740929356).abs() < 1e-6);
+    assert!((b.work[36].released_fte - 1035347.5921423826).abs() < 1e-3);
+    assert!(b.months[0].care_requested_gwh > b.months[0].care_grid_gwh);
+    assert!((b.power_stations[2].requested_mw - 30630.868249730585).abs() < 1e-4);
+    assert!((b.years[2].tooling_bn - 6.403673262420337).abs() < 1e-7);
+    assert!((b.years[2].programmes_bn - 25.6676).abs() < 0.0001);
+}
+
+#[test]
+fn processing_equipment_retires_and_only_accepted_food_orders_earn_a_rebate() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    assert!(b.years.iter().any(|y| y.food_rebate_bn > 0.));
+    for (i, y) in b.years.iter().enumerate() {
+        let stock = b.years[i.saturating_sub(10)..i]
+            .iter()
+            .map(|r| r.food_tools_bn)
+            .sum::<f64>();
+        let mut saving = 0.;
+        for m in &b.months[i * 12..(i + 1) * 12] {
+            assert!((m.food_capacity_m - 2. * stock * 1000. / 12.).abs() < 1e-7);
+            assert!(m.automated_m <= m.food_orders_m + 1e-8);
+            assert!((m.food_rebate_m - 0.075 * m.automated_m).abs() < 1e-8);
+            assert!(
+                (m.ordinary_filled_m - m.food_rebate_m - m.wallet_imported_m - m.wallet_local_m)
+                    .abs()
+                    < 1e-7
+            );
+            saving += m.food_rebate_m;
+        }
+        let relief = b
+            .households
+            .iter()
+            .filter(|h| h.year == y.year)
+            .map(|h| h.rebate_m)
+            .sum::<f64>();
+        assert!((saving - relief).abs() < 1e-6);
+        assert!((saving - b.programme_annual[i].food_rebate_m).abs() < 1e-6);
+    }
+    assert_eq!(b.years.last().unwrap().food_tools_bn, 0.);
+}
+
+#[test]
+fn foreign_order_funnel_distinguishes_sales_from_competitive_commissioning_bids() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let rows = b
+        .trade
+        .iter()
+        .filter(|r| r.year == 2029)
+        .collect::<Vec<_>>();
+    assert!(rows.iter().any(|r|r.prospective_bn>0. && r.commissioning_ratio.is_some_and(|ratio|ratio>1.)));
+    let funded = rows
+        .iter()
+        .filter(|r| r.investment_bn > 1e-8)
+        .collect::<Vec<_>>();
+    assert_eq!(funded.len(), 1);
+    assert_eq!(funded[0].product, "Logistics & distribution");
+    assert!((funded[0].investment_bn - 0.330007913168021).abs() < 1e-8);
+    for r in &b.trade {
+        assert!(
+            r.won_bn <= r.bids_bn + 1e-8
+                && r.bids_bn <= r.reached_bn + 1e-8
+                && r.reached_bn <= r.contested_bn + 1e-8
+        );
+        if r.commissioning_ratio.is_some_and(|ratio| ratio > 1.) {
+            assert_eq!(r.investment_bn, 0.);
+        }
+    }
 }

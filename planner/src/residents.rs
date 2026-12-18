@@ -697,7 +697,10 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
                     share.common_iqd,
                     share.common_m * m.rate * 1e6 / share.people
                 )
-                && eq(share.ordinary_spent_m, m.ordinary_filled_m * m.retail_price)
+                && eq(
+                    share.ordinary_spent_m,
+                    (m.ordinary_filled_m - m.food_rebate_m) * m.retail_price
+                )
                 && eq(
                     share.opening_wallet_m + share.other_income_m - share.ordinary_spent_m,
                     share.closing_wallet_m
