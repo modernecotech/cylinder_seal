@@ -30,8 +30,7 @@ jobs:
           cargo test --locked --release
       - name: Recreate the national package and verify every contract path
         run: |
-          python3 -B prepare.py target/source --jobs 2
-          target/release/cylinder-plan pack target/source target/rebuilt
+          target/release/cylinder-plan pack ../national target/rebuilt
           diff -qr iraq target/rebuilt
       - name: Exercise portable search and replay outside the source directory
         run: |

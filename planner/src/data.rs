@@ -29,9 +29,11 @@ pub const TABLES: &[&str] = &[
     "workshops",
     "corridors",
     "ventures",
-    "annual",
-    "monthly",
-    "production",
+    "demography",
+    "sites",
+    "offers",
+    "supplier_bids",
+    "essentials",
     "relationships",
 ];
 pub fn writer(file: &Path, schema: Arc<Schema>) -> Result<ArrowWriter<File>> {
@@ -44,7 +46,7 @@ pub fn writer(file: &Path, schema: Arc<Schema>) -> Result<ArrowWriter<File>> {
         Some(properties),
     )?)
 }
-fn convert(bytes: &[u8], file: &Path) -> Result<()> {
+pub fn convert(bytes: &[u8], file: &Path) -> Result<()> {
     let (schema, n) = Format::default()
         .with_header(true)
         .infer_schema(bytes, None)?;
@@ -70,20 +72,111 @@ pub fn records<T: Serialize>(rows: &[T]) -> Result<Vec<u8>> {
     Ok(buf.into_inner()?)
 }
 
+// Read only primary national inputs. Economic results never enter this package.
+fn areas(src: &Path) -> Result<Vec<u8>> {
+    let mut w = csv::Writer::from_writer(Vec::new());
+    let mut places = csv::Reader::from_path(src.join("atlas/places.csv"))?;
+    let index = |name: &str, field: &str| -> Result<BTreeMap<String, String>> {
+        let mut rows = csv::Reader::from_path(src.join(name))?;
+        let i = rows
+            .headers()?
+            .iter()
+            .position(|v| v == field)
+            .context("missing area indicator")?;
+        let mut m = BTreeMap::new();
+        for row in rows.records() {
+            let row = row?;
+            ensure!(
+                m.insert(row[0].to_string(), row[i].to_string()).is_none(),
+                "duplicate area"
+            );
+        }
+        Ok(m)
+    };
+    let people = index("inputs/governorates.csv", "residents")?;
+    let solar = index("atlas/solar.csv", "ANN")?;
+    let mut header = places.headers()?.clone();
+    header.extend(["residents", "solar"]);
+    w.write_record(&header)?;
+    for row in places.records() {
+        let mut row = row?;
+        row.push_field(people.get(&row[0]).context("no census weight")?);
+        row.push_field(solar.get(&row[0]).context("no solar observation")?);
+        w.write_record(&row)?;
+    }
+    Ok(w.into_inner()?)
+}
+fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
+    let v: serde_json::Value = serde_json::from_slice(bytes)?;
+    let list = if let Some(name) = field {
+        v.pointer(name).context("missing data array")?
+    } else {
+        &v
+    };
+    let items = list.as_array().context("expected data array")?;
+    let mut w = csv::Writer::from_writer(Vec::new());
+    let mut keys = std::collections::BTreeSet::new();
+    for item in items {
+        keys.extend(item.as_object().context("expected record")?.keys());
+    }
+    w.write_record(&keys)?;
+    for item in items {
+        w.write_record(keys.iter().map(|k| match &item[*k] {
+            serde_json::Value::Null => String::new(),
+            serde_json::Value::String(v) => v.clone(),
+            other => other.to_string(),
+        }))?;
+    }
+    Ok(w.into_inner()?)
+}
+const SETTINGS: [&str; 4] = [
+    "design.json",
+    "development.json",
+    "visitor_economy.json",
+    "crossroads.json",
+];
 pub fn pack(src: &Path, root: &Path) -> Result<()> {
+    let inputs = src.join("iraq/life/data");
     fs::create_dir(root).context("Use a new directory for a national package")?;
     for &name in TABLES {
-        let bytes = if name == "relationships" {
-            records(&crate::graph::relationships(root)?)?
-        } else {
-            fs::read(src.join(format!("{name}.csv")))?
+        let bytes = match name {
+            "relationships" => records(&crate::graph::relationships(root)?)?,
+            "areas" => areas(src)?,
+            "corridors" => json_rows(
+                &fs::read(inputs.join("crossroads.json"))?,
+                Some("/service/lanes"),
+            )?,
+            "sites" | "offers" | "essentials" => {
+                let file = match name {
+                    "sites" => "construction.json",
+                    "offers" => "products.json",
+                    _ => "necessities.json",
+                };
+                json_rows(&fs::read(inputs.join(file))?, None)?
+            }
+            _ => {
+                let file = match name {
+                    "products" => "branches",
+                    "resources" => "Iraq_Resource_Atlas",
+                    "sectors" => "industries",
+                    "workshops" => "transit_work",
+                    "ventures" => "makers",
+                    "demography" => "iraq_schooling_population",
+                    "supplier_bids" => "local_value",
+                    _ => anyhow::bail!("unknown input"),
+                };
+                fs::read(inputs.join(format!("{file}.csv")))?
+            }
         };
         convert(&bytes, &root.join(format!("{name}.parquet")))
             .with_context(|| format!("packing {name}"))?;
     }
-    fs::copy(
-        src.join("boundaries.geojson"),
+    for name in SETTINGS {
+        fs::copy(inputs.join(name), root.join(name))?;
+    }
+    fs::write(
         root.join("boundaries.geojson"),
+        include_bytes!("../iraq/boundaries.geojson"),
     )?;
     let areas = load(root, "areas")?;
     crate::places::layer(&root.join("centres.geoparquet"), &areas, None)?;
@@ -98,6 +191,7 @@ fn digests(root: &Path) -> Result<BTreeMap<String, String>> {
     TABLES
         .iter()
         .map(|t| format!("{t}.parquet"))
+        .chain(SETTINGS.map(String::from))
         .chain([
             "boundaries.geojson".to_string(),
             "centres.geoparquet".to_string(),
@@ -146,8 +240,50 @@ pub fn load<T: DeserializeOwned>(root: &Path, name: &str) -> Result<Vec<T>> {
     Ok(rows)
 }
 
-pub fn query(root: &Path, results: Option<&Path>, sql: &str, mut out: impl Write) -> Result<()> {
-    verify(root)?;
+// Provide the original SQL interface, materialising projections on demand
+// from the same solver used by the desktop and the exhaustive search.
+fn projections(ctx: &SessionContext, country: &crate::engine::Country) -> Result<()> {
+    use crate::engine::{PATHS, REFERENCE};
+    let mut annual = Vec::new();
+    let mut monthly = Vec::new();
+    let mut production = Vec::new();
+    for i in 0..PATHS as u32 {
+        let (_, mut book) = country.replay(REFERENCE - 31 + i)?;
+        annual.append(&mut book.years);
+        monthly.append(&mut book.months);
+        production.append(&mut book.lines);
+    }
+    for (name, bytes) in [
+        ("annual", records(&annual)?),
+        ("monthly", records(&monthly)?),
+        ("production", records(&production)?),
+    ] {
+        let (schema, _) = Format::default()
+            .with_header(true)
+            .infer_schema(bytes.as_slice(), None)?;
+        let schema = Arc::new(schema);
+        let batches = ReaderBuilder::new(schema.clone())
+            .with_header(true)
+            .with_batch_size(8192)
+            .build(bytes.as_slice())?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        ctx.register_table(
+            name,
+            Arc::new(datafusion::datasource::MemTable::try_new(
+                schema,
+                vec![batches],
+            )?),
+        )?;
+    }
+    Ok(())
+}
+pub fn query(
+    country: &crate::engine::Country,
+    results: Option<&Path>,
+    sql: &str,
+    mut out: impl Write,
+) -> Result<()> {
+    let root = &country.root;
     tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?
@@ -161,8 +297,12 @@ pub fn query(root: &Path, results: Option<&Path>, sql: &str, mut out: impl Write
                 )
                 .await?;
             }
+            projections(&ctx, country)?;
             if let Some(s) = results {
-                crate::search::check_source(root, s)?;
+                ensure!(
+                    crate::search::check_source(root, s)?.grid == country.grid,
+                    "use the results grid with --grid"
+                );
                 ctx.register_parquet(
                     "scenarios",
                     s.join("scenarios.parquet").to_str().context("path")?,

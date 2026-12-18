@@ -79,6 +79,10 @@ fn block(scores: &[Score], grid: &Grid) -> Result<RecordBatch> {
         household_bn,
         net_fx_bn,
         min_fx_bn,
+        peak_arrears_bn,
+        deferred_capital_bn,
+        exports_bn,
+        closing_debt_bn,
         health_years_m,
         completed_m,
         logistics_bn,
@@ -123,6 +127,10 @@ impl Robust {
             self.weakest_case = s.id;
         }
         self.mean_hdi += s.hdi / STRESSES as f64;
+        self.wider_gaps = self.wider_gaps.max(s.wider);
+        self.household_bn = self.household_bn.min(s.household_bn);
+        self.min_fx_bn = self.min_fx_bn.min(s.min_fx_bn);
+        self.net_fx_bn = self.net_fx_bn.min(s.net_fx_bn);
         self.pass &= s.feasible();
     }
     fn dominates(&self, b: &Self) -> bool {
@@ -174,6 +182,10 @@ fn frontier(rows: &[Robust]) -> Vec<Robust> {
 
 pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Vec<Robust>> {
     fs::create_dir(out).context("Choose a fresh output directory")?;
+    fs::write(
+        out.join("grid.json"),
+        serde_json::to_vec_pretty(&country.grid)?,
+    )?;
     let mut writer = None;
     let mut all: Vec<Robust> = Vec::new();
     let mut feasible = 0;
@@ -182,7 +194,7 @@ pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Ve
         let scores = (offset..offset + POLICIES)
             .into_par_iter()
             .with_min_len(128)
-            .map(|id| country.evaluate(id, |_| {}))
+            .map(|id| country.evaluate(id))
             .collect::<Vec<_>>();
         let batch = block(&scores, &country.grid)?;
         if writer.is_none() {
@@ -194,7 +206,10 @@ pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Ve
         writer.as_mut().unwrap().write(&batch)?;
         for (index, s) in scores.into_iter().enumerate() {
             ensure!(
-                s.hdi.is_finite()
+                s.household_bn.is_finite()
+                    && s.peak_arrears_bn.is_finite()
+                    && s.exports_bn.is_finite()
+                    && s.hdi.is_finite()
                     && s.min_fx_bn.is_finite()
                     && s.net_fx_bn.is_finite()
                     && s.logistics_bn.is_finite(),
@@ -230,20 +245,25 @@ pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Ve
 pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     ensure!(id < COUNT, "scenario id must be below {COUNT}");
     fs::create_dir(out).context("Choose a fresh output directory")?;
-    let mut rows = Vec::new();
-    let s = country.evaluate(id, |r| rows.push(r));
+    fs::write(
+        out.join("grid.json"),
+        serde_json::to_vec_pretty(&country.grid)?,
+    )?;
+    let (s, path) = country.replay(id)?;
     let c = country.choice(id);
-    let path = &country.paths[c.pathway as usize];
-    let credit = &path.funding[c.credit];
+    let credit = &path.funding;
     let end = path.years.last().unwrap();
-    fs::write(out.join("services.csv"), data::records(&rows)?)?;
-    fs::write(out.join("economic_path.csv"), data::records(&path.years)?)?;
-    let production = data::load::<crate::engine::Line>(&country.root, "production")?
-        .into_iter()
-        .filter(|r| r.pathway == c.pathway)
-        .collect::<Vec<_>>();
-    fs::write(out.join("production.csv"), data::records(&production)?)?;
-    fs::write(out.join("settlement.csv"), data::records(&credit.months)?)?;
+    for (label, bytes) in [
+        ("services", data::records(&path.services)?),
+        ("construction", data::records(&path.works)?),
+        ("economic_path", data::records(&path.years)?),
+        ("production", data::records(&path.lines)?),
+        ("settlement", data::records(&credit.months)?),
+        ("monthly", data::records(&path.months)?),
+    ] {
+        fs::write(out.join(format!("{label}.csv")), &bytes)?;
+        data::convert(&bytes, &out.join(format!("{label}.parquet")))?;
+    }
     fs::write(
         out.join("choice.json"),
         serde_json::to_vec_pretty(&serde_json::json!({
@@ -264,25 +284,23 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         Some((&country.plans[c.hubs], id, end.residents_m, &country.root)),
     )?;
     let status = if s.feasible() {
-        "Clears the basic order and monthly closing FX tests."
+        "Clears the basic order and monthly closing FX and debt service tests."
     } else {
-        "Fails at least one basic order or closing FX test. The requested path cannot be counted as financed."
+        "Fails at least one basic order, debt service or closing FX test. The requested path cannot be counted as financed."
     };
-    let terms = if c.credit == 0 {
-        "The original equipment repayment schedule applies.".to_string()
-    } else {
-        format!(
-            "Each draw amortises over {} years from the next month, with {:.2}% annual interest on the opening balance.",
-            country.grid.contract_years[c.credit - 1],
-            100. * country.grid.annual_interest
-        )
-    };
+    let (term, rate) = crate::economy::terms(country, c);
+    let terms = format!(
+        "Each draw amortises over {term} years from the next month, with {:.2}% annual interest on the opening balance. Peak arrears were ${:.3}bn and capital orders deferred across years totalled ${:.3}bn, including reorders.",
+        rate * 100.,
+        s.peak_arrears_bn,
+        s.deferred_capital_bn
+    );
     let text = format!(
         "# Iraq • plan {id}\n\nNational path {} runs from 2027 to 2050. {status} Physical access and satisfaction remain unknown.\n\n\
         The 2050 population reaches {:.2} million. Annual household purchases reach ${:.0} per resident. The common December order is {:.0} IQD and the separate dividend is {:.0} IQD.\n\n\
         {} coordination centres, {} additional school rotations and the **{}** allocation produce a conditional HDI of {:.5}. There are {} months short of basics and {} with gaps in wider provision.\n\n\
-        {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less outstanding equipment principal are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
-        Service assignments use paid national contracts. Credit tests hold imports and loan draws fixed. Distances use census-area centres. These are planning assumptions. See economic_path.csv for original annual accounts, production.csv for product lines, settlement.csv for monthly cash under the chosen credit terms, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
+        {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less unpaid principal and interest are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
+        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, settlement.csv for monthly cash under the chosen credit terms, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
         c.pathway,
         end.residents_m,
         end.purchases_per_person,

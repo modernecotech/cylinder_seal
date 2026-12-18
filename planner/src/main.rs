@@ -1,9 +1,13 @@
 mod data;
 mod desktop;
+mod economy;
 mod engine;
 mod graph;
+mod inputs;
 mod places;
+mod production;
 mod search;
+mod stress;
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};
 use engine::{Country, Grid};
@@ -15,7 +19,7 @@ struct Args {
     /// Portable package. Defaults to iraq beside the executable or in the current directory.
     #[arg(long, global = true)]
     data: Option<PathBuf>,
-    /// Override service and financing tests using a local JSON grid.
+    /// Override economic, service and financing assumptions using a local JSON grid.
     #[arg(long, global = true)]
     grid: Option<PathBuf>,
     #[command(subcommand)]
@@ -23,7 +27,7 @@ struct Args {
 }
 #[derive(Subcommand)]
 enum Action {
-    /// Convert the authoring files into a portable Parquet package.
+    /// Convert the national source directory into a portable Parquet package.
     Pack { source: PathBuf, output: PathBuf },
     /// Reconcile every path, year, month and service replay.
     Verify,
@@ -35,6 +39,8 @@ enum Action {
         #[arg(long, default_value_t = 3)]
         depth: usize,
     },
+    /// Match economic shocks across all 32 production configurations.
+    Stress { output: PathBuf },
     /// Try all 1,048,576 plans and write the robust alternatives.
     Search { output: PathBuf },
     /// Export year and monthly ledgers, map and report for a scenario.
@@ -71,7 +77,7 @@ fn main() -> Result<()> {
     match args.action.unwrap_or(Action::Desktop { results: None }) {
         Action::Pack { source, output } => {
             data::pack(&source, &output)?;
-            Country::open(&output, grid)?;
+            Country::open(&output, grid)?.verify()?;
             println!("Created {}", output.display());
         }
         Action::Assumptions => println!("{}", serde_json::to_string_pretty(&Grid::default())?),
@@ -93,15 +99,22 @@ fn main() -> Result<()> {
                 );
             }
         }
-        Action::Sql { query, results } => {
-            data::query(&root, results.as_deref(), &query, std::io::stdout().lock())?
-        }
+        Action::Sql { query, results } => data::query(
+            &Country::open(&root, grid)?,
+            results.as_deref(),
+            &query,
+            std::io::stdout().lock(),
+        )?,
         action => {
             let country = Country::open(&root, grid)?;
             match action {
-                Action::Verify => println!(
-                    "Verified 32 national paths, 9,216 months, 768 years and 18 reporting areas"
-                ),
+                Action::Verify => {
+                    country.verify()?;
+                    println!(
+                        "Verified 32 national paths, 9,216 months, 768 years and 18 reporting areas"
+                    )
+                }
+                Action::Stress { output } => stress::run(country, &output)?,
                 Action::Search { output } => {
                     let start = Instant::now();
                     let front = search::sweep(&country, &output, |_| {})?;

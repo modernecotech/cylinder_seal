@@ -1,9 +1,11 @@
-"""Authoring step only. Freeze common, audited economic paths before desktop searches."""
+"""Optional independent research check. Neither engine reads the other engine's results."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import csv
 import json
 from pathlib import Path
+import subprocess
+from io import StringIO
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,11 +75,6 @@ def pathway(index, schedule):
     return annual, monthly, industries
 
 
-def read(path):
-    with path.open() as f:
-        return list(csv.DictReader(f))
-
-
 def write(path, rows):
     with path.open("w") as f:
         out = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
@@ -85,39 +82,34 @@ def write(path, rows):
         out.writerows(rows)
 
 
-def prepare(out, jobs):
+def compare(out, jobs, exe):
     out.mkdir(parents=True, exist_ok=False)
-    data = ROOT/"national/iraq/life/data"
-    areas = read(ROOT/"national/atlas/places.csv")
-    for path, key in [("inputs/governorates.csv", "residents"), ("atlas/solar.csv", "ANN")]:
-        entries = {a["area"]: a[key] for a in read(ROOT/"national"/path)}
-        for row in areas:
-            row["solar" if key == "ANN" else key] = entries[row["id"]]
-    write(out/"areas.csv", areas)
-    for old, new in [("branches","products"), ("Iraq_Resource_Atlas","resources"),
-                     ("industries","sectors"), ("transit_work","workshops"), ("makers","ventures")]:
-        write(out/(new+".csv"), read(data/(old+".csv")))
-    write(out/"corridors.csv", json.loads((data/"crossroads.json").read_text())["service"]["lanes"])
-    (out/"boundaries.geojson").write_bytes((ROOT/"planner/iraq/boundaries.geojson").read_bytes())
     schedule = trade.supplier.trial((trade.supplier.DIRECT, dict(lines=[])))[3]
     with ProcessPoolExecutor(jobs) as pool:
         results = list(pool.map(pathway, range(32), [schedule]*32))
-    # Independent, previously published comparisons for the transit pair.
-    published = read(ROOT/"docs/data/iraq-transit-work-annual.csv")
-    for index, name in ((30, trade.BASE), (31, trade.SHARED)):
-        rows = [r for r in published if r["case"] == name]
-        for base, row in zip(rows, results[index][0], strict=True):
-            for key, field in (("hdi","reference_hdi"),("household_bn","household_bn"),
-                               ("closing_fx_bn","closing_fx_bn"), ("wider_gaps","provision_gaps")):
-                if abs(float(base[key])-row[field]) > 1e-6:
-                    raise ValueError((name, row["year"], key, base[key], row[field]))
-    for i, name in enumerate(("annual", "monthly", "production")):
-        write(out/(name+".csv"), [r for result in results for r in result[i]])
+    native = subprocess.check_output([exe.resolve(), "--data", ROOT / "planner/iraq",
+                                     "sql", "SELECT * FROM annual ORDER BY pathway, year"], text=True)
+    rows = list(csv.DictReader(StringIO(native)))
+    if len(rows) != 768:
+        raise ValueError("incomplete national run")
+    comparison = []
+    for source, simulated in zip((year for case in results for year in case[0]), rows, strict=True):
+        key = {k:int(simulated[k]) for k in ("pathway","year")}
+        if any(source[k] != key[k] for k in key):
+            raise ValueError(key)
+        for field in ("residents_m", "household_bn", "real_gdp_bn", "investment_bn", "exports_bn",
+                      "imports_bn", "closing_fx_bn", "debt_bn", "short_months", "provision_gaps",
+                      "reference_hdi", "dividend_iqd"):
+            a, b = float(source[field]), float(simulated[field])
+            comparison.append(dict(**key, field=field, python_study=a, native=b, difference=b-a))
+    write(out/"comparison.csv", comparison)
+    print(f"Compared {len(rows)} national years. Differences are reported, including large ones.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--exe", type=Path, default=ROOT/"planner/target/release/cylinder-plan")
     args = parser.parse_args()
-    prepare(args.directory, args.jobs)
+    compare(args.directory, args.jobs, args.exe)

@@ -1,0 +1,590 @@
+//! Load and join national evidence once. No forecast or settlement tables here.
+use crate::{data::load, engine::YEARS};
+use anyhow::{Context, Result, ensure};
+use serde::{Deserialize, Serialize};
+use std::{fs, path::Path};
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(default, deny_unknown_fields)]
+pub struct Economy {
+    pub iqd_per_usd: f64,
+    pub initial_reserves_bn: f64,
+    pub oil_fraction: f64,
+    pub oil_exit_year: u32,
+    pub existing_exports_fraction: f64,
+    pub new_orders_factor: f64,
+    pub collections: f64,
+    pub imported_price: f64,
+    pub investment_share: f64,
+    pub export_share: f64,
+    pub equipment_financed: f64,
+    pub essential_shortfall_financed: f64,
+    pub reference_term_years: u32,
+    pub reference_interest: f64,
+    pub capital_import_share: f64,
+    pub domestic_inputs_share: f64,
+    pub basic_monthly_usd: f64,
+    pub resident_orders_fraction: f64,
+    pub savings_rate: f64,
+    pub withdrawal_rate: f64,
+    pub supplier_redemption: f64,
+    pub local_technology_share: f64,
+    pub technology_share: f64,
+    pub robotics_share: f64,
+    pub automation_efficiency: f64,
+    pub specialist_share: f64,
+    pub annual_wage_usd: f64,
+    pub initial_grid_mw: f64,
+    pub usd_per_kw: f64,
+    pub annual_maintenance: f64,
+    pub depreciation: f64,
+    pub resident_fx_sales_bn: f64,
+    pub opening_homes_m: f64,
+    pub people_per_home: f64,
+    pub opening_fte_m: f64,
+    pub care_fte_m: f64,
+    pub grid_load_per_investment: f64,
+    pub base_care_share: f64,
+    pub public_share: f64,
+    pub attainment_share: f64,
+    pub existing_input_share: f64,
+    pub annual_market_growth: f64,
+}
+impl Default for Economy {
+    fn default() -> Self {
+        Self {
+            iqd_per_usd: 1310.,
+            initial_reserves_bn: 40.,
+            oil_fraction: 1.,
+            oil_exit_year: 2050,
+            existing_exports_fraction: 1.,
+            new_orders_factor: 1.,
+            collections: 0.97,
+            imported_price: 1.,
+            investment_share: 0.42,
+            export_share: 0.35,
+            equipment_financed: 0.68,
+            essential_shortfall_financed: 1.,
+            reference_term_years: 12,
+            reference_interest: 0.04,
+            capital_import_share: 0.64,
+            domestic_inputs_share: 0.18,
+            basic_monthly_usd: 185.,
+            resident_orders_fraction: 0.35,
+            savings_rate: 0.18,
+            withdrawal_rate: 0.12,
+            supplier_redemption: 0.5,
+            local_technology_share: 0.8,
+            technology_share: 0.08,
+            robotics_share: 0.7,
+            automation_efficiency: 0.7,
+            specialist_share: 0.04,
+            annual_wage_usd: 9000.,
+            initial_grid_mw: 28000.,
+            usd_per_kw: 1100.,
+            annual_maintenance: 0.03,
+            depreciation: 0.04,
+            resident_fx_sales_bn: 0.,
+            opening_homes_m: 8.1,
+            people_per_home: 5.9,
+            opening_fte_m: 9.74,
+            care_fte_m: 4.7,
+            grid_load_per_investment: 0.35,
+            base_care_share: 0.17,
+            public_share: 0.12,
+            attainment_share: 0.25,
+            existing_input_share: 0.28,
+            annual_market_growth: 0.03,
+        }
+    }
+}
+impl Economy {
+    pub fn validate(&self) -> Result<()> {
+        ensure!(
+            [
+                self.iqd_per_usd,
+                self.imported_price,
+                self.basic_monthly_usd,
+                self.annual_wage_usd,
+                self.initial_grid_mw,
+                self.usd_per_kw,
+                self.people_per_home
+            ]
+            .iter()
+            .all(|x| *x > 0. && x.is_finite())
+                && [
+                    self.initial_reserves_bn,
+                    self.oil_fraction,
+                    self.existing_exports_fraction,
+                    self.new_orders_factor,
+                    self.investment_share,
+                    self.reference_interest,
+                    self.automation_efficiency,
+                    self.resident_fx_sales_bn,
+                    self.opening_fte_m,
+                    self.care_fte_m,
+                    self.grid_load_per_investment,
+                    self.public_share,
+                    self.opening_homes_m
+                ]
+                .iter()
+                .all(|x| *x >= 0. && x.is_finite())
+                && [
+                    self.base_care_share,
+                    self.attainment_share,
+                    self.existing_input_share,
+                    self.collections,
+                    self.equipment_financed,
+                    self.essential_shortfall_financed,
+                    self.export_share,
+                    self.capital_import_share,
+                    self.domestic_inputs_share,
+                    self.resident_orders_fraction,
+                    self.savings_rate,
+                    self.withdrawal_rate,
+                    self.supplier_redemption,
+                    self.local_technology_share,
+                    self.technology_share,
+                    self.robotics_share,
+                    self.specialist_share,
+                    self.annual_maintenance,
+                    self.depreciation
+                ]
+                .iter()
+                .all(|x| (0.0..=1.).contains(x))
+                && self.annual_market_growth >= -1.
+                && self.annual_market_growth.is_finite()
+                && self.reference_term_years > 0
+                && self.reference_term_years.checked_mul(12).is_some(),
+            "invalid economic inputs"
+        );
+        Ok(())
+    }
+}
+macro_rules! record {
+    ($name:ident {$($key:ident : $ty:ty),*}) => {
+        #[derive(Deserialize)]
+        pub struct $name { $(pub $key:$ty),* }
+    };
+}
+record!(Population {
+    year: u32,
+    total: f64,
+    age_5_24: f64,
+    age_20_24: f64,
+    age_25_plus: f64
+});
+record!(Site {
+    id: String,
+    quantity: f64,
+    cost: f64,
+    lag: usize,
+    civil: f64,
+    operations: f64
+});
+record!(Offer{name:String,year:u32,capital:f64,inputs:f64,pool:f64,reach:f64,cost:f64,gain:f64,unit_price:f64,reference_price:Option<f64>,loyalty:f64,factory:bool,eligibility:String,limit:Option<String>});
+record!(Industry {
+    industry: String,
+    network: String,
+    specialists_per_bn: f64,
+    units_per_bn: f64,
+    employed_2021: f64
+});
+record!(Branch {
+    product: String,
+    industry: String
+});
+record!(Workshop {
+    book: String,
+    offer: String,
+    industry: String,
+    fit: f64,
+    fee_usd: f64,
+    alternative_usd: f64,
+    parts_usd: f64,
+    capital_usd: f64,
+    booking_usd: f64,
+    renew: f64
+});
+record!(Lane {
+    book: String,
+    opens: u32,
+    loads: f64,
+    other_cost: f64,
+    hours: f64,
+    hour_value: f64,
+    alternative: f64
+});
+record!(Venture {
+    source: String,
+    offer: String,
+    industry: String,
+    factory: u32,
+    source_units_per_bid: f64,
+    win: f64,
+    units_per_contract: f64,
+    price_usd: f64,
+    rival_usd: f64,
+    capital_usd: f64,
+    parts_usd: f64,
+    renew: f64
+});
+record!(Opening {
+    gdp: f64,
+    oil: f64,
+    x: f64,
+    pop: f64,
+
+    i: f64
+});
+record!(Build {
+    gap: f64,
+    size: f64,
+    retire: f64,
+    ratio: f64
+});
+record!(Design {
+    opening: Opening,
+    build: Build
+});
+record!(Levels {
+    life_years: f64,
+    expected_school_years: f64,
+    mean_school_years: f64
+});
+record!(Development {
+    iraq: Anchor,
+    reference_outcomes: Levels
+});
+record!(Anchor {
+    life_years: f64,
+    expected_school_years: f64,
+    mean_school_years: f64,
+    gni_ppp: f64
+});
+record!(Essential {
+    monthly_units: f64,
+    unit_usd_2024: f64
+});
+record!(Supplier {
+    lot_usd: f64,
+    fee_usd: f64,
+    local_days: f64,
+    covered_days: f64,
+    day_usd: f64
+});
+record!(Service {
+    fee: f64,
+    foreign_cost: f64,
+    capital_per_annual_load: f64,
+    on_time: f64,
+    border_hours: f64,
+    late_hours: f64,
+    growth: f64
+});
+record!(Crossroads { service: Service });
+record!(VisitorPolicy {
+    occupancy: f64,
+    people_per_room: f64,
+    build_years: usize
+});
+type Route = (String, String, String, f64, f64, f64, f64, f64, f64);
+record!(Tourism{policy:VisitorPolicy,routes:Vec<Route>});
+
+pub enum Source {
+    Market {
+        pool: f64,
+        advantage: f64,
+        gain: f64,
+        medical: bool,
+    },
+    Route {
+        share: f64,
+        annual_slots: f64,
+    },
+    Freight {
+        loads: f64,
+    },
+    Workshop {
+        parent: usize,
+        share: f64,
+    },
+    Venture {
+        parent: usize,
+        conversion: f64,
+    },
+    Local {
+        site: usize,
+        conversion: f64,
+    },
+}
+pub struct Product {
+    pub name: String,
+    pub sector: usize,
+    pub opens: u32,
+    pub price: f64,
+    pub cost: f64,
+    pub inputs: f64,
+    pub lag: usize,
+    pub renew: f64,
+    pub service: bool,
+    pub source: Source,
+}
+pub struct Inputs {
+    pub design: Design,
+    pub dev: Development,
+    pub pop: Vec<Population>,
+    pub sites: Vec<Site>,
+    pub industries: Vec<Industry>,
+    pub lines: Vec<Product>,
+    pub network: Vec<usize>,
+    pub freight_growth: f64,
+    pub desk_saving: f64,
+    pub floor_usd: f64,
+}
+impl Inputs {
+    pub fn read(root: &Path) -> Result<Self> {
+        let design: Design = serde_json::from_slice(&fs::read(root.join("design.json"))?)?;
+        let dev: Development = serde_json::from_slice(&fs::read(root.join("development.json"))?)?;
+        let tourism: Tourism =
+            serde_json::from_slice(&fs::read(root.join("visitor_economy.json"))?)?;
+        let service =
+            serde_json::from_slice::<Crossroads>(&fs::read(root.join("crossroads.json"))?)?.service;
+        let pop: Vec<Population> = load(root, "demography")?;
+        ensure!(
+            pop.len() == YEARS + 1
+                && pop
+                    .iter()
+                    .enumerate()
+                    .all(|(i, p)| p.year == 2026 + i as u32
+                        && p.total >= p.age_5_24 + p.age_25_plus
+                        && p.age_5_24 >= p.age_20_24
+                        && p.age_25_plus > 0.),
+            "invalid age structure"
+        );
+        let sites: Vec<Site> = load(root, "sites")?;
+        let industries: Vec<Industry> = load(root, "sectors")?;
+        let site = |id: &str| {
+            sites
+                .iter()
+                .position(|s| s.id == id)
+                .with_context(|| format!("missing site {id}"))
+        };
+        let sector = |name: &str| {
+            industries
+                .iter()
+                .position(|i| i.industry == name)
+                .with_context(|| format!("missing sector {name}"))
+        };
+        for name in [
+            "homes",
+            "repairs",
+            "centres",
+            "clinics",
+            "beds",
+            "schools",
+            "campuses",
+            "sanitation",
+            "transit",
+        ] {
+            let row = &sites[site(name)?];
+            ensure!(
+                row.quantity > 0. || matches!(name, "homes" | "repairs"),
+                "missing site quantity for {name}"
+            );
+        }
+        ensure!(
+            design.opening.gdp > design.opening.oil
+                && design.opening.i > 0.
+                && design.build.ratio > 0.
+                && design.build.size > 0.
+                && (0.0..=100.).contains(&design.build.retire),
+            "invalid national opening assumptions"
+        );
+        let network = industries
+            .iter()
+            .map(|i| site(&i.network))
+            .collect::<Result<Vec<_>>>()?;
+        let branches: Vec<Branch> = load(root, "products")?;
+        let mut lines = Vec::new();
+        let mut travel = None;
+        for o in load::<Offer>(root, "offers")? {
+            let branch = branches
+                .iter()
+                .find(|b| b.product == o.name)
+                .context("missing product sector")?;
+            let industry = sector(&branch.industry)?;
+            let price_ratio = if let Some(base) = o.reference_price {
+                o.unit_price / base
+            } else {
+                1.
+            };
+            let visitors = o.limit.as_deref() == Some("visitors");
+            if visitors {
+                travel = Some((industry, o.pool * o.reach, o.inputs));
+            }
+            // Visitor routes replace the general tourism line. Do not sell the same trip twice.
+            let eligible = matches!(o.eligibility.as_str(), "ordinary" | "access") && !visitors;
+            lines.push(Product {
+                name: o.name,
+                sector: industry,
+                opens: if eligible { o.year } else { u32::MAX },
+                price: o.unit_price,
+                cost: o.capital,
+                inputs: o.inputs,
+                lag: 2,
+                renew: o.loyalty,
+                service: !o.factory,
+                source: Source::Market {
+                    pool: o.pool * o.reach / price_ratio,
+                    advantage: 1. / (o.cost * price_ratio),
+                    gain: o.gain,
+                    medical: o.eligibility == "access" || o.limit.as_deref() == Some("patients"),
+                },
+            });
+        }
+        let (sector_id, travel_pool, inputs) = travel.context("missing tourism line")?;
+        for (name, _, _, weight, nights, spend, room, peak, slots) in tourism.routes {
+            let price = nights * spend;
+            let room_year =
+                365. * tourism.policy.occupancy * tourism.policy.people_per_room / nights;
+            lines.push(Product {
+                name,
+                sector: sector_id,
+                opens: 2028,
+                price,
+                cost: room / room_year / price,
+                inputs,
+                lag: tourism.policy.build_years,
+                renew: 0.36,
+                service: true,
+                source: Source::Route {
+                    share: travel_pool * weight / 100.,
+                    annual_slots: slots / peak * price / 1e9,
+                },
+            });
+        }
+        for l in load::<Lane>(root, "corridors")? {
+            let landed = l.other_cost
+                + service.fee
+                + l.hour_value
+                    * (l.hours
+                        + service.border_hours
+                        + (1. - service.on_time) * service.late_hours);
+            lines.push(Product {
+                name: l.book,
+                sector: sector("Transport and storage")?,
+                opens: l.opens,
+                price: service.fee,
+                cost: service.capital_per_annual_load / service.fee,
+                inputs: service.foreign_cost / service.fee,
+                lag: 1,
+                renew: service.on_time,
+                service: true,
+                source: Source::Freight {
+                    loads: if landed <= l.alternative {
+                        l.loads * service.on_time
+                    } else {
+                        0.
+                    },
+                },
+            });
+        }
+        for w in load::<Workshop>(root, "workshops")? {
+            let parent = lines
+                .iter()
+                .position(|p| p.name == w.book)
+                .context("missing lane")?;
+            let share = if w.fee_usd + w.booking_usd <= w.alternative_usd {
+                w.fit
+            } else {
+                0.
+            };
+            lines.push(Product {
+                name: w.offer,
+                sector: sector(&w.industry)?,
+                opens: lines[parent].opens + 1,
+                price: w.fee_usd,
+                cost: w.capital_usd / w.fee_usd,
+                inputs: w.parts_usd / w.fee_usd,
+                lag: 1,
+                renew: w.renew,
+                service: true,
+                source: Source::Workshop { parent, share },
+            });
+        }
+        for v in load::<Venture>(root, "ventures")? {
+            let conversion = if v.price_usd <= v.rival_usd {
+                v.win * v.units_per_contract / v.source_units_per_bid
+            } else {
+                0.
+            };
+            let source = if let Some(parent) = lines.iter().position(|p| p.name == v.source) {
+                Source::Venture { parent, conversion }
+            } else {
+                let id = match v.source.as_str() {
+                    "solar" => "digital",
+                    "growing" => "food",
+                    "culture" => "site-1",
+                    "training" => "campuses",
+                    "workshops" => "factories",
+                    "ecology" => "habitat",
+                    "depots" => "rail",
+                    _ => anyhow::bail!("unknown source {}", v.source),
+                };
+                Source::Local {
+                    site: site(id)?,
+                    conversion,
+                }
+            };
+            lines.push(Product {
+                name: v.offer,
+                sector: sector(&v.industry)?,
+                opens: 2028,
+                price: v.price_usd,
+                cost: v.capital_usd / v.price_usd,
+                inputs: v.parts_usd / v.price_usd,
+                lag: 1,
+                renew: v.renew,
+                service: v.factory == 0,
+                source,
+            });
+        }
+        ensure!(
+            branches.len() == 60
+                && industries.len() == 15
+                && sites.iter().all(|s| s.lag > 0 && s.cost > 0.)
+                && lines.iter().all(|p| p.lag > 0
+                    && p.cost > 0.
+                    && (0.0..=1.).contains(&p.inputs)
+                    && (0.0..=1.).contains(&p.renew)),
+            "invalid catalogue"
+        );
+        let bids = load::<Supplier>(root, "supplier_bids")?;
+        ensure!(
+            !bids.is_empty() && bids.iter().all(|b| b.lot_usd > 0.),
+            "invalid supplier bids"
+        );
+        let desk_saving = bids
+            .iter()
+            .map(|b| ((b.local_days - b.covered_days) * b.day_usd - b.fee_usd).max(0.) / b.lot_usd)
+            .sum::<f64>()
+            / bids.len() as f64;
+        let floor_usd = load::<Essential>(root, "essentials")?
+            .into_iter()
+            .map(|r| r.monthly_units * r.unit_usd_2024)
+            .sum();
+        Ok(Self {
+            design,
+            dev,
+            pop,
+            sites,
+            industries,
+            lines,
+            network,
+            freight_growth: service.growth,
+            desk_saving,
+            floor_usd,
+        })
+    }
+}

@@ -11,7 +11,7 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**[Explore the offline national planner](planner/README.md)** · Open the map, change investment and service decisions, and inspect household provision and foreign cash through 2050. The Rust desktop application tests 8,192 policies under 128 stresses using 32 whole-country economic paths. All paths cover the basic order, yet every one has at least 131 months of wider gaps. The map and accounts work without a server.
+**[Explore the offline national planner](planner/README.md)** · The Rust desktop application starts from national inputs and settles all 288 months for each of 1,048,576 combinations. Change borrowing, local production and service decisions on the map. The default native case covers the basic order but has 192 months of wider gaps. Removing exports and credit breaks basic coverage in June 2027. [Compare the native results with the separate research studies below](planner/README.md#comparison-with-the-national-research-model).
 
 <!-- begin attainment -->
 

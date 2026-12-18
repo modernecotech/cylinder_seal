@@ -8,6 +8,7 @@ cp -R "$root/iraq" "$root/README.md" "$root/atlas.png" "$root/target/release/cyl
 cd "$dest"
 (cd "$root" && python3 -B notices.py) > THIRD-PARTY-NOTICES.txt
 ./cylinder-plan verify
+./cylinder-plan stress stress-tests
 ./cylinder-plan search comparison
 ./cylinder-plan replay 991423 plans-for-six-centres
 python3 -B "$root/verify_search.py" ./cylinder-plan iraq comparison

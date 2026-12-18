@@ -1,6 +1,5 @@
 //! Native desktop. Geometry is triangulated once. Full-grid writes stay off the UI thread.
 use crate::{
-    data,
     engine::*,
     graph::Network,
     places::HUB_COUNTS,
@@ -203,9 +202,12 @@ struct Job {
 }
 struct Planner {
     country: Arc<Country>,
+    configured: crate::engine::Grid,
+    shock: usize,
+    original: Vec<Robust>,
     map: Vec<Polygon>,
     network: Network,
-    lines: Vec<Line>,
+
     tab: usize,
     id: u32,
     year: usize,
@@ -222,7 +224,7 @@ impl Planner {
     fn open(country: Country, results: Option<PathBuf>) -> Result<Self> {
         let network = Network::open(&country.root)?;
         let map = polygons(&country)?;
-        let lines = data::load(&country.root, "production")?;
+
         let results = if let Some(dir) = results {
             csv::Reader::from_path(dir.join("frontier.csv"))?
                 .deserialize()
@@ -236,10 +238,13 @@ impl Planner {
         );
         let out = country.root.canonicalize()?.with_file_name("plans");
         Ok(Self {
+            configured: country.grid.clone(),
+            shock: 0,
+            original: results.clone(),
             country: Arc::new(country),
             network,
             map,
-            lines,
+
             tab: 0,
             id: REFERENCE,
             year: 23,
@@ -335,6 +340,37 @@ impl Planner {
                 self.id = REFERENCE;
             }
         });
+        ui.add_space(6.);
+        ui.label(RichText::new("ECONOMIC TEST").color(GOLD).size(12.));
+        let mut shock = self.shock;
+        ui.add_enabled_ui(self.job.is_none(), |ui| {
+            ComboBox::from_id_salt("economic_test")
+                .height(420.)
+                .width(ui.available_width())
+                .selected_text(crate::stress::CASES[shock])
+                .show_ui(ui, |ui| {
+                    for (i, name) in crate::stress::CASES.iter().enumerate() {
+                        ui.selectable_value(&mut shock, i, *name);
+                    }
+                });
+        });
+        if shock != self.shock {
+            let grid = crate::stress::change(&self.configured, shock);
+            match Country::open(&self.country.root, grid) {
+                Ok(new) => {
+                    self.country = Arc::new(new);
+                    self.shock = shock;
+                    self.results = if shock == 0 {
+                        self.original.clone()
+                    } else {
+                        Vec::new()
+                    };
+                    self.message.clear();
+                }
+                Err(e) => self.message = e.to_string(),
+            }
+        }
+        ui.add_space(8.);
         for (label, gis) in [("Export this plan", false), ("Open in RustGIS", true)] {
             if ui
                 .add_sized(
@@ -461,7 +497,7 @@ impl Planner {
             });
         });
     }
-    fn capabilities(&mut self, ui: &mut Ui, c: Choice, y: &Year) {
+    fn capabilities(&mut self, ui: &mut Ui, c: Choice, y: &Year, lines: &[Line]) {
         ui.columns(2, |cols| {
             panel().show(&mut cols[0], |ui| {
                 title(ui, "Find a resource, product or skill");
@@ -484,12 +520,13 @@ impl Planner {
             });
             panel().show(&mut cols[1], |ui| {
                 title(ui, &self.node);
-                if let Some(r) = self
-                    .lines
+                if let Some(r) = lines
                     .iter()
                     .find(|r| r.pathway == c.pathway && r.year == y.year && r.product == self.node)
                 {
                     for (k, v) in [
+                        ("Eligible orders", r.eligible_orders_bn),
+                        ("Installed capacity", r.capacity_bn),
                         ("Investment", r.investment_bn),
                         ("Collected exports", r.receipts_bn),
                         ("Repeat sales", r.repeat_bn),
@@ -563,7 +600,7 @@ impl Planner {
                         11,
                         "FX repayment",
                         [
-                            "Original terms".into(),
+                            format!("{} years • base",g.economy.reference_term_years),
                             format!("{} years", g.contract_years[0]),
                             format!("{} years", g.contract_years[1]),
                             format!("{} years", g.contract_years[2]),
@@ -611,7 +648,7 @@ impl Planner {
                 title(ui, format!("{} alternatives on the frontier", self.results.len()));
                 note(
                     ui,
-                    "Select a policy to inspect its weakest HDI case. Wider gaps count months. Net FX deducts closing bridge principal.",
+                    "Select the weakest HDI case. Each other column shows its own worst outcome. Net FX deducts principal and unpaid interest.",
                 );
                 GridTable::new("frontier").striped(true).min_col_width(88.).show(ui, |ui| {
                     for h in ["Policy", "Worst HDI", "Mean HDI", "Wider gaps", "Net FX", "Household use"] {
@@ -730,7 +767,11 @@ fn accounts(
                 ("Service receipts", money(y.service_exports_bn)),
                 ("Visitor trips", format!("{:.2}m", y.visitor_trips_m)),
                 ("Imports", money(y.imports_bn)),
+                ("Borrowed this year", money(y.draw_bn)),
+                ("Principal repaid", money(y.repaid_bn)),
                 ("Closing principal", money(m.debt_m / 1e3)),
+                ("Unpaid debt service", money(m.overdue_m / 1e3)),
+                ("Deferred capital", money(y.deferred_capital_bn)),
                 ("Closing reserves", money(m.closing_fx_m / 1e3)),
                 ("Interest, all years", money(loan.interest_bn)),
             ],
@@ -741,7 +782,7 @@ fn accounts(
                 .iter()
                 .map(|ms| ms[11].closing_fx_m / 1000.)
                 .collect(),
-            "Foreign buyers, collections and repeat orders are assumptions. Alternative repayment schedules hold imports and draws fixed. Negative cash signals a funding gap.",
+            "Foreign buyers, collections and repeat orders are assumptions. Debt service changes available cash. Unfunded orders delay commissioning.",
         ),
         6 => (
             "Common provision and circulation",
@@ -820,7 +861,15 @@ impl eframe::App for Planner {
                 Ok(data) => {
                     match data {
                         Ok(v) => {
+                            if self.shock == 0 {
+                                self.original = v.clone();
+                            }
                             self.results = v;
+                            if self.results.is_empty() {
+                                self.message.push_str(
+                                    " • No policy passed every basic and financing test.",
+                                );
+                            }
                             self.message = self.message.replace("Writing ", "Saved ");
                         }
                         Err(e) => self.message = format!("{e:#}"),
@@ -844,9 +893,11 @@ impl eframe::App for Planner {
         CentralPanel::default().frame(Frame::new().fill(PALE).inner_margin(23)).show(ctx, |ui| {
             let country = self.country.clone();
             let c = country.choice(self.id);
-            let path = &country.paths[c.pathway as usize];
-            let mut rows = Vec::with_capacity(YEARS);
-            let score = country.evaluate(self.id, |r| rows.push(r));
+            let (score,path)=match country.replay(self.id){
+                Ok(ledger)=>ledger,
+                Err(error)=>{ui.colored_label(ORANGE,format!("Ledger failed verification • {error}"));return;}
+            };
+            let rows=&path.services;
             ui.horizontal(|ui| {
                 ui.label(RichText::new(TABS[self.tab]).strong().size(29.));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -865,8 +916,8 @@ impl eframe::App for Planner {
                 )
             } else {
                 format!(
-                    "Funding or provision fails   /   Minimum closing FX ${:.3}bn   /   {} basic shortfalls",
-                    score.min_fx_bn, score.basic
+                    "Funding or provision fails   /   Peak arrears ${:.3}bn   /   {} basic shortfalls",
+                    score.peak_arrears_bn, score.basic
                 )
             };
             ui.colored_label(if score.feasible() { TEAL } else { ORANGE }, caption);
@@ -891,9 +942,9 @@ impl eframe::App for Planner {
                 ui.add_space(6.);
                 match self.tab {
                     0 => self.atlas(ui, c, y),
-                    3 => self.capabilities(ui, c, y),
+                    3 => self.capabilities(ui, c, y,&path.lines),
                     7 => self.decisions(ui, c),
-                    tab => accounts(ui, tab, &mut self.year, &path.years, &rows, &path.funding[c.credit]),
+                    tab => accounts(ui, tab, &mut self.year, &path.years, rows, &path.funding),
                 }
             });
         });

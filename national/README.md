@@ -18,7 +18,7 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 ## Explore the country offline
 
-The [Rust desktop planner](../planner/README.md) uses these national accounts with Arrow, Parquet, local SQL and optional RustGIS maps. It reconciles 32 full paths before testing regional service assignments and equipment repayments. [See the atlas](../planner/atlas.png). The 1,048,576 combinations share those economic paths. Rebuild the inputs with the Python solver when changing production, investment or the underlying rules.
+The [Rust desktop planner](../planner/README.md) builds a separate national projection directly from source inputs. It recalculates production, investment, monthly cash and public services for each of 1,048,576 combinations. Arrow, Parquet, local SQL and optional RustGIS maps work without a server. [See the atlas](../planner/atlas.png) and [compare the two engines](../planner/README.md#comparison-with-the-national-research-model). The Python studies below retain their original assumptions and results.
 
 ## Choose the calculation
 

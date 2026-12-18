@@ -1,5 +1,4 @@
-//! Whole-country replay. Economic choices select complete national paths.
-//! The independent service and credit recurrences have no feedback into modelled invoices.
+//! National accounts, audit, policy choices and service outcomes.
 use crate::{
     data,
     places::{self, Area, Plan},
@@ -22,6 +21,8 @@ pub struct Line {
     pub year: u32,
     pub product: String,
     pub industry: String,
+    pub eligible_orders_bn: f64,
+    pub capacity_bn: f64,
     pub delivered_bn: f64,
     pub receipts_bn: f64,
     pub net_fx_bn: f64,
@@ -31,7 +32,7 @@ pub struct Line {
     pub skills_gap_bn: f64,
     pub network_gap_bn: f64,
 }
-#[derive(Deserialize, Serialize, Debug)]
+#[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Year {
     pub pathway: u32,
     pub year: u32,
@@ -85,11 +86,30 @@ pub struct Year {
     pub supplier_deliveries_bn: f64,
     pub issued_iqd_tn: f64,
     pub retired_iqd_tn: f64,
+    pub public_bn: f64,
+    pub basic_domestic_bn: f64,
+    pub wallet_bn: f64,
+    pub family_bn: f64,
+    pub imports_household_bn: f64,
+    pub imports_operating_bn: f64,
+    pub wages_bn: f64,
+    pub protection_bn: f64,
+    pub distributable_bn: f64,
+    pub dividend_bn: f64,
+    pub savings_bn: f64,
+    pub deferred_capital_bn: f64,
+    pub water_ratio: f64,
+    pub power_ratio: f64,
+    pub grid_mw: f64,
+    pub supplier_capacity_bn: f64,
+    pub automation_stock_bn: f64,
+    pub interest_unpaid_bn: f64,
+    pub overdue_bn: f64,
     #[serde(skip)]
     pub budget_m: f64,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Month {
     pub pathway: u32,
     pub year: u32,
@@ -106,9 +126,17 @@ pub struct Month {
     pub outward_income_m: f64,
     pub reserves_m: f64,
     pub bridge_draw_m: f64,
+    pub essential_draw_m: f64,
+    pub equipment_draw_m: f64,
     pub bridge_principal_m: f64,
     pub bridge_interest_m: f64,
     pub bridge_debt_m: f64,
+    pub overdue_m: f64,
+    pub principal_due_m: f64,
+    pub interest_due_m: f64,
+    pub deferral_m: f64,
+    pub domestic_order_m: f64,
+    pub imported_order_m: f64,
     pub issue_open_m: f64,
     pub issued_m: f64,
     pub retired_m: f64,
@@ -135,7 +163,7 @@ fn check(a: f64, b: f64, period: u32, label: &str) -> Result<()> {
     ensure!((a - b).abs() < 1e-6, "{label} in {period}: {a} vs {b}");
     Ok(())
 }
-fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
+pub fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
     let (mut fx, mut debt, mut issue) = (months[0].opening_fx_m, 0., 0.);
     for (i, y) in years.iter_mut().enumerate() {
         let year = 2027 + i as u32;
@@ -183,6 +211,30 @@ fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
                 ensure!(v >= -1e-6, "negative or invalid flow in {year}");
             }
             check(m.opening_fx_m, fx, year, "reserves brought forward")?;
+            check(
+                m.essential_draw_m + m.equipment_draw_m,
+                m.bridge_draw_m,
+                year,
+                "credit sources",
+            )?;
+            check(
+                m.interest_due_m + m.principal_due_m - m.bridge_principal_m - m.bridge_interest_m,
+                m.overdue_m,
+                year,
+                "overdue debt",
+            )?;
+            check(
+                m.current_issue_m,
+                m.domestic_order_m,
+                year,
+                "domestic backing",
+            )?;
+            check(
+                m.net_financing_m,
+                m.bridge_draw_m - m.bridge_principal_m - m.bridge_interest_m,
+                year,
+                "net financing",
+            )?;
             fx += m.change();
             check(fx, m.reserves_m, year, "monthly FX")?;
             debt += m.bridge_draw_m - m.bridge_principal_m;
@@ -263,6 +315,8 @@ fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct Grid {
+    #[serde(default)]
+    pub economy: crate::inputs::Economy,
     pub contract_years: [u32; 3],
     pub annual_interest: f64,
     pub bid_multipliers: [f64; 4],
@@ -276,6 +330,7 @@ pub struct Grid {
 impl Default for Grid {
     fn default() -> Self {
         Self {
+            economy: Default::default(),
             contract_years: [5, 10, 15],
             annual_interest: 0.04,
             bid_multipliers: [0.8, 1., 1.25, 1.5],
@@ -290,6 +345,7 @@ impl Default for Grid {
 }
 impl Grid {
     pub fn validate(&self) -> Result<()> {
+        self.economy.validate()?;
         ensure!(
             self.contract_years
                 .iter()
@@ -366,59 +422,38 @@ pub struct Cash {
     pub exports_m: f64,
     pub imports_m: f64,
     pub other_net_m: f64,
+    pub overdue_m: f64,
+    pub deferred_capital_m: f64,
     pub base_iqd: f64,
     pub dividend_iqd: f64,
     pub basic: u32,
     pub provision: u32,
 }
-/// Alternative credit is a fixed-import liquidity test. Keep failures visible.
-/// Each draw amortises from the following month. Unexpired principal survives 2050.
-fn financing(months: &[Month], years: Option<u32>, annual_rate: f64) -> Vec<Cash> {
-    let mut cash = months[0].opening_fx_m;
-    let mut balance: f64 = 0.;
-    let mut dues = vec![0.; months.len()];
-    let mut rows = Vec::new();
-    for (i, m) in months.iter().enumerate() {
-        let (principal, interest) = match years {
-            None => (m.bridge_principal_m, m.bridge_interest_m),
-            Some(term) => {
-                let n = term as usize * 12;
-                for due in dues.iter_mut().skip(i + 1).take(n) {
-                    *due += m.bridge_draw_m / n as f64;
-                }
-                (balance.min(dues[i]), balance * annual_rate / 12.)
-            }
-        };
-        let draw = m.bridge_draw_m;
-        let other =
-            m.net_financing_m - m.foreign_returns_m + m.personal_conversion_m + m.outward_income_m
-                - draw
-                + m.bridge_principal_m
-                + m.bridge_interest_m;
-        balance = (balance - principal + draw).max(0.);
-        cash += m.exports_m - m.imports_m + other + draw - principal - interest;
+impl From<&Month> for Cash {
+    fn from(m: &Month) -> Self {
         let tn = m.rate / 1e6;
-        rows.push(Cash {
+        Self {
             year: m.year,
             month: m.month,
-            draw_m: draw,
-            principal_m: principal,
-            interest_m: interest,
-            debt_m: balance,
-            closing_fx_m: cash,
-            issued_iqd_tn: (m.issued_m + m.interim_issue_m) * tn,
+            draw_m: m.bridge_draw_m,
+            principal_m: m.bridge_principal_m,
+            interest_m: m.bridge_interest_m,
+            debt_m: m.bridge_debt_m,
+            closing_fx_m: m.reserves_m,
+            issued_iqd_tn: m.issued_m * tn,
             retired_iqd_tn: m.retired_m * tn,
             outstanding_iqd_tn: m.issue_stock_m * tn,
             exports_m: m.exports_m,
             imports_m: m.imports_m,
-            other_net_m: other,
+            other_net_m: m.personal_conversion_m + m.outward_income_m - m.foreign_returns_m,
             base_iqd: m.base_iqd,
             dividend_iqd: m.dividend_iqd,
             basic: m.basic,
             provision: m.provision,
-        });
+            overdue_m: m.overdue_m,
+            deferred_capital_m: m.deferral_m,
+        }
     }
-    rows
 }
 
 #[derive(Clone, Copy, Default, Serialize, Debug)]
@@ -444,12 +479,12 @@ pub struct Outcome {
     pub housing_gap: f64,
 }
 #[derive(Default)]
-struct History {
+pub struct History {
     stock: f64,
     exposure: f64,
 }
 impl History {
-    fn next(&mut self, y: &Year, c: Choice, overhead: f64, travel: f64) -> Outcome {
+    pub fn next(&mut self, y: &Year, c: Choice, overhead: f64, travel: f64) -> Outcome {
         // Quote complete service years. Mobile teams travel out and back.
         let mut budget = y.budget_m;
         let mut fixed = if budget >= overhead { overhead } else { 0. };
@@ -543,18 +578,29 @@ impl History {
     }
 }
 
+#[derive(Default)]
 pub struct Finance {
     pub months: Vec<Cash>,
-    pub min_fx_bn: f64,
-    pub net_fx_bn: f64,
     pub interest_bn: f64,
 }
-pub struct Pathway {
+#[derive(Serialize)]
+pub struct Works {
+    pub year: u32,
+    pub site: String,
+    pub ordered: f64,
+    pub commission_year: u32,
+    pub available: f64,
+    pub capital_iqd_tn: f64,
+    pub capital_fx_bn: f64,
+}
+#[derive(Default)]
+pub struct Ledger {
+    pub works: Vec<Works>,
     pub years: Vec<Year>,
-    pub funding: Vec<Finance>,
-    pub basic: u32,
-    pub gaps: u32,
-    pub purchases_bn: f64,
+    pub months: Vec<Month>,
+    pub lines: Vec<Line>,
+    pub services: Vec<Outcome>,
+    pub funding: Finance,
 }
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
 pub struct Score {
@@ -565,6 +611,10 @@ pub struct Score {
     pub household_bn: f64,
     pub net_fx_bn: f64,
     pub min_fx_bn: f64,
+    pub peak_arrears_bn: f64,
+    pub deferred_capital_bn: f64,
+    pub exports_bn: f64,
+    pub closing_debt_bn: f64,
     pub health_years_m: f64,
     pub completed_m: f64,
     pub logistics_bn: f64,
@@ -573,14 +623,14 @@ pub struct Score {
 }
 impl Score {
     pub fn feasible(&self) -> bool {
-        self.basic == 0 && self.min_fx_bn >= -1e-9
+        self.basic == 0 && self.min_fx_bn >= -1e-9 && self.peak_arrears_bn <= 1e-9
     }
 }
 pub struct Country {
     pub root: PathBuf,
     pub areas: Vec<Area>,
     pub plans: Vec<Plan>,
-    pub paths: Vec<Pathway>,
+    pub inputs: crate::inputs::Inputs,
     pub grid: Grid,
 }
 impl Country {
@@ -590,95 +640,38 @@ impl Country {
         let areas = data::load(root, "areas")?;
         let plans = places::plans(&areas)?;
         places::boundaries(root, &areas)?;
-        let years: Vec<Year> = data::load(root, "annual")?;
-        let months: Vec<Month> = data::load(root, "monthly")?;
-        ensure!(
-            years.len() == PATHS * YEARS && months.len() == years.len() * 12,
-            "incomplete national history"
-        );
-        let mut paths = Vec::new();
-        let mut rows = years.into_iter();
-        for (index, m) in months.as_chunks::<{ YEARS * 12 }>().0.iter().enumerate() {
-            let mut years = rows.by_ref().take(YEARS).collect::<Vec<_>>();
-            audit(index as u32, &mut years, m)?;
-            // Independent replay at the original prices, with no new coordination expense.
-            let mut state = History::default();
-            let reference = Choice::decode(REFERENCE, &Grid::default());
-            for y in &years {
-                let r = state.next(y, reference, 0., 0.);
-                check(r.assigned_m, y.reference_assigned, y.year, "assignment")?;
-                check(r.life, y.reference_life, y.year, "health")?;
-                check(r.completed_m, y.reference_completed, y.year, "completions")?;
-                check(r.stock_m, y.reference_stock, y.year, "adult stock")?;
-                check(r.hdi, y.reference_hdi, y.year, "HDI")?;
-            }
-            let mut funding = Vec::new();
-            for term in std::iter::once(None).chain(grid.contract_years.map(Some)) {
-                let rows = financing(m, term, grid.annual_interest);
-                let end = rows.last().unwrap();
-                let net = (end.closing_fx_m - end.debt_m) / 1000.;
-                let low = rows
-                    .iter()
-                    .map(|c| c.closing_fx_m / 1000.)
-                    .fold(f64::INFINITY, f64::min);
-                let interest = rows.iter().map(|c| c.interest_m / 1e3).sum();
-                funding.push(Finance {
-                    months: rows,
-                    min_fx_bn: low,
-                    net_fx_bn: net,
-                    interest_bn: interest,
-                });
-            }
-            paths.push(Pathway {
-                basic: years.iter().map(|a| a.short_months).sum(),
-                gaps: years.iter().map(|a| a.provision_gaps).sum(),
-                purchases_bn: years.iter().map(|a| a.household_bn).sum(),
-                years,
-                funding,
-            });
-        }
+        let inputs = crate::inputs::Inputs::read(root)?;
         Ok(Self {
             root: root.to_owned(),
             areas,
             plans,
-            paths,
+            inputs,
             grid,
         })
     }
     pub fn choice(&self, id: u32) -> Choice {
         Choice::decode(id, &self.grid)
     }
-    pub fn evaluate(&self, id: u32, mut save: impl FnMut(Outcome)) -> Score {
-        let c = self.choice(id);
-        let plan = &self.plans[c.hubs];
-        let path = &self.paths[c.pathway as usize];
-        let credit = &path.funding[c.credit];
-        let travel = 2. * plan.mean_km * self.grid.mobile_usd_per_person_km;
-        let overhead = self.grid.hub_overhead_usd_m * places::HUB_COUNTS[c.hubs] as f64;
-        let mut state = History::default();
-        let mut s = Score {
-            id,
-            hdi: 0.,
-            basic: path.basic,
-            wider: path.gaps,
-            household_bn: path.purchases_bn,
-            min_fx_bn: credit.min_fx_bn,
-            net_fx_bn: credit.net_fx_bn,
-            health_years_m: 0.,
-            completed_m: 0.,
-            logistics_bn: 0.,
-            max_km: plan.farthest_km,
-            unassigned_bn: 0.,
-        };
-        for y in &path.years {
-            let r = state.next(y, c, overhead, travel);
-            s.hdi = r.hdi;
-            s.health_years_m += r.health_m;
-            s.completed_m += r.completed_m;
-            s.logistics_bn += r.logistics_m / 1000.;
-            s.unassigned_bn += r.unassigned_m / 1000.;
-            save(r);
+    pub fn evaluate(&self, id: u32) -> Score {
+        crate::economy::settle::<false>(self, id, &mut Ledger::default())
+    }
+    pub fn replay(&self, id: u32) -> Result<(Score, Ledger)> {
+        ensure!(id < COUNT, "invalid case");
+        let mut book = Ledger::default();
+        let score = crate::economy::settle::<true>(self, id, &mut book);
+        audit(id % 32, &mut book.years, &book.months)?;
+        crate::economy::reconcile(self, &book)?;
+        Ok((score, book))
+    }
+    pub fn verify(&self) -> Result<()> {
+        for path in 0..PATHS as u32 {
+            let id = REFERENCE - 31 + path;
+            let (s, _) = self.replay(id)?;
+            ensure!(
+                s == self.evaluate(id),
+                "summary and full ledger differ for {id}"
+            );
         }
-        s
+        Ok(())
     }
 }
