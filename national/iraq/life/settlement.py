@@ -107,6 +107,7 @@ class Policy:
     front_load: dict | None = None
     service_push: dict | None = None
     competition: dict | None = None
+    local_value: dict | None = None
     preopening_priority: float | None = None
     choice_iqd: int = 20000
     imports: str = "transition"
@@ -221,6 +222,10 @@ class Policy:
         sourcing.validate(self.sourcing)
         prosperity.validate(self.prosperity)
         visitors.validate(self.service_push)
+        if self.local_value is not None:
+            from .local_value import validate as validate_value
+            require(self.competition and self.local_technology, "local service needs supplier and technology accounts")
+            validate_value(self.local_value)
         competition.validate(self.competition)
         if self.competition:
             require(self.net_priority and self.sourcing and self.task_profile,
@@ -534,7 +539,11 @@ class Settlement:
             self.production = Production(policy)
             self.contracts = PublicServices()
         self.supplier_sales = 0
+        self.previous_family = 0
         self.competition = competition.Competition(policy.competition) if policy.competition else None
+        if policy.local_value:
+            from .local_value import Desk
+            self.competition.desk = Desk(policy)
         self.shops = None
         if policy.machine_tools:
             from .machine_tools import MachineWorks
@@ -906,6 +915,8 @@ class Settlement:
             self.sourcing.open(trade, flows)
         if self.shops:
             self.shops.open(self)
+        if self.competition and self.competition.desk:
+            self.competition.desk.open(self.competition)
         self.pool.open(trade, flows, self.policy, self.case["dividend_share"])
         self.lines.open(t)
         if self.policy.demand_led:
@@ -1783,6 +1794,8 @@ class Settlement:
             if rule.attainment and rule.attainment["tender"]:
                 from .attainment import tender
                 r["attainment_bid_m"] = tender(self.case["year"], self.people, self.gateway.available, rule.attainment)
+            if "joint_bids_m" in rule.prosperity:
+                r["joint_bid_m"] = rule.prosperity["joint_bids_m"][(self.t-1)*12+month-1]
             local_work, partner_fx, reassigned = prosperity.commission(
                 rule.prosperity,
                 r,
@@ -1813,6 +1826,14 @@ class Settlement:
         if self.sourcing:
             if self.shops:
                 self.shops.start_month(self.production, month - 1)
+            hold = 0
+            if rule.local_value:
+                # Reserve only repeat household business before inviting optional
+                # import replacement. It must still clear against the actual mix.
+                repeat = rule.local_value["repeat"]
+                if repeat == "always" or (repeat == "covered" and self.state["fx"] > r["partnership_floor_m"]):
+                    hold = min(max(0, idle), self.previous_family, self.family_orders / price)
+                r["repeat_hold_m"] = hold
             added = self.sourcing.clear(
                 r,
                 idle,
@@ -1824,7 +1845,7 @@ class Settlement:
                 kit=kit,
                 unfunded=min(wanted, funds) - other - displacement,
                 foreign_cash=available - cleared - foreign - other * kit - partner_fx,
-                pending=pending, renewal=max(0, self.upkeep - other),
+                repeat_hold=hold, pending=pending, renewal=max(0, self.upkeep - other),
                 water=physics["farm_mm3"],
                 service=r.get("service_tool_bid_m", 0),
                 import_machines=bool(rule.technology_progress and rule.technology_progress["procurement"] == "import_all"),
@@ -1860,6 +1881,7 @@ class Settlement:
             caught = self.claims.settle(
                 (self.case["year"], month), "guarantee", 0, r["claim_issue_m"], {}
             )
+            self.previous_family = r["family_issue_m"] / price
             volume = further / price
             idle -= volume
             home += volume

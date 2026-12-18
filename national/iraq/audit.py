@@ -609,6 +609,10 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
             if n("partnership_open")
             else 0
         )
+        if "joint_bids_m" in terms:
+            i = (int(y["year"])-2027)*12+int(m["month"])-1
+            equal("scheduled joint bid", n("joint_bid_m"), terms["joint_bids_m"][i])
+            expected = min(expected, n("joint_bid_m"))
         equal("funded international work", paid - domestic, expected)
         if (
             min(
@@ -3211,6 +3215,11 @@ def verify_competition(years, records, months, policy, shops=None):
 
     rule = policy.competition
     allowed = 1 + rule["allowance_pct"] / 100
+    desk = getattr(policy, "local_value", None)
+    if desk:
+        from .life.local_value import bid, content, envelope
+        bookings = defaultdict(float)
+        prior_family = 0
     specs = {line.name: line for line in LINES}
     if getattr(policy, "machine_tools", None) and not shops:
         raise ValueError("Missing machine tools")
@@ -3231,6 +3240,25 @@ def verify_competition(years, records, months, policy, shops=None):
                         or v["investment_bn"] > v["requested_bn"] + 1e-8):
                     raise ValueError("Uncompetitive export investment")
         coverage = min(1, y["renewal_paid_bn"] / y["upkeep_bn"]) if y["upkeep_bn"] else 1
+        if desk:
+            for m in bills:
+                repeat = desk["repeat"]
+                # Processor proceeds are reconciled later at the year end.
+                opening = m["opening_fx_m"]-m.get("processor_pending_m", 0)
+                protected = repeat == "always" or (
+                    repeat == "covered" and opening > m["partnership_floor_m"])
+                hold = min(m["source_spare_m"], prior_family,
+                           m["family_orders_m"]/m["retail_price"]) if protected else 0
+                equal("repeat order reservation", m["repeat_hold_m"], hold)
+                capital = m["source_extra_capital_m"]*(1-m["machinery_share"])
+                if m["source_saved_m"]+capital+hold > m["source_spare_m"]+1e-6:
+                    raise ValueError("Shared the same capacity twice")
+                prior_family = m["family_issue_m"]/m["retail_price"]
+            left = envelope(y, policy)
+            equal("service contracts available", y["desk_available_bn"], left)
+            equal("service contracts paid", y["desk_paid_bn"], fsum(r["desk_paid_bn"] for r in rows))
+            if y["desk_paid_bn"] > left + 1e-7:
+                raise ValueError("Double use of technology contracts")
         for r in rows:
             line = specs[r["line"]]
             if (r["year"] != y["year"] or r["due_year"] != y["year"] + 1
@@ -3245,8 +3273,28 @@ def verify_competition(years, records, months, policy, shops=None):
             shop = machines.get((y["year"], line.name), {})
             live[line] -= shop.get("retired_bn", 0)
             demand = shop.get("forecast_bn", r["requested_bn"])
+            if desk:
+                site = dict(route=y["site_route"], digital=y["site_digital"])
+                offer = bid(line.name, r["ratio"], rule["rival_price"], site, desk)
+                for k, v in (offer | content(line.name, r["saved_fx_bn"])).items():
+                    equal(k, r[k], v)
+                equal("prior service booking", r["booked_bn"], bookings[line])
+                fee = offer["fee_usd"]/offer["lot_usd"]
+                direct = demand*offer["direct_share"]
+                extra = min(demand*offer["extra_share"], left/fee)
+                demand = direct + extra
+                bookings[line] = min(extra, max(0, live[line]+r["installed_next_bn"]-direct))
+                equal("next service booking", r["next_booked_bn"], bookings[line])
+                equal("service cost", r["desk_paid_bn"], bookings[line]*fee)
+                left = max(0, left-r["desk_paid_bn"])
+                equal("buyer benefit", r["buyer_benefit_bn"],
+                      r["supported_bn"]*offer["extra_benefit_usd"]/offer["lot_usd"])
+                if (not 0 <= r["supported_bn"] <= min(r["filled_bn"], r["called_bn"])+1e-7
+                        or r["called_bn"] > min(r["booked_bn"], r["requested_bn"]*offer["extra_share"])+1e-7
+                        or r["filled_bn"]-r["supported_bn"] > r["requested_bn"]*offer["direct_share"]+1e-7):
+                    raise ValueError("Uncovered service order")
             if (r["filled_bn"] > min(r["requested_bn"], r["open_bn"]) + 1e-7
-                    or r["capital_bn"] > 0 and r["ratio"] > allowed
+                    or not desk and r["capital_bn"] > 0 and r["ratio"] > allowed
                     or r["installed_next_bn"] > max(0, demand - live[line]) + 1e-7
                     or min(r["filled_bn"], r["requested_bn"], r["capital_bn"], r["ratio"]) < 0):
                 raise ValueError("Unfunded or ineligible domestic bid")

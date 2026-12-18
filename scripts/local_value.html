@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What could Iraq add to an order? · Cylinder Seal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133442;--soft:#506775;--line:#d6e0dc;--sea:#00685d;--bg:#f5f5ed}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;margin:auto;padding:24px}
+header{background:#103540;color:#fff;border-top:6px solid #edb14b}
+header>div{padding-block:30px}h1{font:normal clamp(31px,4.5vw,51px)/1.13 Georgia,serif;margin:10px 0}
+h2{font-size:22px;margin:6px 0 10px;line-height:1.25}p{margin:8px 0}
+header p{color:#d8ebe8;max-width:810px;margin-bottom:0}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750;color:var(--sea)}
+header .eyebrow{color:#f9cb77}section{padding:23px;border:1px solid var(--line);border-radius:13px;background:white;min-width:0}
+.top{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:18px;margin-bottom:20px}
+select,input,button{width:100%;min-width:0;font:inherit;color:var(--ink);background:white;border:1px solid #9aadaf;border-radius:6px;padding:9px}
+select{margin-top:6px;font-size:16px;height:46px}
+button{width:auto;padding-inline:18px;cursor:pointer;background:var(--ink);color:white;height:46px}
+label{display:block;min-width:0;font-size:14px;font-weight:550}
+input{font-size:16px;font-weight:450;margin-top:5px}input:invalid{border-color:#b54922}
+.layout{display:grid;grid-template-columns:5fr 7fr;gap:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.fields label:last-child:nth-child(odd){grid-column:1/-1}.fields label{display:flex;flex-direction:column;justify-content:end}
+.note,footer{font-size:14px;color:var(--soft)}
+.note strong{color:var(--ink)}
+.ruler{margin:19px 0}
+.ruler div:first-child,.legend,.stat{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.track{display:flex;border-radius:4px;overflow:hidden;background:#edf1ee;margin-top:6px;height:20px}
+.track i:nth-child(1),.price:before{background:#286785}
+.track i:nth-child(2),.time:before{background:#e5a137}
+.track i:nth-child(3),.fee:before{background:#942f59}
+.legend{justify-content:start;gap:14px;font-size:13px;color:var(--soft)}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.message{background:#e5f3ec;color:#0c594c;border-left:4px solid #158275;padding:12px 15px;margin:16px 0}
+.loss{background:#fff1e4;color:#823717;border-color:#b84e20}
+.stat{padding:10px 0;border-bottom:1px solid var(--line)}
+.stat b{font-size:21px}hr{border:0;border-bottom:1px solid var(--line);margin:21px 0}
+summary{cursor:pointer;color:var(--sea);font-weight:650;margin-top:14px}
+footer{margin:20px 2px}footer p{max-width:100ch}
+@media(max-width:790px){.layout{grid-template-columns:1fr}.top{grid-template-columns:1fr auto;gap:10px}.top label:first-child{grid-column:1/-1}main,header>div{padding:16px}section{padding:16px}.fields{gap:10px}}
+</style>
+<header><div><div class="eyebrow">Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; / &nbsp; Supplier bids</div>
+<h1>What could Iraq add to an order?</h1>
+<p>Compare the cost of getting a working product. Then check whether an Iraqi business can afford to supply it. All starting quotes are assumptions in constant 2024 US dollars.</p></div></header>
+<main>
+<div class="top">
+<label>Product or service<select id="line"></select></label>
+<label>National scenario year<select id="year"></select></label>
+<button id="reset">Reset bid</button>
+</div>
+<div class="layout">
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; The offer</div>
+<h2>Change the terms</h2>
+<p class="note" id="area"></p>
+<div class="fields" id="quotes"></div>
+<details><summary>Paperwork and direct service</summary><div id="time" class="fields"></div></details>
+<hr>
+<div class="eyebrow">02 &nbsp; / &nbsp; The workshop</div>
+<h2>What does it cost to supply?</h2>
+<div id="costs" class="fields"></div>
+<p class="note">Include labour, equipment recovery, financing, overhead and warranty in internal costs. Exclude charges already counted in the shared service. The service provider receives a separate fee.</p>
+</section>
+<section aria-live="polite">
+<div class="eyebrow">03 &nbsp; / &nbsp; The buyer</div>
+<h2>Cost including lost time</h2>
+<div class="legend"><span class="price">Delivered quote</span><span class="time">Buyer time and lost use</span><span class="fee">Service fee</span></div>
+<div id="bars"></div>
+<div class="message" id="choice"></div>
+<div class="stat">Highest competitive Iraqi quote with service <b id="limit"></b></div>
+<p class="note">At this price the shared service just matches the import. A direct Iraqi offer can still cost less. The national comparison reserves service only for orders that would otherwise go abroad.</p>
+<hr>
+<div class="eyebrow">04 &nbsp; / &nbsp; The supplier</div>
+<div class="stat">Direct Iraqi value added <b id="added"></b></div>
+<div class="stat">Remaining after internal costs <b id="margin"></b></div>
+<p id="check" class="message"></p>
+<p class="note" id="national"></p>
+</section>
+</div>
+<footer>
+<p><strong>How to use this test.</strong> Enter comparable quotes for the same quality, quantity and delivery location. Use expected lost days for a stockout, installation or repair. A day of lost use and an hour of paperwork must represent separate losses. The national bid includes the full cost of shared service even when a public contract pays it.</p>
+<p>Starting quotes come from the same joint orders scenario. Parts and purchased inputs begin at assumed shares of the reference invoice. Edits affect this order only. The national ledger keeps constant-price invoice volumes and integrates different time values across all orders. A competitive offer still needs paid capacity, staff, utilities, imported parts and an actual buyer.</p>
+</footer>
+</main>
+<script>
+const data = __DATA__;
+const el=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2});
+const fields={
+  quotes:{foreign:"Imported quote ($)",local:"Iraqi quote ($)",away:"Import lost days",near:"With service, days",day:"Loss per day ($)",fee:"Shared service ($)"},
+  time:{hour:"Cost per hour ($)",abroad:"Import hours",direct:"Direct Iraqi hours",desk:"With service, hours",normal:"Direct lost days"},
+  costs:{parts:"Imported inputs ($)",inputs:"Iraqi inputs ($)",own:"Other internal costs per order ($)"}
+};
+for(const [id,group] of Object.entries(fields)){
+  for(const [key,label] of Object.entries(group)){
+    const holder=document.createElement("label"),input=document.createElement("input");
+    input.type="number";input.min="0";input.step="any";input.id=key;input.required=key!=="own";
+    if(key==="own")input.placeholder="Enter actual costs";
+    input.addEventListener("input",update);
+    holder.append(label,input);el(id).append(holder);
+  }
+}
+for(const key of Object.keys(data))el("line").add(new Option(key,key));
+el("line").value="Precision machine tools";
+for(let i=2050;i>=2027;i--)el("year").add(new Option(i,i));
+function load(){
+  const item=data[el("line").value],s=item.spec;
+  const [local,desk,near,sales]=item.years[el("year").value];
+  const entries={foreign:s.lot_usd,local,away:s.foreign_days,near,day:s.day_usd,fee:s.fee_usd,
+    hour:item.hour,abroad:s.foreign_hours,direct:s.local_hours,desk,normal:s.local_days,
+    parts:item.parts,inputs:item.inputs};
+  for(const [key,v] of Object.entries(entries))el(key).value=+v.toFixed(6);
+  el("own").value="";
+  el("area").textContent="Proposed local supply from "+item.area+". Selecting a line or year reloads the scenario inputs.";
+  el("national").textContent="National scenario before edits · "+el("year").value+" · "+(sales>0?money(sales*1000)+" million in total deliveries for this line.":"No deliveries for this line.");
+  update();
+}
+function notice(id,text,loss=false){
+  el(id).textContent=text;
+  el(id).classList.toggle("loss",loss);
+}
+function update(){
+  const valid=[...document.querySelectorAll("input")].every(n=>n.validity.valid);
+  el("bars").replaceChildren();
+  if(!valid){
+    for(const id of ["margin","added","limit","check"])el(id).textContent="—";
+    notice("choice","Complete the highlighted fields with non-negative amounts.",true);return;
+  }
+  const v=id=>el(id).valueAsNumber;
+  const rows=[
+    ["Import",v("foreign"),v("away")*v("day")+v("abroad")*v("hour"),0],
+    ["Iraqi supply, direct",v("local"),v("normal")*v("day")+v("direct")*v("hour"),0],
+    ["Iraqi supply with service",v("local"),v("near")*v("day")+v("desk")*v("hour"),v("fee")]
+  ];
+  const sums=rows.map(([,a,b,c])=>a+b+c),scale=Math.max(1,...sums);
+  rows.forEach(([label,...values],i)=>{
+    const block=document.createElement("div"),top=document.createElement("div"),total=document.createElement("strong"),track=document.createElement("div");
+    block.className="ruler";track.className="track";total.textContent=money(sums[i]);top.append(label,total);
+    for(const x of values){const bar=document.createElement("i");bar.style.width=100*x/scale+"%";bar.title=money(x);track.append(bar)}
+    block.append(top,track);el("bars").append(block);
+  });
+  const [abroad,direct,shared]=sums,limit=abroad-shared+v("local");
+  if(direct<=abroad)notice("choice","The direct Iraqi bid already competes. Its advantage is "+money(abroad-direct)+".");
+  else if(shared<=abroad)notice("choice","Service brings this order within reach. The saving against importing is "+money(abroad-shared)+".");
+  else notice("choice","Importing costs "+money(Math.min(direct,shared)-abroad)+" less than the best Iraqi option.",true);
+  el("limit").textContent=limit<0?"No feasible price":money(limit);
+  const added=v("local")-v("parts")-v("inputs");
+  el("added").textContent=money(added);
+  if(el("own").value===""){
+    el("margin").textContent="Unknown";
+    notice("check",added>=0?"The workshop has "+money(added)+" to cover its own costs and return. Enter those costs to check viability.":"Purchased inputs already exceed the quote.",added<0);
+  }else{
+    const margin=added-v("own"),min=v("local")-margin,upper=Math.max(limit,abroad-direct+v("local"));
+    el("margin").textContent=money(margin);
+    notice("check",upper>=min?"A competitive Iraqi offer covering costs is possible between "+money(min)+" and "+money(upper)+".":"Costs exceed the best competitive price by "+money(min-upper)+".",margin<0||upper<min);
+  }
+}
+el("line").onchange=el("year").onchange=el("reset").onclick=load;
+load();
+</script>
+</html>

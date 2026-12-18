@@ -90,6 +90,14 @@ These national figures track supply. One person can book many journeys and anoth
 
 **What changes under open trade?** The plan connects farmers, factories, transport operators, universities and creative businesses through infrastructure and specialist training. It reserves the common domestic order before optional spending. Households can use ordinary wallet balances to buy imports at zero duty in this experiment. Local firms compete on delivered price, availability and repair service.
 
+<!-- begin local-value -->
+
+**Make it easy to add value in Iraq.** In a 2050 scenario a factory buying a precision tool could import it for $100,000 or pay $106,951 for an Iraqi one. With one booking, local spares and faster repairs, the Iraqi offer costs **$4,851 less** after counting the fee and lost production. [Test your own costs](docs/iraq-local-value.html).
+
+In a whole-country simulation using assumed bids across 15 supplier lines, shared service raises estimated direct Iraqi value added by $644bn over 2027–2050 with the same international public contracts. Annual purchases per resident still finish $165 lower. [See who benefits and where capacity goes](national/LOCAL_VALUE.md).
+
+<!-- end local-value -->
+
 <!-- begin crossroads -->
 
 **Give shippers a reason to choose Iraq.** Offer one booking across road, rail and sea, a published price and a delivery guarantee. Six proposed routes connect European, Asian and African suppliers with Iraqi operators. Their modelled 2050 net foreign earnings rise from **$138m to $520m** when clearance falls from 48 to eight hours and punctuality rises from 65% to 94%. Iraq earns the service fee. The goods belong to the customer.

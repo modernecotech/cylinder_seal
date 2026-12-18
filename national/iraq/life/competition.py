@@ -89,6 +89,7 @@ class Competition:
         self.shares = {r: r.pct / 100 for r in LINES}
         self.linked = False
         self.shops = None
+        self.desk = None
 
     def allocate(self, mix):
         """Route each order's screened inputs to distinct eligible suppliers.
@@ -143,12 +144,15 @@ class Competition:
         for line in sorted(LINES, key=lambda r: (self.prices[r], r.name)):
             requested = orders[line.order] * self.shares[line] if self.linked else orders[line.order] * line.pct / 100
             self.orders[line] += requested / 1000
-            qty = min(requested, self.stock[line] * 1000 / 12, max(0, allowance))
+            direct, assisted = self.desk.eligible(line, requested) if self.desk else (requested, 0)
+            qty = min(direct + assisted, self.stock[line] * 1000 / 12, max(0, allowance))
             if self.shops and line.order == "machines":
                 qty = self.shops.fill(line, qty)
             if line.water:
                 qty = min(qty, max(0, available) / line.water)
                 available -= qty * line.water
+            if self.desk:
+                self.desk.used[line] += min(assisted, max(0, qty-direct))/1000
             result[line.order] += qty
             self.filled[line] += qty / 1000
             allowance -= qty
@@ -177,6 +181,8 @@ class Competition:
         left = limit
         if self.shops:
             self.shops.prepare(self, y, wear)
+        if self.desk:
+            self.desk.prepare(y)
 
         def rank(line):
             first = self.shops and self.shops.priority(line)
@@ -187,9 +193,14 @@ class Competition:
             cost = self.prices[line]
             machine = self.shops and line.order == "machines"
             target = self.shops.bids[line] if machine else self.orders[line]
+            if self.desk:
+                direct, additional = self.desk.targets(line, target)
+                target = direct + additional
             demand = max(0, target - self.stock[line])
             capacity = 0
-            if cost > 1 + self.rule["allowance_pct"] / 100:
+            if self.desk and not target:
+                decision = "No winning order or service budget"
+            elif not self.desk and cost > 1 + self.rule["allowance_pct"] / 100:
                 decision = "Above allowance"
             elif year >= 2050 and not machine:
                 decision = "Beyond horizon"
@@ -210,7 +221,10 @@ class Competition:
                     self.shops.room = max(0, self.shops.room - capacity)
                 if line.water:
                     capacity = min(capacity, remaining / (1000 * line.water))
-                decision = "Domestic allowance" if cost > 1 else "At or below parity"
+                if self.desk:
+                    decision = "Competitive with support" if self.stock[line]+capacity > direct+1e-10 else "Direct bid"
+                else:
+                    decision = "Domestic allowance" if cost > 1 else "At or below parity"
             paid = capacity * 1.5 * cost
             remaining = max(0, remaining - 1000 * capacity * line.water)
             left = max(0, left - paid)
@@ -224,7 +238,11 @@ class Competition:
                 capital_bn=paid, premium_bn=max(0, paid - 1.5 * capacity),
                 installed_next_bn=capacity, due_year=year + 1,
             ))
+            if self.desk:
+                self.desk.close_line(self.records[-1], line, self.stock[line], direct, additional)
         rows = self.records[-len(LINES):]
+        if self.desk:
+            self.desk.close(y, rows)
         y.update({"site_" + k: v for k, v in self.site.items()})
         y.update(dedicated_bn=fsum(r["capital_bn"] for r in rows),
                  dedicated_premium_bn=fsum(r["premium_bn"] for r in rows),

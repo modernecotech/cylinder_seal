@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What could Iraq add to an order? · Cylinder Seal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133442;--soft:#506775;--line:#d6e0dc;--sea:#00685d;--bg:#f5f5ed}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1120px;margin:auto;padding:24px}
+header{background:#103540;color:#fff;border-top:6px solid #edb14b}
+header>div{padding-block:30px}h1{font:normal clamp(31px,4.5vw,51px)/1.13 Georgia,serif;margin:10px 0}
+h2{font-size:22px;margin:6px 0 10px;line-height:1.25}p{margin:8px 0}
+header p{color:#d8ebe8;max-width:810px;margin-bottom:0}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750;color:var(--sea)}
+header .eyebrow{color:#f9cb77}section{padding:23px;border:1px solid var(--line);border-radius:13px;background:white;min-width:0}
+.top{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:18px;margin-bottom:20px}
+select,input,button{width:100%;min-width:0;font:inherit;color:var(--ink);background:white;border:1px solid #9aadaf;border-radius:6px;padding:9px}
+select{margin-top:6px;font-size:16px;height:46px}
+button{width:auto;padding-inline:18px;cursor:pointer;background:var(--ink);color:white;height:46px}
+label{display:block;min-width:0;font-size:14px;font-weight:550}
+input{font-size:16px;font-weight:450;margin-top:5px}input:invalid{border-color:#b54922}
+.layout{display:grid;grid-template-columns:5fr 7fr;gap:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.fields label:last-child:nth-child(odd){grid-column:1/-1}.fields label{display:flex;flex-direction:column;justify-content:end}
+.note,footer{font-size:14px;color:var(--soft)}
+.note strong{color:var(--ink)}
+.ruler{margin:19px 0}
+.ruler div:first-child,.legend,.stat{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.track{display:flex;border-radius:4px;overflow:hidden;background:#edf1ee;margin-top:6px;height:20px}
+.track i:nth-child(1),.price:before{background:#286785}
+.track i:nth-child(2),.time:before{background:#e5a137}
+.track i:nth-child(3),.fee:before{background:#942f59}
+.legend{justify-content:start;gap:14px;font-size:13px;color:var(--soft)}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.message{background:#e5f3ec;color:#0c594c;border-left:4px solid #158275;padding:12px 15px;margin:16px 0}
+.loss{background:#fff1e4;color:#823717;border-color:#b84e20}
+.stat{padding:10px 0;border-bottom:1px solid var(--line)}
+.stat b{font-size:21px}hr{border:0;border-bottom:1px solid var(--line);margin:21px 0}
+summary{cursor:pointer;color:var(--sea);font-weight:650;margin-top:14px}
+footer{margin:20px 2px}footer p{max-width:100ch}
+@media(max-width:790px){.layout{grid-template-columns:1fr}.top{grid-template-columns:1fr auto;gap:10px}.top label:first-child{grid-column:1/-1}main,header>div{padding:16px}section{padding:16px}.fields{gap:10px}}
+</style>
+<header><div><div class="eyebrow">Cylinder Seal &nbsp; / &nbsp; Iraq &nbsp; / &nbsp; Supplier bids</div>
+<h1>What could Iraq add to an order?</h1>
+<p>Compare the cost of getting a working product. Then check whether an Iraqi business can afford to supply it. All starting quotes are assumptions in constant 2024 US dollars.</p></div></header>
+<main>
+<div class="top">
+<label>Product or service<select id="line"></select></label>
+<label>National scenario year<select id="year"></select></label>
+<button id="reset">Reset bid</button>
+</div>
+<div class="layout">
+<section>
+<div class="eyebrow">01 &nbsp; / &nbsp; The offer</div>
+<h2>Change the terms</h2>
+<p class="note" id="area"></p>
+<div class="fields" id="quotes"></div>
+<details><summary>Paperwork and direct service</summary><div id="time" class="fields"></div></details>
+<hr>
+<div class="eyebrow">02 &nbsp; / &nbsp; The workshop</div>
+<h2>What does it cost to supply?</h2>
+<div id="costs" class="fields"></div>
+<p class="note">Include labour, equipment recovery, financing, overhead and warranty in internal costs. Exclude charges already counted in the shared service. The service provider receives a separate fee.</p>
+</section>
+<section aria-live="polite">
+<div class="eyebrow">03 &nbsp; / &nbsp; The buyer</div>
+<h2>Cost including lost time</h2>
+<div class="legend"><span class="price">Delivered quote</span><span class="time">Buyer time and lost use</span><span class="fee">Service fee</span></div>
+<div id="bars"></div>
+<div class="message" id="choice"></div>
+<div class="stat">Highest competitive Iraqi quote with service <b id="limit"></b></div>
+<p class="note">At this price the shared service just matches the import. A direct Iraqi offer can still cost less. The national comparison reserves service only for orders that would otherwise go abroad.</p>
+<hr>
+<div class="eyebrow">04 &nbsp; / &nbsp; The supplier</div>
+<div class="stat">Direct Iraqi value added <b id="added"></b></div>
+<div class="stat">Remaining after internal costs <b id="margin"></b></div>
+<p id="check" class="message"></p>
+<p class="note" id="national"></p>
+</section>
+</div>
+<footer>
+<p><strong>How to use this test.</strong> Enter comparable quotes for the same quality, quantity and delivery location. Use expected lost days for a stockout, installation or repair. A day of lost use and an hour of paperwork must represent separate losses. The national bid includes the full cost of shared service even when a public contract pays it.</p>
+<p>Starting quotes come from the same joint orders scenario. Parts and purchased inputs begin at assumed shares of the reference invoice. Edits affect this order only. The national ledger keeps constant-price invoice volumes and integrates different time values across all orders. A competitive offer still needs paid capacity, staff, utilities, imported parts and an actual buyer.</p>
+</footer>
+</main>
+<script>
+const data = {"Electrical drives and cooling":{"spec":{"lot_usd":8000.0,"foreign_hours":9.0,"local_hours":18.0,"desk_hours":2.0,"foreign_days":9.0,"local_days":7.0,"covered_days":1.0,"day_usd":160.0,"fee_usd":160.0,"input_share":0.52},"area":"Wasit","years":{"2027":[9296.432166,18.0,7.0,0.0],"2028":[9299.745421,18.0,7.0,0.0],"2029":[9302.157083,18.0,7.0,0.0],"2030":[8787.384649,18.0,7.0,0.0],"2031":[8673.270741,18.0,7.0,0.0],"2032":[8671.708929,17.874319,7.0,0.0],"2033":[8669.322461,17.592115,6.974471,0.0],"2034":[8665.872373,17.024112,6.918482,0.0],"2035":[8658.962708,16.137715,6.774886,0.0],"2036":[8648.371912,15.195201,6.534985,0.0],"2037":[8634.775203,14.252687,6.218654,0.0],"2038":[8618.307301,13.310172,5.829189,0.0],"2039":[8601.361693,12.367658,5.426757,5.634888],"2040":[8475.534279,11.425144,5.024324,11.093075],"2041":[8388.926413,10.482629,4.621892,21.632236],"2042":[8260.525927,9.540115,4.21946,32.252006],"2043":[8175.275793,8.597601,3.817027,46.907535],"2044":[8082.496306,7.655086,3.414595,61.640247],"2045":[8020.769984,6.712572,3.012162,78.704214],"2046":[7964.074473,5.973171,2.60973,100.878512],"2047":[7906.828546,6.041006,2.207297,125.169219],"2048":[7862.995694,5.745348,1.804865,146.735361],"2049":[7858.212914,5.210311,1.402432,175.63819],"2050":[7842.354986,3.84055,1.097028,207.729102]},"hour":10,"parts":1360.0000000000002,"inputs":3452.8},"Precision machine tools":{"spec":{"lot_usd":100000.0,"foreign_hours":32.0,"local_hours":60.0,"desk_hours":8.0,"foreign_days":14.0,"local_days":12.0,"covered_days":2.0,"day_usd":1100.0,"fee_usd":1400.0,"input_share":0.42},"area":"Baghdad and Mosul","years":{"2027":[122205.402078,60.0,12.0,0.0],"2028":[122246.817767,60.0,12.0,0.0],"2029":[122276.963542,60.0,12.0,0.0],"2030":[115842.308116,60.0,12.0,0.0],"2031":[114415.884262,60.0,12.0,0.0],"2032":[114396.361607,59.591536,12.0,0.0],"2033":[114366.530764,58.674374,11.957452,0.0],"2034":[114323.404656,56.828364,11.864137,0.0],"2035":[114237.033854,53.947575,11.624809,0.0],"2036":[114104.648906,50.884403,11.224975,0.0],"2037":[113934.690039,47.821232,10.697756,0.0],"2038":[113728.841266,44.75806,10.048649,0.0],"2039":[113517.021164,41.694888,9.377928,0.0],"2040":[113305.884841,38.631717,8.707207,0.0],"2041":[113095.346903,35.568545,8.036487,0.0],"2042":[112884.860164,32.505373,7.365766,0.0],"2043":[112674.509526,29.442202,6.695045,0.57548],"2044":[112307.239778,26.37903,6.024324,4.255466],"2045":[111283.264384,23.315858,5.353604,8.856399],"2046":[110339.33154,20.912804,4.682883,15.66984],"2047":[109310.476118,21.133271,4.012162,23.887587],"2048":[108390.873847,20.172382,3.341441,33.53178],"2049":[107641.253779,18.433512,2.670721,45.752844],"2050":[106951.407868,13.981788,2.161713,59.194494]},"hour":10,"parts":17000.000000000004,"inputs":34860.0},"Cooling and appliance repair":{"spec":{"lot_usd":400.0,"foreign_hours":1.0,"local_hours":3.0,"desk_hours":0.5,"foreign_days":4.0,"local_days":2.0,"covered_days":0.5,"day_usd":12.0,"fee_usd":12.0,"input_share":0.36},"area":"Basra","years":{"2027":[400.821608,3.0,2.0,0.0],"2028":[400.987271,3.0,2.0,0.0],"2029":[401.107854,3.0,2.0,0.0],"2030":[375.369232,3.0,2.0,1.373428],"2031":[337.663537,3.0,2.0,1.422461],"2032":[337.585446,2.980362,2.0,1.522008],"2033":[337.466123,2.936268,1.993618,1.625394],"2034":[337.293619,2.847518,1.979621,3.221415],"2035":[343.430044,2.709018,1.943721,4.039694],"2036":[338.397789,2.56175,1.883746,4.278329],"2037":[335.910182,2.414482,1.804663,4.30007],"2038":[335.385574,2.267214,1.707297,4.364198],"2039":[335.375261,2.119947,1.606689,4.546432],"2040":[337.480757,1.972679,1.506081,5.244097],"2041":[337.649202,1.825411,1.405473,6.277493],"2042":[336.649359,1.678143,1.304865,7.470404],"2043":[335.726785,1.530875,1.204257,8.863248],"2044":[334.979349,1.383607,1.103649,10.551949],"2045":[334.262072,1.236339,1.003041,12.619464],"2046":[333.607859,1.120808,0.902432,15.194832],"2047":[332.791105,1.131407,0.801824,18.308992],"2048":[332.090071,1.085211,0.701216,22.170758],"2049":[331.156624,1.001611,0.600608,26.74339],"2050":[330.669356,0.787586,0.524257,32.443266]},"hour":10,"parts":68.00000000000001,"inputs":119.52},"Pumps and irrigation controls":{"spec":{"lot_usd":6000.0,"foreign_hours":6.0,"local_hours":10.0,"desk_hours":2.0,"foreign_days":9.0,"local_days":6.0,"covered_days":1.0,"day_usd":100.0,"fee_usd":110.0,"input_share":0.5},"area":"Maysan","years":{"2027":[6072.324125,10.0,6.0,0.0],"2028":[6074.809066,10.0,6.0,0.0],"2029":[6076.617813,10.0,6.0,0.0],"2030":[5690.538487,10.0,6.0,0.86629],"2031":[5535.046815,10.0,6.0,7.348262],"2032":[5123.781696,9.937159,6.0,8.443377],"2033":[5144.649475,9.796058,5.978726,9.959998],"2034":[5175.582059,9.512056,5.932069,5.363447],"2035":[5114.222031,9.068858,5.812405,4.354859],"2036":[5106.278934,8.597601,5.612488,7.274433],"2037":[5096.081402,8.126343,5.348878,12.243344],"2038":[5097.586518,7.655086,5.024324,16.501309],"2039":[5107.687902,7.183829,4.688964,21.077399],"2040":[5065.499134,6.712572,4.353604,22.949268],"2041":[5090.798369,6.241315,4.018243,27.007999],"2042":[5080.825888,5.770057,3.682883,32.807183],"2043":[5059.152043,5.2988,3.347523,39.035713],"2044":[5044.141082,4.827543,3.012162,45.955196],"2045":[5030.365918,4.356286,2.676802,53.678119],"2046":[5015.423922,3.986585,2.341441,61.484885],"2047":[5012.977198,4.020503,2.006081,71.991519],"2048":[4998.712254,3.872674,1.670721,83.19714],"2049":[4994.873883,3.605156,1.33536,98.583596],"2050":[4980.87499,2.920275,1.080857,114.998648]},"hour":10,"parts":1020.0000000000002,"inputs":2490.0},"Dates and cold storage":{"spec":{"lot_usd":2000.0,"foreign_hours":3.0,"local_hours":5.0,"desk_hours":1.0,"foreign_days":2.0,"local_days":1.0,"covered_days":0.5,"day_usd":30.0,"fee_usd":25.0,"input_share":0.55},"area":"Basra and Najaf","years":{"2027":[2049.091839,5.0,1.0,0.0],"2028":[2051.894301,5.0,1.0,0.0],"2029":[2054.48993,5.0,1.0,0.0],"2030":[1938.564348,5.0,1.0,0.0],"2031":[1914.393435,5.0,1.0,0.471305],"2032":[1758.845694,4.96858,1.0,0.477631],"2033":[1764.140901,4.898029,0.997873,0.498302],"2034":[1763.37105,4.756028,0.993207,0.523113],"2035":[1846.580015,4.534429,0.98124,1.269964],"2036":[1752.705525,4.2988,0.961249,1.290339],"2037":[1739.5631,4.063172,0.934888,1.278921],"2038":[1732.526665,3.827543,0.902432,1.299943],"2039":[1725.781601,3.591914,0.868896,1.317162],"2040":[1734.724719,3.356286,0.83536,1.464392],"2041":[1734.655494,3.120657,0.801824,1.712905],"2042":[1726.669309,2.885029,0.768288,1.991157],"2043":[1719.128838,2.6494,0.734752,2.308036],"2044":[1712.461769,2.413772,0.701216,2.68405],"2045":[1705.979326,2.178143,0.66768,2.733347],"2046":[1717.282282,1.993293,0.634144,2.733347],"2047":[1728.016445,2.010252,0.600608,2.733347],"2048":[1736.55939,1.936337,0.567072,2.733347],"2049":[1742.452744,1.802578,0.533536,2.733782],"2050":[1747.01065,1.460138,0.508086,2.734611]},"hour":10,"parts":340.00000000000006,"inputs":913.0000000000001},"Business software and support":{"spec":{"lot_usd":5000.0,"foreign_hours":8.0,"local_hours":16.0,"desk_hours":2.0,"foreign_days":4.0,"local_days":3.0,"covered_days":0.5,"day_usd":150.0,"fee_usd":90.0,"input_share":0.15},"area":"Baghdad","years":{"2027":[5355.135052,16.0,3.0,0.0],"2028":[5356.170444,16.0,3.0,0.0],"2029":[5356.924089,16.0,3.0,0.0],"2030":[5196.057703,16.0,3.0,0.0],"2031":[5160.397107,16.0,3.0,0.0],"2032":[5157.159765,15.890029,3.0,0.0],"2033":[5150.559899,15.643101,2.989363,0.0],"2034":[5137.756539,15.146098,2.966034,0.0],"2035":[5118.0023,14.370501,2.906202,0.038316],"2036":[5097.073932,13.545801,2.806244,0.401406],"2037":[5076.161598,12.721101,2.674439,0.784235],"2038":[5055.266184,11.896401,2.512162,1.185952],"2039":[5034.383585,11.071701,2.344482,1.64599],"2040":[5013.518081,10.247001,2.176802,2.367736],"2041":[4992.667537,9.422301,2.009122,3.401231],"2042":[4971.818272,8.597601,1.841441,4.489126],"2043":[4950.97241,7.7729,1.673761,5.336511],"2044":[4930.136132,6.9482,1.506081,6.365366],"2045":[4909.306356,6.1235,1.338401,7.626723],"2046":[4892.942659,5.476524,1.170721,9.199838],"2047":[4894.232377,5.535881,1.003041,11.104973],"2048":[4887.595056,5.27718,0.83536,13.470528],"2049":[4875.727709,4.809022,0.66768,16.276248],"2050":[4845.595156,3.610481,0.540428,19.777873]},"hour":10,"parts":850.0000000000002,"inputs":622.5},"Learning media in local languages":{"spec":{"lot_usd":2000.0,"foreign_hours":5.0,"local_hours":9.0,"desk_hours":1.0,"foreign_days":4.0,"local_days":4.0,"covered_days":1.0,"day_usd":28.0,"fee_usd":45.0,"input_share":0.18},"area":"Baghdad and Erbil","years":{"2027":[2166.648846,9.0,4.0,0.0],"2028":[2166.758161,9.0,4.0,0.0],"2029":[2166.792361,9.0,4.0,0.0],"2030":[2123.727875,9.0,4.0,0.0],"2031":[2114.056734,9.0,4.0,0.0],"2032":[2112.195976,8.937159,4.0,0.0],"2033":[2108.352429,8.796058,3.987236,0.0],"2034":[2100.898328,8.512056,3.959241,0.0],"2035":[2089.321242,8.068858,3.887443,0.0],"2036":[2076.896,7.597601,3.767493,0.0],"2037":[2064.347441,7.126343,3.609327,0.0],"2038":[2051.681413,6.655086,3.414595,0.0],"2039":[2038.997134,6.183829,3.213378,0.0],"2040":[2026.315667,5.712572,3.012162,0.0],"2041":[2013.648574,5.241315,2.810946,0.0],"2042":[2000.981342,4.770057,2.60973,0.119758],"2043":[1988.314497,4.2988,2.408514,1.243907],"2044":[1975.649822,3.827543,2.207297,2.748336],"2045":[1962.986162,3.356286,2.006081,3.982952],"2046":[1952.863812,2.986585,1.804865,4.783608],"2047":[1952.832353,3.020503,1.603649,5.749643],"2048":[1948.259598,2.872674,1.402432,6.945355],"2049":[1940.693813,2.605156,1.201216,8.357719],"2050":[1922.857832,1.920275,1.048514,10.115161]},"hour":10,"parts":340.00000000000006,"inputs":298.8},"Insulating glass and interiors":{"spec":{"lot_usd":2500.0,"foreign_hours":4.0,"local_hours":8.0,"desk_hours":1.0,"foreign_days":8.0,"local_days":4.0,"covered_days":1.0,"day_usd":35.0,"fee_usd":48.0,"input_share":0.45},"area":"Anbar and Najaf","years":{"2027":[2790.471982,8.0,4.0,0.0],"2028":[2793.168228,8.0,4.0,0.0],"2029":[2795.300911,8.0,4.0,0.0],"2030":[2474.193579,8.0,4.0,0.0],"2031":[2403.478567,8.0,4.0,1.177454],"2032":[2182.525812,7.945014,4.0,1.195669],"2033":[2188.531731,7.82155,3.987236,1.249975],"2034":[2187.415527,7.573049,3.959241,1.314748],"2035":[2306.328504,7.18525,3.887443,3.198633],"2036":[2179.175115,6.7729,3.767493,3.264267],"2037":[2164.538168,6.36055,3.609327,3.24272],"2038":[2158.096444,5.9482,3.414595,3.297495],"2039":[2152.339022,5.53585,3.213378,3.327174],"2040":[2169.4945,5.1235,3.012162,3.731105],"2041":[2171.583818,4.71115,2.810946,4.374838],"2042":[2163.816654,4.2988,2.60973,5.098059],"2043":[2156.671701,3.88645,2.408514,5.924284],"2044":[2150.756499,3.4741,2.207297,6.907191],"2045":[2145.097274,3.06175,2.006081,8.09129],"2046":[2139.893053,2.738262,1.804865,9.546178],"2047":[2133.452014,2.76794,1.603649,11.269327],"2048":[2127.906425,2.63859,1.402432,13.371661],"2049":[2120.679586,2.404511,1.201216,15.799039],"2050":[2116.934057,1.805241,1.048514,18.773833]},"hour":10,"parts":425.0000000000001,"inputs":933.75},"Locally designed garments":{"spec":{"lot_usd":1000.0,"foreign_hours":3.0,"local_hours":9.0,"desk_hours":1.0,"foreign_days":6.0,"local_days":6.0,"covered_days":1.0,"day_usd":18.0,"fee_usd":24.0,"input_share":0.48},"area":"Mosul and Hilla","years":{"2027":[1131.23628,9.0,6.0,0.0],"2028":[1131.554787,9.0,6.0,0.0],"2029":[1131.826319,9.0,6.0,0.0],"2030":[1105.161191,9.0,6.0,0.0],"2031":[1099.3592,9.0,6.0,0.0],"2032":[1099.103297,8.937159,6.0,0.0],"2033":[1098.381297,8.796058,5.978726,0.0],"2034":[1096.851498,8.512056,5.932069,0.0],"2035":[1094.236701,8.068858,5.812405,0.0],"2036":[1091.169881,7.597601,5.612488,0.0],"2037":[1087.851147,7.126343,5.348878,0.0],"2038":[1084.291535,6.655086,5.024324,0.0],"2039":[1080.690882,6.183829,4.688964,0.0],"2040":[1077.094606,5.712572,4.353604,0.0],"2041":[1073.491736,5.241315,4.018243,0.0],"2042":[1069.889501,4.770057,3.682883,0.0],"2043":[1066.288287,4.2988,3.347523,0.0],"2044":[1062.689007,3.827543,3.012162,0.0],"2045":[1059.091441,3.356286,2.676802,0.187777],"2046":[1054.429057,2.986585,2.341441,1.243232],"2047":[1046.251138,3.020503,2.006081,2.321665],"2048":[1039.555045,2.872674,1.670721,3.529557],"2049":[1033.47837,2.605156,1.33536,4.992577],"2050":[1026.313952,1.920275,1.080857,6.800482]},"hour":10,"parts":170.00000000000003,"inputs":398.4},"Food sorting and packing lines":{"spec":{"lot_usd":50000.0,"foreign_hours":24.0,"local_hours":48.0,"desk_hours":6.0,"foreign_days":12.0,"local_days":9.0,"covered_days":2.0,"day_usd":480.0,"fee_usd":650.0,"input_share":0.48},"area":"Babil","years":{"2027":[57102.701039,48.0,9.0,0.0],"2028":[57123.408884,48.0,9.0,0.0],"2029":[57138.481771,48.0,9.0,0.0],"2030":[53921.154058,48.0,9.0,0.0],"2031":[53207.942131,48.0,9.0,0.0],"2032":[53198.180804,47.670087,9.0,0.0],"2033":[53183.265382,46.929302,8.970216,0.0],"2034":[53161.702328,45.438294,8.904896,0.0],"2035":[53118.516927,43.111503,8.737367,0.0],"2036":[53052.324453,40.637403,8.457483,0.0],"2037":[52967.34502,38.163302,8.08843,0.0],"2038":[52864.420633,35.689202,7.634054,0.0],"2039":[52758.510582,33.215102,7.16455,2.072521],"2040":[52178.103347,30.741002,6.695045,4.659453],"2041":[51643.897733,28.266902,6.225541,9.932397],"2042":[50811.765506,25.792802,5.756036,15.766707],"2043":[50156.679538,23.318701,5.286532,24.368269],"2044":[49377.637006,20.844601,4.817027,35.360587],"2045":[48590.812226,18.370501,4.347523,43.510254],"2046":[48267.90934,16.429573,3.878018,49.666065],"2047":[48251.489552,16.607642,3.408514,57.951495],"2048":[48135.667445,15.831539,2.939009,66.743569],"2049":[48106.682335,14.427067,2.469505,78.497369],"2050":[48006.980623,10.831444,2.113199,91.125068]},"hour":10,"parts":8500.000000000002,"inputs":19920.0},"Protected vegetables":{"spec":{"lot_usd":1000.0,"foreign_hours":2.0,"local_hours":5.0,"desk_hours":1.0,"foreign_days":2.0,"local_days":1.5,"covered_days":0.25,"day_usd":45.0,"fee_usd":18.0,"input_share":0.45},"area":"Basra and Babil","years":{"2027":[1144.545919,5.0,1.5,0.0],"2028":[1145.947151,5.0,1.5,0.0],"2029":[1147.244965,5.0,1.5,0.0],"2030":[1089.282174,5.0,1.5,0.0],"2031":[1077.196718,5.0,1.5,0.0],"2032":[1077.995266,4.96858,1.5,0.0],"2033":[1078.263709,4.898029,1.494681,0.0],"2034":[1077.891116,4.756028,1.483017,0.0],"2035":[1076.242954,4.534429,1.453101,0.0],"2036":[1073.184641,4.2988,1.403122,0.0],"2037":[1069.78155,4.063172,1.33722,0.0],"2038":[1066.263333,3.827543,1.256081,0.0],"2039":[1062.728541,3.591914,1.172241,0.0],"2040":[1059.21072,3.356286,1.088401,0.0],"2041":[1055.634773,3.120657,1.004561,0.0],"2042":[1052.062241,2.885029,0.920721,0.0],"2043":[1048.494141,2.6494,0.836881,0.33289],"2044":[1036.779517,2.413772,0.753041,0.736828],"2045":[1025.859511,2.178143,0.6692,0.723946],"2046":[1024.828806,1.993293,0.58536,0.723995],"2047":[1023.195796,2.010252,0.50152,0.723992],"2048":[1021.364462,1.936337,0.41768,0.724114],"2049":[1019.265475,1.802578,0.33384,0.724192],"2050":[1017.138601,1.460138,0.270214,0.72405]},"hour":10,"parts":170.00000000000003,"inputs":373.5},"Pulses and flour":{"spec":{"lot_usd":5000.0,"foreign_hours":4.0,"local_hours":5.0,"desk_hours":1.0,"foreign_days":3.0,"local_days":2.0,"covered_days":1.0,"day_usd":25.0,"fee_usd":30.0,"input_share":0.62},"area":"Nineveh","years":{"2027":[6122.729597,5.0,2.0,0.0],"2028":[6129.735753,5.0,2.0,0.0],"2029":[6136.224824,5.0,2.0,0.0],"2030":[5846.410871,5.0,2.0,0.0],"2031":[5785.983589,5.0,2.0,0.0],"2032":[5789.976328,4.96858,2.0,0.0],"2033":[5791.318543,4.898029,1.995745,0.0],"2034":[5789.45558,4.756028,1.986414,0.0],"2035":[5781.214768,4.534429,1.962481,0.0],"2036":[5765.923207,4.2988,1.922498,0.0],"2037":[5748.907751,4.063172,1.869776,0.0],"2038":[5731.316663,3.827543,1.804865,0.0],"2039":[5713.642706,3.591914,1.737793,0.0],"2040":[5696.053599,3.356286,1.670721,0.0],"2041":[5678.173865,3.120657,1.603649,0.0],"2042":[5660.311206,2.885029,1.536577,0.0],"2043":[5642.470704,2.6494,1.469505,0.0],"2044":[5624.659556,2.413772,1.402432,0.0],"2045":[5606.882387,2.178143,1.33536,0.0],"2046":[5589.261652,1.993293,1.268288,0.0],"2047":[5571.578822,2.010252,1.201216,0.0],"2048":[5554.067078,1.936337,1.134144,0.0],"2049":[5536.643523,1.802578,1.067072,0.0],"2050":[5519.906746,1.460138,1.016171,0.0]},"hour":10,"parts":850.0000000000002,"inputs":2573.0},"Panel assembly and inverters":{"spec":{"lot_usd":10000.0,"foreign_hours":8.0,"local_hours":15.0,"desk_hours":2.0,"foreign_days":8.0,"local_days":6.0,"covered_days":1.0,"day_usd":95.0,"fee_usd":145.0,"input_share":0.65},"area":"Wasit","years":{"2027":[13651.20268,15.0,6.0,0.0],"2028":[13671.837276,15.0,6.0,0.0],"2029":[13689.465534,15.0,6.0,0.0],"2030":[11983.147489,15.0,6.0,0.0],"2031":[11612.062569,15.0,6.0,0.0],"2032":[11616.03311,14.897884,6.0,0.0],"2033":[11619.386976,14.668594,5.978726,0.0],"2034":[11621.744952,14.207091,5.932069,0.0],"2035":[11619.916508,13.486894,5.812405,0.0],"2036":[11613.867702,12.721101,5.612488,0.0],"2037":[11604.180398,11.955308,5.348878,0.0],"2038":[11591.022144,11.189515,5.024324,0.0],"2039":[11577.355393,10.423722,4.688964,0.0],"2040":[11563.97145,9.657929,4.353604,0.0],"2041":[11550.149914,8.892136,4.018243,0.0],"2042":[11536.369687,8.126343,3.682883,0.0],"2043":[11522.655641,7.36055,3.347523,0.0],"2044":[11509.065943,6.594757,3.012162,0.0],"2045":[11495.587024,5.828965,2.676802,0.0],"2046":[11482.567827,5.228201,2.341441,0.0],"2047":[11469.396673,5.283318,2.006081,0.0],"2048":[11456.722966,5.043095,1.670721,0.0],"2049":[11444.260963,4.608378,1.33536,0.0],"2050":[11436.381166,3.495447,1.080857,0.0]},"hour":10,"parts":1700.0000000000005,"inputs":5395.0},"Irrigated rice":{"spec":{"lot_usd":4000.0,"foreign_hours":4.0,"local_hours":6.0,"desk_hours":1.0,"foreign_days":3.0,"local_days":2.0,"covered_days":1.0,"day_usd":22.0,"fee_usd":30.0,"input_share":0.52},"area":"Najaf","years":{"2027":[5738.183677,6.0,2.0,0.0],"2028":[5743.788602,6.0,2.0,0.0],"2029":[5748.979859,6.0,2.0,0.0],"2030":[5517.128697,6.0,2.0,0.0],"2031":[5468.786871,6.0,2.0,0.0],"2032":[5471.981063,5.960725,2.0,0.0],"2033":[5473.054834,5.872536,1.995745,0.0],"2034":[5471.564464,5.695035,1.986414,0.0],"2035":[5464.971814,5.418036,1.962481,0.0],"2036":[5452.738566,5.1235,1.922498,0.0],"2037":[5439.126201,4.828965,1.869776,0.0],"2038":[5425.05333,4.534429,1.804865,0.0],"2039":[5410.914165,4.239893,1.737793,0.0],"2040":[5396.842879,3.945357,1.670721,0.0],"2041":[5382.539092,3.650822,1.603649,0.0],"2042":[5368.248965,3.356286,1.536577,0.0],"2043":[5353.976563,3.06175,1.469505,0.0],"2044":[5339.727644,2.767214,1.402432,0.0],"2045":[5325.50591,2.472679,1.33536,0.0],"2046":[5311.409322,2.241616,1.268288,0.0],"2047":[5297.263057,2.262815,1.201216,0.0],"2048":[5283.253662,2.170421,1.134144,0.0],"2049":[5269.314818,2.003222,1.067072,0.0],"2050":[5255.925397,1.575172,1.016171,0.0]},"hour":10,"parts":680.0000000000001,"inputs":1726.4},"Advanced processor fabrication":{"spec":{"lot_usd":50000.0,"foreign_hours":14.0,"local_hours":20.0,"desk_hours":4.0,"foreign_days":8.0,"local_days":7.0,"covered_days":3.0,"day_usd":250.0,"fee_usd":500.0,"input_share":0.4},"area":"Baghdad","years":{"2027":[89017.145143,20.0,7.0,0.0],"2028":[89121.790217,20.0,7.0,0.0],"2029":[89214.689208,20.0,7.0,0.0],"2030":[82573.424665,20.0,7.0,0.0],"2031":[81147.174278,20.0,7.0,0.0],"2032":[81177.832932,19.874319,7.0,0.0],"2033":[81199.170672,19.592115,6.982981,0.0],"2034":[81202.1947,19.024112,6.945655,0.0],"2035":[81178.888602,18.137715,6.849924,0.0],"2036":[81146.435419,17.195201,6.68999,0.0],"2037":[81108.358074,16.252687,6.479103,0.0],"2038":[81064.924887,15.310172,6.21946,0.0],"2039":[81020.965536,14.367658,5.951171,0.0],"2040":[80978.36275,13.425144,5.682883,0.0],"2041":[80932.553661,12.482629,5.414595,0.0],"2042":[80886.975258,11.540115,5.146306,0.0],"2043":[80841.730292,10.597601,4.878018,0.0],"2044":[80797.026534,9.655086,4.60973,0.0],"2045":[80752.859323,8.712572,4.341441,0.0],"2046":[80723.720466,7.973171,4.073153,0.0],"2047":[80744.190323,8.041006,3.804865,0.0],"2048":[80744.479727,7.745348,3.536577,0.0],"2049":[80730.9949,7.210311,3.268288,0.0],"2050":[80671.849127,5.84055,3.064685,0.0]},"hour":10,"parts":8500.000000000002,"inputs":16600.0}};
+const el=id=>document.getElementById(id);
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(n)?0:2});
+const fields={
+  quotes:{foreign:"Imported quote ($)",local:"Iraqi quote ($)",away:"Import lost days",near:"With service, days",day:"Loss per day ($)",fee:"Shared service ($)"},
+  time:{hour:"Cost per hour ($)",abroad:"Import hours",direct:"Direct Iraqi hours",desk:"With service, hours",normal:"Direct lost days"},
+  costs:{parts:"Imported inputs ($)",inputs:"Iraqi inputs ($)",own:"Other internal costs per order ($)"}
+};
+for(const [id,group] of Object.entries(fields)){
+  for(const [key,label] of Object.entries(group)){
+    const holder=document.createElement("label"),input=document.createElement("input");
+    input.type="number";input.min="0";input.step="any";input.id=key;input.required=key!=="own";
+    if(key==="own")input.placeholder="Enter actual costs";
+    input.addEventListener("input",update);
+    holder.append(label,input);el(id).append(holder);
+  }
+}
+for(const key of Object.keys(data))el("line").add(new Option(key,key));
+el("line").value="Precision machine tools";
+for(let i=2050;i>=2027;i--)el("year").add(new Option(i,i));
+function load(){
+  const item=data[el("line").value],s=item.spec;
+  const [local,desk,near,sales]=item.years[el("year").value];
+  const entries={foreign:s.lot_usd,local,away:s.foreign_days,near,day:s.day_usd,fee:s.fee_usd,
+    hour:item.hour,abroad:s.foreign_hours,direct:s.local_hours,desk,normal:s.local_days,
+    parts:item.parts,inputs:item.inputs};
+  for(const [key,v] of Object.entries(entries))el(key).value=+v.toFixed(6);
+  el("own").value="";
+  el("area").textContent="Proposed local supply from "+item.area+". Selecting a line or year reloads the scenario inputs.";
+  el("national").textContent="National scenario before edits · "+el("year").value+" · "+(sales>0?money(sales*1000)+" million in total deliveries for this line.":"No deliveries for this line.");
+  update();
+}
+function notice(id,text,loss=false){
+  el(id).textContent=text;
+  el(id).classList.toggle("loss",loss);
+}
+function update(){
+  const valid=[...document.querySelectorAll("input")].every(n=>n.validity.valid);
+  el("bars").replaceChildren();
+  if(!valid){
+    for(const id of ["margin","added","limit","check"])el(id).textContent="—";
+    notice("choice","Complete the highlighted fields with non-negative amounts.",true);return;
+  }
+  const v=id=>el(id).valueAsNumber;
+  const rows=[
+    ["Import",v("foreign"),v("away")*v("day")+v("abroad")*v("hour"),0],
+    ["Iraqi supply, direct",v("local"),v("normal")*v("day")+v("direct")*v("hour"),0],
+    ["Iraqi supply with service",v("local"),v("near")*v("day")+v("desk")*v("hour"),v("fee")]
+  ];
+  const sums=rows.map(([,a,b,c])=>a+b+c),scale=Math.max(1,...sums);
+  rows.forEach(([label,...values],i)=>{
+    const block=document.createElement("div"),top=document.createElement("div"),total=document.createElement("strong"),track=document.createElement("div");
+    block.className="ruler";track.className="track";total.textContent=money(sums[i]);top.append(label,total);
+    for(const x of values){const bar=document.createElement("i");bar.style.width=100*x/scale+"%";bar.title=money(x);track.append(bar)}
+    block.append(top,track);el("bars").append(block);
+  });
+  const [abroad,direct,shared]=sums,limit=abroad-shared+v("local");
+  if(direct<=abroad)notice("choice","The direct Iraqi bid already competes. Its advantage is "+money(abroad-direct)+".");
+  else if(shared<=abroad)notice("choice","Service brings this order within reach. The saving against importing is "+money(abroad-shared)+".");
+  else notice("choice","Importing costs "+money(Math.min(direct,shared)-abroad)+" less than the best Iraqi option.",true);
+  el("limit").textContent=limit<0?"No feasible price":money(limit);
+  const added=v("local")-v("parts")-v("inputs");
+  el("added").textContent=money(added);
+  if(el("own").value===""){
+    el("margin").textContent="Unknown";
+    notice("check",added>=0?"The workshop has "+money(added)+" to cover its own costs and return. Enter those costs to check viability.":"Purchased inputs already exceed the quote.",added<0);
+  }else{
+    const margin=added-v("own"),min=v("local")-margin,upper=Math.max(limit,abroad-direct+v("local"));
+    el("margin").textContent=money(margin);
+    notice("check",upper>=min?"A competitive Iraqi offer covering costs is possible between "+money(min)+" and "+money(upper)+".":"Costs exceed the best competitive price by "+money(min-upper)+".",margin<0||upper<min);
+  }
+}
+el("line").onchange=el("year").onchange=el("reset").onclick=load;
+load();
+</script>
+</html>

@@ -68,6 +68,7 @@ class Sourcing:
         kit,
         unfunded,
         foreign_cash,
+        repeat_hold=0,
         pending=0,
         renewal=0,
         water=0,
@@ -78,6 +79,8 @@ class Sourcing:
         """The same tooling handles incumbent supply first, then additional orders."""
         t = self.terms
         share = 1 - t["raw_share"] - t["advanced_share"]
+        spare = max(0, idle)
+        idle -= repeat_hold
         qualified = max(0, supplier * self.factor - replacement)
         available = min(qualified, max(0, idle) / share) if permitted else 0
         # In the import comparison, keep the full original FX invoice.
@@ -136,7 +139,7 @@ class Sourcing:
             source_extra_capital_m=extra,
             source_factor=self.factor,
             source_qualified_m=qualified + fsum(dedicated.values()) if dedicated else qualified,
-            source_spare_m=max(0, idle),
+            source_spare_m=spare,
             source_delivered_m=filled,
             source_raw_m=filled * t["raw_share"],
             source_advanced_m=filled * t["advanced_share"],

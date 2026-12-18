@@ -22,6 +22,7 @@ The [front-page comparison](../README.md#which-national-scenario-am-i-reading) u
 
 | Calculation | What it answers | Run from the repository root |
 | --- | --- | --- |
+| [Making Iraqi supply convenient](LOCAL_VALUE.md) | Can a local bid win on total cost and still cover the workshop’s costs? [Test a quote](../docs/iraq-local-value.html). | `python3 -B scripts/local_value.py` |
 | [Health and education through 2050](HDI.md) | How many accredited school years, operating facilities and paid services would it take to exceed Norway? | `python3 -B scripts/attainment.py` |
 | [Open Iraq](GATEWAY.md) | How do open trade, local machinery and early grid renewal affect household security? | `python3 -B scripts/gateway.py` |
 | [Trading routes and desert communities](CROSSROADS.md) | What would shippers pay Iraq, where can residents take part and what changes HDI? | `python3 -B scripts/crossroads.py` |

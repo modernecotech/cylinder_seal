@@ -6,7 +6,7 @@ from international partners consume foreign currency. All amounts are USD m.
 
 from math import fsum
 from inputs.transition import require
-from .catalogue import check
+from .catalogue import N, check
 
 PURPOSES = {
     "environment": "Ecosystem restoration and stewardship",
@@ -39,9 +39,14 @@ def validate(terms):
         "weights",
     }
     require(
-        isinstance(terms, dict) and terms.keys() in (fields, fields | {"mature_share"}),
+        isinstance(terms, dict) and fields <= terms.keys() <= fields | {"mature_share", "joint_bids_m"},
         "invalid public programme",
     )
+    if "joint_bids_m" in terms:
+        bids = terms["joint_bids_m"]
+        require(isinstance(bids, (list, tuple)) and len(bids) == 12*N, "monthly joint contract offers")
+        for v in bids:
+            check(v, "joint contract bid")
     if "mature_share" in terms:
         check(terms["mature_share"], "mature resident share", 0, 1)
     for k in fields - {"cover_months", "ramp_months", "weights"}:
@@ -86,6 +91,9 @@ def commission(t, r, pay, *, cash, fx, bills, idle, capacity, permitted, flexibl
     ramp = min(1, (experience + 1) / t["ramp_months"])
     ready = min(max(0, idle - domestic), (space - domestic) * ramp)
     budget = min(max(0, cash - domestic), ready / (1 - share), max(0, fx - floor) / share)
+    if "joint_bids_m" in t:
+        # Extra foreign liquidity cannot invent a new bilateral purchase order.
+        budget = min(budget, r["joint_bid_m"])
     if not permitted:
         budget = 0
     foreign = budget * share
