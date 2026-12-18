@@ -1909,6 +1909,52 @@ fn all_resident_statements_reconcile_without_imputing_personal_fx() {
 }
 
 #[test]
+fn supplier_qualification_and_external_bills_follow_the_national_calendar() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    // Pinned national replay. The programme kit and its operating imports
+    // first enter the partnership reserve in the second year.
+    assert!((b.foreign[12].partnership_bills_m - 12657.649916134833).abs() < 1e-6);
+    // The first commissioned industrial orders are eligible in 2029 even
+    // when dispatch is restricted. The line still needs spare plant to sell.
+    assert!(b.utilities[24].uptime < 1.);
+    assert!((b.months[24].source_qualified_m - 1307.0908471318257).abs() < 1e-6);
+    assert_eq!(b.foreign[24].source_delivered_m, 0.);
+    assert!((b.months[36].imports_m - 7714.3093120034155).abs() < 1e-5);
+}
+
+#[test]
+fn the_first_freight_invoice_pays_one_collection_and_one_import_bill() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let invoice = |book: &Ledger| {
+        let line = book
+            .trade
+            .iter()
+            .find(|r| r.year == 2030 && r.product == "Logistics & distribution")
+            .unwrap();
+        (
+            line.delivered_bn,
+            line.sold_bn,
+            line.inputs_bn,
+            line.fees_bn,
+        )
+    };
+    let (shipped, paid, parts, fees) = invoice(&b);
+    assert!((paid - 0.11010171202488157).abs() < 1e-9);
+    assert!((shipped - paid).abs() < 1e-9);
+    assert!((fees - 0.011846944213877254).abs() < 1e-9);
+    assert!((parts - shipped * (245. / 1250. + 0.08)).abs() < 1e-9);
+    let changed = edited(|e| {
+        e.collections = 0.8;
+        e.export_indirect_inputs = 0.;
+    });
+    let (_, alternate) = changed.replay(REFERENCE).unwrap();
+    let (shipped, paid, parts, _) = invoice(&alternate);
+    assert!(shipped > 0.);
+    assert!((paid - shipped * 0.8).abs() < 1e-9);
+    assert!((parts - shipped * 245. / 1250.).abs() < 1e-9);
+}
+
+#[test]
 fn product_collections_reuse_the_sold_quantity_and_the_commissioning_queue() {
     let (_, mut b) = country().replay(REFERENCE).unwrap();
     assert_eq!(b.trade.len(), 25 * 72);

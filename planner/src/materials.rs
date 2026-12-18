@@ -250,7 +250,7 @@ impl Market<'_> {
             0.
         };
         let p = &self.data.lines[r.product];
-        let bill = self.capital.delivered(r.product) * p.inputs * self.economy.imported_price;
+        let bill = self.capital.delivered(r.product) * p.imported_cost(self.economy);
         let imported = bill
             * (1.
                 - self.made[p.service as usize]

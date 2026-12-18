@@ -192,8 +192,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                 r.due_year = Some(year + p.lag as u32);
                 r.unit_price = (p.price > 0.).then_some(p.price);
             }
-            let operating =
-                l.receipts_bn - l.fees_bn - l.delivered_bn * p.inputs * e.imported_price;
+            let operating = l.receipts_bn - l.fees_bn - l.delivered_bn * p.imported_cost(e);
             let upkeep = 0.05 * p.cost * l.capacity_bn;
             r.operating_bn += operating;
             r.upkeep_provision_bn += upkeep;

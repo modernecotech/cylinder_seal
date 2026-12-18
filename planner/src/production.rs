@@ -476,7 +476,7 @@ impl Capital {
             a.prospective = (forecast - a.installed - a.pending).max(0.) * p.cost;
             a.ask = if (commissioning.is_some() || p.opens <= year.saturating_add(p.lag as u32))
                 && (!d.suppliers.screen() || a.ratio.is_none_or(|r| r <= 1.))
-                && e.collections > p.inputs * e.imported_price
+                && e.collections > p.imported_cost(e)
             {
                 a.prospective
             } else {
@@ -575,7 +575,8 @@ impl Capital {
             a.renewed = renewed;
             a.repeat = delivered_repeat;
             // Channel and after-sales capacity are purchased for the installed
-            // line. Acquisition applies once to new deliveries. A failed
+            // line for its operable share of the year. Acquisition applies
+            // once to new deliveries. A failed
             // collection does not undo service already supplied to a buyer.
             let terms = if p.buyer_terms {
                 d.design.build.terms / 100.
@@ -584,16 +585,18 @@ impl Capital {
             };
             let channels = d.design.build.channel / 100.;
             let service = d.design.build.service / 100.;
-            a.fees = a.installed * (0.012 * channels + 0.008 * service + 0.002 * terms)
+            a.fees = a.installed
+                * c.capacity_ratio
+                * (0.012 * channels + 0.008 * service + 0.002 * terms)
                 + 0.03 * channels * (a.delivered - a.repeat)
                 + a.delivered * (0.01 * service + 0.015 * terms);
             q.fees += a.fees;
             q.upkeep += 0.05 * p.cost * a.installed;
             q.receipts += receipts;
-            q.inputs += a.delivered * p.inputs * e.imported_price;
+            q.inputs += a.delivered * p.imported_cost(e);
             if p.service {
                 q.services += receipts;
-                q.service_inputs += a.delivered * p.inputs * e.imported_price;
+                q.service_inputs += a.delivered * p.imported_cost(e);
             }
             if matches!(p.source, Source::Route { .. }) {
                 q.trips += a.delivered * 1000. / p.price;
@@ -660,7 +663,7 @@ impl Capital {
             let a = &mut self.lines.assets[i];
             let investment = a.ask;
             let collected = a.paid;
-            let bill = a.delivered * p.inputs * e.imported_price;
+            let bill = a.delivered * p.imported_cost(e);
             let made = bill * q.made_fraction[p.service as usize];
             a.sourced = if bill > 0. { made / bill } else { 0. };
             let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);

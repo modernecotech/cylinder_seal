@@ -817,13 +817,13 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             wallet_orders += nominal;
             let scale = 1. - libm::pow(1. - age, build.early);
             let imported_need = open.use_imports();
-            // Faster delivery and repairs can help commissioned suppliers replace
-            // imports. Do not apply a bid saving to the entire national stock.
-            let supplier_room =
-                (supplier_tools * fill(capacity, power_plan.installed_bn)).min(capacity);
+            // Qualification tracks commissioned tools. Electricity and
+            // water already reduce this month's staffed plant and therefore
+            // the room for orders below. Derating tools here as well would
+            // withdraw qualified bids a second time.
             let replacement =
                 (desired_wallet * (imported_need - build.domestic / 100.).max(0.) * scale)
-                    .min(supplier_room);
+                    .min(supplier_tools);
             // Give the launch and confirmed construction bids first call on
             // installation capacity after essentials. Apply the national
             // import fallback only to unfilled local orders.
@@ -1023,6 +1023,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // remaining after signed imports and domestic contracts. Loans
             // cannot pay for the programme or build prior experience.
             let bills_due = paid_basic
+                + project_kit
+                + project_operations
                 + trade_inputs
                 + task_fx
                 + staff * service_quote
@@ -1069,7 +1071,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // No subsequent bid can reuse installed throughput, a supplier
             // invoice or the FX portion already redirected to local firms.
             let spare = (slack - partnership).max(0.);
-            let qualified_tools = (supplier_room * source_factor - replacement).max(0.) / 12.;
+            let qualified_tools = (supplier_tools * source_factor - replacement).max(0.) / 12.;
             let bids = crate::industry::Bids {
                 machines: other_paid * kit,
                 factory: (q.inputs - q.service_inputs).max(0.) / 12.,

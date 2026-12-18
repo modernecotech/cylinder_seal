@@ -31,6 +31,8 @@ pub struct Economy {
     pub existing_exports_fraction: f64,
     pub new_orders_factor: f64,
     pub collections: f64,
+    pub export_indirect_inputs: f64,
+    pub export_service_pct: f64,
     pub fund_outreach: bool,
     pub outreach_reinvestment: f64,
     pub imported_price: f64,
@@ -144,7 +146,12 @@ impl Default for Economy {
             oil_exit_year: 2050,
             existing_exports_fraction: 1.,
             new_orders_factor: 1.,
-            collections: 0.97,
+            // Named buyers already specify collection and returns risk.
+            // Only apply an additional default shock when requested.
+            collections: 1.,
+            export_indirect_inputs: 0.08,
+            // Published expansion terms in national/iraq/life/publish.py.
+            export_service_pct: 200.,
             fund_outreach: true,
             outreach_reinvestment: 0.5,
             imported_price: 1.,
@@ -290,6 +297,7 @@ impl Economy {
                     self.oil_fraction,
                     self.existing_exports_fraction,
                     self.new_orders_factor,
+                    self.export_service_pct,
                     self.investment_share,
                     self.mature_investment_share,
                     self.reference_interest,
@@ -332,6 +340,7 @@ impl Economy {
                     self.partnership_capacity_share,
                     self.existing_input_share,
                     self.collections,
+                    self.export_indirect_inputs,
                     self.outreach_reinvestment,
                     self.equipment_financed,
                     self.essential_shortfall_financed,
@@ -648,6 +657,14 @@ pub struct Product {
     pub service: bool,
     pub source: Source,
 }
+impl Product {
+    /// Same bill for dispatch, substitution, operating costs and net FX.
+    /// The reference study adds eight percentage points to the direct
+    /// input ratio. Allow alternative indirect requirements in the grid.
+    pub fn imported_cost(&self, e: &Economy) -> f64 {
+        (self.inputs + e.export_indirect_inputs) * e.imported_price
+    }
+}
 pub struct Inputs {
     pub freight_staff: f64,
     pub road_rights_bn: f64,
@@ -690,6 +707,7 @@ impl Inputs {
             (0.0..=100.).contains(&modern.robot) && modern.eff.is_finite() && modern.eff >= 0.,
             "invalid development investment policy"
         );
+        design.build.service = e.export_service_pct;
         design.build.robot = modern.robot;
         design.build.eff = modern.eff;
         let tourism: Tourism =

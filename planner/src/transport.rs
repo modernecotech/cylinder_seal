@@ -280,7 +280,9 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
             };
             let channel = d.design.build.channel / 100.;
             let support = d.design.build.service / 100.;
-            let recurring = r.capacity_bn * (0.012 * channel + 0.008 * support + 0.002 * terms);
+            let recurring = r.capacity_bn
+                * b.utilities[t * 12].uptime
+                * (0.012 * channel + 0.008 * support + 0.002 * terms);
             let repeat = r.delivered_repeat_bn;
             ensure!(
                 repeat <= r.delivered_bn + 1e-9 && r.repeat_bn <= repeat * e.collections + 1e-9,
