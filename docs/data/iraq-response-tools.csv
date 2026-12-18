@@ -1,0 +1,28 @@
+case,year,category,basic_share,supply_share,real_shortage_bn,forward_tools_bn,released_capacity_bn,next_supply_share
+Disruption 0% standard,2027,"Culture, outings, sports and eating out",0.054167,0.05,0.001287,0,0,0.05
+Disruption 0% standard,2045,"Culture, outings, sports and eating out",0.129167,0.050333,0.522935,0,0,0.050333
+Disruption 0% standard,2046,"Culture, outings, sports and eating out",0.133333,0.050333,1.541486,0,0,0.05389
+Disruption 0% standard,2047,"Culture, outings, sports and eating out",0.1375,0.05389,1.262528,0,0,0.05389
+Disruption 0% standard,2048,"Culture, outings, sports and eating out",0.141667,0.05389,2.320416,0,0,0.05389
+Disruption 0% standard,2049,"Culture, outings, sports and eating out",0.145833,0.05389,3.396734,0,0,0.05389
+Disruption 0% standard,2050,"Culture, outings, sports and eating out",0.15,0.05389,4.527099,0,0,0.05389
+Disruption 10% forward,2030,Food and eating at home,0.263333,0.29,0.0,0.0,2.701647,0.277197
+Disruption 10% forward,2030,Housing services and regular repairs,0.23,0.24,0.0,0.0,2.117323,0.229966
+Disruption 10% forward,2030,Clothing and footwear,0.05,0.05,0.0,0.0,0.42065,0.048007
+Disruption 10% forward,2030,"Appliances, furniture and home systems",0.055,0.05,0.0,0.0,0.126036,0.049403
+Disruption 10% forward,2030,"Personal care, childcare and household help",0.046667,0.04,0.0,0.651534,0.0,0.043088
+Disruption 10% forward,2030,Transport and travel within Iraq,0.101667,0.1,0.0,0.0,0.743095,0.096478
+Disruption 10% forward,2030,Health and learning paid by families,0.068333,0.07,0.0,0.0,0.605277,0.067132
+Disruption 10% forward,2030,Digital access and subscriptions,0.043333,0.04,0.0,0.0,0.14011,0.039336
+Disruption 10% forward,2030,"Culture, outings, sports and eating out",0.066667,0.05,0.0,6.4969,0.0,0.080789
+Disruption 10% forward,2030,"Other goods, finance and local services",0.075,0.07,0.0,0.0,0.294295,0.068605
+Disruption 75% forward,2030,Food and eating at home,0.263333,0.29,0.0,0.0,2.463426,0.2778
+Disruption 75% forward,2030,Housing services and regular repairs,0.23,0.24,0.0,0.0,1.940901,0.230744
+Disruption 75% forward,2030,Clothing and footwear,0.05,0.05,0.0,0.0,0.387473,0.048217
+Disruption 75% forward,2030,"Appliances, furniture and home systems",0.055,0.05,0.0,0.0,0.131119,0.049558
+Disruption 75% forward,2030,"Personal care, childcare and household help",0.046667,0.04,0.0,0.420655,0.0,0.042152
+Disruption 75% forward,2030,Transport and travel within Iraq,0.101667,0.1,0.0,0.0,0.689495,0.096881
+Disruption 75% forward,2030,Health and learning paid by families,0.068333,0.07,0.0,0.0,0.555967,0.067387
+Disruption 75% forward,2030,Digital access and subscriptions,0.043333,0.04,0.0,0.0,0.139076,0.039468
+Disruption 75% forward,2030,"Culture, outings, sports and eating out",0.066667,0.05,0.0,6.17291,0.0,0.078948
+Disruption 75% forward,2030,"Other goods, finance and local services",0.075,0.07,0.0,0.0,0.286108,0.068845

@@ -158,7 +158,7 @@ class PublicServices:
                     0,
                     book.data.t["offpeak_gwh_y"] / 12
                     - physics["charge_gwh"]
-                    - physics["task_surplus_gwh"],
+                    - physics["task_surplus_gwh"] - physics.get("shifted_gwh", 0),
                 )
                 surplus = max(0, physics["curtailed_gwh"] - offpeak)
                 care_power += surplus / factor

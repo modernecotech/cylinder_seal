@@ -130,6 +130,12 @@ Household purchases through 2049 fall 13.9% against the unchanged evidence case.
 
 <!-- end fx-continuity -->
 
+<!-- begin supply-response -->
+
+**Which orders were missed?** The shortfall was in culture, outings, sport and dining. [The domestic supply test](national/SUPPLY_RESPONSE.md) shifts electricity use and redirects paid tooling. It clears all 288 monthly orders in a national replay with the same total borrowing and 10% take-up of unused off-peak power. That assumes flexible work is available. The run still ends 4.67 million homes short.
+
+<!-- end supply-response -->
+
 [![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 
 [**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Investment sequence](national/GATEWAY.md#how-to-sequence-the-investments)

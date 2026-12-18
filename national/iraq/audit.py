@@ -466,6 +466,7 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
     flexible = 0
     if adapt and int(year["year"]) < 2050 and voluntary > 1e-9:
         flexible = min(available, max(0, capacity - tools), voluntary)
+    after, original = [], []
     for i, row in enumerate(rows):
         missing = max(0, real_orders * basic[i] - real[i])
         equal("basic schedule", basic[i], _number(row, "basic_share"))
@@ -480,9 +481,22 @@ def verify_deliveries(rows, months, previous, year, *, family=False, adapt=False
         extra = flexible * family_short[i] / voluntary if flexible else 0
         equal("unfilled voluntary orders", family_short[i], _number(row, "family_short_bn"))
         equal("family tooling", extra, _number(row, "family_tooling_bn"))
-        equal("paid tooling", tools * target + extra, _number(row, "targeted_tooling_bn"))
+        original.append(tools * target + extra)
         delta = (target * tools + extra - supply[i] * (tools + flexible)) / capacity if capacity else 0
-        equal("future mix", supply[i] + delta, _number(row, "next_supply_share"))
+        after.append(supply[i] + delta)
+    adds = releases = [0.0] * len(rows)
+    if policy and policy.forward_tools:
+        from .life.resilience import tool_orders
+
+        adds, releases = tool_orders(t, after, capacity, available - flexible, months)
+        equal("paid conversion", sum(adds), _number(year, "forward_tools_bn"))
+        equal("released capacity", sum(releases), sum(adds))
+    for i, row in enumerate(rows):
+        equal("paid tooling", original[i] + adds[i], _number(row, "targeted_tooling_bn"))
+        equal("forward tooling", adds[i], float(row.get("forward_tools_bn", 0)))
+        equal("released capability", releases[i], float(row.get("released_capacity_bn", 0)))
+        change = (adds[i] - releases[i]) / capacity if capacity else 0
+        equal("future mix", after[i] + change, _number(row, "next_supply_share"))
 
 
 def verify_family(months, people, demand, redemption, previous):
@@ -2319,6 +2333,46 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
     )
 
 
+def verify_rescheduling(y, months, share, technology, bids=None):
+    """Check the off-peak balance after service, workshop and construction dispatch."""
+    from math import fsum
+
+    window = technology["offpeak_gwh_y"] / 12
+    uptime = _number(y, "utilisation_limit")
+    equal("base plant uptime", uptime,
+          fsum(min(m["initial_served_gwh"] / m["initial_load_gwh"], m["process_water_ratio"])
+               for m in months) / 12)
+    for i, m in enumerate(months):
+        moved = m["shifted_gwh"]
+        load = m["initial_load_gwh"]
+        served = m["initial_served_gwh"]
+        surplus = m["initial_curtailment_gwh"]
+        later = m["load_gwh"] - load - m["task_surplus_gwh"]
+        equal("off-peak window", m["flexible_window_gwh"], window)
+        usable = min(max(0, window - m["charge_gwh"] - m["task_surplus_gwh"]), max(0, surplus))
+        offer = usable * share if bids is None else min(usable, bids[i])
+        equal("flexible offer", m["flexible_offer_gwh"], offer)
+        # Undo later reservations at their full draw, including the part
+        # supplied by existing generation rather than curtailed energy.
+        downstream = fsum(m.get(k, 0) for k in ("task_build_gwh", "shop_power_gwh", "care_grid_gwh", "city_gwh"))
+        prior = m["reserved_gwh"] - downstream - moved - m["task_gwh"]
+        equal("uncommitted before shift", m["flexible_free_gwh"], served + surplus - prior)
+        ordinary = load - served - m["task_gwh"] + m["task_surplus_gwh"] - m["essential_short_gwh"]
+        equal("remaining unmet load", m["unserved_gwh"], ordinary + m["essential_short_gwh"] - moved)
+        equal("shifted energy", moved, min(offer, max(0, ordinary), max(0, m["flexible_free_gwh"])))
+        if min(moved, later, m["curtailed_gwh"], m["unserved_gwh"] - m["essential_short_gwh"],
+               m["served_gwh"] - m["reserved_gwh"], m["flexible_free_gwh"] - moved) < -1e-6:
+            raise ValueError("overbooked off-peak energy")
+        equal("unused off-peak supply", surplus - moved - later, m["curtailed_gwh"])
+        equal("metered dispatch", served + m["task_gwh"] + moved + later, m["served_gwh"])
+        equal("grid invoice", m["shift_invoice_m"], moved * technology["grid_usd_kwh"])
+        room = max(0, m["process_water_ratio"] - max(uptime, served / load))
+        gain = m["installed_plant_m"] * min(room, moved / load)
+        equal("same-month capacity gain", gain, m["shifted_capacity_m"])
+        equal("domestic plant after dispatch", m["domestic_capacity_m"] + m["unstaffed_capacity_m"],
+              m["installed_plant_m"] * uptime + gain)
+
+
 def verify_wallets(result, rate):
     """Reconstruct monthly actor balances and the no-earnings test from separate exports."""
     postings = defaultdict(lambda: defaultdict(float))
@@ -2334,6 +2388,8 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "shift_invoice_m" in result["monthly"][0]:
+        transfers["off-peak electricity"] = ("firms", "grid operators", "shift_invoice_m")
     if "personal_conversion_m" in result["monthly"][0]:
         transfers.update({
             "prior worker rights": ("firms", "households", "worker_rights_m"),

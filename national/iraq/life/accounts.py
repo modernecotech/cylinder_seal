@@ -578,8 +578,10 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             settlement.production.hour_yield *= 1 + 0.005 * coverage + 1.2 * retrofit / plant
         plant = (
             plant * (1 + 0.005 * coverage) * wear
-            + (home - works["programmes_bn"]) / (p.ratio if t else 3)
+            + (home - works["programmes_bn"] - y.get("forward_tools_bn", 0)) / (p.ratio if t else 3)
             + works["commissioned_output_bn"]
             + min(plant * (p.eff / 100 - 0.005) * coverage, (tools - equipment) * 1.2)
         )
-        supplier = supplier * wear + (tooling - y["plant_paid_bn"] - y.get("dedicated_bn", 0)) / 1.5
+        # Specialised conversions cannot also grow general supplier capacity.
+        general = tooling - y["plant_paid_bn"] - y.get("dedicated_bn", 0) - y.get("forward_tools_bn", 0)
+        supplier = supplier * wear + general / 1.5

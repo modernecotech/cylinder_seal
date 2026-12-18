@@ -63,6 +63,9 @@ class Policy:
     delivery_records: dict | None = None
     continuity_fx_m: tuple | None = None
     continuity_rule: str | None = None
+    flexible_power: float = 0
+    flexible_orders: tuple | None = None
+    forward_tools: bool = False
     production_trials: dict | None = None
     gateway: dict | None = None
     handover: dict | None = None
@@ -345,6 +348,17 @@ class Policy:
                     and self.production_trials.keys() == {"ai", "robotics", "machines"}
                     and all(isinstance(v, list) for v in self.delivery_records.values()),
                     "incomplete national evidence registers")
+        check(self.flexible_power, "off-peak participation", 0, 1)
+        require(type(self.forward_tools) is bool, "invalid forward tooling")
+        if self.flexible_orders is not None:
+            require(not self.flexible_power and isinstance(self.flexible_orders, tuple)
+                    and len(self.flexible_orders) == N * 12, "supply one monthly power offer series")
+            for quantity in self.flexible_orders:
+                check(quantity, "off-peak GWh")
+        if self.flexible_power or self.flexible_orders is not None:
+            require(self.task_profile and "power" in self.provision, "load shifting needs metered power")
+        if self.forward_tools:
+            require(self.basket_first, "tool planning needs protected orders")
         require(self.continuity_rule in (None, "trailing", "phaseout"), "invalid FX response")
         if self.continuity_fx_m is not None or self.continuity_rule:
             require(self.delivery_records is not None and self.industry and self.sourcing,
@@ -867,6 +881,16 @@ class Settlement:
             ))
         self.parent_sales = {k: v["sold_bn"] * MONTH * 1e6 for k, v in flows.items()}
         for month, physics in enumerate(self.physics, 1):
+            if self.policy.flexible_power or self.policy.flexible_orders is not None:
+                from .resilience import reschedule
+
+                i = month - 1
+                orders = self.policy.flexible_orders
+                bid = orders[(self.t - 1) * 12 + i] if orders is not None else None
+                extra = reschedule(physics, self.data.t["offpeak_gwh_y"] / 12,
+                                   self.policy.flexible_power, self.production.gwh[i], plant * MONTH, uptime, bid)
+                self.production.gwh[i] -= physics["shifted_gwh"]
+                self.plant = plant * MONTH * uptime + extra
             self.months.append(self.month(month, physics))
 
         def annual(k):
@@ -1286,6 +1310,10 @@ class Settlement:
         cash, r = self.budget(pay, month, physics, 0 if self.strict else max(0, available))
         if rule.gateway:
             r["customs_paid_m"] = self.gateway.duty_due
+        if rule.flexible_power or rule.flexible_orders is not None:
+            # Actual scheduled use earns the utility tariff once, in IQD.
+            r["shift_invoice_m"] = physics["shifted_gwh"] * d.t["grid_usd_kwh"]
+            pay("off-peak electricity", "firms", "grid operators", r["shift_invoice_m"])
         pay("renewal contributions", "firms", "replacement fund", f["renewal_deposit"] / 12)
         pay("renewal purchases", "replacement fund", "firms", plan["renewal"] / 12)
         pay("reserve deposit", "firms", "operating reserves", f["reserve"] / 12)
@@ -2094,6 +2122,10 @@ class Settlement:
             y["tooling_bn"] - y["plant_paid_bn"] - y.get("dedicated_bn", 0),
             y["domestic_capacity_bn"], uses, adapt=self.policy.family_tooling
         )
+        if self.policy.forward_tools:
+            from .resilience import retool
+
+            retool(self, y, uses)
         if self.portfolio:
             self.portfolio.observe(activities, y["automation_bn"])
         # A commissioned processor reduces a specific foreign bill. Adjust

@@ -77,8 +77,7 @@ def report(case, start, months, *, run=None, stop=None):
     return summary, months
 
 
-def trial(args):
-    name, start, needs = args
+def scenario(name, start=None, needs=None):
     t = terms()
     policy = t["policy"]
     if name in REVIEWS:
@@ -93,6 +92,12 @@ def trial(args):
         t["population"] = "fall1"
     if name in (SHOCK, ADAPT_SHOCK):
         policy["gateway"]["first_oil_factor"] = SHIPMENTS_2026
+    return t
+
+
+def trial(args):
+    name, start, needs = args
+    t = scenario(name, start, needs)
     if name in REVIEWS:
         # No saving date or stress data from the backtest enters the policy.
         start = ""
@@ -262,7 +267,7 @@ The rule has no access to future simulation results. The government can revise t
 
 {annual_tests}
 
-Each row tests 288 months. A basic miss means a household statement or protected product test failed. Purchases include wages and savings. The lower path changes population from {reviewed['residents_2050_m']:.2f}m to {paired[ADAPT_LOWER][0]['residents_2050_m']:.2f}m in 2050. The oil stress changes only the first year's shipment assumption. Its first basic miss is in **{review_shock['first_miss']}**. An opening supply and funding agreement would have to precede that loss. A plan based on future savings cannot cover it.
+Each row tests 288 months. A basic miss means a household statement or protected product test failed. Purchases include wages and savings. The lower path changes population from {reviewed['residents_2050_m']:.2f}m to {paired[ADAPT_LOWER][0]['residents_2050_m']:.2f}m in 2050. The oil stress changes only the first year's shipment assumption. Its first basic miss is in **{review_shock['first_miss']}**. The [domestic supply test](SUPPLY_RESPONSE.md) traces which orders failed and checks whether shifting electricity use and retooling can protect them from day one.
 
 ## What pays for the change?
 

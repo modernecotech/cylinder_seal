@@ -346,6 +346,12 @@ def coupled(
     fx, payable, unpaid = p.fx * 1000, 0, 0
     for i, (annual, (y, *_)) in enumerate(zip(result["annual"], book.years[1:], strict=True)):
         months = result["monthly"][12 * i : 12 * (i + 1)]
+        if book.policy.flexible_power or book.policy.flexible_orders is not None:
+            from iraq.audit import verify_rescheduling
+
+            orders = book.policy.flexible_orders
+            verify_rescheduling(y, months, book.policy.flexible_power, book.data.t,
+                                orders[12*i:12*i+12] if orders is not None else None)
         if book.policy.family_orders is not None:
             from iraq.audit import verify_family, verify_deliveries
             from .catalogue import DESIGN

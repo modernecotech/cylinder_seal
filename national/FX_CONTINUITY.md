@@ -28,7 +28,7 @@ The rule has no access to future simulation results. The government can revise t
 | Same priorities, lower population | 0 | 1,798,629 | $5,054 | 38.97 | 36.32 |
 | Same priorities, oil disruption | 74 | 4,956,318 | $4,237 | 36.04 | 18.64 |
 
-Each row tests 288 months. A basic miss means a household statement or protected product test failed. Purchases include wages and savings. The lower path changes population from 71.93m to 64.49m in 2050. The oil stress changes only the first year's shipment assumption. Its first basic miss is in **2027-01**. An opening supply and funding agreement would have to precede that loss. A plan based on future savings cannot cover it.
+Each row tests 288 months. A basic miss means a household statement or protected product test failed. Purchases include wages and savings. The lower path changes population from 71.93m to 64.49m in 2050. The oil stress changes only the first year's shipment assumption. Its first basic miss is in **2027-01**. The [domestic supply test](SUPPLY_RESPONSE.md) traces which orders failed and checks whether shifting electricity use and retooling can protect them from day one.
 
 ## What pays for the change?
 
