@@ -211,6 +211,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         )?;
         pay("new credit", "banks", "firms", fiscal.new_credit_m)?;
         pay("credit repayment", "firms", "banks", fiscal.repaid_credit_m)?;
+        pay("overseas sales and support", "firms", "external", f.fees_m)?;
         pay(
             "export costs",
             "firms",

@@ -92,6 +92,18 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="common-note"></p>
 <div id="common-totals"></div>
 </section></div>
+<div class="account-pair">
+<section><h2>Who visits Iraq?</h2>
+<p id="trip-summary"></p>
+<div id="visitor-flows"></div>
+<small>Delivered trips by route. A visitor may travel more than once. Peak bookings reserve space for residents. Site access and demand remain scenario assumptions.</small>
+</section>
+<section><h2>What does Iraq earn in transit?</h2>
+<p id="freight-summary"></p>
+<div id="freight-flows"></div>
+<small>Only collected service fees earn foreign currency. Processing receipts exclude the value of the cargo. Net FX deducts imported inputs and selling costs.</small>
+</section>
+</div>
 <section id="goods-panel">
 <h2>What can the common order buy?</h2>
 <p id="goods-period"></p>
@@ -154,6 +166,31 @@ function draw(){
     const dollars=(k,billions)=>line(k,billions,'bn')
     const common=result.resident_provision.filter(p=>p.year===year)
     const dec=common.at(-1)
+    const routes=result.visitor_routes.filter(r=>r.year===year)
+    const lanes=result.freight.filter(r=>r.year===year)
+    const work=result.transit_work.filter(r=>r.year===year)
+    const aggregate=(items,key)=>items.reduce((n,r)=>n+r[key],0)
+    el('trip-summary').textContent=year+' · '+fmt(aggregate(routes,'trips')/1e6,2)+' million trips, '+fmt(aggregate(routes,'open_rooms'))+' open rooms and $'+fmt(aggregate(routes,'sales_bn'),2)+'bn in collected receipts.'
+    el('visitor-flows').replaceChildren(...routes.map(r=>{
+        const row=document.createElement('div')
+        row.className='money'
+        const name=document.createElement('span'), number=document.createElement('strong')
+        name.textContent=r.route
+        number.textContent=fmt(r.trips)
+        row.append(name,number)
+        return row
+    }))
+    el('freight-summary').textContent=year+' · '+fmt(aggregate(lanes,'paid_loads'))+' paid loads. '+fmt(aggregate(work,'paid'))+' also paid for processing in Iraq.'
+    el('freight-flows').innerHTML=
+        line('New requests',aggregate(lanes,'fresh'),'loads')+
+        line('Returning requests',aggregate(lanes,'returning'),'loads')+
+        line('Transported',aggregate(lanes,'moved'),'loads')+
+        line('Handled cargo',aggregate(lanes,'handled_t'),'tonnes')+
+        line('Freight receipts',aggregate(lanes,'receipts_bn')*1000,'m USD')+
+        line('Processing receipts',aggregate(work,'sold_bn')*1000,'m USD')+
+        line('Processing imports',aggregate(work,'inputs_bn')*1000,'m USD')+
+        line('Selling costs',aggregate(work,'fees_bn')*1000,'m USD')+
+        line('Net processing FX',aggregate(work,'net_bn')*1000,'m USD')
     const goods=result.necessities.filter(r=>r.year===year&&r.month===12)
     const minimums=goods.filter((r,i)=>goods.findIndex(g=>g.category===r.category)===i)
     el('goods-period').textContent='December '+year+' · Modelled units per resident compared with the monthly minimum.'

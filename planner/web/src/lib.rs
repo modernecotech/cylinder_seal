@@ -32,6 +32,8 @@ pub mod services;
 pub mod settlement;
 #[path = "../../src/shocks.rs"]
 pub mod shocks;
+#[path = "../../src/transport.rs"]
+mod transport;
 #[path = "../../src/treasury.rs"]
 pub mod treasury;
 #[path = "../../src/utilities.rs"]
@@ -119,7 +121,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
                     "foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
-                    "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
+                    "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
                     "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))

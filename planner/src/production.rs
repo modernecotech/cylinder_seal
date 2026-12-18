@@ -7,6 +7,9 @@ use crate::{
 
 #[derive(Default, Clone)]
 struct Asset {
+    fees: f64,
+    prior_paid: f64,
+    booking: crate::transport::Booking,
     installed: f64,
     pending: f64,
     ask: f64,
@@ -53,6 +56,7 @@ pub struct Capital {
     lines: Queue,
 
     pub domestic: f64,
+    terminal: bool,
 
     local_orders: [f64; YEARS],
 
@@ -65,6 +69,7 @@ pub struct Orders {
     pub upkeep: f64,
     pub inputs: f64,
     pub service_inputs: f64,
+    pub fees: f64,
     pub made_fraction: [f64; 2],
     pub machinery_saving: f64,
     pub services: f64,
@@ -105,6 +110,7 @@ impl Capital {
             sites: Queue::new(d.sites.len(), d.sites.iter().map(|s| s.lag).max().unwrap()),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
 
+            terminal: false,
             domestic: d
                 .design
                 .opening
@@ -147,15 +153,23 @@ impl Capital {
         let mut bids = 0.;
         let year = 2027 + t as u32;
         let experience = c.technology / d.design.opening.i;
-        let freight = (1. + d.freight_growth).powi(t as i32);
+
         let market = (1. + e.annual_market_growth).powi(t as i32);
-        let processing = c.choice.pathway & 1 != 0;
+        let processing = c.choice.pathway & 1 != 0 && self.terminal;
+        let rail = d.sites.iter().position(|s| s.id == "rail").unwrap();
+        let reopened = self.sites.assets[rail].installed * d.sites[rail].cost / 1e9 + 1e-9
+            >= crate::transport::RAIL_REHAB_BN;
+        // Capture last year's paid business before any parent's current delivery changes.
+        for a in &mut self.lines.assets {
+            a.prior_paid = a.delivered * e.collections;
+        }
         let expand = c.choice.pathway & 8 != 0;
         // Source units are last year's delivered units. Finish discovering orders
         // before overwriting any parent's volume.
         for (i, p) in d.lines.iter().enumerate() {
             let old = &self.lines.assets[i];
-            let units = |j: usize| self.lines.assets[j].delivered / d.lines[j].price;
+            let units = |j: usize| self.lines.assets[j].prior_paid / d.lines[j].price;
+            let mut booking = crate::transport::Booking::default();
             let potential = match p.source {
                 Source::Market {
                     pool,
@@ -170,21 +184,52 @@ impl Capital {
                 Source::Route {
                     share,
                     annual_slots,
-                } => (share * market).min(
-                    annual_slots
-                        * if expand {
-                            1. + self.reach(d, "transit")
-                        } else {
-                            1.
-                        },
-                ),
-                Source::Freight { loads } => loads * freight * p.price / 1e9,
-                Source::Workshop { parent, share } => {
-                    if processing {
-                        units(parent) * share * p.price
+                    ..
+                } => {
+                    if expand {
+                        share * market
                     } else {
-                        0.
+                        (share * market).min(annual_slots)
                     }
+                }
+                Source::Freight {
+                    loads,
+                    landed,
+                    alternative,
+                    rail,
+                    ..
+                } => {
+                    booking.open = year >= p.opens && (!rail || reopened);
+                    if booking.open {
+                        booking.pool =
+                            loads * (1. + d.freight_growth).powi((year - p.opens) as i32) * p.price
+                                / 1e9
+                                * e.new_orders_factor;
+                        if landed <= alternative {
+                            booking.returning = (old.prior_paid * p.renew).min(booking.pool);
+                            booking.fresh = (booking.pool - booking.returning)
+                                * (1. - landed / alternative)
+                                * p.renew;
+                        }
+                    }
+                    0.
+                }
+                Source::Workshop {
+                    parent,
+                    share,
+                    landed,
+                    alternative,
+                    ..
+                } => {
+                    if processing && landed <= alternative {
+                        let lane = &self.lines.assets[parent].booking;
+                        let unit = share * p.price / d.lines[parent].price;
+                        booking.pool = (lane.returning + lane.fresh) * unit;
+                        booking.returning = (old.prior_paid * p.renew).min(lane.returning * unit);
+                        booking.fresh =
+                            (booking.pool - booking.returning) * (1. - landed / alternative);
+                    }
+                    0.
                 }
                 Source::Venture { parent, conversion } => units(parent) * conversion * p.price,
                 Source::Local { site, conversion } => {
@@ -194,10 +239,15 @@ impl Capital {
             // A repeat occupies a place in the same book. Only collected prior
             // business can renew. New awards depend on unserved demand.
             let book = potential * e.new_orders_factor;
-            let repeat = (old.delivered * e.collections * p.renew).min(book);
+            let repeat = (old.prior_paid * p.renew).min(book);
             let trials = (book - repeat) * (1. + experience)
                 / (1. + experience + (p.opens.saturating_sub(year) as f64) + p.cost);
-            let orders = repeat + trials;
+            let (orders, repeat) = match p.source {
+                Source::Freight { .. } | Source::Workshop { .. } => {
+                    (booking.returning + booking.fresh, booking.returning)
+                }
+                _ => (repeat + trials, repeat),
+            };
             let a = &mut self.lines.assets[i];
             a.ask = if p.opens <= year.saturating_add(p.lag as u32)
                 && e.collections > p.inputs * e.imported_price
@@ -206,10 +256,24 @@ impl Capital {
             } else {
                 0.
             };
-            bids += a.ask;
+            if !matches!(p.source, Source::Workshop { .. }) {
+                bids += a.ask;
+            }
             a.orders = if year >= p.opens { orders } else { 0. };
             a.repeat = repeat;
             a.delivered = a.orders.min(a.installed);
+            if let Source::Route {
+                peak,
+                peak_slots,
+                quiet_slots,
+                ..
+            } = p.source
+            {
+                booking.peak = (a.orders * peak).min(a.installed * peak_slots);
+                booking.quiet = (a.orders * (1. - peak)).min(a.installed * quiet_slots);
+                a.delivered = booking.peak + booking.quiet;
+            }
+            a.booking = booking;
             let sector = &d.industries[p.sector];
             skills[p.sector] += a.delivered * sector.specialists_per_bn;
             networks[d.network[p.sector]] += a.delivered * sector.units_per_bn;
@@ -231,15 +295,52 @@ impl Capital {
         for (i, n) in networks.iter_mut().enumerate() {
             *n = fill(self.sites.assets[i].installed, *n);
         }
-        let export_fraction = fill(c.budget * e.export_share, bids);
-        for (a, p) in self.lines.assets.iter_mut().zip(&d.lines) {
-            a.ask *= export_fraction;
+        for (i, p) in d.lines.iter().enumerate() {
+            let (parents, rest) = self.lines.assets.split_at_mut(i);
+            let a = &mut rest[0];
+            if let Source::Workshop {
+                parent,
+                share,
+                landed,
+                alternative,
+                ..
+            } = p.source
+            {
+                // The same paid shipment must arrive before work can be sold.
+                let cargo = &parents[parent];
+                let unit = share * p.price / d.lines[parent].price * e.collections;
+                let return_limit = cargo.repeat * unit;
+                let repeat = a.repeat.min(return_limit);
+                let accessible = repeat
+                    + (cargo.delivered * unit - repeat).max(0.)
+                        * (1. - landed / alternative).max(0.);
+                a.repeat = repeat;
+                a.delivered = a.delivered.min(accessible);
+                a.ask = a.ask.min(
+                    (accessible - a.installed * (1. - e.depreciation) - a.pending).max(0.) * p.cost,
+                );
+                bids += a.ask;
+            }
             a.skill_gap = a.delivered * (1. - skills[p.sector]);
             a.delivered -= a.skill_gap;
             a.network_gap =
                 a.delivered * (1. - networks[d.network[p.sector]].min(c.capacity_ratio));
             a.delivered -= a.network_gap;
             a.repeat = a.repeat.min(a.delivered);
+            // Channel and after-sales capacity are purchased for the installed
+            // line. Acquisition applies once to new deliveries. A failed
+            // collection does not undo service already supplied to a buyer.
+            let terms = if p.buyer_terms {
+                d.design.build.terms / 100.
+            } else {
+                0.
+            };
+            let channels = d.design.build.channel / 100.;
+            let service = d.design.build.service / 100.;
+            a.fees = a.installed * (0.012 * channels + 0.008 * service + 0.002 * terms)
+                + 0.03 * channels * (a.delivered - a.repeat)
+                + a.delivered * (0.01 * service + 0.015 * terms);
+            q.fees += a.fees;
             let receipts = a.delivered * e.collections;
             q.upkeep += 0.05 * p.cost * a.installed;
             q.receipts += receipts;
@@ -251,6 +352,13 @@ impl Capital {
             if matches!(p.source, Source::Route { .. }) {
                 q.trips += a.delivered * 1000. / p.price;
             }
+            if matches!(p.source, Source::Freight { rail: true, .. }) && receipts > 0. {
+                self.terminal = true;
+            }
+        }
+        let export_fraction = fill(c.budget * e.export_share, bids);
+        for a in &mut self.lines.assets {
+            a.ask *= export_fraction;
             q.export_cost += a.ask;
         }
         let mut sites = 0.;
@@ -309,7 +417,7 @@ impl Capital {
                 let bill = a.delivered * p.inputs * e.imported_price;
                 let made = bill * q.made_fraction[p.service as usize];
                 let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
-                ledger.lines.push(Line {
+                let line = Line {
                     pathway: c.choice.pathway,
                     year: 2027 + t as u32,
                     product: p.name.clone(),
@@ -318,14 +426,17 @@ impl Capital {
                     capacity_bn: a.installed,
                     delivered_bn: a.delivered,
                     receipts_bn: collected,
-                    net_fx_bn: collected - imports,
+                    net_fx_bn: collected - imports - a.fees,
+                    fees_bn: a.fees,
                     repeat_bn: a.repeat * e.collections,
                     investment_bn: investment,
                     imported_inputs_bn: imports,
                     iraqi_inputs_bn: made,
                     skills_gap_bn: a.skill_gap,
                     network_gap_bn: a.network_gap,
-                });
+                };
+                crate::transport::post(ledger, d, e, p, &line, a.booking);
+                ledger.lines.push(line);
             }
             self.lines.buy(i, t, p.lag, investment / p.cost);
         }

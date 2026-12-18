@@ -21,6 +21,9 @@ assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.necessities.length,2304)
 assert.equal(base.power_stations.length,24)
+assert.equal(base.visitor_routes.length,216)
+assert.equal(base.freight.length,144)
+assert.equal(base.transit_work.length,144)
 assert.equal(base.production.length,2880)
 assert.equal(base.transition_support.length,288)
 assert.equal(base.personal_fx.length,288)
@@ -139,7 +142,7 @@ assert.deepEqual(Object.keys(digests),Object.keys(inventory))
 const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
-const ledgerMap={programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
+const ledgerMap={programme_visitor_routes:"visitor_routes",programme_freight:"freight",programme_transit_work:"transit_work",programme_worker_roles:"worker_roles",programme_resident_provision:"resident_provision",programme_sourcing:"sourcing",programme_automation:"automation",programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
     programme_attainment:'services',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'necessities'}
@@ -153,6 +156,20 @@ const sameInvoice=(expected,actual)=>{
 sameInvoice(stationOrders.annual,base.power_stations[0])
 assert.equal(stationOrders.monthly.length,12)
 stationOrders.monthly.forEach((r,i)=>sameInvoice(r,base.monthly[i]))
+const transportRecords=JSON.parse(await reference("opening-transport.json"))
+for(const name of ["programme_visitor_routes","programme_freight","programme_transit_work"]){
+    const expected=transportRecords[name],rows=base[ledgerMap[name]].filter(r=>r.year===2027)
+    assert.equal(expected.length,name==="programme_visitor_routes"?9:6)
+    assert.equal(rows.length,expected.length)
+    expected.forEach((record,i)=>{
+        for(const k of inventory[name].fields){
+            const value=record[k],actual=rows[i][k]
+            assert(Object.hasOwn(record,k)&&Object.hasOwn(rows[i],k),k)
+            if(typeof value==="number")assert(Number.isFinite(actual)&&Math.abs(actual-value)<1e-7+1e-12*Math.abs(value),name+'/'+k)
+            else assert.equal(actual,value,name+'/'+k)
+        }
+    })
+}
 const openingRecords=JSON.parse(await reference("opening-records.json"))
 for (const name of ['programme_necessities','programme_worker_roles','programme_resident_provision','programme_automation']){
     const expected=openingRecords[name]

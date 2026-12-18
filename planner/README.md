@@ -11,16 +11,16 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | Measure | National study | Rust development build |
 |---|---:|---:|
 | Residents | 71.93 million | 71.93 million |
-| Household purchases | $5,464bn | $2,529bn |
-| Investment | $4,728bn | $2,849bn |
-| Non-crude receipts | $1,516bn | $1,201bn |
-| Closing foreign reserves | $2,953bn | $7,017bn |
-| December dividend per resident | 2,395,530 IQD | 2,257,388 IQD |
+| Household purchases | $5,464bn | $2,234bn |
+| Investment | $4,728bn | $2,654bn |
+| Non-crude receipts | $1,516bn | $1,272bn |
+| Closing foreign reserves | $2,953bn | $6,204bn |
+| December dividend per resident | 2,395,530 IQD | 2,228,529 IQD |
 | Months with wider gaps in provision | 131 | 288 |
 
 The national check compares twelve measures in each year of all 32 configurations. **2,520 of 9,216 values agree**. For 2027 all 384 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. Most projected financial values diverge from 2028. Treat the table above as a diagnostic.
 
-The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 9 have the expected shape and differing values. The other 40 have missing records or fields. The release check requires a complete match.
+The reference contains 51 ledgers. Two match in full, the shared-host task quotes and personal FX records with an empty private register. Another 12 have the expected shape and differing values. The other 37 have missing records or fields. The release check requires a complete match.
 
 ### What the opening year establishes
 
@@ -34,11 +34,19 @@ The replay records every month’s food and clothing invoices in `necessities.cs
 
 The calculation covers every resident. Only the additional care entitlement changes the amount per person. For comparison with the national study, four reporting labels split the two entitlements using the national policy shares. The care share comes out of the “other households” share first. Above that share the remaining two labels shrink proportionally. These labels never determine production or eligibility. Each line must reconcile to the full population, quantities and IQD paid.
 
+### How a trip or shipment earns foreign currency
+
+The nine visitor routes replace the general tourism line. The six freight lanes replace the logistics line. Their parent entries stay in the catalogue for traceability, with no separate investment or receipts. Sales proceeds enter the economy once. The foreign account deducts market support, acquisition of new buyers, servicing and payment terms separately from imported inputs. Sales volumes and customer renewals remain assumptions.
+
+* `visitor_routes` divides each paid investment among rooms, transfers, water and waste services, power, site access and training. Construction takes three years. The model reserves 20% of peak capacity for residents and manages bookings in each season separately. The expansion option lets developers propose additional sites in response to demand. Only commissioned capacity serves visitors.
+* `freight` compares the price including border time and delays with each rival route. The [makers study](../scripts/makers.py) assumes two hours at the border and 98% on-time delivery. Set `border_hours` and `freight_on_time` to null for catalogue terms, or try 48 hours and 65%. Rail freight requires a cumulative $930m in commissioned rehabilitation work under the [gateway assumption](../national/iraq/life/gateway.py). This is a spending proxy for readiness.
+* `transit_work` prices advance booking and only the work time beyond an ordinary transfer. Shared processing bids begin after a paid rail shipment. Each job needs a suitable paid load on its own lane, a competitive price and installed equipment. The operator pays Iraqi suppliers as well as foreign ones. Line-level payroll, upkeep, tax and owner amounts are estimates within existing national accounts. The owner attribution uses the line’s fraction of export receipts and cannot exceed its positive margin. It creates no second payment.
+
 ### Where the paths separate
 
 The first differences across the 26 monthly measures appear in January 2028. Ordinary household orders are $5,216.02m in Rust and $5,179.61m in the study. Programme investment, utility dispatch, staff assignment and working balances carried across the year need further reconciliation. The native planner still consolidates firms and wallets. The detailed buyer and delivery records, construction crew allocations, production routes and private registers remain incomplete.
 
-Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.66bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $1,153bn.
+Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.66bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. Its 2050 non-crude receipts are $1,173bn.
 
 ### From the grid to household orders
 
@@ -74,7 +82,7 @@ node web/test-browser.mjs
 
 Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the imported price multiplier and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 25 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 28 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 26 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. No Pages deployment is enabled.
 
@@ -116,7 +124,7 @@ target/release/cylinder-plan --grid target/settings.json replay 991487 target/ch
 
 The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the current development search, 146 frontier policies share 146 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the current development search, 122 frontier policies share 122 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 

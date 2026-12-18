@@ -89,6 +89,8 @@ pub struct Economy {
     pub care_completion: f64,
     pub care_take_up: f64,
     pub grid_load_per_investment: f64,
+    pub freight_on_time: Option<f64>,
+    pub border_hours: Option<f64>,
 
     pub public_service_scale: f64,
     pub attainment_share: f64,
@@ -186,6 +188,9 @@ impl Default for Economy {
             care_take_up: 1.,
             // Optional stress on top of metered demand. A financial investment is not a load.
             grid_load_per_investment: 0.,
+            // Shared-terminal case in the national makers study. Null restores catalogue terms.
+            freight_on_time: Some(0.98),
+            border_hours: Some(2.),
 
             public_service_scale: 1.,
             attainment_share: 1.,
@@ -243,6 +248,7 @@ impl Economy {
                     self.resident_fx_sales_bn,
                     self.opening_fte_m.unwrap_or_default(),
                     self.grid_load_per_investment,
+                    self.border_hours.unwrap_or_default(),
                     self.public_service_scale,
                     self.choice_iqd,
                     self.care_cost_iqd,
@@ -253,6 +259,7 @@ impl Economy {
                 .all(|x| *x >= 0. && x.is_finite())
                 && [
                     self.flexible_power,
+                    self.freight_on_time.unwrap_or_default(),
                     self.oil_share,
                     self.export_tax,
                     self.care_mentor_share,
@@ -339,7 +346,7 @@ record!(Site {
     civil: f64,
     operations: f64
 });
-record!(Offer{name:String,year:u32,capital:f64,inputs:f64,pool:f64,reach:f64,cost:f64,gain:f64,unit_price:f64,reference_price:Option<f64>,loyalty:f64,factory:bool,eligibility:String,limit:Option<String>});
+record!(Offer{terms:bool,name:String,year:u32,capital:f64,inputs:f64,pool:f64,reach:f64,cost:f64,gain:f64,unit_price:f64,reference_price:Option<f64>,loyalty:f64,factory:bool,eligibility:String,limit:Option<String>});
 record!(Industry {
     industry: String,
     network: String,
@@ -352,6 +359,8 @@ record!(Branch {
     industry: String
 });
 record!(Workshop {
+    work_h: f64,
+    transfer_h: f64,
     book: String,
     offer: String,
     industry: String,
@@ -364,6 +373,9 @@ record!(Workshop {
     renew: f64
 });
 record!(Lane {
+    mode: String,
+    via: String,
+    tonnes: f64,
     book: String,
     opens: u32,
     loads: f64,
@@ -401,6 +413,9 @@ record!(Opening {
     i: f64
 });
 record!(Build {
+    channel: f64,
+    service: f64,
+    terms: f64,
     eff: f64,
     robot: f64,
     lead: u32,
@@ -466,7 +481,17 @@ record!(VisitorPolicy {
     build_years: usize
 });
 type Route = (String, String, String, f64, f64, f64, f64, f64, f64);
-record!(Tourism{policy:VisitorPolicy,routes:Vec<Route>});
+record!(Season {
+    peak_capacity_share: f64,
+    resident_reservation: f64
+});
+record!(TripCost {
+    transfers: f64,
+    water_waste_power: f64,
+    sites_and_access: f64,
+    training_and_booking: f64
+});
+record!(Tourism{policy:VisitorPolicy,routes:Vec<Route>,per_annual_trip_usd:TripCost});
 
 pub enum Source {
     Market {
@@ -478,13 +503,29 @@ pub enum Source {
     Route {
         share: f64,
         annual_slots: f64,
+        nights: f64,
+        room_year: f64,
+        peak: f64,
+        peak_slots: f64,
+        quiet_slots: f64,
+        costs: [f64; 5],
     },
     Freight {
         loads: f64,
+        via: String,
+        rail: bool,
+        tonnes: f64,
+        hours: f64,
+        hour_value: f64,
+        landed: f64,
+        alternative: f64,
     },
     Workshop {
         parent: usize,
         share: f64,
+        added_h: f64,
+        landed: f64,
+        alternative: f64,
     },
     Venture {
         parent: usize,
@@ -496,6 +537,7 @@ pub enum Source {
     },
 }
 pub struct Product {
+    pub buyer_terms: bool,
     pub name: String,
     pub sector: usize,
     pub opens: u32,
@@ -535,10 +577,12 @@ impl Inputs {
             serde_json::from_slice(&crate::data::read(root.join("development.json"))?)?;
         let tourism: Tourism =
             serde_json::from_slice(&crate::data::read(root.join("visitor_economy.json"))?)?;
-        let service = serde_json::from_slice::<Crossroads>(&crate::data::read(
+        let mut service = serde_json::from_slice::<Crossroads>(&crate::data::read(
             root.join("crossroads.json"),
         )?)?
         .service;
+        service.on_time = e.freight_on_time.unwrap_or(service.on_time);
+        service.border_hours = e.border_hours.unwrap_or(service.border_hours);
         let mut pop: Vec<Population> = load(root, "demography")?;
         ensure!(
             pop.len() == YEARS + 1
@@ -633,7 +677,10 @@ impl Inputs {
                 travel = Some((industry, o.pool * o.reach, o.inputs));
             }
             // Visitor routes replace the general tourism line. Do not sell the same trip twice.
-            let eligible = matches!(o.eligibility.as_str(), "ordinary" | "access") && !visitors;
+            // The six freight lanes settle the logistics catalogue line.
+            let eligible = matches!(o.eligibility.as_str(), "ordinary" | "access")
+                && !visitors
+                && o.name != "Logistics & distribution";
             lines.push(Product {
                 name: o.name,
                 sector: industry,
@@ -644,6 +691,7 @@ impl Inputs {
                 lag: 2,
                 renew: o.loyalty,
                 service: !o.factory,
+                buyer_terms: o.terms,
                 source: Source::Market {
                     pool: o.pool * o.reach / price_ratio,
                     advantage: 1. / (o.cost * price_ratio),
@@ -653,33 +701,84 @@ impl Inputs {
             });
         }
         let (sector_id, travel_pool, inputs) = travel.context("missing tourism line")?;
+        let season: Season = serde_json::from_slice(&crate::data::read(root.join("policy.json"))?)?;
+        let costs = tourism.per_annual_trip_usd;
+        ensure!(
+            [
+                season.peak_capacity_share,
+                season.resident_reservation,
+                tourism.policy.occupancy,
+                service.on_time
+            ]
+            .into_iter()
+            .all(|x| (0.0..=1.).contains(&x))
+                && tourism.policy.occupancy > 0.
+                && tourism.policy.people_per_room > 0.
+                && tourism.routes.len() == 9
+                && (tourism.routes.iter().map(|r| r.3).sum::<f64>() - 100.).abs() < 1e-9,
+            "invalid visitor or transport terms"
+        );
         for (name, _, _, weight, nights, spend, room, peak, slots) in tourism.routes {
+            ensure!(
+                [nights, spend, room, weight, slots]
+                    .into_iter()
+                    .all(|x| x > 0.)
+                    && (0.0..=1.).contains(&peak),
+                "invalid route price, demand or opening"
+            );
             let price = nights * spend;
             let room_year =
                 365. * tourism.policy.occupancy * tourism.policy.people_per_room / nights;
+            let parts = [
+                room / room_year,
+                costs.transfers,
+                costs.water_waste_power,
+                costs.sites_and_access,
+                costs.training_and_booking,
+            ];
+            ensure!(
+                parts.iter().all(|v| *v >= 0.),
+                "negative cost of route facilities"
+            );
             lines.push(Product {
                 name,
                 sector: sector_id,
                 opens: 2028,
                 price,
-                cost: room / room_year / price,
+                cost: parts.iter().sum::<f64>() / price,
                 inputs,
                 lag: tourism.policy.build_years,
                 renew: 0.36,
                 service: true,
+                buyer_terms: false,
                 source: Source::Route {
                     share: travel_pool * weight / 100.,
-                    annual_slots: slots / peak * price / 1e9,
+                    annual_slots: slots * price / 1e9,
+                    nights,
+                    room_year,
+                    peak,
+                    peak_slots: season.peak_capacity_share * (1. - season.resident_reservation),
+                    quiet_slots: 1. - season.peak_capacity_share,
+                    costs: parts,
                 },
             });
         }
         for l in load::<Lane>(root, "corridors")? {
-            let landed = l.other_cost
-                + service.fee
-                + l.hour_value
-                    * (l.hours
-                        + service.border_hours
-                        + (1. - service.on_time) * service.late_hours);
+            ensure!(
+                matches!(l.mode.as_str(), "rail" | "road")
+                    && l.tonnes > 0.
+                    && l.loads >= 0.
+                    && l.alternative > 0.
+                    && l.hour_value >= 0.
+                    && l.hours >= 0.
+                    && l.other_cost >= 0.
+                    && service.fee > 0.
+                    && service.growth > -1.,
+                "invalid freight lane"
+            );
+            let hours =
+                l.hours + service.border_hours + (1. - service.on_time) * service.late_hours;
+            let landed = l.other_cost + service.fee + l.hour_value * hours;
             lines.push(Product {
                 name: l.book,
                 sector: sector("Transport and storage")?,
@@ -690,12 +789,16 @@ impl Inputs {
                 lag: 1,
                 renew: service.on_time,
                 service: true,
+                buyer_terms: true,
                 source: Source::Freight {
-                    loads: if landed <= l.alternative {
-                        l.loads * service.on_time
-                    } else {
-                        0.
-                    },
+                    loads: l.loads,
+                    via: l.via,
+                    rail: l.mode == "rail",
+                    tonnes: l.tonnes,
+                    hours,
+                    hour_value: l.hour_value,
+                    landed,
+                    alternative: l.alternative,
                 },
             });
         }
@@ -704,22 +807,39 @@ impl Inputs {
                 .iter()
                 .position(|p| p.name == w.book)
                 .context("missing lane")?;
-            let share = if w.fee_usd + w.booking_usd <= w.alternative_usd {
-                w.fit
-            } else {
-                0.
+            let Source::Freight { hour_value, .. } = lines[parent].source else {
+                anyhow::bail!("workshop requires a freight route")
             };
+            ensure!(
+                w.fee_usd > 0.
+                    && w.booking_usd >= 0.
+                    && w.alternative_usd > 0.
+                    && w.work_h >= 0.
+                    && w.transfer_h >= 0.
+                    && (0.0..=1.).contains(&w.fit),
+                "invalid processing quote"
+            );
+            let fee = w.fee_usd + w.booking_usd;
+            let added_h = (w.work_h - w.transfer_h).max(0.);
+            let landed = fee + added_h * hour_value;
             lines.push(Product {
                 name: w.offer,
                 sector: sector(&w.industry)?,
                 opens: lines[parent].opens + 1,
-                price: w.fee_usd,
-                cost: w.capital_usd / w.fee_usd,
-                inputs: w.parts_usd / w.fee_usd,
+                price: fee,
+                cost: w.capital_usd / fee,
+                inputs: w.parts_usd / fee,
                 lag: 1,
                 renew: w.renew,
-                service: true,
-                source: Source::Workshop { parent, share },
+                service: w.industry == "Information and communication",
+                buyer_terms: true,
+                source: Source::Workshop {
+                    parent,
+                    share: w.fit,
+                    added_h,
+                    landed,
+                    alternative: w.alternative_usd,
+                },
             });
         }
         for v in load::<Venture>(root, "ventures")? {
@@ -756,11 +876,20 @@ impl Inputs {
                 lag: 1,
                 renew: v.renew,
                 service: v.factory == 0,
+                buyer_terms: true,
                 source,
             });
         }
         ensure!(
-            branches.len() == 60
+            [
+                design.build.channel,
+                design.build.service,
+                design.build.terms
+            ]
+            .iter()
+            .all(|v| *v >= 0.)
+                && sites.iter().any(|s| s.id == "rail")
+                && branches.len() == 60
                 && industries.len() == 15
                 && sites.iter().all(|s| s.lag > 0 && s.cost > 0.)
                 && lines.iter().all(|p| p.lag > 0

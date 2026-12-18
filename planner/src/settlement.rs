@@ -152,6 +152,7 @@ pub struct Foreign {
     pub oil_cost_m: f64,
     pub other_exports_m: f64,
     pub imported_inputs_m: f64,
+    pub fees_m: f64,
     pub net_export_fx_m: f64,
     pub personal_fx_sold_m: f64,
     pub personal_conversion_m: f64,
@@ -252,7 +253,8 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             - f.capital_imports_m
             - f.foreign_returns_m;
         ensure!(
-            eq(fx, m.reserves_m)
+            eq(f.fees_m, m.fees_m)
+                && eq(fx, m.reserves_m)
                 && eq(f.reserves_m, m.reserves_m)
                 && eq(
                     m.imports_m,
@@ -260,12 +262,13 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                         + f.service_imports_m
                         + f.operating_imports_m
                         + f.capital_imports_m
+                        + f.fees_m
                         + f.imported_inputs_m
                         + f.oil_cost_m
                 )
                 && eq(
                     f.net_export_fx_m,
-                    m.exports_m - f.imported_inputs_m - f.oil_cost_m
+                    m.exports_m - f.imported_inputs_m - f.fees_m - f.oil_cost_m
                 )
                 && eq(
                     f.bridge_open_m + f.bridge_draw_m - f.bridge_principal_m,

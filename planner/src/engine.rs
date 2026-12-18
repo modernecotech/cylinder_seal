@@ -29,6 +29,7 @@ pub struct Line {
     pub repeat_bn: f64,
     pub investment_bn: f64,
     pub imported_inputs_bn: f64,
+    pub fees_bn: f64,
     pub iraqi_inputs_bn: f64,
     pub skills_gap_bn: f64,
     pub network_gap_bn: f64,
@@ -219,6 +220,7 @@ pub struct Month {
     pub task_water_mm3: f64,
     pub task_imports_m: f64,
     pub task_grid_invoice_m: f64,
+    pub fees_m: f64,
     pub station_local_m: f64,
     pub station_imports_m: f64,
     pub task_build_gwh: f64,
@@ -761,6 +763,9 @@ pub struct Ledger {
     pub foreign: Vec<crate::settlement::Foreign>,
     pub industrial: Vec<crate::industry::Funding>,
     pub regions: Vec<crate::residents::Regional>,
+    pub visitor_routes: Vec<crate::transport::Visit>,
+    pub freight: Vec<crate::transport::Shipment>,
+    pub transit_work: Vec<crate::transport::Work>,
     pub power_stations: Vec<crate::power::Account>,
     pub necessities: Vec<crate::necessities::Statement>,
     pub deliveries: Vec<crate::residents::Delivery>,
@@ -850,6 +855,7 @@ impl Country {
         self.inputs.services.audit(&book)?;
         crate::utilities::audit(&book)?;
         crate::power::audit(self, &book)?;
+        crate::transport::audit(self, &book)?;
         crate::settlement::audit(&book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))

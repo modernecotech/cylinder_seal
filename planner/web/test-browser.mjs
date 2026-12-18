@@ -11,6 +11,8 @@ const report=JSON.parse(readFileSync(new URL('../target/native-check.json',impor
 const test=`
 try{
 const first=result.years.at(-1).household_bn
+if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!==9||!el('trip-summary').textContent.includes('2050'))throw Error('route accounts')
+if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
 if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 el('price').value='1.3'
@@ -19,6 +21,7 @@ if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')
 el('year').value=2027
 el('year').dispatchEvent(new Event('input'))
 if(!el('work-summary').textContent.includes('2027')||!el('common-note').textContent.includes('2027')||[...el('task-chart').querySelectorAll('.saved')].some(n=>n.style.width!=='0%'))throw Error('premature savings')
+if(!el('freight-summary').textContent.includes('2027 · 0 paid loads')||!el('trip-summary').textContent.includes('2027 · 0 million trips'))throw Error('sales before commissioning')
 if(el('grid-orders').children.length!==5||el('grid-payments').children.length!==5||!el('grid-year').textContent.includes('2027'))throw Error('station flows')
 if(el('goods').children.length!==2||!el('goods-period').textContent.includes('2027')||!el('goods').textContent.includes('kg of staple mix'))throw Error('physical order reconciliation')
 if(el('selected').textContent!=='2027')throw Error('date field')

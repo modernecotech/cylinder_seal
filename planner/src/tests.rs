@@ -1174,3 +1174,115 @@ fn dry_months_do_not_consume_water_or_close_wetter_months() {
         );
     }
 }
+
+#[test]
+fn route_bookings_need_paid_capacity_and_own_costs() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let reference: serde_json::Value =
+        serde_json::from_slice(include_bytes!("../tests/reference/opening-transport.json"))
+            .unwrap();
+    let mut fields = 0;
+    for (key, rows) in [
+        (
+            "programme_visitor_routes",
+            serde_json::to_value(&b.visitor_routes[..9]).unwrap(),
+        ),
+        (
+            "programme_freight",
+            serde_json::to_value(&b.freight[..6]).unwrap(),
+        ),
+        (
+            "programme_transit_work",
+            serde_json::to_value(&b.transit_work[..6]).unwrap(),
+        ),
+    ] {
+        for (i, row) in reference[key].as_array().unwrap().iter().enumerate() {
+            for (col, value) in row.as_object().unwrap() {
+                let got = &rows[i][col];
+                if let Some(x) = value.as_f64() {
+                    assert!(
+                        (x - got.as_f64().unwrap()).abs() < 1e-7 + 1e-12 * x.abs(),
+                        "{key} {i} {col}"
+                    );
+                } else {
+                    assert_eq!(value, got);
+                }
+                fields += 1;
+            }
+        }
+    }
+    assert_eq!(fields, 486);
+    assert!(
+        b.lines
+            .iter()
+            .filter(|r| matches!(
+                r.product.as_str(),
+                "Tourism & hospitality" | "Logistics & distribution"
+            ))
+            .all(|r| r.investment_bn == 0. && r.receipts_bn == 0.)
+    );
+    assert!(b.visitor_routes.iter().any(|v| v.transfers_bn > 0.
+        && v.sites_and_access_bn > 0.
+        && v.training_and_booking_bn > 0.
+        && v.rooms_bn < v.capital_bn));
+    assert!(
+        b.visitor_routes
+            .iter()
+            .all(|v| v.year >= 2030 || v.trips == 0.)
+    );
+    assert!(
+        b.visitor_routes
+            .iter()
+            .any(|v| v.trips > 0. && v.sales_bn > 0.)
+    );
+    b.lines.last_mut().unwrap().fees_bn += 1.;
+    assert!(crate::transport::audit(c, &b).is_err());
+    b.lines.last_mut().unwrap().fees_bn -= 1.;
+    b.visitor_routes.last_mut().unwrap().peak_bookings += 1e9;
+    assert!(crate::transport::audit(c, &b).is_err());
+}
+#[test]
+fn paid_freight_precedes_work_and_total_cargo_is_never_receipts() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let (_, slow) = edited(|e| {
+        e.freight_on_time = Some(0.65);
+        e.border_hours = Some(48.);
+    })
+    .replay(REFERENCE)
+    .unwrap();
+    let loads = |a: &Ledger| a.freight.iter().map(|f| f.paid_loads).sum::<f64>();
+    assert!(loads(&b) > loads(&slow) && loads(&slow) > 0.);
+    let first = b
+        .freight
+        .iter()
+        .find(|r| r.mode == "rail" && r.paid_loads > 0.)
+        .unwrap()
+        .year;
+    assert!(b.transit_work.iter().any(|r| r.paid > 0.));
+    assert!(
+        b.transit_work
+            .iter()
+            .all(|r| r.year > first || r.sold_bn == 0.)
+    );
+    let (_, empty) = edited(|e| e.freight_on_time = Some(0.))
+        .replay(REFERENCE)
+        .unwrap();
+    assert_eq!(loads(&empty), 0.);
+    assert!(
+        empty
+            .transit_work
+            .iter()
+            .all(|r| r.delivered == 0. && r.investment_bn == 0.)
+    );
+    let (_, disabled) = c.replay(REFERENCE - 1).unwrap();
+    assert!(
+        disabled
+            .transit_work
+            .iter()
+            .all(|r| r.paid == 0. && r.investment_bn == 0.)
+    );
+    b.transit_work.last_mut().unwrap().suitable += 1.;
+    assert!(crate::transport::audit(c, &b).is_err());
+}

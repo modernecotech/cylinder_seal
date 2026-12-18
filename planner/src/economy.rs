@@ -414,7 +414,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         };
         let mut q = capital.orders(d, e, &context);
         let inherited = open.legacy(year, e);
-        let operating = inherited * e.existing_input_share * e.imported_price + q.inputs;
+        let operating = inherited * e.existing_input_share * e.imported_price + q.inputs + q.fees;
         let exports = inherited + q.receipts;
         let domestic_share = 1. - e.tool_raw_share - e.tool_advanced_share;
         let source_factor =
@@ -1109,6 +1109,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     task_imports_m: tasks.imports_m / 12.,
                     station_local_m: station.upkeep_local_m / 12.,
                     station_imports_m: station.upkeep_fx_m / 12.,
+                    fees_m: q.fees * 1000. / 12.,
                     task_grid_invoice_m: task_grid * 1e3,
                     extra_care_m: care_cost,
                     extra_care_fx_m: care_imports,
@@ -1213,7 +1214,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     crude_m: oil * 1e3 / 12.,
                     other_exports_m: exports * 1e3 / 12.,
                     oil_cost_m: fiscal.oil_cost_m,
-                    imported_inputs_m: (operating / 12. - export_saving) * 1e3,
+                    fees_m: row.fees_m,
+                    imported_inputs_m: ((operating - q.fees) / 12. - export_saving) * 1e3,
                     net_export_fx_m: (sales - trade_inputs) * 1e3,
                     personal_fx_sold_m: row.personal_conversion_m,
                     personal_conversion_m: row.personal_conversion_m,
@@ -1598,7 +1600,10 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
                     && line.delivered_bn <= line.capacity_bn + 1e-9
                     && line.delivered_bn <= line.eligible_orders_bn + 1e-9
                     && line.repeat_bn <= line.receipts_bn + 1e-9
-                    && eq(line.net_fx_bn, line.receipts_bn - line.imported_inputs_bn),
+                    && eq(
+                        line.net_fx_bn,
+                        line.receipts_bn - line.imported_inputs_bn - line.fees_bn
+                    ),
                 "invalid production {} in {}",
                 p.name,
                 y.year
