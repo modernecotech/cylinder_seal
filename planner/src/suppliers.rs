@@ -435,17 +435,30 @@ impl Industry {
         let digital = ready("digital");
         let cold = ready("food");
         let sum = |f: fn(&Month) -> f64| dispatch.months.iter().map(f).sum::<f64>();
-        let load = sum(|m| m.initial_load_gwh);
-        let outage = 1. - fill(sum(|m| m.served_gwh), load);
-        let solar =
-            (sum(|m| (m.programme_solar_gwh + m.commissioned_gwh - m.curtailed_gwh).max(0.))
-                / load)
-                .min(1.);
+        // Quote against the network when the tender opens. It already runs
+        // task machinery. Later shift purchases cannot improve this quote.
+        let load = sum(|m| m.initial_load_gwh + m.task_surplus_gwh);
+        let outage = 1. - fill(sum(|m| m.initial_served_gwh + m.task_gwh), load);
+        let solar = fill(
+            sum(|m| {
+                (m.programme_solar_gwh + m.commissioned_gwh - m.curtailed_gwh - m.shifted_gwh)
+                    .max(0.)
+            }),
+            load,
+        );
+        // Water pressure compares demand before rationing to the accessible
+        // flow after ecological releases and the seasonal abstraction plan.
         let scarcity = ((sum(|m| {
-            if m.fresh_mm3 > 0. {
-                m.withdrawn_mm3 / m.fresh_mm3
+            let accessible = (m.fresh_mm3 - m.eco_mm3).min(m.water_schedule_mm3);
+            let net = m.municipal_need_mm3 + m.process_need_mm3 + m.farm_need_mm3
+                - m.reused_mm3
+                - m.programme_desal_mm3;
+            if accessible > 0. {
+                net / accessible
+            } else if net > 0. {
+                f64::INFINITY
             } else {
-                1.
+                0.
             }
         }) / 12.
             - 0.75)

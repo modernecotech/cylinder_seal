@@ -422,7 +422,10 @@ pub struct Regional {
     pub service_real_iqd: f64,
     pub coverage: f64,
     pub gap_iqd: f64,
-    pub service_access: Option<f64>,
+    // Model coefficient used to value the service. Evidence is nullable
+    // even when the national case assumes the full provision is usable.
+    pub service_access: f64,
+    pub reported_access: Option<f64>,
     pub quality: Option<bool>,
     pub wait_days: Option<f64>,
     pub agreed_days: Option<f64>,
@@ -501,7 +504,8 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
                     1.
                 },
                 gap_iqd: (cost - delivered).max(0.),
-                service_access: access,
+                service_access: access.unwrap_or(1.),
+                reported_access: access,
                 quality: loc.map(|l| l.quality),
                 wait_days: loc.map(|l| l.wait_days),
                 agreed_days: loc.map(|l| l.agreed_days),

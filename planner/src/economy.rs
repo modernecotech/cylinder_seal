@@ -306,10 +306,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let technology = tasks.active_bn;
         let local = tasks.share;
         let mut research = 0.;
-        // Hold the operating invoices out of the accounts available for
-        // new orders. Release each instalment to the journal once.
+        // Operating approval checks annual inputs. Only the current invoice
+        // falls due this month. Future bills cannot trigger an early loan.
         let support_h = tasks.support_h + station.operating_h;
-        fx -= (tasks.imports_m + station.upkeep_fx_m) / 1000.;
         let task_fx = (tasks.imports_m + station.upkeep_fx_m) / 12000.;
         let task_grid = tasks.grid_m / 12000.;
         let task_local = (tasks.cash_m - tasks.imports_m) / 12000.;
@@ -474,7 +473,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             adults,
             students: pop.age_5_24 / 1e6,
             retention,
-            opening_fx_bn: fx + (tasks.imports_m + station.upkeep_fx_m) / 1000.,
+            opening_fx_bn: fx,
             oil_bn: oil,
             exports_bn: exports,
             net_non_crude_bn: exports - operating,
@@ -558,14 +557,14 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let other = exchange.sold_usd_m / 1000.;
             y.personal_conversion_bn += other;
             let i = t * 12 + month;
-            let opening = fx + task_fx * (12 - month) as f64;
+            let opening = fx;
             let prior_stock = stock;
             let debt_open = bridge.debt;
             let (principal_due, interest_due) = bridge.due(i, rate);
             // Legacy and new brands settle their foreign working inputs at collection.
             let sales = (oil + exports) / 12.;
 
-            fx += sales + other;
+            fx += sales + other - task_fx;
             let mut budget = crate::treasury::Budget {
                 year,
                 month: month as u32 + 1,
@@ -1285,7 +1284,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             y.issued_iqd_tn += issued * e.iqd_per_usd / 1000.;
             y.retired_iqd_tn += retired * e.iqd_per_usd / 1000.;
             y.imports_operating_bn += trade_inputs + operating_inputs;
-            reserve_path[month] = fx + task_fx * (11 - month) as f64;
+            reserve_path[month] = fx;
             s.peak_arrears_bn = s.peak_arrears_bn.max(arrears);
             denied += (wallet_imports / 12. - foreign_wallet).max(0.) + service_fx_gap;
             if DETAIL {
@@ -1490,7 +1489,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     imports_m: imports * 1e3,
                     personal_conversion_m: other * 1e3,
                     net_financing_m: (draw - principal - interest) * 1e3,
-                    reserves_m: (fx + task_fx * (11 - month) as f64) * 1e3,
+                    reserves_m: fx * 1e3,
                     bridge_draw_m: draw * 1e3,
                     essential_draw_m: emergency * 1e3,
                     equipment_draw_m: loan * 1e3,
@@ -1791,6 +1790,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             0.
         };
         stations.build(plant, &mut station, purse, unit, saving);
+        let commissioned_grid = station.online_mw;
         let completed = if station.online_mw > 0. {
             station.completed_mw * station.supply_gwh / station.online_mw
         } else {
@@ -2045,7 +2045,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             d.services
                 .close(year, &offer, &contracts, &mut ledger.public_services);
         }
-        capital.referrals::<DETAIL>(d, e, year, y.grid_mw, &offer, &contracts, ledger);
+        capital.referrals::<DETAIL>(d, e, year, commissioned_grid, &offer, &contracts, ledger);
         if DETAIL {
             // The integrated pathway meters AI through its dedicated fleet.
             // Reprice shared-host bids, without a second enrolment for those tasks.

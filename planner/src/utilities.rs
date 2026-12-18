@@ -69,6 +69,7 @@ pub struct Effects {
     pub reuse: f64,
     pub farm: f64,
     pub process: [f64; 12],
+    pub reserved: [f64; 12],
     pub desal: [f64; 12],
 }
 pub struct Year {
@@ -390,11 +391,13 @@ impl System {
             let remaining = (served - municipal * unit).max(0.);
             let process = process_need.min(remaining);
             let wet = fill(process, process_need);
-            let load = self.demand(e, y, h) + x.process[i] - x.savings * h / 12.;
+            let baseline = self.demand(e, y, h);
+            let load = baseline + x.process[i] - x.savings * h / 12.;
             let first = load.min(grid - offpeak);
-            let reserved = load * t.essential_fraction
+            let essential_load = baseline * t.essential_fraction
                 + self.district[y.t].city_records_host_kwh / 12e6 * (1. - t.essential_fraction);
-            let short = (reserved - first).max(0.);
+            let short = (essential_load - first).max(0.);
+            let reserved = essential_load + x.reserved[i];
             let curtailed = (grid - first).max(0.);
             let task_room_gwh = (first - reserved).max(0.) + curtailed;
             let task_room_mm3 = (fresh - eco - withdrawal)
@@ -440,7 +443,7 @@ impl System {
                 ..Default::default()
             };
             water += wet / 12.;
-            essential = essential.min(fill(first, reserved));
+            essential = essential.min(fill(first, essential_load));
             local = local.min(fill(served, municipal * unit));
         }
         Dispatch {

@@ -126,13 +126,11 @@ pub struct Offer {
 // service_tools. Direct care and remaining voluntary hours stay human.
 fn specialist(a: &Activity) -> (usize, bool) {
     let job = match a.id.as_str() {
-        "care_meals" | "mobility_dispatch" => "transport",
+        "care_meals" | "mobility_dispatch" | "circular_collection" => "transport",
         "care_aids" | "food_grading" => "manufacturing",
-        "care_directory"
-        | "food_order"
-        | "circular_collection"
-        | "digital_translation"
-        | "civic_notice" => "administration",
+        "care_directory" | "food_order" | "digital_translation" | "civic_notice" => {
+            "administration"
+        }
         "learning_caption" => "teaching",
         "energy_audit" => "accounting",
         "heritage_archive" => "design",

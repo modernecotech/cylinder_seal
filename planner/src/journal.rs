@@ -407,15 +407,46 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "external",
             f.industrial_imports_m,
         )?;
-        pay("digital IQD issue", "IQD issuer", "households", m.issued_m)?;
+        // The protected order and the extra family order have different
+        // funding tests. Keep both legs of each settlement identifiable.
+        let protected = m.current_issue_m + m.claim_issue_m;
+        ensure!(
+            (protected + m.family_issue_m - m.issued_m).abs() < 1e-6,
+            "unreconciled IQD deliveries {year}-{month}"
+        );
+        pay("digital IQD issue", "IQD issuer", "households", protected)?;
         pay(
             "additional local deliveries",
             "households",
             "firms",
-            m.issued_m,
+            protected,
         )?;
         let withheld = e.sales_tax * (m.issued_m + m.wallet_local_m * m.retail_price);
-        pay("sales tax withheld", "firms", "tax payable", withheld)?;
+        let family_tax = e.sales_tax * m.family_issue_m;
+        pay(
+            "sales tax withheld",
+            "firms",
+            "tax payable",
+            withheld - family_tax,
+        )?;
+        pay(
+            "additional family issue",
+            "IQD issuer",
+            "households",
+            m.family_issue_m,
+        )?;
+        pay(
+            "additional family purchases",
+            "households",
+            "firms",
+            m.family_issue_m,
+        )?;
+        pay(
+            "family sales tax withheld",
+            "firms",
+            "tax payable",
+            family_tax,
+        )?;
         pay(
             "redeem circulating IQD",
             "firms",
@@ -423,7 +454,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             m.merchant_retired_m,
         )?;
         pay(
-            "family redemption",
+            "family supplier redemption",
             "firms",
             "IQD issuer",
             m.family_retired_m,

@@ -1279,6 +1279,11 @@ impl Programme {
                 fill((after_homes - process).max(0.), m.farm_need_mm3),
             ]
         });
+        // Reserve the paid production slots against the unmodified load
+        // before a new project can claim any of its own savings or output.
+        for (k, v) in slots.iter().enumerate() {
+            order.power.reserved[k] = (floor * v[0] + (request - floor) * v[1]) / 12.;
+        }
         let mut need = [0.; N];
         let mut schedule = [[0.; 12]; N];
         self.contract = 0.;

@@ -534,7 +534,7 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
         let sanitation = &sites[c.sanitation];
         ensure!(
             used.iter().zip(sites).all(|(&a, s)| fit(a, s.operational))
-                && fit(used[sites.len()], y.grid_mw)
+                && fit(used[sites.len()], b.power_stations[t].online_mw)
                 && fit(total, sanitation.operational * c.land.reuse_m3_per_district)
                 && fit(
                     total * c.land.reuse_usd_per_m3,

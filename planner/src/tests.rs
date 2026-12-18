@@ -426,13 +426,16 @@ fn real_supply_and_insurance_remain_separate() {
     let (_, b) = c.replay(REFERENCE).unwrap();
     assert_eq!(b.regions.len(), 18 * 288);
     let a = b.regions.iter().find(|r| r.area == "Anbar").unwrap();
-    assert_eq!(a.service_access, Some(0.));
+    assert_eq!(a.service_access, 0.);
+    assert_eq!(a.reported_access, Some(0.));
     assert!(a.gap_iqd > 0.);
     assert!(
         b.regions
             .iter()
             .filter(|r| r.area != "Anbar")
-            .all(|r| r.service_access.is_none())
+            .all(|r| r.reported_access.is_none()
+                && r.service_access == 1.
+                && r.local_evidence == "unknown")
     );
     for f in &b.personal_fx {
         assert!(f.sold_usd_m < f.requested_usd_m && f.closing_usd_m.abs() < 1e-10);
