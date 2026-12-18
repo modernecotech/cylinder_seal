@@ -9,6 +9,7 @@ import {pathToFileURL} from 'node:url'
 const page=readFileSync(new URL('../target/native-preview.html',import.meta.url),'utf8')
 const report=JSON.parse(readFileSync(new URL('../target/native-check.json',import.meta.url)))
 const test=`
+try{
 const first=result.years.at(-1).household_bn
 el('price').value='1.3'
 el('settings').requestSubmit()
@@ -16,6 +17,11 @@ if (result.years.at(-1).household_bn===first) throw Error('unchanged economics')
 el('year').value=2027
 el('year').dispatchEvent(new Event('input'))
 if(el('selected').textContent!=='2027')throw Error('date field')
+if(el('receipts').children.length!==8 || el('finances').children.length!==8)throw Error('funding summaries')
+el('test').value=8
+el('settings').requestSubmit()
+if(el('finance-warning').hidden||!el('finance-warning').textContent.includes('Producer cash'))throw Error('missing funding gap')
+el('reset').click()
 el('map').querySelector('polygon[data-index="2"]').dispatchEvent(new Event('click',{bubbles:true}))
 if(el('area').value!=='2')throw Error('map')
 for(let i of el('ledger').options){
@@ -30,6 +36,7 @@ el('reset').click()
 if(result.years.at(-1).household_bn!==first)throw Error('reset')
 if(document.documentElement.scrollWidth>innerWidth)throw Error('page overflow')
 document.body.textContent='PASS ledgers '+el('ledger').options.length
+}catch(err){document.body.textContent='FAILED '+err.message}
 `
 const folder=mkdtempSync(join(tmpdir(),'test-cylinder-'))
 try{
@@ -42,7 +49,7 @@ try{
             '--dump-dom','--virtual-time-budget=5000',pathToFileURL(file).href
         ],{encoding:'utf8',maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe'],timeout:45000})
         const count=Object.keys(report.available).length
-        assert(rendered.includes('<body>PASS ledgers '+count+'</body>'),'preview failed at width '+width)
+        assert(rendered.includes('<body>PASS ledgers '+count+'</body>'),'preview failed at width '+width+' '+(rendered.match(/<body>FAILED [^<]+/)?.[0]??''))
         console.log('Checked import price, calendar, map,',count,'ledgers, validation and reset at width',width)
     }
 }finally{rmSync(folder,{recursive:true,force:true})}

@@ -1,0 +1,22 @@
+{
+  "scope": "Alternative locations for already financed Iraqi projects. Proposed releases in hectares net of settlements, customary grazing, heritage and habitat exclusions. Water offers in million m³ per year after prior users.",
+  "sites": [
+    {"place":"Anbar · Rutba and Trebil","first":2028,"ha":16000,"reuse":3.2,"focus":"Cross-dock and reefer repair, solar inspections, dark-sky guides and desert navigation"},
+    {"place":"Nineveh · western approaches","first":2029,"ha":9500,"reuse":2.3,"focus":"Machinery overhaul, seed stores, dryland nurseries and archaeology field schools"},
+    {"place":"Najaf and Karbala · western edge","first":2029,"ha":7800,"reuse":3.5,"focus":"Accessible festival grounds, cooled rest stops, ceramics, studios and food preservation"},
+    {"place":"Muthanna · Samawa hinterland","first":2028,"ha":21800,"reuse":2.0,"focus":"Pastoral stewardship, monitoring of native cover, greenhouse trials and astronomy"},
+    {"place":"Dhi Qar · western approaches","first":2030,"ha":5500,"reuse":1.5,"focus":"Conservation workshops, oral history, performance circuits and equipment repair"},
+    {"place":"Basra · Zubair and Safwan","first":2028,"ha":10000,"reuse":3.9,"focus":"Solar cleaning robots, bonded component repair, shaded markets and salt monitoring"}
+  ],
+  "uses": [
+    {"id":"ecology","ha_per_100":50,"asset":"habitat","units_per_ha":1,"activity":"ecology_soil","orders_per_ha":10000,"m3_per_ha":35,"method":"Shared native cover and soil tools"},
+    {"id":"solar","ha_per_100":27,"asset":"grid","units_per_ha":0.45454545454545453,"activity":"energy_solar","orders_per_ha":454.54545454545456,"m3_per_ha":25,"method":"Mobile panel inspection and cleaning rigs"},
+    {"id":"growing","ha_per_100":8,"asset":"food","units_per_ha":0.04,"activity":"food_irrigation","orders_per_ha":1000,"m3_per_ha":2200,"method":"Shared drip and salinity testing tools"},
+    {"id":"workshops","ha_per_100":5,"asset":"factories","units_per_ha":3000,"activity":"circular_repair","orders_per_ha":2500,"m3_per_ha":400,"method":"Interchangeable repair and testing benches"},
+    {"id":"culture","ha_per_100":3,"asset":"parks","units_per_ha":1,"activity":"culture_music","orders_per_ha":4000,"m3_per_ha":130,"method":"Touring stages and sound equipment"},
+    {"id":"training","ha_per_100":2,"asset":"campuses","units_per_ha":0.01,"activity":"learning_labs","orders_per_ha":12000,"m3_per_ha":250,"method":"Shared field laboratories"},
+    {"id":"depots","ha_per_100":5,"asset":"factories","units_per_ha":3500,"activity":"food_storage","orders_per_ha":15000,"m3_per_ha":200,"method":"Bookable chilled storage racks"}
+  ],
+  "reuse_m3_per_district": 500000,
+  "reuse_usd_per_m3": 0.45
+}

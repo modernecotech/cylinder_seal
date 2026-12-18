@@ -83,10 +83,13 @@ fn geographic_assignment_changes_cost_and_reach() {
     let one = c.evaluate(REFERENCE - 96);
     let all = c.evaluate(REFERENCE);
     assert_ne!(one.logistics_bn, all.logistics_bn);
-    // At the reference price both networks can serve everyone who applied.
-    // Compare full uptake and the highest bid when the budget binds.
+    // Force a binding service allocation. At the default appropriation both
+    // networks can afford the same places even at the highest bid.
+    let constrained = edited(|e| e.attainment_share = 0.15);
     let busy = (STRESSES - 1) * POLICIES + 511;
-    assert!(c.evaluate(busy - 96).health_years_m < c.evaluate(busy).health_years_m);
+    assert!(
+        constrained.evaluate(busy - 96).health_years_m < constrained.evaluate(busy).health_years_m
+    );
 }
 #[test]
 fn graph_traces_capability_without_creating_a_sale() {
@@ -211,7 +214,7 @@ fn imported_shortfall_does_not_create_dinars_or_conceal_default() {
             e.new_orders_factor = 0.;
             e.essential_shortfall_financed = allow;
             e.equipment_financed = 0.;
-            e.basic_monthly_usd = 400.;
+            e.basic_monthly_usd = Some(400.);
         });
         let (s, p) = c.replay(REFERENCE).unwrap();
         assert!(!s.feasible() && s.deferred_capital_bn > 0.);
@@ -293,8 +296,20 @@ fn stressed_accounts_and_reference_totals() {
     assert!(end.real_gdp_bn.is_finite() && end.reference_hdi.is_finite());
     let q = Country::open(&c.root, crate::stress::change(&c.grid, 8)).unwrap();
     let (s, b) = q.replay(REFERENCE).unwrap();
-    assert_eq!(s.basic, 283);
-    assert_eq!(b.months.iter().position(|m| m.basic == 0), Some(5));
+    // Four months of service, household and equipment imports use the
+    // opening reserves. Reconstruct the exhaustion date independently.
+    let mut fx = b.months[0].opening_fx_m;
+    let mut exhausted = None;
+    for (index, m) in b.months.iter().enumerate() {
+        fx += m.personal_conversion_m - m.imports_m;
+        assert!(fx >= -1e-6 && (fx - m.reserves_m).abs() < 1e-6);
+        if fx < 1e-6 {
+            exhausted.get_or_insert(index);
+        }
+    }
+    assert_eq!(exhausted, Some(3));
+    assert_eq!(s.basic, 284);
+    assert_eq!(b.months.iter().position(|m| m.basic == 0), Some(4));
     assert!(b.months.iter().all(|m| m.bridge_draw_m == 0.));
 }
 
@@ -326,7 +341,7 @@ fn digital_issue_excludes_imports_and_each_draw_amortises_once() {
         assert!((m.issued_m - m.domestic_order_m * m.retail_price - m.family_issue_m).abs() < 1e-6);
     }
     let foreign = edited(|e| {
-        e.basic_monthly_usd = 500.;
+        e.basic_monthly_usd = Some(500.);
         e.resident_fx_sales_bn = 1.2;
     });
     let (_, p) = foreign.replay(REFERENCE).unwrap();
@@ -338,10 +353,10 @@ fn digital_issue_excludes_imports_and_each_draw_amortises_once() {
 #[test]
 fn absent_work_or_optional_demand_cannot_erase_physical_needs() {
     let c = edited(|e| {
-        e.opening_fte_m = 0.;
+        e.opening_fte_m = Some(0.);
         e.care_fte_m = 0.;
         e.optional_mix = Some([0., 0., 0., 0., 0., 1., 0., 0., 0., 0.]);
-        e.basic_monthly_usd = 1.;
+        e.basic_monthly_usd = Some(1.);
     });
     let (_, b) = c.replay(REFERENCE).unwrap();
     for m in &b.months {
@@ -566,4 +581,222 @@ fn only_funded_sales_investment_and_prior_month_returns() {
     b.months[13].resident_distribution_m -= 1.;
     b.foreign[0].opening_fx_m += 1.;
     assert!(crate::settlement::audit(&b).is_err());
+}
+
+#[test]
+fn opening_public_accounts_and_cash_do_not_duplicate_exports_or_salary() {
+    let (_, mut b) = country().replay(REFERENCE).unwrap();
+    let m = &b.months[0];
+    let f = &b.treasury[0];
+    for (x, y) in [
+        (m.opening_wallet_m, 3200.),
+        (m.private_earnings_m, 3166.4237720447272),
+        (m.public_use_m, 5112.726362088722),
+        (m.equipment_draw_m, 4391.666666666667),
+        (f.oil_cost_m, 660.8910487327657),
+        (f.oil_m, 7220.234707405466),
+        (f.tax_m, 270.9),
+        (f.interest_m, 160.25641025641025),
+        (f.debt_m, 130185.69421878582),
+        (f.bank_cash_m, 19092.54988377828),
+    ] {
+        assert!((x - y).abs() < 1e-7, "opening account {x} vs {y}");
+    }
+    assert_eq!(f.receipt_draw_m, 0.);
+    b.treasury[100].salary_m += 1.;
+    assert!(crate::treasury::audit(&country().inputs.fiscal, &b).is_err());
+}
+
+#[test]
+fn collateral_uses_only_unsettled_oil_and_is_repaid_once() {
+    let lag = edited(|e| e.remittance_lag = true);
+    let (_, b) = lag.replay(REFERENCE).unwrap();
+    let [a, next, ..] = b.treasury.as_slice() else {
+        panic!("missing months")
+    };
+    assert_eq!(a.oil_m, 0.);
+    assert!(a.receipt_draw_m > 0. && a.receipt_draw_m <= a.oil_due_m);
+    assert_eq!(a.oil_allocated_m, next.oil_m);
+    assert_eq!(a.receipt_draw_m, next.receipt_repaid_m);
+    let dry = edited(|e| {
+        e.remittance_lag = true;
+        e.oil_fraction = 0.;
+    });
+    let (_, b) = dry.replay(REFERENCE).unwrap();
+    assert!(
+        b.treasury
+            .iter()
+            .all(|m| m.oil_m == 0. && m.receipt_draw_m == 0.)
+    );
+    assert!(b.treasury.iter().any(|m| m.arrears_m > 0.));
+    let disabled = edited(|e| {
+        e.remittance_lag = true;
+        e.receipt_bridge = false;
+    });
+    let (_, b) = disabled.replay(REFERENCE).unwrap();
+    assert!(b.treasury[0].salary_gap_m > 0. && b.treasury.iter().all(|m| m.receipt_draw_m == 0.));
+}
+
+#[test]
+fn paid_service_units_reconcile_and_replace_only_covered_needs() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let services = &b.public_services;
+    assert_eq!(services.len(), 94 * 24);
+    assert_eq!(
+        services[..94]
+            .iter()
+            .filter(|x| x.method != "Standard")
+            .count(),
+        18
+    );
+    let m = &b.months[0];
+    for (got, want) in [
+        (m.service_imports_m, 140.6954008443555),
+        (m.direct_service_m, 1050.9831938317598),
+        (m.contract_paid_h, 169519684.2186056),
+        (m.current_issue_m, 7888.473083449457),
+        (m.ordinary_orders_m, 5980.623493996067),
+        (b.years[0].debt_bn, 52.7),
+    ] {
+        assert!((got - want).abs() < 1e-6, "{got} versus {want}");
+    }
+    let (_, without) = edited(|e| e.public_service_scale = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    let zero = &without.months[0];
+    assert_eq!(zero.direct_service_m, 0.);
+    assert_eq!(zero.service_imports_m, 0.);
+    assert!((zero.current_issue_m - m.current_issue_m - m.direct_service_m).abs() < 1e-6);
+    assert_eq!(zero.private_earnings_m, m.private_earnings_m);
+    let (_, single) = edited(|e| e.service_turns = 1.).replay(REFERENCE).unwrap();
+    assert!(
+        single
+            .public_services
+            .iter()
+            .all(|x| x.method == "Standard")
+    );
+    assert!(single.months[0].service_imports_m > m.service_imports_m);
+    b.public_services[200].imports_m += 1.;
+    assert!(c.inputs.services.audit(&b).is_err());
+}
+
+#[test]
+fn tools_need_installed_capability_and_participation_is_optional() {
+    let c = country();
+    let e = &c.grid.economy;
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert!(
+        b.public_services[..94]
+            .iter()
+            .all(|x| x.tool_local_m == 0. && x.machine_h == 0.)
+    );
+    assert!(
+        b.public_services
+            .iter()
+            .any(|x| x.tool_local_m > 0. && x.routine_h > 0.)
+    );
+    for (m, t) in b.months.iter().zip(&b.treasury) {
+        assert!(m.source_service_m <= m.service_tool_bid_m + 1e-6);
+        assert!(
+            (m.source_service_saving_m
+                - m.source_service_m * (1. - e.tool_raw_share - e.tool_advanced_share))
+                .abs()
+                < 1e-6
+        );
+        assert!(m.service_imports_m + m.source_service_saving_m <= m.contract_bid_fx_m + 1e-6);
+        assert!(m.direct_service_m <= t.services_m + 1e-6);
+    }
+    let (_, no) = edited(|e| {
+        e.local_technology_share = 0.;
+        e.volunteer_hours = Some(0.)
+    })
+    .replay(REFERENCE)
+    .unwrap();
+    assert!(
+        no.public_services
+            .iter()
+            .all(|x| x.voluntary_h.abs() < 1e-6 && x.tool_local_m == 0.)
+    );
+    assert!(no.public_services.iter().any(|x| x.paid_h > 0.));
+}
+
+#[test]
+fn shared_ai_quotes_are_repriced_without_double_adoption() {
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.tasks.len(), 7 * 24);
+    assert!(
+        b.tasks
+            .iter()
+            .all(|r| r.users == 0. && r.cost_m == 0. && r.net_fte == 0.)
+    );
+    assert!(b.tasks.iter().any(|r| r.admitted));
+    assert!(b.tasks.iter().any(|r| !r.admitted));
+    let mut bids = Vec::new();
+    c.inputs.host.bids(
+        2050,
+        c.inputs.fiscal.wage,
+        1.,
+        b.years[23].paid_fte_m * 1e6,
+        1.,
+        &mut bids,
+    );
+    assert!(
+        bids.iter()
+            .any(|r| r.users > 0. && r.net_fte > 0. && r.cost_m > 0.)
+    );
+    for r in &bids {
+        assert!((r.saved_fte - r.review_fte - r.error_fte - r.net_fte).abs() < 1e-6);
+        assert!(r.users <= r.requested && r.net_payer_m >= 0.);
+    }
+    let (_, dear) = edited(|e| e.imported_price = 1.5)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(dear.tasks[0].first_year_usd_seat > b.tasks[0].first_year_usd_seat);
+}
+
+#[test]
+fn unfilled_local_orders_are_neither_free_imports_nor_new_issue() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, no) = edited(|e| e.import_fallback = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    let m = &b.months[0];
+    let n = &no.months[0];
+    assert!(m.basket_fallback_m > 0. && n.basket_fallback_m == 0.);
+    assert!((m.wallet_imported_m - n.wallet_imported_m - m.basket_fallback_m).abs() < 1e-6);
+    assert_eq!(m.current_issue_m, n.current_issue_m);
+    assert_eq!(m.wallet_local_m, n.wallet_local_m);
+    assert!((n.savings_m - m.savings_m - m.basket_fallback_m).abs() < 1e-6);
+}
+
+#[test]
+fn every_posting_identifies_both_parties_and_preserves_currency() {
+    let (_, book) = country().replay(REFERENCE).unwrap();
+    let mut ids = std::collections::BTreeSet::new();
+    assert_eq!(book.cash_checks.len(), 288);
+    for p in &book.transactions {
+        assert!(ids.insert(&p.transaction_id) && p.payer != p.recipient && p.usd_m > 0.);
+        assert_eq!(p.iqd_m, p.usd_m * country().grid.economy.iqd_per_usd);
+        if p.payer == "external" || p.recipient == "external" {
+            assert_eq!(p.currency, "USD");
+        }
+    }
+    for (i, m) in book.months.iter().enumerate() {
+        let check = &book.cash_checks[i];
+        assert!((check.wallet_change_m - (m.savings_m - m.opening_wallet_m)).abs() < 1e-6);
+        assert!(
+            (check.producer_journal_change_m
+                - check.producer_retained_change_m
+                - check.producer_difference_m)
+                .abs()
+                < 1e-6
+        );
+    }
+    let mut tampered = book;
+    tampered.transactions.clear();
+    tampered.cash_checks.clear();
+    tampered.months[180].expansion_charge_m += 1.;
+    assert!(crate::journal::post(&mut tampered, &country().grid.economy).is_err());
 }

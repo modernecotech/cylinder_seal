@@ -14,14 +14,22 @@ pub mod graph;
 pub mod industry;
 #[path = "../../src/inputs.rs"]
 pub mod inputs;
+#[path = "../../src/journal.rs"]
+pub mod journal;
 #[path = "../../src/places.rs"]
 pub mod places;
 #[path = "../../src/production.rs"]
 pub mod production;
+#[path = "../../src/services.rs"]
+pub mod services;
 #[path = "../../src/settlement.rs"]
 pub mod settlement;
 #[path = "../../src/shocks.rs"]
 pub mod shocks;
+#[path = "../../src/treasury.rs"]
+pub mod treasury;
+#[path = "../../src/workload.rs"]
+pub mod workload;
 
 use anyhow::{Context, Result, ensure};
 use engine::{COUNT, Country, Grid, POLICIES, STRESSES};
@@ -104,7 +112,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "foreign_account":b.foreign, "domestic_account":b.domestic,
                     "industrial_funding":b.industrial, "regional_provision":b.regions,
                     "household_deliveries":b.deliveries, "transition_support":b.benefits,
-                    "personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
+                    "transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))
             }

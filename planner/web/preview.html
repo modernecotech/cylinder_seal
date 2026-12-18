@@ -27,6 +27,11 @@ select{max-width:100%}main small{color:#42615f}.wrap{margin-top:14px;max-height:
 table{border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}td,th{padding:7px 12px;text-align:right;font-size:13px;white-space:nowrap;border-bottom:1px solid #e7ece9}
 th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{cursor:pointer}textarea{width:100%;height:275px;font:13px monospace;margin:12px 0}
 @media(max-width:800px){.settings,.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}header>div,main{padding:14px}.stats div,section{padding:12px}.stats,.charts{gap:8px}.settings>*{min-width:0}header>div,.row,.bar{gap:8px}}
+.account-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.money{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:6px 0;border-top:1px solid #e4ebe7;font-size:14px}
+.money strong{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#finance-warning{margin-top:12px}
+@media(max-width:800px){.account-pair{grid-template-columns:1fr}.money{font-size:13px}}
 #comparison{margin:18px 0}progress{width:100%;accent-color:#08756e}#save-search{margin-top:12px}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
@@ -53,12 +58,23 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <section><h2>Foreign currency</h2><p>Annual flows in billions of constant 2024 US dollars</p><div id="legend"></div><svg id="chart" viewBox="0 0 635 252"></svg></section>
 <section><div class="bar"><h2>Regional provision</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
 </div>
+<div class="account-pair">
+<section><h2>Resident purchasing power</h2>
+<p>Annual flows across Iraq in trillions of digital IQD equivalent. Orders paid at delivery stay separate from cash residents can save.</p>
+<div id="receipts"></div>
+</section>
+<section><h2>Public finances and service delivery</h2>
+<p>Billions of 2024 US dollars equivalent. Delivered services are part of public spending. The two debt balances close in December.</p>
+<div id="finances"></div>
+</section>
+</div>
+<div class="warning" id="finance-warning" role="status" hidden></div>
 <section id="comparison">
 <div class="bar"><h2>Compare national policies</h2><button id="compare">Run all 1,048,576 plans</button></div>
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
 <progress id="progress" aria-label="Plans completed" hidden></progress>
 <div id="alternatives" hidden>
-<p>These alternatives pass the basic and FX checks in every stress. Each involves a trade-off. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
+<p>These alternatives pass the basic and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Each involves a trade-off. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
 <div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest HDI</th><th>Mean HDI</th><th>Wider gap months</th><th>Final net FX ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
@@ -87,6 +103,38 @@ function draw(){
     const y=result.years[year-2027]
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'per resident, 2024 USD')+
         stat('December basic order',fmt(y.base_iqd),'digital IQD per resident')+stat('Wider provision gaps',y.provision_gaps+' / 12','months in '+year)+stat('Conditional HDI',y.reference_hdi.toFixed(4),'scenario estimate')
+    const mm=result.monthly.filter(m=>m.year===year)
+    const cash=result.cash_checks.filter(m=>m.year===year)
+    const sum=k=>mm.reduce((n,m)=>n+m[k],0)
+    const line=(k,n,unit)=>'<div class="money"><span>'+k+'</span><strong>'+fmt(n,2)+' '+unit+'</strong></div>'
+    const dinars=(k,millions)=>line(k,millions*mm[0].rate/1e6,'tn')
+    const dollars=(k,billions)=>line(k,billions,'bn')
+    el('receipts').innerHTML=
+        dinars('Basic orders paid on delivery',sum('current_issue_m'))+
+        dinars('Additional family orders',sum('family_issue_m'))+
+        dinars('Public and private earnings',y.wages_bn*1000)+
+        dinars('Pensions, transfers and catch-up pay',1000*(y.transfers_bn+y.pensions_bn+y.prior_support_bn))+
+        dinars('Transition insurance',y.protection_bn*1000)+
+        dinars('Equal resident dividends',y.dividend_bn*1000)+
+        dinars('Voluntary FX conversions',sum('personal_conversion_m'))+
+        dinars('Change in wallet balances',sum('household_cash_change_m'))
+    el('finances').innerHTML=
+        dollars('Treasury receipts',y.treasury_revenue_bn)+
+        dollars('Public consumption',y.public_bn)+
+        dollars('Services delivered to residents',sum('direct_service_m')/1000)+
+        dollars('Foreign inputs for services',y.service_imports_bn)+
+        dollars('FX saved on Iraqi equipment',sum('source_service_saving_m')/1000)+
+        dollars('Unpaid public obligations',y.treasury_arrears_bn)+
+        dollars('Treasury debt',y.treasury_debt_bn)+
+        dollars('External bridge principal',y.debt_bn)
+    const gap=Math.max(...cash.map(r=>r.unfunded_cash_m))
+    const unpaid=Math.max(...result.treasury.filter(r=>r.year===year).map(r=>r.arrears_m))
+    const warnings=[]
+    if(gap>1e-6)warnings.push('Producer cash is short by up to $'+fmt(gap/1000,2)+' billion. The model has no financing for that gap.')
+    if(unpaid>1e-6)warnings.push('Unpaid public bills peak at $'+fmt(unpaid/1000,2)+' billion.')
+    const alert=el('finance-warning')
+    alert.hidden=!warnings.length
+    alert.textContent=year+' · '+warnings.join(' ')
     const x=i=>66+24*i
     const top=Math.max(1,...result.years.flatMap(y=>charts.map(([key])=>y[key])))
     const h=v=>215-191*v/top

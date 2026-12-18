@@ -100,14 +100,7 @@ impl Resources {
                 high = mid;
             }
         }
-        if low < 1e-10 {
-            Purchase {
-                ordinary: self.ordinary,
-                ..Default::default()
-            }
-        } else {
-            quote(low)
-        }
+        if low < 1e-10 { quote(0.) } else { quote(low) }
     }
 }
 

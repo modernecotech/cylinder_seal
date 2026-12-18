@@ -63,6 +63,7 @@ pub struct Capital {
 #[derive(Default)]
 pub struct Orders {
     pub receipts: f64,
+    pub upkeep: f64,
     pub inputs: f64,
     pub services: f64,
     pub trips: f64,
@@ -103,7 +104,7 @@ impl Capital {
             sites: Queue::new(d.sites.len(), d.sites.iter().map(|s| s.lag).max().unwrap()),
             lines: Queue::new(d.lines.len(), d.lines.iter().map(|s| s.lag).max().unwrap()),
             grid: e.initial_grid_mw,
-            domestic: d.design.opening.gdp - d.design.opening.oil,
+            domestic: d.design.opening.plant(),
             technology: 0.,
             grid_orders: [0.; YEARS],
             local_orders: [0.; YEARS],
@@ -115,7 +116,10 @@ impl Capital {
     pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
         self.sites.open(t, 0.);
         self.lines.open(t, e.depreciation);
-        self.grid = self.grid * (1. - e.depreciation) + self.grid_orders[t];
+        if t > 0 {
+            self.grid *= 1. - e.depreciation;
+        }
+        self.grid += self.grid_orders[t];
         self.domestic = self.domestic * (1. - e.depreciation) + self.local_orders[t];
         self.technology = self.technology * (1. - e.depreciation) + self.tech_orders[t];
         self.operating = self
@@ -235,6 +239,7 @@ impl Capital {
             a.delivered -= a.network_gap;
             a.repeat = a.repeat.min(a.delivered);
             let receipts = a.delivered * e.collections;
+            q.upkeep += 0.05 * p.cost * a.installed;
             q.receipts += receipts;
             q.inputs += a.delivered * p.inputs * e.imported_price;
             if p.service {

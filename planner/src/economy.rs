@@ -8,6 +8,39 @@ use crate::{
 };
 use anyhow::{Result, ensure};
 
+impl crate::inputs::Opening {
+    pub fn plant(&self) -> f64 {
+        self.gdp - 0.92 * self.oil - 0.72 * self.x
+    }
+    fn use_imports(&self) -> f64 {
+        1. - (self.plant() - 0.5 * self.i) / (self.gdp - self.i - self.oil - self.x + self.imp)
+    }
+    // Only the inherited non-crude portfolio runs off on the original
+    // trade schedule. New receipts always come from commissioned lines.
+    fn legacy(&self, year: u32, e: &crate::inputs::Economy) -> f64 {
+        if e.existing_input_share * e.imported_price >= 1. {
+            return 0.;
+        }
+        let t = year - self.year;
+        let milestones = [
+            (1, 12.9),
+            (4, 40.),
+            (9, 130.),
+            (14, 325.),
+            (19, 620.),
+            (24, 1000.),
+        ];
+        for pair in milestones.windows(2) {
+            let [(start, x), (end, y)] = [pair[0], pair[1]];
+            if t <= end {
+                let position = x + (y - x) * t.saturating_sub(start) as f64 / (end - start) as f64;
+                return self.x * e.existing_exports_fraction * (1000. - position) / (1000. - 12.9);
+            }
+        }
+        0.
+    }
+}
+
 struct Bridge {
     debt: f64,
     overdue: f64,
@@ -88,7 +121,12 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     };
     let mut fx = e.initial_reserves_bn;
     let mut stock = 0.;
-    let mut savings = 0.;
+    let terms = &d.fiscal;
+    let wage = e.annual_wage_usd.unwrap_or(terms.wage);
+    let opening_jobs = e.opening_fte_m.unwrap_or(terms.jobs_m);
+    let civil_jobs = (terms.salary * 12. / wage).min(opening_jobs);
+    let mut treasury = terms.open();
+    let mut savings = terms.savings / 1000.;
     let mut tagged = 0.;
     let mut demand_history = crate::settlement::Demand::default();
     let mut gdp = open.gdp;
@@ -110,7 +148,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let mut price = 1.;
     let mut mutual = crate::residents::Mutual::default();
     let mut private_fx = e.opening_private_fx_bn;
-    let mut prior_work = e.opening_fte_m;
+    let mut prior_work = opening_jobs - civil_jobs;
     let mut displaced: f64 = 0.;
     let mut reference_order: f64 = 0.;
     let mature_share = if c.pathway & 16 != 0 { 0.5 } else { 0.30 };
@@ -133,7 +171,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let size = e.people_per_home + (build.size - e.people_per_home) * age;
         capital.open(t, d, e);
         capital.domestic += factories_due[t];
-        let commissioned = capital.grid - grid * (1. - e.depreciation);
+        let commissioned = capital.grid - grid * if t == 0 { 1. } else { 1. - e.depreciation };
         grid = capital.grid;
         let homes =
             (e.opening_homes_m - build.gap).max(0.) * (1. - build.retire / 100.).powi(1 + t as i32);
@@ -158,7 +196,16 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             initial_residents + capital.reach(d, "sanitation") * residents,
             residents,
         );
-        let utilities = power.min(water);
+        // The essential load is dispatched first. Remaining grid capacity
+        // serves industry. Municipal withdrawals precede irrigation.
+        let priority = d.services.essential_fraction;
+        let essential_power = fill(grid, power_need * priority);
+        let municipal = fill(d.services.municipal_capacity * terms.census, pop.total);
+        let industrial_power = fill(
+            (grid - power_need * priority).max(0.),
+            power_need * (1. - priority),
+        );
+        let utilities = industrial_power.min(water);
         let productive = capital.domestic * productivity * (1. + desk);
         let capacity = productive * utilities;
         let care = (e.base_care_share + (1. - e.base_care_share) * capital.reach(d, "centres"))
@@ -171,18 +218,53 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let health = clinic * care;
         let reach = school * utilities;
         let family_orders = demand_history.orders(residents, e.resident_orders_fraction);
-        let orders = d
-            .basket
-            .plan(t, e, residents, supply, capacity, family_orders);
+        let service_target = terms.service_order(pop.total) * e.public_service_scale;
+        let connected = (terms.connection + repairs * size / pop.total).min(1.);
+        let offer = d.services.quote(
+            e,
+            &crate::services::Request {
+                year,
+                residents_m: residents,
+                opening_child_share: terms.child_share,
+                accessible_m: service_target * connected * essential_power * municipal,
+                automation: 1. - 1. / productivity,
+                power: essential_power,
+                water: municipal,
+            },
+        );
+        let mut contracts = crate::services::Delivered::default();
+        let basket = |direct_m, price, capacity| {
+            d.basket.plan(
+                t,
+                e,
+                crate::residents::Requirement {
+                    residents_m: residents,
+                    annual_usd: d.services.annual_basket,
+                    direct_m,
+                    price,
+                },
+                supply,
+                capacity,
+                family_orders,
+            )
+        };
+        let orders = basket(offer.cost_m, price, capacity);
         let basic = orders.due;
         let input_cost = e.domestic_inputs_share * (1. - local) * e.imported_price;
-        let labour_request = e.opening_fte_m * (gdp / open.gdp) / productivity
-            + e.care_fte_m * care * residents / initial_residents;
-        let payroll = labour_request.min(adults + pop.age_20_24 / 1e6);
-        let earned = payroll * e.annual_wage_usd / 1000.;
-        // Track displaced private work and returning hours. Declining future jobs
-        // cannot generate a wage loss. The common order needs no work history.
-        let private = (payroll - e.care_fte_m * care * residents / initial_residents).max(0.);
+        let workers = adults + pop.age_20_24 / 1e6;
+        let civil = civil_jobs.min(workers);
+        let private = ((opening_jobs - civil_jobs) * (gdp / open.gdp).max(0.) / productivity)
+            .min(workers - civil);
+        // The opening payroll already covers current care. Cost additional
+        // posts only when service capacity expands beyond that base.
+        let care_jobs = (e.care_fte_m * (care * residents / initial_residents - e.base_care_share))
+            .max(0.)
+            .min(workers - civil - private);
+        let salary_order = (civil + care_jobs) * wage / 12.;
+        let service_order =
+            terms.service_order(pop.total) * e.public_service_scale + capital.operating * 1e3 / 12.;
+        let earned = private * wage / 1000.;
+        // A public wage is already included in the fiscal appropriation.
         let lost = if t == 0 {
             0.
         } else {
@@ -199,19 +281,18 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         prior_work = private;
         let wages = earned;
         // The invitation to tender uses opening information only.
-        let income = earned + dividend * 12.;
+        let income = earned
+            + dividend * 12.
+            + (salary_order + terms.pensions + terms.transfers) * 12. / 1000.;
         let draws = if year >= e.withdrawal_from {
             1. - (1. - e.withdrawal_rate).powi(12)
         } else {
             0.
         };
         let desired_wallet = income * (1. - e.savings_rate) + savings * draws;
-        let domestic_basic = orders.local_total;
-        let missing = (basic - domestic_basic).max(0.);
+
         let family = orders.optional_total;
-        let public =
-            (open.gdp * e.public_share * residents / open.pop + capital.operating) * utilities;
-        let programme = e.attainment_share * public;
+        let mut service_budget = f64::INFINITY;
         // Phase in the study's investment offer. Pull a fraction toward
         // the six-year mean without increasing the cumulative percentage.
         let ramp = (t + 1) as f64;
@@ -257,11 +338,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             open.oil * e.oil_fraction * (e.oil_exit_year - year) as f64
                 / (e.oil_exit_year - held) as f64
         };
-        let inherited = if e.existing_input_share * e.imported_price < 1. {
-            open.x * e.existing_exports_fraction
-        } else {
-            0.
-        };
+        let inherited = open.legacy(year, e);
         let operating = inherited * e.existing_input_share * e.imported_price + q.inputs;
         let exports = inherited + q.receipts;
         let mut y = Year {
@@ -282,14 +359,14 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             supplier_capacity_bn: capacity,
             automation_stock_bn: technology,
             housing_gap,
-            wages_bn: earned,
-            paid_fte_m: payroll,
+            legacy_bn: inherited,
+            oil_cost_bn: oil * 0.08,
             released_fte_m: lost,
             exposed_fte_m: displaced,
-            paid_h_per_resident: payroll * 1600. / residents,
+
             power_ratio: power,
             water_ratio: water,
-            public_bn: public,
+
             ..Default::default()
         };
         let mut funded = 0.;
@@ -339,10 +416,59 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let sales = (oil + exports) / 12.;
 
             fx += sales + other;
-            let trade_inputs = operating / 12.;
+            let fiscal = treasury.settle(
+                terms,
+                e,
+                crate::treasury::Budget {
+                    year,
+                    month: month as u32 + 1,
+                    crude_m: oil * 1e3 / 12.,
+                    net_exports_m: (exports - operating) * 1e3 / 12.,
+                    upkeep_m: q.upkeep * 1e3 / 12.,
+                    tax_due_m: tax_payable * 1e3,
+                    salary_m: salary_order,
+                    services_m: service_order,
+                    redeemable_m: (stock - tagged) * 1e3,
+                    ..Default::default()
+                },
+            );
+            let public = (fiscal.salary_m + fiscal.services_m) / 1e3;
+            y.public_bn += public;
+            y.wages_bn += wages / 12. + fiscal.salary_m / 1e3;
+            y.paid_fte_m += private / 12. + fiscal.salary_m / wage;
+            y.pensions_bn += fiscal.pensions_m / 1e3;
+            y.transfers_bn += fiscal.transfers_m / 1e3;
+            y.prior_support_bn += fiscal.prior_support_m / 1e3;
+            y.treasury_debt_bn = fiscal.debt_m / 1e3;
+            y.treasury_arrears_bn = fiscal.arrears_m / 1e3;
+            y.treasury_revenue_bn += fiscal.revenue_m / 1e3;
+            let trade_inputs = operating / 12. + fiscal.oil_cost_m / 1e3;
             fx -= trade_inputs;
-            // First call is the unconditional order. Import only missing final
-            // units and the inputs needed for the domestic portion.
+            // Staffed contracts are inside the paid public invoice. Pay
+            // the foreign portion once, before pricing residual needs.
+            let staff = fill(fiscal.salary_m, salary_order)
+                .min(fill(fiscal.salary_m * 1600. / wage, offer.staff_h_m))
+                .min(fill(fiscal.services_m, service_order));
+            let service_quote = offer.imports_m / 1e3;
+            let served = staff.min(fill(fx.max(0.), service_quote));
+            let service_gross = served * service_quote;
+            let direct = served * offer.cost_m;
+            let offer_staff = offer.staff_h_m;
+            contracts.months += served;
+            let tool_bid = served * offer.tool_m * local / 1e3;
+            fx -= service_gross;
+            let programme = e.attainment_share * (public - service_gross).max(0.);
+            // Public administration is already paid by salary. Reserve
+            // plant only for suppliers delivering the domestic service bill.
+            let public_plant = (fiscal.services_m / 1e3 - service_gross)
+                .max(0.)
+                .min(capacity / 12.);
+            let remaining_plant = (capacity / 12. - public_plant).max(0.);
+            let orders = basket(direct, price, remaining_plant * 12.);
+            let basic = orders.due;
+            let domestic_basic = orders.local_total;
+            let missing = (basic - domestic_basic).max(0.);
+            let family = orders.optional_total;
             let protected = (domestic_basic * input_cost + missing * e.imported_price) / 12.;
             let emergency = (protected - fx).max(0.) * e.essential_shortfall_financed;
             fx += emergency;
@@ -362,7 +488,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let arrears = bridge.overdue + bridge.interest_unpaid;
             // Wallet balances are nominal. Quote local goods again each month.
             let opening_producer = surplus;
-            let loss = displaced * e.annual_wage_usd / 12000. * price;
+            let loss = displaced * wage / 12000. * price;
             let offset = (current / residents - reference_order / 12.).max(0.) * displaced * price;
             let gap = ((basic / 12. - current - imported).max(0.) * displaced / residents) * price;
             let due = loss.min(gap.max(loss * e.replacement_rate - e.taper * offset));
@@ -378,7 +504,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             y.contribution_bn += contribution;
             let paid_dividend = dividend;
             y.dividend_bn += paid_dividend;
-            let receipts = wages / 12. + paid_dividend + insurance + other;
+            let receipts =
+                wages / 12. + fiscal.household_m() / 1e3 + paid_dividend + insurance + other;
             let opening_wallet = savings;
             // Protected imports have already cleared separately. Only unfilled
             // cash needs could be ordered again through the household wallet.
@@ -397,24 +524,39 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             );
             let desired_wallet = nominal * 12. / price;
             wallet_orders += nominal;
-            let wallet_lines = orders.wallet(desired_wallet);
+            let scale = 1. - (1. - age).powf(build.early);
+            let imported_need = open.use_imports();
+            let replacement =
+                (desired_wallet * (imported_need - build.domestic / 100.).max(0.) * scale)
+                    .min((capacity - open.plant()).max(0.));
+            // Give the launch and confirmed construction bids first call on
+            // installation capacity after essentials. Apply the national
+            // import fallback only to unfilled local orders.
+            let ordinary_need = (desired_wallet * imported_need - replacement).max(0.);
+            let local_demand = (desired_wallet - ordinary_need).max(0.);
+            let booked_plant = (remaining_plant - (domestic_basic + family) / 12.).max(0.);
+            let launch = requested * local_share;
+            let local_room = (booked_plant - invoice * (1. - kit) - launch).max(0.);
+            let wallet_lines = orders.wallet(local_demand.min(12. * local_room));
             let wallet = wallet_lines.iter().sum::<f64>();
-            let wallet_imports = (desired_wallet - wallet).max(0.) * price;
+            let fallback = (local_demand - wallet).max(0.) * e.import_fallback;
+            let wallet_imports = ordinary_need + fallback;
             let household_inputs = ((family + wallet) * input_cost + wallet_imports) / 12.;
             let available = (fx - household_inputs).max(0.);
             let ordinary = invoice * fill(available, fx_quote / 12.);
             // Physical installation room includes displaced local projects only once.
-            let idle = (capacity - domestic_basic - family - wallet).max(0.) / 12.;
+            let idle = (booked_plant - wallet / 12.).max(0.);
             let offer = crate::industry::Resources {
                 ordinary,
                 renewal: (capital.purchased * e.annual_maintenance / 12.).min(ordinary),
                 kit,
-                room: idle + ordinary * (1. - kit),
+                room: idle,
                 fx: available,
                 // Reinvest the net domestic receipt only once. Unused
                 // physical room alone is never a source of producer cash.
                 cash: annual_capital / 12. + (current * (1. - e.sales_tax - input_cost)).max(0.),
-                cover: (protected + household_inputs + trade_inputs) * e.industry.cover_months,
+                cover: (protected + household_inputs + trade_inputs + service_gross)
+                    * e.industry.cover_months,
                 unused: if arrears > 1e-9 { 0. } else { unused },
             }
             .buy(
@@ -471,7 +613,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             for (n, v) in wallet_lines.iter().enumerate() {
                 wallet_filled[n] += v * delivered / 12.;
             }
-            let debit = paid_local * price + foreign_wallet;
+            let debit = (paid_local + foreign_wallet) * price;
             wallet_debit += debit;
             savings = (opening_wallet + receipts - debit).max(0.);
             y.imports_household_bn += foreign_wallet + imported * e.imported_price;
@@ -479,25 +621,44 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let operating_inputs = current * input_cost + local_payment;
             let existing = offer.industry + offer.ordinary;
             let domestic_build = existing - paid_equipment;
-            let idle = (capacity / 12. - consumed - domestic_build).max(0.);
+            let idle = (remaining_plant - consumed - domestic_build).max(0.);
+            // The original foreign bill was reserved in full. Reopen only
+            // qualified tool invoices against spare capacity, preserving the
+            // foreign parts and never changing the gross service bill.
+            let domestic_share = 1. - e.tool_raw_share - e.tool_advanced_share;
+            let qualified = (capacity - open.plant() - replacement).max(0.) / 12.;
+            let made = tool_bid.min(qualified).min(idle / domestic_share);
+            let saving = made * domestic_share;
+            let service_fx = service_gross - saving;
+            let public_plant = public_plant + saving;
+            let idle = (idle - saving).max(0.);
+            fx += saving;
+            y.service_imports_bn += service_fx;
+            contracts.bid_m += tool_bid * 1e3;
+            contracts.local_m += made * 1e3;
+            contracts.saving_m += saving * 1e3;
             let progress = 1. - (1. - age).powf(build.early);
             let machinery = 0.5 + (e.capital_import_share - 0.5) * progress;
             let deflator = 1. - machinery + machinery * e.imported_price;
             let imported_fraction = machinery * e.imported_price / deflator;
             // Reopen bids after realised sales. Neither unfilled demand nor
             // an FX loan counts toward domestic cash available for investment.
-            let value = public / 12. + consumed + sales - trade_inputs - operating_inputs;
+            let value = public - service_fx + consumed + sales - trade_inputs - operating_inputs;
             let target_order =
                 crate::industry::investment_target(value, target, 0., imported_fraction);
-            let free = (consumed * price * (1. - e.sales_tax) + exports / 12.
+            let expansion_charge = (existing - loan - annual_capital / 12.).max(0.);
+            let renewal = (e.annual_maintenance + e.depreciation) * capital.purchased / 12.;
+            let margin = consumed * price * (1. - e.sales_tax) + sales
+                - (fiscal.oil_allocated_m + fiscal.export_tax_m) / 1e3
+                + foreign_wallet * (price - 1.)
                 - wages / 12.
                 - operating_inputs
                 - trade_inputs
                 - principal
                 - interest
-                - (existing - loan - annual_capital / 12.).max(0.)
-                - (e.annual_maintenance + e.depreciation) * capital.purchased / 12.)
-                .max(0.);
+                - expansion_charge
+                - renewal;
+            let free = margin.max(0.);
             let mut extra = (target_order - existing).max(0.).min(free);
             if imported_fraction > 0. {
                 extra = extra.min(fx.max(0.) / imported_fraction);
@@ -511,6 +672,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             additional_local += local_extra;
             purchased_kit += extra / deflator;
             let imports = trade_inputs
+                + service_fx
                 + paid_basic
                 + paid_equipment
                 + extra_kit
@@ -522,8 +684,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             price = crate::residents::next_price(
                 quote,
                 desired_wallet * quote / 12.,
-                paid_local * quote + foreign_wallet,
-                (consumed + domestic_build + local_extra).min(capacity / 12.),
+                debit,
+                consumed + public_plant + domestic_build + local_extra,
                 capacity / 12.,
                 e,
             );
@@ -533,11 +695,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let mut movement = crate::settlement::Circulation {
                 opening: stock,
                 saved: tagged,
-                payroll: private * e.annual_wage_usd / 12000.,
+                payroll: private * wage / 12000.,
                 wallet: opening_wallet + receipts,
                 purchases: debit,
                 local: paid_local * quote,
-                treasury_room: (tax_payable - public / 12.).max(0.),
+                treasury_room: fiscal.public_retired_m / 1e3,
                 retained: 0.,
                 family: extra_issue * quote,
             };
@@ -566,8 +728,14 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 && health >= 1. - 1e-9;
             let basic_iqd = current * quote * 1000. * e.iqd_per_usd / residents;
             let dividend_iqd = paid_dividend * 1000. * e.iqd_per_usd / residents;
-            let service = programme / 12. * fraction;
-            min_service = min_service.min(fraction);
+            let available_service = utilities
+                .min(fraction)
+                .min(fill(service_gross, service_quote))
+                .min(fill(fiscal.salary_m, salary_order))
+                .min(fill(fiscal.services_m, service_order));
+            let service = programme * available_service;
+            service_budget = service_budget.min(service * 12000.);
+            min_service = min_service.min(available_service);
             y.reference_paid += service * 1000.;
             y.short_months += (!order_met) as u32;
             y.provision_gaps += (!provision) as u32;
@@ -605,8 +773,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                         imported_m: imported * 1000.,
                         optional_m: extra * 1000.,
                         wallet_local_m: paid * delivered * 1000. / 12.,
-                        wallet_imported_m: (orders.wants[j] * desired_wallet - paid).max(0.)
-                            * quote
+                        wallet_imported_m: (orders.wants[j] * ordinary_need
+                            + (orders.wants[j] * local_demand - paid).max(0.) * e.import_fallback)
                             * fx_fraction
                             * 1000.
                             / 12.,
@@ -628,14 +796,33 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     resident_distribution_m: paid_dividend * 1e3,
                     producer_opening_m: opening_producer * 1e3,
                     producer_close_m: surplus * 1e3,
+                    renewal_provision_m: renewal * 1e3,
+                    expansion_charge_m: expansion_charge * 1e3,
+                    operating_loss_m: (-margin).max(0.) * 1e3,
+                    redemption_shortfall_m: (-net + dividend + movement.supplier).max(0.) * 1e3,
                     family_orders_m: family_orders * 1e3 / 12.,
                     opening_wallet_m: opening_wallet * 1e3,
                     household_cash_change_m: (receipts - debit) * 1e3,
-                    savings_draw_m: withdrawal * 1e3,
+                    savings_orders_m: withdrawal * 1e3,
+                    savings_draw_m: (opening_wallet - savings).max(0.) * 1e3,
+                    private_earnings_m: wages * 1e3 / 12.,
                     savings_m: savings * 1e3,
                     private_use_m: (consumed + foreign_wallet + imported * e.imported_price) * 1e3,
                     consumer_imports_m: (foreign_wallet + imported * e.imported_price) * 1e3,
-                    public_use_m: public * 1e3 / 12.,
+                    public_use_m: public * 1e3,
+                    service_imports_m: service_fx * 1e3,
+                    domestic_capacity_m: capacity * 1e3 / 12.,
+                    domestic_used_m: (public_plant + consumed + domestic_build + local_extra) * 1e3,
+                    idle_m: (idle - local_extra) * 1e3,
+                    ordinary_orders_m: desired_wallet * 1e3 / 12.,
+                    ordinary_filled_m: (paid_local + foreign_wallet) * 1e3,
+                    basket_fallback_m: fallback * 1e3 / 12.,
+                    direct_service_m: direct,
+                    contract_paid_h: served * offer_staff * 1e6,
+                    contract_bid_fx_m: staff * service_quote * 1e3,
+                    service_tool_bid_m: tool_bid * 1e3,
+                    source_service_m: made * 1e3,
+                    source_service_saving_m: saving * 1e3,
                     operating_imports_m: operating_inputs * 1e3,
                     investment_m: (existing + extra) * 1e3,
                     capital_imports_m: (paid_equipment + extra_kit) * 1e3,
@@ -685,8 +872,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     base_iqd: basic_iqd,
                     dividend_iqd,
                     attainment_m: service * 1e3,
-                    science_m: programme * 1e3 / 12.,
-                    partnership_local_m: public * 1e3 / 12.,
+                    science_m: programme * 1e3,
+                    partnership_local_m: (public - service_fx) * 1e3,
                     ..Default::default()
                 };
                 ledger
@@ -698,7 +885,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     opening_fx_m: row.opening_fx_m,
                     crude_m: oil * 1e3 / 12.,
                     other_exports_m: exports * 1e3 / 12.,
-                    imported_inputs_m: trade_inputs * 1e3,
+                    oil_cost_m: fiscal.oil_cost_m,
+                    imported_inputs_m: operating * 1e3 / 12.,
                     net_export_fx_m: (sales - trade_inputs) * 1e3,
                     personal_fx_sold_m: row.personal_conversion_m,
                     personal_conversion_m: row.personal_conversion_m,
@@ -713,7 +901,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     industrial_deferred_m: delayed * 1e3,
                     industrial_reallocated_m: (ordinary - offer.ordinary) * 1e3,
                     industrial_available_m: (available - offer.ordinary * kit).max(0.) * 1e3,
-                    industrial_cover_m: (protected + household_inputs + trade_inputs)
+                    industrial_cover_m: (protected
+                        + household_inputs
+                        + trade_inputs
+                        + service_gross)
                         * e.industry.cover_months
                         * 1e3,
                     bridge_open_m: debt_open * 1e3,
@@ -731,10 +922,12 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     essential_gap_m: (protected - paid_basic).max(0.) * 1e3,
                 });
                 ledger.funding.months.push(Cash::from(&row));
+                ledger.treasury.push(fiscal);
                 ledger.months.push(row);
             }
         }
-        y.budget_m = programme * 1000. * min_service;
+        y.budget_m = service_budget;
+        y.paid_h_per_resident = y.paid_fte_m * 1600. / residents;
         y.wallet_bn = paid_wallet;
         y.household_bn = y.basic_domestic_bn + imported_basic + y.family_bn + paid_wallet;
         y.purchases_per_person = y.household_bn * 1e3 / residents;
@@ -822,6 +1015,18 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             factories_due[t + 1] += purchased_kit / d.design.build.ratio;
         }
         if DETAIL {
+            d.services
+                .close(year, offer, contracts, &mut ledger.public_services);
+            // The integrated pathway meters AI through its dedicated fleet.
+            // Reprice shared-host bids, without a second enrolment for those tasks.
+            d.host.bids(
+                year,
+                wage,
+                e.imported_price,
+                y.paid_fte_m * 1e6,
+                0.,
+                &mut ledger.tasks,
+            );
             ledger.funding.interest_bn += y.interest_bn;
             ledger.years.push(y);
             ledger.services.push(r);
@@ -860,7 +1065,7 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
             "industrial contract imbalance"
         );
     }
-    let mut saved = 0.;
+    let mut saved = d.fiscal.savings / 1000.;
     for ((y, lines), r) in ledger
         .years
         .iter()
@@ -868,11 +1073,7 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
         .zip(&ledger.services)
     {
         let eq = |x: f64, y: f64| (x - y).abs() < 1e-7;
-        let mut exports = if e.existing_input_share * e.imported_price < 1. {
-            d.design.opening.x * e.existing_exports_fraction
-        } else {
-            0.
-        };
+        let mut exports = d.design.opening.legacy(y.year, e);
         let mut services = 0.;
         for (line, p) in lines.iter().zip(&d.lines) {
             ensure!(
@@ -892,10 +1093,16 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
                 services += line.receipts_bn;
             }
         }
-        saved += y.wages_bn + y.protection_bn + y.dividend_bn + y.personal_conversion_bn
+        saved += y.wages_bn
+            + y.pensions_bn
+            + y.transfers_bn
+            + y.prior_support_bn
+            + y.protection_bn
+            + y.dividend_bn
+            + y.personal_conversion_bn
             - ledger.months.as_chunks::<12>().0[(y.year - 2027) as usize]
                 .iter()
-                .map(|m| m.wallet_local_m * m.retail_price + m.wallet_imported_m)
+                .map(|m| (m.wallet_local_m + m.wallet_imported_m) * m.retail_price)
                 .sum::<f64>()
                 / 1e3;
         ensure!(
@@ -911,7 +1118,10 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
                 )
                 && eq(
                     y.imports_bn,
-                    y.imports_operating_bn + y.imports_household_bn + y.capital_fx_bn
+                    y.imports_operating_bn
+                        + y.imports_household_bn
+                        + y.capital_fx_bn
+                        + y.service_imports_bn
                 )
                 && eq(
                     y.issued_iqd_tn,

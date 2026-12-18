@@ -43,7 +43,16 @@ pub struct Economy {
     pub reference_interest: f64,
     pub capital_import_share: f64,
     pub domestic_inputs_share: f64,
-    pub basic_monthly_usd: f64,
+    pub import_fallback: f64,
+    pub basic_monthly_usd: Option<f64>,
+    pub choice_iqd: f64,
+    pub care_cost_iqd: f64,
+    pub care_supplement_share: f64,
+    pub service_turns: f64,
+    pub tool_raw_share: f64,
+    pub tool_advanced_share: f64,
+    pub care_budget_share: f64,
+    pub volunteer_hours: Option<f64>,
     pub resident_orders_fraction: f64,
     pub savings_rate: f64,
     pub withdrawal_rate: f64,
@@ -55,7 +64,11 @@ pub struct Economy {
     pub robotics_share: f64,
     pub automation_efficiency: f64,
     pub specialist_share: f64,
-    pub annual_wage_usd: f64,
+    pub annual_wage_usd: Option<f64>,
+    pub oil_share: f64,
+    pub export_tax: f64,
+    pub remittance_lag: bool,
+    pub receipt_bridge: bool,
     pub initial_grid_mw: f64,
     pub usd_per_kw: f64,
     pub annual_maintenance: f64,
@@ -63,11 +76,11 @@ pub struct Economy {
     pub resident_fx_sales_bn: f64,
     pub opening_homes_m: f64,
     pub people_per_home: f64,
-    pub opening_fte_m: f64,
+    pub opening_fte_m: Option<f64>,
     pub care_fte_m: f64,
     pub grid_load_per_investment: f64,
     pub base_care_share: f64,
-    pub public_share: f64,
+    pub public_service_scale: f64,
     pub attainment_share: f64,
     pub existing_input_share: f64,
     pub annual_market_growth: f64,
@@ -111,7 +124,17 @@ impl Default for Economy {
             reference_interest: 0.04,
             capital_import_share: 0.4,
             domestic_inputs_share: 0.18,
-            basic_monthly_usd: 185.,
+            import_fallback: 0.85,
+            basic_monthly_usd: None,
+            choice_iqd: 20000.,
+            care_cost_iqd: 25000.,
+            care_supplement_share: 0.05,
+            service_turns: 2.,
+            // Equipment terms from the national resident-demand sourcing rule.
+            tool_raw_share: 0.12,
+            tool_advanced_share: 0.05,
+            care_budget_share: 0.60,
+            volunteer_hours: None,
             resident_orders_fraction: 1.,
             savings_rate: 0.4,
             withdrawal_rate: 0.02,
@@ -123,7 +146,11 @@ impl Default for Economy {
             robotics_share: 0.7,
             automation_efficiency: 0.7,
             specialist_share: 0.04,
-            annual_wage_usd: 9000.,
+            annual_wage_usd: None,
+            oil_share: 0.95,
+            export_tax: 0.35,
+            remittance_lag: false,
+            receipt_bridge: true,
             initial_grid_mw: 28000.,
             usd_per_kw: 1100.,
             annual_maintenance: 0.03,
@@ -131,11 +158,11 @@ impl Default for Economy {
             resident_fx_sales_bn: 0.,
             opening_homes_m: 8.1,
             people_per_home: 5.9,
-            opening_fte_m: 9.74,
+            opening_fte_m: None,
             care_fte_m: 4.7,
             grid_load_per_investment: 0.35,
             base_care_share: 0.17,
-            public_share: 0.12,
+            public_service_scale: 1.,
             attainment_share: 0.25,
             existing_input_share: 0.28,
             annual_market_growth: 0.03,
@@ -145,11 +172,18 @@ impl Default for Economy {
 impl Economy {
     pub fn validate(&self) -> Result<()> {
         ensure!(
+            self.tool_raw_share >= 0.
+                && self.tool_advanced_share >= 0.
+                && self.tool_raw_share + self.tool_advanced_share < 1.,
+            "invalid service tool import shares"
+        );
+        ensure!(
             [
                 self.iqd_per_usd,
                 self.imported_price,
-                self.basic_monthly_usd,
-                self.annual_wage_usd,
+                self.basic_monthly_usd.unwrap_or(1.),
+                self.service_turns,
+                self.annual_wage_usd.unwrap_or(1.),
                 self.initial_grid_mw,
                 self.usd_per_kw,
                 self.people_per_home
@@ -174,16 +208,23 @@ impl Economy {
                     self.reference_interest,
                     self.automation_efficiency,
                     self.resident_fx_sales_bn,
-                    self.opening_fte_m,
+                    self.opening_fte_m.unwrap_or_default(),
                     self.care_fte_m,
                     self.grid_load_per_investment,
-                    self.public_share,
+                    self.public_service_scale,
+                    self.choice_iqd,
+                    self.care_cost_iqd,
+                    self.volunteer_hours.unwrap_or_default(),
                     self.opening_homes_m
                 ]
                 .iter()
                 .all(|x| *x >= 0. && x.is_finite())
                 && [
+                    self.oil_share,
+                    self.export_tax,
                     self.base_care_share,
+                    self.care_budget_share,
+                    self.care_supplement_share,
                     self.collection_rate,
                     self.taper,
                     self.replacement_rate,
@@ -198,6 +239,7 @@ impl Economy {
                     self.export_share,
                     self.capital_import_share,
                     self.domestic_inputs_share,
+                    self.import_fallback,
                     self.savings_rate,
                     self.withdrawal_rate,
                     self.supplier_redemption,
@@ -310,12 +352,14 @@ record!(Opening {
     gdp: f64,
     oil: f64,
     x: f64,
+    imp: f64,
     pop: f64,
 
     i: f64
 });
 record!(Build {
     hold: u32,
+    domestic: f64,
     early: f64,
     gap: f64,
     size: f64,
@@ -415,6 +459,9 @@ pub struct Product {
     pub source: Source,
 }
 pub struct Inputs {
+    pub host: crate::workload::Host,
+    pub fiscal: crate::treasury::Terms,
+    pub services: crate::services::Catalogue,
     pub design: Design,
     pub dev: Development,
     pub pop: Vec<Population>,
@@ -428,6 +475,9 @@ pub struct Inputs {
 }
 impl Inputs {
     pub fn read(root: &Path, e: &Economy) -> Result<Self> {
+        let host = crate::workload::Host::read(root)?;
+        let fiscal = crate::treasury::Terms::read(root)?;
+        let services = crate::services::Catalogue::read(root)?;
         let design: Design = serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
         let dev: Development =
             serde_json::from_slice(&crate::data::read(root.join("development.json"))?)?;
@@ -679,6 +729,9 @@ impl Inputs {
             / bids.len() as f64;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
+            host,
+            fiscal,
+            services,
             design,
             dev,
             pop,

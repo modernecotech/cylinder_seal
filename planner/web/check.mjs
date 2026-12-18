@@ -22,6 +22,14 @@ assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.production.length,2880)
 assert.equal(base.transition_support.length,288)
 assert.equal(base.personal_fx.length,288)
+assert.equal(base.treasury.length,288)
+assert.equal(base.public_services.length,94*24)
+assert.equal(base.tasks.length,7*24)
+assert.equal(base.cash_checks.length,288)
+assert.equal(new Set(base.transactions.map(t=>t.transaction_id)).size,base.transactions.length)
+assert.ok(base.transactions.length>0 && base.transactions.every(t=>t.usd_m>0))
+assert.equal(base.monthly[0].opening_wallet_m,3200)
+assert.ok(Math.abs(base.treasury[0].debt_m-130185.69421878582)<1e-7)
 const [fxHead,...fxRows]=(await reference('personal-fx.csv')).trim().split(/\r?\n/)
 assert.equal(fxRows.length,288)
 for(const [i,observed] of fxRows.entries()){
@@ -86,7 +94,7 @@ const tables=[]
 const changed=[]
 const available=Object.fromEntries(Object.entries(base).filter(([,v])=>Array.isArray(v)).map(([name,rows])=>[name,rows.length]))
 const ledgerMap={programme_foreign_account:'foreign_account',programme_domestic_account:'domestic_account',national:'years',programme_monthly:'monthly',programme_gateway_lines:'production',
-    programme_attainment:'services',programme_transition_support:'transition_support',
+    programme_attainment:'services',programme_services:'public_services',programme_tasks:'tasks',programme_transactions:'transactions',programme_transition_support:'transition_support',
     programme_personal_fx:'personal_fx',programme_regional_provision:'regional_provision',
     programme_funding:'industrial_funding',programme_necessities:'household_deliveries'}
 const coverage={}

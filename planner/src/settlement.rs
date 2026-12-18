@@ -149,6 +149,7 @@ pub struct Foreign {
     pub month: u32,
     pub opening_fx_m: f64,
     pub crude_m: f64,
+    pub oil_cost_m: f64,
     pub other_exports_m: f64,
     pub imported_inputs_m: f64,
     pub net_export_fx_m: f64,
@@ -188,7 +189,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         "missing statements"
     );
     let mut tags = 0.;
-    let mut wallet = 0.;
+    let mut wallet = book.months.first().map_or(0., |m| m.opening_wallet_m);
     let mut payable = 0.;
     let mut producer = 0.;
     let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
@@ -202,7 +203,11 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             "misdated ledger at {i}"
         );
         ensure!(
-            eq(m.opening_wallet_m, wallet)
+            eq(m.domestic_capacity_m, m.idle_m + m.domestic_used_m)
+                && m.idle_m >= -1e-6
+                && m.ordinary_filled_m <= m.ordinary_orders_m + 1e-6
+                && eq(m.ordinary_filled_m, m.wallet_local_m + m.wallet_imported_m)
+                && eq(m.opening_wallet_m, wallet)
                 && eq(wallet + m.household_cash_change_m, m.savings_m)
                 && m.savings_draw_m <= wallet + 1e-7
                 && m.savings_m >= -1e-7
@@ -252,8 +257,12 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                         + f.operating_imports_m
                         + f.capital_imports_m
                         + f.imported_inputs_m
+                        + f.oil_cost_m
                 )
-                && eq(f.net_export_fx_m, m.exports_m - f.imported_inputs_m)
+                && eq(
+                    f.net_export_fx_m,
+                    m.exports_m - f.imported_inputs_m - f.oil_cost_m
+                )
                 && eq(
                     f.bridge_open_m + f.bridge_draw_m - f.bridge_principal_m,
                     f.bridge_debt_m
@@ -270,6 +279,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         let total = |f: fn(&Month) -> f64| months.iter().map(f).sum::<f64>() / 1000.;
         ensure!(
             eq(total(|m| m.private_use_m), y.household_bn)
+                && eq(total(|m| m.public_use_m), y.public_bn)
                 && eq(total(|m| m.investment_m), y.investment_bn)
                 && eq(total(|m| m.resident_distribution_m), y.dividend_bn)
                 && eq(total(|m| m.net_productive_m), y.distributable_bn)

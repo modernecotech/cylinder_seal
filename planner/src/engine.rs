@@ -95,6 +95,15 @@ pub struct Year {
     pub imports_household_bn: f64,
     pub imports_operating_bn: f64,
     pub wages_bn: f64,
+    pub transfers_bn: f64,
+    pub pensions_bn: f64,
+    pub prior_support_bn: f64,
+    pub treasury_debt_bn: f64,
+    pub treasury_arrears_bn: f64,
+    pub treasury_revenue_bn: f64,
+    pub oil_cost_bn: f64,
+    pub legacy_bn: f64,
+    pub service_imports_bn: f64,
     pub protection_bn: f64,
     pub contribution_bn: f64,
     pub reserve_bn: f64,
@@ -149,10 +158,26 @@ pub struct Month {
     pub net_productive_m: f64,
     pub producer_opening_m: f64,
     pub producer_close_m: f64,
+    pub renewal_provision_m: f64,
+    pub expansion_charge_m: f64,
+    pub operating_loss_m: f64,
+    pub redemption_shortfall_m: f64,
     pub private_use_m: f64,
     pub consumer_imports_m: f64,
     pub public_use_m: f64,
     pub service_imports_m: f64,
+    pub domestic_capacity_m: f64,
+    pub domestic_used_m: f64,
+    pub ordinary_orders_m: f64,
+    pub ordinary_filled_m: f64,
+    pub basket_fallback_m: f64,
+    pub idle_m: f64,
+    pub direct_service_m: f64,
+    pub contract_paid_h: f64,
+    pub contract_bid_fx_m: f64,
+    pub service_tool_bid_m: f64,
+    pub source_service_m: f64,
+    pub source_service_saving_m: f64,
     pub operating_imports_m: f64,
     pub capital_imports_m: f64,
     pub investment_m: f64,
@@ -166,6 +191,8 @@ pub struct Month {
     pub merchant_retired_m: f64,
     pub family_retired_m: f64,
     pub opening_wallet_m: f64,
+    pub private_earnings_m: f64,
+    pub savings_orders_m: f64,
     pub savings_draw_m: f64,
     pub savings_m: f64,
     pub household_cash_change_m: f64,
@@ -632,6 +659,11 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub transactions: Vec<crate::journal::Payment>,
+    pub cash_checks: Vec<crate::journal::CashCheck>,
+    pub tasks: Vec<crate::workload::Task>,
+    pub treasury: Vec<crate::treasury::Statement>,
+    pub public_services: Vec<crate::services::Service>,
     pub domestic: Vec<crate::settlement::Domestic>,
     pub foreign: Vec<crate::settlement::Foreign>,
     pub industrial: Vec<crate::industry::Funding>,
@@ -714,7 +746,10 @@ impl Country {
         crate::residents::regions(self, &mut book);
         crate::residents::reconcile(&book, &self.grid.economy)?;
         crate::economy::reconcile(self, &book)?;
+        crate::treasury::audit(&self.inputs.fiscal, &book)?;
+        self.inputs.services.audit(&book)?;
         crate::settlement::audit(&book)?;
+        crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))
     }
     pub fn verify(&self) -> Result<()> {

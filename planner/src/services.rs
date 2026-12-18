@@ -1,0 +1,479 @@
+//! National service tenders. The bill is part of the existing services
+//! appropriation. Only the imported portion uses FX. Units are priced in USD,
+//! quantities in millions up to the statement boundary.
+use crate::{data, inputs::Economy, production::fill};
+use anyhow::{Result, ensure};
+use serde::{Deserialize, Serialize};
+use std::{collections::BTreeMap, path::Path};
+
+#[derive(Deserialize)]
+struct Activity {
+    id: String,
+    family: String,
+    title: String,
+    unit: String,
+    reference_only: bool,
+    paid_h: f64,
+    volunteer_h: f64,
+    power_kwh: f64,
+    water_l: f64,
+    material_kg: f64,
+    capital_usd: f64,
+    maintenance_usd: f64,
+    life_y: f64,
+    automation: f64,
+}
+#[derive(Deserialize)]
+struct Society {
+    defaults: Defaults,
+}
+#[derive(Deserialize)]
+struct Defaults {
+    formation: f64,
+    care: f64,
+    volunteering: f64,
+    local: f64,
+    maintenance: f64,
+    green: f64,
+    equipment_cost: f64,
+    energy: f64,
+    water: f64,
+}
+#[derive(Deserialize)]
+struct Desert {
+    uses: Vec<Alternative>,
+}
+#[derive(Deserialize)]
+struct Alternative {
+    activity: String,
+    method: String,
+}
+#[derive(Deserialize)]
+struct Technology {
+    essential_fraction: f64,
+    environment_km3: f64,
+    abstraction_cap_km3: f64,
+}
+#[derive(Deserialize)]
+struct Water {
+    municipal_km3: f64,
+    renewable_km3: f64,
+}
+#[derive(Deserialize)]
+struct Resources {
+    water: Water,
+}
+#[derive(Deserialize)]
+struct National {
+    annual_basket_usd_resident: f64,
+}
+
+pub struct Catalogue {
+    pub essential_fraction: f64,
+    pub municipal_capacity: f64,
+    lines: Vec<Activity>,
+    alternatives: BTreeMap<String, String>,
+    rules: Defaults,
+    pub annual_basket: f64,
+}
+#[derive(Default, Serialize)]
+pub struct Service {
+    pub year: u32,
+    pub activity: String,
+    pub family: String,
+    pub title: String,
+    pub method: String,
+    pub standard_lease_usd: f64,
+    pub lease_and_coordination_usd: f64,
+    pub unit: String,
+    pub ordered: f64,
+    pub delivered: f64,
+    pub paid_h: f64,
+    pub voluntary_h: f64,
+    pub cost_m: f64,
+    pub imports_m: f64,
+    pub power_gwh: f64,
+    pub water_mm3: f64,
+    pub material_t: f64,
+    pub upkeep_m: f64,
+    pub lease_m: f64,
+    pub tool_order_m: f64,
+    pub tool_bid_m: f64,
+    pub tool_local_m: f64,
+    pub routine_h: f64,
+    pub automation_m: f64,
+    pub machine_h: f64,
+}
+#[derive(Default)]
+struct Unit {
+    lease: f64,
+    standard: f64,
+    upkeep: f64,
+    coordination: f64,
+    paid: f64,
+    voluntary: f64,
+    machine: f64,
+    routine: f64,
+    kwh: f64,
+    cost: f64,
+    fx: f64,
+    quantity: f64,
+    ordered: f64,
+}
+#[derive(Default)]
+pub struct Offer {
+    items: Vec<Unit>,
+    pub cost_m: f64,
+    pub imports_m: f64,
+    pub staff_h_m: f64,
+    pub tool_m: f64,
+}
+// Meter only the support routines eligible for additional paid cover in
+// service_tools. Direct care and remaining voluntary hours stay human.
+fn supports_routine(id: &str) -> bool {
+    matches!(
+        id,
+        "care_meals"
+            | "care_aids"
+            | "care_directory"
+            | "learning_caption"
+            | "food_grading"
+            | "food_order"
+            | "circular_collection"
+            | "energy_audit"
+            | "mobility_dispatch"
+            | "heritage_archive"
+            | "digital_translation"
+            | "civic_notice"
+    )
+}
+#[derive(Default)]
+pub struct Delivered {
+    pub months: f64,
+    pub bid_m: f64,
+    pub local_m: f64,
+    pub saving_m: f64,
+}
+pub struct Request {
+    pub year: u32,
+    pub residents_m: f64,
+    pub opening_child_share: f64,
+    pub accessible_m: f64,
+    pub automation: f64,
+    pub power: f64,
+    pub water: f64,
+}
+
+impl Catalogue {
+    pub fn read(root: &Path) -> Result<Self> {
+        let plant =
+            serde_json::from_slice::<Technology>(&data::read(root.join("technology.json"))?)?;
+        let water =
+            serde_json::from_slice::<Resources>(&data::read(root.join("anchors.json"))?)?.water;
+        ensure!(
+            plant.essential_fraction > 0.
+                && plant.essential_fraction < 1.
+                && water.municipal_km3 > 0.,
+            "invalid utility reservations"
+        );
+        let municipal_capacity = (water.renewable_km3 - plant.environment_km3)
+            .max(0.)
+            .min(plant.abstraction_cap_km3)
+            / water.municipal_km3;
+        let mut lines = data::load::<Activity>(root, "activities")?;
+        lines.retain(|a| !a.reference_only);
+        let rules =
+            serde_json::from_slice::<Society>(&data::read(root.join("society.json"))?)?.defaults;
+        let national =
+            serde_json::from_slice::<National>(&data::read(root.join("national_terms.json"))?)?;
+        let desert = serde_json::from_slice::<Desert>(&data::read(root.join("desert.json"))?)?;
+        // National shared-facility alternatives in everyday, plus desert uses.
+        let mut alternatives: BTreeMap<_, _> = desert
+            .uses
+            .into_iter()
+            .map(|a| (a.activity, a.method))
+            .collect();
+        for (id, method) in [
+            ("cooling_roof", "Travelling roof treatment crew"),
+            ("mobility_dispatch", "Shared neighbourhood dispatch desk"),
+            ("food_kitchen", "School kitchens after class"),
+            (
+                "learning_tutoring",
+                "Evening classrooms in existing buildings",
+            ),
+            ("circular_swap", "Garment exchange at market halls"),
+            ("cooling_room", "Library as a heat refuge"),
+            ("digital_access", "Evening access to school computers"),
+            ("culture_cinema", "Mobile projection circuit"),
+            ("circular_furniture", "Shared carpentry and repair benches"),
+            ("heritage_tours", "Shared interpretation equipment"),
+            ("digital_creative", "Community recording studio after hours"),
+        ] {
+            alternatives.insert(id.to_string(), method.to_string());
+        }
+        let unique = lines
+            .iter()
+            .map(|a| &a.id)
+            .collect::<std::collections::BTreeSet<_>>();
+        ensure!(
+            lines.len() == unique.len()
+                && alternatives.keys().all(|k| unique.contains(k))
+                && lines.iter().all(|a| a.life_y > 0.
+                    && (0.0..=1.).contains(&a.automation)
+                    && [
+                        a.paid_h,
+                        a.volunteer_h,
+                        a.power_kwh,
+                        a.water_l,
+                        a.material_kg,
+                        a.capital_usd,
+                        a.maintenance_usd
+                    ]
+                    .iter()
+                    .all(|v| *v >= 0.)
+                    && (a.family != "care" || a.paid_h + a.volunteer_h > 0.)),
+            "invalid service offer"
+        );
+        Ok(Self {
+            essential_fraction: plant.essential_fraction,
+            municipal_capacity,
+            lines,
+            alternatives,
+            rules,
+            annual_basket: national.annual_basket_usd_resident,
+        })
+    }
+    pub fn quote(&self, e: &Economy, r: &Request) -> Offer {
+        let p = &self.rules;
+        let participation = e.volunteer_hours.unwrap_or(p.volunteering);
+        let mut out = Offer::default();
+        // Same age interpolation as the national demographic projection.
+        let t = r.year - 2026;
+        let child = match t {
+            0..=4 => r.opening_child_share + (0.329 - r.opening_child_share) * t as f64 / 4.,
+            5..=14 => 0.329 + (0.301 - 0.329) * (t - 4) as f64 / 10.,
+            _ => 0.301 + (0.274 - 0.301) * (t - 14) as f64 / 10.,
+        };
+        let factor = r.residents_m * (1. - child) / 12.;
+        let needs = (6. * 0.175 + 20. * 0.15 + 5. * 0.475 + 4. * 0.20)
+            * (0.75 + 0.5 * child / (1. - child))
+            * p.formation;
+        let mut counts = [0.; 3];
+        let group = |a: &Activity| match a.family.as_str() {
+            "care" => 0,
+            "ecology" => 1,
+            _ => 2,
+        };
+        for a in &self.lines {
+            counts[group(a)] += 1.;
+        }
+        let mut paid_cover = 0.;
+        // First price the voluntary timetable. Then invite paid cover for
+        // hours nobody chose, and reprice the whole order against the same funds.
+        for pass in 0..2 {
+            let mut care_bid = 0.;
+            out.items.clear();
+            for a in &self.lines {
+                let standard = a.capital_usd * e.imported_price / a.life_y;
+                let turns = if self.alternatives.contains_key(&a.id)
+                    && (standard + a.maintenance_usd) / e.service_turns < standard - 1e-12
+                {
+                    e.service_turns
+                } else {
+                    1.
+                };
+                let coordination = if turns > 1. {
+                    a.maintenance_usd / turns
+                } else {
+                    0.
+                };
+                let lease = standard / turns;
+                let upkeep = (a.maintenance_usd + coordination) * p.maintenance;
+                let machine = a.paid_h * a.automation * r.automation;
+                let delegate = if participation > 0. {
+                    (a.paid_h - machine) * p.local * 0.45
+                } else {
+                    0.
+                };
+                let volunteer = a.volunteer_h + delegate;
+                let routine = if supports_routine(&a.id) {
+                    a.volunteer_h * paid_cover * a.automation * r.automation
+                } else {
+                    0.
+                };
+                let machine = machine + routine;
+                let paid = a.paid_h - machine - delegate + volunteer * paid_cover;
+                let voluntary = volunteer * (1. - paid_cover);
+                let kwh = a.power_kwh + machine * 0.25;
+                let materials =
+                    a.material_kg * 0.30 * e.imported_price + machine * p.equipment_cost;
+                let fx = lease * 0.6 + materials;
+                let cost = paid * 4. + upkeep + lease + kwh * 0.10 + a.water_l * 0.001 + materials;
+                let quantity = if group(a) == 0 {
+                    needs * p.care * 52. * factor / counts[0] / (a.paid_h + a.volunteer_h)
+                } else {
+                    0.
+                };
+                care_bid += quantity * cost;
+                out.items.push(Unit {
+                    standard,
+                    lease,
+                    upkeep,
+                    coordination,
+                    paid,
+                    voluntary,
+                    machine,
+                    routine,
+                    kwh,
+                    cost,
+                    fx,
+                    quantity,
+                    ordered: 0.,
+                });
+            }
+            let care_budget = r.accessible_m * e.care_budget_share;
+            let left = r.accessible_m - care_bid.min(care_budget);
+            let (mut energy, mut water, mut volunteers) = (0., 0., 0.);
+            for (a, u) in self.lines.iter().zip(&mut out.items) {
+                let g = group(a);
+                u.ordered = if g == 0 {
+                    u.quantity * fill(care_budget, care_bid)
+                } else if u.cost > 0. {
+                    left * (if g == 1 { p.green } else { 1. - p.green }) / counts[g] / u.cost
+                } else {
+                    52. * factor / self.lines.len() as f64
+                };
+                energy += u.ordered * u.kwh;
+                water += u.ordered * a.water_l * 0.001;
+                volunteers += u.ordered * u.voluntary;
+            }
+            let consent = fill(participation * 52. * factor, volunteers);
+            if pass == 0 && consent < 1. {
+                paid_cover = 1. - consent;
+                continue;
+            }
+            let electric = fill(p.energy * factor * r.power, energy);
+            let wet = fill(p.water * factor * r.water, water);
+            for (a, u) in self.lines.iter().zip(&mut out.items) {
+                let mut share: f64 = 1.;
+                if u.voluntary > 0. {
+                    share = share.min(consent);
+                }
+                if u.kwh > 0. {
+                    share = share.min(electric);
+                }
+                if a.water_l > 0. {
+                    share = share.min(wet);
+                }
+                u.quantity = u.ordered * share;
+                out.cost_m += u.quantity * u.cost;
+                out.imports_m += u.quantity * u.fx;
+                out.staff_h_m += u.quantity * u.paid;
+                out.tool_m += u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
+            }
+            break;
+        }
+        out
+    }
+    pub fn close(&self, year: u32, offer: Offer, paid: Delivered, out: &mut Vec<Service>) {
+        for (a, u) in self.lines.iter().zip(offer.items) {
+            let n = u.quantity * paid.months;
+            let tool = u.lease * 0.6 + u.machine * self.rules.equipment_cost;
+            let share = if offer.tool_m > 0. {
+                u.quantity * tool / offer.tool_m
+            } else {
+                0.
+            };
+            let method = if u.lease < u.standard {
+                self.alternatives[&a.id].clone()
+            } else {
+                "Standard".into()
+            };
+            let quality = if a.maintenance_usd + u.coordination > 0. {
+                0.5 + 0.5 * self.rules.maintenance
+            } else {
+                1.
+            };
+            out.push(Service {
+                year,
+                activity: a.id.clone(),
+                family: a.family.clone(),
+                title: a.title.clone(),
+                unit: a.unit.clone(),
+                method,
+                standard_lease_usd: u.standard,
+                lease_and_coordination_usd: u.lease + u.coordination,
+                ordered: u.ordered * 12e6,
+                delivered: n * quality * 1e6,
+                paid_h: n * u.paid * 1e6,
+                voluntary_h: n * u.voluntary * 1e6,
+                cost_m: n * u.cost,
+                imports_m: n * u.fx - share * paid.saving_m,
+                power_gwh: n * u.kwh,
+                water_mm3: n * a.water_l / 1000.,
+                material_t: n * a.material_kg * 1000.,
+                upkeep_m: n * u.upkeep,
+                lease_m: n * u.lease,
+                tool_order_m: n * tool,
+                tool_bid_m: share * paid.bid_m,
+                tool_local_m: share * paid.local_m,
+                routine_h: n * u.routine * 1e6,
+                automation_m: n * u.machine * self.rules.equipment_cost,
+                machine_h: n * u.machine * 1e6,
+            });
+        }
+    }
+    pub fn audit(&self, book: &crate::engine::Ledger) -> Result<()> {
+        let count = self.lines.len();
+        ensure!(
+            book.public_services.len() == book.years.len() * count,
+            "missing service accounts"
+        );
+        for (i, lines) in book.public_services.chunks_exact(count).enumerate() {
+            let mm = &book.months[12 * i..12 * i + 12];
+            for (line, spec) in lines.iter().zip(&self.lines) {
+                ensure!(
+                    line.year == book.years[i].year
+                        && line.activity == spec.id
+                        && line.delivered <= line.ordered + 1e-5
+                        && line.imports_m <= line.cost_m + 1e-6
+                        && line.tool_local_m <= line.tool_bid_m + 1e-6
+                        && line.tool_bid_m <= line.tool_order_m + 1e-6
+                        && line.tool_order_m <= line.imports_m + line.tool_local_m + 1e-6
+                        && line.routine_h <= line.machine_h + 1e-6,
+                    "invalid service invoice {}",
+                    line.activity
+                );
+            }
+            for (a, b) in [
+                (
+                    lines.iter().map(|x| x.tool_bid_m).sum::<f64>(),
+                    mm.iter().map(|m| m.service_tool_bid_m).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.tool_local_m).sum(),
+                    mm.iter().map(|m| m.source_service_m).sum(),
+                ),
+                (
+                    lines.iter().map(|x| x.cost_m).sum::<f64>(),
+                    mm.iter().map(|m| m.direct_service_m).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.imports_m).sum(),
+                    mm.iter().map(|m| m.service_imports_m).sum(),
+                ),
+                (
+                    lines.iter().map(|x| x.paid_h).sum(),
+                    mm.iter().map(|m| m.contract_paid_h).sum(),
+                ),
+            ] {
+                ensure!(
+                    (a - b).abs() < 1e-6 + 1e-12 * b.abs(),
+                    "service settlement mismatch in {}",
+                    book.years[i].year
+                );
+            }
+        }
+        Ok(())
+    }
+}

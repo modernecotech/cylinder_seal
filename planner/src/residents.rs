@@ -14,6 +14,12 @@ pub struct Shares {
     pub household_start: Mix,
     pub household_end: Mix,
 }
+pub struct Requirement {
+    pub residents_m: f64,
+    pub annual_usd: f64,
+    pub direct_m: f64,
+    pub price: f64,
+}
 pub struct Basket {
     pub names: [String; N],
     pub start: Mix,
@@ -59,11 +65,12 @@ impl Basket {
         &self,
         t: usize,
         e: &Economy,
-        residents: f64,
+        need: Requirement,
         supply: Mix,
         capacity: f64,
         potential: f64,
     ) -> Orders {
+        let residents = need.residents_m;
         let progress = (t + 1) as f64 / YEARS as f64;
         let interpolate =
             |end: Mix| std::array::from_fn(|i| self.start[i] + progress * (end[i] - self.start[i]));
@@ -72,8 +79,16 @@ impl Basket {
         let floor = (0..N)
             .filter(|&i| self.minimum[i] > 0.)
             .map(|i| self.minimum[i] * self.unit_price[i] / basic[i])
-            .fold(e.basic_monthly_usd, f64::max);
-        let due = floor * residents * 12. / 1000.;
+            .fold(0., f64::max);
+        // A delivered service can cover part of the basket. It cannot
+        // replace food or clothing. Choice is a fixed nominal entitlement.
+        let choice = e.choice_iqd / e.iqd_per_usd / need.price;
+        let balance = (e.basic_monthly_usd.unwrap_or(need.annual_usd / 12.)
+            - need.direct_m / residents)
+            .max(0.);
+        let common = (balance + choice).max(floor);
+        let supplement = e.care_supplement_share * e.care_cost_iqd / e.iqd_per_usd;
+        let due = (common + supplement) * residents * 12. / 1000.;
         let requested = basic.map(|x| x * due);
         let available = supply.map(|s| s * capacity);
         let local: Mix = std::array::from_fn(|i| requested[i].min(available[i]));
@@ -354,7 +369,7 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
         .zip(&book.benefits)
     {
         let y = &book.years[(m.year - 2027) as usize];
-        let direct = m.attainment_m * m.rate / y.residents_m;
+        let direct = m.direct_service_m * m.rate / y.residents_m;
         let due = lines.iter().map(|d| d.protected_due_m).sum::<f64>() * m.rate / y.residents_m;
         let short = lines
             .iter()

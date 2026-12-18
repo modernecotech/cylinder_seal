@@ -35,6 +35,7 @@ jobs:
         run: |
           bash web/build.sh
           node web/check.mjs
+          node web/match-accounts.mjs
           node web/preview.mjs
           node web/test-browser.mjs
           target/release/cylinder-plan search target/comparison

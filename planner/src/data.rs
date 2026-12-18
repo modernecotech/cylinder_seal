@@ -23,6 +23,7 @@ use std::{
 
 pub const TABLES: &[&str] = &[
     "areas",
+    "activities",
     "sectors",
     "resources",
     "products",
@@ -129,7 +130,17 @@ fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
     }
     Ok(w.into_inner()?)
 }
-const SETTINGS: [&str; 4] = [
+const PUBLIC_INPUTS: [(&str, &str); 7] = [
+    ("inputs/workload.json", "workload.json"),
+    ("inputs/site.json", "site.json"),
+    ("inputs/technology.json", "technology.json"),
+    ("inputs/anchors.json", "anchors.json"),
+    ("inputs/policy.json", "policy.json"),
+    ("society/design.json", "society.json"),
+    ("iraq/design.json", "national_terms.json"),
+];
+const SETTINGS: [&str; 5] = [
+    "desert.json",
     "design.json",
     "development.json",
     "visitor_economy.json",
@@ -142,6 +153,7 @@ pub fn pack(src: &Path, root: &Path) -> Result<()> {
         let bytes = match name {
             "relationships" => records(&crate::graph::relationships(root)?)?,
             "areas" => areas(src)?,
+            "activities" => fs::read(src.join("society/activities.csv"))?,
             "corridors" => json_rows(
                 &fs::read(inputs.join("crossroads.json"))?,
                 Some("/service/lanes"),
@@ -171,6 +183,9 @@ pub fn pack(src: &Path, root: &Path) -> Result<()> {
         convert(&bytes, &root.join(format!("{name}.parquet")))
             .with_context(|| format!("packing {name}"))?;
     }
+    for (input, name) in PUBLIC_INPUTS {
+        fs::copy(src.join(input), root.join(name))?;
+    }
     for name in SETTINGS {
         fs::copy(inputs.join(name), root.join(name))?;
     }
@@ -192,6 +207,7 @@ fn digests(root: &Path) -> Result<BTreeMap<String, String>> {
         .iter()
         .map(|t| format!("{t}.parquet"))
         .chain(SETTINGS.map(String::from))
+        .chain(PUBLIC_INPUTS.map(|(_, k)| k.to_string()))
         .chain([
             "boundaries.geojson".to_string(),
             "centres.geoparquet".to_string(),

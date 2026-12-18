@@ -1,0 +1,61 @@
+// Replay the reference plan on both platforms. Compare every statement
+// independently of the comparison against the national research study.
+import { strict as assert } from 'node:assert'
+import { execFileSync } from 'node:child_process'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join,resolve } from 'node:path'
+import { openSolver } from './solver.mjs'
+
+// The Rust CSV writer quotes commas, line breaks and double quotes. Use the
+// Wasm value type to distinguish a text identifier from a numeric field.
+function* rows(text) {
+    let row=[],cell='',quoted=false
+    for(let i=0;i<text.length;i++){
+        const c=text[i]
+        if(c==='"'){
+            if(quoted && text[i+1]==='"'){cell+='"';i++}
+            else quoted=!quoted
+        }else if(!quoted && (c===',' || c==='\n')){
+            row.push(cell)
+            cell=''
+            if(c==='\n'){yield row;row=[]}
+        }else if(c!=='\r' || quoted)cell+=c
+    }
+    assert(!quoted && !cell.length && !row.length,'incomplete statement')
+}
+const path=new URL('../target/browser/',import.meta.url)
+const solver=await openSolver(name=>readFile(new URL(name,path)))
+const {reference}=solver.open()
+const book=solver.replay(reference)
+const folder=await mkdtemp(join(tmpdir(),'cylinder-accounts-'))
+try{
+    const directory=join(folder,'accounts')
+    execFileSync(resolve(process.argv[2]??'target/release/cylinder-plan'),['replay',String(reference),directory])
+    let tables=0,records=0,fields=0
+    for(const [name,entries] of Object.entries(book)){
+        if(!Array.isArray(entries))continue
+        const file=name==='years'?'economic_path':name
+        const csv=rows(await readFile(join(directory,file+'.csv'),'utf8'))
+        const keys=csv.next().value
+        assert.deepEqual([...keys].sort(),Object.keys(entries[0]).sort(),name)
+        let i=0
+        for(const row of csv){
+            const entry=entries[i++]
+            assert(entry && row.length===keys.length,name+' row '+i)
+            for(let k=0;k<keys.length;k++){
+                const v=entry[keys[k]],text=row[k]
+                const equal=typeof v==='number'?
+                    text.trim()!=='' && Number.isFinite(v) && Math.abs(v-Number(text))<=1e-7+1e-12*Math.abs(v):
+                    text===(v===null?'':String(v))
+                if(!equal)throw Error(name+' row '+i+' '+keys[k]+' desktop '+text+' browser '+v)
+                fields++
+            }
+        }
+        assert.equal(i,entries.length,name)
+        tables++
+        records+=i
+    }
+    assert(tables>0)
+    console.log('Desktop and browser agree on',tables,'ledgers,',records,'records and',fields,'fields.')
+}finally{await rm(folder,{recursive:true,force:true})}
