@@ -55,8 +55,8 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <details><summary>All national inputs and service assumptions</summary>
 <p>These settings apply at the start of the run. The two factors above override their matching JSON fields. The selected economic test runs last.</p>
 <textarea id="grid" aria-label="Simulation settings"></textarea>
-<div class="bar"><button id="reset">Restore baseline</button><button id="download">Save results and assumptions</button></div>
 </details>
+<div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <div class="row"><span>2027</span><label><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"></label><output id="selected"></output></div>
 <div class="stats" id="stats"></div>
@@ -345,9 +345,10 @@ function solve(){
         const {grid}=solver.shock(+el('test').value)
         result={...solver.replay(Number(el('plan').value)),grid}
         show()
-    }catch(e){el('output').hidden=true;el('status').textContent=e.message;result=null}
+    }catch(e){el('download').disabled=true;el('output').hidden=true;el('status').textContent=e.message;result=null}
 }
 function show(){
+    el('download').disabled=false
     if(!el('ledger').length)options('ledger',Object.keys(result).filter(k=>Array.isArray(result[k])).map(k=>k.replaceAll('_',' ')))
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
     el('output').hidden=false
@@ -452,7 +453,11 @@ function save(data,name){
 }
 el('download').onclick=()=>save(result,'iraq-'+result?.score.id)
 el('save-search').onclick=()=>save(comparison,'iraq-policy-search')
-for(const id of ['settings','grid'])el(id).addEventListener('input',()=>clearSearch('Settings changed. Recalculate to apply them.'))
+for(const id of ['settings','grid'])el(id).addEventListener('input',()=>{
+    el('download').disabled=true
+    el('status').textContent='Assumptions changed. Recalculate to update these results.'
+    clearSearch('Settings changed. Recalculate to apply them.')
+})
 reset()
 </script>
 </html>

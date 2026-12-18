@@ -11,6 +11,9 @@ const report=JSON.parse(readFileSync(new URL('../target/native-check.json',impor
 const test=`
 try{
 const first=result.years.at(-1).household_bn
+if(el('download').disabled||!el('download').getClientRects().length)throw Error('save control not accessible')
+el('price').dispatchEvent(new Event('input',{bubbles:true}))
+if(!el('download').disabled)throw Error('can export stale assumptions')
 if(el('sold-abroad').children.length!==4||el('paid-locally').children.length!==4||!el('exporter-year').textContent.includes('2050'))throw Error('exporter account')
 if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!==9||!el('trip-summary').textContent.includes('2050'))throw Error('route accounts')
 if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
