@@ -27,6 +27,7 @@ mod services;
 mod settlement;
 mod shocks;
 mod stress;
+mod suppliers;
 mod transport;
 mod treasury;
 mod utilities;

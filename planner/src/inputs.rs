@@ -101,6 +101,7 @@ pub struct Economy {
     pub care_retention: f64,
     pub care_completion: f64,
     pub care_take_up: f64,
+    pub machines: crate::suppliers::Policy,
     pub all_ventures: bool,
     pub desert_consent: bool,
     pub reclaimed_water: f64,
@@ -217,6 +218,7 @@ impl Default for Economy {
             care_retention: 0.98,
             care_completion: 0.9,
             care_take_up: 1.,
+            machines: Default::default(),
             all_ventures: false,
             desert_consent: true,
             reclaimed_water: 1.,
@@ -535,6 +537,12 @@ record!(Essential {
     unit_usd_2024: f64
 });
 record!(Supplier {
+    line: String,
+    foreign_hours: f64,
+    local_hours: f64,
+    desk_hours: f64,
+    foreign_days: f64,
+    input_share: f64,
     lot_usd: f64,
     fee_usd: f64,
     local_days: f64,
@@ -644,7 +652,7 @@ pub struct Inputs {
     pub lines: Vec<Product>,
     pub network: Vec<usize>,
     pub freight_growth: f64,
-    pub desk_saving: f64,
+    pub suppliers: crate::suppliers::Catalogue,
     pub basket: crate::residents::Basket,
 }
 impl Inputs {
@@ -971,16 +979,7 @@ impl Inputs {
             (0.0..=100.).contains(&design.build.tooling),
             "invalid national tooling share"
         );
-        let bids = load::<Supplier>(root, "supplier_bids")?;
-        ensure!(
-            !bids.is_empty() && bids.iter().all(|b| b.lot_usd > 0.),
-            "invalid supplier bids"
-        );
-        let desk_saving = bids
-            .iter()
-            .map(|b| ((b.local_days - b.covered_days) * b.day_usd - b.fee_usd).max(0.) / b.lot_usd)
-            .sum::<f64>()
-            / bids.len() as f64;
+        let suppliers = crate::suppliers::Catalogue::read(root, e)?;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
             markets: crate::markets::Catalogue::read(root, &lines)?,
@@ -1004,7 +1003,7 @@ impl Inputs {
             freight_staff: service.existing_operators,
             road_rights_bn: service.road_slots * service.fee / 1e9,
             task_for_sector,
-            desk_saving,
+            suppliers,
             basket,
         })
     }

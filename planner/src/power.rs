@@ -344,11 +344,11 @@ pub fn meter(b: &mut Ledger, t: usize, station: &Account, room: (f64, f64)) {
         .iter_mut()
         .zip(&mut b.utilities[t * 12..])
     {
-        u.build_gwh =
-            power * (u.task_room_gwh - u.task_gwh - u.shifted_gwh - u.care_grid_gwh).max(0.);
+        u.build_gwh = power
+            * (u.task_room_gwh - u.task_gwh - u.shifted_gwh - u.care_grid_gwh - u.shop_gwh).max(0.);
         u.build_surplus_gwh = u.build_gwh.min(u.curtailed_gwh.max(0.));
         u.curtailed_gwh -= u.build_surplus_gwh;
-        u.build_mm3 = water * (u.task_room_mm3 - u.task_water_mm3).max(0.);
+        u.build_mm3 = water * (u.task_room_mm3 - u.task_water_mm3 - u.shop_mm3).max(0.);
         u.task_water_mm3 += u.build_mm3;
         u.spill_mm3 -= u.build_mm3;
         u.withdrawn_mm3 += u.build_mm3;

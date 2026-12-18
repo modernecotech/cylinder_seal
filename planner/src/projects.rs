@@ -44,6 +44,7 @@ struct Freight {
 }
 #[derive(Deserialize)]
 struct Policy {
+    kri_local_revenue_m: f64,
     freight: Freight,
     training_share: f64,
     overlap_share: f64,
@@ -88,6 +89,8 @@ struct Product {
 }
 #[derive(Deserialize)]
 struct Tech {
+    generator_share: f64,
+    generator_usd_kwh: f64,
     grid_usd_kwh: f64,
     kri_twh: f64,
     priority: Map<String, f64>,
@@ -102,6 +105,9 @@ struct Tech {
 }
 #[derive(Deserialize)]
 struct Area {
+    account: String,
+    #[serde(skip)]
+    vulnerability: f64,
     area: String,
     residents: f64,
     rural: f64,
@@ -142,6 +148,7 @@ struct Design {
     repair: Map<String, f64>,
 }
 struct Line {
+    weights: Vec<f64>,
     product: Product,
     weight: f64,
     price: f64,
@@ -151,6 +158,8 @@ struct Line {
     priority: f64,
 }
 pub struct Catalogue {
+    areas: Vec<Area>,
+    energy_cost: f64,
     lines: [Line; N],
     policy: Policy,
     digital: Digital,
@@ -174,8 +183,16 @@ impl Catalogue {
             .context("missing generation")?
             + t.kri_twh)
             * 1e6;
-        let areas: Vec<Area> = data::load(root, "governorates")?;
+        let mut areas: Vec<Area> = data::load(root, "governorates")?;
         let climate: Vec<Climate> = data::load(root, "climate")?;
+        for area in &mut areas {
+            area.vulnerability = climate
+                .iter()
+                .filter(|c| c.area == area.area)
+                .map(|c| c.cvi)
+                .reduce(f64::max)
+                .context("missing area vulnerability")?;
+        }
         let mut products: Vec<Product> = data::load(root, "industry_inputs")?;
         products.push(d.desal);
         let weights = d
@@ -200,6 +217,7 @@ impl Catalogue {
             let mut x = products.swap_remove(j);
             let f = &p.freight;
             let (mut total, mut transport, mut heat) = (0., 0., 0.);
+            let mut distribution = Vec::with_capacity(areas.len());
             for r in &areas {
                 let rural = r.rural / r.residents;
                 let km = r.road_km
@@ -212,13 +230,7 @@ impl Catalogue {
                     _ => 1.,
                 };
                 if matches!(x.group.as_str(), "cooling" | "food") {
-                    let cvi = climate
-                        .iter()
-                        .filter(|c| c.area == r.area)
-                        .map(|c| c.cvi)
-                        .reduce(f64::max)
-                        .context("missing area vulnerability")?;
-                    scale *= 1. + p.vulnerability_weight * cvi;
+                    scale *= 1. + p.vulnerability_weight * r.vulnerability;
                 }
                 if i == TOURISM {
                     scale *= r.visitor_index;
@@ -228,6 +240,7 @@ impl Catalogue {
                 } else {
                     r.residents * scale / (1. + (km + f.port_usd_t) / 200.)
                 };
+                distribution.push(w);
                 total += w;
                 transport += w * (km + f.port_usd_t);
                 heat += w * zone;
@@ -264,6 +277,7 @@ impl Catalogue {
             let freight = x.mass_t_m * x.import_share * transport / total / 1e6;
             let disposal = x.mass_t_m * (t.takeback_usd_t + t.process_usd_t * x.recovery) / 1e6;
             lines.push(Line {
+                weights: distribution.into_iter().map(|v| v / total).collect(),
                 product: x,
                 weight: weights.get(*id).copied().unwrap_or(0.) / sum,
                 price: 1. + freight + disposal,
@@ -275,6 +289,9 @@ impl Catalogue {
         }
         Ok(Self {
             lines: lines.try_into().ok().context("invalid industry count")?,
+            areas,
+            energy_cost: t.generator_share * t.generator_usd_kwh
+                + (1. - t.generator_share) * t.grid_usd_kwh,
             policy: p,
             water: d.water,
             digital: d.digital,
@@ -1675,6 +1692,157 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
             "physical supply {} {}",
             s.product,
             s.year
+        );
+    }
+    Ok(())
+}
+
+#[derive(Serialize, Default)]
+pub struct Region {
+    pub package: &'static str,
+    pub scenario: &'static str,
+    pub year: u32,
+    pub area: String,
+    pub vulnerability: f64,
+    pub account: String,
+    pub residents_2024: f64,
+    pub allocation_m: f64,
+    pub net_jobs: f64,
+    pub service_transfer_m: f64,
+    pub regional_own_m: f64,
+    pub contract_m: f64,
+    pub incremental_tax_m: f64,
+    pub water_change_mm3: f64,
+    pub load_change_gwh: f64,
+    pub pv_gwh: f64,
+    pub city_cash_m: f64,
+    pub household_change_m: f64,
+    pub chain_jobs: f64,
+    pub chain_capital_m: f64,
+    pub infrastructure_m: f64,
+    pub service_usd_person: f64,
+    pub model_people: f64,
+    pub model_households: f64,
+    pub guarantee_paid_m: f64,
+    pub joint_access: Option<f64>,
+    pub rights: &'static str,
+    pub ownership: f64,
+}
+/// Spatial incidence of the integrated programme. Municipal bills are
+/// already included in public services. No separate transit order, recycling
+/// chain or regional credit facility is financed under these terms. Allocated
+/// payments cannot establish linked access at the household level.
+pub fn regions(country: &crate::engine::Country, b: &mut Ledger) -> Result<()> {
+    let d = &country.inputs;
+    let c = &d.projects;
+    let wage = country
+        .grid
+        .economy
+        .annual_wage_usd
+        .unwrap_or(d.fiscal.wage);
+    let kri = c
+        .areas
+        .iter()
+        .filter(|a| a.account == "KRI")
+        .map(|a| a.residents)
+        .sum::<f64>();
+    ensure!(
+        kri > 0. && b.programme_regions.is_empty(),
+        "invalid geographic allocation"
+    );
+    let eq = |a: f64, z: f64| (a - z).abs() <= 1e-6 + 1e-12 * z.abs();
+    for (t, y) in b.years.iter().enumerate() {
+        let year = y.year;
+        let firms = || b.firms.iter().filter(|r| r.year == year);
+        let m = &b.months[12 * t..12 * (t + 1)];
+        let services = b.treasury[12 * t..12 * (t + 1)]
+            .iter()
+            .map(|r| r.services_m)
+            .sum::<f64>();
+        let guarantee = m
+            .iter()
+            .map(|r| r.current_issue_m + r.claim_issue_m)
+            .sum::<f64>();
+        let legacy =
+            firms().map(|r| r.jobs + r.install_jobs).sum::<f64>() - m[0].programme_net_jobs;
+        let common = b.equipment[t].saved_m
+            + m.iter()
+                .map(|r| r.programme_protection_m + r.programme_dividend_m)
+                .sum::<f64>()
+            + firms()
+                .map(|r| {
+                    (r.saving + r.discharge) * c.energy_cost * 0.58 + r.food_saved_t * 190. / 1e6
+                        - r.fee
+                            * match r.id {
+                                "care" => 1.,
+                                "roof" | "water" | "crops" => 0.26,
+                                _ => 0.,
+                            }
+                })
+                .sum::<f64>();
+        for (j, a) in c.areas.iter().enumerate() {
+            let share = a.residents / d.fiscal.census;
+            let mut row = Region {
+                year,
+                area: a.area.clone(),
+                account: a.account.clone(),
+                vulnerability: a.vulnerability,
+                residents_2024: a.residents,
+                package: "integrated",
+                scenario: "reference",
+                rights: "limited",
+                ownership: 1.,
+                net_jobs: -legacy * share,
+                city_cash_m: if a.area == "Baghdad" {
+                    d.utilities.city_cash_m(t)
+                } else {
+                    0.
+                },
+                service_transfer_m: services * share,
+                regional_own_m: if a.account == "KRI" {
+                    c.policy.kri_local_revenue_m * a.residents / kri
+                } else {
+                    0.
+                },
+                model_people: y.residents_m * 1e6 * share,
+                model_households: b.provision[t * 12].households_m * 1e6 * share,
+                guarantee_paid_m: guarantee * share,
+                ..Default::default()
+            };
+            for r in firms() {
+                let w = c.lines[IDS
+                    .iter()
+                    .position(|id| *id == r.id)
+                    .context("unknown installation")?]
+                .weights[j];
+                row.net_jobs += w * (r.jobs + r.install_jobs);
+                row.allocation_m += w * r.committed_m;
+                row.incremental_tax_m += w * r.tax;
+                row.contract_m += w * r.contract;
+                row.water_change_mm3 += w * (r.wash - r.water_saved - r.desal);
+                row.load_change_gwh += w * (r.process - r.saving);
+                row.pv_gwh += w * r.solar;
+                row.household_change_m += w * r.worker;
+            }
+            row.household_change_m += share * common + row.net_jobs * wage / 1e6;
+            row.service_usd_person =
+                (row.service_transfer_m + row.regional_own_m) * 1e6 / row.model_people;
+            b.programme_regions.push(row);
+        }
+        let sum = |f: fn(&Region) -> f64| b.programme_regions[t * 18..].iter().map(f).sum::<f64>();
+        ensure!(
+            eq(sum(|r| r.allocation_m), m[0].programme_capital_m * 12.)
+                && eq(sum(|r| r.net_jobs), m[0].programme_net_jobs)
+                && eq(sum(|r| r.contract_m), m[0].contract_paid_m * 12.)
+                && eq(sum(|r| r.service_transfer_m), services)
+                && eq(sum(|r| r.regional_own_m), c.policy.kri_local_revenue_m)
+                && eq(sum(|r| r.guarantee_paid_m), guarantee)
+                && eq(sum(|r| r.model_people), y.residents_m * 1e6)
+                && eq(
+                    sum(|r| r.model_households),
+                    b.provision[t * 12].households_m * 1e6
+                ),
+            "geographic programme totals {year}"
         );
     }
     Ok(())

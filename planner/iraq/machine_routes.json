@@ -1,0 +1,62 @@
+{
+  "status": "assumed",
+  "coverage": "Additional Iraqi service contracts, annual 2027–2051. Constant USD. Illustrative, independent of existing assets.",
+  "wage_usd_h": 4.35,
+  "annual_growth": 0.014,
+  "discount": 0.05,
+  "disposal_share": 0.025,
+  "spares_share": 0.016,
+  "lab_h": 17000,
+  "test_life": 7,
+  "capability": {"mechanical":0.42, "controls":0.37, "materials":0.33, "power":0.30, "software":0.35},
+  "products": {
+    "pumps": {
+      "service":"million m³ pumped at common head", "quantity":410, "capital_m":98,
+      "life":10,"upkeep":0.065,"gwh":81,"mm3":0.08,"skills":["mechanical","controls"],
+      "dependencies":{"parts":0.94,"chips":0.57,"software":0.33},
+      "test":"pump efficiency and control stability",
+      "variants":["complete pump sets","rewound motors and seals","retrofitted speed drives","assembled imported pump kits","machined housings and domestic panels","interchangeable drives with local firmware"]
+    },
+    "machinery": {
+      "service":"million conforming machine-hours","quantity":1.55,"capital_m":155,
+      "life":11,"upkeep":0.074,"gwh":45,"mm3":0.37,"skills":["mechanical","controls","software"],
+      "dependencies":{"parts":0.87,"chips":0.73,"software":0.75},
+      "test":"repeatable tolerances after changing tooling",
+      "variants":["complete machine tools","rebuilt machine tools","programmable retrofit","assembled modular equipment","local frames and interchangeable tools","open controls and locally serviced tooling"]
+    },
+    "shade": {
+      "service":"million comfortable outdoor m²-hours","quantity":3500,"capital_m":112,
+      "life":7,"upkeep":0.066,"gwh":7,"mm3":0.19,"skills":["materials","mechanical"],
+      "dependencies":{"parts":0.54,"chips":0.07,"software":0.05},
+      "test":"aged shade effectiveness, adhesion and shedding",
+      "variants":["finished shade structures","repaired canopy","replaceable coated cover","locally assembled shade kits","local weaving and finishing","qualified recovered fibre and domestic coating"]
+    },
+    "storage": {
+      "service":"million useful electrical kWh","quantity":135,"capital_m":157,
+      "life":11,"upkeep":0.049,"gwh":154,"mm3":0.06,"skills":["power","materials","controls"],
+      "dependencies":{"parts":0.92,"chips":0.81,"software":0.64},
+      "test":"hot-cycle capacity and protection",
+      "variants":["finished LFP systems","refurbished LFP installation","adapted controls for imported LFP","packs from imported sodium-ion cells","qualified local enclosures and pack integration","local sodium-ion cells with qualified carbon and salt"]
+    },
+    "compute": {
+      "service":"million verified task completions","quantity":600,"capital_m":143,
+      "life":5,"upkeep":0.14,"gwh":70,"mm3":0.14,"skills":["software","power"],
+      "dependencies":{"parts":0.57,"chips":1.00,"software":1.00},
+      "test":"verified local-language tasks under interruption",
+      "variants":["vendor appliances","repaired server fleet","offline fallback on imported hardware","assembled commodity servers","local rack integration and models","portable local stack on interchangeable imported processors"]
+    }
+  },
+  "routes":{
+    "import":      {"cost":1.00,"life":1.00,"upkeep":1.00,"power":1.00,"fx":0.91,"labour":0.02,"availability":0.98,"skill":0.00,"gate":0,"parts":1.00,"chips":1.00,"software":1.00},
+    "repair":      {"cost":0.39,"life":0.55,"upkeep":1.38,"power":1.09,"fx":0.47,"labour":0.23,"availability":0.90,"skill":0.08,"gate":0,"parts":0.68,"chips":0.69,"software":0.84},
+    "adapt":       {"cost":0.64,"life":0.85,"upkeep":1.07,"power":0.93,"fx":0.49,"labour":0.20,"availability":0.94,"skill":0.28,"gate":0.74,"parts":0.60,"chips":0.63,"software":0.42},
+    "assemble":    {"cost":0.85,"life":1.00,"upkeep":0.97,"power":1.03,"fx":0.62,"labour":0.13,"availability":0.96,"skill":0.37,"gate":0.83,"parts":0.74,"chips":0.83,"software":0.71},
+    "manufacture": {"cost":1.09,"life":1.12,"upkeep":0.85,"power":0.99,"fx":0.37,"labour":0.22,"availability":0.94,"skill":0.52,"gate":0.94,"parts":0.41,"chips":0.65,"software":0.43},
+    "independent": {"cost":1.23,"life":1.18,"upkeep":0.78,"power":0.97,"fx":0.28,"labour":0.29,"availability":0.92,"skill":0.65,"gate":0.98,"parts":0.22,"chips":0.51,"software":0.25}
+  },
+  "precursors":{
+    "refinery_carbon":{"gate":1.09,"test":"refinery carbon impurity and cycle-life check","cost_m":3.1,"skills":["materials","power"]},
+    "residue_carbon":{"gate":1.025,"test":"agricultural residue yield and ash check","cost_m":2.4,"skills":["materials","power"]},
+    "salt":{"gate":1.04,"test":"converted salt purity and effluent check","cost_m":2.9,"skills":["materials","power"]}
+  }
+}

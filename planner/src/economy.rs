@@ -188,11 +188,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let mut prior_care = 0.;
     let mut prior_pay = 0.;
     let mature_share = if c.pathway & 16 != 0 { 0.5 } else { 0.30 };
-    let desk = if c.pathway & 2 != 0 {
-        d.desk_saving
-    } else {
-        0.
-    };
+    let mut suppliers = crate::suppliers::Industry::new(c.pathway & 2 != 0);
     let equipment_terms = &d.services.equipment;
     let mut projects = crate::projects::Programme::new();
     let mut levy = 0.;
@@ -237,7 +233,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
 
             new_load: capital.purchased / open.gdp * e.grid_load_per_investment,
             // Bids for faster coordination affect the qualified fraction only.
-            installed_bn: capital.domestic + desk * supplier_tools.min(capital.domestic),
+            installed_bn: capital.domestic,
         };
         let initial = d.utilities.dispatch(e, &power_plan);
         let (authority, obligations) = treasury.authority(
@@ -368,6 +364,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             )
         };
         let orders = basket(offer.cost_m, price, capacity);
+        suppliers.open(d, e, &capital, &dispatch, year, &orders.wants);
         let basic = orders.due;
         let input_cost = e.domestic_inputs_share * (1. - local) * e.imported_price;
         let workforce = offer.care.adults_m * terms.participation;
@@ -548,7 +545,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let mut industrial_local = 0.;
         let mut denied = 0.;
         let mut deferred = 0.;
-        for (month, utility) in dispatch.months.iter().enumerate() {
+        for (month, utility) in dispatch.months.iter_mut().enumerate() {
             let capacity = utility.capacity() * 12. / 1e3;
             let exchange = crate::residents::exchange(
                 year,
@@ -805,8 +802,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // Faster delivery and repairs can help commissioned suppliers replace
             // imports. Do not apply a bid saving to the entire national stock.
             let supplier_room =
-                (supplier_tools * (1. + desk) * fill(capacity, power_plan.installed_bn))
-                    .min(capacity);
+                (supplier_tools * fill(capacity, power_plan.installed_bn)).min(capacity);
             let replacement =
                 (desired_wallet * (imported_need - build.domestic / 100.).max(0.) * scale)
                     .min(supplier_room);
@@ -1048,7 +1044,36 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 household: (foreign_wallet - equipment_fx).max(0.),
                 business: q.service_inputs / 12.,
             };
-            let mut made = bids.clear(qualified_tools, spare, domestic_share);
+            let specific = suppliers.supply(
+                &d.suppliers,
+                bids,
+                spare / domestic_share,
+                utility,
+                care_draw[month],
+            );
+            let reserved = specific.made.total();
+            let generic = crate::industry::Bids {
+                machines: (bids.machines - specific.reserved.machines).max(0.),
+                household: (bids.household - specific.reserved.household).max(0.),
+                ..bids
+            };
+            let mut made = generic.clear(
+                qualified_tools,
+                (spare - reserved * domestic_share).max(0.),
+                domestic_share,
+            );
+            made.household += specific.made.household;
+            made.machines += specific.made.machines;
+            let qualified_tools = qualified_tools + reserved;
+            utility.shop_gwh = specific.gwh;
+            utility.shop_surplus_gwh = (utility.curtailed_gwh - care_draw[month])
+                .max(0.)
+                .min(specific.gwh);
+            utility.curtailed_gwh -= utility.shop_surplus_gwh;
+            utility.shop_mm3 = specific.mm3 + specific.farm;
+            utility.spill_mm3 -= utility.shop_mm3;
+            utility.withdrawn_mm3 += utility.shop_mm3;
+            utility.consumed_mm3 += utility.shop_mm3;
             let uncommitted = ((revised.min(funds) - other_paid).max(0.))
                 .min((flexible_cash - extra + reassigned).max(0.));
             let parts_share = kit * (1. - domestic_share);
@@ -1476,6 +1501,17 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     partnership_local_m: partnership * 1e3,
                     partnership_displaced_m: reassigned * 1e3,
                     shift_invoice_m: utility.shift_invoice_m,
+                    shop_requested_gwh: specific.requested,
+                    shop_tool_h: specific.hours,
+                    shop_available_gwh: specific.power,
+                    shop_available_mm3: specific.water,
+                    shop_power_gwh: specific.gwh,
+                    shop_water_mm3: specific.mm3,
+                    dedicated_water_mm3: specific.farm,
+                    dedicated_household_m: specific.made.household * 1e3,
+                    dedicated_machines_m: specific.made.machines * 1e3,
+                    dedicated_household_orders_m: specific.reserved.household * 1e3,
+                    dedicated_machines_orders_m: specific.reserved.machines * 1e3,
                     machinery_share: kit,
                     firm_cash_m: surplus * 1e3,
                     firm_cash_change_m: change * 1e3,
@@ -1772,6 +1808,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             - y.task_install_h
             - station.installation_h)
             .max(0.);
+        let other_kit = (station.machinery_m + award.equipment_m * potential) / 1e3;
         let unpaid_grid = (station_bid - station.capital_m / 1e3).max(0.);
         if DETAIL {
             crate::power::meter(ledger, t, &station, room);
@@ -1837,11 +1874,29 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             s.min_fx_bn = s.min_fx_bn.min(closing + pending / 1e3);
         }
         q.processors = process.paid;
+        // Pay for outstanding household orders first, then dedicated equipment.
+        // Only the residual can pre-build capacity or enter general tooling.
+        let free_tools = (y.tooling_bn - process.paid).max(0.);
+        let claims = shortages.retarget(t, &d.basket, supply, free_tools, capacity);
+        let earmarked = claims.basic.iter().chain(&claims.extra).sum::<f64>();
+        let mut awards = crate::suppliers::Awards::default();
+        suppliers.invest::<DETAIL>(
+            &d.suppliers,
+            e,
+            &y,
+            &mut awards,
+            wear,
+            (free_tools - earmarked).max(0.),
+            research * (0.20 - 0.20 * 0.25),
+            other_kit,
+            ledger,
+        );
+        q.processors += awards.dedicated_bn;
         let resourced = shortages.retarget(
             t,
             &d.basket,
             supply,
-            (y.tooling_bn - process.paid).max(0.),
+            (y.tooling_bn - q.processors).max(0.),
             capacity,
         );
         q.processors += resourced.forward.iter().sum::<f64>();
@@ -1849,6 +1904,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         if DETAIL {
             crate::participation::allocate(ledger, &market, &resourced);
         }
+        awards.post(&mut y);
         process.adjust(&mut y, e.iqd_per_usd);
         fx += process.saved();
         surplus += process.saved();
@@ -2028,6 +2084,7 @@ pub fn reconcile(country: &Country, ledger: &Ledger) -> Result<()> {
     crate::makers::audit(d, e, ledger)?;
     crate::automation::audit(&d.automation, ledger)?;
     crate::industry::audit(ledger, e)?;
+    crate::suppliers::audit(&d.suppliers, e, ledger)?;
     crate::services::audit_care(ledger, e, e.annual_wage_usd.unwrap_or(d.fiscal.wage))?;
     let mut saved = d.fiscal.savings / 1000.;
     for ((y, lines), r) in ledger

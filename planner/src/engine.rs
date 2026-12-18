@@ -45,6 +45,13 @@ pub struct Year {
     pub programmes_bn: f64,
     pub plant_paid_bn: f64,
     pub local_input_saving_bn: f64,
+    pub dedicated_bn: f64,
+    pub dedicated_fx_bn: f64,
+    pub dedicated_premium_bn: f64,
+    pub dedicated_water_mm3: f64,
+    pub water_allocation_mm3: f64,
+    pub desk_available_bn: f64,
+    pub desk_paid_bn: f64,
     pub tooling_bn: f64,
     pub annual_building_works_bn: f64,
     pub pathway: u32,
@@ -272,6 +279,17 @@ pub struct Month {
     pub extra_care_mm3: f64,
     pub partnership_displaced_m: f64,
     pub shift_invoice_m: f64,
+    pub shop_requested_gwh: f64,
+    pub shop_tool_h: f64,
+    pub shop_available_gwh: f64,
+    pub shop_available_mm3: f64,
+    pub shop_power_gwh: f64,
+    pub shop_water_mm3: f64,
+    pub dedicated_water_mm3: f64,
+    pub dedicated_machines_m: f64,
+    pub dedicated_machines_orders_m: f64,
+    pub dedicated_household_m: f64,
+    pub dedicated_household_orders_m: f64,
     pub machinery_share: f64,
     pub firm_cash_m: f64,
     pub firm_cash_change_m: f64,
@@ -822,6 +840,9 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub programme_regions: Vec<crate::projects::Region>,
+    pub machine_tools: Vec<crate::suppliers::Machine>,
+    pub domestic_bids: Vec<crate::suppliers::Bid>,
     pub makers: Vec<crate::makers::Contract>,
     pub maker_sites: Vec<crate::makers::Location>,
     pub applications: Vec<crate::projects::Application>,
@@ -954,6 +975,7 @@ impl Country {
         let score = crate::economy::settle::<true>(self, id, &mut book);
         audit(id % 32, &mut book.years, &book.months)?;
         crate::residents::regions(self, &mut book);
+        crate::projects::regions(self, &mut book)?;
         crate::necessities::audit(self, &book)?;
         crate::residents::reconcile(&book, &self.grid.economy)?;
         crate::economy::reconcile(self, &book)?;

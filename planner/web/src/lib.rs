@@ -51,6 +51,8 @@ pub mod services;
 pub mod settlement;
 #[path = "../../src/shocks.rs"]
 pub mod shocks;
+#[path = "../../src/suppliers.rs"]
+pub mod suppliers;
 #[path = "../../src/transport.rs"]
 mod transport;
 #[path = "../../src/treasury.rs"]
@@ -141,7 +143,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
                     "processors":b.processors,"processor_invoices":b.processor_invoices,
                     "equipment":b.equipment,"foreign_account":b.foreign, "domestic_account":b.domestic,
-                    "industrial_funding":b.industrial,"makers":b.makers,"maker_sites":b.maker_sites,"applications":b.applications,"firms":b.firms,"project_funding":b.project_funding,"supply":b.supply,"retirements":b.retirements, "regional_provision":b.regions,
+                    "industrial_funding":b.industrial,"programme_regions":b.programme_regions,"machine_tools":b.machine_tools,"domestic_bids":b.domestic_bids,"makers":b.makers,"maker_sites":b.maker_sites,"applications":b.applications,"firms":b.firms,"project_funding":b.project_funding,"supply":b.supply,"retirements":b.retirements, "regional_provision":b.regions,
                     "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
                     "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months

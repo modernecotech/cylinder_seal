@@ -1791,3 +1791,59 @@ fn maker_receipts_require_completed_host_work_and_unique_first_payments() {
     assert_eq!(all.lines.len(), 120 * 24);
     assert_eq!(all.gateway_skills.len(), 105 * 24);
 }
+
+#[test]
+fn machine_supplier_vintages_require_local_tools_power_water_and_single_payment() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.domestic_bids.len(), 360);
+    assert_eq!(b.machine_tools.len(), 144);
+    let first = b
+        .machine_tools
+        .iter()
+        .find(|s| s.installed_next_bn > 0.)
+        .unwrap()
+        .year;
+    assert!(
+        b.machine_tools
+            .iter()
+            .all(|r| r.year > first || r.delivered_bn == 0.)
+    );
+    assert!(
+        b.machine_tools
+            .iter()
+            .any(|r| r.made_on_iraqi_tools_bn > 0.)
+    );
+    let check = |b: &Ledger| crate::suppliers::audit(&c.inputs.suppliers, &c.grid.economy, b);
+    b.months[12].shop_tool_h += 1.;
+    assert!(check(&b).is_err());
+    b.months[12].shop_tool_h -= 1.;
+    check(&b).unwrap();
+    b.machine_tools[0].import_capacity_bn += 1.;
+    assert!(check(&b).is_err());
+    let (_, only_import) =
+        edited(|e| e.machines.procurement = crate::suppliers::Procurement::Import)
+            .replay(REFERENCE)
+            .unwrap();
+    assert!(
+        only_import
+            .machine_tools
+            .iter()
+            .all(|r| r.made_on_iraqi_tools_bn == 0. && r.tool_local_bn == 0.)
+    );
+    let (_, assembly) =
+        edited(|e| e.machines.procurement = crate::suppliers::Procurement::Assembly)
+            .replay(REFERENCE)
+            .unwrap();
+    assert!(
+        assembly
+            .machine_tools
+            .iter()
+            .all(|r| r.manufacture_next_bn == 0. && r.independent_next_bn == 0.)
+    );
+    let (_, shortage) = edited(|e| e.machines.parts = 0.).replay(REFERENCE).unwrap();
+    assert_ne!(
+        shortage.years[23].dedicated_fx_bn,
+        b.years[23].dedicated_fx_bn
+    );
+}

@@ -43,6 +43,9 @@ struct Terms {
 }
 #[derive(Deserialize, Serialize)]
 pub struct District {
+    unallocated_city_usd: f64,
+    city_records_host_cost_usd: f64,
+    replacement_district_public_cash_usd: f64,
     year: u32,
     city_records_host_kwh: f64,
     district_freshwater_m3: f64,
@@ -105,6 +108,9 @@ pub struct Month {
     pub task_surplus_gwh: f64,
     pub task_water_mm3: f64,
     pub care_grid_gwh: f64,
+    pub shop_gwh: f64,
+    pub shop_surplus_gwh: f64,
+    pub shop_mm3: f64,
     pub shifted_gwh: f64,
     pub shift_invoice_m: f64,
     pub served_gwh: f64,
@@ -193,8 +199,8 @@ impl Dispatch {
             .zip(care)
             .fold((0., 0.), |(p, w), (m, c)| {
                 (
-                    p + (m.task_room_gwh - m.task_gwh - m.shifted_gwh - c).max(0.),
-                    w + (m.task_room_mm3 - m.task_water_mm3).max(0.),
+                    p + (m.task_room_gwh - m.task_gwh - m.shifted_gwh - c - m.shop_gwh).max(0.),
+                    w + (m.task_room_mm3 - m.task_water_mm3 - m.shop_mm3).max(0.),
                 )
             })
     }
@@ -335,6 +341,13 @@ impl System {
             * (y.population_ratio * (0.72 + 0.28 * heat * e.cooling_demand) + y.new_load)
             + self.district[y.t.min(crate::engine::YEARS - 1)].city_records_host_kwh / 12e6
     }
+    pub fn city_cash_m(&self, t: usize) -> f64 {
+        let x = &self.district[t];
+        (x.unallocated_city_usd
+            + x.city_records_host_cost_usd
+            + x.replacement_district_public_cash_usd)
+            / 1e6
+    }
     pub fn water_growth(&self, change: f64) -> f64 {
         self.a.water.municipal_km3 * 1000. * change
     }
@@ -461,6 +474,7 @@ pub fn audit(b: &Ledger) -> Result<()> {
                     u.network_loss_gwh
                         + u.served_gwh
                         + u.curtailed_gwh
+                        + u.shop_surplus_gwh
                         + u.build_surplus_gwh
                         + u.task_gwh
                         + u.care_grid_gwh
@@ -474,6 +488,7 @@ pub fn audit(b: &Ledger) -> Result<()> {
                     u.municipal_need_mm3 - u.municipal_short_mm3 + u.process_need_mm3
                         - u.process_short_mm3
                         + u.farm_mm3
+                        + u.shop_mm3
                         + u.task_water_mm3
                 )
                 && u.withdrawn_mm3 <= u.water_schedule_mm3 + 1e-6
@@ -485,11 +500,14 @@ pub fn audit(b: &Ledger) -> Result<()> {
                 && eq(m.shift_invoice_m, u.shift_invoice_m)
                 && eq(m.care_grid_gwh, u.care_grid_gwh)
                 && u.task_gwh <= u.task_room_gwh + 1e-6
-                && u.task_water_mm3 <= u.task_room_mm3 + 1e-6
+                && eq(m.shop_water_mm3 + m.dedicated_water_mm3, u.shop_mm3)
+                && eq(m.shop_power_gwh, u.shop_gwh)
+                && u.shop_surplus_gwh <= u.shop_gwh + 1e-6
+                && u.task_water_mm3 + u.shop_mm3 <= u.task_room_mm3 + 1e-6
                 && u.task_surplus_gwh <= u.task_gwh + 1e-6
                 && u.initial_served_gwh + 1e-6 >= u.reserved_gwh
                 && u.spill_mm3 >= -1e-6
-                && u.shifted_gwh + u.task_gwh + u.care_grid_gwh + u.build_gwh
+                && u.shifted_gwh + u.task_gwh + u.care_grid_gwh + u.shop_gwh + u.build_gwh
                     <= u.task_room_gwh + 1e-6
                 && u.build_surplus_gwh <= u.build_gwh + 1e-6
                 && u.shifted_gwh <= (u.offpeak_gwh - u.task_surplus_gwh).max(0.) + 1e-6
