@@ -35,8 +35,11 @@ def eligible(p, s):
     return {"excluded": 0, "space": p.space, "access": p.access}.get(s["eligibility"], 1)
 
 
-def market(p, s, t, lead, previous, support, signal, *, feedback=False, relationships=None, record=None):
+def market(p, s, t, lead, previous, support, signal, *, feedback=False, relationships=None, record=None, planning=False):
     year = 2026 + t
+    if "processing" in s:
+        return s["processing"].bid(s["name"], year, previous, planning=planning) | dict(
+            channels=support*p.channel/100, service=support*p.service/100, terms=support*p.terms/100)
     if "network" in s:
         return s["network"].bid(s["name"], previous) | dict(
             channels=support*p.channel/100, service=support*p.service/100, terms=support*p.terms/100)
@@ -236,6 +239,11 @@ class Trade:
             from .makers import Network
             self.network = Network(policy.makers, policy.freight, self.products)
             self.products.update(self.network.products())
+        self.processing = None
+        if policy and policy.transit_work is not None:
+            from .transit_work import Processing
+            self.processing = Processing(policy.transit_work, policy.freight, self.products)
+            self.products.update(self.processing.products())
         self.relationships = None
         self.book = self.reservations = None
         self.visitors = None
@@ -358,7 +366,7 @@ class Trade:
                         prior,
                         self.scale,
                         self.signals[k],
-                        feedback=self.feedback, relationships=self.relationships,
+                        feedback=self.feedback, relationships=self.relationships, planning=True,
                     )
                     bids = self.book if self.reservations is None else self.reservations
                     prospect = documented(bids, k, t + 2026, t + j + 2026, prospect)

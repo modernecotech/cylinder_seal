@@ -143,6 +143,10 @@ class Gateway:
             self.freight = Freight(book.policy.freight)
             trade.products[LINE] = self.freight.product(trade.products[LINE])
         self.branches = BRANCHES | self.rule["additional_products"]
+        self.processing = trade.processing
+        if self.processing:
+            self.processing.freight = self.freight
+            self.branches.update({k: q["industry"] for k, q in self.processing.lines.items()})
         self.makers = trade.network
         self.extra_training = {}
         if self.makers:
@@ -285,6 +289,9 @@ class Gateway:
         """Use installed and paid pipeline only. More connections compete for next year's budget."""
         if self.freight:
             self.freight.close(y["year"], flows[LINE])
+            if self.processing:
+                loads = [r for r in self.freight.rows if r["year"] == y["year"]]
+                self.processing.close(y["year"], flows, loads, book.policy.sourcing)
         if self.makers:
             from .desert import allocate
             year = y["year"]
@@ -316,7 +323,7 @@ class Gateway:
                 raise ValueError("Unbacked branch sale")
             link, shared, rate = self.connection(k, delivered)
             routing = {}
-            if self.makers and k in self.makers.lines:
+            if (self.makers and k in self.makers.lines) or (self.processing and k in self.processing.lines):
                 routing["additional_factory"] = trade.products[k]["factory"]
             if self.freight and k == LINE:
                 routing = dict(network=link, units_per_bn=rate, reserved_bn=self.freight.reserved_bn)

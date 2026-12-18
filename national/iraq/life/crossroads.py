@@ -84,7 +84,7 @@ class Freight:
                     channels=support*p.channel/100, terms=support*p.terms/100,
                     relative_cost=min((q["ratio"] for q in lanes if q["open"]), default=1))
 
-    def close(self, year, flow):
+    def allocations(self, year, flow):
         """Allocate delivered loads and subsequently collected invoices, renewals first."""
         rows = list(self.offers(year))
         fee = self.rule["fee"]/1e9
@@ -103,7 +103,6 @@ class Freight:
             def fill(n):
                 return fsum(q[k]*share(n, k) for k in ("returning", "fresh"))
             loads, collected = fill(deliveries), fill(paid)
-            self.previous[q["book"]] = collected
             q.update(moved=loads, handled_t=loads*q["payload_t"], paid_loads=collected,
                      repeat_paid=q["returning"]*share(paid, "returning"), receipts_bn=collected*fee,
                      inputs_bn=flow["inputs_bn"]*loads/deliveries if deliveries else 0,
@@ -111,4 +110,10 @@ class Freight:
         for field, actual in (("receipts_bn", flow["sold_bn"]), ("inputs_bn", flow["inputs_bn"]),
                               ("repeat_paid", flow["repeat_bn"]/fee)):
             require(isclose(fsum(q[field] for q in rows), actual, abs_tol=1e-6), "freight " + field)
+        return rows
+
+    def close(self, year, flow):
+        rows = self.allocations(year, flow)
+        for q in rows:
+            self.previous[q["book"]] = q["paid_loads"]
         self.rows.extend(rows)

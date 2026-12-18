@@ -106,6 +106,14 @@ In a whole-country simulation using assumed bids across 15 supplier lines, share
 
 <!-- end crossroads -->
 
+<!-- begin transit-work -->
+
+**What could Iraq earn during a stop?** A shipper bringing pump parts through Umm Qasr could book Iraqi assembly and testing alongside the onward transfer. The plant can serve a first-time customer. Equipment orders follow traffic that has already paid.
+
+In the shared-terminal scenario, six services add **$192m in national net export earnings** and **$59m in household purchases** over 2027–2050 against transit alone. That amounts to just **$0.47 more per person in 2050**. Building against projected traffic at the same terminal reduces both totals. [See the six offers, costs and timing tests](national/TRANSIT_WORK.md). All bids are hypothetical.
+
+<!-- end transit-work -->
+
 <!-- begin makers -->
 
 **What can Iraq sell after the shipment leaves?** A workshop can rebuild electric drives, sell test benches and then certify parts. A festival can license productions, music for games and touring exhibitions. [Follow 39 proposals through three generations](national/MAKERS.md) or [download the interactive comparison](docs/iraq-makers.html).

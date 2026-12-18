@@ -1,0 +1,7 @@
+book,offer,industry,fit,fee_usd,alternative_usd,parts_usd,capital_usd,work_h,queue_h,transfer_h,booking_usd,renew
+Gulf produce,Cold inspection and repacking,Agriculture and fishing,0.45,460,615,68,740,5,14,4,24,0.8
+European machinery,Drive fitting and calibration,Manufacturing,0.22,5400,6300,1550,6400,24,48,14,145,0.72
+South Asian parts,Pump module assembly and testing,Manufacturing,0.40,8600,10300,2200,10500,36,36,18,195,0.74
+East Asian electronics,Device setup and language testing,Information and communication,0.28,2450,3010,155,1780,11,30,8,62,0.82
+North African food,Food grading and retail packs,Agriculture and fishing,0.48,1150,1510,265,1500,9,21,4,48,0.78
+East African ingredients,Spice cleaning and blending,Manufacturing,0.36,2200,2850,365,3250,20,42,10,85,0.76

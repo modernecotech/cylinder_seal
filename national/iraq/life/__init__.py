@@ -295,6 +295,9 @@ def coupled(
         if book.policy.makers is not None:
             book.gateway.makers.verify(book.years, book.gateway.freight.rows)
             result.update(makers=book.gateway.makers.history, maker_sites=book.gateway.makers.locations)
+        if book.gateway.processing:
+            book.gateway.processing.verify(book.years, book.gateway.freight.rows, book.policy.sourcing)
+            result["transit_work"] = book.gateway.processing.rows
         if book.gateway.freight:
             result["freight"] = book.gateway.freight.rows
         result.update(gateway_lines=book.gateway.lines, gateway_skills=book.gateway.skills,

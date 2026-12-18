@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="485" viewBox="0 0 960 485" role="img" aria-labelledby="title desc" font-family="Arial,Helvetica,sans-serif">
+<title id="title">When do households gain?</title><desc id="desc">Cumulative change from transit alone in millions of 2024 US dollars. The pre-booked terminal follows paid rail traffic. Early gains can reverse.</desc>
+<rect x="0.00" y="0.00" width="960.00" height="485.00" fill="#f7faf9" rx="16"/>
+<rect x="32.00" y="27.00" width="24.00" height="5.00" fill="#006c63" rx="0"/>
+<text x="68.00" y="35.00" fill="#006c63" font-size="16" font-weight="700" text-anchor="start">IRAQ    /    TRANSIT AND PROCESSING    /    2035–2050</text>
+<text x="32.00" y="75.00" fill="#102f44" font-size="30" font-weight="700" text-anchor="start">When do households gain?</text>
+<polyline points="85.00,109.00 106.00,109.00" fill="none" stroke="#006c63" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="114.00" y="116.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Net export earnings</text>
+<polyline points="365.00,109.00 386.00,109.00" fill="none" stroke="#225594" stroke-width="4" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="394.00" y="116.00" fill="#102f44" font-size="17" font-weight="400" text-anchor="start">Household purchases</text>
+<text x="912.00" y="116.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">Cumulative change, $m</text>
+<polyline points="90.00,398.00 820.00,398.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="403.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">-50</text>
+<polyline points="90.00,348.80 820.00,348.80" fill="none" stroke="#415e70" stroke-width="1.8" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="353.80" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">0</text>
+<polyline points="90.00,299.60 820.00,299.60" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="304.60" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">50</text>
+<polyline points="90.00,250.40 820.00,250.40" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="255.40" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">100</text>
+<polyline points="90.00,201.20 820.00,201.20" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="206.20" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">150</text>
+<polyline points="90.00,152.00 820.00,152.00" fill="none" stroke="#cddde1" stroke-width="1" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="74.00" y="157.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="end">200</text>
+<text x="90.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2035</text>
+<text x="236.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2038</text>
+<text x="382.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2041</text>
+<text x="528.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2044</text>
+<text x="674.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2047</text>
+<text x="820.00" y="426.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="middle">2050</text>
+<polyline points="90.00,348.80 138.67,348.80 187.33,348.83 236.00,349.47 284.67,347.07 333.33,343.57 382.00,346.13 430.67,369.94 479.33,311.09 528.00,313.70 576.67,283.62 625.33,270.32 674.00,246.02 722.67,222.38 771.33,189.76 820.00,160.06" fill="none" stroke="#006c63" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="87.00" y="345.80" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="135.67" y="345.80" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="184.33" y="345.83" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="233.00" y="346.47" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="281.67" y="344.07" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="330.33" y="340.57" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="379.00" y="343.13" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="427.67" y="366.94" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="476.33" y="308.09" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="525.00" y="310.70" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="573.67" y="280.62" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="622.33" y="267.32" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="671.00" y="243.02" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="719.67" y="219.38" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="768.33" y="186.76" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<rect x="817.00" y="157.06" width="6.00" height="6.00" fill="#006c63" rx="3"/>
+<text x="838.00" y="166.06" fill="#006c63" font-size="19" font-weight="700" text-anchor="start">+191.8</text>
+<polyline points="90.00,348.80 138.67,348.80 187.33,348.82 236.00,349.03 284.67,351.64 333.33,354.12 382.00,349.33 430.67,324.18 479.33,367.05 528.00,365.15 576.67,368.81 625.33,367.62 674.00,360.76 722.67,344.58 771.33,323.78 820.00,290.74" fill="none" stroke="#225594" stroke-width="3.5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="87.00" y="345.80" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="135.67" y="345.80" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="184.33" y="345.82" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="233.00" y="346.03" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="281.67" y="348.64" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="330.33" y="351.12" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="379.00" y="346.33" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="427.67" y="321.18" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="476.33" y="364.05" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="525.00" y="362.15" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="573.67" y="365.81" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="622.33" y="364.62" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="671.00" y="357.76" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="719.67" y="341.58" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="768.33" y="320.78" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<rect x="817.00" y="287.74" width="6.00" height="6.00" fill="#225594" rx="3"/>
+<text x="838.00" y="296.74" fill="#225594" font-size="19" font-weight="700" text-anchor="start">+59.0</text>
+<text x="32.00" y="464.00" fill="#415e70" font-size="16" font-weight="400" text-anchor="start">All other industries are included. These two changes overlap and should be read separately.</text>
+</svg>

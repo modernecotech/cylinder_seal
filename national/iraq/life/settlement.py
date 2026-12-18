@@ -69,6 +69,7 @@ class Policy:
     production_trials: dict | None = None
     gateway: dict | None = None
     freight: dict | None = None
+    transit_work: dict | None = None
     makers: dict | None = None
     attainment: dict | None = None
     handover: dict | None = None
@@ -183,6 +184,8 @@ class Policy:
         if self.makers is not None:
             require(self.freight and self.service_plan and self.local_technology,
                     "commercial introductions need freight and service accounts")
+        if self.transit_work is not None:
+            require(self.freight and self.sourcing, "transit work needs paid freight and supplier accounts")
         if self.freight is not None:
             from .crossroads import LINE, validate as validate_freight
             require(self.gateway and self.documented_orders is None and self.demand_led,
@@ -868,6 +871,11 @@ class Settlement:
             v["input_permission"] = k in permitted
             v["restricted_sale_bn"] = 0 if k in permitted else v["sold_bn"]
             delivered = v["sold_bn"] * shipped
+            if "processing" in trade.products[k]:
+                # Trade appends these lines after the existing freight invoice.
+                # Keep booked selling costs even if a load fails to arrive.
+                matched = trade.processing.match(k, v)
+                delivered = min(delivered, matched)
             v["blocked_by_inputs_bn"] = v["sold_bn"] - delivered
             v["fees_bn"] *= shipped
             v["uncollected_bn"] = delivered * (1 - self.collection)
@@ -879,6 +887,8 @@ class Settlement:
             v["new_bn"] = v["sold_bn"] - v["repeat_bn"]
             v["inputs_bn"] = delivered * imported_share(trade.products[k])
             v["net_bn"] = v["sold_bn"] - v["inputs_bn"] - v["fees_bn"]
+            if trade.processing and "freight" in trade.products[k]:
+                trade.processing.arrive(self.case["year"], v)
             trade.previous[k] = v["sold_bn"]
             price = trade.products[k].get("unit_price")
             if self.policy.demand_led and price:
