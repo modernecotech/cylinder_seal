@@ -16,6 +16,10 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 **Exceed Norway’s Human Development Index by 2050.** [Track the national goal](HDI.md) alongside the right to essentials from the first month. A country average cannot establish universal access.
 
+## Explore the country offline
+
+The [Rust desktop planner](../planner/README.md) uses these national accounts with Arrow, Parquet, local SQL and optional RustGIS maps. It reconciles 32 full paths before testing regional service assignments and equipment repayments. [See the atlas](../planner/atlas.png). The 1,048,576 combinations share those economic paths. Rebuild the inputs with the Python solver when changing production, investment or the underlying rules.
+
 ## Choose the calculation
 
 The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.

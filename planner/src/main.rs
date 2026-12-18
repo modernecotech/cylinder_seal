@@ -1,0 +1,134 @@
+mod data;
+mod desktop;
+mod engine;
+mod graph;
+mod places;
+mod search;
+use anyhow::{Context, Result, ensure};
+use clap::{Parser, Subcommand};
+use engine::{Country, Grid};
+use std::{fs, path::PathBuf, time::Instant};
+
+#[derive(Parser)]
+#[command(version, about = "Cylinder Seal • Iraq's offline national planner")]
+struct Args {
+    /// Portable package. Defaults to iraq beside the executable or in the current directory.
+    #[arg(long, global = true)]
+    data: Option<PathBuf>,
+    /// Override service and financing tests using a local JSON grid.
+    #[arg(long, global = true)]
+    grid: Option<PathBuf>,
+    #[command(subcommand)]
+    action: Option<Action>,
+}
+#[derive(Subcommand)]
+enum Action {
+    /// Convert the authoring files into a portable Parquet package.
+    Pack { source: PathBuf, output: PathBuf },
+    /// Reconcile every path, year, month and service replay.
+    Verify,
+    /// Print default assumptions for editing.
+    Assumptions,
+    /// Explore a chain of requirements and follow-on products.
+    Trace {
+        name: String,
+        #[arg(long, default_value_t = 3)]
+        depth: usize,
+    },
+    /// Try all 1,048,576 plans and write the robust alternatives.
+    Search { output: PathBuf },
+    /// Export year and monthly ledgers, map and report for a scenario.
+    Replay { id: u32, output: PathBuf },
+    /// Query local Arrow tables with embedded DataFusion. Output is CSV.
+    Sql {
+        query: String,
+        #[arg(long)]
+        results: Option<PathBuf>,
+    },
+    /// Open the desktop application. Runs without an HTTP server.
+    Desktop {
+        #[arg(long)]
+        results: Option<PathBuf>,
+    },
+}
+fn main() -> Result<()> {
+    let args = Args::parse();
+    let root = args.data.unwrap_or_else(|| {
+        let local = std::env::current_exe()
+            .unwrap_or_default()
+            .with_file_name("iraq");
+        if local.is_dir() {
+            local
+        } else {
+            PathBuf::from("iraq")
+        }
+    });
+    let grid: Grid = if let Some(path) = args.grid {
+        serde_json::from_slice(&fs::read(path)?)?
+    } else {
+        Grid::default()
+    };
+    match args.action.unwrap_or(Action::Desktop { results: None }) {
+        Action::Pack { source, output } => {
+            data::pack(&source, &output)?;
+            Country::open(&output, grid)?;
+            println!("Created {}", output.display());
+        }
+        Action::Assumptions => println!("{}", serde_json::to_string_pretty(&Grid::default())?),
+        Action::Trace { name, depth } => {
+            data::verify(&root)?;
+            let network = graph::Network::open(&root)?;
+            let node = network
+                .names
+                .iter()
+                .find(|n| n.eq_ignore_ascii_case(&name))
+                .context("unknown capability")?;
+            for (level, link) in network.trace(node, depth) {
+                println!(
+                    "{}{} → {} → {}",
+                    "  ".repeat(level),
+                    link.source,
+                    link.relation,
+                    link.target
+                );
+            }
+        }
+        Action::Sql { query, results } => {
+            data::query(&root, results.as_deref(), &query, std::io::stdout().lock())?
+        }
+        action => {
+            let country = Country::open(&root, grid)?;
+            match action {
+                Action::Verify => println!(
+                    "Verified 32 national paths, 9,216 months, 768 years and 18 reporting areas"
+                ),
+                Action::Search { output } => {
+                    let start = Instant::now();
+                    let front = search::sweep(&country, &output, |_| {})?;
+                    println!(
+                        "{} scenarios, {} robust alternatives, {:.2}s on {} Rayon workers",
+                        engine::COUNT,
+                        front.len(),
+                        start.elapsed().as_secs_f64(),
+                        rayon::current_num_threads()
+                    );
+                }
+                Action::Replay { id, output } => search::detail(&country, id, &output)?,
+                Action::Desktop { results } => {
+                    if let Some(dir) = &results {
+                        ensure!(
+                            search::check_source(&root, dir)?.grid == country.grid,
+                            "different stress grid"
+                        );
+                    }
+                    desktop::run(country, results)?;
+                }
+                _ => unreachable!(),
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests;

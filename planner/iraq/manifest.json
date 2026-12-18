@@ -1,0 +1,15 @@
+{
+  "annual.parquet": "8dcd746ebb7b4a0e93676d23b46406bd016e11bd047573b95a816c9de61620c9",
+  "areas.parquet": "33c6a4109a29e1e1e7ff9167cbe0d4cb33c011019111d633fad1f0df4e7f9108",
+  "boundaries.geojson": "43de4938e909154c1d407ea6d683e2d59e76b8af862c487aa9b32b29f88ea4e2",
+  "centres.geoparquet": "3a28263dac854360d78e539f2fde7c170d8e9da8751d6c50034ef1a3e2a435c7",
+  "corridors.parquet": "ed516599e40927da0272a67549645650156aeb923ac22fbca3dd7a1895e05fd7",
+  "monthly.parquet": "c3452079d0ca44e3c89fc12174609b5233c2940421af73c51b8434c353ba8be5",
+  "production.parquet": "7421c9eb3b22fa66d1c673fd8874758ab0bfbb67e89a5fa6cef39cb7dce8d24b",
+  "products.parquet": "dd99936fe3caaafb9425122b289cebac695614a8c25a26278fdcc0a2e2c3d9c4",
+  "relationships.parquet": "d417e2cac783dd7174b4dae019cdec0bcd81b977c26411fc75de2e8ab44acbb0",
+  "resources.parquet": "b2810e8a2e505e922023caae807a534c9632a3dd463ac1f076ee2a1e21469f77",
+  "sectors.parquet": "b24569b9ad23ecfa57cf0c7e66e7dcb3270b5780b7a706ab99962d1362c5cf75",
+  "ventures.parquet": "e3cda05587d7325e6ac61cde9f3b9793a36bf9427564557d3815186bc6c001df",
+  "workshops.parquet": "466637e4bde22c7feaa4c57507792cb50f53eb75d167cb16c1ea3023b3d7889a"
+}

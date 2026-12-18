@@ -11,6 +11,8 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
+**[Explore the offline national planner](planner/README.md)** · Open the map, change investment and service decisions, and inspect household provision and foreign cash through 2050. The Rust desktop application tests 8,192 policies under 128 stresses using 32 whole-country economic paths. All paths cover the basic order, yet every one has at least 131 months of wider gaps. The map and accounts work without a server.
+
 <!-- begin attainment -->
 
 **Iraq should exceed Norway’s Human Development Index by 2050.** [UNDP’s 2025 figures](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf) put Iraq at 0.696 and Norway at 0.973. Allowing for further progress in Norway gives a planning test of **0.992**. The actual comparison will require both countries’ 2050 results.
