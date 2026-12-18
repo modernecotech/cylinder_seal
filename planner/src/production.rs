@@ -475,14 +475,14 @@ impl Capital {
         e: &Economy,
         c: &Context,
         q: &Orders,
-        f: f64,
+        processing: &crate::materials::ResultOfProcessing,
         ledger: &mut crate::engine::Ledger,
     ) {
         let t = c.t;
         let year = 2027 + t as u32;
         for (i, p) in d.lines.iter().enumerate() {
             let a = &self.lines.assets[i];
-            let investment = a.ask * f;
+            let investment = a.ask;
             let collected = a.paid;
             let bill = a.delivered * p.inputs * e.imported_price;
             let made = bill * q.made_fraction[p.service as usize];
@@ -509,6 +509,8 @@ impl Capital {
             );
             if DETAIL {
                 let line = Line {
+                    capital_bid_bn: a.ask,
+                    owner_accrual_bn: margin - after_claims,
                     pathway: c.choice.pathway,
                     year: 2027 + t as u32,
                     product: p.name.clone(),
@@ -551,15 +553,19 @@ impl Capital {
             self.credentials.commit(i, a.installed + a.pending);
         }
 
+        // Product totals and the gateway must value the same accepted
+        // substitutions. Reclassify inputs before aggregating the branches.
+        if DETAIL {
+            crate::materials::adjust_lines(ledger, d, processing);
+        }
         self.credentials
             .close::<DETAIL>(d, e, year, &mut self.sites, ledger);
         self.outreach.close::<DETAIL>(&d.markets, e, year, ledger);
         if t + 1 < YEARS {
-            self.local_orders[t + 1] =
-                (q.local_cost * f - q.processors).max(0.) / d.design.build.ratio;
+            self.local_orders[t + 1] = (q.local_cost - q.processors).max(0.) / d.design.build.ratio;
         }
 
-        self.purchased = self.purchased * (1. - e.depreciation) + q.total() * f;
+        self.purchased = self.purchased * (1. - e.depreciation) + q.total();
     }
 }
 pub fn fill(available: f64, requested: f64) -> f64 {

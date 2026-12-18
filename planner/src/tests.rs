@@ -1887,3 +1887,50 @@ fn all_resident_statements_reconcile_without_imputing_personal_fx() {
     assert!(fx.statements.iter().all(|r| r.linked_credit_iqd == 0.));
     assert!(fx.months.iter().any(|m| m.personal_conversion_m > 0.));
 }
+
+#[test]
+fn product_collections_reuse_the_sold_quantity_and_the_commissioning_queue() {
+    let (_, mut b) = country().replay(REFERENCE).unwrap();
+    assert_eq!(b.trade.len(), 25 * 72);
+    assert!(
+        b.trade[..72]
+            .iter()
+            .all(|r| r.year == 2026 && r.capacity_bn == 0. && r.sold_bn == 0.)
+    );
+    let mut priced = false;
+    for a in &b.trade {
+        assert!(a.repeat_bn <= a.sold_bn + 1e-7);
+        assert!(a.sold_bn <= a.delivered_bn + 1e-7);
+        if let Some(qty) = a.paid_units {
+            priced |= qty > 0.;
+            assert!((qty - a.new_units.unwrap() - a.repeat_units.unwrap()).abs() < 1e-5);
+        }
+    }
+    assert!(priced);
+    let c = country();
+    b.trade.clear();
+    b.lines[0].capacity_bn += 1.;
+    assert!(crate::trade::post(&c.inputs, &c.grid.economy, &mut b).is_err());
+}
+
+#[test]
+fn household_issue_and_optional_orders_are_distinct_postings() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let month = b.months.iter().find(|m| m.family_issue_m > 0.01).unwrap();
+    let entry = |item: &str| {
+        b.transactions
+            .iter()
+            .find(|r| r.year == month.year && r.month == month.month && r.item == item)
+            .unwrap()
+            .usd_m
+    };
+    assert_eq!(
+        entry("additional family issue"),
+        entry("additional family purchases")
+    );
+    assert_eq!(entry("additional family purchases"), month.family_issue_m);
+    assert!(
+        (entry("digital IQD issue") + entry("additional family issue") - month.issued_m).abs()
+            < 1e-7
+    );
+}

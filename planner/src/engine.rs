@@ -17,6 +17,8 @@ pub const REFERENCE: u32 = REF_STRESS * POLICIES + 31 + 3 * 32 + 128;
 
 #[derive(Deserialize, Serialize)]
 pub struct Line {
+    pub capital_bid_bn: f64,
+    pub owner_accrual_bn: f64,
     pub pathway: u32,
     pub year: u32,
     pub product: String,
@@ -840,6 +842,7 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub trade: Vec<crate::trade::ProductAccount>,
     pub households: Vec<crate::wallets::Annual>,
     pub statements: Vec<crate::wallets::Statement>,
     pub programme_regions: Vec<crate::projects::Region>,
@@ -998,6 +1001,7 @@ impl Country {
         crate::participation::audit(&book)?;
         crate::equipment::audit(&book, &self.inputs.services.equipment)?;
         crate::settlement::audit(&book)?;
+        crate::trade::post(&self.inputs, &self.grid.economy, &mut book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         Ok((score, book))
     }

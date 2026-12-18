@@ -19,6 +19,7 @@ assert.equal(solver.verify().verified,32)
 const base = solver.replay(id)
 assert.deepEqual(base.score,solver.score(id))
 assert.equal(base.monthly.length,288)
+assert.equal(base.trade.length,25*72)
 assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.necessities.length,2304)
@@ -158,7 +159,7 @@ for(const [source,names] of Object.entries(statements)){
             const change=native-national
             if(Math.abs(change)<=1e-7+Math.abs(national)*1e-12) track.matched++
             else {
-                assert.notEqual(year,2027,`Opening month ${month} ${name} expected ${national}, got ${native}`)
+                assert(year>2028,`Opening month ${month} ${name} expected ${national}, got ${native}`)
                 track.firstDifference??={year,month,national,native,change}
                 track.largestDifference=Math.max(track.largestDifference,Math.abs(change))
                 monthlyRows.push([year,month,name,national,native,change].join(','))
@@ -275,8 +276,8 @@ for(const [name,expected] of Object.entries(inventory)){
     assert.equal(Object.values(years).reduce((n,[count])=>n+count,0),expected.rows,name)
     if(Array.isArray(rows)){
         coverage[name].calendar=trace(rows,expected.fields,years)
-        if(['programme_regions','programme_statements','programme_households'].includes(name)) assert(!coverage[name].calendar.different.some(x=>x.year===2027),name+' opening statements')
-        if(['programme_applications','programme_firms','programme_supply','programme_funding'].includes(name)){
+        if(name==='programme_statements') assert(!coverage[name].calendar.different.some(x=>x.year<=2029),name+' opening statements')
+        if(['programme_regions','programme_households','programme_machine_tools','programme_domestic_bids','programme_maker_sites','programme_applications','programme_firms','programme_supply','programme_funding'].includes(name)){
             assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year<=2028),[],name+' opening years')
         }
     }

@@ -2021,7 +2021,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         } else {
             0.
         };
-        capital.settle::<DETAIL>(d, e, &context, &q, funded, ledger);
+        capital.settle::<DETAIL>(d, e, &context, &q, &process, ledger);
         if DETAIL {
             capital.sites.record(
                 d,
@@ -2034,7 +2034,6 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 },
                 ledger,
             );
-            crate::materials::adjust_lines(ledger, d, &process);
         }
         capital.purchased +=
             requested * 12. - deferred / cost_index + y.retrofit_bn + y.task_capital_bn;

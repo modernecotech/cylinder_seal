@@ -1,0 +1,204 @@
+//! Reconcile route settlements to a single annual product book. Opening
+//! capacity here covers new projects only. The existing export base settles
+//! separately in the national foreign account.
+use crate::{
+    engine::Ledger,
+    inputs::{Economy, Inputs, Source},
+};
+use anyhow::{Result, ensure};
+use serde::Serialize;
+
+#[derive(Default, Serialize)]
+pub struct ProductAccount {
+    pub year: u32,
+    pub product: String,
+    pub package: &'static str,
+    pub currency: &'static str,
+    pub population_case: &'static str,
+    pub demand_bn: f64,
+    pub capacity_bn: f64,
+    pub commissioned_bn: f64,
+    pub investment_bn: f64,
+    pub active_cost_bn: f64,
+    pub commissioned_cost_bn: f64,
+    pub due_year: Option<u32>,
+    pub requested_bn: f64,
+    pub delivered_bn: f64,
+    pub sold_bn: f64,
+    pub repeat_bn: f64,
+    pub new_bn: f64,
+    pub uncollected_bn: f64,
+    pub fees_bn: f64,
+    pub inputs_bn: f64,
+    pub iraqi_inputs_bn: f64,
+    pub net_bn: f64,
+    pub operating_bn: f64,
+    pub upkeep_provision_bn: f64,
+    pub payroll_provision_bn: f64,
+    pub levy_provision_bn: f64,
+    pub margin_bn: f64,
+    pub owner_accrual_bn: f64,
+    pub retained_margin_bn: f64,
+    pub unit_price: Option<f64>,
+    pub paid_units: Option<f64>,
+    pub repeat_units: Option<f64>,
+    pub new_units: Option<f64>,
+    pub market_request_bn: Option<f64>,
+    pub market_collected_bn: Option<f64>,
+    pub market_repeat_bn: Option<f64>,
+    pub market_paid_units: Option<f64>,
+    pub market_repeat_units: Option<f64>,
+    pub returned_bn: Option<f64>,
+    pub skills_gap_bn: f64,
+    pub network_gap_bn: f64,
+}
+
+fn eq(a: f64, b: f64) -> bool {
+    (a - b).abs() < 1e-7 + 1e-10 * b.abs()
+}
+
+pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
+    ensure!(b.trade.is_empty(), "duplicate product book");
+    let mut names = Vec::new();
+    let mut parent = vec![usize::MAX; d.lines.len()];
+    for (i, p) in d.lines.iter().enumerate() {
+        if !matches!(p.source, Source::Route { .. } | Source::Freight { .. }) {
+            parent[i] = names.len();
+            names.push(p.name.as_str());
+        }
+    }
+    for (i, p) in d.lines.iter().enumerate() {
+        let name = match p.source {
+            Source::Route { .. } => "Tourism & hospitality",
+            Source::Freight { .. } => "Logistics & distribution",
+            _ => continue,
+        };
+        parent[i] = names
+            .iter()
+            .position(|&n| n == name)
+            .ok_or_else(|| anyhow::anyhow!("missing parent {name}"))?;
+    }
+    let width = names.len();
+    let mut stock = vec![0.; d.lines.len()];
+    let mut queue = vec![vec![0.; d.lines.len()]; b.years.len()];
+    let empty = |year| {
+        names
+            .iter()
+            .map(|name| ProductAccount {
+                year,
+                product: (*name).to_string(),
+                currency: "2024 USD",
+                package: "build",
+                population_case: "wpp2024",
+                ..Default::default()
+            })
+            .collect::<Vec<_>>()
+    };
+    b.trade.extend(empty(2026));
+    for (t, y) in b.years.iter().enumerate() {
+        let year = y.year;
+        let mut rows = empty(year);
+        let lines = &b.lines[t * d.lines.len()..(t + 1) * d.lines.len()];
+        for (i, (l, p)) in lines.iter().zip(&d.lines).enumerate() {
+            let r = &mut rows[parent[i]];
+            let ready = queue[t][i];
+            stock[i] = stock[i] * (1. - e.depreciation) + ready;
+            ensure!(
+                l.product == p.name && l.year == year && eq(stock[i], l.capacity_bn),
+                "unfunded production {} {year}",
+                p.name
+            );
+            if let Some(due) = queue.get_mut(t + p.lag) {
+                due[i] += l.investment_bn / p.cost;
+            }
+            r.capacity_bn += l.capacity_bn;
+            r.commissioned_bn += ready;
+            r.investment_bn += l.investment_bn;
+            r.requested_bn += l.capital_bid_bn;
+            r.active_cost_bn += l.capacity_bn * p.cost;
+            r.commissioned_cost_bn += ready * p.cost;
+            r.demand_bn += l.eligible_orders_bn;
+            r.delivered_bn += l.delivered_bn;
+            r.sold_bn += l.receipts_bn;
+            r.repeat_bn += l.repeat_bn;
+            r.inputs_bn += l.imported_inputs_bn;
+            r.iraqi_inputs_bn += l.iraqi_inputs_bn;
+            r.fees_bn += l.fees_bn;
+            r.skills_gap_bn += l.skills_gap_bn;
+            r.network_gap_bn += l.network_gap_bn;
+            // A routed product has different unit prices or lead times on
+            // individual lines. Do not divide all sales by a catalogue price.
+            if r.product == p.name
+                && !matches!(
+                    r.product.as_str(),
+                    "Tourism & hospitality" | "Logistics & distribution"
+                )
+            {
+                r.due_year = Some(year + p.lag as u32);
+                r.unit_price = (p.price > 0.).then_some(p.price);
+            }
+            let operating =
+                l.receipts_bn - l.fees_bn - l.delivered_bn * p.inputs * e.imported_price;
+            let upkeep = 0.05 * p.cost * l.capacity_bn;
+            r.operating_bn += operating;
+            r.upkeep_provision_bn += upkeep;
+            r.payroll_provision_bn += 0.25 * operating.max(0.);
+            r.levy_provision_bn += e.export_tax * (operating - upkeep).max(0.);
+            r.owner_accrual_bn += l.owner_accrual_bn;
+        }
+        for s in b.buyer_orders.iter().filter(|s| s.year == year) {
+            let ix = names
+                .iter()
+                .position(|&n| n == s.product)
+                .ok_or_else(|| anyhow::anyhow!("unknown buyer product {}", s.product))?;
+            let r = &mut rows[ix];
+            *r.market_request_bn.get_or_insert(0.) += s.order_bn;
+            *r.market_collected_bn.get_or_insert(0.) += s.collected_bn;
+            *r.market_repeat_bn.get_or_insert(0.) += s.repeat_collected_bn;
+            *r.returned_bn.get_or_insert(0.) += s.returned_bn;
+            *r.market_paid_units.get_or_insert(0.) += s.paid_units;
+            if s.price > 0. {
+                *r.market_repeat_units.get_or_insert(0.) += s.repeat_collected_bn * 1e9 / s.price;
+            }
+        }
+        for (r, g) in rows
+            .iter_mut()
+            .zip(&b.gateway_lines[t * width..(t + 1) * width])
+        {
+            r.new_bn = (r.sold_bn - r.repeat_bn).max(0.);
+            r.uncollected_bn = (r.delivered_bn - r.sold_bn).max(0.);
+            r.net_bn = r.sold_bn - r.inputs_bn - r.fees_bn;
+            r.margin_bn = r.operating_bn
+                - r.upkeep_provision_bn
+                - r.payroll_provision_bn
+                - r.levy_provision_bn;
+            r.retained_margin_bn = r.margin_bn - r.owner_accrual_bn;
+            if let Some(price) = r.unit_price {
+                let units = |gross: f64, named: Option<f64>, qty: Option<f64>| {
+                    (gross - named.unwrap_or_default()).max(0.) * 1e9 / price
+                        + qty.unwrap_or_default()
+                };
+                let paid = units(r.sold_bn, r.market_collected_bn, r.market_paid_units);
+                let repeat = units(r.repeat_bn, r.market_repeat_bn, r.market_repeat_units);
+                r.paid_units = Some(paid);
+                r.repeat_units = Some(repeat);
+                r.new_units = Some((paid - repeat).max(0.));
+            }
+            ensure!(
+                r.product == g.product
+                    && eq(r.sold_bn, g.receipts_bn)
+                    && eq(r.net_bn, g.net_fx_bn)
+                    && eq(r.investment_bn, g.investment_bn)
+                    && eq(r.capacity_bn, g.available_bn)
+                    && eq(r.new_bn + r.repeat_bn, r.sold_bn)
+                    && eq(r.uncollected_bn + r.sold_bn, r.delivered_bn)
+                    && r.market_collected_bn.unwrap_or_default() <= r.sold_bn + 1e-7
+                    && r.investment_bn <= r.requested_bn + 1e-7,
+                "unbalanced product {} {year}",
+                r.product
+            );
+        }
+        b.trade.extend(rows);
+    }
+    Ok(())
+}
