@@ -136,9 +136,12 @@ def national_account(y, period, months, uses, services, routes, products):
                 "unearned visitor receipt")
     reconcile("visitor rooms", fsum(r["open_rooms"] for r in routes), y["travel_rooms"])
     home = index(uses, "category", DESIGN["householdTypes"])
-    lines = index(products, "product", (p["name"] for p in PRODUCTS))
+    extended = {r["product"]: r["additional_factory"] for r in products if "additional_factory" in r}
+    require(not extended.keys() & {p["name"] for p in PRODUCTS}, "repeated supply line")
+    lines = index(products, "product", [*(p["name"] for p in PRODUCTS), *extended])
     travel = lines[TRAVEL]
     exports = [lines[p["name"]] for p in PRODUCTS if not p.get("factory")]
+    exports.extend(lines[k] for k, factory in extended.items() if not factory)
     calendar = [(y["year"], i) for i in range(1, 13)]
     for group in (months, period):
         require([(r["year"], r["month"]) for r in group] == calendar, "incomplete national year")

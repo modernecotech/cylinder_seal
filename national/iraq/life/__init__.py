@@ -292,6 +292,9 @@ def coupled(
     )
     book.stream.close()
     if book.policy.gateway:
+        if book.policy.makers is not None:
+            book.gateway.makers.verify(book.years, book.gateway.freight.rows)
+            result.update(makers=book.gateway.makers.history, maker_sites=book.gateway.makers.locations)
         if book.gateway.freight:
             result["freight"] = book.gateway.freight.rows
         result.update(gateway_lines=book.gateway.lines, gateway_skills=book.gateway.skills,

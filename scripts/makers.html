@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iraq makes the next product · Cylinder Seal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f37;--muted:#465e60;--j:#006c62;--s:#ab4d21;--line:#d0d9d2}
+body{margin:0;background:#f3f2ec;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112f36;color:white;border-top:6px solid #e7af6b}
+main,.intro{max-width:1160px;margin:auto;padding:30px clamp(15px,4vw,48px)}
+.intro{padding-block:34px}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(2.2rem,5.6vw,4.2rem)/1.12 Georgia,serif;letter-spacing:-.032em}
+h2{font-size:clamp(1.7rem,4vw,2.45rem)}
+.kicker{font-size:.74rem;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:var(--j);margin-bottom:10px}
+header .kicker{color:#f8c887}
+header p{max-width:790px;margin-top:14px;color:#d5e4e1}
+section{margin:0 0 34px}
+.row,.columns,.facts{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.facts div{border-top:2px solid var(--j);padding:12px 8px 2px 0}
+strong{display:block;font-size:clamp(1.22rem,2.2vw,1.68rem);letter-spacing:-.035em;line-height:1.4}
+label,.facts,small,.note{font-size:.9rem;color:var(--muted)}
+strong,label{font-weight:680;color:var(--ink)}
+select,input{display:block;width:100%;accent-color:var(--j)}
+select{border:1px solid #9fb2ac;border-radius:6px;background:#fff;color:var(--ink);padding:11px 6px;font:inherit;margin-top:6px}
+:focus-visible{outline:3px solid #df924f;outline-offset:3px}
+.chart,.card{background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:clamp(13px,2.4vw,24px)}
+svg{width:100%;display:block;overflow:visible}
+#lines{height:245px;margin:12px 0}
+#legend{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:.9rem;font-weight:650}
+#legend span:before{content:"";display:inline-block;vertical-align:middle;border-top:3px solid;width:24px;margin-right:6px}
+#legend span:nth-child(2):before{border-top-style:dashed}
+input{margin:6px 0;cursor:pointer}.result{margin:15px 0;padding:12px 14px;border-left:4px solid #c78439;background:#fff1d6}
+.note{margin:12px 0}
+#branch{max-width:580px;margin-bottom:18px}
+.card h3{font-size:1.1rem;margin:.25rem 0 .5rem}
+.card b{display:block;color:var(--j);font-size:1.5rem;margin:14px 0 0}
+.card small{display:block}
+summary{cursor:pointer;font-weight:650}
+details{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}
+th:first-child{text-align:left;font-weight:500}
+footer{border-top:1px solid #91a19e;margin-top:28px;padding-top:12px;font-size:.86rem}
+@media(max-width:690px){.row,.columns{grid-template-columns:minmax(0,1fr);gap:12px}.facts{grid-template-columns:1fr 1fr}#lines{height:212px}.facts div{font-size:13px}select{font-size:16px}.chart{padding:12px}main{padding-top:20px}}
+</style>
+<header><div class="intro">
+<div class="kicker">Cylinder Seal &nbsp; / &nbsp; Iraq · 2027–2050</div>
+<h1>What can Iraq make next?</h1>
+<p>A shipment introduces a customer. A workshop builds a machine. A new business keeps it running. Follow the money back to households and see what else Iraq could have done with the same resources.</p>
+</div></header>
+<main>
+<noscript>Open this file with JavaScript enabled to explore the national comparisons.</noscript>
+<section>
+<div class="row">
+<label>Explore a national plan<select id="plan"></select></label>
+<label>Compare it with<select id="control"></select></label>
+</div>
+<p class="note" id="context"></p>
+<div class="facts" id="facts"></div>
+<div class="chart">
+<div class="row">
+<label>National measure<select id="metric"></select></label>
+<label>Year &nbsp; <output id="date" for="year"></output><input id="year" type="range" min="2027" max="2050" value="2050" step="1"></label>
+</div>
+<div id="lines"></div><div id="legend"></div>
+<p class="result" id="impact" aria-live="polite"></p>
+<details><summary id="more"></summary>
+<table><thead><tr><th>Annual account</th><th>Plan</th><th>Comparison</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+</div>
+<p class="note">The basic December order excludes wages and dividends. Wider provision also checks housing, care, water, essential power and services. A clear month cannot establish local access. HDI depends on assumed effects on health, schooling and income.</p>
+</section>
+<section>
+<div class="kicker">Industrial pathways &nbsp; / &nbsp; Three generations</div>
+<h2>From a practical need to a new business</h2>
+<p class="note">This section always follows the three-generation plan. Choose a starting activity. Each product has a separate prospective customer. Only first-time collections can lead to the next product.</p>
+<label>Start with<select id="branch"></select></label>
+<div id="chain" class="columns"></div>
+<p class="note" id="tradeoff"></p>
+</section>
+<footer>Whole-country simulations in constant 2024 prices. All offers, site approvals and customer responses are hypothetical. No price, public payment, delivered service or order is guaranteed. This file works offline. See the <a href="https://github.com/modernecotech/cylinder_seal/blob/main/national/MAKERS.md">model, assumptions and full ledgers</a>.</footer>
+</main>
+<script>
+"use strict";
+const {years,paths,names}=__DATA__;
+const el=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const labels=[
+ ['Household purchases per resident · $',0],['Non-crude exports · $bn',1],['National net non-crude FX · $bn',1],
+ ['New product receipts · $bn',3],['New product net FX · $bn',3],['Freight net FX · $bn',3],
+ ['Basic December order · IQD',0],['Equal December dividend · IQD',0],['Months missing basic orders',0],
+ ['Months missing wider provision',0],['Homes short at year end',0],['Conditional HDI',4],
+ ['Imports · $bn',1],['Capital paid locally · IQD tn',1],['Imported capital · $bn',1],
+ ['Equipment credit drawn · $bn',1],['Principal repaid · $bn',1],['Interest · $bn',2],['Debt at close · $bn',1],
+ ['Reclaimed site water · million m³',2],['Desert operations · hectares',0],['Residents · million',2]
+];
+for(const name of Object.keys(years))for(const id of ['plan','control'])el(id).add(new Option(name,name));
+for(const [i,m] of labels.entries())el('metric').add(new Option(m[0],i));
+for(const name of Object.keys(paths))el('branch').add(new Option(name,name));
+el('plan').value=names.plan;el('control').value=names.match;el('branch').value=names.first;
+const colors=['#006c62','#ab4d21'];
+function graph(a,b,k,t){
+ const w=el('lines').clientWidth,h=el('lines').clientHeight, l=w<520?62:82,end=w-20;
+ const values=[a,b].flatMap(rows=>rows.map(r=>r[k]));
+ let lo=Math.min(0,...values),hi=Math.max(0,...values);
+ if(k===11){lo=Math.floor(Math.min(...values)*20)/20;hi=Math.ceil(hi*20)/20}
+ if(hi===lo)hi++;
+ const x=i=>l+i*(end-l)/23,y=v=>12+(hi-v)/(hi-lo)*(h-40);
+ const label=v=>Math.abs(v)>=1000?Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(v):Number(v.toFixed(hi-lo<.01?5:hi-lo<1?3:1));
+ let out='<svg role="img" aria-label="Annual national comparison from 2027 through 2050" viewBox="0 0 '+w+' '+h+'"><g font-size="12" fill="#415861">';
+ for(let j=0;j<=4;j++){
+  const v=lo+(hi-lo)*j/4;
+  out+='<path stroke="#dce2da" d="M'+l+' '+y(v)+'H'+end+'"/><text x="'+(l-9)+'" y="'+(y(v)+4)+'" text-anchor="end">'+label(v)+'</text>';
+ }
+ for(const i of (w<460?[0,11,23]:[0,5,10,15,20,23]))out+='<text x="'+x(i)+'" y="'+(h-5)+'" text-anchor="middle">'+(2027+i)+'</text>';
+ out+='<path stroke="#91a7a5" d="M'+x(t)+' 10V'+(h-28)+'"/>';
+ [a,b].forEach((rows,j)=>{
+  const points=rows.map((r,i)=>x(i)+','+y(r[k])).join(' ');
+  out+='<polyline fill="none" points="'+points+'" stroke="'+colors[j]+'" stroke-width="'+(j?2:4)+'" stroke-dasharray="'+(j?'6 5':'none')+'"/>';
+  out+='<circle cx="'+x(t)+'" cy="'+y(rows[t][k])+'" r="'+(j?3:5)+'" fill="'+colors[j]+'"/>';
+ });
+ el('lines').innerHTML=out+'</g></svg>';
+}
+function draw(){
+ const p=el('plan').value,c=el('control').value,k=+el('metric').value,t=+el('year').value-2027;
+ const a=years[p],b=years[c],r=a[t],s=b[t],date=2027+t;
+ el('date').textContent=date;
+ el('context').textContent='The plan covers '+fmt(r[21],2)+' million residents in '+date+'. '+(([names.plan,names.pilot].includes(p)&&c===names.match)?
+ 'Both cases use the same housing, training, funding and dividend rules. Only the new products change.':
+ 'These cases can differ in several policies. Check the assumptions before attributing a difference to one change.');
+ el('facts').innerHTML=[['Purchases per resident','$'+fmt(r[0])],['December order · IQD',fmt(r[6])],['December dividend · IQD',fmt(r[7])],['Wider provision met',(12-r[9])+' / 12 months']].map(([tag,val])=>'<div>'+tag+'<strong>'+val+'</strong></div>').join('');
+ graph(a,b,k,t);
+ el('legend').replaceChildren();
+ [p,c].forEach((name,i)=>{const tag=document.createElement('span');tag.style.color=colors[i];tag.textContent=name+' · '+fmt(years[name][t][k],labels[k][1]);el('legend').append(tag)});
+ const change=r[2]-s[2],loss=a.reduce((n,d)=>n+d[8],0),period=a.reduce((n,d)=>n+d[9],0);
+ const difference=Math.abs(change)<.000001?'matches the comparison':(change<0?'falls short of the comparison by ':'exceeds the comparison by ')+(Math.abs(change)<1?'$'+fmt(Math.abs(change)*1000,2)+'m':'$'+fmt(Math.abs(change),3)+'bn');
+ el('impact').textContent='In '+date+' national net non-crude FX '+difference+'. The plan meets the basic order in '+(288-loss)+' of 288 months and covers wider needs in '+(288-period)+'.';
+ el('more').textContent='Compare all measures in '+date;
+ el('rows').innerHTML=labels.map(([tag,n],i)=>'<tr><th scope="row">'+tag+'</th><td>'+fmt(r[i],n)+'</td><td>'+fmt(s[i],n)+'</td></tr>').join('');
+ const branch=paths[el('branch').value];
+ el('chain').replaceChildren();
+ branch.lines.forEach(([title,buyer,unit,series],i)=>{
+  const card=document.createElement('article');card.className='card';
+  const [qty,sales,net]=series[t];
+  for(const [tag,message] of [['small','0'+(i+1)+'   /   '+date],['h3',title],['p',buyer],['b','$'+fmt(sales,2)+'m'],['small','Collected sales · '+fmt(qty,1)+' paid units'],['small','Unit · '+unit],['small','Net FX · $'+fmt(net,2)+'m']]){
+   const node=document.createElement(tag);node.textContent=message;card.append(node);
+  }
+  el('chain').append(card);
+ });
+ const d=branch.change;
+ el('tradeoff').textContent='If this were the only new pathway, cumulative national net non-crude FX over 2027–2050 would be $'+fmt(Math.abs(d),2)+'m '+(d<0?'lower':'higher')+' than in the same plan without new products. Each pathway competes for the same resources. The separate effects cannot be added together.';
+}
+for(const id of ['year','metric','plan','control','branch'])el(id).addEventListener('input',draw);
+window.addEventListener('resize',draw);draw();
+</script>
+</html>

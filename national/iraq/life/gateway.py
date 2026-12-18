@@ -92,7 +92,8 @@ def terms():
 def validate(rule, wallet):
     if (
         not isinstance(rule, dict)
-        or set(rule) | {"flexible_hours", "shelter_first"} != set(terms())
+        or (set(rule) - {"train_ahead"}) | {"flexible_hours", "shelter_first"} != set(terms())
+        or type(rule.get("train_ahead", False)) is not bool
         or type(rule.get("flexible_hours", False)) is not bool
         or type(rule.get("shelter_first", False)) is not bool
         or any(
@@ -112,6 +113,7 @@ def validate(rule, wallet):
         raise ValueError("Course fee must be positive")
     for key, value in rule.items():
         if key not in (
+            "train_ahead",
             "expand",
             "rail_rehab",
             "early_replacement",
@@ -141,6 +143,10 @@ class Gateway:
             self.freight = Freight(book.policy.freight)
             trade.products[LINE] = self.freight.product(trade.products[LINE])
         self.branches = BRANCHES | self.rule["additional_products"]
+        self.makers = trade.network
+        self.extra_training = {}
+        if self.makers:
+            self.branches.update({k: q["industry"] for k, q in self.makers.lines.items()})
         self.rail_committed = 0
         self.rehab = {}
         if set(trade.products) != set(self.branches) or set(self.branches.values()) != set(INDUSTRIES):
@@ -205,10 +211,14 @@ class Gateway:
         # A signed and input-reserved order can pay to train before the plant
         # opens. It cannot create installed capacity or bypass course completion.
         self.training_target = self.opening.copy()
+        # When skills blocked a sale, train for the backlog beyond the funded
+        # plant. Graduates still need an installed line before they can sell.
+        for product, extra in self.extra_training.items():
+            self.training_target[product] += extra
         for (product, year), lots in (trade.reservations or {}).items():
             if year == 2026 + t + 1:
                 reserved = fsum(v for signed, *_, v in lots if signed < year - 1)
-                self.training_target[product] = max(self.opening[product], reserved)
+                self.training_target[product] = max(self.training_target[product], reserved)
         if self.freight:
             # Keep specialist and feeder-road requirements per load invariant to the fee.
             self.load_factor = self.freight.reference_fee / self.freight.rule["fee"]
@@ -271,10 +281,17 @@ class Gateway:
             self.gaps[k] = (orders[k], orders[k] - amount, amount - served)
             orders[k] = served
 
-    def plan(self, t, trade, places, y, assets, flows):
+    def plan(self, t, trade, places, y, assets, flows, book):
         """Use installed and paid pipeline only. More connections compete for next year's budget."""
         if self.freight:
             self.freight.close(y["year"], flows[LINE])
+        if self.makers:
+            from .desert import allocate
+            year = y["year"]
+            contracts = {r["activity"]: r for r in book.contracts.records if r["year"] == year}
+            sites = allocate(self.makers.land, y, assets, contracts, book.data.fx)
+            lanes = [q for q in self.freight.rows if q["year"] == year]
+            self.makers.close(year, flows, lanes, sites)
         capacity = Counter()
         links = Counter()
         pipeline = Counter()
@@ -290,6 +307,8 @@ class Gateway:
             else:
                 capacity[industry] += future
             asked, skills, access = self.gaps[k]
+            if self.rule.get("train_ahead"):
+                self.extra_training[k] = min(skills, max(0, v["demand_bn"] - future))
             delivered = v["delivered_bn"]
             if delivered > asked - skills - access + 1e-7 or not isclose(
                 v["sold_bn"] - v["inputs_bn"] - v["fees_bn"], v["net_bn"], abs_tol=1e-7
@@ -297,6 +316,8 @@ class Gateway:
                 raise ValueError("Unbacked branch sale")
             link, shared, rate = self.connection(k, delivered)
             routing = {}
+            if self.makers and k in self.makers.lines:
+                routing["additional_factory"] = trade.products[k]["factory"]
             if self.freight and k == LINE:
                 routing = dict(network=link, units_per_bn=rate, reserved_bn=self.freight.reserved_bn)
             self.lines.append(

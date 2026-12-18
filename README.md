@@ -90,6 +90,14 @@ These national figures track supply. One person can book many journeys and anoth
 
 <!-- end crossroads -->
 
+<!-- begin makers -->
+
+**What can Iraq sell after the shipment leaves?** A workshop can rebuild electric drives, sell test benches and then certify parts. A festival can license productions, music for games and touring exhibitions. [Follow 39 proposals through three generations](national/MAKERS.md) or [download the interactive comparison](docs/iraq-makers.html).
+
+In 54 whole-country simulations, the workshop and culture pilot adds **$5.29bn in net foreign earnings** and **$2.23bn in household purchases** over 2027–2050 against the same plan without new products. Launching all 39 reduces both despite $82.61bn of sales. These results depend on assumed orders. The full plan covers the basic order in all 288 months and misses wider needs in 126.
+
+<!-- end makers -->
+
 ### Open Iraq results
 
 [What the records support](national/GATEWAY.md#what-can-iraq-finance) · [Documented years](docs/data/iraq-gateway-evidence.csv) · [Grid construction requirements](docs/data/iraq-gateway-grid.csv)

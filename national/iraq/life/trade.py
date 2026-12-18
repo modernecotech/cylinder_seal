@@ -37,6 +37,9 @@ def eligible(p, s):
 
 def market(p, s, t, lead, previous, support, signal, *, feedback=False, relationships=None, record=None):
     year = 2026 + t
+    if "network" in s:
+        return s["network"].bid(s["name"], previous) | dict(
+            channels=support*p.channel/100, service=support*p.service/100, terms=support*p.terms/100)
     if "freight" in s:
         return s["freight"].market(year, p, support)
     start = max(2029, s["year"] - lead, s.get("discovery", 2027))
@@ -225,9 +228,14 @@ def selling_cost(offer, fresh, total):
 
 
 class Trade:
-    def __init__(self, p, proposals):
+    def __init__(self, p, proposals, policy=None):
         self.p = p
         self.products = register(proposals)
+        self.network = None
+        if policy and policy.makers is not None:
+            from .makers import Network
+            self.network = Network(policy.makers, policy.freight, self.products)
+            self.products.update(self.network.products())
         self.relationships = None
         self.book = self.reservations = None
         self.visitors = None

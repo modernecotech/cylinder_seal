@@ -1,0 +1,40 @@
+source,offer,buyer,industry,factory,source_units_per_bid,win,units_per_contract,unit,price_usd,rival_usd,capital_usd,parts_usd,renew
+Gulf produce,Modular cold rooms,Gulf wholesale markets,Manufacturing,1,10,0.25,8,room,42000,49000,48000,11000,0.36
+Modular cold rooms,Cold chain monitoring,Refrigeration distributors,Information and communication,0,1,0.55,12,annual site licence,1800,2100,650,125,0.88
+European machinery,Robot retrofit cells,Central European line builders,Manufacturing,1,12,0.24,5,cell,230000,260000,300000,72000,0.53
+Robot retrofit cells,Robot maintenance academy,Industrial colleges,Education,0,1,0.54,24,course seat,3900,4500,2800,430,0.68
+South Asian parts,Inverter and pump stations,Indian pump integrators,Manufacturing,1,18,0.3,40,station,32000,36000,41000,9600,0.54
+Inverter and pump stations,Remote pump diagnostics,Irrigation operators,Information and communication,0,10,0.52,20,annual licence,1900,2200,800,160,0.84
+East Asian electronics,Industrial vision systems,Asian equipment distributors,Manufacturing,1,14,0.27,36,inspection unit,18500,21700,17000,5200,0.52
+Industrial vision systems,Factory simulation software,Robotics resellers,Information and communication,0,6,0.62,15,annual seat,5600,6400,1600,460,0.81
+North African food,Date and citrus ingredients,Egyptian confectioners,Agriculture and fishing,1,6,0.26,75,tonne,3900,4400,2800,450,0.66
+Date and citrus ingredients,Fruit grading machines,Maghreb packing cooperatives,Manufacturing,1,200,0.48,2,sorting line,265000,293000,340000,59000,0.31
+East African ingredients,Seed and spice processing,Kenyan exporters,Manufacturing,1,6,0.31,28,tonne,7900,9000,6500,1550,0.64
+Seed and spice processing,Portable residue laboratories,East African inspection networks,"Professional, scientific and technical",1,100,0.51,4,lab kit,57000,62000,71000,16700,0.42
+solar,Waterless solar robots,Arid region solar operators,"Electricity, gas and cooling",1,4000,0.31,36,robot,21700,24000,26000,6200,0.6
+Waterless solar robots,Desert fleet software,Overseas cleaning contractors,Information and communication,0,15,0.58,30,annual fleet licence,2450,2900,900,150,0.87
+growing,Salinity control units,Protected agriculture firms,Manufacturing,1,2500,0.32,50,unit,9600,11000,8100,2450,0.53
+Salinity control units,Greenhouse control designs,Regional greenhouse builders,"Professional, scientific and technical",0,40,0.49,6,design licence,26500,31000,18000,2100,0.73
+culture,Desert performance formats,International festival operators,Arts and recreation,0,30000,0.29,6,licensed production,270000,310000,130000,20000,0.52
+Desert performance formats,Interactive music rights,Independent game publishers,Arts and recreation,0,1,0.42,8,score licence,43000,49000,25000,2500,0.53
+training,Open engineering courses,Overseas polytechnics,Education,0,6000,0.26,140,course seat,2400,3000,1800,190,0.65
+Open engineering courses,Teaching robot kits,School equipment wholesalers,Manufacturing,1,70,0.52,45,kit,3900,4300,3600,990,0.5
+workshops,Remanufactured electric drives,Industrial repair exchanges,"Wholesale, retail and repair",1,4000,0.29,85,drive,8900,10300,7200,2100,0.63
+Remanufactured electric drives,Automated test benches,Independent rebuild shops,Manufacturing,1,100,0.41,3,bench,128000,150000,140000,35000,0.38
+ecology,Restoration mapping,African land agencies,"Water, waste and remediation",0,1000000,0.23,18,survey package,92000,104000,49000,12500,0.54
+Restoration mapping,Field sensor networks,Overseas ecological institutes,Manufacturing,1,5,0.46,50,instrument,8700,9600,8800,2150,0.43
+depots,Refrigerated handling systems,Red Sea distribution firms,Manufacturing,1,55000,0.26,12,handling system,132000,149000,165000,36000,0.44
+Refrigerated handling systems,Warehouse routing engines,Freight software integrators,Information and communication,0,4,0.57,8,annual warehouse licence,27000,31000,9200,2800,0.81
+Cold chain monitoring,Freshness sensors,International grocery chains,Manufacturing,1,2,0.48,60,sensor,135,154,118,37,0.72
+Robot maintenance academy,Remote commissioning,Overseas plant owners,"Professional, scientific and technical",0,25,0.35,12,supervised installation,18500,20300,8200,1450,0.56
+Remote pump diagnostics,Leak detection arrays,Water district contractors,Manufacturing,1,6,0.32,45,array,2100,2300,2800,580,0.41
+Factory simulation software,Virtual factory courses,Industrial safety schools,Education,0,4,0.47,40,course seat,1350,1500,720,105,0.76
+Fruit grading machines,Machine vision licences,Produce marketing boards,Information and communication,0,1,0.48,10,annual packing line licence,8000,9500,3000,410,0.79
+Portable residue laboratories,Calibration services,Independent crop laboratories,"Professional, scientific and technical",0,5,0.36,30,calibration visit,1980,2260,1360,310,0.74
+Desert fleet software,Autonomous inspection rovers,Overseas utility fleets,Manufacturing,1,18,0.41,15,rover,39200,44700,41000,12500,0.45
+Greenhouse control designs,Heat recovery modules,Horticultural engineering firms,Manufacturing,1,4,0.41,40,heat exchanger,7700,8600,9000,1950,0.66
+Interactive music rights,Travelling immersive exhibitions,Arts centres and museums,Arts and recreation,0,12,0.32,4,season booking,325000,365000,230000,38000,0.42
+Teaching robot kits,Arabic engineering simulations,International school networks,Education,0,200,0.5,400,annual student licence,450,500,140,22,0.81
+Automated test benches,Circular parts certification,Foreign equipment insurers,"Professional, scientific and technical",0,2,0.39,750,inspection,350,395,210,33,0.66
+Field sensor networks,Restoration analytics,Overseas watershed authorities,Information and communication,0,140,0.43,16,annual district licence,16500,19200,5400,1080,0.76
+Warehouse routing engines,Sorting robots,Parcel fulfilment companies,Manufacturing,1,10,0.4,24,robot,19300,21500,22600,6900,0.53

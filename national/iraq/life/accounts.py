@@ -226,7 +226,7 @@ def reconcile(y, flows, items, uses, activity):
 
 
 def trajectory(p, proposals, plants=None, *, settlement=None):
-    trade = Trade(p, proposals)
+    trade = Trade(p, proposals, settlement.policy if settlement else None)
     processors = Suppliers([] if plants is None else plants)
     if settlement is not None:
         settlement.processors = processors
@@ -573,7 +573,7 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
 
                 funding(y, assets, [m for m, _ in settlement.months], settlement.data.fx)
             if trade.gateway:
-                trade.gateway.plan(t, trade, places, y, assets, flows)
+                trade.gateway.plan(t, trade, places, y, assets, flows, settlement)
         if t:
             if not isclose(
                 buffer + y["trade_bn"] - y["foreign_returns_bn"] + y.get("net_financing_bn", 0)

@@ -48,7 +48,7 @@ jobs:
           python-version: "3.13"
       - name: Exercise live national balances and settlement contracts
         working-directory: national
-        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal test_planning test_visitors test_competition test_family_income test_human_development test_wellbeing test_transition_income test_security test_provision test_service_equipment test_basic_orders test_staffing test_markets test_outreach test_calibration test_handover test_technology_transition test_machine_tools test_production_trials test_gateway test_freedom test_everyday test_delivery_evidence test_supply_response test_housing_continuity test_accommodation test_housing_pipeline test_housing_cement test_crossroads
+        run: python3 -B -m unittest test_audit test_life test_settlement test_ventures test_prosperity test_possibilities test_iraq test_opening test_national test_delivery test_experiments test_fiscal test_planning test_visitors test_competition test_family_income test_human_development test_wellbeing test_transition_income test_security test_provision test_service_equipment test_basic_orders test_staffing test_markets test_outreach test_calibration test_handover test_technology_transition test_machine_tools test_production_trials test_gateway test_freedom test_everyday test_delivery_evidence test_supply_response test_housing_continuity test_accommodation test_housing_pipeline test_housing_cement test_crossroads test_makers
       - run: python3 -B scripts/check_links.py
       - run: python3 -B scripts/standalone.py
       - run: python3 -B scripts/family_income.py --check
@@ -70,6 +70,7 @@ jobs:
       - run: python3 -B scripts/machine_tools.py --check
       - run: python3 -B scripts/gateway.py --check
       - run: python3 -B scripts/crossroads.py --check
+      - run: python3 -B scripts/makers.py --check
       - run: python3 -B scripts/fx_continuity.py --check
       - run: python3 -B scripts/supply_response.py --check
       - run: python3 -B scripts/housing_continuity.py --check
