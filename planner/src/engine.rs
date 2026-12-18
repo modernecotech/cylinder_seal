@@ -17,6 +17,9 @@ pub const REFERENCE: u32 = REF_STRESS * POLICIES + 31 + 3 * 32 + 128;
 
 #[derive(Deserialize, Serialize)]
 pub struct Line {
+    pub processor_saving_bn: f64,
+    pub buyer_pool_bn: f64,
+    pub generic_repeat_bn: f64,
     pub contested_bn: f64,
     pub reached_bn: f64,
     pub bids_bn: f64,

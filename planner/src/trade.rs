@@ -10,6 +10,21 @@ use serde::Serialize;
 
 #[derive(Default, Serialize)]
 pub struct ProductAccount {
+    pub source: String,
+    pub source_ready: bool,
+    pub blocked_by_space_bn: f64,
+    pub net_fx_per_capital: Option<f64>,
+    pub work_coverage: Option<f64>,
+    pub input_permission: Option<bool>,
+    pub restricted_sale_bn: Option<f64>,
+    pub blocked_by_inputs_bn: Option<f64>,
+    pub operator: Option<&'static str>,
+    pub tenure: Option<&'static str>,
+    pub common_cost_bn: Option<f64>,
+    pub unreached_bn: Option<f64>,
+    pub buyer_pool_bn: Option<f64>,
+    pub generic_repeat_bn: Option<f64>,
+    pub visitor_trips_m: Option<f64>,
     pub contested_bn: f64,
     pub reached_bn: f64,
     pub bids_bn: f64,
@@ -49,6 +64,7 @@ pub struct ProductAccount {
     pub fees_bn: f64,
     pub inputs_bn: f64,
     pub iraqi_inputs_bn: f64,
+    pub processor_saving_bn: f64,
     pub net_bn: f64,
     pub operating_bn: f64,
     pub upkeep_provision_bn: f64,
@@ -106,6 +122,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             .map(|name| ProductAccount {
                 year,
                 product: (*name).to_string(),
+                source_ready: true,
                 currency: "2024 USD",
                 package: "build",
                 population_case: "wpp2024",
@@ -117,9 +134,60 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
     for (t, y) in b.years.iter().enumerate() {
         let year = y.year;
         let mut rows = empty(year);
+        // Aggregate monetary amounts before taking ratios. All six corridors
+        // share one logistics account and the nine visitor routes share one
+        // tourism account. Neither can spend the same buyer budget twice.
+        let mut margin = vec![0.; width];
+        let mut generic = vec![0.; width];
+        let mut pool = vec![0.; width];
+        let mut inputs_due = vec![0.; width];
         let lines = &b.lines[t * d.lines.len()..(t + 1) * d.lines.len()];
         for (i, (l, p)) in lines.iter().zip(&d.lines).enumerate() {
             let r = &mut rows[parent[i]];
+            let ix = parent[i];
+            // Carry an explicit dependency when the product needs a prior
+            // venture or an incoming freight load. A repeat can be filled
+            // from an existing customer relationship.
+            match p.source {
+                Source::Workshop { parent, .. } => {
+                    r.source.clone_from(&d.lines[parent].name);
+                    r.source_ready = lines[parent].delivered_bn > 0.;
+                }
+                Source::Maker { .. } => {
+                    let lot = b
+                        .makers
+                        .iter()
+                        .find(|a| a.year == year && a.offer == p.name)
+                        .ok_or_else(|| anyhow::anyhow!("missing maker {}", p.name))?;
+                    r.source.clone_from(&lot.source);
+                    r.source_ready = lot.source_units > 0. || lot.requested > 0.;
+                }
+                Source::Route { .. } => {
+                    *r.visitor_trips_m.get_or_insert(0.) += l.delivered_bn * 1000. / p.price;
+                }
+                Source::Market { .. } => {
+                    generic[ix] = l.generic_repeat_bn;
+                    pool[ix] = l.buyer_pool_bn;
+                }
+                Source::Freight { .. } => {}
+            }
+            // Re-price the actual capital bid at a full year of operation.
+            // Variable costs here assume a new customer on every order.
+            if l.capital_bid_bn > 0. {
+                let channel = d.design.build.channel / 100.;
+                let service = d.design.build.service / 100.;
+                let terms = if p.buyer_terms {
+                    d.design.build.terms / 100.
+                } else {
+                    0.
+                };
+                let support = 0.012 * channel + 0.008 * service + 0.002 * terms;
+                let acquisition = 0.03 * channel + 0.01 * service + 0.015 * terms;
+                let net = e.collections - p.imported_cost(e) - support - acquisition;
+                let renewal = if d.suppliers.screen() { 0.05 } else { 0. };
+                margin[ix] += l.capital_bid_bn * (net / p.cost - renewal);
+            }
+            inputs_due[ix] += l.delivered_bn * p.imported_cost(e);
             let ready = queue[t][i];
             stock[i] = stock[i] * (1. - wear) + ready;
             ensure!(
@@ -178,6 +246,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             r.repeat_bn += l.repeat_bn;
             r.inputs_bn += l.imported_inputs_bn;
             r.iraqi_inputs_bn += l.iraqi_inputs_bn;
+            r.processor_saving_bn += l.processor_saving_bn;
             r.fees_bn += l.fees_bn;
             r.skills_gap_bn += l.skills_gap_bn;
             r.network_gap_bn += l.network_gap_bn;
@@ -211,6 +280,9 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                 .position(|&n| n == s.product)
                 .ok_or_else(|| anyhow::anyhow!("unknown buyer product {}", s.product))?;
             let r = &mut rows[ix];
+            r.buyer_pool_bn = Some(pool[ix]);
+            r.generic_repeat_bn = Some(generic[ix]);
+            r.unreached_bn = Some((pool[ix] - generic[ix] - r.reached_bn).max(0.));
             *r.market_request_bn.get_or_insert(0.) += s.order_bn;
             *r.market_collected_bn.get_or_insert(0.) += s.collected_bn;
             *r.market_repeat_bn.get_or_insert(0.) += s.repeat_collected_bn;
@@ -220,10 +292,35 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                 *r.market_repeat_units.get_or_insert(0.) += s.repeat_collected_bn * 1e9 / s.price;
             }
         }
-        for (r, g) in rows
+        for (ix, (r, g)) in rows
             .iter_mut()
             .zip(&b.gateway_lines[t * width..(t + 1) * width])
+            .enumerate()
         {
+            r.operator = Some("catalogue producers");
+            r.tenure = Some("equity");
+            r.common_cost_bn = Some(r.active_cost_bn * b.programme_annual[t].ownership);
+            if r.requested_bn > 0. {
+                r.net_fx_per_capital = Some(margin[ix] / r.requested_bn);
+            }
+            // Apply the gates in dispatch order. Space includes seasonal and
+            // upstream booking limits. Skill and network losses are disjoint.
+            let staffed = r.delivered_bn + r.network_gap_bn;
+            let booked = staffed + r.skills_gap_bn;
+            r.work_coverage = Some(if booked > 0. { staffed / booked } else { 1. });
+            r.blocked_by_space_bn = (r.demand_bn - booked).max(0.);
+            // Check actual settlement after Iraqi substitution. The FX paid
+            // includes the raw and high-tech content of locally sourced inputs.
+            let local = r.iraqi_inputs_bn * (1. - e.tool_raw_share - e.tool_advanced_share);
+            let permitted = eq(inputs_due[ix], r.inputs_bn + local + r.processor_saving_bn);
+            r.input_permission = Some(permitted);
+            r.restricted_sale_bn = Some(if permitted { 0. } else { staffed });
+            r.blocked_by_inputs_bn = Some(r.network_gap_bn);
+            ensure!(
+                permitted && eq(r.demand_bn, booked + r.blocked_by_space_bn),
+                "unreconciled orders or inputs for {} {year}",
+                r.product
+            );
             r.new_bn = (r.sold_bn - r.repeat_bn).max(0.);
             r.uncollected_bn = (r.delivered_bn - r.sold_bn).max(0.);
             r.net_bn = r.sold_bn - r.inputs_bn - r.fees_bn;

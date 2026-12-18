@@ -689,6 +689,9 @@ impl Capital {
             );
             if DETAIL {
                 let line = Line {
+                    processor_saving_bn: 0.,
+                    buyer_pool_bn: a.tender.pool,
+                    generic_repeat_bn: a.generic_repeat,
                     contested_bn: a.tender.contested,
                     reached_bn: a.tender.reached,
                     bids_bn: a.tender.bids,

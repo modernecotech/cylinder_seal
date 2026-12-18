@@ -1955,6 +1955,51 @@ fn the_first_freight_invoice_pays_one_collection_and_one_import_bill() {
 }
 
 #[test]
+fn trade_closes_space_staffing_input_and_ownership_accounts() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    for row in b.trade.iter().filter(|r| r.year > 2026) {
+        let booked = row.demand_bn - row.blocked_by_space_bn;
+        let staffed = booked * row.work_coverage.unwrap();
+        assert!((staffed - row.delivered_bn - row.blocked_by_inputs_bn.unwrap()).abs() < 1e-7);
+        assert!(row.input_permission.unwrap());
+        assert_eq!(row.restricted_sale_bn, Some(0.));
+        let i = (row.year - 2027) as usize;
+        assert_eq!(
+            row.common_cost_bn,
+            Some(row.active_cost_bn * b.programme_annual[i].ownership)
+        );
+        assert_eq!(row.net_fx_per_capital.is_some(), row.requested_bn > 0.);
+        if let Some(pool) = row.buyer_pool_bn {
+            assert!(
+                (row.unreached_bn.unwrap() + row.generic_repeat_bn.unwrap() + row.reached_bn
+                    - pool)
+                    .abs()
+                    < 1e-7
+            );
+        }
+        if let Some(trips) = row.visitor_trips_m {
+            let bookings = b
+                .visitor_routes
+                .iter()
+                .filter(|r| r.year == row.year)
+                .map(|r| r.trips)
+                .sum::<f64>();
+            assert!((trips * 1e6 - bookings).abs() < 1e-5);
+        }
+    }
+    // A supplier cannot claim the same import substitution twice.
+    let line = b
+        .lines
+        .iter_mut()
+        .find(|r| r.processor_saving_bn > 0.)
+        .unwrap();
+    line.processor_saving_bn += 1.;
+    b.trade.clear();
+    assert!(crate::trade::post(&c.inputs, &c.grid.economy, &mut b).is_err());
+}
+
+#[test]
 fn product_collections_reuse_the_sold_quantity_and_the_commissioning_queue() {
     let (_, mut b) = country().replay(REFERENCE).unwrap();
     assert_eq!(b.trade.len(), 25 * 72);

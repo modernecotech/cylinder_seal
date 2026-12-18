@@ -500,6 +500,7 @@ pub fn adjust_lines(b: &mut Ledger, d: &Inputs, result: &ResultOfProcessing) {
     let start = b.lines.len() - d.lines.len();
     for (i, amount) in result.line_saving.iter().enumerate() {
         let line = &mut b.lines[start + d.materials.routes[d.materials.facilities[i]].product];
+        line.processor_saving_bn += amount;
         line.imported_inputs_bn -= amount;
         line.net_fx_bn += amount;
     }

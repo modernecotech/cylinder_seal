@@ -20,7 +20,21 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 
 The national check compares twelve measures in each year of all 32 configurations. **3,096 of 9,216 values agree**. All 768 annual values for 2027 and 2028 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. The first annual differences in 2029 are fractions of a dinar. From 2030 the economic differences are much larger. Treat the table above as a diagnostic.
 
-The reference contains 51 ledgers. Three match in full. These are the shared-host task quotes, personal FX records with an empty private register, and the empty unpaid-claims ledger. Another 40 have the expected shape and differing values. The other 8 have missing records or fields. The release check requires a complete match. The generated `target/national-check.md` reports the first differing year and how many complete years agree for each ledger. The check compares 1,147 ledger-years against 51 tables. A difference can come from a missing flow, a change in timing or an added proposal. Matching the number of records alone does not reconcile cash or physical deliveries.
+The reference contains 51 ledgers. Three match in full. These are the shared-host task quotes, personal FX records with an empty private register, and the empty unpaid-claims ledger. Another 41 have the expected shape and differing values. The other 7 have missing records or fields. The release check requires a complete match. The generated `target/national-check.md` reports the first differing year and how many complete years agree for each ledger. The check compares 1,147 ledger-years against 51 tables. A difference can come from a missing flow, a change in timing or an added proposal. Matching the number of records alone does not reconcile cash or physical deliveries.
+
+### Which accounts still need work?
+
+| Reference ledger | Study records | Rust records | Missing fields | What remains |
+|---|---:|---:|---:|---|
+| `national` | 25 | 24 | 295 | Add the opening balance sheet for 2026 and reconcile annual flows with the detailed accounts. |
+| `programme_annual` | 24 | 24 | 129 | Complete annual service, finance and production measures. |
+| `programme_monthly` | 288 | 288 | 344 | Reconcile settlement details across the full 24 years. |
+| `programme_transactions` | 25,391 | 16,323 | 0 | Trace each instruction to its payer and payee. The study includes zero-value instructions and uses different posting labels. |
+| `programme_processor_invoices` | 792 | 840 | 0 | Identify the extra substitutions by commodity, month and buyer. |
+| `programme_grid_runoff` | 0 | absent | 0 | Carry each outstanding grid loan through its final instalment after 2050. |
+| `programme_input_orders` | 0 | absent | 0 | Dispatch unfilled household input orders to eligible processors and allocate delivery by area. |
+
+The last two policies have no entries in the reference plan. An empty result in that plan gives no assurance that a different policy can calculate these accounts.
 
 ### What the opening year establishes
 
@@ -122,6 +136,10 @@ The general export calculation starts from each catalogue product’s overseas b
 The delivered-cost calculation combines the Iraqi offer, purchased components, freight, energy reliability, water stress, prior local sourcing and the competing price. Repricing at the commissioning year determines whether the model will invest. The study’s competition policy rejects expansion above the rival price while allowing existing capacity to compete for orders. The 2029 run funds $330.01m of logistics capacity. Proposed visitor infrastructure faces the same test against the single tourism budget. None of these scenarios supplies evidence of an actual buyer.
 
 Read `trade` alongside `production` and `buyer_orders`. The 2026 opening rows cover the proposed lines. Existing commodity and legacy export flows settle separately in the national foreign account. Each subsequent year rebuilds commissioned capacity from paid plant orders, depreciation and delivery dates. The product book assigns each route to one parent. It checks receipts, investment and net FX against the corresponding gateway account after accepted processor substitutions. Overseas fees and imported inputs reduce FX retained. Domestic payroll, maintenance, levy and owner provisions affect the producer margin separately.
+
+The 1,800 product-year records include all 71 fields of the reference trade account. Their definitions and results still need comparison. The Rust calculation shows which incoming freight or earlier venture a new product depends on. `work_coverage` measures the skilled share of booked production. Space and route limits, missing skills and network shortfalls are recorded separately. The model checks `input_permission` by reconciling paid foreign inputs, Iraqi content and net processing savings on dispatched orders. A mismatch fails the audit. This check cannot demonstrate that a supplier secured financing before dispatch. The reference tests permission earlier.
+
+Read `net_fx_per_capital` as a marginal bid estimate. It assumes a full operating year of new customers and deducts the imported inputs, distribution, acquisition and applicable renewal cost. Paid invoices and their actual costs determine realised foreign earnings. The model attributes the common share of operating equipment to residents separately from any dividend.
 
 Negotiated orders contribute their actual model prices and quantities. The remaining collected amount uses the product price where one exists. A missing unit price or a mix of route prices leaves aggregate physical units unknown. Differences remain in procurement restrictions, portfolio allocation, attribution to local capabilities and buyer qualification. This book cannot verify future sales.
 

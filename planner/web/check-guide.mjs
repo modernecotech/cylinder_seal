@@ -38,6 +38,25 @@ check('| Months with wider gaps in provision | '+gaps+' | '+book.score.wider+' |
 check(whole(report.matches)+' of '+whole(report.records)+' values agree')
 check('Another '+report.differentValues.length+' have the expected shape and differing values')
 check('The other '+report.missingOrIncomplete.length+' have missing records or fields')
+// Public migration status stays tied to the live record and field checks.
+for (const name of report.missingOrIncomplete) {
+    const {expected,available,missingFields}=report.coverage[name]
+    check('| `'+name+'` | '+whole(expected)+' | '+(available===null?'absent':whole(available))
+        +' | '+whole(missingFields.length)+' |')
+}
+const inventory=JSON.parse(await readFile(new URL('../tests/reference/tables.json',import.meta.url),'utf8'))
+assert.deepEqual(report.coverage.trade.missingFields,[])
+check(whole(book.trade.length)+' product-year records include all '+inventory.trade.fields.length+' fields')
+const openingImport=book.monthly.find(r=>r.year===2030 && r.month===1)
+check('January 2030 imports agree at $'+openingImport.imports_m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'m')
+const firstImportGap=report.monthly.imports_m.firstDifference
+if (firstImportGap) {
+    const firstChange=Date.UTC(firstImportGap.year,firstImportGap.month-1)
+    assert(firstChange>Date.UTC(openingImport.year,openingImport.month-1),'January imports differ')
+    const month=new Date(firstChange).toLocaleString('en-US',{month:'long',timeZone:'UTC'})
+    check('In '+month+' it pays $'+Math.abs(firstImportGap.change).toFixed(2)+'m '
+        +(firstImportGap.change<0?'less':'more')+' for imports')
+}
 check(Object.keys(report.available).length+' replay ledgers')
 const nMonthly=Object.keys(report.monthly).length
 check(nMonthly+' comparable fields')
