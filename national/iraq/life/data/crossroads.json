@@ -1,0 +1,16 @@
+{
+  "basis": "Proposed bids in 2024 USD per laden movement. Distinct shipper books, neither contracts nor measured traffic. No cargo value is an Iraqi receipt.",
+  "service": {
+    "existing_operators": 250, "road_slots": 120000,
+    "fee": 1250, "foreign_cost": 245, "capital_per_annual_load": 3600,
+    "on_time": 0.94, "border_hours": 8, "late_hours": 36, "growth": 0.035,
+    "lanes": [
+      {"book":"Gulf produce", "via":"Türkiye – Ibrahim Khalil – Baghdad – Safwan – Kuwait", "mode":"road", "opens":2027, "loads":110000, "tonnes":18, "other_cost":580, "hours":72, "hour_value":9, "alternative":3250},
+      {"book":"European machinery", "via":"Central Europe – Türkiye – Iraq – Gulf", "mode":"road", "opens":2028, "loads":165000, "tonnes":16, "other_cost":1750, "hours":132, "hour_value":8, "alternative":4900},
+      {"book":"South Asian parts", "via":"India – Umm Qasr – Mosul – Türkiye – Europe", "mode":"rail", "opens":2030, "loads":280000, "tonnes":20, "other_cost":1890, "hours":248, "hour_value":6, "alternative":5600},
+      {"book":"East Asian electronics", "via":"East Asia – Umm Qasr – Baghdad – Levant", "mode":"road", "opens":2029, "loads":150000, "tonnes":12, "other_cost":2410, "hours":384, "hour_value":12, "alternative":9750},
+      {"book":"North African food", "via":"Egypt – Nuweiba – Aqaba – Trebil – Iraq – Gulf", "mode":"road", "opens":2029, "loads":78000, "tonnes":18, "other_cost":950, "hours":104, "hour_value":10, "alternative":3880},
+      {"book":"East African ingredients", "via":"Mombasa – Gulf feeder – Umm Qasr – Türkiye", "mode":"rail", "opens":2031, "loads":66000, "tonnes":19, "other_cost":1600, "hours":288, "hour_value":5, "alternative":4780}
+    ]
+  }
+}

@@ -17,6 +17,7 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 | --- | --- |
 | Does daily life improve? | [Ten everyday needs](#everyday-life-in-iraq) · [Low-cost first steps](national/EVERYDAY.md#where-to-start) · [Happiness and access](national/EVERYDAY.md#how-to-measure-prosperity) |
 | What can services and tourism add? | [Nine visitor routes](national/EVERYDAY.md#services-and-tourism) · [Service exports](SECTOR_GUIDE.md#services-iraq-could-sell-abroad) · [First contracts](SECTOR_GUIDE.md#what-public-services-would-deliver) |
+| Can Iraq connect Europe, Asia and Africa? | [Trade routes, desert development and human development](national/CROSSROADS.md) · [National comparisons](docs/data/iraq-crossroads-cases.csv) |
 | How would this work in Iraq? | [The proposal](#from-iraqi-production-to-open-trade) · [Government policy today](#how-cylinder-seal-differs-from-iraqs-current-approach) |
 | What could a family count on? | [Time and income](#who-gets-the-next-hour) · [Protection during automation](#paying-for-the-managed-handover) · [Homes, water and care](#can-every-household-actually-use-the-essentials) |
 | What happens as productivity grows? | [Work and growth](#growth-and-the-choice-to-work) · [Human development](#iraqi-ai-robotics-and-human-development) · [New industries](#how-one-iraqi-industry-can-finance-another) |
@@ -80,6 +81,14 @@ These national figures track supply. One person can book many journeys and anoth
 ![Domestic orders create digital IQD at delivery. Collected export earnings and temporary foreign credit pay for imports. New capacity serves both markets.](docs/diagrams/iraq-accounts.svg)
 
 **What changes under open trade?** The plan connects farmers, factories, transport operators, universities and creative businesses through infrastructure and specialist training. It reserves the common domestic order before optional spending. Households can use ordinary wallet balances to buy imports at zero duty in this experiment. Local firms compete on delivered price, availability and repair service.
+
+<!-- begin crossroads -->
+
+**Give shippers a reason to choose Iraq.** Offer one booking across road, rail and sea, a published price and a delivery guarantee. Six proposed routes connect European, Asian and African suppliers with Iraqi operators. Their modelled 2050 net foreign earnings rise from **$138m to $520m** when clearance falls from 48 to eight hours and punctuality rises from 65% to 94%. Iraq earns the service fee. The goods belong to the customer.
+
+**Give host communities a choice.** Six proposed desert areas combine solar servicing, workshops, cold stores, water-efficient farming, habitat recovery, practical science and outdoor performances. Participation is voluntary. An early school and clinic programme matters more for the modelled Human Development Index than freight growth alone. [Explore the 24 countrywide comparisons, costs and trade-offs](national/CROSSROADS.md). These bids are hypothetical.
+
+<!-- end crossroads -->
 
 ### Open Iraq results
 

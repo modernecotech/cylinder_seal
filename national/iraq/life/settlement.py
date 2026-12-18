@@ -68,6 +68,7 @@ class Policy:
     forward_tools: bool = False
     production_trials: dict | None = None
     gateway: dict | None = None
+    freight: dict | None = None
     handover: dict | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
@@ -170,6 +171,13 @@ class Policy:
             require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
         require(type(self.protect_quantities) is bool and (not self.protect_quantities or
                 (self.basket_first and self.monthly_iqd is None)), "quantity protection requires basket orders")
+        if self.freight is not None:
+            from .crossroads import LINE, validate as validate_freight
+            require(self.gateway and self.documented_orders is None and self.demand_led,
+                    "freight bids require the scenario gateway")
+            validate_freight(self.freight)
+            require(all(b["product"] != LINE for b in (self.international or {}).get("buyers", [])),
+                    "duplicate logistics offer")
         if self.gateway is not None:
             from .gateway import validate as validate_gateway
             require(self.machine_tools and self.protect_quantities, "gateway needs machines and protected quantities")

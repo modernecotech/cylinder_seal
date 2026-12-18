@@ -138,24 +138,26 @@ def capabilities(lines, works, network_intensity=1):
         if key in plan:
             raise ValueError("Repeated production line")
         industry = INDUSTRIES[line["industry"]]
-        link = (line["year"], industry["network"])
-        units = float(industry["units_per_bn"]) * network_intensity
+        link = (line["year"], line.get("network", industry["network"]))
+        units = line.get("units_per_bn", float(industry["units_per_bn"]) * network_intensity)
         encumbered[link] += line["network_units"]
         # Protect booked network slots lost later to payment or input problems.
-        encumbered[link] += line["other_gap_bn"] * units
+        protected = max(0, line.get("reserved_bn", 0) - line["delivered_bn"])
+        encumbered[link] += max(0, line["other_gap_bn"] - protected) * units
         spare = max(0, line["available_bn"] - line["requested_bn"])
         rate = line["specialists_per_bn"]
         staffed = (
             min(spare, max(0, line["qualified"] - line["requested_bn"] * rate) / rate) if rate else spare
         )
-        bids[link] += staffed * units
-        plan[key] = (line, link, units, spare, staffed)
+        held = min(staffed, max(0, line.get("reserved_bn", 0)-line["requested_bn"]))
+        bids[link] += (staffed-held) * units
+        plan[key] = (line, link, units, spare, staffed, held)
     output = []
-    for (year, product), (line, link, units, spare, staffed) in plan.items():
+    for (year, product), (line, link, units, spare, staffed, held) in plan.items():
         room = max(0, network[link] - encumbered[link])
         if encumbered[link] > network[link] + 1e-5:
             raise ValueError("Industry network overcommitted")
-        matched = staffed * min(1, room / bids[link]) if bids[link] else staffed
+        matched = held + (staffed-held) * min(1, room / bids[link]) if bids[link] else staffed
         output.append(
             dict(
                 year=year,
@@ -171,7 +173,7 @@ def capabilities(lines, works, network_intensity=1):
                 unused_line_bn=spare,
                 staffed_room_bn=staffed,
                 shared_room_bn=matched,
-                shared_network_units=matched * units,
+                shared_network_units=(matched-held) * units,
                 skills_gap_bn=line["skills_gap_bn"],
                 network_gap_bn=line["network_gap_bn"],
                 other_gap_bn=line["other_gap_bn"],

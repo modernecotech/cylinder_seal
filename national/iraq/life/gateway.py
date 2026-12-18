@@ -6,6 +6,7 @@ from math import fsum, isclose
 
 from .catalogue import DATA, WORKS, check
 from .markets import wallet_choice
+from .crossroads import Freight, LINE
 from .resources import INDEX
 
 
@@ -135,6 +136,10 @@ def validate(rule, wallet):
 class Gateway:
     def __init__(self, book, trade, places):
         self.rule = book.policy.gateway
+        self.freight = None
+        if book.policy.freight:
+            self.freight = Freight(book.policy.freight)
+            trade.products[LINE] = self.freight.product(trade.products[LINE])
         self.branches = BRANCHES | self.rule["additional_products"]
         self.rail_committed = 0
         self.rehab = {}
@@ -144,6 +149,8 @@ class Gateway:
         if any(row["resource_to_test"] not in INDEX for row in ROUTES.values()):
             raise ValueError("Unlisted input for gateway product")
         self.qualified = Counter()
+        if self.freight:
+            self.qualified[LINE] = self.freight.rule["existing_operators"]
         self.training = Counter()
         self.lines = []
         self.skills = []
@@ -170,6 +177,8 @@ class Gateway:
         # Remove its new-build equivalents before counting any upgraded track.
         mature = [v for due, v in self.rehab.items() if due <= t]
         self.reopened = IREM_KM if fsum(v[0] for v in mature) >= IREM_BN - 1e-9 else 0
+        if self.freight:
+            self.freight.rail = bool(self.reopened)
         self.available["rail"] = max(
             0,
             self.available["rail"]
@@ -200,11 +209,14 @@ class Gateway:
             if year == 2026 + t + 1:
                 reserved = fsum(v for signed, *_, v in lots if signed < year - 1)
                 self.training_target[product] = max(self.opening[product], reserved)
+        if self.freight:
+            # Keep specialist and feeder-road requirements per load invariant to the fee.
+            self.load_factor = self.freight.reference_fee / self.freight.rule["fee"]
         self.short = {}
         gaps = Counter()
         mentors = Counter()
         for k, name in self.branches.items():
-            self.short[k] = max(0, self.training_target[k] * self.need_per_bn[name] - self.qualified[k])
+            self.short[k] = max(0, self.training_target[k] * self.staff_rate(k) - self.qualified[k])
             gaps[name] += self.short[k]
             mentors[name] += self.qualified[k]
         seats = self.available["campuses"] * self.rule["places_per_campus"]
@@ -228,30 +240,43 @@ class Gateway:
         row.update(specialist_bid_m=bid, specialist_paid_m=fee)
         return fee
 
+    def staff_rate(self, product):
+        scale = self.load_factor if self.freight and product == LINE else 1
+        return self.need_per_bn[self.branches[product]] * scale
+
+    def connection(self, product, amount):
+        branch = self.branches[product]
+        if self.freight and product == LINE:
+            # Already contracted feeder access is exclusive to this operator.
+            return "roads", self.freight.road_need(amount), self.units[branch]*self.load_factor
+        return INDUSTRIES[branch]["network"], amount, self.units[branch]
+
     def dispatch(self, orders):
         """Keep credentials product-specific and share network units across industries."""
         staffed = {}
         link = Counter()
         for k, amount in orders.items():
-            name = self.branches[k]
             staffed[k] = (
-                min(amount, self.qualified[k] / self.need_per_bn[name])
-                if self.need_per_bn[name]
+                min(amount, self.qualified[k] / self.staff_rate(k))
+                if self.staff_rate(k)
                 else amount
             )
-            link[INDUSTRIES[name]["network"]] += staffed[k] * self.units[name]
+            network, extra, intensity = self.connection(k, staffed[k])
+            link[network] += extra * intensity
         self.gaps = {}
         for k, amount in staffed.items():
-            network = INDUSTRIES[self.branches[k]]["network"]
-            served = (
-                amount * min(1, self.available[network] / link[network]) if link[network] else amount
-            )
+            network, extra, _ = self.connection(k, amount)
+            share = min(1, self.available[network] / link[network]) if link[network] else 1
+            served = (amount-extra) + extra*share
             self.gaps[k] = (orders[k], orders[k] - amount, amount - served)
             orders[k] = served
 
     def plan(self, t, trade, places, y, assets, flows):
         """Use installed and paid pipeline only. More connections compete for next year's budget."""
+        if self.freight:
+            self.freight.close(y["year"], flows[LINE])
         capacity = Counter()
+        links = Counter()
         pipeline = Counter()
         for (product, due), amount in trade.queue.items():
             if due > t:
@@ -259,13 +284,21 @@ class Gateway:
         for k, v in flows.items():
             industry = self.branches[k]
             future = trade.level[k] + pipeline[k]
-            capacity[industry] += future
+            if self.freight and k == LINE:
+                road, extra, intensity = self.connection(k, future)
+                links[road] += extra*intensity
+            else:
+                capacity[industry] += future
             asked, skills, access = self.gaps[k]
             delivered = v["delivered_bn"]
             if delivered > asked - skills - access + 1e-7 or not isclose(
                 v["sold_bn"] - v["inputs_bn"] - v["fees_bn"], v["net_bn"], abs_tol=1e-7
             ):
                 raise ValueError("Unbacked branch sale")
+            link, shared, rate = self.connection(k, delivered)
+            routing = {}
+            if self.freight and k == LINE:
+                routing = dict(network=link, units_per_bn=rate, reserved_bn=self.freight.reserved_bn)
             self.lines.append(
                 dict(
                     year=y["year"],
@@ -286,9 +319,10 @@ class Gateway:
                     imported_inputs_bn=v["inputs_bn"],
                     selling_bn=v["fees_bn"],
                     net_fx_bn=v["net_bn"],
-                    specialists_per_bn=self.need_per_bn[industry],
-                    specialists_used=delivered * self.need_per_bn[industry],
-                    network_units=delivered * self.units[industry],
+                    specialists_per_bn=self.staff_rate(k),
+                    specialists_used=delivered * self.staff_rate(k),
+                    network_units=shared*rate,
+                    **routing,
                 )
             )
         self.needed = Counter()
@@ -303,12 +337,13 @@ class Gateway:
         y.update(rail_upgrade_bn=rehab, rail_reopened_km=self.reopened)
         for name, r in INDUSTRIES.items():
             self.needed[r["network"]] += capacity[name] * self.units[name]
+        self.needed.update(links)
         fill = self.places / self.demand if self.demand else 0
         funded = self.paid / self.invoice if self.invoice else 0
         self.training = Counter()
         for k, name in self.branches.items():
             start = self.guided[k] * fill * funded
-            required = self.training_target[k] * self.need_per_bn[name]
+            required = self.training_target[k] * self.staff_rate(k)
             self.training[k] = start * self.rule["completion"]
             task = INDUSTRIES[name]["task"]
             self.skills.append(

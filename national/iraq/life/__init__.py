@@ -292,6 +292,8 @@ def coupled(
     )
     book.stream.close()
     if book.policy.gateway:
+        if book.gateway.freight:
+            result["freight"] = book.gateway.freight.rows
         result.update(gateway_lines=book.gateway.lines, gateway_skills=book.gateway.skills,
                       gateway_works=book.gateway.works)
     if book.handover:

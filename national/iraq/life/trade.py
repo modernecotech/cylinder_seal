@@ -37,6 +37,8 @@ def eligible(p, s):
 
 def market(p, s, t, lead, previous, support, signal, *, feedback=False, relationships=None, record=None):
     year = 2026 + t
+    if "freight" in s:
+        return s["freight"].market(year, p, support)
     start = max(2029, s["year"] - lead, s.get("discovery", 2027))
     reach = max(0, min(1, (year - start + 1) / (2051 - start)))
     ratio = (
@@ -367,7 +369,7 @@ class Trade:
                 # Current contracts keep their operating costs and collection risk.
                 quote = prospect["relative_cost"] if prospect else None
                 v.update(commissioning_ratio=quote, prospective_bn=asks[k], due_year=2026 + t + lag)
-                for field, amount in s.get("quote", {}).items():
+                for field, amount in ({} if "freight" in s else s.get("quote", {})).items():
                     v["quote_" + field] = amount
                 if self.screen and quote is not None and quote > 1:
                     asks[k] = 0
