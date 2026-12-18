@@ -78,7 +78,11 @@ class LocalFleet:
             order = line["orders_h"] * share
             self.orders[k, year["year"] + self.base[k]["life"]] = order
             line.update(managed_h=self.local[k], managed_order_h=order)
-        labs = year["partnership_local_bn"] * book.policy.prosperity["weights"]["technology"] * t["design_share"]
+        research = year["partnership_local_bn"]
+        if book.policy.attainment and book.policy.attainment["tender"]:
+            year["attainment_bn"] = fsum(m["attainment_m"] for m, _ in book.months)/1000
+            research -= year["attainment_bn"]
+        labs = research * book.policy.prosperity["weights"]["technology"] * t["design_share"]
         year.update(
             qualification_stock_bn=self.design_bn, design_contracts_bn=labs,
             local_module_bn=controlled, local_order_share=share,

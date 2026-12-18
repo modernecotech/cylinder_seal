@@ -14,12 +14,15 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 [Everyday life, services and tourism](EVERYDAY.md) compares how the same commitments might be met differently. It separates ten household priorities, service use, the housing backlog, time, life evaluation and earnings abroad.
 
+**Exceed Norway’s Human Development Index by 2050.** [Track the national goal](HDI.md) alongside the right to essentials from the first month. A country average cannot establish universal access.
+
 ## Choose the calculation
 
 The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.
 
 | Calculation | What it answers | Run from the repository root |
 | --- | --- | --- |
+| [Health and education through 2050](HDI.md) | How many accredited school years, operating facilities and paid services would it take to exceed Norway? | `python3 -B scripts/attainment.py` |
 | [Open Iraq](GATEWAY.md) | How do open trade, local machinery and early grid renewal affect household security? | `python3 -B scripts/gateway.py` |
 | [Trading routes and desert communities](CROSSROADS.md) | What would shippers pay Iraq, where can residents take part and what changes HDI? | `python3 -B scripts/crossroads.py` |
 | [From Iraqi services to new industries](MAKERS.md) | Which offers improve both household purchases and foreign earnings? [Offline comparison](../docs/iraq-makers.html) | `python3 -B scripts/makers.py` |

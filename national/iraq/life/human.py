@@ -5,7 +5,20 @@ from .catalogue import OPEN, WORKS, N, check
 from .local_technology import DATA
 from .services import care_need, contracts
 
-IRAQ, GOALS = DATA["iraq"], DATA["goals"]
+IRAQ, NORWAY = DATA["iraq"], DATA["norway"]
+REFERENCE = DATA["reference_outcomes"]
+# Replay the 2000–25 fraction of Norway's remaining distance to 1 over
+# the next 25 years as a planning stress. The actual 2050 comparison is open.
+LAST_FLOOR = round(NORWAY["hdi"] + .001, 3)
+NORWAY_STRESS = round(1 - (1-NORWAY["hdi"])**2 / (1-NORWAY["hdi_2000"]), 3)
+HDI_GOAL = round(NORWAY_STRESS + .001, 3)
+
+
+def ahead(iraq, norway):
+    """Compare at UNDP publication precision. Absence of evidence is not a pass."""
+    if iraq is None or norway is None:
+        return None
+    return round(check(iraq, "Iraqi HDI", 0, 1), 3) > round(check(norway, "Norwegian HDI", 0, 1), 3)
 SITES = {r["id"]: r["quantity"] for r in WORKS if r["id"] in ("schools", "campuses", "clinics", "beds")}
 
 
@@ -90,13 +103,14 @@ def indicators(y, programme, services, previous, *, effect=1, care_target=None):
         mean_school_years=last("adult_progress") + last("education_two_years_ago") / N,
     )
     def scenario(share):
-        return {k: IRAQ[k] + (GOALS[k] - IRAQ[k]) * min(1, v) * share for k, v in progress.items()}
+        return {k: IRAQ[k] + (REFERENCE[k] - IRAQ[k]) * min(1, v) * share for k, v in progress.items()}
 
     levels = scenario(effect)
     scores = indices(**levels, gni_ppp=income)
-    target_life = IRAQ["life_years"] + (GOALS["life_years"] - IRAQ["life_years"]) * target_progress * effect
+    target_life = IRAQ["life_years"] + (REFERENCE["life_years"] - IRAQ["life_years"]) * target_progress * effect
     target_levels = levels | dict(life_years=target_life)
     target_hdi = indices(**target_levels, gni_ppp=income)["hdi"]
+    conditional = scores.pop("hdi")
     return dict(
         **conditions, target_health_delivery=health_target, target_progress=target_progress,
         life_years_target=target_life, hdi_care_target=target_hdi,
@@ -107,6 +121,6 @@ def indicators(y, programme, services, previous, *, effect=1, care_target=None):
         adult_progress=progress["mean_school_years"], gni_ppp_proxy=income,
         hdi_income_only=indices(**scenario(0), gni_ppp=income)["hdi"],
         hdi_half_response=indices(**scenario(0.5), gni_ppp=income)["hdi"],
-        hdi_conditional=scores.pop("hdi"), **scores, **levels,
-        hdi_goal=GOALS["hdi"],
+        hdi_conditional=conditional, **scores, **levels,
+        hdi_goal=HDI_GOAL, hdi_gap=max(0, HDI_GOAL - conditional),
     )

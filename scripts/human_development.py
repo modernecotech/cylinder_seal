@@ -7,7 +7,7 @@ from math import fsum
 from national_statements import annual_accounts, grid, replace_tables, value
 from render_readme import BLUE, GRID, MUTED, ROOT, RUST, TEAL, Figure, table
 from iraq.life import development_terms, family_terms, replay
-from iraq.life.human import IRAQ, GOALS
+from iraq.life.human import IRAQ, HDI_GOAL
 
 ACTIVE = "Iraqi technology and services"
 BASE = "Earlier family plan"
@@ -102,7 +102,7 @@ def calculate(pair):
 def chart(rows):
     f = Figure(490, "HUMAN DEVELOPMENT    /    IRAQ    /    2027–2050",
                "How much can income growth achieve on its own?",
-               "The horizontal line is an illustrative 0.800 goal. Income alone cannot reach it "
+               "The dashed line is the 2050 planning goal in the improving Norway test. Income alone cannot reach it "
                "with Iraq’s opening health and education indicators. The other lines assume outcomes.")
     f.key(60, 116, "Income alone", RUST, "line")
     f.key(286, 116, "Half social response", BLUE, "line")
@@ -110,9 +110,9 @@ def chart(rows):
     def x(i):
         return 93 + i * 737 / (len(rows)-1)
     def y(score):
-        return 397 - (score - 0.68) * 1450
-    for v in (0.68, 0.72, 0.76, GOALS["hdi"], 0.84):
-        goal = v == GOALS["hdi"]
+        return 397 - (score - 0.68) * 825
+    for v in (0.68, 0.76, 0.84, 0.92, HDI_GOAL):
+        goal = v == HDI_GOAL
         f.line([(x(0), y(v)), (x(23), y(v))], MUTED if goal else GRID, 1.5, "6 5" if goal else "none")
         f.text(76, y(v)+5, f"{v:.3f}", 16, MUTED, 400, "end")
     for i, r in enumerate(rows):
@@ -155,7 +155,7 @@ def main():
         summary.append(dict(
             scenario=name, hdi_conditional=y["hdi_conditional"], hdi_half=y["hdi_half_response"],
             income_only=y["hdi_income_only"], first_year_at_goal=next(
-                (v["year"] for v in rows if v["hdi_conditional"] >= GOALS["hdi"]), None),
+                (v["year"] for v in rows if v["hdi_conditional"] >= HDI_GOAL), None),
             purchases_usd=y["annual_household_use_per_resident_usd"], gdp_bn=y["annual_real_gdp_bn"],
             exports_bn=y["exports_bn"], paid_fte_m=y["paid_fte"]/1e6,
             care_pct=y["care_delivery"] * 100, learning_pct=y["learning_delivery"] * 100,

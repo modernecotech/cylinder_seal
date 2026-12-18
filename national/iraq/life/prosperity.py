@@ -73,6 +73,14 @@ def commission(t, r, pay, *, cash, fx, bills, idle, capacity, permitted, flexibl
     # international teams. Use idle plant first, then flexible installation.
     space = max(0, capacity) * t["capacity_share"]
     domestic = min(space, max(0, cash), flexible * (1 - kit) * t["local_share"])
+    # Top up the ordinary programme only against quoted health and study
+    # places. Use idle supply first, then uncommitted investment.
+    extra = 0
+    if "attainment_bid_m" in r:
+        room = min(space, max(0, cash), max(0, idle) + flexible*(1-kit))
+        extra = min(r["attainment_bid_m"], max(0, room-domestic))
+        r["attainment_m"] = extra
+        domestic += extra
     displaced = max(0, domestic - max(0, idle)) / (1 - kit)
     # Only months with paid foreign work build up delivery experience.
     ramp = min(1, (experience + 1) / t["ramp_months"])
@@ -101,5 +109,5 @@ def commission(t, r, pay, *, cash, fx, bills, idle, capacity, permitted, flexibl
         partnership_open=int(permitted),
     )
     for name, weight in t["weights"].items():
-        r[name + "_m"] = weight * budget
+        r[name + "_m"] = weight * (budget-extra) + (extra if name == "science" else 0)
     return local, foreign, displaced

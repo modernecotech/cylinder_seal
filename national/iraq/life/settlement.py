@@ -70,6 +70,7 @@ class Policy:
     gateway: dict | None = None
     freight: dict | None = None
     makers: dict | None = None
+    attainment: dict | None = None
     handover: dict | None = None
     open_wallet: dict | None = None
     import_fallback: float = 0.0
@@ -172,6 +173,12 @@ class Policy:
             require(self.local_technology and self.routine_tools, "technology path needs the national fleet and service tools")
         require(type(self.protect_quantities) is bool and (not self.protect_quantities or
                 (self.basket_first and self.monthly_iqd is None)), "quantity protection requires basket orders")
+        if self.attainment is not None:
+            from .attainment import validate as validate_attainment
+            require(self.gateway and self.prosperity and self.local_technology and self.service_plan
+                    and "care" in (self.provision or ()),
+                    "national attainment needs public contracts and physical provision")
+            validate_attainment(self.attainment)
         if self.makers is not None:
             require(self.freight and self.service_plan and self.local_technology,
                     "commercial introductions need freight and service accounts")
@@ -1773,6 +1780,9 @@ class Settlement:
         if rule.prosperity:
             # Use opening savings only. No expected savings on optional
             # import substitution or future customer receipts finance this work.
+            if rule.attainment and rule.attainment["tender"]:
+                from .attainment import tender
+                r["attainment_bid_m"] = tender(self.case["year"], self.people, self.gateway.available, rule.attainment)
             local_work, partner_fx, reassigned = prosperity.commission(
                 rule.prosperity,
                 r,

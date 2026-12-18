@@ -11,6 +11,14 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
+<!-- begin attainment -->
+
+**Iraq should exceed Norway’s Human Development Index by 2050.** [UNDP’s 2025 figures](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf) put Iraq at 0.696 and Norway at 0.973. Allowing for further progress in Norway gives a planning test of **0.992**. The actual comparison will require both countries’ 2050 results.
+
+[The national health and education plan](national/HDI.md) tests what it would take. The existing workshop and culture case reaches 0.852. An ambitious expansion reaches **0.995** if life expectancy reaches 84.0 years and 21.0 million adults complete a recognised year of study in 2050. Half the assumed provider availability yields 0.929. This assumes 55% annual participation among adults aged 25+, 95% completion and substantial health gains. The higher score still leaves 129 months with gaps in wider provision over the transition. Families need both a high national standard and access to essentials from day one.
+
+<!-- end attainment -->
+
 ## Reading guide
 
 | Question | Where to look |

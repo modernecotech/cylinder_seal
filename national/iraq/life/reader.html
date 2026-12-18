@@ -431,13 +431,14 @@
       $("humanProgress").hidden=y.hdi_conditional==null;
       if(y.hdi_conditional!=null){
         make("humanProgress", '<h2>Iraqi technology and human development</h2>'+
-          '<p class="sub">UNDP reports 0.696 for Iraq in 2025. This scenario tests how much could change if operating facilities and delivered care and learning translate into human outcomes. The assumed response is unverified. Plan 054 raises equipment tenders over eight years and offers up to 60% of the service budget for care. Compare the earlier Iraqi technology plan with full tenders from year one to isolate timing.</p>'+
+          '<p class="sub">UNDP reports 0.696 for Iraq and 0.973 for Norway in 2025. Iraq aims to exceed Norway in 2050. The planning test allows for further progress in Norway, whose future score remains unknown. This scenario tests how much could change if operating facilities and delivered care and learning translate into human outcomes. The assumed response is unverified. Plan 054 raises equipment tenders over eight years and offers up to 60% of the service budget for care. Compare the earlier Iraqi technology plan with full tenders from year one to isolate timing.</p>'+
           list(["HDI sensitivity", "Score"],[
             ["Only the income proxy changes",value(y.hdi_income_only,3)],
             ["Half the assumed social response",value(y.hdi_half_response,3)],
             ["Full assumed response",value(y.hdi_conditional,3)],
             ["Using the full public care target",value(y.hdi_care_target,3)],
-            ["Planning goal",value(y.hdi_goal,3)]])+
+            ["2050 planning test",value(y.hdi_goal,3)],
+            ["Gap to planning test",value(y.hdi_gap,3)]])+
           list(["Social outcomes", "Illustration"],[
             ["Life expectancy at birth",value(y.life_years)+" years"],
             ["Expected / adult mean schooling",value(y.expected_school_years)+" / "+value(y.mean_school_years)+" years"],

@@ -638,8 +638,12 @@ def verify_prosperity(y, months, terms, due=0, experience=0, *, previous=None, r
                 )
             ):
                 raise ValueError("International programme used protected funds")
+        earmarked = float(m.get("attainment_m", 0))
+        if not 0 <= earmarked <= min(domestic, float(m.get("attainment_bid_m", 0))) + 1e-7:
+            raise ValueError("Unfunded education or health orders")
         for key, share in terms["weights"].items():
-            equal("public spending on " + key, n(key + "_m"), share * paid)
+            amount = share*(paid-earmarked) + (earmarked if key == "science" else 0)
+            equal("public spending on " + key, n(key + "_m"), amount)
     for key in (
         "resident_distribution",
         "partnership",
@@ -1517,7 +1521,10 @@ def verify_development(y, programme, months, tasks, services, previous, policy, 
     equal("gross machine invoices", n("machinery_pool_bn"), pool)
     general = n("source_machines_bn") - fsum(float(m.get("dedicated_machines_m", 0)) for m in months) / 1000
     equal("unassigned local machinery", n("integration_orders_bn"), max(0, general))
-    equal("programme qualification", n("design_contracts_bn"), n("partnership_local_bn")
+    earmarked = fsum(float(m.get("attainment_m", 0)) for m in months) / 1000
+    if earmarked:
+        equal("additional health and education contracts", n("attainment_bn"), earmarked)
+    equal("programme qualification", n("design_contracts_bn"), (n("partnership_local_bn")-earmarked)
           * policy["prosperity"]["weights"]["technology"] * local["design_share"])
     skills = 0 if not previous else (
         _number(previous, "qualification_stock_bn") * (1 - local["annual_obsolescence"])

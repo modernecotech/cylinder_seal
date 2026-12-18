@@ -18,7 +18,7 @@ grid_online_mw grid_started_mw grid_completed_mw grid_requested_mw grid_pipeline
 task_service_rate contract_paid_h contract_voluntary_h contract_cost_bn task_grid_gwh utilisation_limit""".split()
 DOMESTIC += """resident_distribution_bn partnership_bn partnership_foreign_bn partnership_local_bn
 environment_bn science_bn technology_bn culture_bn""".split()
-DOMESTIC += """hdi_conditional hdi_income_only hdi_half_response hdi_goal health_index education_index
+DOMESTIC += """hdi_conditional hdi_income_only hdi_half_response hdi_goal hdi_gap health_index education_index
 income_index life_years expected_school_years mean_school_years gni_ppp_proxy
 care_delivery learning_delivery open_schools open_clinics open_beds open_campuses
 managed_share eligible_share ai_capital_bn robotics_capital_bn equipment_iraqi_bn equipment_fx_bn

@@ -129,7 +129,7 @@ footer{padding-top:24px}
 <button data-growth="immediateDevelopment">Immediate rollout</button>
 <button data-growth="slowerDevelopment">Slower automation</button>
 <button data-growth="familyIncome">Earlier family plan</button></div>
-<p class="sub">UNDP reports Iraq’s 2025 HDI at 0.696. The comparison below tests a 0.800 goal. These illustrations depend on simulated service delivery. Plan 054 phases in equipment tenders over eight years and offers up to 60% of the service budget for care. The slower case also changes technical performance and costs.</p>
+<p class="sub">UNDP reports Iraq’s 2025 HDI at 0.696. Norway scored 0.973. The national goal is to exceed Norway in 2050. The planning test allows for further improvement in Norway. Its future score is unknown. Plan 054 phases in equipment tenders over eight years and offers up to 60% of the service budget for care. The slower case also changes technical performance and costs.</p>
 <div id="developmentRows">
 <div class="grid split">
 <div><h3>Health, education and income</h3>
@@ -456,6 +456,8 @@ function drawDevelopment(r){
  $("hdiScore").textContent=fmt(r.hdi_conditional,3);
  $("incomeOnly").textContent=fmt(r.hdi_income_only,3);
  list("humanIndicators",[
+  ["2050 planning test",fmt(r.hdi_goal,3)],
+  ["Gap to planning test",fmt(r.hdi_gap,3)],
   ["With half the assumed gains",fmt(r.hdi_half_response,3)],
   ["Life expectancy at birth",fmt(r.life_years,2)+" years"],
   ["Expected schooling",fmt(r.expected_school_years,2)+" years"],

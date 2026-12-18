@@ -65,23 +65,23 @@ Over 2027–2050 equipment costs $104.14bn, including $20.71bn of AI and softwar
 
 Iraq’s reported 2025 HDI is **0.696**. The inequality-adjusted value is **0.535**. The [UNDP statistical table](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf#page=3) gives rounded national results. The [UNDP time series](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv) supplies the unrounded components and inequality adjustment. These observations are carried into the 2026 opening. The four household groups lack the outcome distributions needed to project the inequality-adjusted index.
 
-![Three conditional HDI paths against a proposed goal of 0.800](diagrams/iraq-human-development.svg)
+![Three conditional HDI paths against the improving Norway stress test](diagrams/iraq-human-development.svg)
 
-| Measure | Iraq, 2025 | Planning aim | 2050 with the assumed response |
+| Measure | Iraq, 2025 | Earlier response assumptions | 2050 with that response |
 | --- | ---: | ---: | ---: |
 | Life expectancy at birth, years | 72.53 | 80 | 75.28 |
 | Expected years of schooling | 12.64 | 16 | 13.87 |
 | Mean schooling for adults, years | 6.84 | 11 | 8.15 |
 | GNI per person, 2021 PPP dollars | 11,669 | Track real income | 257,850 proxy |
-| HDI | 0.696 | 0.800 | 0.824 |
+| HDI | 0.696 | 0.992 planning test | 0.824 |
 
-The [index calculation](../national/iraq/life/human.py) follows [UNDP Technical Note 1](https://hdr.undp.org/sites/default/files/2025_HDR/hdr2025_technical_notes.pdf#page=3). Health scales life expectancy between 20 and 85. Education averages expected years divided by 18 and mean years divided by 15. Income uses the natural log of GNI per person between 100 and 75,000 international dollars. Each index is bounded between zero and one. HDI is their geometric mean. The upper income endpoint affects the score only. It never constrains GDP, supply, earnings or issuance.
+The [index calculation](../national/iraq/life/human.py) follows [UNDP Technical Note 1](https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Technical_Notes.pdf#page=3). Health scales life expectancy between 20 and 85. Education averages expected years divided by 18 and mean years divided by 15. Income uses the natural log of GNI per person between 100 and 75,000 international dollars. Each index is bounded between zero and one. HDI is their geometric mean. The upper income endpoint affects the score only. It never constrains GDP, supply, earnings or issuance.
 
-**The response to public services is a scenario assumption.** Each year earns up to one twenty-fourth of the distance from opening outcomes to the proposed goals. Health progress depends on the lower completion share of 10,500 clinics and 175,000 beds. Education uses the lower share of 20,000 schools and 520 campuses. Each is multiplied by the lowest of delivered care or learning, water fulfilment, service funding and coverage of living costs without earnings. Delivery combines different units using their original contact hours. Health and expected schooling respond one year later, adult schooling three years later. Missed delivery slows improvement. The calculation does not model deterioration or feed life expectancy back into the population path.
+**The response to public services is a scenario assumption.** Each year earns up to one twenty-fourth of the distance from opening outcomes to the earlier response assumptions. Health progress depends on the lower completion share of 10,500 clinics and 175,000 beds. Education uses the lower share of 20,000 schools and 520 campuses. Each is multiplied by the lowest of delivered care or learning, water fulfilment, service funding and coverage of living costs without earnings. Delivery combines different units using their original contact hours. Health and expected schooling respond one year later, adult schooling three years later. Missed delivery slows improvement. The calculation does not model deterioration or feed life expectancy back into the population path.
 
 The income proxy scales opening GNI per person by growth in real output per resident after subtracting recorded foreign returns and bridge interest and adding income on Iraqi holdings abroad. It holds the other GNI and PPP relationships fixed. The large result reflects simulated compound GDP growth of about 15.2% annually from 2026 to 2050. This conversion needs independent national accounts evidence. Household purchases and the universal payment are measured separately.
 
-**Three readings of the same economy** give 0.776 in 2050 if health and schooling stay fixed, 0.800 with half the assumed gains, and 0.824 with the full response. The full case first reaches the goal in 2044 and the half case in 2050, using unrounded scores. The slower automation comparison changes adoption, costs, technical potential and reliability. It scores 0.825 with only $22,563 of purchases per resident. Its care delivery reaches 66.5%, versus 64.8% in the featured case. The income index has saturated in both. Such small differences do not establish which rollout is best.
+**Three readings of the same economy** give 0.776 in 2050 if health and schooling stay fixed, 0.800 with half the assumed gains, and 0.824 with the full response. Both fall short of the [national 2050 goal of exceeding Norway](../national/HDI.md). The old 0.800 milestone is insufficient. The slower automation comparison changes adoption, costs, technical potential and reliability. It scores 0.825 with only $22,563 of purchases per resident. Its care delivery reaches 66.5%, versus 64.8% in the featured case. The income index has saturated in both. Such small differences do not establish which rollout is best.
 
 ## What is still missing for families?
 

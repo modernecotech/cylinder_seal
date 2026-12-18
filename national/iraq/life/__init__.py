@@ -443,6 +443,13 @@ def coupled(
             verify_development(y, result["annual"][i], result["monthly"][12*i:12*(i+1)],
                                tasks, services, previous, terms, vintages)
             previous, prior_tasks = y, tasks
+        if book.policy.attainment is not None:
+            from .attainment import account
+            national = [y for y, *_ in book.years[1:]]
+            result["attainment"] = account(national, result["monthly"], book.policy.attainment,
+                                           book.policy.prosperity["weights"]["science"], book.data.fx)
+            for y, line in zip(national, result["attainment"], strict=True):
+                y.update(hdi_programme=line["hdi"], hdi_programme_gap=line["gap"])
         if book.production.progress:
             from .technology_progress import verify
 
