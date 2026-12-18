@@ -1847,3 +1847,40 @@ fn machine_supplier_vintages_require_local_tools_power_water_and_single_payment(
         b.years[23].dedicated_fx_bn
     );
 }
+
+#[test]
+fn all_resident_statements_reconcile_without_imputing_personal_fx() {
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.statements.len(), 1152);
+    assert_eq!(b.households.len(), 96);
+    assert_eq!(b.programme_regions.len(), 432);
+    assert!((b.programme_regions[7].city_cash_m - 52.14134596887803).abs() < 1e-8);
+    assert!((b.statements[4].tracked_spent_iqd - 2566.7645426538866).abs() < 1e-6);
+    for (i, rows) in b.statements.as_chunks::<4>().0.iter().enumerate() {
+        let total = |f: fn(&crate::wallets::Statement) -> f64| {
+            rows.iter().map(|r| r.people * f(r)).sum::<f64>() / 1e6 / b.months[i].rate
+        };
+        let m = &b.months[i];
+        assert!((total(|r| r.current_issue_iqd) - m.current_issue_m).abs() < 1e-6);
+        assert!((total(|r| r.tracked_saved_iqd) - m.tracked_saved_m).abs() < 1e-6);
+        assert!((total(|r| r.closing_iqd) - m.savings_m).abs() < 1e-6);
+        for r in rows {
+            assert!(r.tracked_saved_iqd <= r.closing_iqd + 1e-5);
+            assert!(
+                (r.opening_iqd + r.other_income_iqd + r.issued_iqd - r.spent_iqd - r.closing_iqd)
+                    .abs()
+                    < 1e-4
+            );
+        }
+    }
+    let (_, fx) = edited(|e| {
+        e.resident_fx_sales_bn = 0.01;
+        e.care_supplement_share = 0.;
+    })
+    .replay(REFERENCE)
+    .unwrap();
+    assert_eq!(fx.statements.len(), 3 * 288);
+    assert!(fx.statements.iter().all(|r| r.linked_credit_iqd == 0.));
+    assert!(fx.months.iter().any(|m| m.personal_conversion_m > 0.));
+}

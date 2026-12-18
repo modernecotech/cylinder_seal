@@ -840,6 +840,8 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub households: Vec<crate::wallets::Annual>,
+    pub statements: Vec<crate::wallets::Statement>,
     pub programme_regions: Vec<crate::projects::Region>,
     pub machine_tools: Vec<crate::suppliers::Machine>,
     pub domestic_bids: Vec<crate::suppliers::Bid>,
@@ -981,6 +983,7 @@ impl Country {
         crate::economy::reconcile(self, &book)?;
         crate::treasury::audit(&self.inputs.fiscal, &book)?;
         crate::claims::post(self, &mut book)?;
+        crate::wallets::post(self, &mut book)?;
         self.inputs.services.audit(&book)?;
         self.inputs
             .markets

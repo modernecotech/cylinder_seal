@@ -31,6 +31,7 @@ mod suppliers;
 mod transport;
 mod treasury;
 mod utilities;
+mod wallets;
 mod workload;
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};

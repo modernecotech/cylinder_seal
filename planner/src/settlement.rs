@@ -60,6 +60,9 @@ impl Movement {
 }
 impl Circulation {
     pub fn trace(&self, e: &Economy) -> Movement {
+        self.trace_with_returns(e, None)
+    }
+    pub fn trace_with_returns(&self, e: &Economy, returns: Option<f64>) -> Movement {
         // A tag identifies a share of existing wages. It adds no income.
         let available = (self.opening - self.saved).max(0.);
         let public = available.min(self.treasury_room.max(0.));
@@ -70,6 +73,7 @@ impl Circulation {
         } else {
             0.
         };
+        let spent = returns.unwrap_or(spent).min(held);
         let returned = if self.purchases > 0. {
             spent * (self.local / self.purchases).min(1.)
         } else {

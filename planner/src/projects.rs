@@ -159,7 +159,7 @@ struct Line {
 }
 pub struct Catalogue {
     areas: Vec<Area>,
-    energy_cost: f64,
+    pub energy_cost: f64,
     lines: [Line; N],
     policy: Policy,
     digital: Digital,

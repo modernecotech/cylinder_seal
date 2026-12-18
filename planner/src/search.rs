@@ -196,6 +196,8 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("equipment", data::records(&path.equipment)?),
         ("foreign_account", data::records(&path.foreign)?),
         ("domestic_account", data::records(&path.domestic)?),
+        ("households", data::records(&path.households)?),
+        ("statements", data::records(&path.statements)?),
         ("programme_regions", data::records(&path.programme_regions)?),
         ("machine_tools", data::records(&path.machine_tools)?),
         ("domestic_bids", data::records(&path.domestic_bids)?),

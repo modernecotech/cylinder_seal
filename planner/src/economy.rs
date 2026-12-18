@@ -152,6 +152,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let civil_jobs = (terms.salary * 12. / wage).min(opening_jobs);
     let mut treasury = terms.open();
     let mut savings = terms.savings / 1000.;
+    let mut holdings = crate::wallets::Holdings::new(terms, e);
     let mut tagged = 0.;
     let mut demand_history = crate::settlement::Demand::default();
     let mut gdp = open.gdp;
@@ -1203,7 +1204,21 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 retained: 0.,
                 family: extra_issue * quote,
             };
-            let merchant = movement.trace(e).merchant;
+            let recirculated = holdings.clear(crate::wallets::Month {
+                payroll: wages / 12. + (fiscal.salary_m + fiscal.salary_catchup_m) / 1e3,
+                income: receipts - insurance - other,
+                transition: insurance,
+                tagged: movement.trace(e).wages,
+                order: nominal,
+                spent: debit,
+                draw_rate: if opening_wallet > 0. {
+                    withdrawal / opening_wallet
+                } else {
+                    0.
+                },
+                spend: 1. - e.savings_rate,
+            });
+            let merchant = movement.trace_with_returns(e, Some(recirculated)).merchant;
 
             let deduction = draw
                 + renewal_gap
@@ -1229,7 +1244,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             dividend = distributable * share;
             y.distributable_bn += distributable;
             movement.retained = net - dividend;
-            let movement = movement.trace(e);
+            let movement = movement.trace_with_returns(e, Some(recirculated));
             let change = cash_before_returns - dividend - movement.supplier;
             surplus = opening_producer + change;
             let prior_tagged = tagged;

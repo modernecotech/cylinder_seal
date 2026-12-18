@@ -56,6 +56,8 @@ struct Policy {
 pub struct Terms {
     pub reporting_shares: [f64; 3],
     pub wage_weights: [f64; 4],
+    pub cost_weights: [f64; 4],
+    pub service_weights: [f64; 4],
     pub jobs_m: f64,
     pub participation: f64,
     pub spending_usd: f64,
@@ -134,6 +136,8 @@ impl Terms {
         Ok(Self {
             reporting_shares,
             wage_weights,
+            cost_weights: crate::necessities::LABELS.map(|g| p.reported[g][2]),
+            service_weights: crate::necessities::LABELS.map(|g| p.reported[g][3]),
             participation: a.household.participation,
             jobs_m: (a.census.ages[1] + a.census.ages[2])
                 * a.household.participation
