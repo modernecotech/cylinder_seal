@@ -226,7 +226,8 @@ def statements(months, rate):
                 )
             }
             | dict(
-                issued_nominal_iqd_m=m["issued_m"] * rate,
+                issued_nominal_iqd_m=m.get("total_issue_m", m["issued_m"]) * rate,
+                **({"interim_issue_iqd_m": m["interim_issue_m"] * rate} if "interim_issue_m" in m else {}),
                 **({
                     "current_issue_iqd_m": m["current_issue_m"] * rate,
                     "claim_issue_iqd_m": m["claim_issue_m"] * rate,

@@ -142,6 +142,12 @@ Household purchases through 2049 fall 13.9% against the unchanged evidence case.
 
 <!-- end housing -->
 
+<!-- begin interim-housing -->
+
+**Where would families stay while Iraq builds?** Even with 2.30 million temporary places and earlier repairs, the fixed-price case above needs another **468,999 places** at its peak. [Compare monthly housing needs and digital IQD funding](national/ACCOMMODATION.md). The public register contains no verified placements.
+
+<!-- end interim-housing -->
+
 [![Two charts show the Iraqi share of machinery orders and non-crude receipts under the open trade scenario](docs/images/iraq-gateway.svg)](national/GATEWAY.md)
 
 [**Open Iraq · national development plan**](national/GATEWAY.md) · [All 60 products, suppliers and customer tests](docs/data/iraq-gateway-products.csv) · [Annual capital and FX](docs/data/iraq-gateway-annual.csv) · [Investment sequence](national/GATEWAY.md#how-to-sequence-the-investments)

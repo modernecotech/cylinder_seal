@@ -93,6 +93,7 @@ class Policy:
     provision: tuple = ()
     maintain_housing: bool = True
     housing_plan: dict | None = None
+    interim_housing: dict | None = None
     care_after_opening: bool = False
     care_staffing: dict | None = None
     routine_tools: bool = False
@@ -360,6 +361,9 @@ class Policy:
             require(self.task_profile and "power" in self.provision, "load shifting needs metered power")
         if self.forward_tools:
             require(self.basket_first, "tool planning needs protected orders")
+        if self.interim_housing is not None:
+            require(self.housing_plan and self.issue_mode == "production" and self.basket_first,
+                    "interim accommodation requires paid housing and production-backed settlement")
         if self.housing_plan is not None:
             from .housing import validate as validate_housing
 
@@ -467,6 +471,13 @@ class Settlement:
     def __init__(self, p, policy, proposals, plants, ventures=None):
         self.portfolio = None if ventures is None else Portfolio(ventures)
         self.p, self.policy = p, policy
+        self.accommodation = None
+        if policy.interim_housing is not None:
+            from .accommodation import Accommodation
+
+            self.accommodation = Accommodation(policy.interim_housing)
+            if policy.interim_housing.get("mutual"):
+                require(policy.handover and policy.prosperity, "housing mutual needs senior claims and reserves")
         self.closed_fx = []
         self.fx_targets = [] if policy.continuity_rule else policy.continuity_fx_m
         self.relationships = markets.Relationships(policy.international) if policy.international else None
@@ -950,6 +961,10 @@ class Settlement:
             ) / 1000
             labour = dict(staff_home_gap_bn=home_gap, staff_export_gap_bn=staff_export_gap,
                           staffing_gap_bn=home_gap + staff_export_gap)
+        if self.accommodation:
+            review.update(interim_use_bn=annual("interim_use_m"), interim_issue_bn=annual("interim_issue_m"),
+                          interim_reused_bn=annual("interim_reused_m"), interim_paid_bn=annual("interim_paid_m"),
+                          total_issue_bn=annual("total_issue_m"))
         return dict(
             **labour,
             **(dict(market_fx_bn=market_fx, market_local_bn=annual("market_local_m"))
@@ -2009,6 +2024,10 @@ class Settlement:
                  family_retired_m=redeemed, family_return=rule.family_return,
                  family_retained_m=retained, issue_stock_m=self.issuer.stock,
                  retired_m=r["retired_m"] + redeemed)
+        if self.accommodation:
+            # Additional serviced premises are dedicated to housing. They
+            # cannot supply generic production or back a second family issue.
+            public += self.accommodation.settle(self, month, other, price, pay, r)
         closing_wallet = sum(h["balance_m"] for h in self.residents.groups)
         require(
             abs(closing_wallet - opening_wallet - balances["households"]) < 1e-6,
@@ -2218,6 +2237,11 @@ class Settlement:
             lease_m=fsum(m["lease_m"] for m in records),
             food_rebate_m=fsum(m["food_rebate_m"] for m in records),
         )
+        if self.accommodation:
+            summary.update(interim_issue_m=fsum(m["interim_issue_m"] for m in records),
+                           interim_reused_m=fsum(m["interim_reused_m"] for m in records),
+                           interim_paid_m=fsum(m["interim_paid_m"] for m in records),
+                           total_issue_m=fsum(m["total_issue_m"] for m in records))
         living_test(
             summary,
             records,

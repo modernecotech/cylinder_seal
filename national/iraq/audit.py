@@ -314,7 +314,7 @@ def verify_reservation(m, year, demand, supply, policy, stocked):
 
     due, price = n("guarantee_due_m"), n("retail_price")
     room = max(0, n("domestic_capacity_m") - n("programme_capital_m") + n("machinery_m")
-               - n("public_use_m") + n("salary_m") + n("service_imports_m")
+               - n("public_use_m") + float(m.get("interim_use_m", 0)) + n("salary_m") + n("service_imports_m")
                + float(m.get("source_service_saving_m", 0))
                + float(m.get("partnership_local_m", 0))
                - _number(year, "upkeep_bn") * 1000 / 12 * (1 - n("machinery_share")))
@@ -2051,7 +2051,8 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
         )
         saved += n("tracked_wages_m") - n("tracked_spent_m")
         equal("closing tracked savings", saved, n("tracked_saved_m"))
-        equal("liability holders", stock + created - retired, saved + n("outside_stock_m"))
+        housing_issue = float(m.get("interim_issue_m", 0))
+        equal("liability holders", stock + created + housing_issue - retired, saved + n("outside_stock_m"))
         equal("nominal purchases", n("actual_purchases_m"), n("private_use_m") * price)
         if (
             min(
@@ -2172,7 +2173,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             < -1e-6
         ):
             raise ValueError("Invalid IQD coverage")
-        stock += created - retired
+        stock += created + housing_issue - retired
         equal("closing IQD liability", n("issue_stock_m"), stock)
         equal("funded income", n("guarantee_due_m"), n("guarantee_m") + n("guarantee_gap_m"))
         unpaid += n("guarantee_gap_m") - n("guarantee_catchup_m")
@@ -2197,7 +2198,7 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
             - float(m.get("city_builders_m", 0))
             + n("venture_running_m")
             + n("home_delivered_m")
-            + n("public_use_m")
+            + n("public_use_m") - float(m.get("interim_use_m", 0))
             - n("salary_m")
             - n("service_imports_m")
             + n("investment_m")
@@ -2333,6 +2334,58 @@ def verify_settlement(y, annual, months, fx, payable, unpaid, stock=0.0, saved=0
     )
 
 
+def verify_accommodation(years, months, annual, ledger, rate):
+    """Reconcile each occupied month to a need, receipt, public use and dated repair."""
+    from math import fsum
+
+    from .life.accommodation import mutual_room
+
+    for i, (y, assets, _, uses, *_) in enumerate(years[1:]):
+        span = months[12*i:12*i+12]
+        before = years[i][0]
+        ready = round(assets["repairs"]["ready"])
+        if ledger.documented and ledger.repairs.get(y["year"], 0) > ready:
+            raise ValueError("more distinct repair releases than completions")
+        for month, m in enumerate(span, 1):
+            date = y["year"], month
+            if (m["year"], m["month"]) != date or m["interim_documented"] != ledger.documented:
+                raise ValueError("interim placement calendar or evidence mode")
+            need = round((before if month < 12 else y)["remaining_gap"])
+            if ledger.documented:
+                source = ledger.book.get(date, {})
+                leases, temporary, repairs, iqd = (source.get(k, 0) for k in ("lease", "temporary", "repair", "iqd"))
+            else:
+                quote = ledger.rule
+                repairs = min(need, round(ready * month / 12)) if quote["phased_repairs"] and month < 12 else 0
+                leases = min(need-repairs, quote["places"]) if quote["places"] is not None else need-repairs
+                temporary = 0
+                iqd = leases * quote["rent_iqd"] * m["retail_price"]
+            equal("housing claim", m["interim_gap"], need)
+            equal("leased homes", m["interim_leases"], leases)
+            equal("temporary accommodation", m["temporary_stays"], temporary)
+            equal("early handovers", m["early_repairs"], repairs)
+            equal("unserved households", m["interim_unmet"], need - leases - repairs - temporary)
+            if m["interim_unmet"] < 0 or repairs > ready or (month == 12 and repairs):
+                raise ValueError("overlapping accommodation")
+            equal("occupancy receipts", m["interim_iqd"], iqd)
+            equal("provider IQD", m["interim_paid_m"], iqd / (rate * 1e6))
+            reused = min(m["interim_paid_m"], mutual_room(m)) if ledger.rule.get("mutual") else 0
+            equal("housing mutual", m["interim_reused_m"], reused)
+            equal("interim issue", m["interim_issue_m"], m["interim_paid_m"] - reused)
+            equal("real housing service", m["interim_use_m"] * m["retail_price"], m["interim_paid_m"])
+            equal("combined issuance", m["total_issue_m"], m["issued_m"] + m["interim_issue_m"])
+        for k in ("interim_issue", "interim_paid", "interim_reused", "total_issue", "interim_use"):
+            amount = fsum(m[k + "_m"] for m in span)
+            equal("annual accommodation", y[k + "_bn"], amount / 1000)
+            if k != "interim_use":
+                equal("programme issue", annual[i][k + "_m"], amount)
+        lines = [u for u in uses if u["payer"] == "public" and u["category"] == "Interim accommodation"]
+        if len(lines) != 1:
+            raise ValueError("missing or repeated accommodation service")
+        equal("interim public delivery", lines[0]["use_bn"], y["interim_use_bn"])
+        equal("public purchases", fsum(u["use_bn"] for u in uses if u["payer"] == "public"), y["public_bn"])
+
+
 def verify_housing(years, months, policy, settings, rate):
     """Rebuild housing stock, paid vintages and the reserve from closed national records."""
     from math import fsum
@@ -2455,6 +2508,10 @@ def verify_wallets(result, rate):
         "retire digital IQD": ("central", "IQD issuer", "public_retired_m"),
         "redeem circulating IQD": ("firms", "IQD issuer", "merchant_retired_m"),
     }
+    if "interim_issue_m" in result["monthly"][0]:
+        transfers["interim housing contribution"] = ("firms", "housing service", "interim_reused_m")
+        transfers["interim housing issue"] = ("IQD issuer", "housing service", "interim_issue_m")
+        transfers["occupied housing"] = ("housing service", "firms", "interim_paid_m")
     if "shift_invoice_m" in result["monthly"][0]:
         transfers["off-peak electricity"] = ("firms", "grid operators", "shift_invoice_m")
     if "personal_conversion_m" in result["monthly"][0]:
@@ -2630,7 +2687,8 @@ def verify_wallets(result, rate):
         balances = postings[key]
         equal("retained service receipts", balances["technology providers"],
               m["task_upkeep_m"] - m["task_imports_m"] - m["technology_return_m"])
-        equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"])
+        equal("housing clearing", balances["housing service"], 0)
+        equal("issuer postings", balances["IQD issuer"], m["retired_m"] - m["issued_m"] - m.get("interim_issue_m", 0))
         equal("Treasury postings", balances["central"], 0)
         equal("household postings", balances["households"], m["household_cash_change_m"])
         equal("public programme postings", balances["public programme"], 0)

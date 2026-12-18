@@ -130,6 +130,10 @@ class Places:
                 future += shortage
         return bids
 
+    def closing_stock(self, t, coverage):
+        retired = self.stock * (self.p.retire / 100 + (1 - coverage) * 0.01) if t else 0
+        return self.stock + (self.queue["homes", t] + self.queue["repairs", t] - retired)
+
     def step(self, t, demo, capital, coverage, *, works_share=None, housing_priority=None,
              network=None):
         p = self.p
@@ -138,7 +142,7 @@ class Places:
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
         if self.housing_plan:
             self.targets["repairs"] += retired * self.housing_plan["recovery"]
-        self.stock += self.queue["homes", t] + self.queue["repairs", t] - retired
+        self.stock = self.closing_stock(t, coverage)
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
         requests = {}
         prices = {}

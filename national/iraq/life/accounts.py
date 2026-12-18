@@ -231,6 +231,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
     if settlement is not None:
         settlement.processors = processors
     places = Places(p, settlement.policy.housing_plan if settlement else None)
+    if settlement is not None and settlement.accommodation:
+        settlement.sites = places
     buffer, plant, supplier, trial, prior = p.fx, DOMESTIC, 0, 0, {}
     failure = None
     for t in range(N + 1):
@@ -457,7 +459,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             network=network,
         )
         use = y["annual_real_consumption_bn"]
-        projects = y.get("partnership_bn", 0)
+        interim = y.get("interim_use_bn", 0)
+        projects = y.get("partnership_bn", 0) + interim
         family, civic, uses, activities, trade.signals = participation(
             p,
             t,
@@ -473,8 +476,12 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
             issuer=settlement.issuer if live else None,
             demand_led=bool(live and settlement.policy.demand_led),
         )
+        if "interim_use_bn" in y:
+            uses.append(uses[-1] | dict(category="Interim accommodation", use_bn=interim,
+                                        per_person_usd=interim * 1000 / pop))
+            civic += interim
         if "partnership_bn" in y:
-            civic += projects
+            civic += y["partnership_bn"]
             for name, label in PURPOSES.items():
                 cost = y[name + "_bn"]
                 uses.append(
