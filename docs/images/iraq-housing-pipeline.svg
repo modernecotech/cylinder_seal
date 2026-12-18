@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 555" role="img" aria-labelledby="title desc">
+<title id="title">When do two million homes change the housing gap?</title>
+<desc id="desc">Iraq, January 2027 and year-end to 2033. Compare units already counted, unfinished, half available and fully available. Remaining construction costs half the opening new-build price in this test.</desc>
+<rect width="1120" height="555" fill="#f6f9f7"/>
+<text x="40" y="48" font-family="DejaVu Sans,sans-serif" font-size="31" font-weight="700" text-anchor="start" fill="#173a50">When do two million homes change the shortage?</text>
+<text x="40" y="81" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#173a50">Iraq   /   Millions of households short of adequate homes   /   Opening and each December</text>
+<path d="M45 122h32" stroke="#53657e" stroke-width="5"/>
+<text x="86" y="128" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#53657e">Already counted</text>
+<path d="M345 122h32" stroke="#ab431c" stroke-width="5"/>
+<text x="386" y="128" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#ab431c">All unfinished</text>
+<path d="M570 122h32" stroke="#156fbb" stroke-width="5"/>
+<text x="611" y="128" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#156fbb">Half available</text>
+<path d="M795 122h32" stroke="#006850" stroke-width="5"/>
+<text x="836" y="128" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#006850">All available</text>
+<text x="65" y="454.0" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#173a50">0</text>
+<path d="M80 449.0H1068" stroke="#cddbd8"/>
+<text x="65" y="360.6666666666667" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#173a50">1</text>
+<path d="M80 355.6666666666667H1068" stroke="#cddbd8"/>
+<text x="65" y="267.33333333333337" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#173a50">2</text>
+<path d="M80 262.33333333333337H1068" stroke="#cddbd8"/>
+<text x="65" y="174.0" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="end" fill="#173a50">3</text>
+<path d="M80 169.0H1068" stroke="#cddbd8"/>
+<text x="96" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">Jan 2027</text>
+<text x="232" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2027</text>
+<text x="368" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2028</text>
+<text x="504" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2029</text>
+<text x="640" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2030</text>
+<text x="776" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2031</text>
+<text x="912" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2032</text>
+<text x="1048" y="477" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#173a50">2033</text>
+<polyline fill="none" stroke="#ab431c" stroke-width="3.5"  points="96,234.33 232,214.79 368,234.39 504,314.59 640,295.38 776,436.66 912,449.00 1048,449.00"/>
+<circle cx="96" cy="234.33" r="4" fill="#ab431c"/>
+<circle cx="232" cy="214.79" r="4" fill="#ab431c"/>
+<circle cx="368" cy="234.39" r="4" fill="#ab431c"/>
+<circle cx="504" cy="314.59" r="4" fill="#ab431c"/>
+<circle cx="640" cy="295.38" r="4" fill="#ab431c"/>
+<circle cx="776" cy="436.66" r="4" fill="#ab431c"/>
+<circle cx="912" cy="449.00" r="4" fill="#ab431c"/>
+<circle cx="1048" cy="449.00" r="4" fill="#ab431c"/>
+<polyline fill="none" stroke="#156fbb" stroke-width="3.5"  points="96,327.67 232,307.61 368,326.70 504,326.93 640,421.68 776,449.00 912,449.00 1048,449.00"/>
+<circle cx="96" cy="327.67" r="4" fill="#156fbb"/>
+<circle cx="232" cy="307.61" r="4" fill="#156fbb"/>
+<circle cx="368" cy="326.70" r="4" fill="#156fbb"/>
+<circle cx="504" cy="326.93" r="4" fill="#156fbb"/>
+<circle cx="640" cy="421.68" r="4" fill="#156fbb"/>
+<circle cx="776" cy="449.00" r="4" fill="#156fbb"/>
+<circle cx="912" cy="449.00" r="4" fill="#156fbb"/>
+<circle cx="1048" cy="449.00" r="4" fill="#156fbb"/>
+<polyline fill="none" stroke="#006850" stroke-width="3.5"  points="96,421.00 232,389.95 368,375.18 504,358.54 640,348.55 776,449.00 912,449.00 1048,449.00"/>
+<circle cx="96" cy="421.00" r="4" fill="#006850"/>
+<circle cx="232" cy="389.95" r="4" fill="#006850"/>
+<circle cx="368" cy="375.18" r="4" fill="#006850"/>
+<circle cx="504" cy="358.54" r="4" fill="#006850"/>
+<circle cx="640" cy="348.55" r="4" fill="#006850"/>
+<circle cx="776" cy="449.00" r="4" fill="#006850"/>
+<circle cx="912" cy="449.00" r="4" fill="#006850"/>
+<circle cx="1048" cy="449.00" r="4" fill="#006850"/>
+<polyline fill="none" stroke="#53657e" stroke-width="3.5" stroke-dasharray="8 6" points="96,234.33 232,204.31 368,190.56 504,242.50 640,240.90 776,381.57 912,433.64 1048,449.00"/>
+<circle cx="96" cy="234.33" r="4" fill="#53657e"/>
+<circle cx="232" cy="204.31" r="4" fill="#53657e"/>
+<circle cx="368" cy="190.56" r="4" fill="#53657e"/>
+<circle cx="504" cy="242.50" r="4" fill="#53657e"/>
+<circle cx="640" cy="240.90" r="4" fill="#53657e"/>
+<circle cx="776" cy="381.57" r="4" fill="#53657e"/>
+<circle cx="912" cy="433.64" r="4" fill="#53657e"/>
+<circle cx="1048" cy="449.00" r="4" fill="#53657e"/>
+<text x="40" y="526" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#173a50">Finish first   /   $27,500 remaining per unfinished unit   /   75% off-peak take-up   /   Conditional cases</text>
+</svg>

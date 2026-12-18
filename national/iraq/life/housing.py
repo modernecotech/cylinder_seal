@@ -10,8 +10,12 @@ LEAD = STANDARD["homes"]["lag"]
 
 
 def validate(plan):
-    require(isinstance(plan, dict) and plan.keys() == {"ahead", "recovery", "offer"},
+    require(isinstance(plan, dict) and plan.keys() - {"pipeline"} == {"ahead", "recovery", "offer"},
             "invalid housing plan")
+    if "pipeline" in plan:
+        from .housing_pipeline import validate as validate_pipeline
+
+        validate_pipeline(plan["pipeline"])
     check(plan["ahead"], "extra years of household demand", 0, integer=True)
     check(plan["recovery"], "recoverable share of retired housing", 0, 1)
     offer = plan["offer"]
@@ -44,21 +48,32 @@ def bids(places, t, coverage):
     leaving = places.stock * (p.retire / 100 + (1 - coverage) * 0.01)
     future = places.stock - leaving
     available = places.targets["repairs"] + leaving * plan["recovery"] - places.started["repairs"]
+    finishing, proposed = places.pipeline.bid(t) if places.pipeline else (0, {})
+    repairs_first = places.pipeline and not plan["pipeline"]["finish_first"]
+    contingent = 0
     homes = repairs = 0
     for year in range(t, through + 1):
         if year > t:
             future *= survival
+            contingent *= survival
+        contingent += proposed.get(year, 0)
         future += places.queue["homes", year] + places.queue["repairs", year]
         demand = residents(p, year)["households_m"] * 1e6
         if year == t + repair:
-            repairs = min(max(0, available), max(0, demand - future))
+            # An unpaid finishing bid cannot suppress a higher priority
+            # repair. New starts, last in the award order, net off both.
+            expected = future if repairs_first else future + contingent
+            repairs = min(max(0, available), max(0, demand - expected))
             future += repairs
         if year >= end:
             # One start can serve successive years. Take the largest deficit
             # at delivery value rather than adding the same family each year.
-            homes = max(homes, (demand - future) / survival ** (year - end))
-    return {key: count * places.price(STANDARD[key], t) / 1e9
-            for key, count in (("repairs", repairs), ("homes", homes))}
+            homes = max(homes, (demand - future - contingent) / survival ** (year - end))
+    quotes = {key: count * places.price(STANDARD[key], t) / 1e9
+              for key, count in (("repairs", repairs), ("homes", homes))}
+    if places.pipeline:
+        quotes["finishing"] = finishing
+    return quotes
 
 
 def funding(year, assets, months, rate):
@@ -73,3 +88,8 @@ def funding(year, assets, months, rate):
     imported = paid * max(0, foreign) / pool if pool > 0 else 0
     year.update(housing_paid_bn=paid, housing_fx_bn=imported,
                 housing_local_iqd_bn=(paid - imported) * rate)
+    if "finishing_bn" in assets["homes"]:
+        finish = assets["homes"]["finishing_bn"]
+        share = imported/paid if paid else 0
+        year.update(finishing_bn=finish, finishing_fx_bn=finish*share,
+                    finishing_local_iqd_bn=finish*(1-share)*rate)

@@ -2351,6 +2351,11 @@ def verify_accommodation(years, months, annual, ledger, rate):
             if (m["year"], m["month"]) != date or m["interim_documented"] != ledger.documented:
                 raise ValueError("interim placement calendar or evidence mode")
             need = round((before if month < 12 else y)["remaining_gap"])
+            if month == 12 and assets["homes"].get("after_december_service"):
+                # Awards that cleared at the year-end close cannot cancel a
+                # December stay already delivered to the same household.
+                need = round(max(0, y["households_m"]*1e6 - y["adequate_homes_stock"]
+                                 + assets["homes"]["after_december_service"]))
             if ledger.documented:
                 source = ledger.book.get(date, {})
                 leases, temporary, repairs, iqd = (source.get(k, 0) for k in ("lease", "temporary", "repair", "iqd"))
@@ -2386,6 +2391,52 @@ def verify_accommodation(years, months, annual, ledger, rate):
         equal("public purchases", fsum(u["use_bn"] for u in uses if u["payer"] == "public"), y["public_bn"])
 
 
+def verify_pipeline(years, rule, rate):
+    """Reconstruct project invoices independently of the national starts queue."""
+    from math import fsum
+
+    ordered = sorted(rule["projects"], key=lambda r: (r["handover"], r["balance_usd"], r["project"]))
+    remaining = {r["project"]: r["units"]-r["in_stock"]-r["available"] for r in ordered}
+    total = sum(remaining.values())
+    due = defaultdict(float)
+    for r in ordered:
+        if not r["balance_usd"]:
+            due[r["handover"]] += remaining.pop(r["project"])
+    closed = 0
+    for y, assets, *_ in years[1:]:
+        year = y["year"]
+        row = assets["homes"]
+        eligible = [r for r in ordered if r["balance_usd"] and r["first"] <= year]
+        tender = fsum(remaining[r["project"]]*r["balance_usd"] for r in eligible) / 1e9
+        equal("opening project invoices", y["finishing_bid_bn"], tender)
+        paid = row["finishing_bn"]
+        equal("finishing paid", y["finishing_bn"], paid)
+        if paid < 0 or paid > tender + 1e-7:
+            raise ValueError("unfunded completion or repeat invoice")
+        if paid < tender - 1e-7 and (row["starts"] > 1e-6 or
+                                    (rule["finish_first"] and assets["repairs"]["starts"] > 1e-6)):
+            raise ValueError("skipped opening construction award")
+        if not rule["finish_first"] and paid > 1e-7:
+            equal("earlier repair award", assets["repairs"]["investment_bn"], y["repair_bid_bn"])
+        equal("finishing invoice split", y["finishing_local_iqd_bn"]/rate + y["finishing_fx_bn"], paid)
+        equal("finishing imports", y["finishing_fx_bn"],
+              paid*y["housing_fx_bn"]/y["housing_paid_bn"] if y["housing_paid_bn"] else 0)
+        prior = due[year]
+        cash = paid*1e9
+        for r in eligible:
+            name = r["project"]
+            spend = min(cash, remaining[name]*r["balance_usd"])
+            units = spend/r["balance_usd"]
+            remaining[name] -= units
+            cash -= spend
+            due[max(year, r["handover"])] += units
+        equal("carried handovers", row["pipeline_ready"], due[year])
+        equal("handover at close", row["after_december_service"], due[year] - prior)
+        equal("unfinished work", row["pipeline_unfunded"], fsum(remaining.values()))
+        closed += due[year]
+        equal("opening project conservation", total, closed + row["pipeline_unfunded"] + row["pipeline_waiting"])
+
+
 def verify_housing(years, months, policy, settings, rate):
     """Rebuild housing stock, paid vintages and the reserve from closed national records."""
     from math import fsum
@@ -2393,10 +2444,17 @@ def verify_housing(years, months, policy, settings, rate):
     from .life.fx_continuity import update
 
     plan = policy.housing_plan
+    if plan and "pipeline" in plan:
+        verify_pipeline(years, plan["pipeline"], rate)
     specs = {w["id"]: w for w in WORKS if w["id"] in ("homes", "repairs")}
     queue = defaultdict(float)
     stock = years[0][0]["adequate_homes_stock"]
     available = min(settings.recover, settings.gap) * 1e6
+    if plan and "pipeline" in plan:
+        from .life.catalogue import HH
+        added = sum(r["available"] for r in plan["pipeline"]["projects"])
+        equal("additional opening homes", stock, (OPEN.pop / HH - settings.gap)*1e6 + added)
+        available = min(available, max(0, settings.gap*1e6 - added))
     estimate = 0
     for i, (y, assets, *_) in enumerate(years[1:], 1):
         year = OPEN.year + i
@@ -2431,6 +2489,9 @@ def verify_housing(years, months, policy, settings, rate):
             equal("serviced price", row["price_usd"], price)
             equal("housing delivery year", row["due_year"], year+lag)
             paid = row["investment_bn"]
+            if k == "homes" and "pipeline" in plan:
+                paid -= row["finishing_bn"]
+                queue[k, year] += row["pipeline_ready"]
             if paid < 0 or paid > y["home_bid_bn" if k == "homes" else "repair_bid_bn"] + 1e-7:
                 raise ValueError("housing outside tender")
             equal("funded housing starts", row["starts"]*price/1e9, paid)

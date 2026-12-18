@@ -28,6 +28,14 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 ## Everyday life in Iraq
 
+<!-- begin housing-pipeline -->
+
+**What about homes Iraq has already built or started?** [The national housing comparison](national/HOUSING_PIPELINE.md) starts with **2 million houses and apartments** and tests larger inventories. If half are additional homes ready to occupy, the opening shortage falls from 2.30 to **1.30 million**. If all are additional and ready it falls to **300,000**. The actual split is unknown. Homes already in the baseline count once. Unfinished units compete for crews and funding before new orders.
+
+The everyday-life figures below retain the earlier baseline for comparison. They give no credit for additional opening projects.
+
+<!-- end housing-pipeline -->
+
 <!-- begin everyday -->
 
 **Start with the household.** In January 2027 the model settles the basic order without wages but starts **2.30 million homes short**. Giving repairs and housing first call on funded building work closes the shortage in December 2035 instead of December 2038. That raises the months with the basic order, housing, water and essential electricity together from **145 to 181 out of 288**.
@@ -138,13 +146,13 @@ Household purchases through 2049 fall 13.9% against the unchanged evidence case.
 
 <!-- begin housing -->
 
-**When could housing catch up?** At 75% off-peak take-up under the same oil shock, [earlier orders, repairs and a phased FX review](national/HOUSING.md) cut year-ends with too few homes from 22 to 15 at existing prices. A hypothetical one-year build at a fixed $30,000 brings that down to 6. At 10% take-up the same offer still leaves 1.98 million homes missing in 2050.
+**How fast could new orders alone close the gap?** With no opening construction carried over and 75% off-peak take-up under the same oil shock, [earlier orders, repairs and a phased FX review](national/HOUSING.md) cut year-ends with too few homes from 22 to 15 at existing prices. A hypothetical one-year build at a fixed $30,000 brings that down to 6. At 10% take-up the same offer still leaves 1.98 million homes missing in 2050.
 
 <!-- end housing -->
 
 <!-- begin interim-housing -->
 
-**Where would families stay while Iraq builds?** Even with 2.30 million temporary places and earlier repairs, the fixed-price case above needs another **468,999 places** at its peak. [Compare monthly housing needs and digital IQD funding](national/ACCOMMODATION.md). The public register contains no verified placements.
+**How large is the temporary gap in that control case?** With 2.30 million temporary places and earlier repairs, the fixed-price case above needs another **468,999 places** at its peak. [Compare monthly housing needs and digital IQD funding](national/ACCOMMODATION.md). The public register contains no verified placements.
 
 <!-- end interim-housing -->
 

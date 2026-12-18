@@ -48,8 +48,15 @@ class Places:
         self.value = defaultdict(float)
         self.queue = defaultdict(float)
         self.costs = defaultdict(float)
+        self.pipeline = None
+        if housing_plan and "pipeline" in housing_plan:
+            from .housing_pipeline import Pipeline
+
+            self.pipeline = Pipeline(housing_plan["pipeline"], self)
         self.targets = {w["id"]: w["quantity"] for w in WORKS}
         self.targets["repairs"] = min(p.recover, p.gap) * 1e6
+        if self.pipeline:
+            self.targets["repairs"] = min(self.targets["repairs"], max(0, p.gap*1e6 - self.pipeline.available))
         if p.resizeServices:
             needs, base = requirements(p), requirements(settings("medium"))
             for key, assets in DESIGN["demand_links"].items():
@@ -142,6 +149,9 @@ class Places:
         retired = self.stock * (p.retire / 100 + (1 - coverage) * 0.01) if t else 0
         if self.housing_plan:
             self.targets["repairs"] += retired * self.housing_plan["recovery"]
+        carried = {}
+        if self.pipeline and t:
+            carried = self.pipeline.award(self, t, network.get("finishing", 0))
         self.stock = self.closing_stock(t, coverage)
         gap = max(0, demo["households_m"] * 1e6 - self.stock)
         requests = {}
@@ -201,6 +211,10 @@ class Places:
             self.started[k] += starts
             self.queue[k, end] += starts
             self.costs[k, end] += spend
+            if k == "homes":
+                # This work uses the same civil crews and investment envelope,
+                # but is already in the delivery queue and is never a new start.
+                spend += carried.get("finishing_bn", 0)
             available_share = operating_shares[k]
             items[k] = dict(
                 id=k,
@@ -217,6 +231,7 @@ class Places:
                 operating_screen_bn=self.value[k] * w["operations"],
                 uncovered_bn=self.value[k] * w["operations"] * (1 - available_share),
             )
+        items["homes"].update(carried)
         return items, dict(
             adequate_homes_stock=self.stock,
             retired_homes=retired,

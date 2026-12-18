@@ -365,6 +365,8 @@ def trajectory(p, proposals, plants=None, *, settlement=None):
                         housing = places.shelter_bids(t, coverage)
                         network.update(housing)
                         y.update(repair_bid_bn=housing["repairs"], home_bid_bn=housing["homes"])
+                        if "finishing" in housing:
+                            y["finishing_bid_bn"] = housing["finishing"]
                 # A larger offer applies only to quoted task machines. Unused
                 # capacity remains available to other projects this year.
                 task_offer = max(tools, (growth - qualify) * early["task_pct"] / 100) if early else tools

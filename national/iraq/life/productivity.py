@@ -339,6 +339,8 @@ class Production:
         from .catalogue import WORKS
 
         civil = fsum(bids[w["id"]] * w["civil"] for w in WORKS if w["id"] in bids)
+        if "finishing" in bids:
+            civil += bids["finishing"] * next(w["civil"] for w in WORKS if w["id"] == "homes")
         manual = 1 - self.service["rates"]["build"] * book.eligibility
         return civil * 1000 * book.policy.civil_hours_per_m * manual
 
@@ -348,7 +350,10 @@ class Production:
         hours = max(0, y["task_build_pool_h"] - y["task_setup_h"])
         awards = {}
         other = bids.copy()
-        for key in ("repairs", "homes"):
+        order = ["repairs", "homes"]
+        if "finishing" in bids:
+            order.insert(0 if book.policy.housing_plan["pipeline"]["finish_first"] else 1, "finishing")
+        for key in order:
             amount = other.pop(key)
             unit = self.site_hours(book, {key: 1})
             paid = min(balance, amount, hours / unit if unit else amount)

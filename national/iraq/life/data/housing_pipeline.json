@@ -1,0 +1,42 @@
+{
+  "national_test": {
+    "units": 2000000,
+    "basis": "Proposed minimum across Iraq, combining completed homes and work in progress. Scenario assumption, with unknown overlap, dates and remaining cost."
+  },
+  "census": {
+    "year": 2024, "dwellings": 8340000, "households": 8054385,
+    "source": "https://mop.gov.iq/archives/35531"
+  },
+  "housing_policy": {
+    "private_projects": 41, "private_units": 439430, "low_cost": 18704, "government": 34456,
+    "source": "https://iraq.un.org/sites/default/files/2025-10/2025_10_07_12318900342_1653071693472303.pdf#page=33"
+  },
+  "approvals": {
+    "date": "2026-02-13", "projects": 21, "units": 765000,
+    "source": "https://ina.iq/ar/local/255001-.html"
+  },
+  "active_cities": {
+    "date": "2026-09-15", "projects": 3, "units": 177000, "public_subset": 46000, "plots": 10000,
+    "source": "https://www.thenationalnews.com/news/mena/2026/09/15/killing-of-baghdad-police-commander-lays-bare-iraqs-housing-crisis/"
+  },
+  "bismayah": {
+    "date": "2026-11-12", "remaining": 70000,
+    "source": "https://investpromo.gov.iq/al-yasiri-intensifies-talks-with-hanwha-to-finalise-the-bismayah-contract-addendum-and-resume-work/"
+  },
+  "sadr_city": {
+    "date": "2026-10-13", "infrastructure_phase": 11000,
+    "source": "https://mawazin.net/Details.aspx?jimare=293122"
+  },
+  "kurdistan": {
+    "date": "2026-11-06", "ministry": 9000, "investment_board": 20000,
+    "source": "https://www.kurdistan24.net/en/story/951078/kurdistan-region-unveils-10-year-road-development-master-plan"
+  },
+  "erbil": {
+    "year": 2025, "apartments_delivered": 8411, "villas_delivered": 2227,
+    "source": "https://mulknews.com/detail-page?id=761"
+  },
+  "private_permits": {
+    "year": 2025, "permits": 25934,
+    "source": "https://cosit.gov.iq/ar/2020-12-28-07-22-293"
+  }
+}

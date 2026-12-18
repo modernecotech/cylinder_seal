@@ -2,7 +2,7 @@
 
 [Household orders and power](SUPPLY_RESPONSE.md) · [All 72 national cases](../docs/data/iraq-housing-cases.csv) · [Annual housing accounts](../docs/data/iraq-housing-annual.csv)
 
-**Start with the homes families can live in.** The model opens with a shortage of 2.30 million adequate homes. A repair takes a year and a conventional new home takes two. Even the faster building test leaves 2.62 million homes missing in December 2027. Families would still need immediate accommodation. The shortage reaches 2.77 million in 2028 in that test.
+**These cases isolate new orders after 2026.** See the [national opening inventory](HOUSING_PIPELINE.md) for homes already built or under construction. The model opens with a shortage of 2.30 million adequate homes. A repair takes a year and a conventional new home takes two. Even the faster building test leaves 2.62 million homes missing in December 2027. Families would still need immediate accommodation. The shortage reaches 2.77 million in 2028 in that test.
 
 **First-year decision.** Map unsafe units, accessible vacant homes and emergency accommodation in each district. Offer voluntary leases and urgent repairs without a work requirement. Match a household only to a safe, connected address with an agreed handover date. Exclude any address already counted as adequate, record the cost of utilities and keep the household on the permanent housing list. The [monthly accommodation comparison](ACCOMMODATION.md) tests how many additional places Iraq would need and how providers could be paid. These construction accounts give no credit for unverified placements.
 
