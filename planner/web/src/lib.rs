@@ -31,6 +31,8 @@ pub mod frontier;
 pub mod graph;
 #[path = "../../src/grid_finance.rs"]
 pub mod grid_finance;
+#[path = "../../src/imports.rs"]
+pub mod imports;
 #[path = "../../src/industry.rs"]
 pub mod industry;
 #[path = "../../src/input_orders.rs"]
@@ -180,7 +182,10 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
             2 => {
                 let (score, b) = c.replay(arg)?;
                 let report=progress::report(&b,&c.grid.economy)?;
+                let sourcing=imports::report(&b,&c.grid.economy)?;
                 Ok(json!({
+                    "cbi_imports":imports::cbi(),"import_products":sourcing.products,
+                    "import_channels":sourcing.channels,"import_balance":sourcing.balance,
                     "progress":report.years, "outcomes":report.outcomes, "partnerships":report.partners,
                     "export_evidence": b.export_evidence, "national_comparisons": evidence::compare(c,arg,&b)?,
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":materials::statements(&b.months,&b.processor_invoices),

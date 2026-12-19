@@ -155,7 +155,40 @@ h1{max-width:920px;margin:9px 0}
 .route-row{display:grid;grid-template-columns:1.4fr 1fr .7fr;align-items:center;gap:8px;font-size:14px;margin:9px 0}
 .route-row i{height:10px;border-radius:2px;background:#13796e}
 .route-row b{text-align:right;font-weight:600}
-#public-transport{scroll-margin-top:12px}
+#public-transport,#import-replacement{scroll-margin-top:12px}
+#import-replacement .bar{align-items:end;flex-wrap:wrap}
+#import-replacement .bar label{flex:1;min-width:min(158px,100%)}
+#import-replacement .money strong{white-space:normal;text-align:right}
+#import-replacement .scenario-tabs{margin:12px 0}
+#import-replacement select{max-width:100%;width:100%;text-overflow:ellipsis}
+#import-replacement th{white-space:normal}
+#import-replacement h2{margin:5px 0}
+#import-replacement .wrap{margin:10px 0;max-height:310px}
+#import-replacement .check{display:flex;align-items:center;gap:7px}
+#import-replacement .check input{width:auto}
+#import-replacement .summary-line{border-left:4px solid #007562;background:white;padding:12px}
+#import-replacement td:first-child,#import-replacement th:first-child{position:sticky;left:0;background:#f5f7f4;text-align:left}
+#import-replacement .wrap{border-right:1px solid #d3deda}
+#import-replacement .wrap th:first-child{background:#e3eeeb}
+#import-replacement .money{gap:12px}
+@media(max-width:600px){#import-replacement td:first-child{white-space:normal;min-width:112px;max-width:130px}}
+@media(max-width:760px){
+#import-invoices>.wrap{max-height:none;border:0}
+#import-invoices>.wrap table,#invoice-rows{display:block}
+#import-invoices>.wrap thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#invoice-rows tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+#invoice-rows tr td{padding:5px 3px;text-align:left;white-space:normal}
+#invoice-rows tr td:first-child{position:static;grid-column:1/-1;max-width:none;background:#e3eeeb;padding:8px}
+#invoice-rows td[data-title]::before{content:attr(data-title);display:block;font-size:11px;color:#42615f}
+}
+#import-replacement button.product{font-size:inherit;text-align:left;background:transparent;color:#065e58;text-decoration:underline;padding:5px 0}
+#import-bands{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:8px 0}
+#import-bands span{display:block}
+#import-legend{display:flex;gap:5px 14px;flex-wrap:wrap;font-size:13px}
+#import-legend i{display:inline-block;width:10px;height:10px;margin-right:4px}
+#import-replacement .tab-note{font-size:14px;margin-bottom:12px}
+#import-replacement .route-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
+#import-replacement .route-row span{overflow-wrap:anywhere}
 #public-transport .account-pair{margin-bottom:8px}
 #public-transport .bar,#order-controls{align-items:end;flex-wrap:wrap}
 #public-transport .bar label,#order-controls label{flex:1;min-width:min(180px,100%)}
@@ -210,6 +243,7 @@ h1{max-width:920px;margin:9px 0}
   <p>These six comparisons track modelled purchasing power, provision and environmental security. Each counts once. A gain in one cannot make up for a loss in another.</p>
   <div id="wellbeing-grid"></div>
   <p id="growth-caution"></p>
+  <p><a href="#import-replacement">Explore finished goods, car imports and the national trade balance ↓</a></p>
   <div id="public-transport" class="policy-box">
     <h3 id="rail-heading"></h3>
     <p>Can a family reach a school, a clinic and a market affordably without owning a car? Commissioned routes, service frequency and usable connections all matter.</p>
@@ -229,6 +263,73 @@ h1{max-width:920px;margin:9px 0}
       <p>Trams and metro share commissioned urban track. Regional and express services share the intercity timetable. The <a href="https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md">OpenSourceRail Baghdad design</a> supplies the starting service intensity and metro energy estimate. Applying that intensity elsewhere is a scenario assumption. The route account already includes construction.</p>
       <p>Local awards retain imported components. Compare public transport costs with changes in household travel time, reliability and actual vehicle imports. Private car purchases avoided and emissions saved remain unknown.</p>
     </details>
+  </div>
+  <div id="import-replacement" class="policy-box">
+    <div class="overline">Trade and domestic production</div>
+    <h2>What could Iraq make or replace?</h2>
+    <div class="scenario-tabs" id="import-tabs">
+      <button id="view-products" aria-pressed="true">Finished goods</button>
+      <button id="view-cars" aria-pressed="false">Rail and car imports</button>
+      <button id="view-invoices" aria-pressed="false">National trade</button>
+    </div>
+    <div id="import-products">
+      <p id="import-observed"></p>
+      <div id="import-bands" aria-hidden="true"></div><div id="import-legend"></div>
+      <details><summary>Central Bank of Iraq · All ten merchandise categories</summary>
+        <p>The CBI total includes insurance and freight. Machinery includes many items besides vehicles. Its merchandise series and the product series below have different totals. We keep their coverage separate.</p>
+        <div id="cbi-bars"></div>
+        <a href="https://cbi.iq/static/uploads/up/file-179430013424782.pdf#page=2">CBI imports by SITC</a> · <a href="https://cbi.iq/static/uploads/up/file-177269103623349.pdf#page=59">Trade balance at the border</a>
+      </details>
+      <div class="account-pair">
+        <div><h3>Where could production start?</h3>
+          <label>2024 product family<select id="import-family"></select></label>
+          <p id="import-route"></p><div id="import-split"></div>
+        </div>
+        <div><h3>Test a domestic offer</h3>
+          <p class="tab-note">Keep 2024 quantities and prices fixed. Enter the share a supplier can actually deliver and all foreign costs. Each entry applies every year. These tests leave the national accounts unchanged.</p>
+          <div id="import-offer">
+            <div class="bar">
+              <label>Orders won and delivered · %<input id="import-won" type="number" min="0" max="100" step="any" required></label>
+              <label>Foreign inputs per $100 replaced · USD<input id="import-content" type="number" min="0" step="any" required></label>
+            </div>
+            <div class="bar">
+              <label>Extra annual equipment and other FX · $m<input id="import-extra" type="number" min="0" step="any" required></label>
+              <button id="import-apply">Apply offer</button>
+            </div>
+          </div>
+          <p id="import-message"></p><div id="import-savings"></div>
+        </div>
+      </div>
+      <div class="bar"><button id="import-clear" class="quiet">Clear product offers</button><span id="import-count"></span></div>
+      <details id="import-catalogue"><summary>Compare all product families · 2024 USD millions</summary>
+        <p>Choose a product to inspect the proposal. Finished purchases include consumer goods and production equipment. Passenger cars have their own rail test. Ambiguous and unclassified amounts stay outside the calculation.</p>
+        <div class="wrap"><table><thead><tr><th>Family</th><th>Total</th><th>Consumer</th><th>Equipment</th><th>Parts</th><th>Materials</th><th>Other or mixed</th><th>Test net FX</th></tr></thead><tbody id="import-ranking"></tbody></table></div>
+      </details>
+    </div>
+    <div id="import-cars" hidden>
+      <p>How many car purchases would a reliable public railway need to displace? Compare the selected network with <a href="https://wits.worldbank.org/trade/comtrade/en/country/IRQ/year/2024/tradeflow/Imports/partner/ALL/product/8703">Iraq’s 2024 passenger vehicle imports</a>. Keep that basket constant to test scale.</p>
+      <div class="account-pair"><div id="car-bill"></div><div id="rail-bill"></div></div>
+      <p id="rail-threshold" class="summary-line"></p><p id="rail-lifetime"></p>
+      <div class="bar"><label>New car imports avoided per million rail place-km offered<input id="car-rate" type="number" step="any" required min="0"></label>
+      <button id="car-recalculate">Test displacement</button></div>
+      <div class="account-pair"><div id="car-results"></div><div id="combined-results"></div></div>
+      <small>These are conditional comparisons at fixed 2024 exposure. Zero car purchases shift until you assume a link. A place-km can be empty. The rate must capture occupancy, previous travel habits and decisions to forgo a purchase. Count only annual purchases displaced. We charge all urban and shared freight track construction FX plus rail fleet operating imports. Energy supply, road savings, freight gains, finance and wider costs need separate evaluation.</small>
+    </div>
+    <div id="import-invoices" hidden>
+      <h3 id="invoice-heading"></h3>
+      <p>These funded orders can go to qualified Iraqi suppliers. Each local award still needs raw materials and advanced parts. Check boxes to open bidding, then recalculate the entire plan.</p>
+      <div class="wrap"><table><thead><tr><th>Invite Iraqi bids</th><th>Orders</th><th>Iraqi awards</th><th>Raw imports</th><th>Advanced imports</th><th>Remaining FX</th><th>FX avoided</th></tr></thead><tbody id="invoice-rows"></tbody></table></div>
+      <div class="bar"><button id="invoice-run">Recalculate trade</button><button id="invoice-compare" class="quiet">Compare all 32 combinations</button></div>
+      <div class="account-pair"><div id="invoice-net"></div><div id="invoice-welfare"></div></div>
+      <p id="invoice-change" class="summary-line" hidden></p>
+      <details><summary>Which Iraqi suppliers could deliver? · USD millions</summary>
+        <p>These named bids are included within household and machinery orders. Opening capacity, competition, water and installation dates affect awards. Tooling investment can supply later years.</p>
+        <div class="wrap"><table><thead><tr><th>Proposed line</th><th>Area</th><th>Orders</th><th>Delivered</th><th>FX avoided</th><th>Tooling</th></tr></thead><tbody id="import-suppliers"></tbody></table></div>
+      </details>
+      <small>The avoided FX figure compares these same orders with buying them all abroad, holding volume fixed. Recalculating can change sales and production. These orders are part of the national settlement. Supplier savings are already reflected in the import bill. Trade includes oil and services. The 2024 product tests have no effect on these balances.</small>
+    </div>
+    <p id="import-error" role="status"></p>
+    <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/IMPORTS.md">Read the sources, definitions and national comparisons ↗</a>
   </div>
   <details><summary>Capacity and activity measures outside the progress count</summary>
     <p>These measures show what changed in the model. More contracts, passenger capacity or partner programmes alone cannot establish that anyone is better off.</p>
@@ -311,7 +412,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -360,7 +461,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <nav aria-label="Explore results">
-<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#import-replacement">Import replacement</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
 <a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
 <a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
 </nav>
@@ -748,6 +849,7 @@ function draw(){
     el('selected').textContent=year
     const y=result.years[year-2027]
     progressUI.draw(y)
+    importsUI.draw(y)
     showViews(y)
     experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
@@ -1020,7 +1122,7 @@ function draw(){
     el('map').innerHTML=data.boundaries.map((ring,i)=>'<polygon data-index="'+i+'" fill="'+(i===area?'#e5a149':'#397c78')+'" stroke="white" points="'+ring.map(([lon,lat])=>((lon-38)*32)+','+((37.6-lat)*36)).join(' ')+'"><title>'+data.areas[i].id+'</title></polygon>').join('')
     const r=result.regional_provision.find(r=>r.year===year&&r.month===12&&r.area===data.areas[area].id)
     el('note').textContent=fmt(r.people)+' residents · '+fmt(100*r.coverage,1)+'% modelled December coverage. Local access '+r.physical_access+'. Quality '+(r.quality==null?'unknown':r.quality?'meets assumed standard':'below assumed standard')+' · Waiting time '+(r.wait_days==null?'unknown':fmt(r.wait_days)+' days')+'.'
-    const values=Object.values(result).filter(Array.isArray)[+el('ledger').value].filter(r=>r.year===year)
+    const values=Object.values(result).filter(Array.isArray)[+el('ledger').value].filter(r=>r.year===undefined||r.year===year)
     const table=el('rows')
     table.replaceChildren()
     if(!values.length){
@@ -1199,8 +1301,10 @@ for(const id of ['settings','grid','industrial-options'])el(id).addEventListener
 })
 const exampleChoices=/* EXAMPLES */
 /* EXPERIMENTS */
+/* IMPORTS */
 /* PROGRESS */
 const progressUI=progressReader()
+const importsUI=importReader()
 const experiments=setupExperiments()
 reset()
 progressUI.locate()

@@ -96,6 +96,9 @@ function setupExperiments(){
                 supplier_redemption:'Supplier redemption share',sales_tax:'Sales tax rate'}
         }
         const e=result.grid.economy,p=e.portfolio
+        for(const [key,title] of Object.entries({household:'Household orders',machines:'Machinery',factory:'Factory inputs',service:'Service equipment',business:'Business inputs'})){
+            add('Iraqi sourcing',econ+'local_bids/'+key,'Invite local bids · '+title,e.local_bids[key])
+        }
         for(const [group,options] of Object.entries(groups)){
             for(const [key,name] of Object.entries(options))add(group,econ+key,name,e[key])
         }
@@ -286,6 +289,9 @@ function setupExperiments(){
         service_exports_bn:['Service exports · 2050 USD bn',2],
         exports_bn:['Non-crude receipts · 2050 USD bn',2],
         imports_bn:['Imports · 2050 USD bn',2],
+        trade_net_bn:['Trade balance incl. oil and services · 2050 USD bn',2],
+        sourcing_saved_bn:['FX avoided on local awards · 2050 USD bn',2],
+        sourcing_inputs_bn:['Imported inputs on local awards · 2050 USD bn',2],
         investment_bn:['Investment · 2050 USD bn',2],
         net_fx_bn:['Net FX · end 2050 USD bn',2],
         minimum_fx_bn:['Lowest monthly reserves · USD bn',2]
@@ -388,7 +394,7 @@ function setupExperiments(){
         axes.replaceChildren()
         setStructured()
         choices.forEach(axis)
-        el('indicator').value=id==='visitors'?'visitor_trips_m':id==='sharing'?'real_common_iqd':'improved'
+        el('indicator').value=id==='sourcing'?'trade_net_bn':id==='visitors'?'visitor_trips_m':id==='sharing'?'real_common_iqd':'improved'
         message('Editable sensitivity test. Choose Compare combinations to use these values with the current national inputs.')
     }
     for(const id of Object.keys(exampleChoices))el(id+'-example').onclick=()=>chooseExample(id)

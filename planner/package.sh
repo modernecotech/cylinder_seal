@@ -6,7 +6,7 @@ dest=${1:?supply a new package directory}
 # Both publication routes require a passing national release check.
 (cd "$root" && bash web/build.sh && node web/check.mjs --release)
 mkdir -- "$dest"
-cp -R "$root/iraq" "$root/experiments" "$root/EXPERIMENTS.md" "$root/PROGRESS.md" "$root/EVIDENCE.md" "$root/README.md" "$root/record-differences.csv" "$root/atlas.png" "$root/target/release/cylinder-plan" "$dest/"
+cp -R "$root/iraq" "$root/experiments" "$root/EXPERIMENTS.md" "$root/PROGRESS.md" "$root/IMPORTS.md" "$root/EVIDENCE.md" "$root/README.md" "$root/record-differences.csv" "$root/atlas.png" "$root/target/release/cylinder-plan" "$dest/"
 cd "$dest"
 (cd "$root" && node web/notices.mjs) > THIRD-PARTY-NOTICES.txt
 ./cylinder-plan verify

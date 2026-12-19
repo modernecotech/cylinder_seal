@@ -107,6 +107,8 @@ The [OpenSourceRail Baghdad proposal](https://github.com/modernecotech/OpenSourc
 
 Hold the infrastructure programme and Iraqi bidding policy fixed. Set `annual_trains_per_route` to zero to remove passenger trains. In 2050 the remaining electric road services offer **61.0 place-km per resident**. Restoring trains brings this to **188.0**. The operating import bill rises from **$33.34 million to $106.26 million**. The first **$72.92 million** of avoided road vehicle and parts imports would cover that year's extra operating FX. This comparison retains track construction in both runs. It cannot establish the return on building a railway.
 
+The [rail and car import test](IMPORTS.md#could-a-railway-replace-the-need-to-buy-a-car) also charges the full construction FX of both rail networks, including the shared freight line. It compares the resulting annual and cumulative foreign costs with reported car purchases. This answers a different question from changing the timetable on an already funded network.
+
 For each corridor, compare a rail network with a credible road alternative serving the same destinations. Count the trips that shift, the household vehicles and parts no longer bought, and the imports needed for replacements and renewal. Record changes in fares, total household costs, journey times, injuries and emissions over the assets’ lives. Test whether people without cars gain access even when total trips fall.
 
 ### Would Iraqi equipment reduce imports?

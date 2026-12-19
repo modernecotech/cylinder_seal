@@ -144,6 +144,43 @@ pub struct Bids {
     pub service: f64,
     pub business: f64,
 }
+/// Permit Iraqi tenders against funded invoices. These switches do not
+/// shut existing factories or cancel the buyer's underlying order.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(default, deny_unknown_fields)]
+pub struct LocalBids {
+    pub household: bool,
+    pub machines: bool,
+    pub service: bool,
+    pub factory: bool,
+    pub business: bool,
+}
+impl Default for LocalBids {
+    fn default() -> Self {
+        Self {
+            household: true,
+            machines: true,
+            service: true,
+            factory: true,
+            business: true,
+        }
+    }
+}
+impl LocalBids {
+    pub fn invite(self, invoice: Bids) -> Bids {
+        Bids {
+            household: if self.household {
+                invoice.household
+            } else {
+                0.
+            },
+            machines: if self.machines { invoice.machines } else { 0. },
+            service: if self.service { invoice.service } else { 0. },
+            factory: if self.factory { invoice.factory } else { 0. },
+            business: if self.business { invoice.business } else { 0. },
+        }
+    }
+}
 impl Bids {
     pub fn total(self) -> f64 {
         self.machines + self.factory + self.household + self.service + self.business

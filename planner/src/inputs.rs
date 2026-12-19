@@ -91,6 +91,8 @@ pub struct Economy {
     pub service_turns: f64,
     pub supplier_experience_bn: f64,
     pub supplier_elasticity: f64,
+    pub replacement_test: crate::imports::Test,
+    pub local_bids: crate::industry::LocalBids,
     pub tool_raw_share: f64,
     pub tool_advanced_share: f64,
     pub care_budget_share: f64,
@@ -254,6 +256,8 @@ impl Default for Economy {
             // Equipment terms from the national resident-demand sourcing rule.
             supplier_experience_bn: 50.,
             supplier_elasticity: 0.12,
+            replacement_test: Default::default(),
+            local_bids: Default::default(),
             tool_raw_share: 0.12,
             tool_advanced_share: 0.05,
             care_budget_share: 0.60,
@@ -350,6 +354,7 @@ impl Economy {
     }
 
     pub fn validate(&self) -> Result<()> {
+        self.replacement_test.validate()?;
         ensure!(
             (0.0..1.0).contains(&self.population_spread),
             "population spread must keep the lower path positive"

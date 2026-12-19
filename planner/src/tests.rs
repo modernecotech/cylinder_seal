@@ -3449,3 +3449,179 @@ fn aggregate_access_needs_distinct_areas_and_never_infers_ridership() {
     e.transit_access[0].on_time = 13;
     assert!(validate_access(&e.transit_access, &c.areas).is_err());
 }
+
+#[test]
+fn import_sources_keep_their_own_totals_and_use_each_family_once() {
+    use crate::imports::*;
+    let cbi = cbi();
+    assert_eq!(cbi.len(), 10);
+    assert_eq!(cbi.iter().map(|s| s.cif_2023_m).sum::<u32>(), 65826);
+    assert_eq!(cbi.iter().map(|s| s.cif_2024_m).sum::<u32>(), 87410);
+    let products: Vec<Product> = serde_json::from_str(include_str!("import_mix.json")).unwrap();
+    let mut names = std::collections::BTreeSet::new();
+    let mut ids = std::collections::BTreeSet::new();
+    for p in &products {
+        assert!(names.insert(&p.name) && ids.insert(&p.id));
+        assert_eq!(
+            p.total_usd,
+            p.consumers_usd + p.equipment_usd + p.parts_usd + p.materials_usd + p.mixed_usd
+        );
+        if p.id == "cars" {
+            assert_eq!(p.mixed_usd, 3121801955);
+        }
+    }
+    assert_eq!(products.len(), 45);
+    assert_eq!(products.iter().map(|p| p.lines).sum::<u32>(), 3348);
+    assert_eq!(
+        products.iter().map(|p| p.total_usd).sum::<u64>(),
+        41886789493
+    );
+    assert_eq!(
+        products
+            .iter()
+            .map(|p| p.consumers_usd + p.equipment_usd)
+            .sum::<u64>(),
+        11804001208
+    );
+}
+
+#[test]
+fn repeat_purchase_screen_excludes_inputs_and_cannot_mint_foreign_exchange() {
+    use crate::imports::*;
+    let offer = |delivered_share, foreign_per_dollar, fixed_fx_m| Offer {
+        delivered_share,
+        foreign_per_dollar,
+        fixed_fx_m,
+    };
+    let (base, book) = country().replay(REFERENCE).unwrap();
+    let c = edited(|e| {
+        let scenario = &mut e.replacement_test;
+        scenario.cars_per_million = 1.;
+        scenario
+            .products
+            .insert("apparel".into(), offer(0.5, 0.25, 5.));
+        scenario.products.insert("pumps".into(), offer(1., 1.2, 0.));
+    });
+    let (score, alternative) = c.replay(REFERENCE).unwrap();
+    assert_eq!(base, score);
+    assert_eq!(
+        book.years.last().unwrap().closing_fx_bn,
+        alternative.years.last().unwrap().closing_fx_bn
+    );
+    let mut e = c.grid.economy.clone();
+    let results = report(&book, &e).unwrap();
+    let expected = 384.298938 * 0.5 * 0.75 - 5. - 225.837878 * 0.2;
+    let mut total = 0.;
+    for r in results.balance {
+        assert!((r.products_net_m - expected).abs() < 1e-8);
+        assert_eq!(r.car_imports_avoided, r.rail_places_m_km.min(199805.));
+        total += r.cars_avoided_m + expected - r.rail_build_fx_m - r.rail_equipment_fx_m;
+        assert!((total - r.cumulative_net_m).abs() < 1e-7);
+    }
+    for (key, value) in [
+        ("cars", offer(1., 0., 0.)),
+        ("tyres", offer(1., 0., 0.)),
+        ("unknown", offer(1., 0., 0.)),
+        ("apparel", offer(1.1, 0., 0.)),
+        ("food", offer(0., -0.01, 0.)),
+    ] {
+        e.replacement_test.products.clear();
+        e.replacement_test.products.insert(key.into(), value);
+        assert!(e.validate().is_err());
+    }
+}
+
+#[test]
+fn rail_displacement_needs_delivered_trains_and_a_purchase_response() {
+    use crate::imports::report;
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let mut e = country().grid.economy.clone();
+    let default = report(&b, &e).unwrap();
+    assert!(default.balance.iter().all(|r| r.car_imports_avoided == 0.));
+    assert!(
+        default
+            .balance
+            .iter()
+            .any(|r| r.rail_places_m_km == 0. && r.rail_net_m < 0.)
+    );
+    e.replacement_test.cars_per_million = 1e6;
+    let full = report(&b, &e).unwrap();
+    let last = full.balance.last().unwrap();
+    assert_eq!(last.car_imports_avoided, 199805.);
+    assert_eq!(last.years_with_trains, 16);
+    assert_eq!(last.cumulative_car_break_even.ceil(), 2325641.);
+    assert_eq!(last.car_break_even.ceil(), 24709.);
+    assert!(
+        (last.cumulative_rail_net_m + last.cumulative_rail_fx_m - 16. * last.car_reference_m).abs()
+            < 1e-6
+    );
+    for r in full.balance {
+        assert!(r.cars_avoided_m <= r.car_reference_m + 1e-8);
+        assert!(
+            (r.car_break_even * r.car_reference_m / r.car_reference_units
+                - r.rail_build_fx_m
+                - r.rail_equipment_fx_m)
+                .abs()
+                < 1e-7
+        );
+    }
+    let roads = edited(|e| {
+        e.replacement_test.cars_per_million = 10.;
+        e.annual_trains_per_route = 0.;
+    });
+    let (_, b) = roads.replay(REFERENCE).unwrap();
+    assert!(
+        report(&b, &roads.grid.economy)
+            .unwrap()
+            .balance
+            .iter()
+            .all(|r| r.car_imports_avoided == 0. && r.rail_places_m_km == 0.)
+    );
+}
+
+#[test]
+fn closing_supplier_channels_reprices_the_whole_country() {
+    use crate::{imports::report, industry::LocalBids};
+    let off = LocalBids {
+        machines: false,
+        household: false,
+        service: false,
+        business: false,
+        factory: false,
+    };
+    for bids in [
+        off,
+        LocalBids {
+            household: false,
+            ..Default::default()
+        },
+        LocalBids {
+            machines: false,
+            ..Default::default()
+        },
+        LocalBids::default(),
+    ] {
+        let c = edited(|e| e.local_bids = bids);
+        let (score, b) = c.replay(REFERENCE).unwrap();
+        assert_eq!(score, c.evaluate(REFERENCE));
+        let r = report(&b, &c.grid.economy).unwrap();
+        assert_eq!(r.channels.len(), 120);
+        for line in &r.channels {
+            if !line.invited {
+                assert_eq!(line.local_awards_m, 0.);
+            }
+            assert!((line.invoice_m - line.after_fx_m - line.avoided_fx_m).abs() < 1e-6);
+        }
+        if bids == off {
+            assert!(r.balance.iter().all(|s| s.avoided_fx_m == 0.));
+            assert!(!score.feasible());
+        } else if bids == LocalBids::default() {
+            assert!(
+                r.channels
+                    .iter()
+                    .filter(|s| s.year == 2050)
+                    .all(|s| s.avoided_fx_m > 0.)
+            );
+        }
+    }
+}

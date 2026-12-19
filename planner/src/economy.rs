@@ -1357,7 +1357,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             };
             let specific = suppliers.supply(
                 &d.suppliers,
-                bids,
+                e.local_bids.invite(bids),
                 spare / domestic_share,
                 utility,
                 care_draw[month],
@@ -1379,7 +1379,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 household: (bids.household - specific.reserved.household).max(0.),
                 ..bids
             };
-            let mut made = generic.clear(
+            let mut made = e.local_bids.invite(generic).clear(
                 qualified_tools,
                 (spare - reserved * domestic_share).max(0.),
                 domestic_share,
@@ -1402,14 +1402,18 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let uncommitted = ((revised.min(funds) - other_paid).max(0.))
                 .min((flexible_cash - extra + reassigned).max(0.));
             let parts_share = kit * (1. - domestic_share);
-            let added = uncommitted
-                .min((qualified_tools - made.total()).max(0.) / kit)
-                .min((spare - made.total() * domestic_share).max(0.) / (1. - parts_share))
-                .min(if parts_share > 0. {
-                    (fx + made.total() * domestic_share).max(0.) / parts_share
-                } else {
-                    f64::INFINITY
-                });
+            let added = (if e.local_bids.machines {
+                uncommitted
+            } else {
+                0.
+            })
+            .min((qualified_tools - made.total()).max(0.) / kit)
+            .min((spare - made.total() * domestic_share).max(0.) / (1. - parts_share))
+            .min(if parts_share > 0. {
+                (fx + made.total() * domestic_share).max(0.) / parts_share
+            } else {
+                f64::INFINITY
+            });
             made.machines += added * kit;
             let other_paid = other_paid + added;
             let saved = made.total() * domestic_share;

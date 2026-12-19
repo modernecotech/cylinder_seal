@@ -6,6 +6,8 @@
 
 **Can people travel without buying a car?** In [public transport](https://modernecotech.github.io/cylinder_seal/#public-transport), keep Iraqi bids enabled and set annual train-km per route-km to zero. Compare operating costs and capacity against the original timetable. Restore the baseline and change only the equipment sourcing. Check how much foreign currency goes into components even when vehicles are assembled in Iraq. [Read both comparisons](PROGRESS.md#public-transport-and-local-manufacturing).
 
+**Which imported goods could Iraq make locally?** Open [Import replacement](https://modernecotech.github.io/cylinder_seal/#import-replacement). Use **Finished goods** to test a supplier’s delivered share and foreign costs against the 2024 basket. Use **Rail and car imports** for the cost of providing a different way to travel. These two tests hold the basket fixed. **National trade** settles the whole economy again. Choose **Compare all 32 combinations** to see how bids for household goods, machinery, equipment for services, factory inputs and business inputs interact. [Read the sources and results](IMPORTS.md).
+
 **When can families get more?** In [additional orders](https://modernecotech.github.io/cylinder_seal/#family-orders), enter 100,000 IQD per resident per month and then zero. Check the requested, fulfilled and unmet amounts from 2027 onward. Restore the demand estimate to compare with the original plan.
 
 **How much growth reaches people?** Use **Sharing the surplus** to test six allocations against the starting rule. Compare shared real IQD, total purchases, investment, funding and shortfalls. **International cooperation** separates commercial outreach from reciprocal public services. See the [national progress guide](PROGRESS.md) for the mechanics and results.
@@ -85,6 +87,7 @@ From the planner directory, run the native Rust commands below. Choose fresh out
 
 ```sh
 cargo build --locked --release
+target/release/cylinder-plan explore experiments/sourcing.json target/sourcing
 target/release/cylinder-plan explore experiments/connected.json target/connected
 target/release/cylinder-plan explore experiments/creative.json target/creative
 target/release/cylinder-plan explore experiments/everyday.json target/households

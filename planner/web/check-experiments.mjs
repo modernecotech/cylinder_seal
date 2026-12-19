@@ -10,7 +10,7 @@ const dir=await mkdtemp(join(tmpdir(),'iraq-experiments-'))
 const wasm=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
 const desktop='target/release/cylinder-plan'
 try{
-    for(const [name,count] of Object.entries({sharing:7,partners:5,everyday:9,visitors:16,creative:9,connected:129})){
+    for(const [name,count] of Object.entries({sharing:7,partners:5,sourcing:33,everyday:9,visitors:16,creative:9,connected:129})){
         const path='experiments/'+name+'.json'
         const study=JSON.parse(await readFile(path))
         const output=join(dir,name)
@@ -94,6 +94,37 @@ try{
             assert(rows[5].real_common_iqd>rows[4].real_common_iqd)
             assert(rows[5].purchases_per_resident<rows[4].purchases_per_resident)
         }
+        if(name==='sourcing'){
+            const guide=await readFile(new URL('../IMPORTS.md',import.meta.url),'utf8')
+            const two=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+            for(const r of run.import_balance.filter(r=>r.year>=2035&&r.year%5===0)){
+                const cells=[r.year,...[r.rail_places_m_km,r.rail_build_fx_m,r.rail_equipment_fx_m].map(two),
+                    Math.ceil(r.car_break_even).toLocaleString('en-US'),two(r.cumulative_rail_fx_m/1000)]
+                assert(guide.includes('| '+cells.join(' | ')+' |'),'Update import comparison for rail in '+r.year)
+            }
+            const passed=rows.slice(1).filter(r=>r.cash_and_basic_pass)
+            assert.equal(passed.length,8)
+            assert(passed.every(r=>['household','machines'].every(k=>r.changes['/grid/economy/local_bids/'+k])))
+            assert(rows.every(r=>r.basic_gap_months===0))
+            for(const r of [...passed,rows[1],rows[28],rows[30]]){
+                const active=Object.keys(r.changes).filter(k=>r.changes[k]).map(k=>k.split('/').at(-1)).sort()
+                const data=[r.case,active.join(', ')||'none',r.wider_gap_months,
+                    Math.round(r.purchases_per_resident).toLocaleString('en-US'),
+                    ...[r.exports_bn,r.imports_bn,r.trade_net_bn].map(x=>x.toFixed(2))]
+                assert(guide.includes('| '+data.join(' | ')+' |'),'Update sourcing comparison for case '+r.case)
+            }
+            assert.equal(run.import_products.length,45)
+            assert.equal(run.import_balance.length,24)
+            assert.equal(run.import_channels.length,120)
+            assert.equal(run.cbi_imports.length,10)
+            assert.equal(rows.at(-1).trade_net_bn,rows[0].trade_net_bn)
+            assert.equal(rows[1].sourcing_saved_bn,0)
+            assert(!rows[1].cash_and_basic_pass)
+            assert(rows[1].imports_bn<rows[0].imports_bn)
+            assert(rows[1].purchases_per_resident<rows[0].purchases_per_resident)
+            assert.equal(new Set(rows.slice(1).map(r=>JSON.stringify(r.changes))).size,32)
+            assert.equal(Math.ceil(run.import_balance.at(-1).car_break_even),24709)
+        }
         if(name==='partners'){
             assert.equal(rows[1].repeat_partners,0)
             assert.equal(rows[3].joint_partners,4)
@@ -133,7 +164,7 @@ try{
             assert(Math.abs(rows[8].visitor_trips_m-rows[13].visitor_trips_m)<1e-10)
         }
     }
-    console.log('Native and Wasm national experiments agree across 175 runs and the selected replays.')
+    console.log('Native and Wasm national experiments agree across 208 runs and the selected replays.')
 }finally{
     await rm(dir,{recursive:true,force:true})
 }

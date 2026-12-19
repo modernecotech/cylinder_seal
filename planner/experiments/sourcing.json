@@ -1,0 +1,9 @@
+{
+  "axes": {
+    "/grid/economy/local_bids/household": [false, true],
+    "/grid/economy/local_bids/machines": [false, true],
+    "/grid/economy/local_bids/service": [false, true],
+    "/grid/economy/local_bids/factory": [false, true],
+    "/grid/economy/local_bids/business": [false, true]
+  }
+}

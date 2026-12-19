@@ -8,6 +8,11 @@ const metadata=JSON.parse(execFileSync('cargo',['metadata','--format-version','1
 console.log('Cylinder Seal • Iraq offline national planner')
 console.log('geoBoundaries and Wikimedia Commons, IRQ-ADM1-90741666, CC0 1.0')
 console.log('https://www.geoboundaries.org/api/current/gbOpen/IRQ/ADM1/')
+console.log('Iraq 2024 import reference data and derived group totals')
+console.log('Central Bank of Iraq, imports by SITC · https://cbi.iq/static/uploads/up/file-179430013424782.pdf')
+console.log('UN Comtrade, Iraq 2024, HS 2017, world imports · https://comtradeplus.un.org/')
+console.log('World Bank WITS, passenger vehicle purchases · https://wits.worldbank.org/trade/comtrade/en/country/IRQ/year/2024/tradeflow/Imports/partner/ALL/product/8703')
+console.log('UNSD HS 2017 to BEC concordance via https://github.com/insongkim/concordance/tree/de8517e0fa2b6cd0de8c02bcb7ba4583cde76aa7/data-raw')
 console.log('Cargo metadata for',host,'including build and test dependencies')
 for(const pkg of metadata.packages){
     console.log(pkg.name,pkg.version,pkg.license??'')
