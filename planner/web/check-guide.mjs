@@ -37,7 +37,15 @@ const gaps=records.filter(([, ,key])=>key==='provision_gaps').reduce((n,[,,,v])=
 check('| Months with wider gaps in provision | '+gaps+' | '+book.score.wider+' |')
 check(whole(report.matches)+' of '+whole(report.records)+' values agree')
 check('Another '+report.differentValues.length+' have the expected shape and differing values')
-check('The other '+report.missingOrIncomplete.length+' have missing records or fields')
+const complete=Object.keys(report.coverage).length-report.missingOrIncomplete.length-report.differentValues.length
+check(complete+' of '+Object.keys(report.coverage).length+' ledgers match in full')
+if(report.missingOrIncomplete.length===1 && report.missingOrIncomplete[0]==='programme_transactions')
+    check('One instruction ledger has missing records')
+else check(report.missingOrIncomplete.length+' ledgers have missing records or fields')
+for(const name of report.differentValues){
+    const {expected,available,missingFields}=report.coverage[name]
+    check('| `'+name+'` | '+whole(expected)+' | '+whole(available)+' | '+missingFields.length+' |')
+}
 // Public migration status stays tied to the live record and field checks.
 for (const name of report.missingOrIncomplete) {
     const {expected,available,missingFields}=report.coverage[name]
@@ -49,8 +57,8 @@ assert.deepEqual(report.coverage.trade.missingFields,[])
 const openingOffers=book.trade.filter(r=>r.year===2026)
 assert(openingOffers.every(r=>r.relative_cost>0 && r.sold_bn===0))
 check('The opening trade book compares '+openingOffers.length+' offers')
-const firstUse=report.coverage.uses.calendar.different[0].year
-const firstConstruction=report.coverage.construction.calendar.different[0].year
+const firstUse=report.coverage.uses.calendar.different[0]?.year ?? 2051
+const firstConstruction=report.coverage.construction.calendar.different[0]?.year ?? 2051
 assert(firstConstruction>=2033&&firstUse>=2033)
 check('Construction matches the study through '+(firstConstruction-1))
 check('Consumption matches through '+(firstUse-1))

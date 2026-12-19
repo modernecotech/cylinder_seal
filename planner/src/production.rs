@@ -18,6 +18,7 @@ struct MarketBid {
     bids: f64,
     won: f64,
     orders: f64,
+    physical: f64,
     relative: f64,
     channels: f64,
     service: f64,
@@ -120,6 +121,7 @@ impl MarketBid {
             bids,
             won,
             orders,
+            physical,
             relative,
             channels,
             service,
@@ -132,6 +134,7 @@ impl MarketBid {
 struct Asset {
     tender: MarketBid,
     prospective: f64,
+    forecast_cost: f64,
     ratio: Option<f64>,
     sourced: f64,
     unproven: f64,
@@ -139,6 +142,8 @@ struct Asset {
     paid: f64,
     renewed: f64,
     generic_repeat: f64,
+    marketed: f64,
+    marketed_repeat: f64,
     fees: f64,
     prior_paid: f64,
     booking: crate::transport::Booking,
@@ -149,6 +154,7 @@ struct Asset {
     transfer: f64,
     delivered: f64,
     orders: f64,
+    requested_sales: f64,
     skill_gap: f64,
     network_gap: f64,
     dispatch_gap: f64,
@@ -181,7 +187,8 @@ impl Queue {
     }
     fn buy(&mut self, i: usize, t: usize, lag: usize, amount: f64) {
         self.assets[i].pending += amount;
-        if lag < YEARS - t {
+        // Post-horizon installations still occupy space in a dated bid.
+        if lag < self.width {
             self.deliveries[i * self.width + (t + lag) % self.width] += amount;
         }
     }
@@ -322,11 +329,90 @@ impl Capital {
     }
     /// Tender at the expected opening date, using only the customers and
     /// outreach already funded when the investment decision is made.
+    // All itineraries compete for a single visitor budget. Project repeat
+    // orders against the whole commissioned portfolio, then distribute new
+    // trips and investments by route. Existing visitors retain their route.
+    fn travel(
+        &self,
+        d: &Inputs,
+        e: &Economy,
+        c: &Context,
+        planning: bool,
+    ) -> (MarketBid, f64, f64) {
+        let routes = || {
+            d.lines.iter().enumerate().filter_map(|(i, p)| {
+                if let Source::Route { annual_slots, .. } = p.source {
+                    Some((i, &self.lines.assets[i], annual_slots))
+                } else {
+                    None
+                }
+            })
+        };
+        let Some((i, _, _)) = routes().next() else {
+            return (MarketBid::default(), 0., 0.);
+        };
+        let Source::Route { parent, .. } = d.lines[i].source else {
+            unreachable!()
+        };
+        let limit = if c.choice.pathway & 8 == 0 {
+            routes().map(|(_, _, n)| n).sum()
+        } else {
+            f64::INFINITY
+        };
+        let mut market = Asset::default();
+        for (_, a, _) in routes() {
+            market.sourced += a.installed * a.sourced;
+            market.installed += a.installed;
+            market.prior_paid += if planning { a.paid } else { a.prior_paid };
+        }
+        if market.installed > 0. {
+            market.sourced /= market.installed;
+        }
+        let mut capacity = market.installed;
+        let mut bid = MarketBid::quote(d, e, c, &d.lines[parent], &market, 0);
+        bid.orders = bid.orders.min(limit);
+        if planning {
+            for ahead in 1..=d.lines[i].lag {
+                for (j, _, _) in routes() {
+                    capacity += self.lines.deliveries
+                        [j * self.lines.width + (c.t + ahead) % self.lines.width];
+                }
+                bid = MarketBid::quote(d, e, c, &d.lines[parent], &market, ahead);
+                bid.orders = bid.orders.min(limit);
+                market.prior_paid = bid.orders.min(capacity);
+            }
+        }
+        (
+            bid,
+            if planning {
+                capacity
+            } else {
+                market.prior_paid
+            },
+            limit,
+        )
+    }
     pub fn rebid(&mut self, d: &Inputs, e: &Economy, c: &Context) -> f64 {
+        // All six corridors bid on the same fleet. Move surplus vehicles
+        // before purchasing more. No new load is created by this transfer.
+        let mut fleet_net = 0.;
+        let mut fleet_gross = 0.;
+        for (p, a) in d.lines.iter().zip(&self.lines.assets) {
+            if matches!(p.source, Source::Freight { .. }) {
+                fleet_net += a.forecast_cost;
+                fleet_gross += a.prospective;
+            }
+        }
         let mut bids = 0.;
+        let (travel, rooms, limit) = self.travel(d, e, c, true);
         for (i, p) in d.lines.iter().enumerate() {
             let (parents, rest) = self.lines.assets.split_at_mut(i);
             let a = &mut rest[0];
+            if matches!(p.source, Source::Freight { .. }) {
+                let rate = fill(fleet_net.max(0.), fleet_gross);
+                a.prospective *= rate;
+                a.ask *= rate;
+            }
             if matches!(p.source, Source::Market { .. }) && p.opens != u32::MAX {
                 let mut dated = a.clone();
                 let acquired = self.outreach.previous(&d.markets, i);
@@ -345,9 +431,10 @@ impl Capital {
                         residual,
                         future.pool > 0.,
                     );
-                    let order = future.orders + new;
+                    let order = (future.orders + new).min(future.physical);
                     prior = order.min(capacity);
                     if ahead == p.lag {
+                        a.ratio = Some(future.relative);
                         a.prospective = (order - capacity).max(0.) * p.cost;
                         let net = e.collections - p.imported_cost(e) - charges(d, p, 1., 1., 0.);
                         a.ask = if !d.suppliers.screen()
@@ -361,36 +448,25 @@ impl Capital {
                 }
             }
             if let Source::Route {
-                parent,
                 share,
                 annual_slots,
                 ..
             } = p.source
             {
-                let mut dated = a.clone();
-                let mut capacity = a.installed;
-                let mut prior = a.paid;
-                for ahead in 1..=p.lag {
-                    capacity += self.lines.deliveries
-                        [i * self.lines.width + (c.t + ahead) % self.lines.width];
-                    dated.prior_paid = prior;
-                    let future = MarketBid::quote(d, e, c, &d.lines[parent], &dated, ahead);
-                    let mut order = (future.repeat + future.won * share).min(future.pool * share);
-                    if c.choice.pathway & 8 == 0 {
-                        order = order.min(annual_slots);
-                    }
-                    prior = order.min(capacity);
-                    if ahead == p.lag {
-                        a.prospective = (order - capacity).max(0.) * p.cost;
-                        a.ask = if (!d.suppliers.screen() || future.relative <= 1.)
-                            && e.collections > p.imported_cost(e)
-                        {
-                            a.prospective
-                        } else {
-                            0.
-                        };
-                    }
-                }
+                a.ratio = Some(travel.relative);
+                let weight = if limit.is_finite() {
+                    annual_slots / limit
+                } else {
+                    share
+                };
+                a.prospective = (travel.orders - rooms).max(0.) * weight * p.cost;
+                a.ask = if (!d.suppliers.screen() || travel.relative <= 1.)
+                    && e.collections > p.imported_cost(e)
+                {
+                    a.prospective
+                } else {
+                    0.
+                };
             }
             if let Source::Workshop {
                 parent,
@@ -528,8 +604,11 @@ impl Capital {
     pub fn delivered(&self, index: usize) -> f64 {
         self.lines.assets[index].delivered
     }
+    pub fn collected(&self, index: usize) -> f64 {
+        self.lines.assets[index].paid
+    }
     pub fn repeat(&self, index: usize) -> f64 {
-        self.lines.assets[index].repeat
+        self.lines.assets[index].renewed
     }
     pub fn operational(&self, index: usize) -> f64 {
         self.sites.assets[index].installed
@@ -549,14 +628,12 @@ impl Capital {
         let year = 2027 + t as u32;
 
         let processing = c.choice.pathway & 1 != 0 && self.terminal;
-        let rail = d.sites.iter().position(|s| s.id == "rail").unwrap();
-        let reopened = self.sites.assets[rail].installed * d.sites[rail].cost / 1e9 + 1e-9
-            >= crate::transport::RAIL_REHAB_BN;
+        let reopened = self.sites.rail_rehab_bn + 1e-9 >= crate::transport::RAIL_REHAB_BN;
         // Capture last year's paid business before any parent's current delivery changes.
         for (i, a) in self.lines.assets.iter_mut().enumerate() {
             a.prior_paid = (a.paid - self.outreach.previous(&d.markets, i)).max(0.);
         }
-        let expand = c.choice.pathway & 8 != 0;
+        let (travel, returning, _) = self.travel(d, e, c, false);
         // Source units are last year's delivered units. Finish discovering orders
         // before overwriting any parent's volume.
         for (i, p) in d.lines.iter().enumerate() {
@@ -568,36 +645,28 @@ impl Capital {
             let mut freight_order = None;
             match p.source {
                 Source::Market { .. } => {
-                    if p.opens != u32::MAX {
+                    if p.name != "Tourism & hospitality" && p.name != "Logistics & distribution" {
                         tender = MarketBid::quote(d, e, c, p, old, 0);
+                    }
+                    if p.opens != u32::MAX {
                         commissioning = Some(MarketBid::quote(d, e, c, p, old, p.lag));
                     }
                 }
-                Source::Route {
-                    parent,
-                    share,
-                    annual_slots,
-                    ..
-                } => {
-                    // Share a single visitor budget. Route availability limits
-                    // the offer independently of the national cost comparison.
-                    let route_bid = |ahead| {
-                        let mut bid = MarketBid::quote(d, e, c, &d.lines[parent], old, ahead);
-                        bid.pool *= share;
-                        bid.contested *= share;
-                        bid.reached *= share;
-                        bid.bids *= share;
-                        bid.won *= share;
-                        bid.repeat = bid.repeat.min(bid.pool);
-                        bid.orders = (bid.repeat + bid.won).min(bid.pool);
-                        if !expand {
-                            bid.orders = bid.orders.min(annual_slots);
-                        }
-                        bid.repeat = bid.repeat.min(bid.orders);
-                        bid
+                Source::Route { share, .. } => {
+                    let mut bid = travel;
+                    bid.pool *= share;
+                    bid.contested *= share;
+                    bid.reached *= share;
+                    bid.bids *= share;
+                    bid.won *= share;
+                    bid.repeat = if returning > 0. {
+                        travel.repeat * old.prior_paid / returning
+                    } else {
+                        0.
                     };
-                    tender = route_bid(0);
-                    commissioning = Some(route_bid(p.lag));
+                    bid.orders = bid.repeat + (travel.orders - travel.repeat).max(0.) * share;
+                    tender = bid;
+                    commissioning = Some(bid);
                 }
                 Source::Freight {
                     loads,
@@ -689,14 +758,52 @@ impl Capital {
             );
             let a = &mut self.lines.assets[i];
             a.generic_repeat = repeat;
-            let orders = orders + additional;
-            let repeat = repeat + retained;
+            // A contact cannot expand the physical food or medical service offer.
+            a.requested_sales = tender.repeat + tender.won + additional;
+            let orders = if matches!(p.source, Source::Market { .. }) {
+                a.requested_sales.min(tender.physical)
+            } else {
+                orders + additional
+            };
+            let repeat = (repeat + retained).min(orders);
 
+            // Lane, processing and creative bids have their own customer books.
+            // Describe those offers without creating a second generic buyer pool.
+            let direct = match p.source {
+                Source::Maker { index } => Some((
+                    d.makers.opening_ratio(index),
+                    self.makers.prospects(&d.makers, index),
+                )),
+                Source::Freight {
+                    landed,
+                    alternative,
+                    ..
+                }
+                | Source::Workshop {
+                    landed,
+                    alternative,
+                    ..
+                } => Some((
+                    landed / alternative,
+                    (booking.pool - booking.returning).max(0.),
+                )),
+                _ => None,
+            };
+            if let Some((ratio, prospects)) = direct {
+                tender.relative = ratio;
+                tender.contested = prospects;
+                tender.reached = prospects;
+                tender.bids = prospects;
+                tender.won = orders - repeat;
+            }
             a.tender = tender;
-            a.ratio = commissioning.map(|o| o.relative);
+            a.ratio = commissioning
+                .map(|o| o.relative)
+                .or(direct.map(|(ratio, _)| ratio));
             let forecast =
                 commissioning.map_or(freight_order.unwrap_or(orders), |o| o.orders + additional);
-            a.prospective = (forecast - a.installed - a.pending).max(0.) * p.cost;
+            a.forecast_cost = (forecast - a.installed - a.pending) * p.cost;
+            a.prospective = a.forecast_cost.max(0.);
             a.ask = if (commissioning.is_some() || p.opens <= year.saturating_add(p.lag as u32))
                 && (!d.suppliers.screen() || a.ratio.is_none_or(|r| r <= 1.))
                 && e.collections > p.imported_cost(e)
@@ -787,7 +894,9 @@ impl Capital {
             .map(|(i, (p, a))| {
                 let (skill, network) = self.credentials.fractions(d, i);
                 let volume = a.delivered * skill * network.min(c.capacity_ratio);
-                let uncollected = self.outreach.at_risk(&d.markets, i, a.orders, volume);
+                let uncollected = self
+                    .outreach
+                    .at_risk(&d.markets, i, a.requested_sales, volume);
                 let fee = charges(
                     d,
                     p,
@@ -807,45 +916,41 @@ impl Capital {
         // receive an order that lacks a staffed production shift.
         let operable = dispatch;
         let dispatch = operable * c.work_share;
+        // A reduced schedule still honours the common freight book in
+        // renewal order. Redistribute actual loads across lanes after shifts
+        // clear, preserving the mix on which the carrier quoted its fees.
+        let freight_contract = freight_rate.map_or(0., |(skill, network)| {
+            fleet[0].min(fleet[1] + fleet[2]) * skill * network.min(c.capacity_ratio)
+        });
+        let freight_volume = freight_contract * dispatch;
         q.dispatch = operable;
         q.export_loss_bn = shortfall.max(0.);
         for (i, p) in d.lines.iter().enumerate() {
             let (skills, network) = self.credentials.fractions(d, i);
             let (parents, rest) = self.lines.assets.split_at_mut(i);
             let a = &mut rest[0];
-            if let Source::Workshop {
-                parent,
-                share,
-                landed,
-                alternative,
-                ..
-            } = p.source
-            {
-                // The same paid shipment must arrive before work can be sold.
-                let cargo = &parents[parent];
-                let unit = share * p.price / d.lines[parent].price * e.collections;
-                let return_limit = cargo.repeat * unit;
-                let repeat = a.repeat.min(return_limit);
-                let accessible = repeat
-                    + (cargo.delivered * unit - repeat).max(0.)
-                        * (1. - landed / alternative).max(0.);
-                a.repeat = repeat;
-                a.delivered = a.delivered.min(accessible);
-                a.ask = a
-                    .ask
-                    .min((accessible - a.installed - a.pending).max(0.) * p.cost);
+            if matches!(p.source, Source::Workshop { .. }) {
                 bids += a.ask;
             }
             a.skill_gap = a.delivered * (1. - skills);
             a.delivered -= a.skill_gap;
+            let contract = a.delivered * network.min(c.capacity_ratio);
+            let repeat = self.outreach.booked_repeat(
+                &d.markets,
+                i,
+                a.requested_sales,
+                contract,
+                a.generic_repeat,
+                a.repeat,
+            );
             if c.work_share < 1. {
-                let booked = a.delivered * network.min(c.capacity_ratio) * operable;
+                let booked = contract * operable;
                 let fees = charges(
                     d,
                     p,
                     a.installed * c.capacity_ratio * operable,
                     booked,
-                    a.repeat.min(booked),
+                    repeat * operable,
                 );
                 q.staff_export_gap_bn +=
                     (1. - c.work_share) * (booked * (1. - p.imported_cost(e)) - fees).max(0.);
@@ -857,6 +962,42 @@ impl Capital {
             a.dispatch_gap = (undelivered - a.network_gap).max(0.);
             a.delivered -= undelivered;
             a.repeat = a.repeat.min(a.delivered);
+            // Keep costs of booked processing even when a shipment fails
+            // to arrive. Match repeats to the paid fraction of returning loads.
+            a.marketed_repeat = repeat * dispatch;
+            if matches!(p.source, Source::Freight { .. }) && dispatch < 1. && freight_contract > 0.
+            {
+                let repeated = a.booking.returning * fill(freight_volume, fleet[1]);
+                let delivered =
+                    repeated + a.booking.fresh * fill(freight_volume - fleet[1], fleet[2]);
+                a.dispatch_gap += a.delivered - delivered;
+                a.delivered = delivered;
+                a.repeat = repeated;
+                a.marketed_repeat = delivered * (fleet[1] / freight_contract).min(1.);
+            }
+            a.marketed = a.delivered;
+            if let Source::Workshop {
+                parent,
+                share,
+                landed,
+                alternative,
+                ..
+            } = p.source
+            {
+                let cargo = &parents[parent];
+                let unit = share * p.price / d.lines[parent].price;
+                let returning = cargo.booking.returning;
+                let repeat = if returning > 0. {
+                    a.generic_repeat * cargo.renewed / returning
+                } else {
+                    0.
+                };
+                let available = repeat
+                    + (cargo.paid * unit - repeat).max(0.) * (1. - landed / alternative).max(0.);
+                a.repeat = a.repeat.min(repeat);
+                a.delivered = a.delivered.min(available);
+                a.dispatch_gap += a.marketed - a.delivered;
+            }
             let (receipts, renewed, delivered_repeat) = if matches!(p.source, Source::Market { .. })
             {
                 self.outreach.collect(
@@ -865,7 +1006,7 @@ impl Capital {
                     crate::markets::Delivery {
                         t,
                         line: i,
-                        ordered: a.orders,
+                        ordered: a.requested_sales,
                         delivered: a.delivered,
                         generic_repeat: a.generic_repeat,
                         capacity: a.installed > 0.,
@@ -881,6 +1022,7 @@ impl Capital {
             a.paid = receipts;
             a.renewed = renewed;
             a.repeat = delivered_repeat;
+
             // Channel and after-sales capacity are purchased for the installed
             // line for its operable share of the year. Acquisition applies
             // once to new deliveries. A failed
@@ -889,8 +1031,8 @@ impl Capital {
                 d,
                 p,
                 a.installed * c.capacity_ratio * dispatch,
-                a.delivered,
-                a.repeat,
+                a.marketed,
+                a.marketed_repeat,
             );
             // Before local substitution, each operating line must provide
             // for upkeep, payroll and the export levy. Losses reduce the
@@ -976,7 +1118,9 @@ impl Capital {
             let bill = a.delivered * p.imported_cost(e);
             let made = bill * q.made_fraction[p.service as usize];
             let [domestic, fulfilled] = std::mem::take(&mut a.local_inputs);
-            let exposure = bill + domestic;
+            // After local processing, the next quote faces only the
+            // remaining input exposure. The saving itself was settled once.
+            let exposure = bill - processing.saving_for(d, i) + domestic;
             a.sourced = if exposure > 0. {
                 ((made + fulfilled) / exposure).min(1.)
             } else {
@@ -998,7 +1142,7 @@ impl Capital {
                     year,
                     paid: collected,
                     delivered: a.delivered,
-                    imported: imports,
+                    imported: imports - processing.saving_for(d, i),
                     fees: a.fees,
                     after_claims,
                 },
@@ -1040,6 +1184,8 @@ impl Capital {
                     fees_bn: a.fees,
                     repeat_bn: a.renewed,
                     delivered_repeat_bn: a.repeat,
+                    marketed_bn: a.marketed,
+                    marketed_repeat_bn: a.marketed_repeat,
                     investment_bn: investment,
                     imported_inputs_bn: imports,
                     iraqi_inputs_bn: made,
@@ -1108,6 +1254,21 @@ fn charges(
         + 0.03 * channels * (delivered - repeat)
         + delivered * (0.01 * service + 0.015 * terms)
 }
+#[cfg(test)]
+#[test]
+fn signed_orders_beyond_the_last_year_still_reduce_future_bids() {
+    let mut q = Queue::new(1, 2);
+    q.open(YEARS - 2, 0.);
+    q.buy(0, YEARS - 2, 2, 10.);
+    q.open(YEARS - 1, 0.);
+    assert_eq!(q.assets[0].installed, 0.);
+    assert_eq!(q.assets[0].pending, 10.);
+    assert_eq!(q.deliveries[YEARS % q.width], 10.);
+    q.open(YEARS, 0.);
+    assert_eq!(q.assets[0].installed, 10.);
+    assert_eq!(q.assets[0].pending, 0.);
+}
+
 pub fn fill(available: f64, requested: f64) -> f64 {
     if requested > 0. {
         (available / requested).clamp(0., 1.)

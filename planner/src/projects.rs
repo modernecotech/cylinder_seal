@@ -103,6 +103,8 @@ struct Tech {
     kri_twh: f64,
     priority: Map<String, f64>,
     takeback_usd_t: f64,
+    recovery_kwh_t: f64,
+    recovery_water_m3_t: f64,
     process_usd_t: f64,
     zones: Map<String, f64>,
     buildings: Map<String, f64>,
@@ -176,6 +178,9 @@ pub struct Catalogue {
     repair: f64,
     grid_usd: f64,
     takeback: f64,
+    recovery_kwh_t: f64,
+    recovery_water_m3_t: f64,
+    sorting_priority: f64,
     base_m: f64,
     generation_mwh: f64,
     share: f64,
@@ -327,6 +332,9 @@ impl Catalogue {
             grid_usd: t.grid_usd_kwh,
             generation_mwh,
             takeback: t.takeback_usd_t,
+            recovery_kwh_t: t.recovery_kwh_t,
+            recovery_water_m3_t: t.recovery_water_m3_t,
+            sorting_priority: t.priority.get("sorting").copied().unwrap_or(0.),
         })
     }
 }
@@ -854,6 +862,7 @@ impl Programme {
         let mut capacity = [0.; N];
         let mut employed = 0.;
 
+        let mut retired_t = 0.;
         self.assets.retain(|lot| {
             let i = lot.line;
             let x = &c.lines[i].product;
@@ -864,8 +873,9 @@ impl Programme {
                 return true;
             }
             bids[i].expired += lot.paid;
+            let tons = lot.scale * x.mass_t_m;
+            retired_t += tons;
             if DETAIL {
-                let tons = lot.scale * x.mass_t_m;
                 // The programme specifies a same-resin market only for PET and HDPE.
                 // No such buyer is in this integrated mix. Retire the whole mass.
                 ledger.retirements.push(Retirement {
@@ -1170,13 +1180,9 @@ impl Programme {
         order.overlap = gross * p.overlap_share;
         order.protection = gross * p.protection_share;
         let support = (funds - gross).max(0.);
-        self.operate::<DETAIL>(c, o, base, &bids, support, &mut order, ledger);
+        self.operate::<DETAIL>(c, o, base, &bids, support, retired_t, &mut order, ledger);
         order.legacy = (support - order.contract).max(0.);
         order.displaced = (gross + order.contract) * p.legacy_jobs_m;
-        self.wage_cover = fill(
-            order.jobs + order.protection * 1e6 / o.wage,
-            order.displaced,
-        );
         order
     }
 
@@ -1188,6 +1194,7 @@ impl Programme {
         base: &Dispatch,
         bids: &[Bid; N],
         support: f64,
+        retired_t: f64,
         order: &mut Order,
         ledger: &mut Ledger,
     ) {
@@ -1234,9 +1241,11 @@ impl Programme {
                 s.capital_fx += lot.paid * x.import_share;
             }
         }
-        let mut request = 0.;
-        let mut floor = 0.;
-        let mut wash = 0.;
+        // Reserve a sorting slot for all returns before the material
+        // inspection. Rejected loads create no recovery output or water bill.
+        let mut request = retired_t * c.recovery_kwh_t / 1e6;
+        let mut floor = request * c.sorting_priority;
+        let mut wash = retired_t * c.recovery_water_m3_t / 1e6;
         for (i, b) in bids.iter().enumerate() {
             let s = &mut firms[i];
             if s.installed == 0. {
@@ -1496,7 +1505,14 @@ impl Programme {
             let total = schedule[i].iter().sum::<f64>();
             for (k, slot) in schedule[i].iter().enumerate() {
                 power.process[k] += s.process * ratio(*slot, total);
-                power.desal[k] += s.desal * ratio(*slot, total);
+                if i == DESAL {
+                    let split = ratio(*slot, total);
+                    power.desal[k] += s.desal * split;
+                    power.brine[k] += s.brine * split;
+                    power.intake[k] += s.intake * split;
+                    power.pipe_loss[k] += s.pipe_loss * split;
+                    power.desal_gwh[k] += s.process * split;
+                }
             }
             if DETAIL {
                 ledger.firms.push(s);
@@ -1753,7 +1769,9 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
             ensure!(
                 close(
                     m.programme_net_jobs,
-                    ops.jobs - commitments * p.legacy_jobs_m
+                    ops.jobs
+                        - commitments * p.legacy_jobs_m
+                        - b.years[(y - 2027) as usize].outage_jobs
                 ),
                 "project employment {y}"
             );

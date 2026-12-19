@@ -11,6 +11,7 @@ const report=JSON.parse(readFileSync(new URL('../target/native-check.json',impor
 const test=`
 try{
 for(const link of document.querySelectorAll('nav a'))if(!document.getElementById(link.hash.slice(1)))throw Error('broken section '+link.hash)
+if(!result.instructions.some(p=>p.usd_m===0)||!result.transactions.every(p=>p.usd_m>0))throw Error('instructions and settled payments')
 const first=result.years.at(-1).household_bn
 const originalPlan=Number(el('plan').value)
 el('systems').value='0'
@@ -29,7 +30,7 @@ const products=el('product-offer')
 if(products.length!==72 || el('food-relief').children.length!==3 || !el('food-example').textContent.includes('7.5'))throw Error('consumer processing and trade')
 products.value='Logistics & distribution'
 products.dispatchEvent(new Event('change'))
-if(el('buyer-offers').children.length!==2 || el('product-receipts').children.length!==5)throw Error('specific contracts')
+if(el('buyer-offers').children.length!==4 || !el('buyer-offers').textContent.includes('Bids won') || el('product-receipts').children.length!==5)throw Error('specific contracts')
 products.selectedIndex=0
 products.dispatchEvent(new Event('change'))
 if(el('buyer-offers').children.length!==4 || !el('market-comparison').textContent.includes('2050'))throw Error('export bids')

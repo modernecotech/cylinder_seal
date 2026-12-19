@@ -52,6 +52,8 @@ pub struct Line {
     pub net_fx_bn: f64,
     pub repeat_bn: f64,
     pub delivered_repeat_bn: f64,
+    pub marketed_bn: f64,
+    pub marketed_repeat_bn: f64,
     pub investment_bn: f64,
     pub imported_inputs_bn: f64,
     pub fees_bn: f64,
@@ -62,6 +64,9 @@ pub struct Line {
 }
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Year {
+    pub network_reserved_h: f64,
+    pub opening_essential: f64,
+    pub outage_jobs: f64,
     pub works_share_pct: f64,
     pub machinery_pool_bn: f64,
     pub qualification_stock_bn: f64,
@@ -261,6 +266,40 @@ pub struct Year {
 
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Month {
+    // The standalone host, traction and storage schemes have no order
+    // in the integrated catalogue. Task AI and rail works have separate bills.
+    pub rail_gwh: f64,
+    pub charge_gwh: f64,
+    pub discharge_gwh: f64,
+    pub storage_loss_gwh: f64,
+    pub ai_gwh: f64,
+    pub desal_gwh: f64,
+    pub brine_mm3: f64,
+    pub intake_mm3: f64,
+    pub pipe_loss_mm3: f64,
+    // Separate appropriation lines. The production-backed run has no
+    // additional venture fund, customs tariff or Treasury issuance mandate.
+    pub venture_exports_m: f64,
+    pub venture_foreign_m: f64,
+    pub venture_capital_m: f64,
+    pub venture_running_m: f64,
+    pub venture_trial_m: f64,
+    pub venture_research_m: f64,
+    pub venture_creator_paid_m: f64,
+    pub venture_creator_due_m: f64,
+    pub venture_tax_due_m: f64,
+    pub venture_tax_paid_m: f64,
+    pub venture_reserve_m: f64,
+    pub venture_reallocated_m: f64,
+    pub lease_m: f64,
+    pub cancelled_m: f64,
+    pub treasury_credit_m: f64,
+    pub customs_paid_m: f64,
+    pub household_priority_m: f64,
+    pub repeat_hold_m: f64,
+    pub customs_due_m: f64,
+    pub blocked_m: f64,
+    pub restart_m: f64,
     pub production_gwh: f64,
     pub water_authorised_mm3: f64,
     pub water_stress: f64,
@@ -1349,6 +1388,7 @@ pub struct Ledger {
     pub uses: Vec<crate::participation::Use>,
     pub utilities: Vec<crate::utilities::Month>,
     pub transactions: Vec<crate::journal::Payment>,
+    pub instructions: Vec<crate::journal::Payment>,
     pub cash_checks: Vec<crate::journal::CashCheck>,
     pub tasks: Vec<crate::workload::Task>,
     pub automation: Vec<crate::automation::Record>,

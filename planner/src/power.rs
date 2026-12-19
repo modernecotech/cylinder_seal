@@ -344,7 +344,20 @@ impl Fleet {
 pub fn meter(b: &mut Ledger, t: usize, station: &Account, room: (f64, f64)) {
     let scale = |paid: f64, total: f64| if total > 0. { paid / total } else { 0. };
     let power = scale(station.construction_gwh, room.0);
-    let water = scale(station.construction_mm3, room.1);
+    // Workshops have fixed delivery months. Allocate the remaining water
+    // across operation, cooling and construction on the same monthly profile.
+    let available = &b.utilities[t * 12..];
+    let water = scale(
+        station.construction_mm3 + available.iter().map(|u| u.task_water_mm3).sum::<f64>(),
+        available
+            .iter()
+            .map(|u| (u.task_room_mm3 - u.shop_mm3).max(0.))
+            .sum(),
+    );
+    let build_fraction = scale(
+        station.construction_mm3,
+        station.construction_mm3 + available.iter().map(|u| u.task_water_mm3).sum::<f64>(),
+    );
     for (m, u) in b.months[t * 12..]
         .iter_mut()
         .zip(&mut b.utilities[t * 12..])
@@ -353,11 +366,13 @@ pub fn meter(b: &mut Ledger, t: usize, station: &Account, room: (f64, f64)) {
             * (u.task_room_gwh - u.task_gwh - u.shifted_gwh - u.care_grid_gwh - u.shop_gwh).max(0.);
         u.build_surplus_gwh = u.build_gwh.min(u.curtailed_gwh.max(0.));
         u.curtailed_gwh -= u.build_surplus_gwh;
-        u.build_mm3 = water * (u.task_room_mm3 - u.task_water_mm3 - u.shop_mm3).max(0.);
-        u.task_water_mm3 += u.build_mm3;
-        u.spill_mm3 -= u.build_mm3;
-        u.withdrawn_mm3 += u.build_mm3;
-        u.consumed_mm3 += u.build_mm3;
+        let total = water * (u.task_room_mm3 - u.shop_mm3).max(0.);
+        let change = total - u.task_water_mm3;
+        u.build_mm3 = total * build_fraction;
+        u.task_water_mm3 = total;
+        u.spill_mm3 -= change;
+        u.withdrawn_mm3 += change;
+        u.consumed_mm3 += change;
         m.task_water_mm3 = u.task_water_mm3;
         m.task_build_gwh = u.build_gwh;
     }

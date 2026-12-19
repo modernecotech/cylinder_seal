@@ -34,6 +34,8 @@ pub struct Project {
 pub struct Sites {
     pub assets: Vec<Project>,
     pub adequate: f64,
+    pub rail_rehab_bn: f64,
+    pub rail_replaced_km: f64,
     unpaid: f64,
     repairable: f64,
     completed: f64,
@@ -43,6 +45,8 @@ pub struct Tender {
     pub year: usize,
     pub renewal: f64,
     pub budget: f64,
+    pub grid: f64,
+    pub kit_revaluation: f64,
     pub hours: f64,
     pub technology: f64,
     pub upgrade: f64,
@@ -87,6 +91,8 @@ impl Sites {
                 })
                 .collect(),
             adequate: stock(d, e),
+            rail_rehab_bn: 0.,
+            rail_replaced_km: 0.,
             unpaid: e.inherited_unfinished_m * 1e6,
             completed: 0.,
             finishing: 0.,
@@ -97,6 +103,14 @@ impl Sites {
         let mut output = 0.;
         for (s, a) in d.sites.iter().zip(&mut self.assets) {
             let (units, value) = a.queue[t];
+            if s.id == "rail" && value > 0. {
+                // Rehabilitation buys existing track first. Deduct the
+                // new-build equivalent at the actual paid price of each lot.
+                let renewal =
+                    value.min((crate::transport::RAIL_REHAB_BN - self.rail_rehab_bn).max(0.));
+                self.rail_rehab_bn += renewal;
+                self.rail_replaced_km += units * renewal / value;
+            }
             a.installed += units;
             a.ready = units;
             a.value += value;
@@ -147,8 +161,16 @@ impl Sites {
         let mut shared = 0.;
         let mut civil = 0.;
         for (i, (s, a)) in d.sites.iter().zip(&mut self.assets).enumerate() {
-            let backlog = (a.target - a.started).max(0.);
             let critical = network(&s.id) || social(&s.id);
+            // For works commissioned after the planning horizon the study
+            // prices the additional service catchment at the date of delivery.
+            // Housing and reserved network bids use their own demand schedules.
+            let stretch = if critical || matches!(s.id.as_str(), "upgrades" | "repairs") {
+                1.
+            } else {
+                1. + 0.025 * a.due.saturating_sub(YEARS) as f64
+            };
+            let backlog = (a.target * stretch - a.started).max(0.);
             let qty = if i == home {
                 builds
             } else if i == repair {
@@ -179,7 +201,12 @@ impl Sites {
         let share = y.works_share_pct / 100.;
         let tools = p.tooling / 100. * if t <= 9 { 1. } else { e.tooling_retention };
         // The pool is what is left after grid and task equipment invoices.
-        let mut cash = b.budget * share * (1. - tools);
+        let site_budget = share * (1. - tools) * b.budget;
+        y.finishing_bid_bn = self.unpaid * e.finishing_usd / 1e9;
+        y.home_bid_bn = self.assets[home].ask;
+        y.repair_bid_bn = self.assets[repair].ask;
+        y.network_bid_bn = shared + y.finishing_bid_bn + y.home_bid_bn + y.repair_bid_bn;
+        let mut cash = y.network_bid_bn * fill(site_budget, y.network_bid_bn);
         let mut hours = b.hours;
         let unit = 20000. * 1000. * (1. - b.technology);
         let mut pay = |cost: f64, ratio: f64| {
@@ -191,10 +218,14 @@ impl Sites {
             hours = (hours - amount * price).max(0.);
             amount
         };
-        y.finishing_bid_bn = self.unpaid * e.finishing_usd / 1e9;
-        y.home_bid_bn = self.assets[home].ask;
-        y.repair_bid_bn = self.assets[repair].ask;
-        y.network_bid_bn = shared + y.finishing_bid_bn + y.home_bid_bn + y.repair_bid_bn;
+        // Size the following grid stage against the initial affordable
+        // civil mix, before assigning priority to completion and repairs.
+        let requested_h = unit
+            * (civil
+                + (y.home_bid_bn + y.finishing_bid_bn) * d.sites[home].civil
+                + y.repair_bid_bn * d.sites[repair].civil);
+        y.network_reserved_h =
+            (requested_h * fill(b.budget * share * (1. - tools), y.network_bid_bn)).min(b.hours);
         self.finishing = pay(self.unpaid * e.finishing_usd / 1e9, d.sites[home].civil);
         let ready = self.unpaid.min(self.finishing * 1e9 / e.finishing_usd);
         self.unpaid = (self.unpaid - ready).max(0.);
@@ -212,13 +243,17 @@ impl Sites {
             0.
         };
         y.network_site_h = b.hours - hours;
-        let free = (b.budget - housing - network_paid).max(0.);
+        // The investment account holds paid values. Use the same claim
+        // order for the remaining bids, including the repriced kit budget.
+        let growth = y.growth_capital_bn + b.kit_revaluation;
+        let free = (growth - b.grid - y.network_paid_bn).max(0.);
         // Food automation has first call on the remaining technology
         // allocation. Its equipment cannot also pay for plant retrofits.
-        let tools_left = b.upgrade.min(free);
+        let tools_left = (free.min(b.upgrade + y.task_capital_bn) - y.task_capital_bn).max(0.);
         y.food_tools_bn = y.food_tools_bn.min(tools_left);
         y.retrofit_bn = y.retrofit_bn.min(tools_left - y.food_tools_bn);
-        let room = (free - y.retrofit_bn - y.food_tools_bn).max(0.);
+        let technology = y.task_capital_bn + y.food_tools_bn + y.retrofit_bn;
+        let room = (growth - technology - b.grid - y.network_paid_bn).max(0.);
         let exports = b.export.min(room * e.export_fraction(2026 + t as u32));
         let local = room - exports;
         y.tooling_bn = local * tools;

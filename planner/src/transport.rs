@@ -192,16 +192,9 @@ pub fn post(b: &mut Ledger, d: &Inputs, e: &Economy, p: &Product, line: &Line, o
             let levy_provision_bn = e.export_tax * (direct_value_bn - upkeep_provision_bn).max(0.);
             let margin =
                 direct_value_bn - upkeep_provision_bn - payroll_provision_bn - levy_provision_bn;
-            // An attribution of the national reserve limited by this line's own
-            // margin. Posting a second distribution would double-count it.
-            let mm = &b.months[(year - 2027) as usize * 12..];
-            let pool = mm.iter().map(|m| m.dividend_reserved_m).sum::<f64>() / 1e3;
-            let sales = mm.iter().map(|m| m.exports_m).sum::<f64>() / 1e3;
-            let owner_accrual_bn = if sales > 0. {
-                margin.max(0.).min(pool * line.receipts_bn / sales)
-            } else {
-                0.
-            };
+            // The catalogue attributes the actual national ownership claim
+            // in proportion to positive margins. A workshop has no second pool.
+            let owner_accrual_bn = line.owner_accrual_bn;
             b.transit_work.push(Work {
                 year,
                 book: lane.name.clone(),
@@ -290,8 +283,15 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
                 repeat <= r.delivered_bn + 1e-9 && r.repeat_bn <= repeat * e.collections + 1e-9,
                 "repeat receipts exceed delivered orders"
             );
-            let variable = 0.03 * channel * (r.delivered_bn - repeat)
-                + r.delivered_bn * (0.01 * support + 0.015 * terms);
+            ensure!(
+                r.marketed_repeat_bn <= r.marketed_bn + 1e-9
+                    && r.marketed_bn >= r.delivered_bn - 1e-9
+                    && (matches!(p.source, Source::Workshop { .. })
+                        || eq(r.marketed_bn, r.delivered_bn)),
+                "invalid booked processing"
+            );
+            let variable = 0.03 * channel * (r.marketed_bn - r.marketed_repeat_bn)
+                + r.marketed_bn * (0.01 * support + 0.015 * terms);
             ensure!(
                 eq(r.fees_bn, recurring + variable),
                 "unreconciled market support {} in {}",

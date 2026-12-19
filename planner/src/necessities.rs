@@ -92,7 +92,11 @@ pub fn post(
                 year: m.year,
                 month: m.month,
                 group: LABELS[index],
-                people: people_m * 1e6 * share,
+                people: crate::residents::population(
+                    &country.inputs.fiscal,
+                    m.year,
+                    country.inputs.pop[(m.year - 2026) as usize].total,
+                ) * share,
                 category: d.category.clone(),
                 unit: basket.units[j].clone(),
                 required_units,

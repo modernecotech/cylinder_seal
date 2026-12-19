@@ -56,15 +56,36 @@ const keyOf=(name,fields)=>{
         return map
     }
 }
+// Supply an auditable list alongside the per-field summary. Count missing
+// instructions once, without treating them as a zero payment by the other side.
+const differences=[['ledger','year','month','record','difference','field','study','rust','rust_minus_study']]
+const describe=(name,row)=>[
+    name,row.year,row.month??'',
+    (identifiers[name.replace(/^programme_/,'')]??[]).map(k=>row[k]).join(' / ')
+]
+function unpaired(name,row,reason){
+    const field=row.currency==='IQD'?'iqd_m':row.currency==='USD'?'usd_m':''
+    const value=field?row[field]:''
+    differences.push([...describe(name,row),reason,field,
+        reason==='study only'?value:'',reason==='Rust only'?value:'',''])
+}
+let compared=0, unequal=0
 const diagnostics={}
 for(const [name,{fields}] of records){
     const original=archive[name], replay=book.national?.[name]??book[ledgerMap[name]??name]
-    if(!Array.isArray(replay)){diagnostics[name]={absent:true};continue}
+    if(!Array.isArray(replay)){
+        diagnostics[name]={absent:true}
+        for(const row of original)unpaired(name,row,'study only')
+        continue
+    }
     const index=keyOf(name,fields)
     const expected=index(original), actual=index(replay)
     const missing=[...expected.keys()].filter(k=>!actual.has(k))
     const added=[...actual.keys()].filter(k=>!expected.has(k))
     const keys=[...expected.keys()].filter(k=>actual.has(k))
+    for(const key of missing)unpaired(name,expected.get(key),'study only')
+    for(const key of added)unpaired(name,actual.get(key),'Rust only')
+    compared+=keys.length*fields.length
     const first={},counts={}, largest={}
     const align=keys.map(key=>actual.get(key))
     for(const key of keys){
@@ -74,6 +95,8 @@ for(const [name,{fields}] of records){
             if(fieldToken(left,field)===fieldToken(right,field))continue
             const numeric=Number.isFinite(left)&&Number.isFinite(right)
             const delta=numeric?right-left:null
+            unequal++
+            differences.push([...describe(name,a),'value',field,left,right,delta??''])
             first[field]??={key:JSON.parse(key),study:left,native:right,delta,
                 ...left===undefined?{missing:'study'}:right===undefined?{missing:'native'}:{}}
             counts[field]=(counts[field]??0)+1
@@ -132,5 +155,13 @@ for(const [name,{fields}] of records){
             studyOnly.withValue,'with value. Unmatched native payments total',nativeOnly.withValue,'records.')
     }
 }
+const cell=x=>{
+    const s=x===null?'null':x===undefined?'missing':String(x)
+    return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s
+}
+const csv=differences.map(row=>row.map(cell).join(',')).join('\n')+'\n'
+await writeFile(new URL('../target/record-differences.csv',import.meta.url),csv)
+console.log('Compared',compared,'fields by record identity.',unequal,'values differ and',
+    differences.length-1-unequal,'records occur on one side only.')
 await writeFile(new URL('../target/record-differences.json',import.meta.url),JSON.stringify(diagnostics,null,2)+'\n')
 console.log('Verified the archived columns and inspected all',records.length,'ledgers by record identity. This diagnosis does not change the ordered release comparison.')

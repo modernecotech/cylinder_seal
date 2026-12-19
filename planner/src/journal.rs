@@ -5,7 +5,7 @@ use anyhow::{Result, ensure};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct Payment {
     package: &'static str,
     scenario: &'static str,
@@ -44,6 +44,100 @@ pub struct CashCheck {
     pub excluded_losses_m: f64,
 }
 
+// Budget instructions follow settlement order. A standing authorisation may
+// be unused. Cash postings are a separate, strictly positive journal that
+// also shows the dealer legs and separates marketing from the export bill.
+const SEQUENCE: &[&str] = &[
+    "export receipts",
+    "reserve oil proceeds",
+    "oil receipts",
+    "export and programme tax",
+    "domestic sales tax",
+    "ordinary customs duty",
+    "export equity distribution",
+    "term funding",
+    "loss provision",
+    "refinancing and draw",
+    "principal",
+    "contingency draw",
+    "contingency deposit",
+    "retire digital IQD",
+    "guaranteed IQD",
+    "prior guarantee",
+    "capital",
+    "training",
+    "overlap",
+    "protection",
+    "contract",
+    "interest",
+    "services",
+    "pensions",
+    "transfers",
+    "salary",
+    "prior interest",
+    "prior services",
+    "prior pensions",
+    "prior transfers",
+    "prior salary",
+    "new credit",
+    "credit repayment",
+    "credit interest",
+    "off-peak electricity",
+    "renewal contributions",
+    "renewal purchases",
+    "reserve deposit",
+    "reserve use",
+    "AI equipment provision",
+    "AI equipment replacement",
+    "domestic AI costs",
+    "citizen distribution",
+    "employee distribution",
+    "grid and task service",
+    "export costs",
+    "programme machinery",
+    "provider imports",
+    "private earnings",
+    "resident distribution",
+    "Iraqi technology return",
+    "household purchases",
+    "household imports",
+    "redeem circulating IQD",
+    "foreign loan interest",
+    "foreign loan principal",
+    "foreign equipment credit",
+    "industrial order",
+    "industrial installation",
+    "industrial machinery",
+    "digital IQD issue",
+    "additional local deliveries",
+    "sales tax withheld",
+    "public programme contribution",
+    "Iraqi public contracts",
+    "international public contracts",
+    "additional family issue",
+    "additional family purchases",
+    "family sales tax withheld",
+    "capital order",
+    "domestic construction",
+    "Iraqi machinery",
+    "raw materials for local orders",
+    "specialist components for local orders",
+    "machinery imports",
+    "overseas market development",
+    "earmark common return",
+    "prior worker rights",
+    "transition assessment",
+    "transition insurance",
+    "contract training",
+    "personal FX conversion",
+    "personal FX acquired",
+    "specialist tuition",
+    "earmark resident distribution",
+    "open wallet allocation",
+    "family supplier redemption",
+    "processor parts",
+    "foreign returns",
+];
 pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
     let mut cash = 0.;
     let mut tax_due = 0.;
@@ -52,6 +146,9 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         let f = &book.foreign[i];
         let benefit = &book.benefits[i];
         let start = book.transactions.len();
+        let auth = book.instructions.len();
+        let processing = book.processor_invoices.iter().any(|s| s.year == m.year);
+        let sales_cost = f.fees_m - m.market_fx_m;
         let (year, month) = (m.year, m.month);
         let mut pay = |item: &'static str,
                        payer: &'static str,
@@ -66,9 +163,6 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             // Amounts are in millions of dollars. Keep sub-cent postings:
             // suppressing a recurring nine-cent payment can accumulate to a
             // real producer cash discrepancy over the national calendar.
-            if amount < 1e-9 {
-                return Ok(());
-            }
             let currency = if payer == "external"
                 || recipient == "external"
                 || payer == "personal FX"
@@ -78,7 +172,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             } else {
                 "IQD"
             };
-            book.transactions.push(Payment {
+            let mut posting = Payment {
                 package: "integrated",
                 scenario: "reference",
                 year,
@@ -92,7 +186,44 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 currency,
                 rights: "limited",
                 ownership: 1.,
-            });
+            };
+            if amount >= 1e-9 {
+                book.transactions.push(posting.clone());
+            }
+            match item {
+                "export payroll FX sale"
+                | "export payroll IQD settlement"
+                | "overseas sales and support" => return Ok(()),
+                "export equity distribution"
+                | "earmark common return"
+                | "Iraqi technology return"
+                    if amount <= 0. =>
+                {
+                    return Ok(());
+                }
+                "processor parts" | "foreign returns" if !processing && amount <= 0. => {
+                    return Ok(());
+                }
+                "export costs" => {
+                    posting.usd_m += sales_cost;
+                    posting.iqd_m = posting.usd_m * m.rate;
+                }
+                "voluntary FX sale" => {
+                    posting.item = "personal FX acquired";
+                    posting.payer = "external";
+                    posting.recipient = "dealer FX";
+                }
+                "personal IQD settlement" => {
+                    posting.item = "personal FX conversion";
+                    posting.payer = "firms";
+                }
+                _ if amount < 1e-9 && !SEQUENCE.contains(&item) => return Ok(()),
+                _ => {}
+            }
+            if posting.item != item {
+                posting.transaction_id = format!("{year}-{month:02}/{}", posting.item);
+            }
+            book.instructions.push(posting);
             Ok(())
         };
         pay("export receipts", "external", "firms", m.exports_m)?;
@@ -549,6 +680,54 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             m.resident_due_m,
         )?;
 
+        pay(
+            "ordinary customs duty",
+            "firms",
+            "central",
+            m.customs_paid_m,
+        )?;
+        pay(
+            "guaranteed IQD",
+            "central",
+            "households",
+            m.treasury_credit_m,
+        )?;
+        // Production settlement issues against deliveries. No Treasury
+        // arrears, separate host contract or employee equity are authorised
+        // under the resident ownership mandate.
+        pay("prior guarantee", "central", "households", 0.)?;
+        pay("AI equipment provision", "firms", "host renewal fund", 0.)?;
+        pay("AI equipment replacement", "host renewal fund", "firms", 0.)?;
+        pay("domestic AI costs", "firms", "digital providers", 0.)?;
+        pay("employee distribution", "firms", "households", 0.)?;
+        pay(
+            "prior worker rights",
+            "firms",
+            "households",
+            benefit.rights_paid_m,
+        )?;
+        pay(
+            "contract training",
+            "firms",
+            "training providers",
+            benefit.training_cost_m,
+        )?;
+        let instructions = &mut book.instructions[auth..];
+        instructions.sort_by_cached_key(|p| {
+            SEQUENCE
+                .iter()
+                .position(|&label| label == p.item)
+                .unwrap_or(SEQUENCE.len())
+        });
+        let totals = |rows: &[Payment]| rows.iter().map(|p| p.usd_m).sum::<f64>();
+        let authorised = totals(instructions);
+        let paid = totals(&book.transactions[start..]);
+        ensure!(
+            (authorised + f.export_payroll_exchange_m + f.export_payroll_iqd_m / m.rate - paid)
+                .abs()
+                < 1e-6,
+            "unreconciled settlement instructions {year}-{month}"
+        );
         let mut flows = BTreeMap::new();
         let mut names = BTreeSet::new();
         for p in &book.transactions[start..] {

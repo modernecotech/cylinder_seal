@@ -1,0 +1,154 @@
+ledger,year,month,record,difference,field,study,rust,rust_minus_study
+trade,2028,,Logistics & distribution,value,channels,1.3,0,-1.3
+trade,2028,,Logistics & distribution,value,service,2,0,-2
+trade,2028,,Logistics & distribution,value,terms,1,0,-1
+trade,2029,,Logistics & distribution,value,channels,1.3,0,-1.3
+trade,2029,,Logistics & distribution,value,service,2,0,-2
+trade,2029,,Logistics & distribution,value,terms,1,0,-1
+programme_annual,2027,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2028,,,value,worst_cash_group,Higher income,null,
+programme_annual,2029,,,value,worst_cash_group,Other households,null,
+programme_annual,2030,,,value,worst_cash_group,Other households,null,
+programme_annual,2031,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2032,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2033,,,value,worst_cash_group,Lower income,null,
+programme_annual,2034,,,value,worst_cash_group,Other households,null,
+programme_annual,2035,,,value,worst_cash_group,Other households,null,
+programme_annual,2036,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2037,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2038,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2039,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2040,,,value,worst_cash_group,Higher income,null,
+programme_annual,2041,,,value,worst_cash_group,Higher income,null,
+programme_annual,2042,,,value,worst_cash_group,Higher income,null,
+programme_annual,2043,,,value,worst_cash_group,Higher income,null,
+programme_annual,2044,,,value,worst_cash_group,Lower income,null,
+programme_annual,2045,,,value,worst_cash_group,Higher income,null,
+programme_annual,2046,,,value,worst_cash_group,Higher income,null,
+programme_annual,2047,,,value,worst_cash_group,Higher income,null,
+programme_annual,2048,,,value,worst_cash_group,Lower income,null,
+programme_annual,2049,,,value,worst_cash_group,Care or disability example,null,
+programme_annual,2050,,,value,worst_cash_group,Care or disability example,null,
+programme_monthly,2037,12,,value,care_gap_h,1.1368683772161603e-7,0,-1.1368683772161603e-7
+programme_monthly,2038,2,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,3,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,4,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,5,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,6,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,7,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,8,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,9,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,11,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2038,12,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2040,3,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2040,4,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2040,5,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2040,7,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2040,11,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2040,12,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2041,1,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,2,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,3,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,4,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,5,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,6,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,7,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,8,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,9,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,10,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,11,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2041,12,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2042,1,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2042,11,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_monthly,2046,1,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,2,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,3,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,4,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,5,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,6,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,7,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,8,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,9,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,10,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,11,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2046,12,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,1,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,2,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,3,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,4,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,5,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,6,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,7,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,8,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,9,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,10,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,11,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2047,12,,value,care_gap_h,2.2737367544323206e-7,0,-2.2737367544323206e-7
+programme_monthly,2050,1,,value,care_gap_h,4.547473508864641e-7,0,-4.547473508864641e-7
+programme_transactions,2028,1,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,2,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,2,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,3,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,3,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,4,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,4,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,5,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,5,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,6,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,6,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,7,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,7,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,8,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,8,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,9,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,9,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,10,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,10,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,11,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,11,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,12,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2028,12,earmark common return,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2029,1,export equity distribution,study only,iqd_m,5.00344630877496e-13,,
+programme_transactions,2029,1,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,2,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,2,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,3,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,3,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,4,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,4,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,5,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,5,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,6,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,6,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,7,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,7,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,8,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,8,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,9,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,9,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,10,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,10,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,11,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,11,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,12,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2029,12,earmark common return,study only,iqd_m,5.967680903611511e-13,,
+programme_transactions,2030,1,export equity distribution,study only,iqd_m,5.967680903611511e-13,,
+programme_gateway_skills,2046,,Logistics & distribution,value,saved_fraction,0.9875479414999999,0.9875479415,1.1102230246251565e-16
+programme_gateway_skills,2046,,"Aviation, marine & industrial repair",value,saved_fraction,0.9875479414999999,0.9875479415,1.1102230246251565e-16
+programme_gateway_skills,2046,,Rail operations & lifecycle services,value,saved_fraction,0.9875479414999999,0.9875479415,1.1102230246251565e-16
+programme_gateway_skills,2046,,Remanufactured electric drives,value,tuition_m,2.796738134840382e-7,2.7967381377180793e-7,2.877697029507551e-16
+programme_gateway_skills,2046,,Remanufactured electric drives,value,enrolled,0.00009322460449467942,0.00009322460459060265,9.592322867003206e-14
+programme_gateway_skills,2046,,Remanufactured electric drives,value,qualified_next_year,0.0000792409138204775,0.00007924091390201225,8.153474098139546e-14
+programme_gateway_skills,2047,,Remanufactured electric drives,value,enrolled,0.000013983690770658086,0.000013983690688945671,-8.171241461241152e-14
+programme_gateway_skills,2047,,Remanufactured electric drives,value,qualified_next_year,0.000011886137155059373,0.00001188613708560382,-6.945555309817615e-14
+programme_gateway_skills,2048,,Interactive music rights,value,enrolled,0.000002848780916941962,0.000002848780855657651,-6.128431095930864e-14
+programme_gateway_skills,2048,,Interactive music rights,value,qualified_next_year,0.000002421463779400668,0.0000024214637273090034,-5.209166440011564e-14
+programme_gateway_skills,2048,,Remanufactured electric drives,value,enrolled,0.000002097553519320172,0.0000020975536045853005,8.526512829121202e-14
+programme_gateway_skills,2048,,Remanufactured electric drives,value,qualified_next_year,0.0000017829204914221464,0.0000017829205638975054,7.247535896282692e-14
+programme_gateway_skills,2049,,Interactive music rights,value,enrolled,4.2731713723043185e-7,4.2731715943489235e-7,2.220446049250313e-14
+programme_gateway_skills,2049,,Interactive music rights,value,qualified_next_year,3.632195666458671e-7,3.632195855196585e-7,1.887379141862766e-14
+programme_gateway_skills,2049,,Remanufactured electric drives,value,enrolled,3.146330271874831e-7,3.146329454750685e-7,-8.171241461241152e-14
+programme_gateway_skills,2049,,Remanufactured electric drives,value,qualified_next_year,2.674380731093606e-7,2.674380036538082e-7,-6.945555240996188e-14
+programme_gateway_skills,2050,,Logistics & distribution,value,saved_fraction,0.9875479415,0.9875479414999999,-1.1102230246251565e-16
+programme_gateway_skills,2050,,"Aviation, marine & industrial repair",value,saved_fraction,0.9875479415,0.9875479414999999,-1.1102230246251565e-16
+programme_gateway_skills,2050,,Rail operations & lifecycle services,value,saved_fraction,0.9875479415,0.9875479414999999,-1.1102230246251565e-16

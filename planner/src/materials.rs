@@ -232,6 +232,14 @@ pub struct ResultOfProcessing {
     pub line_saving: [f64; 4],
 }
 impl ResultOfProcessing {
+    pub fn saving_for(&self, d: &Inputs, product: usize) -> f64 {
+        d.materials
+            .facilities
+            .iter()
+            .zip(self.line_saving)
+            .filter_map(|(&r, saving)| (d.materials.routes[r].product == product).then_some(saving))
+            .sum()
+    }
     pub fn saved(&self) -> f64 {
         self.asset + self.export
     }
@@ -498,6 +506,7 @@ fn post(b: &mut Ledger, changes: [Change; 12]) {
         f.local_capital_saving_m = c.asset;
         f.local_export_saving_m = c.export;
         f.imported_inputs_m -= c.export;
+        m.protected_m -= c.export;
         f.net_export_fx_m += c.export;
         f.capital_imports_m -= c.asset;
         m.capital_imports_m -= c.asset;
@@ -510,6 +519,28 @@ fn post(b: &mut Ledger, changes: [Change; 12]) {
         b.domestic[i] = crate::settlement::Domestic::statement(m);
         b.funding.months[i] = Cash::from(&*m);
     }
+}
+
+/// An inactive processor has no invoice. In an active year the first
+/// month's carry is an explicit zero, even if only one channel operates.
+pub fn statements<T: Serialize>(rows: &[T], invoices: &[Invoice]) -> Vec<serde_json::Value> {
+    rows.iter()
+        .map(|row| {
+            let mut record = serde_json::json!(row);
+            let year = record["year"].as_u64().unwrap() as u32;
+            let m = record.as_object_mut().unwrap();
+            if !invoices.iter().any(|i| i.year == year) {
+                m.remove("processor_pending_m");
+                m.remove("processor_returns_m");
+            }
+            for key in ["local_export_saving_m", "local_capital_saving_m"] {
+                if m[key].as_f64() == Some(0.) {
+                    m.remove(key);
+                }
+            }
+            record
+        })
+        .collect()
 }
 
 pub fn adjust_lines(b: &mut Ledger, d: &Inputs, result: &ResultOfProcessing) {

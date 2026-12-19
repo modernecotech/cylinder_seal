@@ -404,7 +404,7 @@ fn bookings(b: &mut Ledger, m: &Market, first: usize) {
         events.iter().zip(trials).enumerate()
     {
         let f = &event.f;
-        let sales = m.capital.delivered(event.line);
+        let sales = m.capital.collected(event.line);
         let repeat = m.capital.repeat(event.line);
         let rights_bn = if start == 0 {
             0.

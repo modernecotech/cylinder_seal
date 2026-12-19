@@ -460,6 +460,24 @@ impl Catalogue {
         };
         (u.quantity * paid.months + u.extra_units * paid.extra) * quality * 1e6
     }
+    /// Compare fulfilled care with ordered visits in original contact hours.
+    /// The demographic need is checked separately, even if fewer visits were ordered.
+    pub fn care_delivery(&self, offer: &Offer, paid: &Delivered) -> f64 {
+        let mut due = 0.;
+        let mut received = 0.;
+        for (i, a) in self
+            .lines
+            .iter()
+            .enumerate()
+            .filter(|(_, a)| a.family == "care")
+        {
+            let u = &offer.items[i];
+            let h = a.paid_h + a.volunteer_h;
+            due += (u.ordered * 12. + u.extra_units * paid.requests) * h;
+            received += self.quantity(i, offer, paid) * h / 1e6;
+        }
+        if due > 0. { fill(received, due) } else { 0. }
+    }
     pub fn close(
         &self,
         year: u32,

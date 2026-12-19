@@ -23,11 +23,17 @@ assert(/^[0-9a-f]{40}$/.test(sha))
 const guide='https://github.com/modernecotech/cylinder_seal/blob/'+sha+'/planner/README.md'
 const total=Object.keys(report.coverage).length
 const matched=total-report.missingOrIncomplete.length-report.differentValues.length
+const whole=n=>n.toLocaleString('en-US')
+const months=Object.values(report.monthly).reduce((sum,row)=>sum+row.matched,0)
+const monthlyTotal=report.available.monthly*Object.keys(report.monthly).length
+const comparison=whole(report.matches)+' of '+whole(report.records)+' annual values and '+
+    whole(months)+' of '+whole(monthlyTotal)+' selected monthly values agree with the study.'
 const page=local.replace('LOCAL TEST','DEVELOPMENT PREVIEW')
     .replace('Native solver verification','Iraq national planner · Preview')
+    .replace('The native solver still differs from the national study.',()=>comparison)
     .replace('Results are for testing only.',()=>`Results are for testing only. <a href="${guide}#national-comparison">Compare with the study</a> (${matched} of ${total} ledgers match).`)
     .replace('</main>',()=>`<footer><a href="${guide}">Guide and assumptions · ${sha.slice(0,7)}</a> · <a href="./THIRD-PARTY-NOTICES.txt">Software and data credits</a></footer></main>`)
-for(const marker of ['DEVELOPMENT PREVIEW','Development build.','Results are for testing only.',guide+'#national-comparison','./THIRD-PARTY-NOTICES.txt']){
+for(const marker of ['DEVELOPMENT PREVIEW',comparison,'Development build.','Results are for testing only.',guide+'#national-comparison','./THIRD-PARTY-NOTICES.txt']){
     assert(page.includes(marker),'Missing preview disclosure '+marker)
 }
 const notices=execFileSync(process.execPath,['web/notices.mjs','--web'],{cwd:root,maxBuffer:64*1024*1024})

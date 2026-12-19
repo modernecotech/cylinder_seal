@@ -60,6 +60,9 @@ impl Terms {
             0.
         };
         Contract {
+            domestic_order: home,
+            missing_local: 0.,
+            missing_foreign: 0.,
             local_bn: home * self.improved_usd / 12e9,
             foreign_bn: (required - home) * rival_usd / 12e9,
             local_usd: self.improved_usd,
@@ -80,6 +83,9 @@ impl Terms {
     }
 }
 pub struct Contract {
+    domestic_order: f64,
+    missing_local: f64,
+    missing_foreign: f64,
     pub local_bn: f64,
     pub foreign_bn: f64,
     local_usd: f64,
@@ -92,16 +98,17 @@ impl Contract {
     /// both in billions of dollars. Only the paid amount enters imports.
     pub fn settle(&mut self, local: f64, imports: f64) -> (f64, f64) {
         let paid = imports.min(self.foreign_bn);
-        let domestic = local.min(self.local_bn) * 1e9 / self.local_usd;
-        self.row.domestic += domestic;
-        self.row.imported += paid * 1e9 / self.row.rival_usd;
+        self.missing_local += (self.local_bn - local).max(0.) * 1e9 / self.local_usd;
+        self.missing_foreign += (self.foreign_bn - paid) * 1e9 / self.row.rival_usd;
         let local_gap = (self.local_bn - local).max(0.) / self.local_usd * self.row.rival_usd;
         (paid, local_gap + (self.foreign_bn - paid))
     }
     pub fn finish(self) -> Statement {
         let mut r = self.row;
-        r.delivered = r.imported + r.domestic;
-        r.unmet = (r.required - r.delivered).max(0.);
+        r.domestic = (self.domestic_order - self.missing_local).max(0.);
+        r.unmet = self.missing_foreign + self.missing_local;
+        r.delivered = (r.required - r.unmet).max(0.);
+        r.imported = (r.delivered - r.domestic).max(0.);
         r.idle_slots = (r.idle_slots - r.domestic).max(0.);
         r.payment_m = (r.domestic * self.local_usd + r.imported * r.rival_usd) / 1e6;
         r.price_usd = if r.delivered > 0. {

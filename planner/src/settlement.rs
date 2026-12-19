@@ -290,7 +290,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         ensure!(
             eq(m.domestic_capacity_m, m.idle_m + m.domestic_used_m)
                 && eq(
-                    m.contract_bid_fx_m,
+                    m.contract_bid_fx_m + f.partnership_foreign_m,
                     m.service_imports_m + m.source_service_saving_m + m.service_fx_gap_m
                 )
                 && m.idle_m >= -1e-6

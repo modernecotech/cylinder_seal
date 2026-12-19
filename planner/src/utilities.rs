@@ -75,6 +75,10 @@ pub struct Effects {
     pub process: [f64; 12],
     pub reserved: [f64; 12],
     pub desal: [f64; 12],
+    pub brine: [f64; 12],
+    pub pipe_loss: [f64; 12],
+    pub intake: [f64; 12],
+    pub desal_gwh: [f64; 12],
 }
 pub struct Year {
     pub t: usize,

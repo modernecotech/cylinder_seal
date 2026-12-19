@@ -272,6 +272,10 @@ impl Network {
             fractions: vec![0.; c.land.uses.len()],
         }
     }
+    pub fn prospects(&self, c: &Catalogue, i: usize) -> f64 {
+        let q = &c.links[i].quote;
+        self.accounts[i].source / q.source_units_per_bid * q.units_per_contract * q.price_usd / 1e9
+    }
     pub fn bid(&self, c: &Catalogue, i: usize, previous: f64, demand: f64) -> (f64, f64) {
         let q = &c.links[i].quote;
         if q.price_usd > q.rival_usd {

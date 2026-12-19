@@ -13,6 +13,8 @@ fn all_areas_all_periods_no_sample() {
     assert_eq!(c.areas.len(), 18);
     assert_eq!(c.areas.iter().map(|a| a.residents).sum::<f64>(), 46118793.);
     c.verify().unwrap();
+    let mut source = csv::Reader::from_reader(&include_bytes!("../tests/reference/annual.csv")[..]);
+    let mut expected = source.deserialize::<(u32, u32, String, f64)>();
     for i in 0..PATHS as u32 {
         let (s, p) = c.replay(REFERENCE - 31 + i).unwrap();
         assert_eq!(p.months.len(), 288);
@@ -30,10 +32,73 @@ fn all_areas_all_periods_no_sample() {
                 < 1e-8
         );
         for y in p.years {
+            let actual = serde_json::to_value(&y).unwrap();
+            let mut measures = std::collections::BTreeSet::new();
+            for _ in 0..12 {
+                let (path, year, key, value) = expected.next().unwrap().unwrap();
+                assert_eq!((path, year), (i, y.year));
+                let observed = actual[&key].as_f64().unwrap();
+                assert!(
+                    (observed - value).abs() <= 1e-7 + value.abs() * 1e-12,
+                    "path {path}, year {year}, {key} expected {value}, calculated {observed}"
+                );
+                assert!(measures.insert(key));
+            }
             assert!((y.household_bn * 1000. / y.residents_m - y.purchases_per_person).abs() < 1e-6);
         }
     }
+    assert!(expected.next().is_none());
 }
+
+#[test]
+fn authorisations_and_cash_remain_separate() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let mut instructions = std::collections::HashMap::new();
+    for p in &b.instructions {
+        assert!(instructions.insert(p.transaction_id.as_str(), p).is_none());
+    }
+    assert!(b.transactions.iter().all(|p| p.usd_m > 0.));
+    for m in &b.months {
+        let id = |item: &str| format!("{}-{:02}/{item}", m.year, m.month);
+        assert_eq!(
+            instructions[id("ordinary customs duty").as_str()].usd_m,
+            m.customs_paid_m
+        );
+        assert_eq!(
+            instructions[id("personal FX conversion").as_str()].usd_m,
+            m.personal_conversion_m
+        );
+        let paid = b
+            .transactions
+            .iter()
+            .filter(|p| {
+                p.year == m.year
+                    && p.month == m.month
+                    && matches!(p.item, "export costs" | "overseas sales and support")
+            })
+            .map(|p| p.usd_m)
+            .sum::<f64>();
+        assert!((paid - instructions[id("export costs").as_str()].usd_m).abs() < 1e-7);
+        assert!(!instructions.contains_key(id("export payroll FX sale").as_str()));
+    }
+}
+
+#[test]
+fn missing_equipment_credit_carries_unfunded_bridge_rights_forward() {
+    let c = edited(|e| e.equipment_financed = 0.);
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let mut pending = 0.;
+    let mut short = false;
+    for (m, t) in b.months.iter().zip(&b.benefits) {
+        assert!((pending - t.opening_claim_m).abs() < 1e-7);
+        assert!(t.contribution_m <= m.worker_liquidity_m + 1e-7);
+        assert!(t.paid_m <= t.opening_reserve_m + t.contribution_m + 1e-7);
+        pending = t.outstanding_m;
+        short |= pending > 1e-7;
+    }
+    assert!(short);
+}
+
 #[test]
 fn cumulative_cash_currency_and_principal_balance() {
     let c = country();
@@ -222,7 +287,12 @@ fn no_buyers_no_receipts_no_repeats() {
     let short = p
         .months
         .iter()
-        .map(|m| (m.contract_bid_fx_m - m.service_imports_m - m.source_service_saving_m).max(0.))
+        .map(|m| {
+            (m.contract_bid_fx_m + m.partnership_foreign_m
+                - m.service_imports_m
+                - m.source_service_saving_m)
+                .max(0.)
+        })
         .sum::<f64>()
         / 1000.;
     assert!(short > 0. && (s.service_fx_gap_bn - short).abs() < 1e-7 && !s.feasible());
@@ -757,7 +827,10 @@ fn tools_need_installed_capability_and_participation_is_optional() {
                 .abs()
                 < 1e-6
         );
-        assert!(m.service_imports_m + m.source_service_saving_m <= m.contract_bid_fx_m + 1e-6);
+        assert!(
+            m.service_imports_m + m.source_service_saving_m
+                <= m.contract_bid_fx_m + m.partnership_foreign_m + 1e-6
+        );
         assert!(m.direct_service_m <= t.services_m + 1e-6);
     }
     let (_, no) = edited(|e| {
@@ -951,6 +1024,10 @@ fn income_investment_and_provision_reconcile_from_opening_balances() {
     let mut checks = 0;
     for (source, fields) in [
         (
+            &include_bytes!("../tests/reference/income.csv")[..],
+            "private_earnings_m opening_wallet_m household_cash_change_m savings_m firm_cash_change_m firm_cash_m care_hire_pay_m care_posts_fte contract_paid_h direct_service_m equipment_imports_m source_household_orders_m seller_collected_m seller_inputs_m seller_fees_m seller_shortfall_m seller_net_fx_m seller_other_fx_m export_payroll_exchange_m export_payroll_iqd_m task_imports_m task_gwh",
+        ),
+        (
             &include_bytes!("../tests/reference/monthly.csv")[..],
             "ordinary_orders_m ordinary_filled_m domestic_capacity_m idle_m bridge_draw_m bridge_interest_m bridge_principal_m bridge_debt_m",
         ),
@@ -965,9 +1042,11 @@ fn income_investment_and_provision_reconcile_from_opening_balances() {
     ] {
         let mut rows = csv::Reader::from_reader(source);
         let columns = rows.headers().unwrap().clone();
-        for (i, row) in rows.records().take(12).enumerate() {
+        for (i, row) in rows.records().enumerate() {
             let r = row.unwrap();
             let m = serde_json::to_value(&b.months[i]).unwrap();
+            assert_eq!(b.months[i].year, r[0].parse::<u32>().unwrap());
+            assert_eq!(b.months[i].month, r[1].parse::<u32>().unwrap());
             for key in fields.split_whitespace() {
                 let a = m[key].as_f64().unwrap();
                 let x = r[columns.iter().position(|k| k == key).unwrap()]
@@ -975,14 +1054,15 @@ fn income_investment_and_provision_reconcile_from_opening_balances() {
                     .unwrap();
                 assert!(
                     (a - x).abs() <= 1e-7 + x.abs() * 1e-12,
-                    "2027-{} {key}: {a} vs {x}",
-                    i + 1
+                    "{}-{} {key}: {a} vs {x}",
+                    b.months[i].year,
+                    b.months[i].month
                 );
                 checks += 1;
             }
         }
     }
-    assert_eq!(checks, 312);
+    assert_eq!(checks, 288 * 48);
     assert!(
         b.cash_checks
             .iter()
@@ -1980,8 +2060,12 @@ fn trade_closes_space_staffing_input_and_ownership_accounts() {
     let c = country();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     for row in b.trade.iter().filter(|r| r.year > 2026) {
-        let booked = row.demand_bn - row.blocked_by_space_bn;
-        let staffed = booked * row.work_coverage.unwrap();
+        let booked = row.demand_bn - row.unbooked_bn - row.blocked_by_space_bn;
+        let staffed = booked - row.skills_gap_bn - row.network_gap_bn;
+        assert_eq!(
+            row.work_coverage,
+            Some(b.years[(row.year - 2027) as usize].private_work_share)
+        );
         assert!((staffed - row.delivered_bn - row.blocked_by_inputs_bn.unwrap()).abs() < 1e-7);
         assert!(row.input_permission.unwrap());
         assert_eq!(row.restricted_sale_bn, Some(0.));

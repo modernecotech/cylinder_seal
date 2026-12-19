@@ -374,6 +374,15 @@ console.log('Wasm verified all 32 configurations across',info.cases.length,'econ
 console.log(matches,'of',keys.size,'national values matched.',tables.length,'of 51 national tables have missing records or fields.')
 console.log(changed.length,'additional ledgers differ in content.')
 console.log(monthlyRows.length-1,'monthly differences across',Object.keys(monthly).length,'fields for the reference plan.')
+assert.equal(differences.length,1,"Annual comparison regressed. First difference "+differences[1])
+assert.equal(monthlyRows.length,1,"Monthly comparison regressed. First difference "+monthlyRows[1])
+// Keep the public comparison from drifting backwards during development.
+// The release requirement above still compares every whole ordered ledger.
+assert(Object.values(coverage).every(r=>r.available!==null && r.missingFields.length===0),
+    'A required ledger or column is absent')
+assert(tables.length+changed.length<=5,'Fewer than 46 complete ledgers match the study')
+assert(Object.values(coverage).reduce((n,r)=>n+Math.abs(r.expected-r.available),0)<=48,
+    'Record coverage regressed')
 if(process.argv.includes('--release') && !report.releaseReady) {
     throw new Error('Publication blocked. Inspect target/native-check.json for the outstanding national differences.')
 }

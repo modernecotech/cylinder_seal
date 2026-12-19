@@ -193,7 +193,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ),
         ("gateway_skills", data::records(&path.gateway_skills)?),
         ("gateway_works", data::records(&path.gateway_works)?),
-        ("gateway_lines", data::records(&path.gateway_lines)?),
+        (
+            "gateway_lines",
+            data::json_rows(&serde_json::to_vec(&path.gateway_lines)?, None)?,
+        ),
         ("claims", data::records(&path.claims)?),
         ("input_orders", data::records(&path.input_orders)?),
         ("grid_runoff", data::records(&path.grid_runoff)?),
@@ -211,7 +214,16 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             data::records(&path.processor_invoices)?,
         ),
         ("equipment", data::records(&path.equipment)?),
-        ("foreign_account", data::records(&path.foreign)?),
+        (
+            "foreign_account",
+            data::json_rows(
+                &serde_json::to_vec(&crate::materials::statements(
+                    &path.foreign,
+                    &path.processor_invoices,
+                ))?,
+                None,
+            )?,
+        ),
         ("domestic_account", data::records(&path.domestic)?),
         ("households", data::records(&path.households)?),
         ("statements", data::records(&path.statements)?),
@@ -237,6 +249,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("utilities", data::records(&path.utilities)?),
         ("public_services", data::records(&path.public_services)?),
         ("transactions", data::records(&path.transactions)?),
+        ("instructions", data::records(&path.instructions)?),
         ("cash_checks", data::records(&path.cash_checks)?),
         ("tasks", data::records(&path.tasks)?),
         ("worker_roles", data::records(&path.work)?),
@@ -252,7 +265,16 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("economic_path", data::records(&path.years)?),
         ("production", data::records(&path.lines)?),
         ("settlement", data::records(&credit.months)?),
-        ("monthly", data::records(&path.months)?),
+        (
+            "monthly",
+            data::json_rows(
+                &serde_json::to_vec(&crate::materials::statements(
+                    &path.months,
+                    &path.processor_invoices,
+                ))?,
+                None,
+            )?,
+        ),
     ] {
         if bytes.is_empty() {
             // Header-only CSV and zero-row Parquet must describe the same ledger.
@@ -368,7 +390,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         The 2050 population reaches {:.2} million. Annual household purchases reach ${:.0} per resident. The common December order is {:.0} IQD and the separate dividend is {:.0} IQD.\n\n\
         {} coordination centres, {} additional school rotations and the **{}** allocation produce a conditional HDI of {:.5}. There are {} months short of basics and {} with gaps in wider provision.\n\n\
         {terms} Minimum monthly closing FX is ${:.3}bn. Final reserves less unpaid principal and interest are ${:.3}bn. Interest payments total ${:.3}bn. Values use constant 2024 dollars.\n\n\
-        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, equipment.csv for household maintenance contracts, household_deliveries.csv for orders, necessities.csv for protected quantities by entitlement, personal_fx.csv for conversions, worker_roles.csv for payroll, resident_provision.csv for common orders, transition_support.csv for insurance, regional_provision.csv for local access, applications.csv for project bids and commissioning, project_funding.csv for national FX, firms.csv for operator cash and renewals, retirements.csv for end-of-life material, supply.csv for physical balances, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, visitor_routes.csv for room bookings and expansion, freight.csv for paid loads, transit_work.csv for processing fees, utilities.csv for water and power, power_stations.csv for construction, storage, operating bills and retirements, public_services.csv for service contracts, tasks.csv for shared AI bids, automation.csv for dedicated equipment and work, sourcing.csv for paid import replacement, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
+        Service assignments use paid national contracts. Unpaid orders delay construction. The native projection uses annual tenders with monthly instalments and hypothetical demand. Distances use census-area centres. These are planning assumptions. See economic_path.csv for settled annual accounts, construction.csv for orders and opening dates, production.csv for product lines, monthly.csv for issuance and credit, treasury.csv for public obligations and domestic borrowing, instructions.csv for monthly authorisations, transactions.csv for settled postings, cash_checks.csv for counterparty balances, domestic_account.csv and foreign_account.csv for paired flows, equipment.csv for household maintenance contracts, household_deliveries.csv for orders, necessities.csv for protected quantities by entitlement, personal_fx.csv for conversions, worker_roles.csv for payroll, resident_provision.csv for common orders, transition_support.csv for insurance, regional_provision.csv for local access, applications.csv for project bids and commissioning, project_funding.csv for national FX, firms.csv for operator cash and renewals, retirements.csv for end-of-life material, supply.csv for physical balances, industrial_funding.csv for equipment, settlement.csv for monthly cash under the chosen credit terms, visitor_routes.csv for room bookings and expansion, freight.csv for paid loads, transit_work.csv for processing fees, utilities.csv for water and power, power_stations.csv for construction, storage, operating bills and retirements, public_services.csv for service contracts, tasks.csv for shared AI bids, automation.csv for dedicated equipment and work, sourcing.csv for paid import replacement, services.csv for funded outcomes and access.geoparquet for centres serving each area.\n",
         c.pathway,
         end.residents_m,
         end.purchases_per_person,

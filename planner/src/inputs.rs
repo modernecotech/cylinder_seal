@@ -977,7 +977,7 @@ impl Inputs {
                     profile,
                     food: o.limit.as_deref() == Some("food"),
                     gain: o.gain,
-                    medical: o.eligibility == "access" || o.limit.as_deref() == Some("patients"),
+                    medical: o.limit.as_deref() == Some("patients"),
                 },
             });
         }

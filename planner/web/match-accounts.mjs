@@ -38,12 +38,24 @@ function noAttribute(name,row,key){
     case 'firms':return key==='denied_visits' && row.id!=='tourism'
     case 'construction':return housing.has(key) && (row.year===2026 || row.id!=='homes')
     case 'uses':return family.has(key) && (row.year===2026 || row.payer!=='household')
+    case 'gateway_lines':
+        if(['network','units_per_bn','reserved_bn'].includes(key))return row.product!=='Logistics & distribution'
+        return key==='additional_factory' && ![...book.makers,...book.transit_work].some(r=>r.offer===row.product)
+    case 'monthly':
+    case 'foreign_account':
+        if(['processor_pending_m','processor_returns_m'].includes(key))
+            return !book.processor_invoices.some(i=>i.year===row.year)
+        if(['local_export_saving_m','local_capital_saving_m'].includes(key))
+            return !book.processor_invoices.some(i=>i.year===row.year&&i.month===row.month&&i.channel===(key==='local_export_saving_m'?'export':'asset'))
+        return false
     case 'trade':
         if(row.year===2026)return !Object.hasOwn(book.trade[0],key)
         if(priced.has(key))return !Object.hasOwn(row,'unit_price')
         if(market.has(key))return !Object.hasOwn(row,'market_request_bn')
         if(key==='visitor_trips_m')return row.product!=='Tourism & hospitality'
-        return key==='due_year' && row.product==='Logistics & distribution'
+        if(key.startsWith('quote_'))return !Object.hasOwn(row,'quote_fixed')
+        if(key==='upstream'||key==='upstream_ready')return ![...book.makers,...book.transit_work].some(r=>r.offer===row.product)
+        return false
     default:return false
     }
 }

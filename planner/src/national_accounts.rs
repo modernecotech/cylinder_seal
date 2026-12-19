@@ -23,6 +23,7 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
     );
     let mut out = Vec::with_capacity(count + 1);
     let mut rail_committed = 0.;
+    let mut rail_ready = 0.;
     let mut first_shortfall = None;
     let mut progress = Progress::default();
     let mut opening = crate::engine::Year::default();
@@ -122,7 +123,7 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             "annual_building_works_bn":(i!=0).then_some(y.annual_building_works_bn),
             "visitor_bn":activities.clone().map(|r|r.visitor_bn).sum::<f64>(),
             "licences_bn":activities.clone().map(|r|r.rights_bn).sum::<f64>(),
-            "domestic_leisure_bn":activities.clone().map(|r|r.households_bn+r.public_bn).sum::<f64>(),
+            "domestic_leisure_bn":crate::residents::accurate_sum(activities.clone().map(|r|r.households_bn+r.public_bn)),
             "plant_paid_bn":y.plant_paid_bn,"local_input_saving_bn":y.local_input_saving_bn,
             "works_share_pct":if i==0 {plan.build_share}else{y.works_share_pct},"housing_priority_pct":if yr<e.works_from{plan.priority}else{100.*e.housing_priority}
         }));
@@ -213,7 +214,12 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
                 .investment_bn
                 .min((crate::transport::RAIL_REHAB_BN - rail_committed).max(0.));
             rail_committed += upgrade;
-            let rail_price = d.sites.iter().find(|s| s.id == "rail").unwrap().cost;
+            rail_ready += b
+                .works
+                .iter()
+                .filter(|w| w.id == "rail" && w.due_year == yr)
+                .map(|w| w.investment_bn)
+                .sum::<f64>();
             let controlled = tech.clone().map(|r| r.controlled_invoice_m).sum::<f64>();
             let quote = tech.clone().map(|r| r.equipment_fx_m).sum::<f64>();
             let foreign = tech.clone().map(|r| r.system_fx_m).sum::<f64>();
@@ -222,20 +228,32 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             let finishing_fx =
                 y.finishing_bn * crate::production::fill(housing_fx, y.housing_paid_bn);
             add(json!({
+                "lease_bn":bn(|m|m.lease_m),
+                "venture_exports_bn":bn(|m|m.venture_exports_m),
+                "venture_foreign_bn":bn(|m|m.venture_foreign_m),
+                "venture_tax_bn":bn(|m|m.venture_tax_paid_m),
+                "venture_capital_bn":bn(|m|m.venture_capital_m),
+                "venture_trial_bn":bn(|m|m.venture_trial_m),
+                "venture_research_bn":bn(|m|m.venture_research_m),
+                "venture_creators_bn":bn(|m|m.venture_creator_paid_m),
+            }));
+            add(json!({
+                // No named project blocks in this continuously divisible grid bid.
+                "grid_unmatched_mw":0.,
                 "market_local_bn":bn(|m|m.market_local_m),
                 "fallback_orders_bn":bn(|m|m.basket_fallback_m),
                 "required_work_h":y.task_work_h-y.task_saved_h+y.task_support_h+total(|m|m.reassigned_h+m.care_hire_h),
                 "task_setup_h":y.task_install_h+s.installation_h,
                 "unpaid_claims_bn":end.guarantee_arrears_m/1e3,
                 "rail_upgrade_bn":upgrade,
-                "rail_reopened_km":if rail.available*rail_price/1e9+1e-9>=crate::transport::RAIL_REHAB_BN{crate::credentials::REOPENED_KM}else{0.},
+                "rail_reopened_km":if rail_ready+1e-9>=crate::transport::RAIL_REHAB_BN{crate::credentials::REOPENED_KM}else{0.},
                 "attainment_bn":bn(|m|m.attainment_m),
                 "local_module_bn":controlled/1e3,
                 "local_order_share":if quote>0.{controlled/quote}else{0.},
                 // The two-stage programme can rely on the lower of the
                 // current and previous crew pools for follow-up work.
                 "grid_followup_pool_h":(y.task_build_pool_h.min(b.years[t.saturating_sub(1)].task_build_pool_h)
-                    - y.task_install_h - y.network_site_h).max(0.),
+                    - y.task_install_h - y.network_reserved_h).max(0.),
                 "grid_peak_stage_h":s.started_mw*y.grid_stage_h_per_mw*d.utilities.stations.peak_stage(),
                 "industrial_opened_bn":industrial.clone().filter(|r|r.opens==yr).map(|r|r.bought_m).sum::<f64>()/1e3,
                 "industrial_pipeline_bn":industrial.filter(|r|r.opens>yr).map(|r|r.bought_m).sum::<f64>()/1e3,

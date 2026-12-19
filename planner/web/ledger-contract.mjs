@@ -50,7 +50,7 @@ export const ledgerMap=Object.freeze({
     "programme_attainment": "attainment",
     "programme_services": "public_services",
     "programme_tasks": "tasks",
-    "programme_transactions": "transactions",
+    "programme_transactions": "instructions",
     "programme_transition_support": "transition_support",
     "programme_personal_fx": "personal_fx",
     "programme_regional_provision": "regional_provision",

@@ -153,13 +153,13 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
             2 => {
                 let (score, b) = c.replay(arg)?;
                 Ok(json!({
-                    "score":score, "choice":c.choice(arg),"years":b.years,"monthly":b.months,
+                    "score":score, "choice":c.choice(arg),"years":b.years,"monthly":materials::statements(&b.months,&b.processor_invoices),
                     "programme_annual":b.programme_annual,"national_accounts":b.national_accounts,"trade":trade::statements(&b.trade),"gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"input_orders":b.input_orders,"grid_runoff":b.grid_runoff,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,
                     "processors":b.processors,"processor_invoices":b.processor_invoices,
-                    "equipment":b.equipment,"foreign_account":b.foreign, "domestic_account":b.domestic,
+                    "equipment":b.equipment,"foreign_account":materials::statements(&b.foreign,&b.processor_invoices), "domestic_account":b.domestic,
                     "industrial_funding":b.industrial,"households":b.households,"statements":b.statements,"programme_regions":b.programme_regions,"machine_tools":b.machine_tools,"domestic_bids":b.domestic_bids,"makers":b.makers,"maker_sites":b.maker_sites,"applications":b.applications,"firms":b.firms,"project_funding":b.project_funding,"supply":b.supply,"retirements":b.retirements, "regional_provision":b.regions,
                     "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
-                    "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
+                    "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"instructions":b.instructions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))
             }

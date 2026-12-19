@@ -10,6 +10,11 @@ use serde::Serialize;
 
 #[derive(Default, Serialize)]
 pub struct ProductAccount {
+    pub upstream: Option<String>,
+    pub upstream_ready: Option<bool>,
+    pub unbooked_bn: f64,
+    #[serde(skip)]
+    quoted: bool,
     pub source: String,
     pub source_ready: bool,
     pub blocked_by_space_bn: f64,
@@ -107,6 +112,7 @@ pub fn statements(book: &[ProductAccount]) -> Vec<serde_json::Value> {
             });
         }
         let mut record = serde_json::json!(r);
+        if !r.quoted { record.as_object_mut().unwrap().retain(|field,_| !field.starts_with("quote_")); }
         record.as_object_mut().unwrap().retain(|field,v|
             !v.is_null() || matches!(field.as_str(),"net_fx_per_capital"|"commissioning_ratio")
         );
@@ -208,8 +214,8 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             // from an existing customer relationship.
             match p.source {
                 Source::Workshop { parent, .. } => {
-                    r.source.clone_from(&d.lines[parent].name);
-                    r.source_ready = lines[parent].delivered_bn > 0.;
+                    r.upstream = Some(d.lines[parent].name.clone());
+                    r.upstream_ready = Some(lines[parent].delivered_bn > 0.);
                 }
                 Source::Maker { .. } => {
                     let lot = b
@@ -217,8 +223,8 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                         .iter()
                         .find(|a| a.year == year && a.offer == p.name)
                         .ok_or_else(|| anyhow::anyhow!("missing maker {}", p.name))?;
-                    r.source.clone_from(&lot.source);
-                    r.source_ready = lot.source_units > 0. || lot.requested > 0.;
+                    r.upstream = Some(lot.source.clone());
+                    r.upstream_ready = Some(lot.source_units > 0. || lot.requested > 0.);
                 }
                 Source::Route { .. } => {
                     *r.visitor_trips_m.get_or_insert(0.) += l.delivered_bn * 1000. / p.price;
@@ -257,6 +263,9 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                 due[i] += l.investment_bn / p.cost;
             }
             if r.product == p.name {
+                r.quoted =
+                    d.suppliers.terms(&p.name).is_some() && p.name != "Logistics & distribution";
+                r.unit_price = (p.price > 0.).then_some(p.price);
                 r.contested_bn = l.contested_bn;
                 r.reached_bn = l.reached_bn;
                 r.bids_bn = l.bids_bn;
@@ -275,7 +284,30 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                 r.commissioning_ratio = l.commissioning_ratio;
                 r.prospective_bn = l.prospective_bn;
             }
+            if let Source::Freight { .. } = p.source {
+                r.unit_price = Some(p.price);
+                let lane = b
+                    .freight
+                    .iter()
+                    .find(|f| f.year == year && f.book == p.name)
+                    .ok_or_else(|| anyhow::anyhow!("missing freight booking {} {year}", p.name))?;
+                r.due_year = Some(year + p.lag as u32);
+                if lane.open {
+                    r.relative_cost = r
+                        .commissioning_ratio
+                        .map_or(lane.ratio, |prev| prev.min(lane.ratio));
+                    r.commissioning_ratio = Some(r.relative_cost);
+                }
+                r.contested_bn += l.contested_bn;
+                r.reached_bn += l.reached_bn;
+                r.bids_bn += l.bids_bn;
+                r.won_bn += l.won_bn;
+                r.prospective_bn += l.prospective_bn;
+            }
             if matches!(p.source, Source::Route { .. }) {
+                r.channels = l.channels;
+                r.service = l.service;
+                r.terms = l.terms;
                 r.due_year = Some(year + p.lag as u32);
                 r.contested_bn += l.contested_bn;
                 r.reached_bn += l.reached_bn;
@@ -333,16 +365,19 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
         } else {
             0.
         };
+        let mut pilot_shipments = vec![0.; width];
         for s in b.buyer_orders.iter().filter(|s| s.year == year) {
             let ix = names
                 .iter()
                 .position(|&n| n == s.product)
                 .ok_or_else(|| anyhow::anyhow!("unknown buyer product {}", s.product))?;
             let r = &mut rows[ix];
+            r.uncollected_bn += s.unpaid_bn;
+            pilot_shipments[ix] += s.delivered_bn;
             r.buyer_pool_bn = Some(pool[ix]);
             r.generic_repeat_bn = Some(generic[ix]);
             r.unreached_bn = Some((pool[ix] - generic[ix] - r.reached_bn).max(0.));
-            r.market_request_bn = Some(r.demand_bn);
+            *r.market_request_bn.get_or_insert(generic[ix] + r.won_bn) += s.order_bn;
             *r.market_collected_bn.get_or_insert(0.) += s.collected_bn;
             *r.market_repeat_bn.get_or_insert(0.) += s.repeat_collected_bn;
             *r.returned_bn.get_or_insert(0.) += s.returned_bn;
@@ -356,23 +391,26 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             .zip(&b.gateway_lines[t * width..(t + 1) * width])
             .enumerate()
         {
+            if (r.upstream.is_some() || r.product == "Logistics & distribution")
+                && r.capacity_bn > 0.
+            {
+                r.channels = d.design.build.channel / 100.;
+                r.service = d.design.build.service / 100.;
+                r.terms = d.design.build.terms / 100.;
+            }
             r.operator = Some("catalogue producers");
             r.tenure = Some("equity");
             r.common_cost_bn = Some(r.active_cost_bn * e.export_common_share);
             if r.requested_bn > 0. {
                 r.net_fx_per_capital = Some(margin[ix] / r.requested_bn);
             }
-            // Apply the gates in dispatch order. Space includes seasonal and
-            // upstream booking limits. Skill and network losses are disjoint.
-            let qualified = r.delivered_bn + r.network_gap_bn + r.dispatch_gap_bn;
-            let booked = qualified + r.skills_gap_bn;
-            let staffed = qualified * b.years[t].private_work_share;
-            r.work_coverage = Some(if booked > 0. {
-                staffed / booked
-            } else {
-                b.years[t].private_work_share
-            });
-            r.blocked_by_space_bn = (r.demand_bn - booked).max(0.);
+            // Booking, specialist qualifications, infrastructure and final
+            // dispatch have distinct causes. Only a factory allocation can
+            // displace an accepted order for lack of floor space.
+            let staffed = r.delivered_bn + r.dispatch_gap_bn;
+            let booked = staffed + r.network_gap_bn + r.skills_gap_bn;
+            r.work_coverage = Some(y.private_work_share);
+            r.unbooked_bn = (r.demand_bn - booked).max(0.);
             // Check actual settlement after Iraqi substitution. The FX paid
             // includes the raw and high-tech content of locally sourced inputs.
             let local = r.iraqi_inputs_bn * (1. - e.tool_raw_share - e.tool_advanced_share);
@@ -381,12 +419,13 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             r.restricted_sale_bn = Some(if permitted { 0. } else { staffed });
             r.blocked_by_inputs_bn = Some((staffed - r.delivered_bn).max(0.));
             ensure!(
-                permitted && eq(r.demand_bn, booked + r.blocked_by_space_bn),
+                permitted && eq(r.demand_bn, booked + r.unbooked_bn + r.blocked_by_space_bn),
                 "unreconciled orders or inputs for {} {year}",
                 r.product
             );
             r.new_bn = (r.sold_bn - r.repeat_bn).max(0.);
-            r.uncollected_bn = (r.delivered_bn - r.sold_bn).max(0.);
+            r.uncollected_bn +=
+                (r.delivered_bn - pilot_shipments[ix]).max(0.) * (1. - e.collections);
             r.net_bn = r.sold_bn - r.inputs_bn - r.fees_bn;
             r.margin_bn = r.operating_bn
                 - r.upkeep_provision_bn
@@ -411,7 +450,10 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
                     && eq(r.investment_bn, g.investment_bn)
                     && eq(r.capacity_bn, g.available_bn)
                     && eq(r.new_bn + r.repeat_bn, r.sold_bn)
-                    && eq(r.uncollected_bn + r.sold_bn, r.delivered_bn)
+                    && eq(
+                        r.uncollected_bn + r.sold_bn + r.returned_bn.unwrap_or_default(),
+                        r.delivered_bn
+                    )
                     && r.market_collected_bn.unwrap_or_default() <= r.sold_bn + 1e-7
                     && r.investment_bn <= r.requested_bn + 1e-7,
                 "unbalanced product {} {year}",

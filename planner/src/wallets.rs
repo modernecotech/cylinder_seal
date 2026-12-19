@@ -203,7 +203,8 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 scenario: "reference",
                 rights: "limited",
                 ownership: 1.,
-                people: shares[i] * y.residents_m * 1e6,
+                people: shares[i]
+                    * crate::residents::population(p, year, c.inputs.pop[t + 1].total),
                 opening_m: savings[i],
                 care_cost_iqd: care,
                 bill_relief_usd_person: bills,
@@ -477,7 +478,6 @@ pub struct Holdings {
 pub struct Month {
     pub payroll: f64,
     pub income: f64,
-    pub transition: f64,
     pub tagged: f64,
     pub order: f64,
     pub declined: f64,
@@ -498,6 +498,13 @@ impl Holdings {
             tags: [0.; 4],
         }
     }
+    /// Insurance closes after the month's purchases. It can finance
+    /// next month's orders once the mutual has actually paid it.
+    pub fn credit_transition(&mut self, amount: f64) {
+        for (wallet, weight) in self.savings.iter_mut().zip(self.pay) {
+            *wallet += amount * weight;
+        }
+    }
     pub fn clear(&mut self, m: Month) -> f64 {
         let mut returned = 0.;
         let ratio = if m.order > 0. { m.spent / m.order } else { 0. };
@@ -509,7 +516,7 @@ impl Holdings {
                     - m.declined * self.shares[i]);
             let cash = self.savings[i] + incoming;
             let amount = respent(held, cash, paid);
-            self.savings[i] = cash - paid + m.transition * self.pay[i];
+            self.savings[i] = cash - paid;
             self.tags[i] = held - amount;
             returned += amount;
         }

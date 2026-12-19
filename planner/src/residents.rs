@@ -298,11 +298,14 @@ pub struct Benefit {
     pub outstanding_m: f64,
 }
 impl Mutual {
+    pub fn assessment(&self, due: f64, e: &Economy) -> f64 {
+        (self.outstanding + due + due * e.reserve_cycles - self.reserve).max(0.) * e.collection_rate
+    }
     pub fn pay(&mut self, year: u32, month: u32, due: f64, available: f64, e: &Economy) -> Benefit {
         let prior = self.outstanding;
         let opening = self.reserve;
         let call = (prior + due + due * e.reserve_cycles - opening).max(0.);
-        let contribution = available.max(0.).min(call * e.collection_rate);
+        let contribution = available.max(0.).min(self.assessment(due, e));
         let paid = (opening + contribution).min(prior + due);
         self.reserve = opening + contribution - paid;
         self.outstanding = prior + due - paid;
@@ -764,7 +767,9 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
             i + 1
         );
         ensure!(
-            eq(b.opening_claim_m, pending)
+            b.contribution_m <= b.available_m + 1e-7
+                && eq(b.available_m, m.worker_liquidity_m)
+                && eq(b.opening_claim_m, pending)
                 && eq(b.opening_reserve_m, reserve)
                 && eq(
                     b.opening_reserve_m + b.contribution_m - b.paid_m,
@@ -877,12 +882,32 @@ pub struct Provision {
     pub financial_coverage: bool,
     pub physical_access: &'static str,
 }
+/// Compensate additions when combining accounts with different scales.
+pub(crate) fn accurate_sum(xs: impl IntoIterator<Item = f64>) -> f64 {
+    let (mut sum, mut correction) = (0_f64, 0.);
+    for x in xs {
+        let next = sum + x;
+        correction += if sum.abs() >= x.abs() {
+            (sum - next) + x
+        } else {
+            (x - next) + sum
+        };
+        sum = next;
+    }
+    sum + correction
+}
+/// Retain fractional persons when allocating the three national age shares.
+pub(crate) fn population(terms: &crate::treasury::Terms, year: u32, total: f64) -> f64 {
+    let child = age_share(year, terms.child_share, [0.329, 0.301, 0.274]);
+    let older = age_share(year, terms.older_share, [0.040, 0.057, 0.074]);
+    accurate_sum([total * child, total * (1. - child - older), total * older])
+}
 pub fn age_share(year: u32, start: f64, [a, b, c]: [f64; 3]) -> f64 {
     let t = year - 2026;
     match t {
         0..=4 => start + (a - start) * t as f64 / 4.,
-        5..=14 => a + (b - a) * (t - 4) as f64 / 10.,
-        _ => b + (c - b) * (t - 14) as f64 / 10.,
+        5..=14 => a + (b - a) * ((t - 4) as f64 / 10.),
+        _ => b + (c - b) * ((t - 14) as f64 / 10.),
     }
 }
 /// Real common provision in force before an earnings loss. The region

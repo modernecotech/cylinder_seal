@@ -420,7 +420,7 @@ pub struct Sale {
     delivery_share: f64,
     pub delivered_bn: f64,
     pub returned_bn: f64,
-    unpaid_bn: f64,
+    pub(crate) unpaid_bn: f64,
     paid_buyers: f64,
     pub collected_bn: f64,
     pub repeat_collected_bn: f64,
@@ -635,6 +635,30 @@ impl Campaign {
                     * (1. - (1. - b.returns) * b.collection)
             })
             .sum()
+    }
+    /// Selling costs use the contracted repeat mix, before interrupted
+    /// shifts or collection failures change the mix of paid renewals.
+    pub fn booked_repeat(
+        &self,
+        c: &Catalogue,
+        line: usize,
+        requested: f64,
+        booked: f64,
+        generic: f64,
+        repeat: f64,
+    ) -> f64 {
+        if requested <= 0. || c.by_line[line].is_empty() {
+            return booked.min(repeat);
+        }
+        let share = booked / requested;
+        let mut residual = booked;
+        let mut retained = 0.;
+        for &index in &c.by_line[line] {
+            let q = &self.customers[index].quote;
+            residual -= q.ordered * share;
+            retained += q.repeated * share;
+        }
+        retained + residual.max(0.).min(generic)
     }
     pub fn collect(&mut self, c: &Catalogue, e: &Economy, d: Delivery) -> (f64, f64, f64) {
         let mut ordinary = d.delivered;

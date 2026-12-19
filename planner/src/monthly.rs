@@ -250,7 +250,7 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
             - m.public_use_m
             - m.investment_m
             - m.exports_m;
-        m.producer_open_m = m.producer_opening_m;
+        m.producer_open_m = m.producer_opening_m - m.processor_pending_m;
         m.process_saving_m = m.food_cost_gain_m * m.retail_price;
         m.price_pass_m = m.food_rebate_m * m.retail_price;
         m.resident_due_m = m.dividend_reserved_m + m.retained_release_m;

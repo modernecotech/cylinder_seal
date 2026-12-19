@@ -143,9 +143,9 @@ impl Academy {
         // The first rail contract restores an existing route. Its new-build
         // equivalents cannot also provide capacity.
         let rail = self.open[self.rail];
-        let upgrade = RAIL_REHAB_BN * 1e9 / d.sites[self.rail].cost;
+        let upgrade = sites.rail_replaced_km;
         self.open[self.rail] = (rail - upgrade).max(0.)
-            + if rail + 1e-9 >= upgrade {
+            + if sites.rail_rehab_bn + 1e-9 >= RAIL_REHAB_BN {
                 REOPENED_KM
             } else {
                 0.
@@ -247,6 +247,7 @@ impl Academy {
         if DETAIL {
             self.branches(d, year, ledger);
         }
+        let first_course = ledger.gateway_skills.len();
         let paid = fill(self.paid, self.invoice);
         for (i, q) in self.courses.iter_mut().enumerate() {
             if self.parent[i] != i {
@@ -295,6 +296,15 @@ impl Academy {
                 qualified: q.qualified + finished,
                 ..Course::default()
             };
+        }
+        if DETAIL {
+            // Training is recorded in enrolment order. Catalogue industries
+            // and freight processors precede the new creative businesses.
+            ledger.gateway_skills[first_course..].sort_by_key(|course| {
+                d.lines
+                    .iter()
+                    .any(|p| matches!(p.source, Source::Maker { .. }) && p.name == course.product)
+            });
         }
         for &k in &self.networks {
             let site = &d.sites[k];
@@ -356,7 +366,7 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
             .map(|p| p.receipts_bn)
             .sum::<f64>();
         ensure!(eq(revenue, expected), "routes counted twice in {year}");
-        let mut courses = b.gateway_skills[t * width..(t + 1) * width].iter();
+        let courses = &b.gateway_skills[t * width..(t + 1) * width];
         let mut seats = 0.;
         let mut used = 0.;
         let mut supported = 0.;
@@ -365,7 +375,10 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
             if i != setup.parent[i] {
                 continue;
             }
-            let q = courses.next().unwrap();
+            let q = courses
+                .iter()
+                .find(|q| q.product == line.name)
+                .ok_or_else(|| anyhow::anyhow!("missing course {}", line.name))?;
             let row = products.next().unwrap();
             ensure!(
                 row.product == line.name
@@ -494,9 +507,13 @@ pub struct Branch {
     pub specialists_per_bn: f64,
     pub specialists_used: f64,
     pub network_units: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub additional_factory: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub network: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub units_per_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub reserved_bn: Option<f64>,
 }
 impl Academy {

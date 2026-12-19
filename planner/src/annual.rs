@@ -4,8 +4,44 @@ use crate::engine::{Country, Ledger};
 use crate::production::fill;
 use anyhow::{Result, ensure};
 use serde::Serialize;
-#[derive(Serialize)]
+#[derive(Serialize, Default)]
 pub struct Statement {
+    // Keep inactive industry and host accounts separate from the
+    // integrated programme's projects and task automation.
+    pub milk_chilled_t: f64,
+    pub milk_saved_t: f64,
+    pub sorted_debris_t: f64,
+    pub road_base_t: f64,
+    pub rejects_t: f64,
+    pub freight_handled_t: f64,
+    pub supplier_loss: f64,
+    pub ai_power: f64,
+    pub ai_quality: f64,
+    pub ai_renewal: f64,
+    pub ai_reserve: f64,
+    pub external_gap: f64,
+    pub ai_displaced: f64,
+    pub ai_output: f64,
+    pub ai_wages: f64,
+    pub ai_prices: f64,
+    pub ai_profit: f64,
+    pub ai_shorter: f64,
+    pub pet: f64,
+    pub hdpe: f64,
+    pub rail: f64,
+    pub ai_net_profit: f64,
+    pub ai_training: f64,
+    pub price_relief: f64,
+    pub lost_build_jobs: f64,
+    pub private_m: f64,
+    pub chain_jobs: f64,
+    pub shade_active_m2: f64,
+    pub workshop_wage_premium_m: f64,
+    pub cancelled_m: f64,
+    pub desal_gwh: f64,
+    pub lease_m: f64,
+    pub treasury_credit_m: f64,
+    pub blocked_m: f64,
     pub care_places: f64,
     pub outage_jobs: f64,
     pub ceiling: f64,
@@ -109,6 +145,7 @@ pub struct Statement {
     pub rights: &'static str,
     pub ownership: f64,
     pub first_gap_month: Option<u32>,
+    pub first_deficit: Option<String>,
     pub worst_cash_group: Option<&'static str>,
     pub fx: f64,
     pub exports: f64,
@@ -406,8 +443,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
         let recurring_fx_m = fs.iter().map(|r| r.operating_fx).sum::<f64>();
         let fx_capital = ms.iter().map(|r| r.programme_machinery_m).sum::<f64>();
         let legacy = ms.iter().map(|m| m.legacy_m).sum::<f64>();
-        let staff = &c.inputs.fiscal;
-        let essential = ms.iter().map(|m| m.essential_ratio).sum::<f64>() / 12.;
+        let essential = y.opening_essential;
         let cereal =
             c.inputs.projects.cereal_t * ms.iter().map(|m| m.crop_ratio).sum::<f64>() / 12.;
         let row = Statement {
@@ -420,11 +456,20 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             unallocated_programme_m: legacy,
             deferred_programme_m: y.deferred_programme_m,
             switches: ms.iter().map(|m| m.switches).sum(),
+            milk_chilled_t: delivered("dairy"),
+            sorted_debris_t: delivered("aggregate"),
+            freight_handled_t: delivered("freight"),
+            ai_power: ms.iter().map(|m| m.ai_gwh).sum(),
+            cancelled_m: ms.iter().map(|m| m.cancelled_m).sum(),
+            desal_gwh: ms.iter().map(|m| m.desal_gwh).sum(),
+            lease_m: ms.iter().map(|m| m.lease_m).sum(),
+            treasury_credit_m: ms.iter().map(|m| m.treasury_credit_m).sum(),
+            blocked_m: ms.iter().map(|m| m.blocked_m).sum(),
             care_places: c
                 .inputs
                 .projects
                 .grants(ms.iter().map(|m| m.programme_protection_m).sum()),
-            outage_jobs: staff.jobs_m * 1e6 * 0.08 * (1. - essential).max(0.),
+            outage_jobs: y.outage_jobs,
             kcal_per_m3: (cereal + fs.iter().map(|r| r.food_saved_t).sum::<f64>()) * 3.3
                 / farm.max(1.),
             survey_difference_m: ms.iter().map(|m| m.household_gap_m).sum(),
@@ -483,7 +528,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
                 target,
             ),
             stress: ms.iter().map(|m| m.water_stress).sum::<f64>() / 12.,
-            essential: ms.iter().map(|m| m.essential_ratio).sum::<f64>() / 12.,
+            essential,
             workforce,
             paid_care_places,
             additional_participants: c
@@ -569,6 +614,10 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             ownership: 1.,
             rights: "limited",
             first_gap_month,
+            first_deficit: b.months[..12 * (t + 1)]
+                .iter()
+                .find(|m| m.guarantee_gap_m > 1e-7)
+                .map(|m| format!("{}-{:02}", m.year, m.month)),
             // Do not name a group on a rounding residual when every claim cleared.
             worst_cash_group: first_gap_month.map(|_| worst.group),
             fx: ms.iter().map(|r| r.imports_m).sum::<f64>(),
@@ -730,6 +779,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             worst_gap_iqd: worst.zero_earnings_gap_iqd_month,
             oil_due_m: fiscal.oil_due_m,
             support_paid_m: ts.iter().map(|r| r.pensions_m + r.transfers_m).sum(),
+            ..Default::default()
         };
         ensure!(
             (row.issue_stock_m - ms[0].issue_open_m - row.issued_m + row.retired_m).abs()
