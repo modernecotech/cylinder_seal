@@ -301,7 +301,7 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
                         + y.industrial_order_bn
                         + book.months.as_chunks::<12>().0[(y.year - 2027) as usize]
                             .iter()
-                            .map(|r| r.programme_capital_m + r.programme_renewal_m)
+                            .map(|r| r.programme_capital_m)
                             .sum::<f64>()
                             / 1e3
                 ),

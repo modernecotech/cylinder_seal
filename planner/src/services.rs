@@ -120,6 +120,13 @@ pub struct Offer {
     pub imports_m: f64,
     pub staff_h_m: f64,
     pub tool_m: f64,
+    pub allocation_gwh: f64,
+    pub power_gwh: f64,
+    pub water_mm3: f64,
+    pub material_t: f64,
+    pub volunteer_h: f64,
+    pub tools_m: f64,
+    pub routine_h: f64,
     pub care: CareQuote,
 }
 // Meter only the support routines eligible for additional paid cover in
@@ -379,9 +386,16 @@ impl Catalogue {
             let c = &mut out.care;
             c.adults_m = factor * 12.;
             c.need = needs * 52. * factor;
-            c.peak = p.energy * factor * r.power;
+            out.allocation_gwh = p.energy * factor * r.power;
+            c.peak = out.allocation_gwh;
             c.water = p.water * factor * r.water;
             for (a, u) in self.lines.iter().zip(&out.items) {
+                out.power_gwh += u.quantity * u.kwh;
+                out.water_mm3 += u.quantity * a.water_l / 1000.;
+                out.material_t += u.quantity * a.material_kg * 1000.;
+                out.volunteer_h += u.quantity * u.voluntary * 1e6;
+                out.tools_m += u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
+                out.routine_h += u.quantity * u.routine * 1e6;
                 c.peak -= u.quantity * u.kwh;
                 c.water -= u.quantity * a.water_l * 0.001;
                 if a.id == "learning_mentor" {
@@ -419,6 +433,9 @@ impl Catalogue {
                 c.staff += n * u.extra_staff;
                 c.energy += n * u.extra_kwh;
                 c.wet += n * a.water_l * 0.001;
+                c.material_t += n * a.material_kg * 1000.;
+                c.tools_m += n * (u.lease * 0.6 + machine * p.equipment_cost);
+                c.routine_h += n * u.extra_routine * 1e6;
                 c.tools += u.installed * n * (u.lease * 0.6 + machine * p.equipment_cost);
             }
             break;
@@ -511,6 +528,38 @@ impl Catalogue {
             }
             for (a, b) in [
                 (
+                    lines.iter().map(|x| x.cost_m).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_cost_m).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.imports_m).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_fx_m).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.voluntary_h).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_voluntary_h).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.power_gwh).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_gwh).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.water_mm3).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_mm3).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.material_t).sum::<f64>(),
+                    mm.iter().map(|m| m.contract_material_t).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.tool_order_m).sum::<f64>(),
+                    mm.iter().map(|m| m.service_tools_m).sum::<f64>(),
+                ),
+                (
+                    lines.iter().map(|x| x.routine_h).sum::<f64>(),
+                    mm.iter().map(|m| m.service_routine_h).sum::<f64>(),
+                ),
+                (
                     lines.iter().map(|x| x.tool_bid_m).sum::<f64>(),
                     mm.iter().map(|m| m.service_tool_bid_m).sum::<f64>(),
                 ),
@@ -554,6 +603,9 @@ impl Catalogue {
 /// Work, orders and training are in millions until posted.
 #[derive(Default)]
 pub struct CareQuote {
+    pub material_t: f64,
+    pub tools_m: f64,
+    pub routine_h: f64,
     pub adults_m: f64,
     pub need: f64,
     pub base: f64,
@@ -573,6 +625,7 @@ pub struct Staff {
     pub qualified: f64,
     prior: [f64; 12],
     growth: f64,
+    pub training_target: f64,
 }
 impl CareQuote {
     pub fn grid(&self, fraction: f64) -> f64 {
@@ -586,19 +639,26 @@ impl CareQuote {
         fx: f64,
         spare: f64,
         power: f64,
-    ) -> f64 {
+    ) -> (f64, &'static str) {
         if self.gap <= 0. {
-            return 0.;
+            return (0., "none");
         }
-        fill(room, self.inputs)
-            .min(fill(
-                room + spare * wage / 1600.,
-                self.inputs + self.staff * wage / 1600.,
-            ))
-            .min(fill(spare + eligible * 1600. / 12., self.staff))
-            .min(fill(fx, self.fx))
-            .min(fill(self.peak + power, self.energy))
-            .min(fill(self.water, self.wet))
+        let budget = fill(room, self.inputs).min(fill(
+            room + spare * wage / 1600.,
+            self.inputs + self.staff * wage / 1600.,
+        ));
+        let limits = [
+            ("treasury", budget),
+            ("staff", fill(spare + eligible * 1600. / 12., self.staff)),
+            ("imports", fill(fx, self.fx)),
+            ("energy", fill(self.peak + power, self.energy)),
+            ("water", fill(self.water, self.wet)),
+        ];
+        let (reason, fraction) = limits
+            .into_iter()
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .unwrap();
+        (fraction, if fraction < 1. - 1e-8 { reason } else { "none" })
     }
 }
 impl Staff {
@@ -615,6 +675,7 @@ impl Staff {
             self.growth = self.growth.max(vacancies - self.prior[k]);
         }
         self.prior[k] = vacancies;
+        self.training_target = vacancies + self.growth;
         let keep = self.qualified * libm::pow(e.care_retention, 1. / 12.);
         let places = if e.care_completion > 0. {
             ((vacancies + self.growth).min(willing) - keep).max(0.) / e.care_completion

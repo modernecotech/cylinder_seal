@@ -328,6 +328,35 @@ pub fn allocate(b: &mut Ledger, market: &Market, paid: &Retarget) {
     bookings(b, market, first);
 }
 
+// A share of the following year's export opportunities depends on
+// actual local attendance, after both ticket and public funding clear.
+pub fn signal(
+    d: &crate::inputs::Inputs,
+    capital: &mut crate::production::Capital,
+    residents: f64,
+    household: f64,
+    public: f64,
+) {
+    let demand = |event: &Event, sites: &crate::production::Capital| {
+        let f = &event.f;
+        (sites.operational(event.site) * f.slots / 1e6)
+            .min(residents * f.local * d.design.build.attend / 100.)
+    };
+    let bill = d
+        .programmes
+        .events
+        .iter()
+        .map(|v| demand(v, capital) * v.f.price / 1e3)
+        .sum::<f64>();
+    let funded = crate::production::fill(household * 0.30, bill * 0.75)
+        .min(crate::production::fill(public * 0.55, bill * 0.25));
+    for v in &d.programmes.events {
+        let uptake =
+            (demand(v, capital) * funded / (residents * v.f.local * 0.75).max(0.001)).min(1.);
+        capital.activity_signal(v.line, v.f.share * (1. - uptake));
+    }
+}
+
 fn bookings(b: &mut Ledger, m: &Market, first: usize) {
     let y = m.year;
     let build = &m.data.design.build;

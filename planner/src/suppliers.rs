@@ -61,7 +61,6 @@ struct Rules {
     irrigation_share: f64,
     power_cost: f64,
     freight_cost: f64,
-    allowance_pct: f64,
 }
 #[derive(Deserialize)]
 struct Entry(
@@ -500,6 +499,13 @@ impl Industry {
             desk,
         }
     }
+    pub fn link(&self, d: &crate::inputs::Inputs, capital: &mut crate::production::Capital) {
+        for (l, p) in self.lines.iter().zip(&d.suppliers.lines) {
+            if let Some(index) = d.lines.iter().position(|x| x.name == p.parent) {
+                capital.supplier_experience(index, l.sale.requested_bn, l.sale.filled_bn);
+            }
+        }
+    }
     pub fn open(
         &mut self,
         d: &Inputs,
@@ -510,7 +516,11 @@ impl Industry {
         mix: &[f64; 10],
     ) {
         let c = &d.suppliers;
-        let ready = |k| capital.reach(d, k).min(1.);
+        let ready = |k| {
+            let i = d.sites.iter().position(|s| s.id == k).unwrap();
+            let site = &capital.sites.assets[i];
+            fill(site.installed, site.target)
+        };
         let route = (ready("roads") + ready("rail")) / 2.;
         let digital = ready("digital");
         let cold = ready("food");
@@ -627,7 +637,7 @@ impl Industry {
         let water = (u.task_room_mm3 - u.task_water_mm3)
             .min(u.spill_mm3)
             .max(0.);
-        let farm = water * c.policy.irrigation_share;
+        let farm = u.farm_mm3 * c.policy.irrigation_share;
         let mut z = Delivery {
             reserved: Bids {
                 household: b.household * c.split[0],
@@ -646,11 +656,7 @@ impl Industry {
             let s = &mut l.sale;
             let order = if q.machine { b.machines } else { b.household } * l.rate;
             s.requested_bn += order;
-            let direct = if self.desk {
-                order * s.direct_share
-            } else {
-                order
-            };
+            let direct = order * s.direct_share;
             let assisted = (order * s.extra_share).min(s.booked_bn / 12.);
             s.called_bn += assisted;
             let mut qty = (direct + assisted).min(room).min(l.stock / 12.);
@@ -662,7 +668,7 @@ impl Industry {
                     z.requested += m.full_gwh * part;
                     let f = part
                         .min(fill(power - z.gwh, m.full_gwh))
-                        .min(fill(water - z.mm3 - z.farm, m.full_mm3));
+                        .min(fill(water - z.mm3, m.full_mm3));
                     z.gwh += f * m.full_gwh;
                     z.mm3 += f * m.full_mm3;
                     z.hours += f * m.available_h;
@@ -675,9 +681,7 @@ impl Industry {
                 z.made.machines += qty;
             } else {
                 if q.water > 0. {
-                    qty = qty.min(
-                        (farm - z.farm).min(water - z.mm3 - z.farm).max(0.) / (q.water * 1000.),
-                    );
+                    qty = qty.min((farm - z.farm).max(0.) / (q.water * 1000.));
                     z.farm += qty * q.water * 1000.;
                 }
                 z.made.household += qty;
@@ -761,20 +765,14 @@ impl Industry {
             } else {
                 s.requested_bn
             };
-            let direct = if self.desk {
-                orders * s.direct_share
-            } else {
-                orders
-            };
+            let direct = orders * s.direct_share;
             let additional = (orders * s.extra_share).min(service * s.lot_usd / s.fee_usd);
             let target = direct + additional;
             let demand = (target - l.stock).max(0.);
             let cost = 1.5 * s.ratio;
             let mut cap = 0.;
-            s.decision = if self.desk && target <= 0. {
+            s.decision = if target <= 0. {
                 "No winning order or service budget"
-            } else if !self.desk && s.ratio > 1. + c.policy.allowance_pct / 100. {
-                "Above allowance"
             } else if year >= 2050 && !q.machine {
                 "Beyond horizon"
             } else if q.machine
@@ -1107,16 +1105,19 @@ pub fn audit(c: &Catalogue, e: &Economy, b: &Ledger) -> Result<()> {
                 fits(
                     m.shop_power_gwh,
                     m.shop_available_gwh.min(m.shop_requested_gwh)
-                ) && fits(
-                    m.shop_water_mm3 + m.dedicated_water_mm3,
-                    m.shop_available_mm3
-                ) && fits(
-                    m.source_household_m - m.dedicated_household_m,
-                    m.source_household_orders_m - m.dedicated_household_orders_m
-                ) && fits(
-                    m.source_machines_m - m.dedicated_machines_m,
-                    m.source_machines_orders_m - m.dedicated_machines_orders_m
-                ),
+                ) && fits(m.shop_water_mm3, m.shop_available_mm3)
+                    && fits(
+                        m.dedicated_water_mm3,
+                        m.farm_mm3 * c.policy.irrigation_share
+                    )
+                    && fits(
+                        m.source_household_m - m.dedicated_household_m,
+                        m.source_household_orders_m - m.dedicated_household_orders_m
+                    )
+                    && fits(
+                        m.source_machines_m - m.dedicated_machines_m,
+                        m.source_machines_orders_m - m.dedicated_machines_orders_m
+                    ),
                 "supplier double allocation {year}/{}",
                 m.month
             );

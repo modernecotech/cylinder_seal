@@ -39,6 +39,7 @@ pub struct Line {
     pub prospective_bn: f64,
 
     pub capital_bid_bn: f64,
+    pub pooled_capacity_bn: f64,
     pub owner_accrual_bn: f64,
     pub pathway: u32,
     pub year: u32,
@@ -60,6 +61,7 @@ pub struct Line {
 }
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Year {
+    pub works_share_pct: f64,
     pub machinery_pool_bn: f64,
     pub qualification_stock_bn: f64,
     pub integration_orders_bn: f64,
@@ -85,6 +87,11 @@ pub struct Year {
     pub task_requested_h: f64,
     pub task_unserved_h: f64,
     pub private_work_share: f64,
+    pub gateway_reduction: f64,
+    pub gateway_maintenance: f64,
+    pub deferred_programme_m: f64,
+    pub grid_renewal_m: f64,
+    pub system_open_bid_bn: f64,
     pub grid_stage_h_per_mw: f64,
     pub design_contracts_bn: f64,
     pub forward_tools_bn: f64,
@@ -213,6 +220,7 @@ pub struct Year {
     pub personal_conversion_bn: f64,
     pub distributable_bn: f64,
     pub dividend_bn: f64,
+    pub retained_paid_bn: f64,
     pub wallet_paid_bn: f64,
     pub technology_return_bn: f64,
     pub common_dividend_bn: f64,
@@ -469,6 +477,29 @@ pub struct Month {
     pub care_workforce_fte: f64,
     pub household_imports_m: f64,
     pub family_retained_m: f64,
+    pub ceiling_m: f64,
+    pub legacy_m: f64,
+    pub switches: f64,
+    pub recurring_room_m: f64,
+    pub payroll_certified_m: f64,
+    pub payroll_initial_ready: f64,
+    pub payroll_initial_jobs: f64,
+    pub basket_ready: f64,
+    pub local_return_m: f64,
+    pub staff_capacity: f64,
+    pub input_capacity: f64,
+    pub maintained_capacity: f64,
+    pub ready_fraction: f64,
+    pub inputs_t: f64,
+    pub products_t: f64,
+    pub retired_t: f64,
+    pub recovered_t: f64,
+    pub substituted_t: f64,
+    pub residual_waste_t: f64,
+    pub stocks_t: f64,
+    pub materials_residual: f64,
+    pub population_residual: f64,
+    pub budget_residual: f64,
     pub payroll_open_cash_m: f64,
     pub payroll_unit_m: f64,
     pub payroll_netted_m: f64,
@@ -545,6 +576,15 @@ pub struct Month {
     pub dividend_paid_m: f64,
     pub technology_return_m: f64,
     pub wallet_due_m: f64,
+    pub retained_paid_m: f64,
+    pub retained_release_m: f64,
+    pub worker_liquidity_m: f64,
+    pub producer_available_m: f64,
+    pub senior_unpaid_m: f64,
+    pub release_space_m: f64,
+    pub release_target_m: f64,
+    pub release_queue_m: f64,
+    pub eligible_margin_m: f64,
     pub wallet_paid_m: f64,
     pub wallet_share: f64,
     pub wallet_choice: crate::inputs::WalletChoice,
@@ -590,6 +630,22 @@ pub struct Month {
     pub basket_pool_m: f64,
     pub ready_local_m: f64,
     pub guarantee_due_m: f64,
+    pub extra_care_limit: &'static str,
+    pub service_allocation_gwh: f64,
+    pub care_reachable_h: f64,
+    pub extra_care_bid_m: f64,
+    pub extra_care_material_t: f64,
+    pub contract_cost_m: f64,
+    pub contract_fx_m: f64,
+    pub contract_voluntary_h: f64,
+    pub contract_gwh: f64,
+    pub contract_mm3: f64,
+    pub contract_material_t: f64,
+    pub contract_material_fx_m: f64,
+    pub care_training_target_fte: f64,
+    pub care_completed_upgrades: f64,
+    pub service_tools_m: f64,
+    pub service_routine_h: f64,
     pub contract_paid_h: f64,
     pub care_need_h: f64,
     pub base_care_h: f64,
@@ -719,6 +775,7 @@ pub struct Month {
     pub claim_issue_m: f64,
     pub interim_issue_m: f64,
     pub issue_stock_m: f64,
+    pub attainment_bid_m: f64,
     pub attainment_m: f64,
     pub science_m: f64,
     pub partnership_local_m: f64,
@@ -1325,9 +1382,10 @@ impl Country {
             grid,
         };
         // Price the common work programme from the same unsolved inputs,
-        // before switching any of the optional production pathways on.
+        // using the direct domestic offer in scripts/transit_work.py.
+        // No workshop or supplier desk has opened in that comparison.
         let mut base = Ledger::default();
-        crate::economy::settle::<true>(&country, REFERENCE - 31, &mut base);
+        crate::economy::settle::<true>(&country, REFERENCE & !3, &mut base);
         country.joint_bids = Some(std::array::from_fn(|i| {
             base.foreign[i].partnership_foreign_m / country.inputs.dev.foreign_share / 1000.
         }));
@@ -1367,8 +1425,8 @@ impl Country {
         crate::participation::audit(&book)?;
         crate::equipment::audit(&book, &self.inputs.services.equipment)?;
         crate::settlement::audit(&book)?;
-        crate::annual::close(self, &mut book)?;
         crate::trade::post(&self.inputs, &self.grid.economy, &mut book)?;
+        crate::annual::close(self, &mut book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         book.national_accounts = crate::national_accounts::statements(self, &book)?;
         Ok((score, book))

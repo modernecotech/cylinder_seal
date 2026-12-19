@@ -8,8 +8,10 @@ use std::path::Path;
 #[serde(rename_all = "lowercase")]
 pub enum WalletChoice {
     #[default]
+    Compare,
     Foreign,
     Split,
+    #[serde(rename = "home", alias = "local")]
     Local,
     Decline,
 }
@@ -22,6 +24,8 @@ pub struct Economy {
     pub grid_finance: crate::grid_finance::Terms,
     /// Installed floorspace benchmark in national/iraq/life/front_load.json.
     /// Comparing it with deliveries does not impose a second production limit.
+    pub works_advance_years: usize,
+    pub works_advance_through: u32,
     pub factory_output_usd_m2: f64,
     pub population_targets_m: [f64; 3],
     pub local: std::collections::BTreeMap<String, crate::residents::Local>,
@@ -58,6 +62,15 @@ pub struct Economy {
     pub investment_advance: f64,
     pub withdrawal_from: u32,
     pub export_share: f64,
+    pub mature_export_share: f64,
+    pub factory_advance_share: f64,
+    pub visitor_priority: f64,
+    pub related_product_priority: f64,
+    pub works_from: u32,
+    pub fulfilled_works_share: f64,
+    pub shortage_works_share: f64,
+    pub housing_priority: f64,
+    pub tooling_retention: f64,
     pub equipment_financed: f64,
     pub essential_shortfall_financed: f64,
     pub reference_term_years: u32,
@@ -82,8 +95,10 @@ pub struct Economy {
     pub payroll_share: f64,
     pub return_share: f64,
     pub supplier_redemption: f64,
+    pub release_retained_cash: bool,
     pub wallet_share: f64,
     pub wallet_choice: WalletChoice,
+    pub service_pass_through: f64,
     pub repair_distribution: f64,
     pub local_technology_share: f64,
     pub technology_share: f64,
@@ -147,6 +162,8 @@ impl Default for Economy {
             input_plants: Default::default(),
             input_order_share: 0.01,
             grid_finance: Default::default(),
+            works_advance_years: 6,
+            works_advance_through: 2031,
             factory_output_usd_m2: 2500.,
             population_targets_m: [51.937208, 62.223211, 71.928750],
             local: Default::default(),
@@ -186,6 +203,17 @@ impl Default for Economy {
             investment_advance: 0.25,
             withdrawal_from: 2034,
             export_share: 0.35,
+            mature_export_share: 0.15,
+            factory_advance_share: 0.25,
+            // Gradual promotion in scripts/visitor_economy.py
+            visitor_priority: 0.02,
+            related_product_priority: 0.05,
+            // Works plan in prosperity.json and gateway tooling retention.
+            works_from: 2034,
+            fulfilled_works_share: 0.95,
+            shortage_works_share: 0.60,
+            housing_priority: 0.95,
+            tooling_retention: 1.,
             equipment_financed: 1.,
             essential_shortfall_financed: 1.,
             reference_term_years: 8,
@@ -211,8 +239,10 @@ impl Default for Economy {
             savings_rate: 0.4,
             withdrawal_rate: 0.02,
             supplier_redemption: 1.,
+            release_retained_cash: true,
             wallet_share: 0.05,
-            wallet_choice: WalletChoice::Foreign,
+            wallet_choice: WalletChoice::Compare,
+            service_pass_through: 1.,
             repair_distribution: 0.1,
             payroll_share: 0.25,
             return_share: 0.25,
@@ -220,9 +250,10 @@ impl Default for Economy {
             technology_share: 0.20,
             public_redeployment: 1.,
             automation_efficiency: 0.9,
-            specialist_share: 0.01,
+            // The build case uses the expanded mentor offer (scripts/gateway.py).
+            specialist_share: 0.05,
             specialist_completion: 0.85,
-            adult_tutorials: true,
+            adult_tutorials: false,
             specialist_places: 500.,
             specialist_course_usd: 3000.,
             annual_wage_usd: None,
@@ -267,6 +298,7 @@ impl Default for Economy {
             border_hours: Some(2.),
 
             public_service_scale: 1.,
+            // Study-year contracts tendered in scripts/local_value.py.
             attainment_share: 1.,
             partnership_capacity_share: 0.09,
             partnership_local_share: 0.02,
@@ -276,6 +308,16 @@ impl Default for Economy {
     }
 }
 impl Economy {
+    // Front-loaded tenders end with the infrastructure advance. The service
+    // programme continues to bid for its own share of expansion capital.
+    pub fn export_fraction(&self, year: u32) -> f64 {
+        if year <= self.works_advance_through {
+            self.export_share.max(self.mature_export_share)
+        } else {
+            self.mature_export_share
+        }
+    }
+
     pub fn validate(&self) -> Result<()> {
         ensure!(
             self.specialist_places.is_finite()
@@ -378,6 +420,15 @@ impl Economy {
                     self.essential_shortfall_financed,
                     self.investment_advance,
                     self.export_share,
+                    self.mature_export_share,
+                    self.visitor_priority,
+                    self.related_product_priority,
+                    self.visitor_priority + self.related_product_priority,
+                    self.factory_advance_share,
+                    self.fulfilled_works_share,
+                    self.shortage_works_share,
+                    self.housing_priority,
+                    self.tooling_retention,
                     self.capital_import_share,
                     self.domestic_inputs_share,
                     self.import_fallback,
@@ -385,6 +436,7 @@ impl Economy {
                     self.withdrawal_rate,
                     self.supplier_redemption,
                     self.wallet_share,
+                    self.service_pass_through,
                     self.repair_distribution,
                     self.payroll_share,
                     self.return_share,
@@ -623,6 +675,9 @@ record!(Service {
 });
 record!(Crossroads { service: Service });
 record!(VisitorPolicy {
+    channel_pct: f64,
+    visitor_share: f64,
+    product_share: f64,
     occupancy: f64,
     people_per_room: f64,
     build_years: usize
@@ -638,12 +693,13 @@ record!(TripCost {
     sites_and_access: f64,
     training_and_booking: f64
 });
-record!(Tourism{policy:VisitorPolicy,routes:Vec<Route>,per_annual_trip_usd:TripCost});
+record!(Tourism{products:Vec<[String;4]>,policy:VisitorPolicy,routes:Vec<Route>,per_annual_trip_usd:TripCost});
 
 pub enum Source {
     Market {
         pool: f64,
         reach: f64,
+        channel: f64,
         cost: f64,
         price_ratio: f64,
         profile: Option<usize>,
@@ -704,6 +760,16 @@ impl Product {
         (self.inputs + e.export_indirect_inputs) * e.imported_price
     }
 }
+impl Product {
+    pub fn channels(&self, d: &Inputs) -> f64 {
+        let extra = match self.source {
+            Source::Market { channel, .. } => channel,
+            Source::Route { parent, .. } => return d.lines[parent].channels(d),
+            _ => 0.,
+        };
+        d.design.build.channel.max(extra) / 100.
+    }
+}
 pub struct Inputs {
     pub freight_staff: f64,
     pub road_rights_bn: f64,
@@ -711,6 +777,7 @@ pub struct Inputs {
     pub markets: crate::markets::Catalogue,
     pub materials: crate::materials::Atlas,
     pub input_orders: crate::input_orders::Book,
+
     pub programmes: crate::participation::Catalogue,
     pub utilities: crate::utilities::System,
     pub projects: crate::projects::Catalogue,
@@ -883,7 +950,7 @@ impl Inputs {
                 && !visitors
                 && o.name != "Logistics & distribution";
             lines.push(Product {
-                name: o.name,
+                name: o.name.clone(),
                 sector: industry,
                 opens: if eligible { o.year } else { u32::MAX },
                 price: o.unit_price,
@@ -896,6 +963,11 @@ impl Inputs {
                 source: Source::Market {
                     pool: o.pool,
                     reach: o.reach,
+                    channel: if visitors || tourism.products.iter().any(|row| row[0] == o.name) {
+                        tourism.policy.channel_pct
+                    } else {
+                        0.
+                    },
                     cost: o.cost,
                     price_ratio,
                     profile,
@@ -918,6 +990,9 @@ impl Inputs {
                 season.peak_capacity_share,
                 season.resident_reservation,
                 tourism.policy.occupancy,
+                tourism.policy.visitor_share + tourism.policy.product_share,
+                tourism.policy.visitor_share,
+                tourism.policy.product_share,
                 service.on_time
             ]
             .into_iter()
@@ -1084,6 +1159,7 @@ impl Inputs {
             markets: crate::markets::Catalogue::read(root, &lines)?,
             input_orders: crate::input_orders::Book::new(&materials, &e.input_plants)?,
             materials,
+
             programmes: crate::participation::Catalogue::read(root, &sites, &lines)?,
             utilities,
             projects: crate::projects::Catalogue::read(root)?,

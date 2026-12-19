@@ -533,7 +533,13 @@ impl Campaign {
             foreign: 0.,
         }
     }
-    pub fn quote(
+    pub fn previous(&self, c: &Catalogue, i: usize) -> f64 {
+        c.by_line[i]
+            .iter()
+            .map(|&j| self.customers[j].quote.collected)
+            .sum()
+    }
+    pub fn quote<const RECORD: bool>(
         &mut self,
         c: &Catalogue,
         t: usize,
@@ -553,7 +559,11 @@ impl Campaign {
             let customer = &mut self.customers[i];
             let office = &self.offices[offer.project];
             let lag = c.programmes[offer.project].terms.lag;
-            let funded = t.checked_sub(lag).map_or(0., |k| office.funded[k]);
+            let funded = t
+                .checked_sub(lag)
+                .and_then(|k| office.funded.get(k))
+                .copied()
+                .unwrap_or_default();
             let permitted = open && b.permitted;
             let contacts = (b.buyers - customer.won).max(0.).min(b.contacts * funded);
             let qualified = contacts * b.qualification * c.response;
@@ -586,22 +596,24 @@ impl Campaign {
             } else {
                 "competing supplier"
             };
-            customer.quote = Quote {
-                known: customer.won,
-                prior: customer.active,
-                funded,
-                budget,
-                contacts,
-                qualified,
-                trials,
-                renewals,
-                trial_units,
-                repeat_units,
-                ordered,
-                repeated,
-                loss,
-                ..Quote::default()
-            };
+            if RECORD {
+                customer.quote = Quote {
+                    known: customer.won,
+                    prior: customer.active,
+                    funded,
+                    budget,
+                    contacts,
+                    qualified,
+                    trials,
+                    renewals,
+                    trial_units,
+                    repeat_units,
+                    ordered,
+                    repeated,
+                    loss,
+                    ..Quote::default()
+                };
+            }
             total += ordered;
             repeat += repeated;
         }

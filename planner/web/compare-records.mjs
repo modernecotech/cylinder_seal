@@ -81,10 +81,56 @@ for(const [name,{fields}] of records){
                 largest[field]={key:JSON.parse(key),study:left,native:right,delta}
         }
     }
+    // Preserve the reference register and the positive cash journal as
+    // published. Classify unmatched instructions by payer, currency and
+    // item to expose both real transfers and no-cash instructions.
+    const breakdown=(index,unmatched)=>{
+        const groups=new Map()
+        let zero=0
+        for(const key of unmatched){
+            const {item,payer,recipient,currency,usd_m,iqd_m}=index.get(key)
+            assert(Number.isFinite(usd_m)&&Number.isFinite(iqd_m))
+            const id=JSON.stringify([item,payer,recipient,currency])
+            let g=groups.get(id)
+            if(!g){
+                g={item,payer,recipient,currency,count:0,zero:0,amount_m:0}
+                groups.set(id,g)
+            }
+            assert(['USD','IQD'].includes(currency))
+            g.count++
+            if(usd_m===0 && iqd_m===0){g.zero++;zero++}
+            g.amount_m+=currency==='USD'?usd_m:iqd_m
+        }
+        return {zero,withValue:unmatched.length-zero,groups:[...groups.values()]}
+    }
     const reordered=align.some((r,i)=>r!==replay[i]) && !missing.length && !added.length
     diagnostics[name]={matchedKeys:keys.length,missing:missing.length,additional:added.length,reordered,
         firstMissing:missing.length?JSON.parse(missing[0]):null,
         firstAdditional:added.length?JSON.parse(added[0]):null,first,counts,largest}
+    if(name==='programme_transactions'){
+        const studyOnly=breakdown(expected,missing)
+        const nativeOnly=breakdown(actual,added)
+        diagnostics[name].unmatchedInstructions={studyOnly,nativeOnly}
+        // The study combines overseas sales fees with input costs. Compare
+        // external outflows by month without treating payroll exchange as
+        // a second sale or silently rewriting either journal.
+        const months=new Map()
+        for(const [side,rows] of [['study',original],['native',replay]]){
+            for(const {year,month,item,payer,recipient,currency,usd_m} of rows){
+                if(item!=='export costs' && item!=='overseas sales and support')continue
+                assert(payer==='firms'&&recipient==='external'&&currency==='USD')
+                assert(Number.isFinite(usd_m))
+                const time=year*12+month
+                if(!months.has(time))months.set(time,{year,month,study:0,native:0})
+                months.get(time)[side]+=usd_m
+            }
+        }
+        diagnostics[name].exportCostsUsdM=[...months.values()]
+            .sort((a,b)=>a.year-b.year||a.month-b.month)
+            .map(row=>({...row,delta:row.native-row.study}))
+        console.log('Unmatched study instructions include',studyOnly.zero,'zero-value records and',
+            studyOnly.withValue,'with value. Unmatched native payments total',nativeOnly.withValue,'records.')
+    }
 }
 await writeFile(new URL('../target/record-differences.json',import.meta.url),JSON.stringify(diagnostics,null,2)+'\n')
 console.log('Verified the archived columns and inspected all',records.length,'ledgers by record identity. This diagnosis does not change the ordered release comparison.')

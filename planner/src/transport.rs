@@ -278,7 +278,7 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
             } else {
                 0.
             };
-            let channel = d.design.build.channel / 100.;
+            let channel = p.channels(d);
             let support = d.design.build.service / 100.;
             let recurring = r.capacity_bn
                 * b.utilities[t * 12].uptime

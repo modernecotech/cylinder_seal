@@ -48,6 +48,7 @@ pub struct Circulation {
 pub struct Movement {
     pub public: f64,
     pub merchant: f64,
+    pub returned: f64,
     pub supplier: f64,
     pub wages: f64,
     pub spent: f64,
@@ -86,6 +87,7 @@ impl Circulation {
             .min(self.family * (1. - e.sales_tax) * e.supplier_redemption);
         Movement {
             public,
+            returned,
             merchant,
             supplier,
             wages,
@@ -244,6 +246,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
     );
     let mut tags = 0.;
     let mut wallet = book.months.first().map_or(0., |m| m.opening_wallet_m);
+    let mut released = 0.;
     let mut payable = 0.;
     let mut allocation = 0.;
     let mut owner = 0.;
@@ -320,7 +323,17 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             "unbacked circulation or withdrawal at {i}"
         );
         ensure!(
-            eq(m.resident_distribution_m, payable + allocation)
+            eq(m.resident_distribution_m, payable + allocation + released)
+                && eq(m.retained_paid_m, released)
+                && eq(
+                    m.resident_due_m,
+                    m.dividend_reserved_m + m.retained_release_m
+                )
+                && m.retained_release_m <= m.release_target_m + 1e-6
+                && m.release_target_m <= m.release_space_m + 1e-6
+                && m.retained_release_m
+                    <= (m.producer_available_m - m.producer_reserve_m).max(0.) + 1e-6
+                && (m.retained_release_m == 0. || m.senior_unpaid_m < 1e-6)
                 && eq(m.wallet_paid_m, allocation)
                 && eq(m.dividend_paid_m, payable)
                 && eq(
@@ -352,6 +365,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                 && (m.export_loss_bn > 0. || m.export_dispatch == 1.),
             "export commitments exceed available cash at {i}"
         );
+        released = m.retained_release_m;
         payable = m.dividend_reserved_m;
         allocation = m.wallet_due_m;
         owner = m.owner_due_m;
@@ -363,7 +377,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             - m.programme_exports_m
             - f.imported_inputs_m
             - f.local_export_saving_m
-            - f.fees_m;
+            - f.seller_fees_m;
         let payroll = net.max(0.).min(m.private_earnings_m);
         ensure!(
             eq(
@@ -377,7 +391,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                 && eq(f.local_export_saving_m, m.local_export_saving_m)
                 && eq(f.local_capital_saving_m, m.local_capital_saving_m)
                 && eq(f.processor_pending_m, m.processor_pending_m)
-                && eq(f.seller_fees_m, f.fees_m)
+                && eq(f.seller_fees_m + m.market_fx_m, f.fees_m)
                 && eq(f.seller_shortfall_m, (-net).max(0.))
                 && eq(f.seller_net_fx_m, net.max(0.))
                 && eq(f.export_payroll_exchange_m, payroll)
@@ -461,6 +475,7 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
                 && eq(total(|m| m.public_use_m), y.public_bn)
                 && eq(total(|m| m.investment_m), y.investment_bn)
                 && eq(total(|m| m.dividend_paid_m), y.dividend_bn)
+                && eq(total(|m| m.retained_paid_m), y.retained_paid_bn)
                 && eq(total(|m| m.wallet_paid_m), y.wallet_paid_bn)
                 && eq(total(|m| m.technology_return_m), y.technology_return_bn)
                 && eq(total(|m| m.common_dividend_m), y.common_dividend_bn)

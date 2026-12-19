@@ -66,6 +66,7 @@ struct Policy {
     credit_fraction: f64,
     credit_rate: f64,
 
+    care_grant_usd: f64,
     legacy_jobs_m: f64,
     commissioning: f64,
     water_usd_m3: f64,
@@ -167,6 +168,7 @@ struct Line {
 pub struct Catalogue {
     areas: Vec<Area>,
     pub energy_cost: f64,
+    pub cereal_t: f64,
     lines: [Line; N],
     policy: Policy,
     digital: Digital,
@@ -182,6 +184,13 @@ pub struct Catalogue {
 impl Catalogue {
     /// Paid places free some people's time for voluntary participation.
     /// Apply the participation assumption only to delivered places.
+    pub fn installed_t(&self, row: &Application) -> f64 {
+        let l = &self.lines[IDS.iter().position(|k| *k == row.id).unwrap()];
+        row.delivered_m / l.price * l.product.mass_t_m
+    }
+    pub fn grants(&self, protection_m: f64) -> f64 {
+        (protection_m * 0.2 * 1e6 / self.policy.care_grant_usd).floor()
+    }
     pub fn participants(&self, places: f64, working_age: f64) -> f64 {
         let p = &self.policy.extensions;
         (places * p.care_uptake).min(working_age * p.female_share * p.paid_care_pp / 100.)
@@ -191,6 +200,7 @@ impl Catalogue {
         let t: Tech = serde_json::from_slice(&data::read(root.join("technology.json"))?)?;
         let d: Design = serde_json::from_slice(&data::read(root.join("national_terms.json"))?)?;
         let a: serde_json::Value = serde_json::from_slice(&data::read(root.join("anchors.json"))?)?;
+        ensure!(p.care_grant_usd > 0., "invalid care grant");
         let generation_mwh = (a["energy"]["federal_2023_twh"]
             .as_f64()
             .context("missing generation")?
@@ -310,6 +320,9 @@ impl Catalogue {
             digital: d.digital,
             repair: d.repair["replacement_usd"],
             share,
+            cereal_t: a["food"]["cereal_2024_t"]
+                .as_f64()
+                .context("missing cereal output")?,
             base_m: d.annual_budget_m * share * (1. - d.service_reserve),
             grid_usd: t.grid_usd_kwh,
             generation_mwh,
@@ -739,10 +752,14 @@ pub struct Opening {
 }
 #[derive(Default, Debug)]
 pub struct Order {
+    pub(crate) relief: crate::wallets::Relief,
     pub grid: crate::grid_finance::Payment,
     pub jobs: f64,
     pub displaced: f64,
     pub care_places: f64,
+    pub ceiling: f64,
+    pub deferred: f64,
+    pub legacy: f64,
     pub capital: f64,
     pub imports: f64,
     pub renewal: f64,
@@ -806,8 +823,10 @@ impl Programme {
                 .max(0.);
             shortage = shortage.max(12. * (water - spare) + growth);
             unserved = unserved.max(12. * m.unserved_gwh / (0.8 + 0.2 * h));
-            load += m.initial_load_gwh + m.task_gwh + m.build_gwh + m.care_grid_gwh;
-            served += m.served_gwh + m.task_gwh + m.build_gwh + m.care_grid_gwh;
+            // Count power that would otherwise have been curtailed only once.
+            let incremental = m.task_surplus_gwh + m.shop_surplus_gwh + m.care_grid_gwh;
+            load += m.initial_load_gwh + incremental;
+            served += m.served_gwh + incremental;
             needs += m.farm_need_mm3 + m.process_need_mm3 + m.municipal_need_mm3;
             short += water;
         }
@@ -961,7 +980,11 @@ impl Programme {
         }
         let entrants = ratio((need[0] - room[0] - pending).max(0.), p.qualified_rate);
         let extra = fill((room[2].min(entrants) - seats).max(0.), optional);
-        let mut order = Order::default();
+        let mut order = Order {
+            ceiling: funds,
+            deferred: total - funds,
+            ..Order::default()
+        };
         let mut signal = Signal::default();
         for (i, b) in bids.iter().enumerate() {
             let l = &c.lines[i];
@@ -1148,6 +1171,7 @@ impl Programme {
         order.protection = gross * p.protection_share;
         let support = (funds - gross).max(0.);
         self.operate::<DETAIL>(c, o, base, &bids, support, &mut order, ledger);
+        order.legacy = (support - order.contract).max(0.);
         order.displaced = (gross + order.contract) * p.legacy_jobs_m;
         self.wage_cover = fill(
             order.jobs + order.protection * 1e6 / o.wage,
@@ -1445,6 +1469,7 @@ impl Programme {
             if i == CARE {
                 order.care_places += s.delivered;
             }
+            order.relief.add(c.energy_cost, &s);
             order.jobs += s.jobs;
             order.interest += s.credit_service;
             order.impairment += s.impairment;
@@ -1698,7 +1723,7 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
             let m = &b.months[j];
             let r = &b.treasury[j];
             for (paid, annual) in [
-                (m.programme_capital_m, spent),
+                (m.capital_m, spent),
                 (m.programme_machinery_m, imports),
                 (m.programme_renewal_m, renewal),
                 (m.programme_training_m, gross * p.training_share),
@@ -1824,19 +1849,9 @@ pub fn regions(country: &crate::engine::Country, b: &mut Ledger) -> Result<()> {
             firms().map(|r| r.jobs + r.install_jobs).sum::<f64>() - m[0].programme_net_jobs;
         let common = b.equipment[t].saved_m
             + m.iter()
-                .map(|r| r.programme_protection_m + r.programme_dividend_m)
+                .map(|r| r.programme_protection_m + r.programme_dividend_m + r.food_rebate_m)
                 .sum::<f64>()
-            + firms()
-                .map(|r| {
-                    (r.saving + r.discharge) * c.energy_cost * 0.58 + r.food_saved_t * 190. / 1e6
-                        - r.fee
-                            * match r.id {
-                                "care" => 1.,
-                                "roof" | "water" | "crops" => 0.26,
-                                _ => 0.,
-                            }
-                })
-                .sum::<f64>();
+            + crate::wallets::Relief::invoices(country, firms()).total();
         for (j, a) in c.areas.iter().enumerate() {
             let share = a.residents / d.fiscal.census;
             let mut row = Region {
@@ -1888,7 +1903,7 @@ pub fn regions(country: &crate::engine::Country, b: &mut Ledger) -> Result<()> {
         }
         let sum = |f: fn(&Region) -> f64| b.programme_regions[t * 18..].iter().map(f).sum::<f64>();
         ensure!(
-            eq(sum(|r| r.allocation_m), m[0].programme_capital_m * 12.)
+            eq(sum(|r| r.allocation_m), m[0].capital_m * 12.)
                 && eq(sum(|r| r.net_jobs), m[0].programme_net_jobs)
                 && eq(sum(|r| r.contract_m), m[0].contract_paid_m * 12.)
                 && eq(sum(|r| r.service_transfer_m), services)

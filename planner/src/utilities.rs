@@ -44,7 +44,11 @@ struct Terms {
 #[derive(Deserialize, Serialize)]
 pub struct District {
     unallocated_city_usd: f64,
-    city_records_host_cost_usd: f64,
+    pub city_records_host_cost_usd: f64,
+    pub citywide_collected_t: f64,
+    pub citywide_recovered_output_t: f64,
+    pub citywide_disposed_t: f64,
+    pub process_loss_t: f64,
     replacement_district_public_cash_usd: f64,
     year: u32,
     city_records_host_kwh: f64,
@@ -52,7 +56,7 @@ pub struct District {
 }
 pub struct System {
     pub stations: crate::power::Terms,
-    district: Vec<District>,
+    pub district: Vec<District>,
     a: Resources,
     t: Technology,
     oil_share: f64,
@@ -284,6 +288,20 @@ impl System {
                     .iter()
                     .enumerate()
                     .all(|(i, d)| d.year == 2027 + i as u32
+                        && [
+                            d.citywide_collected_t,
+                            d.citywide_recovered_output_t,
+                            d.citywide_disposed_t,
+                            d.process_loss_t
+                        ]
+                        .iter()
+                        .all(|v| *v >= 0.)
+                        && (d.citywide_collected_t
+                            - d.citywide_recovered_output_t
+                            - d.citywide_disposed_t
+                            - d.process_loss_t)
+                            .abs()
+                            < 1e-6
                         && d.city_records_host_kwh >= 0.
                         && d.district_freshwater_m3 >= 0.),
             "missing district loads"
@@ -524,7 +542,8 @@ pub fn audit(b: &Ledger) -> Result<()> {
                 && eq(m.shift_invoice_m, u.shift_invoice_m)
                 && eq(m.care_grid_gwh, u.care_grid_gwh)
                 && u.task_gwh <= u.task_room_gwh + 1e-6
-                && eq(m.shop_water_mm3 + m.dedicated_water_mm3, u.shop_mm3)
+                && eq(m.shop_water_mm3, u.shop_mm3)
+                && m.dedicated_water_mm3 <= u.farm_mm3 + 1e-6
                 && eq(m.shop_power_gwh, u.shop_gwh)
                 && u.shop_surplus_gwh <= u.shop_gwh + 1e-6
                 && u.task_water_mm3 + u.shop_mm3 <= u.task_room_mm3 + 1e-6

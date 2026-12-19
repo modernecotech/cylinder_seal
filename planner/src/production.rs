@@ -41,6 +41,7 @@ impl MarketBid {
             gain,
             food,
             medical,
+            ..
         } = p.source
         else {
             unreachable!()
@@ -65,7 +66,7 @@ impl MarketBid {
         } else {
             0.
         };
-        let channels = support * plan.channel / 100.;
+        let channels = support * p.channels(d);
         let service = support * plan.service / 100.;
         let terms = if p.buyer_terms {
             support * plan.terms / 100.
@@ -102,7 +103,8 @@ impl MarketBid {
             * (0.35 + 0.65 * competitive);
         let repeat = (old.prior_paid * loyalty).min(pool).min(physical);
         let contested = (pool - repeat) * plan.contest / 100.;
-        let reached = contested * (entry * reach * (1. + 1.75 * channels * effect)).min(1.);
+        let reached = contested
+            * (entry * reach * (1. - old.unproven) * (1. + 1.75 * channels * effect)).min(1.);
         let bids = reached * (0.6 + effect * (0.12 * service + 0.08 * channels)).min(1.);
         let won = bids
             * (0.29 + effect * (0.09 * service + 0.07 * terms) + 0.28 * (1. - relative))
@@ -132,6 +134,8 @@ struct Asset {
     prospective: f64,
     ratio: Option<f64>,
     sourced: f64,
+    unproven: f64,
+    local_inputs: [f64; 2],
     paid: f64,
     renewed: f64,
     generic_repeat: f64,
@@ -141,6 +145,8 @@ struct Asset {
     installed: f64,
     pending: f64,
     ask: f64,
+    requested: f64,
+    transfer: f64,
     delivered: f64,
     orders: f64,
     skill_gap: f64,
@@ -303,10 +309,214 @@ impl Capital {
             b,
         )
     }
-    pub fn scale_exports(&mut self, fraction: f64, coverage: f64) {
+    pub fn activity_signal(&mut self, line: usize, missing: f64) {
+        self.lines.assets[line].unproven += missing;
+    }
+    pub fn supplier_experience(&mut self, line: usize, bid: f64, filled: f64) {
+        let a = &mut self.lines.assets[line].local_inputs;
+        a[0] += bid;
+        a[1] += filled;
+    }
+    /// Tender at the expected opening date, using only the customers and
+    /// outreach already funded when the investment decision is made.
+    pub fn rebid(&mut self, d: &Inputs, e: &Economy, c: &Context) -> f64 {
+        let mut bids = 0.;
+        for (i, p) in d.lines.iter().enumerate() {
+            let (parents, rest) = self.lines.assets.split_at_mut(i);
+            let a = &mut rest[0];
+            if matches!(p.source, Source::Market { .. }) && p.opens != u32::MAX {
+                let mut dated = a.clone();
+                let acquired = self.outreach.previous(&d.markets, i);
+                let mut prior = a.paid;
+                let mut capacity = a.installed;
+                for ahead in 1..=p.lag {
+                    capacity += self.lines.deliveries
+                        [i * self.lines.width + (c.t + ahead) % self.lines.width];
+                    dated.prior_paid = (prior - acquired).max(0.);
+                    let future = MarketBid::quote(d, e, c, p, &dated, ahead);
+                    let residual = (future.pool - future.repeat - future.reached).max(0.);
+                    let (new, _) = self.outreach.quote::<false>(
+                        &d.markets,
+                        c.t + ahead,
+                        i,
+                        residual,
+                        future.pool > 0.,
+                    );
+                    let order = future.orders + new;
+                    prior = order.min(capacity);
+                    if ahead == p.lag {
+                        a.prospective = (order - capacity).max(0.) * p.cost;
+                        let net = e.collections - p.imported_cost(e) - charges(d, p, 1., 1., 0.);
+                        a.ask = if !d.suppliers.screen()
+                            || (future.relative <= 1. && net > 0.05 * p.cost)
+                        {
+                            a.prospective
+                        } else {
+                            0.
+                        };
+                    }
+                }
+            }
+            if let Source::Route {
+                parent,
+                share,
+                annual_slots,
+                ..
+            } = p.source
+            {
+                let mut dated = a.clone();
+                let mut capacity = a.installed;
+                let mut prior = a.paid;
+                for ahead in 1..=p.lag {
+                    capacity += self.lines.deliveries
+                        [i * self.lines.width + (c.t + ahead) % self.lines.width];
+                    dated.prior_paid = prior;
+                    let future = MarketBid::quote(d, e, c, &d.lines[parent], &dated, ahead);
+                    let mut order = (future.repeat + future.won * share).min(future.pool * share);
+                    if c.choice.pathway & 8 == 0 {
+                        order = order.min(annual_slots);
+                    }
+                    prior = order.min(capacity);
+                    if ahead == p.lag {
+                        a.prospective = (order - capacity).max(0.) * p.cost;
+                        a.ask = if (!d.suppliers.screen() || future.relative <= 1.)
+                            && e.collections > p.imported_cost(e)
+                        {
+                            a.prospective
+                        } else {
+                            0.
+                        };
+                    }
+                }
+            }
+            if let Source::Workshop {
+                parent,
+                share,
+                landed,
+                alternative,
+                ..
+            } = p.source
+            {
+                // Tender against the underlying paid cargo. Unsold capacity
+                // and future uncollected traffic cannot justify a new shop.
+                let cargo = &parents[parent];
+                let unit = share * p.price / d.lines[parent].price;
+                let repeat = (cargo.renewed * unit).min(a.paid * p.renew);
+                let order = if a.booking.open && landed <= alternative {
+                    repeat + (cargo.paid * unit - repeat).max(0.) * (1. - landed / alternative)
+                } else {
+                    0.
+                };
+                a.prospective = (order - a.installed - a.pending).max(0.) * p.cost;
+                a.ask = if e.collections > p.imported_cost(e) {
+                    a.prospective
+                } else {
+                    0.
+                };
+            }
+            if let Source::Maker { index } = p.source {
+                let (next, _) = self
+                    .makers
+                    .bid(&d.makers, index, a.paid, e.new_orders_factor);
+                a.prospective = (next - a.installed - a.pending).max(0.) * p.cost;
+                a.ask = if e.collections > p.imported_cost(e) {
+                    a.prospective
+                } else {
+                    0.
+                };
+            }
+            a.unproven = 0.;
+            bids += a.ask;
+        }
+        bids
+    }
+    /// Unspent priority offers return to the same year's general ranking.
+    /// A funded route purchases its share of the national itinerary mix.
+    pub fn scale_exports(&mut self, d: &Inputs, e: &Economy, year: u32, funds: f64, coverage: f64) {
         self.wear = 0.05 * (1. - coverage);
-        for a in &mut self.lines.assets {
-            a.ask *= fraction;
+        let lines = &mut self.lines.assets;
+        let mut ranked = Vec::new();
+        let (mut travel, mut goods) = (0., 0.);
+        let mut travel_rate = 0.;
+        for (i, (p, a)) in d.lines.iter().zip(lines.iter_mut()).enumerate() {
+            a.requested = a.ask;
+            a.ask = 0.;
+            if let Source::Route { share, .. } = p.source {
+                travel_rate += p.cost * share;
+            }
+            if a.requested <= 0. {
+                continue;
+            }
+            if matches!(p.source, Source::Route { .. }) {
+                travel += a.requested;
+            }
+            if matches!(p.source,Source::Market{channel,..} if channel>0.) {
+                goods += a.requested;
+            }
+            ranked.push(i);
+        }
+        let score = |i: usize| {
+            let p = &d.lines[i];
+            let cost = if matches!(p.source, Source::Route { .. }) {
+                travel_rate
+            } else {
+                p.cost
+            };
+            (e.collections - p.imported_cost(e) - charges(d, p, 1., 1., 0.)) / cost
+        };
+        ranked.sort_by(|&i, &j| score(j).total_cmp(&score(i)));
+        let mut left = funds;
+        let mut factories = if year <= e.works_advance_through {
+            funds * e.factory_advance_share
+        } else {
+            0.
+        };
+        for &i in &ranked {
+            if !d.lines[i].service {
+                let amount = factories.min(lines[i].requested);
+                lines[i].ask = amount;
+                left -= amount;
+                factories -= amount;
+                if matches!(d.lines[i].source,Source::Market{channel,..} if channel>0.) {
+                    goods -= amount;
+                }
+            }
+        }
+        let tourism = fill(left * e.visitor_priority, travel);
+        let product = fill(left * e.related_product_priority, goods);
+        for &i in &ranked {
+            let rate = match d.lines[i].source {
+                Source::Route { .. } => tourism,
+                Source::Market { channel, .. } if channel > 0. => product,
+                _ => continue,
+            };
+            let a = &mut lines[i];
+            let extra = (a.requested - a.ask) * rate;
+            left -= extra;
+            a.ask += extra;
+        }
+        let mut routes = false;
+        for &i in &ranked {
+            if left <= 0. {
+                break;
+            }
+            if matches!(d.lines[i].source, Source::Route { .. }) {
+                if !routes {
+                    let amount = left.min(travel * (1. - tourism));
+                    for (p, a) in d.lines.iter().zip(lines.iter_mut()) {
+                        if matches!(p.source, Source::Route { .. }) {
+                            a.ask += amount * a.requested / travel;
+                        }
+                    }
+                    left -= amount;
+                    routes = true;
+                }
+            } else {
+                let a = &mut lines[i];
+                let amount = left.min(a.requested - a.ask);
+                a.ask += amount;
+                left -= amount;
+            }
         }
     }
     pub fn site_bid(&self, index: usize) -> f64 {
@@ -340,8 +550,8 @@ impl Capital {
         let reopened = self.sites.assets[rail].installed * d.sites[rail].cost / 1e9 + 1e-9
             >= crate::transport::RAIL_REHAB_BN;
         // Capture last year's paid business before any parent's current delivery changes.
-        for a in &mut self.lines.assets {
-            a.prior_paid = a.paid;
+        for (i, a) in self.lines.assets.iter_mut().enumerate() {
+            a.prior_paid = (a.paid - self.outreach.previous(&d.markets, i)).max(0.);
         }
         let expand = c.choice.pathway & 8 != 0;
         // Source units are last year's delivered units. Finish discovering orders
@@ -429,6 +639,7 @@ impl Capital {
                     alternative,
                     ..
                 } => {
+                    booking.open = processing;
                     if processing && landed <= alternative {
                         let lane = &self.lines.assets[parent].booking;
                         let unit = share * p.price / d.lines[parent].price;
@@ -456,7 +667,7 @@ impl Capital {
             // New customer programmes compete only for the still-unallocated
             // part of the product budget. Repeat business is already reserved.
             let eligible = (year >= p.opens || commissioning.is_some()) && book > 0.;
-            let (additional, retained) = self.outreach.quote(
+            let (additional, retained) = self.outreach.quote::<true>(
                 &d.markets,
                 t,
                 i,
@@ -477,6 +688,7 @@ impl Capital {
             a.generic_repeat = repeat;
             let orders = orders + additional;
             let repeat = repeat + retained;
+
             a.tender = tender;
             a.ratio = commissioning.map(|o| o.relative);
             let forecast =
@@ -512,9 +724,55 @@ impl Capital {
                 a.delivered = booking.peak + booking.quiet;
             }
             a.booking = booking;
-            self.credentials.request(i, a.delivered);
+        }
+        // Carriers share a single national fleet. Honour return traffic
+        // before assigning remaining slots across new customers.
+        let mut fleet = [0.; 3];
+        for (a, p) in self.lines.assets.iter().zip(&d.lines) {
+            if matches!(p.source, Source::Freight { .. }) {
+                fleet[0] += a.installed;
+                fleet[1] += a.booking.returning;
+                fleet[2] += a.booking.fresh;
+            }
+        }
+        for (i, (a, p)) in self.lines.assets.iter_mut().zip(&d.lines).enumerate() {
+            if matches!(p.source, Source::Freight { .. }) {
+                let before = a.installed;
+                a.repeat = a.booking.returning * fill(fleet[0], fleet[1]);
+                a.delivered = a.repeat + a.booking.fresh * fill(fleet[0] - fleet[1], fleet[2]);
+                let excess = (fleet[0] - fleet[1] - fleet[2]).max(0.);
+                a.installed = a.delivered
+                    + if fleet[0] > 0. {
+                        excess * before / fleet[0]
+                    } else {
+                        0.
+                    };
+                a.transfer = a.installed - before;
+            }
+            self.credentials.request(i, a.delivered, a.orders);
         }
         self.credentials.dispatch(d);
+        // The same trunk roads and trained staff constrain every corridor.
+        // Divide the usable slots only after those shared resources clear.
+        let mut freight_rate = None;
+        for (i, (a, p)) in self.lines.assets.iter_mut().zip(&d.lines).enumerate() {
+            if matches!(p.source, Source::Freight { .. }) {
+                let &mut (skill, network) =
+                    freight_rate.get_or_insert_with(|| self.credentials.fractions(d, i));
+                let rate = skill * network.min(c.capacity_ratio);
+                if fleet[0] > 0. && rate > 0. && rate < 1. {
+                    let usable = fleet[0].min(fleet[1] + fleet[2]) * rate;
+                    let share = a.booking.returning * fill(usable, fleet[1])
+                        + a.booking.fresh * fill(usable - fleet[1], fleet[2]);
+                    let original = a.installed - a.transfer;
+                    a.delivered = share / rate;
+                    a.installed = a.delivered
+                        + (fleet[0] - fleet[1] - fleet[2]).max(0.) * original / fleet[0];
+                    a.transfer = a.installed - original;
+                    a.repeat = a.booking.returning;
+                }
+            }
+        }
         // Screen the whole portfolio against uncommitted FX and producer
         // cash. Profitable orders need no subsidy. Reserve the fraction of
         // a loss the two accounts can actually bear before collecting sales.
@@ -587,18 +845,7 @@ impl Capital {
                         ordered: a.orders,
                         delivered: a.delivered,
                         generic_repeat: a.generic_repeat,
-                        capacity: a.installed > 0.
-                            && year
-                                >= p.opens
-                                    .saturating_sub(if c.qualified {
-                                        d.design.build.lead
-                                    } else {
-                                        0
-                                    })
-                                    .max(2029)
-                            && skills > 0.
-                            && network > 0.
-                            && c.capacity_ratio > 0.,
+                        capacity: a.installed > 0.,
                     },
                 )
             } else {
@@ -648,11 +895,7 @@ impl Capital {
                 self.terminal = true;
             }
         }
-        let export_fraction = fill(c.budget * e.export_share, bids);
-        for a in &mut self.lines.assets {
-            a.ask *= export_fraction;
-            q.export_cost += a.ask;
-        }
+        q.export_cost = bids;
         let mut sites = 0.;
         for (a, s) in self.sites.assets.iter_mut().zip(&d.sites) {
             let target = if s.id == "homes" {
@@ -668,7 +911,8 @@ impl Capital {
         let local = (c.demand - self.domestic).max(0.) * d.design.build.ratio
             + self.domestic * e.depreciation * d.design.build.ratio;
 
-        let flexible = (c.budget - q.export_cost).max(0.);
+        let initial_export = q.export_cost.min(c.budget * e.export_fraction(year));
+        let flexible = (c.budget - initial_export).max(0.);
         // Compare annual instalments on the outstanding site programme with
         // immediate orders. Rebid any unpaid share next year.
         let years = (YEARS - t) as f64;
@@ -686,7 +930,7 @@ impl Capital {
             q.site_cost += a.ask;
             q.site_fx += a.ask * (1. - s.civil) * (1. - c.local_fraction);
         }
-        q.export_fx = q.export_cost * share;
+        q.export_fx = initial_export * share;
         q.local_fx = q.local_cost * share;
 
         q
@@ -708,7 +952,13 @@ impl Capital {
             let collected = a.paid;
             let bill = a.delivered * p.imported_cost(e);
             let made = bill * q.made_fraction[p.service as usize];
-            a.sourced = if bill > 0. { made / bill } else { 0. };
+            let [domestic, fulfilled] = std::mem::take(&mut a.local_inputs);
+            let exposure = bill + domestic;
+            a.sourced = if exposure > 0. {
+                ((made + fulfilled) / exposure).min(1.)
+            } else {
+                0.
+            };
             let imports = bill - made * (1. - e.tool_raw_share - e.tool_advanced_share);
             let operating = collected - bill - a.fees;
             let upkeep = 0.05 * p.cost * a.installed;
@@ -752,7 +1002,8 @@ impl Capital {
                     quote_rival: a.tender.quote.rival,
                     commissioning_ratio: a.ratio,
                     prospective_bn: a.prospective,
-                    capital_bid_bn: a.ask,
+                    capital_bid_bn: a.requested,
+                    pooled_capacity_bn: a.transfer,
                     owner_accrual_bn: margin - after_claims,
                     pathway: c.choice.pathway,
                     year: 2027 + t as u32,
@@ -827,7 +1078,7 @@ fn charges(
     } else {
         0.
     };
-    let channels = d.design.build.channel / 100.;
+    let channels = p.channels(d);
     let service = d.design.build.service / 100.;
     installed * (0.012 * channels + 0.008 * service + 0.002 * terms)
         + 0.03 * channels * (delivered - repeat)

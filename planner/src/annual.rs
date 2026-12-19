@@ -6,6 +6,25 @@ use anyhow::{Result, ensure};
 use serde::Serialize;
 #[derive(Serialize)]
 pub struct Statement {
+    pub care_places: f64,
+    pub outage_jobs: f64,
+    pub ceiling: f64,
+    pub legacy: f64,
+    pub switches: f64,
+    pub kcal_per_m3: f64,
+    pub funded_extra_m: f64,
+    pub survey_difference_m: f64,
+    pub export_claim_m: f64,
+    pub ready_fraction: f64,
+    pub reliable_iqd: f64,
+    pub deferred_programme_m: f64,
+    pub unallocated_programme_m: f64,
+    // This projection supplies levels and an age structure only. A
+    // population change cannot identify any of these individual flows.
+    pub births: Option<f64>,
+    pub deaths: Option<f64>,
+    pub migration: Option<f64>,
+    pub population_residual: f64,
     pub household_gap: f64,
     pub survey_gap: f64,
     pub energy_relief: f64,
@@ -64,6 +83,8 @@ pub struct Statement {
     pub repaired: f64,
     pub clearances: f64,
     pub city: f64,
+    pub host: f64,
+    pub substitute: f64,
     pub private_availability: f64,
     pub denied_m: f64,
     pub apprentices: f64,
@@ -221,6 +242,12 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
     for (t, y) in b.years.iter().enumerate() {
         let year = y.year;
         let p = &b.provision[12 * t];
+        let residual = p.children + p.working_age + p.older - p.people;
+        ensure!(
+            residual.abs() < 1e-6,
+            "unbalanced age distribution in {year}"
+        );
+        b.months[12 * t].population_residual = residual;
         let ms = &b.months[12 * t..12 * (t + 1)];
         let ts = &b.treasury[12 * t..12 * (t + 1)];
         let us = &b.utilities[12 * t..12 * (t + 1)];
@@ -378,7 +405,45 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             .sum::<f64>();
         let recurring_fx_m = fs.iter().map(|r| r.operating_fx).sum::<f64>();
         let fx_capital = ms.iter().map(|r| r.programme_machinery_m).sum::<f64>();
+        let legacy = ms.iter().map(|m| m.legacy_m).sum::<f64>();
+        let staff = &c.inputs.fiscal;
+        let essential = ms.iter().map(|m| m.essential_ratio).sum::<f64>() / 12.;
+        let cereal =
+            c.inputs.projects.cereal_t * ms.iter().map(|m| m.crop_ratio).sum::<f64>() / 12.;
         let row = Statement {
+            births: None,
+            deaths: None,
+            migration: None,
+            population_residual: ms.iter().map(|m| m.population_residual).sum(),
+            ceiling: ms.iter().map(|m| m.ceiling_m).sum(),
+            legacy,
+            unallocated_programme_m: legacy,
+            deferred_programme_m: y.deferred_programme_m,
+            switches: ms.iter().map(|m| m.switches).sum(),
+            care_places: c
+                .inputs
+                .projects
+                .grants(ms.iter().map(|m| m.programme_protection_m).sum()),
+            outage_jobs: staff.jobs_m * 1e6 * 0.08 * (1. - essential).max(0.),
+            kcal_per_m3: (cereal + fs.iter().map(|r| r.food_saved_t).sum::<f64>()) * 3.3
+                / farm.max(1.),
+            survey_difference_m: ms.iter().map(|m| m.household_gap_m).sum(),
+            export_claim_m: b
+                .trade
+                .iter()
+                .filter(|r| r.year == year)
+                .filter_map(|r| r.common_cost_bn)
+                .sum::<f64>()
+                * 1000.,
+            funded_extra_m: ms.iter().map(|m| m.extra_paid_m).sum(),
+            ready_fraction: ms.iter().map(|m| m.ready_fraction).sum::<f64>() / 12.,
+            reliable_iqd: ms
+                .iter()
+                .map(|m| m.recurring_room_m)
+                .fold(f64::INFINITY, f64::min)
+                * 1e6
+                * c.grid.economy.iqd_per_usd
+                / p.people,
             household_gap: ms.iter().map(|m| m.household_gap_m).sum(),
             survey_gap: ms.iter().map(|m| m.unmet_survey_m).sum(),
             entrants: ms.iter().map(|m| m.entrants).sum(),
@@ -473,6 +538,8 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             repaired: delivered("repair"),
             clearances: delivered("customs"),
             city: c.inputs.utilities.city_cash_m(t),
+            host: c.inputs.utilities.district[t].city_records_host_cost_usd,
+            substitute: ms.iter().map(|m| m.substituted_t).sum(),
             private_availability: fill(spent, spent + denied),
             denied_m: denied,
             apprentices: b
@@ -585,7 +652,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             workshop_sales_m: projects.sales_m,
             workshop_jobs: projects.service_jobs,
             project_overdue_m: projects.overdue_m,
-            committed: ms.iter().map(|m| m.programme_capital_m).sum(),
+            committed: ms.iter().map(|m| m.capital_m).sum(),
             dividend,
             capital_per_person: fs.iter().map(|r| r.capital_stock_m).sum::<f64>() / y.residents_m,
             // task_water_mm3 already includes construction after the station meter.

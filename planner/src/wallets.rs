@@ -9,6 +9,27 @@ use crate::{
 use anyhow::{Result, ensure};
 use serde::Serialize;
 
+/// Open-wallet pair from national/iraq/life/__init__.py. Both offers
+/// include delivery and delay, last four years and have equal quality.
+/// Compare only the voluntary part of a payment already received.
+pub fn choose(e: &crate::inputs::Economy, maintenance: f64) -> crate::inputs::WalletChoice {
+    use crate::inputs::WalletChoice::*;
+    if e.wallet_choice != Compare {
+        return e.wallet_choice;
+    }
+    let local = (100. + 2. + 2. + maintenance) / 4.;
+    let landed = (90. * e.imported_price + 2. + 2. + 12.) / 4.;
+    if local.min(landed) > 32. {
+        Decline
+    } else if local < landed {
+        Local
+    } else if local > landed {
+        Foreign
+    } else {
+        Split
+    }
+}
+
 #[derive(Serialize, Default)]
 pub struct Annual {
     pub package: &'static str,
@@ -115,7 +136,7 @@ fn close(x: f64, y: f64) -> bool {
 
 // Separate changes to basic bills from discretionary rebates. Both
 // calculations use the same supplier invoices as the household wallets.
-#[derive(Default)]
+#[derive(Default, Debug)]
 pub(crate) struct Relief {
     pub energy: f64,
     pub food: f64,
@@ -131,16 +152,19 @@ impl Relief {
     ) -> Self {
         let mut result = Self::default();
         for r in firms {
-            result.energy += (r.saving + r.discharge) * c.inputs.projects.energy_cost * 0.58;
-            result.food += r.food_saved_t * 190. / 1e6;
-            result.fees += r.fee
-                * match r.id {
-                    "roof" | "water" | "crops" => 0.26,
-                    "care" => 1.,
-                    _ => 0.,
-                };
+            result.add(c.inputs.projects.energy_cost, r);
         }
         result
+    }
+    pub(crate) fn add(&mut self, energy_cost: f64, r: &crate::projects::Firm) {
+        self.energy += (r.saving + r.discharge) * energy_cost * 0.58;
+        self.food += r.food_saved_t * 190. / 1e6;
+        self.fees += r.fee
+            * match r.id {
+                "roof" | "water" | "crops" => 0.26,
+                "care" => 1.,
+                _ => 0.,
+            };
     }
 }
 
@@ -281,15 +305,19 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 let purchases = gross + delivered;
                 let received = other + delivered;
                 let gap = (due - current).max(0.);
-                let essentials = (due - e.choice_iqd / scale).max(0.);
-                let experiences = gross * e.experience_share;
-                let goods = gross - experiences;
-                let missed = (essentials - purchases).max(0.);
+
                 let relief = if order > 0. {
                     m.food_rebate_m * price * request / order
                 } else {
                     0.
                 };
+                // Commodity rebates reduce the debit. Split the physical
+                // volume at its pre-rebate price after the unmet basic order.
+                let essentials = (due - e.choice_iqd / scale - relief).max(0.);
+                let extras = (gross + relief - gap).max(0.);
+                let experiences = extras * e.experience_share;
+                let goods = extras - experiences;
+                let missed = (essentials - purchases).max(0.);
                 h.rebate_m += relief / price;
                 let unfilled = (request - gross - relief).max(0.);
                 let before = tags[i];

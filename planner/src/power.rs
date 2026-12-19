@@ -193,7 +193,9 @@ struct Stage {
 pub struct Fleet {
     active: f64,
     completed: f64,
-    retired: [f64; YEARS],
+    // The final bid still sees two construction years and two cycles of
+    // overlapping replacements beyond the published calendar.
+    retired: [f64; YEARS + 6],
     queue: [Stage; YEARS],
 }
 #[derive(Default, Serialize)]
@@ -238,7 +240,7 @@ impl Fleet {
         let unit = p.operation(e);
         let running = b.units(unit, self.active);
         let commissioned_mw = std::mem::take(&mut self.completed);
-        if t + p.p.life < YEARS {
+        if t + p.p.life < self.retired.len() {
             self.retired[t + p.p.life] = commissioned_mw;
         }
         Account {
@@ -270,7 +272,7 @@ impl Fleet {
         a: &mut Account,
         unit: Budget,
     ) -> f64 {
-        let retiring = self.retired[t + 1..(t + 3).min(YEARS)].iter().sum::<f64>();
+        let retiring = self.retired[t + 1..t + 3].iter().sum::<f64>();
         // Offer early replacement over the next two construction cycles.
         a.advance_replacement_mw = self
             .retired

@@ -212,7 +212,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "capital",
             "central",
             "firms",
-            (m.programme_capital_m - grid_capital).max(0.),
+            (m.capital_m - grid_capital).max(0.),
         )?;
         pay("training", "central", "firms", m.programme_training_m)?;
         pay("overlap", "central", "firms", m.programme_overlap_m)?;
@@ -492,8 +492,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "IQD issuer",
             m.family_retired_m,
         )?;
-        let other =
-            m.investment_m - f.industrial_order_m - m.programme_capital_m - m.programme_renewal_m;
+        let other = m.investment_m - f.industrial_order_m - m.capital_m - m.programme_renewal_m;
         let imported = m.capital_imports_m
             - m.programme_machinery_m
             - f.industrial_imports_m
@@ -547,7 +546,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "earmark resident distribution",
             "firms",
             "resident payable",
-            m.dividend_reserved_m,
+            m.resident_due_m,
         )?;
 
         let mut flows = BTreeMap::new();
@@ -588,7 +587,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 && eq(-net("IQD issuer"), m.issue_stock_m - m.issue_open_m)
                 && eq(
                     net("resident payable"),
-                    m.dividend_reserved_m + m.wallet_due_m - m.resident_distribution_m
+                    m.resident_due_m + m.wallet_due_m - m.resident_distribution_m
                 )
                 && eq(
                     net("oil payable"),

@@ -52,6 +52,8 @@ struct Course {
     saved: f64,
     intensity: f64,
     gap: f64,
+    demand: f64,
+    extra_training: f64,
     guided: f64,
     ordered: f64,
     seat: f64,
@@ -157,7 +159,7 @@ impl Academy {
             let industry = &d.industries[sector];
             x.saved = saved[d.task_for_sector[sector]];
             x.intensity = industry.specialists_per_bn * (1. - x.saved);
-            x.gap = (x.capacity * x.intensity - x.qualified).max(0.);
+            x.gap = ((x.capacity + x.extra_training) * x.intensity - x.qualified).max(0.);
             gaps[sector] += x.gap;
             mentors[sector] += x.qualified;
         }
@@ -180,8 +182,10 @@ impl Academy {
             self.need[self.campus] = demand / e.specialist_places
         }
     }
-    pub fn request(&mut self, i: usize, quantity: f64) {
-        self.courses[self.parent[i]].ordered += quantity;
+    pub fn request(&mut self, i: usize, quantity: f64, demand: f64) {
+        let q = &mut self.courses[self.parent[i]];
+        q.ordered += quantity;
+        q.demand += demand;
     }
     pub fn dispatch(&mut self, d: &Inputs) {
         for (i, q) in self.courses.iter_mut().enumerate() {
@@ -268,7 +272,7 @@ impl Academy {
                     saved_fraction: q.saved,
                     capacity_bn: q.capacity,
                     available_specialists: q.qualified,
-                    required_specialists: q.capacity * q.intensity,
+                    required_specialists: (q.capacity + q.extra_training) * q.intensity,
                     awaiting_mentor: q.gap - q.guided,
                     awaiting_seat: q.guided - q.seat,
                     awaiting_funds: q.seat - enrolled,
@@ -285,6 +289,9 @@ impl Academy {
                 self.need[d.network[*sector]] += q.upcoming * industry.units_per_bn;
             }
             *q = Course {
+                // Train ahead only for demonstrated skills shortages and demand
+                // beyond the capacity already financed. No early production.
+                extra_training: (q.ordered * (1. - q.usable)).min((q.demand - q.upcoming).max(0.)),
                 qualified: q.qualified + finished,
                 ..Course::default()
             };
@@ -330,10 +337,18 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
     );
     let mut qualified = vec![0.; d.lines.len()];
     qualified[setup.freight] = d.freight_staff;
+    let mut training = vec![0.; d.lines.len()];
     let mut starts = vec![0.; d.sites.len()];
     for t in 0..YEARS {
         let year = 2027 + t as u32;
         let branches = &b.gateway_lines[t * width..(t + 1) * width];
+        let mut demand = vec![0.; d.lines.len()];
+        for (i, p) in b.lines[t * d.lines.len()..(t + 1) * d.lines.len()]
+            .iter()
+            .enumerate()
+        {
+            demand[setup.parent[i]] += p.eligible_orders_bn;
+        }
         let mut products = branches.iter();
         let revenue = branches.iter().map(|q| q.receipts_bn).sum::<f64>();
         let expected = b.lines[t * d.lines.len()..(t + 1) * d.lines.len()]
@@ -380,7 +395,7 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
                     && q.product == line.name
                     && (0. ..=1.).contains(&q.saved_fraction)
                     && eq(qualified[i], q.available_specialists)
-                    && eq(q.required_specialists, q.capacity_bn * rate)
+                    && eq(q.required_specialists, (q.capacity_bn + training[i]) * rate)
                     && eq(
                         gap,
                         q.awaiting_mentor + q.awaiting_seat + q.awaiting_funds + q.enrolled
@@ -402,6 +417,12 @@ pub fn audit(d: &Inputs, e: &Economy, b: &Ledger) -> Result<()> {
                 "unbalanced training in {} in {year}",
                 line.name
             );
+            let skills_gap = if rate > 0. {
+                (row.requested_bn - qualified[i] / rate).max(0.)
+            } else {
+                0.
+            };
+            training[i] = skills_gap.min((demand[i] - row.paid_pipeline_bn).max(0.));
             qualified[i] += q.qualified_next_year;
             bill += q.tuition_m;
             used += q.enrolled;

@@ -52,7 +52,6 @@ pub struct Award {
     pub exports: f64,
     pub domestic: f64,
     pub civil: f64,
-    pub expansion: f64,
 }
 fn network(id: &str) -> bool {
     matches!(
@@ -129,7 +128,11 @@ impl Sites {
                     + self.assets[home].queue[k].0
                     + self.assets[repair].queue[k].0;
             }
-            let demand = d.pop[k.min(YEARS)].total / size(d, e, k);
+            // A start may finish after 2050. Continue the slope between
+            // the last demographic anchors for pricing that order only.
+            let total = d.pop[k.min(YEARS)].total
+                + k.saturating_sub(YEARS) as f64 * (d.pop[YEARS].total - d.pop[YEARS - 1].total);
+            let demand = total / size(d, e, k);
             if k == self.assets[repair].due {
                 repairs = (demand - stock)
                     .max(0.)
@@ -151,7 +154,15 @@ impl Sites {
             } else if i == repair {
                 repairs
             } else if critical {
-                let completion: usize = if social(&s.id) { 5 } else { YEARS };
+                // During front loading, spread the remaining network work
+                // over the earlier completion schedule, including lead time.
+                let completion = if social(&s.id) {
+                    5
+                } else if y.year <= e.works_advance_through {
+                    YEARS.saturating_sub(e.works_advance_years)
+                } else {
+                    YEARS
+                };
                 let slots = (completion + 1).saturating_sub(a.due).max(1);
                 backlog / slots as f64 * (t as f64 / s.lag as f64).min(1.)
             } else {
@@ -165,8 +176,8 @@ impl Sites {
                 other += a.ask
             }
         }
-        let share = p.build_share / 100.;
-        let tools = p.tooling / 100. * if t <= 9 { 1. } else { 0.6 };
+        let share = y.works_share_pct / 100.;
+        let tools = p.tooling / 100. * if t <= 9 { 1. } else { e.tooling_retention };
         // The pool is what is left after grid and task equipment invoices.
         let mut cash = b.budget * share * (1. - tools);
         let mut hours = b.hours;
@@ -208,7 +219,7 @@ impl Sites {
         y.food_tools_bn = y.food_tools_bn.min(tools_left);
         y.retrofit_bn = y.retrofit_bn.min(tools_left - y.food_tools_bn);
         let room = (free - y.retrofit_bn - y.food_tools_bn).max(0.);
-        let exports = b.export.min(room * e.export_share);
+        let exports = b.export.min(room * e.export_fraction(2026 + t as u32));
         let local = room - exports;
         y.tooling_bn = local * tools;
         let extras = (local - y.tooling_bn) * share;
@@ -239,11 +250,6 @@ impl Sites {
             exports,
             domestic: (b.budget - paid - exports - y.retrofit_bn - y.food_tools_bn).max(0.),
             civil: civil_paid,
-            expansion: if b.export > 0. {
-                exports / b.export
-            } else {
-                0.
-            },
         }
     }
     pub fn record(&self, d: &Inputs, e: &Economy, t: usize, fx_share: f64, b: &mut Ledger) {

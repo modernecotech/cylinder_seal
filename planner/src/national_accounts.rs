@@ -102,7 +102,13 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             "factory_limit_bn":(e.factory_output_usd_m2>0.).then_some(work("factories").operational*e.factory_output_usd_m2/1e9),
             "school_buildings_added_cumulative":work("schools").cumulative
         }));
-        let export_fees = products.clone().map(|r| r.fees_bn).sum::<f64>();
+        let export_fees = products.clone().map(|r| r.fees_bn).sum::<f64>()
+            + b.months
+                .iter()
+                .filter(|m| m.year == yr)
+                .map(|m| m.market_fx_m)
+                .sum::<f64>()
+                / 1000.;
         add(json!({
             "exports_bn":y.exports_bn,"legacy_bn":y.legacy_bn,"oil_bn":y.oil_bn,
             "fees_bn":export_fees,"inputs_bn":y.exports_bn-y.net_non_crude_bn-export_fees,
@@ -118,7 +124,7 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             "licences_bn":activities.clone().map(|r|r.rights_bn).sum::<f64>(),
             "domestic_leisure_bn":activities.clone().map(|r|r.households_bn+r.public_bn).sum::<f64>(),
             "plant_paid_bn":y.plant_paid_bn,"local_input_saving_bn":y.local_input_saving_bn,
-            "works_share_pct":plan.build_share,"housing_priority_pct":plan.priority
+            "works_share_pct":if i==0 {plan.build_share}else{y.works_share_pct},"housing_priority_pct":if yr<e.works_from{plan.priority}else{100.*e.housing_priority}
         }));
         ensure!(
             (y.real_gdp_bn
@@ -159,7 +165,7 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
                 "national sources misaligned {yr}"
             );
             add(json!({
-                "export_share_pct":e.export_share*100.,
+                "export_share_pct":e.export_fraction(yr)*100.,
                 "export_stock_bn":products.clone().map(|r|r.active_cost_bn).sum::<f64>(),
                 "common_export_stock_bn":products.clone().filter_map(|r|r.common_cost_bn).sum::<f64>(),
                 "uncollected_bn":products.clone().map(|r|r.uncollected_bn).sum::<f64>(),
@@ -180,9 +186,12 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             }));
             add(json!({
                 "grid_capital_bn":s.capital_m/1000.,"grid_online_mw":s.online_mw,"grid_completed_mw":s.completed_mw,
+                "grid_start_offer_mw":s.started_mw,
+                "source_factory_exports_bn":y.exports_bn-y.legacy_bn-y.service_exports_bn,
                 "grid_requested_mw":s.requested_mw,"grid_pipeline_mw":s.pipeline_mw,"grid_started_mw":s.started_mw,
+                "service_exports_bn":y.service_exports_bn - bn(|m|m.programme_exports_m),
                 "living_gap_bn":total(|m|m.living_gap_m)/1e3,
-                "grid_retired_mw":s.retired_mw,"grid_build_fx_m":s.imported_m,"grid_crew_h":s.installation_h,
+                "grid_retired_mw":s.retired_mw,"grid_build_fx_m":s.machinery_m,"grid_crew_h":s.installation_h,
                 "grid_upkeep_m":s.upkeep_local_m+s.upkeep_fx_m,"grid_service_fx_m":s.upkeep_fx_m,
                 "grid_operation_h":s.operating_h,"grid_advance_replacement_mw":s.advance_replacement_mw,
                 "task_gwh":total(|m|m.task_gwh),"task_grid_gwh":total(|m|m.task_grid_gwh),
@@ -223,13 +232,17 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
                 "attainment_bn":bn(|m|m.attainment_m),
                 "local_module_bn":controlled/1e3,
                 "local_order_share":if quote>0.{controlled/quote}else{0.},
+                // The two-stage programme can rely on the lower of the
+                // current and previous crew pools for follow-up work.
+                "grid_followup_pool_h":(y.task_build_pool_h.min(b.years[t.saturating_sub(1)].task_build_pool_h)
+                    - y.task_install_h - y.network_site_h).max(0.),
                 "grid_peak_stage_h":s.started_mw*y.grid_stage_h_per_mw*d.utilities.stations.peak_stage(),
                 "industrial_opened_bn":industrial.clone().filter(|r|r.opens==yr).map(|r|r.bought_m).sum::<f64>()/1e3,
                 "industrial_pipeline_bn":industrial.filter(|r|r.opens>yr).map(|r|r.bought_m).sum::<f64>()/1e3,
                 "care_peak_gwh":ms.iter().map(|m|m.care_requested_gwh).fold(0.,f64::max),
                 "grid_prior_bn":s.prior_paid_m/1e3,
                 "task_grid_imports_bn":s.imported_m/1e3+y.ai_fx_bn+y.robotics_fx_bn,
-                "task_grid_equipment_bn":s.machinery_m/1e3+y.ai_fx_bn+y.robotics_fx_bn,
+                "task_grid_equipment_bn":(s.machinery_m+quote)/1e3,
                 "task_grid_upkeep_bn":(s.upkeep_local_m+s.upkeep_fx_m)/1e3+y.task_service_bn,
                 "task_grid_service_fx_bn":s.upkeep_fx_m/1e3+y.task_service_fx_bn,
                 "grid_closure_provision_m":s.closure_provision_m,

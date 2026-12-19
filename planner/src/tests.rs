@@ -1681,10 +1681,10 @@ fn tuition_uses_paid_places_and_graduates_are_available_next_year() {
 #[test]
 fn product_credentials_require_paid_places_and_independent_network_access() {
     let c = country();
-    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let (_, without) = c.replay(REFERENCE).unwrap();
     let mut g = c.grid.clone();
-    g.economy.adult_tutorials = false;
-    let without = Country::open(&c.root, g)
+    g.economy.adult_tutorials = true;
+    let mut b = Country::open(&c.root, g)
         .unwrap()
         .replay(REFERENCE)
         .unwrap()
@@ -2285,7 +2285,12 @@ fn wallet_and_owner_returns_are_paid_once_and_do_not_inflate_the_common_dividend
         assert_eq!(r.wallet_due_m, s.wallet_paid_m);
         assert_eq!(r.owner_due_m, s.common_dividend_m);
         assert_eq!(r.dividend_reserved_m, s.dividend_paid_m);
-        assert!((s.resident_distribution_m - s.wallet_paid_m - s.dividend_paid_m).abs() < 1e-7);
+        assert_eq!(r.retained_release_m, s.retained_paid_m);
+        assert!(
+            (s.resident_distribution_m - s.wallet_paid_m - s.dividend_paid_m - s.retained_paid_m)
+                .abs()
+                < 1e-7
+        );
     }
     let c = edited(|e| {
         e.export_common_share = 0.;
@@ -2531,4 +2536,96 @@ fn affordability_and_employment_reconcile_across_the_full_population() {
             }
         }
     }
+}
+
+#[test]
+fn wallet_compares_long_term_costs_and_respects_resident_choice() {
+    use crate::inputs::WalletChoice::{Foreign, Local, Split};
+    let c = country();
+    let e = &c.grid.economy;
+    assert_eq!(crate::wallets::choose(e, 12.), Foreign);
+    assert_eq!(crate::wallets::choose(e, 2.), Split);
+    assert_eq!(crate::wallets::choose(e, 1.), Local);
+    let (_, book) = c.replay(REFERENCE).unwrap();
+    let first = book
+        .months
+        .iter()
+        .find(|m| m.wallet_choice == Local)
+        .unwrap();
+    assert_eq!(first.year, 2048);
+    assert!(first.wallet_paired_m > 0.);
+    assert_eq!(first.wallet_import_order_m, 0.);
+    let (_, fixed) = edited(|e| e.service_pass_through = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(fixed.months.iter().all(|m| m.wallet_choice == Foreign));
+    assert!(
+        fixed
+            .months
+            .iter()
+            .any(|m| m.year == first.year && m.wallet_import_paid_m > 0.)
+    );
+    assert!(
+        edited(|e| e.wallet_choice = Local)
+            .replay(REFERENCE)
+            .unwrap()
+            .1
+            .months
+            .iter()
+            .all(|m| m.wallet_choice == Local)
+    );
+}
+
+#[test]
+fn supplier_releases_cannot_be_counted_twice() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let paid = b
+        .months
+        .iter_mut()
+        .max_by(|a, b| a.retained_paid_m.total_cmp(&b.retained_paid_m))
+        .unwrap();
+    assert!(paid.retained_paid_m > 1.);
+    paid.retained_paid_m *= 2.;
+    assert!(crate::settlement::audit(&b).is_err());
+    let (_, off) = edited(|e| e.release_retained_cash = false)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        off.months
+            .iter()
+            .all(|m| m.retained_paid_m == 0. && m.retained_release_m == 0.)
+    );
+    assert!(
+        off.months
+            .iter()
+            .any(|m| m.current_issue_m > 0. && m.dividend_paid_m > 0.)
+    );
+}
+
+#[test]
+fn physical_contracts_and_recovery_are_measured_at_settlement() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let mut stock = 0.;
+    for m in &b.months {
+        assert!((stock + m.products_t - m.retired_t - m.stocks_t).abs() < 1e-6);
+        assert!(
+            (stock + m.inputs_t - m.residual_waste_t - m.recovered_t - m.stocks_t).abs() < 1e-6
+        );
+        assert!(m.budget_residual.abs() < 1e-6 && m.contract_material_t >= m.extra_care_material_t);
+        stock = m.stocks_t;
+    }
+    assert!(stock > 0.);
+    b.months[12].contract_mm3 += 1.;
+    assert!(c.inputs.services.audit(&b).is_err());
+}
+
+#[test]
+fn retiring_grid_assets_beyond_2050_are_visible_to_earlier_tenders() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let last = b.power_stations.last().unwrap();
+    assert!(last.advance_replacement_mw > 0.);
+    assert!(last.requested_mw >= last.started_mw);
+    assert_eq!(b.months.last().unwrap().year, 2050);
 }

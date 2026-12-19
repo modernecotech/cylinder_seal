@@ -507,7 +507,7 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                 )
                 && eq(
                     x.commitments_m,
-                    m.programme_capital_m - m.grid_grant_m - m.grid_loan_m
+                    m.capital_m - m.grid_grant_m - m.grid_loan_m
                         + m.grid_interest_m
                         + m.grid_principal_m
                         + m.contract_paid_m

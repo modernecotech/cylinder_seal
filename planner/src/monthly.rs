@@ -7,6 +7,10 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
     let e = &c.grid.economy;
     let mut previous_jobs = e.opening_fte_m.unwrap_or(c.inputs.fiscal.jobs_m) * 1e6;
     let mut credit = 0.;
+    let mut stock = 0.;
+    let mut installed = 0.;
+    let mut retired = 0.;
+    let mut recovered = 0.;
     let mut prior_gain = 0.;
     let mut guarantee_arrears = 0.;
     for (i, m) in b.months.iter_mut().enumerate() {
@@ -136,7 +140,7 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
         m.flexible_offer_gwh = u.flexible_offer_gwh;
         m.flexible_free_gwh = (u.task_room_gwh - u.task_gwh).max(0.);
         m.care_fill = crate::production::fill(m.extra_care_staff_h, m.care_required_staff_h);
-        m.care_vacancy_h = (m.care_required_staff_h - m.extra_care_staff_h).max(0.);
+        m.care_vacancy_h = (m.care_required_staff_h - m.care_spare_h).max(0.);
         m.task_surplus_gwh = u.task_surplus_gwh;
         m.shifted_gwh = u.shifted_gwh;
         m.initial_load_gwh = u.initial_load_gwh;
@@ -227,6 +231,17 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
         m.entrants = (m.employment - previous_jobs).max(0.);
         m.exits = (previous_jobs - m.employment).max(0.);
         m.workers_residual = previous_jobs + m.entrants - m.exits - m.employment;
+        if i % 12 == 0 {
+            let new_posts = b
+                .firms
+                .iter()
+                .filter(|r| r.year == m.year)
+                .map(|r| r.jobs + r.install_jobs)
+                .sum::<f64>();
+            m.switches = (previous_jobs - m.exits)
+                .min(new_posts)
+                .min((new_posts - m.programme_net_jobs).max(0.));
+        }
         previous_jobs = m.employment;
         // The policy changes oil volumes at the baseline real price.
         m.oil_price = 1.;
@@ -238,7 +253,7 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
         m.producer_open_m = m.producer_opening_m;
         m.process_saving_m = m.food_cost_gain_m * m.retail_price;
         m.price_pass_m = m.food_rebate_m * m.retail_price;
-        m.resident_due_m = m.dividend_reserved_m;
+        m.resident_due_m = m.dividend_reserved_m + m.retained_release_m;
         m.family_return = e.supplier_redemption;
         m.next_retail_price = m.next_price;
         m.capacity_use = 1. - m.idle_m / m.domestic_capacity_m.max(1e-9);
@@ -254,11 +269,61 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
         m.return_share = e.return_share;
         m.sales_tax_rate = e.sales_tax;
         m.outside_stock_m = m.issue_stock_m - m.tracked_saved_m;
-        m.capital_m = m.programme_capital_m;
+
         m.protection_m = m.programme_protection_m;
         m.training_m = m.programme_training_m;
         m.overlap_m = m.programme_overlap_m;
         m.contract_m = m.contract_paid_m;
+        // The dedicated grid facility finances part of the capital invoice.
+        m.budget_residual = m.ceiling_m + m.grid_grant_m + m.grid_loan_m
+            - m.legacy_m
+            - m.capital_m
+            - m.training_m
+            - m.overlap_m
+            - m.protection_m
+            - m.contract_m;
+        // Existing municipal collections are separate from the new capital
+        // stock. Only a qualified substitute leaves the retirement stream.
+        if i % 12 == 0 {
+            installed = b
+                .applications
+                .iter()
+                .filter(|r| r.year == m.year)
+                .map(|r| c.inputs.projects.installed_t(r))
+                .sum::<f64>()
+                / 12.;
+            retired = b
+                .retirements
+                .iter()
+                .filter(|r| r.year == m.year)
+                .map(|r| r.retired_t)
+                .sum::<f64>()
+                / 12.;
+            recovered = b
+                .retirements
+                .iter()
+                .filter(|r| r.year == m.year)
+                .map(|r| r.substitute_t)
+                .sum::<f64>()
+                / 12.;
+        }
+        let city = &c.inputs.utilities.district[i / 12];
+        m.inputs_t = installed + city.citywide_collected_t / 12.;
+        m.products_t = installed;
+        m.retired_t = retired;
+        m.substituted_t = recovered;
+        m.recovered_t = city.citywide_recovered_output_t / 12. + recovered;
+        m.residual_waste_t =
+            (city.citywide_disposed_t + city.process_loss_t) / 12. + retired - recovered;
+        m.stocks_t = stock + installed - retired;
+        m.materials_residual = stock + m.inputs_t - m.recovered_t - m.residual_waste_t - m.stocks_t;
+        ensure!(
+            m.materials_residual.abs() < 1e-6
+                && m.stocks_t >= -1e-6
+                && m.budget_residual.abs() < 1e-6,
+            "unbalanced material or programme budget at month {i}"
+        );
+        stock = m.stocks_t;
         m.debt_residual = t.debt_m - t.opening_debt_m - t.gross_borrowing_m + t.principal_m;
         m.bank_residual = t.bank_open_m + t.bank_funding_m + t.repaid_credit_m
             - t.bank_cash_m

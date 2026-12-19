@@ -191,7 +191,15 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
         let mut pool = vec![0.; width];
         let mut inputs_due = vec![0.; width];
         let lines = &b.lines[t * d.lines.len()..(t + 1) * d.lines.len()];
+        ensure!(
+            eq(lines.iter().map(|l| l.pooled_capacity_bn).sum(), 0.),
+            "unbalanced freight fleet"
+        );
         for (i, (l, p)) in lines.iter().zip(&d.lines).enumerate() {
+            ensure!(
+                matches!(p.source, Source::Freight { .. }) || l.pooled_capacity_bn == 0.,
+                "invalid freight transfer"
+            );
             let r = &mut rows[parent[i]];
             let ix = parent[i];
             // Carry an explicit dependency when the product needs a prior
@@ -223,7 +231,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             // Re-price the actual capital bid at a full year of operation.
             // Variable costs here assume a new customer on every order.
             if l.capital_bid_bn > 0. {
-                let channel = d.design.build.channel / 100.;
+                let channel = p.channels(d);
                 let service = d.design.build.service / 100.;
                 let terms = if p.buyer_terms {
                     d.design.build.terms / 100.
@@ -238,7 +246,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             }
             inputs_due[ix] += l.delivered_bn * p.imported_cost(e);
             let ready = queue[t][i];
-            stock[i] = stock[i] * (1. - wear) + ready;
+            stock[i] = stock[i] * (1. - wear) + ready + l.pooled_capacity_bn;
             ensure!(
                 l.product == p.name && l.year == year && eq(stock[i], l.capacity_bn),
                 "unfunded production {} {year}",
@@ -332,7 +340,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             r.buyer_pool_bn = Some(pool[ix]);
             r.generic_repeat_bn = Some(generic[ix]);
             r.unreached_bn = Some((pool[ix] - generic[ix] - r.reached_bn).max(0.));
-            *r.market_request_bn.get_or_insert(0.) += s.order_bn;
+            r.market_request_bn = Some(r.demand_bn);
             *r.market_collected_bn.get_or_insert(0.) += s.collected_bn;
             *r.market_repeat_bn.get_or_insert(0.) += s.repeat_collected_bn;
             *r.returned_bn.get_or_insert(0.) += s.returned_bn;

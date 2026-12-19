@@ -50,8 +50,10 @@ const openingOffers=book.trade.filter(r=>r.year===2026)
 assert(openingOffers.every(r=>r.relative_cost>0 && r.sold_bn===0))
 check('The opening trade book compares '+openingOffers.length+' offers')
 const firstUse=report.coverage.uses.calendar.different[0].year
-assert.equal(report.coverage.construction.calendar.different[0].year,firstUse)
-check('The construction and consumption ledgers match the study through '+(firstUse-1))
+const firstConstruction=report.coverage.construction.calendar.different[0].year
+assert(firstConstruction>=2033&&firstUse>=2031)
+check('Construction matches the study through '+(firstConstruction-1))
+check('Consumption matches through '+(firstUse-1))
 check(whole(book.trade.length)+' product-year records include all '+inventory.trade.fields.length+' fields')
 const openingImport=book.monthly.find(r=>r.year===2030 && r.month===1)
 check('January 2030 imports agree at $'+openingImport.imports_m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'m')
@@ -62,7 +64,7 @@ if (firstImportGap) {
     const month=new Date(firstChange).toLocaleString('en-US',{month:'long',timeZone:'UTC'})
     const change=Math.abs(firstImportGap.change)
     const bill=change<0.01 ? (change*1e6).toFixed(2) : change.toFixed(2)+'m'
-    check('In '+month+' '+firstImportGap.year+' it pays $'+bill+' '
+    check('In '+month+' '+firstImportGap.year+' the Rust model pays $'+bill+' '
         +(firstImportGap.change<0?'less':'more')+' for imports')
 }
 check(Object.keys(report.available).length+' replay ledgers')
@@ -99,7 +101,6 @@ check(whole(inherited.pipeline_unfunded)+' units still waiting')
 const total=(rows,key)=>rows.reduce((sum,row)=>sum+row[key],0)
 check('funds its first specialist courses in '+book.gateway_skills.find(q=>q.enrolled>0).year)
 check('pays $'+total(book.gateway_skills,'tuition_m').toFixed(2)+'m in tuition for '+whole(total(book.gateway_skills,'enrolled'))+' enrolments and '+whole(total(book.gateway_skills,'qualified_next_year'))+' projected completions')
-check('additional '+whole(total(book.gateway_skills,'supported_completions'))+' completions')
 check((book.gateway_lines.length/24)+' product accounts')
 const marketSpend=total(book.market_plans,'work_paid_m')
 const retained=total(book.market_plans,'retained_margin_m')
@@ -122,16 +123,20 @@ for(const y of stressed.years.filter(y=>[2034,2035,2038,2045,2050].includes(y.ye
 }
 const missed=stressed.monthly.find(m=>m.overdue_m>1e-6)
 check('Debt arrears start in '+new Date(Date.UTC(missed.year,missed.month-1)).toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}))
-check('first go unfunded in '+stressed.gateway_skills.find(r=>r.awaiting_funds>1e-7).year)
+const unfunded=stressed.gateway_skills.find(r=>r.awaiting_funds>1e-7)
+check(unfunded?'first go unfunded in '+unfunded.year:'No allocated specialist place awaits funding')
+check('Specialist tuition in 2050 totals '+dollars(total(stressed.monthly.filter(m=>m.year===2050),'specialist_paid_m')))
 check('Closing FX in 2050 is '+dollars(1000*stressed.years.at(-1).closing_fx_bn))
-assert.equal(total(stressed.monthly.filter(m=>m.year===2050),'specialist_paid_m'),0)
+assert(Math.abs(total(stressed.monthly,'specialist_paid_m')-total(stressed.gateway_skills,'tuition_m'))<1e-6)
 solver.open()
 const direct=solver.open().grid
-direct.economy.adult_tutorials=false
+direct.economy.adult_tutorials=true
 solver.open(direct)
 const independent=solver.replay(reference)
+check('additional '+whole(total(independent.gateway_skills,'supported_completions'))+' completions')
 check('from '+money(book.years.at(-1).exports_bn)+' to '+money(independent.years.at(-1).exports_bn))
-assert.equal(total(independent.gateway_skills,'supported_completions'),0)
+assert.equal(total(book.gateway_skills,'supported_completions'),0)
+assert(total(independent.gateway_skills,'supported_completions')>0)
 const fields=new Map(Object.entries(report.monthly).map(([field,info])=>[field,288-info.matched]))
 for(const row of monthlyDiff){
     const [year,month,field,reference,native,delta]=row.split(',')

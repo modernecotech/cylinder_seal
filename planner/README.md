@@ -1,6 +1,6 @@
 # Cylinder Seal national planner
 
-**Development build. Public release is on hold.** This branch runs a native Rust calculation on a desktop and in the browser through WebAssembly. Both start with Iraqi source inputs. Changing a price, credit offer or demand assumption runs the calculation again. Neither target needs Python, a database server or an application server.
+**Development build. Public release is on hold.** Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
 
 The [national research study](../national/README.md) remains the reference. The native calculation still omits parts of that study. The results here are useful for debugging and cannot yet support a policy recommendation.
 
@@ -11,28 +11,29 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | Measure | National study | Rust development build |
 |---|---:|---:|
 | Residents | 71.93 million | 71.93 million |
-| Household purchases | $5,464bn | $3,796bn |
-| Investment | $4,728bn | $3,910bn |
-| Non-crude receipts | $1,516bn | $1,713bn |
-| Closing foreign reserves | $2,953bn | $4,549bn |
-| December dividend per resident | 2,395,530 IQD | 1,706,540 IQD |
-| Months with wider gaps in provision | 131 | 134 |
+| Household purchases | $5,464bn | $5,465bn |
+| Investment | $4,728bn | $4,728bn |
+| Non-crude receipts | $1,516bn | $1,516bn |
+| Closing foreign reserves | $2,953bn | $2,953bn |
+| December dividend per resident | 2,395,530 IQD | 2,395,779 IQD |
+| Months with wider gaps in provision | 131 | 132 |
 
-The national check compares twelve measures in each year of all 32 configurations. **3,888 of 9,216 values agree**. All 768 annual values for 2027 and 2028 agree. Across the full period both solvers give the same population and basic-order gap count in all 768 plan-years. The first annual differences in 2029 are fractions of a dinar. The gaps widen from 2030. The wider provision count agrees in 728 of 768 plan-years. Treat the table above as a diagnostic.
+The national check compares twelve measures in every year of all 32 configurations. **4,748 of 9,216 values agree**. Population, debt and the number of months with basic-order gaps agree in all 768 plan-years. The wider provision count agrees in 752 of 768 plan-years. The rounded amounts above can conceal differences in the underlying accounts.
 
-The reference contains 51 ledgers. Five match in full. These include shared-host task quotes and personal FX records for an empty private register. The other three are empty in the reference plan. They cover unpaid claims, post-2050 grid repayments and household processor orders. Another 41 have the expected shape and differing values. The other 5 have missing records or fields. The release check requires a complete match. The generated `target/national-check.md` reports the first differing year and how many complete years agree for each ledger. The check compares 1,147 ledger-years against 51 tables. A difference can come from a missing flow, a change in timing or an added proposal. Matching the number of records alone does not reconcile cash or physical deliveries.
+The reference contains 51 ledgers. Six match in full, including processing plants, shared-host task quotes and personal FX records for an empty private register. Three of the six are empty in the reference plan. They cover unpaid claims, post-2050 grid repayments and household processor orders. Another 41 have the expected shape and differing values. The other 4 have missing records or fields. The release check requires a complete match. The generated `target/national-check.md` reports the first differing year and how many complete years agree for each ledger. The check compares 1,147 ledger-years against 51 tables.
 
 ### Which accounts still need work?
 
 | Reference ledger | Study records | Rust records | Missing fields | What remains |
 |---|---:|---:|---:|---|
-| `national` | 25 | 25 | 21 | Reconcile productive capacity, activity funding, staffing gaps and transport since 2027. The 2026 balance sheet agrees. |
-| `programme_annual` | 24 | 24 | 54 | Complete annual service, finance and production measures. |
-| `programme_monthly` | 288 | 288 | 80 | Reconcile settlement details across the full 24 years. |
-| `programme_transactions` | 25,391 | 17,157 | 0 | Trace each instruction to its payer and payee. The study includes zero-value instructions and uses different posting labels. |
-| `programme_processor_invoices` | 792 | 840 | 0 | Reconcile demand for rail construction. The additional invoices are steel deliveries during 2047–2050. |
+| `national` | 25 | 25 | 14 | Reconcile productive capacity, activity funding, staffing gaps and transport since 2027. The 2026 balance sheet agrees. |
+| `programme_annual` | 24 | 24 | 35 | Complete annual service, finance and production measures. |
+| `programme_monthly` | 288 | 288 | 32 | Reconcile settlement details across the full 24 years. |
+| `programme_transactions` | 25,391 | 17,043 | 0 | Trace each instruction to its payer and payee. The study includes zero-value instructions and uses different posting labels. |
 
-The rail difference starts upstream. In 2046, the Rust product bids imply a need for 16,201 km against 14,000 km already planned. The study implies 6,775 km. Rust orders more construction the next year, which also creates a domestic steel order. The processing plant opens in 2034 in both cases. Differences in export orders and network requirements still need investigation.
+Both models now record 792 processor invoices. The first differing invoice values occur in 2034. Open the annual and monthly reports alongside `target/record-differences.json` to distinguish changes in quantities, timing and prices. The Rust cash journal records positive transfers, including separate entries for payroll currency exchange. Matching by payment identity leaves 9,001 zero-value study instructions, 151 positive study instructions and 804 native transfers without counterparts. A difference in the number of records alone cannot quantify a cash shortfall.
+
+Of the 151 unmatched nonzero instructions, 139 together amount to less than one IQD. The other 12 are export costs. The study includes selling fees in `export costs`. Rust books those fees separately as `overseas sales and support` in 228 months and also records 288 payroll exchanges in both currencies. `programme_transactions.exportCostsUsdM` in the diagnostic compares combined foreign costs across all 288 months. The native total is about $195,000 lower over 24 years. The largest monthly difference is about $33,614 in September 2037. This comparison leaves both journals and the release check unchanged.
 
 The native replay includes two optional financing and sourcing accounts. Both have zero records in the reference run. Tests activate both policies across Iraq, including a case with a higher share of imported inputs and a case with no exports or loans.
 
@@ -41,19 +42,19 @@ The native replay includes two optional financing and sourcing accounts. Both ha
 
 ### What the opening year establishes
 
-The opening trade book compares 72 offers with their rivals using the catalogue, workshop and venture prices. None of the new lines has paid sales in 2026. The construction and consumption ledgers match the study through 2030. The downloads leave a cell blank when a measure does not apply. For example, only housing sites have a housing pipeline.
+The opening trade book compares 72 offers with their rivals using the catalogue, workshop and venture prices. None of the new lines has paid sales in 2026. Construction matches the study through 2032. Consumption matches through 2030. The downloads leave a cell blank when a measure does not apply. For example, only housing sites have a housing pipeline.
 
 * The integrated Rust replay calculates all 576 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
 * The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
 * The common January order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.
 
-A further 5,715 opening fields agree across housing and other construction, expenditure by category, prices, cultural activities, material exposures, processing plants, attainment and the foreign account. The full monthly comparison still finds 9,596 differences over 2027–2050.
+A further 5,715 opening fields agree across housing and other construction, expenditure by category, prices, cultural activities, material exposures, processing plants, attainment and the foreign account. The full monthly comparison still finds 8,016 differences over 2027–2050.
 
 ### How to read the annual accounts
 
 Use `programme_annual` to check programme payments, investment, water, services, household coverage and outstanding digital IQD. Its 24 rows each combine 12 monthly settlements. Add annual payments across years, but take balances from the end of the period. For example, the change in outstanding IQD is the year’s issuance less retirement. Construction water is already included in the machinery and grid meter.
 
-The programme statement implements 208 of 262 fields. The monthly statement implements 424 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
+The programme statement implements 227 of 262 fields. The monthly statement implements 472 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
 
 ### Can residents afford the basket?
 
@@ -67,13 +68,15 @@ The offline planner shows the balance after the basket for the selected year. In
 
 The `national_accounts` ledger begins with Iraq’s inherited 2026 expenditure and asset position. It has one row per year through 2050. The forward rows sum paid flows over twelve months and report balances at year end. A completed inherited home enters the available stock once. New housing orders, repairs and completion work share the FX left in the construction budget after programme, industrial, grid and task equipment purchases.
 
+The monthly materials account tracks tonnes of installed equipment, retirements, recovered material and residual waste. Closing stock equals opening stock plus installations less retirements. The existing city’s waste collection and local service costs come from `existing-city.csv`. The annual population check reconciles children, working-age residents and older people to the national total. A population projection alone leaves births, deaths and migration unknown.
+
 The service comparison uses estimated orders filled, commissioned clinics, beds, schools and campuses, water availability, funded public services and household provision. It expresses unlike services in equivalent hours before automation. Paid time and volunteer time are reported separately. Health and school outcomes respond a year later. Mean adult schooling responds after three years. The response rates are assumptions. The figures below refer to plan 991487 in 2050.
 
 | HDI calculation | 2050 |
 |---|---:|
 | Income alone | 0.776 |
 | Half the service gains | 0.815 |
-| Service delivery | 0.851 |
+| Service delivery | 0.852 |
 | Funded programme | 0.995 |
 
 The first three calculations hold income fixed across the comparison and vary the assumed improvement in life expectancy and schooling. The funded programme uses an additional health and education allocation with assumed attendance, completions and health gains. It supplies the HDI objective used to rank policies. Its result exceeds the 0.992 benchmark. The service delivery calculation falls short. Neither is an observed outcome.
@@ -97,9 +100,9 @@ The 2027 scenario pays $651.15m to finish 23,678 inherited homes at $27,500 per 
 ### Who pays for processing and public services?
 
 * `opportunities` maps 75 resource entries to potential bills. Exposure alone earns no income. `processors` covers four bids for additional cement, gypsum, steel and nitrogen production. At the study’s five percent expansion, cement and gypsum secure funding in 2029 and the other two in 2031. Production waits three years. Changing `processor_expansion` or `processor_returns` changes the investment test. Rejected lots still use imported parts.
-* `processor_invoices` follows 840 paid substitutions. The remaining invoice falls after each accepted delivery. Cumulative net FX saved is $3.99bn after imported parts. The accounts assign the saving to the original invoice month. Firms can reuse it from the next year. Gross displaced imports and the resulting net saving must never be added together.
+* `processor_invoices` follows 792 paid substitutions. The remaining invoice falls after each accepted delivery. Cumulative net FX saved is $3.75bn after imported parts. The accounts assign the saving to the original invoice month. Firms can reuse it from the next year. Gross displaced imports and the resulting net saving must never be added together.
 * `uses` and `activities` allocate existing household and public spending. By default, 30% of ordinary wallet purchases go to outings. Changing `experience_share` reallocates household spending. The 14 activities need available venues, visitor bookings or domestic budgets, and attributed royalties remain within the parent’s receipts. `prices` shows the same expenditure in 2024, 2026 and nominal dollars under the study’s 4% annual price assumption.
-* `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs with the five pathways off prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. The reference plan pays an overseas partner in 91 months.
+* `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs without the supplier desk and transit workshops prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. The reference plan pays an overseas partner in 11 months.
 * `attainment` follows paid health services, formal adult study, youth enrolment and measured funding gaps. This scenario reaches a conditional 0.995 HDI against a 0.992 benchmark derived from Norway’s historical series. That result depends on assumed provider participation and life expectancy gains. It does not establish how long people will live, how much they will learn or Norway’s actual 2050 score.
 
 ### What the common order buys
@@ -123,12 +126,12 @@ The desktop product view links a selected industry to paid training, delivery ga
 The reference configuration tracks 87 production lines and 72 product accounts. The nine itineraries share one tourism qualification and the six routes share one logistics qualification. Their catalogue headings carry no second sale. Select **Test all 39 proposals** or set `all_ventures` to true to evaluate 120 lines and 105 product accounts. The opening check covers 1,527 product fields and 1,085 qualification and network fields from the study.
 
 * `gateway_lines` splits requested deliveries into fulfilled orders and losses due to skills, networks or other causes. It shows how much funded plant is in service or still on order, who supplies inputs, how much buyers pay and the net foreign receipts. `production` retains the route detail.
-* `gateway_skills` follows specialist demand after operating AI and robots save work. A proposed machine saves no time. The 15 industries share instructors within each industry. The study assumes one supervisor per 100 existing workers and trained specialists, 500 places per operating campus, $3,000 per course and 85% completion. Existing freight operators start with 250 qualifications. New credentials take effect the following year. Courses use producer income after senior claims. Unpaid requests earn no qualification.
+* `gateway_skills` follows specialist demand after operating AI and robots save work. A proposed machine saves no time. The 15 industries share instructors within each industry. The study assumes one supervisor per 20 existing workers and trained specialists, 500 places per operating campus, $3,000 per course and 85% completion. Existing freight operators start with 250 qualifications. Unfilled orders can justify training ahead of installation when a skills shortage remains after accounting for the funded production pipeline. New credentials take effect the following year. Courses use producer income after senior claims. Unpaid requests earn no qualification.
 * `gateway_works` compares demand from installed and paid future capacity with seven networks. Requirements above the existing target enter the next construction round. An order still needs crews, funds and commissioning. The first $930m of rail work restores 1,047 km of existing track once fully commissioned. The same money cannot also extend the line. Contracted road access covers the first 120,000 freight loads before drawing on shared roads.
 
-The scenario funds its first specialist courses in 2034. Over 24 years it pays $178.82m in tuition for 59,607 enrolments and 54,481 projected completions. These are training events, so the totals cannot identify distinct workers.
+The scenario funds its first specialist courses in 2034. Over 24 years it pays $160.96m in tuition for 53,653 enrolments and 45,605 projected completions. These are training events, so the totals cannot identify distinct workers.
 
-**Adult learning sensitivity.** The native run tests whether a paid adult course can help someone finish an incomplete specialist module. It estimates overlap using the national adult completion share and reapplies the specialist success rate to this subset. The additional 3,815 completions depend on this unverified assumption. The model pays no second tuition invoice. Set `adult_tutorials` to false to use only the direct completion rule. This lowers 2050 non-crude sales from $1,713bn to $1,684bn in the native run. Neither result proves a causal effect.
+**Adult learning sensitivity.** The reference uses direct specialist completions. Set `adult_tutorials` to true to test a second opportunity for students already funded in both programmes. The model uses the national adult completion share to estimate overlap. The additional 3,220 completions depend on this unverified assumption. The model pays no second tuition invoice. This raises 2050 non-crude sales from $1,516bn to $1,546bn in the native run. Neither result proves a causal effect.
 
 ### What has to open first?
 
@@ -139,17 +142,17 @@ The scenario funds its first specialist courses in 2034. Over 24 years it pays $
 
 ### Does overseas promotion pay for itself?
 
-The native plan tests 11 partner programmes with 26 hypothetical buyer lists. These are proposals. No confirmed purchase orders have been supplied. The opening 14,446 fields for 2027 match the study, when there are no funded contacts or sales. The first paid overseas campaign in this run starts in 2035 and the first collections arrive in 2036.
+The native plan tests 11 partner programmes with 26 hypothetical buyer lists. These are proposals. No confirmed purchase orders have been supplied. The opening 14,446 fields for 2027 match the study, when there are no funded contacts or sales. The first paid overseas campaign in this run starts in 2033 and the first collections arrive in 2035.
 
 | National total for 2027–2050 | Development run |
 |---|---:|
-| Local work within existing public contracts | 68.41bn IQD |
-| Overseas programme costs | $32.25m |
-| Combined programme cost at the scenario exchange rate | $84.88m |
-| Collected sales attributed to these offers | $95.65m |
-| Repeat sales included in those collections | $47.96m |
-| Producer margin after operating provisions and owner share | $3.26m |
-| Margin less programme cost | −$81.62m |
+| Local work within existing public contracts | 45.09bn IQD |
+| Overseas programme costs | $21.26m |
+| Combined programme cost at the scenario exchange rate | $55.94m |
+| Collected sales attributed to these offers | $54.78m |
+| Repeat sales included in those collections | $25.51m |
+| Producer margin after operating provisions and owner share | $2.52m |
+| Margin less programme cost | −$53.42m |
 
 The participating producers do not recover the programme cost in this run. Revenue attributed to an introduction is already part of export receipts. Its value cannot establish what buyers would have spent without that introduction. Test the same national plan with `fund_outreach` set to false to measure the difference. Existing distribution remains open in that comparison.
 
@@ -181,7 +184,9 @@ Each month the export account deducts foreign inputs after local sourcing and th
 
 January wage offers use the inherited domestic sales base. The payroll calculation first deducts the cash reserved for imported maintenance contracts. It then records the invoice-backed portion of private earnings separately. The model distinguishes a shortfall against the negotiated wage from unfilled paid hours.
 
-The open wallet reallocates previously issued supplier receipts. The next month’s `wallet_paid_m` is separate from the operating dividend, export owners’ distributions and newly issued IQD. Set `wallet_choice` to `local`, `foreign`, `split` or `decline`. Declined funds stay in savings. The default foreign choice and the 5% allocation are scenario settings. The report also follows food-processing savings through the price rebate, provision for replacement, worker contributions, common dividends and public work. They are components of existing payments and cannot be added to national income a second time.
+The open wallet reallocates previously issued supplier receipts. The next month’s `wallet_paid_m` is separate from the operating dividend, export owners’ distributions and newly issued IQD. The default `wallet_choice` of `compare` prices both offers over four years, including delivery, waiting and maintenance. Local repair costs fall with measured manufacturing automation and the previous year’s share of equipment supplied in Iraq. At the reference exchange and import prices the local offer wins from 2048. Set `service_pass_through` to zero to remove this advantage, or choose `home`, `foreign`, `split` or `decline` to test a fixed preference. Declined funds stay in savings. The 5% allocation is a scenario setting. The report also follows food-processing savings through the price rebate, provision for replacement, worker contributions, common dividends and public work. They are components of existing payments and cannot be added to national income a second time.
+
+The separate `release_retained_cash` option lets producers distribute earlier earnings when domestic goods remain after funded orders and expected wallet demand. Payroll, protection, debt, replacement reserves and FX cover take priority. The transfer reduces existing producer cash and enters household balances the following month. It creates no new IQD and is recorded separately from the common dividend.
 
 ### How does a household balance carry forward?
 
@@ -195,29 +200,31 @@ The study orders an annual maintenance service for five out of every hundred res
 
 The `equipment` table distinguishes orders, delivered service years, idle places, running costs, renewals and unmet needs. The study's local quote is $100 and its foreign quote starts at $200. Production qualifies from 2031 if the domestic quote beats the foreign one. A tie releases the place. No paid wallet order means no delivery.
 
-**Training assumption.** The equipment account draws its capacity from the technical college programme in `firms`. A place has to be in service before the next year’s household contracts can use it. Each place supports up to 100 contracts under the scenario. Of 3,596,438 contracts in 2050, domestic providers supply 665,795 and imported services cover 2,930,642. Each count is rounded independently. The study also reports about 0.68 million locally. Actual enrolment, qualifications and service quality still need evidence.
+**Training assumption.** The equipment account draws its capacity from the technical college programme in `firms`. A place has to be in service before the next year’s household contracts can use it. Each place supports up to 100 contracts under the scenario. Of 3,596,438 contracts in 2050, domestic providers supply 679,605 and imported services cover 2,916,833. Each count is rounded independently. The study also reports about 0.68 million locally. Actual enrolment, qualifications and service quality still need evidence.
 
 ### Where the paths separate
 
-The first 1,152 monthly comparisons agree across 2027 and 2028. In January 2029 paid service hours differ by about 0.005 hours and registered care posts by 0.000039 full-time equivalents. January 2030 imports agree at $7,714.31m, including the first freight dispatch. In January 2031 it pays $3.33 more for imports than the study. By April 2033 it pays about $1.02m less. The buyer model, specialist qualifications, project schedules, owner payments and supplier accounts still need reconciliation. The study includes zero-valued instructions in its transaction register. The native journal lists actual payments only, including separate postings for the common order and additional family purchases.
+All 3,456 selected monthly comparisons agree through December 2032. January 2030 imports agree at $7,714.31m, including the first freight dispatch. In January 2033 the Rust model pays $0.79 more for imports than the study. Later differences are larger and affect wages, construction, supplier accounts and public services. The check uses the unrounded numbers throughout.
 
 Removing all export receipts and new foreign borrowing exhausts opening FX in November 2027. Basic orders fail in 278 months. With credit available the same case reports no missed basic orders but incurs debt arrears in December 2027. Keeping crude exports and removing all other buyers instead allows debt repayment while leaving $2.67bn of staffed service inputs unfunded over the period. The financing test rejects this shortfall separately from debt arrears. Case 9 adds an 18% input assumption for domestic household purchases before local sourcing. In this sensitivity the first funded specialist courses move from 2034 to 2035.
 
 | Case 9 | Non-crude receipts | Investment | Closing FX |
 |---|---:|---:|---:|
-| 2034 | $11.62bn | $18.20bn | $0.00bn |
-| 2035 | $11.38bn | $23.45bn | $0.00bn |
-| 2038 | $10.65bn | $79.43bn | $0.00bn |
-| 2045 | $5.79bn | $3.03bn | $0.00bn |
-| 2050 | $0.73bn | $2.18bn | $0.00bn |
+| 2034 | $11.62bn | $18.16bn | $0.00bn |
+| 2035 | $11.38bn | $23.39bn | $0.00bn |
+| 2038 | $13.06bn | $100.56bn | $0.00bn |
+| 2045 | $8.68bn | $11.44bn | $0.00bn |
+| 2050 | $2.85bn | $8.37bn | $0.00bn |
 
-Debt arrears start in February 2045. Some specialist places first go unfunded in 2045 and no new tuition is paid in 2050. Closing FX in 2050 is $0.00m at the precision shown. Domestic producer cash cannot settle an overseas invoice on its own. The run changes import content throughout the period, so the training delay alone cannot explain the subsequent decline.
+Debt arrears start in February 2046. No allocated specialist place awaits funding. Specialist tuition in 2050 totals $0.00m. Closing FX in 2050 is $0.00m at the precision shown. Domestic producer cash cannot settle an overseas invoice on its own. The run changes import content throughout the period, so the training delay alone cannot explain the subsequent decline.
 
 ### From the grid to household orders
 
 The 2026 domestic investment remaining after renewal enters 2027 plant at the study’s capital-to-output ratio. The gateway’s assumed 1.015 opening factor applies once. The `utilities` ledger uses monthly Baghdad temperatures from 2023–25 as the national study’s proxy for seasonal demand. It tracks imported power, generation linked to oil volume, losses, essential loads and off-peak work. The unmetered plant calculation uses the annual mean of monthly power and process-water availability. Only a shift that raises that month’s usable capacity adds output. A missed summer load can therefore coexist with a year-round production estimate.
 
 New grid orders respond to observed peak loads, population, service and machine-shop requests, and the decline of existing supply. The next bid includes the previous unmet peak. Only power actually delivered uses the current supply. The calculation deducts stations under construction and those expected to remain in operation. `grid_load_per_investment` is now zero by default. It remains an optional stress for extra unmetered demand. The energy source file gives the construction price before the cost of local sourcing, imports and closure. Set `usd_per_kw` to override the source price.
+
+The `grid_followup_pool_h` field reports the hours left for follow-up work after installation and network site work. It uses the smaller of this year’s and the previous year’s crew pools. A funded order still needs a crew and time to commission.
 
 **When does a station actually deliver power?** The `power_stations` ledger separates the first 45% invoice from the remaining 55%. Existing unpaid stages have priority. Domestic funds, machinery purchases, installation hours, usable power and water must all clear. The 2027 reference plan starts 52.62 GW with a $27.79bn first payment, including $14.03bn of imports. The second invoice totals $33.96bn. Only $25.43bn clears during 2028. The remaining work finishes in 2029, so the first new stations supply power in 2030. Nameplate capacity remains distinct from electricity delivered after operating costs, auxiliary loads, storage losses and transmission. Operating life is 15 years. These are assumptions for the national grid route. No site or procurement award is verified.
 
@@ -307,7 +314,7 @@ target/release/cylinder-plan --grid target/settings.json replay 991487 target/ch
 
 The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the current development search, 241 frontier policies share 241 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the current development search, 72 frontier policies share 72 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 
