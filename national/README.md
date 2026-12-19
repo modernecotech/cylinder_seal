@@ -18,7 +18,7 @@ The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands
 
 ## Explore the country offline
 
-The [native planner](../planner/README.md) is under development. Its desktop and browser targets share Rust code and use local Parquet inputs. The [national comparison](../planner/README.md#national-comparison) lists the remaining differences. The research studies below retain their original assumptions and results.
+The [browser planner](https://modernecotech.github.io/cylinder_seal/) is a development preview. Its desktop and browser targets share Rust code and use local Parquet inputs. The [national comparison](../planner/README.md#national-comparison) lists the remaining differences. The research studies below retain their original assumptions and results.
 
 ## Choose the calculation
 

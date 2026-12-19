@@ -6,10 +6,11 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
-const page=readFileSync(new URL('../target/native-preview.html',import.meta.url),'utf8')
+const page=readFileSync(process.argv[2]??new URL('../target/native-preview.html',import.meta.url),'utf8')
 const report=JSON.parse(readFileSync(new URL('../target/native-check.json',import.meta.url)))
 const test=`
 try{
+for(const link of document.querySelectorAll('nav a'))if(!document.getElementById(link.hash.slice(1)))throw Error('broken section '+link.hash)
 const first=result.years.at(-1).household_bn
 const products=el('product-offer')
 if(products.length!==72 || el('food-relief').children.length!==3 || !el('food-example').textContent.includes('7.5'))throw Error('consumer processing and trade')

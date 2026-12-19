@@ -1,6 +1,8 @@
 Cylinder Seal
 =============
 
+**[Run the Iraq simulation in your browser →](https://modernecotech.github.io/cylinder_seal/)** · [Compare the preview with the national study](planner/README.md#national-comparison)
+
 **What makes life better in Iraq?**
 
 What would make a family in Iraq wealthier? A secure home. A school within reach. Medicine when someone is ill. A reliable way to get across town, time with friends and the means to try something new.
@@ -11,7 +13,7 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**[Native planner development checks](planner/README.md)** · The desktop and local browser versions run the same Rust calculations for Iraq, covering 2027–2050 and all 18 reporting areas. They still diverge from the [national study](national/README.md) on investment, household purchases, trade and income. Public release is on hold until the accounts reconcile.
+**Try a change in the WebAssembly preview.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. The model runs on your device across all 18 reporting areas from 2027 to 2050. Investment, trade, household spending and income still differ from the [national study](national/README.md). Treat these results as experimental.
 
 <!-- begin attainment -->
 

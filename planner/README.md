@@ -1,6 +1,6 @@
 # Cylinder Seal national planner
 
-**Development build. Public release is on hold.** Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
+**[Run the WebAssembly preview](https://modernecotech.github.io/cylinder_seal/)** · The verified release is on hold. Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
 
 The [national research study](../national/README.md) remains the reference. The native calculation still omits parts of that study. The results here are useful for debugging and cannot yet support a policy recommendation.
 
@@ -265,11 +265,13 @@ The test opens the local file in a fresh profile with network access disabled. I
 
 The desktop and browser check in `web/match-accounts.mjs` compares the 61 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
-The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds artifacts. The current run is blocked from GitHub Pages.
+The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds the verified release and desktop package.
 
 For a field-by-field diagnosis, run `node web/compare-records.mjs /path/to/national.json.gz` with the archived reference replay. It verifies the original 51 sets of column hashes before comparing records by date and identifier. `target/record-differences.json` lists missing or additional records, the first mismatch and the largest numeric gap per field. The release check still uses the original order. The archive is optional for diagnosis and is never an input to the solver.
 
-### Publishing after verification
+### Browser preview and verified releases
+
+The [preview workflow](../.github/workflows/runner.yml) publishes a clearly marked test build from `main` while the study differs. It packs public inputs without desktop dependencies, runs the national comparison and tests the generated page in Chrome. The preview links to the comparison guide at its exact source revision. Only the self-contained page and dependency notices are uploaded. To reproduce it, run `bash web/build.sh` followed by `node web/runner.mjs target/new-preview` with a fresh destination. When the reference checks pass, this workflow steps aside for the full release tests.
 
 The [planner workflow](../.github/workflows/planner.yml) limits publication to the main branch. The first job builds native Rust and WebAssembly, checks the input pack and verifies the search. When the full national comparison also succeeds, `web/pages.mjs` repeats the live release check, builds a new directory containing only the application and its notices, and the workflow tests that page in offline Chrome. A separate job deploys the checked artifact. No private register or solved national ledger enters that directory.
 

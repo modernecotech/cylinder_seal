@@ -39,11 +39,27 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 .load-month{font-size:12px;text-align:center}.load-bars{height:103px;display:flex;flex-direction:column;justify-content:flex-end}
 .load-bars i{display:block}#dispatch-text{margin-top:15px}
 #product-offer{width:100%;max-width:36rem}#product-bids{margin:0 0 20px}#market-comparison{margin-top:12px}#comparison{margin:18px 0}progress{width:100%;accent-color:#08756e}#save-search{margin-top:12px}
+a{color:#075e58;text-underline-offset:.18em}a:hover{color:#873f00}
+nav{display:flex;gap:9px 21px;flex-wrap:wrap;padding:14px 0;margin-top:10px;border-block:1px solid #ced9d4;font-size:14px}
+footer{padding:25px 0 4px;font-size:14px}
+#status{font-variant-numeric:tabular-nums;color:#175c57;font-weight:600}
+#industrial-options{margin-bottom:16px;justify-content:start}
+#output,#comparison,section{scroll-margin-top:12px}
+@media(max-width:560px){
+.settings{margin:16px 0;gap:12px}
+.settings label:nth-child(-n+2),.settings button{grid-column:1/-1}
+.bar label,select,.settings input{max-width:100%;min-width:0}
+.stats b{font-size:clamp(17px,5.2vw,24px)}
+.money{gap:6px;flex-wrap:wrap}.money strong{white-space:normal}
+#dispatch-chart{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
-<main>
+<main id="planner">
 <p class="warning"><strong>Development build.</strong> The native solver still differs from the national study. Results are for testing only.</p>
-<h1>National accounts</h1>
+<h1>Explore Iraq’s national plan</h1>
+<p>Change an assumption and select <strong>Recalculate</strong>. Try 1.2 for the import price factor to test a 20% rise. Move the year slider to see what changes for households, producers and public services.</p>
+<noscript>This planner needs JavaScript and WebAssembly to run in your browser.</noscript>
 <p id="status" role="status">Opening local Parquet data…</p>
 <form class="settings" id="settings">
 <label>Economic test<select id="test"></select></label>
@@ -62,6 +78,11 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </details>
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
+<nav aria-label="Explore results">
+<a href="#households">Households</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
+<a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
+</nav>
 <div class="row"><span>2027</span><label><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"></label><output id="selected"></output></div>
 <div class="stats" id="stats"></div>
 <div class="charts">
@@ -69,7 +90,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <section><div class="bar"><h2>Regional provision</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
 </div>
 <div class="account-pair">
-<section><h2>Resident purchasing power</h2>
+<section id="households"><h2>Resident purchasing power</h2>
 <p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
 <div id="receipts"></div>
 </section>
@@ -143,7 +164,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <p id="enterprise-year"></p><div id="enterprise-orders"></div>
 <small>These are allocations inside the national accounts. A repeat payment is part of the venture’s sales. Buyer demand and site readiness still need field evidence.</small></section></div>
 <div class="account-pair">
-<section><h2>Who visits Iraq?</h2>
+<section id="visitors"><h2>Who visits Iraq?</h2>
 <p id="trip-summary"></p>
 <div id="visitor-flows"></div>
 <small>Delivered trips by route. A visitor may travel more than once. Peak bookings reserve space for residents. Site access and demand remain scenario assumptions.</small>
@@ -181,7 +202,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <div id="homes-account"></div>
 <small>Opening homes are in the initial stock. Finishing an inherited unit counts once at handover. New starts enter the stock only in their delivery year. This scenario assumes service readiness. The actual register remains unverified.</small>
 </section>
-<section>
+<section id="development">
 <h2>Which services support the HDI result?</h2>
 <p id="learning-year"></p>
 <div id="hdi-paths"></div>
@@ -232,7 +253,8 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
 </section>
-<section><div class="bar"><h2>Underlying accounts</h2><select id="ledger" aria-label="Ledger"></select></div><div class="wrap"><table id="rows"></table></div></section>
+<section id="accounts"><div class="bar"><h2>Underlying accounts</h2><select id="ledger" aria-label="Ledger"></select></div><div class="wrap"><table id="rows"></table></div></section>
+<p><a href="#planner">Back to assumptions</a></p>
 </div>
 </main>
 <script type="module">
@@ -242,7 +264,10 @@ const el=id=>document.getElementById(id)
 const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d})
 const stat=(label,value,unit)=>'<div><span>'+label+'</span><b>'+value+'</b><span>'+unit+'</span></div>'
 const source=async name=>Uint8Array.from(atob(files[name]),c=>c.charCodeAt(0))
-const solver=await openSolver(source)
+const solver=await openSolver(source).catch(error=>{
+    el('status').textContent='Could not start the local planner. Check WebAssembly support and reload. '+error.message
+    throw error
+})
 const data=solver.open()
 let result
 const options=(name,values)=>values.forEach((s,i)=>el(name).add(new Option(s,i)))

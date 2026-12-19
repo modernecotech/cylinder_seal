@@ -1,0 +1,56 @@
+name: Browser planner preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["planner/**", ".github/workflows/runner.yml"]
+  pull_request:
+    paths: ["planner/**", ".github/workflows/runner.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: browser-planner-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  runner:
+    runs-on: ubuntu-24.04
+    outputs:
+      preview: ${{ steps.check.outputs.preview }}
+    defaults:
+      run:
+        working-directory: planner
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the Rust solver and pack public inputs
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --target wasm32-unknown-unknown
+          rustup default 1.100.0
+          bash web/build.sh
+      - name: Compare this build with the study and exercise the preview in Chrome
+        id: check
+        run: |
+          node web/runner.mjs "$RUNNER_TEMP/preview"
+          if [ -f "$RUNNER_TEMP/preview/index.html" ]; then
+            echo 'preview=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload only the tested development preview and credits
+        if: steps.check.outputs.preview == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/preview
+  deploy:
+    needs: runner
+    if: needs.runner.outputs.preview == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    concurrency: cylinder-seal-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

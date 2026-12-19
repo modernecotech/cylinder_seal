@@ -10,27 +10,41 @@ publish = false
 # The offline model has no dependency on the payment/network workspace.
 [workspace]
 
+# Packing the public Parquet catalogue for WebAssembly needs no SQL engine or UI.
+[[bin]]
+name = "cylinder-plan"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[features]
+default = ["desktop"]
+desktop = [
+    "dep:libm", "dep:arrow", "dep:clap", "dep:csv", "dep:datafusion", "dep:eframe",
+    "dep:geoarrow-array", "dep:geoarrow-schema", "dep:geo-types", "dep:geoparquet",
+    "dep:petgraph", "dep:rayon", "dep:serde", "dep:tokio", "dep:earcutr",
+]
+
 [dependencies]
 # Use the same transcendental functions in native and Wasm paths.
-libm = "0.2.16"
+libm = { optional = true, version = "0.2.16" }
 anyhow = "1"
-arrow = { version = "60.2", default-features = false, features = ["csv"] }
-clap = { version = "4", features = ["derive"] }
-csv = "1"
-datafusion = { version = "56", default-features = false, features = ["sql", "parquet"] }
-eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
-geoarrow-array = "0.10"
-geoarrow-schema = "0.10"
-geo-types = "0.7"
-geoparquet = "0.10"
+arrow = { optional = true, version = "60.2", default-features = false, features = ["csv"] }
+clap = { optional = true, version = "4", features = ["derive"] }
+csv = { optional = true, version = "1" }
+datafusion = { optional = true, version = "56", default-features = false, features = ["sql", "parquet"] }
+eframe = { optional = true, version = "0.33", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+geoarrow-array = { optional = true, version = "0.10" }
+geoarrow-schema = { optional = true, version = "0.10" }
+geo-types = { optional = true, version = "0.7" }
+geoparquet = { optional = true, version = "0.10" }
 parquet = { version = "60.2", default-features = false, features = ["arrow", "zstd"] }
-petgraph = { version = "0.8", default-features = false, features = ["std", "stable_graph"] }
-rayon = "1"
-serde = { version = "1", features = ["derive"] }
+petgraph = { optional = true, version = "0.8", default-features = false, features = ["std", "stable_graph"] }
+rayon = { optional = true, version = "1" }
+serde = { optional = true, version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
-tokio = { version = "1", features = ["rt"] }
-earcutr = "0.5"
+tokio = { optional = true, version = "1", features = ["rt"] }
+earcutr = { optional = true, version = "0.5" }
 
 [dev-dependencies]
 tempfile = "3"
