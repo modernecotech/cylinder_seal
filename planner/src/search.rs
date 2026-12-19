@@ -202,9 +202,13 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     )?;
     let (s, path) = country.replay(id)?;
     let c = country.choice(id);
+    let report = crate::progress::report(&path, &country.grid.economy)?;
     let credit = &path.funding;
     let end = path.years.last().unwrap();
     for (label, bytes) in [
+        ("progress", data::records(&report.years)?),
+        ("outcomes", data::records(&report.outcomes)?),
+        ("partnerships", data::records(&report.partners)?),
         ("services", data::records(&path.services)?),
         ("programme_annual", data::records(&path.programme_annual)?),
         (
@@ -403,7 +407,8 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             "id":id,"policy":id%POLICIES,"stress":id/POLICIES,"pathway":c.pathway,
             "process_freight":c.pathway&1!=0,"local_supplier_desk":c.pathway&2!=0,
             "managed_technology":c.pathway&4!=0,"expand_visitors":c.pathway&8!=0,
-            "mature_resident_share":if c.pathway&16==0{0.3}else{0.5},
+            "mature_resident_share":country.grid.economy.resident_dividend_share.unwrap_or(if c.pathway&16==0{0.3}else{0.5}),
+            "opening_resident_share":country.grid.economy.resident_dividend_share.unwrap_or(0.14),
             "hubs":places::HUB_COUNTS[c.hubs],"additional_shifts":c.shifts,
             "priority":PRIORITIES[c.priority],"credit":c.credit,"price_multiplier":c.price,
             "adult_take_up":c.uptake,"available_providers":c.providers,

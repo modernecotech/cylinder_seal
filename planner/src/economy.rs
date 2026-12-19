@@ -216,7 +216,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let previous = &d.pop[t];
         let pop = &d.pop[t + 1];
         let year = pop.year;
-        let share = if mature { mature_share } else { 0.14 };
+        // An explicit share applies from the first settled surplus, across all
+        // sectors. The dividend still clears after prior claims, one month later.
+        let share = e
+            .resident_dividend_share
+            .unwrap_or(if mature { mature_share } else { 0.14 });
         let residents = pop.total / 1e6;
         let adults = pop.age_25_plus / 1e6;
         let retention =

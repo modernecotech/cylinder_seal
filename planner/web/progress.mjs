@@ -1,0 +1,260 @@
+// All outcome values, directions and paired units come from the Rust ledgers.
+function progressReader(){
+    const panels={outcomes:'national-outcomes',income:'resident-gains',relations:'international'}
+    const text=(id,v)=>el(id).textContent=v
+    function open(key){
+        for(const [name,id] of Object.entries(panels)){
+            el('view-'+name).setAttribute('aria-pressed',String(name===key))
+            el(id).hidden=name!==key
+        }
+    }
+    for(const name of Object.keys(panels))el('view-'+name).onclick=()=>open(name)
+    function locate(){
+        const key=Object.keys(panels).find(k=>location.hash==='#'+panels[k])
+        if(key){
+            open(key)
+            el('national-growth').scrollIntoView()
+        }else if(['#national-growth','#open-plans'].includes(location.hash)){
+            if(location.hash==='#national-growth')open('outcomes')
+            el(location.hash.slice(1)).scrollIntoView()
+        }
+    }
+    window.addEventListener('hashchange',locate)
+    const units=v=>fmt(v)+' IQD'
+    const signed=(v,d=0)=>(v>0&&fmt(v,d)!=='0'?'+':'')+fmt(v,d)
+    const money=m=>compactUSD(m/1000)
+    const colors=['#ad5027','#738785','#056b5a']
+    function trend(r){
+        const samples=result.outcomes.filter(x=>x.measure===r.measure)
+        const vals=samples.map(x=>x.value)
+        const lo=Math.min(...vals),hi=Math.max(...vals)
+        const xy=(v,i)=>[4+92*i/(vals.length-1),hi===lo?20:35-30*(v-lo)/(hi-lo)]
+        const [x,y]=xy(r.value,r.year-2027)
+        const points=vals.map(xy).map(pair=>pair.join(',')).join(' ')
+        const tint=colors[r.direction+1]
+        return '<svg viewBox="0 0 100 40" aria-hidden="true"><polyline points="'+points+'" fill="none" stroke="'+tint+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+tint+'"/></svg>'
+    }
+    function drawOutcomes(row,y){
+        const {improved,unchanged,declined,year}=row
+        const total=improved+unchanged+declined
+        const start=year===2027
+        text('breadth',start?'Opening year':improved+' of '+total+' improved')
+        text('direction-counts',start?total+' measures to follow through 2050':unchanged+' steady · '+declined+' declined since 2027')
+        el('direction-bar').replaceChildren(...[improved,unchanged,declined].map((v,i)=>{
+            const segment=document.createElement('span')
+            segment.style.width=(100*v/total)+'%'
+            segment.style.background=['#70dfb6','#96aaa9','#ff9d65'][i]
+            return segment
+        }))
+        text('outcome-heading',start?'The 2027 starting point':'What changed from 2027 to '+year+'?')
+        el('wellbeing-grid').replaceChildren(...result.outcomes.filter(r=>r.year===year).map(r=>{
+            const item=document.createElement('div')
+            item.className='indicator'
+            const label=start?'Opening':r.direction>0?'Improved':r.direction<0?'Declined':'Steady'
+            const style=r.direction>0?'up':r.direction<0?'down':''
+            const amount=start?fmt(r.value,r.decimals):fmt(r.opening,r.decimals)+' → '+fmt(r.value,r.decimals)
+            // These names, units and numbers are defined in progress.rs.
+            item.innerHTML='<div><span>'+r.measure+'</span><small>'+r.unit+'</small></div>'+trend(r)+
+                '<div><b>'+amount+'</b><small class="'+style+'">'+label+'</small></div>'
+            return item
+        }))
+        const through=result.years.filter(a=>a.year<=year)
+        text('growth-caution','From 2027 through '+year+', '+totalOf(through,'short_months')+' months fell short of basic orders and '+totalOf(through,'provision_gaps')+' had wider gaps. Paid hours per resident this year averaged '+fmt(y.paid_h_per_resident,1)+'. Local access, free time and happiness remain unverified.')
+    }
+    let previous,paired
+    function change(edit,status){
+        const prior=el('grid').value
+        if(!result||el('download').disabled)throw Error('Recalculate the starting plan first.')
+        changeRegister(edit)
+        if(!result){
+            const err=el('status').textContent
+            el('grid').value=prior
+            solve()
+            text(status,err)
+            return false
+        }
+        return true
+    }
+    function share(share){
+        const prior=result.progress.map((r,i)=>({...r,spend:result.years[i].purchases_per_person,misses:result.years[i].provision_gaps}))
+        if(change(e=>{e.resident_dividend_share=share},'share-status')){
+            paired=prior
+            drawIncome(result.progress[+el('year').value-2027])
+            text('share-status','Recalculated all 288 months. Only the dividend rule changed.')
+        }
+    }
+    el('share-now').onclick=()=>{if(el('resident-rate').reportValidity())share(el('resident-rate').valueAsNumber/100)}
+    el('restore-rule').onclick=()=>share(null)
+    for(const name of ['sharing','partners'])el('test-'+name).onclick=()=>{
+        el(name+'-example').click()
+        el('open-plans').scrollIntoView()
+    }
+    function drawIncome(row){
+        const {year,real_basic_iqd:basic,real_dividend_iqd:dividend,real_common_iqd:common,real_extra_iqd:extra}=row
+        const y=result.years[year-2027],start=result.progress[0],first=result.years[0]
+        const basis=result.grid.economy.resident_dividend_share
+        text('shared-value',units(common))
+        text('shared-split',fmt(basic)+' basic order + '+fmt(dividend)+' cash dividend')
+        text('other-orders','Real IQD, yearly average · Additional orders of '+fmt(extra)+' IQD excluded')
+        text('income-heading',year===2027?'What reaches residents in 2027?':'What reaches residents? 2027 → '+year)
+        const flow=(k,a,b,unit=' IQD')=>moneyRow(k,(year===2027?'':fmt(a)+' → ')+fmt(b)+unit)
+        el('resident-flows').innerHTML=flow('Basic order',start.real_basic_iqd,basic)+
+            flow('Cash dividend',start.real_dividend_iqd,dividend)+
+            flow('Shared total',start.real_common_iqd,common)+
+            flow('Additional orders',start.real_extra_iqd,extra)+
+            flow('Public provision',start.real_service_iqd,row.real_service_iqd)+
+            flow('All purchases / year',first.purchases_per_person,y.purchases_per_person,' USD')+
+            flow('Output / person / year',start.output_per_person,row.output_per_person,' USD')
+        el('dividend-funding').innerHTML=moneyRow('Eligible operating surplus',money(row.surplus_m))+
+            moneyRow('Share reserved for residents',fmt(100*row.dividend_rate,3)+'%')+
+            moneyRow('Reserved this year',money(row.reserved_m))+
+            moneyRow('Outside this allocation',money(row.surplus_m-row.reserved_m))+
+            moneyRow('Paid this year',money(row.distributed_m))+
+            moneyRow('Investment across Iraq',compactUSD(y.investment_bn))+
+            moneyRow('Unpaid transition claims',compactUSD(y.outstanding_claims_bn))
+        const factor=(n,d)=>d>0?fmt(n/d,2)+' times its starting value':'an amount with no positive opening comparison'
+        text('growth-diagnosis',year===2027?'Move the reporting year to compare future payments with this starting point.':
+            'Since 2027, output per person reached '+factor(row.output_per_person,start.output_per_person)+'. The real shared monthly amount reached '+factor(common,start.real_common_iqd)+'. The monthly basic order changed by '+signed(basic-start.real_basic_iqd)+' real IQD and the dividend by '+signed(dividend-start.real_dividend_iqd)+' real IQD. The basic order reflects essential costs, services supplied directly and the buying power of the choice allowance.')
+        text('allocation-rule',basis==null?'The study starts at 14%. After a year with at least half of machinery orders supplied locally, no new draws and no missed basic orders, it uses '+(result.score.id&16?'50':'30')+'%. It returns to 14% when these conditions lapse.':
+            'Your plan reserves '+fmt(100*basis,4)+'% from the first eligible surplus, independently of the machinery mix.')
+        const old=paired?.[year-2027]
+        el('matched-change').innerHTML=old?
+            '<strong>'+year+' · Previous rule → current rule</strong>'+
+            flow('Monthly dividend',old.real_dividend_iqd,dividend)+
+            flow('Shared monthly value',old.real_common_iqd,common)+
+            flow('Purchases / person / year',old.spend,y.purchases_per_person,' USD')+
+            flow('Months with wider gaps',old.misses,y.provision_gaps,'')+
+            flow('Output / person / year',old.output_per_person,row.output_per_person,' USD')+
+            flow('Indicators improved',old.improved,row.improved,''):''
+    }
+    // Proposals for joint work, never reported as actual treaties or orders.
+    const neighbours={__proto__:null,
+        'Jordan':['learning_exchange','Reciprocal language practice and food safety training for students and exporters.'],
+        'Kuwait':['ecology_water','Compare water conditions at Gulf sites and exchange coastal monitoring methods.'],
+        'Saudi Arabia':['ecology_nursery','Share native plant propagation methods for desert restoration.'],
+        'Türkiye':['ecology_water','Compare river measurements upstream and downstream to support drought planning.'],
+        'Iran':['ecology_reeds','Coordinate marsh restoration inspections and wetland field methods.'],
+        'Syria':['ecology_water','Exchange Euphrates water observations and early warnings.']
+    }
+    const further={__proto__:null,
+        UAE:['learning_mentor','Pair hospitality apprentices with Iraqi and Emirati design teams.'],
+        India:['learning_labs','Joint testing of food processing and packaging equipment.'],
+        Kenya:['learning_mentor','Train refrigeration mechanics together to reduce food losses.'],
+        Germany:['learning_labs','Compare machinery tests and repair methods in shared technical courses.'],
+        Japan:['ecology_watch','Exchange wetland observation and flood response training.'],
+        'South Korea':['culture_film','Co-produce short films and exchange production techniques.'],
+        'United Kingdom':['learning_exchange','Pair museum and language students for bilingual interpretation.']
+    }
+    const selected=el('partner-country')
+    const joint=el('joint-service')
+    function explainUnit(){
+        const activity=result.public_services.find(r=>r.activity===joint.value)
+        text('joint-unit','Unit per side · '+(activity?.unit??'Select a service')+'. The Iraqi quantity must fit within services delivered that year.')
+    }
+    function choose(){
+        const name=selected.value
+        el('joint-name').value=name
+        const activity=neighbours[name]?.[0]??further[name]?.[0]
+        if(activity&&Array.from(joint.options).some(o=>o.value===activity))joint.value=activity
+        explainUnit()
+        text('joint-status','')
+    }
+    selected.onchange=()=>{choose();drawRelations(result.progress[Number(el('year').value)-2027])}
+    joint.onchange=explainUnit
+    function controls(){
+        const last=selected.value
+        const other=new Set([...result.partnerships.map(p=>p.partner),...result.grid.economy.cooperation.map(a=>a.partner)])
+        selected.replaceChildren()
+        for(const [title,names] of [['Neighbouring states',Object.keys(neighbours)],['Further partners',Object.keys(further)],['Additional partners',[...other]]]){
+            const group=document.createElement('optgroup')
+            group.label=title
+            for(const name of names){
+                if(title==='Additional partners'&&!other.has(name))continue
+                group.append(new Option(name,name))
+                other.delete(name)
+            }
+            if(group.children.length)selected.append(group)
+        }
+        if(Array.from(selected.options).some(o=>o.value===last))selected.value=last
+        const prior=joint.value
+        joint.replaceChildren(...result.public_services.filter(r=>r.year===2027).map(r=>new Option(r.title,r.activity)))
+        if([...joint.options].some(o=>o.value===prior))joint.value=prior
+        choose()
+        el('joint-start').value=2027
+        el('joint-end').value=2050
+        el('joint-request').value=el('joint-offer').value=''
+    }
+    el('add-agreement').onclick=()=>{
+        for(const input of el('cooperation-inputs').querySelectorAll('input'))if(!input.reportValidity())return
+        const a={partner:el('joint-name').value.trim(),activity:joint.value,start:+el('joint-start').value,
+            end:+el('joint-end').value,annual_request:+el('joint-request').value,partner_offer:+el('joint-offer').value}
+        if(change(e=>{e.cooperation??=[];e.cooperation.push(a)},'joint-status')){
+            selected.value=a.partner
+            selected.onchange()
+            text('joint-status','Joint programme included. Expected deliveries remain conditional.')
+        }
+    }
+    function drawRelations(row){
+        const {year}=row
+        const name=selected.value
+        const history=result.partnerships.filter(p=>p.kind==='commercial'&&p.year<=year)
+        const annual=history.filter(p=>p.year===year)
+        const cumulative=totalOf(history,'margin_after_work_m')
+        const amount=v=>Math.abs(v)>=1?(v<0?'−':'')+usd(Math.abs(v))+'m':usd(v*1e6)
+        text('trade-count',amount(totalOf(annual,'repeats_m')))
+        text('trade-count-label','Simulated repeats across '+row.repeat_partners+' of '+annual.length+' commercial programmes')
+        text('world-margin','All commercial programmes · '+amount(totalOf(annual,'collected_m'))+' in modelled receipts this year. Cumulative producer margin after programme work from 2027 through '+year+' · '+amount(cumulative)+'. Even a small positive receipt counts toward the reach measure. These are simulated orders.')
+        const levels=history.filter(r=>r.partner===name)
+        text('exchange-count',result.grid.economy.cooperation.length?row.joint_partners+(row.joint_partners===1?' partner':' partners')+' sharing services':'Shared service commitments unspecified')
+        text('relations-heading','Working with other countries in '+year)
+        text('country-title',name+' · '+(Object.hasOwn(neighbours,name)?'Neighbouring state':'Further partner'))
+        const work=result.market_work.find(r=>r.year===year&&r.project===name)
+        const p=result.partnerships.find(p=>p.year===year&&p.kind==='commercial'&&p.partner===name)
+        text('country-aim',work?'Proposed Iraqi activity · '+work.activity:'No commercial programme supplied. Joint services can be modelled separately.')
+        text('country-offer',work?'Proposed partner benefit · '+work.partner_benefit:'')
+        text('country-next',neighbours[name]||further[name]?'Joint proposal · '+(neighbours[name]??further[name])[1]:'Design a joint service with this partner below.')
+        const value=(title,n)=>moneyRow(title,amount(n))
+        el('country-accounts').innerHTML=p?
+            moneyRow('Domestic work',fmt(p.local_iqd_m*1e6,2)+' IQD')+value('Foreign work',p.foreign_usd_m)+
+            value('Modelled collections',p.collected_m)+value('Including repeats',p.repeats_m)+value('Producer margin after work',p.margin_after_work_m)+
+            value('Cumulative margin after work',totalOf(levels,'margin_after_work_m')):''
+        text('country-commercial',p?'Repeat sales are included once. The margin deducts domestic and foreign work.':'No commercial budget in this scenario.')
+        const list=el('joint-results')
+        list.replaceChildren()
+        result.grid.economy.cooperation.forEach((a,i)=>{
+            const actual=result.partnerships.find(r=>r.year===year&&r.partner===a.partner&&r.activity===a.activity&&r.kind==='joint service')
+            const title=result.public_services.find(r=>r.activity===a.activity)?.title
+            const block=document.createElement('div'),remove=document.createElement('button'),label=document.createElement('p')
+            label.textContent=a.partner+' · '+title+' · '+a.start+'–'+a.end+' · '+
+                (actual?year+' · '+actual.unit+' · '+fmt(actual.matched,2)+' paired units per side from '+fmt(a.annual_request,2)+' requested and '+fmt(a.partner_offer,2)+' offered. Iraqi costs already booked · '+fmt(actual.local_iqd_m*1e6)+' IQD and '+usd(actual.foreign_usd_m*1e6)+' FX.':'Outside the selected year.')
+            remove.textContent='Remove programme'
+            remove.className='quiet'
+            remove.onclick=()=>change(e=>e.cooperation.splice(i,1),'joint-status')
+            block.append(label,remove)
+            list.append(block)
+        })
+    }
+    function draw(y){
+        if(previous!==result){
+            paired=null
+            previous=result
+            el('resident-rate').value=Number(((result.grid.economy.resident_dividend_share??(result.score.id&16?0.5:0.3))*100).toFixed(8))
+            text('share-status','')
+            text('joint-status','')
+            const s=result.score
+            const gaps=[]
+            if(s.basic)gaps.push(s.basic+' months short of the basic order')
+            if(s.min_fx_bn< -1e-9)gaps.push(compactUSD(-s.min_fx_bn)+' reserve shortfall')
+            if(s.peak_arrears_bn>1e-9)gaps.push(compactUSD(s.peak_arrears_bn)+' in peak arrears')
+            if(s.service_fx_gap_bn>1e-9)gaps.push(compactUSD(s.service_fx_gap_bn)+' of unfunded service imports')
+            el('unfunded-path').hidden=!gaps.length
+            text('unfunded-path','This path fails the full 2027–2050 funding and basic provision test. '+gaps.join(' · '))
+            controls()
+        }
+        const row=result.progress[y.year-2027]
+        drawOutcomes(row,y)
+        drawIncome(row)
+        drawRelations(row)
+    }
+    return {draw,locate,open}
+}

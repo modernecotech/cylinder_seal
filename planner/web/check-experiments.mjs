@@ -10,7 +10,7 @@ const dir=await mkdtemp(join(tmpdir(),'iraq-experiments-'))
 const wasm=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
 const desktop='target/release/cylinder-plan'
 try{
-    for(const [name,count] of Object.entries({everyday:9,visitors:16,creative:9,connected:129})){
+    for(const [name,count] of Object.entries({sharing:7,partners:5,everyday:9,visitors:16,creative:9,connected:129})){
         const path='experiments/'+name+'.json'
         const study=JSON.parse(await readFile(path))
         const output=join(dir,name)
@@ -33,6 +33,38 @@ try{
         assert.equal(run.monthly.length,288)
         assert.equal(run.regional_provision.length,288*18)
         assert.equal(run.years.at(-1).exports_bn,rows.at(-1).exports_bn)
+        assert.equal(run.progress.at(-1).improved,rows.at(-1).improved)
+        assert.equal(run.progress.at(-1).real_common_iqd,rows.at(-1).real_common_iqd)
+        if(name==='sharing'){
+            const guide=await readFile(new URL('../PROGRESS.md',import.meta.url),'utf8')
+            const whole=v=>Math.round(v).toLocaleString('en-US')
+            const start=wasm.selectCase(study,0)
+            wasm.open(start.grid)
+            const opening=wasm.replay(start.plan)
+            assert.equal(opening.progress.length,24)
+            assert.equal(opening.outcomes.length,24*12)
+            for(const r of opening.progress.filter(r=>r.year===2027||r.year%5===0)){
+                const cells=[r.real_basic_iqd,r.real_dividend_iqd,r.real_common_iqd,r.real_extra_iqd,r.real_service_iqd].map(whole)
+                assert(guide.includes('| '+r.year+' | '+cells.join(' | ')+' |'),'Update resident progress table')
+            }
+            for(const r of rows){
+                const label=r.case?whole(Object.values(r.changes)[0]*100)+'%':'Original study'
+                const cells=[label,whole(r.real_common_iqd),whole(r.purchases_per_resident),r.wider_gap_months,r.cash_and_basic_pass?'Pass':'Shortfall']
+                assert(guide.includes('| '+cells.join(' | ')+' |'),'Update sharing comparison')
+            }
+            const total=(rows,key)=>rows.reduce((a,r)=>a+r[key],0).toFixed(2)
+            assert.equal(total(opening.partnerships,'margin_after_work_m'),'-53.46')
+            assert.equal(total(opening.partnerships.filter(r=>r.year===2050),'repeats_m'),'5.59')
+            assert.equal(rows[1].real_dividend_iqd,0)
+            assert(rows[5].real_common_iqd>rows[4].real_common_iqd)
+            assert(rows[5].purchases_per_resident<rows[4].purchases_per_resident)
+        }
+        if(name==='partners'){
+            assert.equal(rows[1].repeat_partners,0)
+            assert.equal(rows[3].joint_partners,4)
+            assert.equal(rows[4].exports_bn,rows[0].exports_bn)
+            assert.equal(run.partnerships.find(r=>r.year===2050&&r.partner==='Türkiye'&&r.kind==='joint service').matched,300)
+        }
         if(name==='creative'){
             const sales=run.production.filter(r=>r.product==='Museum licences'&&r.receipts_bn>0)
             assert(sales.length&&sales[0].year>=2033)
@@ -66,7 +98,7 @@ try{
             assert.equal(rows[8].visitor_trips_m,rows[13].visitor_trips_m)
         }
     }
-    console.log('Native and Wasm national experiments agree across 163 runs and the selected replays.')
+    console.log('Native and Wasm national experiments agree across 175 runs and the selected replays.')
 }finally{
     await rm(dir,{recursive:true,force:true})
 }

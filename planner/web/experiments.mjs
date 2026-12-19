@@ -31,7 +31,7 @@ function setupExperiments(){
     function reset(){
         setStructured()
         axes.replaceChildren()
-        el('indicator').value='wider_gap_months'
+        el('indicator').value='real_common_iqd'
         el('proposal-kind').value='household_offers'
         configure()
         el('proposal-status').textContent=''
@@ -101,6 +101,10 @@ function setupExperiments(){
             'Fraction of growth capital offered to automation, from 0 to 1. Replaces the study’s 45% bid and early minimum.')
         add('Other national inputs',econ+'technology_share','Study minimum for automation through 2031',e.technology_share,
             'Only raises the study bid. Ignored when you choose an automation investment share.')
+        add('Resident income',econ+'resident_dividend_share','Share of eligible surplus for all residents',e.resident_dividend_share,
+            'Fraction from 0 to 1. Applies from the first surplus, regardless of machinery orders.')
+        add('International relations',econ+'fund_outreach','Fund commercial programmes',e.fund_outreach)
+        add('International relations',econ+'outreach_reinvestment','Reinvest producer margin · share',e.outreach_reinvestment)
         add('Land, food & water',econ+'portfolio/ecology_share','Ecology share after care',p.ecology_share)
         for(const [i,year] of [2030,2040,2050].entries()){
             add('Population',econ+'population_targets_m/'+i,year+' residents · million',e.population_targets_m[i])
@@ -227,13 +231,14 @@ function setupExperiments(){
         if(row.error){
             tr.insertCell().textContent=String(row.case)
             const cell=tr.insertCell()
-            cell.colSpan=14
+            cell.colSpan=19
             cell.textContent=row.error
             cell.className='reject'
             return
         }
         const changes=Object.entries(row.changes).map(([path,v])=>{
             const key=path.split('/').at(-1)
+            if(path==='/grid/economy/cooperation')return v.length?v.map(a=>a.partner).join(', '):'No joint services'
             if(Array.isArray(v)&&['offers','household_offers','sectors','services'].includes(key)){
                 return v.map(o=>(o.title??o.name)+(key==='sectors'?' · opening mentors '+fmt(o.opening_mentors):'')).join(', ')
             }
@@ -251,14 +256,21 @@ function setupExperiments(){
             } catch(err){message(err.message,true)}
             finally{reopening=false}
         })
-        for(const v of [changes||'Unchanged inputs',row.basic_gap_months,row.wider_gap_months,
+        for(const v of [changes||'Unchanged inputs',row.cash_and_basic_pass?'Pass':'Shortfall',row.improved,row.declined,fmt(row.real_common_iqd),row.joint_partners,row.basic_gap_months,row.wider_gap_months,
             fmt(row.housing_gap),row.hdi.toFixed(4),fmt(row.basic_iqd),fmt(row.dividend_iqd),
             usd(row.purchases_per_resident),fmt(row.service_cost_m,2),fmt(row.visitor_trips_m,2),
             fmt(row.service_exports_bn,2),fmt(row.exports_bn,2),fmt(row.imports_bn,2),fmt(row.net_fx_bn,2)]){
             tr.insertCell().textContent=v
         }
+        if(!row.cash_and_basic_pass)tr.cells[2].className='reject'
     }
     const measures={
+        improved:['National indicators improved since 2027',0],
+        declined:['National indicators declining since 2027',0],
+        real_common_iqd:['Shared real IQD · monthly average in 2050',0],
+        real_dividend_iqd:['Dividend · real monthly IQD in 2050',0],
+        repeat_partners:['Commercial partners with repeats · 2050',0],
+        joint_partners:['Joint service partners · 2050',0],
         wider_gap_months:['Months with wider gaps · 2027–2050',0],
         basic_gap_months:['Months short of basics · 2027–2050',0],
         basic_iqd:['Basic order · December 2050 IQD',0],
@@ -335,6 +347,16 @@ function setupExperiments(){
         try{run(specification())}catch(err){message(err.message,true)}
     }
     function chooseExample(id){
+        if(id==='partners'){
+            clear()
+            axes.replaceChildren()
+            axis({path:econ+'fund_outreach',values:'false, true'})
+            setStructured({[econ+'cooperation']:exampleChoices.partners[econ+'cooperation']})
+            el('structured').open=false
+            el('indicator').value='joint_partners'
+            message('Compare no joint services with four proposed exchanges, with and without commercial work. The comparison replaces existing joint proposals in the alternatives. Your starting case is preserved.')
+            return
+        }
         if(id==='creative'){
             if(!result||el('download').disabled){message('Recalculate your starting plan first.',true);return}
             const extra={}
@@ -363,7 +385,7 @@ function setupExperiments(){
         axes.replaceChildren()
         setStructured()
         choices.forEach(axis)
-        el('indicator').value=id==='visitors'?'visitor_trips_m':'wider_gap_months'
+        el('indicator').value=id==='visitors'?'visitor_trips_m':id==='sharing'?'real_common_iqd':'improved'
         message('Editable sensitivity test. Choose Compare combinations to use these values with the current national inputs.')
     }
     for(const id of Object.keys(exampleChoices))el(id+'-example').onclick=()=>chooseExample(id)

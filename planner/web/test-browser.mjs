@@ -157,6 +157,39 @@ async function exerciseRegister(tab) {
     assert.match(await tab.locator('#documented-market').textContent(),/Supported portion\$100/)
 }
 
+async function exerciseProgress(tab) {
+    assert.equal(await tab.innerText('#breadth'),'9 of 12 improved')
+    assert.equal(await tab.locator('#wellbeing-grid .indicator').count(),12)
+    assert.match(await tab.innerText('#shared-value'),/2,099,994/)
+    await tab.click('#view-income')
+    await tab.fill('#resident-rate','75')
+    await tab.click('#share-now')
+    assert.match(await tab.innerText('#matched-change'),/2,354,034/)
+    assert.match(await tab.innerText('#allocation-rule'),/75%/)
+    await tab.locator('#year').press('Home')
+    assert.match(await tab.innerText('#matched-change'),/2027/)
+    await tab.locator('#year').press('End')
+    await tab.fill('#resident-rate','100')
+    await tab.click('#share-now')
+    assert(await tab.locator('#unfunded-path').isVisible())
+    await tab.click('#restore-rule')
+    assert(await tab.locator('#unfunded-path').isHidden())
+    assert.match(await tab.innerText('#shared-value'),/2,099,994/)
+    await tab.click('#view-relations')
+    assert.match(await tab.innerText('#world-margin'),/53.46m/)
+    await tab.selectOption('#partner-country','Türkiye')
+    await tab.fill('#joint-request','120')
+    await tab.fill('#joint-offer','90')
+    await tab.click('#add-agreement')
+    assert.match(await tab.innerText('#joint-results'),/90 paired units/)
+    assert.match(await tab.innerText('#exchange-count'),/1 partner/)
+    assert.equal(await tab.locator('#wellbeing-grid .indicator').count(),13)
+    assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await tab.click('#joint-results button')
+    assert.equal(await tab.locator('#joint-results button').count(),0)
+    await tab.click('#view-outcomes')
+    await tab.click('#reset')
+}
 async function exerciseOpenPlans(tab) {
     const ready=async n=>{
         await tab.locator('#case-report:visible').waitFor({timeout:120000})
@@ -241,7 +274,7 @@ async function inspect(url,width) {
         if(width===500 && url===publication){
             await exerciseRegister(tab)
             await tab.click('#reset')
-            await exerciseOpenPlans(tab)
+            await exerciseProgress(tab);await exerciseOpenPlans(tab)
         }
         await tab.locator('#year').press('Home')
         assert.equal(await tab.locator('#selected').innerText(),'2027')

@@ -1,0 +1,15 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/fund_outreach": [false, true],
+    "/grid/economy/cooperation": [
+      [],
+      [
+        {"partner":"Türkiye","activity":"ecology_water","start":2028,"end":2050,"annual_request":500,"partner_offer":300},
+        {"partner":"Syria","activity":"ecology_water","start":2028,"end":2050,"annual_request":400,"partner_offer":400},
+        {"partner":"Jordan","activity":"learning_exchange","start":2028,"end":2050,"annual_request":5000,"partner_offer":4000},
+        {"partner":"Kenya","activity":"learning_mentor","start":2028,"end":2050,"annual_request":3000,"partner_offer":3000}
+      ]
+    ]
+  }
+}

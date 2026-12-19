@@ -125,14 +125,52 @@ h1{max-width:920px;margin:9px 0}
 #added-lines>div{border-top:1px solid #ccded9;margin-top:10px;padding-top:8px}
 @media(max-width:800px){#open-plans .axis{grid-template-columns:1fr auto}#open-plans .axis label:nth-child(-n+2){grid-column:span 2}#open-plans .new-fields{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){#open-plans .new-fields{grid-template-columns:1fr}}
+#national-growth{padding:0;overflow:hidden;margin:0 0 18px;scroll-margin-top:10px}
+.progress-top{display:grid;grid-template-columns:1fr 1.3fr 1fr;background:#10393d;gap:1px}
+.progress-top button{display:flex;flex-direction:column;gap:5px;border:0;border-radius:0;border-bottom:4px solid transparent;background:#10393d;padding:18px 21px 13px;align-items:start;text-align:left;color:#d2ebe4;overflow-wrap:anywhere}
+.progress-top button:hover,.progress-top button[aria-pressed=true]{background:#145453;border-color:#ffc170}
+.progress-top button span:first-child{letter-spacing:1.1px;color:#ffce8f;text-transform:uppercase;font-size:12px;font-weight:650}
+.progress-top button b{color:#fff;letter-spacing:-.03em;font:500 clamp(25px,2.5vw,34px)/1.15 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.progress-top button em{margin-top:auto;color:white;font-style:normal;font-weight:600;padding-top:7px}
+#direction-bar{display:flex;width:100%;height:6px;margin:6px 0}
+#direction-bar span{border-radius:1px}
+.progress-body{padding:20px}
+.progress-body h3{font-size:16px;margin:0 0 10px}
+.progress-body .bar{justify-content:flex-start;align-items:end;gap:12px;margin-bottom:12px}
+.progress-body .bar h2{margin:0 auto 0 0}
+.progress-body .quiet{background:white;color:#0f615c}
+.progress-body .quiet:hover{background:#e4f1ea}
+.progress-body details,#joint-results{margin:10px 0 0}
+.progress-body details p{margin-top:10px}
+.progress-body .policy-box{background:#f5f7f4;padding:16px;margin:12px 0;border:1px solid #d6e4db;border-radius:6px}
+#wellbeing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+.indicator{border-top:1px solid #dfebe6;display:grid;grid-template-columns:1.15fr .58fr 1fr;align-items:center;font-size:14px;gap:9px;padding:10px 0}
+.indicator span,.indicator small{display:block;overflow-wrap:anywhere}
+.indicator div:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.indicator small{font-size:12px}
+.indicator b{font-weight:600}
+.indicator svg{max-height:44px}
+.indicator .up{color:#006b57}
+.indicator .down{color:#a74817}
+#growth-caution{border-top:1px solid #d7e7e1;padding-top:12px}
+#cooperation-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+#cooperation-inputs label,.progress-body .bar label{min-width:0}
+.progress-body :is(span,p,h3){overflow-wrap:anywhere}
+.progress-body :is(input,select){min-width:0;max-width:100%}
+#joint-results>div{border-top:1px solid #c9dbd3;padding:10px 0}
+#matched-change strong{color:#195450}
+#share-status,#joint-status{font-weight:600}
+@media(max-width:900px){.progress-top button{padding:14px 10px}.progress-top button b{font-size:23px}#wellbeing-grid{grid-template-columns:1fr}#cooperation-inputs{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.progress-top{grid-template-columns:1fr}.progress-top button{display:grid;grid-template-columns:1fr auto;width:100%;padding:11px 14px 8px;align-items:center;gap:4px 10px;font-size:13px;border-bottom-width:2px}.progress-top button b{font-size:20px}.progress-top button em{padding-top:0;font-size:13px}.progress-top button span:not(:first-child),.progress-top button em{grid-column:1/-1}.progress-top button span:first-child{font-size:11px}#direction-bar{margin:3px 0}.progress-body{padding:13px}.indicator{font-size:13px;grid-template-columns:1.1fr .55fr 1fr;gap:6px}.progress-body .money strong{white-space:normal;text-align:right}.progress-body .money{gap:7px}.progress-body .policy-box{padding:11px}}
+@media(max-width:470px){#cooperation-inputs{grid-template-columns:1fr}.progress-top button{grid-template-columns:1fr}.indicator small{font-size:11px}}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
 <main id="planner">
 <p class="warning"><strong>Development build.</strong> The native solver still differs from the national study. Results are for testing only.</p>
 <div id="intro">
 <div class="overline">Iraq · National scenarios</div>
-<h1>What can every household rely on?</h1>
-<p>Follow a resident’s basic order, the projects that make supply possible and the buyers behind export growth.</p>
+<h1>How does growth improve life in Iraq?</h1>
+<p>Follow what reaches residents, which services improve and how Iraq and its neighbours can benefit together.</p>
 <div class="scenario-tabs" role="group" aria-label="Choose a starting plan">
 <button type="button" id="ambition" aria-pressed="true">Ambitious plan <small>991487</small></button>
 <button type="button" id="reference" aria-pressed="false">Reference plan <small>991456</small></button>
@@ -142,6 +180,77 @@ h1{max-width:920px;margin:9px 0}
 <div id="overview" hidden>
 <div class="row year-control"><label for="year">Reporting year</label><output for="year" id="selected"></output><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span></div>
 <p id="conditional"></p>
+<section id="national-growth" aria-label="National progress">
+<div class="progress-top">
+  <button id="view-outcomes" aria-controls="national-outcomes" aria-pressed="true">
+    <span>National progress</span><b id="breadth"></b><span id="direction-counts"></span>
+    <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes ↓</em>
+  </button>
+  <button id="view-income" aria-controls="resident-gains" aria-pressed="false">
+    <span>Shared monthly value per resident</span><b id="shared-value"></b>
+    <span id="shared-split"></span><span id="other-orders"></span><em>Trace and change the dividend ↓</em>
+  </button>
+  <button id="view-relations" aria-controls="international" aria-pressed="false">
+    <span>International relations</span><b id="trade-count"></b>
+    <span id="trade-count-label"></span><span id="exchange-count"></span><em>Explore mutual benefits ↓</em>
+  </button>
+</div>
+<p id="unfunded-path" class="warning" hidden></p>
+<div class="progress-body" id="national-outcomes">
+  <div class="bar"><h2 id="outcome-heading"></h2><small>Each trend runs from 2027 to 2050. The dot marks your year.</small></div>
+  <div id="wellbeing-grid"></div>
+  <p id="growth-caution"></p>
+  <details><summary>What the measures tell us</summary>
+  <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. Fewer missing homes and a smaller ecological water deficit are improvements. The two monthly income figures use yearly averages adjusted for retail prices. The basic order pays for goods, while the dividend is cash from prior operating surplus.</p>
+  <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. Bookings, attendances and restored area describe delivery volumes. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a thirteenth measure counts partners with matched services. Compare the individual changes when plans have different numbers of measures.</p>
+  <p>Personal access, quality, satisfaction and control of time need independent evidence. A smaller number of paid hours does not establish greater freedom. International measures describe economic and social activity. They cannot establish diplomatic trust or environmental outcomes.</p></details>
+</div>
+<div class="progress-body" id="resident-gains" hidden>
+  <h2 id="income-heading"></h2>
+  <p>Real IQD per person per month, averaged over the year. Every resident receives the same basic order and any common cash dividend regardless of paid work.</p>
+  <div class="account-pair">
+    <div><h3>What residents receive</h3><div id="resident-flows"></div></div>
+    <div><h3>How Iraq funds the dividend this year</h3><div id="dividend-funding"></div></div>
+  </div>
+  <p id="growth-diagnosis"></p>
+  <div class="policy-box">
+    <h3>How much surplus should residents share?</h3>
+    <p id="allocation-rule"></p>
+    <div class="bar"><label>Resident share, %<input type="number" min="0" max="100" step="any" id="resident-rate" required></label>
+    <button id="share-now">Apply from first surplus</button><button class="quiet" id="restore-rule">Use study rule</button><button class="quiet" id="test-sharing">Compare sharing choices</button></div>
+    <p id="share-status" role="status"></p><div id="matched-change"></div>
+  </div>
+  <p>The model reserves a share of positive net operating surplus after senior claims, equipment renewal and transition obligations. Payments arrive the following month. A larger share leaves less for producers to reinvest. If eligible surplus disappears, the cash dividend can fall to zero. The basic order has its own supply rule.</p>
+  <p>Additional family orders use new digital IQD only against eligible deliveries. Public provision is an in-kind value. Both are shown separately. Household purchases include spending from income and savings, so adding them to the receipts above would count some spending twice.</p>
+</div>
+<div class="progress-body" id="international" hidden>
+  <h2 id="relations-heading"></h2>
+  <p>Explore trade, skills, cultural exchange and environmental cooperation with neighbours and partners further afield. Each proposal needs a contribution from both sides.</p>
+  <p id="world-margin"></p>
+  <div class="bar"><label>Country or partner<select id="partner-country"></select></label><button id="test-partners" class="quiet">Compare trade and shared services</button></div>
+  <div class="account-pair">
+    <div><h3 id="country-title"></h3><p id="country-aim"></p><p id="country-offer"></p><p id="country-next"></p></div>
+    <div><h3>Commercial programme</h3><div id="country-accounts"></div><p id="country-commercial"></p></div>
+  </div>
+  <div class="policy-box">
+    <h3>Design a reciprocal programme</h3>
+    <p>Each matched unit pairs one existing Iraqi service unit with one offered by the partner. Both sides can exchange knowledge and results. Joint work can proceed even when commercial sales are zero.</p>
+    <div id="cooperation-inputs">
+    <label>Partner name<input id="joint-name" required></label>
+    <label>Activity<select id="joint-service"></select></label>
+    <label>First year<input id="joint-start" type="number" min="2027" max="2050" required></label>
+    <label>Last year<input id="joint-end" type="number" min="2027" max="2050" required></label>
+    <label>Iraqi units requested / year<input id="joint-request" type="number" min="0" step="any" required></label>
+    <label>Partner units offered / year<input id="joint-offer" type="number" min="0" step="any" required></label>
+    </div>
+    <p id="joint-unit"></p><button id="add-agreement">Add and recalculate</button>
+    <p id="joint-status" role="status"></p>
+    <div id="joint-results"></div>
+  </div>
+  <p>Iraqi costs are shares of existing service invoices. Programmes competing for the same delivery share it proportionally. Partner capacity is assumed. No extra sales, savings or improvements in wellbeing are credited for signing an agreement.</p>
+  <a href="#customer-evidence">Check paid buyer evidence ↓</a>
+</div>
+</section>
 <div class="national-views">
 <section><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person, independent of employment</p><div id="security-summary"></div><a href="#households">Check what people can obtain ↓</a></section>
 <section><h2>Buildable transition</h2><strong id="build-value"></strong><p>Hypothetical non-crude receipts when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan ↓</a></section>
@@ -154,7 +263,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -166,8 +275,8 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><h2>How do the choices compare?</h2><label>Measure<select id="indicator"></select></label></div>
 <div id="changes-chart"></div>
 <small>The centre line marks the starting case. Left means less and right means more. A smaller shortfall improves provision. Scroll across the table for every measure.</small>
-<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips m</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
-<small>Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
+<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Shared real IQD</th><th>Joint partners</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips m</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+<small>Improved and declined count 12 indicators against each case’s 2027 starting point, plus one more where joint services are specified. Shared real IQD is the monthly average of basic orders and dividends. Joint partners counts modelled exchanges. Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
 </div>
 <details id="add-activity"><summary>Propose a new product or service</summary>
 <p id="proposal-scope"></p>
@@ -203,7 +312,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <nav aria-label="Explore results">
-<a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
 <a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
 <a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
 </nav>
@@ -590,6 +699,7 @@ function draw(){
     const year=Number(el('year').value)
     el('selected').textContent=year
     const y=result.years[year-2027]
+    progressUI.draw(y)
     showViews(y)
     experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
@@ -1041,8 +1151,10 @@ for(const id of ['settings','grid','industrial-options'])el(id).addEventListener
 })
 const exampleChoices=/* EXAMPLES */
 /* EXPERIMENTS */
+/* PROGRESS */
+const progressUI=progressReader()
 const experiments=setupExperiments()
 reset()
-if(location.hash==='#open-plans')el('open-plans').scrollIntoView()
+progressUI.locate()
 </script>
 </html>

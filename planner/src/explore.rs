@@ -75,7 +75,12 @@ impl Experiment {
         let (s, b) = c.replay(plan)?;
         let y = b.years.last().context("missing 2050 accounts")?;
         let services = b.public_services.iter().filter(|r| r.year == y.year);
+        let report = crate::progress::report(&b, &c.grid.economy)?;
+        let progress = report.years.last().context("missing national progress")?;
         let result = json!({
+            "improved":progress.improved, "declined":progress.declined,
+            "real_common_iqd":progress.real_common_iqd,"real_dividend_iqd":progress.real_dividend_iqd,
+            "repeat_partners":progress.repeat_partners,"joint_partners":progress.joint_partners,
             "case":index,"plan":plan,"changes":changes,"cash_and_basic_pass":s.feasible(),
             "basic_gap_months":s.basic,"wider_gap_months":s.wider,
             "minimum_fx_bn":s.min_fx_bn,"net_fx_bn":s.net_fx_bn,

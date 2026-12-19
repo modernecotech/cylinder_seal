@@ -4,6 +4,8 @@
 
 ## Questions to try
 
+**How much growth reaches people?** Use **Sharing the surplus** to test six allocations against the starting rule. Compare shared real IQD, total purchases, investment, funding and shortfalls. **International cooperation** separates commercial outreach from reciprocal public services. See the [national progress guide](PROGRESS.md) for the mechanics and results.
+
 **What helps families when water or credit is scarce?** Select **Food, education & national investment**. Cross two choices each for river inflows, the food budget weight, learning services, monthly digital IQD for optional purchases, border delays, equipment financing and investment in automation. The [seven-way experiment](experiments/connected.json) tests 128 combinations and the unchanged starting case. Each of the seven choices can be edited or removed.
 
 With the starting assumptions supplied here, all 128 combinations deliver the basic national order in every month. Shortfalls in wider provision range from 131 to 264 months out of 288. Check which services are missing before selecting a policy. The national basic test cannot establish local access.
@@ -16,7 +18,7 @@ The licence represents one digital access pass sold overseas. At the proposed $6
 
 **Would attracting more visitors be enough?** Select **Tourism demand & investment**. The [visitor experiment](experiments/visitors.json) crosses three buyer budgets and five investment priorities. Each priority is a first claim for visitor routes on the remaining expansion budget after the early factory allocation. Unused funds return to the common ranking. It is possible to win other investment even at zero priority.
 
-Choose **Compare combinations**. The starting row holds all current settings, including any economic stress already applied. The chart initially shows wider gaps or visitor trips. Change the measure to see household spending, the common order, housing, HDI, imports, reserves or other outcomes. The chart centres each measure on its starting value. Cases with a shortfall remain visible. A rejected case carries an error.
+Choose **Compare combinations**. The starting row holds all current settings, including any economic stress already applied. Each starting question selects a measure for its chart. Change the measure to see household spending, the common order, housing, HDI, imports, reserves or other outcomes. The chart centres each measure on its starting value. Cases with a shortfall remain visible. A rejected case carries an error.
 
 Select **Open** on a row to recalculate all accounts for those choices. The comparison stays available while you inspect the reporting years and underlying orders. Changing the settings clears the old comparison. **Restore baseline** returns to the original plan. Unsaved proposals will be cleared.
 

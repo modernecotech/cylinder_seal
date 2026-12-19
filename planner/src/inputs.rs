@@ -19,6 +19,9 @@ pub enum WalletChoice {
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
     pub portfolio: crate::portfolio::Portfolio,
+    /// None reproduces the original machinery-dependent distribution rule.
+    pub resident_dividend_share: Option<f64>,
+    pub cooperation: Vec<crate::progress::Agreement>,
     pub evidence: crate::evidence::Register,
     pub population_spread: f64,
     pub industry: crate::industry::Terms,
@@ -166,6 +169,8 @@ impl Default for Economy {
         Self {
             industry: Default::default(),
             portfolio: Default::default(),
+            resident_dividend_share: None,
+            cooperation: Vec::new(),
             input_plants: Default::default(),
             evidence: Default::default(),
             population_spread: 0.10,
@@ -429,6 +434,7 @@ impl Economy {
                     self.existing_input_share,
                     self.collections,
                     self.export_indirect_inputs,
+                    self.resident_dividend_share.unwrap_or_default(),
                     self.outreach_reinvestment,
                     self.equipment_financed,
                     self.essential_shortfall_financed,
@@ -818,6 +824,7 @@ impl Inputs {
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
         let services = crate::services::Catalogue::read(root, &e.portfolio)?;
+        crate::progress::validate(&e.cooperation, &services)?;
         let mut design: Design =
             serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
         let dev: Development =

@@ -29,6 +29,7 @@ mod places;
 mod portfolio;
 mod power;
 mod production;
+mod progress;
 mod projects;
 mod residents;
 mod search;

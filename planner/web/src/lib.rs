@@ -3,6 +3,8 @@
 mod annual;
 #[path = "../../src/automation.rs"]
 pub mod automation;
+#[path = "../../src/progress.rs"]
+mod progress;
 #[path = "../../src/residents.rs"]
 pub mod residents;
 // Browser bindings. All economic logic is compiled from the desktop source.
@@ -177,7 +179,9 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
         match action {
             2 => {
                 let (score, b) = c.replay(arg)?;
+                let report=progress::report(&b,&c.grid.economy)?;
                 Ok(json!({
+                    "progress":report.years, "outcomes":report.outcomes, "partnerships":report.partners,
                     "export_evidence": b.export_evidence, "national_comparisons": evidence::compare(c,arg,&b)?,
                     "score":score, "choice":c.choice(arg),"years":b.years,"monthly":materials::statements(&b.months,&b.processor_invoices),
                     "programme_annual":b.programme_annual,"national_accounts":b.national_accounts,"trade":trade::statements(&b.trade),"gateway_lines":b.gateway_lines,"gateway_skills":b.gateway_skills,"gateway_works":b.gateway_works,"market_work":b.market_work,"buyer_orders":b.buyer_orders,"market_attribution":b.market_attribution,"market_plans":b.market_plans,"claims":b.claims,"input_orders":b.input_orders,"grid_runoff":b.grid_runoff,"attainment":b.attainment,"activities":b.activities,"uses":b.uses,"prices":b.prices,"opportunities":b.opportunities,

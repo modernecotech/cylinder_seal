@@ -3153,3 +3153,94 @@ fn additional_industries_need_buyers_finance_installation_and_skills() {
     g.economy.portfolio.offers[0].name = " robotics  &  automation ".into();
     assert!(Country::open(&c.root, g).is_err());
 }
+
+#[test]
+fn resident_share_is_paid_after_settlement_and_measured_at_retail_prices() {
+    let e = |share| edited(|e| e.resident_dividend_share = Some(share));
+    let mut opening = Vec::new();
+    for share in [0., 0.5, 1.] {
+        let c = e(share);
+        let (score, b) = c.replay(REFERENCE).unwrap();
+        assert_eq!(score, c.evaluate(REFERENCE));
+        assert_eq!(b.months[0].dividend_paid_m, 0.);
+        assert!(b.months.iter().all(|m| m.dividend_rate == share));
+        for row in b.months.windows(2) {
+            assert!((row[0].net_productive_m * share - row[1].dividend_paid_m).abs() < 1e-7);
+        }
+        let r = crate::progress::report(&b, &c.grid.economy).unwrap();
+        assert_eq!(r.outcomes.len(), 12 * 24);
+        assert_eq!(r.years[0].unchanged, 12);
+        assert_eq!(r.years[23].joint_partners, 0);
+        for (year, ms) in r.years.iter().zip(b.months.chunks_exact(12)) {
+            assert_eq!(year.improved + year.unchanged + year.declined, 12);
+            let expected = ms
+                .iter()
+                .map(|m| (m.base_iqd + m.dividend_iqd) / m.retail_price)
+                .sum::<f64>()
+                / 12.;
+            assert!((year.real_common_iqd - expected).abs() < 1e-6);
+            assert!((year.reserved_m - share * year.surplus_m).abs() < 1e-5);
+            assert!(year.distributed_m == 0. || share > 0.);
+        }
+        opening.push((b.months[0].base_iqd, r.years.last().unwrap().distributed_m));
+    }
+    assert!(opening.iter().all(|x| x.0 == opening[0].0));
+    assert_eq!(opening[0].1, 0.);
+    assert!(opening[1].1 > 0.);
+    let mut grid = Grid::default();
+    grid.economy.resident_dividend_share = Some(1.01);
+    assert!(grid.validate().is_err());
+}
+
+#[test]
+fn reciprocal_programmes_share_actual_service_capacity_without_creating_exports() {
+    use crate::progress::{Agreement, report};
+    let cooperation = |partner: &str, offer| Agreement {
+        partner: partner.into(),
+        activity: "ecology_water".into(),
+        start: 2032,
+        end: 2034,
+        annual_request: 1e12,
+        partner_offer: offer,
+    };
+    let c = edited(|e| {
+        e.cooperation = vec![
+            cooperation("Türkiye", 1e12),
+            cooperation("Syria", 1e12),
+            cooperation("Jordan", 0.),
+        ]
+    });
+    let (s, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(s, country().evaluate(REFERENCE));
+    let r = report(&b, &c.grid.economy).unwrap();
+    assert_eq!(r.years[4].joint_partners, 0);
+    assert_eq!(r.years[5].joint_partners, 2);
+    assert_eq!(r.years[8].joint_partners, 0);
+    let water = b
+        .public_services
+        .iter()
+        .find(|a| a.year == 2032 && a.activity == "ecology_water")
+        .unwrap();
+    let rows = r
+        .partners
+        .iter()
+        .filter(|p| p.year == 2032 && p.kind == "joint service");
+    assert_eq!(rows.clone().count(), 3);
+    assert!((rows.clone().map(|p| p.matched).sum::<f64>() - water.delivered).abs() < 1e-6);
+    assert!(
+        (rows
+            .clone()
+            .map(|p| p.foreign_usd_m + p.local_iqd_m / c.grid.economy.iqd_per_usd)
+            .sum::<f64>()
+            - water.cost_m)
+            .abs()
+            < 1e-7
+    );
+    assert!(
+        rows.clone()
+            .all(|p| p.collected_m == 0. && p.matched <= p.offered)
+    );
+    let mut grid = c.grid.clone();
+    grid.economy.cooperation.push(cooperation("SYRIA", 2.));
+    assert!(Country::open(&c.root, grid).is_err());
+}

@@ -4,6 +4,10 @@
 
 The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
+## National progress and resident benefits
+
+[Explore the national scorecard](https://modernecotech.github.io/cylinder_seal/#national-growth) to compare the selected year with 2027. Read the real purchasing power of the basic order separately from the variable cash dividend. [Change the sharing rule](https://modernecotech.github.io/cylinder_seal/#resident-gains) or [pair public services with another country](https://modernecotech.github.io/cylinder_seal/#international). The [measurement guide](PROGRESS.md) gives all indicators, the distribution and cooperation rules, counterexamples and reproduction commands. Physical access and lived experience need additional evidence.
+
 ## Design a national plan
 
 [Open the scenario builder](https://modernecotech.github.io/cylinder_seal/#open-plans). Choose your own assumptions about households, services, food, water, culture, skills, mobility, industry, business, technology, trade, finance and population. Enter several alternatives per assumption to compare every combination. A policy number is only one part of the specification. Each new proposal competes for existing resources. Test a new local business, public service or export and check its sales or deliveries.
@@ -308,7 +312,7 @@ node web/test-offline.mjs target/comparison
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 65 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 68 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from plan 991487 over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
 
