@@ -26,6 +26,7 @@ if(el('sold-abroad').children.length!==4||el('paid-locally').children.length!==4
 if(el('visitor-flows').children.length!==9||el('freight-flows').children.length!==9||!el('trip-summary').textContent.includes('2050'))throw Error('route accounts')
 if(!result.transit_work.some(r=>r.paid>0))throw Error('missing paid processing')
 if(el('task-chart').children.length!==12||el('common-totals').children.length!==7||el('supplier-totals').children.length!==7)throw Error('missing production or household breakdown')
+if(el('hdi-paths').children.length!==7||!el('hdi-paths').textContent.includes('Service delivery'))throw Error('HDI comparison')
 if(!el('learning-year').textContent.includes('0.992')||el('materials-account').children.length!==7||!el('partnership-year').textContent.includes('2050'))throw Error('outcomes and partnership accounts')
 if(el('shared-networks').rows.length!==7||el('courses').children.length!==7||el('skill-bills').children.length!==6||!el('training-year').textContent.includes('72 product accounts'))throw Error('skills and network coverage')
 if(el('commercial-partners').rows.length!==11||!el('commercial-year').textContent.includes('2050')||el('commercial-cost').children.length!==5||el('commercial-sales').children.length!==5)throw Error('partner accounts')

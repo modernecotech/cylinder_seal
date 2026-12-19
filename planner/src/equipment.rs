@@ -156,7 +156,7 @@ pub fn audit(b: &Ledger, t: &Terms) -> Result<()> {
                 && eq(r.saved_m, r.delivered * t.base_usd / 1e6 - r.payment_m)
                 && months.iter().all(|m| eq(
                     m.wallet_imported_m,
-                    m.source_household_orders_m + m.equipment_imports_m
+                    m.source_household_orders_m + m.equipment_imports_m + m.wallet_import_paid_m
                 )),
             "equipment contract or supplier overlap in {}",
             r.year

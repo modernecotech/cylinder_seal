@@ -112,7 +112,7 @@ fn areas(src: &Path) -> Result<Vec<u8>> {
     }
     Ok(w.into_inner()?)
 }
-fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
+pub(crate) fn json_rows(bytes: &[u8], field: Option<&str>) -> Result<Vec<u8>> {
     let v: serde_json::Value = serde_json::from_slice(bytes)?;
     let list = if let Some(name) = field {
         v.pointer(name).context("missing data array")?

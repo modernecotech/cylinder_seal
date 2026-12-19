@@ -39,8 +39,13 @@ try{
         const csv=rows(await readFile(join(directory,file+'.csv'),'utf8'))
         const keys=csv.next().value
         if(entries.length===0){
-            assert.equal(name,'claims')
-            assert.deepEqual(keys,['year','month','due','group','kind','created_m','paid_m'])
+            const headers = {
+                claims:'year,month,due,group,kind,created_m,paid_m',
+                input_orders:'area,year,month,category,suppliers,requested_m,imported_m,delivered_m,unmet_m',
+                grid_runoff:'year,infra_available_m,infra_capital_m,infra_grant_m,infra_new_m,infra_opening_m,infra_revaluation_m,infra_paid_m,infra_interest_m,infra_closing_m,infra_unused_grant_m,infra_unused_loan_m',
+            }
+            assert.ok(Object.hasOwn(headers,name),name)
+            assert.deepEqual(keys,headers[name].split(','))
         }else assert.deepEqual([...keys].sort(),[...new Set(entries.flatMap(row=>Object.keys(row)))].sort(),name)
         let i=0
         for(const row of csv){
@@ -48,6 +53,12 @@ try{
             assert(entry && row.length===keys.length,name+' row '+i)
             for(let k=0;k<keys.length;k++){
                 const v=entry[keys[k]],text=row[k]
+                // The inherited balance sheet precedes all programme-month fields.
+                if(v===undefined && name==='national_accounts' && i===1 && entry.year===2026){
+                    assert.equal(text,'',keys[k]+' has no opening value')
+                    fields++
+                    continue
+                }
                 const equal=typeof v==='number'?
                     text.trim()!=='' && Number.isFinite(v) && Math.abs(v-Number(text))<=1e-7+1e-12*Math.abs(v):
                     text===(v===null || (v===undefined && name==='firms' && keys[k]==='denied_visits' && entry.id!=='tourism')?'':String(v))

@@ -70,7 +70,8 @@ pub struct Terms {
     pub child_share: f64,
     pub older_share: f64,
     pub census: f64,
-    services: f64,
+    pub services: f64,
+    pub opening_credit_m: f64,
     opening_debt: f64,
     rate: f64,
     buffer: f64,
@@ -151,6 +152,7 @@ impl Terms {
             transfers: g.transfers * monthly,
             census: a.census.people,
             services: g.services * monthly,
+            opening_credit_m: a.imf.bank_claims_other_iqd_bn * 1000. / fx,
             connection: a
                 .household
                 .water_connection
@@ -505,7 +507,9 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                 )
                 && eq(
                     x.commitments_m,
-                    m.programme_capital_m
+                    m.programme_capital_m - m.grid_grant_m - m.grid_loan_m
+                        + m.grid_interest_m
+                        + m.grid_principal_m
                         + m.contract_paid_m
                         + m.programme_protection_m
                         + m.programme_training_m
@@ -518,6 +522,8 @@ pub fn audit(t: &Terms, book: &Ledger) -> Result<()> {
                         + x.household_m()
                         + m.programme_protection_m
                         + m.programme_dividend_m
+                        + m.common_dividend_m
+                        + m.technology_return_m
                         + m.private_earnings_m
                         + book.benefits[i].paid_m
                         + m.resident_distribution_m

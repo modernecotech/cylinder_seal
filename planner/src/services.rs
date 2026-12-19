@@ -244,6 +244,15 @@ impl Catalogue {
             equipment: national.equipment.load(root)?,
         })
     }
+    pub(crate) fn reference_hours(&self, service: &Service) -> f64 {
+        let r = &self.lines[self.index(&service.activity).expect("audited service")];
+        r.paid_h + r.volunteer_h
+    }
+    pub(crate) fn care_hours(&self, child: f64) -> f64 {
+        (6. * 0.175 + 20. * 0.15 + 5. * 0.475 + 4. * 0.20)
+            * (0.75 + 0.5 * child / (1. - child))
+            * self.rules.formation
+    }
     pub fn quote(&self, e: &Economy, r: &Request) -> Offer {
         let p = &self.rules;
         let participation = e.volunteer_hours.unwrap_or(p.volunteering);
@@ -252,9 +261,7 @@ impl Catalogue {
         let child =
             crate::residents::age_share(r.year, r.opening_child_share, [0.329, 0.301, 0.274]);
         let factor = r.residents_m * (1. - child) / 12.;
-        let needs = (6. * 0.175 + 20. * 0.15 + 5. * 0.475 + 4. * 0.20)
-            * (0.75 + 0.5 * child / (1. - child))
-            * p.formation;
+        let needs = self.care_hours(child);
         let mut counts = [0.; 3];
         let group = |a: &Activity| match a.family.as_str() {
             "care" => 0,

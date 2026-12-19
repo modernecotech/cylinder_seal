@@ -154,6 +154,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "technology providers",
             m.task_local_service_m + m.station_local_m,
         )?;
+        pay(
+            "Iraqi technology return",
+            "technology providers",
+            "households",
+            m.technology_return_m,
+        )?;
         pay("credit interest", "firms", "banks", m.project_interest_m)?;
         pay("services", "central", "firms", fiscal.services_m)?;
         pay(
@@ -186,7 +192,28 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "households",
             m.programme_dividend_m,
         )?;
-        pay("capital", "central", "firms", m.programme_capital_m)?;
+        let grid_capital = m.grid_grant_m + m.grid_loan_m;
+        pay("grid grant", "external", "central", m.grid_grant_m)?;
+        pay("grid loan", "external", "central", m.grid_loan_m)?;
+        pay(
+            "grid amortisation",
+            "central",
+            "external",
+            m.grid_principal_m,
+        )?;
+        pay("grid interest", "central", "external", m.grid_interest_m)?;
+        pay(
+            "additional grid investment",
+            "central",
+            "firms",
+            grid_capital,
+        )?;
+        pay(
+            "capital",
+            "central",
+            "firms",
+            (m.programme_capital_m - grid_capital).max(0.),
+        )?;
         pay("training", "central", "firms", m.programme_training_m)?;
         pay("overlap", "central", "firms", m.programme_overlap_m)?;
         pay("contract", "central", "firms", m.contract_paid_m)?;
@@ -292,7 +319,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "provider imports",
             "firms",
             "external",
-            f.service_imports_m - f.partnership_foreign_m
+            f.service_imports_m + m.equipment_imports_m - f.partnership_foreign_m
                 + f.operating_imports_m
                 + m.source_service_saving_m
                 - m.source_service_m,
@@ -316,6 +343,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "firms",
             "households",
             m.private_earnings_m,
+        )?;
+        pay(
+            "export equity distribution",
+            "owner payable",
+            "households",
+            m.common_dividend_m,
         )?;
         pay(
             "resident distribution",
@@ -357,7 +390,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             "household imports",
             "firms",
             "external",
-            m.wallet_imported_m - m.source_household_m,
+            m.wallet_imported_m - m.equipment_imports_m - m.source_household_m,
         )?;
         pay(
             "protected imports",
@@ -499,6 +532,18 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
         )?;
         pay("foreign returns", "firms", "external", m.foreign_returns_m)?;
         pay(
+            "open wallet allocation",
+            "firms",
+            "resident payable",
+            m.wallet_due_m,
+        )?;
+        pay(
+            "earmark common return",
+            "firms",
+            "owner payable",
+            m.owner_due_m,
+        )?;
+        pay(
             "earmark resident distribution",
             "firms",
             "resident payable",
@@ -528,6 +573,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 && eq(net("builders"), 0.)
                 && eq(net("tax payable"), withheld - tax_due)
                 && eq(net("exchange"), 0.)
+                && eq(net("owner payable"), m.owner_due_m - m.common_dividend_m)
                 && eq(net("households"), m.household_cash_change_m)
                 && eq(
                     net("transition fund"),
@@ -536,7 +582,7 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
                 && eq(-net("IQD issuer"), m.issue_stock_m - m.issue_open_m)
                 && eq(
                     net("resident payable"),
-                    m.dividend_reserved_m - m.resident_distribution_m
+                    m.dividend_reserved_m + m.wallet_due_m - m.resident_distribution_m
                 )
                 && eq(
                     net("oil payable"),

@@ -245,6 +245,8 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
     let mut tags = 0.;
     let mut wallet = book.months.first().map_or(0., |m| m.opening_wallet_m);
     let mut payable = 0.;
+    let mut allocation = 0.;
+    let mut owner = 0.;
     let mut producer = 0.;
     let mut experience = 0;
     let eq = |a: f64, b: f64| (a - b).abs() < 1e-6 + 1e-12 * b.abs();
@@ -318,7 +320,17 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             "unbacked circulation or withdrawal at {i}"
         );
         ensure!(
-            eq(m.resident_distribution_m, payable)
+            eq(m.resident_distribution_m, payable + allocation)
+                && eq(m.wallet_paid_m, allocation)
+                && eq(m.dividend_paid_m, payable)
+                && eq(
+                    m.wallet_due_m,
+                    (m.wallet_due_m + m.family_retired_m) * m.wallet_share
+                )
+                && m.wallet_import_paid_m <= m.wallet_import_order_m + 1e-6
+                && m.wallet_import_order_m <= m.wallet_paired_m + 1e-6
+                && eq(m.common_dividend_m, owner)
+                && m.owner_due_m <= m.free_operating_m.max(0.) + 1e-6
                 && eq(m.dividend_reserved_m, m.net_productive_m * m.dividend_rate)
                 && eq(m.producer_opening_m, producer)
                 && b.contribution_m <= producer.max(0.) + 1e-6
@@ -329,7 +341,20 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
         );
         wallet = m.savings_m;
         tags = m.tracked_saved_m;
+        ensure!(
+            (0. ..=1.).contains(&m.export_dispatch)
+                && m.export_risk_cash_bn >= 0.
+                && m.export_loss_bn >= 0.
+                && eq(
+                    m.export_dispatch * m.export_loss_bn,
+                    m.export_loss_bn.min(m.export_risk_cash_bn)
+                )
+                && (m.export_loss_bn > 0. || m.export_dispatch == 1.),
+            "export commitments exceed available cash at {i}"
+        );
         payable = m.dividend_reserved_m;
+        allocation = m.wallet_due_m;
+        owner = m.owner_due_m;
         producer = m.producer_close_m;
 
         // The conversion is a use of non-crude receipts, never an extra
@@ -435,7 +460,11 @@ pub fn audit(book: &crate::engine::Ledger) -> Result<()> {
             eq(total(|m| m.private_use_m), y.household_bn)
                 && eq(total(|m| m.public_use_m), y.public_bn)
                 && eq(total(|m| m.investment_m), y.investment_bn)
-                && eq(total(|m| m.resident_distribution_m), y.dividend_bn)
+                && eq(total(|m| m.dividend_paid_m), y.dividend_bn)
+                && eq(total(|m| m.wallet_paid_m), y.wallet_paid_bn)
+                && eq(total(|m| m.technology_return_m), y.technology_return_bn)
+                && eq(total(|m| m.common_dividend_m), y.common_dividend_bn)
+                && eq(total(|m| m.owner_due_m), y.owner_accrual_bn)
                 && eq(total(|m| m.net_productive_m), y.distributable_bn)
                 && eq(months[11].savings_m * 0.001, y.savings_bn),
             "annual statement mismatch at {}",

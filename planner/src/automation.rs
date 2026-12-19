@@ -208,7 +208,7 @@ pub struct Fleet {
     lots: [[Lot; N]; YEARS],
     experience: [f64; N],
     reference: [f64; N],
-    design_m: f64,
+    pub(crate) design_m: f64,
 }
 #[derive(Default, Clone, Copy)]
 struct Quote {
@@ -252,6 +252,9 @@ pub struct Offer {
     pub scope: f64,
 }
 impl Offer {
+    pub fn repair_m(&self) -> f64 {
+        self.rows.iter().map(|q| q.repair).sum()
+    }
     pub fn controlled(&self) -> [f64; N] {
         self.rows.map(|q| {
             if q.installed > 0. {
@@ -402,16 +405,16 @@ impl Fleet {
 
 #[derive(Serialize)]
 pub struct Record {
-    year: u32,
+    pub(crate) year: u32,
     task: &'static str,
-    managed_h: f64,
+    pub(crate) managed_h: f64,
     managed_order_h: f64,
     unit: String,
-    gross_h: f64,
-    potential_h: f64,
-    installed_h: f64,
+    pub(crate) gross_h: f64,
+    pub(crate) potential_h: f64,
+    pub(crate) installed_h: f64,
     retired_h: f64,
-    orders_h: f64,
+    pub(crate) orders_h: f64,
     substitute_h: f64,
     attempt_h: f64,
     review_h: f64,
@@ -421,14 +424,14 @@ pub struct Record {
     saved_h: f64,
     task_count: f64,
     verified_count: f64,
-    capital_m: f64,
+    pub(crate) capital_m: f64,
     upkeep_m: f64,
-    equipment_fx_m: f64,
+    pub(crate) equipment_fx_m: f64,
     service_fx_m: f64,
-    repair_local_m: f64,
+    pub(crate) repair_local_m: f64,
     gwh: f64,
     mm3: f64,
-    family: &'static str,
+    pub(crate) family: &'static str,
     bid_potential: f64,
     bid_capital_factor: f64,
     bid_energy_factor: f64,
@@ -443,10 +446,10 @@ pub struct Record {
     running_it_factor: f64,
     running_stock_capital: f64,
     local_invoice_m: f64,
-    controlled_invoice_m: f64,
+    pub(crate) controlled_invoice_m: f64,
     finished_import_m: f64,
     parts_import_m: f64,
-    system_fx_m: f64,
+    pub(crate) system_fx_m: f64,
     system_local_m: f64,
 }
 #[derive(Default)]
@@ -458,6 +461,7 @@ pub struct Purchase {
 pub struct Funding {
     pub funded: f64,
     pub sourced: f64,
+    pub general_m: f64,
     pub control: f64,
     pub design_m: f64,
 }
@@ -505,7 +509,13 @@ impl Offer {
         let mut paid = [[0.; 2]; 2];
         let nominal = self.rows.iter().map(|q| q.fx * f.funded).sum::<f64>();
         let controlled = if nominal > 0. {
-            f.sourced.min(fleet.design_m / 0.2 / nominal) * f.control
+            // Dedicated equipment already has an end use. Local control
+            // also requires qualification paid for in earlier years.
+            (nominal * f.sourced)
+                .min(f.general_m)
+                .min(fleet.design_m / 0.2)
+                / nominal
+                * f.control
         } else {
             0.
         };

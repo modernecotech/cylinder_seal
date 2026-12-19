@@ -13,7 +13,7 @@ pub fn size(d: &Inputs, e: &Economy, t: usize) -> f64 {
         .unwrap_or(d.design.population.census / d.design.population.households);
     base + (d.design.build.size - base) * (t.min(YEARS) as f64 / YEARS as f64)
 }
-fn stock(d: &Inputs, e: &Economy) -> f64 {
+pub(crate) fn stock(d: &Inputs, e: &Economy) -> f64 {
     let gross = e
         .opening_homes_m
         .unwrap_or(d.design.opening.pop / size(d, e, 0));
@@ -180,6 +180,10 @@ impl Sites {
             hours = (hours - amount * price).max(0.);
             amount
         };
+        y.finishing_bid_bn = self.unpaid * e.finishing_usd / 1e9;
+        y.home_bid_bn = self.assets[home].ask;
+        y.repair_bid_bn = self.assets[repair].ask;
+        y.network_bid_bn = shared + y.finishing_bid_bn + y.home_bid_bn + y.repair_bid_bn;
         self.finishing = pay(self.unpaid * e.finishing_usd / 1e9, d.sites[home].civil);
         let ready = self.unpaid.min(self.finishing * 1e9 / e.finishing_usd);
         self.unpaid = (self.unpaid - ready).max(0.);
@@ -190,6 +194,13 @@ impl Sites {
         }
         let network_paid = pay(shared, if shared > 0. { civil / shared } else { 0. });
         let housing = self.finishing + self.assets[repair].ask + self.assets[home].ask;
+        y.network_paid_bn = housing + network_paid;
+        y.network_fill = if y.network_bid_bn > 0. {
+            y.network_paid_bn / y.network_bid_bn
+        } else {
+            0.
+        };
+        y.network_site_h = b.hours - hours;
         let free = (b.budget - housing - network_paid).max(0.);
         // Food automation has first call on the remaining technology
         // allocation. Its equipment cannot also pay for plant retrofits.

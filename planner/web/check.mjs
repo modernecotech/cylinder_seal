@@ -21,6 +21,15 @@ assert.deepEqual(base.score,solver.score(id))
 assert.equal(base.monthly.length,288)
 assert.equal(base.trade.length,25*72)
 assert.equal(base.programme_annual.length,24)
+assert.equal(base.national_accounts.length,25)
+assert.equal(base.national_accounts[0].year,2026)
+assert(!Object.hasOwn(base.national_accounts[0],'issued_bn'))
+for(const [i,r] of base.national_accounts.slice(1).entries()){
+    assert.equal(r.year,base.years[i].year)
+    assert.equal(r.hdi_programme,base.attainment[i].hdi)
+    assert.equal(r.issue_stock_bn,base.monthly[12*i+11].issue_stock_m/1000)
+    assert(Math.abs(r.recorded_h_per_adult-r.paid_h_per_adult-r.voluntary_h_per_adult)<1e-6)
+}
 assert.equal(base.regional_provision.length,5184)
 assert.equal(base.household_deliveries.length,2880)
 assert.equal(base.necessities.length,2304)
@@ -107,6 +116,43 @@ const idle=solver.replay(id).monthly[0]
 assert.equal(idle.private_earnings_m,0)
 assert.equal(idle.export_payroll_exchange_m,0)
 assert(idle.current_issue_m>0 && idle.seller_other_fx_m>0)
+// These two ledgers are empty in the reference. Exercise real, nonzero
+// transactions in a national run, then remove access to borrowing.
+{
+    const edited=structuredClone(grid)
+    edited.economy.wallet_choice='decline'
+    edited.economy.grid_finance={
+        request_m:15,grant_share:0.4,grant_line_m:200,loan_line_m:300,depreciation:0.04
+    }
+    edited.economy.input_plants={Dates:{
+        commissioned:2030,life:8,annual_lots:1e6,available_lots:500000,
+        yield_fraction:0.8,return_fraction:0.1,local_usd:12,repair_usd:2,
+        imported_usd:0,foreign_share:0,accepted_usd:100
+    }}
+    solver.open(edited)
+    const funded=solver.replay(id)
+    assert(funded.monthly.some(m=>m.wallet_declined_m>0))
+    assert(funded.grid_runoff.length>0)
+    assert(funded.grid_runoff.every(p=>p.infra_new_m===0 && p.infra_paid_m>0))
+    let debt=0
+    for(const p of [...funded.project_funding,...funded.grid_runoff]){
+        debt+=p.infra_new_m+p.infra_revaluation_m-p.infra_paid_m
+        assert(Math.abs(debt-p.infra_closing_m)<1e-7)
+    }
+    assert(Math.abs(debt)<1e-7)
+    solver.shock(9)
+    const {input_orders}=solver.replay(id)
+    assert.equal(input_orders.length,288*18)
+    assert(input_orders.some(r=>r.delivered_m>0))
+    for(const r of input_orders){
+        assert(Math.abs(r.requested_m-r.imported_m-r.delivered_m-r.unmet_m)<1e-7)
+        if(r.delivered_m>0) assert(r.year>=2030 && r.year<2038 && r.suppliers==='Dates')
+    }
+    solver.shock(8)
+    const noLoans=solver.replay(id)
+    assert(noLoans.monthly.every(m=>m.reserves_m>=-1e-6 && m.grid_loan_m===0 && m.grid_grant_m===0))
+    assert.equal(noLoans.grid_runoff.length,0)
+}
 assert.throws(()=>solver.open({...grid,economy:{...grid.economy,unknown:0}}))
 solver.open(grid)
 for (const [index] of info.cases.entries()) {
@@ -290,6 +336,7 @@ for(const [name,expected] of Object.entries(inventory)){
     assert.equal(Object.values(years).reduce((n,[count])=>n+count,0),expected.rows,name)
     if(Array.isArray(rows)){
         coverage[name].calendar=trace(rows,expected.fields,years)
+        if(name==='national')assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year===2026),[],'opening national accounts')
         if(name==='programme_statements') assert(!coverage[name].calendar.different.some(x=>x.year<=2029),name+' opening statements')
         if(['programme_regions','programme_households','programme_machine_tools','programme_domestic_bids','programme_maker_sites','programme_applications','programme_firms','programme_supply','programme_funding'].includes(name)){
             assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year<=2028),[],name+' opening years')

@@ -282,6 +282,7 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
             let support = d.design.build.service / 100.;
             let recurring = r.capacity_bn
                 * b.utilities[t * 12].uptime
+                * b.months[t * 12].export_dispatch
                 * (0.012 * channel + 0.008 * support + 0.002 * terms);
             let repeat = r.delivered_repeat_bn;
             ensure!(

@@ -1,7 +1,7 @@
 //! National programme of public installations, operators and renewals.
 //! One vintage per funded line and year. USD m unless a unit is specified.
 //! The integrated plan has no independent workshop, private-equity offer,
-//! dedicated infrastructure facility or merchant credit. Household equipment
+//! merchant credit. Optional grid finance settles delivered work. Household equipment
 //! credit remains in the separate monthly industrial ledger.
 use crate::{data, engine::Ledger, production::fill, utilities::Dispatch};
 use anyhow::{Context, Result, ensure};
@@ -43,7 +43,14 @@ struct Freight {
     import_capacity_t: f64,
 }
 #[derive(Deserialize)]
+struct Extensions {
+    care_uptake: f64,
+    female_share: f64,
+    paid_care_pp: f64,
+}
+#[derive(Deserialize)]
 struct Policy {
+    extensions: Extensions,
     kri_local_revenue_m: f64,
     freight: Freight,
     training_share: f64,
@@ -173,6 +180,12 @@ pub struct Catalogue {
 }
 
 impl Catalogue {
+    /// Paid places free some people's time for voluntary participation.
+    /// Apply the participation assumption only to delivered places.
+    pub fn participants(&self, places: f64, working_age: f64) -> f64 {
+        let p = &self.policy.extensions;
+        (places * p.care_uptake).min(working_age * p.female_share * p.paid_care_pp / 100.)
+    }
     pub fn read(root: &Path) -> Result<Self> {
         let p: Policy = serde_json::from_slice(&data::read(root.join("policy.json"))?)?;
         let t: Tech = serde_json::from_slice(&data::read(root.join("technology.json"))?)?;
@@ -726,8 +739,10 @@ pub struct Opening {
 }
 #[derive(Default, Debug)]
 pub struct Order {
+    pub grid: crate::grid_finance::Payment,
     pub jobs: f64,
     pub displaced: f64,
+    pub care_places: f64,
     pub capital: f64,
     pub imports: f64,
     pub renewal: f64,
@@ -810,6 +825,7 @@ impl Programme {
         c: &Catalogue,
         o: &Opening,
         base: &Dispatch,
+        facility: &mut crate::grid_finance::Facility,
         ledger: &mut Ledger,
     ) -> Order {
         let p = &c.policy;
@@ -887,6 +903,7 @@ impl Programme {
             (gap - wants[DESAL] * delivered).max(0.) * 1e6 / c.lines[WATER].product.units_m;
         wants[SOLAR] =
             (self.solar + wants[DESAL] * gross * w.kwh_m3) / -c.lines[SOLAR].product.gwh_m;
+        let grid_offer = facility.quote();
         let wanted = wants.iter().sum::<f64>();
         let total = self.contract + wanted / c.share;
         let funds = total.min(o.fiscal.max(0.));
@@ -895,7 +912,7 @@ impl Programme {
         for (i, b) in bids.iter_mut().enumerate() {
             let l = &c.lines[i];
             let x = &l.product;
-            b.request = wants[i] * finance;
+            b.request = wants[i] * finance + if i == GRID { grid_offer } else { 0. };
             b.renewal = b.expired.min(self.operators[i].fund);
             b.qty = (b.request + b.renewal) / l.price;
             b.protected = b.qty.min(b.expired / l.price);
@@ -951,6 +968,11 @@ impl Programme {
             let x = &l.product;
             let paid = b.awarded * l.price;
             let public = paid - b.owner;
+            let extra_grid = if i == GRID {
+                grid_offer.min(public.max(0.))
+            } else {
+                0.
+            };
             let seats = b.awarded
                 * (b.demand[2]
                     + extra
@@ -967,6 +989,9 @@ impl Programme {
             signal.core += core * l.price;
             signal.blocked += core * l.price - paid + public * relief;
             order.jobs += b.awarded * b.build;
+            if i == GRID {
+                order.grid = facility.settle(year, extra_grid);
+            }
             order.capital += public;
             order.renewal += b.owner;
             order.principal += b.expired * p.credit_fraction;
@@ -1032,7 +1057,10 @@ impl Programme {
                     credit: b.awarded * b.demand[4],
                     fx: paid * x.import_share,
                     imports_m: paid * x.import_share,
-                    national_fx_m: paid * x.import_share,
+                    infrastructure_m: extra_grid,
+                    grid_offer_m: if i == GRID { grid_offer } else { 0. },
+                    project_fx_m: extra_grid * x.import_share,
+                    national_fx_m: (paid - extra_grid) * x.import_share,
                     opening_reserves_m: o.reserves,
                     prior_access: self.access,
                     prior_wage_cover: self.wage_cover,
@@ -1043,7 +1071,7 @@ impl Programme {
                     unfilled_m: unfilled,
                     cause,
                     detail,
-                    need_m: wants[i],
+                    need_m: wants[i] + if i == GRID { grid_offer } else { 0. },
                     feedback_bid_m: response.offers[i],
                     feedback_paid_m: public * relief,
                     funding_gap_m: (wants[i] - b.request).max(0.),
@@ -1095,13 +1123,26 @@ impl Programme {
                 wage_factor: 1.,
                 price_factor: 1.,
                 opening_reserves_m: o.reserves,
-                national_fx_m: order.imports,
+                infra_available_m: order.grid.infra_available_m,
+                infra_capital_m: order.grid.infra_capital_m,
+                infra_grant_m: order.grid.infra_grant_m,
+                infra_new_m: order.grid.infra_new_m,
+                infra_opening_m: order.grid.infra_opening_m,
+                infra_revaluation_m: order.grid.infra_revaluation_m,
+                infra_paid_m: order.grid.infra_paid_m,
+                infra_interest_m: order.grid.infra_interest_m,
+                infra_closing_m: order.grid.infra_closing_m,
+                infra_unused_grant_m: order.grid.infra_unused_grant_m,
+                infra_unused_loan_m: order.grid.infra_unused_loan_m,
+                direct_fx_m: order.grid.infra_capital_m * c.lines[GRID].product.import_share,
+                national_fx_m: order.imports
+                    - order.grid.infra_capital_m * c.lines[GRID].product.import_share,
                 purchase_imports_m: order.imports,
                 ..Default::default()
             });
         }
         self.signal = signal;
-        let gross = order.capital / c.share;
+        let gross = (order.capital - order.grid.infra_capital_m) / c.share;
         order.training = gross * p.training_share;
         order.overlap = gross * p.overlap_share;
         order.protection = gross * p.protection_share;
@@ -1401,6 +1442,9 @@ impl Programme {
             s.operating_gap = (gap * s.resource_limit - s.contract - s.draw).max(0.);
             s.unsubsidised = s.margin - s.tax - s.replacements;
             s.unprovided = (s.replacements - s.renewal_deposit).max(0.);
+            if i == CARE {
+                order.care_places += s.delivered;
+            }
             order.jobs += s.jobs;
             order.interest += s.credit_service;
             order.impairment += s.impairment;
@@ -1531,7 +1575,8 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
                     && a.renewal_cash_m <= funds[i] + 1e-7
                     && close(a.delivered_m, a.capital_m + a.renewal_cash_m)
                     && close(a.imports_m, a.delivered_m * x.import_share)
-                    && close(a.imports_m, a.national_fx_m)
+                    && close(a.imports_m, a.national_fx_m + a.project_fx_m)
+                    && close(a.project_fx_m, a.infrastructure_m * x.import_share)
                     && close(
                         a.commissioned_units,
                         a.delivered_m / l.price * x.units_m * p.commissioning
@@ -1639,11 +1684,15 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
         }
         ensure!(
             close(f.purchase_imports_m, imports)
-                && close(f.national_fx_m, imports)
+                && close(f.national_fx_m + f.direct_fx_m, imports)
+                && close(
+                    f.direct_fx_m,
+                    f.infra_capital_m * c.lines[GRID].product.import_share
+                )
                 && imports <= f.opening_reserves_m.max(0.) + 1e-6,
             "public project FX {y}"
         );
-        let gross = spent / c.share;
+        let gross = (spent - f.infra_capital_m) / c.share;
         let commitments = gross + ops.contract;
         for j in t * 12..(t + 1) * 12 {
             let m = &b.months[j];
@@ -1662,7 +1711,10 @@ pub fn audit(b: &Ledger, c: &Catalogue) -> Result<()> {
                 (m.programme_reserve_m, ops.reserve),
                 (m.programme_draw_m, ops.draw),
                 (m.programme_deposit_m, ops.deposit),
-                (r.commitments_m, commitments),
+                (
+                    r.commitments_m,
+                    commitments + f.infra_interest_m + f.infra_paid_m,
+                ),
                 (r.new_credit_m, (spent + renewal) * p.credit_fraction),
                 (r.repaid_credit_m, expired * p.credit_fraction),
             ] {

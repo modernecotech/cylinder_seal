@@ -355,12 +355,12 @@ struct Line {
 }
 #[derive(Clone, Copy, Default)]
 pub struct Site {
-    route: f64,
-    outage: f64,
-    solar: f64,
-    scarcity: f64,
-    digital: f64,
-    cold: f64,
+    pub(crate) route: f64,
+    pub(crate) outage: f64,
+    pub(crate) solar: f64,
+    pub(crate) scarcity: f64,
+    pub(crate) digital: f64,
+    pub(crate) cold: f64,
 }
 #[derive(Clone, Copy, Default)]
 pub struct Terms {

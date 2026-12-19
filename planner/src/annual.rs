@@ -1,10 +1,61 @@
 //! Nationwide programme statements. Add flows over exactly twelve
 //! settlements and report closing balances once, including December arrears.
 use crate::engine::{Country, Ledger};
+use crate::production::fill;
 use anyhow::{Result, ensure};
 use serde::Serialize;
 #[derive(Serialize)]
 pub struct Statement {
+    pub guarantee_arrears_m: f64,
+    pub service_powered: f64,
+    pub stress: f64,
+    pub essential: f64,
+    pub workforce: f64,
+    pub paid_care_places: f64,
+    pub additional_participants: f64,
+    pub employment: f64,
+    pub unemployment: f64,
+    pub offered_jobs: f64,
+    pub accepted_jobs: f64,
+    pub net_jobs: f64,
+    pub displaced: f64,
+    pub income_at_risk_m: f64,
+    pub wage_cover: f64,
+    pub service_jobs: f64,
+    pub service_target_m: f64,
+    pub access: f64,
+    pub service_unfunded_m: f64,
+    pub service_funded: f64,
+    pub water_fulfilled: f64,
+    pub farm_water: f64,
+    pub usable_hours_m2: f64,
+    pub peak_month: f64,
+    pub oil_volume: f64,
+    pub nonfarm_sales: f64,
+    pub crop_receipts_usd_m3: f64,
+    pub visitor_local_m: f64,
+    pub peak_nights: f64,
+    pub repaired: f64,
+    pub clearances: f64,
+    pub city: f64,
+    pub private_availability: f64,
+    pub denied_m: f64,
+    pub apprentices: f64,
+    pub ai_users: f64,
+    pub ai_cost: f64,
+    pub forgone_junior: f64,
+    pub joint_access: Option<f64>,
+    pub savings_draw: f64,
+    pub actual_spending: f64,
+    pub va: f64,
+    pub import_orders_m: f64,
+    pub protected_m: f64,
+    pub service_order_m: f64,
+    pub common_dividend_m: f64,
+    pub physical_gap_m: f64,
+    pub real_shortage_m: f64,
+    pub deferred_investment_m: f64,
+    pub technology_return_m: f64,
     pub year: u32,
     pub package: &'static str,
     pub scenario: &'static str,
@@ -228,7 +279,127 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             total > 0. && (due - paid - gap).abs() < 1e-6 + 1e-10 * due,
             "unbalanced annual order {year}"
         );
+        let delivered = |name: &str| {
+            fs.iter()
+                .filter(|r| r.id == name)
+                .map(|r| r.delivered)
+                .sum::<f64>()
+        };
+        let paid_care_places = delivered("care");
+        let workforce = ms[0].care_workforce_fte;
+        let employment = ms.iter().map(|m| m.paid_jobs).sum::<f64>() / 12.;
+        let active_jobs = fs.iter().map(|r| r.jobs + r.install_jobs).sum::<f64>();
+        let displaced = (active_jobs - ms[0].programme_net_jobs).max(0.);
+        let wage = c
+            .grid
+            .economy
+            .annual_wage_usd
+            .unwrap_or(c.inputs.fiscal.wage);
+        let tasks = b.tasks.iter().filter(|r| r.year == year);
+        let service_paid = ms.iter().map(|m| m.service_paid_m).sum::<f64>();
+        let target = ms.iter().map(|m| m.service_target_m).sum::<f64>();
+        let spent = ms.iter().map(|m| m.private_use_m).sum::<f64>();
+        let denied = ms.iter().map(|m| m.denied_m).sum::<f64>();
+        let farm = ms.iter().map(|m| m.farm_mm3).sum::<f64>();
+        let water = ms.iter().map(|m| m.water_need_mm3).sum::<f64>();
+        // First month at peak electrical shortage, including its coincident water shortage.
+        let peak = ms
+            .iter()
+            .reduce(|p, m| {
+                if m.unserved_gwh > p.unserved_gwh {
+                    m
+                } else {
+                    p
+                }
+            })
+            .unwrap();
         let row = Statement {
+            guarantee_arrears_m: last.guarantee_arrears_m,
+            service_powered: fill(
+                ms.iter()
+                    .map(|m| m.service_paid_m.min(m.service_target_m) * m.essential_ratio)
+                    .sum(),
+                target,
+            ),
+            stress: ms.iter().map(|m| m.water_stress).sum::<f64>() / 12.,
+            essential: ms.iter().map(|m| m.essential_ratio).sum::<f64>() / 12.,
+            workforce,
+            paid_care_places,
+            additional_participants: c
+                .inputs
+                .projects
+                .participants(paid_care_places, p.working_age),
+            employment,
+            unemployment: if workforce > 0. {
+                1. - employment / workforce
+            } else {
+                0.
+            },
+            offered_jobs: last.offered_jobs,
+            accepted_jobs: last.accepted_jobs,
+            net_jobs: ms[0].programme_net_jobs,
+            displaced,
+            income_at_risk_m: displaced * wage / 1e6,
+            wage_cover: fill(
+                active_jobs + ms.iter().map(|m| m.programme_protection_m).sum::<f64>() * 1e6 / wage,
+                displaced,
+            ),
+            service_jobs: projects.service_jobs,
+            service_target_m: target,
+            access: fill(direct, target),
+            service_unfunded_m: (target - service_paid).max(0.),
+            service_funded: fill(service_paid, target),
+            water_fulfilled: fill(
+                water - ms.iter().map(|m| m.water_short_mm3).sum::<f64>(),
+                water,
+            ),
+            farm_water: farm,
+            usable_hours_m2: fs.iter().map(|r| r.comfort).sum(),
+            peak_month: peak.month as f64,
+            oil_volume: peak.oil_volume,
+            nonfarm_sales: fs
+                .iter()
+                .filter(|r| !matches!(r.id, "crops" | "dates" | "battery"))
+                .map(|r| r.fee)
+                .sum(),
+            crop_receipts_usd_m3: fs
+                .iter()
+                .filter(|r| matches!(r.id, "dates" | "crops"))
+                .map(|r| r.fee)
+                .sum::<f64>()
+                / farm.max(1.),
+            visitor_local_m: fs
+                .iter()
+                .filter(|r| r.id == "tourism")
+                .map(|r| r.fee - r.upkeep - r.commission - r.wages)
+                .sum(),
+            peak_nights: fs.iter().map(|r| r.peak_visits).sum(),
+            repaired: delivered("repair"),
+            clearances: delivered("customs"),
+            city: c.inputs.utilities.city_cash_m(t),
+            private_availability: fill(spent, spent + denied),
+            denied_m: denied,
+            apprentices: b
+                .applications
+                .iter()
+                .filter(|r| r.year == year)
+                .map(|r| r.seats)
+                .sum(),
+            ai_users: tasks.clone().map(|r| r.users).sum(),
+            ai_cost: tasks.clone().map(|r| r.cost_m).sum(),
+            forgone_junior: tasks.map(|r| r.lost_entry_roles).sum(),
+            joint_access: None,
+            savings_draw: ms.iter().map(|m| m.savings_draw_m).sum(),
+            actual_spending: ms.iter().map(|m| m.actual_purchases_m).sum(),
+            va: ms.iter().map(|m| m.goods_and_services_va_m).sum(),
+            import_orders_m: ms.iter().map(|m| m.import_orders_m).sum(),
+            protected_m: ms.iter().map(|m| m.protected_m).sum(),
+            service_order_m: ms.iter().map(|m| m.service_order_m).sum(),
+            common_dividend_m: ms.iter().map(|m| m.common_dividend_m).sum(),
+            physical_gap_m: ms.iter().map(|m| m.physical_gap_m).sum(),
+            real_shortage_m: ms.iter().map(|m| m.real_shortage_m).sum(),
+            deferred_investment_m: ms.iter().map(|m| m.deferred_investment_m).sum(),
+            technology_return_m: ms.iter().map(|m| m.technology_return_m).sum(),
             year,
             package: "integrated",
             scenario: "reference",
@@ -321,7 +492,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             committed: ms.iter().map(|m| m.programme_capital_m).sum(),
             dividend: ms
                 .iter()
-                .map(|m| m.programme_dividend_m + m.resident_distribution_m)
+                .map(|m| m.programme_dividend_m + m.common_dividend_m + m.resident_distribution_m)
                 .sum(),
             capital_per_person: fs.iter().map(|r| r.capital_stock_m).sum::<f64>() / y.residents_m,
             // task_water_mm3 already includes construction after the station meter.
@@ -347,14 +518,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             load,
             reliability: if load > 0. { 1. - unserved / load } else { 1. },
             peak_short_gwh: us.iter().map(|u| u.unserved_gwh).fold(0., f64::max),
-            peak_water_short_mm3: us
-                .iter()
-                .map(|u| {
-                    u.municipal_short_mm3
-                        + u.process_short_mm3
-                        + (u.farm_need_mm3 - u.farm_mm3).max(0.)
-                })
-                .fold(0., f64::max),
+            peak_water_short_mm3: peak.water_short_mm3,
             equipment_local: equipment.domestic,
             equipment_price: equipment.price_usd,
             equipment_saving_m: equipment.saved_m,

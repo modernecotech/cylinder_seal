@@ -197,6 +197,10 @@ pub struct Capital {
 #[derive(Default)]
 pub struct Orders {
     pub owner_ratio: f64,
+    pub export_margin: f64,
+    pub dispatch: f64,
+    pub export_loss_bn: f64,
+    pub positive_margin: f64,
     pub receipts: f64,
     pub upkeep: f64,
     pub inputs: f64,
@@ -226,6 +230,7 @@ impl Orders {
     }
 }
 pub struct Context {
+    pub export_liquidity_bn: f64,
     pub site: crate::suppliers::Site,
     pub qualified: bool,
     pub t: usize,
@@ -261,8 +266,10 @@ impl Capital {
             purchased: 0.,
         }
     }
-    pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) {
-        self.domestic += self.sites.begin(d, e, t + 1);
+    pub fn open(&mut self, t: usize, d: &Inputs, e: &Economy) -> f64 {
+        // Sites can deliver their own service upon commissioning. General
+        // plant receives the resulting output only at the annual close.
+        let commissioned = self.sites.begin(d, e, t + 1);
         self.lines.open(t, self.wear);
         for (i, a) in self.lines.assets.iter().enumerate() {
             self.credentials.capacity(i, a.installed + a.pending);
@@ -271,6 +278,7 @@ impl Capital {
         if t > 0 {
             self.domestic += self.local_orders[t];
         }
+        commissioned
     }
     #[allow(clippy::too_many_arguments)]
     pub fn referrals<const DETAIL: bool>(
@@ -507,6 +515,35 @@ impl Capital {
             self.credentials.request(i, a.delivered);
         }
         self.credentials.dispatch(d);
+        // Screen the whole portfolio against uncommitted FX and producer
+        // cash. Profitable orders need no subsidy. Reserve the fraction of
+        // a loss the two accounts can actually bear before collecting sales.
+        let shortfall = d
+            .lines
+            .iter()
+            .zip(&self.lines.assets)
+            .enumerate()
+            .map(|(i, (p, a))| {
+                let (skill, network) = self.credentials.fractions(d, i);
+                let volume = a.delivered * skill * network.min(c.capacity_ratio);
+                let uncollected = self.outreach.at_risk(&d.markets, i, a.orders, volume);
+                let fee = charges(
+                    d,
+                    p,
+                    a.installed * c.capacity_ratio,
+                    volume,
+                    a.repeat.min(volume),
+                );
+                volume * p.imported_cost(e) + fee - (volume - uncollected) * e.collections
+            })
+            .sum::<f64>();
+        let dispatch = if shortfall > 0. {
+            fill(c.export_liquidity_bn, shortfall)
+        } else {
+            1.
+        };
+        q.dispatch = dispatch;
+        q.export_loss_bn = shortfall.max(0.);
         for (i, p) in d.lines.iter().enumerate() {
             let (skills, network) = self.credentials.fractions(d, i);
             let (parents, rest) = self.lines.assets.split_at_mut(i);
@@ -536,7 +573,7 @@ impl Capital {
             }
             a.skill_gap = a.delivered * (1. - skills);
             a.delivered -= a.skill_gap;
-            a.network_gap = a.delivered * (1. - network.min(c.capacity_ratio));
+            a.network_gap = a.delivered * (1. - network.min(c.capacity_ratio) * dispatch);
             a.delivered -= a.network_gap;
             a.repeat = a.repeat.min(a.delivered);
             let (receipts, renewed, delivered_repeat) = if matches!(p.source, Source::Market { .. })
@@ -578,18 +615,24 @@ impl Capital {
             // line for its operable share of the year. Acquisition applies
             // once to new deliveries. A failed
             // collection does not undo service already supplied to a buyer.
-            let terms = if p.buyer_terms {
-                d.design.build.terms / 100.
-            } else {
-                0.
-            };
-            let channels = d.design.build.channel / 100.;
-            let service = d.design.build.service / 100.;
-            a.fees = a.installed
-                * c.capacity_ratio
-                * (0.012 * channels + 0.008 * service + 0.002 * terms)
-                + 0.03 * channels * (a.delivered - a.repeat)
-                + a.delivered * (0.01 * service + 0.015 * terms);
+            a.fees = charges(
+                d,
+                p,
+                a.installed * c.capacity_ratio * dispatch,
+                a.delivered,
+                a.repeat,
+            );
+            // Before local substitution, each operating line must provide
+            // for upkeep, payroll and the export levy. Losses reduce the
+            // portfolio's claim even if other lines are profitable.
+            let operating = receipts - a.fees - a.delivered * p.imported_cost(e);
+            let renewal = 0.05 * p.cost * a.installed;
+            let margin = operating
+                - renewal
+                - 0.25 * operating.max(0.)
+                - e.export_tax * (operating - renewal).max(0.);
+            q.export_margin += margin;
+            q.positive_margin += margin.max(0.);
             q.fees += a.fees;
             q.upkeep += 0.05 * p.cost * a.installed;
             q.receipts += receipts;
@@ -771,6 +814,24 @@ impl Capital {
 
         self.purchased = self.purchased * (1. - e.depreciation) + q.total();
     }
+}
+fn charges(
+    d: &Inputs,
+    p: &crate::inputs::Product,
+    installed: f64,
+    delivered: f64,
+    repeat: f64,
+) -> f64 {
+    let terms = if p.buyer_terms {
+        d.design.build.terms / 100.
+    } else {
+        0.
+    };
+    let channels = d.design.build.channel / 100.;
+    let service = d.design.build.service / 100.;
+    installed * (0.012 * channels + 0.008 * service + 0.002 * terms)
+        + 0.03 * channels * (delivered - repeat)
+        + delivered * (0.01 * service + 0.015 * terms)
 }
 pub fn fill(available: f64, requested: f64) -> f64 {
     if requested > 0. {

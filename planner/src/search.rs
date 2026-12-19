@@ -173,6 +173,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     for (label, bytes) in [
         ("services", data::records(&path.services)?),
         ("programme_annual", data::records(&path.programme_annual)?),
+        (
+            "national_accounts",
+            data::json_rows(&serde_json::to_vec(&path.national_accounts)?, None)?,
+        ),
         ("trade", data::records(&path.trade)?),
         ("buyer_orders", data::records(&path.buyer_orders)?),
         ("market_work", data::records(&path.market_work)?),
@@ -185,6 +189,8 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("gateway_works", data::records(&path.gateway_works)?),
         ("gateway_lines", data::records(&path.gateway_lines)?),
         ("claims", data::records(&path.claims)?),
+        ("input_orders", data::records(&path.input_orders)?),
+        ("grid_runoff", data::records(&path.grid_runoff)?),
         ("attainment", data::records(&path.attainment)?),
         ("activities", data::records(&path.activities)?),
         ("uses", data::records(&path.uses)?),
@@ -242,6 +248,12 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             use arrow::datatypes::DataType::{Float64, Int64, Utf8};
             let empty;
             let names = match label {
+                "grid_runoff" => {
+                    "year,infra_available_m,infra_capital_m,infra_grant_m,infra_new_m,infra_opening_m,infra_revaluation_m,infra_paid_m,infra_interest_m,infra_closing_m,infra_unused_grant_m,infra_unused_loan_m"
+                }
+                "input_orders" => {
+                    "area,year,month,category,suppliers,requested_m,imported_m,delivered_m,unmet_m"
+                }
                 "claims" => "year,month,due,group,kind,created_m,paid_m",
                 "processor_invoices" => {
                     "year,month,resource,channel,buyer,ordered_lots,returned_lots,accepted_units,unit_usd,opening_bill_m,displaced_m,remaining_bill_m,imported_parts_m,local_and_repair_m,remitted_m,saving_m"
@@ -272,7 +284,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                             Int64
                         } else if matches!(
                             name,
-                            "due"
+                            "area"
+                                | "category"
+                                | "suppliers"
+                                | "due"
                                 | "group"
                                 | "kind"
                                 | "resource"

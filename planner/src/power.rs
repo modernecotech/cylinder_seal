@@ -177,6 +177,9 @@ impl Terms {
             gwh: 0.,
         }
     }
+    pub(crate) fn peak_stage(&self) -> f64 {
+        self.p.stages[0].max(self.p.stages[1])
+    }
     pub fn per_mw(&self) -> f64 {
         self.net
     }

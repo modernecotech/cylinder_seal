@@ -89,6 +89,8 @@ pub struct Month {
     pub shifted_capacity_m: f64,
     pub generation_gwh: f64,
     pub programme_solar_gwh: f64,
+    pub programme_process_gwh: f64,
+    pub water_authorised_mm3: f64,
     pub programme_gas_gwh: f64,
     pub programme_desal_mm3: f64,
     pub power_imports_gwh: f64,
@@ -97,6 +99,12 @@ pub struct Month {
     pub initial_load_gwh: f64,
     pub initial_served_gwh: f64,
     pub essential_short_gwh: f64,
+    pub essential_gwh: f64,
+    pub water_stress: f64,
+    pub host_gwh: f64,
+    pub avoided_gwh: f64,
+    pub initial_curtailment_gwh: f64,
+    pub flexible_offer_gwh: f64,
     pub reserved_gwh: f64,
     pub offpeak_gwh: f64,
     pub task_room_gwh: f64,
@@ -238,7 +246,10 @@ impl Dispatch {
             let window = (m.offpeak_gwh - m.task_surplus_gwh)
                 .max(0.)
                 .min(m.curtailed_gwh);
-            let shift = (window * e.flexible_power)
+            m.initial_curtailment_gwh = m.curtailed_gwh;
+            m.flexible_offer_gwh = window * e.flexible_power;
+            let shift = m
+                .flexible_offer_gwh
                 .min(
                     (m.initial_load_gwh - m.initial_served_gwh - m.essential_short_gwh - displaced)
                         .max(0.),
@@ -411,8 +422,11 @@ impl System {
                 year: 2027 + y.t as u32,
                 month: i as u32 + 1,
                 installed_plant_m: y.installed_bn * unit,
-                generation_gwh: generation + solar,
+                // Track distributed solar separately from incumbent plant.
+                generation_gwh: generation,
                 programme_solar_gwh: solar,
+                programme_process_gwh: x.process[i],
+                water_authorised_mm3: t.abstraction_cap_km3 * 1000.,
                 programme_gas_gwh: x.gas / 12.,
                 power_imports_gwh: imports,
                 network_loss_gwh: loss,
@@ -421,6 +435,10 @@ impl System {
                 initial_served_gwh: first,
                 essential_short_gwh: short,
                 reserved_gwh: reserved.min(first),
+                essential_gwh: essential_load,
+                water_stress: (demand - reuse) / (fresh - eco).min(schedule).max(1e-9),
+                host_gwh: self.district[y.t].city_records_host_kwh / 12e6,
+                avoided_gwh: x.savings * h / 12.,
                 offpeak_gwh: offpeak,
                 curtailed_gwh: curtailed,
                 fresh_mm3: fresh,
@@ -473,7 +491,10 @@ pub fn audit(b: &Ledger) -> Result<()> {
                 && eq(u.initial_load_gwh, u.served_gwh + u.unserved_gwh)
                 && eq(u.initial_served_gwh + u.shifted_gwh, u.served_gwh)
                 && eq(
-                    u.generation_gwh + u.power_imports_gwh + u.commissioned_gwh,
+                    u.generation_gwh
+                        + u.programme_solar_gwh
+                        + u.power_imports_gwh
+                        + u.commissioned_gwh,
                     u.network_loss_gwh
                         + u.served_gwh
                         + u.curtailed_gwh

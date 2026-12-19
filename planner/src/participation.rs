@@ -116,14 +116,14 @@ pub struct Activity {
     parent: String,
     capacity_m: f64,
     requested_m: f64,
-    capacity_queue_m: f64,
-    unfunded_m: f64,
+    pub(crate) capacity_queue_m: f64,
+    pub(crate) unfunded_m: f64,
     resident_uses_m: f64,
     visitor_uses_m: f64,
-    households_bn: f64,
-    public_bn: f64,
-    visitor_bn: f64,
-    rights_bn: f64,
+    pub(crate) households_bn: f64,
+    pub(crate) public_bn: f64,
+    pub(crate) visitor_bn: f64,
+    pub(crate) rights_bn: f64,
     overseas_units: f64,
     signal: f64,
     rights_ratio: f64,
@@ -133,20 +133,20 @@ pub struct Price {
     population_case: &'static str,
     package: &'static str,
     pub year: u32,
-    first_shortfall: Option<u32>,
+    pub(crate) first_shortfall: Option<u32>,
     usd_basis: &'static str,
     assumed_inflation: f64,
     factor_from_2024: f64,
     gdp_bn: f64,
     consumption_bn: f64,
     household_bn: f64,
-    public_bn: f64,
+    pub(crate) public_bn: f64,
     combined_per_resident_usd: f64,
     household_per_resident_usd: f64,
     investment_bn: f64,
     building_works_bn: Option<f64>,
-    inventories_bn: f64,
-    opening_adjustment_bn: f64,
+    pub(crate) inventories_bn: f64,
+    pub(crate) opening_adjustment_bn: f64,
     non_crude_exports_bn: f64,
     crude_exports_bn: f64,
     after_inputs_and_selling_bn: f64,
@@ -192,6 +192,11 @@ pub fn prices(b: &mut Ledger, y: &Year, inventory: f64, adjustment: f64) {
     }
 }
 
+/// 2024 expenditure share applied to the inherited opening output in billions.
+pub fn opening_consumption(gdp: f64) -> f64 {
+    gdp * 247052733225465. / 363533634900000.
+}
+
 pub fn opening(
     b: &mut Ledger,
     d: &crate::inputs::Inputs,
@@ -201,7 +206,7 @@ pub fn opening(
 ) {
     let o = &d.design.opening;
     // 2024 expenditure shares rebased to the inherited opening output.
-    let total = o.gdp * 247052733225465. / 363533634900000.;
+    let total = opening_consumption(o.gdp);
     let household = total * 171813982599982. / 247052733225465.;
     let inventory = o.gdp * 47516072060267. / 363533634900000.;
     let adjustment = o.gdp - o.i - o.oil - o.x + o.imp - total - inventory;
@@ -485,15 +490,15 @@ pub struct Attainment {
     expected_school_years: f64,
     mean_school_years: f64,
     gni_ppp_proxy: f64,
-    health_index: f64,
-    education_index: f64,
-    income_index: f64,
+    pub(crate) health_index: f64,
+    pub(crate) education_index: f64,
+    pub(crate) income_index: f64,
     pub hdi: f64,
     hdi_reference: f64,
     pub required_adult_years: Option<f64>,
     pub required_life_years: Option<f64>,
     pub goal: f64,
-    gap: f64,
+    pub(crate) gap: f64,
     clears_goal: bool,
     above_last_observation: bool,
     above_stress: bool,

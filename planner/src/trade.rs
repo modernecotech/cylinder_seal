@@ -299,7 +299,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
         {
             r.operator = Some("catalogue producers");
             r.tenure = Some("equity");
-            r.common_cost_bn = Some(r.active_cost_bn * b.programme_annual[t].ownership);
+            r.common_cost_bn = Some(r.active_cost_bn * e.export_common_share);
             if r.requested_bn > 0. {
                 r.net_fx_per_capital = Some(margin[ix] / r.requested_bn);
             }

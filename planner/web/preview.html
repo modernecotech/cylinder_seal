@@ -178,6 +178,8 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <section>
 <h2>Which services support the HDI result?</h2>
 <p id="learning-year"></p>
+<div id="hdi-paths"></div>
+<small>Service delivery uses orders filled, facilities open and funded provision. The programme adds assumed health and education gains from paid places. The income-only calculation holds schooling and life expectancy at their opening values.</small>
 <div id="learning-account"></div>
 <small>Annual contracts need funding in all twelve months. A funded place does not prove attendance or quality. The benchmark extrapolates Norway’s past gains and remains a scenario.</small>
 </section></div>
@@ -220,7 +222,7 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <progress id="progress" aria-label="Plans completed" hidden></progress>
 <div id="alternatives" hidden>
 <p>These alternatives pass the basic order, service import and FX checks in every service stress. Check the selected plan for unpaid public obligations and producer cash gaps. Different policies can tie on all six measures. Every policy remains available below. Select a plan to inspect the stress with its lowest HDI. Other columns show their own least favourable outcome.</p>
-<div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest HDI</th><th>Mean HDI</th><th>Wider gap months</th><th>Purchases ($bn)</th><th>Final net FX ($bn)</th><th>Minimum reserves ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
+<div class="wrap"><table><thead><tr><th>Open plan</th><th>Policy</th><th>Lowest programme HDI</th><th>Mean programme HDI</th><th>Wider gap months</th><th>Purchases ($bn)</th><th>Final net FX ($bn)</th><th>Minimum reserves ($bn)</th></tr></thead><tbody id="choices"></tbody></table></div>
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
 </section>
@@ -263,7 +265,7 @@ function draw(){
     el('selected').textContent=year
     const y=result.years[year-2027]
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'per resident, 2024 USD')+
-        stat('December basic order',fmt(y.base_iqd),'digital IQD per resident')+stat('Wider provision gaps',y.provision_gaps+' / 12','months in '+year)+stat('Conditional HDI',y.reference_hdi.toFixed(4),'scenario estimate')
+        stat('December basic order',fmt(y.base_iqd),'digital IQD per resident')+stat('Wider provision gaps',y.provision_gaps+' / 12','months in '+year)+stat('Programme HDI',y.reference_hdi.toFixed(4),'see service comparison below')
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
     const sum=k=>mm.reduce((n,m)=>n+m[k],0)
@@ -290,7 +292,17 @@ function draw(){
         headcount('Homes retired',y.retired_homes)+headcount('Remaining shortage',y.housing_gap)+
         line('Housing investment',y.housing_paid_bn,'bn USD')
     const attainment=result.attainment[year-2027]
-    el('learning-year').textContent=year+' · Conditional HDI '+attainment.hdi.toFixed(3)+' against a '+attainment.goal.toFixed(3)+' planning benchmark'
+    const accounts=result.national_accounts.find(r=>r.year===year)
+    el('learning-year').textContent=year+' · HDI scenarios against a '+attainment.goal.toFixed(3)+' planning benchmark'
+    el('hdi-paths').innerHTML=[
+        ['Income only', accounts.hdi_income_only],
+        ['Half the assumed service gains', accounts.hdi_half_response],
+        ['Service delivery', accounts.hdi_conditional],
+        ['Funded programme', accounts.hdi_programme]
+    ].map(([name,value])=>'<div class="money"><span>'+name+'</span><strong>'+value.toFixed(3)+'</strong></div>').join('')+
+        line('Estimated care needs met',100*accounts.care_need_share,'%')+
+        line('Paid hours per adult',accounts.paid_h_per_adult,'h')+
+        line('Volunteer hours per adult',accounts.voluntary_h_per_adult,'h')
     el('learning-account').innerHTML=line('Funded service contracts',attainment.paid_iqd_tn,'tn IQD')+
         line('Assigned to delivery',attainment.assigned_iqd_tn,'tn IQD')+line('Health service reach',attainment.health_reach_m,'million')+
         line('Young students enrolled',attainment.youth_enrolled_m,'million')+line('Returning adults',attainment.returning_m,'million')+

@@ -83,6 +83,22 @@ const BIDS: [Bid; 4] = [
     },
 ];
 impl Atlas {
+    pub fn household_channel(&self, name: &str) -> Result<usize> {
+        ensure!(
+            !BIDS.iter().any(|b| b.name == name),
+            "processor already assigned to the investment and export schedule: {name}"
+        );
+        let route = self
+            .routes
+            .iter()
+            .find(|r| r.item.resource == name)
+            .context("unknown input resource")?;
+        ensure!(
+            route.category < crate::residents::N,
+            "input has no household category"
+        );
+        Ok(route.category)
+    }
     pub fn read(root: &Path, sites: &[Site], lines: &[Product], design: &Design) -> Result<Self> {
         let links: BTreeMap<String, Link> =
             serde_json::from_slice(&data::read(root.join("links.json"))?)?;

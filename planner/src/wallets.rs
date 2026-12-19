@@ -235,12 +235,17 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 let legacy = (r.pensions_m + r.transfers_m + m.programme_protection_m) * share
                     + pensions
                     + transfers;
-                let dividend = (m.programme_dividend_m + m.resident_distribution_m) * share;
+                let dividend = (m.programme_dividend_m
+                    + m.common_dividend_m
+                    + m.technology_return_m
+                    + m.resident_distribution_m)
+                    * share;
                 let cash_in = earned + legacy + dividend;
                 let draw = open * draw_rate;
-                let request = cash_in * (1. - e.savings_rate) + draw;
+                let declined = m.wallet_declined_m * price * share;
+                let request = cash_in * (1. - e.savings_rate) + draw - declined;
                 let gross = request * fraction;
-                let to_save = cash_in * e.savings_rate;
+                let to_save = cash_in * e.savings_rate + declined;
                 let transition = w.transition_m * earnings_share;
                 let other = cash_in + transition;
                 let due = (required - care_total).max(0.) * share
@@ -413,6 +418,7 @@ pub struct Month {
     pub transition: f64,
     pub tagged: f64,
     pub order: f64,
+    pub declined: f64,
     pub spent: f64,
     pub draw_rate: f64,
     pub spend: f64,
@@ -436,7 +442,9 @@ impl Holdings {
         for i in 0..4 {
             let incoming = m.payroll * self.pay[i] + (m.income - m.payroll) * self.shares[i];
             let held = self.tags[i] + m.tagged * self.pay[i];
-            let paid = ratio * (m.spend * incoming + m.draw_rate * self.savings[i]);
+            let paid = ratio
+                * (m.spend * incoming + m.draw_rate * self.savings[i]
+                    - m.declined * self.shares[i]);
             let cash = self.savings[i] + incoming;
             let amount = respent(held, cash, paid);
             self.savings[i] = cash - paid + m.transition * self.pay[i];

@@ -54,7 +54,9 @@ if (firstImportGap) {
     const firstChange=Date.UTC(firstImportGap.year,firstImportGap.month-1)
     assert(firstChange>Date.UTC(openingImport.year,openingImport.month-1),'January imports differ')
     const month=new Date(firstChange).toLocaleString('en-US',{month:'long',timeZone:'UTC'})
-    check('In '+month+' it pays $'+Math.abs(firstImportGap.change).toFixed(2)+'m '
+    const change=Math.abs(firstImportGap.change)
+    const bill=change<0.01 ? (change*1e6).toFixed(2) : change.toFixed(2)+'m'
+    check('In '+month+' '+firstImportGap.year+' it pays $'+bill+' '
         +(firstImportGap.change<0?'less':'more')+' for imports')
 }
 check(Object.keys(report.available).length+' replay ledgers')
@@ -63,6 +65,18 @@ check(nMonthly+' comparable fields')
 check((12*nMonthly)+' monthly comparisons for 2027')
 const monthlyDiff=(await readFile(new URL('../target/monthly-differences.csv',import.meta.url),'utf8')).trim().split(/\r?\n/).slice(1)
 check(whole(monthlyDiff.length)+' differences over 2027–2050')
+const accounts=book.national_accounts
+const end=accounts.at(-1)
+assert.equal(accounts.length,25)
+assert.equal(accounts[0].year,2026)
+assert.equal(report.coverage.national.calendar.different.some(r=>r.year===2026),false)
+for(const [key,label] of [['hdi_income_only','Income alone'],['hdi_half_response','Half the service gains'],['hdi_conditional','Service delivery'],['hdi_programme','Funded programme']]){
+    check('| '+label+' | '+end[key].toFixed(3)+' |')
+}
+for(const ledger of ['programme_annual','programme_monthly']){
+    const wanted=inventory[ledger].fields.length
+    check((wanted-report.coverage[ledger].missingFields.length)+' of '+wanted+' fields')
+}
 const contracts=book.equipment.at(-1)
 check('Of '+whole(contracts.required)+' contracts in 2050, domestic providers supply '+whole(contracts.domestic)+' and imported services cover '+whole(contracts.imported))
 check(whole(book.processor_invoices.length)+' paid substitutions')

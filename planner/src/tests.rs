@@ -2140,3 +2140,317 @@ fn foreign_order_funnel_distinguishes_sales_from_competitive_commissioning_bids(
         }
     }
 }
+
+#[test]
+fn grid_awards_draw_once_service_each_vintage_and_run_off() {
+    let c = edited(|e| {
+        e.grid_finance.request_m = 15.;
+        e.grid_finance.grant_share = 0.4;
+        e.grid_finance.grant_line_m = 200.;
+        e.grid_finance.loan_line_m = 300.;
+        e.grid_finance.depreciation = 0.04;
+    });
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    assert!(b.project_funding[0].infra_capital_m > 0.);
+    assert_eq!(b.project_funding[0].infra_paid_m, 0.);
+    assert!(b.project_funding[1].infra_interest_m > 0.);
+    assert_eq!(b.grid_runoff.last().unwrap().infra_closing_m, 0.);
+    assert!(
+        b.grid_runoff
+            .iter()
+            .all(|p| p.infra_new_m == 0. && p.infra_paid_m > 0.)
+    );
+    b.grid_runoff[0].infra_interest_m += 1.;
+    assert!(crate::grid_finance::audit(&b, c.grid.economy.grid_finance).is_err());
+}
+
+#[test]
+fn no_loans_shock_refuses_cofinanced_grid_awards_but_preserves_grants() {
+    let c = edited(|e| {
+        e.grid_finance.request_m = 15.;
+        e.grid_finance.grant_share = 0.4;
+        e.grid_finance.grant_line_m = 200.;
+        e.grid_finance.loan_line_m = 300.;
+        e.grid_finance.depreciation = 0.04;
+    });
+    let mut grid = crate::stress::change(&c.grid, 8);
+    for grants_only in [false, true] {
+        if grants_only {
+            grid.economy.grid_finance.grant_share = 1.;
+        }
+        let q = Country::open(&c.root, grid.clone()).unwrap();
+        let (_, b) = q.replay(REFERENCE).unwrap();
+        assert_eq!(
+            b.project_funding.iter().any(|r| r.infra_grant_m > 0.),
+            grants_only
+        );
+        assert!(
+            b.months
+                .iter()
+                .all(|m| m.grid_loan_m == 0. && m.bridge_draw_m == 0. && m.reserves_m >= -1e-6)
+        );
+        assert!(b.grid_runoff.is_empty());
+    }
+    assert!(c.grid.economy.grid_finance.loan_line_m > 0.);
+}
+
+#[test]
+fn no_grid_draw_beyond_committed_split_or_paid_work() {
+    use crate::grid_finance::{Facility, Terms};
+    let mut f = Facility::new(Terms {
+        request_m: 200.,
+        grant_share: 0.25,
+        grant_line_m: 50.,
+        loan_line_m: 75.,
+        years: 2,
+        ..Default::default()
+    });
+    assert_eq!(f.quote(), 100.);
+    let r = f.settle(2027, 20.);
+    assert_eq!(r.infra_new_m, 15.);
+    assert_eq!(r.infra_grant_m, 5.);
+    assert_eq!(f.quote(), 80.);
+    let r = f.settle(2028, 0.);
+    assert_eq!(r.infra_paid_m, 7.5);
+    assert_eq!(f.quote(), 80.);
+    let r = f.settle(2029, 80.);
+    assert_eq!(r.infra_closing_m, 60.);
+    assert_eq!(f.quote(), 0.);
+    assert_eq!(f.runoff(2029).len(), 2);
+}
+
+#[test]
+fn national_household_input_ledger_clears_only_open_qualified_orders() {
+    use crate::input_orders::{Plant, Tender};
+    let p = Plant {
+        commissioned: 2030,
+        life: 8,
+        annual_lots: 1e6,
+        available_lots: 500000.,
+        yield_fraction: 0.8,
+        return_fraction: 0.1,
+        local_usd: 12.,
+        repair_usd: 2.,
+        imported_usd: 0.,
+        foreign_share: 0.,
+        accepted_usd: 100.,
+    };
+    let c = edited(|e| {
+        e.input_plants.insert("Dates".into(), p.clone());
+    });
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(b.input_orders.len(), 288 * 18);
+    let tender = |year, imported_bn| Tender {
+        year,
+        month: 1,
+        requested_bn: 3.,
+        imported_bn,
+        spare_bn: 0.005,
+    };
+    let mut rows = Ledger::default();
+    let amount = |t: Tender, rows: &mut Ledger| t.award::<true>(&c, rows).iter().sum::<f64>();
+    assert_eq!(amount(tender(2029, 0.), &mut rows), 0.);
+    assert_eq!(amount(tender(2030, 3.), &mut rows), 0.);
+    assert!((amount(tender(2030, 0.), &mut rows) - 0.003).abs() < 1e-12);
+    assert_eq!(amount(tender(2038, 0.), &mut rows), 0.);
+    assert!((rows.input_orders.iter().map(|r| r.delivered_m).sum::<f64>() - 3.).abs() < 1e-9);
+    let mut offers = c.grid.economy.input_plants.clone();
+    offers.insert("Cement".into(), p);
+    assert!(crate::input_orders::Book::new(&c.inputs.materials, &offers).is_err());
+}
+
+#[test]
+fn wallet_and_owner_returns_are_paid_once_and_do_not_inflate_the_common_dividend() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    assert!(b.months.iter().any(|m| m.wallet_due_m > 0.));
+    assert!(b.months.iter().any(|m| m.technology_return_m > 0.));
+    for w in b.months.windows(2) {
+        let (r, s) = (&w[0], &w[1]);
+        assert_eq!(r.wallet_due_m, s.wallet_paid_m);
+        assert_eq!(r.owner_due_m, s.common_dividend_m);
+        assert_eq!(r.dividend_reserved_m, s.dividend_paid_m);
+        assert!((s.resident_distribution_m - s.wallet_paid_m - s.dividend_paid_m).abs() < 1e-7);
+    }
+    let c = edited(|e| {
+        e.export_common_share = 0.;
+        e.wallet_choice = crate::inputs::WalletChoice::Decline;
+    });
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert!(b.months.iter().any(|m| m.wallet_declined_m > 0.));
+    assert!(
+        b.months
+            .iter()
+            .all(|m| m.common_dividend_m == 0. && m.wallet_import_paid_m == 0.)
+    );
+}
+
+#[test]
+fn wages_use_inherited_sales_and_only_uncommitted_cash() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let jan = &b.months[0];
+    assert!((jan.payroll_open_cash_m - 1908.408612).abs() < 1e-5);
+    assert!((jan.payroll_topup_m - 1258.01516).abs() < 1e-5);
+    assert!((jan.wage_short_m - 460.7847).abs() < 1e-5);
+    for m in &b.months {
+        assert!(m.payroll_netted_m <= m.payroll_topup_m + 1e-6);
+        assert!(m.payroll_netted_m <= m.current_issue_m + 1e-6);
+        assert!(
+            (m.payroll_netted_m - (m.private_earnings_m - m.payroll_open_cash_m).max(0.)).abs()
+                < 1e-7
+        );
+    }
+}
+
+#[test]
+fn national_gain_attribution_follows_one_dividend_payment_and_checks_dates() {
+    let c = country();
+    let (_, mut b) = c.replay(REFERENCE).unwrap();
+    let mut prior = 0.;
+    for (i, m) in b.months.iter().enumerate() {
+        assert_eq!(prior, m.gain_dividend_paid_m);
+        assert_eq!(prior, b.provision[i].gain_dividend_m);
+        assert!(m.gain_workers_m <= m.worker_contribution_m + 1e-7);
+        assert!(m.gain_common_m <= m.dividend_reserved_m + 1e-7);
+        assert!(m.gain_public_m <= m.partnership_local_m + 1e-7);
+        assert!(m.gain_replacement_m <= m.renewal_reserve_m + 1e-7);
+        prior = m.gain_common_m;
+        for residual in [
+            m.bank_residual,
+            m.credit_residual,
+            m.debt_residual,
+            m.fx_residual,
+        ] {
+            assert!(residual.abs() < 1e-5, "{}-{}: {residual}", m.year, m.month);
+        }
+    }
+    b.foreign.swap(0, 1);
+    assert!(crate::monthly::link(c, &mut b).is_err());
+}
+
+#[test]
+fn annual_work_access_and_owner_returns_reconcile_with_months() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    for (i, y) in b.programme_annual.iter().enumerate() {
+        let ms = &b.months[i * 12..i * 12 + 12];
+        assert!((y.employment * 12. - ms.iter().map(|r| r.paid_jobs).sum::<f64>()).abs() < 1e-6);
+        assert!(
+            (y.technology_return_m - ms.iter().map(|m| m.technology_return_m).sum::<f64>()).abs()
+                < 1e-7
+        );
+        assert!(
+            (y.dividend
+                - ms.iter()
+                    .map(|m| m.programme_dividend_m
+                        + m.common_dividend_m
+                        + m.resident_distribution_m)
+                    .sum::<f64>())
+            .abs()
+                < 1e-7
+        );
+        assert!(
+            (y.service_target_m - ms.iter().map(|r| r.service_target_m).sum::<f64>()).abs() < 1e-6
+        );
+        assert!((0.0..=1.0).contains(&y.water_fulfilled));
+        assert!(y.joint_access.is_none());
+        assert_eq!(
+            y.peak_water_short_mm3,
+            ms[y.peak_month as usize - 1].water_short_mm3
+        );
+    }
+}
+
+#[test]
+fn opening_is_a_balance_sheet_and_never_a_thirteenth_payment_month() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    assert_eq!(b.national_accounts.len(), 25);
+    let o = &b.national_accounts[0];
+    assert_eq!(o["year"], 2026);
+    assert_eq!(o["annual_real_gdp_bn"], 274.6);
+    assert_eq!(o["closing_fx_bn"], b.years[0].opening_fx_bn);
+    assert!(o.get("issued_bn").is_none() && o.get("worker_payroll_bn").is_none());
+    assert!(o["annual_building_works_bn"].is_null());
+    assert!(o["net_migration"].is_null());
+    for (i, n) in b.national_accounts.iter().skip(1).enumerate() {
+        let y = &b.years[i];
+        let ms = &b.months[i * 12..i * 12 + 12];
+        let total = |get: fn(&crate::engine::Month) -> f64| ms.iter().map(get).sum::<f64>() / 1000.;
+        let near = |name: &str, actual: f64| {
+            assert!(
+                (n[name].as_f64().unwrap() - actual).abs() < 1e-6,
+                "{} {name}",
+                y.year
+            )
+        };
+        near("issue_stock_bn", ms[11].issue_stock_m / 1000.);
+        near("issued_bn", total(|m| m.issued_m));
+        let area = b
+            .works
+            .iter()
+            .find(|r| r.year == y.year && r.id == "factories")
+            .unwrap()
+            .operational;
+        near(
+            "factory_limit_bn",
+            area * country().grid.economy.factory_output_usd_m2 / 1e9,
+        );
+        near("domestic_value_bn", total(|m| m.domestic_value_m));
+        near("bridge_debt_bn", ms[11].bridge_debt_m / 1e3);
+        near("bridge_principal_bn", total(|m| m.bridge_principal_m));
+        near(
+            "resident_distribution_bn",
+            total(|m| m.resident_distribution_m),
+        );
+        near("equipment_fx_bn", y.ai_fx_bn + y.robotics_fx_bn);
+        near("annual_real_consumption_bn", y.household_bn + y.public_bn);
+        let housing = b
+            .works
+            .iter()
+            .filter(|r| r.year == y.year && matches!(r.id.as_str(), "homes" | "repairs"))
+            .map(|r| r.capital_fx_bn)
+            .sum::<f64>();
+        near("housing_fx_bn", housing);
+        near(
+            "housing_local_iqd_bn",
+            (y.housing_paid_bn - housing) * ms[0].rate,
+        );
+    }
+    let first = &b.national_accounts[1];
+    assert!((first["housing_fx_bn"].as_f64().unwrap() - 0.2985299214).abs() < 1e-7);
+    assert!((first["new_homes_completed_cumulative"].as_f64().unwrap() - 23678.20748).abs() < 1e-4);
+}
+
+#[test]
+fn social_progress_observes_the_delivery_lag_and_separates_paid_time() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let rows = &b.national_accounts[1..];
+    for (i, r) in rows.iter().enumerate() {
+        let v = |k: &str| r[k].as_f64().unwrap();
+        let p = &b.programme_annual[i];
+        let adults = p.working_age + p.older;
+        let hours = b
+            .public_services
+            .iter()
+            .filter(|s| s.year == p.year)
+            .map(|r| r.voluntary_h)
+            .sum::<f64>();
+        assert!((v("voluntary_h_per_adult") * adults - hours).abs() < 1e-4);
+        assert!((v("paid_h_per_adult") * adults - p.employment * 1600.).abs() < 1e-4);
+        assert_eq!(v("hdi_programme"), b.attainment[i].hdi);
+        assert!(
+            (v("hdi_conditional").powi(3)
+                - v("income_index") * v("health_index") * v("education_index"))
+            .abs()
+                < 1e-9
+        );
+        let past = |name: &str, delay: usize| {
+            rows[..i.saturating_sub(delay)]
+                .iter()
+                .map(|q| q[name].as_f64().unwrap())
+                .sum::<f64>()
+                / rows.len() as f64
+        };
+        assert!((v("health_progress") - past("health_delivery", 0)).abs() < 1e-9);
+        assert!((v("school_progress") - past("education_delivery", 0)).abs() < 1e-9);
+        assert!((v("adult_progress") - past("education_delivery", 2)).abs() < 1e-9);
+    }
+}

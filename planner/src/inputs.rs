@@ -4,10 +4,25 @@ use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
+#[derive(Debug, Default, Copy, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum WalletChoice {
+    #[default]
+    Foreign,
+    Split,
+    Local,
+    Decline,
+}
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
     pub industry: crate::industry::Terms,
+    pub input_plants: std::collections::BTreeMap<String, crate::input_orders::Plant>,
+    pub input_order_share: f64,
+    pub grid_finance: crate::grid_finance::Terms,
+    /// Installed floorspace benchmark in national/iraq/life/front_load.json.
+    /// Comparing it with deliveries does not impose a second production limit.
+    pub factory_output_usd_m2: f64,
     pub population_targets_m: [f64; 3],
     pub local: std::collections::BTreeMap<String, crate::residents::Local>,
     pub equipment_build_years: u32,
@@ -67,6 +82,9 @@ pub struct Economy {
     pub payroll_share: f64,
     pub return_share: f64,
     pub supplier_redemption: f64,
+    pub wallet_share: f64,
+    pub wallet_choice: WalletChoice,
+    pub repair_distribution: f64,
     pub local_technology_share: f64,
     pub technology_share: f64,
     pub public_redeployment: f64,
@@ -79,6 +97,8 @@ pub struct Economy {
     pub annual_wage_usd: Option<f64>,
     pub oil_share: f64,
     pub export_tax: f64,
+    pub export_payout: f64,
+    pub export_common_share: f64,
     pub remittance_lag: bool,
     pub receipt_bridge: bool,
     pub initial_grid_mw: f64,
@@ -124,6 +144,10 @@ impl Default for Economy {
     fn default() -> Self {
         Self {
             industry: Default::default(),
+            input_plants: Default::default(),
+            input_order_share: 0.01,
+            grid_finance: Default::default(),
+            factory_output_usd_m2: 2500.,
             population_targets_m: [51.937208, 62.223211, 71.928750],
             local: Default::default(),
             equipment_build_years: 2,
@@ -187,9 +211,12 @@ impl Default for Economy {
             savings_rate: 0.4,
             withdrawal_rate: 0.02,
             supplier_redemption: 1.,
+            wallet_share: 0.05,
+            wallet_choice: WalletChoice::Foreign,
+            repair_distribution: 0.1,
             payroll_share: 0.25,
             return_share: 0.25,
-            local_technology_share: 0.8,
+            local_technology_share: 1.,
             technology_share: 0.20,
             public_redeployment: 1.,
             automation_efficiency: 0.9,
@@ -201,6 +228,8 @@ impl Default for Economy {
             annual_wage_usd: None,
             oil_share: 0.95,
             export_tax: 0.35,
+            export_payout: 0.75,
+            export_common_share: 1.,
             remittance_lag: false,
             receipt_bridge: true,
             initial_grid_mw: 28000.,
@@ -294,6 +323,7 @@ impl Economy {
                     self.river_inflow,
                     self.cooling_demand,
                     self.opening_non_oil_factor,
+                    self.factory_output_usd_m2,
                     self.oil_fraction,
                     self.existing_exports_fraction,
                     self.new_orders_factor,
@@ -323,6 +353,8 @@ impl Economy {
                     self.freight_on_time.unwrap_or_default(),
                     self.oil_share,
                     self.export_tax,
+                    self.export_payout,
+                    self.export_common_share,
                     self.care_mentor_share,
                     self.care_retention,
                     self.care_completion,
@@ -352,6 +384,8 @@ impl Economy {
                     self.savings_rate,
                     self.withdrawal_rate,
                     self.supplier_redemption,
+                    self.wallet_share,
+                    self.repair_distribution,
                     self.payroll_share,
                     self.return_share,
                     self.local_technology_share,
@@ -369,6 +403,8 @@ impl Economy {
                     .optional_mix
                     .as_ref()
                     .is_none_or(crate::residents::valid_mix)
+                && self.grid_finance.valid()
+                && (0. ..=1.).contains(&self.input_order_share)
                 && self.industry.validate()
                 && self
                     .population_targets_m
@@ -497,6 +533,9 @@ record!(Build {
     learning: f64,
     #[serde(rename = "buildShare")]
     build_share: f64,
+    priority: f64,
+    #[serde(rename = "floorGain")]
+    floor_gain: f64,
     attend: f64,
     #[serde(rename = "reachRights")]
     reach_rights: f64,
@@ -671,6 +710,7 @@ pub struct Inputs {
     pub task_for_sector: Vec<usize>,
     pub markets: crate::markets::Catalogue,
     pub materials: crate::materials::Atlas,
+    pub input_orders: crate::input_orders::Book,
     pub programmes: crate::participation::Catalogue,
     pub utilities: crate::utilities::System,
     pub projects: crate::projects::Catalogue,
@@ -795,6 +835,8 @@ impl Inputs {
                 && design.build.reaction < 100.
                 && design.build.ratio > 0.
                 && design.build.size > 0.
+                && (0.0..=100.).contains(&design.build.priority)
+                && design.build.floor_gain >= -100.
                 && (0.0..=100.).contains(&design.build.retire),
             "invalid national opening assumptions"
         );
@@ -1036,10 +1078,12 @@ impl Inputs {
             "invalid national tooling share"
         );
 
+        let materials = crate::materials::Atlas::read(root, &sites, &lines, &design)?;
         let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         Ok(Self {
             markets: crate::markets::Catalogue::read(root, &lines)?,
-            materials: crate::materials::Atlas::read(root, &sites, &lines, &design)?,
+            input_orders: crate::input_orders::Book::new(&materials, &e.input_plants)?,
+            materials,
             programmes: crate::participation::Catalogue::read(root, &sites, &lines)?,
             utilities,
             projects: crate::projects::Catalogue::read(root)?,

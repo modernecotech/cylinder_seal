@@ -29,6 +29,9 @@ pub fn change(grid: &Grid, k: usize) -> Grid {
             if k == 8 {
                 e.equipment_financed = 0.;
                 e.essential_shortfall_financed = 0.;
+                // A matched award still requires its loan tranche. Pure grants
+                // remain available, but never replace missing credit.
+                e.grid_finance.loan_line_m = 0.;
             }
         }
         9 => e.domestic_inputs_share = 0.18,

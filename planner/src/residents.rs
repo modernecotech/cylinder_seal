@@ -106,7 +106,6 @@ impl Basket {
             wants,
             requested,
             local,
-            optional,
             available,
             due,
             local_total,
@@ -130,7 +129,6 @@ pub struct Orders {
     pub requested: Mix,
     pub local: Mix,
     pub available: Mix,
-    pub optional: Mix,
     pub due: f64,
     pub local_total: f64,
     pub optional_total: f64,
@@ -141,10 +139,20 @@ impl Orders {
             (self.wants[i] * request).min((self.available[i] - self.local[i]).max(0.))
         })
     }
-    pub fn after_wallet(&self, bought: &Mix, paid: f64) -> Mix {
-        std::array::from_fn(|i| {
-            self.optional[i].min((self.available[i] - self.local[i] - bought[i] * paid).max(0.))
-        })
+    /// Offer only residual categories from the quote which backed the
+    /// protected order. Later commitments reduce all residual offers first.
+    pub fn additional(&self, supply: Mix, ready: f64, idle: f64, ordered: f64, paid: f64) -> Mix {
+        if self.local_total * paid + 1e-9 < self.due {
+            return [0.; N];
+        }
+        let residual: Mix =
+            std::array::from_fn(|i| (ready * supply[i] - self.local[i] * paid).max(0.));
+        let total = residual.iter().sum::<f64>();
+        if total <= 0. {
+            return [0.; N];
+        }
+        let scale = (idle.min(ready - self.local_total * paid) / total).clamp(0., 1.);
+        std::array::from_fn(|i| (self.wants[i] * ordered).min(residual[i] * scale))
     }
 }
 
@@ -171,7 +179,9 @@ impl Shortages {
         });
         for (i, amount) in optional.into_iter().enumerate() {
             self.basic[i] += (orders.requested[i] - orders.local[i] * fill).max(0.) / 12.;
-            self.family[i] += (orders.wants[i] * family - amount * extra).max(0.) / 12.;
+            if orders.local_total * fill + 1e-9 >= orders.due {
+                self.family[i] += (orders.wants[i] * family - amount * extra).max(0.) / 12.;
+            }
         }
     }
     // Paid tooling follows real, unmet orders. Ahead of the next year we
@@ -530,7 +540,7 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
             .map(|r| r.people)
             .sum();
         let basic = m.base_iqd * y.residents_m / m.rate;
-        let common = basic + m.resident_distribution_m;
+        let common = basic + m.dividend_paid_m;
         let spent = (m.wallet_local_m + m.wallet_imported_m) * m.retail_price;
         book.provision.push(Provision {
             year: m.year,
@@ -541,7 +551,7 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
             common_iqd: m.base_iqd + m.dividend_iqd,
             basic_m: basic,
             care_m: (m.current_issue_m - basic).max(0.),
-            dividend_m: m.resident_distribution_m,
+            dividend_m: m.dividend_paid_m,
             common_m: common,
             children,
             working_age,
@@ -571,12 +581,14 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
                 / people,
             distribution_m: m.resident_distribution_m,
             // Only a traced food processing margin can enter this subset.
-            gain_dividend_m: 0.,
+            gain_dividend_m: m.gain_dividend_paid_m,
             opening_wallet_m: m.opening_wallet_m,
             other_income_m: jobs.private_pay_m
                 + book.treasury[i].household_m()
                 + m.programme_protection_m
                 + m.programme_dividend_m
+                + m.common_dividend_m
+                + m.technology_return_m
                 + m.personal_conversion_m
                 + payment.paid_m
                 + m.resident_distribution_m,
@@ -688,7 +700,7 @@ pub fn reconcile(book: &crate::engine::Ledger, e: &Economy) -> Result<()> {
                     share.children + share.working_age + share.older
                 )
                 && eq(share.basic_m + share.care_m, m.current_issue_m)
-                && eq(share.common_m, share.basic_m + m.resident_distribution_m)
+                && eq(share.common_m, share.basic_m + m.dividend_paid_m)
                 && eq(
                     share.common_m,
                     share.child_common_m + share.working_age_common_m + share.older_common_m

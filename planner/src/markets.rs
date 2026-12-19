@@ -608,6 +608,22 @@ impl Campaign {
         (total, repeat)
     }
     // All orders share their parent line's actual delivery fraction.
+    // Forecast collections before committing working capital. This read-only
+    // quote cannot enrol a customer, renew a contract or pay a fee.
+    pub fn at_risk(&self, c: &Catalogue, line: usize, ordered: f64, delivery: f64) -> f64 {
+        if ordered <= 0. {
+            return 0.;
+        }
+        c.by_line[line]
+            .iter()
+            .map(|&i| {
+                let b = &c.offers[i].buyer;
+                self.customers[i].quote.ordered
+                    * (delivery / ordered)
+                    * (1. - (1. - b.returns) * b.collection)
+            })
+            .sum()
+    }
     pub fn collect(&mut self, c: &Catalogue, e: &Economy, d: Delivery) -> (f64, f64, f64) {
         let mut ordinary = d.delivered;
         let share = if d.ordered > 0. {

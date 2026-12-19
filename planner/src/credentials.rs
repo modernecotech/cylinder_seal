@@ -11,7 +11,7 @@ use crate::{
 };
 use anyhow::{Result, ensure};
 use serde::Serialize;
-const REOPENED_KM: f64 = 1047.;
+pub(crate) const REOPENED_KM: f64 = 1047.;
 
 #[derive(Serialize)]
 pub struct Credential {
