@@ -41,6 +41,8 @@ The native replay includes two optional financing and sourcing accounts. Both ha
 
 ### What the opening year establishes
 
+The opening trade book compares 72 offers with their rivals using the catalogue, workshop and venture prices. None of the new lines has paid sales in 2026. The construction and consumption ledgers match the study through 2030. The downloads leave a cell blank when a measure does not apply. For example, only housing sites have a housing pipeline.
+
 * The integrated Rust replay calculates all 576 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
 * The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
 * The common January order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.

@@ -87,6 +87,32 @@ pub struct ProductAccount {
     pub network_gap_bn: f64,
 }
 
+/// Use the same sparse record for the browser, CSV and Parquet. A bid
+/// that has no defined return is explicitly null. Before commissioning
+/// there is no operator statement or price per sold unit to report.
+pub fn statements(book: &[ProductAccount]) -> Vec<serde_json::Value> {
+    book.iter().map(|r| {
+        if r.year==2026 {
+            return serde_json::json!({
+                "year":r.year,"population_case":r.population_case,"currency":r.currency,"package":r.package,
+                "product":r.product,"source":r.source,"source_ready":r.source_ready,
+                "relative_cost":r.relative_cost,"channels":r.channels,"service":r.service,"terms":r.terms,
+                "demand_bn":r.demand_bn,"repeat_bn":r.repeat_bn,"contested_bn":r.contested_bn,
+                "reached_bn":r.reached_bn,"bids_bn":r.bids_bn,"won_bn":r.won_bn,
+                "capacity_bn":r.capacity_bn,"sold_bn":r.sold_bn,"new_bn":r.new_bn,"fees_bn":r.fees_bn,
+                "blocked_by_space_bn":r.blocked_by_space_bn,"commissioned_bn":r.commissioned_bn,
+                "investment_bn":r.investment_bn,"inputs_bn":r.inputs_bn,"net_bn":r.net_bn,
+                "net_fx_per_capital":r.net_fx_per_capital,"requested_bn":r.requested_bn
+            });
+        }
+        let mut record = serde_json::json!(r);
+        record.as_object_mut().unwrap().retain(|field,v|
+            !v.is_null() || matches!(field.as_str(),"net_fx_per_capital"|"commissioning_ratio")
+        );
+        record
+    }).collect()
+}
+
 fn eq(a: f64, b: f64) -> bool {
     (a - b).abs() < 1e-7 + 1e-10 * b.abs()
 }
@@ -130,7 +156,30 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             })
             .collect::<Vec<_>>()
     };
-    b.trade.extend(empty(2026));
+    // The opening comparison is the published offer against its rival.
+    // No commissioning, training, learning or sale has happened yet.
+    let mut opening = empty(2026);
+    for (i, p) in d.lines.iter().enumerate() {
+        let ratio = match p.source {
+            Source::Market {
+                cost, price_ratio, ..
+            } => cost * price_ratio,
+            Source::Maker { index } => d.makers.opening_ratio(index),
+            Source::Workshop {
+                landed,
+                alternative,
+                ..
+            } => landed / alternative,
+            Source::Route { .. } | Source::Freight { .. } => continue,
+        };
+        ensure!(
+            ratio.is_finite() && ratio > 0.,
+            "missing opening comparison for {}",
+            p.name
+        );
+        opening[parent[i]].relative_cost = ratio;
+    }
+    b.trade.extend(opening);
     for (t, y) in b.years.iter().enumerate() {
         let year = y.year;
         let mut rows = empty(year);

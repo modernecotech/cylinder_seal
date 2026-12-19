@@ -85,10 +85,15 @@ pub struct Use {
     unavailable_bn: f64,
     real_shortage_bn: f64,
     per_person_usd: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     further_issue_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     family_short_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     family_tooling_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     forward_tools_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     released_capacity_bn: Option<f64>,
 }
 impl Use {

@@ -177,7 +177,13 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             "national_accounts",
             data::json_rows(&serde_json::to_vec(&path.national_accounts)?, None)?,
         ),
-        ("trade", data::records(&path.trade)?),
+        (
+            "trade",
+            data::json_rows(
+                &serde_json::to_vec(&crate::trade::statements(&path.trade))?,
+                None,
+            )?,
+        ),
         ("buyer_orders", data::records(&path.buyer_orders)?),
         ("market_work", data::records(&path.market_work)?),
         ("market_plans", data::records(&path.market_plans)?),
@@ -193,7 +199,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("grid_runoff", data::records(&path.grid_runoff)?),
         ("attainment", data::records(&path.attainment)?),
         ("activities", data::records(&path.activities)?),
-        ("uses", data::records(&path.uses)?),
+        (
+            "uses",
+            data::json_rows(&serde_json::to_vec(&path.uses)?, None)?,
+        ),
         ("prices", data::records(&path.prices)?),
         ("opportunities", data::records(&path.opportunities)?),
         ("processors", data::records(&path.processors)?),
@@ -236,7 +245,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("sourcing", data::records(&path.sourcing)?),
         ("treasury", data::records(&path.treasury)?),
         ("personal_fx", data::records(&path.personal_fx)?),
-        ("construction", data::records(&path.works)?),
+        (
+            "construction",
+            data::json_rows(&serde_json::to_vec(&path.works)?, None)?,
+        ),
         ("economic_path", data::records(&path.years)?),
         ("production", data::records(&path.lines)?),
         ("settlement", data::records(&credit.months)?),

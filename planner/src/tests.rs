@@ -2008,6 +2008,22 @@ fn product_collections_reuse_the_sold_quantity_and_the_commissioning_queue() {
             .iter()
             .all(|r| r.year == 2026 && r.capacity_bn == 0. && r.sold_bn == 0.)
     );
+    let published = crate::trade::statements(&b.trade);
+    for row in &published[..72] {
+        assert!(row["relative_cost"].as_f64().unwrap() > 0.);
+        assert!(row.get("operator").is_none());
+        assert_eq!(
+            row.get("net_fx_per_capital"),
+            Some(&serde_json::Value::Null)
+        );
+    }
+    for row in &published[72..] {
+        assert!(row.get("operator").is_some() && row.get("commissioning_ratio").is_some());
+        assert_eq!(
+            row.get("unit_price").is_some(),
+            row.get("paid_units").is_some()
+        );
+    }
     let mut priced = false;
     for a in &b.trade {
         assert!(a.repeat_bn <= a.sold_bn + 1e-7);

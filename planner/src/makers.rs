@@ -59,6 +59,11 @@ pub struct Catalogue {
     requests: Vec<f64>,
 }
 impl Catalogue {
+    pub(crate) fn opening_ratio(&self, index: usize) -> f64 {
+        let q = &self.links[index].quote;
+        q.price_usd / q.rival_usd
+    }
+
     pub fn read(root: &Path, sites: &[Site], services: &Services) -> Result<Self> {
         let mut land: Desert = serde_json::from_slice(&data::read(root.join("desert.json"))?)?;
         let site = |id: &str| {

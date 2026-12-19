@@ -336,7 +336,10 @@ for(const [name,expected] of Object.entries(inventory)){
     assert.equal(Object.values(years).reduce((n,[count])=>n+count,0),expected.rows,name)
     if(Array.isArray(rows)){
         coverage[name].calendar=trace(rows,expected.fields,years)
-        if(name==='national')assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year===2026),[],'opening national accounts')
+        if(['national','trade','construction','uses'].includes(name)){
+            const through=['construction','uses'].includes(name)?2030:2026
+            assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year<=through),[],name+' through '+through)
+        }
         if(name==='programme_statements') assert(!coverage[name].calendar.different.some(x=>x.year<=2029),name+' opening statements')
         if(['programme_regions','programme_households','programme_machine_tools','programme_domestic_bids','programme_maker_sites','programme_applications','programme_firms','programme_supply','programme_funding'].includes(name)){
             assert.deepEqual(coverage[name].calendar.different.filter(x=>x.year<=2028),[],name+' opening years')

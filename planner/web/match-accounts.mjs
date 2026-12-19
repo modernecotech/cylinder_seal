@@ -24,6 +24,29 @@ function* rows(text) {
     }
     assert(!quoted && !cell.length && !row.length,'incomplete statement')
 }
+// CSV needs one header for all years. JSON omits attributes that do
+// not apply to a row. Recognise only those specific cases and require
+// an empty CSV cell. Zero and an unknown return remain distinct.
+const housing=new Set(['finishing_bn','pipeline_ready','after_december_service','pipeline_unfunded','pipeline_waiting'])
+const family=new Set(['further_issue_bn','family_short_bn','family_tooling_bn','forward_tools_bn','released_capacity_bn'])
+const market=new Set(['buyer_pool_bn','generic_repeat_bn','unreached_bn','market_collected_bn',
+    'market_request_bn','market_paid_units','market_repeat_units','market_repeat_bn','returned_bn'])
+const priced=new Set(['unit_price','new_units','repeat_units','paid_units'])
+function noAttribute(name,row,key){
+    switch(name){
+    case 'national_accounts':return row.year===2026
+    case 'firms':return key==='denied_visits' && row.id!=='tourism'
+    case 'construction':return housing.has(key) && (row.year===2026 || row.id!=='homes')
+    case 'uses':return family.has(key) && (row.year===2026 || row.payer!=='household')
+    case 'trade':
+        if(row.year===2026)return !Object.hasOwn(book.trade[0],key)
+        if(priced.has(key))return !Object.hasOwn(row,'unit_price')
+        if(market.has(key))return !Object.hasOwn(row,'market_request_bn')
+        if(key==='visitor_trips_m')return row.product!=='Tourism & hospitality'
+        return key==='due_year' && row.product==='Logistics & distribution'
+    default:return false
+    }
+}
 const path=new URL('../target/browser/',import.meta.url)
 const solver=await openSolver(name=>readFile(new URL(name,path)))
 const {reference}=solver.open()
@@ -53,15 +76,15 @@ try{
             assert(entry && row.length===keys.length,name+' row '+i)
             for(let k=0;k<keys.length;k++){
                 const v=entry[keys[k]],text=row[k]
-                // The inherited balance sheet precedes all programme-month fields.
-                if(v===undefined && name==='national_accounts' && i===1 && entry.year===2026){
-                    assert.equal(text,'',keys[k]+' has no opening value')
+                if(v===undefined){
+                    assert(noAttribute(name,entry,keys[k]),name+' row '+i+' missing '+keys[k])
+                    assert.equal(text,'',keys[k]+' has no applicable value')
                     fields++
                     continue
                 }
                 const equal=typeof v==='number'?
                     text.trim()!=='' && Number.isFinite(v) && Math.abs(v-Number(text))<=1e-7+1e-12*Math.abs(v):
-                    text===(v===null || (v===undefined && name==='firms' && keys[k]==='denied_visits' && entry.id!=='tourism')?'':String(v))
+                    text===(v===null?'':String(v))
                 if(!equal)throw Error(name+' row '+i+' '+keys[k]+' desktop '+text+' browser '+v)
                 fields++
             }

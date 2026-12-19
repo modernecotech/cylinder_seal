@@ -46,6 +46,12 @@ for (const name of report.missingOrIncomplete) {
 }
 const inventory=JSON.parse(await readFile(new URL('../tests/reference/tables.json',import.meta.url),'utf8'))
 assert.deepEqual(report.coverage.trade.missingFields,[])
+const openingOffers=book.trade.filter(r=>r.year===2026)
+assert(openingOffers.every(r=>r.relative_cost>0 && r.sold_bn===0))
+check('The opening trade book compares '+openingOffers.length+' offers')
+const firstUse=report.coverage.uses.calendar.different[0].year
+assert.equal(report.coverage.construction.calendar.different[0].year,firstUse)
+check('The construction and consumption ledgers match the study through '+(firstUse-1))
 check(whole(book.trade.length)+' product-year records include all '+inventory.trade.fields.length+' fields')
 const openingImport=book.monthly.find(r=>r.year===2030 && r.month===1)
 check('January 2030 imports agree at $'+openingImport.imports_m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'m')

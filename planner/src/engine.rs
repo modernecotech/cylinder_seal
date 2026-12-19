@@ -1183,10 +1183,15 @@ pub struct Works {
     pub civil_bn: f64,
     pub operating_screen_bn: f64,
     pub uncovered_bn: f64,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub finishing_bn: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub pipeline_ready: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub after_december_service: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub pipeline_unfunded: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub pipeline_waiting: Option<f64>,
     pub year: u32,
     pub site: String,
