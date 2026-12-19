@@ -30,6 +30,7 @@ if(el('hdi-paths').children.length!==7||!el('hdi-paths').textContent.includes('S
 if(!el('learning-year').textContent.includes('0.992')||el('materials-account').children.length!==7||!el('partnership-year').textContent.includes('2050'))throw Error('outcomes and partnership accounts')
 if(el('shared-networks').rows.length!==7||el('courses').children.length!==7||el('skill-bills').children.length!==6||!el('training-year').textContent.includes('72 product accounts'))throw Error('skills and network coverage')
 if(el('commercial-partners').rows.length!==11||!el('commercial-year').textContent.includes('2050')||el('commercial-cost').children.length!==5||el('commercial-sales').children.length!==5)throw Error('partner accounts')
+if(el('basket-cost').children.length!==3 || el('basket-access').children.length!==3 || !el('affordability-year').textContent.includes('2050') || !el('area-incidence').textContent.includes(result.programme_annual.at(-1).worst_area))throw Error('closing household statement')
 if(!el('work-summary').textContent.includes('2050'))throw Error('initial work summary')
 if(el('workshops').rows.length!==6||!el('enterprise-year').textContent.includes('6 venture proposals'))throw Error('industrial lines')
 el('ventures').value='39'
@@ -51,6 +52,7 @@ if(!el('freight-summary').textContent.includes('2027 · 0 paid loads')||!el('tri
 if(el('grid-orders').children.length!==5||el('grid-payments').children.length!==5||!el('grid-year').textContent.includes('2027'))throw Error('station flows')
 if(el('goods').children.length!==2||!el('goods-period').textContent.includes('2027')||!el('goods').textContent.includes('kg of staple mix'))throw Error('physical order reconciliation')
 if(!el('commercial-year').textContent.includes('0 of 26')||!el('commercial-sales').textContent.includes('Collected0 USD'))throw Error('unfunded outreach')
+if(!el('affordability-year').textContent.includes('2027') || !el('basket-cost').textContent.includes(fmt(result.programme_annual[0].low_margin*result.monthly[0].rate/12,2)) || !el('area-incidence').textContent.includes(result.programme_annual[0].worst_area))throw Error('opening household statement')
 if(el('selected').textContent!=='2027')throw Error('date field')
 if(el('dispatch-chart').children.length!==12||!el('dispatch-text').textContent.includes('2027'))throw Error('utility dispatch')
 if(el('receipts').children.length!==9 || el('finances').children.length!==8)throw Error('funding summaries')

@@ -77,6 +77,9 @@ for(const ledger of ['programme_annual','programme_monthly']){
     const wanted=inventory[ledger].fields.length
     check((wanted-report.coverage[ledger].missingFields.length)+' of '+wanted+' fields')
 }
+const firstYear=book.programme_annual[0]
+check('the lower-income account receives $'+whole(firstYear.low_cash)+' per resident and faces a basket priced at $'+whole(firstYear.low_basket))
+check('The difference is $'+whole(firstYear.low_margin)+' using unrounded figures')
 const contracts=book.equipment.at(-1)
 check('Of '+whole(contracts.required)+' contracts in 2050, domestic providers supply '+whole(contracts.domestic)+' and imported services cover '+whole(contracts.imported))
 check(whole(book.processor_invoices.length)+' paid substitutions')

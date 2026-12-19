@@ -78,6 +78,12 @@ th{position:sticky;top:0;background:#e2eeea}details{margin-bottom:18px}summary{c
 <div id="finances"></div>
 </section>
 </div>
+<section>
+<h2>What is left after the household basket?</h2>
+<p id="affordability-year"></p>
+<div class="account-pair"><div id="basket-cost"></div><div id="basket-access"></div></div>
+<small id="area-incidence"></small>
+</section>
 <section id="exporter">
 <h2>How export earnings fund wages</h2>
 <p id="exporter-year"></p>
@@ -272,6 +278,19 @@ function draw(){
     const line=(k,n,unit)=>'<div class="money"><span>'+k+'</span><strong>'+fmt(n,2)+' '+unit+'</strong></div>'
     const dinars=(k,millions)=>line(k,millions*mm[0].rate/1e6,'tn')
     const dollars=(k,billions)=>line(k,billions,'bn')
+    const householdYear=result.programme_annual[year-2027]
+    const firstGroup=result.households.find(h=>h.year===year)
+    const monthlyDinar=n=>n*mm[0].rate/12
+    el('affordability-year').textContent=year+' · '+firstGroup.group+' · Monthly average in IQD per resident. Receipts include income from work and additional family orders. Only the common provision test excludes earnings.'
+    el('basket-cost').innerHTML=
+        line('Total receipts',monthlyDinar(householdYear.low_cash),'IQD')+
+        line('Basket at modelled prices',monthlyDinar(householdYear.low_basket),'IQD')+
+        line('Balance after basket',monthlyDinar(householdYear.low_margin),'IQD')
+    el('basket-access').innerHTML=
+        line('Average bill relief across Iraq',monthlyDinar(householdYear.per_person),'IQD')+
+        line('Uncovered common order across Iraq',monthlyDinar(householdYear.living_gap_m/y.residents_m),'IQD')+
+        line('Residents with a common order gap',householdYear.cash_failed_people/1e6,'million')
+    el('area-incidence').textContent='Smallest change from local projects · '+householdYear.worst_area+' · '+fmt(householdYear.area_change_usd,2)+' USD per 2024 resident this year. The calculation allocates national totals across 18 areas. A paid basket does not establish physical access.'
     el('food-investment').innerHTML=dollars('New equipment purchases',y.food_tools_bn)+dollars('Food orders',y.food_orders_bn)+dollars('Processed',y.automated_bn)
     el('food-relief').innerHTML=dollars('Processing gain',y.food_cost_gain_bn)+dollars('Family discounts',y.food_rebate_bn)+dollars('Remaining gain',y.food_cost_gain_bn-y.food_rebate_bn)
     el('food-example').textContent=year+' · '+(y.automated_bn>0?'The assumed cost saving gives households $'+(y.food_rebate_bn/y.automated_bn*100).toFixed(2)+' back per $100 of eligible processed food.':'No orders earned the processing discount this year.')

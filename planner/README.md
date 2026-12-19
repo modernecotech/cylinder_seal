@@ -26,9 +26,9 @@ The reference contains 51 ledgers. Five match in full. These include shared-host
 
 | Reference ledger | Study records | Rust records | Missing fields | What remains |
 |---|---:|---:|---:|---|
-| `national` | 25 | 25 | 22 | Reconcile productive capacity, activity funding, staffing gaps and transport since 2027. The 2026 balance sheet agrees. |
-| `programme_annual` | 24 | 24 | 80 | Complete annual service, finance and production measures. |
-| `programme_monthly` | 288 | 288 | 93 | Reconcile settlement details across the full 24 years. |
+| `national` | 25 | 25 | 21 | Reconcile productive capacity, activity funding, staffing gaps and transport since 2027. The 2026 balance sheet agrees. |
+| `programme_annual` | 24 | 24 | 54 | Complete annual service, finance and production measures. |
+| `programme_monthly` | 288 | 288 | 80 | Reconcile settlement details across the full 24 years. |
 | `programme_transactions` | 25,391 | 17,157 | 0 | Trace each instruction to its payer and payee. The study includes zero-value instructions and uses different posting labels. |
 | `programme_processor_invoices` | 792 | 840 | 0 | Reconcile demand for rail construction. The additional invoices are steel deliveries during 2047–2050. |
 
@@ -51,7 +51,15 @@ A further 5,715 opening fields agree across housing and other construction, expe
 
 Use `programme_annual` to check programme payments, investment, water, services, household coverage and outstanding digital IQD. Its 24 rows each combine 12 monthly settlements. Add annual payments across years, but take balances from the end of the period. For example, the change in outstanding IQD is the year’s issuance less retirement. Construction water is already included in the machinery and grid meter.
 
-The programme statement implements 182 of 262 fields. The monthly statement implements 411 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
+The programme statement implements 208 of 262 fields. The monthly statement implements 424 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
+
+### Can residents afford the basket?
+
+The offline planner shows the balance after the basket for the selected year. In 2027 the lower-income account receives $3,582 per resident and faces a basket priced at $2,172. The difference is $1,411 using unrounded figures. All three are annual equivalents in constant 2024 USD. The screen converts these to IQD and divides by twelve for a monthly average. Income includes earnings, so this balance cannot establish that a resident could decline paid work.
+
+* `living_gap_m` tests how much of the common order remains uncovered by current domestic issuance. A later payment against an old claim cannot close a new gap.
+* `household_gap_m` adds orders left unfilled at retail prices to any remaining shortfall after opening balances, receipts and current provision. A household can receive its entire basic order and still have an unfilled discretionary order.
+* `worst_area` identifies the smallest annual change in household resources from local projects per resident of the 2024 regional register. It cannot identify the poorest area. The national price index and real income use the current population and household bills. Neither measures local waiting times.
 
 ### What changes for residents?
 

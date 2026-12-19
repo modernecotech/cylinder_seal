@@ -2454,3 +2454,65 @@ fn social_progress_observes_the_delivery_lag_and_separates_paid_time() {
         assert!((v("adult_progress") - past("education_delivery", 2)).abs() < 1e-9);
     }
 }
+
+#[test]
+fn affordability_and_employment_reconcile_across_the_full_population() {
+    let c = country();
+    for shock in [0, 8, 9] {
+        let q = Country::open(&c.root, crate::stress::change(&c.grid, shock)).unwrap();
+        let (_, b) = q.replay(REFERENCE).unwrap();
+        let mut jobs = q
+            .grid
+            .economy
+            .opening_fte_m
+            .unwrap_or(q.inputs.fiscal.jobs_m)
+            * 1e6;
+        for (i, y) in b.programme_annual.iter().enumerate() {
+            let ms = &b.months[i * 12..i * 12 + 12];
+            let hs = b.households.iter().filter(|h| h.year == y.year);
+            let regions = b.programme_regions.iter().filter(|r| r.year == y.year);
+            assert_eq!(regions.clone().count(), 18);
+            assert!(regions.clone().any(|r| r.area == y.worst_area));
+            assert!(
+                regions
+                    .clone()
+                    .all(|r| r.household_change_m * 1e6 / r.residents_2024
+                        >= y.area_change_usd - 1e-8)
+            );
+            assert!((hs.clone().map(|h| h.people).sum::<f64>() - y.population).abs() < 1e-5);
+            assert!(
+                hs.clone()
+                    .all(|h| h.income_usd_person - h.spending_usd_person
+                        >= y.group_margin_usd - 1e-7)
+            );
+            assert!((y.low_cash - y.low_basket - y.low_margin).abs() < 1e-7);
+            assert!(
+                (y.price_index - hs.map(|h| h.price_index * h.people).sum::<f64>() / y.population)
+                    .abs()
+                    < 1e-8
+            );
+            assert!((y.living_gap_m - ms.iter().map(|m| m.living_gap_m).sum::<f64>()).abs() < 1e-6);
+            assert!(
+                (y.household_gap
+                    - y.survey_gap
+                    - ms.iter()
+                        .map(|m| m.unfilled_orders_m * m.retail_price)
+                        .sum::<f64>())
+                .abs()
+                    < 1e-6
+            );
+            for m in ms {
+                assert!((m.current_issue_m + m.living_gap_m - m.required_m).abs() < 1e-6);
+                assert!(m.savings_spent_m <= m.savings_orders_m + 1e-6);
+                assert!((jobs + m.entrants - m.exits - m.employment).abs() < 1e-6);
+                assert!(
+                    m.workers_residual.abs() < 1e-6
+                        && m.goods_residual.abs() < 1e-6
+                        && m.government_residual.abs() < 1e-6
+                        && m.cash_residual.abs() < 1e-6
+                );
+                jobs = m.employment;
+            }
+        }
+    }
+}

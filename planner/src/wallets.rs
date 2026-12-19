@@ -113,6 +113,37 @@ fn close(x: f64, y: f64) -> bool {
     (x - y).abs() < 1e-6 + 1e-11 * y.abs()
 }
 
+// Separate changes to basic bills from discretionary rebates. Both
+// calculations use the same supplier invoices as the household wallets.
+#[derive(Default)]
+pub(crate) struct Relief {
+    pub energy: f64,
+    pub food: f64,
+    pub fees: f64,
+}
+impl Relief {
+    pub fn total(&self) -> f64 {
+        self.energy + self.food - self.fees
+    }
+    pub fn invoices<'a>(
+        c: &Country,
+        firms: impl Iterator<Item = &'a crate::projects::Firm>,
+    ) -> Self {
+        let mut result = Self::default();
+        for r in firms {
+            result.energy += (r.saving + r.discharge) * c.inputs.projects.energy_cost * 0.58;
+            result.food += r.food_saved_t * 190. / 1e6;
+            result.fees += r.fee
+                * match r.id {
+                    "roof" | "water" | "crops" => 0.26,
+                    "care" => 1.,
+                    _ => 0.,
+                };
+        }
+        result
+    }
+}
+
 pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
     let e = &c.grid.economy;
     let p = &c.inputs.fiscal;
@@ -137,19 +168,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
     for (t, y) in b.years.iter().enumerate() {
         let year = y.year;
         let firms = || b.firms.iter().filter(|f| f.year == year);
-        let relief = b.equipment[t].saved_m
-            + firms()
-                .map(|r| {
-                    (r.saving + r.discharge) * c.inputs.projects.energy_cost * 0.58
-                        + r.food_saved_t * 190. / 1e6
-                        - r.fee
-                            * match r.id {
-                                "roof" | "water" | "crops" => 0.26,
-                                "care" => 1.,
-                                _ => 0.,
-                            }
-                })
-                .sum::<f64>();
+        let relief = b.equipment[t].saved_m + Relief::invoices(c, firms()).total();
         let mut groups: [Annual; 4] = std::array::from_fn(|i| {
             let bills = relief * reach[i] / y.residents_m;
             let care = if i == 3 { e.care_cost_iqd } else { 0. };
@@ -173,7 +192,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
         });
         let mut prices = 0.;
         for j in t * 12..(t + 1) * 12 {
-            let m = &b.months[j];
+            let m = &mut b.months[j];
             let r = &b.treasury[j];
             let w = &b.provision[j];
             let work = &b.work[j];
@@ -216,6 +235,11 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
             let unlinked_draw = unlinked * draw_rate;
             let unlinked_payment = unlinked_draw * fraction;
             unlinked += m.personal_conversion_m - unlinked_payment;
+            m.required_m = required;
+            m.living_gap_m = 0.;
+            m.unmet_survey_m = 0.;
+            // Deduct the part of the savings order left unfilled or rebated.
+            m.savings_spent_m = m.savings_orders_m * fraction;
             let mut debit = unlinked_payment;
             let mut income = m.personal_conversion_m;
             let mut issue = 0.;
@@ -292,7 +316,10 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 h.experiences_m += experiences / price;
                 h.voluntary_saving_m += to_save;
                 h.enterprise_saving_m += to_save * 0.15;
-                h.unmet_m += (due - open - cash_in - current).max(0.) + unfilled;
+                let short = (due - open - cash_in - current).max(0.);
+                h.unmet_m += short + unfilled;
+                m.unmet_survey_m += short;
+                m.living_gap_m += gap;
                 h.due_iqd = due * scale;
                 h.base_due_iqd = (h.due_iqd - h.care_cost_iqd * price).max(0.);
                 debit += gross;
@@ -355,7 +382,13 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                     ..Default::default()
                 });
             }
+            m.household_gap_m = m.unmet_survey_m + m.unfilled_orders_m * price;
             for (label, x, z) in [
+                (
+                    "common provision",
+                    m.required_m,
+                    m.current_issue_m + m.living_gap_m,
+                ),
                 ("income", income, w.other_income_m),
                 ("tag", spent_tag, m.tracked_spent_m),
                 ("issue", issue, m.issued_m),

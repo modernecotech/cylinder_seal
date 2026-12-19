@@ -47,7 +47,7 @@ pub struct CashCheck {
 pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
     let mut cash = 0.;
     let mut tax_due = 0.;
-    for (i, m) in book.months.iter().enumerate() {
+    for (i, m) in book.months.iter_mut().enumerate() {
         let fiscal = &book.treasury[i];
         let f = &book.foreign[i];
         let benefit = &book.benefits[i];
@@ -562,6 +562,12 @@ pub fn post(book: &mut Ledger, e: &Economy) -> Result<()> {
             *flows.entry(p.recipient).or_insert(0.) += p.usd_m;
         }
         let net = |a: &str| flows.get(a).copied().unwrap_or_default();
+        m.cash_residual = flows.values().sum();
+        m.government_residual = net("central");
+        ensure!(
+            m.cash_residual.abs() < 1e-6,
+            "unbalanced journal {year}-{month}"
+        );
         let fx = -net("external") - net("personal FX");
         let bank =
             net("banks") - m.project_interest_m - fiscal.interest_m - fiscal.prior_interest_m;

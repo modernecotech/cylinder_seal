@@ -181,6 +181,7 @@ pub fn statements(c: &Country, b: &Ledger) -> Result<Vec<Value>> {
             add(json!({
                 "grid_capital_bn":s.capital_m/1000.,"grid_online_mw":s.online_mw,"grid_completed_mw":s.completed_mw,
                 "grid_requested_mw":s.requested_mw,"grid_pipeline_mw":s.pipeline_mw,"grid_started_mw":s.started_mw,
+                "living_gap_bn":total(|m|m.living_gap_m)/1e3,
                 "grid_retired_mw":s.retired_mw,"grid_build_fx_m":s.imported_m,"grid_crew_h":s.installation_h,
                 "grid_upkeep_m":s.upkeep_local_m+s.upkeep_fx_m,"grid_service_fx_m":s.upkeep_fx_m,
                 "grid_operation_h":s.operating_h,"grid_advance_replacement_mw":s.advance_replacement_mw,

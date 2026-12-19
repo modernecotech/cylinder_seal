@@ -6,6 +6,32 @@ use anyhow::{Result, ensure};
 use serde::Serialize;
 #[derive(Serialize)]
 pub struct Statement {
+    pub household_gap: f64,
+    pub survey_gap: f64,
+    pub energy_relief: f64,
+    pub food_relief: f64,
+    pub bill_relief: f64,
+    pub per_person: f64,
+    pub fees: f64,
+    pub entrants: f64,
+    pub exits: f64,
+    pub worst_group: &'static str,
+    pub group_margin_usd: f64,
+    pub worst_area: String,
+    pub area_change_usd: f64,
+    pub price_index: f64,
+    pub real_income: f64,
+    pub low_cash: f64,
+    pub low_basket: f64,
+    pub low_real: f64,
+    pub low_margin: f64,
+    pub distribution_usd: f64,
+    pub beneficial_m: f64,
+    pub beneficial_usd_person: f64,
+    pub visitor_turned_away: f64,
+    pub oil_price: f64,
+    pub recurring_fx_m: f64,
+    pub new_net_fx_m: f64,
     pub guarantee_arrears_m: f64,
     pub service_powered: f64,
     pub stress: f64,
@@ -313,7 +339,77 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
                 }
             })
             .unwrap();
+        // Compare an annual basket with income at the same local prices.
+        // Regional incidence is measured against the opening area register.
+        let low = &hs[0];
+        let margin = |h: &crate::wallets::Annual| h.income_usd_person - h.spending_usd_person;
+        let group = hs
+            .iter()
+            .min_by(|a, z| margin(a).total_cmp(&margin(z)))
+            .unwrap();
+        let change = |r: &crate::projects::Region| r.household_change_m * 1e6 / r.residents_2024;
+        let area = b
+            .programme_regions
+            .iter()
+            .filter(|r| r.year == year && r.residents_2024 > 0.)
+            .min_by(|a, z| change(a).total_cmp(&change(z)))
+            .ok_or_else(|| anyhow::anyhow!("missing regional accounts {year}"))?;
+        let relief = crate::wallets::Relief::invoices(c, fs.iter().copied());
+        let bill_relief = hs
+            .iter()
+            .map(|h| h.bill_relief_usd_person * h.people / 1e6)
+            .sum::<f64>();
+        ensure!(
+            (bill_relief
+                - relief.total()
+                - equipment.saved_m
+                - hs.iter().map(|h| h.rebate_m).sum::<f64>())
+            .abs()
+                < 1e-6,
+            "household relief {year}"
+        );
+        let dividend = ms
+            .iter()
+            .map(|m| m.programme_dividend_m + m.common_dividend_m + m.resident_distribution_m)
+            .sum::<f64>();
+        let beneficial_m = fs
+            .iter()
+            .map(|f| f.capital_stock_m * f.ownership)
+            .sum::<f64>();
+        let recurring_fx_m = fs.iter().map(|r| r.operating_fx).sum::<f64>();
+        let fx_capital = ms.iter().map(|r| r.programme_machinery_m).sum::<f64>();
         let row = Statement {
+            household_gap: ms.iter().map(|m| m.household_gap_m).sum(),
+            survey_gap: ms.iter().map(|m| m.unmet_survey_m).sum(),
+            entrants: ms.iter().map(|m| m.entrants).sum(),
+            exits: ms.iter().map(|m| m.exits).sum(),
+            energy_relief: relief.energy,
+            food_relief: relief.food,
+            fees: relief.fees,
+            bill_relief,
+            per_person: bill_relief / y.residents_m,
+            worst_group: group.group,
+            group_margin_usd: margin(group),
+            worst_area: area.area.clone(),
+            area_change_usd: change(area),
+            price_index: hs.iter().map(|h| h.price_index * h.people).sum::<f64>() / people,
+            real_income: hs.iter().map(|h| h.real_income_usd * h.people).sum::<f64>() / people,
+            low_cash: low.income_usd_person,
+            low_basket: low.basket_usd,
+            low_real: low.real_income_usd,
+            low_margin: low.cash_after_basket_usd,
+            distribution_usd: dividend / y.residents_m,
+            beneficial_m,
+            beneficial_usd_person: beneficial_m / y.residents_m,
+            visitor_turned_away: fs.iter().filter_map(|f| f.denied_visits).sum(),
+            oil_price: peak.oil_price,
+            recurring_fx_m,
+            new_net_fx_m: fs
+                .iter()
+                .map(|r| r.visitor_exports + r.digital_exports + r.substitution)
+                .sum::<f64>()
+                - recurring_fx_m
+                - fx_capital,
             guarantee_arrears_m: last.guarantee_arrears_m,
             service_powered: fill(
                 ms.iter()
@@ -413,7 +509,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             training: ms.iter().map(|r| r.programme_training_m).sum::<f64>(),
             overlap: ms.iter().map(|r| r.programme_overlap_m).sum::<f64>(),
             protection: ms.iter().map(|r| r.programme_protection_m).sum::<f64>(),
-            fx_capital: ms.iter().map(|r| r.programme_machinery_m).sum::<f64>(),
+            fx_capital,
             sales_investment_m: ms.iter().map(|r| r.sales_investment_m).sum::<f64>(),
             sales_machinery_m: ms.iter().map(|r| r.sales_machinery_m).sum::<f64>(),
             investment_m: ms.iter().map(|r| r.investment_m).sum::<f64>(),
@@ -465,7 +561,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             food_rebate_m: ms.iter().map(|m| m.food_rebate_m).sum(),
             food_saved: fs.iter().map(|r| r.food_saved_t).sum::<f64>(),
             discharge: fs.iter().map(|r| r.discharge).sum::<f64>(),
-            solar: fs.iter().map(|r| r.solar).sum::<f64>(),
+            solar: ms.iter().map(|r| r.solar_gwh).sum(),
             digital_exports_m: fs.iter().map(|r| r.digital_exports).sum::<f64>(),
             substitution_m: fs.iter().map(|r| r.substitution).sum::<f64>(),
             desal_mm3: fs.iter().map(|r| r.desal).sum::<f64>(),
@@ -490,10 +586,7 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             workshop_jobs: projects.service_jobs,
             project_overdue_m: projects.overdue_m,
             committed: ms.iter().map(|m| m.programme_capital_m).sum(),
-            dividend: ms
-                .iter()
-                .map(|m| m.programme_dividend_m + m.common_dividend_m + m.resident_distribution_m)
-                .sum(),
+            dividend,
             capital_per_person: fs.iter().map(|r| r.capital_stock_m).sum::<f64>() / y.residents_m,
             // task_water_mm3 already includes construction after the station meter.
             water: us

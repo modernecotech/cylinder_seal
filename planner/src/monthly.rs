@@ -5,6 +5,7 @@ use anyhow::{Result, ensure};
 
 pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
     let e = &c.grid.economy;
+    let mut previous_jobs = e.opening_fte_m.unwrap_or(c.inputs.fiscal.jobs_m) * 1e6;
     let mut credit = 0.;
     let mut prior_gain = 0.;
     let mut guarantee_arrears = 0.;
@@ -220,6 +221,20 @@ pub fn link(c: &Country, b: &mut Ledger) -> Result<()> {
         m.conventional_jobs = jobs.conventional_fte;
         m.accepted_jobs = jobs.public_offered_fte + jobs.private_accepted_fte;
         m.paid_jobs = jobs.paid_fte;
+        // Positions expressed as full-time equivalents. A net change in
+        // paid work gives no evidence of who was hired or displaced.
+        m.employment = m.paid_jobs;
+        m.entrants = (m.employment - previous_jobs).max(0.);
+        m.exits = (previous_jobs - m.employment).max(0.);
+        m.workers_residual = previous_jobs + m.entrants - m.exits - m.employment;
+        previous_jobs = m.employment;
+        // The policy changes oil volumes at the baseline real price.
+        m.oil_price = 1.;
+        m.goods_residual = m.goods_and_services_va_m + m.imports_m
+            - m.private_use_m
+            - m.public_use_m
+            - m.investment_m
+            - m.exports_m;
         m.producer_open_m = m.producer_opening_m;
         m.process_saving_m = m.food_cost_gain_m * m.retail_price;
         m.price_pass_m = m.food_rebate_m * m.retail_price;
