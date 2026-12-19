@@ -75,6 +75,7 @@ try{
         const keys=csv.next().value
         if(entries.length===0){
             const headers = {
+                household_sales:'year,month,category,product,unit,share,optional_m,local_wallet_m,import_wallet_m,domestic_units,domestic_issue_iqd_m',
                 claims:'year,month,due,group,kind,created_m,paid_m',
                 input_orders:'area,year,month,category,suppliers,requested_m,imported_m,delivered_m,unmet_m',
                 grid_runoff:'year,infra_available_m,infra_capital_m,infra_grant_m,infra_new_m,infra_opening_m,infra_revaluation_m,infra_paid_m,infra_interest_m,infra_closing_m,infra_unused_grant_m,infra_unused_loan_m',

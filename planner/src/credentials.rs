@@ -135,8 +135,8 @@ impl Academy {
         self.paid = 0.;
         self.need.fill(0.);
         self.load.fill(0.);
-        let mut gaps = [0.; 15];
-        let mut mentors = [0.; 15];
+        let mut gaps = vec![0.; d.industries.len()];
+        let mut mentors = vec![0.; d.industries.len()];
         for &k in &self.networks {
             self.open[k] = sites.assets[k].installed;
         }

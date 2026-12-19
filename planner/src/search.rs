@@ -159,6 +159,40 @@ pub fn sweep(country: &Country, out: &Path, progress: impl Fn(u32)) -> Result<Ve
     Ok(front)
 }
 
+/// Keep the full input specification and stream national results in stable
+/// case order. A failed case stays visible alongside all successful ones.
+pub fn explore(root: &Path, study: &crate::explore::Experiment, out: &Path) -> Result<()> {
+    use std::io::Write;
+    let n = study.count()?;
+    fs::create_dir(out).context("Choose a fresh experiment directory")?;
+    fs::write(
+        out.join("experiment.json"),
+        serde_json::to_vec_pretty(study)?,
+    )?;
+    let mut results = std::io::BufWriter::new(fs::File::create_new(out.join("comparison.jsonl"))?);
+    let mut failed = 0u64;
+    let block_size = rayon::current_num_threads();
+    for first in (0..n).step_by(block_size) {
+        let cases = (first..first.saturating_add(block_size as u64).min(n)).collect::<Vec<_>>();
+        let rows = cases
+            .par_iter()
+            .map(|&i| study.run(root, i))
+            .collect::<Vec<_>>();
+        for (i, row) in cases.into_iter().zip(rows) {
+            let item = row.unwrap_or_else(|error| {
+                failed += 1;
+                serde_json::json!({"case":i,"error":format!("{error:#}")})
+            });
+            serde_json::to_writer(&mut results, &item)?;
+            writeln!(results)?;
+        }
+    }
+    results.flush()?;
+    println!("{n} national runs including baseline, {failed} errors");
+    ensure!(failed == 0, "inspect rejected cases in comparison.jsonl");
+    Ok(())
+}
+
 pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     ensure!(id < COUNT, "scenario id must be below {COUNT}");
     fs::create_dir(out).context("Choose a fresh output directory")?;
@@ -249,6 +283,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
         ("transit_work", data::records(&path.transit_work)?),
         ("power_stations", data::records(&path.power_stations)?),
         ("necessities", data::records(&path.necessities)?),
+        ("household_sales", data::records(&path.household_sales)?),
         ("household_deliveries", data::records(&path.deliveries)?),
         ("transition_support", data::records(&path.benefits)?),
         ("utilities", data::records(&path.utilities)?),
@@ -287,6 +322,9 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             use arrow::datatypes::DataType::{Float64, Int64, Utf8};
             let empty;
             let names = match label {
+                "household_sales" => {
+                    "year,month,category,product,unit,share,optional_m,local_wallet_m,import_wallet_m,domestic_units,domestic_issue_iqd_m"
+                }
                 "grid_runoff" => {
                     "year,infra_available_m,infra_capital_m,infra_grant_m,infra_new_m,infra_opening_m,infra_revaluation_m,infra_paid_m,infra_interest_m,infra_closing_m,infra_unused_grant_m,infra_unused_loan_m"
                 }
@@ -325,6 +363,7 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                             name,
                             "area"
                                 | "category"
+                                | "product"
                                 | "suppliers"
                                 | "due"
                                 | "group"

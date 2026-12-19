@@ -1,0 +1,97 @@
+//! User-defined national experiments. A plan number selects the original
+//! policy settings. The saved grid and selected axes define the rest.
+use crate::engine::{COUNT, Country, Grid, REFERENCE};
+use anyhow::{Context, Result, ensure};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+use std::{collections::BTreeMap, path::Path};
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Experiment {
+    #[serde(default)]
+    pub grid: Grid,
+    #[serde(default = "opening")]
+    pub plan: u32,
+    pub axes: BTreeMap<String, Vec<Value>>,
+}
+fn opening() -> u32 {
+    REFERENCE
+}
+
+impl Experiment {
+    pub fn count(&self) -> Result<u64> {
+        ensure!(
+            self.plan < COUNT && !self.axes.is_empty(),
+            "choose a valid starting policy and at least one assumption"
+        );
+        let mut count = 1u64;
+        for (path, values) in &self.axes {
+            ensure!(
+                (path == "/plan" || path.starts_with("/grid/")) && !values.is_empty(),
+                "missing field or values for {path}"
+            );
+            for (i, _) in path.match_indices('/').skip(1) {
+                ensure!(
+                    !self.axes.contains_key(&path[..i]),
+                    "overlapping choices for {path}"
+                );
+            }
+            count = count
+                .checked_mul(values.len() as u64)
+                .context("combination count exceeds 64-bit indexing")?;
+        }
+        count.checked_add(1).context("no index for the baseline")
+    }
+    /// Zero always replays the unchanged national case. The last key in
+    /// sorted order varies fastest. Only the selected case is materialised.
+    pub fn select(&self, index: u64) -> Result<(u32, Grid, BTreeMap<String, Value>)> {
+        ensure!(index < self.count()?, "outside this experiment");
+        let mut changed = BTreeMap::new();
+        if index == 0 {
+            return Ok((self.plan, self.grid.clone(), changed));
+        }
+        let mut document = json!({"plan":self.plan,"grid":self.grid});
+        let mut rank = index - 1;
+        for (path, values) in self.axes.iter().rev() {
+            let value = values[(rank % values.len() as u64) as usize].clone();
+            rank /= values.len() as u64;
+            let field = document
+                .pointer_mut(path)
+                .with_context(|| format!("unknown input {path}"))?;
+            *field = value.clone();
+            changed.insert(path.clone(), value);
+        }
+        let id = serde_json::from_value(document["plan"].take()).context("invalid plan number")?;
+        ensure!(id < COUNT, "invalid national policy number");
+        let grid: Grid = serde_json::from_value(document["grid"].take())
+            .context("check the types and names of the selected values")?;
+        grid.validate()?;
+        Ok((id, grid, changed))
+    }
+    pub fn run(&self, root: &Path, index: u64) -> Result<Value> {
+        let (plan, grid, changes) = self.select(index)?;
+        let c = Country::open(root, grid)?;
+        let (s, b) = c.replay(plan)?;
+        let y = b.years.last().context("missing 2050 accounts")?;
+        let services = b.public_services.iter().filter(|r| r.year == y.year);
+        let result = json!({
+            "case":index,"plan":plan,"changes":changes,"cash_and_basic_pass":s.feasible(),
+            "basic_gap_months":s.basic,"wider_gap_months":s.wider,
+            "minimum_fx_bn":s.min_fx_bn,"net_fx_bn":s.net_fx_bn,
+            "hdi":s.hdi,"residents_m":y.residents_m,"purchases_per_resident":y.purchases_per_person,
+            "basic_iqd":y.base_iqd,"dividend_iqd":y.dividend_iqd,"housing_gap":y.housing_gap,
+            "care_pct":y.care_pct,"visitor_trips_m":y.visitor_trips_m,
+            "exports_bn":y.exports_bn,"service_exports_bn":y.service_exports_bn,"imports_bn":y.imports_bn,
+            "investment_bn":y.investment_bn,"debt_bn":y.debt_bn,"power_gwh":y.grid_demand_gwh,
+            "service_cost_m":services.clone().map(|r|r.cost_m).sum::<f64>(),
+            "service_imports_m":services.map(|r|r.imports_m).sum::<f64>(),
+            "lines":c.inputs.lines.len(),"services":c.inputs.services.service_count()
+        });
+        ensure!(
+            result.as_object().unwrap().values().all(|v| !v.is_null()),
+            "non-finite result"
+        );
+        Ok(result)
+    }
+}

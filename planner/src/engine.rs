@@ -1409,6 +1409,7 @@ pub struct Ledger {
     pub power_stations: Vec<crate::power::Account>,
     pub necessities: Vec<crate::necessities::Statement>,
     pub deliveries: Vec<crate::residents::Delivery>,
+    pub household_sales: Vec<crate::residents::HouseholdSale>,
     pub benefits: Vec<crate::residents::Benefit>,
     pub personal_fx: Vec<crate::residents::PersonalFx>,
     pub works: Vec<Works>,
@@ -1527,6 +1528,10 @@ impl Country {
         crate::annual::close(self, &mut book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         book.national_accounts = crate::national_accounts::statements(self, &book)?;
+        book.household_sales = self
+            .inputs
+            .basket
+            .sales(&self.grid.economy, &book.deliveries)?;
         book.export_evidence = crate::evidence::pipeline(&self.grid.economy.evidence, &book);
         Ok((score, book))
     }

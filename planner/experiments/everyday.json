@@ -1,0 +1,10 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/serviced_home_usd": [25000, 35000],
+    "/grid/economy/portfolio/service_weights": [{"culture": 0.8}, {"culture": 1.2}],
+    "/grid/economy/portfolio/market_factors": [
+      {"Tourism & hospitality": 0.1}, {"Tourism & hospitality": 1.25}
+    ]
+  }
+}

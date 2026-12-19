@@ -1,0 +1,39 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/portfolio/sectors": [
+      [{
+        "name": "Creative technology", "task": "design", "network": "digital",
+        "units_per_bn": 5, "specialists_per_bn": 1700, "opening_mentors": 0
+      }],
+      [{
+        "name": "Creative technology", "task": "design", "network": "digital",
+        "units_per_bn": 5, "specialists_per_bn": 1700, "opening_mentors": 3000
+      }]
+    ],
+    "/grid/economy/portfolio/offers": [
+      [{
+        "name": "Museum licences", "industry": "Creative technology", "service": true,
+        "first_market_year": 2033, "build_years": 2,
+        "price_usd": 60, "rival_usd": 88, "capital_per_unit_usd": 23,
+        "imported_share": 0.12, "market_bn": 2, "reach": 0.4, "renewal": 0.6
+      }]
+    ],
+    "/grid/economy/portfolio/services": [
+      [],
+      [{
+        "id": "outdoor_theatre", "family": "culture", "title": "Public performances",
+        "unit": "seat", "paid_h": 0.2, "volunteer_h": 0.1, "power_kwh": 1,
+        "water_l": 2, "material_kg": 0.03, "capital_usd": 3, "maintenance_usd": 0.5,
+        "life_y": 8, "automation": 0.2
+      }]
+    ],
+    "/grid/economy/portfolio/household_offers": [
+      [],
+      [{
+        "name": "Iraqi heritage exhibitions", "category": "Culture, outings, sports and eating out",
+        "unit": "ticket", "first_year": 2030, "price_usd": 6, "weight": 0.02
+      }]
+    ]
+  }
+}

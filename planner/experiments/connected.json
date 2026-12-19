@@ -1,0 +1,16 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/portfolio/household_weights": [
+      {"Food and eating at home": 0.75}, {"Food and eating at home": 1.25}
+    ],
+    "/grid/economy/portfolio/service_weights": [
+      {"learning": 0.5}, {"learning": 2}
+    ],
+    "/grid/economy/choice_iqd": [20000, 40000],
+    "/grid/economy/river_inflow": [0.7, 1],
+    "/grid/economy/portfolio/automation_investment_share": [0.15, 0.25],
+    "/grid/economy/border_hours": [2, 8],
+    "/grid/economy/equipment_financed": [0.5, 1]
+  }
+}

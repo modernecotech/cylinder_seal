@@ -21,6 +21,8 @@ pub mod engine;
 pub mod equipment;
 #[path = "../../src/evidence.rs"]
 pub mod evidence;
+#[path = "../../src/explore.rs"]
+pub mod explore;
 #[path = "../../src/frontier.rs"]
 pub mod frontier;
 #[path = "../../src/graph.rs"]
@@ -51,6 +53,8 @@ mod necessities;
 pub mod participation;
 #[path = "../../src/places.rs"]
 pub mod places;
+#[path = "../../src/portfolio.rs"]
+pub mod portfolio;
 #[path = "../../src/power.rs"]
 mod power;
 #[path = "../../src/production.rs"]
@@ -126,6 +130,22 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
         SESSION.set(None);
         return Ok(Value::Null);
     }
+    if (8..=10).contains(&action) {
+        #[derive(serde::Deserialize)]
+        struct Request {
+            study: explore::Experiment,
+            index: u64,
+        }
+        let Request { study, index } = serde_json::from_slice(&input)?;
+        if action == 8 {
+            return Ok(json!(study.count()?));
+        }
+        if action == 9 {
+            return study.run(root, index);
+        }
+        let (plan, grid, changes) = study.select(index)?;
+        return Ok(json!({"plan":plan,"grid":grid,"changes":changes}));
+    }
     if action == 1 {
         let grid = if input.is_empty() {
             Grid::default()
@@ -136,6 +156,9 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
         let v = json!({"grid":grid,"reference":engine::REFERENCE,"cases":shocks::CASES,
             "areas":country.areas,"boundaries":places::boundaries(root,&country.areas)?,
             "policies":POLICIES, "stresses":STRESSES, "networks":country.plans,"choices":COUNT,"priorities":engine::PRIORITIES,
+            "industries":country.inputs.industries.iter().map(|s|&s.industry).collect::<Vec<_>>(),
+            "householdTypes": country.inputs.basket.names,
+            "markets":country.inputs.lines.iter().filter(|p|matches!(p.source,inputs::Source::Market{..})&&(p.opens!=u32::MAX||p.name=="Tourism & hospitality")).map(|p|&p.name).collect::<Vec<_>>(),
             "relationships":data::load::<graph::Link>(root,"relationships")?});
         SESSION.set(Some(Session {
             country,
@@ -161,7 +184,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                     "processors":b.processors,"processor_invoices":b.processor_invoices,
                     "equipment":b.equipment,"foreign_account":materials::statements(&b.foreign,&b.processor_invoices), "domestic_account":b.domestic,
                     "industrial_funding":b.industrial,"households":b.households,"statements":b.statements,"programme_regions":b.programme_regions,"machine_tools":b.machine_tools,"domestic_bids":b.domestic_bids,"makers":b.makers,"maker_sites":b.maker_sites,"applications":b.applications,"firms":b.firms,"project_funding":b.project_funding,"supply":b.supply,"retirements":b.retirements, "regional_provision":b.regions,
-                    "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_deliveries":b.deliveries, "transition_support":b.benefits,
+                    "visitor_routes":b.visitor_routes,"freight":b.freight,"transit_work":b.transit_work, "power_stations":b.power_stations, "necessities":b.necessities, "household_sales":b.household_sales,"household_deliveries":b.deliveries, "transition_support":b.benefits,
                     "resident_provision":b.provision,"worker_roles":b.work,"sourcing":b.sourcing,"automation":b.automation,"utilities":b.utilities,"transactions":b.transactions,"instructions":b.instructions,"cash_checks":b.cash_checks,"tasks":b.tasks,"public_services":b.public_services,"treasury":b.treasury,"personal_fx":b.personal_fx, "production":b.lines,"services":b.services,
                     "construction":b.works, "settlement":b.funding.months
                 }))

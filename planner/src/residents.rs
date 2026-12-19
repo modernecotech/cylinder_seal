@@ -23,6 +23,10 @@ pub struct Requirement {
     pub price: f64,
 }
 pub struct Basket {
+    preferences: Option<Mix>,
+    // One is the existing mix of products. Additional relative weights
+    // redirect discretionary purchases after entry, without raising budgets.
+    assortment: [Mix; YEARS],
     pub names: [String; N],
     pub start: Mix,
     pub end: Mix,
@@ -60,6 +64,8 @@ impl Basket {
         }
         ensure!(minimum.iter().any(|v| *v > 0.), "missing protected orders");
         Ok(Self {
+            preferences: None,
+            assortment: [[1.; N]; YEARS],
             names: design.household_types.clone(),
             start,
             end,
@@ -67,6 +73,60 @@ impl Basket {
             unit_price,
             units,
         })
+    }
+    pub fn apply_preferences(&mut self, e: &Economy) -> Result<()> {
+        let mut seen = std::collections::BTreeSet::new();
+        for item in &e.portfolio.household_offers {
+            let k = self
+                .names
+                .iter()
+                .position(|s| s == &item.category)
+                .context("unknown household category")?;
+            ensure!(
+                !item.name.trim().is_empty()
+                    && seen.insert(
+                        item.name
+                            .split_whitespace()
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                            .to_lowercase()
+                    )
+                    && !item.unit.trim().is_empty()
+                    && item.price_usd.is_finite()
+                    && item.price_usd > 0.
+                    && item.first_year >= 2027
+                    && item.weight.is_finite()
+                    && item.weight >= 0.,
+                "invalid or duplicate household offer {}",
+                item.name
+            );
+            for year in item.first_year..=2050 {
+                let w = &mut self.assortment[(year - 2027) as usize][k];
+                *w += item.weight;
+                ensure!(w.is_finite(), "non-finite total category weight");
+            }
+        }
+        let weights = &e.portfolio.household_weights;
+        if weights.is_empty() {
+            return Ok(());
+        }
+        let mut wants = e.optional_mix.unwrap_or(self.end);
+        for (name, &weight) in weights {
+            let k = self
+                .names
+                .iter()
+                .position(|n| n == name)
+                .with_context(|| format!("unknown household need {name}"))?;
+            ensure!(weight >= 0., "negative household weight");
+            wants[k] *= weight;
+        }
+        let sum = wants.iter().sum::<f64>();
+        ensure!(
+            sum > 0. && sum.is_finite(),
+            "household weights need a positive total"
+        );
+        self.preferences = Some(wants.map(|x| x / sum));
+        Ok(())
     }
     pub fn plan(
         &self,
@@ -82,7 +142,17 @@ impl Basket {
         let interpolate =
             |end: Mix| std::array::from_fn(|i| self.start[i] + progress * (end[i] - self.start[i]));
         let basic: Mix = interpolate(self.end);
-        let wants = interpolate(e.optional_mix.unwrap_or(self.end));
+        let mut wants = interpolate(self.preferences.or(e.optional_mix).unwrap_or(self.end));
+        if !e.portfolio.household_offers.is_empty() {
+            let mix = self.assortment[t];
+            if mix.iter().any(|&w| w != 1.) {
+                for (v, w) in wants.iter_mut().zip(mix) {
+                    *v *= w;
+                }
+                let total = wants.iter().sum::<f64>();
+                wants = wants.map(|v| v / total);
+            }
+        }
         let floor = (0..N)
             .filter(|&i| self.minimum[i] > 0.)
             .map(|i| self.minimum[i] * self.unit_price[i] / basic[i])
@@ -256,6 +326,63 @@ pub struct Delivery {
     pub issue_iqd_m: f64,
     pub supply_share: f64,
     pub optional_share: f64,
+}
+/// Subaccounts of the settled discretionary basket, in constant 2024 USD.
+/// The base order and protected physical minima never enter the allocation.
+#[derive(Serialize)]
+pub struct HouseholdSale {
+    pub year: u32,
+    pub month: u32,
+    pub category: String,
+    pub product: String,
+    pub unit: String,
+    pub share: f64,
+    pub optional_m: f64,
+    pub local_wallet_m: f64,
+    pub import_wallet_m: f64,
+    pub domestic_units: f64,
+    pub domestic_issue_iqd_m: f64,
+}
+impl Basket {
+    pub fn sales(&self, e: &Economy, deliveries: &[Delivery]) -> Result<Vec<HouseholdSale>> {
+        if e.portfolio.household_offers.is_empty() {
+            return Ok(vec![]);
+        }
+        let mut rows = Vec::new();
+        for (i, d) in deliveries.iter().enumerate() {
+            let mut accounted = 0.;
+            for item in e
+                .portfolio
+                .household_offers
+                .iter()
+                .filter(|p| p.category == d.category && p.first_year <= d.year)
+            {
+                let share = item.weight / self.assortment[(d.year - 2027) as usize][i % N];
+                accounted += share;
+                let domestic_units =
+                    (d.optional_m + d.wallet_local_m) * share * 1e6 / item.price_usd;
+                ensure!(domestic_units.is_finite(), "invalid units in {}", item.name);
+                rows.push(HouseholdSale {
+                    year: d.year,
+                    month: d.month,
+                    category: d.category.clone(),
+                    product: item.name.clone(),
+                    unit: item.unit.clone(),
+                    share,
+                    optional_m: d.optional_m * share,
+                    local_wallet_m: d.wallet_local_m * share,
+                    import_wallet_m: d.wallet_imported_m * share,
+                    domestic_units,
+                    domestic_issue_iqd_m: d.optional_m * share * d.price_index * e.iqd_per_usd,
+                });
+            }
+            ensure!(
+                accounted <= 1. + 1e-9,
+                "household offers exceed category spending"
+            );
+        }
+        Ok(rows)
+    }
 }
 #[derive(Default)]
 pub struct Mutual {

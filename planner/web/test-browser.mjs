@@ -157,6 +157,64 @@ async function exerciseRegister(tab) {
     assert.match(await tab.locator('#documented-market').textContent(),/Supported portion\$100/)
 }
 
+async function exerciseOpenPlans(tab) {
+    const ready=async n=>{
+        await tab.locator('#case-report:visible').waitFor({timeout:120000})
+        assert.equal(await tab.locator('#case-rows button').count(),n)
+        assert.equal(await tab.locator('#changes-chart .mark').count(),n)
+    }
+    await tab.click('#creative-example')
+    await tab.click('#try-cases')
+    await ready(9)
+    await tab.locator('#case-rows button').last().click()
+    const additions=await tab.locator('#added-lines').innerText()
+    for(const item of ['Museum licences','Public performances','Iraqi heritage exhibitions'])assert(additions.includes(item))
+    await tab.click('#add-activity summary')
+    await tab.click('#reset')
+    await tab.click('#connected-example')
+    assert.equal(await tab.locator('.axis').count(),7)
+    assert.match(await tab.locator('.axis').nth(4).locator('.hint').innerText(),/Automation investment share/)
+    await tab.click('#everyday-example')
+    assert.equal(await tab.locator('.axis').count(),3)
+    await tab.click('#try-cases')
+    await ready(9)
+    await tab.selectOption('#indicator','purchases_per_resident')
+    const download=tab.waitForEvent('download')
+    await tab.click('#save-cases')
+    const report=JSON.parse(readFileSync(await (await download).path()))
+    assert.equal(report.rows.length,9)
+    assert.notEqual(report.rows[0].hdi,report.rows[1].hdi)
+    await tab.locator('#case-rows button').nth(1).click()
+    assert.equal(await tab.locator('#case-rows tr[aria-current=true]').count(),1)
+    assert.match(await tab.locator('#plan-description').innerText(),/Custom national inputs/)
+    await tab.click('#add-activity summary')
+    for(const [key,v] of Object.entries({name:'Test upholstery',unit:'set',price_usd:120,first_year:2040,weight:0.02})){
+        await tab.fill('#new-'+key,String(v))
+    }
+    await tab.selectOption('#new-category','Appliances, furniture and home systems')
+    await tab.click('#add-proposal')
+    assert.match(await tab.locator('#added-lines').innerText(),/Test upholstery.*domestic/)
+    assert(await tab.locator('#case-report').isHidden())
+    assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await tab.click('#reset')
+    assert.equal(await tab.locator('#added-lines button').count(),0)
+    await tab.click('#add-activity summary')
+    const path='/grid/economy/portfolio/service_weights'
+    const study={axes:{[path]:[{learning:2},{mobility:2}]}}
+    await tab.setInputFiles('#load-experiment',{name:'priorities.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(study))})
+    await ready(3)
+    assert.deepEqual(JSON.parse(await tab.inputValue('#structured-axes')),study.axes)
+    await tab.click('#try-cases')
+    await ready(3)
+    await tab.click('#visitors-example')
+    assert.equal(await tab.inputValue('#structured-axes'),'')
+    assert.equal(await tab.locator('.axis').count(),2)
+    await tab.click('#try-cases')
+    await tab.click('#try-cases')
+    assert.match(await tab.locator('#case-note').innerText(),/cancelled/)
+    await tab.click('#reset')
+}
+
 // Open both unmodified files using real viewport sizes. Loading the HTML is
 // insufficient: the asynchronous Wasm replay must have produced the accounts.
 async function inspect(url,width) {
@@ -180,7 +238,11 @@ async function inspect(url,width) {
         assert.equal(signature.year,'2050')
         assert.match(signature.pipeline,/Opportunity identified/)
         assert.equal(await tab.locator('#ledger option').count(),count)
-        if(width===500 && url===publication)await exerciseRegister(tab)
+        if(width===500 && url===publication){
+            await exerciseRegister(tab)
+            await tab.click('#reset')
+            await exerciseOpenPlans(tab)
+        }
         await tab.locator('#year').press('Home')
         assert.equal(await tab.locator('#selected').innerText(),'2027')
         assert.notEqual(await tab.locator('#population-rows').textContent(),signature.paths)

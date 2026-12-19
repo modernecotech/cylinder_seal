@@ -1,3 +1,4 @@
+#![recursion_limit = "256"]
 mod annual;
 mod automation;
 mod claims;
@@ -9,6 +10,7 @@ mod economy;
 mod engine;
 mod equipment;
 mod evidence;
+mod explore;
 mod frontier;
 mod graph;
 mod grid_finance;
@@ -24,6 +26,7 @@ mod national_accounts;
 mod necessities;
 mod participation;
 mod places;
+mod portfolio;
 mod power;
 mod production;
 mod projects;
@@ -73,7 +76,14 @@ enum Action {
     },
     /// Match economic shocks across all 32 production configurations.
     Stress { output: PathBuf },
-    /// Try all 1,048,576 plans and write the robust alternatives.
+    /// Compare user-defined national assumptions or replay one experiment case.
+    Explore {
+        specification: PathBuf,
+        output: PathBuf,
+        #[arg(long)]
+        case: Option<u64>,
+    },
+    /// Compare the original 1,048,576 policy and stress combinations.
     Search { output: PathBuf },
     /// Export year and monthly ledgers, map and report for a scenario.
     Replay { id: u32, output: PathBuf },
@@ -101,12 +111,29 @@ fn main() -> Result<()> {
             PathBuf::from("iraq")
         }
     });
+    let override_grid = args.grid.is_some();
     let grid: Grid = if let Some(path) = args.grid {
         serde_json::from_slice(&fs::read(path)?)?
     } else {
         Grid::default()
     };
     match args.action.unwrap_or(Action::Desktop { results: None }) {
+        Action::Explore {
+            specification,
+            output,
+            case,
+        } => {
+            let mut study: explore::Experiment = serde_json::from_slice(&fs::read(specification)?)?;
+            if override_grid {
+                study.grid = grid;
+            }
+            if let Some(i) = case {
+                let (id, g, _) = study.select(i)?;
+                search::detail(&Country::open(&root, g)?, id, &output)?;
+            } else {
+                search::explore(&root, &study, &output)?;
+            }
+        }
         Action::Pack { source, output } => {
             data::pack(&source, &output)?;
             Country::open(&output, grid)?.verify()?;

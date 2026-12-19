@@ -11,5 +11,11 @@ for(const name of ['solver.wasm','data/manifest.json',...Object.keys(data).map(k
 const page=await readFile(new URL('preview.html',import.meta.url),'utf8')
 const {loadSolver}=await import(new URL("solver.mjs",base))
 const worker=loadSolver.toString()+"\n"+await readFile(new URL("search.mjs",import.meta.url),"utf8")
-const prepared=page.replace("/* WORKER */",()=>JSON.stringify(worker)).replace('/* SOLVER */',()=>source.toString()).replace('/* CATALOGUE */',()=>JSON.stringify(embedded))
+const experiments=await readFile(new URL("experiments.mjs",import.meta.url),"utf8")
+const examples={}
+for(const key of ['connected','everyday','visitors','creative']){
+    const spec=JSON.parse(await readFile(new URL('../experiments/'+key+'.json',import.meta.url)))
+    examples[key]=spec.axes
+}
+const prepared=page.replace('/* EXAMPLES */',()=>JSON.stringify(examples)).replace("/* EXPERIMENTS */",()=>experiments).replace("/* WORKER */",()=>JSON.stringify(worker)).replace('/* SOLVER */',()=>source.toString()).replace('/* CATALOGUE */',()=>JSON.stringify(embedded))
 await writeFile(new URL('../native-preview.html',base),prepared)

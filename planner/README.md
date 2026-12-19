@@ -4,6 +4,12 @@
 
 The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
+## Design a national plan
+
+[Open the scenario builder](https://modernecotech.github.io/cylinder_seal/#open-plans). Choose your own assumptions about households, services, food, water, culture, skills, mobility, industry, business, technology, trade, finance and population. Enter several alternatives per assumption to compare every combination. A policy number is only one part of the specification. Each new proposal competes for existing resources. Test a new local business, public service or export and check its sales or deliveries.
+
+The [guide to national experiments](EXPERIMENTS.md) covers the controls, chart and accounts. The [seven-way national experiment](experiments/connected.json), [creative industry experiment](experiments/creative.json), [homes and culture experiment](experiments/everyday.json) and [tourism investment experiment](experiments/visitors.json) are reproducible starting points. The original million-case search varies a defined set of policies and service stresses within whichever economy you build.
+
 ## Reading the national views
 
 **Ambitious plan 991487** opens with five expansion policies. **Reference plan 991456** switches those off, preserving the service and credit choices. The interface keeps the proposed resident guarantee separate from estimated spending, assumed overseas demand and documented customer collections. [How to add buyers and power projects](EVIDENCE.md).
@@ -286,12 +292,13 @@ diff -qr iraq target/rebuilt
 bash web/build.sh
 node web/check.mjs
 node web/match-accounts.mjs
+node web/check-experiments.mjs
 node web/preview.mjs
 npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
 node web/test-browser.mjs
 ```
 
-Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the import price, the equipment strategy or the scope of new ventures and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the ambitious opening settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
+Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the cost of housing, test investment in tourism or add a new public service and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run 1,048,576 policy tests** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the ambitious opening settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
 To test the full offline session in Chrome, run the native search below first. The local and publication checks also use this browser driver from the ignored test directory.
 
@@ -301,7 +308,7 @@ node web/test-offline.mjs target/comparison
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 64 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 65 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from plan 991487 over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
 
@@ -321,6 +328,7 @@ GitHub Pages must use [GitHub Actions as its publishing source](https://docs.git
 
 | Question | Where to check |
 |---|---|
+| Who bought the proposed product? | `household_sales` attributes discretionary domestic and imported purchases to new offers. The amounts are already in the category accounts. |
 | What reaches a household? | `household_deliveries` separates ten purchase categories and records physical minima where supplied. Optional preferences cannot remove the protected food or clothing orders. `regional_provision` covers every month and all 18 reporting areas. |
 | Which sales have evidence? | `export_evidence` links buyers, routes, delivery and collection records to available capacity. `national_comparisons` repeats the selected policy with different population and power assumptions. |
 | Who benefits from automation? | `automation` follows paid equipment for 12 tasks. Its operating life, downtime, errors, review, technical support, power and water determine usable hours. `worker_roles` reports paid work, reassignment and exposed earnings. `resident_provision` separates the equal basic order, targeted support, dividends and elective purchases. |
@@ -341,6 +349,10 @@ The native runs include all national population totals over 288 months. No sampl
 ## Search and reproduce
 
 ```sh
+target/release/cylinder-plan explore experiments/connected.json target/connected
+target/release/cylinder-plan explore experiments/everyday.json target/households
+target/release/cylinder-plan explore experiments/visitors.json target/visitors
+target/release/cylinder-plan explore target/visitors/experiment.json target/visit-plan --case 9
 target/release/cylinder-plan replay 991487 target/plan
 target/release/cylinder-plan stress target/stresses
 target/release/cylinder-plan --grid target/stresses/grid-8.json replay 991487 target/no-exports-or-credit

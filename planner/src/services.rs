@@ -6,12 +6,15 @@ use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::Path};
 
-#[derive(Deserialize)]
-struct Activity {
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
+pub struct Activity {
+    #[serde(skip)]
+    weight: f64,
     id: String,
     family: String,
     title: String,
     unit: String,
+    #[serde(default)]
     reference_only: bool,
     paid_h: f64,
     volunteer_h: f64,
@@ -189,11 +192,52 @@ pub struct Request {
 }
 
 impl Catalogue {
-    pub fn read(root: &Path) -> Result<Self> {
+    pub fn read(root: &Path, portfolio: &crate::portfolio::Portfolio) -> Result<Self> {
         let mut lines = data::load::<Activity>(root, "activities")?;
         lines.retain(|a| !a.reference_only);
-        let rules =
+        for a in &portfolio.services {
+            ensure!(
+                !a.id.trim().is_empty()
+                    && !a.family.trim().is_empty()
+                    && !a.title.trim().is_empty()
+                    && !a.unit.trim().is_empty()
+                    && !a.reference_only
+                    && [
+                        a.paid_h,
+                        a.power_kwh,
+                        a.water_l,
+                        a.capital_usd,
+                        a.material_kg,
+                        a.maintenance_usd
+                    ]
+                    .iter()
+                    .any(|v| *v > 0.),
+                "new public services need identity, a unit and priced inputs"
+            );
+            lines.push(a.clone());
+        }
+        for (family, &v) in &portfolio.service_weights {
+            ensure!(
+                !matches!(family.as_str(), "care" | "ecology")
+                    && lines.iter().any(|a| a.family == *family)
+                    && v >= 0.
+                    && v.is_finite(),
+                "invalid discretionary service weight for {family}"
+            );
+        }
+        for a in &mut lines {
+            a.weight = portfolio
+                .service_weights
+                .get(&a.family)
+                .copied()
+                .unwrap_or(1.);
+        }
+        let mut rules =
             serde_json::from_slice::<Society>(&data::read(root.join("society.json"))?)?.defaults;
+        if let Some(v) = portfolio.ecology_share {
+            ensure!((0.0..=1.).contains(&v), "invalid ecology share");
+            rules.green = v;
+        }
         let national =
             serde_json::from_slice::<National>(&data::read(root.join("national_terms.json"))?)?;
         let desert = serde_json::from_slice::<Desert>(&data::read(root.join("desert.json"))?)?;
@@ -279,7 +323,7 @@ impl Catalogue {
             _ => 2,
         };
         for a in &self.lines {
-            counts[group(a)] += 1.;
+            counts[group(a)] += a.weight;
         }
         let mut paid_cover = 0.;
         // First price the voluntary timetable. Then invite paid cover for
@@ -352,8 +396,12 @@ impl Catalogue {
                 let g = group(a);
                 u.ordered = if g == 0 {
                     u.quantity * fill(care_budget, care_bid)
+                } else if counts[g] == 0. || a.weight == 0. {
+                    0.
                 } else if u.cost > 0. {
-                    left * (if g == 1 { p.green } else { 1. - p.green }) / counts[g] / u.cost
+                    left * (if g == 1 { p.green } else { 1. - p.green }) * a.weight
+                        / counts[g]
+                        / u.cost
                 } else {
                     52. * factor / self.lines.len() as f64
                 };

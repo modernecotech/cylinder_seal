@@ -34,6 +34,7 @@ impl MarketBid {
         ahead: usize,
     ) -> Self {
         let Source::Market {
+            proposed,
             pool,
             reach,
             cost,
@@ -50,13 +51,17 @@ impl MarketBid {
         let plan = &d.design.build;
         let t = (c.t + 1 + ahead) as i32;
         let year = 2026 + t;
-        let start = (if p.name == "Tourism & hospitality" {
-            2029
-        } else {
+        let start = if proposed {
             p.opens
-        })
-        .saturating_sub(if c.qualified { plan.lead } else { 0 })
-        .max(2029);
+        } else {
+            (if p.name == "Tourism & hospitality" {
+                2029
+            } else {
+                p.opens
+            })
+            .saturating_sub(if c.qualified { plan.lead } else { 0 })
+            .max(2029)
+        };
         let entry = if start <= 2050 {
             ((year - start as i32 + 1) as f64 / (2051 - start) as f64).clamp(0., 1.)
         } else {
@@ -413,7 +418,11 @@ impl Capital {
                 a.prospective *= rate;
                 a.ask *= rate;
             }
-            if matches!(p.source, Source::Market { .. }) && p.opens != u32::MAX {
+            if matches!(p.source, Source::Market { proposed: true, .. }) && p.lag >= YEARS - c.t {
+                // No within-horizon order can service this installation.
+                a.ask = 0.;
+                a.prospective = 0.;
+            } else if matches!(p.source, Source::Market { .. }) && p.opens != u32::MAX {
                 let mut dated = a.clone();
                 let acquired = self.outreach.previous(&d.markets, i);
                 let mut prior = a.paid;
@@ -648,7 +657,10 @@ impl Capital {
                     if p.name != "Tourism & hospitality" && p.name != "Logistics & distribution" {
                         tender = MarketBid::quote(d, e, c, p, old, 0);
                     }
-                    if p.opens != u32::MAX {
+                    if p.opens != u32::MAX
+                        && !(matches!(p.source, Source::Market { proposed: true, .. })
+                            && p.lag >= YEARS - c.t)
+                    {
                         commissioning = Some(MarketBid::quote(d, e, c, p, old, p.lag));
                     }
                 }

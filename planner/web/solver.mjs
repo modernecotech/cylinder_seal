@@ -38,6 +38,9 @@ export async function loadSolver(read) {
         replay: id => call(2,id), shock: index => call(3,index),
         block: (index,range) => call(4,index,range ? encoder.encode(JSON.stringify(range)) : undefined),
         frontier: policies => call(7,0,encoder.encode(JSON.stringify(policies))),
+        countCases: study => call(8,0,encoder.encode(JSON.stringify({study,index:0}))),
+        evaluateCase: (study,index) => call(9,0,encoder.encode(JSON.stringify({study,index}))),
+        selectCase: (study,index) => call(10,0,encoder.encode(JSON.stringify({study,index}))),
         verify: () => call(5), score: id => call(6,id)
     }
 }

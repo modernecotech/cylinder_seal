@@ -2362,7 +2362,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let award = tasks.bid(&d.automation, &fleet, e, wage / 1600., y.task_order_scale);
         // Rebid the fleet at actual volume before allocating the remaining
         // civil, grid and export invoices. Only the paid fraction installs.
-        let bid_share = if year <= 2031 {
+        // An explicit allocation replaces both the study bid and its early minimum.
+        let bid_share = if year <= 2031 && e.portfolio.automation_investment_share.is_none() {
             e.technology_share.max(build.robot / 100.)
         } else {
             build.robot / 100.

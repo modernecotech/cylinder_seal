@@ -1,0 +1,11 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/visitor_priority": [0, 0.01, 0.02, 0.04, 0.08],
+    "/grid/economy/portfolio/market_factors": [
+      {"Tourism & hospitality": 0.1},
+      {"Tourism & hospitality": 1},
+      {"Tourism & hospitality": 2}
+    ]
+  }
+}

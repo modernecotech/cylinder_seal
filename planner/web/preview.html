@@ -95,6 +95,36 @@ h1{max-width:920px;margin:9px 0}
 [hidden]{display:none!important}
 @media(max-width:900px){.national-views{grid-template-columns:1fr;gap:9px}.national-views section{padding:13px}.national-views p{min-height:0}.national-views div{padding:6px 0}#pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.year-control{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:6px 12px}.year-control label{grid-column:1/3}#selected{margin:0}.scenario-tabs{display:grid;grid-template-columns:1fr 1fr}.scenario-tabs button{padding:7px 3px}.scenario-tabs small{display:block;margin:0}#pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{overflow-wrap:anywhere}#project-check .check{display:flex}}
+.build-link{display:inline-block;margin:8px auto;font-weight:600}
+#open-plans{margin:18px 0;border-top:4px solid #19756e}
+#open-plans :is(label,select,input){min-width:0;max-width:100%}
+#open-plans details{margin:16px 0 0;padding:13px;background:#f7faf8}
+#open-plans summary{font-weight:600;color:#11685f}
+#open-plans .axis{display:grid;grid-template-columns:1fr 1.6fr 1fr auto;gap:10px;align-items:end;margin:14px 0}
+#open-plans .hint{grid-column:1/-1;line-height:1.3}
+#open-plans .secondary{color:#135c59;background:white;border-color:#9cbfb8}
+#open-plans .secondary:hover{background:#edf6f2}
+#open-plans .bar{justify-content:start;gap:10px}
+#open-plans .new-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#open-plans small,#open-plans p,#added-lines{overflow-wrap:anywhere}
+#open-plans .reject{color:#943907}
+#comparison-cases td:nth-child(2){text-align:left;white-space:normal;min-width:170px;max-width:290px;overflow-wrap:anywhere}
+#comparison-cases td:first-child{position:sticky;left:0;background:#fff}
+#comparison-cases th:first-child{z-index:2;left:0}
+#comparison-cases tr:first-child td{background:#fff4e3}
+#comparison-cases tr[aria-current=true] td{background:#d8f0e7}
+#indicator{font-weight:500;width:100%}
+#changes-chart{display:grid;gap:8px;margin:12px 0;max-height:310px;overflow-y:auto}
+#case-report{border-top:1px solid #c7dad6;margin-top:14px;padding-top:14px}
+#changes-chart .mark{display:grid;align-items:center;grid-template-columns:minmax(75px,1fr) 3fr minmax(130px,1fr);gap:12px;font-size:13px;font-variant-numeric:tabular-nums}
+#changes-chart .delta-track{background:linear-gradient(to right,#edf3f0 49.8%,#759b92 49.8% 50.2%,#edf3f0 50.2%);height:13px}
+#changes-chart .delta-track span{display:block;height:100%;background:#14776c}
+#changes-chart .quantity{text-align:right;overflow-wrap:anywhere}
+@media(max-width:520px){#changes-chart .mark{grid-template-columns:1fr 2fr;gap:4px}#changes-chart .delta-track{grid-area:2/1/2/3}}
+#case-note,#proposal-status{margin:10px 0 0}
+#added-lines>div{border-top:1px solid #ccded9;margin-top:10px;padding-top:8px}
+@media(max-width:800px){#open-plans .axis{grid-template-columns:1fr auto}#open-plans .axis label:nth-child(-n+2){grid-column:span 2}#open-plans .new-fields{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#open-plans .new-fields{grid-template-columns:1fr}}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
 <main id="planner">
@@ -107,7 +137,7 @@ h1{max-width:920px;margin:9px 0}
 <button type="button" id="ambition" aria-pressed="true">Ambitious plan <small>991487</small></button>
 <button type="button" id="reference" aria-pressed="false">Reference plan <small>991456</small></button>
 </div>
-<p id="plan-description"></p>
+<a class="build-link" href="#open-plans">Design your own national plan ↓</a><p id="plan-description"></p>
 </div>
 <div id="overview" hidden>
 <div class="row year-control"><label for="year">Reporting year</label><output for="year" id="selected"></output><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span></div>
@@ -120,19 +150,51 @@ h1{max-width:920px;margin:9px 0}
 <p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
 </div>
 <noscript>This planner needs JavaScript and WebAssembly to run in your browser.</noscript>
+<section id="open-plans" hidden>
+<div class="overline">Design a national plan</div>
+<h2>What would you change in Iraq?</h2>
+<p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
+<div class="bar"><small>Start with a question</small><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div id="axes"></div>
+<details id="structured"><summary>Additional choices in JSON</summary>
+<p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
+<label>Additional assumptions<textarea id="structured-axes" spellcheck="false" placeholder='{"/grid/economy/population_targets_m/2": [60, 70, 80]}'></textarea></label>
+</details>
+<div class="bar"><button class="secondary" id="add-axis">+ Another assumption</button><button id="try-cases">Compare combinations</button><button hidden id="save-cases" class="secondary">Save comparison</button></div>
+<p id="case-note" role="status"></p>
+<div id="case-report" hidden>
+<div class="bar"><h2>How do the choices compare?</h2><label>Measure<select id="indicator"></select></label></div>
+<div id="changes-chart"></div>
+<small>The centre line marks the starting case. Left means less and right means more. A smaller shortfall improves provision. Scroll across the table for every measure.</small>
+<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips m</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+<small>Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
+</div>
+<details id="add-activity"><summary>Propose a new product or service</summary>
+<p id="proposal-scope"></p>
+<label>How would it reach people?<select id="proposal-kind"><option value="household_offers">Goods or services for Iraqi households</option><option value="services">Public service for residents</option><option value="offers">Commercial service for overseas buyers</option><option value="goods">Goods for overseas buyers</option></select></label>
+<div class="new-fields" id="proposal-fields"></div>
+<button id="add-proposal">Add and recalculate</button><p role="status" id="proposal-status"></p>
+<div id="added-lines"></div>
+</details>
+<details><summary>Save or reopen an experiment</summary>
+<p>Use a saved comparison or an experiment JSON file. A comparison includes all starting inputs and any private registers. Files stay on this device.</p>
+<div class="bar"><button id="save-experiment" class="secondary">Save experiment</button><label>Recalculate from a file<input id="load-experiment" type="file" accept=".json,application/json"></label></div>
+</details>
+</section>
 <p id="status" role="status">Opening local Parquet data…</p>
 <form class="settings" id="settings">
 <label>Economic test<select id="test"></select></label>
-<label>Plan number<input type="number" min="0" max="1048575" id="plan" required></label>
+<label>Policy number<input type="number" min="0" max="1048575" id="plan" required></label>
 <label>Order factor<input type="number" min="0" step="any" id="demand" required></label>
 <label>Import price factor<input type="number" min="0" step="any" id="price" required></label>
 <button>Recalculate</button>
 </form>
+<small>The policy number controls five expansion switches, service and credit choices and a stress case. Your wider assumptions and proposed activities travel with the saved plan.</small>
 <div class="bar" id="industrial-options">
 <label>AI and robotics<select id="systems"><option value="4">Iraqi operation and support</option><option value="0">Import complete systems</option></select></label>
 <label>Private shifts<select id="shifts"><option value="study">Study employment path</option><option value="flexible">Offer additional voluntary shifts</option></select></label>
 <label>Machine tools<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
-<label>New ventures<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
+<label>Linked venture catalogue<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
 </div>
 <details><summary>All national inputs and service assumptions</summary>
 <p>These settings apply at the start of the run. The two factors above override their matching JSON fields. The selected economic test runs last.</p>
@@ -141,7 +203,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <nav aria-label="Explore results">
-<a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
 <a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
 <a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
 </nav>
@@ -351,7 +413,8 @@ h1{max-width:920px;margin:9px 0}
 <small>These are hypothetical prospect lists. Collected payments already appear in national exports. Local work uses a share of paid contracts. Foreign invoices reduce FX. A buyer may have several introductions, each sharing credit for the same sale.</small>
 </section>
 <section id="comparison">
-<div class="bar"><h2>Compare national policies</h2><button id="compare">Run all 1,048,576 plans</button></div>
+<div class="bar"><h2>Stress-test the selected economy</h2><button id="compare">Run 1,048,576 policy tests</button></div>
+<p>Hold the selected economic assumptions and new activities fixed. Vary transit processing, supplier support, automation, visitor routes, resident distributions, hubs, school rotations, service priorities and credit terms. <a href="#open-plans">Change other national assumptions</a></p>
 <p id="search-note" role="status">Each policy faces 128 service stresses. The search runs locally and may take several minutes.</p>
 <progress id="progress" aria-label="Plans completed" hidden></progress>
 <div id="alternatives" hidden>
@@ -468,7 +531,7 @@ function setPlan(){
     const ambitious=id===data.reference,reference=id===data.reference-31
     el('ambition').setAttribute('aria-pressed',String(ambitious))
     el('reference').setAttribute('aria-pressed',String(reference))
-    el('plan-description').textContent=(ambitious?'Ambitious plan · Iraqi machine operation, supplier support, processing workshops, visitor expansion and a higher mature resident share.':reference?'Reference plan · Same service and credit choices. The five expansion switches are off, including local machine operation and visitor expansion.':'Custom plan · Use the selected industrial and service settings.')+' Plan '+id+' · '+el('test').selectedOptions[0].text+'.'
+    el('plan-description').textContent=(JSON.stringify(result.grid)!==JSON.stringify(data.grid)?'Custom national inputs · ':'')+(ambitious?'Ambitious plan · Shared resident income, visitor expansion, local suppliers, transit processing and Iraqi operation of AI and robotics.':reference?'Reference plan · Same service and credit choices. The five expansion switches are off, including local machine operation and visitor expansion.':'Custom plan · Use the selected industrial and service settings.')+' Plan '+id+' · '+el('test').selectedOptions[0].text+'.'
     el('require-projects').checked=settings.evidence.require_grid_projects
     const product=el('proof-product'),selected=product.value
     product.replaceChildren(...result.production.filter(x=>x.year===2027).map(x=>new Option(x.product,x.product)))
@@ -528,6 +591,7 @@ function draw(){
     el('selected').textContent=year
     const y=result.years[year-2027]
     showViews(y)
+    experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
         stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'see service comparison below')
     const mm=result.monthly.filter(m=>m.year===year)
@@ -817,6 +881,7 @@ function draw(){
     }
 }
 function solve(){
+    experiments.clear()
     clearSearch()
     try{
         const g=JSON.parse(el('grid').value)
@@ -827,7 +892,7 @@ function solve(){
         const {grid}=solver.shock(+el('test').value)
         result={...solver.replay(Number(el('plan').value)),grid}
         show()
-    }catch(e){el('download').disabled=true;el('output').hidden=true;el('overview').hidden=true;el('status').textContent=e.message;result=null}
+    }catch(e){el('added-lines').replaceChildren();el('download').disabled=true;el('output').hidden=true;el('overview').hidden=true;el('status').textContent=e.message;result=null}
 }
 function syncSystems(){
     el('systems').value=String(Number(el('plan').value)&4)
@@ -840,6 +905,7 @@ el('systems').addEventListener('change',()=>{
 function show(){
     syncSystems()
     setPlan()
+    experiments.sync()
     el('download').disabled=false
     if(!el('ledger').length)options('ledger',Object.keys(result).filter(k=>Array.isArray(result[k])).map(k=>k.replaceAll('_',' ')))
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
@@ -865,6 +931,7 @@ el('industrial-options').onchange=()=>{
     }catch{el('status').textContent='Correct the national input settings before changing industry options.'}
 }
 function reset(){
+    experiments.reset()
     el('proof-message').textContent='';el('test').value=0;el('grid').value=JSON.stringify(data.grid,null,2)
     el('plan').value=data.reference;el('demand').value=data.grid.economy.new_orders_factor;el('price').value=data.grid.economy.imported_price
     solve()
@@ -881,7 +948,7 @@ function stop(){
     workerURL=null
     workers=[]
     el('progress').hidden=true
-    el('compare').textContent='Run all '+fmt(data.choices)+' plans'
+    el('compare').textContent='Run '+fmt(data.choices)+' policy tests'
 }
 function clearSearch(note){
     stop()
@@ -905,6 +972,7 @@ function finishSearch(policies){
         button.textContent=p.weakest_case
         button.onclick=()=>{
             el('plan').value=p.weakest_case
+            experiments.clear()
             result={...solver.replay(p.weakest_case),grid:comparison.grid}
             show()
             el('status').scrollIntoView({block:'center'})
@@ -966,9 +1034,15 @@ el('save-search').onclick=()=>save(comparison,'iraq-policy-search')
 for(const id of ['settings','grid','industrial-options'])el(id).addEventListener('input',()=>{
     el('download').disabled=true
     el('overview').hidden=true
+    experiments.clear()
+    el('added-lines').replaceChildren()
     el('status').textContent='Assumptions changed. Recalculate to update these results.'
     clearSearch('Settings changed. Recalculate to apply them.')
 })
+const exampleChoices=/* EXAMPLES */
+/* EXPERIMENTS */
+const experiments=setupExperiments()
 reset()
+if(location.hash==='#open-plans')el('open-plans').scrollIntoView()
 </script>
 </html>

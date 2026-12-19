@@ -1149,6 +1149,23 @@ fn paid_task_vintages_and_handover_recompute_the_opening_year() {
     assert_eq!(count, 12 * (35 + 46 + 40 + 8 * 13));
 }
 #[test]
+fn explicit_automation_budget_can_replace_the_study_bid_in_both_directions() {
+    let costs = |share| {
+        let c = edited(|e| e.portfolio.automation_investment_share = Some(share));
+        let (_, b) = c.replay(REFERENCE).unwrap();
+        b.years
+            .iter()
+            .map(|y| y.task_capital_bn)
+            .collect::<Vec<_>>()
+    };
+    assert!(costs(0.).iter().all(|x| *x == 0.));
+    assert_ne!(costs(0.15)[..5], costs(0.25)[..5]);
+    let mut g = Grid::default();
+    g.economy.portfolio.automation_investment_share = Some(1.01);
+    assert!(Country::open(Path::new("iraq"), g).is_err());
+}
+
+#[test]
 fn production_backing_does_not_count_the_same_order_or_worker_twice() {
     let c = country();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
@@ -2995,4 +3012,144 @@ fn national_comparisons_recalculate_demography_and_project_access() {
     assert_eq!(tested.residents_m, center.residents_m);
     assert_eq!(tested.running_mw, 0.);
     assert!(tested.exports_bn < center.exports_bn && tested.provision_gaps > center.provision_gaps);
+}
+
+#[test]
+fn independent_national_choices_cross_and_replay_without_a_machine_policy_change() {
+    use crate::explore::Experiment;
+    let x: Experiment = serde_json::from_str(include_str!("../experiments/everyday.json")).unwrap();
+    assert_eq!(x.count().unwrap(), 9);
+    assert_eq!(x.select(0).unwrap().1, Grid::default());
+    let mut seen = std::collections::HashSet::new();
+    for i in 1..9 {
+        let (plan, g, change) = x.select(i).unwrap();
+        assert_eq!(plan, REFERENCE);
+        assert_eq!(g.economy.machines, Grid::default().economy.machines);
+        assert_eq!(change.len(), 3);
+        assert!(seen.insert(serde_json::to_string(&g).unwrap()));
+        let c = Country::open(Path::new("iraq"), g).unwrap();
+        let score = c.evaluate(plan);
+        let row = x.run(&c.root, i).unwrap();
+        assert_eq!(row["case"], i);
+        assert_eq!(row["wider_gap_months"], score.wider);
+        assert_eq!(row["hdi"], score.hdi);
+    }
+    assert!(x.select(9).is_err());
+    let mut invalid: Experiment =
+        serde_json::from_value(serde_json::json!({"axes":{"/grid/not_an_input":[1]}})).unwrap();
+    assert!(invalid.select(1).is_err());
+    invalid.axes.insert(
+        "/grid/economy/industry".into(),
+        vec![serde_json::json!(null)],
+    );
+    invalid.axes.insert(
+        "/grid/economy/industry/start".into(),
+        vec![serde_json::json!(2032)],
+    );
+    assert!(invalid.count().is_err());
+}
+
+#[test]
+fn new_household_offers_share_existing_spend_and_preserve_earlier_orders() {
+    use crate::portfolio::HouseholdOffer;
+    let category = "Clothing and footwear";
+    let c = edited(|e| {
+        for (name, weight) in [("Design", 1.), ("Tailoring", 2.)] {
+            e.portfolio.household_offers.push(HouseholdOffer {
+                name: name.into(),
+                category: category.into(),
+                unit: "item".into(),
+                first_year: 2036,
+                price_usd: 15.,
+                weight,
+            });
+        }
+    });
+    let (s, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(s, c.evaluate(REFERENCE));
+    let (_, old) = country().replay(REFERENCE).unwrap();
+    assert_eq!(b.household_sales.len(), 2 * 15 * 12);
+    assert_eq!(b.years[8].household_bn, old.years[8].household_bn);
+    assert_ne!(b.years[23].household_bn, old.years[23].household_bn);
+    for rows in b.household_sales.as_chunks::<2>().0 {
+        let row = &rows[0];
+        let parent = b
+            .deliveries
+            .iter()
+            .find(|q| q.month == row.month && q.year == row.year && q.category == category)
+            .unwrap();
+        assert!(row.year >= 2036 && parent.protected_due_m > 0.);
+        assert_eq!(row.share, 0.25);
+        assert_eq!(rows[1].share, 0.5);
+        assert!(
+            (row.domestic_units * 15. / 1e6 - 0.25 * (parent.optional_m + parent.wallet_local_m))
+                .abs()
+                < 1e-7
+        );
+        assert!(
+            row.domestic_issue_iqd_m + rows[1].domestic_issue_iqd_m <= parent.issue_iqd_m + 1e-6
+        );
+        assert_eq!(rows[1].import_wallet_m, parent.wallet_imported_m / 2.);
+    }
+    let mut g = c.grid.clone();
+    g.economy.portfolio.household_offers[1].name = "  DESIGN ".into();
+    assert!(Country::open(&c.root, g).is_err());
+}
+
+#[test]
+fn additional_industries_need_buyers_finance_installation_and_skills() {
+    let portfolio:crate::portfolio::Portfolio=serde_json::from_value(serde_json::json!({
+        "sectors":[{"name":"Creative technology","task":"design","network":"digital","units_per_bn":5,"specialists_per_bn":1700,"opening_mentors":3000}],
+        "offers":[{"name":"Museum licences","industry":"Creative technology","service":true,
+        "first_market_year":2033,"build_years":2,"price_usd":60,"rival_usd":88,"capital_per_unit_usd":23,
+        "imported_share":0.12,"market_bn":2,"reach":0.4,"renewal":0.6}],
+        "services":[{"id":"outdoor_theatre","family":"culture","title":"Public performances","unit":"seat","paid_h":0.2,
+        "volunteer_h":0.1,"power_kwh":1,"water_l":2,"material_kg":0.03,"capital_usd":3,"maintenance_usd":0.5,
+        "life_y":8,"automation":0.2}],
+        "service_weights":{"culture":2}
+    })).unwrap();
+    let c = edited(|e| e.portfolio = portfolio);
+    let (s, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(s, c.evaluate(REFERENCE));
+    assert!(
+        b.public_services
+            .iter()
+            .any(|a| a.activity == "outdoor_theatre"
+                && a.delivered > 0.
+                && a.cost_m > 0.
+                && a.water_mm3 > 0.)
+    );
+    let lines = b
+        .lines
+        .iter()
+        .filter(|r| r.product == "Museum licences")
+        .collect::<Vec<_>>();
+    let first = lines.iter().find(|r| r.investment_bn > 0.).unwrap().year;
+    let sale = lines.iter().find(|r| r.receipts_bn > 0.).unwrap().year;
+    assert!(sale >= 2033 && sale >= first + 2);
+    assert!(b.export_evidence.iter().all(|r| r.supported_usd == 0.));
+    for factor in [0., 1.] {
+        let mut grid = c.grid.clone();
+        if factor == 0. {
+            grid.economy
+                .portfolio
+                .market_factors
+                .insert("Museum licences".into(), factor);
+        } else {
+            grid.economy.portfolio.sectors[0].opening_mentors = 0.;
+        }
+        let (_, book) = Country::open(&c.root, grid)
+            .unwrap()
+            .replay(REFERENCE)
+            .unwrap();
+        assert!(
+            book.lines
+                .iter()
+                .filter(|r| r.product == "Museum licences")
+                .all(|r| r.receipts_bn == 0.)
+        );
+    }
+    let mut g = c.grid.clone();
+    g.economy.portfolio.offers[0].name = " robotics  &  automation ".into();
+    assert!(Country::open(&c.root, g).is_err());
 }

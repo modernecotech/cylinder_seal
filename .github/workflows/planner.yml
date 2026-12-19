@@ -40,6 +40,7 @@ jobs:
           node web/test-release.mjs
           node web/check.mjs
           node web/match-accounts.mjs
+          node web/check-experiments.mjs
           node web/preview.mjs
           node web/test-browser.mjs
           target/release/cylinder-plan search target/comparison

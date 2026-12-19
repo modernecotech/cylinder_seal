@@ -8,8 +8,8 @@ import {digest} from './release.mjs'
 export function testedRuntime() {
     const cwd=fileURLToPath(new URL('../',import.meta.url))
     const review=JSON.parse(readFileSync(new URL('../tests/release-review.json',import.meta.url)))
-    const files=['src','iraq','Cargo.toml','Cargo.lock','web/Cargo.toml','web/Cargo.lock',
-        'web/src','web/solver.mjs','web/search.mjs','web/preview.mjs','web/preview.html','web/build.sh']
+    const files=['src','iraq','experiments','Cargo.toml','Cargo.lock','web/Cargo.toml','web/Cargo.lock',
+        'web/src','web/solver.mjs','web/search.mjs','web/preview.mjs','web/preview.html','web/experiments.mjs','web/build.sh']
     const git=(...args)=>execFileSync('git',args,{cwd})
     return digest(git('ls-tree','HEAD','--',...files))===review.runtime &&
         !git('status','--porcelain','--untracked-files=all','--',...files).length

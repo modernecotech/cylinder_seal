@@ -18,6 +18,7 @@ pub enum WalletChoice {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
+    pub portfolio: crate::portfolio::Portfolio,
     pub evidence: crate::evidence::Register,
     pub population_spread: f64,
     pub industry: crate::industry::Terms,
@@ -164,6 +165,7 @@ impl Default for Economy {
     fn default() -> Self {
         Self {
             industry: Default::default(),
+            portfolio: Default::default(),
             input_plants: Default::default(),
             evidence: Default::default(),
             population_spread: 0.10,
@@ -709,6 +711,7 @@ record!(Tourism{products:Vec<[String;4]>,policy:VisitorPolicy,routes:Vec<Route>,
 
 pub enum Source {
     Market {
+        proposed: bool,
         pool: f64,
         reach: f64,
         channel: f64,
@@ -814,7 +817,7 @@ impl Inputs {
         let utilities = crate::utilities::System::read(root)?;
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
-        let services = crate::services::Catalogue::read(root)?;
+        let services = crate::services::Catalogue::read(root, &e.portfolio)?;
         let mut design: Design =
             serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
         let dev: Development =
@@ -827,7 +830,15 @@ impl Inputs {
             "invalid development investment policy"
         );
         design.build.service = e.export_service_pct;
-        design.build.robot = modern.robot;
+        design.build.robot = if let Some(share) = e.portfolio.automation_investment_share {
+            ensure!(
+                (0.0..=1.).contains(&share),
+                "automation investment share must be in 0..=1"
+            );
+            share * 100.
+        } else {
+            modern.robot
+        };
         design.build.eff = modern.eff;
         let tourism: Tourism =
             serde_json::from_slice(&crate::data::read(root.join("visitor_economy.json"))?)?;
@@ -874,7 +885,8 @@ impl Inputs {
             "invalid joint contract split"
         );
         let sites: Vec<Site> = load(root, "sites")?;
-        let industries: Vec<Industry> = load(root, "sectors")?;
+        let mut industries: Vec<Industry> = load(root, "sectors")?;
+        e.portfolio.extend_sectors(&mut industries)?;
         let site = |id: &str| {
             sites
                 .iter()
@@ -973,6 +985,7 @@ impl Inputs {
                 service: !o.factory,
                 buyer_terms: o.terms,
                 source: Source::Market {
+                    proposed: false,
                     pool: o.pool,
                     reach: o.reach,
                     channel: if visitors || tourism.products.iter().any(|row| row[0] == o.name) {
@@ -1142,6 +1155,7 @@ impl Inputs {
                 },
             });
         }
+        e.portfolio.apply(&mut lines, &industries)?;
         ensure!(
             [
                 design.build.channel,
@@ -1151,8 +1165,8 @@ impl Inputs {
             .iter()
             .all(|v| *v >= 0.)
                 && sites.iter().any(|s| s.id == "rail")
-                && branches.len() == 60
-                && industries.len() == 15
+                && !branches.is_empty()
+                && !industries.is_empty()
                 && sites.iter().all(|s| s.lag > 0 && s.cost > 0.)
                 && lines.iter().all(|p| p.lag > 0
                     && p.cost > 0.
@@ -1166,7 +1180,8 @@ impl Inputs {
         );
 
         let materials = crate::materials::Atlas::read(root, &sites, &lines, &design)?;
-        let basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
+        let mut basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
+        basket.apply_preferences(e)?;
         Ok(Self {
             markets: crate::markets::Catalogue::read(root, &lines)?,
             input_orders: crate::input_orders::Book::new(&materials, &e.input_plants)?,
