@@ -1358,9 +1358,13 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             y.net_non_crude_bn += export_saving;
             y.imports_household_bn -= household;
             y.service_imports_bn += service_fx;
-            contracts.bid_m += tool_bid * 1e3;
-            contracts.local_m += made.service * 1e3;
-            contracts.saving_m += saving * 1e3;
+            if DETAIL && tool_bid > 0. {
+                // Attribute only this month's award to the services delivered
+                // in this month. The FX saving was booked once above.
+                let share = made.service / tool_bid;
+                contracts.local_months += served * share;
+                contracts.local_extra += supplement * share;
+            }
             ordinary_local += other_paid * (1. - kit);
             ordinary_imports += other_paid * kit;
 
@@ -2632,8 +2636,13 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         if DETAIL {
             ledger.equipment.push(equipment);
             crate::projects::supply(ledger, &d.projects);
-            d.services
-                .close(year, &offer, &contracts, &mut ledger.public_services);
+            d.services.close(
+                year,
+                &offer,
+                &contracts,
+                domestic_share,
+                &mut ledger.public_services,
+            );
         }
         capital.referrals::<DETAIL>(d, e, year, commissioned_grid, &offer, &contracts, ledger);
         if DETAIL {

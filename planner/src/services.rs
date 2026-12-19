@@ -170,9 +170,10 @@ pub struct Delivered {
     pub months: f64,
     pub extra: f64,
     pub requests: f64,
-    pub bid_m: f64,
-    pub local_m: f64,
-    pub saving_m: f64,
+    // Volume covered by that month's Iraqi award. A care expansion
+    // and the base contract need not follow the same monthly schedule.
+    pub local_months: f64,
+    pub local_extra: f64,
 }
 pub struct Request {
     pub year: u32,
@@ -459,19 +460,23 @@ impl Catalogue {
         };
         (u.quantity * paid.months + u.extra_units * paid.extra) * quality * 1e6
     }
-    pub fn close(&self, year: u32, offer: &Offer, paid: &Delivered, out: &mut Vec<Service>) {
-        let total_tools = offer.tool_m * paid.months + offer.care.tools * paid.extra;
+    pub fn close(
+        &self,
+        year: u32,
+        offer: &Offer,
+        paid: &Delivered,
+        domestic_share: f64,
+        out: &mut Vec<Service>,
+    ) {
         for (i, (a, u)) in self.lines.iter().zip(&offer.items).enumerate() {
             let n = u.quantity * paid.months;
             let tool = u.lease * 0.6 + u.machine * self.rules.equipment_cost;
             let extra = u.extra_units * paid.extra;
-            let tools =
-                n * tool + extra * (u.lease * 0.6 + u.extra_machine * self.rules.equipment_cost);
-            let share = if total_tools > 0. {
-                tools * u.installed / total_tools
-            } else {
-                0.
-            };
+            let extra_tool = u.lease * 0.6 + u.extra_machine * self.rules.equipment_cost;
+            let tools = n * tool + extra * extra_tool;
+            let local = u.installed
+                * (u.quantity * tool * paid.local_months
+                    + u.extra_units * extra_tool * paid.local_extra);
             let method = if u.lease < u.standard {
                 self.alternatives[&a.id].clone()
             } else {
@@ -491,15 +496,15 @@ impl Catalogue {
                 paid_h: (n * u.paid + extra * u.extra_staff) * 1e6,
                 voluntary_h: n * u.voluntary * 1e6,
                 cost_m: n * u.cost + extra * u.extra_cost,
-                imports_m: n * u.fx + extra * u.extra_fx - share * paid.saving_m,
+                imports_m: n * u.fx + extra * u.extra_fx - local * domestic_share,
                 power_gwh: n * u.kwh + extra * u.extra_kwh,
                 water_mm3: (n + extra) * a.water_l / 1000.,
                 material_t: (n + extra) * a.material_kg * 1000.,
                 upkeep_m: (n + extra) * u.upkeep,
                 lease_m: (n + extra) * u.lease,
                 tool_order_m: tools,
-                tool_bid_m: share * paid.bid_m,
-                tool_local_m: share * paid.local_m,
+                tool_bid_m: tools * u.installed,
+                tool_local_m: local,
                 routine_h: (n * u.routine + extra * u.extra_routine) * 1e6,
                 automation_m: (n * u.machine + extra * u.extra_machine) * self.rules.equipment_cost,
                 machine_h: (n * u.machine + extra * u.extra_machine) * 1e6,

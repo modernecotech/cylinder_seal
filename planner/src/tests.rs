@@ -714,6 +714,27 @@ fn paid_service_units_reconcile_and_replace_only_covered_needs() {
 }
 
 #[test]
+fn service_tools_follow_the_months_of_delivery() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    // The pinned study's first year with a varying split between the
+    // regular contracts and additional care. Annual proration charges
+    // another service's imported components to visits.
+    let visits = b
+        .public_services
+        .iter()
+        .find(|s| s.year == 2031 && s.activity == "care_visits")
+        .unwrap();
+    assert!((visits.tool_local_m - 3.7654306004405638).abs() < 1e-8);
+    assert!((visits.imports_m - 190.65820913607385).abs() < 1e-8);
+    for year in &b.years {
+        let services = b.public_services.iter().filter(|s| s.year == year.year);
+        let awards = b.months.iter().filter(|m| m.year == year.year);
+        let local = services.map(|s| s.tool_local_m).sum::<f64>();
+        assert!((local - awards.map(|m| m.source_service_m).sum::<f64>()).abs() < 1e-6);
+    }
+}
+
+#[test]
 fn tools_need_installed_capability_and_participation_is_optional() {
     let c = country();
     let e = &c.grid.economy;

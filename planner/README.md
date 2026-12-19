@@ -72,6 +72,8 @@ Use `programme_annual` to check programme payments, investment, water, services,
 
 The programme statement implements 227 of 262 fields. The monthly statement implements 474 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
 
+For service equipment, the planner matches each month’s Iraqi deliveries to the contracts fulfilled that month. It tracks extra care visits separately because their timing can differ from routine orders. Only the Iraqi share of each award reduces the foreign bill. The service and site records explain the same payment, so adding them together would double count it. Service contracts match the study through 2033. Site allocations match through 2034.
+
 ### Can residents afford the basket?
 
 The offline planner shows the balance after the basket for the selected year. In 2027 the lower-income account receives $3,582 per resident and faces a basket priced at $2,172. The difference is $1,411 using unrounded figures. All three are annual equivalents in constant 2024 USD. The screen converts these to IQD and divides by twelve for a monthly average. Income includes earnings, so this balance cannot establish that a resident could decline paid work.

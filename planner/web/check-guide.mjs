@@ -54,6 +54,11 @@ const firstConstruction=report.coverage.construction.calendar.different[0].year
 assert(firstConstruction>=2033&&firstUse>=2033)
 check('Construction matches the study through '+(firstConstruction-1))
 check('Consumption matches through '+(firstUse-1))
+const serviceDifference = report.coverage.programme_services.calendar.different[0]?.year ?? 2051
+const siteDifference = report.coverage.programme_maker_sites.calendar.different[0]?.year ?? 2051
+assert(serviceDifference >= 2034 && siteDifference >= 2035)
+check('Service contracts match the study through '+(serviceDifference-1))
+check('Site allocations match through '+(siteDifference-1))
 for (const ledger of ['programme_statements','programme_resident_provision']){
     assert(!report.coverage[ledger].calendar.different.some(r=>r.year<=2032),ledger)
 }
