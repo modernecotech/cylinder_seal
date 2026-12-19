@@ -184,6 +184,11 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                 None,
             )?,
         ),
+        ("export_evidence", data::records(&path.export_evidence)?),
+        (
+            "national_comparisons",
+            data::records(&crate::evidence::compare(country, id, &path)?)?,
+        ),
         ("buyer_orders", data::records(&path.buyer_orders)?),
         ("market_work", data::records(&path.market_work)?),
         ("market_plans", data::records(&path.market_plans)?),

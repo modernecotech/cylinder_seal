@@ -538,7 +538,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         previous_peak = Some(task_peak);
         incumbent = Some(legacy_power);
         let needed = (dispatch.target(growth) + 12. * extra + decline) / plant.per_mw();
-        let station_bid = stations.request(plant, t, needed, &mut station, unit) / 1000.;
+        let station_bid = stations.request(plant, t, needed, &mut station, unit, e) / 1000.;
         let context = Context {
             export_liquidity_bn: (fx - fx_cover).min(surplus - producer_reserve).max(0.),
             site: suppliers.site,

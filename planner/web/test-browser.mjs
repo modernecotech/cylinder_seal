@@ -1,6 +1,6 @@
 // Run the offline development page in a clean Chrome profile at two widths.
 import assert from 'node:assert/strict'
-import {execFileSync} from 'node:child_process'
+import {createRequire} from 'node:module'
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -12,6 +12,18 @@ const test=`
 try{
 for(const link of document.querySelectorAll('nav a'))if(!document.getElementById(link.hash.slice(1)))throw Error('broken section '+link.hash)
 if(!result.instructions.some(p=>p.usd_m===0)||!result.transactions.every(p=>p.usd_m>0))throw Error('instructions and settled payments')
+if(fmt(-0,1)!=='0'||fmt(-0.0000001,2)!=='0'||fmt(-0.5,2)!=='-0.5')throw Error('negative zero')
+if(result.export_evidence.some(x=>x.stage>0||x.supported_usd>0))throw Error('invented buyer evidence')
+if(el('population-rows').rows.length!==3 || el('pipeline').children.length!==6)throw Error('national comparisons')
+el('reference').click()
+if(result.score.id!==991456 || el('reference').getAttribute('aria-pressed')!=='true')throw Error('reference plan')
+el('ambition').click()
+if(result.score.id!==991487)throw Error('ambition')
+el('require-projects').click()
+if(result.power_stations.some(x=>x.started_mw!==0||x.running_mw!==0))throw Error('unfunded power projects')
+el('reset').click()
+const minimum=result.necessities.filter(x=>x.year===2050&&x.month===12&&x.unit==='kg of staple mix')
+if(!minimum.length||!el('goods').textContent.includes(fmt(Math.min(...minimum.map(x=>x.local_units)),2)+' / '))throw Error('Rust delivery quantity')
 const first=result.years.at(-1).household_bn
 const originalPlan=Number(el('plan').value)
 el('systems').value='0'
@@ -108,17 +120,103 @@ document.body.textContent='PASS ledgers '+el('ledger').options.length
 }catch(err){document.body.textContent='FAILED '+err.message}
 `
 const folder=mkdtempSync(join(tmpdir(),'test-cylinder-'))
-try{
+const {chromium}=createRequire(new URL('../target/browser-tests/package.json',import.meta.url))('playwright-core')
+const chrome=await chromium.launch({
+    executablePath:process.env.CHROME??'/usr/bin/google-chrome',chromiumSandbox:true,
+    args:['--disable-background-networking','--disable-gpu']
+})
+const local=new URL('../target/native-preview.html',import.meta.url)
+const publication=process.argv[2]?pathToFileURL(process.argv[2]):null
+const count=Object.keys(report.available).length
+
+async function exerciseRegister(tab) {
+    // Test identifiers stay outside the downloadable page and the input pack.
+    const product='Robotics & automation'
+    const records={
+        facilities:[{id:'test',product,unit:'system',annual_units:2,
+            funding:{year:2040,reference:'test allocation'},commissioning:{year:2044,reference:'test inspection'},
+            reservations:{2050:{reference:'test parts',units:1}}}],
+        buyers:[{buyer_id:'test buyer',destination:'test route',product,unit:'system',facility_id:'test',
+            contact:{year:2040,reference:'test approach'},
+            comparison:{year:2041,route:'test transport',reference:'test quote',competitor:'test rival',landed_unit_usd:100,rival_unit_usd:105},
+            payments:[1,2].map(i=>({year:2044+i,invoice:'bill'+i,delivery:'ship'+i,receipt:'paid'+i,
+                accepted_units:1,collected_usd:100})),
+            contracts:[{year:2050,order_id:'order',units:3,unit_usd:100}]}]
+    }
+    const load=async (name,prefix)=>{
+        await tab.locator('#proof-file').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(records))})
+        await tab.waitForFunction(text=>document.querySelector('#proof-message').textContent.startsWith(text),prefix,{timeout:60000})
+    }
+    await tab.locator('.register summary').click()
+    await load('valid.json','Loaded valid.json')
+    await tab.locator('#proof-product').selectOption(product)
+    assert.equal(await tab.locator('#pipeline .done').count(),6)
+    assert.match(await tab.locator('#documented-market').textContent(),/Supported portion\$100/)
+    records.buyers[0].payments[1].receipt='paid1'
+    await load('duplicate.json','Register rejected.')
+    assert.match(await tab.locator('#documented-market').textContent(),/Supported portion\$100/)
+}
+
+// Open both unmodified files using real viewport sizes. Loading the HTML is
+// insufficient: the asynchronous Wasm replay must have produced the accounts.
+async function inspect(url,width) {
+    const tab=await chrome.newPage({viewport:{width,height:1060},offline:true})
+    const errors=[]
+    tab.on('pageerror',err=>errors.push(err.message))
+    tab.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())})
+    try{
+        await tab.goto(url.href,{waitUntil:'commit'})
+        await tab.locator('#output:visible').waitFor({timeout:120000})
+        const signature=await tab.evaluate(()=>{
+            const read=id=>document.getElementById(id).textContent
+            return {width:innerWidth,scroll:document.documentElement.scrollWidth,
+                plan:read('status'),year:read('selected'),floor:read('floor-value'),market:read('potential-value'),
+                build:read('build-value'),accounts:read('ledger'),pipeline:read('pipeline'),
+                paths:read('population-rows'),access:read('note')}
+        })
+        assert.equal(signature.width,width)
+        assert(signature.scroll<=width,'Overflow at '+width+' on '+url.href)
+        assert.match(signature.plan,/991487/)
+        assert.equal(signature.year,'2050')
+        assert.match(signature.pipeline,/Opportunity identified/)
+        assert.equal(await tab.locator('#ledger option').count(),count)
+        if(width===500 && url===publication)await exerciseRegister(tab)
+        await tab.locator('#year').press('Home')
+        assert.equal(await tab.locator('#selected').innerText(),'2027')
+        assert.notEqual(await tab.locator('#population-rows').textContent(),signature.paths)
+        assert.deepEqual(errors,[])
+        return signature
+    } catch(err) {
+        throw new Error(url.href+' at '+width+'px: '+err.message+' '+errors.join(' '),{cause:err})
+    } finally { await tab.context().close() }
+}
+try {
     const file=join(folder,'test.html')
     writeFileSync(file,page.replace('</script>',()=>test+'</script>'))
-    for(const width of [500,1320]){
-        const rendered=execFileSync(process.env.CHROME??'google-chrome',[
-            '--headless','--no-first-run','--disable-background-networking','--disable-gpu',
-            '--user-data-dir='+folder+'/profile','--window-size='+width+',1060',
-            '--dump-dom','--virtual-time-budget=5000',pathToFileURL(file).href
-        ],{encoding:'utf8',maxBuffer:16*1024*1024,stdio:['ignore','pipe','pipe'],timeout:45000})
-        const count=Object.keys(report.available).length
-        assert(rendered.includes('<body>PASS ledgers '+count+'</body>'),'preview failed at width '+width+' '+(rendered.match(/<body>FAILED [^<]+/)?.[0]??''))
-        console.log('Checked import price, calendar, map,',count,'ledgers, validation and reset at width',width)
+    if(publication){
+        const script=html=>html.slice(html.indexOf('<script type="module">'),html.indexOf('</script>'))
+        assert(script(page).length>1000)
+        assert(script(page)===script(readFileSync(local,'utf8')),'Published and offline solver bundles differ')
     }
-}finally{rmSync(folder,{recursive:true,force:true})}
+    for(const width of [500,1320]){
+        const baseline=await inspect(local,width)
+        if(publication) {
+            const candidate=await inspect(publication,width)
+            assert.deepEqual(candidate,baseline,'Local and published page disagree at '+width)
+            console.log('Offline and publication files agree at',width,'pixels')
+        }
+        const tab=await chrome.newPage({viewport:{width,height:1060},offline:true})
+        const errors=[]
+        tab.on('pageerror',err=>errors.push(err.message))
+        try {
+            await tab.goto(pathToFileURL(file).href,{waitUntil:'commit'})
+            await tab.waitForFunction(()=>/^(PASS ledgers|FAILED )/.test(document.body?.textContent??''),null,{timeout:240000})
+            const message=await tab.locator('body').textContent()
+            assert.equal(message,'PASS ledgers '+count)
+            assert.deepEqual(errors,[])
+        } catch(err){
+            throw new Error('Browser test at '+width+'px: '+err.message+' '+errors.join(' '),{cause:err})
+        } finally {await tab.context().close()}
+        console.log('Checked assumptions, calendar, map,',count,'ledgers, evidence and reset at width',width)
+    }
+}finally{await chrome.close();rmSync(folder,{recursive:true,force:true})}

@@ -1355,6 +1355,7 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub export_evidence: Vec<crate::evidence::Pipeline>,
     pub national_accounts: Vec<serde_json::Value>,
     pub programme_annual: Vec<crate::annual::Statement>,
     pub trade: Vec<crate::trade::ProductAccount>,
@@ -1469,6 +1470,7 @@ impl Country {
         );
         places::boundaries(root, &areas)?;
         let inputs = crate::inputs::Inputs::read(root, &grid.economy)?;
+        grid.economy.evidence.validate(&inputs.lines)?;
         let mut country = Self {
             joint_bids: None,
             root: root.to_owned(),
@@ -1525,6 +1527,7 @@ impl Country {
         crate::annual::close(self, &mut book)?;
         crate::journal::post(&mut book, &self.grid.economy)?;
         book.national_accounts = crate::national_accounts::statements(self, &book)?;
+        book.export_evidence = crate::evidence::pipeline(&self.grid.economy.evidence, &book);
         Ok((score, book))
     }
     pub fn verify(&self) -> Result<()> {

@@ -18,6 +18,8 @@ pub enum WalletChoice {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
+    pub evidence: crate::evidence::Register,
+    pub population_spread: f64,
     pub industry: crate::industry::Terms,
     pub input_plants: std::collections::BTreeMap<String, crate::input_orders::Plant>,
     pub input_order_share: f64,
@@ -163,6 +165,8 @@ impl Default for Economy {
         Self {
             industry: Default::default(),
             input_plants: Default::default(),
+            evidence: Default::default(),
+            population_spread: 0.10,
             input_order_share: 0.01,
             grid_finance: Default::default(),
             works_advance_years: 6,
@@ -323,6 +327,10 @@ impl Economy {
     }
 
     pub fn validate(&self) -> Result<()> {
+        ensure!(
+            (0.0..1.0).contains(&self.population_spread),
+            "population spread must keep the lower path positive"
+        );
         ensure!(
             self.specialist_places.is_finite()
                 && self.specialist_places >= 0.

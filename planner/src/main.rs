@@ -8,6 +8,7 @@ mod desktop;
 mod economy;
 mod engine;
 mod equipment;
+mod evidence;
 mod frontier;
 mod graph;
 mod grid_finance;

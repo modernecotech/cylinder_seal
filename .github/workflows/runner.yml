@@ -31,6 +31,7 @@ jobs:
       - name: Check the national comparison and test the release page in Chrome
         id: check
         run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
           node web/test-release.mjs
           node web/pages.mjs "$RUNNER_TEMP/publication" --tested-runtime
           if [ -f "$RUNNER_TEMP/publication/index.html" ]; then

@@ -386,7 +386,7 @@ await writeFile(new URL('../native-check.json',path),JSON.stringify(report,null,
 console.log('Wasm verified all 32 configurations across',info.cases.length,'economic cases, plus custom inputs.')
 console.log(matches,'of',keys.size,'national values matched.',tables.length,'of 51 national tables have missing records or fields.')
 console.log(changed.length,'additional ledgers differ in content.')
-console.log(monthlyRows.length-1,'monthly differences across',Object.keys(monthly).length,'fields for the reference plan.')
+console.log(monthlyRows.length-1,'monthly differences across',Object.keys(monthly).length,'fields for the opening plan (991487).')
 assert.equal(differences.length,1,"Annual comparison regressed. First difference "+differences[1])
 assert.equal(monthlyRows.length,1,"Monthly comparison regressed. First difference "+monthlyRows[1])
 if(report.reviewed) console.log('Publication accepted with the five documented study differences. Strict match remains false.')

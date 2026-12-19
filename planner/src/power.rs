@@ -9,6 +9,84 @@ use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
+/// External project commitments authorise work. National budgets still pay
+/// each instalment and provide operating labour, cooling and maintenance.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Project {
+    pub id: String,
+    pub site: String,
+    pub funding_ref: String,
+    pub connection_ref: String,
+    pub funded_year: u32,
+    pub connection_year: u32,
+    pub mw: f64,
+    pub local_m: f64,
+    pub imports_m: f64,
+    pub installation_h: f64,
+    pub build_gwh: f64,
+    pub build_mm3: f64,
+    pub annual_upkeep_m: f64,
+    pub annual_operating_h: f64,
+    pub annual_cooling_mm3: f64,
+}
+impl Project {
+    pub fn validate(&self) -> Result<()> {
+        ensure!(
+            !self.id.trim().is_empty()
+                && !self.site.trim().is_empty()
+                && self.funded_year > 0
+                && self.connection_year >= 2029
+                && [
+                    self.mw,
+                    self.local_m,
+                    self.imports_m,
+                    self.installation_h,
+                    self.build_gwh,
+                    self.build_mm3,
+                    self.annual_upkeep_m,
+                    self.annual_operating_h,
+                    self.annual_cooling_mm3
+                ]
+                .iter()
+                .all(|n| n.is_finite() && *n >= 0.),
+            "invalid power project {}",
+            self.id
+        );
+        Ok(())
+    }
+    pub fn authorised(&self, year: u32, p: &Terms, e: &Economy) -> f64 {
+        if self.connection_year != year + 2
+            || self.funded_year > year
+            || self.funding_ref.trim().is_empty()
+            || self.connection_ref.trim().is_empty()
+        {
+            return 0.;
+        }
+        let build = Budget {
+            local_m: self.local_m,
+            imports_m: self.imports_m,
+            hours: self.installation_h,
+            gwh: self.build_gwh,
+            mm3: self.build_mm3,
+        };
+        let operating = p.operation(e);
+        let upkeep = Budget {
+            local_m: self.annual_upkeep_m,
+            hours: self.annual_operating_h,
+            mm3: self.annual_cooling_mm3,
+            ..Default::default()
+        };
+        upkeep.units(
+            Budget {
+                local_m: operating.money(),
+                imports_m: 0.,
+                ..operating
+            },
+            build.units(p.quote(e), self.mw),
+        )
+    }
+}
 #[derive(Deserialize)]
 struct Source {
     grid: Plant,
@@ -218,6 +296,9 @@ pub struct Account {
     pub upkeep_fx_m: f64,
     pub operating_h: f64,
     pub requested_mw: f64,
+    pub unconstrained_request_mw: f64,
+    pub project_eligible_mw: f64,
+    pub project_required: bool,
     pub advance_replacement_mw: f64,
     pub started_mw: f64,
     pub completed_mw: f64,
@@ -271,6 +352,7 @@ impl Fleet {
         target_mw: f64,
         a: &mut Account,
         unit: Budget,
+        e: &Economy,
     ) -> f64 {
         let retiring = self.retired[t + 1..t + 3].iter().sum::<f64>();
         // Offer early replacement over the next two construction cycles.
@@ -286,6 +368,17 @@ impl Fleet {
         a.requested_mw =
             (target_mw + a.advance_replacement_mw - (self.active - retiring).max(0.) - ordered)
                 .max(0.);
+        a.unconstrained_request_mw = a.requested_mw;
+        a.project_required = e.evidence.require_grid_projects;
+        a.project_eligible_mw = e
+            .evidence
+            .grid_projects
+            .iter()
+            .map(|j| j.authorised(a.year, p, e))
+            .sum();
+        if a.project_required {
+            a.requested_mw = a.requested_mw.min(a.project_eligible_mw);
+        }
         a.prior_due_m = outstanding * unit.money();
         (outstanding + a.requested_mw * p.p.stages[0]) * unit.money()
     }
@@ -405,6 +498,7 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
                 && a.completed_mw <= pending + 1e-6
                 && eq(pending + a.started_mw - a.completed_mw, a.pipeline_mw)
                 && a.started_mw <= a.requested_mw + 1e-6
+                && (!a.project_required || a.started_mw <= a.project_eligible_mw + 1e-6)
                 && a.prior_paid_m <= due + 1e-6
                 && eq(a.capital_m, a.imported_m + a.domestic_m)
                 && a.imported_m <= a.machinery_m + 1e-6

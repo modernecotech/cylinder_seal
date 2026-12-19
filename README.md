@@ -13,7 +13,9 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**Try a change in the WebAssembly planner.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. You can also [compare Iraqi operation of AI and robotics with imported systems](planner/README.md#how-does-local-operation-change-the-need-for-paid-work) and see how extra shifts affect household purchases and care.
+**Start with a household.** The [planner](https://modernecotech.github.io/cylinder_seal/) opens on **Ambitious plan 991487**. Compare **Reference plan 991456** at the same year. The three views show the common order, what changes if new power needs funded projects, and what assumed buyers could purchase. The public register has no documented buyer collections or named generation commitments. [Follow a buyer from approach to repeat orders](planner/EVIDENCE.md).
+
+**Try a change.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. You can also [compare Iraqi operation of AI and robotics with imported systems](planner/README.md#how-does-local-operation-change-the-need-for-paid-work) and see how extra shifts affect household purchases and care.
 
 The Rust model runs on your device for all 18 reporting areas from 2027 to 2050. It matches the [national study](national/README.md) on all 9,216 annual comparisons and all 13,824 selected monthly comparisons. **46 of 51 ledgers match in full.** This release includes [five documented ledger differences](planner/README.md#which-accounts-still-need-work). These are policy scenarios. They do not establish future demand or guarantee access to services.
 
@@ -39,7 +41,7 @@ The Rust model runs on your device for all 18 reporting areas from 2027 to 2050.
 | How would Iraq pay for it? | [Digital dinars](#digital-iqd-for-domestic-purchases) · [Investment calendar](INVESTMENT_PLAN.md#annual-investment-plan) · [Imports, loans and repayments](#imports-and-fx-loans) · [If export sales fall short](national/FX_CONTINUITY.md) |
 | How can I check the results? | [Scenario guide](#which-national-scenario-am-i-reading) · [Evidence still needed](#what-would-need-to-be-demonstrated) · [Data and commands](#run-the-comparison) |
 
-**How to read the numbers.** The opening scenario, **Open Iraq**, follows the whole country month by month from 2027 to 2050. It tests what could happen if Iraq can secure the assumed inputs, skilled staff and paying customers. The [payment prototype](docs/payment-scenarios.md) runs separately.
+**How to read the numbers.** The separate research scenario **Open Iraq** follows the whole country month by month from 2027 to 2050. It tests what could happen if Iraq can secure the assumed inputs, skilled staff and paying customers. The [payment prototype](docs/payment-scenarios.md) runs separately.
 
 ## Everyday life in Iraq
 
@@ -1459,7 +1461,7 @@ These are simulated claims. The [payment prototypes](docs/payment-scenarios.md) 
 
 ## Run the comparison
 
-Use Python 3.13 from the repository root. The [national guide](national/README.md) explains the model and the [data inventory](docs/data/README.md) lists the inputs, outputs and rebuild command for each study.
+The [Rust planner](planner/README.md#run-the-local-checks) is the calculation reference for the browser and desktop. To reproduce the earlier research studies, use Python 3.13 from the repository root. The [national guide](national/README.md) explains the model and the [data inventory](docs/data/README.md) lists the inputs, outputs and rebuild command for each study.
 
 ### Open Iraq and the interactive dashboard
 

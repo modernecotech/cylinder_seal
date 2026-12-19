@@ -186,4 +186,16 @@ check('first new stations supply power in '+book.power_stations.find(r=>r.supply
 const [, ...front]=(await readFile(join(process.argv[2],'frontier.csv'),'utf8')).trim().split(/\r?\n/)
 const outcomes=new Set(front.map(line=>JSON.stringify(line.split(',').slice(2,8).map(Number))))
 check(front.length+' frontier policies share '+outcomes.size+' distinct combinations')
+
+
+// Rebuild the four public sensitivity rows from this same replay.
+const displayCases={lower:'Lower population',central:'Central population',higher:'Higher population','project backed':'Named power projects required'}
+const comparisonCases=book.national_comparisons.filter(r=>r.year===2050)
+assert.deepEqual(comparisonCases.map(r=>r.case),Object.keys(displayCases))
+for(const r of comparisonCases) {
+    const sales=r.exports_bn.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+    check('| '+[displayCases[r.case],r.residents_m.toFixed(2)+'m',money(r.household_bn),
+        '$'+whole(r.purchases_per_person),'$'+sales+'bn',whole(r.housing_gap),r.provision_gaps+' months'].join(' | ')+' |')
+}
+check('assumes '+(comparisonCases[1].running_mw/1000).toFixed(2)+' GW')
 console.log('Verified the guide against the reference, replay and search.')

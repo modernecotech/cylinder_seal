@@ -53,12 +53,72 @@ footer{padding:25px 0 4px;font-size:14px}
 .money{gap:6px;flex-wrap:wrap}.money strong{white-space:normal}
 #dispatch-chart{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+#intro{margin:24px 0 8px}
+.overline{font-size:12px;letter-spacing:.14em;color:#146458;text-transform:uppercase;font-weight:700}
+h1{max-width:920px;margin:9px 0}
+#intro>p{font-size:16px;max-width:960px}
+.scenario-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 9px}
+.scenario-tabs button{font-weight:600;padding:10px 15px}
+.scenario-tabs small{color:inherit;opacity:.86;margin-left:6px;font-size:12px}
+.scenario-tabs [aria-pressed=false]{background:white;color:#175950;border-color:#b9cfc6}
+#intro #plan-description,#conditional,#project-state{font-size:14px}
+.year-control{display:flex;gap:12px;background:#10393d;color:#fff;border-radius:9px;padding:10px 18px;margin:18px 0 10px}
+.year-control label{flex:0 0 auto}
+.year-control span{font-size:12px}
+#year{flex:1;min-width:35px;accent-color:#ffbe69}
+#selected{font-size:26px;font-weight:600;color:#ffd095;margin-right:10px}
+.national-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 10px}
+.national-views section{border-top:4px solid #14776c;display:flex;flex-direction:column;gap:6px;padding:18px}
+.national-views section:nth-child(2){border-top-color:#ab5d21}
+.national-views section:nth-child(3){border-top-color:#52558c}
+.national-views h2{font-size:17px;margin:0}
+.national-views strong{font-size:clamp(21px,2.3vw,34px);letter-spacing:-.02em;font-weight:600;line-height:1.2}
+.national-views p{margin:0;min-height:44px}
+.national-views div{font-size:14px;color:#315556;padding:9px 0 14px;border-top:1px solid #e0e9e5}
+.national-views a{margin-top:auto;font-size:14px;font-weight:600}
+.access-note{margin:10px 0 16px}
+#customer-evidence,#project-check,#population{margin:18px 0;scroll-margin-top:10px}
+#pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;list-style:none;padding:0}
+#pipeline li{background:#f0f2ee;font-size:13px;line-height:1.35;padding:10px;color:#526162;border-top:3px solid #cad5d0}
+#pipeline li.done{background:#e1f2e9;color:#15534a;border-color:#177569}
+#pipeline b{display:block;font-size:11px;letter-spacing:.04em;margin-bottom:6px}
+#proof-label,#proof-message,#named-projects{white-space:pre-line;overflow-wrap:anywhere;font-size:14px}
+.register{background:#f7f8f6;margin:14px 0 0;padding:12px}
+.register p{margin:10px 0}
+.register input{max-width:100%;width:100%;margin-bottom:9px}
+.check{display:flex;align-items:baseline;gap:8px}
+#require-projects{accent-color:#09615b}
+#population-rows tr:nth-child(2){background:#edf6f1;font-weight:600}
+#population th:first-child,#population td:first-child{text-align:left}
+.account-pair>*{min-width:0}
+#status{margin:11px 0}
+[hidden]{display:none!important}
+@media(max-width:900px){.national-views{grid-template-columns:1fr;gap:9px}.national-views section{padding:13px}.national-views p{min-height:0}.national-views div{padding:6px 0}#pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.year-control{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:6px 12px}.year-control label{grid-column:1/3}#selected{margin:0}.scenario-tabs{display:grid;grid-template-columns:1fr 1fr}.scenario-tabs button{padding:7px 3px}.scenario-tabs small{display:block;margin:0}#pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{overflow-wrap:anywhere}#project-check .check{display:flex}}
 </style>
 <header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
 <main id="planner">
 <p class="warning"><strong>Development build.</strong> The native solver still differs from the national study. Results are for testing only.</p>
-<h1>Explore Iraq’s national plan</h1>
-<p>Change an assumption and select <strong>Recalculate</strong>. Try 1.2 for the import price factor to test a 20% rise. Move the year slider to see what changes for households, producers and public services.</p>
+<div id="intro">
+<div class="overline">Iraq · National scenarios</div>
+<h1>What can every household rely on?</h1>
+<p>Follow a resident’s basic order, the projects that make supply possible and the buyers behind export growth.</p>
+<div class="scenario-tabs" role="group" aria-label="Choose a starting plan">
+<button type="button" id="ambition" aria-pressed="true">Ambitious plan <small>991487</small></button>
+<button type="button" id="reference" aria-pressed="false">Reference plan <small>991456</small></button>
+</div>
+<p id="plan-description"></p>
+</div>
+<div id="overview" hidden>
+<div class="row year-control"><label for="year">Reporting year</label><output for="year" id="selected"></output><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span></div>
+<p id="conditional"></p>
+<div class="national-views">
+<section><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person, independent of employment</p><div id="security-summary"></div><a href="#households">Check what people can obtain ↓</a></section>
+<section><h2>Buildable transition</h2><strong id="build-value"></strong><p>Hypothetical non-crude receipts when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan ↓</a></section>
+<section><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Selected plan’s non-crude receipts with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers ↓</a></section>
+</div>
+<p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
+</div>
 <noscript>This planner needs JavaScript and WebAssembly to run in your browser.</noscript>
 <p id="status" role="status">Opening local Parquet data…</p>
 <form class="settings" id="settings">
@@ -81,15 +141,55 @@ footer{padding:25px 0 4px;font-size:14px}
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <nav aria-label="Explore results">
-<a href="#households">Households</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#households">Households</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
 <a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
 <a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
 </nav>
-<div class="row"><span>2027</span><label><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"></label><output id="selected"></output></div>
+
 <div class="stats" id="stats"></div>
+<section id="customer-evidence">
+<div class="overline">Commercial evidence</div>
+<h2>Which customers support expansion?</h2>
+<p id="evidence-total"></p>
+<div class="account-pair">
+<label>Production line or route<select id="proof-product"></select></label>
+<label>Customer<select id="proof-buyer"></select></label>
+</div>
+<ol id="pipeline" aria-label="Customer evidence by stage"></ol>
+<div id="proof-label"></div>
+<div class="account-pair">
+<div><h3>Hypothetical market</h3><div id="assumed-market"></div></div>
+<div><h3>Buyer records for this year</h3><div id="documented-market"></div></div>
+</div>
+<small>Each invoice counts once. A forward order needs a paid repeat, a commissioned facility, reserved inputs and deliverable output. Supported orders are a separate comparison. They never add a second receipt to FX or GDP. An empty register means evidence is missing.</small>
+<details class="register"><summary>Load customer and power records on this device</summary>
+<p>Choose a register in JSON format. The planner checks consistency. It cannot authenticate the original documents. Use anonymous buyer IDs and reference codes. The saved plan includes the records you enter.</p>
+<p><a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/EVIDENCE.md">Register format and evidence rules</a></p>
+<label>Evidence register<input type="file" id="proof-file" accept=".json,application/json"></label>
+<button type="button" id="proof-save">Save current register</button>
+<p id="proof-message" role="status"></p>
+</details>
+</section>
+<section id="population">
+<div class="overline">Matched population paths</div><h2 id="population-year"></h2>
+<p id="population-note"></p>
+<div class="wrap"><table aria-label="National outcomes by population"><thead><tr><th>Path</th><th>People</th><th>Purchases</th><th>Per person</th><th>Non-crude receipts</th><th>Homes missing</th><th>Wider gaps</th></tr></thead><tbody id="population-rows"></tbody></table></div>
+<small>Each run starts with the same 2026 population, policy, prices, age shares and market assumptions. Total purchases and receipts use constant 2024 USD. The outer paths test sensitivity and have no assigned probability.</small>
+</section>
+<section id="project-check">
+<div class="overline">Power projects</div><h2 id="project-year"></h2>
+<p id="project-note"></p>
+<div class="account-pair"><div id="project-spending"></div><div id="project-needs"></div></div>
+<div id="named-projects"></div>
+<p>Two construction stages must clear before generation begins. Project budgets cover local work, imported equipment, crew hours, construction power, water and annual upkeep. The grid also needs an identified connection and operating staff.</p>
+<label class="check"><input type="checkbox" id="require-projects">Require project records for new generating capacity across the whole plan</label>
+<p id="project-state"></p>
+<small>With this setting off, the selected plan assumes sites and connections can be supplied. The buildable view always runs the project test. Both retain inherited generation and the separate public works programme.</small>
+</section>
+
 <div class="charts">
 <section><h2>Foreign currency</h2><p>Annual flows in billions of constant 2024 US dollars</p><div id="legend"></div><svg id="chart" viewBox="0 0 635 252"></svg></section>
-<section><div class="bar"><h2>Regional provision</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
+<section><div class="bar"><h2>Regional supply and access</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
 </div>
 <div class="account-pair">
 <section id="households"><h2>Resident purchasing power</h2>
@@ -108,7 +208,7 @@ footer{padding:25px 0 4px;font-size:14px}
 <small id="area-incidence"></small>
 </section>
 <section id="exporter">
-<h2>How export earnings fund wages</h2>
+<h2>How modelled export earnings fund wages</h2>
 <p id="exporter-year"></p>
 <div class="account-pair"><div id="sold-abroad"></div><div id="paid-locally"></div></div>
 <small>These conversions fund part of the private earnings above. The exchange moves existing money. The payroll and the export sale each count once. Oil and personal FX sales have separate accounts.</small>
@@ -122,7 +222,7 @@ footer{padding:25px 0 4px;font-size:14px}
 <div><h3>What available shifts can deliver</h3><div id="shift-coverage"></div></div>
 </div>
 <small>Imported systems use the existing machinery budget. Orders that lack staff can justify new equipment next year. They generate no revenue or digital IQD until delivery.</small>
-<p>Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
+<p>Hours saved describe tasks. They do not establish chosen leisure, protected income or access. Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
 <div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
 <div class="machines" id="task-chart"></div>
 <p class="time-note" id="work-note"></p>
@@ -174,7 +274,7 @@ footer{padding:25px 0 4px;font-size:14px}
 <section id="visitors"><h2>Who visits Iraq?</h2>
 <p id="trip-summary"></p>
 <div id="visitor-flows"></div>
-<small>Delivered trips by route. A visitor may travel more than once. Peak bookings reserve space for residents. Site access and demand remain scenario assumptions.</small>
+<small>Modelled trips by route. Visitor demand, site access and residents’ access remain unverified. A visitor may travel more than once. Peak bookings reserve space for residents.</small>
 </section>
 <section><h2>What does Iraq earn in transit?</h2>
 <p id="freight-summary"></p>
@@ -183,10 +283,10 @@ footer{padding:25px 0 4px;font-size:14px}
 </section>
 </div>
 <section id="goods-panel">
-<h2>What can the common order buy?</h2>
+<h2>How much of each essential order was supplied?</h2>
 <p id="goods-period"></p>
 <div id="goods"></div>
-<small>Domestic deliveries only. The common order excludes the care supplement, optional purchases, wages and dividends. A national invoice cannot confirm access at home or nutritional adequacy.</small>
+<small>The lowest per-person domestic delivery across the entitlement records is shown for each category. An invoice cannot establish access at home or nutritional adequacy.</small>
 </section>
 <section id="utility-panel">
 <h2>Can the grid meet demand?</h2>
@@ -213,7 +313,7 @@ footer{padding:25px 0 4px;font-size:14px}
 <h2>Which services support the HDI result?</h2>
 <p id="learning-year"></p>
 <div id="hdi-paths"></div>
-<small>Service delivery uses orders filled, facilities open and funded provision. The programme adds assumed health and education gains from paid places. The income-only calculation holds schooling and life expectancy at their opening values.</small>
+<small>Medicine availability, teaching quality and individual access to care and education remain unverified. Service delivery uses orders filled, facilities open and funded provision. The programme adds assumed health and education gains from paid places. The income-only calculation holds schooling and life expectancy at their opening values.</small>
 <div id="learning-account"></div>
 <small>Annual contracts need funding in all twelve months. A funded place does not prove attendance or quality. The benchmark extrapolates Norway’s past gains and remains a scenario.</small>
 </section></div>
@@ -231,13 +331,13 @@ footer{padding:25px 0 4px;font-size:14px}
 <small>Domestic work is valued at the model exchange rate. Overseas contracts require available foreign currency. Programme funding alone earns no export income.</small>
 </section></div>
 <section aria-labelledby="commercial-heading">
-<h2 id="commercial-heading">What did overseas buyers pay?</h2>
+<h2 id="commercial-heading">What do the hypothetical buyers pay?</h2>
 <details id="product-bids">
 <summary>Follow a product from a competing offer to collected sales</summary>
 <label>Product or service<select id="product-offer"></select></label>
 <p id="market-comparison"></p>
 <div class="account-pair"><div id="buyer-offers"></div><div id="product-receipts"></div></div>
-<small>Annual amounts in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
+<small>Hypothetical sales in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
 </details>
 <p id="commercial-year"></p>
 <div class="account-pair">
@@ -270,7 +370,7 @@ footer{padding:25px 0 4px;font-size:14px}
 /* SOLVER */
 const files=/* CATALOGUE */
 const el=id=>document.getElementById(id)
-const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d})
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d}).replace(/^-0(?:\.0+)?$/,'0')
 const stat=(label,value,unit)=>'<div><span>'+label+'</span><b>'+value+'</b><span>'+unit+'</span></div>'
 const source=async name=>Uint8Array.from(atob(files[name]),c=>c.charCodeAt(0))
 const solver=await openSolver(source).catch(error=>{
@@ -284,6 +384,129 @@ options('test',data.cases)
 options('area',data.areas.map(a=>a.id))
 const charts=[['exports_bn','Non-crude receipts','#187f78'],['imports_bn','Imports','#bc611a'],['draw_bn','Borrowing','#444475']]
 el('legend').innerHTML=charts.map(([,name,c])=>'<span><i class="swatch" style="background:'+c+'"></i>'+name+'</span>').join('')
+const compactUSD=value=>value>=1000?'$'+fmt(value/1000,2)+'tn':value>=1?'$'+fmt(value,2)+'bn':'$'+fmt(value*1000,2)+' million'
+const usd=value=>'$'+fmt(value,2)
+const totalOf=(rows,k)=>rows.reduce((sum,r)=>sum+r[k],0)
+const moneyRow=(label,value)=>'<div class="money"><span>'+label+'</span><strong>'+value+'</strong></div>'
+function showViews(y) {
+    const year=y.year, inputs=result.grid.economy, review=inputs.evidence
+    const paths=result.national_comparisons.filter(x=>x.year===year)
+    const build=paths.find(x=>x.case==='project backed')
+    const records=result.export_evidence.filter(x=>x.year===year)
+    const supported=totalOf(records,'supported_usd')
+    const projects=review.grid_projects
+    const station=result.power_stations.find(x=>x.year===year)
+    const physical=result.regional_provision.filter(x=>x.year===year&&x.month===12)
+    const known=physical.filter(x=>x.physical_access==='verified').length
+    el('conditional').textContent=year+' · Conditional on buyers, automation performance, commissioned infrastructure and the selected population path. Values use 2024 prices.'
+    el('floor-value').textContent=fmt(y.base_iqd)+' IQD'
+    el('security-summary').textContent=y.short_months+' months short of the basic order · '+y.provision_gaps+' with wider gaps. Physical access verified in '+known+' of '+physical.length+' areas.'
+    el('build-value').textContent=compactUSD(build.exports_bn)
+    el('build-summary').textContent=fmt(build.running_mw/1000,2)+' GW running at new sites · '+fmt(build.housing_gap)+' homes missing. '+(projects.length?projects.length+' registered power projects.':'No new power projects documented.')
+    el('potential-value').textContent=compactUSD(y.exports_bn)
+    el('potential-summary').textContent=usd(supported)+' in supported forward orders. '+(review.buyers.length?'Based on the supplied register.':'No documented buyers supplied.')
+    el('population-year').textContent='What changes with population in '+year+'?'
+    el('population-note').textContent='Lower and higher paths vary the selected 2030, 2040 and 2050 population anchors by ±'+fmt(inputs.population_spread*100,2)+'%. Adjust population_spread in the national inputs.'
+    el('population-rows').replaceChildren(...paths.filter(p=>p.case!=='project backed').map(p=>{
+        const tr=document.createElement('tr')
+        for(const s of [p.case[0].toUpperCase()+p.case.slice(1),fmt(p.residents_m,2)+'m',compactUSD(p.household_bn),usd(p.purchases_per_person),compactUSD(p.exports_bn),fmt(p.housing_gap),p.provision_gaps+' months'])tr.insertCell().textContent=s
+        return tr
+    }))
+    el('project-year').textContent=year+' · What can be built and connected?'
+    el('project-note').textContent='The selected plan needs '+fmt(station.unconstrained_request_mw/1000,2)+' GW of new orders this year. Named packages support '+fmt(station.project_eligible_mw/1000,2)+' GW of starts. The project test yields '+fmt(build.grid_gwh/1000,2)+' TWh from new stations this year. Customer demand remains hypothetical.'
+    el('project-spending').innerHTML=moneyRow('Selected starts',fmt(station.started_mw,1)+' MW')+moneyRow('Domestic capital',fmt(station.domestic_m*result.monthly[(year-2027)*12].rate/1e6,3)+' tn IQD')+moneyRow('Equipment imports',usd(station.imported_m)+'m')+moneyRow('Upkeep',usd(station.upkeep_local_m+station.upkeep_fx_m)+'m')
+    el('project-needs').innerHTML=moneyRow('Installation crews',fmt(station.installation_h)+' h')+moneyRow('Construction electricity',fmt(station.construction_gwh,1)+' GWh')+moneyRow('Build and cooling water',fmt(station.construction_mm3+station.cooling_mm3,2)+' million m³')+moneyRow('Commissioned',fmt(station.commissioned_mw,1)+' MW')
+    el('named-projects').textContent=projects.map(p=>p.id+' · '+p.site+' · '+fmt(p.mw)+' MW · Funding '+p.funded_year+' · Connection '+p.connection_year+' · '+(p.connection_ref||'No connection record')).join('\n')
+    el('project-state').textContent=review.require_grid_projects?'Project test active for all accounts.':'Selected plan uses modelled bids. Compare it with the project test above.'
+    el('evidence-total').textContent=year+' · '+new Set(records.filter(p=>p.stage>=4).map(p=>p.buyer_id)).size+' buyers with paid repeats to date. '+usd(totalOf(records,'trial_usd')+totalOf(records,'repeat_usd'))+' in reported collections this year. '+usd(supported)+' of '+usd(totalOf(records,'order_usd'))+' in forward orders supported. These records are supplied by the user and have no independent verification here.'
+    drawProof()
+}
+function drawProof(){
+    const year=+el('year').value
+    const product=el('proof-product').value
+    const all=result.export_evidence.filter(x=>x.year===year&&x.product===product)
+    const select=el('proof-buyer')
+    const retained=select.value
+    select.replaceChildren(...all.map(row=>new Option(row.buyer_id?row.buyer_id+' · '+row.destination:'No buyer documented',row.buyer_id)))
+    if(all.some(x=>x.buyer_id===retained))select.value=retained
+    const row=all.find(x=>x.buyer_id===select.value)??all[0]
+    if(!row)return
+    const line=result.production.find(x=>x.year===year&&x.product===product)
+    const stages=['Opportunity identified','Buyer approached','Competing offer and route checked','Paid trial completed','Repeat order collected','Capacity funded and commissioned']
+    el('pipeline').replaceChildren(...stages.map((stage,i)=>{
+        const li=document.createElement('li'),label=document.createElement('b')
+        if(i<=row.stage)li.className='done'
+        label.textContent=(i+1)+' · '+(i===0?'CATALOGUE':i<=row.stage?'RECORDED':'AWAITING')
+        li.append(label,stage)
+        return li
+    }))
+    const buyer=result.grid.economy.evidence.buyers.find(b=>b.buyer_id===row.buyer_id&&b.product===row.product)
+    const checks=[row.status]
+    if(buyer)checks.push('Contact '+buyer.contact.reference)
+    if(row.stage>=2){
+        const q=buyer.comparison
+        checks.push(row.route+' · '+usd(q.landed_unit_usd)+' against '+q.competitor+' at '+usd(q.rival_unit_usd)+' per '+buyer.unit+' · '+q.reference)
+        for(const p of buyer.payments.filter(p=>p.year<=year))checks.push(p.year+' · '+p.invoice+' · '+p.delivery+' · '+p.receipt+' · '+fmt(p.accepted_units,2)+' '+buyer.unit+' · '+usd(p.collected_usd))
+    }
+    if(buyer)for(const order of buyer.contracts.filter(k=>k.year===year))
+        checks.push('Order '+order.order_id+' · '+fmt(order.units,2)+' '+buyer.unit+' at '+usd(order.unit_usd))
+    if(row.facility_id){
+        const site=result.grid.economy.evidence.facilities.find(f=>f.id===row.facility_id)
+        const ref=site.reservations[year]?.reference??'No inputs reserved'
+        checks.push('Facility '+row.facility_id+' · '+site.funding.reference+' · Commissioned '+site.commissioning.year+' · '+site.commissioning.reference)
+        checks.push(ref+' · '+fmt(row.reserved_units,2)+' '+row.unit+' reserved for forward orders')
+    }
+    if(!buyer)checks.push('No contact, delivery or payment records supplied for this line by '+year+'.')
+    if(['Tourism & hospitality','Logistics & distribution'].includes(product))checks.push('Use the individual visitor routes and freight lanes in this list to trace orders. The sector total is shown in the trade account below.')
+    el('proof-label').textContent=checks.join('\n')
+    const value=(label,x)=>moneyRow(label,usd(x))
+    el('assumed-market').innerHTML=moneyRow('Modelled capacity',compactUSD(line.capacity_bn))+moneyRow('Modelled delivery',compactUSD(line.delivered_bn))+moneyRow('Hypothetical collections',compactUSD(line.receipts_bn))+moneyRow('Modelled net FX',compactUSD(line.net_fx_bn))
+    el('documented-market').innerHTML=value('Paid trial',row.trial_usd)+value('Repeat collected',row.repeat_usd)+value('Forward orders',row.order_usd)+value('Supported portion',row.supported_usd)
+}
+function setPlan(){
+    const id=result.score.id, settings=result.grid.economy
+    const ambitious=id===data.reference,reference=id===data.reference-31
+    el('ambition').setAttribute('aria-pressed',String(ambitious))
+    el('reference').setAttribute('aria-pressed',String(reference))
+    el('plan-description').textContent=(ambitious?'Ambitious plan · Iraqi machine operation, supplier support, processing workshops, visitor expansion and a higher mature resident share.':reference?'Reference plan · Same service and credit choices. The five expansion switches are off, including local machine operation and visitor expansion.':'Custom plan · Use the selected industrial and service settings.')+' Plan '+id+' · '+el('test').selectedOptions[0].text+'.'
+    el('require-projects').checked=settings.evidence.require_grid_projects
+    const product=el('proof-product'),selected=product.value
+    product.replaceChildren(...result.production.filter(x=>x.year===2027).map(x=>new Option(x.product,x.product)))
+    if([...product.options].some(x=>x.value===selected))product.value=selected
+    el('overview').hidden=false
+}
+function changeRegister(edit){
+    const g=JSON.parse(el('grid').value)
+    edit(g.economy)
+    el('grid').value=JSON.stringify(g,null,2)
+    solve()
+}
+el('proof-product').onchange=drawProof
+el('proof-buyer').onchange=drawProof
+el('proof-save').onclick=()=>save(result?.grid.economy.evidence,'iraq-evidence')
+el('proof-file').onchange=async e=>{
+    const file=e.target.files[0]
+    if(!file)return
+    const previous=el('grid').value
+    try{
+        const register=JSON.parse(await file.text())
+        changeRegister(e=>{e.evidence=register})
+        if(!result)throw Error(el('status').textContent)
+        el('proof-message').textContent='Loaded '+file.name+' on this device.'
+    }catch(err){
+        el('grid').value=previous
+        solve()
+        el('proof-message').textContent='Register rejected. '+err.message
+    }
+    e.target.value=''
+}
+el('require-projects').onchange=e=>{
+    try{changeRegister(g=>{g.evidence??={};g.evidence.require_grid_projects=e.target.checked})}
+    catch{el('status').textContent='Correct the national input settings before changing the project test.'}
+}
+for(const [name,offset] of [['ambition',0],['reference',31]]){
+    el(name).onclick=()=>{el('plan').value=data.reference-offset;solve()}
+}
 function productBid(){
     const year=Number(el('year').value)
     const r=result.trade.find(row=>row.year===year&&row.product===el('product-offer').value)
@@ -304,8 +527,9 @@ function draw(){
     const year=Number(el('year').value)
     el('selected').textContent=year
     const y=result.years[year-2027]
-    el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'per resident, 2024 USD')+
-        stat('December basic order',fmt(y.base_iqd),'digital IQD per resident')+stat('Wider provision gaps',y.provision_gaps+' / 12','months in '+year)+stat('Programme HDI',y.reference_hdi.toFixed(4),'see service comparison below')
+    showViews(y)
+    el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
+        stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'see service comparison below')
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
     const sum=k=>mm.reduce((n,m)=>n+m[k],0)
@@ -407,7 +631,7 @@ function draw(){
     const collected=amount('collected_bn')
     const margin=aggregate(proposals,'retained_margin_m')*1e6
     const expense=aggregate(proposals,'work_paid_m')*1e6
-    el('commercial-year').textContent=year+' · '+proposals.length+' partner programmes · '+buyers.filter(b=>b.collected_bn>0).length+' of '+buyers.length+' buyer lists with paid orders'
+    el('commercial-year').textContent=year+' · Hypothetical buyers · '+proposals.length+' partner programmes · '+buyers.filter(b=>b.collected_bn>0).length+' of '+buyers.length+' buyer lists with paid orders'
     const money=(label,value)=>line(label,value,'USD')
     el('commercial-sales').innerHTML=money('Requested',amount('order_bn'))+money('Delivered',amount('delivered_bn'))+
         money('Returns and non-payment',amount('returned_bn')+amount('unpaid_bn'))+money('Collected',collected)+money('Of which repeat sales',amount('repeat_collected_bn'))
@@ -445,15 +669,15 @@ function draw(){
         line('Net processing FX',aggregate(work,'net_bn')*1000,'m USD')
     const goods=result.necessities.filter(r=>r.year===year&&r.month===12)
     const minimums=goods.filter((r,i)=>goods.findIndex(g=>g.category===r.category)===i)
-    el('goods-period').textContent='December '+year+' · Modelled units per resident compared with the monthly minimum.'
+    el('goods-period').textContent='December '+year+' · Lowest modelled units per resident compared with the monthly minimum.'
     el('goods').replaceChildren(...minimums.map(r=>{
         const row=document.createElement('div')
         row.className='money'
         const label=document.createElement('span'), figure=document.createElement('strong')
         label.textContent=r.category+' · '+r.unit
-        const invoice=result.household_deliveries.find(d=>d.year===year&&d.month===12&&d.category===r.category)
-        const total=result.household_deliveries.filter(d=>d.year===year&&d.month===12).reduce((sum,d)=>sum+d.domestic_m,0)
-        const quantity=total>0 ? dec.base_iqd/r.unit_iqd*invoice.domestic_m/total : 0
+        // Use settled quantities at the Rust ledger's local prices. A single
+        // national basket allocation can conceal a shortfall in one category.
+        const quantity=Math.min(...goods.filter(g=>g.category===r.category).map(g=>g.local_units))
         figure.textContent=fmt(quantity,2)+' / '+fmt(r.required_units,2)
         row.append(label,figure)
         return row
@@ -503,7 +727,7 @@ function draw(){
         dinars('Change in wallet balances',sum('household_cash_change_m'))
     const foreign=result.foreign_account.filter(f=>f.year===year)
     const seller=k=>aggregate(foreign,k)/1000
-    el('exporter-year').textContent=year+' · Billions of constant 2024 US dollars, with domestic payroll in trillions of IQD.'
+    el('exporter-year').textContent=year+' · Conditional sales with hypothetical orders. Billions of constant 2024 US dollars, with domestic payroll in trillions of IQD.'
     el('sold-abroad').innerHTML=
         dollars('Non-crude receipts',seller('seller_collected_m'))+
         dollars('Imported inputs after local sourcing',seller('seller_inputs_m'))+
@@ -573,7 +797,7 @@ function draw(){
     const area=Number(el('area').value)
     el('map').innerHTML=data.boundaries.map((ring,i)=>'<polygon data-index="'+i+'" fill="'+(i===area?'#e5a149':'#397c78')+'" stroke="white" points="'+ring.map(([lon,lat])=>((lon-38)*32)+','+((37.6-lat)*36)).join(' ')+'"><title>'+data.areas[i].id+'</title></polygon>').join('')
     const r=result.regional_provision.find(r=>r.year===year&&r.month===12&&r.area===data.areas[area].id)
-    el('note').textContent=fmt(r.people)+' residents · '+fmt(100*r.coverage,1)+'% modelled December coverage. Physical access unverified.'
+    el('note').textContent=fmt(r.people)+' residents · '+fmt(100*r.coverage,1)+'% modelled December coverage. Local access '+r.physical_access+'. Quality '+(r.quality==null?'unknown':r.quality?'meets assumed standard':'below assumed standard')+' · Waiting time '+(r.wait_days==null?'unknown':fmt(r.wait_days)+' days')+'.'
     const values=Object.values(result).filter(Array.isArray)[+el('ledger').value].filter(r=>r.year===year)
     const table=el('rows')
     table.replaceChildren()
@@ -603,7 +827,7 @@ function solve(){
         const {grid}=solver.shock(+el('test').value)
         result={...solver.replay(Number(el('plan').value)),grid}
         show()
-    }catch(e){el('download').disabled=true;el('output').hidden=true;el('status').textContent=e.message;result=null}
+    }catch(e){el('download').disabled=true;el('output').hidden=true;el('overview').hidden=true;el('status').textContent=e.message;result=null}
 }
 function syncSystems(){
     el('systems').value=String(Number(el('plan').value)&4)
@@ -615,6 +839,7 @@ el('systems').addEventListener('change',()=>{
 })
 function show(){
     syncSystems()
+    setPlan()
     el('download').disabled=false
     if(!el('ledger').length)options('ledger',Object.keys(result).filter(k=>Array.isArray(result[k])).map(k=>k.replaceAll('_',' ')))
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
@@ -640,7 +865,7 @@ el('industrial-options').onchange=()=>{
     }catch{el('status').textContent='Correct the national input settings before changing industry options.'}
 }
 function reset(){
-    el('test').value=0;el('grid').value=JSON.stringify(data.grid,null,2)
+    el('proof-message').textContent='';el('test').value=0;el('grid').value=JSON.stringify(data.grid,null,2)
     el('plan').value=data.reference;el('demand').value=data.grid.economy.new_orders_factor;el('price').value=data.grid.economy.imported_price
     solve()
 }
@@ -740,6 +965,7 @@ el('download').onclick=()=>save(result,'iraq-'+result?.score.id)
 el('save-search').onclick=()=>save(comparison,'iraq-policy-search')
 for(const id of ['settings','grid','industrial-options'])el(id).addEventListener('input',()=>{
     el('download').disabled=true
+    el('overview').hidden=true
     el('status').textContent='Assumptions changed. Recalculate to update these results.'
     clearSearch('Settings changed. Recalculate to apply them.')
 })

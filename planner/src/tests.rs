@@ -2860,3 +2860,139 @@ fn voluntary_shifts_can_fill_unmet_orders_beyond_the_conventional_job_path() {
     assert!((y.task_requested_h - base.task_requested_h).abs() < 1e-4);
     assert_eq!(flexible.months[0].base_iqd, usual.months[0].base_iqd);
 }
+
+#[test]
+fn documented_customers_share_capacity_and_never_post_a_second_sale() {
+    let mut registry: crate::evidence::Register = serde_json::from_value(serde_json::json!({
+        "buyers":[],
+        "facilities":[{"id":"plant","product":"Robotics & automation","unit":"system",
+            "funding":{"year":2045,"reference":"allocation"},
+            "commissioning":{"year":2049,"reference":"inspection"},
+            "annual_units":14.,"reservations":{"2050":{"reference":"inputs","units":10.}}}]
+    }))
+    .unwrap();
+    for id in ["customer-a", "customer-b"] {
+        registry.buyers.push(serde_json::from_value(serde_json::json!({
+            "buyer_id":id,"destination":"market","product":"Robotics & automation","unit":"system",
+            "contact":{"year":2045,"reference":"contact"},
+            "comparison":{"year":2046,"route":"land","reference":"quote","competitor":"rival","landed_unit_usd":100.,"rival_unit_usd":110.},
+            "payments":[
+              {"year":2047,"invoice":format!("trial-{id}"),"delivery":format!("first-{id}"),"receipt":format!("collected-{id}"),"accepted_units":1,"collected_usd":100},
+              {"year":2048,"invoice":format!("repeat-{id}"),"delivery":format!("again-{id}"),"receipt":format!("settled-{id}"),"accepted_units":2,"collected_usd":200}],
+            "facility_id":"plant",
+            "contracts":[{"year":2049,"order_id":format!("early-{id}"),"units":8,"unit_usd":100},
+                         {"year":2050,"order_id":format!("forward-{id}"),"units":8,"unit_usd":100}]
+        })).unwrap());
+    }
+    let c = edited(|e| e.evidence = registry.clone());
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let (_, base) = country().replay(REFERENCE).unwrap();
+    assert_eq!(
+        b.years.last().unwrap().exports_bn,
+        base.years.last().unwrap().exports_bn
+    );
+    assert_eq!(
+        b.months.last().unwrap().reserves_m,
+        base.months.last().unwrap().reserves_m
+    );
+    assert_eq!(base.export_evidence.len(), base.lines.len());
+    assert!(
+        base.export_evidence
+            .iter()
+            .all(|x| x.stage == 0 && x.supported_usd == 0.)
+    );
+    let rows = |year| {
+        b.export_evidence
+            .iter()
+            .filter(move |r| r.product == "Robotics & automation" && r.year == year)
+    };
+    for (year, stage) in (2044..=2049).zip(0..=5) {
+        assert_eq!(rows(year).next().unwrap().stage, stage);
+    }
+    assert_eq!(rows(2047).map(|x| x.trial_usd).sum::<f64>(), 200.);
+    assert_eq!(rows(2048).map(|x| x.repeat_usd).sum::<f64>(), 400.);
+    assert_eq!(rows(2049).map(|x| x.supported_usd).sum::<f64>(), 0.);
+    assert_eq!(rows(2050).map(|x| x.supported_usd).sum::<f64>(), 1000.);
+    let mut without_inputs = registry.clone();
+    without_inputs.facilities[0].reservations.clear();
+    assert!(
+        crate::evidence::pipeline(&without_inputs, &b)
+            .iter()
+            .all(|r| r.supported_usd == 0.)
+    );
+    let mut double = registry.clone();
+    double.buyers[1].payments[0].receipt = " COLLECTED-customer-a ".to_owned();
+    assert!(double.validate(&c.inputs.lines).is_err());
+    let mut relabel = registry.clone();
+    relabel.buyers[1].buyer_id = "Customer-A".to_string();
+    relabel.buyers[1].destination = "new destination".into();
+    assert!(relabel.validate(&c.inputs.lines).is_err());
+    registry.buyers[0].payments.pop();
+    assert!(registry.validate(&c.inputs.lines).is_err());
+}
+
+#[test]
+fn power_needs_a_funded_and_connected_package_in_the_project_case() {
+    let station = |crews| crate::power::Project {
+        id: "package".into(),
+        site: "site".into(),
+        funding_ref: "funding".into(),
+        connection_ref: "connection".into(),
+        funded_year: 2027,
+        connection_year: 2029,
+        mw: 50.,
+        local_m: 1000.,
+        imports_m: 1000.,
+        installation_h: crews,
+        build_gwh: 5000.,
+        build_mm3: 100.,
+        annual_upkeep_m: 100.,
+        annual_operating_h: 1e7,
+        annual_cooling_mm3: 100.,
+    };
+    let run = |p| {
+        let c = edited(|e| {
+            e.evidence.require_grid_projects = true;
+            e.evidence.grid_projects = vec![p];
+        });
+        c.replay(REFERENCE).unwrap().1
+    };
+    let b = run(station(1e7));
+    assert_eq!(b.power_stations[0].project_eligible_mw, 50.);
+    assert!(b.power_stations[0].started_mw > 0. && b.power_stations[0].started_mw <= 50.);
+    assert_eq!(b.power_stations[1].running_mw, 0.);
+    assert!(b.power_stations[2].running_mw > 0.);
+    assert!(b.power_stations[1..].iter().all(|p| p.started_mw == 0.));
+    let mut denied = station(1e7);
+    denied.connection_ref.clear();
+    for rejected in [denied, station(0.)] {
+        let out = run(rejected);
+        assert!(
+            out.power_stations
+                .iter()
+                .all(|p| p.running_mw == 0. && p.capital_m == 0.)
+        );
+    }
+}
+
+#[test]
+fn national_comparisons_recalculate_demography_and_project_access() {
+    let c = country();
+    let (_, base) = c.replay(REFERENCE).unwrap();
+    let rows = crate::evidence::compare(c, REFERENCE, &base).unwrap();
+    assert_eq!(rows.len(), 4 * YEARS);
+    let final_year = |name| {
+        rows.iter()
+            .find(|r| r.year == 2050 && r.case == name)
+            .unwrap()
+    };
+    let center = final_year("central");
+    assert_eq!(center.exports_bn, base.years[23].exports_bn);
+    assert!((final_year("lower").residents_m - 0.9 * center.residents_m).abs() < 1e-7);
+    assert!((final_year("higher").residents_m - 1.1 * center.residents_m).abs() < 1e-7);
+    assert_ne!(center.household_bn, final_year("higher").household_bn);
+    let tested = final_year("project backed");
+    assert_eq!(tested.residents_m, center.residents_m);
+    assert_eq!(tested.running_mw, 0.);
+    assert!(tested.exports_bn < center.exports_bn && tested.provision_gaps > center.provision_gaps);
+}

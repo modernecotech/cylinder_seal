@@ -2,7 +2,22 @@
 
 **[Run the WebAssembly planner](https://modernecotech.github.io/cylinder_seal/)** · Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
 
-The [national research study](../national/README.md) supplies the independent comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
+The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
+
+## Reading the national views
+
+**Ambitious plan 991487** opens with five expansion policies. **Reference plan 991456** switches those off, preserving the service and credit choices. The interface keeps the proposed resident guarantee separate from estimated spending, assumed overseas demand and documented customer collections. [How to add buyers and power projects](EVIDENCE.md).
+
+The following results hold the opening plan’s policy settings fixed. Each row shows 2050. The lower and higher paths shift the central population anchors by 10% in either direction. The last row requires funded power packages at the central population. It is an evidence stress with an empty project register. Assumed demand remains in all four simulations.
+
+| Plan 991487 sensitivity | Residents | Household purchases | Per resident | Non-crude receipts | Homes missing | Wider gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| Lower population | 64.74m | $6,148bn | $94,972 | $1,711.46bn | 0 | 0 months |
+| Central population | 71.93m | $5,464bn | $75,968 | $1,515.62bn | 0 | 0 months |
+| Higher population | 79.12m | $3,107bn | $39,265 | $956.16bn | 0 | 0 months |
+| Named power projects required | 71.93m | $187bn | $2,604 | $1.53bn | 5,838,746 | 12 months |
+
+The central path assumes 158.33 GW of operating capacity at new stations by 2050. The power test shows the exposure of these results to construction assumptions. A zero in the evidence register describes the supplied records. It says nothing about how many plants or customers exist in Iraq. Read the [assumptions and limitations](EVIDENCE.md) before interpreting any path.
 
 ## National comparison
 
@@ -18,7 +33,7 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | December dividend per resident | 2,395,530 IQD | 2,395,530 IQD |
 | Months with wider gaps in provision | 131 | 131 |
 
-The national check compares twelve measures in every year of all 32 configurations. **9,216 of 9,216 values agree**. The wider provision count agrees in 768 of 768 plan-years. On the reference plan, all 13,824 selected monthly values agree across 288 months, including payroll, investment, foreign reserves, issuance, retirement and distribution.
+The national check compares twelve measures in every year of all 32 configurations. **9,216 of 9,216 values agree**. The wider provision count agrees in 768 of 768 plan-years. On the opening plan, all 13,824 selected monthly values agree across 288 months, including payroll, investment, foreign reserves, issuance, retirement and distribution.
 
 **46 of 51 ledgers match in full.** Another 4 have the expected shape and differing values. One instruction ledger has missing records. This release accepts the five [documented differences](record-differences.csv). The strict comparison still requires all 51 ledgers to match. The generated `target/national-check.md` reports the first differing year for each account. Three matching ledgers are empty in this run. They cover unpaid claims, post-2050 grid repayments and household processor orders.
 
@@ -108,9 +123,9 @@ The floor-space comparison uses commissioned factory space and the [investment s
 
 ### How does automation change a household bill?
 
-The [development policy](iraq/development.json) offers 45% of growth capital for automation and assumes a 6% annual plant improvement opportunity. The model pays for task equipment, food processing and upgrades from the same budget. The 2029 reference case assigns $10.14bn to plant upgrades. This affects subsequent output per hour and the need for private work. The conventional job offers, hours required for the new output, accepted work and insured losses are separate quantities.
+The [development policy](iraq/development.json) offers 45% of growth capital for automation and assumes a 6% annual plant improvement opportunity. The model pays for task equipment, food processing and upgrades from the same budget. In 2029, plan 991487 assigns $10.14bn to plant upgrades. This affects subsequent output per hour and the need for private work. The conventional job offers, hours required for the new output, accepted work and insured losses are separate quantities.
 
-In January 2030 the reference case and Rust both record a reduction of 1.035 million paid full-time equivalents and $1,672.72m of transition payments. The figures represent national payroll exposure. The register contains no individual worker histories. Changes in the insured loss affect claims independently of the common dividend.
+In January 2030 the study and the Rust planner both record for plan 991487 a reduction of 1.035 million paid full-time equivalents and $1,672.72m of transition payments. The figures represent national payroll exposure. The register contains no individual worker histories. Changes in the insured loss affect claims independently of the common dividend.
 
 Paid food orders provide the evidence for a processing bid. A dollar of equipment can handle two dollars of ordinary food orders per year for ten years, starting the year after purchase. The model limits accepted output by power and water availability. The study assumes a 16% processing saving, 6% servicing and replacement cost and a household rebate of three quarters of the net gain. A $100 accepted order therefore costs the household $92.50. The rebate lowers the wallet debit. It creates no money, leaves the common entitlement unchanged and cannot be counted as an unmet order. These coefficients require cost and quality evidence.
 
@@ -125,7 +140,7 @@ The 2027 scenario pays $651.15m to finish 23,678 inherited homes at $27,500 per 
 * `opportunities` maps 75 resource entries to potential bills. Exposure alone earns no income. `processors` covers four bids for additional cement, gypsum, steel and nitrogen production. At the study’s five percent expansion, cement and gypsum secure funding in 2029 and the other two in 2031. Production waits three years. Changing `processor_expansion` or `processor_returns` changes the investment test. Rejected lots still use imported parts.
 * `processor_invoices` follows 792 paid substitutions. The remaining invoice falls after each accepted delivery. Cumulative net FX saved is $3.75bn after imported parts. The accounts assign the saving to the original invoice month. Firms can reuse it from the next year. Gross displaced imports and the resulting net saving must never be added together.
 * `uses` and `activities` allocate existing household and public spending. By default, 30% of ordinary wallet purchases go to outings. Changing `experience_share` reallocates household spending. The 14 activities need available venues, visitor bookings or domestic budgets, and attributed royalties remain within the parent’s receipts. `prices` shows the same expenditure in 2024, 2026 and nominal dollars under the study’s 4% annual price assumption.
-* `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs without the supplier desk and transit workshops prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. The reference plan pays an overseas partner in 11 months.
+* `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs without the supplier desk and transit workshops prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. Plan 991487 pays an overseas partner in 11 months.
 * `attainment` follows paid health services, formal adult study, youth enrolment and measured funding gaps. This scenario reaches a conditional 0.995 HDI against a 0.992 benchmark derived from Norway’s historical series. That result depends on assumed provider participation and life expectancy gains. It does not establish how long people will live, how much they will learn or Norway’s actual 2050 score.
 
 ### What the common order buys
@@ -249,7 +264,7 @@ New grid orders respond to observed peak loads, population, service and machine-
 
 The `grid_followup_pool_h` field reports the hours left for follow-up work after installation and network site work. It uses the smaller of this year’s and the previous year’s crew pools. A funded order still needs a crew and time to commission.
 
-**When does a station actually deliver power?** The `power_stations` ledger separates the first 45% invoice from the remaining 55%. Existing unpaid stages have priority. Domestic funds, machinery purchases, installation hours, usable power and water must all clear. The 2027 reference plan starts 52.62 GW with a $27.79bn first payment, including $14.03bn of imports. The second invoice totals $33.96bn. Only $25.43bn clears during 2028. The remaining work finishes in 2029, so the first new stations supply power in 2030. Nameplate capacity remains distinct from electricity delivered after operating costs, auxiliary loads, storage losses and transmission. Operating life is 15 years. These are assumptions for the national grid route. No site or procurement award is verified.
+**When does a station actually deliver power?** The `power_stations` ledger separates the first 45% invoice from the remaining 55%. Existing unpaid stages have priority. Domestic funds, machinery purchases, installation hours, usable power and water must all clear. In 2027, plan 991487 starts 52.62 GW with a $27.79bn first payment, including $14.03bn of imports. The second invoice totals $33.96bn. Only $25.43bn clears during 2028. The remaining work finishes in 2029, so the first new stations supply power in 2030. Nameplate capacity remains distinct from electricity delivered after operating costs, auxiliary loads, storage losses and transmission. Operating life is 15 years. These are assumptions for the national grid route. No site or procurement award is verified.
 
 Equipment draws power from unused generation first. Any further draw reduces power available to ordinary producers. Flexible loads can use the remaining off-peak window. Task and construction water use the available monthly flow after environmental, household, process and farm allocations. A dry month cannot use a later month’s water. The ledger allocates annual power and water bills separately and cannot establish that any particular site has both resources in the same hour. Changing `river_inflow`, `cooling_demand` or `flexible_power` reruns the calculation.
 
@@ -272,23 +287,23 @@ bash web/build.sh
 node web/check.mjs
 node web/match-accounts.mjs
 node web/preview.mjs
+npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
 node web/test-browser.mjs
 ```
 
-Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the import price, the equipment strategy or the scope of new ventures and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the reference settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
+Open `target/native-preview.html` directly to test a plan. The file embeds the Wasm module, catalogue and boundaries. Change the import price, the equipment strategy or the scope of new ventures and run again. Select the year, choose an area on the map and inspect the monthly accounts. Use **Run all 1,048,576 plans** to run the search locally. Each background worker handles its own policies. Cancel stops all workers. Open a result to inspect its lowest-HDI stress. Editing the assumptions clears the comparison. The JSON downloads include settings and results. Reset restores the ambitious opening settings. The desktop application runs with `target/release/cylinder-plan` and includes search, local SQL and GeoParquet exports. RustGIS is optional.
 
-To test the full offline session in Chrome, run the native search below first. Install the optional browser driver into the ignored test directory. The driver is used only by this test.
+To test the full offline session in Chrome, run the native search below first. The local and publication checks also use this browser driver from the ignored test directory.
 
 ```sh
-npm install --ignore-scripts --no-save --no-audit --no-fund --prefix target/browser-tests playwright-core@1.66.1
 node web/test-offline.mjs target/comparison
 ```
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 62 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 64 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
-The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
+The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from plan 991487 over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
 
 For a field-by-field diagnosis, run `node web/compare-records.mjs /path/to/national.json.gz` with the archived reference replay. It verifies the original 51 sets of column hashes before comparing records by date and identifier. `target/record-differences.json` lists missing or additional records, the first mismatch and the largest numeric gap per field. The same command writes the complete list to `target/record-differences.csv`. Compare it with the published copy using `diff -u record-differences.csv target/record-differences.csv`. The release check still uses the original order. The archive is optional for diagnosis and is never an input to the solver.
 
@@ -296,7 +311,7 @@ For a field-by-field diagnosis, run `node web/compare-records.mjs /path/to/natio
 
 The release accepts the [reviewed comparison](tests/release-review.json) for [9c4a730](https://github.com/modernecotech/cylinder_seal/commit/9c4a7305d056ccf0cfb742e6028f3c7f71e55a04). All annual and selected monthly comparisons must still agree. Each of the five differing ledgers must reproduce the reviewed row count and the ordered column fingerprints on both sides at the original precision. The difference list must also match. Any new discrepancy blocks publication. Full agreement passes without an exception. Run `node web/test-release.mjs` to test both decisions.
 
-The [browser workflow](../.github/workflows/runner.yml) can reuse the completed desktop and WebAssembly search for this exact solver, input catalogue and browser code. It rebuilds the application, repeats the national comparison and exercises the release page in Chrome. Reproduce it on a clean checkout with `bash web/build.sh` and `node web/pages.mjs target/new-publication --tested-runtime`. Only the self-contained page and software notices go to GitHub Pages.
+The [browser workflow](../.github/workflows/runner.yml) can reuse the completed desktop and WebAssembly search for this exact solver, input catalogue and browser code. It rebuilds the application, repeats the national comparison and waits for both the offline and publication pages to display results in Chrome. Their year, population paths, security and supply results, evidence stages and account list must agree at 500 and 1,320 pixels. The publication stops on a mismatch, overflow or browser error. After installing the Chrome test dependency above, reproduce it on a clean checkout with `bash web/build.sh` and `node web/pages.mjs target/new-publication --tested-runtime`. Only the self-contained page and software notices go to GitHub Pages.
 
 The [full workflow](../.github/workflows/planner.yml) checks both builds, regenerates the input pack and compares every search score. It exercises the portable desktop package and the browser search offline. Changes to the solver, inputs or browser runtime take this full publication route. Only `main` deploys to Pages.
 
@@ -307,6 +322,7 @@ GitHub Pages must use [GitHub Actions as its publishing source](https://docs.git
 | Question | Where to check |
 |---|---|
 | What reaches a household? | `household_deliveries` separates ten purchase categories and records physical minima where supplied. Optional preferences cannot remove the protected food or clothing orders. `regional_provision` covers every month and all 18 reporting areas. |
+| Which sales have evidence? | `export_evidence` links buyers, routes, delivery and collection records to available capacity. `national_comparisons` repeats the selected policy with different population and power assumptions. |
 | Who benefits from automation? | `automation` follows paid equipment for 12 tasks. Its operating life, downtime, errors, review, technical support, power and water determine usable hours. `worker_roles` reports paid work, reassignment and exposed earnings. `resident_provision` separates the equal basic order, targeted support, dividends and elective purchases. |
 | Where does the import bill fall? | `sourcing` assigns spare plant and qualified tooling across five uses, retaining imported materials and specialist parts. Maturity uses the previous year’s share of machinery supplied locally, equipment borrowing and missed basic orders. |
 | What creates a dinar? | `monthly` links new issue to qualifying domestic deliveries. Growth in previously settled local orders per person drives further requests. Optional issue cannot feed its own future demand. The wallet draws only on available receipts and opening savings. |
