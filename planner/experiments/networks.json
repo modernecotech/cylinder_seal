@@ -1,0 +1,9 @@
+{
+  "axes": {
+    "/grid/economy/networks/city_rail": [false,true],
+    "/grid/economy/networks/rail_weight": [1,5],
+    "/grid/economy/networks/pue": [1.35,1.15],
+    "/grid/economy/networks/resin_share": [0,0.03],
+    "/grid/economy/local_technology_share": [0,1]
+  }
+}

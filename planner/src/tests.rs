@@ -3625,3 +3625,123 @@ fn closing_supplier_channels_reprices_the_whole_country() {
         }
     }
 }
+
+#[test]
+fn every_city_uses_only_completed_lines_and_its_share_of_urban_service() {
+    let c = edited(|e| {
+        e.networks.city_rail = true;
+        e.networks.rail_weight = 5.;
+    });
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let r = crate::networks::report(&b, &c).unwrap();
+    assert_eq!(r.cities.len(), 139 * 24);
+    for (y, cities) in r.years.iter().zip(r.cities.chunks_exact(139)) {
+        assert_eq!(
+            cities
+                .iter()
+                .map(|v| v.code)
+                .collect::<std::collections::BTreeSet<_>>()
+                .len(),
+            139
+        );
+        assert_eq!(cities.iter().filter(|v| v.outline).count(), 18);
+        assert!(y.active_km <= y.commissioned_km && y.commissioned_km <= y.funded_km + 1e-6);
+        assert!((cities.iter().map(|x| x.open_km).sum::<f64>() - y.active_km).abs() < 1e-6);
+        assert!((cities.iter().map(|x| x.offered_m_km).sum::<f64>() - y.urban_m_km).abs() < 1e-6);
+        assert!(
+            cities
+                .iter()
+                .all(|v| v.open_lines <= v.lines && (v.open_lines > 0 || v.offered_m_km == 0.))
+        );
+        assert!(y.net_travel_m.is_none() && y.injuries_avoided.is_none());
+    }
+    assert_eq!(r.years[0].cities, 0);
+    assert_eq!(r.years.last().unwrap().cities, 139);
+}
+
+#[test]
+fn a_station_is_no_evidence_of_passengers_or_safer_travel() {
+    let c = edited(|e| {
+        e.networks.city_rail = true;
+        let t = &mut e.networks.travel;
+        t.load = 0.5;
+        t.road_share = 0.5;
+        t.facility_share = 0.25;
+        t.road_cost_usd = Some(0.25);
+        t.road_minutes = Some(20.);
+        t.rail_minutes = Some(35.);
+        t.road_injuries_per_million = Some(1.);
+        t.rail_injuries_per_million = Some(1.);
+    });
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let r = crate::networks::report(&b, &c).unwrap();
+    let y = r.years.last().unwrap();
+    assert!(y.trips_m > 0.);
+    assert_eq!(y.facility_trips_m, y.trips_m * 0.25);
+    assert_eq!(y.injuries_avoided, Some(-y.trips_m * 0.5));
+    assert!(y.net_travel_m.unwrap() < 0. && y.time_saved_m_h.unwrap() < 0.);
+    assert_eq!(r.years[0].trips_m, 0.);
+    let off = edited(|e| {
+        e.networks.city_rail = true;
+        e.annual_trains_per_route = 0.;
+        e.networks.travel.load = 1.;
+    });
+    let (_, b) = off.replay(REFERENCE).unwrap();
+    assert!(
+        crate::networks::report(&b, &off)
+            .unwrap()
+            .years
+            .iter()
+            .all(|r| r.cities == 0 && r.trips_m == 0.)
+    );
+}
+
+#[test]
+fn digital_and_circular_contracts_keep_foreign_inputs_and_process_losses() {
+    let c = edited(|e| {
+        e.networks.resin_share = 0.03;
+        e.networks.pue = 1.15;
+        e.networks.local_service_tools = false;
+    });
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let r = crate::networks::report(&b, &c).unwrap();
+    let y = r.years.last().unwrap();
+    assert!(y.qualified_t > 0. && y.rejected_t > 0. && y.processing_gwh > 0. && y.washing_mm3 > 0.);
+    assert!((y.qualified_t + y.rejected_t - y.collected_t * 0.03).abs() < 1e-7);
+    assert!(
+        b.public_services
+            .iter()
+            .filter(|s| matches!(s.family.as_str(), "circular" | "digital"))
+            .all(|s| s.tool_local_m == 0.)
+    );
+    let s = b
+        .public_services
+        .iter()
+        .find(|s| s.year == 2050 && s.activity == "circular_collection")
+        .unwrap();
+    assert!(
+        s.water_mm3 >= y.washing_mm3
+            && s.power_gwh >= y.processing_gwh
+            && s.cost_m >= y.processing_m
+    );
+    assert!(y.compute_gwh > 0. && y.drive_gwh > 0. && y.support_fx_m > 0.);
+    assert!((y.compute_gwh / 1.15 * 1.3 / 1000. - y.cooling_mm3).abs() < 1e-6);
+    assert!((y.ai_fx_m + y.robot_fx_m - y.system_finished_m - y.system_parts_m).abs() < 1e-6);
+    assert!((y.machines_m - y.machines_fx_m - y.avoided_m).abs() < 1e-6);
+}
+
+#[test]
+fn reject_impossible_network_inputs() {
+    let mut p = crate::networks::Plan::default();
+    p.pue = 0.7;
+    assert!(p.validate().is_err());
+    p.pue = 1.;
+    p.resin_share = 1.1;
+    assert!(p.validate().is_err());
+    p.resin_share = 0.;
+    p.travel.load = -1.;
+    assert!(p.validate().is_err());
+    p.travel.load = 0.;
+    p.travel.road_injuries_per_million = Some(-1.);
+    assert!(p.validate().is_err());
+}

@@ -10,7 +10,7 @@ const dir=await mkdtemp(join(tmpdir(),'iraq-experiments-'))
 const wasm=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
 const desktop='target/release/cylinder-plan'
 try{
-    for(const [name,count] of Object.entries({sharing:7,partners:5,sourcing:33,everyday:9,visitors:16,creative:9,connected:129})){
+    for(const [name,count] of Object.entries({sharing:7,partners:5,networks:33,rail_delivery:81,sourcing:33,everyday:9,visitors:16,creative:9,connected:129})){
         const path='experiments/'+name+'.json'
         const study=JSON.parse(await readFile(path))
         const output=join(dir,name)
@@ -94,6 +94,34 @@ try{
             assert(rows[5].real_common_iqd>rows[4].real_common_iqd)
             assert(rows[5].purchases_per_resident<rows[4].purchases_per_resident)
         }
+        if(name==='rail_delivery'){
+            assert.equal(rows[79].wider_gap_months,124)
+            assert.equal(Math.round(rows[79].purchases_per_resident),92192)
+            assert(rows[79].machinery_fx_bn>rows[29].machinery_fx_bn)
+            assert(rows[79].rail_cities===139&&rows[69].wider_gap_months<rows[29].wider_gap_months)
+            const guide=await readFile(new URL('../NETWORKS.md',import.meta.url),'utf8')
+            for(const i of [0,29,39,69,79,80]){
+                const v=rows[i]
+                const data=[i,Math.round(v.rail_offer_m).toLocaleString('en-US'),Math.round(v.purchases_per_resident).toLocaleString('en-US'),
+                    Math.round(v.real_common_iqd).toLocaleString('en-US'),v.wider_gap_months,v.machinery_fx_bn.toFixed(2),v.trade_net_bn.toFixed(2)]
+                assert(guide.includes('| '+data.join(' | ')+' |'),'Update city comparison '+i)
+            }
+        }
+        if(name==='networks'){
+            const all=rows.at(-1)
+            assert.equal(all.rail_cities,139)
+            assert.equal(run.city_rail.length,24*139)
+            assert.equal(run.networks.length,24)
+            assert.equal(run.networks[0].cities,0)
+            assert.equal(run.networks.at(-1).injuries_avoided,null)
+            assert.equal(run.networks.at(-1).urban_m_km,all.rail_offer_m)
+            assert(all.rail_offer_m>4*rows[0].rail_offer_m)
+            assert(all.recovered_t>0&&rows[31].recovered_t===0)
+            assert.equal(rows[25].recovered_t,0)
+            assert(rows[29].computing_gwh<rows[25].computing_gwh)
+            assert(rows[32].purchases_per_resident>rows[16].purchases_per_resident)
+            assert(rows[32].purchases_per_resident<rows[0].purchases_per_resident)
+        }
         if(name==='sourcing'){
             const guide=await readFile(new URL('../IMPORTS.md',import.meta.url),'utf8')
             const two=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -164,7 +192,7 @@ try{
             assert(Math.abs(rows[8].visitor_trips_m-rows[13].visitor_trips_m)<1e-10)
         }
     }
-    console.log('Native and Wasm national experiments agree across 208 runs and the selected replays.')
+    console.log('Native and Wasm national experiments agree across 322 runs and the selected replays.')
 }finally{
     await rm(dir,{recursive:true,force:true})
 }

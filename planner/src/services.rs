@@ -412,6 +412,31 @@ impl Catalogue {
     pub(crate) fn child_share(year: u32, opening: f64) -> f64 {
         crate::residents::age_share(year, opening, [0.329, 0.301, 0.274])
     }
+    pub fn networks(
+        &mut self,
+        p: &crate::networks::Plan,
+        resin: &crate::networks::Resin,
+    ) -> Result<()> {
+        for a in &mut self.lines {
+            if a.route.is_some() {
+                a.weight *= p.rail_weight;
+                ensure!(a.weight.is_finite(), "invalid rail tender weight");
+            }
+            // Existing collection contracts pay for pickup. Charge the extra
+            // processing, power and washing on each tendered 10 kg load.
+            if a.id == "circular_collection" && p.resin_share > 0. {
+                ensure!(
+                    a.unit == "ten kilograms collected",
+                    "check EcoCollect order unit"
+                );
+                let tonnes = 0.01 * p.resin_share;
+                a.power_kwh += tonnes * resin.recovery_kwh_t;
+                a.water_l += tonnes * resin.recovery_water_m3_t * 1000.;
+                a.maintenance_usd += tonnes * resin.process_usd_t / self.rules.maintenance;
+            }
+        }
+        Ok(())
+    }
     pub fn quote(&self, e: &Economy, r: &Request) -> Offer {
         let p = &self.rules;
         let participation = e.volunteer_hours.unwrap_or(p.volunteering);
@@ -501,7 +526,10 @@ impl Catalogue {
                     machine,
                     routine,
                     equipment,
-                    installed: if transit && !e.local_transit_equipment {
+                    installed: if (transit && !e.local_transit_equipment)
+                        || (!e.networks.local_service_tools
+                            && matches!(a.family.as_str(), "digital" | "circular"))
+                    {
                         0.
                     } else {
                         r.installed[job]

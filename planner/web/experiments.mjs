@@ -96,6 +96,8 @@ function setupExperiments(){
                 supplier_redemption:'Supplier redemption share',sales_tax:'Sales tax rate'}
         }
         const e=result.grid.economy,p=e.portfolio
+        const networks={city_rail:'Use city rail programme',extension_scale:'Scale of additional routes',rail_weight:'Rail operating priority',pue:'Computing overhead · PUE',resin_share:'Resins in collected material · fraction',local_service_tools:'Iraqi digital and recovery equipment bids'}
+        for(const [k,title] of Object.entries(networks))add('Shared networks',econ+'networks/'+k,title,e.networks[k])
         for(const [key,title] of Object.entries({household:'Household orders',machines:'Machinery',factory:'Factory inputs',service:'Service equipment',business:'Business inputs'})){
             add('Iraqi sourcing',econ+'local_bids/'+key,'Invite local bids · '+title,e.local_bids[key])
         }
@@ -289,6 +291,13 @@ function setupExperiments(){
         service_exports_bn:['Service exports · 2050 USD bn',2],
         exports_bn:['Non-crude receipts · 2050 USD bn',2],
         imports_bn:['Imports · 2050 USD bn',2],
+        rail_cities:['Cities with allocated urban service · 2050',0],
+        urban_km:['Active urban track · km in 2050',1],
+        rail_offer_m:['Urban rail capacity · million place-km in 2050',1],
+        computing_gwh:['Computing and cooling · GWh in 2050',1],
+        recovered_t:['Qualified recovered resin · tonnes in 2050',1],
+        machinery_fx_bn:['Machinery imports incl. inputs · 2050 USD bn',2],
+        machine_avoided_bn:['Machinery FX avoided at same volume · 2050 USD bn',2],
         trade_net_bn:['Trade balance incl. oil and services · 2050 USD bn',2],
         sourcing_saved_bn:['FX avoided on local awards · 2050 USD bn',2],
         sourcing_inputs_bn:['Imported inputs on local awards · 2050 USD bn',2],
@@ -394,7 +403,7 @@ function setupExperiments(){
         axes.replaceChildren()
         setStructured()
         choices.forEach(axis)
-        el('indicator').value=id==='sourcing'?'trade_net_bn':id==='visitors'?'visitor_trips_m':id==='sharing'?'real_common_iqd':'improved'
+        el('indicator').value=id==='rail_delivery'?'purchases_per_resident':id==='networks'?'rail_offer_m':id==='sourcing'?'trade_net_bn':id==='visitors'?'visitor_trips_m':id==='sharing'?'real_common_iqd':'improved'
         message('Editable sensitivity test. Choose Compare combinations to use these values with the current national inputs.')
     }
     for(const id of Object.keys(exampleChoices))el(id+'-example').onclick=()=>chooseExample(id)

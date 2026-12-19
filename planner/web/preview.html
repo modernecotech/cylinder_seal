@@ -155,7 +155,34 @@ h1{max-width:920px;margin:9px 0}
 .route-row{display:grid;grid-template-columns:1.4fr 1fr .7fr;align-items:center;gap:8px;font-size:14px;margin:9px 0}
 .route-row i{height:10px;border-radius:2px;background:#13796e}
 .route-row b{text-align:right;font-weight:600}
-#public-transport,#import-replacement{scroll-margin-top:12px}
+#city-networks .bar{flex-wrap:wrap;margin:12px 0}
+#city-networks .money{gap:8px;flex-wrap:wrap}
+#city-networks .money strong{text-align:right;white-space:normal}
+#network-impact:not(:empty){padding:10px;background:#e6f3ec;border-inline-start:4px solid #127460;margin-top:8px}
+#city-networks .scenario-tabs{margin:14px 0}
+#city-networks h3{margin:14px 0 6px}
+#city-networks label{display:flex;flex-direction:column;min-width:0}
+#city-networks select{width:100%}
+#city-networks details{margin:16px 0}
+#city-networks .wrap{max-height:340px;max-width:100%}
+@media(max-width:680px){
+#city-networks .wrap table,#city-networks tbody{display:block}
+#city-networks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#city-networks tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+#city-networks tbody td{padding:5px 4px;white-space:normal;text-align:left}
+#city-networks tbody td:first-child{grid-column:1/-1;background:#e2eeeb;font-weight:bold}
+#city-networks td[data-title]::before{content:attr(data-title);display:block;font-size:11px;color:#455d5a}
+}
+#city-networks td:first-child{text-align:left;white-space:normal;min-width:142px}
+#city-networks #network-year{width:68%;min-width:120px;accent-color:#00695f}
+#city-layer{width:100%;height:auto;background:#f1f5f3}
+#city-layer circle{cursor:pointer}
+#net-bars button{border:none;border-bottom:1px solid #e0e9e6;display:grid;width:100%;grid-template-columns:auto 1fr 65px;color:#164945;background:none;align-items:center;gap:10px;text-align:right;padding:8px 4px}
+#net-bars button[aria-pressed=true]{background:#e2eeed}
+#net-bars span{display:flex;height:14px;border-radius:3px;overflow:hidden}
+.network-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));align-items:end;gap:12px;margin:14px 0}
+.network-fields input,.network-fields select{width:100%;min-width:0}
+#city-networks,#public-transport,#import-replacement{scroll-margin-top:12px}
 #import-replacement .bar{align-items:end;flex-wrap:wrap}
 #import-replacement .bar label{flex:1;min-width:min(158px,100%)}
 #import-replacement .money strong{white-space:normal;text-align:right}
@@ -263,6 +290,69 @@ h1{max-width:920px;margin:9px 0}
       <p>Trams and metro share commissioned urban track. Regional and express services share the intercity timetable. The <a href="https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md">OpenSourceRail Baghdad design</a> supplies the starting service intensity and metro energy estimate. Applying that intensity elsewhere is a scenario assumption. The route account already includes construction.</p>
       <p>Local awards retain imported components. Compare public transport costs with changes in household travel time, reliability and actual vehicle imports. Private car purchases avoided and emissions saved remain unknown.</p>
     </details>
+  </div>
+  <div id="city-networks" class="policy-box">
+    <div class="overline">Shared infrastructure · 2027–2050</div>
+    <h2>What could every city share?</h2>
+    <p>Connect neighbourhoods by rail, run computing locally and turn discarded goods into materials. Track the effect on household budgets and what Iraq still needs to buy abroad.</p>
+    <div class="bar"><button id="network-launch">Try the 139-city plan</button><button id="network-fast" class="secondary">Try more frequent service and investment</button><button id="network-compare" class="quiet">Compare 32 choices</button><button id="network-undo" class="quiet" disabled>Undo change</button></div>
+    <small>The proposal expands urban track, gives trains five times the operating weight, sets computing overhead to 1.15 PUE and tests 3% resin in collections. It invites Iraqi equipment bids. The second option also asks for 236,520 train-km per route-km annually and a 56% later investment share. Ridership remains your choice.</small>
+    <div id="network-impact" role="status"></div>
+    <div class="bar"><label for="network-year">Year <strong id="network-date"></strong></label><input aria-label="Network year" id="network-year" type="range" min="2027" max="2050" value="2050"></div>
+    <div class="scenario-tabs" id="network-tabs">
+      <button id="net-view-cities" aria-pressed="true">Cities and journeys</button>
+      <button id="net-view-systems" aria-pressed="false">Computing and recovery</button>
+      <button id="net-view-industry" aria-pressed="false">Industry and imports</button>
+    </div>
+    <div id="net-cities">
+      <div class="account-pair">
+        <div>
+          <svg id="city-layer" viewBox="0 0 400 315" role="img" aria-label="Iraq. Proposed city programmes and sites with allocated urban rail service"></svg>
+          <small>Green dots have modelled service. Hollow dots are proposals. Gold marks the selection. UN 2050 city centres show approximate locations. Boundaries from geoBoundaries.</small>
+        </div>
+        <div>
+          <h3 id="network-count"></h3><div id="network-stages"></div>
+          <label>Find a city<select id="network-city"></select></label><div id="network-place"></div>
+        </div>
+      </div>
+      <small>All cities in the UN urban series during the plan. OpenSourceRail has outlines for 18. The other 121 use estimates based on area. Only complete lines can receive service. The map cannot establish station access or service frequency in a particular neighbourhood.</small>
+      <h3>What changes for a passenger?</h3>
+      <button id="journey-try" class="secondary">Test 40% occupancy</button>
+      <p id="travel-hypothesis">This test assumes 10 km trips, 60% shifted from roads, 25% to facilities, $1.25 and 45 minutes by road versus $0.25 and 30 minutes by rail. Change the figures below.</p>
+      <div class="account-pair"><div id="ride-count"></div><div id="ride-benefit"></div></div>
+      <details id="journey-controls"><summary>Test door-to-door cost, time, safety and trips to facilities</summary>
+        <p>Enter comparable round or one-way journeys consistently, including station access and waiting. Use the same injury definition for both modes. Blank comparisons stay unknown. A trip can be a repeat journey by one person.</p>
+        <div class="network-fields" id="trip-fields"></div>
+        <button id="ride-apply">Calculate journey effects</button>
+      </details>
+      <p id="network-safety"></p>
+      <small>The journey test uses urban rail only. It does not add fares, time or hypothetical safety gains to national income. Use the <a href="#import-replacement">car purchase test</a> separately.</small>
+    </div>
+    <div id="net-systems" hidden>
+      <div class="account-pair">
+        <div><h3>OpenSourceDataCentre</h3><div id="compute-summary"></div></div>
+        <div><h3>EcoCollect</h3><div id="resin-summary"></div></div>
+      </div>
+      <p>Computing includes control of robotic equipment. Drives use additional electricity. Material recovery costs come out of the same public service budget as collection. Recovered material needs a buyer and a suitable use before it can replace an import.</p>
+      <details><summary>What do AI and robotics require?</summary><div id="systems-totals"></div>
+        <div class="wrap"><table><thead><tr><th>Task</th><th>Equipment type</th><th>Operated locally</th><th>Review hours, m</th><th>New systems FX, $m</th></tr></thead><tbody id="net-tasks"></tbody></table></div>
+      </details>
+    </div>
+    <div id="net-industry" hidden>
+      <h3>What is still imported per $100 of machinery orders?</h3>
+      <div id="net-bars"></div>
+      <small>Dark teal is domestic value. Amber is imported materials and parts. Slate is finished imports. The total market changes each year.</small>
+      <div class="account-pair"><div id="machine-orders"></div><div id="machine-results"></div></div>
+      <h3 id="net-products"></h3>
+      <label>Industry<select id="net-sector"></select></label><div id="net-process"></div>
+      <div class="wrap"><table><thead><tr><th>Product or route</th><th>Task</th><th>Task hours saved</th><th>Delivered, $m</th><th>Imported inputs, $m</th></tr></thead><tbody id="net-offers"></tbody></table></div>
+      <small>Each task ratio applies to specialist work. A ratio can appear on many products. Shared travel and freight routes rely on parent qualifications. Import savings at unchanged volume are already in the national bill.</small>
+    </div>
+    <details id="net-settings"><summary>Change the investment and operating assumptions</summary>
+      <div class="network-fields" id="network-fields"></div><button id="net-apply">Recalculate the whole country</button>
+    </details>
+    <p id="network-message" role="status"></p>
+    <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/NETWORKS.md">Project sources, full costs and assumptions ↗</a>
   </div>
   <div id="import-replacement" class="policy-box">
     <div class="overline">Trade and domestic production</div>
@@ -412,7 +502,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -461,7 +551,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
 <div id="output" hidden>
 <nav aria-label="Explore results">
-<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#import-replacement">Import replacement</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
+<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#city-networks">City networks</a><a href="#import-replacement">Import replacement</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
 <a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
 <a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
 </nav>
@@ -850,6 +940,7 @@ function draw(){
     const y=result.years[year-2027]
     progressUI.draw(y)
     importsUI.draw(y)
+    networkUI.draw(y)
     showViews(y)
     experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
@@ -1301,10 +1392,12 @@ for(const id of ['settings','grid','industrial-options'])el(id).addEventListener
 })
 const exampleChoices=/* EXAMPLES */
 /* EXPERIMENTS */
+/* NETWORKS */
 /* IMPORTS */
 /* PROGRESS */
 const progressUI=progressReader()
 const importsUI=importReader()
+const networkUI=networkReader()
 const experiments=setupExperiments()
 reset()
 progressUI.locate()

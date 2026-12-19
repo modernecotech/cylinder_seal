@@ -77,7 +77,12 @@ impl Experiment {
         let services = b.public_services.iter().filter(|r| r.year == y.year);
         let report = crate::progress::report(&b, &c.grid.economy)?;
         let progress = report.years.last().context("missing national progress")?;
+        let networks = crate::networks::report(&b, &c)?;
+        let net = networks.years.last().context("missing network year")?;
         let result = json!({
+            "rail_cities":net.cities,"urban_km":net.active_km,"rail_offer_m":net.urban_m_km,
+            "machinery_fx_bn":net.machines_fx_m/1000.,"machine_avoided_bn":net.avoided_m/1000.,
+            "computing_gwh":net.compute_gwh,"recovered_t":net.qualified_t,
             "improved":progress.improved, "declined":progress.declined,
             "real_common_iqd":progress.real_common_iqd,"real_dividend_iqd":progress.real_dividend_iqd,
             "repeat_partners":progress.repeat_partners,"joint_partners":progress.joint_partners,

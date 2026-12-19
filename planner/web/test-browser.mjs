@@ -157,6 +157,47 @@ async function exerciseRegister(tab) {
     assert.match(await tab.locator('#documented-market').textContent(),/Supported portion\$100/)
 }
 
+async function exerciseNetworks(tab){
+    await tab.click('#view-outcomes')
+    await tab.click('#net-view-cities')
+    assert.equal(await tab.locator('#network-city option').count(),139)
+    assert.equal(await tab.locator('#city-layer circle').count(),139)
+    await tab.click('#network-launch')
+    assert.match(await tab.innerText('#network-count'),/139 of 139/)
+    assert.match(await tab.innerText('#network-impact'),/79,629.*78,359/)
+    await tab.selectOption('#network-city','3303')
+    assert.match(await tab.innerText('#network-place'),/OpenSourceRail outline/)
+    await tab.selectOption('#network-city','593')
+    assert.match(await tab.innerText('#network-place'),/Estimated corridor/)
+    await tab.click('#journey-controls summary')
+    for(const [key,value] of Object.entries({load:40,road_share:60,facility_share:25,road_cost_usd:1.25,road_minutes:45,rail_minutes:30})){
+        await tab.fill('#network-'+key,String(value))
+    }
+    await tab.click('#ride-apply')
+    assert.match(await tab.innerText('#ride-count'),/850.6 million/)
+    assert.match(await tab.innerText('#ride-benefit'),/425.3 million/)
+    assert.match(await tab.innerText('#ride-benefit'),/127.6 million hours/)
+    assert.match(await tab.innerText('#ride-benefit'),/Unknown/)
+    await tab.locator('#network-year').press('Home')
+    assert.match(await tab.innerText('#network-count'),/^0 of 139/)
+    await tab.locator('#network-year').press('End')
+    await tab.click('#net-view-systems')
+    assert.match(await tab.innerText('#resin-summary'),/10,408/)
+    assert.equal(await tab.locator('#net-tasks tr').count(),12)
+    await tab.click('#net-view-industry')
+    assert.match(await tab.innerText('#net-products'),/15 industries.*87 products/)
+    await tab.selectOption('#net-sector','Agriculture and fishing')
+    assert.match(await tab.innerText('#net-offers'),/farming/)
+    await tab.click('#network-undo')
+    await tab.click('#net-view-cities')
+    await tab.click('#reset')
+    await tab.click('#network-compare')
+    await tab.locator('#case-report:visible').waitFor({timeout:120000})
+    assert.equal(await tab.locator('#case-rows button').count(),33)
+    assert.equal(await tab.inputValue('#indicator'),'rail_offer_m')
+    await tab.click('#reset')
+}
+
 async function exerciseImports(tab){
     await tab.click('#view-products')
     assert.equal(await tab.locator('#import-family option').count(),45)
@@ -334,7 +375,7 @@ async function inspect(url,width) {
         if(width===500 && url===publication){
             await exerciseRegister(tab)
             await tab.click('#reset')
-            await exerciseProgress(tab);await exerciseOpenPlans(tab);await exerciseImports(tab)
+            await exerciseProgress(tab);await exerciseOpenPlans(tab);await exerciseImports(tab);await exerciseNetworks(tab)
         }
         await tab.locator('#year').press('Home')
         assert.equal(await tab.locator('#selected').innerText(),'2027')

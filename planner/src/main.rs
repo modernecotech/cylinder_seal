@@ -25,6 +25,7 @@ mod materials;
 mod monthly;
 mod national_accounts;
 mod necessities;
+mod networks;
 mod participation;
 mod places;
 mod portfolio;

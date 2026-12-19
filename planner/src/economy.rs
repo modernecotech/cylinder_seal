@@ -428,7 +428,14 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             e,
             &crate::services::Request {
                 year,
-                route_km: [capital.units(d, "transit"), capital.units(d, "rail")],
+                route_km: [
+                    if e.networks.city_rail {
+                        d.layout.active(capital.units(d, "transit"))
+                    } else {
+                        capital.units(d, "transit")
+                    },
+                    capital.units(d, "rail"),
+                ],
                 residents_m: residents,
                 opening_child_share: terms.child_share,
                 connection: if service_target > 0. {

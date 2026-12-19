@@ -1,0 +1,12 @@
+{
+  "axes": {
+    "/grid/economy/networks/city_rail": [true],
+    "/grid/economy/networks/resin_share": [0.03],
+    "/grid/economy/networks/pue": [1.15],
+    "/grid/economy/annual_trains_per_route": [131391.86295503212,236520],
+    "/grid/economy/networks/rail_weight": [1,2,3,4,5],
+    "/grid/economy/mature_investment_share": [0.52,0.56],
+    "/grid/economy/mature_export_share": [0.12,0.15],
+    "/grid/economy/tool_raw_share": [0.12,0.06]
+  }
+}

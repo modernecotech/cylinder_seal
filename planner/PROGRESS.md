@@ -105,6 +105,8 @@ The [OpenSourceRail Baghdad proposal](https://github.com/modernecotech/OpenSourc
 
 ### How much service does passenger rail add?
 
+The [city programme](NETWORKS.md) extends this national comparison. It assigns funded lines to cities and lets households test fares, journey times, facility trips and safety assumptions.
+
 Hold the infrastructure programme and Iraqi bidding policy fixed. Set `annual_trains_per_route` to zero to remove passenger trains. In 2050 the remaining electric road services offer **61.0 place-km per resident**. Restoring trains brings this to **188.0**. The operating import bill rises from **$33.34 million to $106.26 million**. The first **$72.92 million** of avoided road vehicle and parts imports would cover that year's extra operating FX. This comparison retains track construction in both runs. It cannot establish the return on building a railway.
 
 The [rail and car import test](IMPORTS.md#could-a-railway-replace-the-need-to-buy-a-car) also charges the full construction FX of both rail networks, including the shared freight line. It compares the resulting annual and cumulative foreign costs with reported car purchases. This answers a different question from changing the timetable on an already funded network.

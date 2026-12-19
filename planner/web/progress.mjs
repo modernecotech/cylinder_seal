@@ -11,7 +11,7 @@ function progressReader(){
     for(const name of Object.keys(panels))el('view-'+name).onclick=()=>open(name)
     function locate(){
         const key=Object.keys(panels).find(k=>location.hash==='#'+panels[k])
-        if(['#public-transport','#import-replacement','#family-orders'].includes(location.hash)){
+        if(['#city-networks','#public-transport','#import-replacement','#family-orders'].includes(location.hash)){
             open(location.hash==='#family-orders'?'income':'outcomes')
             el(location.hash.slice(1)).scrollIntoView()
         }else if(key){

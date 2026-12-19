@@ -53,6 +53,8 @@ pub mod monthly;
 pub mod national_accounts;
 #[path = "../../src/necessities.rs"]
 mod necessities;
+#[path = "../../src/networks.rs"]
+pub mod networks;
 #[path = "../../src/participation.rs"]
 pub mod participation;
 #[path = "../../src/places.rs"]
@@ -183,7 +185,9 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 let (score, b) = c.replay(arg)?;
                 let report=progress::report(&b,&c.grid.economy)?;
                 let sourcing=imports::report(&b,&c.grid.economy)?;
+                let net=networks::report(&b,c)?;
                 Ok(json!({
+                    "networks":net.years,"city_rail":net.cities,
                     "cbi_imports":imports::cbi(),"import_products":sourcing.products,
                     "import_channels":sourcing.channels,"import_balance":sourcing.balance,
                     "progress":report.years, "outcomes":report.outcomes, "partnerships":report.partners,

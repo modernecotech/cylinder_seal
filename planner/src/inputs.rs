@@ -91,6 +91,7 @@ pub struct Economy {
     pub service_turns: f64,
     pub supplier_experience_bn: f64,
     pub supplier_elasticity: f64,
+    pub networks: crate::networks::Plan,
     pub replacement_test: crate::imports::Test,
     pub local_bids: crate::industry::LocalBids,
     pub tool_raw_share: f64,
@@ -256,6 +257,7 @@ impl Default for Economy {
             // Equipment terms from the national resident-demand sourcing rule.
             supplier_experience_bn: 50.,
             supplier_elasticity: 0.12,
+            networks: Default::default(),
             replacement_test: Default::default(),
             local_bids: Default::default(),
             tool_raw_share: 0.12,
@@ -354,6 +356,7 @@ impl Economy {
     }
 
     pub fn validate(&self) -> Result<()> {
+        self.networks.validate()?;
         self.replacement_test.validate()?;
         ensure!(
             (0.0..1.0).contains(&self.population_spread),
@@ -815,6 +818,7 @@ impl Product {
     }
 }
 pub struct Inputs {
+    pub layout: crate::networks::Layout,
     pub freight_staff: f64,
     pub road_rights_bn: f64,
     pub task_for_sector: Vec<usize>,
@@ -846,8 +850,10 @@ impl Inputs {
         let utilities = crate::utilities::System::read(root)?;
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
-        let services =
+        let layout = crate::networks::Layout::read(root, &e.networks)?;
+        let mut services =
             crate::services::Catalogue::read(root, &e.portfolio, &e.transit, e.replicate_study)?;
+        services.networks(&e.networks, &layout.resin)?;
         crate::progress::validate(&e.cooperation, &services)?;
         let mut design: Design =
             serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;
@@ -915,7 +921,14 @@ impl Inputs {
             dev.foreign_share > 0. && dev.foreign_share < 1.,
             "invalid joint contract split"
         );
-        let sites: Vec<Site> = load(root, "sites")?;
+        let mut sites: Vec<Site> = load(root, "sites")?;
+        if e.networks.city_rail {
+            let transit = sites
+                .iter_mut()
+                .find(|s| s.id == "transit")
+                .context("missing urban transit")?;
+            transit.quantity = transit.quantity.max(layout.km);
+        }
         let mut industries: Vec<Industry> = load(root, "sectors")?;
         e.portfolio.extend_sectors(&mut industries)?;
         let site = |id: &str| {
@@ -1223,7 +1236,8 @@ impl Inputs {
             projects: crate::projects::Catalogue::read(root)?,
             makers,
             host,
-            automation: crate::automation::Catalogue::read(root)?,
+            layout,
+            automation: crate::automation::Catalogue::read(root)?.with_pue(e.networks.pue),
             fiscal,
             services,
             design,

@@ -92,6 +92,10 @@ pub struct Catalogue {
     kwh: f64,
 }
 impl Catalogue {
+    pub fn with_pue(mut self, pue: f64) -> Self {
+        self.defaults.pue = pue;
+        self
+    }
     pub fn read(root: &Path) -> Result<Self> {
         let mut d: Data = serde_json::from_slice(&read(root.join("tasks.json"))?)?;
         let network: serde_json::Value = serde_json::from_slice(&read(root.join("network.json"))?)?;
@@ -428,10 +432,11 @@ pub struct Record {
     pub(crate) capital_m: f64,
     upkeep_m: f64,
     pub(crate) equipment_fx_m: f64,
-    service_fx_m: f64,
+    pub(crate) service_fx_m: f64,
     pub(crate) repair_local_m: f64,
-    gwh: f64,
-    mm3: f64,
+    pub(crate) facility_gwh: f64,
+    pub(crate) gwh: f64,
+    pub(crate) mm3: f64,
     pub(crate) family: &'static str,
     bid_potential: f64,
     bid_capital_factor: f64,
@@ -448,8 +453,8 @@ pub struct Record {
     running_stock_capital: f64,
     local_invoice_m: f64,
     pub(crate) controlled_invoice_m: f64,
-    finished_import_m: f64,
-    parts_import_m: f64,
+    pub(crate) finished_import_m: f64,
+    pub(crate) parts_import_m: f64,
     pub(crate) system_fx_m: f64,
     system_local_m: f64,
 }
@@ -576,6 +581,11 @@ impl Offer {
                     equipment_fx_m: fx,
                     service_fx_m: q.parts,
                     repair_local_m: q.repair,
+                    facility_gwh: q.attempt
+                        * item.spec.it_kwh
+                        * c.defaults.pue
+                        * q.run.energy_factor
+                        / 1e6,
                     gwh: q.gwh,
                     mm3: q.mm3,
                     family: if robot { "robotics" } else { "ai" },
