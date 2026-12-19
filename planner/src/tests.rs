@@ -3,13 +3,27 @@ use parquet::arrow::arrow_reader::ParquetRecordBatchReaderBuilder;
 use rayon::prelude::*;
 use std::{fs, path::Path, sync::OnceLock};
 
+// Only the frozen study fixtures use the earlier service catalogue and
+// annual, all-or-nothing issuer. All other runs use live planner defaults.
+fn historical_edit(edit: impl FnOnce(&mut crate::inputs::Economy)) -> Country {
+    edited(|e| {
+        e.replicate_study = true;
+        e.transit.clear();
+        edit(e)
+    })
+}
+fn historical() -> &'static Country {
+    static OLD: OnceLock<Country> = OnceLock::new();
+    OLD.get_or_init(|| historical_edit(|_| {}))
+}
+
 fn country() -> &'static Country {
     static COUNTRY: OnceLock<Country> = OnceLock::new();
     COUNTRY.get_or_init(|| Country::open(Path::new("iraq"), Grid::default()).unwrap())
 }
 #[test]
 fn all_areas_all_periods_no_sample() {
-    let c = country();
+    let c = historical();
     assert_eq!(c.areas.len(), 18);
     assert_eq!(c.areas.iter().map(|a| a.residents).sum::<f64>(), 46118793.);
     c.verify().unwrap();
@@ -85,7 +99,7 @@ fn authorisations_and_cash_remain_separate() {
 
 #[test]
 fn missing_equipment_credit_carries_unfunded_bridge_rights_forward() {
-    let c = edited(|e| e.equipment_financed = 0.);
+    let c = historical_edit(|e| e.equipment_financed = 0.);
     let (_, b) = c.replay(REFERENCE).unwrap();
     let mut pending = 0.;
     let mut short = false;
@@ -667,11 +681,7 @@ fn only_funded_sales_investment_and_prior_month_returns() {
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     assert!(b.months.iter().any(|m| m.sales_investment_m > 0.));
     assert!(b.months.iter().any(|m| m.dividend_reserved_m > 0.));
-    assert!(
-        b.months[..24]
-            .iter()
-            .all(|m| m.family_orders_m == 0. && m.family_issue_m == 0.)
-    );
+    assert!(b.months[..24].iter().all(|m| m.family_orders_m > 0.));
     assert!(
         b.months
             .iter()
@@ -741,7 +751,7 @@ fn collateral_uses_only_unsettled_oil_and_is_repaid_once() {
 
 #[test]
 fn paid_service_units_reconcile_and_replace_only_covered_needs() {
-    let c = country();
+    let c = historical();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     let services = &b.public_services;
     assert_eq!(services.len(), 94 * 24);
@@ -763,7 +773,7 @@ fn paid_service_units_reconcile_and_replace_only_covered_needs() {
     ] {
         assert!((got - want).abs() < 1e-6, "{got} versus {want}");
     }
-    let (_, without) = edited(|e| e.public_service_scale = 0.)
+    let (_, without) = historical_edit(|e| e.public_service_scale = 0.)
         .replay(REFERENCE)
         .unwrap();
     let zero = &without.months[0];
@@ -771,7 +781,9 @@ fn paid_service_units_reconcile_and_replace_only_covered_needs() {
     assert_eq!(zero.service_imports_m, 0.);
     assert!((zero.current_issue_m - m.current_issue_m - m.direct_service_m).abs() < 1e-6);
     assert_eq!(zero.private_earnings_m, m.private_earnings_m);
-    let (_, single) = edited(|e| e.service_turns = 1.).replay(REFERENCE).unwrap();
+    let (_, single) = historical_edit(|e| e.service_turns = 1.)
+        .replay(REFERENCE)
+        .unwrap();
     assert!(
         single
             .public_services
@@ -785,7 +797,7 @@ fn paid_service_units_reconcile_and_replace_only_covered_needs() {
 
 #[test]
 fn service_tools_follow_the_months_of_delivery() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     // The pinned study's first year with a varying split between the
     // regular contracts and additional care. Annual proration charges
     // another service's imported components to visits.
@@ -810,7 +822,7 @@ fn tools_need_installed_capability_and_participation_is_optional() {
     let e = &c.grid.economy;
     let (_, b) = c.replay(REFERENCE).unwrap();
     assert!(
-        b.public_services[..94]
+        b.public_services[..c.inputs.services.service_count()]
             .iter()
             .all(|x| x.tool_local_m == 0. && x.machine_h == 0.)
     );
@@ -929,7 +941,7 @@ fn every_posting_identifies_both_parties_and_preserves_currency() {
 
 #[test]
 fn opening_dispatch_tracks_national_weather_water_and_plant() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     let mut reader =
         csv::Reader::from_reader(include_bytes!("../tests/reference/dispatch.csv").as_slice());
     let columns = reader.headers().unwrap().clone();
@@ -1020,7 +1032,7 @@ fn water_shortage_protects_households_and_lowers_available_output() {
 #[test]
 fn income_investment_and_provision_reconcile_from_opening_balances() {
     // Compare the joined replay. No settled values enter the simulation.
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     let mut checks = 0;
     for (source, fields) in [
         (
@@ -1072,7 +1084,7 @@ fn income_investment_and_provision_reconcile_from_opening_balances() {
 
 #[test]
 fn qualified_staff_and_mentoring_cannot_be_borrowed_from_future_months() {
-    let c = country();
+    let c = historical();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     let first = &b.months[0];
     assert_eq!(first.care_posts_fte, 0.);
@@ -1080,7 +1092,7 @@ fn qualified_staff_and_mentoring_cannot_be_borrowed_from_future_months() {
     let second = &b.months[1];
     assert_eq!(second.care_qualified_fte, first.care_next_fte);
     assert!((second.care_hire_pay_m - 20.536121262149035).abs() < 1e-7);
-    let no_training = edited(|e| {
+    let no_training = historical_edit(|e| {
         e.care_completion = 0.;
         e.public_redeployment = 0.;
     })
@@ -1100,7 +1112,7 @@ fn qualified_staff_and_mentoring_cannot_be_borrowed_from_future_months() {
 
 #[test]
 fn paid_task_vintages_and_handover_recompute_the_opening_year() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     let reference: serde_json::Value =
         serde_json::from_slice(include_bytes!("../tests/reference/opening-records.json")).unwrap();
     let mut count = 0;
@@ -1251,7 +1263,7 @@ fn a_changed_supplement_share_cannot_remove_residents() {
 
 #[test]
 fn paid_generation_requires_both_stages_and_a_commissioning_boundary() {
-    let c = country();
+    let c = historical();
     let (_, mut book) = c.replay(REFERENCE).unwrap();
     let records: serde_json::Value =
         serde_json::from_slice(include_bytes!("../tests/reference/opening-grid.json")).unwrap();
@@ -1313,7 +1325,7 @@ fn dry_months_do_not_consume_water_or_close_wetter_months() {
 
 #[test]
 fn route_bookings_need_paid_capacity_and_own_costs() {
-    let c = country();
+    let c = historical();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     let reference: serde_json::Value =
         serde_json::from_slice(include_bytes!("../tests/reference/opening-transport.json"))
@@ -1425,7 +1437,7 @@ fn paid_freight_precedes_work_and_total_cargo_is_never_receipts() {
 
 #[test]
 fn non_crude_exchange_funds_only_existing_payroll_once() {
-    let (_, mut b) = country().replay(REFERENCE).unwrap();
+    let (_, mut b) = historical().replay(REFERENCE).unwrap();
     let mut csv = csv::Reader::from_reader(
         include_bytes!("../tests/reference/opening-exporter.csv").as_slice(),
     );
@@ -1522,7 +1534,7 @@ fn maintenance_contracts_require_qualification_a_winning_price_and_payment() {
 
 #[test]
 fn inherited_homes_require_finishing_and_do_not_become_new_starts() {
-    let c = country();
+    let c = historical();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     assert_eq!(b.works.len(), 800);
     let y = &b.years[0];
@@ -1535,11 +1547,11 @@ fn inherited_homes_require_finishing_and_do_not_become_new_starts() {
         .unwrap();
     assert_eq!(opening.starts, 0.);
     assert!((opening.ready - 23678.20748244).abs() < 1e-6);
-    let (_, no_funds) = edited(|e| e.investment_share = 0.)
+    let (_, no_funds) = historical_edit(|e| e.investment_share = 0.)
         .replay(REFERENCE)
         .unwrap();
     assert!(no_funds.years.iter().all(|r| r.finishing_bn == 0.));
-    let (_, finished) = edited(|e| {
+    let (_, finished) = historical_edit(|e| {
         e.inherited_ready_m = 2.;
         e.inherited_unfinished_m = 0.;
     })
@@ -1596,9 +1608,9 @@ fn processing_savings_need_net_accepted_output_and_a_remaining_invoice() {
 }
 #[test]
 fn paid_outings_reallocate_existing_use_and_joint_programmes_cannot_borrow() {
-    let c = country();
+    let c = historical();
     let (s, mut b) = c.replay(REFERENCE).unwrap();
-    let (alternative, no_outings) = edited(|e| e.experience_share = 0.)
+    let (alternative, no_outings) = historical_edit(|e| e.experience_share = 0.)
         .replay(REFERENCE)
         .unwrap();
     assert_eq!(s, alternative);
@@ -1840,7 +1852,7 @@ fn product_credentials_require_paid_places_and_independent_network_access() {
 
 #[test]
 fn integrated_projects_require_funded_vintages_and_balance_all_cashflows() {
-    let c = country();
+    let c = historical();
     let (_, mut b) = c.replay(REFERENCE).unwrap();
     let check = |b: &Ledger| crate::projects::audit(b, &c.inputs.projects);
     check(&b).unwrap();
@@ -1991,7 +2003,7 @@ fn machine_supplier_vintages_require_local_tools_power_water_and_single_payment(
 
 #[test]
 fn all_resident_statements_reconcile_without_imputing_personal_fx() {
-    let c = country();
+    let c = historical();
     let (_, b) = c.replay(REFERENCE).unwrap();
     assert_eq!(b.statements.len(), 1152);
     assert_eq!(b.households.len(), 96);
@@ -2015,7 +2027,7 @@ fn all_resident_statements_reconcile_without_imputing_personal_fx() {
             );
         }
     }
-    let (_, fx) = edited(|e| {
+    let (_, fx) = historical_edit(|e| {
         e.resident_fx_sales_bn = 0.01;
         e.care_supplement_share = 0.;
     })
@@ -2028,7 +2040,7 @@ fn all_resident_statements_reconcile_without_imputing_personal_fx() {
 
 #[test]
 fn supplier_qualification_and_external_bills_follow_the_national_calendar() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     // Pinned national replay. The programme kit and its operating imports
     // first enter the partnership reserve in the second year.
     assert!((b.foreign[12].partnership_bills_m - 12657.649916134833).abs() < 1e-6);
@@ -2042,7 +2054,7 @@ fn supplier_qualification_and_external_bills_follow_the_national_calendar() {
 
 #[test]
 fn the_first_freight_invoice_pays_one_collection_and_one_import_bill() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     let invoice = |book: &Ledger| {
         let line = book
             .trade
@@ -2061,7 +2073,7 @@ fn the_first_freight_invoice_pays_one_collection_and_one_import_bill() {
     assert!((shipped - paid).abs() < 1e-9);
     assert!((fees - 0.011846944213877254).abs() < 1e-9);
     assert!((parts - shipped * (245. / 1250. + 0.08)).abs() < 1e-9);
-    let changed = edited(|e| {
+    let changed = historical_edit(|e| {
         e.collections = 0.8;
         e.export_indirect_inputs = 0.;
     });
@@ -2186,7 +2198,7 @@ fn household_issue_and_optional_orders_are_distinct_postings() {
 
 #[test]
 fn programme_flows_and_closing_stocks_reconcile_separately() {
-    let (_, book) = country().replay(REFERENCE).unwrap();
+    let (_, book) = historical().replay(REFERENCE).unwrap();
     assert_eq!(book.programme_annual.len(), 24);
     for (i, y) in book.programme_annual.iter().enumerate() {
         let ms = &book.months[i * 12..(i + 1) * 12];
@@ -2206,7 +2218,7 @@ fn programme_flows_and_closing_stocks_reconcile_separately() {
 
 #[test]
 fn modernisation_changes_work_through_paid_plant_and_not_the_dividend_rule() {
-    let c = country();
+    let c = historical();
     let (_, b) = c.replay(REFERENCE).unwrap();
     // Independently recorded reference amounts in 2024 USD bn and USD m.
     assert!((b.years[2].retrofit_bn - 10.138390596123914).abs() < 1e-8);
@@ -2429,7 +2441,7 @@ fn wallet_and_owner_returns_are_paid_once_and_do_not_inflate_the_common_dividend
 
 #[test]
 fn wages_use_inherited_sales_and_only_uncommitted_cash() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     let jan = &b.months[0];
     assert!((jan.payroll_open_cash_m - 1908.408612).abs() < 1e-5);
     assert!((jan.payroll_topup_m - 1258.01516).abs() < 1e-5);
@@ -2504,7 +2516,7 @@ fn annual_work_access_and_owner_returns_reconcile_with_months() {
 
 #[test]
 fn opening_is_a_balance_sheet_and_never_a_thirteenth_payment_month() {
-    let (_, b) = country().replay(REFERENCE).unwrap();
+    let (_, b) = historical().replay(REFERENCE).unwrap();
     assert_eq!(b.national_accounts.len(), 25);
     let o = &b.national_accounts[0];
     assert_eq!(o["year"], 2026);
@@ -2534,7 +2546,7 @@ fn opening_is_a_balance_sheet_and_never_a_thirteenth_payment_month() {
             .operational;
         near(
             "factory_limit_bn",
-            area * country().grid.economy.factory_output_usd_m2 / 1e9,
+            area * historical().grid.economy.factory_output_usd_m2 / 1e9,
         );
         near("domestic_value_bn", total(|m| m.domestic_value_m));
         near("bridge_debt_bn", ms[11].bridge_debt_m / 1e3);
@@ -3169,10 +3181,10 @@ fn resident_share_is_paid_after_settlement_and_measured_at_retail_prices() {
         }
         let r = crate::progress::report(&b, &c.grid.economy).unwrap();
         assert_eq!(r.outcomes.len(), 12 * 24);
-        assert_eq!(r.years[0].unchanged, 12);
+        assert_eq!(r.years[0].unchanged, 6);
         assert_eq!(r.years[23].joint_partners, 0);
         for (year, ms) in r.years.iter().zip(b.months.chunks_exact(12)) {
-            assert_eq!(year.improved + year.unchanged + year.declined, 12);
+            assert_eq!(year.improved + year.unchanged + year.declined, 6);
             let expected = ms
                 .iter()
                 .map(|m| (m.base_iqd + m.dividend_iqd) / m.retail_price)
@@ -3243,4 +3255,197 @@ fn reciprocal_programmes_share_actual_service_capacity_without_creating_exports(
     let mut grid = c.grid.clone();
     grid.economy.cooperation.push(cooperation("SYRIA", 2.));
     assert!(Country::open(&c.root, grid).is_err());
+}
+
+#[test]
+fn shortages_only_reserve_competing_products_and_real_plant() {
+    use crate::residents::{N, Orders, Shortages};
+    let mut o = Orders {
+        wants: [0.; N],
+        requested: [0.; N],
+        available: [0.; N],
+        local: [0.; N],
+        due: 10.,
+        local_total: 6.,
+        optional_total: 0.,
+    };
+    o.wants[..2].copy_from_slice(&[0.5, 0.5]);
+    o.requested[..2].copy_from_slice(&[8., 2.]);
+    o.available[..2].copy_from_slice(&[4., 12.]);
+    o.local[..2].copy_from_slice(&[4., 2.]);
+    let mut wallet = [0.; N];
+    wallet[1] = 3.;
+    // The first line is short. The second has seven units free.
+    let filled = o.additional(wallet, 40., 30.);
+    assert_eq!(filled[0], 0.);
+    assert_eq!(filled[1], 7.);
+    assert_eq!(o.additional(wallet, 4., 30.)[1], 4.);
+    assert_eq!(o.additional(wallet, 40., 6.)[1], 3.);
+    assert_eq!(o.additional(wallet, 0., 30.), [0.; N]);
+    assert_eq!(o.additional(wallet, 40., 0.), [0.; N]);
+    let mut gaps = Shortages::default();
+    gaps.settle(&o, 1., filled, 1., 30., 16., false);
+    assert_eq!(gaps.basic[0], 4. / 12.);
+    assert_eq!(gaps.family[1], 8. / 12.);
+}
+
+#[test]
+fn current_orders_request_immediately_and_issue_only_on_matching_delivery() {
+    let c = country();
+    c.verify().unwrap();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    assert!(b.months[0].family_orders_m > 0.);
+    let n = crate::residents::N;
+    for (m, lines) in b.months.iter().zip(b.deliveries.chunks_exact(n)) {
+        let mut issued = 0.;
+        for row in lines {
+            let paid = row.optional_m * m.retail_price;
+            assert!(paid <= m.family_orders_m * row.optional_share + 1e-6);
+            if row.domestic_m + 1e-6 < row.protected_due_m {
+                assert!(row.optional_m < 1e-6);
+            }
+            issued += paid;
+        }
+        assert!((issued - m.family_issue_m).abs() < 1e-6);
+    }
+    let direct = edited(|e| {
+        e.additional_request_iqd = Some(30000.);
+        e.savings_rate = 1.;
+    });
+    let (_, b) = direct.replay(REFERENCE).unwrap();
+    assert!(
+        (b.months[0].family_orders_m * b.months[0].rate / b.years[0].residents_m - 30000.).abs()
+            < 1e-6
+    );
+    let (_, no) = edited(|e| e.resident_orders_fraction = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        no.months
+            .iter()
+            .all(|m| m.family_issue_m == 0. && m.family_orders_m == 0.)
+    );
+    assert_eq!(no.months[0].base_iqd, b.months[0].base_iqd);
+}
+
+#[test]
+fn railway_requires_commissioned_routes_and_iraqi_equipment_requires_an_award() {
+    use crate::services::Network;
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let e = &c.grid.economy;
+    let modes = |r: &crate::services::Service| r.family == "public_transport";
+    assert!(
+        b.public_services
+            .iter()
+            .all(|q| q.activity != "mobility_dispatch")
+    );
+    assert_eq!(
+        b.public_services.iter().filter(|s| modes(s)).count(),
+        24 * 6
+    );
+    assert!(
+        b.public_services
+            .iter()
+            .any(|q| q.activity == "transit_metro" && q.delivered > 0. && q.tool_local_m > 0.)
+    );
+    let report = crate::progress::report(&b, e).unwrap();
+    for row in report.years {
+        let lines = b
+            .public_services
+            .iter()
+            .filter(|s| s.year == row.year && modes(s));
+        let mut train_km = [0.; 2];
+        for s in lines.clone() {
+            let bid = e
+                .transit
+                .iter()
+                .find(|q| s.activity == format!("transit_{}", q.id))
+                .unwrap();
+            assert_eq!(s.voluntary_h, 0.);
+            assert!(
+                (s.imports_m - s.lease_m
+                    + s.tool_local_m * (1. - e.tool_raw_share - e.tool_advanced_share))
+                    .abs()
+                    < 1e-6
+            );
+            match bid.network {
+                Network::Road => continue,
+                Network::UrbanRail => train_km[0] += s.delivered / bid.places as f64,
+                Network::IntercityRail => train_km[1] += s.delivered / bid.places as f64,
+            }
+        }
+        for (km, id) in train_km.into_iter().zip(["transit", "rail"]) {
+            let w = b
+                .works
+                .iter()
+                .find(|w| w.id == id && w.year == row.year)
+                .unwrap();
+            assert!(km <= w.operational * e.annual_trains_per_route + 1e-6);
+        }
+        assert!(row.frequent_pct.is_none() && row.on_time_pct.is_none());
+        assert!(
+            (row.transit_fx_m + row.transit_local_iqd_m / e.iqd_per_usd
+                - lines.map(|s| s.cost_m).sum::<f64>())
+            .abs()
+                < 1e-6
+        );
+    }
+    let (_, imports) = edited(|e| e.local_transit_equipment = false)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        imports
+            .public_services
+            .iter()
+            .filter(|s| modes(s))
+            .all(|s| s.tool_local_m == 0. && (s.imports_m - s.lease_m).abs() < 1e-6)
+    );
+    let (_, none) = edited(|e| e.annual_trains_per_route = 0.)
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(
+        none.public_services
+            .iter()
+            .filter(|s| s.activity == "transit_metro")
+            .all(|s| s.cost_m == 0. && s.delivered == 0.)
+    );
+}
+
+#[test]
+fn aggregate_access_needs_distinct_areas_and_never_infers_ridership() {
+    use crate::progress::{Access, report, validate_access};
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let mut e = c.grid.economy.clone();
+    e.transit_access = c
+        .areas
+        .iter()
+        .map(|a| Access {
+            year: 2030,
+            area: a.id.clone(),
+            source: "test".into(),
+            residents: a.residents as u32,
+            frequent_stop: 0,
+            essentials_30_min: 0,
+            affordable_accessible: 0,
+            scheduled: 12,
+            on_time: 9,
+        })
+        .collect();
+    e.transit_access[0].frequent_stop = e.transit_access[0].residents;
+    let full = report(&b, &e).unwrap();
+    assert_eq!(full.years[3].on_time_pct, Some(75.));
+    assert_eq!(
+        full.years[3].frequent_pct,
+        Some(100. * c.areas[0].residents / 46118793.)
+    );
+    assert!(full.years[2].frequent_pct.is_none());
+    e.transit_access.pop();
+    assert!(report(&b, &e).unwrap().years[3].frequent_pct.is_none());
+    e.transit_access.push(e.transit_access[0].clone());
+    assert!(validate_access(&e.transit_access, &c.areas).is_err());
+    e.transit_access.pop();
+    e.transit_access[0].on_time = 13;
+    assert!(validate_access(&e.transit_access, &c.areas).is_err());
 }

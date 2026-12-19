@@ -47,13 +47,48 @@ try{
                 const cells=[r.real_basic_iqd,r.real_dividend_iqd,r.real_common_iqd,r.real_extra_iqd,r.real_service_iqd].map(whole)
                 assert(guide.includes('| '+r.year+' | '+cells.join(' | ')+' |'),'Update resident progress table')
             }
+            const first=opening.monthly.find(m=>m.family_issue_m>1e-6)
+            assert.deepEqual([first.year,first.month],[2030,1])
+            for(const r of opening.progress.filter(r=>r.year===2027||r.year%5===0)){
+                const orders=[r.year,...[r.real_request_iqd,r.real_extra_iqd,r.real_unfilled_iqd].map(whole)]
+                assert(guide.includes('| '+orders.join(' | ')+' |'),'Update additional orders')
+                if(r.year===2045)continue
+                const track=opening.construction.filter(s=>s.year===r.year&&['rail','transit'].includes(s.id))
+                const km=track.reduce((sum,s)=>sum+s.operational,0)
+                const transit=[r.year,whole(km),r.transit_km.toFixed(1),(r.transit_local_iqd_m/1000).toFixed(2),
+                    r.transit_fx_m.toFixed(2),r.transit_power_gwh.toFixed(2)]
+                assert(guide.includes('| '+transit.join(' | ')+' |'),'Update public transport table '+r.year)
+                assert.equal(r.essentials_30_pct,null)
+            }
+            function alternative(change){
+                const inputs=structuredClone(start.grid)
+                Object.assign(inputs.economy,change)
+                wasm.open(inputs)
+                return wasm.replay(start.plan)
+            }
+            const purchases=book=>whole(book.years.at(-1).household_bn*1000/book.years.at(-1).residents_m)
+            const road=alternative({annual_trains_per_route:0}).progress.at(-1)
+            const rail=opening.progress.at(-1)
+            assert(guide.includes(road.transit_km.toFixed(1)+' place-km per resident'))
+            assert(guide.includes('$'+(rail.transit_fx_m-road.transit_fx_m).toFixed(2)+' million'))
+            const imported=alternative({local_transit_equipment:false})
+            const foreign=imported.progress.at(-1)
+            assert(guide.includes('$'+(foreign.transit_fx_m-rail.transit_fx_m).toFixed(2)+' million'))
+            assert(guide.includes('| Operating imports, $m | '+foreign.transit_fx_m.toFixed(2)+' | '+rail.transit_fx_m.toFixed(2)+' |'))
+            assert(guide.includes('| Annual household purchases per resident, 2024 USD | '+purchases(imported)+' | '+purchases(opening)+' |'))
+            for(const amount of [0,100000]){
+                const book=alternative({additional_request_iqd:amount})
+                assert(guide.includes('$'+purchases(book)+' with '+(amount?'a direct':'no additional')))
+                if(!amount)assert(book.monthly.every(m=>m.family_orders_m===0&&m.family_issue_m===0))
+            }
+            wasm.open(start.grid)
             for(const r of rows){
                 const label=r.case?whole(Object.values(r.changes)[0]*100)+'%':'Original study'
                 const cells=[label,whole(r.real_common_iqd),whole(r.purchases_per_resident),r.wider_gap_months,r.cash_and_basic_pass?'Pass':'Shortfall']
                 assert(guide.includes('| '+cells.join(' | ')+' |'),'Update sharing comparison')
             }
             const total=(rows,key)=>rows.reduce((a,r)=>a+r[key],0).toFixed(2)
-            assert.equal(total(opening.partnerships,'margin_after_work_m'),'-53.46')
+            assert.equal(total(opening.partnerships,'margin_after_work_m'),'-52.66')
             assert.equal(total(opening.partnerships.filter(r=>r.year===2050),'repeats_m'),'5.59')
             assert.equal(rows[1].real_dividend_iqd,0)
             assert(rows[5].real_common_iqd>rows[4].real_common_iqd)
@@ -95,7 +130,7 @@ try{
             }
             assert(rows[9].visitor_trips_m>rows[8].visitor_trips_m)
             assert(rows[9].exports_bn<rows[8].exports_bn)
-            assert.equal(rows[8].visitor_trips_m,rows[13].visitor_trips_m)
+            assert(Math.abs(rows[8].visitor_trips_m-rows[13].visitor_trips_m)<1e-10)
         }
     }
     console.log('Native and Wasm national experiments agree across 175 runs and the selected replays.')

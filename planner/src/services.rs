@@ -10,6 +10,10 @@ use std::{collections::BTreeMap, path::Path};
 pub struct Activity {
     #[serde(skip)]
     weight: f64,
+    #[serde(skip)]
+    first_year: u32,
+    #[serde(skip)]
+    route: Option<(usize, f64)>,
     id: String,
     family: String,
     title: String,
@@ -26,6 +30,84 @@ pub struct Activity {
     life_y: f64,
     automation: f64,
 }
+#[derive(Deserialize, Serialize, Debug, Clone, Copy, PartialEq)]
+#[serde(rename_all = "snake_case")]
+pub enum Network {
+    Road,
+    UrbanRail,
+    IntercityRail,
+}
+
+/// Conditional operating tenders per vehicle-km (train-km for rail).
+/// One place-km is an offered place carried one km, even if no one boards.
+/// A bid includes rolling stock. Track has its own construction
+/// account and cannot be assumed ready on the procurement date.
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct TransitBid {
+    pub id: String,
+    pub mode: String,
+    pub network: Network,
+    pub first_year: u32,
+    pub places: u32,
+    pub staffed_hours_per_km: f64,
+    pub kwh_per_km: f64,
+    pub lease_usd_per_km: f64,
+    pub upkeep_usd_per_km: f64,
+    pub weight: f64,
+}
+
+pub fn transit_offers() -> Vec<TransitBid> {
+    serde_json::from_str(include_str!("transit.json")).expect("packaged public transport bids")
+}
+
+impl TransitBid {
+    fn activity(&self) -> Result<Activity> {
+        ensure!(
+            !self.mode.trim().is_empty()
+                && !self.id.trim().is_empty()
+                && self.places > 0
+                && self.first_year >= 2027
+                && self.weight.is_finite()
+                && self.weight >= 0.
+                && [
+                    self.staffed_hours_per_km,
+                    self.kwh_per_km,
+                    self.lease_usd_per_km,
+                    self.upkeep_usd_per_km
+                ]
+                .iter()
+                .all(|v| v.is_finite() && *v > 0.),
+            "invalid transit bid {}",
+            self.id
+        );
+        let places = self.places as f64;
+        Ok(Activity {
+            id: format!("transit_{}", self.id),
+            title: self.mode.clone(),
+            family: "public_transport".into(),
+            unit: "place-km".into(),
+            first_year: self.first_year,
+            route: match self.network {
+                Network::Road => None,
+                Network::UrbanRail => Some((0, places)),
+                Network::IntercityRail => Some((1, places)),
+            },
+            weight: self.weight,
+            reference_only: false,
+            paid_h: self.staffed_hours_per_km / places,
+            volunteer_h: 0.,
+            automation: 0.,
+            power_kwh: self.kwh_per_km / places,
+            material_kg: 0.,
+            water_l: 0.,
+            capital_usd: self.lease_usd_per_km / places,
+            life_y: 1.,
+            maintenance_usd: self.upkeep_usd_per_km / places,
+        })
+    }
+}
+
 #[derive(Deserialize)]
 struct Society {
     defaults: Defaults,
@@ -95,6 +177,7 @@ pub struct Service {
 #[derive(Default)]
 struct Unit {
     lease: f64,
+    equipment: f64,
     standard: f64,
     upkeep: f64,
     coordination: f64,
@@ -154,7 +237,7 @@ fn specialist(a: &Activity) -> (usize, bool) {
             "ecology" | "food" => "farming",
             "cooling" => "construction",
             "circular" | "energy" => "manufacturing",
-            "mobility" => "transport",
+            "mobility" | "public_transport" => "transport",
             _ => "administration",
         }
     } else {
@@ -179,6 +262,7 @@ pub struct Delivered {
     pub local_extra: f64,
 }
 pub struct Request {
+    pub route_km: [f64; 2],
     pub year: u32,
     pub residents_m: f64,
     pub opening_child_share: f64,
@@ -192,16 +276,24 @@ pub struct Request {
 }
 
 impl Catalogue {
-    pub fn read(root: &Path, portfolio: &crate::portfolio::Portfolio) -> Result<Self> {
+    pub fn read(
+        root: &Path,
+        portfolio: &crate::portfolio::Portfolio,
+        transit: &[TransitBid],
+        replicate_study: bool,
+    ) -> Result<Self> {
         let mut lines = data::load::<Activity>(root, "activities")?;
-        lines.retain(|a| !a.reference_only);
+        // Keep the retired reservation account only in frozen study replays.
+        lines.retain(|a| !a.reference_only && (replicate_study || a.id != "mobility_dispatch"));
         for a in &portfolio.services {
             ensure!(
                 !a.id.trim().is_empty()
+                    && a.id != "mobility_dispatch"
                     && !a.family.trim().is_empty()
                     && !a.title.trim().is_empty()
                     && !a.unit.trim().is_empty()
                     && !a.reference_only
+                    && a.family != "public_transport"
                     && [
                         a.paid_h,
                         a.power_kwh,
@@ -216,6 +308,12 @@ impl Catalogue {
             );
             lines.push(a.clone());
         }
+        for a in &mut lines {
+            a.weight = 1.;
+        }
+        for bid in transit {
+            lines.push(bid.activity()?);
+        }
         for (family, &v) in &portfolio.service_weights {
             ensure!(
                 !matches!(family.as_str(), "care" | "ecology")
@@ -226,11 +324,12 @@ impl Catalogue {
             );
         }
         for a in &mut lines {
-            a.weight = portfolio
+            a.weight *= portfolio
                 .service_weights
                 .get(&a.family)
                 .copied()
                 .unwrap_or(1.);
+            ensure!(a.weight.is_finite(), "invalid service weight");
         }
         let mut rules =
             serde_json::from_slice::<Society>(&data::read(root.join("society.json"))?)?.defaults;
@@ -249,7 +348,6 @@ impl Catalogue {
             .collect();
         for (id, method) in [
             ("cooling_roof", "Travelling roof treatment crew"),
-            ("mobility_dispatch", "Shared neighbourhood dispatch desk"),
             ("food_kitchen", "School kitchens after class"),
             (
                 "learning_tutoring",
@@ -264,6 +362,12 @@ impl Catalogue {
             ("digital_creative", "Community recording studio after hours"),
         ] {
             alternatives.insert(id.to_string(), method.to_string());
+        }
+        if replicate_study {
+            alternatives.insert(
+                "mobility_dispatch".into(),
+                "Shared neighbourhood dispatch desk".into(),
+            );
         }
         let unique = lines
             .iter()
@@ -322,8 +426,19 @@ impl Catalogue {
             "ecology" => 1,
             _ => 2,
         };
+        let mut rail_weight = [0.; 2];
+        let eligible = |a: &Activity| {
+            r.year >= a.first_year
+                && a.route
+                    .is_none_or(|(i, _)| r.route_km[i] > 0. && e.annual_trains_per_route > 0.)
+        };
         for a in &self.lines {
-            counts[group(a)] += a.weight;
+            if eligible(a) {
+                if let Some((i, _)) = a.route {
+                    rail_weight[i] += a.weight;
+                }
+                counts[group(a)] += a.weight;
+            }
         }
         let mut paid_cover = 0.;
         // First price the voluntary timetable. Then invite paid cover for
@@ -351,7 +466,7 @@ impl Catalogue {
                 let rate = if eligible { r.specialist[job] } else { 0. };
                 let original = a.paid_h * a.automation * r.automation;
                 let machine = original.max(a.paid_h * a.automation * rate);
-                let delegate = if participation > 0. {
+                let delegate = if participation > 0. && a.family != "public_transport" {
                     (a.paid_h - machine) * p.local * 0.45
                 } else {
                     0.
@@ -364,7 +479,11 @@ impl Catalogue {
                 let kwh = a.power_kwh + machine * 0.25;
                 let materials =
                     a.material_kg * 0.30 * e.imported_price + machine * p.equipment_cost;
-                let fx = lease * 0.6 + materials;
+                // The rolling stock lease starts on the foreign invoice.
+                // Only equipment actually awarded to Iraqi suppliers reduces it.
+                let transit = a.family == "public_transport";
+                let equipment = if transit { lease } else { lease * 0.6 };
+                let fx = equipment + materials;
                 let cost = paid * 4. + upkeep + lease + kwh * 0.10 + a.water_l * 0.001 + materials;
                 let quantity = if group(a) == 0 {
                     needs * p.care * 52. * factor / counts[0] / (a.paid_h + a.volunteer_h)
@@ -381,7 +500,12 @@ impl Catalogue {
                     voluntary,
                     machine,
                     routine,
-                    installed: r.installed[job],
+                    equipment,
+                    installed: if transit && !e.local_transit_equipment {
+                        0.
+                    } else {
+                        r.installed[job]
+                    },
                     kwh,
                     cost,
                     fx,
@@ -396,7 +520,7 @@ impl Catalogue {
                 let g = group(a);
                 u.ordered = if g == 0 {
                     u.quantity * fill(care_budget, care_bid)
-                } else if counts[g] == 0. || a.weight == 0. {
+                } else if counts[g] == 0. || a.weight == 0. || !eligible(a) {
                     0.
                 } else if u.cost > 0. {
                     left * (if g == 1 { p.green } else { 1. - p.green }) * a.weight
@@ -405,6 +529,14 @@ impl Catalogue {
                 } else {
                     52. * factor / self.lines.len() as f64
                 };
+                // Each commissioned route offers a finite timetable shared
+                // between services. Nobody can sell the same train path twice.
+                if let Some((i, places)) = a.route
+                    && u.ordered > 0.
+                {
+                    let km = r.route_km[i] * e.annual_trains_per_route * a.weight / rail_weight[i];
+                    u.ordered = u.ordered.min(km * places / 12e6);
+                }
                 energy += u.ordered * u.kwh;
                 water += u.ordered * a.water_l * 0.001;
                 volunteers += u.ordered * u.voluntary;
@@ -432,7 +564,7 @@ impl Catalogue {
                 out.imports_m += u.quantity * u.fx;
                 out.staff_h_m += u.quantity * u.paid;
                 out.tool_m +=
-                    u.installed * u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
+                    u.installed * u.quantity * (u.equipment + u.machine * p.equipment_cost);
             }
             let c = &mut out.care;
             c.adults_m = factor * 12.;
@@ -445,7 +577,7 @@ impl Catalogue {
                 out.water_mm3 += u.quantity * a.water_l / 1000.;
                 out.material_t += u.quantity * a.material_kg * 1000.;
                 out.volunteer_h += u.quantity * u.voluntary * 1e6;
-                out.tools_m += u.quantity * (u.lease * 0.6 + u.machine * p.equipment_cost);
+                out.tools_m += u.quantity * (u.equipment + u.machine * p.equipment_cost);
                 out.routine_h += u.quantity * u.routine * 1e6;
                 c.peak -= u.quantity * u.kwh;
                 c.water -= u.quantity * a.water_l * 0.001;
@@ -478,16 +610,16 @@ impl Catalogue {
                 u.extra_kwh = a.power_kwh + machine * 0.25;
                 let inputs = a.material_kg * 0.30 * e.imported_price + machine * p.equipment_cost;
                 u.extra_cost = u.upkeep + u.lease + u.extra_kwh * 0.10 + a.water_l * 0.001 + inputs;
-                u.extra_fx = u.lease * 0.6 + inputs;
+                u.extra_fx = u.equipment + inputs;
                 c.inputs += n * u.extra_cost;
                 c.fx += n * u.extra_fx;
                 c.staff += n * u.extra_staff;
                 c.energy += n * u.extra_kwh;
                 c.wet += n * a.water_l * 0.001;
                 c.material_t += n * a.material_kg * 1000.;
-                c.tools_m += n * (u.lease * 0.6 + machine * p.equipment_cost);
+                c.tools_m += n * (u.equipment + machine * p.equipment_cost);
                 c.routine_h += n * u.extra_routine * 1e6;
-                c.tools += u.installed * n * (u.lease * 0.6 + machine * p.equipment_cost);
+                c.tools += u.installed * n * (u.equipment + machine * p.equipment_cost);
             }
             break;
         }
@@ -536,9 +668,9 @@ impl Catalogue {
     ) {
         for (i, (a, u)) in self.lines.iter().zip(&offer.items).enumerate() {
             let n = u.quantity * paid.months;
-            let tool = u.lease * 0.6 + u.machine * self.rules.equipment_cost;
+            let tool = u.equipment + u.machine * self.rules.equipment_cost;
             let extra = u.extra_units * paid.extra;
-            let extra_tool = u.lease * 0.6 + u.extra_machine * self.rules.equipment_cost;
+            let extra_tool = u.equipment + u.extra_machine * self.rules.equipment_cost;
             let tools = n * tool + extra * extra_tool;
             let local = u.installed
                 * (u.quantity * tool * paid.local_months

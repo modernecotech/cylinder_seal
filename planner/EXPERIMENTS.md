@@ -4,15 +4,19 @@
 
 ## Questions to try
 
+**Can people travel without buying a car?** In [public transport](https://modernecotech.github.io/cylinder_seal/#public-transport), keep Iraqi bids enabled and set annual train-km per route-km to zero. Compare operating costs and capacity against the original timetable. Restore the baseline and change only the equipment sourcing. Check how much foreign currency goes into components even when vehicles are assembled in Iraq. [Read both comparisons](PROGRESS.md#public-transport-and-local-manufacturing).
+
+**When can families get more?** In [additional orders](https://modernecotech.github.io/cylinder_seal/#family-orders), enter 100,000 IQD per resident per month and then zero. Check the requested, fulfilled and unmet amounts from 2027 onward. Restore the demand estimate to compare with the original plan.
+
 **How much growth reaches people?** Use **Sharing the surplus** to test six allocations against the starting rule. Compare shared real IQD, total purchases, investment, funding and shortfalls. **International cooperation** separates commercial outreach from reciprocal public services. See the [national progress guide](PROGRESS.md) for the mechanics and results.
 
 **What helps families when water or credit is scarce?** Select **Food, education & national investment**. Cross two choices each for river inflows, the food budget weight, learning services, monthly digital IQD for optional purchases, border delays, equipment financing and investment in automation. The [seven-way experiment](experiments/connected.json) tests 128 combinations and the unchanged starting case. Each of the seven choices can be edited or removed.
 
-With the starting assumptions supplied here, all 128 combinations deliver the basic national order in every month. Shortfalls in wider provision range from 131 to 264 months out of 288. Check which services are missing before selecting a policy. The national basic test cannot establish local access.
+With the starting assumptions supplied here, all 128 combinations deliver the basic national order in every month. Shortfalls in wider provision range from 130 to 270 months out of 288. Check which services are missing before selecting a policy. The national basic test cannot establish local access.
 
 **Can a new industry reach customers?** Select **Build a creative industry**. The [creative experiment](experiments/creative.json) adds a digital design industry and an overseas museum licensing offer. Eight cases test the availability of opening mentors alongside separate decisions to provide public theatre and sell exhibition tickets to households. Open case 8 and look under **Propose a new product or service** for the three accounts. Compare case 6 with no opening mentors. Even with the same market opportunity, this new industry cannot deliver if nobody can train the specialists. The scenario assumes the opening mentors are available without drawing down another industry. There is no assumed marketing effect from local attendance.
 
-The licence represents one digital access pass sold overseas. At the proposed $60 price, case 8 requires about 13.14 million paid passes in 2050. The first sales appear in 2035. By 2050 the line reports $788.64 million of receipts and $704.74 million of net FX. Case 6 still incurs costs, with zero sales and a $17.70 million net FX outflow in 2050. These are consequences of a hypothetical $2 billion buyer pool and two different starting workforces. The public evidence register has no verified orders for these passes.
+The licence represents one digital access pass sold overseas. At the proposed $60 price, case 8 requires about 13.14 million paid passes in 2050. The first sales appear in 2035. By 2050 the line reports $788.27 million of receipts and $704.43 million of net FX. Case 6 still incurs costs, with zero sales and a $17.70 million net FX outflow in 2050. These are consequences of a hypothetical $2 billion buyer pool and two different starting workforces. The public evidence register has no verified orders for these passes.
 
 **Could lower construction costs and more local culture improve daily life?** Select **Homes, culture & travel**. Compare combinations of the cost of a serviced home, the weight of cultural activities in public procurement and the potential overseas visitor market. The [editable experiment](experiments/everyday.json) supplies eight combinations plus the starting case.
 
@@ -28,10 +32,10 @@ The following rows use the opening plan and vary only the fields shown. Figures 
 
 | Visitor buyer budget | Visitor priority | 2050 trips | Service exports | All non-crude receipts | Annual purchases per person | Wider gap months over 2027–2050 |
 |---|---:|---:|---:|---:|---:|---:|
-| 10% of opening assumption | 2% | 23.45m | $891.37bn | $1,536.01bn | $75,837 | 131 |
-| Opening assumption | 2% | 34.47m | $881.71bn | $1,515.62bn | $75,968 | 131 |
-| Twice opening assumption | 2% | 34.47m | $881.71bn | $1,515.62bn | $75,968 | 131 |
-| Opening assumption | 4% | 43.39m | $885.21bn | $1,503.94bn | $75,927 | 132 |
+| 10% of opening assumption | 2% | 23.48m | $891.16bn | $1,532.28bn | $79,438 | 130 |
+| Opening assumption | 2% | 30.68m | $879.16bn | $1,514.13bn | $79,629 | 130 |
+| Twice opening assumption | 2% | 30.68m | $879.16bn | $1,514.13bn | $79,629 | 130 |
+| Opening assumption | 4% | 39.79m | $883.77bn | $1,503.20bn | $79,942 | 130 |
 
 Doubling the hypothetical buyer pool alone leaves the trips unchanged. More investment priority increases trips in this case. It also redirects resources that could have funded other products. Service exports include other industries, and all non-crude receipts already include services. Check the visitor routes, product bids, new capacity, staffing gaps and net FX before interpreting sales. The test does not identify a preferred allocation or establish a forecast.
 

@@ -2,6 +2,8 @@
 
 [National plan](../README.md#family-income-from-iraqi-production) · [Annual results](data/iraq-family-income.csv) · [Group statements](data/iraq-family-wallets.csv) · [Equipment by category](data/iraq-family-tooling.csv) · [Monthly settlement](../national/SETTLEMENT.md)
 
+**Historical experiment.** This study's blanket restriction on additional orders ended when all back claims cleared in February 2044. The [current Rust planner](../planner/PROGRESS.md#additional-orders) tests demand from the first month and protects scarce supplies by product. The historical tables below preserve the original experiment.
+
 ## What the review found
 
 The national model now connects domestic purchases, investment, exports, foreign loans, payroll, household accounts, public services and production. It can show why a change that raises GDP leaves a family worse off. Its clearest remaining weakness is evidence about the amount and kind of output that suppliers can actually deliver.

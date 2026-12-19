@@ -1,3 +1,4 @@
+import {studyArchive} from './historical.mjs'
 // Test-only diagnostics. Never import a solved ledger into either Rust build.
 import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
@@ -45,7 +46,7 @@ export function trace(rows,fields,study){
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
     assert(process.argv[2],'Pass the archived national.json.gz as the argument')
     const load=async name=>JSON.parse(await readFile(new URL('../tests/reference/'+name,import.meta.url),'utf8'))
-    const study=JSON.parse(gunzipSync(await readFile(process.argv[2])))
+    const study=studyArchive(JSON.parse(gunzipSync(await readFile(process.argv[2]))))
     const tables=await load('tables.json')
     const columns=await load('columns.json')
     const outputs={}

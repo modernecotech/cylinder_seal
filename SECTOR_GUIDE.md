@@ -736,7 +736,7 @@ Learning and culture are public service hours per adult, using conventional cont
 | Food | Shared date storage, Village produce pickups, Date grading workshops, Shared fruit drying, Irrigation leak inspections, Shared cooking sessions, Grower order matching, Local seed exchanges | 11.83 | 2.97 |
 | Circular | Neighbourhood repair workshop, Accessible recycling rounds, Materials sorting practice, Reusable produce crates, Furniture refurbishment, Clothing exchanges, Salvaged tile matching, Market compost service | 12.11 | 2.76 |
 | Energy | Workshop energy review, Shared device charging, Electrical maintenance placements, Solar roof servicing, Motor maintenance rounds, Appliance meter library, Flexible load scheduling, Cold room power checks | 11.98 | 2.86 |
-| Mobility | Neighbourhood walking groups, Accessible trip assistance, Cycle skills sessions, Bicycle sharing, Footpath upkeep, Neighbourhood access maps, Shared minibus bookings | 10.37 | 2.59 |
+| Mobility | Neighbourhood walking groups, Accessible trip assistance, Cycle skills sessions, Bicycle sharing, Footpath upkeep, Neighbourhood access maps, Historical connection reservations | 10.37 | 2.59 |
 | Heritage | Family archive sessions, Accessible museum tours, Traditional masonry apprenticeships, Shared conservation storage, Historic house upkeep, Oral history circles, Multilingual site guides, Traditional craft fairs | 12.30 | 2.62 |
 | Digital | Assisted internet access, Offline learning collections, Small firm bookkeeping practice, Device lending service, Local software support, Community language resources, Reviewed form translation, Shared audio studios | 11.12 | 3.52 |
 | Civic | Public space stewardship, Travelling service desk, Meeting facilitation practice, Shared neighbourhood halls, Public lighting fault response, Neighbourhood budget forums, Service complaints follow-up, Community notice boards | 12.61 | 2.38 |
@@ -817,7 +817,7 @@ These are payments for the named services. Other public spending includes salari
 | Bicycle sharing | bicycle trip | 82,750,850 | 82,750,850 | 0 | 3.99 | 4.03 |
 | Footpath upkeep | metre of path maintained | 35,591,509 | 35,591,509 | 0 | 5.38 | 3.22 |
 | Neighbourhood access maps | destination checked | 90,758,062 | 90,758,062 | 0 | 7.82 | 31.06 |
-| Shared minibus bookings | booking completed | 152,907,631 | 152,907,631 | 0 | 4.55 | 2.46 |
+| Historical connection reservations | booking completed | 152,907,631 | 152,907,631 | 0 | 4.55 | 2.46 |
 | Family archive sessions | record catalogued | 57,452,062 | 57,452,062 | 0 | 7.49 | 12.58 |
 | Accessible museum tours | visitor attendance | 69,913,042 | 69,913,042 | 0 | 8.76 | 7.92 |
 | Traditional masonry apprenticeships | trainee hour | 24,597,772 | 24,597,772 | 0 | 9.51 | 3.04 |

@@ -13,7 +13,9 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**[See how national growth reaches people](https://modernecotech.github.io/cylinder_seal/#national-growth).** In the opening simulation, 9 of 12 indicators improve from 2027 to 2050. The real monthly basic order per person falls from 207,159 to 200,022 IQD. A variable dividend raises the combined monthly amount to 2,099,994 IQD in 2050. [Change how much surplus reaches residents](https://modernecotech.github.io/cylinder_seal/#resident-gains) and check the effects on household purchases, investment and shortfalls.
+**[See how national growth reaches people](https://modernecotech.github.io/cylinder_seal/#national-growth).** In the opening simulation, three of six national measures improve from 2027 to 2050. Housing shortages fall, more months meet the wider provision test and the real dividend grows. The monthly basic order per person falls from 207,159 to 200,000 IQD at opening prices. The dividend takes their combined value to 2,222,368 IQD in 2050. Extra activity earns no credit in this count. [Change how much surplus reaches residents](https://modernecotech.github.io/cylinder_seal/#resident-gains) and check the effects on household purchases, investment and shortfalls.
+
+**[Can people get around without a car?](https://modernecotech.github.io/cylinder_seal/#public-transport)** Build modern Iraqi railways with [OpenSourceRail](https://github.com/modernecotech/OpenSourceRail), electric connecting services, integrated fares and accessible stations. In the 2050 simulation, inviting Iraqi fleet suppliers reduces annual public transport operating imports from **$344m to $106m** at similar capacity. Actual access, travel time saved and private vehicles displaced remain unknown. [See the comparison and its costs](planner/PROGRESS.md#public-transport-and-local-manufacturing).
 
 **[International relations](https://modernecotech.github.io/cylinder_seal/#international).** Compare proposed programmes with neighbours and partners further afield. Try joint river monitoring, language exchange or technical mentoring. Follow each side’s contribution separately from commercial costs and repeat sales. [Read the measures and matched experiments](planner/PROGRESS.md).
 
@@ -63,6 +65,8 @@ The everyday-life figures below retain the earlier baseline for comparison. They
 
 <!-- end housing-cement -->
 
+An unknown result calls for a direct access check. Paying for an activity cannot establish that everyone who needed it had a usable option.
+
 <!-- begin everyday -->
 
 **Start with the household.** In January 2027 the model settles the basic order without wages but starts **2.30 million homes short**. Giving repairs and housing first call on funded building work closes the shortage in December 2035 instead of December 2038. That raises the months with the basic order, housing, water and essential electricity together from **145 to 181 out of 288**.
@@ -70,15 +74,15 @@ The everyday-life figures below retain the earlier baseline for comparison. They
 | Everyday need | What Iraq can currently model | 2027 | 2035 | 2050 |
 | --- | ---: | ---: | ---: | ---: |
 | Housing | Adequate homes per 100 households, December | 69.65 | 82.31 | 100.00 |
-| Transport | Shared minibus bookings, millions | 89.91 | 136.54 | 204.58 |
+| Transport | Residents who can reach essentials within 30 minutes, % | Unknown | Unknown | Unknown |
 | Food | Protected food deliveries, 2024 USD per resident | 545.07 | 424.41 | 242.89 |
 | Medicine | Residents able to fill needed prescriptions, % | Unknown | Unknown | Unknown |
-| Education | Tutoring delivered, million learner hours | 30.59 | 41.43 | 57.66 |
+| Education | Learners with access to suitable education, % | Unknown | Unknown | Unknown |
 | Clothing | Protected clothing and footwear, 2024 USD per resident | 96.19 | 92.26 | 93.42 |
 | Energy | Months with essential electricity supplied | 12.00 | 12.00 | 12.00 |
-| Electronics | Device lending, million device weeks | 25.69 | 35.64 | 48.00 |
-| Entertainment | Open-air cinema attendances, millions | 62.83 | 84.46 | 115.15 |
-| Furniture | Chairs refurbished, millions | 12.11 | 16.63 | 22.88 |
+| Electronics | Residents with a working device and connectivity, % | Unknown | Unknown | Unknown |
+| Entertainment | Residents able to choose affordable recreation, % | Unknown | Unknown | Unknown |
+| Furniture | Households equipped with usable essential furnishings, % | Unknown | Unknown | Unknown |
 
 These national figures track supply. One person can book many journeys and another can have no usable route. The combined household health and learning account cannot establish who obtained medicine. See the [access tests and opening priorities](national/EVERYDAY.md).
 
@@ -717,7 +721,12 @@ The hour columns are annual averages per adult. Learning and culture count equiv
 
 ### Family income from Iraqi production
 
-A household can place an order even if nobody has a paid job. Ordinary purchases and contracted services already use part of Iraqi production. The issuer pays for the basic basket against matching deliveries. After remaining investment, public work and supplier commitments clear, it checks the same ten categories again. It settles prior unpaid claims with their original recipients first. Only then can additional orders receive an equal amount per resident. A shortfall on those voluntary orders creates no debt.
+The [current planner](https://modernecotech.github.io/cylinder_seal/#family-orders) accepts additional requests from January 2027. Each category keeps its protected supply. Existing purchases, investment and other commitments use shared capacity once. A shortage in food cannot automatically block a separate clothing order. Only an eligible domestic delivery creates IQD. Unfilled demand can redirect tooling.
+
+The opening plan has no spare capacity for additional orders in 2027–29. January 2030 is the first delivery. The 2030 monthly average is **344 real IQD per person**. Deliveries fall to zero again in 2034–37. The [request and delivery accounts](planner/PROGRESS.md#additional-orders) distinguish demand, supply and actual purchasing power.
+
+<details>
+<summary>Historical comparison with the former national backlog rule</summary>
 
 **In the earlier family income experiment the basic basket falls short every month in 2027–31.** [Basket first](docs/iraq-calibration.md) subsequently changed the order of payment. In the earlier experiment, current orders clear in full from 2032. Unpaid claims from earlier years reach **311 trillion IQD** and clear in February 2044. No late payment changes the earlier record of hardship. At the 2050 national average, four residents receive **6.43 million IQD a month** for current and additional deliveries, equivalent to **4.95 million IQD at opening prices**. Only the basic component counts toward the living-cost guarantee.
 
@@ -750,6 +759,8 @@ The first two IQD columns are monthly per resident at the retail quote. Real IQD
 **What could go wrong.** Households request extra deliveries equal to the previous year’s growth in ordinary Iraqi purchases per resident relative to 2027. Real demand is unknown. When only a quarter of spare capacity is ready, the model still owes families **383 trillion IQD** in 2050 and pays no optional credit. Without additional supplier returns to the issuer, outstanding digital IQD rises from **533 trillion to 3,510 trillion**. The simulation cannot establish price stability.
 
 [Settlement rules and review](docs/iraq-family-income.md) · [32 scenarios by year](docs/data/iraq-family-income.csv) · [Annual equipment by household category](docs/data/iraq-family-tooling.csv) · [Monthly group statements](docs/data/iraq-family-wallets.csv) · [Reproduce the comparison](scripts/family_income.py)
+
+</details>
 
 [Back to the guide](#reading-guide)
 

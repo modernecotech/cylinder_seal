@@ -65,6 +65,7 @@ function setupExperiments(){
                 serviced_home_usd:'Cost of a serviced home · USD',finishing_usd:'Cost of finishing a home · USD',
                 housing_priority:'Housing priority share',inherited_unfinished_m:'Homes to finish · million',
                 choice_iqd:'Monthly choice allowance · IQD',resident_orders_fraction:'Additional family orders · factor',
+                additional_request_iqd:'Direct monthly request per resident · IQD',
                 public_service_scale:'Public service orders · factor',basic_monthly_usd:'Monthly basic budget · USD'},
             'Education, health & work':{
                 specialist_places:'Specialist places per campus',specialist_completion:'Course completion share',
@@ -77,6 +78,8 @@ function setupExperiments(){
                 experience_share:'Experience investment share',visitor_priority:'Visitor investment priority share',
                 related_product_priority:'Related product priority share',all_ventures:'Include all linked ventures'},
             'Power, transport & logistics':{
+                local_transit_equipment:'Invite Iraqi rolling stock and bus equipment bids',
+                annual_trains_per_route:'Annual train-km per route-km',
                 usd_per_kw:'Station construction cost · USD per kW',flexible_power:'Flexible power share',
                 annual_maintenance:'Annual maintenance share',cooling_demand:'Cooling demand · factor',
                 border_hours:'Time at border · hours',freight_on_time:'On-time freight share'},

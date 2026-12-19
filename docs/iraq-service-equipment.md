@@ -38,7 +38,7 @@ The table shows the 12 routines tested with specialist support in 2050. The rema
 | Grower order matching | Order matching and routing tools | 0.197 | 22.72 | 6.96 |
 | Accessible recycling rounds | Collection routing equipment | 0.048 | 14.00 | 4.89 |
 | Workshop energy review | Meter readers and diagnostic tools | 0.113 | 16.30 | 4.94 |
-| Shared minibus bookings | Trip scheduling tools | 0.101 | 23.66 | 7.12 |
+| Historical connection reservations | Trip scheduling tools | 0.101 | 23.66 | 7.12 |
 | Family archive sessions | Archive scanners and indexing tools | 0.208 | 17.60 | 5.48 |
 | Reviewed form translation | Translation and review tools | 0.122 | 22.80 | 6.85 |
 | Community notice boards | Multilingual publishing tools | 0.249 | 12.65 | 4.70 |

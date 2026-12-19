@@ -22,14 +22,16 @@ The following results hold the opening plan’s policy settings fixed. Each row 
 
 | Plan 991487 sensitivity | Residents | Household purchases | Per resident | Non-crude receipts | Homes missing | Wider gaps |
 |---|---:|---:|---:|---:|---:|---:|
-| Lower population | 64.74m | $6,148bn | $94,972 | $1,711.46bn | 0 | 0 months |
-| Central population | 71.93m | $5,464bn | $75,968 | $1,515.62bn | 0 | 0 months |
-| Higher population | 79.12m | $3,107bn | $39,265 | $956.16bn | 0 | 0 months |
-| Named power projects required | 71.93m | $187bn | $2,604 | $1.53bn | 5,838,746 | 12 months |
+| Lower population | 64.74m | $6,340bn | $97,932 | $1,699.16bn | 0 | 0 months |
+| Central population | 71.93m | $5,728bn | $79,629 | $1,514.13bn | 0 | 0 months |
+| Higher population | 79.12m | $3,211bn | $40,587 | $953.78bn | 0 | 0 months |
+| Named power projects required | 71.93m | $207bn | $2,875 | $1.39bn | 6,738,169 | 12 months |
 
-The central path assumes 158.33 GW of operating capacity at new stations by 2050. The power test shows the exposure of these results to construction assumptions. A zero in the evidence register describes the supplied records. It says nothing about how many plants or customers exist in Iraq. Read the [assumptions and limitations](EVIDENCE.md) before interpreting any path.
+The central path assumes 158.68 GW of operating capacity at new stations by 2050. The power test shows the exposure of these results to construction assumptions. A zero in the evidence register describes the supplied records. It says nothing about how many plants or customers exist in Iraq. Read the [assumptions and limitations](EVIDENCE.md) before interpreting any path.
 
 ## National comparison
+
+**Historical replication.** The tables from here to [Run the local checks](#run-the-local-checks) reproduce the independent study. To follow them, set `replicate_study` to `true` and `transit` to `[]` under `economy` in **All national inputs and service assumptions**. This restores the earlier order timing and service catalogue. Plan numbers identify policy switches and can be used with either set of inputs. The [current results](PROGRESS.md) use direct monthly matching and commissioned rail services. The million-case search uses the current inputs by default.
 
 Plan **991487** uses the shared terminal, local supplier support, locally managed technology, visitor expansion and the higher mature dividend share. Compare these whole-country results before interpreting the million-case search. The last row covers 2027–2050. All other rows refer to 2050. Money is in constant 2024 US dollars except where IQD is specified.
 
@@ -49,7 +51,7 @@ The national check compares twelve measures in every year of all 32 configuratio
 
 ### How does local operation change the need for paid work?
 
-In the [browser planner](https://modernecotech.github.io/cylinder_seal/), start with **Restore baseline**. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
+In the [browser planner](https://modernecotech.github.io/cylinder_seal/), select **Restore baseline** and apply the two historical settings above. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
 
 | 2050 scenario | Private workload staffed | Paid FTE | Household purchases | Non-crude receipts | Care needs served | Months with wider gaps in 2050 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -373,7 +375,7 @@ target/release/cylinder-plan --grid target/settings.json replay 991487 target/ch
 
 The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the published search, 154 frontier policies share 154 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the published search, 144 frontier policies share 144 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 

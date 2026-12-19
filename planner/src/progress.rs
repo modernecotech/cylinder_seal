@@ -5,6 +5,71 @@ use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+/// Independent annual area register. Count each resident once within each
+/// outcome. Boardings, bookings and passenger-km cannot populate this table.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Access {
+    pub area: String,
+    pub year: u32,
+    pub source: String,
+    pub residents: u32,
+    pub frequent_stop: u32,
+    pub essentials_30_min: u32,
+    pub affordable_accessible: u32,
+    pub scheduled: u32,
+    pub on_time: u32,
+}
+pub fn validate_access(rows: &[Access], areas: &[crate::places::Area]) -> Result<()> {
+    let mut seen = BTreeSet::new();
+    for r in rows {
+        ensure!(
+            (2027..=2050).contains(&r.year)
+                && !r.source.trim().is_empty()
+                && areas.iter().any(|a| a.id == r.area)
+                && seen.insert((r.year, &r.area))
+                && r.residents > 0
+                && r.on_time <= r.scheduled
+                && [
+                    r.frequent_stop,
+                    r.essentials_30_min,
+                    r.affordable_accessible
+                ]
+                .iter()
+                .all(|&n| n <= r.residents)
+                && (r.scheduled > 0
+                    || (r.frequent_stop == 0
+                        && r.essentials_30_min == 0
+                        && r.affordable_accessible == 0)),
+            "invalid or duplicate transit access record for {} in {}",
+            r.area,
+            r.year
+        );
+    }
+    Ok(())
+}
+
+impl Progress {
+    fn access(&mut self, rows: &[Access], areas: usize) {
+        let reports = rows.iter().filter(|a| a.year == self.year);
+        self.transit_areas = reports.clone().count();
+        if self.transit_areas != areas || areas == 0 {
+            return;
+        }
+        let total =
+            |field: fn(&Access) -> u32| reports.clone().map(|a| field(a) as f64).sum::<f64>();
+        let n = total(|a| a.residents);
+        self.transit_people = Some(n);
+        self.frequent_pct = Some(100. * total(|a| a.frequent_stop) / n);
+        self.essentials_30_pct = Some(100. * total(|a| a.essentials_30_min) / n);
+        self.accessible_pct = Some(100. * total(|a| a.affordable_accessible) / n);
+        let scheduled = total(|a| a.scheduled);
+        if scheduled > 0. {
+            self.on_time_pct = Some(100. * total(|a| a.on_time) / scheduled);
+        }
+    }
+}
+
 /// Each side supplies one unit of the same joint service. The Iraqi part
 /// comes out of actual deliveries. The other side is an explicit assumption.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -149,6 +214,18 @@ pub struct Progress {
     pub real_common_iqd: f64,
     pub real_service_iqd: f64,
     pub real_extra_iqd: f64,
+    pub real_request_iqd: f64,
+    pub real_unfilled_iqd: f64,
+    pub transit_km: f64,
+    pub transit_local_iqd_m: f64,
+    pub transit_fx_m: f64,
+    pub transit_power_gwh: f64,
+    pub transit_areas: usize,
+    pub transit_people: Option<f64>,
+    pub frequent_pct: Option<f64>,
+    pub essentials_30_pct: Option<f64>,
+    pub accessible_pct: Option<f64>,
+    pub on_time_pct: Option<f64>,
     pub output_per_person: f64,
     pub dividend_rate: f64,
     pub surplus_m: f64,
@@ -163,7 +240,7 @@ pub struct Indicator {
     pub measure: &'static str,
     pub unit: &'static str,
     pub decimals: i32,
-    pub higher_is_better: bool,
+    pub higher_is_better: Option<bool>,
     pub value: f64,
     pub opening: f64,
     pub direction: i32,
@@ -202,7 +279,29 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
             .map(|p| p.dividend_iqd / p.national_price)
             .sum::<f64>()
             / 12.;
+        let transit = book
+            .public_services
+            .iter()
+            .filter(|s| s.year == year && s.family == "public_transport");
+        let per_resident = |m: &crate::engine::Month, nominal_m: f64| {
+            nominal_m * e.iqd_per_usd / y.residents_m / m.retail_price / 12.
+        };
         let mut row = Progress {
+            real_request_iqd: months
+                .iter()
+                .map(|m| per_resident(m, m.family_orders_m))
+                .sum(),
+            real_unfilled_iqd: months
+                .iter()
+                .map(|m| per_resident(m, (m.family_orders_m - m.family_issue_m).max(0.)))
+                .sum(),
+            transit_km: transit.clone().map(|s| s.delivered).sum::<f64>() / (y.residents_m * 1e6),
+            transit_local_iqd_m: transit
+                .clone()
+                .map(|s| (s.cost_m - s.imports_m) * e.iqd_per_usd)
+                .sum(),
+            transit_fx_m: transit.clone().map(|s| s.imports_m).sum(),
+            transit_power_gwh: transit.map(|s| s.power_gwh).sum(),
             year,
             real_basic_iqd,
             real_dividend_iqd,
@@ -222,23 +321,33 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
             joint_partners,
             ..Default::default()
         };
+        ensure!(
+            (row.real_request_iqd - row.real_extra_iqd - row.real_unfilled_iqd).abs()
+                <= 1e-6 + 1e-12 * row.real_request_iqd,
+            "unbalanced family demand {year}"
+        );
+        row.access(&e.transit_access, book.regions.len() / book.months.len());
         // Compare at the displayed precision. Zero to a positive value is a
         // gain even when a percentage change would have no denominator.
         let mut record =
-            |measure, unit, decimals, higher_is_better: bool, value: f64| -> Result<()> {
+            |measure, unit, decimals, higher_is_better: Option<bool>, value: f64| -> Result<()> {
                 ensure!(value.is_finite(), "invalid progress measure {measure}");
                 let opening = *initial.entry(measure).or_insert(value);
                 let scale = 10_f64.powi(decimals);
                 let delta = (value * scale).round() - (opening * scale).round();
-                let signed = if higher_is_better { delta } else { -delta };
+                let signed = if higher_is_better == Some(false) {
+                    -delta
+                } else {
+                    delta
+                };
                 let direction = if signed > 0. {
-                    row.improved += 1;
+                    row.improved += u32::from(higher_is_better.is_some());
                     1
                 } else if signed < 0. {
-                    row.declined += 1;
+                    row.declined += u32::from(higher_is_better.is_some());
                     -1
                 } else {
-                    row.unchanged += 1;
+                    row.unchanged += u32::from(higher_is_better.is_some());
                     0
                 };
                 report.outcomes.push(Indicator {
@@ -261,75 +370,91 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
                 .context("missing progress service")?;
             Ok(s.delivered / y.residents_m / 1000.)
         };
-        record("Basic order", "real IQD / month", 0, true, real_basic_iqd)?;
+        record(
+            "Basic order",
+            "real IQD / month",
+            0,
+            Some(true),
+            real_basic_iqd,
+        )?;
         record(
             "Common dividend",
             "real IQD / month",
             0,
-            true,
+            Some(true),
             real_dividend_iqd,
         )?;
         record(
             "Wider provision met",
             "months",
             0,
-            true,
+            Some(true),
             12. - y.provision_gaps as f64,
         )?;
         record(
             "Homes missing",
             "per 1,000 residents",
             2,
-            false,
+            Some(false),
             y.housing_gap / y.residents_m / 1000.,
         )?;
         record(
             "Health service funding",
             "% of resident years",
             2,
-            true,
+            None,
             services.health_m * 100. / y.residents_m,
         )?;
         record(
             "Completed learning",
             "per 1,000 residents",
             2,
-            true,
+            None,
             services.completed_m * 1000. / y.residents_m,
         )?;
         record(
-            "Shared minibus bookings",
-            "per 1,000 residents",
-            2,
-            true,
-            delivered("mobility_dispatch")?,
+            "Public transport capacity",
+            "place-km / resident",
+            1,
+            None,
+            row.transit_km,
         )?;
+        // Service units differ. Average the fraction filled for each
+        // contracted line, never add a concert seat to an archive hour.
+        let arts = book.public_services.iter().filter(|s| {
+            s.year == year && matches!(s.family.as_str(), "culture" | "heritage") && s.ordered > 0.
+        });
+        let count = arts.clone().count();
         record(
-            "Music attendance",
-            "per 1,000 residents",
+            "Arts and heritage contracts",
+            "% filled across activities",
             2,
-            true,
-            delivered("culture_music")?,
+            None,
+            if count > 0 {
+                arts.map(|s| s.delivered / s.ordered).sum::<f64>() * 100. / count as f64
+            } else {
+                0.
+            },
         )?;
         record(
             "Marsh restoration",
             "m² per 1,000 residents",
             2,
-            true,
+            None,
             delivered("ecology_reeds")?,
         )?;
         record(
             "Ecological water deficit",
             "million m³",
             2,
-            false,
+            Some(false),
             months.iter().map(|m| m.eco_gap_mm3).sum(),
         )?;
         record(
             "Essential power and water met",
             "months",
             0,
-            true,
+            Some(true),
             months
                 .iter()
                 .filter(|m| m.essential_short_gwh <= 1e-6 && m.water_short_mm3 <= 1e-6)
@@ -339,7 +464,7 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
             "Partners with repeat sales",
             "commercial programmes",
             0,
-            true,
+            None,
             repeat_partners as f64,
         )?;
         if !e.cooperation.is_empty() {
@@ -347,7 +472,7 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
                 "Partners sharing services",
                 "joint programmes",
                 0,
-                true,
+                None,
                 joint_partners as f64,
             )?;
         }

@@ -145,7 +145,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2027,Public services,Services · mobility,Bicycle sharing,32.41146,30.031508,9.3103,9.3103,0,9.3103,0,0,Service contract,Delivered,34987974.182323,bicycle trip,,,mobility_bikes
 2027,Public services,Services · mobility,Footpath upkeep,32.41146,26.982558,11.655646,11.655646,0,11.655646,0,0,Service contract,Delivered,15811922.653844,metre of path maintained,,,mobility_paths
 2027,Public services,Services · mobility,Neighbourhood access maps,32.41146,33.650454,6.526495,6.526495,0,6.526495,0,0,Service contract,Delivered,38504395.271261,destination checked,,,mobility_maps
-2027,Public services,Services · mobility,Shared minibus bookings,32.41146,33.568173,6.589788,6.589788,0,6.589788,0,0,Service contract,Delivered,55563137.459062,booking completed,,,mobility_dispatch
+2027,Public services,Services · mobility,Historical connection reservations,32.41146,33.568173,6.589788,6.589788,0,6.589788,0,0,Service contract,Delivered,55563137.459062,booking completed,,,mobility_dispatch
 2027,Public services,Services · heritage,Family archive sessions,32.41146,34.583701,5.808613,5.808613,0,5.808613,0,0,Service contract,Delivered,23077524.289433,record catalogued,,,heritage_archive
 2027,Public services,Services · heritage,Accessible museum tours,32.41146,36.107861,4.636182,4.636182,0,4.636182,0,0,Service contract,Delivered,30301845.294157,visitor attendance,,,heritage_tours
 2027,Public services,Services · heritage,Traditional masonry apprenticeships,32.41146,34.158466,6.135717,6.135717,0,6.135717,0,0,Service contract,Delivered,10937106.795999,trainee hour,,,heritage_masonry
@@ -341,7 +341,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2028,Public services,Services · mobility,Bicycle sharing,32.626802,28.83133,10.448856,10.448856,0,10.448856,0,0,Service contract,Delivered,36795551.318145,bicycle trip,,,mobility_bikes
 2028,Public services,Services · mobility,Footpath upkeep,32.626802,26.580618,12.180172,12.180172,0,12.180172,0,0,Service contract,Delivered,16186160.672959,metre of path maintained,,,mobility_paths
 2028,Public services,Services · mobility,Neighbourhood access maps,32.626802,31.687155,8.252067,8.252067,0,8.252067,0,0,Service contract,Delivered,41825235.634385,destination checked,,,mobility_maps
-2028,Public services,Services · mobility,Shared minibus bookings,32.626802,30.3308,9.295417,9.295417,0,9.295417,0,0,Service contract,Delivered,62910015.245153,booking completed,,,mobility_dispatch
+2028,Public services,Services · mobility,Historical connection reservations,32.626802,30.3308,9.295417,9.295417,0,9.295417,0,0,Service contract,Delivered,62910015.245153,booking completed,,,mobility_dispatch
 2028,Public services,Services · heritage,Family archive sessions,32.626802,32.576131,7.568239,7.568239,0,7.568239,0,0,Service contract,Delivered,25176347.445425,record catalogued,,,heritage_archive
 2028,Public services,Services · heritage,Accessible museum tours,32.626802,35.431128,5.372088,5.372088,0,5.372088,0,0,Service contract,Delivered,31613519.918783,visitor attendance,,,heritage_tours
 2028,Public services,Services · heritage,Traditional masonry apprenticeships,32.626802,33.945068,6.515211,6.515211,0,6.515211,0,0,Service contract,Delivered,11188381.647595,trainee hour,,,heritage_masonry
@@ -540,7 +540,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2029,Public services,Services · mobility,Bicycle sharing,32.786328,27.926922,11.30408,11.30408,0,11.30408,0,0,Service contract,Delivered,38151840.576962,bicycle trip,,,mobility_bikes
 2029,Public services,Services · mobility,Footpath upkeep,32.786328,26.296254,12.55844,12.55844,0,12.55844,0,0,Service contract,Delivered,16457193.929468,metre of path maintained,,,mobility_paths
 2029,Public services,Services · mobility,Neighbourhood access maps,32.786328,30.112842,9.622603,9.622603,0,9.622603,0,0,Service contract,Delivered,44453362.494842,destination checked,,,mobility_maps
-2029,Public services,Services · mobility,Shared minibus bookings,32.786328,27.528732,11.61038,11.61038,0,11.61038,0,0,Service contract,Delivered,69166870.073517,booking completed,,,mobility_dispatch
+2029,Public services,Services · mobility,Historical connection reservations,32.786328,27.528732,11.61038,11.61038,0,11.61038,0,0,Service contract,Delivered,69166870.073517,booking completed,,,mobility_dispatch
 2029,Public services,Services · heritage,Family archive sessions,32.786328,30.952528,8.97669,8.97669,0,8.97669,0,0,Service contract,Delivered,26849759.973026,record catalogued,,,heritage_archive
 2029,Public services,Services · heritage,Accessible museum tours,32.786328,34.929224,5.917694,5.917694,0,5.917694,0,0,Service contract,Delivered,32585913.299195,visitor attendance,,,heritage_tours
 2029,Public services,Services · heritage,Traditional masonry apprenticeships,32.786328,33.797493,6.788256,6.788256,0,6.788256,0,0,Service contract,Delivered,11370263.342783,trainee hour,,,heritage_masonry
@@ -736,7 +736,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2030,Public services,Services · mobility,Bicycle sharing,33.734326,28.749237,11.619528,11.619528,0,11.619528,0,0,Service contract,Delivered,39238298.151619,bicycle trip,,,mobility_bikes
 2030,Public services,Services · mobility,Footpath upkeep,33.734326,27.062359,12.917127,12.917127,0,12.917127,0,0,Service contract,Delivered,16930375.516821,metre of path maintained,,,mobility_paths
 2030,Public services,Services · mobility,Neighbourhood access maps,33.734326,31.008666,9.881506,9.881506,0,9.881506,0,0,Service contract,Delivered,45703489.534084,destination checked,,,mobility_maps
-2030,Public services,Services · mobility,Shared minibus bookings,33.734326,28.369037,11.91199,11.91199,0,11.91199,0,0,Service contract,Delivered,71077408.847819,booking completed,,,mobility_dispatch
+2030,Public services,Services · mobility,Historical connection reservations,33.734326,28.369037,11.91199,11.91199,0,11.91199,0,0,Service contract,Delivered,71077408.847819,booking completed,,,mobility_dispatch
 2030,Public services,Services · heritage,Family archive sessions,33.734326,31.873498,9.216251,9.216251,0,9.216251,0,0,Service contract,Delivered,27603502.6491,record catalogued,,,heritage_archive
 2030,Public services,Services · heritage,Accessible museum tours,33.734326,35.948701,6.081479,6.081479,0,6.081479,0,0,Service contract,Delivered,33516587.056308,visitor attendance,,,heritage_tours
 2030,Public services,Services · heritage,Traditional masonry apprenticeships,33.734326,34.779088,6.981182,6.981182,0,6.981182,0,0,Service contract,Delivered,11697260.123839,trainee hour,,,heritage_masonry
@@ -942,7 +942,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2031,Public services,Services · mobility,Bicycle sharing,34.647182,29.514363,11.943826,11.943826,0,11.943826,0,0,Service contract,Delivered,40314533.344999,bicycle trip,,,mobility_bikes
 2031,Public services,Services · mobility,Footpath upkeep,34.647182,27.789681,13.270504,13.270504,0,13.270504,0,0,Service contract,Delivered,17390824.63789,metre of path maintained,,,mobility_paths
 2031,Public services,Services · mobility,Neighbourhood access maps,34.647182,31.826014,10.165633,10.165633,0,10.165633,0,0,Service contract,Delivered,46970717.895068,destination checked,,,mobility_maps
-2031,Public services,Services · mobility,Shared minibus bookings,34.647182,29.09834,12.263844,12.263844,0,12.263844,0,0,Service contract,Delivered,73078140.678932,booking completed,,,mobility_dispatch
+2031,Public services,Services · mobility,Historical connection reservations,34.647182,29.09834,12.263844,12.263844,0,12.263844,0,0,Service contract,Delivered,73078140.678932,booking completed,,,mobility_dispatch
 2031,Public services,Services · heritage,Family archive sessions,34.647182,32.713498,9.482953,9.482953,0,9.482953,0,0,Service contract,Delivered,28370023.43113,record catalogued,,,heritage_archive
 2031,Public services,Services · heritage,Accessible museum tours,34.647182,36.913239,6.252383,6.252383,0,6.252383,0,0,Service contract,Delivered,34433532.158223,visitor attendance,,,heritage_tours
 2031,Public services,Services · heritage,Traditional masonry apprenticeships,34.647182,35.716441,7.172996,7.172996,0,7.172996,0,0,Service contract,Delivered,12015320.380166,trainee hour,,,heritage_masonry
@@ -1136,7 +1136,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2032,Public services,Services · mobility,Bicycle sharing,35.553372,30.28385,12.258103,12.258103,0,12.258103,0,0,Service contract,Delivered,41371714.253509,bicycle trip,,,mobility_bikes
 2032,Public services,Services · mobility,Footpath upkeep,35.553372,28.51556,13.618325,13.618325,0,13.618325,0,0,Service contract,Delivered,17846119.987083,metre of path maintained,,,mobility_paths
 2032,Public services,Services · mobility,Neighbourhood access maps,35.553372,32.654254,10.434715,10.434715,0,10.434715,0,0,Service contract,Delivered,48205061.221996,destination checked,,,mobility_maps
-2032,Public services,Services · mobility,Shared minibus bookings,35.553372,29.852055,12.590253,12.590253,0,12.590253,0,0,Service contract,Delivered,75004297.072343,booking completed,,,mobility_dispatch
+2032,Public services,Services · mobility,Historical connection reservations,35.553372,29.852055,12.590253,12.590253,0,12.590253,0,0,Service contract,Delivered,75004297.072343,booking completed,,,mobility_dispatch
 2032,Public services,Services · heritage,Family archive sessions,35.553372,33.564807,9.73429,9.73429,0,9.73429,0,0,Service contract,Delivered,29115780.014297,record catalogued,,,heritage_archive
 2032,Public services,Services · heritage,Accessible museum tours,35.553372,37.877121,6.417125,6.417125,0,6.417125,0,0,Service contract,Delivered,35336043.381298,visitor attendance,,,heritage_tours
 2032,Public services,Services · heritage,Traditional masonry apprenticeships,35.553372,36.649876,7.36116,7.36116,0,7.36116,0,0,Service contract,Delivered,12329871.348038,trainee hour,,,heritage_masonry
@@ -1329,7 +1329,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2033,Public services,Services · mobility,Bicycle sharing,36.447147,31.045155,12.566259,12.566259,0,12.566259,0,0,Service contract,Delivered,42411757.041592,bicycle trip,,,mobility_bikes
 2033,Public services,Services · mobility,Footpath upkeep,36.447147,29.232413,13.960676,13.960676,0,13.960676,0,0,Service contract,Delivered,18294753.279726,metre of path maintained,,,mobility_paths
 2033,Public services,Services · mobility,Neighbourhood access maps,36.447147,33.475149,10.697033,10.697033,0,10.697033,0,0,Service contract,Delivered,49416887.397866,destination checked,,,mobility_maps
-2033,Public services,Services · mobility,Shared minibus bookings,36.447147,30.602505,12.906759,12.906759,0,12.906759,0,0,Service contract,Delivered,76889828.761152,booking completed,,,mobility_dispatch
+2033,Public services,Services · mobility,Historical connection reservations,36.447147,30.602505,12.906759,12.906759,0,12.906759,0,0,Service contract,Delivered,76889828.761152,booking completed,,,mobility_dispatch
 2033,Public services,Services · heritage,Family archive sessions,36.447147,34.408592,9.979,9.979,0,9.979,0,0,Service contract,Delivered,29847721.089731,record catalogued,,,heritage_archive
 2033,Public services,Services · heritage,Accessible museum tours,36.447147,38.829313,6.578445,6.578445,0,6.578445,0,0,Service contract,Delivered,36224355.546777,visitor attendance,,,heritage_tours
 2033,Public services,Services · heritage,Traditional masonry apprenticeships,36.447147,37.571216,7.546212,7.546212,0,7.546212,0,0,Service contract,Delivered,12639831.764349,trainee hour,,,heritage_masonry
@@ -1520,7 +1520,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2034,Public services,Services · mobility,Bicycle sharing,37.326721,31.794364,12.869519,12.869519,0,12.869519,0,0,Service contract,Delivered,43435274.042554,bicycle trip,,,mobility_bikes
 2034,Public services,Services · mobility,Footpath upkeep,37.326721,29.937874,14.297587,14.297587,0,14.297587,0,0,Service contract,Delivered,18736258.001915,metre of path maintained,,,mobility_paths
 2034,Public services,Services · mobility,Neighbourhood access maps,37.326721,34.283,10.955183,10.955183,0,10.955183,0,0,Service contract,Delivered,50609458.229976,destination checked,,,mobility_maps
-2034,Public services,Services · mobility,Shared minibus bookings,37.326721,31.341031,13.218236,13.218236,0,13.218236,0,0,Service contract,Delivered,78745400.244807,booking completed,,,mobility_dispatch
+2034,Public services,Services · mobility,Historical connection reservations,37.326721,31.341031,13.218236,13.218236,0,13.218236,0,0,Service contract,Delivered,78745400.244807,booking completed,,,mobility_dispatch
 2034,Public services,Services · heritage,Family archive sessions,37.326721,35.23897,10.219822,10.219822,0,10.219822,0,0,Service contract,Delivered,30568031.968277,record catalogued,,,heritage_archive
 2034,Public services,Services · heritage,Accessible museum tours,37.326721,39.766375,6.737202,6.737202,0,6.737202,0,0,Service contract,Delivered,37098552.852837,visitor attendance,,,heritage_tours
 2034,Public services,Services · heritage,Traditional masonry apprenticeships,37.326721,38.477917,7.728323,7.728323,0,7.728323,0,0,Service contract,Delivered,12944867.056506,trainee hour,,,heritage_masonry
@@ -1711,7 +1711,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2035,Public services,Services · mobility,Bicycle sharing,38.192101,32.531481,13.167884,13.167884,0,13.167884,0,0,Service contract,Delivered,44442273.255298,bicycle trip,,,mobility_bikes
 2035,Public services,Services · mobility,Footpath upkeep,38.192101,30.631951,14.629061,14.629061,0,14.629061,0,0,Service contract,Delivered,19170637.604061,metre of path maintained,,,mobility_paths
 2035,Public services,Services · mobility,Neighbourhood access maps,38.192101,35.077814,11.209167,11.209167,0,11.209167,0,0,Service contract,Delivered,51782783.038404,destination checked,,,mobility_maps
-2035,Public services,Services · mobility,Shared minibus bookings,38.192101,32.067639,13.524686,13.524686,0,13.524686,0,0,Service contract,Delivered,80571026.024814,booking completed,,,mobility_dispatch
+2035,Public services,Services · mobility,Historical connection reservations,38.192101,32.067639,13.524686,13.524686,0,13.524686,0,0,Service contract,Delivered,80571026.024814,booking completed,,,mobility_dispatch
 2035,Public services,Services · heritage,Family archive sessions,38.192101,36.055947,10.456757,10.456757,0,10.456757,0,0,Service contract,Delivered,31276718.279248,record catalogued,,,heritage_archive
 2035,Public services,Services · heritage,Accessible museum tours,38.192101,40.688315,6.893397,6.893397,0,6.893397,0,0,Service contract,Delivered,37958642.13143,visitor attendance,,,heritage_tours
 2035,Public services,Services · heritage,Traditional masonry apprenticeships,38.192101,39.369986,7.907496,7.907496,0,7.907496,0,0,Service contract,Delivered,13244979.608397,trainee hour,,,heritage_masonry
@@ -1901,7 +1901,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2036,Public services,Services · mobility,Bicycle sharing,39.043273,33.256498,13.461352,13.461352,0,13.461352,0,0,Service contract,Delivered,45432741.179235,bicycle trip,,,mobility_bikes
 2036,Public services,Services · mobility,Footpath upkeep,39.043273,31.314634,14.955094,14.955094,0,14.955094,0,0,Service contract,Delivered,19597886.262543,metre of path maintained,,,mobility_paths
 2036,Public services,Services · mobility,Neighbourhood access maps,39.043273,35.85958,11.458981,11.458981,0,11.458981,0,0,Service contract,Delivered,52936846.092675,destination checked,,,mobility_maps
-2036,Public services,Services · mobility,Shared minibus bookings,39.043273,32.782318,13.826106,13.826106,0,13.826106,0,0,Service contract,Delivered,82366681.62546,booking completed,,,mobility_dispatch
+2036,Public services,Services · mobility,Historical connection reservations,39.043273,32.782318,13.826106,13.826106,0,13.826106,0,0,Service contract,Delivered,82366681.62546,booking completed,,,mobility_dispatch
 2036,Public services,Services · heritage,Family archive sessions,39.043273,36.859512,10.689803,10.689803,0,10.689803,0,0,Service contract,Delivered,31973770.52146,record catalogued,,,heritage_archive
 2036,Public services,Services · heritage,Accessible museum tours,39.043273,41.59512,7.047027,7.047027,0,7.047027,0,0,Service contract,Delivered,38804611.851553,visitor attendance,,,heritage_tours
 2036,Public services,Services · heritage,Traditional masonry apprenticeships,39.043273,40.247409,8.083727,8.083727,0,8.083727,0,0,Service contract,Delivered,13540165.396486,trainee hour,,,heritage_masonry
@@ -2090,7 +2090,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2037,Public services,Services · mobility,Bicycle sharing,39.880214,33.969392,13.749912,13.749912,0,13.749912,0,0,Service contract,Delivered,46406648.005664,bicycle trip,,,mobility_bikes
 2037,Public services,Services · mobility,Footpath upkeep,39.880214,31.985901,15.275674,15.275674,0,15.275674,0,0,Service contract,Delivered,20017991.119069,metre of path maintained,,,mobility_paths
 2037,Public services,Services · mobility,Neighbourhood access maps,39.880214,36.628274,11.704619,11.704619,0,11.704619,0,0,Service contract,Delivered,54071612.660597,destination checked,,,mobility_maps
-2037,Public services,Services · mobility,Shared minibus bookings,39.880214,33.485047,14.122485,14.122485,0,14.122485,0,0,Service contract,Delivered,84132313.005455,booking completed,,,mobility_dispatch
+2037,Public services,Services · mobility,Historical connection reservations,39.880214,33.485047,14.122485,14.122485,0,14.122485,0,0,Service contract,Delivered,84132313.005455,booking completed,,,mobility_dispatch
 2037,Public services,Services · heritage,Family archive sessions,39.880214,37.649641,10.918952,10.918952,0,10.918952,0,0,Service contract,Delivered,32659167.716726,record catalogued,,,heritage_archive
 2037,Public services,Services · heritage,Accessible museum tours,39.880214,42.486763,7.198089,7.198089,0,7.198089,0,0,Service contract,Delivered,39636436.553259,visitor attendance,,,heritage_tours
 2037,Public services,Services · heritage,Traditional masonry apprenticeships,39.880214,41.110162,8.257012,8.257012,0,8.257012,0,0,Service contract,Delivered,13830415.536987,trainee hour,,,heritage_masonry
@@ -2273,7 +2273,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2038,Public services,Services · mobility,Bicycle sharing,40.702886,34.670132,14.033554,14.033554,0,14.033554,0,0,Service contract,Delivered,47363951.248077,bicycle trip,,,mobility_bikes
 2038,Public services,Services · mobility,Footpath upkeep,40.702886,32.645725,15.59079,15.59079,0,15.59079,0,0,Service contract,Delivered,20430933.84664,metre of path maintained,,,mobility_paths
 2038,Public services,Services · mobility,Neighbourhood access maps,40.702886,37.383863,11.946068,11.946068,0,11.946068,0,0,Service contract,Delivered,55187033.238187,destination checked,,,mobility_maps
-2038,Public services,Services · mobility,Shared minibus bookings,40.702886,34.175796,14.413812,14.413812,0,14.413812,0,0,Service contract,Delivered,85867843.139458,booking completed,,,mobility_dispatch
+2038,Public services,Services · mobility,Historical connection reservations,40.702886,34.175796,14.413812,14.413812,0,14.413812,0,0,Service contract,Delivered,85867843.139458,booking completed,,,mobility_dispatch
 2038,Public services,Services · heritage,Family archive sessions,40.702886,38.426299,11.144194,11.144194,0,11.144194,0,0,Service contract,Delivered,33332879.96472,record catalogued,,,heritage_archive
 2038,Public services,Services · heritage,Accessible museum tours,40.702886,43.363204,7.346575,7.346575,0,7.346575,0,0,Service contract,Delivered,40454079.948351,visitor attendance,,,heritage_tours
 2038,Public services,Services · heritage,Traditional masonry apprenticeships,40.702886,41.958207,8.427343,8.427343,0,8.427343,0,0,Service contract,Delivered,14115717.36779,trainee hour,,,heritage_masonry
@@ -2432,7 +2432,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2039,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2039,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2039,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2039,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2039,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2039,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2039,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2039,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -2593,7 +2593,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2040,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2040,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2040,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2040,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2040,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2040,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2040,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2040,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -2759,7 +2759,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2041,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2041,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2041,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2041,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2041,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2041,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2041,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2041,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -2925,7 +2925,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2042,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2042,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2042,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2042,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2042,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2042,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2042,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2042,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3090,7 +3090,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2043,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2043,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2043,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2043,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2043,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2043,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2043,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2043,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3255,7 +3255,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2044,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2044,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2044,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2044,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2044,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2044,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2044,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2044,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3421,7 +3421,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2045,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2045,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2045,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2045,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2045,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2045,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2045,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2045,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3587,7 +3587,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2046,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2046,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2046,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2046,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2046,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2046,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2046,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2046,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3751,7 +3751,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2047,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2047,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2047,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2047,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2047,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2047,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2047,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2047,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -3917,7 +3917,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2048,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2048,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2048,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2048,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2048,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2048,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2048,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2048,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -4098,7 +4098,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2049,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2049,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2049,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2049,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2049,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2049,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2049,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2049,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry
@@ -4279,7 +4279,7 @@ year,account,group,project,cost_usd_m,local_iqd_bn,fx_usd_m,own_fx_usd_m,loan_us
 2050,Public services,Services · mobility,Bicycle sharing,41.503521,35.352101,14.309597,14.309597,0,14.309597,0,0,Service contract,Delivered,48295610.483136,bicycle trip,,,mobility_bikes
 2050,Public services,Services · mobility,Footpath upkeep,41.503521,33.287874,15.897464,15.897464,0,15.897464,0,0,Service contract,Delivered,20832814.764459,metre of path maintained,,,mobility_paths
 2050,Public services,Services · mobility,Neighbourhood access maps,41.503521,38.119212,12.18105,12.18105,0,12.18105,0,0,Service contract,Delivered,56272574.199552,destination checked,,,mobility_maps
-2050,Public services,Services · mobility,Shared minibus bookings,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
+2050,Public services,Services · mobility,Historical connection reservations,41.503521,34.848042,14.697335,14.697335,0,14.697335,0,0,Service contract,Delivered,87556882.312657,booking completed,,,mobility_dispatch
 2050,Public services,Services · heritage,Family archive sessions,41.503521,39.182153,11.363403,11.363403,0,11.363403,0,0,Service contract,Delivered,33988544.972219,record catalogued,,,heritage_archive
 2050,Public services,Services · heritage,Accessible museum tours,41.503521,44.216168,7.491084,7.491084,0,7.491084,0,0,Service contract,Delivered,41249820.510245,visitor attendance,,,heritage_tours
 2050,Public services,Services · heritage,Traditional masonry apprenticeships,41.503521,42.783534,8.59311,8.59311,0,8.59311,0,0,Service contract,Delivered,14393376.602264,trainee hour,,,heritage_masonry

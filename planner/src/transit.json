@@ -1,0 +1,8 @@
+[
+  {"id":"bus","mode":"Electric city bus","first_year":2027,"staffed_hours_per_km":0.1,"kwh_per_km":1.2,"lease_usd_per_km":0.9,"upkeep_usd_per_km":0.35,"weight":1,"network":"road","places":40},
+  {"id":"brt","mode":"Bus rapid transit","first_year":2027,"staffed_hours_per_km":0.09,"kwh_per_km":1.8,"lease_usd_per_km":1.6,"upkeep_usd_per_km":0.5,"weight":1,"network":"road","places":60},
+  {"id":"tram","mode":"Tram and light rail","first_year":2027,"staffed_hours_per_km":0.2,"kwh_per_km":4,"lease_usd_per_km":4,"upkeep_usd_per_km":1.5,"weight":1,"network":"urban_rail","places":100},
+  {"id":"metro","mode":"OpenSourceRail urban metro","first_year":2027,"staffed_hours_per_km":0.32,"kwh_per_km":21.258148631029986,"lease_usd_per_km":12,"upkeep_usd_per_km":3,"weight":1,"network":"urban_rail","places":700},
+  {"id":"regional","mode":"Regional rail","first_year":2027,"staffed_hours_per_km":0.18,"kwh_per_km":10,"lease_usd_per_km":8,"upkeep_usd_per_km":3,"weight":1,"network":"intercity_rail","places":350},
+  {"id":"intercity","mode":"Intercity express","first_year":2027,"staffed_hours_per_km":0.16,"kwh_per_km":18,"lease_usd_per_km":18,"upkeep_usd_per_km":5,"weight":1,"network":"intercity_rail","places":500}
+]

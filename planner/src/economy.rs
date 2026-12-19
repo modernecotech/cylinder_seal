@@ -422,13 +422,13 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             .min(capital.reach(d, "campuses"));
         let health = clinic * utilities;
         let reach = school * utilities;
-        let family_orders = demand_history.orders(residents, e.resident_orders_fraction);
         let service_target = terms.service_order(pop.total) * e.public_service_scale;
         let connected = (terms.connection + upgrades * size / pop.total).min(1.);
         let offer = d.services.quote(
             e,
             &crate::services::Request {
                 year,
+                route_km: [capital.units(d, "transit"), capital.units(d, "rail")],
                 residents_m: residents,
                 opening_child_share: terms.child_share,
                 connection: if service_target > 0. {
@@ -445,6 +445,31 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             },
         );
         let mut contracts = crate::services::Delivered::default();
+        let older =
+            residents * crate::residents::age_share(year, terms.older_share, [0.040, 0.057, 0.074]);
+        let participants = d
+            .projects
+            .participants(project.care_places, (offer.care.adults_m - older) * 1e6);
+        let workforce = offer.care.adults_m * terms.participation + participants / 1e6;
+        let private = (gross_private * (1. - tasks.private) + support_h / 1.6e9)
+            .min((workforce - civil).max(0.));
+        let willing = (workforce - civil - private).max(0.) * e.care_take_up;
+        let salary_order = civil * wage / 12.;
+        let service_order = terms.service_order(pop.total) * e.public_service_scale;
+
+        // Opening invitation only. Monthly settlement uses live bids below.
+        let earned = private * wage / 1000.;
+        let income = earned
+            + dividend * 12.
+            + (salary_order + terms.pensions + terms.transfers) * 12. / 1000.;
+        let draws = if year >= e.withdrawal_from {
+            1. - (1. - e.withdrawal_rate).powi(12)
+        } else {
+            0.
+        };
+        let desired_wallet = income * (1. - e.savings_rate) + savings * draws;
+        let family_orders =
+            demand_history.requested(e, residents, desired_wallet * (1. - open.use_imports()));
         let basket = |direct_m, price, capacity| {
             d.basket.plan(
                 t,
@@ -464,18 +489,6 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         suppliers.open(d, e, &capital, &dispatch, year, &orders.wants);
         let basic = orders.due;
         let input_cost = e.domestic_inputs_share * (1. - local) * e.imported_price;
-        let older =
-            residents * crate::residents::age_share(year, terms.older_share, [0.040, 0.057, 0.074]);
-        let participants = d
-            .projects
-            .participants(project.care_places, (offer.care.adults_m - older) * 1e6);
-        let workforce = offer.care.adults_m * terms.participation + participants / 1e6;
-        let private = (gross_private * (1. - tasks.private) + support_h / 1.6e9)
-            .min((workforce - civil).max(0.));
-        let willing = (workforce - civil - private).max(0.) * e.care_take_up;
-        let salary_order = civil * wage / 12.;
-        let service_order = terms.service_order(pop.total) * e.public_service_scale;
-        let earned = private * wage / 1000.;
         // A public wage is already included in the fiscal appropriation.
         let lost = if t == 0 {
             0.
@@ -500,17 +513,6 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         displaced += lost - returned;
         benchmark.release(displaced, lost);
         prior_work = private;
-
-        // The invitation to tender uses opening information only.
-        let income = earned
-            + dividend * 12.
-            + (salary_order + terms.pensions + terms.transfers) * 12. / 1000.;
-        let draws = if year >= e.withdrawal_from {
-            1. - (1. - e.withdrawal_rate).powi(12)
-        } else {
-            0.
-        };
-        let desired_wallet = income * (1. - e.savings_rate) + savings * draws;
 
         let mut service_budget = f64::INFINITY;
         // Phase in the study's investment offer. Pull a fraction toward
@@ -1454,13 +1456,21 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // The common order was settled first. Optional new issue can
             // buy only the remaining goods, with their inputs paid once.
             let idle = (spare - saved - added * (1. - kit)).max(0.);
-            let optional = orders.additional(
-                supply,
-                ready_local * 12.,
-                idle * 12.,
-                family_orders / price,
-                fraction,
-            );
+            let family_orders = demand_history.requested(e, residents, local_demand * price);
+            let optional = if e.replicate_study {
+                orders.study_additional(
+                    supply,
+                    ready_local * 12.,
+                    idle * 12.,
+                    family_orders / price,
+                    fraction,
+                )
+            } else {
+                let used =
+                    std::array::from_fn(|j| wallet_lines[j] * delivered + replacements[j] * 12.);
+                let reserved = domestic_basic * (1. - fraction);
+                orders.additional(used, (idle * 12. - reserved).max(0.), family_orders / price)
+            };
             let eligible = optional.iter().sum::<f64>() / 12.;
             let extra_issue = idle.min(eligible).min(if input_cost > 0. {
                 fx.max(0.) / input_cost
@@ -1475,6 +1485,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 family_fill,
                 family_orders / price,
                 basket_pool * 12.,
+                e.replicate_study,
             );
             let family_inputs = extra_issue * input_cost;
             fx -= family_inputs;

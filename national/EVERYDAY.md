@@ -4,6 +4,8 @@
 
 Start with the life someone wants to lead. A child needs a way to get to school. That might mean a bus, a safer walk, a nearer class or a different school timetable. Success could mean fewer journeys, a shorter wait and a lower family bill. The bus operator’s revenue alone gives no answer.
 
+[Public transport and local manufacturing](../planner/PROGRESS.md#public-transport-and-local-manufacturing) follows track commissioning, fleet equipment and funding. Test whether a car-free journey is usable, affordable and reliable. A railway that saves kilometres of travel by connecting the right places can be a better outcome even with fewer trips.
+
 ## How to measure prosperity
 
 **Everyday access** is the percentage of residents who could obtain all ten outcomes in the same period without having to take a paid job. Count each person once. A choice to decline a trip, an outing or a purchase leaves the right intact. Test whether an appropriate option was available, usable and affordable, with adaptations where needed. Publish the actual time, distance, price, reliability and quality standard for each test. Check individual experience and report the worst-served places alongside the country result.
@@ -27,7 +29,7 @@ These are national priorities for the first month. Existing resources have compe
 | Outcome | First option to price and test | What might replace today’s arrangement | Evidence of success |
 | --- | --- | --- | --- |
 | Housing | Repair habitable units, lease verified vacant rooms with consent and inspect connections | Convert suitable unused buildings before ordering new estates | Safe, occupied homes, secure tenure and the remaining shortage |
-| Transport | Coordinate shared minibus pickups with school and clinic hours | Move the service closer or remove an unnecessary journey | Door-to-door time, missed appointments and cost |
+| Transport | Join frequent city and regional routes with accessible stops, timed transfers and a common ticket | Move the service closer or remove an unnecessary journey | Door-to-door time, missed appointments and cost |
 | Food | Use school kitchens after class, aggregate produce pickups and improve storage | Neighbourhood meals alongside household groceries | Adequate diets, delivered meals and spoilage |
 | Medicine | Check pharmacy stock, expiry and unmet prescriptions. Pool replenishment and delivery | Refill delivery where appropriate instead of repeat collection trips | Timely, affordable dispensing of the prescribed item. [WHO Iraq facility data](https://cdn.who.int/media/docs/default-source/documents/emergencies/herams/herams_iraq_status_update_report_2024_11_general_clinical_services.pdf?download=true#page=38) can inform checks but cannot identify patient access |
 | Education | Offer evening tutoring and shared laboratories | Learning spaces open across age groups and schedules | Attendance, attainment, time and teaching capacity |

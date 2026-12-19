@@ -81,15 +81,15 @@ def select(lines, offers, year, import_price):
 # Each column is a national indicator. None supplies a count of unique residents.
 NEEDS = (
     ("Housing", "Adequate homes per 100 households, December", "homes_pct"),
-    ("Transport", "Shared minibus bookings, millions", "minibus_m"),
+    ("Transport", "Residents who can reach essentials within 30 minutes, %", None),
     ("Food", "Protected food deliveries, 2024 USD per resident", "basic_food_usd"),
     ("Medicine", "Residents able to fill needed prescriptions, %", None),
-    ("Education", "Tutoring delivered, million learner hours", "tutoring_mh"),
+    ("Education", "Learners with access to suitable education, %", None),
     ("Clothing", "Protected clothing and footwear, 2024 USD per resident", "basic_clothes_usd"),
     ("Energy", "Months with essential electricity supplied", "power_months"),
-    ("Electronics", "Device lending, million device weeks", "device_weeks_m"),
-    ("Entertainment", "Open-air cinema attendances, millions", "screenings_m"),
-    ("Furniture", "Chairs refurbished, millions", "chairs_m"),
+    ("Electronics", "Residents with a working device and connectivity, %", None),
+    ("Entertainment", "Residents able to choose affordable recreation, %", None),
+    ("Furniture", "Households equipped with usable essential furnishings, %", None),
 )
 
 
@@ -166,7 +166,7 @@ def national_account(y, period, months, uses, services, routes, products):
     return dict(
         foundation_months=sum(floor_month(p) for p in period),
         homes_pct=100 * (1 - y["housing_gap_share"]),
-        minibus_m=menu["mobility_dispatch"]["delivered"] / 1e6,
+        connection_reservations_m=menu["mobility_dispatch"]["delivered"] / 1e6,
         basic_food_usd=basic("Food and eating at home"),
         medicine_access_pct=None,
         tutoring_mh=menu["learning_tutoring"]["delivered"] / 1e6,

@@ -209,9 +209,32 @@ impl Orders {
             (self.wants[i] * request).min((self.available[i] - self.local[i]).max(0.))
         })
     }
-    /// Offer only residual categories from the quote which backed the
+    /// Protect each domestic line in full even if its FX bill went unpaid.
+    /// Wallet purchases and local substitutions already used physical units.
+    /// Allocate the remaining shared plant across matching requests only.
+    pub fn additional(&self, wallet: Mix, idle: f64, ordered: f64) -> Mix {
+        let matched: Mix = std::array::from_fn(|i| {
+            let free = (self.available[i] - self.requested[i] - wallet[i]).max(0.);
+            free.min(self.wants[i] * ordered)
+        });
+        let total = matched.iter().sum::<f64>();
+        let share = if total > idle {
+            idle.max(0.) / total
+        } else {
+            1.
+        };
+        matched.map(|v| v * share)
+    }
+    /// Historical replication only. Offer only residual categories from the quote which backed the
     /// protected order. Later commitments reduce all residual offers first.
-    pub fn additional(&self, supply: Mix, ready: f64, idle: f64, ordered: f64, paid: f64) -> Mix {
+    pub fn study_additional(
+        &self,
+        supply: Mix,
+        ready: f64,
+        idle: f64,
+        ordered: f64,
+        paid: f64,
+    ) -> Mix {
         if self.local_total * paid + 1e-9 < self.due {
             return [0.; N];
         }
@@ -241,6 +264,7 @@ impl Shortages {
         extra: f64,
         family: f64,
         pool: f64,
+        replicate_study: bool,
     ) {
         self.pressure = self.pressure.max(if pool > 0. {
             orders.due / pool
@@ -249,7 +273,7 @@ impl Shortages {
         });
         for (i, amount) in optional.into_iter().enumerate() {
             self.basic[i] += (orders.requested[i] - orders.local[i] * fill).max(0.) / 12.;
-            if orders.local_total * fill + 1e-9 >= orders.due {
+            if !replicate_study || orders.local_total * fill + 1e-9 >= orders.due {
                 self.family[i] += (orders.wants[i] * family - amount * extra).max(0.) / 12.;
             }
         }

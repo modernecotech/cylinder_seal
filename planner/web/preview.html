@@ -143,7 +143,7 @@ h1{max-width:920px;margin:9px 0}
 .progress-body details,#joint-results{margin:10px 0 0}
 .progress-body details p{margin-top:10px}
 .progress-body .policy-box{background:#f5f7f4;padding:16px;margin:12px 0;border:1px solid #d6e4db;border-radius:6px}
-#wellbeing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+#wellbeing-grid,#activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
 .indicator{border-top:1px solid #dfebe6;display:grid;grid-template-columns:1.15fr .58fr 1fr;align-items:center;font-size:14px;gap:9px;padding:10px 0}
 .indicator span,.indicator small{display:block;overflow-wrap:anywhere}
 .indicator div:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -152,6 +152,15 @@ h1{max-width:920px;margin:9px 0}
 .indicator svg{max-height:44px}
 .indicator .up{color:#006b57}
 .indicator .down{color:#a74817}
+.route-row{display:grid;grid-template-columns:1.4fr 1fr .7fr;align-items:center;gap:8px;font-size:14px;margin:9px 0}
+.route-row i{height:10px;border-radius:2px;background:#13796e}
+.route-row b{text-align:right;font-weight:600}
+#public-transport{scroll-margin-top:12px}
+#public-transport .account-pair{margin-bottom:8px}
+#public-transport .bar,#order-controls{align-items:end;flex-wrap:wrap}
+#public-transport .bar label,#order-controls label{flex:1;min-width:min(180px,100%)}
+#public-transport strong{white-space:normal;text-align:right}
+@media(max-width:550px){.progress-body,.progress-body .policy-box{padding:12px}.route-row{font-size:13px;grid-template-columns:1.25fr .8fr .75fr}}
 #growth-caution{border-top:1px solid #d7e7e1;padding-top:12px}
 #cooperation-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
 #cooperation-inputs label,.progress-body .bar label{min-width:0}
@@ -160,7 +169,7 @@ h1{max-width:920px;margin:9px 0}
 #joint-results>div{border-top:1px solid #c9dbd3;padding:10px 0}
 #matched-change strong{color:#195450}
 #share-status,#joint-status{font-weight:600}
-@media(max-width:900px){.progress-top button{padding:14px 10px}.progress-top button b{font-size:23px}#wellbeing-grid{grid-template-columns:1fr}#cooperation-inputs{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.progress-top button{padding:14px 10px}.progress-top button b{font-size:23px}#wellbeing-grid,#activity-grid{grid-template-columns:1fr}#cooperation-inputs{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.progress-top{grid-template-columns:1fr}.progress-top button{display:grid;grid-template-columns:1fr auto;width:100%;padding:11px 14px 8px;align-items:center;gap:4px 10px;font-size:13px;border-bottom-width:2px}.progress-top button b{font-size:20px}.progress-top button em{padding-top:0;font-size:13px}.progress-top button span:not(:first-child),.progress-top button em{grid-column:1/-1}.progress-top button span:first-child{font-size:11px}#direction-bar{margin:3px 0}.progress-body{padding:13px}.indicator{font-size:13px;grid-template-columns:1.1fr .55fr 1fr;gap:6px}.progress-body .money strong{white-space:normal;text-align:right}.progress-body .money{gap:7px}.progress-body .policy-box{padding:11px}}
 @media(max-width:470px){#cooperation-inputs{grid-template-columns:1fr}.progress-top button{grid-template-columns:1fr}.indicator small{font-size:11px}}
 </style>
@@ -183,7 +192,7 @@ h1{max-width:920px;margin:9px 0}
 <section id="national-growth" aria-label="National progress">
 <div class="progress-top">
   <button id="view-outcomes" aria-controls="national-outcomes" aria-pressed="true">
-    <span>National progress</span><b id="breadth"></b><span id="direction-counts"></span>
+    <span>National progress · 6 measures</span><b id="breadth"></b><span id="direction-counts"></span>
     <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes ↓</em>
   </button>
   <button id="view-income" aria-controls="resident-gains" aria-pressed="false">
@@ -198,11 +207,36 @@ h1{max-width:920px;margin:9px 0}
 <p id="unfunded-path" class="warning" hidden></p>
 <div class="progress-body" id="national-outcomes">
   <div class="bar"><h2 id="outcome-heading"></h2><small>Each trend runs from 2027 to 2050. The dot marks your year.</small></div>
+  <p>These six comparisons track modelled purchasing power, provision and environmental security. Each counts once. A gain in one cannot make up for a loss in another.</p>
   <div id="wellbeing-grid"></div>
   <p id="growth-caution"></p>
+  <div id="public-transport" class="policy-box">
+    <h3 id="rail-heading"></h3>
+    <p>Can a family reach a school, a clinic and a market affordably without owning a car? Commissioned routes, service frequency and usable connections all matter.</p>
+    <div class="account-pair">
+      <div><h3>Modelled places offered</h3><small>Million place-km per year · One place offered for one kilometre</small><div id="transit-modes"></div></div>
+      <div><h3>Reported access</h3><small id="transit-coverage"></small><div id="transit-access"></div><small>Each resident counts once per access measure. An empty seat gives no evidence of a successful journey.</small></div>
+    </div>
+    <p id="transit-build"></p>
+    <details><summary>Change rail service and equipment sourcing</summary>
+      <div class="account-pair"><div id="transit-funding"></div><div id="transit-supply"></div></div>
+      <div class="bar">
+        <label>Equipment bids<select id="transit-source"><option value="local">Invite qualified Iraqi suppliers</option><option value="imports">Import fleet equipment</option></select></label>
+        <label>Train-km per route-km / year<input id="rail-frequency" type="number" min="0" step="any" required></label>
+        <button type="button" id="transit-run">Recalculate transport</button>
+      </div>
+      <p role="status" id="transit-status"></p>
+      <p>Trams and metro share commissioned urban track. Regional and express services share the intercity timetable. The <a href="https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md">OpenSourceRail Baghdad design</a> supplies the starting service intensity and metro energy estimate. Applying that intensity elsewhere is a scenario assumption. The route account already includes construction.</p>
+      <p>Local awards retain imported components. Compare public transport costs with changes in household travel time, reliability and actual vehicle imports. Private car purchases avoided and emissions saved remain unknown.</p>
+    </details>
+  </div>
+  <details><summary>Capacity and activity measures outside the progress count</summary>
+    <p>These measures show what changed in the model. More contracts, passenger capacity or partner programmes alone cannot establish that anyone is better off.</p>
+    <div id="activity-grid"></div>
+  </details>
   <details><summary>What the measures tell us</summary>
   <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. Fewer missing homes and a smaller ecological water deficit are improvements. The two monthly income figures use yearly averages adjusted for retail prices. The basic order pays for goods, while the dividend is cash from prior operating surplus.</p>
-  <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. Bookings, attendances and restored area describe delivery volumes. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a thirteenth measure counts partners with matched services. Compare the individual changes when plans have different numbers of measures.</p>
+  <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. The arts and heritage measure averages the share fulfilled across ordered activities. A completely unfunded programme reports zero. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a separate measure counts partners with matched services.</p>
   <p>Personal access, quality, satisfaction and control of time need independent evidence. A smaller number of paid hours does not establish greater freedom. International measures describe economic and social activity. They cannot establish diplomatic trust or environmental outcomes.</p></details>
 </div>
 <div class="progress-body" id="resident-gains" hidden>
@@ -213,6 +247,20 @@ h1{max-width:920px;margin:9px 0}
     <div><h3>How Iraq funds the dividend this year</h3><div id="dividend-funding"></div></div>
   </div>
   <p id="growth-diagnosis"></p>
+  <div class="policy-box" id="family-orders">
+    <h3 id="order-heading"></h3>
+    <div class="account-pair"><div id="order-values"></div><div id="order-months"></div></div>
+    <p id="order-explanation"></p>
+    <details><summary>Set a separate monthly request per resident</summary>
+      <p>The default estimates voluntary demand from current local wallet bids. A direct request also works without earnings. Both use the additional order factor. Only delivered Iraqi goods and services generate new digital IQD.</p>
+      <div class="bar" id="order-controls">
+        <label>Nominal IQD per resident<input type="number" id="order-bid" min="0" step="any" required placeholder="Enter amount"></label>
+        <button id="order-set" type="button">Apply request</button>
+        <button id="order-reset" type="button" class="quiet">Use current demand</button>
+      </div>
+      <p id="order-status" role="status"></p>
+    </details>
+  </div>
   <div class="policy-box">
     <h3>How much surplus should residents share?</h3>
     <p id="allocation-rule"></p>
@@ -276,7 +324,7 @@ h1{max-width:920px;margin:9px 0}
 <div id="changes-chart"></div>
 <small>The centre line marks the starting case. Left means less and right means more. A smaller shortfall improves provision. Scroll across the table for every measure.</small>
 <div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Shared real IQD</th><th>Joint partners</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips m</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
-<small>Improved and declined count 12 indicators against each case’s 2027 starting point, plus one more where joint services are specified. Shared real IQD is the monthly average of basic orders and dividends. Joint partners counts modelled exchanges. Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
+<small>Improved and declined compare six living conditions with each case’s own 2027 starting point. Changes in capacity and programme counts stay separate. Shared real IQD is the monthly average of basic orders and dividends. Joint partners counts modelled exchanges. Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
 </div>
 <details id="add-activity"><summary>Propose a new product or service</summary>
 <p id="proposal-scope"></p>

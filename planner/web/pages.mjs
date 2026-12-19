@@ -30,7 +30,7 @@ const total=Object.keys(report.coverage).length
 const matched=total-report.missingOrIncomplete.length-report.differentValues.length
 const detail=report.reviewed?' <a href="'+repo+'record-differences.csv">See the differences</a>.':''
 const note='<p class="warning"><strong>National simulation.</strong> Results depend on assumptions about buyers, prices and delivery capacity. Individual access remains unverified. '+
-    '<a href="'+repo+'README.md#national-comparison">'+matched+' of '+total+' ledgers match the historical study</a>.'+detail+'</p>'
+    '<a href="'+repo+'README.md#national-comparison">'+matched+' of '+total+' ledgers match in a separate replication of the historical study</a>.'+detail+'</p>'
 const page=source.replace(warning,note)
     .replace('LOCAL TEST','NATIONAL SIMULATION')
     .replace('Native solver verification','Iraq national planner')

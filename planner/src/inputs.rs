@@ -96,6 +96,15 @@ pub struct Economy {
     pub care_budget_share: f64,
     pub volunteer_hours: Option<f64>,
     pub resident_orders_fraction: f64,
+    /// Historical replication only. Replays the annual lag and national stop.
+    pub replicate_study: bool,
+    /// Separate monthly request per resident in IQD. None follows current
+    /// voluntary local wallet demand at the selected relative scale.
+    pub additional_request_iqd: Option<f64>,
+    pub transit: Vec<crate::services::TransitBid>,
+    pub local_transit_equipment: bool,
+    pub annual_trains_per_route: f64,
+    pub transit_access: Vec<crate::progress::Access>,
     pub savings_rate: f64,
     pub withdrawal_rate: f64,
     pub payroll_share: f64,
@@ -250,6 +259,13 @@ impl Default for Economy {
             care_budget_share: 0.60,
             volunteer_hours: None,
             resident_orders_fraction: 1.,
+            replicate_study: false,
+            additional_request_iqd: None,
+            transit: crate::services::transit_offers(),
+            local_transit_equipment: true,
+            // OpenSourceRail Baghdad planning offer. A shared timetable, not ridership.
+            annual_trains_per_route: 46_020_000. / 350.25,
+            transit_access: Vec::new(),
             savings_rate: 0.4,
             withdrawal_rate: 0.02,
             supplier_redemption: 1.,
@@ -379,6 +395,8 @@ impl Economy {
                     self.foreign_wages_bn,
                     self.reserve_cycles,
                     self.resident_orders_fraction,
+                    self.additional_request_iqd.unwrap_or_default(),
+                    self.annual_trains_per_route,
                     self.price_response,
                     self.price_reversion,
                     self.river_inflow,
@@ -823,7 +841,8 @@ impl Inputs {
         let utilities = crate::utilities::System::read(root)?;
         let host = crate::workload::Host::read(root)?;
         let fiscal = crate::treasury::Terms::read(root)?;
-        let services = crate::services::Catalogue::read(root, &e.portfolio)?;
+        let services =
+            crate::services::Catalogue::read(root, &e.portfolio, &e.transit, e.replicate_study)?;
         crate::progress::validate(&e.cooperation, &services)?;
         let mut design: Design =
             serde_json::from_slice(&crate::data::read(root.join("design.json"))?)?;

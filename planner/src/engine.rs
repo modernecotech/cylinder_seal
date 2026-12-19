@@ -1469,6 +1469,7 @@ impl Country {
                 .all(|name| name == "Iraq" || areas.iter().any(|a| a.id == *name)),
             "unknown governorate"
         );
+        crate::progress::validate_access(&grid.economy.transit_access, &areas)?;
         places::boundaries(root, &areas)?;
         let inputs = crate::inputs::Inputs::read(root, &grid.economy)?;
         grid.economy.evidence.validate(&inputs.lines)?;

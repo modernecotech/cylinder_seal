@@ -1,3 +1,4 @@
+import {studyGrid} from './historical.mjs'
 // Fail if the planner guide quotes an older native calculation or search.
 // This check reads comparison files in tests only. It never writes solver inputs.
 import assert from 'node:assert/strict'
@@ -11,7 +12,10 @@ const report=JSON.parse(await readFile(new URL('../target/native-check.json',imp
 assert.equal(await readFile(new URL('../target/national-check.md',import.meta.url),'utf8'),comparison(report),'Stale national report')
 const directory=new URL('../target/browser/',import.meta.url)
 const solver=await openSolver(name=>readFile(new URL(name,directory)))
-const {reference}=solver.open()
+// The table of differences compares the frozen study. The frontier below
+// always comes from the current planner and its active input catalogue.
+const historical=studyGrid(solver)
+const {reference}=solver.open(historical)
 const book=solver.replay(reference)
 const path=reference%32
 const records=(await readFile(new URL('../tests/reference/annual.csv',import.meta.url),'utf8'))
@@ -79,11 +83,11 @@ function compareShifts(label, run){
 }
 compareShifts('Iraqi operation and support',book)
 compareShifts('Imported systems',solver.replay(reference & ~4))
-const extraShifts=solver.open().grid
+const extraShifts=solver.open(historical).grid
 extraShifts.economy.flexible_shifts=true
 solver.open(extraShifts)
 compareShifts('Imported systems with voluntary shifts',solver.replay(reference & ~4))
-solver.open()
+solver.open(historical)
 check(whole(book.trade.length)+' product-year records include all '+inventory.trade.fields.length+' fields')
 const openingImport=book.monthly.find(r=>r.year===2030 && r.month===1)
 check('January 2030 imports agree at $'+openingImport.imports_m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'m')
@@ -159,8 +163,8 @@ check(unfunded?'first go unfunded in '+unfunded.year:'No allocated specialist pl
 check('Specialist tuition in 2050 totals '+dollars(total(stressed.monthly.filter(m=>m.year===2050),'specialist_paid_m')))
 check('Closing FX in 2050 is '+dollars(1000*stressed.years.at(-1).closing_fx_bn))
 assert(Math.abs(total(stressed.monthly,'specialist_paid_m')-total(stressed.gateway_skills,'tuition_m'))<1e-6)
-solver.open()
-const direct=solver.open().grid
+solver.open(historical)
+const direct=solver.open(historical).grid
 direct.economy.adult_tutorials=true
 solver.open(direct)
 const independent=solver.replay(reference)
@@ -190,7 +194,8 @@ check(front.length+' frontier policies share '+outcomes.size+' distinct combinat
 
 // Rebuild the four public sensitivity rows from this same replay.
 const displayCases={lower:'Lower population',central:'Central population',higher:'Higher population','project backed':'Named power projects required'}
-const comparisonCases=book.national_comparisons.filter(r=>r.year===2050)
+solver.open()
+const comparisonCases=solver.replay(reference).national_comparisons.filter(r=>r.year===2050)
 assert.deepEqual(comparisonCases.map(r=>r.case),Object.keys(displayCases))
 for(const r of comparisonCases) {
     const sales=r.exports_bn.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})

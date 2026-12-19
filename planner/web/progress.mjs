@@ -11,7 +11,10 @@ function progressReader(){
     for(const name of Object.keys(panels))el('view-'+name).onclick=()=>open(name)
     function locate(){
         const key=Object.keys(panels).find(k=>location.hash==='#'+panels[k])
-        if(key){
+        if(['#public-transport','#family-orders'].includes(location.hash)){
+            open(location.hash==='#public-transport'?'outcomes':'income')
+            el(location.hash.slice(1)).scrollIntoView()
+        }else if(key){
             open(key)
             el('national-growth').scrollIntoView()
         }else if(['#national-growth','#open-plans'].includes(location.hash)){
@@ -31,7 +34,7 @@ function progressReader(){
         const xy=(v,i)=>[4+92*i/(vals.length-1),hi===lo?20:35-30*(v-lo)/(hi-lo)]
         const [x,y]=xy(r.value,r.year-2027)
         const points=vals.map(xy).map(pair=>pair.join(',')).join(' ')
-        const tint=colors[r.direction+1]
+        const tint=r.higher_is_better==null?'#536e7b':colors[r.direction+1]
         return '<svg viewBox="0 0 100 40" aria-hidden="true"><polyline points="'+points+'" fill="none" stroke="'+tint+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+tint+'"/></svg>'
     }
     function drawOutcomes(row,y){
@@ -47,21 +50,77 @@ function progressReader(){
             return segment
         }))
         text('outcome-heading',start?'The 2027 starting point':'What changed from 2027 to '+year+'?')
-        el('wellbeing-grid').replaceChildren(...result.outcomes.filter(r=>r.year===year).map(r=>{
+        for(const panel of ['wellbeing-grid','activity-grid']){
+          const tracked=panel==='activity-grid'
+          el(panel).replaceChildren(...result.outcomes.filter(r=>r.year===year && (r.higher_is_better==null)===tracked).map(r=>{
             const item=document.createElement('div')
             item.className='indicator'
-            const label=start?'Opening':r.direction>0?'Improved':r.direction<0?'Declined':'Steady'
-            const style=r.direction>0?'up':r.direction<0?'down':''
+            const label=start?'Opening':r.direction>0?(tracked?'Increased':'Improved'):r.direction<0?(tracked?'Decreased':'Declined'):'Steady'
+            const style=tracked?'':r.direction>0?'up':r.direction<0?'down':''
             const amount=start?fmt(r.value,r.decimals):fmt(r.opening,r.decimals)+' → '+fmt(r.value,r.decimals)
             // These names, units and numbers are defined in progress.rs.
             item.innerHTML='<div><span>'+r.measure+'</span><small>'+r.unit+'</small></div>'+trend(r)+
                 '<div><b>'+amount+'</b><small class="'+style+'">'+label+'</small></div>'
             return item
         }))
+        }
+        showTransport(row)
         const through=result.years.filter(a=>a.year<=year)
         text('growth-caution','From 2027 through '+year+', '+totalOf(through,'short_months')+' months fell short of basic orders and '+totalOf(through,'provision_gaps')+' had wider gaps. Paid hours per resident this year averaged '+fmt(y.paid_h_per_resident,1)+'. Local access, free time and happiness remain unverified.')
     }
-    let previous,paired
+    function showTransport(r){
+        const yr=r.year
+        const modes=result.public_services.filter(s=>s.year===yr && s.family==='public_transport')
+        const works=result.construction.filter(s=>s.year===yr && ['rail','transit'].includes(s.id))
+        const longest=Math.max(1,...modes.map(s=>s.delivered))
+        text('rail-heading','Public transport · '+yr+' · '+fmt(r.transit_km,1)+' place-km per resident')
+        el('transit-modes').replaceChildren(...modes.map(s=>{
+            const div=document.createElement('div')
+            div.className='route-row'
+            const name=document.createElement('span'),bar=document.createElement('i'),value=document.createElement('b')
+            name.textContent=s.title
+            value.textContent=fmt(s.delivered/1e6,1)
+            bar.style.width=100*s.delivered/longest+'%'
+            div.append(name,bar,value)
+            return div
+        }))
+        const share=(label,v)=>moneyRow(label,v==null?'Unknown':fmt(v,1)+'%')
+        text('transit-coverage',r.transit_areas+' of '+data.areas.length+' reporting areas'+
+            (r.transit_people==null?' · Incomplete national evidence':' · '+fmt(r.transit_people)+' residents in the supplied records'))
+        el('transit-access').innerHTML=share('Frequent stop in walking range',r.frequent_pct)+
+            share('Essentials within 30 minutes',r.essentials_30_pct)+
+            share('Affordable and accessible',r.accessible_pct)+share('Scheduled departures on time',r.on_time_pct)
+        const route=id=>works.find(s=>s.id===id)?.operational??0
+        text('transit-build','Commissioned in the scenario by '+yr+' · '+fmt(route('transit'),1)+' km of urban rapid transit and '+fmt(route('rail'),1)+' km of intercity and freight rail. '+
+          (route('rail')+route('transit')===0?'Rail service awaits usable track. ':'')+'Actual ridership and vehicle purchases displaced are unknown.')
+        el('transit-funding').innerHTML=moneyRow('Local service bill',fmt(r.transit_local_iqd_m/1000,2)+'bn IQD')+
+            moneyRow('Operating imports',money(r.transit_fx_m))+
+            moneyRow('Traction electricity',fmt(r.transit_power_gwh,1)+' GWh')+
+            moneyRow('Paid operating hours',fmt(totalOf(modes,'paid_h')/1e6,2)+'m')
+        el('transit-supply').innerHTML=moneyRow('Fleet equipment bill',money(totalOf(modes,'tool_order_m')))+
+            moneyRow('Iraqi awards within it',money(totalOf(modes,'tool_local_m')))+
+            moneyRow('Rail construction · IQD',fmt(totalOf(works,'capital_iqd_tn'),2)+'tn')+
+            moneyRow('Rail construction · FX',compactUSD(totalOf(works,'capital_fx_bn')))
+        const old=priorTransport?.[yr-2027]
+        text('transit-status',old?'Previous → current operating imports in '+yr+' · '+money(old.transit_fx_m)+' → '+money(r.transit_fx_m)+
+          '. Capacity per resident · '+fmt(old.transit_km,1)+' → '+fmt(r.transit_km,1)+' place-km.':'')
+    }
+    let previous,paired,priorTransport
+    el('transit-run').onclick=()=>{
+        if(!el('rail-frequency').reportValidity())return
+        const before=result.progress
+        const frequency=el('rail-frequency').valueAsNumber,local=el('transit-source').value==='local'
+        if(change(e=>{e.annual_trains_per_route=frequency;e.local_transit_equipment=local},'transit-status')){
+            priorTransport=before
+            showTransport(result.progress[+el('year').value-2027])
+        }
+    }
+    function request(value){
+        if(change(e=>{e.replicate_study=false;e.additional_request_iqd=value},'order-status'))
+            text('order-status','Recomputed the national plan from January 2027.')
+    }
+    el('order-set').onclick=()=>{if(el('order-bid').reportValidity())request(el('order-bid').valueAsNumber)}
+    el('order-reset').onclick=()=>request(null)
     function change(edit,status){
         const prior=el('grid').value
         if(!result||el('download').disabled)throw Error('Recalculate the starting plan first.')
@@ -95,13 +154,23 @@ function progressReader(){
         const basis=result.grid.economy.resident_dividend_share
         text('shared-value',units(common))
         text('shared-split',fmt(basic)+' basic order + '+fmt(dividend)+' cash dividend')
-        text('other-orders','Real IQD, yearly average · Additional orders of '+fmt(extra)+' IQD excluded')
+        text('other-orders','Also delivered · '+fmt(extra)+' real IQD in additional orders')
+        text('order-heading','Additional orders · '+year+' · real IQD per resident per month')
+        const months=result.monthly.filter(m=>m.year===year)
+        const e=result.grid.economy
+        el('order-values').innerHTML=moneyRow('Requested',units(row.real_request_iqd))+
+            moneyRow('Delivered and credited',units(extra))+moneyRow('Unfilled',units(row.real_unfilled_iqd))
+        el('order-months').innerHTML=moneyRow('Months with requests',months.filter(m=>m.family_orders_m>0).length+' / 12')+
+            moneyRow('Months with deliveries',months.filter(m=>m.family_issue_m>1e-6).length+' / 12')+
+            moneyRow('Months fully filled',months.filter(m=>m.family_orders_m>0&&m.family_orders_m-m.family_issue_m<=1e-6).length+' / 12')
+        const source=e.replicate_study?'Historical study with a national stop and prior-year demand':e.additional_request_iqd==null?'Current local wallet bids are the demand assumption':'Direct request of '+units(e.additional_request_iqd)
+        text('order-explanation',source+' · factor '+fmt(e.resident_orders_fraction,4)+'. Each product needs available Iraqi supply after protected orders and wallet purchases. Existing commitments, staffing and imported inputs use shared resources. Unfilled requests guide investment and create no debt.')
         text('income-heading',year===2027?'What reaches residents in 2027?':'What reaches residents? 2027 → '+year)
         const flow=(k,a,b,unit=' IQD')=>moneyRow(k,(year===2027?'':fmt(a)+' → ')+fmt(b)+unit)
         el('resident-flows').innerHTML=flow('Basic order',start.real_basic_iqd,basic)+
             flow('Cash dividend',start.real_dividend_iqd,dividend)+
             flow('Shared total',start.real_common_iqd,common)+
-            flow('Additional orders',start.real_extra_iqd,extra)+
+            flow('Additional deliveries',start.real_extra_iqd,extra)+
             flow('Public provision',start.real_service_iqd,row.real_service_iqd)+
             flow('All purchases / year',first.purchases_per_person,y.purchases_per_person,' USD')+
             flow('Output / person / year',start.output_per_person,row.output_per_person,' USD')
@@ -237,7 +306,13 @@ function progressReader(){
     function draw(y){
         if(previous!==result){
             paired=null
+            priorTransport=null
             previous=result
+            const e=result.grid.economy
+            el('transit-source').value=e.local_transit_equipment?'local':'imports'
+            el('rail-frequency').value=e.annual_trains_per_route
+            el('order-bid').value=e.additional_request_iqd??''
+            text('order-status','')
             el('resident-rate').value=Number(((result.grid.economy.resident_dividend_share??(result.score.id&16?0.5:0.3))*100).toFixed(8))
             text('share-status','')
             text('joint-status','')

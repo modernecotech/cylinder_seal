@@ -9,7 +9,20 @@ pub struct Demand {
     previous: f64,
 }
 impl Demand {
-    // Extra orders cannot serve as their own demand evidence next year.
+    /// Annualised nominal USD bn. A separate, voluntary order may be
+    /// specified even when nobody has a wage. The default proxy uses bids
+    /// before any family issue, never idle capacity or prior extra sales.
+    pub fn requested(&self, e: &Economy, people_m: f64, local_bids: f64) -> f64 {
+        if e.replicate_study {
+            self.orders(people_m, e.resident_orders_fraction)
+        } else {
+            e.additional_request_iqd
+                .map(|v| v * people_m * 12. / (1000. * e.iqd_per_usd))
+                .unwrap_or(local_bids)
+                * e.resident_orders_fraction
+        }
+    }
+    // Historical comparison with the original annual growth experiment.
     pub fn close(&mut self, current: f64, ordinary: f64, people: f64) {
         self.previous = (current + ordinary) / people;
         self.first.get_or_insert(self.previous);

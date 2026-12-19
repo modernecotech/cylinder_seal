@@ -2,7 +2,7 @@
 
 [National progress](https://modernecotech.github.io/cylinder_seal/#national-growth) · [Resident income](https://modernecotech.github.io/cylinder_seal/#resident-gains) · [International relations](https://modernecotech.github.io/cylinder_seal/#international)
 
-A country can produce much more while a family’s basic order barely changes. In the opening national simulation, annual output per person grows about 26-fold between 2027 and 2050. The real monthly value of the basic order **falls 3.4%**. The cash dividend from net operating surplus accounts for the increase in the equal resident share. Without that surplus the cash component can disappear.
+A country can produce much more while a family’s basic order barely changes. In the opening national simulation, annual output per person grows about 26-fold between 2027 and 2050. The real monthly value of the basic order **falls 3.5%**. The cash dividend from net operating surplus accounts for the increase in the equal resident share. Without that surplus the cash component can disappear.
 
 These are conditional results from the Rust planner’s ambitious plan 991487. No part of the assessment presumes that all projected customers, qualified workers or installations exist.
 
@@ -12,12 +12,12 @@ Each figure below is a monthly average per resident in IQD at the model’s open
 
 | Year | Basic order | Variable cash dividend | Basic plus dividend | Additional family orders | Direct services |
 |---|---:|---:|---:|---:|---:|
-| 2027 | 207,159 | 275 | 207,434 | 0 | 27,971 |
-| 2030 | 202,370 | 5,811 | 208,182 | 0 | 27,971 |
-| 2035 | 198,656 | 137,038 | 335,694 | 0 | 32,344 |
-| 2040 | 198,842 | 186,425 | 385,267 | 226,715 | 32,344 |
-| 2045 | 199,167 | 722,655 | 921,822 | 997,906 | 32,344 |
-| 2050 | 200,022 | 1,899,972 | 2,099,994 | 2,857,565 | 32,344 |
+| 2027 | 207,159 | 265 | 207,424 | 0 | 27,971 |
+| 2030 | 202,364 | 5,936 | 208,300 | 344 | 27,971 |
+| 2035 | 198,783 | 137,151 | 335,934 | 0 | 32,215 |
+| 2040 | 198,803 | 194,418 | 393,222 | 245,551 | 32,344 |
+| 2045 | 198,878 | 763,455 | 962,334 | 1,148,771 | 32,344 |
+| 2050 | 200,000 | 2,022,368 | 2,222,368 | 3,452,084 | 32,344 |
 
 - **The basic domestic order** covers a basket. Direct public provision offsets part of that basket. A fixed nominal choice allowance loses buying power if prices rise. Physical minima protect specified products. Imported fallback, targeted supplements and back payments have separate accounts.
 - **The cash dividend** distributes a fraction of eligible surplus equally. The model sets aside funds after existing claims, including renewal needs, worker insurance and training. A reservation in December pays in January. Unpaid senior obligations can prevent a distribution. Each payment transfers existing value.
@@ -26,7 +26,27 @@ Each figure below is a monthly average per resident in IQD at the model’s open
 
 The resident view averages the 12 monthly payments after dividing each by its own retail price index. The existing December account shows nominal amounts for one month. The two displays answer different questions.
 
-### What if Iraq shared surplus earlier?
+## Additional orders
+
+[Try a monthly request](https://modernecotech.github.io/cylinder_seal/#family-orders). Separate the value that residents ask for, what domestic suppliers deliver and the demand still unfilled. Additional orders are voluntary. They carry no guarantee and no debt if declined or unavailable.
+
+| Year | Requested | Delivered and credited | Unfilled |
+|---|---:|---:|---:|
+| 2027 | 99,344 | 0 | 99,344 |
+| 2030 | 107,012 | 344 | 106,667 |
+| 2035 | 399,659 | 0 | 399,659 |
+| 2040 | 694,809 | 245,551 | 449,258 |
+| 2045 | 1,819,474 | 1,148,771 | 670,703 |
+| 2050 | 4,416,726 | 3,452,084 | 964,643 |
+
+These are independently rounded monthly averages in opening-price IQD per resident. In plan 991487, commitments use all spare capacity in 2027–29 and 2034–37. January 2030 is the first month with additional deliveries. The [earlier February 2044 result](../docs/iraq-family-income.md) came from a different experiment that blocked all extra deliveries until every old claim cleared.
+
+1. **Request.** The opening plan assumes that residents would request a separate order equal in value to this month's aggregate local wallet bids. That scale is a hypothesis. No individual wage, prior purchase or national growth threshold is required. Enter a direct monthly amount with `additional_request_iqd` to replace the proxy for every resident, including when there is no wallet demand. The non-negative `resident_orders_fraction` multiplies either request. Zero opts out. The annual invitation to suppliers uses an opening estimate. Actual settlement uses that month's demand and retail price.
+2. **Deliver.** Reserve the protected quantity of each product and deduct wallet deliveries and local replacements. Match each remaining request against that category's residual supply. If these matches together need more shared staffed capacity than remains after other commitments, share that capacity in proportion to the matches. The cost of necessary imported inputs must also clear in FX. Unused capacity in one line cannot deliver a different product.
+3. **Settle.** Credit the delivered amount once. The monthly accounts record nominal `family_orders_m` and `family_issue_m`. The progress account deflates both by each month's retail index. Unfilled requests inform further production and tooling, behind essential shortfalls, even when another product needs imports.
+4. **Test the assumption.** On the same national path, annual 2050 purchases per person are $79,629 under the demand proxy, $56,198 with a direct 100,000 IQD monthly request and $54,379 with no additional orders. These include ordinary purchases. This sensitivity is a reason to collect actual, freely chosen orders before relying on projected growth.
+
+## What if Iraq shared surplus earlier?
 
 In the original study 14% goes to residents until a completed year supplies at least half the machinery orders locally, with no new draws and no missed basic orders. The following year uses 50% under the ambitious policy or 30% under the reference policy. This test repeats annually. The opening run first uses 50% in 2033.
 
@@ -34,45 +54,88 @@ The **Apply from first surplus** option replaces this test with any selected fra
 
 | Resident allocation | 2050 real shared IQD per month | 2050 purchases per person, 2024 USD | Months with wider gaps, 2027–50 | Basic and FX test |
 |---|---:|---:|---:|---|
-| Original study | 2,099,994 | 75,968 | 131 | Pass |
-| 0% | 202,413 | 62,923 | 125 | Pass |
-| 14% | 617,381 | 65,666 | 132 | Pass |
-| 30% | 1,200,495 | 70,381 | 132 | Pass |
-| 50% | 2,046,479 | 73,639 | 132 | Pass |
-| 75% | 2,354,034 | 57,630 | 100 | Pass |
-| 100% | 155,135 | 1,927 | 273 | Shortfall |
+| Original study | 2,222,368 | 79,629 | 130 | Pass |
+| 0% | 201,113 | 63,776 | 123 | Pass |
+| 14% | 646,126 | 67,246 | 131 | Pass |
+| 30% | 1,277,122 | 73,430 | 132 | Pass |
+| 50% | 2,175,025 | 77,486 | 131 | Pass |
+| 75% | 2,439,635 | 59,565 | 120 | Pass |
+| 100% | 155,390 | 1,935 | 288 | Shortfall |
 
 The 75% run raises the real amount shared per resident and reduces months with wider gaps, while overall purchases fall. The 100% run fails the combined test and has no cash dividend in 2050. The solver retains failing cases so readers can investigate. These comparisons establish neither an optimal share nor a funding commitment.
 
 ## What does national progress measure?
 
-The question is how widely progress is shared across different parts of daily life. The [Rust calculation](src/progress.rs) compares each observation to the opening year of **the same scenario**, at the displayed precision. Each year has separate counts of improved, unchanged and declining indicators. There are no GDP or HDI weights. Inspect the change in units alongside the count. A small movement and a large one each change the count once. The original million-case policy search retains its historical objectives for reproducibility.
+The [Rust calculation](src/progress.rs) compares the displayed year with 2027 in the same scenario. The scorecard counts **six changes in national living conditions**. Each comparison uses the displayed precision and counts once. It shows how many measures move in each direction, without combining the changes into GDP, HDI or a happiness score.
 
-| Area | Measure and interpretation |
+| What changes | How the planner measures it |
 |---|---|
-| Economic security | Real monthly value of the basic domestic order per resident |
-| Collective returns | Real monthly cash dividend per resident |
-| Wider provision | Months in the year meeting the broader supply and staffing tests |
+| Basic purchasing power | Real monthly value of the basic order per resident |
+| Shared returns | Real monthly dividend per resident, paid from net surplus |
+| Wider provision | Months meeting the national supply, housing, service and staffing tests |
 | Housing | Missing adequate homes per 1,000 residents. Fewer is better. |
-| Health | Funded health service years as a percentage of resident years |
-| Learning | Funded adult course completions per 1,000 residents |
-| Mobility | Shared minibus bookings per 1,000 residents |
-| Culture | Music attendances per 1,000 residents |
-| Restoration | Square metres of marsh restored and inspected per 1,000 residents |
 | Water | Ecological water deficit in million cubic metres. Less is better. |
 | Reliability | Months with essential power and required water supplied |
-| International trade | Commercial programmes with a positive simulated repeat collection that year |
-| Reciprocal work, if specified | Distinct partners with a matched joint service in the year |
 
-The opening run improves **9 of 12** indicators by 2050. The basic order declines. Two utility indicators hold steady at their best possible level. Across the full 288 months there are still **131 months with wider gaps**. Compare the common measures individually if the optional thirteenth measure is active in only one plan.
+In 2050 **three measures improve** relative to 2027. The housing shortage falls, wider provision improves and the dividend rises. The basic order loses real purchasing power. The water deficit and utility indicators hold steady. Across the transition **130 of 288 months** have a wider gap. The annual totals hide differences between places and cannot establish that a particular person received a service.
 
-These are national supply or activity indicators. Bookings and attendance can include repeated use. A new delivery method could make some activities unnecessary. Fewer trips could mean easier access or a lost service. Check resident experience before treating any movement as a welfare gain. The planner leaves individual access, time people control, happiness and diplomatic trust unverified. The [everyday-life assessment](../national/EVERYDAY.md) describes the evidence needed.
+The separate activity panel shows health funding, adult course completions, public transport capacity, the mean proportion delivered across ordered arts and heritage activities, inspected marsh restoration and partners with repeat sales. Joint work adds a count of partners with matched units. These rows have a blank `higher_is_better` in the CSV. More activity earns no improvement in the score. Direct evidence of access, quality, satisfaction and freely chosen use of time remains necessary.
+
+## Public transport and local manufacturing
+
+[Explore the network](https://modernecotech.github.io/cylinder_seal/#public-transport). The goal is a reliable, affordable journey without needing to own a car. A shorter journey to the same opportunity or the option to use a nearby service can be just as valuable.
+
+The operating comparison combines electric city buses and rapid bus routes with trams, metro, regional trains and intercity express trains. Plan integrated fares, step-free transfers, safe walking access, coordinated timetables and staffed maintenance. Procure open interfaces, local repair rights, test equipment and repeatable workshop designs. Verify the performance, staffing, parts and whole-life cost of each bid.
+
+### What is funded?
+
+The existing national construction ledger supplies commissioned urban and intercity route-km. No train runs against an order to build track. The first track enters use in 2035 in this case. Each operational network shares its annual timetable among eligible service bids according to their relative weights. A zero weight removes a bid. Earlier availability, more funded track or a denser timetable can expand service. The separate road offers use the existing road network. Operating bids compete for the same public service budget, electricity, staffing and imports as other services.
+
+The [OpenSourceRail Baghdad proposal](https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md) prices six-minute service over an 18-hour day. Its planning figures imply 46.02 million train-km per 350.25 route-km per year, 700 nominal places per metro train and 978.3 GWh per 46.02 million train-km. The model uses these for the initial timetable intensity, metro capacity and traction energy. Applying the timetable intensity nationwide is an editable assumption. The [other operating bids](src/transit.json) are scenario estimates. The Baghdad scheme's project budget and service volume are never added on top of these accounts.
+
+| Year | Commissioned urban and intercity km¹ | Public place-km per resident | Local service bill, billion IQD | Operating imports, $m | Electricity, GWh |
+|---|---:|---:|---:|---:|---:|
+| 2027 | 0 | 49.8 | 61.75 | 59.78 | 72.94 |
+| 2030 | 0 | 49.8 | 65.65 | 63.57 | 77.55 |
+| 2035 | 191 | 160.2 | 235.91 | 185.00 | 283.91 |
+| 2040 | 5,289 | 187.1 | 449.51 | 134.43 | 368.59 |
+| 2050 | 18,500 | 188.0 | 587.14 | 106.26 | 428.23 |
+
+¹ New national programme only. Intercity routes also serve freight. One place-km means one place offered for one kilometre. It may be empty. National capacity does not establish that tracks connect, vehicles are certified, a timetable is workable or that places are offered where residents need them. Route surveys and passenger counts are still needed. The operating comparison assumes the passenger timetable is available after freight commitments.
+
+### How much service does passenger rail add?
+
+Hold the infrastructure programme and Iraqi bidding policy fixed. Set `annual_trains_per_route` to zero to remove passenger trains. In 2050 the remaining electric road services offer **61.0 place-km per resident**. Restoring trains brings this to **188.0**. The operating import bill rises from **$33.34 million to $106.26 million**. The first **$72.92 million** of avoided road vehicle and parts imports would cover that year's extra operating FX. This comparison retains track construction in both runs. It cannot establish the return on building a railway.
+
+For each corridor, compare a rail network with a credible road alternative serving the same destinations. Count the trips that shift, the household vehicles and parts no longer bought, and the imports needed for replacements and renewal. Record changes in fares, total household costs, journey times, injuries and emissions over the assets’ lives. Test whether people without cars gain access even when total trips fall.
+
+### Would Iraqi equipment reduce imports?
+
+Change only `local_transit_equipment` in the same national plan. Rolling stock and electric bus equipment initially appear on the foreign invoice. Iraqi suppliers can bid as installed technical capability permits. Only awarded work reduces the bill. Its raw materials and advanced component imports remain payable. Domestic award amounts are part of the equipment bill. The local service bill includes staffing and upkeep.
+
+| 2050 measure | Import fleet equipment | Invite Iraqi suppliers |
+|---|---:|---:|
+| Offered capacity, billion place-km | 13.525 | 13.525 |
+| Fleet equipment bill, $m equivalent | 344.04 | 344.04 |
+| Iraqi equipment awards within it, $m equivalent | 0 | 286.49 |
+| Operating imports, $m | 344.04 | 106.26 |
+| Local service bill, billion IQD | 278.02 | 587.14 |
+| Annual household purchases per resident, 2024 USD | 79,741 | 79,629 |
+| Months missing wider provision over the transition | 130 | 130 |
+
+The annual public transport FX bill falls by **$237.78 million** in 2050. Local purchasing and production requirements rise. The import reduction alone cannot establish an improvement in people's lives. The programme has no automatic saving from private cars, fuel or parts. Establish those changes from actual household purchases, registrations, costs and journeys shifted from road to rail. Compare the same destinations, construction, renewals, service quality, safety and door-to-door times before choosing a corridor.
+
+### How to report access
+
+Provide annual `transit_access` records under the economy settings. Every record needs a unique `area` and `year`, a non-empty `source`, the complete area population in `residents`, distinct resident counts for `frequent_stop`, `essentials_30_min` and `affordable_accessible`, and the counts of `scheduled` and `on_time` departures. Use the same published walking, frequency, fare, reliability, accessibility and destination tests across all areas. Include walking, transfers and waits in the 30-minute test.
+
+The planner divides national resident counts by the supplied population and on-time departures by total scheduled departures. Missing areas leave national results unknown. A zero timetable has no punctuality rate. The sources and coverage need independent verification. These inputs describe reported access and remain separate from the simulated offer. They carry no automatic score or income credit.
 
 ## International relations and mutual benefit
 
 Choose **International relations**. The country list includes the six neighbouring states and partners further afield. The 11 existing commercial programmes use their own work budgets, collection histories and producer margins. The Syria and Iran entries start as proposals for environmental cooperation. Users can enter another partner name.
 
-In the opening scenario, the 11 programmes together collect **$5.59m of repeat sales in 2050**. A positive receipt can be very small. Cumulative producer margin after domestic and foreign programme work is **−$53.46m** through 2050. Sales belong to the national accounts already. A repeat receipt in this scenario does not establish an independently confirmed buyer.
+In the opening scenario, the 11 programmes together collect **$5.59m of repeat sales in 2050**. A positive receipt can be very small. Cumulative producer margin after domestic and foreign programme work is **−$52.66m** through 2050. Sales belong to the national accounts already. A repeat receipt in this scenario does not establish an independently confirmed buyer.
 
 The [cooperation experiment](experiments/partners.json) varies commercial outreach separately from joint public services. It pairs proposed river observations in Türkiye and Syria with Iraqi monitoring, reciprocal language practice in Jordan and technical mentoring in Kenya. These are hypothetical offers.
 

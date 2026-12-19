@@ -1,3 +1,4 @@
+import {studyGrid} from './historical.mjs'
 // Test harness only. Expected outputs never enter the planner or its input catalogue.
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -12,7 +13,11 @@ const reference = name => readFile(new URL('../tests/reference/'+name,import.met
 const wasm = new WebAssembly.Module(await bytes('solver.wasm'))
 assert.deepEqual(WebAssembly.Module.imports(wasm),[])
 const solver = await openSolver(bytes)
-const info = solver.open()
+// Freeze the historical replication. Also audit all 32 current paths.
+assert.equal(solver.open().grid.economy.replicate_study,false)
+assert.equal(solver.verify().verified,32)
+const original=studyGrid(solver)
+const info = solver.open(original)
 const {reference:id,grid} = info
 assert.equal(info.areas.length,18)
 assert.equal(info.choices,1048576)

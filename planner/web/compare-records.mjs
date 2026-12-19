@@ -1,3 +1,4 @@
+import {studyGrid,studyArchive} from './historical.mjs'
 // Test only. Diagnose the first difference in every column against an
 // independently archived run. Never provide solved data to the Wasm module.
 import assert from 'node:assert/strict'
@@ -10,7 +11,7 @@ assert(process.argv[2],'Pass the pinned national.json.gz')
 const reference=async name=>JSON.parse(await readFile(new URL('../tests/reference/'+name,import.meta.url)))
 const inventory=await reference('tables.json')
 const digests=await reference('columns.json')
-const archive=JSON.parse(gunzipSync(await readFile(process.argv[2])))
+const archive=studyArchive(JSON.parse(gunzipSync(await readFile(process.argv[2]))))
 const records=Object.entries(inventory)
 assert.equal(records.length,51)
 for(const [name,{rows,fields}] of records){
@@ -18,7 +19,7 @@ for(const [name,{rows,fields}] of records){
     assert.deepEqual(fingerprints(archive[name],fields),digests[name],name)
 }
 const solver=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
-const book=solver.replay(solver.open().reference)
+const book=solver.replay(solver.open(studyGrid(solver)).reference)
 const identifiers={
     construction:['id'],trade:['product'],uses:['category'],activities:['activity'],
     opportunities:['resource','category'],processors:['resource'],prices:['usd_basis'],
