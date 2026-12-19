@@ -133,6 +133,9 @@ pub struct Economy {
     pub experience_share: f64,
     pub people_per_home: Option<f64>,
     pub opening_fte_m: Option<f64>,
+    /// Let unfilled orders draw additional willing shifts beyond the
+    /// conventional job path, without creating additional demand.
+    pub flexible_shifts: bool,
     pub care_mentor_hours: f64,
     pub care_mentor_share: f64,
     pub care_retention: f64,
@@ -280,6 +283,7 @@ impl Default for Economy {
             experience_share: 0.30,
             people_per_home: None,
             opening_fte_m: None,
+            flexible_shifts: false,
             care_mentor_hours: 40.,
             care_mentor_share: 1.,
             care_retention: 0.98,

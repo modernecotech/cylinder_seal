@@ -73,7 +73,7 @@ pub struct Use {
     payer: &'static str,
     pub category: String,
     pub use_bn: f64,
-    resident_order_bn: f64,
+    pub resident_order_bn: f64,
     order_share: f64,
     basic_share: f64,
     basic_delivery_bn: f64,
@@ -268,7 +268,9 @@ pub fn allocate(b: &mut Ledger, market: &Market, paid: &Retarget) {
                 r.order_share = q.optional_share;
                 r.basic_share = d.basket.start[i] + t * (d.basket.end[i] - d.basket.start[i]);
                 r.supply_share = q.supply_share;
-                r.resident_order_bn += q.protected_due_m * q.price_index / 1e3;
+                // The issuer accepts optional orders only at delivery. Count
+                // the accepted quantity once, excluding unfilled requests.
+                r.resident_order_bn += (q.protected_due_m + q.optional_m) * q.price_index / 1e3;
                 r.basic_delivery_bn += q.domestic_m / 1e3;
                 r.real_delivery_bn += (q.domestic_m + q.optional_m) / 1e3;
                 r.issued_for_delivery_bn += q.issue_iqd_m / (market.economy.iqd_per_usd * 1e3);

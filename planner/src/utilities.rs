@@ -505,7 +505,7 @@ pub fn audit(b: &Ledger) -> Result<()> {
     for (m, u) in b.months.iter().zip(&b.utilities) {
         ensure!(
             (m.year, m.month) == (u.year, u.month)
-                && eq(u.capacity(), m.domestic_capacity_m)
+                && eq(u.capacity(), m.domestic_capacity_m + m.unstaffed_capacity_m)
                 && eq(u.initial_load_gwh, u.served_gwh + u.unserved_gwh)
                 && eq(u.initial_served_gwh + u.shifted_gwh, u.served_gwh)
                 && eq(

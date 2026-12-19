@@ -13,7 +13,9 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**Try a change in the WebAssembly preview.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. The model runs on your device across all 18 reporting areas from 2027 to 2050. Investment, trade, household spending and income still differ from the [national study](national/README.md). Treat these results as experimental.
+**Try a change in the WebAssembly preview.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. You can also [compare Iraqi operation of AI and robotics with imported systems](planner/README.md#how-does-local-operation-change-the-need-for-paid-work) and see how extra shifts affect household purchases and care.
+
+The model runs on your device across all 18 reporting areas from 2027 to 2050. Investment, trade, household spending and income still differ from the [national study](national/README.md). Treat these results as experimental.
 
 <!-- begin attainment -->
 

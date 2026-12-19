@@ -58,6 +58,7 @@ pub struct Line {
     pub iraqi_inputs_bn: f64,
     pub skills_gap_bn: f64,
     pub network_gap_bn: f64,
+    pub dispatch_gap_bn: f64,
 }
 #[derive(Default, Deserialize, Serialize, Debug)]
 pub struct Year {
@@ -87,11 +88,16 @@ pub struct Year {
     pub task_requested_h: f64,
     pub task_unserved_h: f64,
     pub private_work_share: f64,
+    pub unstaffed_capacity_bn: f64,
+    pub staff_home_gap_bn: f64,
+    pub staff_export_gap_bn: f64,
+    pub staffing_gap_bn: f64,
     pub gateway_reduction: f64,
     pub gateway_maintenance: f64,
     pub deferred_programme_m: f64,
     pub grid_renewal_m: f64,
     pub system_open_bid_bn: f64,
+    pub system_import_lots_bn: f64,
     pub grid_stage_h_per_mw: f64,
     pub design_contracts_bn: f64,
     pub forward_tools_bn: f64,
@@ -539,6 +545,7 @@ pub struct Month {
     pub provision: u32,
     pub rate: f64,
     pub equipment_imports_m: f64,
+    pub equipment_gap_m: f64,
     pub seller_collected_m: f64,
     pub seller_inputs_m: f64,
     pub seller_fees_m: f64,
@@ -616,6 +623,7 @@ pub struct Month {
     pub public_use_m: f64,
     pub service_imports_m: f64,
     pub domestic_capacity_m: f64,
+    pub unstaffed_capacity_m: f64,
     pub domestic_used_m: f64,
     pub ordinary_orders_m: f64,
     pub ordinary_filled_m: f64,
@@ -712,6 +720,8 @@ pub struct Month {
     pub source_raw_m: f64,
     pub source_advanced_m: f64,
     pub source_delivered_m: f64,
+    pub foreign_system_bid_m: f64,
+    pub foreign_system_lot_m: f64,
     pub source_machines_orders_m: f64,
     pub source_machines_m: f64,
     pub source_machine_saving_m: f64,
@@ -811,6 +821,52 @@ pub fn audit(path: u32, years: &mut [Year], months: &[Month]) -> Result<()> {
         );
         let period = &months[i * 12..i * 12 + 12];
         check(fx, y.opening_fx_bn * 1e3, year, "annual opening FX")?;
+        ensure!(
+            (0. ..=1.).contains(&y.private_work_share)
+                && y.task_unserved_h >= 0.
+                && y.staff_home_gap_bn >= 0.
+                && y.staff_export_gap_bn >= 0.,
+            "invalid work coverage in {year}"
+        );
+        check(
+            y.private_assigned_h / 1e6,
+            y.private_available_h.min(y.private_needed_h) / 1e6,
+            year,
+            "assigned private hours",
+        )?;
+        check(
+            (y.task_work_h + y.task_unserved_h) / 1e6,
+            y.task_requested_h / 1e6,
+            year,
+            "requested work",
+        )?;
+        check(
+            y.unstaffed_capacity_bn,
+            period.iter().map(|m| m.unstaffed_capacity_m).sum::<f64>() / 1e3,
+            year,
+            "unstaffed plant",
+        )?;
+        check(
+            y.staffing_gap_bn,
+            y.staff_home_gap_bn + y.staff_export_gap_bn,
+            year,
+            "unfilled orders",
+        )?;
+        let missed = period
+            .iter()
+            .map(|m| {
+                let orders = (m.ordinary_orders_m - m.ordinary_filled_m).max(0.)
+                    + (m.guarantee_due_m - m.current_issue_m).max(0.) / m.retail_price
+                    + (m.family_orders_m - m.family_issue_m).max(0.) / m.retail_price;
+                m.unstaffed_capacity_m.min(orders)
+            })
+            .sum::<f64>();
+        check(
+            y.staff_home_gap_bn,
+            missed / 1e3,
+            year,
+            "household orders missing shifts",
+        )?;
         y.budget_m = f64::INFINITY;
         for (j, m) in period.iter().enumerate() {
             ensure!(

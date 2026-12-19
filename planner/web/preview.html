@@ -69,7 +69,9 @@ footer{padding:25px 0 4px;font-size:14px}
 <button>Recalculate</button>
 </form>
 <div class="bar" id="industrial-options">
-<label>Equipment strategy<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
+<label>AI and robotics<select id="systems"><option value="4">Iraqi operation and support</option><option value="0">Import complete systems</option></select></label>
+<label>Private shifts<select id="shifts"><option value="study">Study employment path</option><option value="flexible">Offer additional voluntary shifts</option></select></label>
+<label>Machine tools<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
 <label>New ventures<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
 </div>
 <details><summary>All national inputs and service assumptions</summary>
@@ -115,6 +117,11 @@ footer{padding:25px 0 4px;font-size:14px}
 <section id="work-panel">
 <h2>What does automation change for residents?</h2>
 <p id="work-summary"></p>
+<div class="account-pair">
+<div><h3>AI and robotics purchases</h3><div id="system-funding"></div></div>
+<div><h3>What available shifts can deliver</h3><div id="shift-coverage"></div></div>
+</div>
+<small>Imported systems use the existing machinery budget. Orders that lack staff can justify new equipment next year. They generate no revenue or digital IQD until delivery.</small>
 <p>Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
 <div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
 <div class="machines" id="task-chart"></div>
@@ -451,6 +458,12 @@ function draw(){
     }))
     const tasks=result.automation.filter(r=>r.year===year)
     el('work-summary').textContent=year+' · '+fmt(y.paid_fte_m,2)+' million paid full-time equivalents across Iraq. '+fmt(y.task_support_h/1e6,1)+' million hours went to technical support and '+fmt(sum('reassigned_h')/1e6,1)+' million public hours were reassigned to services.'
+    el('system-funding').innerHTML=line('Iraqi spending',y.ai_local_iqd_tn+y.robotics_local_iqd_tn,'tn IQD')+
+        line('Foreign content',y.ai_fx_bn+y.robotics_fx_bn,'bn USD')+
+        line('Reserved for complete imports',y.system_import_lots_bn,'bn USD')
+    el('shift-coverage').innerHTML=line('Private workload staffed',100*y.private_work_share,'%')+
+        line('Unfilled domestic orders',y.staff_home_gap_bn,'bn USD')+
+        line('Lost net export opportunities',y.staff_export_gap_bn,'bn USD')
     el('task-chart').innerHTML=tasks.map(r=>{
         const rate=r.gross_h?100*r.saved_h/r.gross_h:0
         const task=r.task[0].toUpperCase()+r.task.slice(1)
@@ -590,7 +603,16 @@ function solve(){
         show()
     }catch(e){el('download').disabled=true;el('output').hidden=true;el('status').textContent=e.message;result=null}
 }
+function syncSystems(){
+    el('systems').value=String(Number(el('plan').value)&4)
+}
+el('plan').addEventListener('input',syncSystems)
+el('systems').addEventListener('change',()=>{
+    const plan=el('plan')
+    if(plan.validity.valid)plan.value=(Number(plan.value)&~4)|Number(el('systems').value)
+})
 function show(){
+    syncSystems()
     el('download').disabled=false
     if(!el('ledger').length)options('ledger',Object.keys(result).filter(k=>Array.isArray(result[k])).map(k=>k.replaceAll('_',' ')))
     el('status').textContent='Plan '+result.score.id+' · '+result.monthly.length+' months · '+data.areas.length+' areas · '+result.score.basic+' months short of basics'
@@ -602,6 +624,7 @@ function show(){
     draw()
 }
 function syncIndustry(g){
+    el('shifts').value=g.economy?.flexible_shifts?'flexible':'study'
     el('procurement').value=g.economy?.machines?.procurement??'managed'
     el('ventures').value=g.economy?.all_ventures?'39':'6'
 }
@@ -609,6 +632,7 @@ el('industrial-options').onchange=()=>{
     try{
         const g=JSON.parse(el('grid').value)
         g.economy.machines={...g.economy.machines,procurement:el('procurement').value}
+        g.economy.flexible_shifts=el('shifts').value==='flexible'
         g.economy.all_ventures=el('ventures').value==='39'
         el('grid').value=JSON.stringify(g,null,2)
     }catch{el('status').textContent='Correct the national input settings before changing industry options.'}

@@ -12,6 +12,19 @@ const test=`
 try{
 for(const link of document.querySelectorAll('nav a'))if(!document.getElementById(link.hash.slice(1)))throw Error('broken section '+link.hash)
 const first=result.years.at(-1).household_bn
+const originalPlan=Number(el('plan').value)
+el('systems').value='0'
+el('systems').dispatchEvent(new Event('change',{bubbles:true}))
+el('settings').requestSubmit()
+if(result.score.id!==(originalPlan&~4)||!result.years.some(y=>y.system_import_lots_bn>0&&y.staffing_gap_bn>0))throw Error('foreign system lots and shift coverage')
+const gap=result.years.find(y=>y.task_unserved_h>0)
+el('shifts').value='flexible'
+el('shifts').dispatchEvent(new Event('change',{bubbles:true}))
+el('settings').requestSubmit()
+if(!gap||!(result.years.find(y=>y.year===gap.year).task_unserved_h<gap.task_unserved_h))throw Error('additional voluntary shifts')
+if(el('system-funding').children.length!==3||el('shift-coverage').children.length!==3)throw Error('automation funding')
+el('reset').click()
+if(el('systems').value!=='4'||result.score.id!==originalPlan)throw Error('system reset')
 const products=el('product-offer')
 if(products.length!==72 || el('food-relief').children.length!==3 || !el('food-example').textContent.includes('7.5'))throw Error('consumer processing and trade')
 products.value='Logistics & distribution'

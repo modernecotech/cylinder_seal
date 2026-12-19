@@ -164,6 +164,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let mut tagged = 0.;
     let mut demand_history = crate::settlement::Demand::default();
     let mut gdp = open.gdp;
+    let mut unmet_work = 0.;
 
     let mut surplus: f64 = 0.;
     let mut dividend = 0.;
@@ -295,8 +296,23 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         let offers = ((opening_jobs * 1.013_f64.powi(t as i32)).min(workers * terms.participation)
             + project.net_jobs() / 1e6)
             .max(0.);
-        let workload = (opening_jobs * gdp / open.gdp / hour_yield).max(offers);
+        let workload = (opening_jobs * (gdp + unmet_work) / open.gdp / hour_yield).max(offers);
         let gross_private = (workload - civil).max(0.);
+        // The comparison policy can fill real vacancies beyond the
+        // inherited employment path. Reuse the service workforce so a
+        // participant cannot supply private and care hours simultaneously.
+        let shift_pool = if e.flexible_shifts {
+            let child = crate::services::Catalogue::child_share(year, terms.child_share);
+            let older = crate::residents::age_share(year, terms.older_share, [0.040, 0.057, 0.074]);
+            let adults = residents * (1. - child);
+            let enabled = d
+                .projects
+                .participants(project.care_places, (adults - residents * older) * 1e6);
+            adults * terms.participation + enabled / 1e6
+        } else {
+            offers
+        };
+        let available_h = (shift_pool - civil).max(0.) * 1.6e9;
         let mut station = stations.open(
             t,
             plant,
@@ -304,27 +320,57 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             crate::power::Budget {
                 local_m: surplus.max(0.) * 1e3,
                 imports_m: fx.max(0.) * 1e3,
-                hours: gross_private.min((workers - civil).max(0.)) * 1.6e9,
+                hours: available_h,
                 mm3: dispatch.water_room,
                 gwh: 0.,
             },
         );
         dispatch.connect(&station);
-        let mut tasks = fleet.operate(
-            &d.automation,
-            e,
-            &crate::automation::Resources {
-                t,
-                public_h: civil * 1.6e9,
-                private_h: gross_private * 1.6e9,
-                hours: ((workers - civil) * 1.6e9 - station.operating_h).max(0.),
-                wage: wage / 1600.,
-                cash_m: (surplus * 1e3 - station.upkeep_local_m - station.upkeep_fx_m).max(0.),
-                fx_m: (fx * 1e3 - station.upkeep_fx_m).max(0.),
-                power_gwh: dispatch.power_room,
-                water_mm3: (dispatch.water_room - station.cooling_mm3).max(0.),
-            },
-        );
+        let preview = |share: f64| {
+            fleet.operate(
+                &d.automation,
+                e,
+                &crate::automation::Resources {
+                    t,
+                    public_h: civil * 1.6e9,
+                    private_h: gross_private * share * 1.6e9,
+                    hours: (available_h - station.operating_h).max(0.),
+                    wage: wage / 1600.,
+                    cash_m: (surplus * 1e3 - station.upkeep_local_m - station.upkeep_fx_m).max(0.),
+                    fx_m: (fx * 1e3 - station.upkeep_fx_m).max(0.),
+                    power_gwh: dispatch.power_room,
+                    water_mm3: (dispatch.water_room - station.cooling_mm3).max(0.),
+                },
+            )
+        };
+        // Retain public services and maintenance. A smaller private run
+        // can still use the whole installed fleet, so recompute its hours
+        // instead of scaling the original labour requirement linearly.
+        let required_h = |share: f64, tasks: &crate::automation::Offer| {
+            gross_private * share * (1. - tasks.private) * 1.6e9
+                + tasks.support_h
+                + station.operating_h
+        };
+        let mut tasks = preview(1.);
+        let requested_h = required_h(1., &tasks);
+        let mut work_share = 1.;
+        if requested_h > available_h {
+            let mut high = 1.;
+            work_share = 0.;
+            tasks = preview(0.);
+            while high - work_share > 1e-15 {
+                let trial = (high + work_share) / 2.;
+                let offer = preview(trial);
+                if required_h(trial, &offer) <= available_h {
+                    work_share = trial;
+                    tasks = offer;
+                } else {
+                    high = trial;
+                }
+            }
+            tasks.unscheduled_private_h = (1. - work_share) * gross_private * 1.6e9;
+        }
+        let gross_private = gross_private * work_share;
         dispatch.operate(&d.utilities, e, tasks.power_gwh, tasks.water_mm3);
         let technology = tasks.active_bn;
         let local = tasks.share;
@@ -479,6 +525,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             choice: c,
 
             capacity_ratio: utilities,
+            work_share,
             health,
             budget: annual_capital,
             homes_needed: housing_gap + capital.units(d, "homes"),
@@ -507,7 +554,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         // The opening quote can use cash after operating costs and
         // recurring crude and inherited export receipts. Exclude future
         // orders and undrawn credit. This preview never buys equipment.
-        let system_open_bid_bn = if DETAIL {
+        let system_open_bid_bn = if DETAIL || !managed {
             let bid = tasks.bid(&d.automation, &fleet, e, wage / 1600., 1.);
             let available =
                 surplus * 1e3 - station.upkeep_local_m - station.upkeep_fx_m - tasks.cash_m;
@@ -549,7 +596,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             automation_stock_bn: technology,
             task_public_rate: tasks.public,
             task_private_rate: tasks.private,
-            task_work_h: workload * 1.6e9,
+            task_work_h: workload * 1.6e9 - tasks.unscheduled_private_h,
             task_public_h: civil * 1.6e9,
             task_saved_h: (gross_private * tasks.private + civil * tasks.public) * 1.6e9,
             task_support_h: support_h,
@@ -558,11 +605,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             eligible_share: tasks.scope,
             task_service_rate: tasks.service,
             conventional_scope: e.automation_efficiency,
-            task_eligible_h: workload * 1.6e9 * tasks.scope,
+            task_eligible_h: (workload * 1.6e9 - tasks.unscheduled_private_h) * tasks.scope,
             task_build_pool_h: gross_private * 1.6e9 * 0.15 * (1. - tasks.build),
             private_offered_h: (offers - civil).max(0.) * 1.6e9,
-            private_available_h: (offers - civil).max(0.) * 1.6e9,
-            private_needed_h: (gross_private * (1. - tasks.private) + support_h / 1.6e9) * 1.6e9,
+            private_available_h: available_h,
+            private_needed_h: requested_h,
             task_requested_h: workload * 1.6e9,
             grid_decline_gwh: decline,
             task_peak_growth_gwh: peak_growth,
@@ -597,9 +644,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
 
             ..Default::default()
         };
-        y.private_assigned_h = y.private_available_h.min(y.private_needed_h);
-        y.private_work_share = fill(y.private_assigned_h, y.private_needed_h);
-        y.task_unserved_h = (y.private_needed_h - y.private_assigned_h).max(0.);
+        y.private_assigned_h = gross_private * (1. - tasks.private) * 1.6e9 + support_h;
+        y.private_work_share = work_share;
+        y.task_unserved_h = tasks.unscheduled_private_h;
+        y.staff_export_gap_bn = q.staff_export_gap_bn;
         let mut ordinary_local = 0.;
         let mut paid_wallet = 0.;
         let mut paid_ordinary = 0.;
@@ -782,6 +830,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 + project_local)
                 .max(0.)
                 .min(capacity / 12.);
+            let unstaffed = (capacity / 12. - public_plant).max(0.) * (1. - work_share);
+            y.unstaffed_capacity_bn += unstaffed;
+            let capacity = capacity - unstaffed * 12.;
             let remaining_plant = (capacity / 12. - public_plant).max(0.);
             // A protected order competes for available plant only after
             // local operating renewals. Wallet and family deliveries below
@@ -1114,7 +1165,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             y.food_cost_gain_bn += gain;
             let foreign_wallet = (wallet_imports / 12.).min(fx.max(0.));
             fx -= foreign_wallet;
-            let equipment_fx = equipment.settle(paid_local, foreign_wallet);
+            let (equipment_fx, equipment_gap) = equipment.settle(paid_local, foreign_wallet);
             paid_wallet += paid_local + foreign_wallet;
             paid_ordinary += paid_local;
 
@@ -1232,8 +1283,19 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 care_draw[month],
             );
             let reserved = specific.made.total();
+            // Finished foreign systems compete only for unassigned machine
+            // orders. Keep dedicated components with the original suppliers.
+            // The lot is inside this invoice, never an additional FX payment.
+            let unassigned = (bids.machines - specific.reserved.machines).max(0.);
+            let foreign_bid = if managed {
+                0.
+            } else {
+                system_open_bid_bn / 12.
+            };
+            let foreign_lot = foreign_bid.min(unassigned);
+            y.system_import_lots_bn += foreign_lot;
             let generic = crate::industry::Bids {
-                machines: (bids.machines - specific.reserved.machines).max(0.),
+                machines: unassigned - foreign_lot,
                 household: (bids.household - specific.reserved.household).max(0.),
                 ..bids
             };
@@ -1331,6 +1393,12 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             fx -= family_inputs;
             let operating_inputs = operating_inputs + family_inputs;
             let consumed = consumed + extra_issue;
+            // Only actual unmet orders can justify another year of
+            // automation demand. Idle capacity alone creates no income.
+            let unfunded_home = (desired_wallet / 12. - gross_local - foreign_wallet).max(0.)
+                + (basic / 12. - current).max(0.)
+                + (family_orders / 12. / price - extra_issue).max(0.);
+            y.staff_home_gap_bn += unstaffed.min(unfunded_home);
             // Commit only remaining FX and existing producer cash, after
             // equipment, resident orders and prior obligations. The earmarked
             // Iraqi portion reuses a paid public contract without a new issue.
@@ -1705,6 +1773,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     specialist_bid_m,
                     specialist_paid_m,
                     equipment_imports_m: equipment_fx * 1e3,
+                    equipment_gap_m: equipment_gap * 1e3,
                     seller_collected_m,
                     seller_inputs_m,
                     seller_fees_m,
@@ -1765,6 +1834,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     public_use_m: public * 1e3,
                     service_imports_m: service_fx * 1e3,
                     domestic_capacity_m: capacity * 1e3 / 12.,
+                    unstaffed_capacity_m: unstaffed * 1e3,
                     domestic_used_m: (public_plant + consumed + domestic_build) * 1e3,
                     idle_m: (idle - extra_issue).max(0.) * 1e3,
                     ordinary_orders_m: desired_wallet * 1e3 / 12.,
@@ -1863,6 +1933,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     source_delivered_m: made.total() * 1e3,
                     source_raw_m: made.total() * e.tool_raw_share * 1e3,
                     source_advanced_m: made.total() * e.tool_advanced_share * 1e3,
+                    foreign_system_bid_m: foreign_bid * 1e3,
+                    foreign_system_lot_m: foreign_lot * 1e3,
                     source_machines_orders_m: other_paid * kit * 1e3,
                     source_machines_m: made.machines * 1e3,
                     source_machine_saving_m: machines * 1e3,
@@ -2077,10 +2149,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     public_retained_fte: (released * 1e6 - row.reassigned_h).max(0.) * 12. / 1600.,
                     private_accepted_fte: private_fte,
                     private_paid_fte: private_fte,
-                    declined_fte: (gross_private * (1. - tasks.private) + support_h / 1.6e9
-                        - private)
-                        .max(0.)
-                        * 1e6,
+                    declined_fte: (requested_h / 1.6e9 - private).max(0.) * 1e6,
                     paid_fte,
                     paid_h: paid_fte * 1600. / 12.,
                     full_time_month_h: 1600. / 12.,
@@ -2168,8 +2237,10 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         y.real_gdp_bn =
             y.household_bn + y.public_bn + y.investment_bn + y.oil_bn + y.exports_bn - y.imports_bn;
         gdp = y.real_gdp_bn;
+        y.staffing_gap_bn = y.staff_home_gap_bn + y.staff_export_gap_bn;
+        unmet_work = y.staffing_gap_bn;
         y.task_order_scale = if workload > 0. {
-            (gdp / open.gdp * opening_jobs / workload / hour_yield).max(1.)
+            ((gdp + unmet_work) / open.gdp * opening_jobs / workload / hour_yield).max(1.)
         } else {
             1.
         };
@@ -2195,11 +2266,15 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         };
         // Ring-fence the affordable work remaining on earlier stations.
         let prior = purse.units(unit, station.prior_due_m / (unit.local_m + unit.imports_m));
+        // At award, a complete imported system must fit inside the
+        // year's paid finished imports after domestic sourcing.
+        let mut foreign_room = (purse.imports_m - prior * unit.imports_m).max(0.);
+        if !managed {
+            foreign_room = foreign_room
+                .min((y.source_machines_orders_bn - y.source_machines_bn).max(0.) * 1e3);
+        }
         let potential = fill(y.growth_capital_bn * bid_share * 1000., award.total_m)
-            .min(fill(
-                purse.imports_m - prior * unit.imports_m,
-                award.equipment_m,
-            ))
+            .min(fill(foreign_room, award.equipment_m))
             .min(fill(
                 purse.local_m - prior * unit.local_m,
                 award.total_m - award.equipment_m,
@@ -2210,8 +2285,13 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         purse.local_m = (purse.local_m - (award.total_m - award.equipment_m) * potential).max(0.);
         purse.imports_m = (purse.imports_m - award.equipment_m * potential).max(0.);
         purse.hours = (purse.hours - y.task_install_h).max(0.);
-        let saving = if ordinary_imports > 0. {
-            y.source_machines_bn * domestic_share / ordinary_imports
+        let eligible_pool = if managed {
+            ordinary_imports
+        } else {
+            ordinary_imports - award.equipment_m * potential / 1e3
+        };
+        let saving = if eligible_pool > 0. {
+            y.source_machines_bn * domestic_share / eligible_pool
         } else {
             0.
         };
@@ -2399,7 +2479,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             + commissioned
             + y.finishing_bn * d.sites.iter().find(|s| s.id == "homes").unwrap().output;
         supplier_tools *= wear;
-        let made = if ordinary_imports > 0. {
+        let made = if managed && ordinary_imports > 0. {
             y.source_machines_bn / ordinary_imports
         } else {
             0.

@@ -51,9 +51,26 @@ assert(openingOffers.every(r=>r.relative_cost>0 && r.sold_bn===0))
 check('The opening trade book compares '+openingOffers.length+' offers')
 const firstUse=report.coverage.uses.calendar.different[0].year
 const firstConstruction=report.coverage.construction.calendar.different[0].year
-assert(firstConstruction>=2033&&firstUse>=2031)
+assert(firstConstruction>=2033&&firstUse>=2033)
 check('Construction matches the study through '+(firstConstruction-1))
 check('Consumption matches through '+(firstUse-1))
+for (const ledger of ['programme_statements','programme_resident_provision']){
+    assert(!report.coverage[ledger].calendar.different.some(r=>r.year<=2032),ledger)
+}
+check('wider provision count agrees in '+report.fields.provision_gaps.matched+' of '+report.fields.provision_gaps.total)
+function compareShifts(label, run){
+    const y=run.years.at(-1)
+    assert.equal(run.score.basic,0)
+    check('| '+[label,(100*y.private_work_share).toFixed(2)+'%',y.paid_fte_m.toFixed(2)+'m',
+        money(y.household_bn),money(y.exports_bn),y.care_pct.toFixed(2)+'%',y.provision_gaps].join(' | ')+' |')
+}
+compareShifts('Iraqi operation and support',book)
+compareShifts('Imported systems',solver.replay(reference & ~4))
+const extraShifts=solver.open().grid
+extraShifts.economy.flexible_shifts=true
+solver.open(extraShifts)
+compareShifts('Imported systems with voluntary shifts',solver.replay(reference & ~4))
+solver.open()
 check(whole(book.trade.length)+' product-year records include all '+inventory.trade.fields.length+' fields')
 const openingImport=book.monthly.find(r=>r.year===2030 && r.month===1)
 check('January 2030 imports agree at $'+openingImport.imports_m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'m')
@@ -104,7 +121,8 @@ check('pays $'+total(book.gateway_skills,'tuition_m').toFixed(2)+'m in tuition f
 check((book.gateway_lines.length/24)+' product accounts')
 const marketSpend=total(book.market_plans,'work_paid_m')
 const retained=total(book.market_plans,'retained_margin_m')
-const dollars=value=>'$'+value.toFixed(2)+'m'
+const decimal=value=>value.toFixed(2).replace(/^-0\.00$/,'0.00')
+const dollars=value=>'$'+decimal(value)+'m'
 check('overseas campaign in this run starts in '+book.market_work.find(w=>w.funded_share>0).year+' and the first collections arrive in '+book.buyer_orders.find(s=>s.collected_bn>0).year)
 check('Local work within existing public contracts | '+(total(book.market_work,'domestic_iqd_m')/1e3).toFixed(2)+'bn IQD')
 check('Overseas programme costs | '+dollars(total(book.market_work,'foreign_usd_m')))
@@ -119,7 +137,7 @@ solver.open(importStress)
 const stressed=solver.replay(reference)
 check('first funded specialist courses move from '+book.gateway_skills.find(s=>s.enrolled>0).year+' to '+stressed.gateway_skills.find(s=>s.enrolled>0).year)
 for(const y of stressed.years.filter(y=>[2034,2035,2038,2045,2050].includes(y.year))){
-    check('| '+y.year+' | '+[y.exports_bn,y.investment_bn,y.closing_fx_bn].map(n=>'$'+n.toFixed(2)+'bn').join(' | ')+' |')
+    check('| '+y.year+' | '+[y.exports_bn,y.investment_bn,y.closing_fx_bn].map(n=>'$'+decimal(n)+'bn').join(' | ')+' |')
 }
 const missed=stressed.monthly.find(m=>m.overdue_m>1e-6)
 check('Debt arrears start in '+new Date(Date.UTC(missed.year,missed.month-1)).toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}))

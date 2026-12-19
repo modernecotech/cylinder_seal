@@ -260,13 +260,15 @@ impl Catalogue {
             * (0.75 + 0.5 * child / (1. - child))
             * self.rules.formation
     }
+    pub(crate) fn child_share(year: u32, opening: f64) -> f64 {
+        crate::residents::age_share(year, opening, [0.329, 0.301, 0.274])
+    }
     pub fn quote(&self, e: &Economy, r: &Request) -> Offer {
         let p = &self.rules;
         let participation = e.volunteer_hours.unwrap_or(p.volunteering);
         let mut out = Offer::default();
         // Same age interpolation as the national demographic projection.
-        let child =
-            crate::residents::age_share(r.year, r.opening_child_share, [0.329, 0.301, 0.274]);
+        let child = Self::child_share(r.year, r.opening_child_share);
         let factor = r.residents_m * (1. - child) / 12.;
         let needs = self.care_hours(child);
         let mut counts = [0.; 3];

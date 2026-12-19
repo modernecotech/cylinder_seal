@@ -85,6 +85,7 @@ pub struct ProductAccount {
     pub returned_bn: Option<f64>,
     pub skills_gap_bn: f64,
     pub network_gap_bn: f64,
+    pub dispatch_gap_bn: f64,
 }
 
 /// Use the same sparse record for the browser, CSV and Parquet. A bid
@@ -307,6 +308,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             r.fees_bn += l.fees_bn;
             r.skills_gap_bn += l.skills_gap_bn;
             r.network_gap_bn += l.network_gap_bn;
+            r.dispatch_gap_bn += l.dispatch_gap_bn;
             // A routed product has different unit prices or lead times on
             // individual lines. Do not divide all sales by a catalogue price.
             if r.product == p.name
@@ -362,9 +364,14 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             }
             // Apply the gates in dispatch order. Space includes seasonal and
             // upstream booking limits. Skill and network losses are disjoint.
-            let staffed = r.delivered_bn + r.network_gap_bn;
-            let booked = staffed + r.skills_gap_bn;
-            r.work_coverage = Some(if booked > 0. { staffed / booked } else { 1. });
+            let qualified = r.delivered_bn + r.network_gap_bn + r.dispatch_gap_bn;
+            let booked = qualified + r.skills_gap_bn;
+            let staffed = qualified * b.years[t].private_work_share;
+            r.work_coverage = Some(if booked > 0. {
+                staffed / booked
+            } else {
+                b.years[t].private_work_share
+            });
             r.blocked_by_space_bn = (r.demand_bn - booked).max(0.);
             // Check actual settlement after Iraqi substitution. The FX paid
             // includes the raw and high-tech content of locally sourced inputs.
@@ -372,7 +379,7 @@ pub fn post(d: &Inputs, e: &Economy, b: &mut Ledger) -> Result<()> {
             let permitted = eq(inputs_due[ix], r.inputs_bn + local + r.processor_saving_bn);
             r.input_permission = Some(permitted);
             r.restricted_sale_bn = Some(if permitted { 0. } else { staffed });
-            r.blocked_by_inputs_bn = Some(r.network_gap_bn);
+            r.blocked_by_inputs_bn = Some((staffed - r.delivered_bn).max(0.));
             ensure!(
                 permitted && eq(r.demand_bn, booked + r.blocked_by_space_bn),
                 "unreconciled orders or inputs for {} {year}",

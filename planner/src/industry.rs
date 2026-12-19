@@ -244,6 +244,10 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
                 && orders
                     .iter()
                     .all(|(n, ord)| *n >= -1e-7 && *n <= *ord + 1e-6)
+                && m.foreign_system_lot_m >= 0.
+                && m.foreign_system_lot_m <= m.foreign_system_bid_m + 1e-6
+                && m.foreign_system_lot_m + x.source_machines_m
+                    <= x.source_machines_orders_m + 1e-6
                 && close(x.source_prior_sales_m, previous)
                 && close(delivered, x.source_delivered_m)
                 && close(
@@ -285,6 +289,17 @@ pub fn audit(book: &crate::engine::Ledger, e: &crate::inputs::Economy) -> anyhow
         let total = |f: fn(&Sourcing) -> f64| period.iter().map(f).sum::<f64>() / 1e3;
         anyhow::ensure!(
             close(y.source_machines_bn, total(|m| m.source_machines_m))
+                && close(
+                    y.system_import_lots_bn,
+                    book.months.as_chunks::<12>().0[(y.year - 2027) as usize]
+                        .iter()
+                        .map(|m| m.foreign_system_lot_m)
+                        .sum::<f64>()
+                        / 1e3
+                )
+                && (y.pathway & 4 != 0
+                    || y.ai_fx_bn + y.robotics_fx_bn
+                        <= y.source_machines_orders_bn - y.source_machines_bn + 1e-6)
                 && close(
                     y.source_machines_orders_bn,
                     total(|m| m.source_machines_orders_m)

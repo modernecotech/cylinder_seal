@@ -579,7 +579,12 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
                 })
                 .sum::<f64>()
                 / people,
-            distribution_m: m.resident_distribution_m,
+            // All household ownership and technology receipts. The equal cash
+            // dividend above is only one component of this reconciliation.
+            distribution_m: m.programme_dividend_m
+                + m.common_dividend_m
+                + m.technology_return_m
+                + m.resident_distribution_m,
             // Only a traced food processing margin can enter this subset.
             gain_dividend_m: m.gain_dividend_paid_m,
             opening_wallet_m: m.opening_wallet_m,

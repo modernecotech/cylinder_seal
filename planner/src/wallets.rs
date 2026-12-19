@@ -387,6 +387,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                     current_issue_iqd: current * scale,
                     claim_issue_iqd: catchup * scale,
                     family_iqd: family * scale,
+                    technology_return_iqd: m.technology_return_m * share * scale,
                     retail_price: price,
                     real_purchase_iqd: purchases * scale / price,
                     tracked_open_iqd: before * scale,

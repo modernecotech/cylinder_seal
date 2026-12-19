@@ -18,17 +18,33 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 | December dividend per resident | 2,395,530 IQD | 2,395,779 IQD |
 | Months with wider gaps in provision | 131 | 132 |
 
-The national check compares twelve measures in every year of all 32 configurations. **4,748 of 9,216 values agree**. Population, debt and the number of months with basic-order gaps agree in all 768 plan-years. The wider provision count agrees in 752 of 768 plan-years. The rounded amounts above can conceal differences in the underlying accounts.
+The national check compares twelve measures in every year of all 32 configurations. **5,068 of 9,216 values agree**. Population, debt and the number of months with basic-order gaps agree in all 768 plan-years. The wider provision count agrees in 760 of 768 plan-years. The rounded amounts above can conceal differences in the underlying accounts.
 
 The reference contains 51 ledgers. Six match in full, including processing plants, shared-host task quotes and personal FX records for an empty private register. Three of the six are empty in the reference plan. They cover unpaid claims, post-2050 grid repayments and household processor orders. Another 41 have the expected shape and differing values. The other 4 have missing records or fields. The release check requires a complete match. The generated `target/national-check.md` reports the first differing year and how many complete years agree for each ledger. The check compares 1,147 ledger-years against 51 tables.
+
+### How does local operation change the need for paid work?
+
+In the [browser preview](https://modernecotech.github.io/cylinder_seal/), start with **Restore baseline**. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
+
+| 2050 scenario | Private workload staffed | Paid FTE | Household purchases | Non-crude receipts | Care needs served | Months with wider gaps in 2050 |
+|---|---:|---:|---:|---:|---:|---:|
+| Iraqi operation and support | 100.00% | 13.12m | $5,465bn | $1,516bn | 100.00% | 0 |
+| Imported systems | 84.55% | 17.95m | $4,374bn | $1,230bn | 100.00% | 0 |
+| Imported systems with voluntary shifts | 100.00% | 20.01m | $5,223bn | $1,468bn | 99.61% | 12 |
+
+All three cases clear the financial basic order in all 288 months. The broader test also checks services and housing. With extra shifts, more people supply private production and fewer paid hours remain for care. The model reports a small care shortage in each month of 2050. These are national scenario totals. They cannot establish local access, personal willingness or actual free time.
+
+The [study’s conventional employment path](../national/model.py) grows inherited jobs by 1.3% a year, subject to participation, and includes changes from projects. The default uses this path for shift availability. With `flexible_shifts` enabled, employers can offer real vacancies to the larger pool of willing participants. A person’s available hours can be used once. The model keeps public commitments and recalculates how much private work the installed machines can complete with the available shifts. Unfilled orders inform the next equipment bid. They generate no receipts or digital IQD.
+
+In the import case, `foreign_system_lot_m` reserves part of the machinery invoice after dedicated Iraqi component contracts. The year-end award also has to fit within payments for finished imports. The reservation and the final invoice refer to the same budget. In the local case, Iraqi control requires funded design work and available suppliers. The technology return in the household statement is part of income already paid. Only the common dividend enters the shared cash amount.
 
 ### Which accounts still need work?
 
 | Reference ledger | Study records | Rust records | Missing fields | What remains |
 |---|---:|---:|---:|---|
-| `national` | 25 | 25 | 14 | Reconcile productive capacity, activity funding, staffing gaps and transport since 2027. The 2026 balance sheet agrees. |
+| `national` | 25 | 25 | 9 | Complete lease payments, venture finance and unmatched grid orders. The 2026 balance sheet agrees. |
 | `programme_annual` | 24 | 24 | 35 | Complete annual service, finance and production measures. |
-| `programme_monthly` | 288 | 288 | 32 | Reconcile settlement details across the full 24 years. |
+| `programme_monthly` | 288 | 288 | 30 | Reconcile settlement details across the full 24 years. |
 | `programme_transactions` | 25,391 | 17,043 | 0 | Trace each instruction to its payer and payee. The study includes zero-value instructions and uses different posting labels. |
 
 Both models now record 792 processor invoices. The first differing invoice values occur in 2034. Open the annual and monthly reports alongside `target/record-differences.json` to distinguish changes in quantities, timing and prices. The Rust cash journal records positive transfers, including separate entries for payroll currency exchange. Matching by payment identity leaves 9,001 zero-value study instructions, 151 positive study instructions and 804 native transfers without counterparts. A difference in the number of records alone cannot quantify a cash shortfall.
@@ -42,7 +58,7 @@ The native replay includes two optional financing and sourcing accounts. Both ha
 
 ### What the opening year establishes
 
-The opening trade book compares 72 offers with their rivals using the catalogue, workshop and venture prices. None of the new lines has paid sales in 2026. Construction matches the study through 2032. Consumption matches through 2030. The downloads leave a cell blank when a measure does not apply. For example, only housing sites have a housing pipeline.
+The opening trade book compares 72 offers with their rivals using the catalogue, workshop and venture prices. None of the new lines has paid sales in 2026. Construction matches the study through 2032. Consumption matches through 2032. The household statements and resident provision records also agree through 2032. The downloads leave a cell blank when a measure does not apply. For example, only housing sites have a housing pipeline.
 
 * The integrated Rust replay calculates all 576 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
 * The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
@@ -54,7 +70,7 @@ A further 5,715 opening fields agree across housing and other construction, expe
 
 Use `programme_annual` to check programme payments, investment, water, services, household coverage and outstanding digital IQD. Its 24 rows each combine 12 monthly settlements. Add annual payments across years, but take balances from the end of the period. For example, the change in outstanding IQD is the year’s issuance less retirement. Construction water is already included in the machinery and grid meter.
 
-The programme statement implements 227 of 262 fields. The monthly statement implements 472 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
+The programme statement implements 227 of 262 fields. The monthly statement implements 474 of 504 fields. A year without a material cash gap leaves the worst affected group blank. Local access remains unknown even when every basic payment clears.
 
 ### Can residents afford the basket?
 
@@ -210,13 +226,13 @@ Removing all export receipts and new foreign borrowing exhausts opening FX in No
 
 | Case 9 | Non-crude receipts | Investment | Closing FX |
 |---|---:|---:|---:|
-| 2034 | $11.62bn | $18.16bn | $0.00bn |
-| 2035 | $11.38bn | $23.39bn | $0.00bn |
-| 2038 | $13.06bn | $100.56bn | $0.00bn |
-| 2045 | $8.68bn | $11.44bn | $0.00bn |
-| 2050 | $2.85bn | $8.37bn | $0.00bn |
+| 2034 | $11.62bn | $28.75bn | $0.00bn |
+| 2035 | $11.38bn | $25.06bn | $0.67bn |
+| 2038 | $11.14bn | $79.02bn | $0.00bn |
+| 2045 | $6.16bn | $4.32bn | $0.00bn |
+| 2050 | $1.16bn | $3.44bn | $0.00bn |
 
-Debt arrears start in February 2046. No allocated specialist place awaits funding. Specialist tuition in 2050 totals $0.00m. Closing FX in 2050 is $0.00m at the precision shown. Domestic producer cash cannot settle an overseas invoice on its own. The run changes import content throughout the period, so the training delay alone cannot explain the subsequent decline.
+Debt arrears start in February 2045. No allocated specialist place awaits funding. Specialist tuition in 2050 totals $0.00m. Closing FX in 2050 is $0.00m at the precision shown. Domestic producer cash cannot settle an overseas invoice on its own. The run changes import content throughout the period, so the training delay alone cannot explain the subsequent decline.
 
 ### From the grid to household orders
 
@@ -316,7 +332,7 @@ target/release/cylinder-plan --grid target/settings.json replay 991487 target/ch
 
 The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the current development search, 72 frontier policies share 72 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the current development search, 90 frontier policies share 90 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 

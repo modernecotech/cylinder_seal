@@ -88,12 +88,15 @@ pub struct Contract {
     row: Statement,
 }
 impl Contract {
-    pub fn settle(&mut self, local: f64, imports: f64) -> f64 {
+    /// Return the FX paid and the replacement cost of uncovered contracts,
+    /// both in billions of dollars. Only the paid amount enters imports.
+    pub fn settle(&mut self, local: f64, imports: f64) -> (f64, f64) {
         let paid = imports.min(self.foreign_bn);
         let domestic = local.min(self.local_bn) * 1e9 / self.local_usd;
         self.row.domestic += domestic;
         self.row.imported += paid * 1e9 / self.row.rival_usd;
-        paid
+        let local_gap = (self.local_bn - local).max(0.) / self.local_usd * self.row.rival_usd;
+        (paid, local_gap + (self.foreign_bn - paid))
     }
     pub fn finish(self) -> Statement {
         let mut r = self.row;
@@ -149,6 +152,10 @@ pub fn audit(b: &Ledger, t: &Terms) -> Result<()> {
                 && eq(r.delivered, r.imported + r.domestic)
                 && (r.domestic == 0. || (r.year >= t.first_year && t.improved_usd < r.rival_usd))
                 && eq(imports, r.imported * r.rival_usd / 1e6)
+                && eq(
+                    months.iter().map(|m| m.equipment_gap_m).sum(),
+                    r.unmet * r.rival_usd / 1e6
+                )
                 && eq(r.payment_m, imports + r.domestic * t.improved_usd / 1e6)
                 && eq(r.payment_m, r.running_m + r.renewal_m)
                 && eq(r.renewal_m, r.payment_m * t.renewal_share)

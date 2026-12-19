@@ -2629,3 +2629,129 @@ fn retiring_grid_assets_beyond_2050_are_visible_to_earlier_tenders() {
     assert!(last.requested_mw >= last.started_mw);
     assert_eq!(b.months.last().unwrap().year, 2050);
 }
+
+#[test]
+fn paid_receipts_and_optional_orders_reconcile_to_the_household_statements() {
+    let (_, b) = country().replay(REFERENCE).unwrap();
+    let equal = |a: f64, b: f64| (a - b).abs() < 1e-6;
+    for (m, p) in b.months.iter().zip(&b.provision) {
+        let household = b
+            .statements
+            .iter()
+            .filter(|s| (s.year, s.month) == (m.year, m.month))
+            .map(|s| s.people * s.technology_return_iqd)
+            .sum::<f64>()
+            / (m.rate * 1e6);
+        assert!(equal(household, m.technology_return_m));
+        assert!(equal(
+            p.distribution_m,
+            household + m.resident_distribution_m + m.programme_dividend_m + m.common_dividend_m
+        ));
+        assert!(equal(p.dividend_m, m.dividend_paid_m));
+    }
+    assert!(b.deliveries.iter().any(|q| q.optional_m > 0.));
+    for y in &b.years {
+        let placed = b
+            .deliveries
+            .iter()
+            .filter(|q| q.year == y.year)
+            .map(|q| (q.protected_due_m + q.optional_m) * q.price_index)
+            .sum::<f64>()
+            / 1000.;
+        let accounted = b
+            .uses
+            .iter()
+            .filter(|r| r.year == y.year)
+            .map(|r| r.resident_order_bn)
+            .sum();
+        assert!(equal(placed, accounted));
+    }
+}
+
+#[test]
+fn unpaid_equipment_is_a_shortfall_and_never_a_second_import_bill() {
+    let terms = &country().inputs.services.equipment;
+    let mut order = terms.quote(2050, 1e6, 1e6, 1.);
+    let (paid, gap) = order.settle(0., 0.);
+    assert_eq!(paid, 0.);
+    assert!(gap > 0.);
+    let (paid, gap) = order.settle(order.local_bn, order.foreign_bn);
+    assert_eq!(paid, order.foreign_bn);
+    assert_eq!(gap, 0.);
+}
+
+#[test]
+fn finished_foreign_systems_cannot_also_receive_a_local_equipment_invoice() {
+    let c = country();
+    let id = REFERENCE & !4;
+    let (score, mut b) = c.replay(id).unwrap();
+    assert_eq!(score, c.evaluate(id));
+    assert!(b.years.iter().any(|y| y.system_import_lots_bn > 0.));
+    assert!(b.automation.iter().any(|a| a.equipment_fx_m > 0.));
+    for a in &b.automation {
+        assert_eq!(a.system_fx_m, a.equipment_fx_m);
+        assert_eq!(a.controlled_invoice_m, 0.);
+    }
+    for m in &b.months {
+        let y = &b.years[(m.year - 2027) as usize];
+        assert!((m.foreign_system_bid_m * 12. - 1e3 * y.system_open_bid_bn).abs() < 1e-6);
+        assert!(m.foreign_system_lot_m + m.source_machines_m <= m.source_machines_orders_m + 1e-6);
+    }
+    let m = b
+        .months
+        .iter_mut()
+        .find(|m| m.foreign_system_lot_m > 0.)
+        .unwrap();
+    m.foreign_system_lot_m = m.foreign_system_bid_m + 1.;
+    assert!(crate::industry::audit(&b, &c.grid.economy).is_err());
+    let (_, domestic) = c.replay(REFERENCE).unwrap();
+    assert!(domestic.years.iter().all(|y| y.system_import_lots_bn == 0.));
+    assert!(
+        domestic
+            .automation
+            .iter()
+            .any(|a| a.controlled_invoice_m > 0.)
+    );
+}
+
+#[test]
+fn unstaffed_shifts_limit_delivery_and_trigger_investment_without_issuing_income() {
+    let c = country();
+    let id = REFERENCE & !4;
+    let (_, mut b) = c.replay(id).unwrap();
+    let t = b.years.iter().position(|y| y.staffing_gap_bn > 0.).unwrap();
+    let y = &b.years[t];
+    assert!(y.private_work_share < 1. && y.private_needed_h > y.private_available_h);
+    assert!(y.task_unserved_h > 0. && y.unstaffed_capacity_bn >= y.staff_home_gap_bn);
+    assert!(y.staff_export_gap_bn > 0. && y.staff_home_gap_bn > 0.);
+    let next = &b.years[t + 1];
+    let order_signal = (y.real_gdp_bn + y.staffing_gap_bn) * 1e9 / next.output_usd_h;
+    assert!((next.task_requested_h - order_signal).abs() < 1e-4);
+    for m in &b.months[t * 12..(t + 1) * 12] {
+        assert!(m.unstaffed_capacity_m > 0.);
+        assert!((m.domestic_used_m + m.idle_m - m.domestic_capacity_m).abs() < 1e-6);
+    }
+    b.months[t * 12].unstaffed_capacity_m += 1.;
+    assert!(audit(id % 32, &mut b.years, &b.months).is_err());
+}
+
+#[test]
+fn voluntary_shifts_can_fill_unmet_orders_beyond_the_conventional_job_path() {
+    let id = REFERENCE & !4;
+    let (_, usual) = country().replay(id).unwrap();
+    let c = edited(|e| e.flexible_shifts = true);
+    let (score, flexible) = c.replay(id).unwrap();
+    assert_eq!(score, c.evaluate(id));
+    let t = usual
+        .years
+        .iter()
+        .position(|r| r.task_unserved_h > 0.)
+        .unwrap();
+    let y = &flexible.years[t];
+    let base = &usual.years[t];
+    assert!(y.private_available_h > base.private_available_h);
+    assert!(y.private_assigned_h <= y.private_available_h + 1e-5);
+    assert!(y.task_unserved_h < base.task_unserved_h);
+    assert!((y.task_requested_h - base.task_requested_h).abs() < 1e-4);
+    assert_eq!(flexible.months[0].base_iqd, usual.months[0].base_iqd);
+}

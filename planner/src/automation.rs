@@ -235,6 +235,7 @@ struct Quote {
 #[derive(Default)]
 pub struct Offer {
     t: usize,
+    pub unscheduled_private_h: f64,
     rows: [Quote; N],
     pub cash_m: f64,
     pub imports_m: f64,
@@ -485,8 +486,13 @@ impl Offer {
                 0.
             };
             let b = item.offers[self.t];
-            q.order =
-                (q.gross * b.potential * order_scale - q.installed + expiring).max(0.) * b.adoption;
+            q.order = ((q.gross + self.unscheduled_private_h * item.private * self.scope)
+                * b.potential
+                * order_scale
+                - q.installed
+                + expiring)
+                .max(0.)
+                * b.adoption;
             let cost =
                 q.order * item.spec.capital * b.capital_factor * (1. + p.offline * p.offline_cost)
                     / 1e6;

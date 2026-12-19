@@ -151,6 +151,7 @@ struct Asset {
     orders: f64,
     skill_gap: f64,
     network_gap: f64,
+    dispatch_gap: f64,
     repeat: f64,
 }
 struct Queue {
@@ -202,6 +203,7 @@ pub struct Capital {
 }
 #[derive(Default)]
 pub struct Orders {
+    pub staff_export_gap_bn: f64,
     pub owner_ratio: f64,
     pub export_margin: f64,
     pub dispatch: f64,
@@ -243,6 +245,7 @@ pub struct Context {
     pub choice: Choice,
 
     pub capacity_ratio: f64,
+    pub work_share: f64,
     pub health: f64,
     pub budget: f64,
     pub homes_needed: f64,
@@ -800,7 +803,11 @@ impl Capital {
         } else {
             1.
         };
-        q.dispatch = dispatch;
+        // FX and network access are checked first. Paid buyers cannot
+        // receive an order that lacks a staffed production shift.
+        let operable = dispatch;
+        let dispatch = operable * c.work_share;
+        q.dispatch = operable;
         q.export_loss_bn = shortfall.max(0.);
         for (i, p) in d.lines.iter().enumerate() {
             let (skills, network) = self.credentials.fractions(d, i);
@@ -831,8 +838,24 @@ impl Capital {
             }
             a.skill_gap = a.delivered * (1. - skills);
             a.delivered -= a.skill_gap;
-            a.network_gap = a.delivered * (1. - network.min(c.capacity_ratio) * dispatch);
-            a.delivered -= a.network_gap;
+            if c.work_share < 1. {
+                let booked = a.delivered * network.min(c.capacity_ratio) * operable;
+                let fees = charges(
+                    d,
+                    p,
+                    a.installed * c.capacity_ratio * operable,
+                    booked,
+                    a.repeat.min(booked),
+                );
+                q.staff_export_gap_bn +=
+                    (1. - c.work_share) * (booked * (1. - p.imported_cost(e)) - fees).max(0.);
+            }
+            // Access to the physical network is distinct from liquidity,
+            // utility interruptions and general workforce availability.
+            a.network_gap = a.delivered * (1. - network);
+            let undelivered = a.delivered * (1. - network.min(c.capacity_ratio) * dispatch);
+            a.dispatch_gap = (undelivered - a.network_gap).max(0.);
+            a.delivered -= undelivered;
             a.repeat = a.repeat.min(a.delivered);
             let (receipts, renewed, delivered_repeat) = if matches!(p.source, Source::Market { .. })
             {
@@ -1022,6 +1045,7 @@ impl Capital {
                     iraqi_inputs_bn: made,
                     skills_gap_bn: a.skill_gap,
                     network_gap_bn: a.network_gap,
+                    dispatch_gap_bn: a.dispatch_gap,
                 };
                 crate::transport::post(ledger, d, e, p, &line, a.booking);
                 ledger.lines.push(line);
