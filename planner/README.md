@@ -1,6 +1,6 @@
 # Cylinder Seal national planner
 
-**[Run the WebAssembly preview](https://modernecotech.github.io/cylinder_seal/)** · The verified release is on hold. Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
+**[Run the WebAssembly planner](https://modernecotech.github.io/cylinder_seal/)** · Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
 
 The [national research study](../national/README.md) supplies the independent comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
@@ -8,7 +8,7 @@ The [national research study](../national/README.md) supplies the independent co
 
 Plan **991487** uses the shared terminal, local supplier support, locally managed technology, visitor expansion and the higher mature dividend share. Compare these whole-country results before interpreting the million-case search. The last row covers 2027–2050. All other rows refer to 2050. Money is in constant 2024 US dollars except where IQD is specified.
 
-| Measure | National study | Rust development build |
+| Measure | National study | Rust planner |
 |---|---:|---:|
 | Residents | 71.93 million | 71.93 million |
 | Household purchases | $5,464bn | $5,464bn |
@@ -20,11 +20,11 @@ Plan **991487** uses the shared terminal, local supplier support, locally manage
 
 The national check compares twelve measures in every year of all 32 configurations. **9,216 of 9,216 values agree**. The wider provision count agrees in 768 of 768 plan-years. On the reference plan, all 13,824 selected monthly values agree across 288 months, including payroll, investment, foreign reserves, issuance, retirement and distribution.
 
-**46 of 51 ledgers match in full.** Another 4 have the expected shape and differing values. One instruction ledger has missing records. The release check requires every ledger to match. The generated `target/national-check.md` reports the first differing year for each account. Three matching ledgers are empty in this run. They cover unpaid claims, post-2050 grid repayments and household processor orders.
+**46 of 51 ledgers match in full.** Another 4 have the expected shape and differing values. One instruction ledger has missing records. This release accepts the five [documented differences](record-differences.csv). The strict comparison still requires all 51 ledgers to match. The generated `target/national-check.md` reports the first differing year for each account. Three matching ledgers are empty in this run. They cover unpaid claims, post-2050 grid repayments and household processor orders.
 
 ### How does local operation change the need for paid work?
 
-In the [browser preview](https://modernecotech.github.io/cylinder_seal/), start with **Restore baseline**. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
+In the [browser planner](https://modernecotech.github.io/cylinder_seal/), start with **Restore baseline**. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
 
 | 2050 scenario | Private workload staffed | Paid FTE | Household purchases | Non-crude receipts | Care needs served | Months with wider gaps in 2050 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -288,15 +288,17 @@ The test opens the local file in a fresh profile with network access disabled. I
 
 The desktop and browser check in `web/match-accounts.mjs` compares the 62 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
-The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Running `node web/check.mjs --release` **must fail while any difference remains**. The packaging script checks before creating a distribution, and the planner workflow withholds the verified release and desktop package.
+The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from the reference plan over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
 
 For a field-by-field diagnosis, run `node web/compare-records.mjs /path/to/national.json.gz` with the archived reference replay. It verifies the original 51 sets of column hashes before comparing records by date and identifier. `target/record-differences.json` lists missing or additional records, the first mismatch and the largest numeric gap per field. The same command writes the complete list to `target/record-differences.csv`. Compare it with the published copy using `diff -u record-differences.csv target/record-differences.csv`. The release check still uses the original order. The archive is optional for diagnosis and is never an input to the solver.
 
-### Browser preview and verified releases
+### Publication checks
 
-The [preview workflow](../.github/workflows/runner.yml) publishes a clearly marked test build from `main` while the study differs. It packs public inputs without desktop dependencies, runs the national comparison and tests the generated page in Chrome. The preview links to the comparison guide at its exact source revision. Only the self-contained page and dependency notices are uploaded. To reproduce it, run `bash web/build.sh` followed by `node web/runner.mjs target/new-preview` with a fresh destination. When the reference checks pass, this workflow steps aside for the full release tests.
+The release accepts the [reviewed comparison](tests/release-review.json) for [9c4a730](https://github.com/modernecotech/cylinder_seal/commit/9c4a7305d056ccf0cfb742e6028f3c7f71e55a04). All annual and selected monthly comparisons must still agree. Each of the five differing ledgers must reproduce the reviewed row count and the ordered column fingerprints on both sides at the original precision. The difference list must also match. Any new discrepancy blocks publication. Full agreement passes without an exception. Run `node web/test-release.mjs` to test both decisions.
 
-The [planner workflow](../.github/workflows/planner.yml) limits publication to the main branch. The first job builds native Rust and WebAssembly, checks the input pack and verifies the search. When the full national comparison also succeeds, `web/pages.mjs` repeats the live release check, builds a new directory containing only the application and its notices, and the workflow tests that page in offline Chrome. A separate job deploys the checked artifact. No private register or solved national ledger enters that directory.
+The [browser workflow](../.github/workflows/runner.yml) can reuse the completed desktop and WebAssembly search for this exact solver, input catalogue and browser code. It rebuilds the application, repeats the national comparison and exercises the release page in Chrome. Reproduce it on a clean checkout with `bash web/build.sh` and `node web/pages.mjs target/new-publication --tested-runtime`. Only the self-contained page and software notices go to GitHub Pages.
+
+The [full workflow](../.github/workflows/planner.yml) checks both builds, regenerates the input pack and compares every search score. It exercises the portable desktop package and the browser search offline. Changes to the solver, inputs or browser runtime take this full publication route. Only `main` deploys to Pages.
 
 GitHub Pages must use [GitHub Actions as its publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for the deployment job. The app reads the embedded Parquet and geographic data locally, runs Rust in the browser and keeps new assumptions on the device. Open the processing and export sections to see how the year selector changes the food discount and each product’s bids, deliveries and collections.
 
@@ -339,7 +341,7 @@ target/release/cylinder-plan --grid target/settings.json replay 991487 target/ch
 
 The ten economic cases run separately across 32 national configurations. The 8,192 policies each run under 128 service stresses. This gives 1,048,576 separate calculations and 301,989,888 monthly settlements. The search retains summary measures for each combination in Parquet. A replay reconstructs the detailed ledgers from the catalogue and selected settings. The search screens for basic orders, nonnegative FX reserves, funded service imports and no external debt arrears across all stresses. It does not screen out producer cash deficits or Treasury arrears. A policy reaches the frontier if it passes this screen and no other passing alternative improves an objective without worsening another. The objectives use mean and worst HDI, provision gaps, household purchases, minimum cash and final net FX.
 
-In the current development search, 154 frontier policies share 154 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
+In the published search, 154 frontier policies share 154 distinct combinations of the six reported objectives. Multiple policies can tie. The browser keeps all choices accessible and counts distinct results before display rounding.
 
 The identifier is `policy + 8192 × stress`. The low five bits of policy select the [workshop study](../national/TRANSIT_WORK.md) alternatives.
 

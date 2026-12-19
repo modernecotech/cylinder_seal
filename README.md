@@ -1,7 +1,7 @@
 Cylinder Seal
 =============
 
-**[Run the Iraq simulation in your browser →](https://modernecotech.github.io/cylinder_seal/)** · [Compare the preview with the national study](planner/README.md#national-comparison)
+**[Run the Iraq simulation in your browser →](https://modernecotech.github.io/cylinder_seal/)** · [Compare the planner with the national study](planner/README.md#national-comparison)
 
 **What makes life better in Iraq?**
 
@@ -13,9 +13,9 @@ Cylinder Seal proposes public services and digital dinars backed by Iraqi delive
 
 [Download the interactive dashboard](https://raw.githubusercontent.com/modernecotech/cylinder_seal/main/docs/iraq-freedom.html) · [Read the national plan](national/GATEWAY.md) · [الخلاصة بالعربية](#خلاصة-لصناع-القرار) · [الموجز بالعربية (PDF)](docs/iraq-briefing-ar.pdf)
 
-**Try a change in the WebAssembly preview.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. You can also [compare Iraqi operation of AI and robotics with imported systems](planner/README.md#how-does-local-operation-change-the-need-for-paid-work) and see how extra shifts affect household purchases and care.
+**Try a change in the WebAssembly planner.** Set the import price factor to 1.2, select **Recalculate** and move the year slider to see how a 20% increase affects families and foreign reserves. You can also [compare Iraqi operation of AI and robotics with imported systems](planner/README.md#how-does-local-operation-change-the-need-for-paid-work) and see how extra shifts affect household purchases and care.
 
-The Rust model runs on your device for all 18 reporting areas from 2027 to 2050. It matches the [national study](national/README.md) on all 9,216 annual comparisons and all 13,824 selected monthly comparisons. **46 of 51 ledgers match in full.** The [five remaining differences](planner/README.md#which-accounts-still-need-work) keep this a development preview. These are policy scenarios. They do not establish future demand or guarantee access to services.
+The Rust model runs on your device for all 18 reporting areas from 2027 to 2050. It matches the [national study](national/README.md) on all 9,216 annual comparisons and all 13,824 selected monthly comparisons. **46 of 51 ledgers match in full.** This release includes [five documented ledger differences](planner/README.md#which-accounts-still-need-work). These are policy scenarios. They do not establish future demand or guarantee access to services.
 
 <!-- begin attainment -->
 

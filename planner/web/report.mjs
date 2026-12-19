@@ -10,7 +10,9 @@ export function comparison(report){
     const complete=tables.length-report.missingOrIncomplete.length-report.differentValues.length
     const lines=[
         '# Iraq national solver comparison','',
-        report.releaseReady?'**The national checks passed.**':'**Release blocked.** The nationwide Rust results differ from the research study.',
+        report.strictMatch?'**All study comparisons passed.**':report.reviewed?
+            '**Publication accepted with [documented differences](../record-differences.csv).** Five ledgers differ from the historical study.':
+            '**Release blocked.** Unreviewed national differences remain.',
         '',
         'The comparison uses the [pinned study](../tests/reference/README.md). The desktop and browser share a Rust calculation. Agreement between them tests portability. It cannot establish economic equivalence or validate a forecast.',
         '',

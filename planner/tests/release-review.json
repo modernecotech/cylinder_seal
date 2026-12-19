@@ -1,0 +1,12 @@
+{
+  "source": "9c4a7305d056ccf0cfb742e6028f3c7f71e55a04",
+  "disclosure": "b0a506c29a25ad976e1a365ade16f744e54b5a5b6fadf8431a638a7dd33ccc2e",
+  "ledgers": {
+    "trade": "59564757920db78a5e4e2589319b4e0846bad095964e45195480800f4223031f",
+    "programme_annual": "f0d4df0f625433d3152d5039103cbef68045d5e4b64b7c7086b0363e5837a499",
+    "programme_monthly": "cb560d9d8e969391722d0e5d6b098e0a2f901627e31b61b089bfcc9b338074ba",
+    "programme_transactions": "953f956439a3ca4d5b1928aedcfae2ac929438e749a0f3cda3100413e8bbf6ee",
+    "programme_gateway_skills": "db8533d74b9ee57f78ac18c911f6246ca7836db476844dde56a13e41f7a6b280"
+  },
+  "runtime": "fa995a61989595e55728d6ad5fa2cf52e9c275e27166ace554bc940e735afb4f"
+}

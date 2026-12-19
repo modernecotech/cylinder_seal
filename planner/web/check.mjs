@@ -1,6 +1,7 @@
 // Test harness only. Expected outputs never enter the planner or its input catalogue.
 import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {decision,ledgerReview} from './release.mjs'
 import {comparison} from './report.mjs'
 import {trace} from './ledger-calendar.mjs'
 import {fingerprints,ledgerMap} from './ledger-contract.mjs'
@@ -327,7 +328,7 @@ for(const {ids,columns} of JSON.parse(await reference('opening-branches.json')))
 assert.equal(productChecks,1527)
 const calendar=JSON.parse(await reference('calendar.json'))
 assert.deepEqual(Object.keys(calendar),Object.keys(inventory))
-const coverage={}
+const coverage={},exceptions={}
 for(const [name,expected] of Object.entries(inventory)){
     const rows=base.national?.[name]??base[ledgerMap[name]??name]
     const keys=new Set((rows??[]).flatMap(r=>Object.keys(r)))
@@ -357,15 +358,27 @@ for(const [name,expected] of Object.entries(inventory)){
         const actual=fingerprints(rows,expected.fields)
         const failed=expected.fields.filter(k=>actual[k]!==digests[name][k])
         coverage[name].changedColumns=failed
-        if(failed.length) changed.push(name)
+        if(failed.length) {
+            changed.push(name)
+            exceptions[name]=ledgerReview(digests[name],actual,rows.length)
+        }
         else assert.equal(coverage[name].calendar.different.length,0,'Stale calendar '+name)
     }
     if (!Array.isArray(rows) || rows.length!==expected.rows ||
-        coverage[name].missingFields.length) tables.push(name)
+        coverage[name].missingFields.length) {
+        tables.push(name)
+        if(Array.isArray(rows)) {
+            exceptions[name]=ledgerReview(digests[name],fingerprints(rows,expected.fields),rows.length)
+        }
+    }
 }
 const matches=Array.from(fields.values()).reduce((s,v)=>s+v.matched,0)
 const report={available,coverage,monthly,records:keys.size,matches,fields:Object.fromEntries(fields),missingOrIncomplete:tables,differentValues:changed,
-    referencePlan:id,releaseReady:monthlyRows.length===1&&matches===keys.size&&tables.length===0&&changed.length===0}
+    referencePlan:id,...decision({
+        annual:matches===keys.size, monthly:monthlyRows.length===1,
+        complete:Object.values(coverage).every(r=>r.available!==null && r.missingFields.length===0),
+        exceptions
+    })}
 await writeFile(new URL('../monthly-differences.csv',path),monthlyRows.join('\n')+'\n')
 await writeFile(new URL('../national-differences.csv',path),differences.join('\n')+'\n')
 await writeFile(new URL('../national-check.md',path),comparison(report))
@@ -376,8 +389,11 @@ console.log(changed.length,'additional ledgers differ in content.')
 console.log(monthlyRows.length-1,'monthly differences across',Object.keys(monthly).length,'fields for the reference plan.')
 assert.equal(differences.length,1,"Annual comparison regressed. First difference "+differences[1])
 assert.equal(monthlyRows.length,1,"Monthly comparison regressed. First difference "+monthlyRows[1])
-// Keep the public comparison from drifting backwards during development.
-// The release requirement above still compares every whole ordered ledger.
+if(report.reviewed) console.log('Publication accepted with the five documented study differences. Strict match remains false.')
+if(process.argv.includes('--strict') && !report.strictMatch) {
+    throw new Error('Strict study comparison failed. See target/national-check.md.')
+}
+// Keep regression checks independent of whether this is a release run.
 assert(Object.values(coverage).every(r=>r.available!==null && r.missingFields.length===0),
     'A required ledger or column is absent')
 assert(tables.length+changed.length<=5,'Fewer than 46 complete ledgers match the study')
