@@ -160,7 +160,7 @@ function setupExperiments(){
         function display(){
             const {title,current,tip}=fields.get(setting.value)
             input.placeholder=typeof current==='boolean'?'true, false':'Enter values'
-            hint.textContent=title+' · Current value '+(current??'from catalogue')+'. '+(tip||(title.includes('share')?'Enter fractions from 0 to 1.':''))
+            hint.textContent=title+' · Current value '+(typeof current==='number'?String(+current.toFixed(4)):current??'from catalogue')+'. '+(tip||(title.includes('share')?'Enter fractions from 0 to 1.':''))
             input.value=''
         }
         function populate(){
@@ -248,6 +248,8 @@ function setupExperiments(){
             const key=path.split('/').at(-1)
             if(path==='/grid/economy/cooperation')return v.length?v.map(a=>a.partner).join(', '):'No joint services'
             if(Array.isArray(v)&&['offers','household_offers','sectors','services'].includes(key)){
+                if(v.length>=10 && key==='sectors')return fmt(totalOf(v,'opening_mentors'))+' opening mentors'
+                if(v.length>=10 && key==='offers')return v.length+' offers · '+(v.some(o=>o.annual_cost_gain)?'costs improve':'no added learning')
                 return v.map(o=>(o.title??o.name)+(key==='sectors'?' · opening mentors '+fmt(o.opening_mentors):'')).join(', ')
             }
             return (fields.get(path)?.title??path)+' · '+(typeof v==='object'?JSON.stringify(v):v)
@@ -266,7 +268,7 @@ function setupExperiments(){
         })
         for(const v of [changes||'Unchanged inputs',row.cash_and_basic_pass?'Pass':'Shortfall',row.improved,row.declined,fmt(row.real_common_iqd),row.joint_partners,row.basic_gap_months,row.wider_gap_months,
             fmt(row.housing_gap),row.hdi.toFixed(4),fmt(row.basic_iqd),fmt(row.dividend_iqd),
-            usd(row.purchases_per_resident),fmt(row.service_cost_m,2),fmt(row.visitor_trips_m,2),
+            usd(row.purchases_per_resident),fmt(row.service_cost_m,2),fmt(row.visitor_trips_m*1e6),
             fmt(row.service_exports_bn,2),fmt(row.exports_bn,2),fmt(row.imports_bn,2),fmt(row.net_fx_bn,2)]){
             tr.insertCell().textContent=v
         }
@@ -286,7 +288,14 @@ function setupExperiments(){
         housing_gap:['Homes missing · 2050',0],
         hdi:['Programme HDI · 2050',5],
         purchases_per_resident:['Purchases per resident · 2050 USD',2],
-        visitor_trips_m:['Visitor trips · 2050 million',2],
+        visitor_trips_m:['Visitor trips · 2050',0],
+        guest_nights:['Guest nights · 2050',0],
+        visitor_rooms:['Programme rooms open · 2050',0],
+        visitor_sales_bn:['Visitor receipts · 2050 USD bn',2],
+        visitor_net_bn:['Visitor FX after build · 2050 USD bn',2],
+        visitor_capital_bn:['Visitor investment · 2050 USD bn',2],
+        new_offers_bn:['New offer receipts · 2050 USD bn',2],
+        new_offers_net_bn:['New offer operating FX · 2050 USD bn',2],
         service_cost_m:['Public service costs · 2050 USD m',2],
         service_exports_bn:['Service exports · 2050 USD bn',2],
         exports_bn:['Non-crude receipts · 2050 USD bn',2],
@@ -322,9 +331,10 @@ function setupExperiments(){
             bar.style.width=length+'%'
             bar.style.marginLeft=(delta<0?50-length:50)+'%'
             if(delta<0)bar.style.background='#b3612c'
-            const diff=fmt(delta,decimals)
+            const units=key==='visitor_trips_m'?1e6:1
+            const diff=fmt(delta*units,decimals)
             value.className='quantity'
-            value.textContent=fmt(row[key],decimals)+(row.case?' ('+(delta>0 && diff!=='0'?'+':'')+diff+')':'')
+            value.textContent=fmt(row[key]*units,decimals)+(row.case?' ('+(delta>0 && diff!=='0'?'+':'')+diff+')':'')
             track.append(bar)
             mark.append(row.case?'Case '+row.case:'Starting case',track,value)
             host.append(mark)
@@ -365,6 +375,24 @@ function setupExperiments(){
         try{run(specification())}catch(err){message(err.message,true)}
     }
     function chooseExample(id){
+        if(id==='horizons'){
+            if(!result||el('download').disabled){message('Recalculate the starting plan first.',true);return}
+            const choices=structuredClone(exampleChoices.horizons)
+            const p=result.grid.economy.portfolio
+            for(const key of ['sectors','offers']){
+                const name=econ+'portfolio/'+key,owned=new Set(choices[name][0].map(a=>a.name))
+                choices[name]=choices[name].map(items=>[...p[key].filter(a=>!owned.has(a.name)),...items])
+            }
+            const market=econ+'portfolio/market_factors'
+            choices[market]=choices[market].map(v=>({...p.market_factors,...v}))
+            clear()
+            axes.replaceChildren()
+            setStructured(choices)
+            el('structured').open=false
+            el('indicator').value='visitor_net_bn'
+            message('Compare 64 combinations of market access, room cost, seasonal bookings, investment, opening mentors and learning. The ten catalogue proposals replace entries of the same names in the comparison.')
+            return
+        }
         if(id==='partners'){
             clear()
             axes.replaceChildren()
@@ -454,7 +482,7 @@ function setupExperiments(){
             ['name','Product or service name','text'],['industry','Industry profile','sector'],['first_market_year','First market year','year'],
             ['build_years','Build time · years','duration'],['price_usd','Unit price · USD','positive'],['rival_usd','Rival unit price · USD','positive'],
             ['capital_per_unit_usd','Capital per annual unit · USD','positive'],['imported_share','Direct import share · 0 to 1','fraction'],
-            ['market_bn','2050 buyer budget · USD bn'],['reach','Reachable share · 0 to 1','fraction'],['renewal','Renewal share · 0 to 1','fraction']
+            ['annual_cost_gain','Annual cost improvement after launch · share','fraction'],['market_bn','2050 buyer budget · USD bn'],['reach','Reachable share · 0 to 1','fraction'],['renewal','Renewal share · 0 to 1','fraction']
         ]
         for(const [key,title,type] of fields){
             const input=label(proposal,title,document.createElement(['sector','category'].includes(type)?'select':'input'))
@@ -468,6 +496,7 @@ function setupExperiments(){
                 input.step=['duration','year'].includes(type)?'1':'any'
                 input.min=type==='year'?'2027':type==='duration'?'1':'0'
                 if(type==='fraction')input.max='1'
+                if(key==='annual_cost_gain')input.value='0'
             }
         }
     }

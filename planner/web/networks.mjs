@@ -233,12 +233,12 @@ function networkReader(){
         frequency()
         const v=now
         pair('ride-count',[
-            ['Urban trips',metric(v.trips_m,'million')],['Shifted from road',metric(v.shifted_m,'million')],
-            ['Trips to facilities',metric(v.facility_trips_m,'million trips')],['Actual access within 30 minutes',result.progress[i].essentials_30_pct==null?'Unknown':fmt(result.progress[i].essentials_30_pct,1)+'%']
+            ['Urban trips',fmt(v.trips_m*1e6)],['Shifted from road',fmt(v.shifted_m*1e6)],
+            ['Trips to facilities',fmt(v.facility_trips_m*1e6)],['Actual access within 30 minutes',result.progress[i].essentials_30_pct==null?'Unknown':fmt(result.progress[i].essentials_30_pct,1)+'%']
         ])
         pair('ride-benefit',[
             ['Net household savings',money(v.net_travel_m)],['Time saved on shifted trips',metric(v.time_saved_m_h,'million hours')],
-            ['Net injuries avoided',v.injuries_avoided==null?'Unknown':fmt(v.injuries_avoided,1)],
+            ['Net injuries avoided',v.injuries_avoided==null?'Unknown':fmt(v.injuries_avoided)],
             ['Travel assumption',e.networks.travel.load?fmt(100*e.networks.travel.load,1)+'% occupancy':'No uptake assumed']
         ])
         put('network-safety',v.trips_m>0?'For fewer total injuries in this comparison, the rail injury rate per million trips must be below '+fmt(100*e.networks.travel.road_share,1)+'% of the comparable road rate. Local rates and station access still need measurement.':'')

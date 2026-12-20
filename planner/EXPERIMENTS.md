@@ -2,6 +2,36 @@
 
 [Open the planner](https://modernecotech.github.io/cylinder_seal/#open-plans) and choose **What would you change in Iraq?** Each case settles the full population from 2027 to 2050. The national accounts cover all 18 reporting areas. They cannot verify individual access, quality or satisfaction.
 
+## Tourism and new industries
+
+[Open Destinations](https://modernecotech.github.io/cylinder_seal/#visitors) for the nine circuits. **Run Build and train** applies higher visitor priority, the original visitor market and room quote, and ten proposals with opening mentors and cost improvements. It preserves unrelated settings. Starting from **Reset** reproduces case 22 in [the annual tables](TOURISM_LEDGER.md). Open [Diaspora & skills](https://modernecotech.github.io/cylinder_seal/#diaspora) to turn mentors and cost improvements on and off independently. A sector’s opening mentors represent potential capacity. Verified trainers and partner fees need separate evidence.
+
+For the whole experiment open [Compare plans](https://modernecotech.github.io/cylinder_seal/#open-plans), choose **Tourism and new industries** and **Compare combinations**. Select a measure to see changes in net visitor FX, collected sales, room capacity or resident provision. The opening case plus 64 combinations vary six assumptions independently. Market access changes the common pool, never the count of distinct customers. Each case uses the complete national settlement.
+
+| Input within the economy | Two values used |
+| --- | --- |
+| `visitor_priority` | 2% or 6% priority within remaining export funds |
+| `portfolio.market_factors` for Tourism & hospitality | Opening buyer budget or 60% more |
+| `portfolio.room_cost_change` | Opening quotation or 50% more |
+| `portfolio.visitor_rescheduling` | Move none or 25% of eligible peak demand to quieter dates, excluding the marshes and pilgrimage |
+| `portfolio.sectors` | No opening mentors or the proposed 1,560 across ten industries |
+| `portfolio.offers` | No additional learning or 250–350 basis points of annual cost improvement after market entry |
+
+New offers accept an optional `annual_cost_gain` fraction, default zero. Only the years after the offer’s first market year receive the extra cost change. This is a commercial assumption. A gain cannot create training places, buyers, orders or a commissioned workshop on its own. The other model inputs still determine those results. [Read the delivery plan and limitations](TOURISM.md).
+
+Run these commands in `planner/` with the Rust, Wasm and Node tools described in the [planner guide](README.md).
+
+```sh
+cargo build --locked --release
+bash web/build.sh
+target/release/cylinder-plan explore experiments/horizons.json target/horizons
+target/release/cylinder-plan explore target/horizons/experiment.json target/horizons-22 --case 22
+node web/tourism-report.mjs
+node web/check-experiments.mjs
+```
+
+The generator uses the Rust solver compiled to WebAssembly. The check independently replays the cases with the desktop application, compares their results and rejects stale published tables. It never uses the published report as an input to the model.
+
 ## Questions to try
 
 **Can people travel without buying a car?** In [public transport](https://modernecotech.github.io/cylinder_seal/#public-transport), keep Iraqi bids enabled and set annual train-km per route-km to zero. Compare operating costs and capacity against the original timetable. Restore the baseline and change only the equipment sourcing. Check how much foreign currency goes into components even when vehicles are assembled in Iraq. [Read both comparisons](PROGRESS.md#public-transport-and-local-manufacturing).

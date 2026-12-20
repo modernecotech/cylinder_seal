@@ -10,7 +10,8 @@ for(const name of ['solver.wasm','data/manifest.json',...Object.keys(data).map(k
 }
 const asset=name=>readFile(new URL(name,import.meta.url),'utf8')
 const [template,style,art,navigation]=await Promise.all(['preview.html','atlas.css','river.svg','navigation.mjs'].map(asset))
-const page=template.replace('/* ATLAS CSS */',()=>style).replace('<!-- RIVER -->',()=>art).replace('/* NAVIGATION */',()=>navigation)
+const [journeys,panel,choices]=await Promise.all(['journeys.mjs','journeys.html','choices.mjs'].map(asset))
+const page=template.replace('<!-- DESTINATIONS -->',()=>panel).replace('/* JOURNEYS */',()=>journeys).replace('/* CHOICES */',()=>choices).replace('/* ATLAS CSS */',()=>style).replace('<!-- RIVER -->',()=>art).replace('/* NAVIGATION */',()=>navigation)
 const {loadSolver}=await import(new URL("solver.mjs",base))
 const worker=loadSolver.toString()+"\n"+await readFile(new URL("search.mjs",import.meta.url),"utf8")
 const experiments=await readFile(new URL("experiments.mjs",import.meta.url),"utf8")
@@ -18,7 +19,7 @@ const networks=await readFile(new URL("networks.mjs",import.meta.url),"utf8")
 const imports=await readFile(new URL('imports.mjs',import.meta.url),'utf8')
 const progress=await readFile(new URL('progress.mjs',import.meta.url),'utf8')
 const examples={}
-for(const key of ['rail_delivery','networks','sourcing','connected','everyday','visitors','creative','sharing','partners']){
+for(const key of ['rail_delivery','networks','sourcing','connected','everyday','visitors','horizons','creative','sharing','partners']){
     const spec=JSON.parse(await readFile(new URL('../experiments/'+key+'.json',import.meta.url)))
     examples[key]=spec.axes
 }

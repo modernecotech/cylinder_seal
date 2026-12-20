@@ -5,6 +5,12 @@ Cylinder Seal
 
 **Take a four-step tour** · [For residents](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [For decision makers](https://modernecotech.github.io/cylinder_seal/#guide-delivery-1) · [For producers](https://modernecotech.github.io/cylinder_seal/#guide-produce-1)
 
+**[What could one visit to Iraq make possible?](https://modernecotech.github.io/cylinder_seal/#guide-visit-1)** Explore nine journeys, from a family visit in Kirkuk to a festival in Basra. Trace the same receipt through rooms, kitchens, transport, experiences and shops. [See the researched plan](planner/TOURISM.md) and [annual construction budgets and foreign exchange](planner/TOURISM_LEDGER.md).
+
+**[Build a new industry with Iraqis abroad](https://modernecotech.github.io/cylinder_seal/#guide-invent-1)** Test ten proposals such as dry cooling, palm fibre panels, accessible venue software and satellite irrigation services. Compare the same offers with and without instructors and cost improvements.
+
+On [Destinations](https://modernecotech.github.io/cylinder_seal/#visitors), choose **Run Build and train**. From the opening plan, simulated trips in 2050 rise from 30,681,906 to 53,989,109 while the real monthly common share falls from 2,222,368 to 2,218,575 IQD. These are conditional results. Other industries compete for resources and much of the new construction opens after 2050. Follow the [matched comparisons](planner/TOURISM_LEDGER.md#how-sensitive-are-the-results) before choosing a policy.
+
 **What makes life better in Iraq?**
 
 What would make a family in Iraq wealthier? A secure home. A school within reach. Medicine when someone is ill. A reliable way to get across town, time with friends and the means to try something new.

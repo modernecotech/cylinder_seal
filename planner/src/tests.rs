@@ -3745,3 +3745,95 @@ fn reject_impossible_network_inputs() {
     p.travel.road_injuries_per_million = Some(-1.);
     assert!(p.validate().is_err());
 }
+
+#[test]
+fn visitor_packages_reconcile_and_flexible_dates_preserve_protected_routes() {
+    let (_, base) = country().replay(REFERENCE).unwrap();
+    let c = edited(|e| {
+        e.portfolio.visitor_rescheduling = 0.25;
+        e.portfolio.room_cost_change = 0.5;
+    });
+    let (score, run) = c.replay(REFERENCE).unwrap();
+    assert_eq!(score, c.evaluate(REFERENCE));
+    assert_eq!(run.visitor_routes.len(), YEARS * 9);
+    assert!(
+        run.visitor_routes
+            .iter()
+            .any(|r| r.build_fx_bn > 0. && r.build_local_iqd_m > 0.)
+    );
+    for (a, b) in base.visitor_routes.iter().zip(&run.visitor_routes) {
+        assert_eq!(a.route, b.route);
+        let movable = !matches!(b.route.as_str(), "Pilgrimage" | "Marsh ecology");
+        assert_eq!(
+            b.peak_demand_share,
+            a.peak_demand_share * if movable { 0.75 } else { 1. }
+        );
+        assert!(
+            b.peak_bookings <= b.peak_slots + 1e-6 && b.other_bookings <= b.off_peak_slots + 1e-6
+        );
+        assert_eq!(b.meals, b.guest_nights * 3.);
+        assert_eq!(b.transfer_legs, b.trips * 2.);
+        if a.room_starts > 1e-6 && b.room_starts > 1e-6 {
+            assert!((b.rooms_bn / b.room_starts - 1.5 * a.rooms_bn / a.room_starts).abs() < 1e-12);
+        }
+        assert!(
+            (b.sales_bn
+                - b.lodging_bn
+                - b.catering_bn
+                - b.mobility_bn
+                - b.experiences_bn
+                - b.retail_bn)
+                .abs()
+                < 1e-9
+        );
+        assert!(
+            (b.capital_bn - b.build_fx_bn - b.build_local_iqd_m / c.grid.economy.iqd_per_usd / 1e3)
+                .abs()
+                < 1e-9
+        );
+    }
+    let mut g = c.grid.clone();
+    g.economy.portfolio.visitor_rescheduling = 1.1;
+    assert!(Country::open(&c.root, g.clone()).is_err());
+    g.economy.portfolio.visitor_rescheduling = 0.;
+    g.economy.portfolio.room_cost_change = -1.;
+    assert!(Country::open(&c.root, g).is_err());
+}
+
+#[test]
+fn diaspora_industries_face_the_same_national_accounts_and_learn_after_launch() {
+    let study: crate::explore::Experiment =
+        serde_json::from_str(include_str!("../experiments/horizons.json")).unwrap();
+    assert_eq!(study.count().unwrap(), 65);
+    let replay = |n| {
+        let (id, g, _) = study.select(n).unwrap();
+        let c = Country::open(Path::new("iraq"), g).unwrap();
+        let (s, b) = c.replay(id).unwrap();
+        assert_eq!(c.evaluate(id), s);
+        b
+    };
+    let old = replay(6);
+    let new = replay(22);
+    let (id, mut g, _) = study.select(22).unwrap();
+    assert_eq!(id, REFERENCE);
+    for offer in &g.economy.portfolio.offers {
+        let lookup = |b: &Ledger, year| {
+            b.lines
+                .iter()
+                .find(|r| r.product == offer.name && r.year == year)
+                .unwrap()
+                .relative_cost
+        };
+        let y = offer.first_market_year;
+        assert_eq!(lookup(&old, y), lookup(&new, y));
+        assert!(lookup(&new, 2050) < lookup(&old, 2050));
+        assert!(
+            new.lines
+                .iter()
+                .filter(|r| r.product == offer.name && r.year < y)
+                .all(|r| r.receipts_bn == 0.)
+        );
+    }
+    g.economy.portfolio.offers[0].annual_cost_gain = 1.;
+    assert!(Country::open(Path::new("iraq"), g).is_err());
+}

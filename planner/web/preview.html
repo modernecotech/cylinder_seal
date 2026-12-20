@@ -290,7 +290,7 @@ h1{max-width:920px;margin:9px 0}
 <label>Policy number<input type="number" min="0" max="1048575" id="plan" required></label>
 <label>Order factor<input type="number" min="0" step="any" id="demand" required></label>
 <label>Import price factor<input type="number" min="0" step="any" id="price" required></label>
-<button>Recalculate</button>
+<button type="submit">Recalculate</button>
 </form>
 <small>The policy number controls five expansion switches, service and credit choices and a stress case. Your wider assumptions and proposed activities travel with the saved plan.</small>
 <div class="bar" id="industrial-options">
@@ -731,14 +731,10 @@ h1{max-width:920px;margin:9px 0}
   <a href="#customer-evidence">Check paid buyer evidence ↓</a>
 </div>
 </div>
-<div data-page="visitors" hidden>
-<div class="account-pair">
-<section id="visitors"><h2>Who visits Iraq?</h2>
-<p id="trip-summary"></p>
-<div id="visitor-flows"></div>
-<small>Modelled trips by route. Visitor demand, site access and residents’ access remain unverified. A visitor may travel more than once. Peak bookings reserve space for residents.</small>
-</section>
-<section><h2>What does Iraq earn in transit?</h2>
+<!-- DESTINATIONS -->
+<div data-page="freight" hidden>
+<div>
+<section id="freight"><h2>What does Iraq earn in transit?</h2>
 <p id="freight-summary"></p>
 <div id="freight-flows"></div>
 <small>Only collected service fees earn foreign currency. Processing receipts exclude the value of the cargo. Net FX deducts imported inputs and selling costs.</small>
@@ -805,7 +801,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="horizons-example" class="secondary">Tourism and new industries · 64 choices</button><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -817,7 +813,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><h2>How do the choices compare?</h2><label>Measure<select id="indicator"></select></label></div>
 <div id="changes-chart"></div>
 <small>The centre line marks the starting case. Left means less and right means more. A smaller shortfall improves provision. Scroll across the table for every measure.</small>
-<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Shared real IQD</th><th>Joint partners</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips m</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Shared real IQD</th><th>Joint partners</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
 <small>Improved and declined compare six living conditions with each case’s own 2027 starting point. Changes in capacity and programme counts stay separate. Shared real IQD is the monthly average of basic orders and dividends. Joint partners counts modelled exchanges. Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
 </div>
 <details id="add-activity"><summary>Propose a new product or service</summary>
@@ -856,7 +852,7 @@ h1{max-width:920px;margin:9px 0}
 </div>
 <div data-page="accounts" hidden>
 <section id="accounts"><div class="bar"><h2>Underlying accounts</h2><select id="ledger" aria-label="Ledger"></select></div>
-<p><small>Choose <strong>instructions</strong> for monthly authorisations, including unused lines. Choose <strong>transactions</strong> for settled payments. Each row gives the same amount in two currencies. Count only the settlement currency.</small></p>
+<p><small>People and item counts are rounded to whole units. Saved files retain calculation precision. Choose <strong>instructions</strong> for monthly authorisations, including unused lines. Choose <strong>transactions</strong> for settled payments. Each row gives the same amount in two currencies. Count only the settlement currency.</small></p>
 <div class="wrap"><table id="rows"></table></div></section>
 </div>
 </div>
@@ -869,7 +865,13 @@ h1{max-width:920px;margin:9px 0}
 /* SOLVER */
 const files=/* CATALOGUE */
 const el=id=>document.getElementById(id)
-const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d}).replace(/^-0(?:\.0+)?$/,'0')
+const formats=Array.from({length:5},(_,d)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}))
+const fmt=(n,d=0)=>formats[Math.min(d,4)].format(n).replace(/^-0(?:\.0+)?$/,'0')
+// Keep quantities and headcounts integral in the reader, with full precision in saved accounts.
+const millionsOfPeople=/^(?:people|residents|population|\w+_fte|visitor_trips|youth|youth_enrolled|adults|adults_25_plus|health|health_reach|completed|completions|returning|trips|facility_trips|shifted)_m$/
+const wholeField=/(?:^|_)(?:people|residents|population|population_residual|births_proxy|children|older|working_age|workers|fte|jobs|specialists|trainees|mentors|enrolled|students|completions|qualified|graduates|applicants|users|households|trips|bookings|rooms|guests|room_starts|meal[s]?|transfer_legs|guest_nights|room_nights|activity_places|units|orders_count|loads|hubs|stations|seats|lines|homes|housing_gap|room|visits|travellers|visitors|denied|awaiting_funds|awaiting_seat|awaiting_mentor|qualified_next_year|specialists_used|trained|residents_served|eligibles|processes|repairs|clients|floors|kits|deliveries|places|staff|instructors)$/
+const ledgerHeading=field=>(millionsOfPeople.test(field)?field.slice(0,-2):field).replaceAll('_',' ')
+const ledgerCell=(field,v)=>millionsOfPeople.test(field)?fmt(v*1e6):fmt(v,wholeField.test(field)||/(?:_iqd|_usd)$/.test(field)?0:/hdi|share|ratio|fraction/.test(field)?4:2)
 const stat=(label,value,unit)=>'<div><span>'+label+'</span><b>'+value+'</b><span>'+unit+'</span></div>'
 const source=async name=>Uint8Array.from(atob(files[name]),c=>c.charCodeAt(0))
 const solver=await openSolver(source).catch(error=>{
@@ -884,7 +886,7 @@ options('area',data.areas.map(a=>a.id))
 const charts=[['exports_bn','Non-crude receipts','#187f78'],['imports_bn','Imports','#bc611a'],['draw_bn','Borrowing','#444475']]
 el('legend').innerHTML=charts.map(([,name,c])=>'<span><i class="swatch" style="background:'+c+'"></i>'+name+'</span>').join('')
 const compactUSD=value=>value>=1000?'$'+fmt(value/1000,2)+'tn':value>=1?'$'+fmt(value,2)+'bn':'$'+fmt(value*1000,2)+' million'
-const usd=value=>'$'+fmt(value,2)
+const usd=value=>'$'+fmt(value)
 const totalOf=(rows,k)=>rows.reduce((sum,r)=>sum+r[k],0)
 const moneyRow=(label,value)=>'<div class="money"><span>'+label+'</span><strong>'+value+'</strong></div>'
 function showViews(y) {
@@ -908,7 +910,7 @@ function showViews(y) {
     el('population-note').textContent='Lower and higher paths vary the selected 2030, 2040 and 2050 population anchors by ±'+fmt(inputs.population_spread*100,2)+'%. Adjust population_spread in the national inputs.'
     el('population-rows').replaceChildren(...paths.filter(p=>p.case!=='project backed').map(p=>{
         const tr=document.createElement('tr')
-        for(const s of [p.case[0].toUpperCase()+p.case.slice(1),fmt(p.residents_m,2)+'m',compactUSD(p.household_bn),usd(p.purchases_per_person),compactUSD(p.exports_bn),fmt(p.housing_gap),p.provision_gaps+' months'])tr.insertCell().textContent=s
+        for(const s of [p.case[0].toUpperCase()+p.case.slice(1),fmt(p.residents_m*1e6),compactUSD(p.household_bn),usd(p.purchases_per_person),compactUSD(p.exports_bn),fmt(p.housing_gap),p.provision_gaps+' months'])tr.insertCell().textContent=s
         return tr
     }))
     el('project-year').textContent=year+' · What can be built and connected?'
@@ -1027,6 +1029,7 @@ function draw(){
     el('selected').textContent=year
     const y=result.years[year-2027]
     atlas.update(year)
+    journeys.draw(y)
     progressUI.draw(y)
     importsUI.draw(y)
     networkUI.draw(y)
@@ -1037,7 +1040,7 @@ function draw(){
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
     const sum=k=>mm.reduce((n,m)=>n+m[k],0)
-    const line=(k,n,unit)=>'<div class="money"><span>'+k+'</span><strong>'+fmt(n,2)+' '+unit+'</strong></div>'
+    const line=(k,n,unit)=>moneyRow(k,unit==='million'?fmt(n*1e6):fmt(n,['','IQD','USD','loads','tonnes','h'].includes(unit)?0:2)+' '+unit)
     const dinars=(k,millions)=>line(k,millions*mm[0].rate/1e6,'tn')
     const dollars=(k,billions)=>line(k,billions,'bn')
     const householdYear=result.programme_annual[year-2027]
@@ -1059,7 +1062,6 @@ function draw(){
     productBid()
     const common=result.resident_provision.filter(p=>p.year===year)
     const dec=common.at(-1)
-    const routes=result.visitor_routes.filter(r=>r.year===year)
     const lanes=result.freight.filter(r=>r.year===year)
     const work=result.transit_work.filter(r=>r.year===year)
     const aggregate=(items,key)=>items.reduce((n,r)=>n+r[key],0)
@@ -1147,17 +1149,7 @@ function draw(){
         const row=document.createElement('tr')
         row.insertCell().textContent=p.project
         const figures=['order_bn','delivered_bn','collected_bn','repeat_collected_bn'].map(k=>aggregate(orders,k)*1e9)
-        for(const value of [...figures,p.work_paid_m*1e6,p.next_bid_m*1e6])row.insertCell().textContent=fmt(value,2)
-        return row
-    }))
-    el('trip-summary').textContent=year+' · '+fmt(aggregate(routes,'trips')/1e6,2)+' million trips, '+fmt(aggregate(routes,'open_rooms'))+' open rooms and $'+fmt(aggregate(routes,'sales_bn'),2)+'bn in collected receipts.'
-    el('visitor-flows').replaceChildren(...routes.map(r=>{
-        const row=document.createElement('div')
-        row.className='money'
-        const name=document.createElement('span'), number=document.createElement('strong')
-        name.textContent=r.route
-        number.textContent=fmt(r.trips)
-        row.append(name,number)
+        for(const value of [...figures,p.work_paid_m*1e6,p.next_bid_m*1e6])row.insertCell().textContent=fmt(value)
         return row
     }))
     el('freight-summary').textContent=year+' · '+fmt(aggregate(lanes,'paid_loads'))+' paid loads. '+fmt(aggregate(work,'paid'))+' also paid for processing in Iraq.'
@@ -1187,7 +1179,7 @@ function draw(){
         return row
     }))
     const tasks=result.automation.filter(r=>r.year===year)
-    el('work-summary').textContent=year+' · '+fmt(y.paid_fte_m,2)+' million paid full-time equivalents across Iraq. '+fmt(y.task_support_h/1e6,1)+' million hours went to technical support and '+fmt(sum('reassigned_h')/1e6,1)+' million public hours were reassigned to services.'
+    el('work-summary').textContent=year+' · '+fmt(y.paid_fte_m*1e6)+' paid full-time equivalents across Iraq. '+fmt(y.task_support_h/1e6,1)+' million hours went to technical support and '+fmt(sum('reassigned_h')/1e6,1)+' million public hours were reassigned to services.'
     el('system-funding').innerHTML=line('Iraqi spending',y.ai_local_iqd_tn+y.robotics_local_iqd_tn,'tn IQD')+
         line('Foreign content',y.ai_fx_bn+y.robotics_fx_bn,'bn USD')+
         line('Reserved for complete imports',y.system_import_lots_bn,'bn USD')
@@ -1313,11 +1305,11 @@ function draw(){
     }
     const header=table.createTHead().insertRow()
     const fields=new Set(values.flatMap(row=>Object.keys(row)))
-    for(const name of fields)header.appendChild(document.createElement('th')).textContent=name.replaceAll('_',' ')
+    for(const name of fields)header.appendChild(document.createElement('th')).textContent=ledgerHeading(name)
     const body=table.createTBody()
     for(const row of values){
         const tr=body.insertRow()
-        for(const field of fields){const v=row[field];tr.insertCell().textContent=typeof v==='number'?fmt(v,4):v??'—'}
+        for(const field of fields){const v=row[field];tr.insertCell().textContent=typeof v==='number'?ledgerCell(field,v):v??'—'}
     }
 }
 function solve(){
@@ -1488,12 +1480,16 @@ const exampleChoices=/* EXAMPLES */
 /* IMPORTS */
 /* PROGRESS */
 /* NAVIGATION */
+/* JOURNEYS */
+/* CHOICES */
 const atlas=setupNavigation()
 const progressUI=progressReader()
 const importsUI=importReader()
 const networkUI=networkReader()
 const experiments=setupExperiments()
+const journeys=journeyReader()
 reset()
+setupChoices()
 atlas.start()
 </script>
 </html>

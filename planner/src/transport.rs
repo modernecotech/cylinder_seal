@@ -23,6 +23,29 @@ pub struct Booking {
 pub struct Visit {
     pub year: u32,
     pub route: String,
+    pub nights_per_trip: f64,
+    pub package_usd: f64,
+    pub room_nights: f64,
+    pub peak_demand_share: f64,
+    pub peak_slots: f64,
+    pub off_peak_slots: f64,
+    pub meals: f64,
+    pub transfer_legs: f64,
+    pub activity_places: f64,
+    pub service_hours: f64,
+    pub water_m3: f64,
+    pub power_kwh: f64,
+    pub waste_kg: f64,
+    pub lodging_bn: f64,
+    pub catering_bn: f64,
+    pub mobility_bn: f64,
+    pub experiences_bn: f64,
+    pub retail_bn: f64,
+    pub operating_imports_bn: f64,
+    pub selling_bn: f64,
+    pub operating_net_fx_bn: f64,
+    pub build_fx_bn: f64,
+    pub build_local_iqd_m: f64,
     pub requested_trips: f64,
     pub available_trips: f64,
     pub open_rooms: f64,
@@ -109,6 +132,9 @@ pub fn post(b: &mut Ledger, d: &Inputs, e: &Economy, p: &Product, line: &Line, o
         Source::Route {
             nights,
             room_year,
+            peak,
+            peak_slots,
+            quiet_slots,
             costs,
             ..
         } => {
@@ -120,7 +146,50 @@ pub fn post(b: &mut Ledger, d: &Inputs, e: &Economy, p: &Product, line: &Line, o
                 sites_and_access_bn,
                 training_and_booking_bn,
             ] = costs.map(|v| v * starts / 1e9);
+            // Requirements, NOT extra sales or a claim of site availability.
+            // The package mix partitions the same receipts exactly once.
+            let stays = delivered * nights;
+            let receipts = line.receipts_bn;
+            let mix = match p.name.as_str() {
+                "Pilgrimage" => [40., 18., 25., 2., 15.],
+                "Food and fashion" => [27., 26., 11., 12., 24.],
+                "Music, sport and festivals" => [30., 18., 12., 30., 10.],
+                "Diaspora visits" => [23., 25., 17., 10., 25.],
+                "Business and learning" => [38., 20., 12., 24., 6.],
+                _ => [36., 22., 15., 19., 8.],
+            };
+            let [
+                lodging_bn,
+                catering_bn,
+                mobility_bn,
+                experiences_bn,
+                retail_bn,
+            ] = mix.map(|pct| receipts * pct / 100.);
             b.visitor_routes.push(Visit {
+                nights_per_trip: nights,
+                package_usd: p.price,
+                room_nights: stays / d.guests_per_room,
+                peak_demand_share: peak,
+                peak_slots: capacity * peak_slots,
+                off_peak_slots: capacity * quiet_slots,
+                meals: 3. * stays,
+                transfer_legs: 2. * delivered,
+                activity_places: stays * if p.name == "Pilgrimage" { 0. } else { 0.5 },
+                service_hours: 2. * stays + delivered,
+                water_m3: 0.15 * stays,
+                power_kwh: 18. * stays,
+                waste_kg: 1.2 * stays,
+                lodging_bn,
+                catering_bn,
+                mobility_bn,
+                experiences_bn,
+                retail_bn,
+                operating_imports_bn: line.imported_inputs_bn,
+                selling_bn: line.fees_bn,
+                operating_net_fx_bn: line.net_fx_bn,
+                // Allocated from the residual construction pool after settlement.
+                build_fx_bn: 0.,
+                build_local_iqd_m: 0.,
                 year,
                 route: p.name.clone(),
                 requested_trips: line.eligible_orders_bn * units,
@@ -316,6 +385,23 @@ pub fn audit(c: &Country, b: &Ledger) -> Result<()> {
                         v.year == year.year
                             && v.route == r.product
                             && eq(v.sales_bn, r.receipts_bn)
+                            && eq(
+                                v.sales_bn,
+                                v.lodging_bn
+                                    + v.catering_bn
+                                    + v.mobility_bn
+                                    + v.experiences_bn
+                                    + v.retail_bn
+                            )
+                            && eq(
+                                v.operating_net_fx_bn,
+                                v.sales_bn - v.operating_imports_bn - v.selling_bn
+                            )
+                            && eq(
+                                v.build_fx_bn + v.build_local_iqd_m / e.iqd_per_usd / 1e3,
+                                v.capital_bn
+                            )
+                            && eq(v.room_nights * d.guests_per_room, v.guest_nights)
                             && eq(
                                 v.booked_bn,
                                 (v.peak_bookings + v.other_bookings) * p.price / 1e9

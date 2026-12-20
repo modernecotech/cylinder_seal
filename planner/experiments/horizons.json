@@ -1,0 +1,487 @@
+{
+  "plan": 991487,
+  "axes": {
+    "/grid/economy/portfolio/offers": [
+      [
+        {
+          "industry": "Climate engineering",
+          "name": "Dry solar cleaning robots",
+          "service": false,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 14500,
+          "rival_usd": 16200,
+          "capital_per_unit_usd": 5600,
+          "imported_share": 0.32,
+          "market_bn": 8,
+          "reach": 0.32,
+          "renewal": 0.44
+        },
+        {
+          "industry": "Agro-materials",
+          "name": "Palm fibre acoustic panels",
+          "service": false,
+          "first_market_year": 2030,
+          "build_years": 2,
+          "price_usd": 48,
+          "rival_usd": 54,
+          "capital_per_unit_usd": 21,
+          "imported_share": 0.15,
+          "market_bn": 3,
+          "reach": 0.28,
+          "renewal": 0.52
+        },
+        {
+          "industry": "River technology",
+          "name": "Marsh monitoring instruments",
+          "service": false,
+          "first_market_year": 2032,
+          "build_years": 3,
+          "price_usd": 940,
+          "rival_usd": 1100,
+          "capital_per_unit_usd": 390,
+          "imported_share": 0.37,
+          "market_bn": 2,
+          "reach": 0.25,
+          "renewal": 0.55
+        },
+        {
+          "industry": "Cultural computing",
+          "name": "Cuneiform museum engines",
+          "service": true,
+          "first_market_year": 2029,
+          "build_years": 2,
+          "price_usd": 18000,
+          "rival_usd": 21000,
+          "capital_per_unit_usd": 9000,
+          "imported_share": 0.12,
+          "market_bn": 1.8,
+          "reach": 0.27,
+          "renewal": 0.7
+        },
+        {
+          "industry": "Thermal systems",
+          "name": "Waterless cooling modules",
+          "service": false,
+          "first_market_year": 2033,
+          "build_years": 4,
+          "price_usd": 62000,
+          "rival_usd": 69000,
+          "capital_per_unit_usd": 37000,
+          "imported_share": 0.42,
+          "market_bn": 16,
+          "reach": 0.3,
+          "renewal": 0.58
+        },
+        {
+          "industry": "Accessible travel design",
+          "name": "Multilingual venue navigation",
+          "service": true,
+          "first_market_year": 2029,
+          "build_years": 2,
+          "price_usd": 14000,
+          "rival_usd": 16200,
+          "capital_per_unit_usd": 5100,
+          "imported_share": 0.11,
+          "market_bn": 3.2,
+          "reach": 0.33,
+          "renewal": 0.66
+        },
+        {
+          "industry": "Desert validation",
+          "name": "Heat and dust test campaigns",
+          "service": true,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 85000,
+          "rival_usd": 95000,
+          "capital_per_unit_usd": 42000,
+          "imported_share": 0.19,
+          "market_bn": 4,
+          "reach": 0.29,
+          "renewal": 0.58
+        },
+        {
+          "industry": "Food logistics engineering",
+          "name": "Solar cold chain pods",
+          "service": false,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 24000,
+          "rival_usd": 26200,
+          "capital_per_unit_usd": 11600,
+          "imported_share": 0.29,
+          "market_bn": 9,
+          "reach": 0.3,
+          "renewal": 0.47
+        },
+        {
+          "industry": "Spatial media",
+          "name": "Immersive live venue licences",
+          "service": true,
+          "first_market_year": 2030,
+          "build_years": 2,
+          "price_usd": 32000,
+          "rival_usd": 35000,
+          "capital_per_unit_usd": 12500,
+          "imported_share": 0.16,
+          "market_bn": 4,
+          "reach": 0.28,
+          "renewal": 0.62
+        },
+        {
+          "industry": "Space applications",
+          "name": "Satellite irrigation analytics",
+          "service": true,
+          "first_market_year": 2032,
+          "build_years": 3,
+          "price_usd": 9600,
+          "rival_usd": 10700,
+          "capital_per_unit_usd": 3800,
+          "imported_share": 0.2,
+          "market_bn": 5.6,
+          "reach": 0.27,
+          "renewal": 0.6
+        }
+      ],
+      [
+        {
+          "industry": "Climate engineering",
+          "name": "Dry solar cleaning robots",
+          "service": false,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 14500,
+          "rival_usd": 16200,
+          "capital_per_unit_usd": 5600,
+          "imported_share": 0.32,
+          "market_bn": 8,
+          "reach": 0.32,
+          "renewal": 0.44,
+          "annual_cost_gain": 0.03
+        },
+        {
+          "industry": "Agro-materials",
+          "name": "Palm fibre acoustic panels",
+          "service": false,
+          "first_market_year": 2030,
+          "build_years": 2,
+          "price_usd": 48,
+          "rival_usd": 54,
+          "capital_per_unit_usd": 21,
+          "imported_share": 0.15,
+          "market_bn": 3,
+          "reach": 0.28,
+          "renewal": 0.52,
+          "annual_cost_gain": 0.025
+        },
+        {
+          "industry": "River technology",
+          "name": "Marsh monitoring instruments",
+          "service": false,
+          "first_market_year": 2032,
+          "build_years": 3,
+          "price_usd": 940,
+          "rival_usd": 1100,
+          "capital_per_unit_usd": 390,
+          "imported_share": 0.37,
+          "market_bn": 2,
+          "reach": 0.25,
+          "renewal": 0.55,
+          "annual_cost_gain": 0.025
+        },
+        {
+          "industry": "Cultural computing",
+          "name": "Cuneiform museum engines",
+          "service": true,
+          "first_market_year": 2029,
+          "build_years": 2,
+          "price_usd": 18000,
+          "rival_usd": 21000,
+          "capital_per_unit_usd": 9000,
+          "imported_share": 0.12,
+          "market_bn": 1.8,
+          "reach": 0.27,
+          "renewal": 0.7,
+          "annual_cost_gain": 0.03
+        },
+        {
+          "industry": "Thermal systems",
+          "name": "Waterless cooling modules",
+          "service": false,
+          "first_market_year": 2033,
+          "build_years": 4,
+          "price_usd": 62000,
+          "rival_usd": 69000,
+          "capital_per_unit_usd": 37000,
+          "imported_share": 0.42,
+          "market_bn": 16,
+          "reach": 0.3,
+          "renewal": 0.58,
+          "annual_cost_gain": 0.035
+        },
+        {
+          "industry": "Accessible travel design",
+          "name": "Multilingual venue navigation",
+          "service": true,
+          "first_market_year": 2029,
+          "build_years": 2,
+          "price_usd": 14000,
+          "rival_usd": 16200,
+          "capital_per_unit_usd": 5100,
+          "imported_share": 0.11,
+          "market_bn": 3.2,
+          "reach": 0.33,
+          "renewal": 0.66,
+          "annual_cost_gain": 0.03
+        },
+        {
+          "industry": "Desert validation",
+          "name": "Heat and dust test campaigns",
+          "service": true,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 85000,
+          "rival_usd": 95000,
+          "capital_per_unit_usd": 42000,
+          "imported_share": 0.19,
+          "market_bn": 4,
+          "reach": 0.29,
+          "renewal": 0.58,
+          "annual_cost_gain": 0.025
+        },
+        {
+          "industry": "Food logistics engineering",
+          "name": "Solar cold chain pods",
+          "service": false,
+          "first_market_year": 2031,
+          "build_years": 3,
+          "price_usd": 24000,
+          "rival_usd": 26200,
+          "capital_per_unit_usd": 11600,
+          "imported_share": 0.29,
+          "market_bn": 9,
+          "reach": 0.3,
+          "renewal": 0.47,
+          "annual_cost_gain": 0.025
+        },
+        {
+          "industry": "Spatial media",
+          "name": "Immersive live venue licences",
+          "service": true,
+          "first_market_year": 2030,
+          "build_years": 2,
+          "price_usd": 32000,
+          "rival_usd": 35000,
+          "capital_per_unit_usd": 12500,
+          "imported_share": 0.16,
+          "market_bn": 4,
+          "reach": 0.28,
+          "renewal": 0.62,
+          "annual_cost_gain": 0.03
+        },
+        {
+          "industry": "Space applications",
+          "name": "Satellite irrigation analytics",
+          "service": true,
+          "first_market_year": 2032,
+          "build_years": 3,
+          "price_usd": 9600,
+          "rival_usd": 10700,
+          "capital_per_unit_usd": 3800,
+          "imported_share": 0.2,
+          "market_bn": 5.6,
+          "reach": 0.27,
+          "renewal": 0.6,
+          "annual_cost_gain": 0.035
+        }
+      ]
+    ],
+    "/grid/economy/portfolio/sectors": [
+      [
+        {
+          "name": "Climate engineering",
+          "task": "manufacturing",
+          "network": "roads",
+          "units_per_bn": 6,
+          "specialists_per_bn": 1550,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Agro-materials",
+          "task": "manufacturing",
+          "network": "food",
+          "units_per_bn": 7,
+          "specialists_per_bn": 1250,
+          "opening_mentors": 0
+        },
+        {
+          "name": "River technology",
+          "task": "research",
+          "network": "sanitation",
+          "units_per_bn": 4,
+          "specialists_per_bn": 2000,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Cultural computing",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 5,
+          "specialists_per_bn": 1700,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Thermal systems",
+          "task": "manufacturing",
+          "network": "digital",
+          "units_per_bn": 9,
+          "specialists_per_bn": 1450,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Accessible travel design",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 4,
+          "specialists_per_bn": 1800,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Desert validation",
+          "task": "research",
+          "network": "campuses",
+          "units_per_bn": 7,
+          "specialists_per_bn": 2250,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Food logistics engineering",
+          "task": "manufacturing",
+          "network": "food",
+          "units_per_bn": 8,
+          "specialists_per_bn": 1300,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Spatial media",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 5,
+          "specialists_per_bn": 1450,
+          "opening_mentors": 0
+        },
+        {
+          "name": "Space applications",
+          "task": "research",
+          "network": "digital",
+          "units_per_bn": 6,
+          "specialists_per_bn": 2150,
+          "opening_mentors": 0
+        }
+      ],
+      [
+        {
+          "name": "Climate engineering",
+          "task": "manufacturing",
+          "network": "roads",
+          "units_per_bn": 6,
+          "specialists_per_bn": 1550,
+          "opening_mentors": 180
+        },
+        {
+          "name": "Agro-materials",
+          "task": "manufacturing",
+          "network": "food",
+          "units_per_bn": 7,
+          "specialists_per_bn": 1250,
+          "opening_mentors": 120
+        },
+        {
+          "name": "River technology",
+          "task": "research",
+          "network": "sanitation",
+          "units_per_bn": 4,
+          "specialists_per_bn": 2000,
+          "opening_mentors": 100
+        },
+        {
+          "name": "Cultural computing",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 5,
+          "specialists_per_bn": 1700,
+          "opening_mentors": 100
+        },
+        {
+          "name": "Thermal systems",
+          "task": "manufacturing",
+          "network": "digital",
+          "units_per_bn": 9,
+          "specialists_per_bn": 1450,
+          "opening_mentors": 260
+        },
+        {
+          "name": "Accessible travel design",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 4,
+          "specialists_per_bn": 1800,
+          "opening_mentors": 140
+        },
+        {
+          "name": "Desert validation",
+          "task": "research",
+          "network": "campuses",
+          "units_per_bn": 7,
+          "specialists_per_bn": 2250,
+          "opening_mentors": 200
+        },
+        {
+          "name": "Food logistics engineering",
+          "task": "manufacturing",
+          "network": "food",
+          "units_per_bn": 8,
+          "specialists_per_bn": 1300,
+          "opening_mentors": 180
+        },
+        {
+          "name": "Spatial media",
+          "task": "design",
+          "network": "digital",
+          "units_per_bn": 5,
+          "specialists_per_bn": 1450,
+          "opening_mentors": 120
+        },
+        {
+          "name": "Space applications",
+          "task": "research",
+          "network": "digital",
+          "units_per_bn": 6,
+          "specialists_per_bn": 2150,
+          "opening_mentors": 160
+        }
+      ]
+    ],
+    "/grid/economy/portfolio/market_factors": [
+      {
+        "Tourism & hospitality": 1
+      },
+      {
+        "Tourism & hospitality": 1.6
+      }
+    ],
+    "/grid/economy/portfolio/visitor_rescheduling": [
+      0,
+      0.25
+    ],
+    "/grid/economy/portfolio/room_cost_change": [
+      0,
+      0.5
+    ],
+    "/grid/economy/visitor_priority": [
+      0.02,
+      0.06
+    ]
+  }
+}

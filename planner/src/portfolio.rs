@@ -8,6 +8,10 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct Portfolio {
+    /// Fraction of flexible peak demand rescheduled outside peak weeks.
+    pub visitor_rescheduling: f64,
+    /// Fractional change to the construction quote for each guest room.
+    pub room_cost_change: f64,
     pub household_offers: Vec<HouseholdOffer>,
     pub sectors: Vec<Sector>,
     pub offers: Vec<Offer>,
@@ -51,6 +55,8 @@ pub struct Offer {
     pub build_years: usize,
     pub price_usd: f64,
     pub rival_usd: f64,
+    #[serde(default)]
+    pub annual_cost_gain: f64,
     pub capital_per_unit_usd: f64,
     pub imported_share: f64,
     pub market_bn: f64,
@@ -115,6 +121,7 @@ impl Portfolio {
                     ]
                     .iter()
                     .all(|v| v.is_finite() && *v > 0.)
+                    && (0.0..1.).contains(&p.annual_cost_gain)
                     && p.market_bn >= 0.
                     && p.market_bn.is_finite()
                     && [p.reach, p.imported_share, p.renewal]
@@ -141,7 +148,7 @@ impl Portfolio {
                     cost: 1.,
                     price_ratio: p.price_usd / p.rival_usd,
                     profile: None,
-                    gain: 0.,
+                    gain: p.annual_cost_gain,
                     food: false,
                     medical: false,
                     proposed: true,

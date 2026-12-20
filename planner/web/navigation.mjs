@@ -12,6 +12,15 @@ function setupNavigation(){
             ['public-transport','Public transport','tram bus metro stations train timetable vehicles service imports'],
             ['regions','Regional access','map governorate area local provision foreign currency']
         ]],
+        ['Travel & hospitality','What would it take to host visitors across Iraq?', 'M5 22V5q7-6 14 0v17M2 22h20M9 22v-9q3-4 6 0v9M9 7h.1M15 7h.1',[
+            ['visitors','Destinations','tourism travel heritage map markets marshes pilgrimage festivals mountain diaspora trips cities entertainment'],
+            ['visitor-build','Hotels & logistics','rooms food catering staffing electricity water transfer capacity funding connections bookings peak'],
+            ['visitor-money','Visitor spending','guest nights receipts tickets net fx revenue tourism yearly cash flow']
+        ]],
+        ['New industries','Which new businesses could grow from Iraqi experience at home and abroad?', 'M9 18h6M10 22h4M8 15Q1 6 12 2q11 4 4 13M12 15V9m-3 2 3 2 3-2',[
+            ['new-industries','Industry ideas','pilots solar robot cooling heat palm panels museum games water testing satellite space engineering'],
+            ['diaspora','Diaspora & skills','mentors overseas cost learning innovation knowledge transfer training export trials']
+        ]],
         ['Industry & AI','How can Iraqi producers do more with fewer resources?', 'M3 21V10l6 3V9l6 4 1-10h4l1 18H3ZM7 17v1m4-1v1m4-1v1',[
             ['work-panel','AI & robotics','jobs paid hours free time automation productivity artificial intelligence'],
             ['suppliers','Local suppliers','machines equipment tools workshops new businesses enterprise common share'],
@@ -26,7 +35,7 @@ function setupNavigation(){
         ['Trade & culture','What could Iraq make, exchange and earn abroad?', 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-10 10 0 20 10-10 0-20Z',[
             ['import-replacement','Imports & local goods','car replacement tariffs domestic suppliers trade balance machinery CBI'],
             ['international','International relations','partners neighbouring countries cooperation diplomacy programmes exchanges'],
-            ['visitors','Tourism & freight','heritage visitors travel transit shipping services culture'],
+            ['freight','Freight & transit','transport shipping services logistics ports'],
             ['exporter','Export earnings','wages foreign currency fx payments'],
             ['buyers','Commercial offers','trade markets overseas prices competition orders'],
             ['customer-evidence','Buyer evidence','customers trials demand data register']
@@ -104,6 +113,18 @@ function setupNavigation(){
             ['households','Check how much the household basket costs. Compare income, purchases and savings before deciding whether families are better off.'],
             ['goods-panel','Look for essentials that were actually supplied. A funded order alone cannot tell you whether a family received everything it needed.'],
             ['development','Check the housing shortage and the delivery of education and health services. Which improvements still need local evidence?']
+        ]],
+        ['visit','For destination planners','What can one trip make possible?',[
+            ['visitors','Pick a circuit on the map. Follow one main reason for travelling through every account. A trip can include many stops.'],
+            ['visitor-build','Check rooms, seasonal availability and service needs. Try investing earlier and see what changes across Iraq.'],
+            ['visitor-money','Trace one receipt through five suppliers. Compare annual FX after construction with the full 24 years.'],
+            ['new-industries','Pick one supplier idea. Test its price, required capital and route to a first overseas contract.']
+        ]],
+        ['invent','For founders abroad','How could I build an industry in Iraq?',[
+            ['new-industries','Choose a local problem you know how to solve. Test a first offer, then check the skills and capital it needs.'],
+            ['diaspora','Select Build the teams. Compare with Without mentors. Check collected sales and FX after costs.'],
+            ['skills','Look for missing instructors, infrastructure and paid places. A proposal needs trained Iraqi successors.'],
+            ['customer-evidence','Inspect the customer record for the proposed product. Count verified trials and repeat receipts separately.']
         ]],
         ['delivery','For decision makers','Can cities deliver the promised services?',[
             ['city-networks','Try the 139-city plan and move the year forward. Compare funded track, open lines and places on trains. Journey savings depend on the assumptions you enter.'],

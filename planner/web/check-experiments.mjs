@@ -5,12 +5,13 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {openSolver} from './solver.mjs'
+import {tourismReport} from './tourism-report.mjs'
 
 const dir=await mkdtemp(join(tmpdir(),'iraq-experiments-'))
 const wasm=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
 const desktop='target/release/cylinder-plan'
 try{
-    for(const [name,count] of Object.entries({sharing:7,partners:5,networks:33,rail_delivery:81,sourcing:33,everyday:9,visitors:16,creative:9,connected:129})){
+    for(const [name,count] of Object.entries({sharing:7,partners:5,networks:33,rail_delivery:81,sourcing:33,everyday:9,visitors:16,creative:9,horizons:65,connected:129})){
         const path='experiments/'+name+'.json'
         const study=JSON.parse(await readFile(path))
         const output=join(dir,name)
@@ -159,6 +160,14 @@ try{
             assert.equal(rows[4].exports_bn,rows[0].exports_bn)
             assert.equal(run.partnerships.find(r=>r.year===2050&&r.partner==='Türkiye'&&r.kind==='joint service').matched,300)
         }
+        if(name==='horizons'){
+            assert.equal(rows[18].new_offers_bn,0)
+            assert(rows[22].new_offers_bn>rows[6].new_offers_bn)
+            assert(rows[22].visitor_trips_m>rows[21].visitor_trips_m)
+            assert(rows[30].visitor_rooms<rows[22].visitor_rooms)
+            const published=await readFile(new URL('../TOURISM_LEDGER.md',import.meta.url),'utf8')
+            assert.equal(tourismReport(wasm,study,rows),published,'Rebuild the visitor and industry tables')
+        }
         if(name==='creative'){
             const sales=run.production.filter(r=>r.product==='Museum licences'&&r.receipts_bn>0)
             assert(sales.length&&sales[0].year>=2033)
@@ -192,7 +201,7 @@ try{
             assert(Math.abs(rows[8].visitor_trips_m-rows[13].visitor_trips_m)<1e-10)
         }
     }
-    console.log('Native and Wasm national experiments agree across 322 runs and the selected replays.')
+    console.log('Native and Wasm national experiments agree across 387 runs and the selected replays.')
 }finally{
     await rm(dir,{recursive:true,force:true})
 }

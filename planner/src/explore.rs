@@ -79,7 +79,26 @@ impl Experiment {
         let progress = report.years.last().context("missing national progress")?;
         let networks = crate::networks::report(&b, &c)?;
         let net = networks.years.last().context("missing network year")?;
+        let routes = || b.visitor_routes.iter().filter(|v| v.year == y.year);
+        let pilots = || {
+            b.lines.iter().filter(|p| {
+                p.year == y.year
+                    && c.grid
+                        .economy
+                        .portfolio
+                        .offers
+                        .iter()
+                        .any(|o| o.name == p.product)
+            })
+        };
         let result = json!({
+            "visitor_sales_bn":routes().map(|v| v.sales_bn).sum::<f64>(),
+            "visitor_net_bn":routes().map(|v| v.operating_net_fx_bn-v.build_fx_bn).sum::<f64>(),
+            "guest_nights":routes().map(|v| v.guest_nights).sum::<f64>(),
+            "visitor_rooms":routes().map(|v| v.open_rooms).sum::<f64>(),
+            "visitor_capital_bn":routes().map(|v| v.capital_bn).sum::<f64>(),
+            "new_offers_bn":pilots().map(|v|v.receipts_bn).sum::<f64>(),
+            "new_offers_net_bn":pilots().map(|v|v.net_fx_bn).sum::<f64>(),
             "rail_cities":net.cities,"urban_km":net.active_km,"rail_offer_m":net.urban_m_km,
             "machinery_fx_bn":net.machines_fx_m/1000.,"machine_avoided_bn":net.avoided_m/1000.,
             "computing_gwh":net.compute_gwh,"recovered_t":net.qualified_t,

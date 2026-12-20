@@ -1,4 +1,4 @@
-/* The planner uses an embedded river scene and the same six topics at every width. */
+/* The planner uses an embedded river scene and the same eight pathways at every width. */
 :root{--ink:#102f44;--river:#006a67;--ochre:#ad482b;--rule:#d8dcd6;--paper:#f9f7f1;--mast:64px;--tools:74px;--gut:clamp(16px,5.6vw,96px)}
 body{background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
 html{scroll-padding-top:calc(var(--mast) + var(--tools) + 10px)}
@@ -61,7 +61,7 @@ main{max-width:none;margin:0;padding:0}
 #edit-plan:hover{text-decoration:underline}
 #status{padding:12px;background:#fff2da;border-radius:6px}
 #frame:has(#output:not([hidden])) #status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0}
-#pathways{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:25px 0 0}
+#pathways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:25px 0 0}
 #pathways a{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 6px;color:var(--ink);text-decoration:none;font-weight:650;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 2px 0 #15374706}
 #pathways a:hover{border-color:#559791;color:#00645a;background:#f3fcf9}
 #pathways a svg{width:26px;height:26px;color:var(--river)}
@@ -154,7 +154,7 @@ body:has(dialog[open]){overflow:hidden}
  #home-link,#plans-link,#records-link{display:none!important}
  #mast nav{margin-left:auto}
  .year-control span,.year-control label{display:none}
- #pathways{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pathways{grid-template-columns:repeat(4,minmax(0,1fr))}
  #pathways a{justify-content:start;padding:10px 14px;font-size:14px}
  .hero-inner{min-height:240px;height:auto}
  .river{height:23vw;right:-5%}
@@ -240,3 +240,100 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-height:540px){#toolbar{position:static}html{scroll-padding-top:var(--mast)}}
 @media print{#mast,#toolbar,#pathways,#continue,#siblings,.crumb{display:none}body{background:white}section{break-inside:avoid}}
+
+/* Browse short choices side by side. Long catalogues open a searchable grid. */
+select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important}
+.choices,.chip-bar,.trip-switch{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px;margin:6px 0;max-width:100%;min-width:0}
+.choices button,.trip-switch button,.chip-bar button,#catalogue-list button,#itinerary button,#pilot-table button,#itinerary-ledger button{color:#055d5b;background:#f3f8f5;border:1px solid #bdd1cb;border-radius:6px;font-size:14px;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px 11px}
+.choices button:hover,.trip-switch button:hover,.chip-bar button:hover,#catalogue-list button:hover,#itinerary button:hover,#pilot-table button:hover,#itinerary-ledger button:hover{background:#d6eae4}
+:is(.choices,.trip-switch,.chip-bar,#catalogue-list,#pilot-table,#itinerary-ledger) button[aria-pressed=true],#all-trails[aria-pressed=true]{color:white;background:#006863;border-color:#006863}
+.choices.indexed{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:3px}
+.choices.indexed button:not(:nth-child(2)){font-size:22px;padding:4px;text-align:center}
+.choices.indexed button:nth-child(2){display:flex;align-items:center;justify-content:space-between;gap:9px;font-weight:600;background:white}
+.choices.indexed button:nth-child(2):after{content:'';display:inline-block;width:17px;height:17px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005d5a' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l7 7'/%3E%3C/svg%3E")}
+.catalogue{background:var(--paper);color:var(--ink);border:0;border-radius:14px;width:min(95vw,790px);max-height:90dvh;padding:24px;box-sizing:border-box}
+.catalogue h2{margin:0}
+.catalogue input{width:100%;margin:12px 0;font-size:16px}
+#catalogue-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:6px;max-height:56dvh;overflow:auto;padding:4px}
+#catalogue-list button{background-color:#fff}
+#catalogue-list button[aria-pressed=true]{background-color:var(--river)}
+#settings label,.bar label{min-width:0}
+#settings .choices{margin-bottom:0}
+#settings .choices button{width:auto;grid-column:auto}
+#settings{align-items:end}
+#industrial-options .choices button{flex:1 1 112px}
+#pathways a{padding-block:11px}
+:is(#visitors,#visitor-build,#visitor-money,#new-industries,#diaspora) h2{font-size:clamp(26px,2.7vw,38px);line-height:1.13;max-width:30ch;margin:14px 0}
+#visitors .eyebrow,#new-industries .eyebrow{color:#904326;font-size:12px;letter-spacing:.1em;font-weight:700}
+.voyage-main,.voyage-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.voyage-main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.iraq-chart{border-radius:14px;background:linear-gradient(135deg,#f3eee1,#edf6f4);padding:14px;display:flex;justify-content:center;flex-direction:column}
+.iraq-chart svg{display:block;width:100%;max-height:520px}
+.iraq-chart text{font-family:system-ui,sans-serif;paint-order:stroke;stroke:#faf9f4;stroke-width:3px;stroke-linejoin:round}
+.iraq-chart :is(text,circle){cursor:pointer}
+.iraq-chart text:hover{fill:#a14420;text-decoration:underline}
+#visitor-flows{margin:14px 0 0;display:grid;gap:4px}
+#visitor-flows button{display:flex;gap:8px;justify-content:space-between;align-items:center;text-align:left;line-height:1.2;font-size:14px;padding:9px 10px;color:var(--ink);background:linear-gradient(to right,#d5ebe4 var(--fill),#f8f8f4 var(--fill));border:1px solid #e3e7df}
+#visitor-flows button:is([aria-pressed=true],:hover){background:#103748;color:#fff}
+#itinerary,.reference-card,#venture-network{background:#f6f2e9;border-radius:10px;padding:18px;margin-top:18px}
+#itinerary h3,#venture-network h3{margin:0 0 10px;line-height:1.35;font:normal 24px Georgia,serif}
+.trip-strip,.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0}
+.trip-strip>div,.chain>div{padding:15px 12px;background:#eff6f4;border-radius:8px;position:relative;overflow-wrap:anywhere}
+#capacity-flow>div:not(:last-child)::after,.chain>div:not(:last-child)::after{content:'→';position:absolute;left:100%;top:43%;font-weight:700;color:var(--ochre)}
+.trip-strip b,.chain strong{display:block;margin:6px 0;color:var(--ink);font-size:clamp(16px,1.55vw,22px);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.trip-strip small,.chain strong{font-weight:650;color:var(--river)}
+.trip-strip span,.policy-tiles span,.chain>div{color:#395765;font-size:14px;line-height:1.5}
+#visitor-years{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;padding-bottom:14px}
+#visitor-years button{background:transparent;position:relative;border:0;height:110px;padding:0;display:flex;align-items:end}
+#visitor-years i{width:100%;background:#3a8b84;border-radius:3px 3px 0 0}
+#visitor-years button:is(:hover,[aria-pressed=true]) i{background:var(--ochre)}
+#visitor-years span{position:absolute;bottom:-22px;width:100%;font-size:11px;display:flex;justify-content:center}
+#visitor-years button:first-child span{justify-content:start}
+#visitor-years button:last-child span{justify-content:end}
+.policy-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:9px}
+.policy-tiles button{color:var(--ink);background:white;display:flex;flex-direction:column;gap:7px;align-items:start;text-align:left;padding:13px}
+.policy-tiles button:hover,.policy-tiles button[aria-pressed=true]{background:#deeee9;border-color:var(--river)}
+.receipt-band{display:flex;border-radius:6px;overflow:hidden;height:17px;background:#e4eee8}
+.receipt-band span{background:#106862}
+.receipt-band span:nth-child(2){background:#d38c36}
+.receipt-band span:nth-child(3){background:#345674}
+.receipt-band span:nth-child(4){background:#a8492a}
+.receipt-band span:nth-child(5){background:#84b3a4}
+#spend-parts .money span:before{content:'';width:10px;height:10px;margin-right:6px;display:inline-block;background:#106862;border-radius:2px}
+#spend-parts .money:nth-child(2) span:before{background:#d38c36}
+#spend-parts .money:nth-child(3) span:before{background:#345674}
+#spend-parts .money:nth-child(4) span:before{background:#a8492a}
+#spend-parts .money:nth-child(5) span:before{background:#84b3a4}
+#itinerary-ledger tr[aria-current=true]{background:#e5f5ee}
+#pilot-table td:first-child{min-width:170px}
+#pilot-totals b{font-size:clamp(14px,1.36vw,20px)}
+.case22{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:20px 0;padding:18px;background:var(--ink);border-radius:10px}
+.case22>div{flex:1 1 380px}
+.case22 h3{color:white;margin:0}
+.case22 p{color:#e0ebed;margin:6px 0}
+.case22 button{background:#f8deb5;color:var(--ink);border-color:#f8deb5;font-weight:680}
+:is(#pilot-state,#visitor-change,#diaspora-change,#trip-change):not(:empty){padding:14px;border-left:4px solid var(--ochre);background:#faf2e2}
+@media(max-width:950px){
+ .voyage-pair,.voyage-main{grid-template-columns:1fr}
+ .iraq-chart svg{height:340px}
+ .trip-strip,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chain>div:nth-child(2)::after,#capacity-flow>div:nth-child(2)::after{display:none}
+}
+@media(max-width:670px){
+ #pathways{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pathways a{flex-direction:row;justify-content:start;text-align:left;min-height:48px;padding:8px}
+ #pathways a svg{flex:none}
+ .trip-switch,.chip-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trip-switch button,.chip-bar button,.choices button{font-size:13px}
+ .iraq-chart{padding:7px}
+ .iraq-chart svg{height:auto}
+ #pilot-totals,.chain{grid-template-columns:1fr}
+ .chain>div:not(:last-child)::after{display:block!important;content:'↓';left:48%;top:100%}
+ .trip-strip>div{padding:10px}
+ .catalogue{padding:13px}
+ #visitor-flows button{font-size:13px}
+ #visitor-years{gap:1px}
+ #visitor-years button:nth-child(4) span{display:none}
+ .voyage-pair .money,#venture-bid .money{flex-wrap:wrap;gap:4px}
+ .voyage-pair strong,#venture-bid strong{white-space:normal;overflow-wrap:anywhere}
+}

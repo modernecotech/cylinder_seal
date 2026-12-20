@@ -83,7 +83,14 @@ impl MarketBid {
             .suppliers
             .quote(profile, c.site, e.machines.rival_price, old.sourced);
         let edge = plan.edge / 100. * (plan.robot / 10.).min(1.);
-        let base = cost * ((1. - gain - edge) / (1. - plan.rival / 100.)).powi(t);
+        // A new offer can improve its quote only after its first market year.
+        // Do not give a 2040 entrant thirteen years of learning at launch.
+        let base = if proposed && gain != 0. {
+            cost * ((1. - edge) / (1. - plan.rival / 100.)).powi(t)
+                * (1. - gain).powi((year - start as i32).max(0))
+        } else {
+            cost * ((1. - gain - edge) / (1. - plan.rival / 100.)).powi(t)
+        };
         let relative = quote.delivered(base / (1. - plan.reaction / 100.)) * price_ratio;
         let competitive = ((1.18 - relative) / 0.28).clamp(0., 1.);
         let effect = plan.uplift / 100.;

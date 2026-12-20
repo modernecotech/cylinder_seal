@@ -818,6 +818,7 @@ impl Product {
     }
 }
 pub struct Inputs {
+    pub guests_per_room: f64,
     pub layout: crate::networks::Layout,
     pub freight_staff: f64,
     pub road_rights_bn: f64,
@@ -1054,6 +1055,12 @@ impl Inputs {
         let (sector_id, parent, inputs) = travel.context("missing tourism line")?;
         let season: Season = serde_json::from_slice(&crate::data::read(root.join("policy.json"))?)?;
         let costs = tourism.per_annual_trip_usd;
+        let shift = e.portfolio.visitor_rescheduling;
+        let room_factor = 1. + e.portfolio.room_cost_change;
+        ensure!(
+            (0.0..=1.).contains(&shift) && room_factor.is_finite() && room_factor > 0.,
+            "invalid visitor rescheduling share or room cost change"
+        );
         ensure!(
             [
                 season.peak_capacity_share,
@@ -1084,16 +1091,23 @@ impl Inputs {
             let room_year =
                 365. * tourism.policy.occupancy * tourism.policy.people_per_room / nights;
             let parts = [
-                room / room_year,
+                room * room_factor / room_year,
                 costs.transfers,
                 costs.water_waste_power,
                 costs.sites_and_access,
                 costs.training_and_booking,
             ];
             ensure!(
-                parts.iter().all(|v| *v >= 0.),
+                parts.iter().all(|v| v.is_finite() && *v >= 0.),
                 "negative cost of route facilities"
             );
+            // Calendar-bound pilgrimage and habitat-sensitive visits cannot
+            // be moved by flexible event tickets. Keep the resident reservation.
+            let peak = if matches!(name.as_str(), "Pilgrimage" | "Marsh ecology") {
+                peak
+            } else {
+                peak * (1. - shift)
+            };
             lines.push(Product {
                 name,
                 sector: sector_id,
@@ -1245,6 +1259,7 @@ impl Inputs {
             pop,
             sites,
             industries,
+            guests_per_room: tourism.policy.people_per_room,
             lines,
             network,
             freight_growth: service.growth,

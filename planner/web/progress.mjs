@@ -247,7 +247,7 @@ function progressReader(){
         const history=result.partnerships.filter(p=>p.kind==='commercial'&&p.year<=year)
         const annual=history.filter(p=>p.year===year)
         const cumulative=totalOf(history,'margin_after_work_m')
-        const amount=v=>Math.abs(v)>=1?(v<0?'−':'')+usd(Math.abs(v))+'m':usd(v*1e6)
+        const amount=v=>(v<0?'−':'')+usd(Math.abs(v)*1e6)
         text('trade-count',amount(totalOf(annual,'repeats_m')))
         text('trade-count-label','Simulated repeats across '+row.repeat_partners+' of '+annual.length+' commercial programmes')
         text('world-margin','All commercial programmes · '+amount(totalOf(annual,'collected_m'))+' in modelled receipts this year. Cumulative producer margin after programme work from 2027 through '+year+' · '+amount(cumulative)+'. Even a small positive receipt counts toward the reach measure. These are simulated orders.')
@@ -262,7 +262,7 @@ function progressReader(){
         text('country-next',neighbours[name]||further[name]?'Joint proposal · '+(neighbours[name]??further[name])[1]:'Design a joint service with this partner below.')
         const value=(title,n)=>moneyRow(title,amount(n))
         el('country-accounts').innerHTML=p?
-            moneyRow('Domestic work',fmt(p.local_iqd_m*1e6,2)+' IQD')+value('Foreign work',p.foreign_usd_m)+
+            moneyRow('Domestic work',fmt(p.local_iqd_m*1e6)+' IQD')+value('Foreign work',p.foreign_usd_m)+
             value('Modelled collections',p.collected_m)+value('Including repeats',p.repeats_m)+value('Producer margin after work',p.margin_after_work_m)+
             value('Cumulative margin after work',totalOf(levels,'margin_after_work_m')):''
         text('country-commercial',p?'Repeat sales are included once. The margin deducts domestic and foreign work.':'No commercial budget in this scenario.')
@@ -273,7 +273,7 @@ function progressReader(){
             const title=result.public_services.find(r=>r.activity===a.activity)?.title
             const block=document.createElement('div'),remove=document.createElement('button'),label=document.createElement('p')
             label.textContent=a.partner+' · '+title+' · '+a.start+'–'+a.end+' · '+
-                (actual?year+' · '+actual.unit+' · '+fmt(actual.matched,2)+' paired units per side from '+fmt(a.annual_request,2)+' requested and '+fmt(a.partner_offer,2)+' offered. Iraqi costs already booked · '+fmt(actual.local_iqd_m*1e6)+' IQD and '+usd(actual.foreign_usd_m*1e6)+' FX.':'Outside the selected year.')
+                (actual?year+' · '+actual.unit+' · '+fmt(actual.matched)+' paired units per side from '+fmt(a.annual_request)+' requested and '+fmt(a.partner_offer,2)+' offered. Iraqi costs already booked · '+fmt(actual.local_iqd_m*1e6)+' IQD and '+usd(actual.foreign_usd_m*1e6)+' FX.':'Outside the selected year.')
             remove.textContent='Remove programme'
             remove.className='quiet'
             remove.onclick=()=>change(e=>e.cooperation.splice(i,1),'joint-status')

@@ -126,6 +126,19 @@ fn money(x: f64) -> String {
 fn iq(x: f64) -> String {
     format!("{x:.0} IQD")
 }
+fn headcount(millions: f64) -> String {
+    let digits = format!("{:.0}", (millions * 1e6).round());
+    digits
+        .chars()
+        .enumerate()
+        .fold(String::new(), |mut s, (i, c)| {
+            if i > 0 && (digits.len() - i).is_multiple_of(3) {
+                s.push(',');
+            }
+            s.push(c);
+            s
+        })
+}
 fn stat(ui: &mut Ui, k: &str, v: impl Into<String>) {
     ui.horizontal(|ui| {
         ui.label(k);
@@ -508,7 +521,7 @@ impl Planner {
                 stat(ui, "Centre", a.centre.clone());
                 stat(ui, "Basin", a.basin.clone());
                 stat(ui, "2024 census", format!("{:.0}", a.residents));
-                stat(ui, "Model residents", format!("{:.2}m", y.residents_m * a.residents / 46118793.));
+                stat(ui, "Model residents", headcount(y.residents_m * a.residents / 46118793.));
                 stat(ui, "Daily solar resource", format!("{:.2} kWh/m²", a.solar));
                 ui.separator();
                 title(ui, "Regional coordination centres");
@@ -567,13 +580,13 @@ impl Planner {
                     }
                     if let Some(training)=path.gateway_skills.iter().find(|q|q.product==self.node&&q.year==y.year){
                         ui.collapsing("Training and staffing", |ui|{
-                            stat(ui,"Available specialists",format!("{:.1}",r.qualified));
-                            stat(ui,"Required for deliveries",format!("{:.1}",r.specialists_used));
-                            stat(ui,"Pending an instructor",format!("{:.1}",training.awaiting_mentor));
-                            stat(ui,"Pending a place",format!("{:.1}",training.awaiting_seat));
-                            stat(ui,"Unfunded places",format!("{:.1}",training.awaiting_funds));
+                            stat(ui,"Available specialists",format!("{:.0}",r.qualified));
+                            stat(ui,"Required for deliveries",format!("{:.0}",r.specialists_used));
+                            stat(ui,"Pending an instructor",format!("{:.0}",training.awaiting_mentor));
+                            stat(ui,"Pending a place",format!("{:.0}",training.awaiting_seat));
+                            stat(ui,"Unfunded places",format!("{:.0}",training.awaiting_funds));
                             stat(ui,"Paid tuition",format!("${:.2}m",training.tuition_m));
-                            stat(ui,"Next year’s graduates",format!("{:.1}",training.qualified_next_year));
+                            stat(ui,"Next year’s graduates",format!("{:.0}",training.qualified_next_year));
                         });
                     }
                     let orders:Vec<_>=path.buyer_orders.iter().filter(|q|q.product==self.node&&q.year==y.year).collect();
@@ -786,9 +799,9 @@ fn accounts(
                     "Paid hours per resident",
                     format!("{:.0}", y.paid_h_per_resident),
                 ),
-                ("Paid work", format!("{:.2}m FTE", y.paid_fte_m)),
-                ("Supplementary health", format!("{:.2}m people", r.health_m)),
-                ("Adult completions", format!("{:.2}m", r.completed_m)),
+                ("Paid work", format!("{} FTE", headcount(y.paid_fte_m))),
+                ("Supplementary health", headcount(r.health_m)),
+                ("Adult completions", headcount(r.completed_m)),
             ],
             "Annual purchases per resident • USD",
             years.iter().map(|y| y.purchases_per_person).collect(),
@@ -833,7 +846,7 @@ fn accounts(
                 ("Non-crude receipts", money(y.exports_bn)),
                 ("Net non-crude", money(y.net_non_crude_bn)),
                 ("Service receipts", money(y.service_exports_bn)),
-                ("Visitor trips", format!("{:.2}m", y.visitor_trips_m)),
+                ("Visitor trips", headcount(y.visitor_trips_m)),
                 ("Imports", money(y.imports_bn)),
                 ("Borrowed this year", money(y.draw_bn)),
                 ("Principal repaid", money(y.repaid_bn)),
@@ -881,8 +894,8 @@ fn accounts(
                 ("Life expectancy", format!("{:.2} yr", r.life)),
                 ("Expected school years", format!("{:.2}", r.expected)),
                 ("Mean adult years", format!("{:.2}", r.mean)),
-                ("Young people enrolled", format!("{:.2}m", r.youth_m)),
-                ("Adults returning", format!("{:.2}m", r.adults_m)),
+                ("Young people enrolled", headcount(r.youth_m)),
+                ("Adults returning", headcount(r.adults_m)),
                 ("Paid contracts", money(r.paid_m / 1e3)),
                 ("Assigned", money(r.assigned_m / 1e3)),
                 ("Coordination and travel", format!("${:.2}m", r.logistics_m)),
@@ -1002,7 +1015,7 @@ impl eframe::App for Planner {
                 cards(
                     ui,
                     [
-                        ("Residents", format!("{:.2} million", y.residents_m), "Whole country"),
+                        ("Residents", headcount(y.residents_m), "Whole country"),
                         ("Purchases per resident", format!("${:.0}", y.purchases_per_person), "Annual, constant 2024 USD"),
                         ("Human development", format!("{:.4}", r.hdi), "Conditional HDI"),
                     ],

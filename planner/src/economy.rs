@@ -2768,35 +2768,41 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         suppliers.link(d, &mut capital);
         capital.settle::<DETAIL>(d, e, &context, &q, &process, ledger);
         if DETAIL {
-            capital.sites.record(
-                d,
-                e,
-                t + 1,
-                // The residual construction pool excludes programme machinery,
-                // ring-fenced industrial orders, task equipment and power stations.
-                {
-                    let grid = &ledger.power_stations[t];
-                    let months = &ledger.months[12 * t..];
-                    let pool = months.iter().map(|m| m.other_investment_m).sum::<f64>()
-                        - y.task_capital_bn * 1e3
-                        - grid.capital_m;
-                    let imports = months
-                        .iter()
-                        .zip(&ledger.foreign[12 * t..])
-                        .map(|(m, f)| {
-                            m.capital_imports_m - m.programme_machinery_m - f.industrial_imports_m
-                        })
-                        .sum::<f64>()
-                        - grid.imported_m
-                        - (y.ai_fx_bn + y.robotics_fx_bn) * 1e3;
-                    if pool > 0. {
-                        fill(imports.max(0.), pool)
-                    } else {
-                        0.
-                    }
-                },
-                ledger,
-            );
+            // The residual construction pool excludes programme machinery,
+            // ring-fenced industrial orders, task equipment and power stations.
+            let pool_share = {
+                let grid = &ledger.power_stations[t];
+                let months = &ledger.months[12 * t..];
+                let pool = months.iter().map(|m| m.other_investment_m).sum::<f64>()
+                    - y.task_capital_bn * 1e3
+                    - grid.capital_m;
+                let imports = months
+                    .iter()
+                    .zip(&ledger.foreign[12 * t..])
+                    .map(|(m, f)| {
+                        m.capital_imports_m - m.programme_machinery_m - f.industrial_imports_m
+                    })
+                    .sum::<f64>()
+                    - grid.imported_m
+                    - (y.ai_fx_bn + y.robotics_fx_bn) * 1e3;
+                if pool > 0. {
+                    fill(imports.max(0.), pool)
+                } else {
+                    0.
+                }
+            };
+            // Apply the same import mix to each route's share of the funded
+            // pool. These are attributions, never another call on reserves.
+            for v in ledger
+                .visitor_routes
+                .iter_mut()
+                .rev()
+                .take_while(|v| v.year == year)
+            {
+                v.build_fx_bn = v.capital_bn * pool_share;
+                v.build_local_iqd_m = (v.capital_bn - v.build_fx_bn) * e.iqd_per_usd * 1e3;
+            }
+            capital.sites.record(d, e, t + 1, pool_share, ledger);
         }
         capital.purchased += requested * 12. - deferred / cost_index
             + y.retrofit_bn
