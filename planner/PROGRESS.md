@@ -60,7 +60,7 @@ The **Apply from first surplus** option replaces this test with any selected fra
 | 30% | 1,277,122 | 73,430 | 132 | Pass |
 | 50% | 2,175,025 | 77,486 | 131 | Pass |
 | 75% | 2,439,635 | 59,565 | 120 | Pass |
-| 100% | 155,390 | 1,935 | 288 | Shortfall |
+| 100% | 155,026 | 1,934 | 288 | Shortfall |
 
 The 75% run raises the real amount shared per resident and reduces months with wider gaps, while overall purchases fall. The 100% run fails the combined test and has no cash dividend in 2050. The solver retains failing cases so readers can investigate. These comparisons establish neither an optimal share nor a funding commitment.
 

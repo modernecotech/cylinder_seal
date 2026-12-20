@@ -104,7 +104,7 @@ The table includes every passing combination plus three stresses. The last three
 | 23 | business, household, machines | 128 | 82,726 | 1485.69 | 1022.17 | 463.51 |
 | 24 | business, household, machines, service | 130 | 83,061 | 1491.92 | 1019.73 | 472.19 |
 | 28 | business, factory, machines, service | 288 | 2,334 | 3.90 | 17.85 | -13.95 |
-| 30 | business, factory, household, service | 288 | 2,476 | 1.35 | 24.20 | -22.85 |
+| 30 | business, factory, household, service | 288 | 2,374 | 1.25 | 27.31 | -26.06 |
 | 31 | business, factory, household, machines | 128 | 79,887 | 1506.72 | 885.56 | 621.16 |
 | 32 | business, factory, household, machines, service | 130 | 79,629 | 1514.13 | 898.75 | 615.39 |
 
