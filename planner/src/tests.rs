@@ -3941,3 +3941,125 @@ fn national_fleet_orders_are_paid_within_machinery_and_rail_requires_prior_servi
     );
     crate::imports::report(&b, &rejected.grid.economy).unwrap();
 }
+
+#[test]
+fn international_trials_transfer_demand_instead_of_creating_it() {
+    let original = country();
+    let challenger = edited(|e| e.world.enabled = true);
+    let budget = |c: &Country| {
+        c.inputs
+            .lines
+            .iter()
+            .map(|p| match p.source {
+                crate::inputs::Source::Market { pool, .. } => pool,
+                _ => 0.,
+            })
+            .sum::<f64>()
+    };
+    assert!((budget(original) - budget(&challenger)).abs() < 1e-9);
+    let (_, book) = challenger.replay(REFERENCE).unwrap();
+    let trial = crate::benchmarks::report(&challenger.grid.economy, &book).unwrap();
+    assert_eq!(trial.len(), 144);
+    assert!(trial.iter().all(|r| !r.eligible
+        && r.receipts_usd == 0.
+        && r.investment_usd == 0.
+        && r.status == "Tests unverified"));
+    for t in &trial {
+        assert!(
+            (t.direct_cents
+                + t.operations_cents
+                + t.capital_cents
+                + t.shipping_cents
+                + t.indirect_cents
+                + t.markup_cents
+                - t.bid_cents)
+                .abs()
+                < 1e-9
+        );
+    }
+}
+
+#[test]
+fn automation_competes_against_moving_overseas_prices_and_blind_choice() {
+    let run = |gain, run, blind| {
+        let c = edited(|e| {
+            e.world.enabled = true;
+            e.world.assume_checks = true;
+            e.world.rival_gain_pct = gain;
+            e.world.run_pct = run;
+            e.world
+                .trials
+                .iter_mut()
+                .find(|v| v.hs == "330491")
+                .unwrap()
+                .automated
+                .blind_pct = blind;
+        });
+        let (s, b) = c.replay(REFERENCE).unwrap();
+        assert_eq!(s, c.evaluate(REFERENCE));
+        let rows = crate::benchmarks::report(&c.grid.economy, &b).unwrap();
+        for row in &rows {
+            assert!(row.delivered_units <= row.installed_units + 1e-5);
+            assert!(row.receipts_usd + 1e-4 >= row.repeat_usd);
+            assert_eq!(row.documented_trial_usd + row.documented_repeat_usd, 0.);
+            if row.receipts_usd > 0. {
+                assert!(row.eligible && row.rival_cents > row.bid_cents);
+                assert!(
+                    rows.iter()
+                        .any(|x| x.hs == row.hs && x.year + 2 <= row.year && x.investment_usd > 0.)
+                );
+            }
+        }
+        rows.into_iter()
+            .filter(|r| r.year == 2050)
+            .collect::<Vec<_>>()
+    };
+    let open = run(0., 80., 49.);
+    let moving = run(1., 80., 49.);
+    let idle = run(0., 45., 49.);
+    let better = run(0., 80., 55.);
+    let observations: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!("world_prices.json")).unwrap();
+    for row in &open {
+        let quantity: f64 = observations.iter().find(|r| r["hs"] == row.hs).unwrap()["leaders"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v["quantity"].as_f64().unwrap())
+            .sum();
+        assert!(row.delivered_units <= quantity + 1e-5);
+    }
+    assert_eq!(open.iter().filter(|x| x.eligible).count(), 5);
+    assert_eq!(moving.iter().filter(|x| x.eligible).count(), 1);
+    assert!(
+        open.iter()
+            .zip(&idle)
+            .all(|(a, b)| a.capital_cents < b.capital_cents)
+    );
+    let i = open.iter().position(|r| r.hs == "330491").unwrap();
+    assert!(
+        open[i].bid_cents < open[i].rival_cents && !open[i].preferred && open[i].receipts_usd == 0.
+    );
+    assert!(better[i].preferred && better[i].receipts_usd > 0.);
+}
+
+#[test]
+fn reject_duplicate_or_incoherent_international_trials() {
+    let mut grid = Grid::default();
+    grid.economy.world.enabled = true;
+    let invalid = |g: &Grid| Country::open(Path::new("iraq"), g.clone()).is_err();
+    let mut bad = grid.clone();
+    bad.economy
+        .world
+        .trials
+        .push(grid.economy.world.trials[0].clone());
+    assert!(invalid(&bad));
+    grid.economy.world.trials[0].automated.yield_pct = 101.;
+    assert!(invalid(&grid));
+    grid.economy.world.trials[0].automated.yield_pct = 90.;
+    grid.economy.world.rival_gain_pct = 100.;
+    assert!(invalid(&grid));
+    grid.economy.world.rival_gain_pct = 0.;
+    grid.economy.world.trials[0].hs = "no record".into();
+    assert!(invalid(&grid));
+}

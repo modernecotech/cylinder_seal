@@ -3,6 +3,8 @@
 mod annual;
 #[path = "../../src/automation.rs"]
 pub mod automation;
+#[path = "../../src/benchmarks.rs"]
+pub mod benchmarks;
 #[path = "../../src/progress.rs"]
 mod progress;
 #[path = "../../src/residents.rs"]
@@ -187,6 +189,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 let sourcing=imports::report(&b,&c.grid.economy)?;
                 let net=networks::report(&b,c)?;
                 Ok(json!({
+                    "world_trials":benchmarks::report(&c.grid.economy,&b)?,
                     "networks":net.years,"city_rail":net.cities,
                     "cbi_imports":imports::cbi(),"import_products":sourcing.products,
                     "import_channels":sourcing.channels,"import_balance":sourcing.balance,
@@ -206,7 +209,10 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
                 ensure!((arg as usize) < shocks::CASES.len(), "invalid test");
                 let grid = shocks::change(&s.original, arg as usize);
                 grid.validate()?;
-                c.grid = grid;
+                if grid.economy.world.enabled {
+                    // Requote the production line after changes to import prices.
+                    *c=Country::open(root,grid)?;
+                }else{c.grid = grid;}
                 s.policies.clear();
                 s.next = 0;
                 Ok(json!({"grid":c.grid}))

@@ -19,6 +19,7 @@ pub enum WalletChoice {
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
     pub portfolio: crate::portfolio::Portfolio,
+    pub world: crate::benchmarks::Policy,
     /// None reproduces the original machinery-dependent distribution rule.
     pub resident_dividend_share: Option<f64>,
     pub cooperation: Vec<crate::progress::Agreement>,
@@ -182,6 +183,7 @@ impl Default for Economy {
         Self {
             industry: Default::default(),
             portfolio: Default::default(),
+            world: Default::default(),
             resident_dividend_share: None,
             cooperation: Vec::new(),
             input_plants: Default::default(),
@@ -747,6 +749,7 @@ record!(Tourism{products:Vec<[String;4]>,policy:VisitorPolicy,routes:Vec<Route>,
 pub enum Source {
     Market {
         proposed: bool,
+        screen: Option<crate::benchmarks::Screen>,
         pool: f64,
         reach: f64,
         channel: f64,
@@ -1034,6 +1037,7 @@ impl Inputs {
                 buyer_terms: o.terms,
                 source: Source::Market {
                     proposed: false,
+                    screen: None,
                     pool: o.pool,
                     reach: o.reach,
                     channel: if visitors || tourism.products.iter().any(|row| row[0] == o.name) {
@@ -1217,6 +1221,7 @@ impl Inputs {
             });
         }
         e.portfolio.apply(&mut lines, &industries)?;
+        crate::benchmarks::split(e, &mut lines)?;
         ensure!(
             [
                 design.build.channel,

@@ -152,6 +152,7 @@ impl Portfolio {
                     food: false,
                     medical: false,
                     proposed: true,
+                    screen: None,
                 },
             });
         }

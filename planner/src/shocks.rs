@@ -21,7 +21,12 @@ pub fn change(grid: &Grid, k: usize) -> Grid {
         3 => e.new_orders_factor = 0.,
         4 => e.equipment_financed = 0.,
         5 => e.imported_price *= 1.5,
-        6 => e.automation_efficiency = 0.,
+        6 => {
+            e.automation_efficiency = 0.;
+            if e.world.enabled {
+                e.world.automated = false;
+            }
+        }
         7 | 8 => {
             e.new_orders_factor = 0.;
             e.existing_exports_fraction = 0.;

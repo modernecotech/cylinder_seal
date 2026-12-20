@@ -91,7 +91,14 @@ impl Experiment {
                         .any(|o| o.name == p.product)
             })
         };
+        let trials = crate::benchmarks::report(&c.grid.economy, &b)?;
+        let designs = || trials.iter().filter(|r| r.year == y.year);
         let result = json!({
+            "competitive_designs":designs().filter(|r|r.eligible).count(),
+            "design_sales_m":designs().map(|r|r.receipts_usd).sum::<f64>()/1e6,
+            "design_net_m":designs().map(|r|r.net_fx_usd).sum::<f64>()/1e6,
+            "design_investment_m":trials.iter().map(|r|r.investment_usd).sum::<f64>()/1e6,
+            "design_repeat_m":designs().map(|r|r.repeat_usd).sum::<f64>()/1e6,
             "visitor_sales_bn":routes().map(|v| v.sales_bn).sum::<f64>(),
             "visitor_net_bn":routes().map(|v| v.operating_net_fx_bn-v.build_fx_bn).sum::<f64>(),
             "guest_nights":routes().map(|v| v.guest_nights).sum::<f64>(),

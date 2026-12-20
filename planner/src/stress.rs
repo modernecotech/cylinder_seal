@@ -37,6 +37,9 @@ pub fn run(mut country: Country, dir: &Path) -> Result<()> {
     for (k, &label) in CASES.iter().enumerate() {
         country.grid = change(&base, k);
         country.grid.validate()?;
+        if country.grid.economy.world.enabled {
+            country = Country::open(&country.root, country.grid.clone())?;
+        }
         fs::write(
             dir.join(format!("grid-{k}.json")),
             serde_json::to_vec_pretty(&country.grid)?,

@@ -35,6 +35,7 @@ impl MarketBid {
     ) -> Self {
         let Source::Market {
             proposed,
+            screen,
             pool,
             reach,
             cost,
@@ -92,6 +93,16 @@ impl MarketBid {
             cost * ((1. - gain - edge) / (1. - plan.rival / 100.)).powi(t)
         };
         let relative = quote.delivered(base / (1. - plan.reaction / 100.)) * price_ratio;
+        // Matched trials already include processing, freight, returns and
+        // capital recovery. Do not stack the generic learning discount on them.
+        let relative = screen.map_or(relative, |s| s.relative(price_ratio, year as u32));
+        if screen.is_some_and(|s| !s.qualified || relative >= 1.) {
+            return Self {
+                quote,
+                relative,
+                ..Default::default()
+            };
+        }
         let competitive = ((1.18 - relative) / 0.28).clamp(0., 1.);
         let effect = plan.uplift / 100.;
         let physical = if medical {
@@ -107,7 +118,8 @@ impl MarketBid {
         };
         // The catalogue is denominated in 2050 buyer budgets.
         let pool = if entry > 0. && physical > 0. && e.annual_market_growth > -1. {
-            pool * e.new_orders_factor * (1. + e.annual_market_growth).powi(year - 2050)
+            let available = screen.map_or(pool, |s| pool * s.volume_share);
+            available * e.new_orders_factor * (1. + e.annual_market_growth).powi(year - 2050)
         } else {
             0.
         };

@@ -6,13 +6,16 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {openSolver} from './solver.mjs'
 import {tourismReport} from './tourism-report.mjs'
+import {worldReport} from './world-report.mjs'
 import {localReport} from './local-report.mjs'
 
 const dir=await mkdtemp(join(tmpdir(),'iraq-experiments-'))
 const wasm=await openSolver(name=>readFile(new URL('../target/browser/'+name,import.meta.url)))
 const desktop='target/release/cylinder-plan'
 try{
-    for(const [name,count] of Object.entries({sharing:7,partners:5,networks:33,rail_delivery:81,sourcing:33,local:49,everyday:9,visitors:16,creative:9,horizons:65,connected:129})){
+    let workshop
+    let checked=0
+    for(const [name,count] of Object.entries({world:25,upgrade:13,sharing:7,partners:5,networks:33,rail_delivery:81,sourcing:33,local:49,everyday:9,visitors:16,creative:9,horizons:65,connected:129})){
         const path='experiments/'+name+'.json'
         const study=JSON.parse(await readFile(path))
         const output=join(dir,name)
@@ -20,6 +23,7 @@ try{
         const rows=(await readFile(join(output,'comparison.jsonl'),'utf8')).trim().split('\n').map(JSON.parse)
         assert.equal(rows.length,wasm.countCases(study))
         assert.equal(rows.length,count)
+        checked+=rows.length
         assert(rows.every(r=>!r.error),name+' contains a failed calculation')
         for(const [i,row] of rows.entries()){
             const browser=wasm.evaluateCase(study,i)
@@ -37,6 +41,29 @@ try{
         assert.equal(run.years.at(-1).exports_bn,rows.at(-1).exports_bn)
         assert.equal(run.progress.at(-1).improved,rows.at(-1).improved)
         assert.equal(run.progress.at(-1).real_common_iqd,rows.at(-1).real_common_iqd)
+        if(name==='world'){
+            assert.equal(run.world_trials.length,144)
+            assert.deepEqual([8,14,19,20,22,24].map(i=>rows[i].competitive_designs),[0,0,4,5,1,0])
+            assert.equal(rows[8].design_sales_m,0)
+            assert(rows[20].design_sales_m>rows[22].design_sales_m&&rows[24].design_net_m<0)
+            assert(run.world_trials.every(v=>v.documented_trial_usd===0&&v.documented_repeat_usd===0))
+            const auto=wasm.selectCase(study,20)
+            wasm.open(auto.grid)
+            const original=wasm.replay(auto.plan)
+            const shocked=wasm.shock(5).grid
+            const expensive=wasm.replay(auto.plan)
+            wasm.open(shocked)
+            assert.deepEqual(expensive.world_trials,wasm.replay(auto.plan).world_trials)
+            assert(expensive.world_trials[0].bid_cents>original.world_trials[0].bid_cents)
+            workshop={spec:study,rows}
+        }
+        if(name==='upgrade'){
+            assert.deepEqual(study.axes['/grid/economy/world/trials'][0],JSON.parse(await readFile('src/world_design.json')))
+            assert.equal(rows[7].design_sales_m,workshop.rows[22].design_sales_m)
+            const prices=JSON.parse(await readFile('src/world_prices.json'))
+            const digest=worldReport(wasm,workshop,{spec:study,rows},prices)
+            assert.equal(digest,await readFile('WORLD_LEDGER.md','utf8'),'Rebuild the world comparison')
+        }
         if(name==='sharing'){
             const guide=await readFile(new URL('../PROGRESS.md',import.meta.url),'utf8')
             const whole=v=>Math.round(v).toLocaleString('en-US')
@@ -211,7 +238,7 @@ try{
             assert(Math.abs(rows[8].visitor_trips_m-rows[13].visitor_trips_m)<1e-10)
         }
     }
-    console.log('Native and Wasm national experiments agree across 436 runs and the selected replays.')
+    console.log('Native and Wasm national experiments agree across '+checked+' runs and the selected replays.')
 }finally{
     await rm(dir,{recursive:true,force:true})
 }

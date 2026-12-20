@@ -2,6 +2,12 @@
 
 [Open the planner](https://modernecotech.github.io/cylinder_seal/#open-plans) and choose **What would you change in Iraq?** Each case settles the full population from 2027 to 2050. The national accounts cover all 18 reporting areas. They cannot verify individual access, quality or satisfaction.
 
+## International competition
+
+Open [Fashion & beauty](https://modernecotech.github.io/cylinder_seal/#world-standards) after **Reset**. **Run automated factories** uses factory case 22. **Compare 24 choices** varies assumed or pending tests, conventional or automated equipment, 45% or 80% use and foreign price declines of 0%, 1% or 2% per year. Try **Would faster machines or cheaper freight change the result?** for a separate 12-way comparison. Its combined button applies equipment case 6. That study replaces the six designs. The unmodified starting case is included separately in each comparison. Choose a case to reopen it, then visit **Industry & AI → Fashion & beauty** to see its individual products.
+
+Both studies split an existing market. Each run processes all 18 areas and 288 months. The download adds a `world_trials` ledger with bids, hypothetical tests, plant capacity, sales and any documented receipts. Use `world.enabled` under `economy` to activate it in a custom grid. [Read the investment and testing plan](WORLD_STANDARDS.md) and [check every table](WORLD_LEDGER.md).
+
 ## Tourism and new industries
 
 [Open Destinations](https://modernecotech.github.io/cylinder_seal/#visitors) for the nine circuits. **Run Build and train** applies higher visitor priority, the original visitor market and room quote, and ten proposals with opening mentors and cost improvements. It preserves unrelated settings. Starting from **Reset** reproduces case 22 in [the annual tables](TOURISM_LEDGER.md). Open [Diaspora & skills](https://modernecotech.github.io/cylinder_seal/#diaspora) to turn mentors and cost improvements on and off independently. A sector’s opening mentors represent potential capacity. Verified trainers and partner fees need separate evidence.

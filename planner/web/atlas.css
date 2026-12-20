@@ -359,3 +359,61 @@ select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important
 #import-local .supply-snapshot h3{margin-top:15px}
 #import-local .supply-intro{margin-top:15px}
 #import-local .supply-intro .overline+h3{margin-top:5px}
+
+/* Factory comparison. The two price bars share one scale for the same unit. */
+.design-intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch;gap:26px}
+.design-tag{color:var(--river);text-transform:uppercase;font-size:11px;font-weight:750;letter-spacing:.12em}
+.design-intro h2{font-size:clamp(26px,2.8vw,38px);line-height:1.1;margin:9px 0;max-width:26ch}
+#design-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#design-products button,.design-modes button{background:#faf8f2;color:var(--ink);border:1px solid #d6e0dd;padding:10px;font-weight:600}
+#design-products button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px}
+#design-products svg{color:var(--ochre)}
+#design-products button[aria-pressed=true],.design-modes button[aria-pressed=true],.design-modes #design-auto{background:var(--river);color:white;border-color:var(--river)}
+#design-products button[aria-pressed=true] svg{color:#ffdc92}
+#world-standards button:hover{box-shadow:inset 0 0 0 2px #dd9644}
+#design-bid{display:flex;flex-direction:column;justify-content:center;background:var(--ink);color:white;border-radius:12px;padding:clamp(16px,2vw,27px)}
+#design-bid h3{font:normal clamp(24px,2vw,31px)/1.1 Georgia,serif;color:white;margin:7px 0 14px}
+#design-bid small{color:#cfe6e8;font-size:13px}
+#design-offers>div,.design-peer{display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:6px 10px;margin:10px 0 17px}
+#design-offers i,.design-peer i{height:7px;grid-column:1/3;background:#78cfbd;border-radius:3px}
+#design-offers>div:first-child i{background:#ffcc74}
+#design-offers strong{font-size:19px}
+.design-peer i{background:var(--river);height:5px}
+.design-peer small{grid-column:1/3}
+.design-controls .bar h3{margin:0}
+.design-controls .bar a{font-size:14px}
+.design-modes,.design-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.design-modes #design-auto[aria-pressed=false]:has(~ [aria-pressed=true]){color:var(--ink);background:#faf8f2;border-color:#d6e0dd}
+.design-fields label{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.design-fields input{min-width:0;width:100%;color:var(--ink);font-size:16px}
+#design-error{color:#992f1d}
+#design-status{font-weight:700;color:#115a56}
+#design-run-again{margin-top:12px}
+#design-results>section{margin:16px 0}
+#design-results .money{align-items:baseline;gap:10px}
+#design-results .money strong{white-space:normal;text-align:right;overflow-wrap:anywhere}
+#design-chart>div{display:grid;grid-template-columns:112px repeat(24,minmax(0,1fr));gap:3px;align-items:center}
+#design-chart .design-labels{display:flex;justify-content:space-between;padding-left:115px;font-size:13px;margin-top:6px}
+#design-chart button{padding:0;font-size:13px;min-width:0;background:transparent;color:var(--ink);text-align:left;border:0}
+#design-chart .design-tick{height:24px;min-height:0;border-radius:3px}
+#design-chart .design-tick[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.design-key{display:flex;gap:15px;flex-wrap:wrap}
+.design-key span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px}
+#design-chart [data-state="0"],.design-key span:nth-child(1):before{background:#dce3e8}
+#design-chart [data-state="1"],.design-key span:nth-child(2):before{background:#84919f}
+#design-chart [data-state="2"],.design-key span:nth-child(3):before{background:#ecad73}
+#design-chart [data-state="3"],.design-key span:nth-child(4):before{background:var(--river)}
+@media(max-width:840px){
+ .design-intro{grid-template-columns:1fr;gap:16px}
+ .design-modes,.design-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #design-chart>div{grid-template-columns:repeat(24,minmax(0,1fr));gap:2px}
+ #design-chart .design-label{grid-column:1/-1;padding:7px 0 3px}
+ #design-chart .design-labels{padding-left:0}
+ .design-key{gap:4px 14px;font-size:13px}
+}
+@media(max-width:460px){
+ #design-products{grid-template-columns:1fr 1fr}
+ #design-products button{padding:6px 4px;font-size:13px;flex-direction:row;justify-content:start}
+ #design-products svg{width:22px;flex-shrink:0}
+ #design-results .money{font-size:13px}
+}

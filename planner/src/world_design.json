@@ -1,0 +1,44 @@
+[
+  {
+    "hs":"610910", "name":"Iraqi cotton jersey tops", "opens":2030,
+    "local_cents":62, "input_cents":43, "shipping_cents":16,
+    "peer_units_hour":19, "peer_returns_pct":4, "peer_days":18,
+    "standard":{"plant_usd":350000,"hourly_usd":180,"workers":23,"starts_hour":235,"yield_pct":92,"returns_pct":6,"days":24,"blind_pct":47},
+    "automated":{"plant_usd":2400000,"hourly_usd":205,"workers":14,"starts_hour":560,"yield_pct":98,"returns_pct":3,"days":10,"blind_pct":56}
+  },
+  {
+    "hs":"611020", "name":"Seamless cotton pullovers", "opens":2031,
+    "local_cents":125, "input_cents":141, "shipping_cents":43,
+    "peer_units_hour":6, "peer_returns_pct":6, "peer_days":21,
+    "standard":{"plant_usd":380000,"hourly_usd":149,"workers":16,"starts_hour":70,"yield_pct":90,"returns_pct":8,"days":23,"blind_pct":48},
+    "automated":{"plant_usd":2950000,"hourly_usd":156,"workers":7,"starts_hour":136,"yield_pct":97,"returns_pct":4,"days":11,"blind_pct":60}
+  },
+  {
+    "hs":"330300", "name":"Iraqi fine fragrance", "opens":2031,
+    "local_cents":470, "input_cents":940, "shipping_cents":180,
+    "peer_units_hour":24, "peer_returns_pct":3, "peer_days":16,
+    "standard":{"plant_usd":480000,"hourly_usd":264,"workers":20,"starts_hour":182,"yield_pct":91,"returns_pct":5,"days":22,"blind_pct":53},
+    "automated":{"plant_usd":4200000,"hourly_usd":402,"workers":12,"starts_hour":490,"yield_pct":98,"returns_pct":2,"days":12,"blind_pct":58}
+  },
+  {
+    "hs":"330410", "name":"Lip colour", "opens":2032,
+    "local_cents":332, "input_cents":610, "shipping_cents":114,
+    "peer_units_hour":12, "peer_returns_pct":4, "peer_days":20,
+    "standard":{"plant_usd":520000,"hourly_usd":165,"workers":17,"starts_hour":85,"yield_pct":90,"returns_pct":6,"days":25,"blind_pct":47},
+    "automated":{"plant_usd":3250000,"hourly_usd":215,"workers":10,"starts_hour":218,"yield_pct":97,"returns_pct":3,"days":13,"blind_pct":57}
+  },
+  {
+    "hs":"330420", "name":"Eye makeup", "opens":2033,
+    "local_cents":310, "input_cents":705, "shipping_cents":103,
+    "peer_units_hour":10, "peer_returns_pct":3, "peer_days":17,
+    "standard":{"plant_usd":640000,"hourly_usd":163,"workers":16,"starts_hour":74,"yield_pct":92,"returns_pct":6,"days":24,"blind_pct":49},
+    "automated":{"plant_usd":3600000,"hourly_usd":236,"workers":12,"starts_hour":209,"yield_pct":97,"returns_pct":3,"days":13,"blind_pct":53}
+  },
+  {
+    "hs":"330491", "name":"Pressed and loose powders", "opens":2032,
+    "local_cents":228, "input_cents":420, "shipping_cents":94,
+    "peer_units_hour":16, "peer_returns_pct":4, "peer_days":18,
+    "standard":{"plant_usd":400000,"hourly_usd":161,"workers":16,"starts_hour":108,"yield_pct":91,"returns_pct":5,"days":26,"blind_pct":48},
+    "automated":{"plant_usd":3300000,"hourly_usd":228,"workers":11,"starts_hour":266,"yield_pct":97,"returns_pct":3,"days":14,"blind_pct":49}
+  }
+]

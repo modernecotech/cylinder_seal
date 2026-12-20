@@ -547,9 +547,11 @@ h1{max-width:920px;margin:9px 0}
 </details>
 </section>
 </div>
+<!-- WORLD -->
 <div data-page="suppliers" hidden id="suppliers">
 <div class="account-pair">
 <section><h2>What Iraqi suppliers deliver</h2>
+<a href="#world-standards">Compare Iraqi fashion and beauty with overseas suppliers →</a>
 <p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
 <div id="supplier-totals"></div>
 <small id="maintenance"></small>
@@ -873,7 +875,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="horizons-example" class="secondary">Tourism and new industries · 64 choices</button><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="local-example" class="secondary">Make in Iraq · 48 choices</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="horizons-example" class="secondary">Tourism and new industries · 64 choices</button><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="upgrade-example" class="secondary">Faster equipment &amp; freight · 12 choices</button><button id="world-example" class="secondary">Fashion &amp; beauty · 24 choices</button><button id="local-example" class="secondary">Make in Iraq · 48 choices</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -1104,6 +1106,7 @@ function draw(){
     journeys.draw(y)
     progressUI.draw(y)
     importsUI.draw(y)
+    worldUI.draw(y)
     networkUI.draw(y)
     showViews(y)
     experiments.showActivities(year)
@@ -1549,6 +1552,8 @@ for(const id of ['settings','grid','industrial-options'])el(id).addEventListener
 const exampleChoices=/* EXAMPLES */
 /* EXPERIMENTS */
 /* NETWORKS */
+const worldPrices=/* WORLD PRICES */
+/* WORLD */
 const observedTrade=/* SOURCES */
  /* IMPORTS */
 /* PROGRESS */
@@ -1558,6 +1563,7 @@ const observedTrade=/* SOURCES */
 const atlas=setupNavigation()
 const progressUI=progressReader()
 const importsUI=importReader()
+const worldUI=worldReader()
 const networkUI=networkReader()
 const experiments=setupExperiments()
 const journeys=journeyReader()

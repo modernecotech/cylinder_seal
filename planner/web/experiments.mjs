@@ -246,6 +246,7 @@ function setupExperiments(){
         }
         const changes=Object.entries(row.changes).map(([path,v])=>{
             const key=path.split('/').at(-1)
+            if(path==='/grid/economy/world/trials')return 'Line rates per hour · '+v.map(t=>t.automated.starts_hour).join(' / ')
             if(path==='/grid/economy/cooperation')return v.length?v.map(a=>a.partner).join(', '):'No joint services'
             if(Array.isArray(v)&&['offers','household_offers','sectors','services'].includes(key)){
                 if(v.length>=10 && key==='sectors')return fmt(totalOf(v,'opening_mentors'))+' opening mentors'
@@ -294,6 +295,11 @@ function setupExperiments(){
         visitor_sales_bn:['Visitor receipts · 2050 USD bn',2],
         visitor_net_bn:['Visitor FX after build · 2050 USD bn',2],
         visitor_capital_bn:['Visitor investment · 2050 USD bn',2],
+        competitive_designs:['Products passing the overseas comparison · 2050',0],
+        design_sales_m:['Fashion and beauty collections · 2050 USD m',0],
+        design_repeat_m:['Repeat collections · 2050 USD m',0],
+        design_net_m:['Operating FX · 2050 USD m',0],
+        design_investment_m:['Fashion and beauty investment · 2027–50 USD m',0],
         new_offers_bn:['New offer receipts · 2050 USD bn',2],
         new_offers_net_bn:['New offer operating FX · 2050 USD bn',2],
         service_cost_m:['Public service costs · 2050 USD m',2],
@@ -381,6 +387,24 @@ function setupExperiments(){
         try{run(specification())}catch(err){message(err.message,true)}
     }
     function chooseExample(id){
+        if(id==='upgrade'){
+            clear()
+            axes.replaceChildren()
+            setStructured(exampleChoices.upgrade)
+            el('structured').open=false
+            el('indicator').value='design_sales_m'
+            message('The 12 equipment cases replace the six factory proposals. Compare higher-cost, faster machines and lower route costs against the same overseas prices.')
+            return
+        }
+        if(id==='world'){
+            clear()
+            axes.replaceChildren()
+            setStructured(exampleChoices.world)
+            el('structured').open=false
+            el('indicator').value='design_sales_m'
+            message('Test current and automated lines, checks pending or assumed, plant use and falling foreign prices. Open a case, then visit Fashion & beauty to inspect the bids.')
+            return
+        }
         if(id==='local'){
             clear()
             axes.replaceChildren()

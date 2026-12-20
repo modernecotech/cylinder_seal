@@ -1,6 +1,7 @@
 #![recursion_limit = "256"]
 mod annual;
 mod automation;
+mod benchmarks;
 mod claims;
 mod construction;
 mod credentials;

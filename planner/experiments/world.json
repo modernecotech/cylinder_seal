@@ -1,0 +1,9 @@
+{
+  "axes": {
+    "/grid/economy/world/enabled": [true],
+    "/grid/economy/world/assume_checks": [false, true],
+    "/grid/economy/world/automated": [false, true],
+    "/grid/economy/world/run_pct": [45, 80],
+    "/grid/economy/world/rival_gain_pct": [0, 1, 2]
+  }
+}

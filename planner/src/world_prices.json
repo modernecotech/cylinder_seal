@@ -1,0 +1,170 @@
+[
+  {
+    "hs": "611020",
+    "unit": "article",
+    "iraq_usd": 18744,
+    "uk_usd": 1272038638,
+    "leaders": [
+      {
+        "origin": "Bangladesh",
+        "usd": 361503259,
+        "quantity": 55141472,
+        "estimated": false
+      },
+      {
+        "origin": "China",
+        "usd": 202126356,
+        "quantity": 17216616,
+        "estimated": false
+      },
+      {
+        "origin": "Türkiye",
+        "usd": 164963632,
+        "quantity": 10454681,
+        "estimated": false
+      }
+    ],
+    "uae_origin": "China",
+    "uae_usd": 30351506
+  },
+  {
+    "hs": "610910",
+    "unit": "article",
+    "iraq_usd": 10791159,
+    "uk_usd": 1613313972,
+    "leaders": [
+      {
+        "origin": "Bangladesh",
+        "usd": 716143777,
+        "quantity": 291131207,
+        "estimated": false
+      },
+      {
+        "origin": "Türkiye",
+        "usd": 182568657,
+        "quantity": 24118712,
+        "estimated": false
+      },
+      {
+        "origin": "India",
+        "usd": 145723630,
+        "quantity": 48824106,
+        "estimated": false
+      }
+    ],
+    "uae_origin": "India",
+    "uae_usd": 163104913
+  },
+  {
+    "hs": "330491",
+    "unit": "kg",
+    "iraq_usd": 658309,
+    "uk_usd": 135491669,
+    "leaders": [
+      {
+        "origin": "Italy",
+        "usd": 44955778,
+        "quantity": 959740.383,
+        "estimated": true
+      },
+      {
+        "origin": "China",
+        "usd": 32197329,
+        "quantity": 2353015.837,
+        "estimated": true
+      },
+      {
+        "origin": "United States",
+        "usd": 20523026,
+        "quantity": 421121.779,
+        "estimated": true
+      }
+    ],
+    "uae_origin": "France",
+    "uae_usd": 18454812
+  },
+  {
+    "hs": "330420",
+    "unit": "kg",
+    "iraq_usd": 5350625,
+    "uk_usd": 246464928,
+    "leaders": [
+      {
+        "origin": "China",
+        "usd": 63836336,
+        "quantity": 3218599.855,
+        "estimated": true
+      },
+      {
+        "origin": "Italy",
+        "usd": 58975770,
+        "quantity": 1549860,
+        "estimated": false
+      },
+      {
+        "origin": "France",
+        "usd": 30649271,
+        "quantity": 661707.176,
+        "estimated": true
+      }
+    ],
+    "uae_origin": "France",
+    "uae_usd": 27135487
+  },
+  {
+    "hs": "330410",
+    "unit": "kg",
+    "iraq_usd": 328185,
+    "uk_usd": 280033182,
+    "leaders": [
+      {
+        "origin": "China",
+        "usd": 86713246,
+        "quantity": 4358356,
+        "estimated": false
+      },
+      {
+        "origin": "Italy",
+        "usd": 41990763,
+        "quantity": 562738,
+        "estimated": false
+      },
+      {
+        "origin": "France",
+        "usd": 41418148,
+        "quantity": 1072235.651,
+        "estimated": true
+      }
+    ],
+    "uae_origin": "France",
+    "uae_usd": 49241860
+  },
+  {
+    "hs": "330300",
+    "unit": "kg",
+    "iraq_usd": 14106582,
+    "uk_usd": 1617331119,
+    "leaders": [
+      {
+        "origin": "France",
+        "usd": 732872784,
+        "quantity": 13152397.783,
+        "estimated": true
+      },
+      {
+        "origin": "Spain",
+        "usd": 245976725,
+        "quantity": 7620092.266,
+        "estimated": true
+      },
+      {
+        "origin": "United States",
+        "usd": 138341075,
+        "quantity": 3972421.952,
+        "estimated": true
+      }
+    ],
+    "uae_origin": "France",
+    "uae_usd": 522074850
+  }
+]

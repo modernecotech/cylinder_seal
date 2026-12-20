@@ -75,6 +75,7 @@ try{
         const keys=csv.next().value
         if(entries.length===0){
             const headers = {
+                world_trials:'year,product,hs,annual_units,units_per_staff_hour,direct_cents,operations_cents,capital_cents,shipping_cents,indirect_cents,markup_cents,bid_cents,rival_cents,faster,reliable,preferred,productive,status,eligible,awards_usd,investment_usd,receipts_usd,repeat_usd,net_fx_usd,installed_units,delivered_units,documented_trial_usd,documented_repeat_usd',
                 household_sales:'year,month,category,product,unit,share,optional_m,local_wallet_m,import_wallet_m,domestic_units,domestic_issue_iqd_m',
                 claims:'year,month,due,group,kind,created_m,paid_m',
                 input_orders:'area,year,month,category,suppliers,requested_m,imported_m,delivered_m,unmet_m',

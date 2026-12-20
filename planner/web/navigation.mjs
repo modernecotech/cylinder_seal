@@ -23,6 +23,7 @@ function setupNavigation(){
         ]],
         ['Industry & AI','How can Iraqi producers do more with fewer resources?', 'M3 21V10l6 3V9l6 4 1-10h4l1 18H3ZM7 17v1m4-1v1m4-1v1',[
             ['work-panel','AI & robotics','jobs paid hours free time automation productivity artificial intelligence'],
+            ['world-standards','Fashion & beauty','clothing clothes garments knitwear perfume perfumery makeup cosmetics lipstick fragrance productivity world leaders international standards factory automation benchmarks Iraq'],
             ['suppliers','Local suppliers','machines equipment tools workshops new businesses enterprise common share'],
             ['skills','Skills & training','workers education human capital workforce specialists'],
             ['materials','Processing & contracts','raw materials local processors public partnerships']

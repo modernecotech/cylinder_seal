@@ -208,6 +208,10 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
     let credit = &path.funding;
     let end = path.years.last().unwrap();
     for (label, bytes) in [
+        (
+            "world_trials",
+            data::records(&crate::benchmarks::report(&country.grid.economy, &path)?)?,
+        ),
         ("city_rail", data::records(&networks.cities)?),
         ("networks", data::records(&networks.years)?),
         ("cbi_imports", data::records(&crate::imports::cbi())?),
@@ -334,6 +338,13 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
             use arrow::datatypes::DataType::{Float64, Int64, Utf8};
             let empty;
             let names = match label {
+                "world_trials" => {
+                    empty = data::records(&[crate::benchmarks::ResultLine::default()])?;
+                    std::str::from_utf8(&empty)?
+                        .lines()
+                        .next()
+                        .context("missing benchmark schema")?
+                }
                 "household_sales" => {
                     "year,month,category,product,unit,share,optional_m,local_wallet_m,import_wallet_m,domestic_units,domestic_issue_iqd_m"
                 }
@@ -367,13 +378,21 @@ pub fn detail(country: &Country, id: u32, out: &Path) -> Result<()> {
                 .map(|name| {
                     Field::new(
                         name,
-                        if matches!(name, "year" | "month")
+                        if label == "world_trials"
+                            && matches!(
+                                name,
+                                "faster" | "reliable" | "preferred" | "productive" | "eligible"
+                            )
+                        {
+                            arrow::datatypes::DataType::Boolean
+                        } else if matches!(name, "year" | "month" | "hs")
                             || (label == "retirements" && name == "installed")
                         {
                             Int64
                         } else if matches!(
                             name,
                             "area"
+                                | "status"
                                 | "category"
                                 | "product"
                                 | "suppliers"
