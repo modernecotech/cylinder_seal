@@ -1,6 +1,6 @@
 # Who gains when an investment rule changes?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Follow investment rules into supplier orders, loan repayments and household balances. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 **Who gets the time saved by automation?** [Compare two hypothetical Iraqs](../society/) that reach equal market task output in 2051 with different care arrangements, ownership and hours. The [offline reader](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/society/index.html) shows household gains and losses in English, العربية and کوردیی سۆرانی. The study includes 3,072 designs under twelve common futures.
 

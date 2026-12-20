@@ -1,6 +1,6 @@
 # How much of your week is your own?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Compare how ownership and service rules affect income and control of time. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 **[Follow one local investment through Iraq’s national accounts](../coupled/)**. The [offline development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/index.html) traces Baghdad care, Nineveh mills and Hammar Marsh restoration through households, funding, displaced work and future obligations. [Read the four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/output/pdf/iraq-coupled.pdf) for the conditions that reverse the gains in 4,608 matched simulations.
 

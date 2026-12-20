@@ -1,5 +1,7 @@
 # What can people count on without wages?
 
+> **Earlier study · service and ownership experiments through 2051.** Compare the earlier fixed-output experiment, service credits and the Samawah workshop reconstruction. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
+
 **[Open the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/provision/index.html)** · [Economic principles and development plan](../../docs/economic-principles-and-development-plan.md) · [Change assumptions](design.json) · [National accounts](../development/)
 
 Start in **Work & ownership**. Imagine 1,000 people producing the same output with 20% of their original hours. Who gets the other 80%? Does a bigger stake in the machines help someone without a job? Change the year, reserve service funding, then set profit to zero.

@@ -2,7 +2,17 @@
 
 [Current public guide](../GUIDE.md) · [Run the live planner](https://modernecotech.github.io/cylinder_seal/) · [National study comparisons](../NATIONAL_RECORD.md)
 
-Start with [household access, security and choice](EVERYDAY.md). Test quality, time residents control and the option to decline paid work or purchases. A fall in paid hours can reflect a lost job. Leave leisure and satisfaction unknown without direct observations. Assess funding against the [documented national path](GATEWAY.md#what-can-iraq-finance) alongside the full ambition.
+**Who this is for**
+
+Researchers reproducing the national studies and their published accounts. This directory contains the Python research model and earlier experiments. The [Rust planner](../planner/README.md) calculates new public scenarios. Results from these models can differ because their inputs and versions differ.
+
+**Start here**
+
+[Choose the calculation](#choose-the-calculation) · [Find the evidence](#find-the-evidence) · [Reproduce a path](#reproduce-a-path) · [Check the historical comparisons](#current-checks-and-historical-replay)
+
+The [original ten-package comparison](published/) covers 2027–2051. Its generated README preserves the original budget, prices and scenarios. See [the study catalogue](STUDIES.md) for the sequence of subsequent experiments.
+
+Use the [public guide](../GUIDE.md#read-the-money-correctly) for the distinction between a request, a delivery and a payment. For the research cases, start with [household access, security and choice](EVERYDAY.md). Test quality, time residents control and the option to decline paid work or purchases. A fall in paid hours can reflect a lost job. Leave leisure and satisfaction unknown without direct observations. Assess funding against the [documented national path](GATEWAY.md#what-can-iraq-finance) alongside the full ambition.
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 

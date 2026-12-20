@@ -1,6 +1,14 @@
 # National comparison data
 
-These files pin the national study at 2638cf1. They are inputs to verification only. The Rust model, WebAssembly and browser catalogue do not read these files during a simulation.
+**Who this is for**
+
+Maintainers checking the current Rust calculation against a frozen research run. The reference records describe the earlier study at revision `2638cf1`.
+
+**Start here**
+
+[Check the national comparison](../../README.md#national-comparison), then [review the recorded differences](../../record-differences.csv). For current economic scenarios see the [public guide](../../../GUIDE.md).
+
+Use these files for verification only. The Rust model, WebAssembly and browser catalogue do not read these files during a simulation.
 
 The [replication adapter](../../web/historical.mjs) enables the earlier household rule and service catalogue for this comparison. To read an original archive it checks the exact original `programme_services.title` fingerprint before updating the historical connection reservation title for 24 annual records. The calendar and column contracts use the updated title. All activity identifiers, quantities and amounts remain subject to the full comparison.
 

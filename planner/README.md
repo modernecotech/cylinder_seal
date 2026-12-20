@@ -1,12 +1,17 @@
 # Cylinder Seal national planner
 
-**[Run the WebAssembly planner](https://modernecotech.github.io/cylinder_seal/)** · Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
+**Who this is for**
 
-Read the [current public guide](../GUIDE.md). **Simple view** opens with the order and delivery steps. **Full model** also displays the detailed national progress and evidence panels. Both use the same accounts.
+Analysts and developers who want to change assumptions, inspect settlement or reproduce a national result. The current planner runs the same Rust calculation locally on desktop and in the browser through WebAssembly. Both versions work without Python, a database server or an application server.
 
-[Change one assumption](https://modernecotech.github.io/cylinder_seal/#change-one) replays all 288 months in a separate Wasm instance. Each option edits one input on a copy of the selected grid. The public link accepts an allowlisted preset, test key and reporting year. It contains no uploaded registers or custom inputs. Run the [first-time visitor checks](VISITOR_TEST.md) alongside the offline and publication browser tests.
+**Start here**
 
-Start with one of six guided questions. [What happens when paid work changes?](https://modernecotech.github.io/cylinder_seal/#guide-work-1) · [What can one trip make possible?](https://modernecotech.github.io/cylinder_seal/#guide-visit-1) · [How could I build an industry in Iraq?](https://modernecotech.github.io/cylinder_seal/#guide-invent-1) · [Where does my income come from?](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [Can cities deliver the promised services?](https://modernecotech.github.io/cylinder_seal/#guide-delivery-1) · [What could Iraq make and sell?](https://modernecotech.github.io/cylinder_seal/#guide-produce-1)
+- [Run the planner](https://modernecotech.github.io/cylinder_seal/) and [read the public guide](../GUIDE.md) for the six stages of an order, the glossary and the guided tours. **Simple view** and **Full model** use the same accounts.
+- [Compare choices](#design-a-national-plan), [inspect the national comparison](#national-comparison) or [run the local checks](#run-the-local-checks). The public plan covers Iraq month by month from 2027 through 2050.
+- Use **What changed between plans?** to compare the two presets on the same inputs and year. This replays the other policy in a separate WebAssembly instance. If the current policy is custom, both presets run against the edited inputs.
+- [Change one assumption](https://modernecotech.github.io/cylinder_seal/#change-one) replays all 288 months after a single change. Public links include only an allowed preset, test key and year. Keep uploaded registers private.
+
+Read [the editorial guide](../EDITORIAL.md) and run the [first-time visitor checks](VISITOR_TEST.md) alongside the offline and publication browser tests.
 
 Read the [visitor strategy and proposed industries](TOURISM.md), [annual accounts](TOURISM_LEDGER.md) and [reproduction guide](EXPERIMENTS.md#tourism-and-new-industries). The opening case stays comparable with previous runs. **Run Build and train** applies a combined programme to your existing plan.
 
@@ -112,7 +117,7 @@ The opening trade book compares 72 offers with their rivals using the catalogue,
 
 * The integrated Rust replay calculates all 576 monthly comparisons for 2027 from the catalogue. The January machinery bill is $6,659.12m. Closing FX is $40,584.87m. The industrial credit draw funds equipment and contributes nothing to distributable surplus.
 * The twelve dedicated equipment offers total $3,918.93m in paid investment. They release no work in the purchase year. The opening-year comparison also covers all 2,700 fields in the dedicated automation, worker, provision and physical order records.
-* The common January order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.
+* The January basic order is 208,696 IQD per resident. The separate allowance for eligible care expenses is excluded from this amount. The first resident dividend is reserved in August and paid in September. A paid order alone leaves physical access unverified.
 
 A further 5,715 opening fields agree across housing and other construction, expenditure by category, prices, cultural activities, material exposures, processing plants, attainment and the foreign account. The full ledger check covers additional columns beyond the 48 selected monthly measures.
 
@@ -126,9 +131,9 @@ For service equipment, the planner matches each month’s Iraqi deliveries to th
 
 ### Can residents afford the basket?
 
-The offline planner shows the balance after the basket for the selected year. In 2027 the lower-income account receives $3,582 per resident and faces a basket priced at $2,172. The difference is $1,411 using unrounded figures. All three are annual equivalents in constant 2024 USD. The screen converts these to IQD and divides by twelve for a monthly average. Income includes earnings, so this balance cannot establish that a resident could decline paid work.
+The offline planner shows the balance after the basket for the selected year. In 2027 the lower-income account receives $3,582 per resident and faces a basket priced at $2,172. The difference is $1,411 using unrounded figures. These annual amounts are USD equivalents from the household wallet at that year’s modelled prices. The screen converts them to IQD and divides by twelve for a monthly average. The separate purchasing-power measure divides income by the household price index. Income includes earnings, so this balance cannot establish that a resident could decline paid work.
 
-* `living_gap_m` tests how much of the common order remains uncovered by current domestic issuance. A later payment against an old claim cannot close a new gap.
+* `living_gap_m` tests how much of the basic order remains uncovered by current domestic issuance. A later payment against an old claim cannot close a new gap.
 * `household_gap_m` adds orders left unfilled at retail prices to any remaining shortfall after opening balances, receipts and current provision. A household can receive its entire basic order and still have an unfilled discretionary order.
 * `worst_area` identifies the smallest annual change in household resources from local projects per resident of the 2024 regional register. It cannot identify the poorest area. The national price index and real income use the current population and household bills. Neither measures local waiting times.
 
@@ -173,7 +178,7 @@ The 2027 scenario pays $651.15m to finish 23,678 inherited homes at $27,500 per 
 * `foreign_account` records the Iraqi and external legs of joint public contracts. A separate run of the same inputs without the supplier desk and transit workshops prices the common bid calendar. This is a modelled offer. The selected path still needs available cash, uncommitted production, six months of import cover and provision for debt, and it cannot finance joint work with a new loan. Plan 991487 pays an overseas partner in 11 months.
 * `attainment` follows paid health services, formal adult study, youth enrolment and measured funding gaps. This scenario reaches a conditional 0.995 HDI against a 0.992 benchmark derived from Norway’s historical series. That result depends on assumed provider participation and life expectancy gains. It does not establish how long people will live, how much they will learn or Norway’s actual 2050 score.
 
-### What the common order buys
+### What the basic order buys
 
 The replay records every month’s food and clothing invoices in `necessities.csv`. It divides the qualifying domestic amount by the local unit price. An import can help meet the wider household budget, while the domestic quantity check uses only the current domestic order. Recorded quantities leave access at home unknown. Food is measured as a staple mix and clothing as monthly upkeep. These measures do not establish nutritional adequacy or quality.
 
@@ -331,6 +336,8 @@ node web/test-offline.mjs target/comparison
 ```
 
 The test opens the local file in a fresh profile with network access disabled. It cancels a running search, restarts it, checks the full list of alternatives against the desktop run and downloads the comparison and one replay. Editing a price must clear the previous alternatives.
+
+The guide check in `web/check-guide.mjs` recalculates requested, supplied and unfilled amounts in the [public example](../GUIDE.md#read-the-money-correctly) from the current scenario. It also checks the common introduction against the [editorial guide](../EDITORIAL.md).
 
 The desktop and browser check in `web/match-accounts.mjs` compares the 75 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 

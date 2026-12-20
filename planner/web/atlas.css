@@ -532,7 +532,7 @@ select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important
 #order-steps button::before{content:counter(station,decimal-leading-zero);display:block;font-size:11px;margin-bottom:2px;letter-spacing:.1em}
 #order-steps button:not(:last-child)::after{content:'→';position:absolute;left:calc(100% + 1px);width:22px;top:50%;transform:translateY(-50%);font-weight:700;font-size:17px;color:var(--ochre)}
 #order-steps button:hover,.switch-view button:hover,#single-options button:hover{border-color:var(--river)}
-#order-steps button[aria-pressed=true],.switch-view button[aria-pressed=true],#single-options button[aria-pressed=true]{background:var(--river);color:white;border-color:var(--river)}
+#order-steps button[aria-current=step],.switch-view button[aria-pressed=true],#single-options button[aria-pressed=true]{background:var(--river);color:white;border-color:var(--river)}
 #stage-copy{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 10px;gap:24px;font-size:14px;line-height:1.5;color:#334d56}
 #stage-copy div:last-child b{color:var(--ochre)}
 #idea,#policy-diff,.explain details{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;margin:0;padding:12px 0 0}
@@ -644,3 +644,49 @@ select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important
  #package-detail a{margin:10px 0}
 }
 @media(max-width:379px){.reading-strip{grid-template-columns:1fr}}
+
+/* Reading aids share the existing ink, river and paper colours. */
+button[data-glossary],.reader-jump button{border:none;background:none;color:#075f5a;font:inherit;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+button[data-glossary]{font-weight:650;text-decoration-style:dotted}
+button[data-glossary]:hover,.reader-jump button:hover{color:#91401d;text-decoration-style:solid}
+#terms{max-width:min(580px,94vw);width:100%;max-height:82dvh;overflow:auto;padding:0 20px 22px;border:0;border-radius:14px;color:var(--ink);background:var(--paper)}
+#terms::backdrop{background:rgb(9 31 44 / 55%)}
+#terms .bar{position:sticky;top:0;background:var(--paper);justify-content:space-between;margin:0;border-bottom:1px solid var(--rule);padding:12px 0}
+#terms h2{margin:0}
+#close-terms{font-size:22px;padding:5px 13px}
+#term-list{margin:8px 0;font-size:16px;line-height:1.5}
+#term-list dt{padding:10px 12px 0;font-weight:700;color:#065951;scroll-margin-top:82px}
+#term-list dd{margin:0;padding:1px 12px 10px}
+#term-list .define,#term-list .define+dd{background:#ffebc7;color:#462710}
+#term-list .define{border-radius:8px 8px 0 0}
+#term-list .define+dd{border-radius:0 0 8px 8px}
+.why,.reader-tools,.scenario-note,#preset-results,#additional-summary{font-size:15px;line-height:1.5}
+p.why{margin:6px 0 12px;max-width:80ch}
+.why strong{display:inline-block;color:#8b401c;margin-right:6px}
+.reader-tools{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;margin-bottom:13px}
+.reader-jump{background:transparent;border:0;margin:0;padding:0;max-width:100%}
+.reader-jump summary{color:var(--river);font-weight:650;cursor:pointer;padding:8px 0}
+.reader-jump div{display:grid;padding:6px 0;max-height:44dvh;overflow:auto;gap:1px}
+.reader-jump button{text-align:left;text-decoration:none;border-bottom:1px solid var(--rule);padding:10px 4px;overflow-wrap:anywhere}
+#overview-jump{margin-top:10px}
+#frame :is(h2,h3)[tabindex="-1"]{scroll-margin-top:4px}
+.scenario-note{margin:6px 0;color:#38515a}
+#mechanism .scenario-note{font-size:14px}
+#mechanism .scenario-note strong{margin-right:5px;color:var(--river)}
+.evidence-key{display:flex;flex-wrap:wrap;gap:8px 24px;padding:11px 0 16px;font-size:14px;line-height:1.45}
+.evidence-key b{color:#075f5a;margin-right:4px}
+#policy-diff .money,#additional-summary .money{white-space:normal;flex-wrap:wrap;column-gap:10px}
+#policy-diff .money strong,#additional-summary .money strong{white-space:normal;overflow-wrap:anywhere}
+#preset-results h3{font-size:15px;margin:15px 0 6px}
+#preset-results{max-width:760px;margin-bottom:16px}
+#additional-summary{margin:10px 0;border:1px solid var(--rule);border-radius:8px;background:#fafcfb;padding:12px 16px}
+#additional-summary small{display:block;margin:8px 0}
+@media(max-width:650px){
+ #order-steps button{min-height:52px}
+ #terms{padding-inline:12px}
+ #term-list{font-size:15px}
+ .reader-jump,#policy-diff .money strong{width:100%}
+ #policy-diff .money strong{text-align:left}
+ #policy-diff .money{gap:3px}
+ .evidence-key{display:grid}
+}

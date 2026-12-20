@@ -1,5 +1,7 @@
 # Who benefits as Iraq develops and work changes?
 
+> **Earlier study · 2027–2051.** Compare who pays for ownership rights and who receives income from seven proposed businesses. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
+
 **[Save the offline comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html)** and open the saved file in a browser. With a checkout, open [index.html](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/development/index.html). The first comparison holds automation, early income protection and service rules fixed. Plan A leaves the new businesses and task equipment with private investors. Plan B lets the treasury buy shares over time for residents.
 
 **Illustrative model results with incomplete household income coverage.** Reported income is much lower than survey spending. Use the comparison to see how the assumptions shift gains and losses. The dollar amounts cannot establish actual living standards or the affordability of a policy.

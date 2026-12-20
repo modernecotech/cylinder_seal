@@ -1,6 +1,6 @@
 # Can Iraq afford to replace what it builds?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Follow equipment as it ages and see which operators can pay for replacements. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [National study guide](../README.md) · The [maintenance study](../upkeep/) tests what happens when operators can pay separate crews for the upkeep missed here.
 

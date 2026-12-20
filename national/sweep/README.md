@@ -1,6 +1,6 @@
 # Iraq's investment choices under stress
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Read how the same investments perform under changes in revenue, water and demand. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [National study guide](../README.md) · This comparison varies the environment around single portfolios. The [renewal study](../renewal/) carries 128 of its settings into a test of operator funding.
 

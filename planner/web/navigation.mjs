@@ -53,6 +53,64 @@ function setupNavigation(){
             ['accounts','Accounts','data ledgers download payment records csv audit']
         ]]
     ]
+    const reasons={
+        'resident-gains':'Wages, dividends and goods supplied through orders give residents different kinds of security.',
+        daily:'A family without wages still needs a way to obtain essentials.',
+        employment:'A worker can lose pay before a new machine starts delivering benefits.',
+        households:'A higher income can buy less if local prices rise faster.',
+        'goods-panel':'A paid order is useful only if the goods people need are available.',
+        development:'More housing starts help residents only when homes become usable.',
+        infrastructure:'A national total can conceal shortages in a particular area.',
+        'city-networks':'A new line needs power, vehicles and stations before people can use it.',
+        'public-transport':'Transport improves access when people can reach services at an affordable fare.',
+        regions:'A delivery in one area cannot establish access in another.',
+        visitors:'A trip can support several Iraqi businesses. Counting the visitor once avoids inflating demand.',
+        'visitor-build':'Rooms, staffing and local utilities must be ready when visitors arrive.',
+        'visitor-money':'Foreign receipts also pay for imported equipment and supplies.',
+        'new-industries':'A good idea still needs a producer and a paying customer.',
+        diaspora:'A visiting specialist can help build a team that stays in Iraq.',
+        'work-panel':'Hours saved on a task can become leisure, lost pay or time for other work.',
+        'world-standards':'An Iraqi producer has to compete on delivered price, quality and service.',
+        suppliers:'A local order can build skills and reduce the cost of future imports.',
+        skills:'Training takes time. A shortage today can delay production for years.',
+        materials:'Local processing may save foreign currency after equipment and inputs are paid for.',
+        'utility-panel':'Homes, farms and factories depend on the same power and water systems.',
+        'project-check':'A proposed power station cannot supply a factory until it is connected.',
+        'import-replacement':'Making the finished product in Iraq can still require imported parts.',
+        international:'Mutual benefits depend on what each partner actually delivers.',
+        freight:'Transit can support Iraqi repair, assembly and logistics businesses.',
+        exporter:'Only foreign earnings left after external costs can pay for other imports.',
+        buyers:'A market opportunity has to become a competitive offer and a paid order.',
+        'customer-evidence':'A buyer enquiry gives a producer less certainty than a paid repeat order.',
+        'open-plans':'Changes that work alone can compete for the same resources when combined.',
+        'change-one':'Holding other inputs steady helps explain which choice changed the outcome.',
+        'basis-check':'An assumption about future demand is weaker evidence than an invoice and a payment.',
+        assumptions:'The opening inputs shape every later result.',
+        population:'Total spending can rise simply because there are more people.',
+        comparison:'A policy that works in one future may fail under different conditions.',
+        accounts:'Following both sides of a payment helps detect missing or repeated amounts.'
+    }
+    for(const menu of document.querySelectorAll('.reader-jump')){
+        menu.ontoggle=()=>{
+            if(!menu.open)return
+            const root=menu.id==='overview-jump'?el('overview'):el('frame')
+            const targets=[...root.querySelectorAll('[data-page]:not([hidden]) :is(h2,h3)')]
+                .filter(h=>h.getClientRects().length&&h.textContent.trim()&&!h.closest('dialog'))
+            const links=targets.map(h=>{
+                const button=document.createElement('button')
+                button.type='button'
+                button.textContent=h.innerText
+                button.onclick=()=>{
+                    menu.open=false
+                    h.tabIndex=-1
+                    h.focus({preventScroll:true})
+                    h.scrollIntoView({block:'start'})
+                }
+                return button
+            })
+            menu.querySelector('div').replaceChildren(...links)
+        }
+    }
     const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
     const groupsByPage=new Map()
     const index=el('topic-index'),field=el('topic-query')
@@ -135,7 +193,7 @@ function setupNavigation(){
             ['new-industries','Choose a local problem you know how to solve. Test a first offer, then check the skills and capital it needs.'],
             ['diaspora','Select Build the teams. Compare with Without mentors. Check collected sales and FX after costs.'],
             ['skills','Look for missing instructors, infrastructure and paid places. A proposal needs trained Iraqi successors.'],
-            ['customer-evidence','Inspect the customer record for the proposed product. Count verified trials and repeat receipts separately.']
+            ['customer-evidence','Inspect the customer record for the proposed product. Check reported trials and repeat payments separately.']
         ]],
         ['delivery','For decision makers','Can cities deliver the promised services?',[
             ['city-networks','Try the 139-city plan and move the year forward. Compare funded track, open lines and places on trains. Journey savings depend on the assumptions you enter.'],
@@ -182,6 +240,7 @@ function setupNavigation(){
         el('guide-step').hidden=!step
         el('siblings').hidden=el('question').hidden=!!step
         const home=page==='planner'
+        el('overview-jump').open=el('topic-jump').open=false
         if(index.open)index.close()
         for(const box of pages)box.hidden=box.dataset.page!==page
         el('intro').hidden=!home
@@ -196,6 +255,8 @@ function setupNavigation(){
             el('trail-section').textContent=title
             el('subject').textContent=routeList[idx][1]
             el('question').textContent=question
+            el('topic-purpose').textContent=reasons[page]
+            el('topic-jump').hidden=!pages.some(box=>box.dataset.page===page&&box.querySelectorAll('h2,h3').length>1)
             el('siblings').replaceChildren(...items.map(([id,label])=>{
                 const a=link(id,label)
                 if(id===page)a.setAttribute('aria-current','page')
@@ -211,10 +272,7 @@ function setupNavigation(){
             el('continue').replaceChildren(link(prev[0],'← '+prev[1]),link(next[0],next[1]+' →'))
         }
         const tab={'import-evidence':'view-evidence','import-products':'view-products','import-cars':'view-cars','import-invoices':'view-invoices'}[target]
-        if(!home){
-            const editing=['assumptions','open-plans','basis-check','customer-evidence','change-one'].includes(page)
-            el('reading-status').textContent=editing?'Assumptions and evidence · Simulated outcomes':'Modelled results · Check sources for observed figures'
-        }
+        if(!home)readingStatus(page,Number(el('year').value))
         if(result&&Object.hasOwn(ledgerLinks,target)){
             const ledger=el('ledger')
             ledger.selectedIndex=[...ledger.options].findIndex(o=>o.textContent===ledgerLinks[target])
@@ -235,7 +293,34 @@ function setupNavigation(){
         if(location.hash==='#'+id)locate()
         else location.hash=id
     }
+    const scope={
+        households:'National accounts and separate household budgets',
+        development:'All Iraq · Costs in 2024 USD',
+        regions:'Annual regional estimates · 2024 USD',
+        visitors:'Annual trips and receipts · 2024 USD',
+        'visitor-build':'Annual capacity and costs · 2024 prices',
+        'visitor-money':'Annual receipts · 2024 prices unless marked cumulative',
+        'new-industries':'Proposed offers · Prices and costs in 2024 USD',
+        diaspora:'Annual programme results · 2024 USD',
+        'work-panel':'All Iraq · Annual purchases at 2024 prices',
+        suppliers:'All Iraq · Annual amounts at 2024 prices',
+        'utility-panel':'All Iraq · Annual totals unless marked monthly',
+        'project-check':'National project budgets · Annual amounts at 2024 prices',
+        international:'Annual programme results at 2024 prices unless marked cumulative',
+        buyers:'Assumed markets · Annual results at 2024 prices',
+        population:'All Iraq · Annual purchases and receipts at 2024 prices',
+        'public-transport':'Annual service and investment at 2024 prices'
+    }
+    function readingStatus(page,year){
+        const label=scope[page]
+        const editing=['assumptions','open-plans','basis-check','customer-evidence','change-one'].includes(page)
+        el('reading-status').textContent=label?'Modelled · '+year+' · '+label:
+            editing?'Assumptions and evidence · Check the source of each claim':
+            'Modelled results · Check sources for observed figures'
+    }
     function update(year){
+        const page=pages.find(box=>!box.hidden)?.dataset.page
+        if(page&&page!=='planner')readingStatus(page,year)
         el('headline-year').textContent=year
         el('earlier').disabled=year<=2027
         el('later').disabled=year>=2050

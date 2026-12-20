@@ -260,7 +260,7 @@ h1{max-width:920px;margin:9px 0}
 <!-- RIVER -->
 <div class="hero-copy"><div class="overline">Iraq &nbsp; / &nbsp; 2027 – 2050 &nbsp; / &nbsp; LOCAL TEST</div>
 <h1>What could life in Iraq <br>look like in <span id="headline-year">2050</span>?</h1>
-<p>Could Iraqi production give every resident access to essentials, even without a paid job?</p>
+<p>Cylinder Seal explores how Iraq could use local production and public services to provide essentials for everyone, with or without paid work.</p>
 <button type="button" id="choose-tour" aria-haspopup="dialog">Choose a guided tour <span aria-hidden="true">→</span></button></div>
 </div></div>
 <div id="toolbar"><div class="control-inner">
@@ -280,6 +280,9 @@ h1{max-width:920px;margin:9px 0}
 <span class="stamp" id="reading-status"></span>
 <h1 id="subject" tabindex="-1"></h1>
 <p id="question"></p>
+<p class="why"><strong>Why this matters</strong> <span id="topic-purpose"></span></p>
+<div class="reader-tools"><button type="button" data-glossary="all" aria-haspopup="dialog">Glossary</button>
+<details id="topic-jump" class="reader-jump" hidden><summary>Jump to a section</summary><div></div></details></div>
 <div id="guide-step" hidden><strong id="step-position"></strong><p id="step-prompt"></p><nav id="guide-nav" aria-label="Guided tour"></nav></div>
 <nav id="siblings" aria-label="Related topics"></nav>
 </div>
@@ -396,6 +399,7 @@ h1{max-width:920px;margin:9px 0}
   </div>
   <div class="policy-box" id="family-orders">
     <h3 id="order-heading"></h3>
+    <p>These are requests for goods and services beyond the basic order. Only the value supplied can generate new digital IQD. The rest is a signal that suppliers may need more capacity.</p>
     <div class="account-pair"><div id="order-values"></div><div id="order-months"></div></div>
     <p id="order-explanation"></p>
     <details><summary>Set a separate monthly request per resident</summary>
@@ -416,13 +420,13 @@ h1{max-width:920px;margin:9px 0}
     <p id="share-status" role="status"></p><div id="matched-change"></div>
   </div>
   <p>The model reserves a share of positive net operating surplus after senior claims, equipment renewal and transition obligations. Payments arrive the following month. A larger share leaves less for producers to reinvest. If eligible surplus disappears, the cash dividend can fall to zero. The basic order has its own supply rule.</p>
-  <p>Additional family orders use new digital IQD only against eligible deliveries. Public provision is an in-kind value. Both are shown separately. Household purchases include spending from income and savings, so adding them to the receipts above would count some spending twice.</p>
+  <p>Only the Iraqi goods and services supplied for additional orders can generate new digital IQD. Direct services are valued at cost. Both are shown separately. Household purchases include spending from income and savings, so adding them to the receipts above would count some spending twice.</p>
 </div>
 </div>
 <div data-page="households" hidden>
 <div class="account-pair">
 <section id="households"><h2>Resident purchasing power</h2>
-<p>National totals for the year in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
+<p>Annual national totals in trillions of digital IQD equivalent at the prices used each month. The basic order is equal per resident. Care supplements cover additional needs.</p>
 <div id="receipts"></div>
 </section>
 <section id="public-finance"><h2>Public finances and service delivery</h2>
@@ -579,7 +583,7 @@ h1{max-width:920px;margin:9px 0}
 <summary>How much does automation take off a family’s food bill?</summary>
 <p id="food-example"></p>
 <div class="account-pair"><div id="food-investment"></div><div id="food-relief"></div></div>
-<small>Annual national totals in billions of 2024 USD. Only completed processing on ordinary purchases earns the discount. The common order remains separate. A machine enters service the year after purchase and runs for ten years. The model buys no new food machines in its final year.</small>
+<small>Annual national totals in billions of 2024 USD. Only completed processing on ordinary purchases earns the discount. The basic order remains separate. A machine enters service the year after purchase and runs for ten years. The model buys no new food machines in its final year.</small>
 </details>
 </section>
 </div>
@@ -846,6 +850,7 @@ h1{max-width:920px;margin:9px 0}
 <div data-page="freight" hidden>
 <div>
 <section id="freight"><h2>What does Iraq earn in transit?</h2>
+<p class="stamp">Annual totals across Iraq · Money in millions of 2024 USD</p>
 <p id="freight-summary"></p>
 <div id="freight-flows"></div>
 <small>Only collected service fees earn foreign currency. Processing receipts exclude the value of the cargo. Net FX deducts imported inputs and selling costs.</small>
@@ -868,7 +873,7 @@ h1{max-width:920px;margin:9px 0}
 <label>Product or service<select id="product-offer"></select></label>
 <p id="market-comparison"></p>
 <div class="account-pair"><div id="buyer-offers"></div><div id="product-receipts"></div></div>
-<small>Hypothetical sales in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
+<small>Assumed market · Annual amounts in millions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
 </details>
 <p id="commercial-year"></p>
 <div class="account-pair">
@@ -886,6 +891,7 @@ h1{max-width:920px;margin:9px 0}
 <section id="customer-evidence">
 <div class="overline">Commercial evidence</div>
 <h2>Which customers support expansion?</h2>
+<p>Follow one product from first contact to payment. An assumed market can generate simulated sales. Only a buyer record can advance the documented steps below.</p>
 <p id="evidence-total"></p>
 <div class="account-pair">
 <label>Production line or route<select id="proof-product"></select></label>
@@ -894,10 +900,10 @@ h1{max-width:920px;margin:9px 0}
 <ol id="pipeline" aria-label="Customer evidence by stage"></ol>
 <div id="proof-label"></div>
 <div class="account-pair">
-<div><h3>Hypothetical market</h3><div id="assumed-market"></div></div>
-<div><h3>Buyer records for this year</h3><div id="documented-market"></div></div>
+<div><h3>Assumed market</h3><p class="stamp">Modelled annual amounts · 2024 USD</p><div id="assumed-market"></div></div>
+<div><h3>Buyer records for this year</h3><p class="stamp">Reported amounts · USD · Unverified</p><div id="documented-market"></div></div>
 </div>
-<small>Each invoice counts once. A forward order needs a paid repeat, a commissioned facility, reserved inputs and deliverable output. Supported orders are a separate comparison. They never add a second receipt to FX or GDP. An empty register means evidence is missing.</small>
+<small>Supported portion means the value of orders that pass the checks above. Each invoice counts once. A forward order needs a paid repeat, a commissioned facility, reserved inputs and deliverable output. Supported orders are a separate comparison. They never add a second receipt to FX or GDP. An empty register means evidence is missing.</small>
 <details class="register"><summary>Load customer and power records on this device</summary>
 <p>Choose a register in JSON format. The planner checks consistency. It cannot authenticate the original documents. Use anonymous buyer IDs and reference codes. The saved plan includes the records you enter.</p>
 <p><a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/EVIDENCE.md">Register format and evidence rules</a></p>
@@ -1032,7 +1038,8 @@ function showViews(y) {
     el('project-needs').innerHTML=moneyRow('Installation crews',fmt(station.installation_h)+' h')+moneyRow('Construction electricity',fmt(station.construction_gwh,1)+' GWh')+moneyRow('Build and cooling water',fmt(station.construction_mm3+station.cooling_mm3,2)+' million m³')+moneyRow('Commissioned',fmt(station.commissioned_mw,1)+' MW')
     el('named-projects').textContent=projects.map(p=>p.id+' · '+p.site+' · '+fmt(p.mw)+' MW · Funding '+p.funded_year+' · Connection '+p.connection_year+' · '+(p.connection_ref||'No connection record')).join('\n')
     el('project-state').textContent=review.require_grid_projects?'Project test active for all accounts.':'Selected plan uses modelled bids. Compare it with the project test above.'
-    el('evidence-total').textContent=year+' · '+new Set(records.filter(p=>p.stage>=4).map(p=>p.buyer_id)).size+' buyers with paid repeats to date. '+usd(totalOf(records,'trial_usd')+totalOf(records,'repeat_usd'))+' in reported collections this year. '+usd(supported)+' of '+usd(totalOf(records,'order_usd'))+' in forward orders supported. These records are supplied by the user and have no independent verification here.'
+    el('evidence-total').textContent=year+' · All product lines · '+new Set(records.filter(p=>p.stage>=4).map(p=>p.buyer_id)).size+' buyers with paid repeats to date. '+usd(totalOf(records,'trial_usd')+totalOf(records,'repeat_usd'))+' in reported collections this year. '+usd(supported)+' of '+usd(totalOf(records,'order_usd'))+' in forward orders supported. These records are supplied by the user and have no independent verification here.'
+    if(!records.some(r=>r.buyer_id))el('evidence-total').textContent=year+' · No buyer records on file for any product. The sales estimates depend on assumed demand. An empty register tells us nothing about actual Iraqi sales.'
     drawProof()
 }
 function drawProof(){
@@ -1074,8 +1081,8 @@ function drawProof(){
     if(['Tourism & hospitality','Logistics & distribution'].includes(product))checks.push('Use the individual visitor routes and freight lanes in this list to trace orders. The sector total is shown in the trade account below.')
     el('proof-label').textContent=checks.join('\n')
     const value=(label,x)=>moneyRow(label,usd(x))
-    el('assumed-market').innerHTML=moneyRow('Modelled capacity',compactUSD(line.capacity_bn))+moneyRow('Modelled delivery',compactUSD(line.delivered_bn))+moneyRow('Hypothetical collections',compactUSD(line.receipts_bn))+moneyRow('Modelled net FX',compactUSD(line.net_fx_bn))
-    el('documented-market').innerHTML=value('Paid trial',row.trial_usd)+value('Repeat collected',row.repeat_usd)+value('Forward orders',row.order_usd)+value('Supported portion',row.supported_usd)
+    el('assumed-market').innerHTML=value('Capacity',line.capacity_bn*1e9)+value('Delivered',line.delivered_bn*1e9)+value('Payments collected',line.receipts_bn*1e9)+value('Net foreign earnings',line.net_fx_bn*1e9)
+    el('documented-market').innerHTML=!buyer?'No customer record for this product. There is no payment evidence to compare with the estimate.':value('Paid trial',row.trial_usd)+value('Repeat collected',row.repeat_usd)+value('Forward orders',row.order_usd)+value('Supported portion',row.supported_usd)
 }
 function setPlan(){
     const id=result.score.id, settings=result.grid.economy
@@ -1126,7 +1133,7 @@ for(const [name,offset] of [['ambition',0],['reference',31]]){
 function productBid(){
     const year=Number(el('year').value)
     const r=result.trade.find(row=>row.year===year&&row.product===el('product-offer').value)
-    const amount=(title,key)=>'<div class="money"><span>'+title+'</span><strong>$'+fmt(r[key],4)+'bn</strong></div>'
+    const amount=(title,key)=>moneyRow(title,usd(r[key]*1000)+' million')
     const ratio=r.commissioning_ratio
     const quoted=Number.isFinite(ratio)
     const comparison=quoted ? 'The Iraqi bid for '+(r.due_year??'opening')+' is '+fmt(100*ratio,1)+'% of the competing price. '+(ratio>1?'The higher quote rules out expansion this year.':'Expansion still requires orders and finance.') : 'This line has no comparable commissioning quote.'
@@ -1162,15 +1169,15 @@ function draw(){
     const householdYear=result.programme_annual[year-2027]
     const firstGroup=result.households.find(h=>h.year===year)
     const monthlyDinar=n=>n*mm[0].rate/12
-    el('affordability-year').textContent=year+' · '+firstGroup.group+' · Monthly average in IQD per resident. Receipts include income from work and additional family orders. Only the common provision test excludes earnings.'
+    el('affordability-year').textContent=year+' · '+firstGroup.group+' · Monthly average in IQD per resident at the prices used that year. Receipts include earnings and additional orders supplied. The basic order is tested separately without earnings.'
     el('basket-cost').innerHTML=
         line('Total receipts',monthlyDinar(householdYear.low_cash),'IQD')+
         line('Basket at modelled prices',monthlyDinar(householdYear.low_basket),'IQD')+
         line('Balance after basket',monthlyDinar(householdYear.low_margin),'IQD')
     el('basket-access').innerHTML=
         line('Average bill relief across Iraq',monthlyDinar(householdYear.per_person),'IQD')+
-        line('Uncovered common order across Iraq',monthlyDinar(householdYear.living_gap_m/y.residents_m),'IQD')+
-        line('Residents with a common order gap',householdYear.cash_failed_people/1e6,'million')
+        line('Unfilled basic order per resident',monthlyDinar(householdYear.living_gap_m/y.residents_m),'IQD')+
+        line('Residents with a basic order gap',householdYear.cash_failed_people/1e6,'million')
     el('area-incidence').textContent='Smallest change from local projects · '+householdYear.worst_area+' · '+fmt(householdYear.area_change_usd,2)+' USD per 2024 resident this year. The calculation allocates national totals across 18 areas. A paid basket does not establish physical access.'
     el('food-investment').innerHTML=dollars('New equipment purchases',y.food_tools_bn)+dollars('Food orders',y.food_orders_bn)+dollars('Processed',y.automated_bn)
     el('food-relief').innerHTML=dollars('Processing gain',y.food_cost_gain_bn)+dollars('Family discounts',y.food_rebate_bn)+dollars('Remaining gain',y.food_cost_gain_bn-y.food_rebate_bn)
@@ -1253,7 +1260,7 @@ function draw(){
     const collected=amount('collected_bn')
     const margin=aggregate(proposals,'retained_margin_m')*1e6
     const expense=aggregate(proposals,'work_paid_m')*1e6
-    el('commercial-year').textContent=year+' · Hypothetical buyers · '+proposals.length+' partner programmes · '+buyers.filter(b=>b.collected_bn>0).length+' of '+buyers.length+' buyer lists with paid orders'
+    el('commercial-year').textContent=year+' · Assumed buyers · Annual amounts in 2024 USD unless marked IQD · '+proposals.length+' partner programmes · '+buyers.filter(b=>b.collected_bn>0).length+' of '+buyers.length+' buyer lists with paid orders'
     const money=(label,value)=>line(label,value,'USD')
     el('commercial-sales').innerHTML=money('Requested',amount('order_bn'))+money('Delivered',amount('delivered_bn'))+
         money('Returns and non-payment',amount('returned_bn')+amount('unpaid_bn'))+money('Collected',collected)+money('Of which repeat sales',amount('repeat_collected_bn'))
@@ -1318,10 +1325,10 @@ function draw(){
         dollars('Net FX saved on these orders',sum('source_saved_m')/1000)
     const kit=result.equipment.find(r=>r.year===year)
     el('maintenance').textContent=year+' · Household equipment service years include '+fmt(kit.domestic)+' local and '+fmt(kit.imported)+' imported, with '+fmt(kit.unmet)+' unfilled. Training places are estimated from commissioned campuses. Contracted imports cannot receive another supplier bid.'
-    el('common-note').textContent='December '+year+' · Every resident receives the same domestic order and any funded dividend. Income from jobs and FX sales varies.'
+    el('common-note').textContent='December '+year+' · Amounts use December prices. Each resident receives the same basic order and any dividend. Earnings and foreign currency sales vary.'
     el('common-totals').innerHTML=
-        line('Basic domestic order',dec.base_iqd,'IQD')+
-        line('Dividend from earlier surplus',dec.dividend_iqd,'IQD')+
+        line('Basic order per resident',dec.base_iqd,'IQD')+
+        line('Dividend per resident',dec.dividend_iqd,'IQD')+
         line('Total per resident',dec.common_iqd,'IQD')+
         line('Mean household total',dec.mean_household_iqd,'IQD')+
         line('Residents under 15',dec.children/1e6,'million')+
@@ -1330,7 +1337,7 @@ function draw(){
     el('receipts').innerHTML=
         dinars('Basic orders paid on delivery',common.reduce((n,p)=>n+p.basic_m,0))+
         dinars('Additional care entitlement',common.reduce((n,p)=>n+p.care_m,0))+
-        dinars('Additional family orders',sum('family_issue_m'))+
+        dinars('Additional orders supplied',sum('family_issue_m'))+
         dinars('Public and private earnings',y.wages_bn*1000)+
         dinars('Pensions, transfers and catch-up pay',1000*(y.transfers_bn+y.pensions_bn+y.prior_support_bn))+
         dinars('Transition insurance',y.protection_bn*1000)+

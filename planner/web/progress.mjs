@@ -150,14 +150,14 @@ function progressReader(){
         text('shared-value',units(common))
         text('shared-split',fmt(basic)+' basic order + '+fmt(dividend)+' cash dividend')
         text('other-orders','Also delivered · '+fmt(extra)+' real IQD in additional orders')
-        text('order-heading','Additional orders · '+year+' · real IQD per resident per month')
+        text('order-heading','Additional orders · '+year+' · IQD per resident per month at 2024 prices')
         const months=result.monthly.filter(m=>m.year===year)
         const e=result.grid.economy
         el('fixed-choice').setAttribute('aria-pressed',String(!e.index_choice))
         el('indexed-choice').setAttribute('aria-pressed',String(e.index_choice))
         text('choice-status',fmt(e.choice_iqd)+(e.index_choice?' IQD at 2024 prices':' nominal IQD')+' per resident per month. In '+year+' this averages '+fmt(row.real_choice_iqd)+' IQD at 2024 prices before the minimum quantities test.')
         el('order-values').innerHTML=moneyRow('Requested',units(row.real_request_iqd))+
-            moneyRow('Delivered and credited',units(extra))+moneyRow('Unfilled',units(row.real_unfilled_iqd))
+            moneyRow('Supplied',units(extra))+moneyRow('Unfilled',units(row.real_unfilled_iqd))
         el('order-months').innerHTML=moneyRow('Months with requests',months.filter(m=>m.family_orders_m>0).length+' / 12')+
             moneyRow('Months with deliveries',months.filter(m=>m.family_issue_m>1e-6).length+' / 12')+
             moneyRow('Months fully filled',months.filter(m=>m.family_orders_m>0&&m.family_orders_m-m.family_issue_m<=1e-6).length+' / 12')

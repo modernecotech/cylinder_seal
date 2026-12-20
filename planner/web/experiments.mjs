@@ -64,7 +64,7 @@ function setupExperiments(){
             'Housing & basic security':{
                 serviced_home_usd:'Cost of a serviced home · USD',finishing_usd:'Cost of finishing a home · USD',
                 housing_priority:'Housing priority share',inherited_unfinished_m:'Homes to finish · million',
-                choice_iqd:'Monthly choice allowance · IQD',resident_orders_fraction:'Additional family orders · factor',
+                choice_iqd:'Monthly choice allowance · IQD',resident_orders_fraction:'Additional orders · factor',
                 additional_request_iqd:'Direct monthly request per resident · IQD',
                 public_service_scale:'Public service orders · factor',basic_monthly_usd:'Monthly basic budget · USD'},
             'Education, health & work':{
@@ -321,7 +321,7 @@ function setupExperiments(){
         fleet_orders_m:['Fleet ordered · 2050 USD m',0],
         fleet_made_m:['Fleet made in Iraq · 2050 USD m',0],
         redirected_m:['Car orders redirected · 2050 USD m',0],
-        extra_iqd:['Additional delivery · monthly real IQD in 2050',0],
+        extra_iqd:['Additional orders supplied per resident · monthly 2024 IQD in 2050',0],
         sourcing_inputs_bn:['Imported inputs on local awards · 2050 USD bn',2],
         investment_bn:['Investment · 2050 USD bn',2],
         net_fx_bn:['Net FX · end 2050 USD bn',2],

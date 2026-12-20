@@ -1,6 +1,6 @@
 # What should Iraq build now?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Compare investment decisions as energy prices, imports and engineering costs change. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 **[Save the technology explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/adaptive/index.html)** and open the file offline. Choose one of three questions, compare two plans under the same conditions, follow changes from 2027 to 2051 and save a short brief. The explorer, saved briefs and detailed decision logs are in English.
 

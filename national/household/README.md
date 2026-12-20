@@ -1,6 +1,6 @@
 # Which households can actually pay their bills?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Check which households could pay their bills after transfers or changes in earnings. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [National study](../README.md) · [Evidence and coverage](EVIDENCE.md) · [Earlier programme comparisons](../synergy/)
 

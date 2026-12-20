@@ -1,6 +1,6 @@
 # What would it take to improve everyday life?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Follow a local project into shared budgets and household accounts across Iraq. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 **[Save the development explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/coupled/index.html)** and open the HTML file offline. Choose a place, change the proposal, year or future, inspect local evidence and compare the national consequences. The same numbers appear in English, العربية and کوردیی سۆرانی. The translations need local review.
 

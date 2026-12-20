@@ -1,12 +1,14 @@
 # Cylinder Seal
 
-**Could every resident of Iraq count on essentials without needing a paid job?** Cylinder Seal tests how Iraqi production, public services, automation and international trade could support that choice.
+Cylinder Seal explores how Iraq could use local production and public services to provide essentials for everyone, with or without paid work.
 
-**[Open the national planner](https://modernecotech.github.io/cylinder_seal/)** · **[Read the current public guide](GUIDE.md)** · [العربية](INSTITUTIONAL_BRIEF_AR.md)
+**[Open the national planner](https://modernecotech.github.io/cylinder_seal/)** · **[Read the public guide](GUIDE.md)** · [العربية](INSTITUTIONAL_BRIEF_AR.md)
 
-A family orders a school uniform. An Iraqi workshop makes it. When eligible additional production reaches the family, the model can issue digital Iraqi dinars (IQD) to settle that delivery once. The workshop can pay wages and invest. Imported equipment still needs foreign currency. A separate dividend depends on surplus after costs and prior claims.
+Every resident would have the same monthly **basic order** for essentials. Imagine a family ordering a school uniform. When an Iraqi workshop supplies it, the model checks the delivery. If the order qualifies for new money, the model can pay for it once in **digital IQD**, Iraqi dinars recorded electronically. Ordinary purchases use existing balances.
 
-The simulation follows Iraq through 288 months from 2027 to 2050. It can reveal shortages, trade-offs and financing gaps under the assumptions you choose. It cannot establish that customers will pay, projects will open on time or each family can access a service. It issues no real currency.
+After costs and earlier obligations, producers may have money left. A share of this **surplus** can fund a **dividend**, an equal cash payment to residents. It can fall to zero. The basic order continues independently.
+
+The planner models all of Iraq month by month from 2027 to 2050. Change an assumption and see what happens to household provision, production, imports and exports. Each result describes a possible future. It cannot predict sales, prove local access or authorise real payments.
 
 | Start with a question | Where to explore |
 | --- | --- |

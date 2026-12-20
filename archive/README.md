@@ -1,6 +1,14 @@
 # Comparison catalogue
 
-[Current Iraq comparison](../national/) · [Research principles](../docs/economic-principles-and-development-plan.md) · [Evidence and limits](../STATUS.md)
+**Who this is for**
+
+Researchers restoring earlier versions of the model. This catalogue preserves past assumptions, software and results.
+
+**Start here**
+
+[Restore the matching source and outputs](#restore-the-source-and-outputs) before running the historical checks. For current economic scenarios see the [public guide](../GUIDE.md).
+
+[National research model](../national/) · [Research principles](../docs/economic-principles-and-development-plan.md) · [Evidence and limits](../STATUS.md)
 
 | Identifier | Contents | Offline verification after restoration |
 | --- | --- | --- |

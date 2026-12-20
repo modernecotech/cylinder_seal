@@ -2,7 +2,15 @@
 
 **[Current public guide](GUIDE.md)** · [Run the planner](https://modernecotech.github.io/cylinder_seal/) · [Project overview](README.md)
 
-The public guide explains the current visitor experience. For a new calculation, use the same Rust model in the browser or on desktop. Tables from the research studies below retain the assumptions used when each was published.
+The [public guide](GUIDE.md) explains the proposal. The [Rust planner](planner/README.md) calculates the current scenarios on desktop and in the browser. The [national research guide](national/README.md) documents separate studies. Their tables retain each study’s original assumptions.
+
+| I want to understand | Start here |
+| --- | --- |
+| A family’s order and how much was supplied | [Read a worked example](GUIDE.md#read-the-money-correctly) |
+| The choices facing a worker | [Explore the employment transition](https://modernecotech.github.io/cylinder_seal/#guide-work-1) |
+| A decision about investment or public finance | [Executive summary](EXECUTIVE_SUMMARY.md) |
+| A payment interface or test | [Dashboard prototype](crates/cbi-dashboard/) · [Merchant terminal](crates/cs-pos/) · [Android](android/core/core-ffi/) · [iOS](ios/) · [Payment tests](crates/cs-tests/) |
+| How to keep explanations consistent | [Editorial guide](EDITORIAL.md) · [Visitor checks](planner/VISITOR_TEST.md) |
 
 ## Understand the proposal
 
@@ -22,7 +30,7 @@ The public guide explains the current visitor experience. For a new calculation,
 
 ## Earlier studies and archive
 
-[Earlier editions](EARLIER_STUDIES.md) · [Archived files](archive/) · [Study catalogue](national/STUDIES.md)
+[Original ten-package comparison, 2027–2051](national/published/) · [Earlier editions](EARLIER_STUDIES.md) · [Archived files](archive/) · [Study catalogue](national/STUDIES.md)
 
 ### Research questions and supporting comparisons
 

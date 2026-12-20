@@ -1,5 +1,13 @@
 # CylinderSeal iOS
 
+**Who this is for**
+
+iOS developers testing the SwiftUI payment prototype and its Rust bindings.
+
+**Start here**
+
+[Check prerequisites](#prerequisites), [build the app](#build) and [review the known limits](#known-limits-of-this-scaffold). For current economic scenarios see the [public guide](../GUIDE.md).
+
 This SwiftUI scaffold uses the same Rust mobile core as the [Android bindings](../android/core/core-ffi/). The [Linux merchant terminal](../crates/cs-pos/) is the receiving side of a payment. See the build prerequisites and limitations below before testing transfers.
 
 For programme affordability and household outcomes use the [national study](../national/). Its simulated spending records are separate from wallet data. No mobile build or account is needed to reproduce the policy results.

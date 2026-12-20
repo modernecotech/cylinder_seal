@@ -1,6 +1,14 @@
 # cs-tests — workspace-wide validation
 
-This crate covers prototype payment and invoice behaviour. The [national model](../../national/) has separate checks for budgets, physical supply, funding and household outcomes. From the repository root, run `(cd national && python3 -B -m unittest -q)` for those checks. A simulated transaction in the policy study cannot settle an invoice.
+**Who this is for**
+
+Contributors checking payment and invoice behaviour in the prototype. These checks exercise software rules. They cannot establish household access or economic feasibility.
+
+**Start here**
+
+[Run the suite](#run-the-full-suite) or [find a test by file](#file-index). For current economic scenarios see the [public guide](../../GUIDE.md).
+
+The [national research model](../../national/) checks economic assumptions separately.
 
 1. **Spec checks** exercise selected technical requirements. A `"Spec violation: …"` message identifies the requirement under test.
 2. **End-to-end harnesses** — hermetic, in-process simulations of the
@@ -84,11 +92,11 @@ cargo test --workspace
 
 ## Adding a spec check
 
-When you change the README's technical claims, add (or update) the
-matching `spec_*.rs` file. The naming convention is
-`spec_NN_<topic>.rs` where NN is incremented monotonically. Each test
-should:
+When a technical requirement changes, update its test in the matching
+`spec_*.rs` file. Check the [software reference](../../REFERENCE.md#software-appendix)
+and [payment scenarios](../../docs/payment-scenarios.md) for the applicable rule.
+Use `spec_NN_<topic>.rs` for a new file and increment NN. Each test should
 
-- reference the exact README section in its module doc comment,
+- cite the exact source and section in its module documentation,
 - assert the promise as explicitly as possible,
 - phrase failures as `"Spec violation: …"` so they trace back to the doc.

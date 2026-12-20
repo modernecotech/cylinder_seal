@@ -236,7 +236,7 @@ function journeyReader(){
             if(previous?.status!==id){text(id,'');continue}
             const i=year-2027,y=result.years[i]
             const [iqd,trips,exports]=previous.old[i]
-            text(id,previous.name+' · '+year+' · Before → after across Iraq. Trips '+fmt(trips*1e6)+' → '+fmt(y.visitor_trips_m*1e6)+'. Shared real IQD per month '+fmt(iqd)+' → '+fmt(result.progress[i].real_common_iqd)+'. Non-crude receipts '+cash(exports)+' → '+cash(y.exports_bn)+'.')
+            text(id,previous.name+' · '+year+' · Before → after across Iraq. Trips '+fmt(trips*1e6)+' → '+fmt(y.visitor_trips_m*1e6)+'. Basic order and dividend per resident per month in 2024 IQD '+fmt(iqd)+' → '+fmt(result.progress[i].real_common_iqd)+'. Annual non-crude receipts across Iraq in 2024 USD '+cash(exports)+' → '+cash(y.exports_bn)+'.')
         }
     }
     function showPilots(){

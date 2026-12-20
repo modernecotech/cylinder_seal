@@ -1,5 +1,13 @@
 # cs-pos — CylinderSeal merchant POS terminal
 
+**Who this is for**
+
+Developers testing the merchant terminal prototype on a kiosk.
+
+**Start here**
+
+[Check the hardware](#hardware-reference), [build the terminal](#build) and [review offline behaviour](#offline-behaviour). For current economic scenarios see the [public guide](../../GUIDE.md).
+
 A prototype Rust kiosk for Linux ARM64 boards. Its payment flow receives a request over NFC, BLE GATT or QR, queues the record locally and sends it for confirmation. A local receipt and a confirmed transaction represent different stages.
 
 See the [Android bindings](../../android/core/core-ffi/), [iOS scaffold](../../ios/) and [offline payment tests](../cs-tests/) for related implementation work. The [national model](../../national/) uses simulated counterparty entries for budget and household analysis. Those entries do not establish merchant settlement or actual demand.

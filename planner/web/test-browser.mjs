@@ -239,6 +239,67 @@ async function exerciseInfrastructure(tab){
     await tab.click('#ambition')
 }
 
+async function exerciseReading(tab){
+    const steps=tab.locator('#order-steps')
+    assert.equal(await steps.getByRole('button').count(),6)
+    assert.equal(await steps.locator('[aria-pressed],[aria-checked]').count(),0)
+    const current=steps.locator('[aria-current=step]')
+    assert.equal(await current.innerText(),'Request')
+    assert.match(await tab.innerText('#stage-copy'),/78% of the value of additional orders/)
+    for(const [key,expected] of [['ArrowRight','Make locally'],['End','Invest & trade'],['ArrowLeft','Spend'],['Home','Request']]){
+        await current.press(key)
+        assert.equal(await current.innerText(),expected)
+        assert(await current.evaluate(b=>document.activeElement===b))
+    }
+    await tab.press('#year','Home')
+    assert.match(await tab.innerText('#stage-copy'),/fill 0%/)
+    for(let i=0;i<3;i++)await tab.click('#later')
+    assert.match(await tab.innerText('#stage-copy'),/fill less than 1%/)
+    await tab.press('#year','End')
+    const term=tab.locator('#mechanism button[data-glossary="additional"]')
+    await term.click()
+    assert.equal(await tab.innerText('#term-list .define'),'Additional order')
+    assert.equal(await tab.locator('#term-list dt').count(),15)
+    await tab.keyboard.press('Escape')
+    assert(await tab.isHidden('#terms'))
+    assert(await term.evaluate(b=>document.activeElement===b))
+    await tab.click('#additional-summary summary')
+    assert.match(await tab.innerText('#request-rows'),/Requested\s+4,416,726 IQD\s+Supplied\s+3,452,084 IQD\s+Unfilled\s+964,643 IQD/)
+    await tab.click('#all-iraq')
+    assert.match(await tab.innerText('#request-unit'),/All Iraq.*Annual total/i)
+    assert.match(await tab.innerText('#request-rows'),/2,979,649 bn IQD/)
+    await tab.click('#per-resident')
+    await tab.click('#additional-summary summary')
+    const main=await tab.innerText('#headline-results')
+    const paired=tab.locator('#preset-results h3').first()
+    await tab.click('#policy-diff summary')
+    await paired.waitFor({timeout:60000})
+    const rows=await tab.innerText('#preset-results')
+    assert.match(rows,/1,067,604 → 2,022,368/)
+    assert.match(rows,/3,221,576 → 3,452,084/)
+    assert.equal(await tab.innerText('#headline-results'),main)
+    await tab.click('#earlier')
+    assert.match(await tab.innerText('#preset-state'),/2049/)
+    assert.notEqual(await tab.innerText('#preset-results'),rows)
+    await tab.click('#later')
+    await tab.click('#reference')
+    await paired.waitFor({timeout:60000})
+    assert.equal(await tab.innerText('#preset-results'),rows)
+    await tab.click('#policy-diff summary')
+    await tab.click('#ambition')
+    assert.equal(await tab.innerText('#headline-results'),main)
+    await tab.click('#overview-jump > summary')
+    await tab.locator('#overview-jump button').filter({hasText:'Follow one school uniform'}).click()
+    assert.equal(await tab.evaluate(()=>document.activeElement.tagName),'H2')
+    await tab.click('#stage-copy a')
+    await tab.locator('#family-orders').waitFor()
+    await tab.click('#topic-jump > summary')
+    await tab.locator('#topic-jump button').filter({hasText:'Additional orders'}).click()
+    assert.equal(await tab.evaluate(()=>document.activeElement.id),'order-heading')
+    await tab.click('.wordmark')
+    await tab.locator('#living').waitFor()
+}
+
 async function exerciseLiving(tab){
     assert.match(await tab.innerText('#headline-results'),/200,000 IQD/)
     assert.match(await tab.innerText('#headline-trade'),/21,050 USD/)
@@ -411,6 +472,8 @@ async function exerciseNavigation(tab){
 
 async function exerciseRegister(tab) {
     await topic(tab,'customer-evidence')
+    assert.match(await tab.innerText('#documented-market'),/No customer record/)
+    assert.match(await tab.innerText('#evidence-total'),/No buyer records on file/)
     // Test identifiers stay outside the downloadable page and the input pack.
     const product='Robotics & automation'
     const records={
@@ -454,7 +517,7 @@ async function exerciseDestinations(tab){
     assert.equal(await tab.locator('#itinerary-ledger tbody tr').count(),24)
     await tab.click('#siblings a[href="#visitor-build"]')
     await tab.click('#tour-policy button:nth-child(2)')
-    assert.match(await tab.innerText('#visitor-change'),/Build for growth.*Shared real IQD/)
+    assert.match(await tab.innerText('#visitor-change'),/Build for growth.*Basic order and dividend per resident/)
     await tab.click('#reset')
     await topic(tab,'new-industries')
     await tab.click('#try-pilot')
@@ -779,6 +842,7 @@ async function inspect(url,width) {
         assert.match(signature.pipeline,/Opportunity identified/)
         assert.equal(await tab.locator('#ledger option').count(),count)
         if(width===500 && url===publication){
+            await exerciseReading(tab)
             await exerciseLiving(tab)
             await exerciseWelcome(tab)
             await exerciseNavigation(tab)

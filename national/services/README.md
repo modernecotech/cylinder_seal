@@ -1,6 +1,6 @@
 # Can Iraq keep public service spending level per person?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Examine what public works gave way to a fixed spending target per resident. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [Four-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/output/pdf/iraq-services.pdf) · [Download the comparison](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/services/index.html) · [Sources and coverage](EVIDENCE.md) · [Run a case](#reproduce-a-decision) · [National guide](../README.md)
 

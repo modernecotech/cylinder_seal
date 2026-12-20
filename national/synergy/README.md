@@ -1,6 +1,6 @@
 # What changes when two programmes share a budget?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Examine what happens when two programmes compete for one budget and workforce. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [National study guide](../README.md) · [Previous maintenance comparison](../upkeep/) · [Model assumptions](../METHODS.md)
 

@@ -52,12 +52,15 @@ function livingReader(){
         el('headline-results').replaceChildren(...[
             ['Basic order','real_basic_iqd','package-detail'],
             ['Direct services at cost','real_service_iqd','current-needs'],
-            ['Variable dividend','real_dividend_iqd','resident-gains'],
-            ['Extra orders supplied','real_extra_iqd','family-orders']
+            ['Dividend','real_dividend_iqd','resident-gains'],
+            ['Additional orders supplied','real_extra_iqd','family-orders']
         ].map(([title,key,link])=>money(title,old[key]*homeScale(then),p[key]*homeScale(y),link,national?'bn IQD':'IQD')))
+        text('request-unit',year+' · '+houseUnit+' at 2024 prices')
+        el('request-rows').innerHTML=[['Requested',p.real_request_iqd],['Supplied',p.real_extra_iqd],['Unfilled',p.real_unfilled_iqd]]
+            .map(([name,value])=>moneyRow(name,fmt(value*homeScale(y))+(national?' bn IQD':' IQD'))).join('')
         const move=(key)=>describe(p[key]*homeScale(y)-old[key]*homeScale(then),national?' billion IQD':' IQD')
         text('living-change',(opening?'':('Basic order and services together · '+move('real_package_iqd')+' since '+first+'. '))+
-            'The dividend depends on surplus. Extra orders depend on available supply. Only the dividend is a cash distribution.')
+            'Additional orders show goods and services supplied beyond the basics. Only the dividend is a cash payment.')
         const accounts=yr=>result.national_accounts.find(a=>a.year===yr)
         const before=accounts(first),now=accounts(year)
         el('headline-trade').replaceChildren(...[
@@ -73,7 +76,7 @@ function livingReader(){
             card('goods-panel','Basic orders funded',12-y.short_months+' of 12 months','National funding test'),
             card('development','Adequate homes',fraction(p.homes_required-y.housing_gap,p.homes_required),fmt(y.housing_gap)+' homes short'),
             card('current-needs','Public service orders',p.fulfilled_services+' of '+p.active_services,'Active lines filled in full'),
-            card('family-orders','Extra family requests',fraction(p.real_extra_iqd,p.real_request_iqd),'Share of requested value supplied'))
+            card('family-orders','Additional orders',fraction(p.real_extra_iqd,p.real_request_iqd),'Share of requested value supplied'))
         text('needs-note','Across Iraq · '+y.provision_gaps+' months with wider provision gaps. Physical access verified in '+verified+' of '+areas+' areas in December. An order filled nationally cannot establish local access.')
         breakdown(y,p,old)
         serviceList(y)

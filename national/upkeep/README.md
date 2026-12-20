@@ -1,6 +1,6 @@
 # Who will maintain Iraq's new equipment?
 
-[Current national comparison](../transition/) · This earlier study keeps its original assumptions and results for replay.
+> **Earlier study · 2027–2051.** Check how maintenance crews, spare parts and funding affect service reliability. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
 
 [National study guide](../README.md) · The [combined programme study](../synergy/) reuses the staff reservation rule and both caps to test whether two portfolios can share resources.
 

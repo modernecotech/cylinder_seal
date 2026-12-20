@@ -1,5 +1,7 @@
 # Who gains when machines do more?
 
+> **Earlier study · 2027–2051.** Follow the earlier ownership experiment from changes in paid hours through protection and dividend payments. The results below use the original model. [Read the current guide](../../GUIDE.md) or [restore the study for replay](../../archive/README.md#restore-the-source-and-outputs).
+
 [National development choices](../development/) · [Where this experiment fits](../ENGINE.md)
 
 [Save the English explorer](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/index.html) and open it offline. [Read the six-page report](https://raw.githubusercontent.com/modernecotech/cylinder_seal/f4376925d6002bf2d4565d8aedbe00172aaae615/national/transition/output/pdf/iraq-work-and-ownership.pdf) · [How to use the comparison](READER.md) · [Edit the model](METHODS.md) · [Evidence and source versions](receipt.json)

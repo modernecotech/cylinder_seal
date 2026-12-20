@@ -1,20 +1,34 @@
 # Cylinder Seal executive summary
 
-[Compare the national scenarios](NATIONAL_RECORD.md#which-national-scenario-am-i-reading) · [Open the timeline](docs/iraq-worker-transition.html) · [Read the evidence limits](STATUS.md)
+Cylinder Seal explores how Iraq could use local production and public services to provide essentials for everyone, with or without paid work.
 
-Cylinder Seal asks how Iraq could make paid work a choice while raising productivity. The national simulation follows domestic orders, production, wages, public services and foreign payments from 2027 through 2050. The proposed universal entitlement covers residents from the outset, including people without paid jobs. A variable dividend shares net producer returns separately.
+[Run the planner](https://modernecotech.github.io/cylinder_seal/) · [Read the public guide](GUIDE.md) · [Check the evidence](STATUS.md)
+
+The proposed **basic order** gives every resident the same monthly claim to essentials. Iraqi suppliers would receive payment when goods or services are delivered. The model can create digital Iraqi dinars (IQD) once for a qualifying delivery. Ordinary spending moves existing money.
+
+A **dividend** is a separate cash payment shared equally among residents. It depends on **surplus**, the money producers have left after costs and prior obligations. Temporary insurance can protect a worker who loses pay. People outside paid work have the same basic order from the start.
+
+## What decision makers should check
+
+1. **Can people obtain essentials?** Compare national supply with housing, local availability, waiting times and quality. An order can be funded while access remains unknown.
+2. **Can suppliers deliver?** Check the workforce, equipment, energy, water and imported inputs behind each proposed increase in output.
+3. **Can Iraq pay its foreign bills?** Separate potential buyers from paid orders. Compare the foreign currency left after selling costs and imported inputs with debt payments and equipment needs.
+
+The [current planner](planner/README.md) calculates scenarios from 2027 through 2050. Assumed demand means demand entered into a scenario. Modelled sales are calculated from it. Verified sales would need independent payment evidence.
 
 ## What the simulation tests
 
+**Research comparisons.** The results below belong to [separate national studies](NATIONAL_RECORD.md#which-national-scenario-am-i-reading). They use different populations and policy rules from the live planner. [Follow the handover timeline](docs/iraq-worker-transition.html).
+
 | Question | Which calculation to use |
 | --- | --- |
-| Can people cover a basic order without wages? | [Basket first](docs/transition-income.md) is the reference. Additional eligible Iraqi deliveries settle in digital IQD. The financial minimum clears all 288 months, yet public care covers only about 17% of estimated need in 2050. |
+| Can people cover a basic order without wages? | [Basket first](docs/transition-income.md) is the reference for these studies. The model can issue digital IQD for additional Iraqi deliveries. The financial minimum clears all 288 months, yet public care covers only about 17% of estimated need in 2050. |
 | Can the country also supply the services and protect displaced earnings? | The [managed handover](national/HANDOVER.md) adds staffing, training, utilities, protected transfers and employer insurance. Its national provision test passes continuously from December 2038. Salary protection continues even after insurance claims fall to zero. |
 | How are factories, suppliers and imports financed? | [Compare the credit accounts](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison). The detailed industrial workbook follows the earlier Shared prosperity case. The [current sector register](docs/data/iraq-sector-invoices.csv) follows Basket first. |
 
-The three cases use different policy and population assumptions. The [controlled demographic comparison](national/HANDOVER.md#population-and-access) keeps the managed policy fixed.
+The [controlled demographic comparison](national/HANDOVER.md#population-and-access) keeps the managed policy fixed.
 
-The managed case saves 97.1% of the conventional task hours in December 2050. Paid work rises from 9.74m FTE in January 2027 to 13.04m in December 2050, including 4.70m additional care FTE. The [annual comparison](docs/data/iraq-worker-annual.csv) and [sensitivity tests](docs/data/iraq-worker-cases.csv) show where outcomes change. National supply cannot establish access for every resident. The managed run continues to depend on willing staff, training, functioning utilities and substantial export sales.
+The managed case saves 97.1% of the conventional task hours in December 2050. Paid work rises from 9.74 million full-time equivalents in January 2027 to 13.04 million in December 2050. The model adds 4.70 million full-time equivalents in care. This measures hours of work. The number of people doing that work is unknown. The [annual comparison](docs/data/iraq-worker-annual.csv) and [sensitivity tests](docs/data/iraq-worker-cases.csv) show where outcomes change. National supply cannot establish access for every resident. The managed run continues to depend on willing staff, training, functioning utilities and substantial export sales.
 
 ## What needs evidence
 
@@ -22,7 +36,9 @@ The [funding and staffing tests](national/HANDOVER.md#what-the-evidence-can-supp
 
 The [scale audit](docs/iraq-calibration.md) compares the opening accounts with dated observations. [Field checks](national/FIELDWORK.md) trace buyer orders, costs and service outcomes. Without new documented buyers, both the reference and the managed case run short of FX for protected inputs in January 2050. The national simulation has no connection to live payment accounts.
 
-The examples below preserve the separate seven-business study through 2051. Its financial and employment assumptions differ from those used for the national results above.
+## Earlier business study through 2051
+
+The examples below preserve the separate seven-business study. Its financial and employment assumptions differ from those used for the national results above.
 
 ## The investment decision
 

@@ -195,7 +195,8 @@ check(front.length+' frontier policies share '+outcomes.size+' distinct combinat
 // Rebuild the four public sensitivity rows from this same replay.
 const displayCases={lower:'Lower population',central:'Central population',higher:'Higher population','project backed':'Named power projects required'}
 solver.open()
-const comparisonCases=solver.replay(reference).national_comparisons.filter(r=>r.year===2050)
+const livePlan=solver.replay(reference)
+const comparisonCases=livePlan.national_comparisons.filter(r=>r.year===2050)
 assert.deepEqual(comparisonCases.map(r=>r.case),Object.keys(displayCases))
 for(const r of comparisonCases) {
     const sales=r.exports_bn.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
@@ -203,4 +204,20 @@ for(const r of comparisonCases) {
         '$'+whole(r.purchases_per_person),'$'+sales+'bn',whole(r.housing_gap),r.provision_gaps+' months'].join(' | ')+' |')
 }
 check('assumes '+(comparisonCases[1].running_mw/1000).toFixed(2)+' GW')
-console.log('Verified the guide against the reference, replay and search.')
+// The public guide describes the current browser plan. Historical comparison
+// inputs above would give a different answer for additional orders.
+const documentText=path=>readFile(new URL('../../'+path,import.meta.url),'utf8')
+const publicGuide=await documentText('GUIDE.md')
+const year=livePlan.progress.at(-1)
+const example=publicGuide.split('## Read the money correctly')[1].split('## Choose a route')[0]
+assert(example.includes('Additional orders in '+year.year+' | Monthly average per resident, IQD at 2024 prices'))
+for(const [label,amount] of [['Requested',year.real_request_iqd],['Supplied',year.real_extra_iqd],['Unfilled',year.real_unfilled_iqd]]){
+    assert(example.includes('| '+label+' | '+whole(amount)+' |'),'Update '+label+' in GUIDE.md')
+}
+assert(example.includes(whole(year.real_basic_iqd)+' IQD at 2024 prices'))
+assert(example.includes(whole(livePlan.monthly.at(-1).base_iqd)+' IQD at December prices'))
+const intro=(await documentText('EDITORIAL.md')).match(/^> (Cylinder Seal .+)$/m)[1]
+for(const name of ['README.md','GUIDE.md','EXECUTIVE_SUMMARY.md','planner/web/preview.html']){
+    assert((await documentText(name)).includes(intro),'Update the project introduction in '+name)
+}
+console.log('Verified the public example and technical guide against the current plan, reference, replay and search.')

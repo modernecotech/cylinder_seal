@@ -1,8 +1,16 @@
 # Which run produced this table?
 
+**Who this is for**
+
+Researchers tracing a published table back to its source and calculation. These files belong to several versions of the national study.
+
+**Start here**
+
+[Identify the research case](../../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) before combining tables. The rows below link each table to its generator. For current economic scenarios see the [public guide](../../GUIDE.md).
+
 [Study model and commands](../../national/README.md) · [Baseline and limitations](../iraq-calibration.md) · [Older research](../../national/STUDIES.md)
 
-The generated tables now live in the [national study record](../../NATIONAL_RECORD.md). For the research datasets here use [Basket first](transition-terms.json) as the reference. [Compare the three national cases](../../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) before joining data. The managed handover has a separate population path and a larger credit facility. The detailed [monthly FX](iraq-fx-monthly.csv) and [domestic](iraq-domestic-monthly.csv) tables belong to Shared prosperity. The worker generator also checks the front-page comparison, handover milestones, insurance and [loan tables](../../national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+The published research tables live in the [national study record](../../NATIONAL_RECORD.md). For the research datasets here use [Basket first](transition-terms.json) as the reference. [Compare the three national cases](../../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) before joining data. The managed handover has a separate population path and a larger credit facility. The detailed [monthly FX](iraq-fx-monthly.csv) and [domestic](iraq-domestic-monthly.csv) tables belong to Shared prosperity. The worker generator also checks the archived national comparison, handover milestones, insurance and [loan tables](../../national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
 
 Run each command from the repository root. Each generator uses the documented terms for its comparison. Add `--check` to compare a fresh build with the publication. Some commands also regenerate charts and sections of the front page. Keep the listed sequence when rebuilding the entire collection.
 

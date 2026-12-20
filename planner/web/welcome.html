@@ -6,26 +6,44 @@
 <a href="#guide-produce-1"><small>03 · For businesses</small>See how Iraqi producers could grow</a>
 <a href="#basis-check"><small>04 · Evidence</small>Inspect the assumptions</a>
 </div>
+<details id="overview-jump" class="reader-jump"><summary>Jump to a section</summary><div></div></details>
 <section id="mechanism">
-<div class="welcome-head"><h2>How could a delivery create purchasing power?</h2><span class="stamp">Proposed rules</span></div>
-<p>Suppose a family needs a school uniform. Follow the order from the request to the next investment.</p>
-<div id="order-steps" role="group" aria-label="Follow the order"></div>
-<div id="stage-copy" aria-live="polite"></div>
+<div class="welcome-head"><h2>Follow one school uniform</h2><button type="button" data-glossary="all" aria-haspopup="dialog">Glossary</button></div>
+<p>Every resident would have a <button data-glossary="basic">basic order</button> for essentials each month. Suppose a family also wants a second uniform. This <button data-glossary="additional">additional order</button> tells a workshop what to make.</p>
+<p class="scenario-note"><strong>How to read the figures</strong> Each result is a scenario. It shows what could happen if the assumptions hold. The figures cover all of Iraq.</p>
+<div id="order-steps" role="group" aria-label="Follow the six steps of an order"></div>
+<div id="stage-copy" aria-live="polite" aria-atomic="true"></div>
 <details id="idea"><summary>Read the two-minute introduction</summary>
-<p>What would change if a family could count on essentials even when nobody had paid work? Cylinder Seal explores that question for all of Iraq. In the proposal everyone has the same basic order from the start. A family can decline a purchase. A job, a previous salary and a profit-making employer are all optional.</p>
-<p>Take the uniform. The order tells a workshop which sizes people want. A reliable local supplier needs cloth, machines, power and trained people. If verified additional Iraqi production fills an eligible order, the model can issue digital Iraqi dinars (IQD) to settle it. An ordinary purchase uses money already in the wallet. Passing the money on cannot create a second issue for the same shirt.</p>
-<p>The supplier can pay workers, repair equipment and expand. If automation helps the workshop deliver more, extra goods may become available. An equal cash dividend can come from surplus left after costs and prior claims. People losing pay can receive separate transition support. A faster machine alone guarantees neither a dividend nor more free time.</p>
-<p>An imported sewing controller still needs foreign currency (FX). Selling clothes to overseas customers may earn it. A prospect becomes a source of funds only when the customer pays. Checking whether Iraq could sustain this system means following both currencies and checking what actually reaches each community.</p>
+<p>Cylinder Seal explores how Iraq could use local production and public services to provide essentials for everyone, with or without paid work. Families can choose what to request and can decline a purchase.</p>
+<p>For a qualifying delivery, the model can pay the Iraqi workshop once in <button data-glossary="iqd">digital IQD</button>, Iraqi dinars recorded electronically. A regular wallet purchase spends money that already exists. Paying workers with those dinars creates no new money.</p>
+<p>A workshop needs materials, skills, machines and power. Export sales can earn foreign currency for imported parts. Faster machines may free up time or make more uniforms available. People who lose earnings may need temporary support.</p>
+<p>Money left after costs and earlier obligations is called <button data-glossary="surplus">surplus</button>. A share can fund a <button data-glossary="dividend">dividend</button>, an equal cash payment to residents. The basic order is independent of that payment.</p>
 <a href="#guide-life-1">Follow a resident’s choices →</a>
 </details>
 </section>
+<dialog id="terms" aria-labelledby="terms-title">
+<div class="bar"><h2 id="terms-title">Glossary</h2><button type="button" id="close-terms" aria-label="Close glossary" autofocus>×</button></div>
+<dl id="term-list">
+<dt id="term-basic">Basic order</dt><dd>What each resident can request for essentials each month, even without a job. Direct services can cover part of that need.</dd>
+<dt id="term-additional">Additional order</dt><dd>A request for more Iraqi goods or services beyond the basics. Only the part supplied can lead to new dinars.</dd>
+<dt id="term-iqd">Digital IQD</dt><dd>Iraqi dinars recorded electronically. The simulation can create them once for a qualifying Iraqi delivery. It issues no real currency.</dd>
+<dt id="term-surplus">Surplus</dt><dd>What producers have left after costs and prior obligations, including upkeep and debt payments.</dd>
+<dt id="term-dividend">Dividend</dt><dd>An equal cash payment to residents from a share of surplus. It can be zero. The basic order continues separately.</dd>
+<dt id="term-fx">Foreign currency (FX)</dt><dd>Money such as US dollars used to pay for imported goods and services. Holding dinars gives no automatic right to foreign currency.</dd>
+<dt id="term-prices">2024 prices</dt><dd>Amounts adjusted for changes in prices so you can compare buying power over time. A nominal amount uses the prices at the time of payment.</dd>
+</dl>
+</dialog>
 <div class="welcome-head"><h2 id="score-title"></h2>
 <div class="switch-view" role="group" aria-label="Overview detail"><button id="simple-view" aria-pressed="true">Simple view</button><button id="full-view" aria-pressed="false" aria-controls="full-overview">Full model</button></div></div>
+<p class="scenario-note">This is a scenario. Actual demand, supply and prices may differ.</p>
+<div class="evidence-key"><span><b>Assumed</b> What the plan takes as a starting point</span><span><b>Modelled</b> What the calculation produces</span><span><b>Verified</b> What independent evidence confirms</span><a href="#basis-check">All evidence labels →</a></div>
 <details id="policy-diff"><summary>What changed between plans?</summary>
-<p>Read each line from the reference plan to the ambitious plan.</p>
+<p>The reference plan is the starting point. The ambitious plan changes five policies together. You can compare the results for your selected year below.</p>
 <p id="policy-caption"></p>
 <div id="policy-rows"></div>
-<p>Both presets keep the same population, service and credit settings. The five switches change together. Edits to national inputs remain in place when switching plans. Reset restores the original settings.</p>
+<p>Both plans keep your population, service and credit settings. Reset restores the original inputs. The differences below show the combined effect of these policies.</p>
+<p id="preset-state" role="status"></p>
+<div id="preset-results"></div>
 <a href="#change-one">Isolate one assumption →</a></details>
 <p id="plan-summary"></p>
 <section id="living">
@@ -34,12 +52,17 @@
 <div class="switch-view" role="group" aria-label="Compare year with"><button id="from-opening" aria-pressed="true">Since 2027</button><button id="from-prior" aria-pressed="false">Since last year</button></div>
 </div>
 <p id="living-period"></p>
-<h3>What reaches residents?</h3><b class="stamp" id="house-unit"></b>
+<h3>What reaches residents?</h3>
+<p class="why"><strong>Why this matters</strong> The <button data-glossary="basic">basic order</button> covers essentials. The <button data-glossary="dividend">dividend</button> is a separate cash payment from money left after costs. It can be zero.</p><b class="stamp" id="house-unit"></b>
 <div class="reading-strip" id="headline-results"></div>
+<details id="additional-summary"><summary>How much of the additional orders could suppliers fill?</summary>
+<p>Households can ask for more than suppliers have available. Only deliveries can create new digital IQD. Unfilled requests can guide future investment.</p>
+<b class="stamp" id="request-unit"></b><div id="request-rows"></div><small>Amounts round separately. A request is neither income nor a debt.</small></details>
 <p id="living-change"></p>
 <div class="next-action"><a href="#package-detail">Why did provision change?</a><button class="text-choice" id="try-index">Test price protection →</button></div>
 <div class="production-readings">
-<h3>What did Iraq make and sell?</h3><b class="stamp" id="trade-unit"></b>
+<h3>What did Iraq make and sell?</h3>
+<p class="why"><strong>Why this matters</strong> Some export income pays for imported inputs and selling costs. What remains can help pay for other imports in <button data-glossary="fx">foreign currency</button>.</p><b class="stamp" id="trade-unit"></b>
 <div class="reading-strip" id="headline-trade"></div>
 <p id="trade-basis"></p>
 </div></section>
@@ -50,7 +73,7 @@
 <a href="#current-needs">Find unmet needs and newly ordered services →</a>
 </section>
 <div class="explain">
-<details><summary>How is this calculated?</summary><p id="price-basis"></p>
+<details><summary>How is this calculated?</summary><p id="price-basis"></p><p>Read amounts at <button data-glossary="prices">2024 prices</button> to compare years. The simulation records payments in <button data-glossary="iqd">digital IQD</button>.</p>
 <p>Domestic value adds local household purchases, local public spending and local investment, then deducts operating imports. Household purchases are already included. Adding them again would count the same spending twice. Non-crude sales abroad show gross receipts before foreign costs.</p>
 <a href="#accounts">Inspect the national accounts →</a></details>
 <details><summary>What could make this result fail?</summary>
@@ -76,7 +99,7 @@
 <section><span class="stamp">Modelled</span><h2>What can I count on without a job?</h2>
 <p id="daily-year"></p>
 <div id="life-money"></div><p><a href="#package-detail">How do prices and services affect the basic order?</a></p>
-<p>The basic order depends on eligible goods being supplied. The cash dividend can fall to zero. Wages, savings and extra orders are separate. You can decline paid work or a purchase.</p>
+<p>The basic order covers essentials that suppliers can deliver. The dividend comes from surplus and can fall to zero. Wages, savings and additional orders are separate. You can decline paid work or a purchase.</p>
 <p id="daily-access"></p><a href="#resident-gains">Open all income, spending and savings accounts →</a>
 </section></div>
 <div data-page="employment" id="employment" hidden>
@@ -88,6 +111,8 @@
 <section><h2>How strong is the evidence?</h2>
 <p>Read each label as a separate claim. A funded power station may still be under construction. A contract can exist before anyone has paid.</p>
 <dl id="evidence-terms">
+<dt>Proposed</dt><dd>A rule or project people could choose. It may still need approval and funding.</dd>
+<dt>Verified</dt><dd>Independent evidence confirms the specific claim. Check who examined what, when and where. A model calculation alone cannot verify delivery.</dd>
 <dt>Observed</dt><dd>A dated measurement or published historical figure. Check its source and coverage.</dd>
 <dt>Funded</dt><dd>A record identifies committed finance for the work. A simulated budget does not establish funding.</dd>
 <dt>Contracted</dt><dd>A recorded agreement identifies the parties and obligation. Check delivery and collection separately.</dd>
