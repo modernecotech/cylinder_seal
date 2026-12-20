@@ -217,7 +217,9 @@ function visitorComparison(planName,preset){
                 ['Months with wider gaps',y.provision_gaps],
                 ['Basic order · real IQD/person/month',p.real_basic_iqd],
                 ['Cash dividend · real IQD/person/month',p.real_dividend_iqd],
+                ['Extra orders requested · real IQD/person/month',p.real_request_iqd],
                 ['Extra orders filled · real IQD/person/month',p.real_extra_iqd],
+                ['Extra orders unfilled · real IQD/person/month',p.real_unfilled_iqd],
                 ['Homes short · units',y.housing_gap],
                 ['Domestic value for use in Iraq',a.domestic_value_bn*1000],
                 ['Household purchases from Iraqi suppliers',a.local_household_bn*1000],
@@ -233,6 +235,11 @@ function visitorComparison(planName,preset){
     function report(){
         const i=year()-2027,c=cases.get(chosen)
         el('comparison-heading').textContent=year()+' · '+c.title+' · '+c.desc
+        const start=output.initial[i],change=output.changed[i]
+        const steady=Math.round(start.real_extra_iqd)===Math.round(change.real_extra_iqd)
+        const different=Math.round(start.real_request_iqd)!==Math.round(change.real_request_iqd)
+        const context=steady&&different?'Requests changed while deliveries stayed level at the displayed precision. Only eligible goods that can be supplied receive new IQD. ':''
+        el('family-balance').textContent=context+'In the changed case, extra family orders average '+fmt(change.real_request_iqd)+' IQD per person per month in 2024 prices. Suppliers fill '+fmt(change.real_extra_iqd)+' IQD and leave '+fmt(change.real_unfilled_iqd)+' IQD unfilled.'
         el('single-table').tBodies[0].replaceChildren(...output.start[i].map(([label,a],j)=>{
             const b=output.end[i][j][1],diff=b-a
             const tr=document.createElement('tr')
@@ -264,7 +271,7 @@ function visitorComparison(planName,preset){
             if(token!==version||base!==result)return
             alternate.open(grid)
             const changed=alternate.replay(result.score.id)
-            output={start:annual(result),end:annual(changed),score:changed.score}
+            output={start:annual(result),end:annual(changed),score:changed.score,initial:result.progress,changed:changed.progress}
             if(output.end.flat().some(([,n])=>!Number.isFinite(n)))throw Error('Incomplete annual accounts.')
             report()
         }catch(error){

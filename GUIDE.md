@@ -44,6 +44,10 @@ The example explains the rule. The figures beside it cover Iraq. A national supp
 3. Read household gaps before production, imports, receipts, investment and foreign reserves. A rise in exports can coexist with an unchanged basic order or a fall in the dividend. Check the full-period funding warning as well as the selected year.
 4. **Share this scenario** copies a link for the public preset, change and year. It replays with the version of the planner the recipient opens. Custom settings and private registers stay out of links. **Reset comparison** clears the test. The header reset restores the opening plan. **Save results** saves the main case, including its inputs, so keep files containing private data private.
 
+### When more demand leaves deliveries unchanged
+
+[Increase extra family requests in 2040](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=household-high&year=2040). In the ambitious run, requests rise from 694,809 to 868,512 IQD per resident per month at 2024 prices. Suppliers still fill 245,551 IQD. Unfilled demand rises from 449,258 to 622,960 IQD. The extra requests do not by themselves generate extra money. Move the year to 2050 to see how the production response changes. Each displayed amount rounds separately.
+
 ## Check the evidence before relying on a result
 
 [Evidence labels in the planner](https://modernecotech.github.io/cylinder_seal/#basis-check) distinguish historical measurements, financing, contracts, assumptions, simulated outcomes and gaps. Missing buyer records mean the planner lacks evidence. They say nothing about the total number of real Iraqi customers. Verify the source, date, unit and scope before comparing two figures.

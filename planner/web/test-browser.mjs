@@ -283,6 +283,18 @@ async function exerciseWelcome(tab){
     assert.equal(await one.innerText(),values)
     await tab.click('#later')
     assert.match(await one.innerText(),/2050.*Iraqi suppliers/)
+    await tab.click('#ambition')
+    assert(await one.isHidden())
+    await tab.evaluate(()=>{
+        const input=document.getElementById('year')
+        input.value=2040
+        input.dispatchEvent(new Event('input'))
+    })
+    await tab.click('[data-test="household-high"]')
+    await tab.click('#single-run')
+    await one.waitFor()
+    assert.match(await tab.innerText('#family-balance'),/Requests changed.*868,512.*245,551.*622,960/)
+    await tab.locator('#year').press('End')
     await tab.click('#single-reset')
     assert(await one.isHidden())
     assert.equal(await tab.inputValue('#single-link'),'')
