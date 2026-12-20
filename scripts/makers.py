@@ -377,7 +377,7 @@ Product counts, new-line sales and repeat sales cover the 39 offers. Repeat rece
 Run `python3 -B scripts/makers.py --check`. Omit `--check` to regenerate the reader, guide and data. The [generator](../scripts/makers.py) runs {len(data)*288:,} monthly settlements. The [commercial model](iraq/life/makers.py) is optional. Existing national paths keep their original settings. The cases file gives 2050 values and cumulative `all_` totals. Differences use the named `comparison` case. Money uses `_bn` for billions except where IQD trillions or billions are labelled. The product ledger records the three-generation and workshop and culture pilot cases separately.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"makers": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"makers": brief}),
         "national/MAKERS.md": guide,
         "docs/iraq-makers.html": reader(data, chains),
         "docs/data/iraq-makers-cases.csv": table([s for s, _, _ in data]),

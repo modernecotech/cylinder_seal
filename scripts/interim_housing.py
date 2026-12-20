@@ -276,7 +276,7 @@ Each stay requires `verified`, `consent`, `safe`, `utilities`, `additional` and 
 Run `python3 -B scripts/interim_housing.py --check` to verify all public outputs or omit `--check` to rebuild. The monthly file covers four 75% fixed-price paths (empty register, opening places, matched need and matched need with the mutual) plus the 10% opening-places stress. The case file covers every path.
 """
     return {
-        "README.md": replace_tables((ROOT / "README.md").read_text(), {"interim-housing": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT / "NATIONAL_RECORD.md").read_text(), {"interim-housing": brief}),
         "national/ACCOMMODATION.md": guide,
         "docs/data/iraq-interim-cases.csv": table(rows),
         "docs/data/iraq-interim-months.csv": table(calendar),

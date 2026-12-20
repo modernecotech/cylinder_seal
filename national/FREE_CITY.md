@@ -1,6 +1,6 @@
 # Can a free city create lasting demand for Iraqi businesses?
 
-The [national comparison](../README.md#a-free-city-with-its-own-airport) asks what reaches Iraq when international buyers finance a new city, establish businesses and bring customers through its own airport. The relevant test is what happens after the last property is built. All amounts below use constant 2024 US dollars.
+The [national comparison](../NATIONAL_RECORD.md#a-free-city-with-its-own-airport) asks what reaches Iraq when international buyers finance a new city, establish businesses and bring customers through its own airport. The relevant test is what happens after the last property is built. All amounts below use constant 2024 US dollars.
 
 The experiment treats the city as part of Iraq, with no tax or duty on its direct transactions. Iraqi workers and companies can supply it from outside the zone. There is no tax rebate, public construction guarantee or automatic grant of digital IQD to investors. The assumed exemption has no estimated effect on demand. The project proposes a policy experiment and makes no claim about existing law, land availability or investor commitments.
 

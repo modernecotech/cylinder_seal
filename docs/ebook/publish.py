@@ -167,7 +167,7 @@ def main():
     args = parser.parse_args()
     os.chdir(ROOT)
     CACHE.mkdir(parents=True, exist_ok=True)
-    study = chapters((ROOT / "README.md").read_text())
+    study = chapters((ROOT / "NATIONAL_RECORD.md").read_text())
     if args.volume in ("study", "both"):
         render(list(national(study)))
     if args.volume in ("handbook", "both"):

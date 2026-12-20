@@ -3,6 +3,8 @@ function setupNavigation(){
     const groups=[
         ['Households','What can a family rely on?', 'M2 11 12 3l10 8M5 9v12h14V9M9 21v-7h6v7',[
             ['resident-gains','Income & dividends','basic order dinar spending wages family additional orders savings'],
+            ['daily','Daily life','basics per person access income goods choice'],
+            ['employment','Employment transition','current employees work job earnings automation bridge support wages currency'],
             ['households','Household budgets','purchasing power expenses basket prices public finances'],
             ['goods-panel','Essential goods','food clothing medicine delivery essentials supplies'],
             ['development','Housing & health','education learning development HDI homes school care']
@@ -43,6 +45,8 @@ function setupNavigation(){
         ]],
         ['Plan builder','Which choices change the outcome?', 'M3 21h18M6 17v-6h3v6zm6 0V4h3v13zm6 0V8h3v9z',[
             ['open-plans','Compare plans','design scenario simulations change create experiment choices product activity'],
+            ['change-one','Change one assumption','compare assumption scenario test share oil exports automation population'],
+            ['basis-check','Evidence & assumptions','observed funded contracted modelled assumed evidence status'],
             ['assumptions','Assumptions','edit inputs policy settings cost plan baseline reference'],
             ['population','Population','demographics people growth paths'],
             ['comparison','Stress tests','compare million policies 1048576 search'],
@@ -110,10 +114,16 @@ function setupNavigation(){
     // Each step has a stable URL. Guides only change the view, never the inputs.
     const tours=[
         ['life','For residents','Where does my income come from?',[
-            ['resident-gains','Move the year back to 2027. Compare the basic order, which is independent of work, with the dividend, which can fall to zero.'],
+            ['daily','Start with the two amounts shared by everyone. Try 2027 and compare with the year you chose.'],
             ['households','Check how much the household basket costs. Compare income, purchases and savings before deciding whether families are better off.'],
             ['goods-panel','Look for essentials that were actually supplied. A funded order alone cannot tell you whether a family received everything it needed.'],
             ['development','Check the housing shortage and the delivery of education and health services. Which improvements still need local evidence?']
+        ]],
+        ['work','For workers and families','What happens when paid work changes?',[
+            ['employment','Start with what everyone receives, including people who have never had paid work.'],
+            ['employment','When tasks change, compare the paid workload with the hours saved.'],
+            ['employment','Trace protection for lost pay from contributions to claims and unpaid balances.'],
+            ['employment','Follow foreign earnings into retained currency or a voluntary exchange for dinars.']
         ]],
         ['visit','For destination planners','What can one trip make possible?',[
             ['visitors','Pick a circuit on the map. Follow one main reason for travelling through every account. A trip can include many stops.'],
@@ -150,21 +160,22 @@ function setupNavigation(){
         el('tour-list').append(start)
         stops.forEach(([page,prompt],i)=>{
             const step=n=>'guide-'+key+'-'+n
-            steps.set(step(i+1),{page,prompt,position:audience+' · '+(i+1)+' of '+stops.length,
+            steps.set(step(i+1),{page,prompt,key,index:i,position:audience+' · '+(i+1)+' of '+stops.length,
                 back:i?[step(i),'Previous']:['planner','Overview'],
-                next:i===stops.length-1?['planner','Finish tour']:[step(i+2),routeList.find(([id])=>id===stops[i+1][0])[1]]})
+                next:i===stops.length-1?['planner','Finish tour']:[step(i+2),key==='work'?'Next':routeList.find(([id])=>id===stops[i+1][0])[1]]})
         })
     }
     el('choose-tour').onclick=()=>guideMenu.showModal()
     el('close-tours').onclick=()=>guideMenu.close()
     guideMenu.onclick=event=>{if(event.target===guideMenu)guideMenu.close()}
     const mapLinks=['map-people','map-industry','map-society','map-environment']
-    const guide={ ...Object.fromEntries(mapLinks.map(k=>[k,'infrastructure'])), 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
+    const ledgerLinks={'transition-support':'transition support','personal-fx':'personal fx','resident-provision':'resident provision'}
+    const guide={ idea:'planner','public-finance':'households',...Object.fromEntries(Object.keys(ledgerLinks).map(k=>[k,'accounts'])), ...Object.fromEntries(mapLinks.map(k=>[k,'infrastructure'])), 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
         'net-view-systems':'city-networks','net-view-industry':'city-networks','net-view-cities':'city-networks',
         'import-evidence':'import-replacement','import-products':'import-replacement','import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
         settings:'assumptions','industrial-options':'assumptions'}
     function locate(){
-        const target=location.hash.slice(1)
+        const [target,params]=location.hash.slice(1).split('?')
         const step=steps.get(target)
         const page=step?.page??(Object.hasOwn(guide,target)?guide[target]:groupsByPage.has(target)?target:'planner')
         if(guideMenu.open)guideMenu.close()
@@ -200,12 +211,23 @@ function setupNavigation(){
             el('continue').replaceChildren(link(prev[0],'← '+prev[1]),link(next[0],next[1]+' →'))
         }
         const tab={'import-evidence':'view-evidence','import-products':'view-products','import-cars':'view-cars','import-invoices':'view-invoices'}[target]
+        if(!home){
+            const editing=['assumptions','open-plans','basis-check','customer-evidence','change-one'].includes(page)
+            el('reading-status').textContent=editing?'Assumptions and evidence · Simulated outcomes':'Modelled results · Check sources for observed figures'
+        }
+        if(result&&Object.hasOwn(ledgerLinks,target)){
+            const ledger=el('ledger')
+            ledger.selectedIndex=[...ledger.options].findIndex(o=>o.textContent===ledgerLinks[target])
+            ledger.dispatchEvent(new Event('input'))
+            ledger.dispatchEvent(new Event('change',{bubbles:true}))
+        }
+        welcome.route(page,step,target,params)
         if(page==='infrastructure')infrastructure.draw(mapLinks.indexOf(target))
         if(page==='city-networks')el(target.startsWith('net-view-')?target:'net-view-cities').click()
         if(page==='import-replacement')el(typeof tab==='string'?tab:'view-local').click()
         if(target==='add-activity')el(target).open=true
         el(home?'planner':'subject').focus({preventScroll:true})
-        if(['national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){
+        if(['idea','public-finance','national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){
             el(target).scrollIntoView({block:'start'})
         }else window.scrollTo(0,0)
     }

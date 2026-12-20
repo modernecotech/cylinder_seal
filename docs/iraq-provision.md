@@ -2,9 +2,9 @@
 
 **The model pays for the basket in all 288 months. Universal access remains unverified.** A home only counts at completion. Care only counts when the service can use staff, power, water, materials and money in the same month. Municipal supply and priority electricity clear nationally, but a countrywide total cannot tell us which families have a working tap or a reliable connection.
 
-[Return to the national comparison](../README.md#can-every-household-actually-use-the-essentials) · [Annual accounts](data/iraq-provision-years.csv) · [Monthly accounts](data/iraq-provision-months.csv) · [Download the assumptions](data/iraq-provision-terms.json)
+[Return to the national comparison](../NATIONAL_RECORD.md#can-every-household-actually-use-the-essentials) · [Annual accounts](data/iraq-provision-years.csv) · [Monthly accounts](data/iraq-provision-months.csv) · [Download the assumptions](data/iraq-provision-terms.json)
 
-This comparison uses the Basket first population and its original staffing rules. The [managed handover](../national/HANDOVER.md) also funds new recruitment, mentoring and pay protection under a different population path. [Compare the national cases](../README.md#which-national-scenario-am-i-reading) before comparing care coverage.
+This comparison uses the Basket first population and its original staffing rules. The [managed handover](../national/HANDOVER.md) also funds new recruitment, mentoring and pay protection under a different population path. [Compare the national cases](../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) before comparing care coverage.
 
 ## What changes for families?
 

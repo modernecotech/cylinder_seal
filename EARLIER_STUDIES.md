@@ -1,6 +1,6 @@
 # Cylinder Seal archive
 
-[Current national comparison](README.md) · [Original edition, 14 December 2026](https://github.com/modernecotech/cylinder_seal/blob/5ef99e3d143f09df11a1a7edc5927f54df63091e/README.md#earlier-research-and-books)
+[National study comparisons](NATIONAL_RECORD.md) · [Original edition, 14 December 2026](https://github.com/modernecotech/cylinder_seal/blob/5ef99e3d143f09df11a1a7edc5927f54df63091e/README.md#earlier-research-and-books)
 
 ### Earlier research and books
 

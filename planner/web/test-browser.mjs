@@ -17,7 +17,7 @@ if(fmt(-0,1)!=='0'||fmt(-0.0000001,2)!=='0'||fmt(-0.5,2)!=='-0.5')throw Error('n
 if(result.export_evidence.some(x=>x.stage>0||x.supported_usd>0))throw Error('invented buyer evidence')
 if(el('population-rows').rows.length!==3 || el('pipeline').children.length!==6)throw Error('national comparisons')
 el('reference').click()
-if(result.score.id!==991456 || el('reference').getAttribute('aria-pressed')!=='true')throw Error('reference plan')
+if(result.score.id!==991456 || el('reference').getAttribute('aria-checked')!=='true')throw Error('reference plan')
 el('ambition').click()
 if(result.score.id!==991487)throw Error('ambition')
 el('require-projects').click()
@@ -237,10 +237,63 @@ async function exerciseInfrastructure(tab){
     await tab.click('#ambition')
 }
 
+async function exerciseWelcome(tab){
+    const one=tab.locator('#single-report')
+    assert(await tab.isHidden('#full-overview'))
+    assert.equal(await tab.locator('#entry-routes a').count(),4)
+    await tab.click('#entry-routes a[href="#idea"]')
+    await tab.locator('#idea p').first().waitFor()
+    for(const stage of await tab.locator('#order-steps button').all()){
+        await stage.click()
+        assert.match(await tab.innerText('#stage-copy'),/Modelled · 2050/i)
+        assert(!/undefined|NaN/.test(await tab.innerText('#stage-copy')))
+    }
+    await tab.click('#idea summary')
+    await tab.click('.explain details:first-child summary')
+    assert.match(await tab.innerText('#price-basis'),/200,000 IQD.*271,940 IQD.*200,000 IQD/)
+    await tab.click('#full-view')
+    await tab.locator('#national-growth').waitFor()
+    await tab.click('#simple-view')
+    await tab.click('.questions a[href="#public-finance"]')
+    await tab.locator('#finances').waitFor()
+    for(const [step,ledger] of [[3,'transition support'],[4,'personal fx']]){
+        await tab.evaluate(n=>{location.hash='guide-work-'+n},step)
+        await tab.waitForFunction(n=>document.getElementById('step-position').textContent.endsWith(n+' of 4'),step)
+        await tab.click('#work-account')
+        await tab.locator('#accounts').waitFor()
+        assert.equal(await tab.locator('#ledger option:checked').textContent(),ledger)
+    }
+    await tab.click('.wordmark')
+    await tab.press('#ambition','ArrowRight')
+    assert.equal(await tab.getAttribute('#reference','aria-checked'),'true')
+    await tab.click('#earlier')
+    await tab.click('.next-action a[href="#change-one"]')
+    await tab.click('[data-test="suppliers-low"]')
+    await tab.click('#single-run')
+    await one.waitFor()
+    const values=await one.innerText()
+    assert(!/undefined|NaN/.test(values))
+    assert.match(values,/2049.*Iraqi suppliers/)
+    await tab.click('#single-share')
+    const url=await tab.inputValue('#single-link')
+    assert.equal(new URL(url).hash,'#change-one?plan=reference&case=suppliers-low&year=2049')
+    await tab.goto('about:blank')
+    await tab.goto(url)
+    await one.waitFor()
+    assert.equal(await one.innerText(),values)
+    await tab.click('#later')
+    assert.match(await one.innerText(),/2050.*Iraqi suppliers/)
+    await tab.click('#single-reset')
+    assert(await one.isHidden())
+    assert.equal(await tab.inputValue('#single-link'),'')
+    await tab.click('#reset')
+    await tab.click('.wordmark')
+    await tab.locator('#entry-routes').waitFor()
+}
 async function exerciseNavigation(tab){
     const home=tab.locator('#pathways')
     assert.equal(await home.locator('a').count(),8)
-    assert.equal(await tab.locator('#topic-list a').count(),31)
+    assert.equal(await tab.locator('#topic-list a').count(),35)
     await tab.click('#earlier')
     await tab.click('#topics-button')
     await tab.fill('#topic-query','unmatchedword')
@@ -252,11 +305,15 @@ async function exerciseNavigation(tab){
     await tab.goBack()
     await home.waitFor()
     await tab.click('#later')
-    for(const tour of ['life','visit','invent','delivery','produce']){
+    for(const tour of ['life','work','visit','invent','delivery','produce']){
         await tab.click('#choose-tour')
         await tab.click('#tour-list a[href="#guide-'+tour+'-1"]')
         for(let step=1;step<=4;step++){
             await tab.waitForFunction(n=>document.getElementById('step-position').textContent.endsWith(n+' of 4'),step)
+            if(tour==='work'){
+                assert.equal(await tab.locator('#work-stops button[aria-pressed=true]').innerText(),['Everyone','Changing work','Lost pay','Foreign income'][step-1])
+                assert(!/undefined|NaN/.test(await tab.innerText('#work-amounts')))
+            }
             assert.equal(await tab.locator('[data-page]:visible').count(),1)
             assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
             await tab.click('#guide-nav a:last-child')
@@ -270,6 +327,13 @@ async function exerciseNavigation(tab){
     await home.waitFor()
     assert(await tab.isEnabled('#download'))
     assert.equal(await tab.innerText('#edit-plan'),'Edited inputs')
+    await tab.click('.next-action a[href="#change-one"]')
+    await tab.click('[data-test="buyers-low"]')
+    await tab.click('#single-run')
+    await tab.locator('#single-report').waitFor()
+    assert(await tab.isDisabled('#single-share'))
+    assert.equal(await tab.inputValue('#single-link'),'')
+    await tab.click('.wordmark')
     await tab.click('#reset')
 }
 
@@ -643,6 +707,7 @@ async function inspect(url,width) {
         assert.match(signature.pipeline,/Opportunity identified/)
         assert.equal(await tab.locator('#ledger option').count(),count)
         if(width===500 && url===publication){
+            await exerciseWelcome(tab)
             await exerciseNavigation(tab)
             await exerciseInfrastructure(tab)
             await exerciseDesigns(tab)

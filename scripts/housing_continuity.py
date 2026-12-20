@@ -303,10 +303,10 @@ The standard oil and lower-population runs use the ordinary credit rule. The lat
 
 ## Reproduce the comparison
 
-Run `python3 -B scripts/housing_continuity.py --check` at the repository root. Omit `--check` to regenerate the guide, chart, README entry and CSVs. The annual download covers the four budget cases at all three electricity take-up levels. Each row records the paid price, due year, starts, completions and funding. The case download covers every replay. Values ending in `_bn` are billion 2024 USD equivalent unless marked IQD. The [housing rules](iraq/life/housing.py), [FX review](iraq/life/fx_continuity.py), [construction ledger](iraq/life/domestic.py) and [audit](iraq/audit.py) run inside the national simulation.
+Run `python3 -B scripts/housing_continuity.py --check` at the repository root. Omit `--check` to regenerate the guide, chart, national record entry and CSVs. The annual download covers the four budget cases at all three electricity take-up levels. Each row records the paid price, due year, starts, completions and funding. The case download covers every replay. Values ending in `_bn` are billion 2024 USD equivalent unless marked IQD. The [housing rules](iraq/life/housing.py), [FX review](iraq/life/fx_continuity.py), [construction ledger](iraq/life/domestic.py) and [audit](iraq/audit.py) run inside the national simulation.
 """
     return {
-        "README.md": replace_tables((ROOT / "README.md").read_text(), {"housing": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT / "NATIONAL_RECORD.md").read_text(), {"housing": brief}),
         "national/HOUSING.md": guide,
         "docs/data/iraq-housing-cases.csv": table(rows),
         "docs/data/iraq-housing-annual.csv": table(annual),

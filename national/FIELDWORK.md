@@ -59,7 +59,7 @@ A decision register should retain the proposal, evidence version, dissent, vote,
 
 ## Paid trials before production expands
 
-Use [the national comparison](../README.md#what-would-need-to-be-demonstrated) to isolate the effect of absent evidence. The reference still uses engineering scenarios. The five alternatives admit expansion only for recorded trials in the selected families. No customer, supplier or equipment records have been supplied for the public runs.
+Use [the national comparison](../NATIONAL_RECORD.md#what-would-need-to-be-demonstrated) to isolate the effect of absent evidence. The reference still uses engineering scenarios. The five alternatives admit expansion only for recorded trials in the selected families. No customer, supplier or equipment records have been supplied for the public runs.
 
 For a private review, give `scripts/field_checks.py` a JSON object with any of the keys `machines`, `ai` and `robotics`. Each value is an array of dated expansion lots. An omitted family follows the scenario. An empty array means there is no supporting evidence for any new award in that family. The private command also tests the national account with only documented catalogue customers. To keep a complete customer book, include every eligible initiative in the same file. Without an initiatives file the order register is empty.
 

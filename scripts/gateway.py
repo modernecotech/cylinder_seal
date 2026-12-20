@@ -902,7 +902,7 @@ Both demographic paths grow. They change population and age structure together. 
 Receipts here cover the 60 catalogue lines only. The two net columns deduct foreign inputs and selling costs on those lines. National closing FX also reflects oil, inherited exports, imports, financing and other flows."""
     summary = freedom_summary(results)
     for path, blocks in (
-        ("README.md", {"gateway": brief, "freedom": summary, "everyday": intro}),
+        ("NATIONAL_RECORD.md", {"gateway": brief, "freedom": summary, "everyday": intro}),
         ("national/EVERYDAY.md", {"social-comparison": contrast}),
         ("national/FREEDOM.md", {"freedom": summary}),
         ("docs/iraq-public-discussion.md", {"proposals": proposals()}),

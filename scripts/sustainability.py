@@ -479,7 +479,7 @@ def publication(cases, runs):
             if y["year"] <= 2036 or y["year"] in (2040, 2050)
         ],
     )
-    page = ROOT / "README.md"
+    page = ROOT / "NATIONAL_RECORD.md"
     doc = ROOT / "docs/iraq-sustainability.md"
     data = ROOT / "docs/data"
     return {

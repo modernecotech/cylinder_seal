@@ -150,7 +150,7 @@ def main():
         "non_crude_exports_bn", "outstanding_tn",
     ))] for name in (BASE, "Export change only", "Old claims only", "Half demand", "No optional retooling", ACTIVE,
                      "No family redemption", "Without extra withdrawals", "Quarter of spare supply ready")])
-    readme = ROOT / "README.md"
+    readme = ROOT / "NATIONAL_RECORD.md"
     outputs = {
         ROOT / "docs/data/iraq-family-income.csv": table([r for rows in data.values() for r in rows]),
         ROOT / "docs/data/iraq-family-wallets.csv": table([r for _, _, group, _ in results for r in group]),

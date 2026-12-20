@@ -200,10 +200,10 @@ The [UNDP time series](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_C
 
 The [calculation](iraq/life/attainment.py) approximates expected school years by adding incremental enrolments divided by one twentieth of the population aged 5–24, up to 18 for the index. It needs observed age-specific enrolment to validate that approximation. Track the extra years completed by adults, carrying forward the share of the prior adult population still represented after entry at 25, estimated at one fifth of ages 20–24. New entrants bring no supplementary adult credit. This assumes proportionate exits and no duplicate grades. It cannot demonstrate unique individual completions. The health sensitivity counts funded reach with a one-year lag. Neither mortality nor schooling changes the population projection. The same [income proxy](../docs/iraq-human-development.md#put-health-and-education-beside-income) applies to every case.
 
-Run `python3 -B scripts/attainment.py --check` to replay {len(data)} national cases and {len(data)*288:,} months. Omit `--check` to rebuild this guide, the chart, the README summary and both CSVs.
+Run `python3 -B scripts/attainment.py --check` to replay {len(data)} national cases and {len(data)*288:,} months. Omit `--check` to rebuild this guide, the chart, the national record summary and both CSVs.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"attainment": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"attainment": brief}),
         "national/HDI.md": guide,
         "docs/diagrams/iraq-attainment.svg": chart(paths),
         "docs/data/iraq-attainment-annual.csv": table([row for _, rows in data for row in rows]),

@@ -1,4 +1,4 @@
-[National comparison](README.md) · [Investment programme](INVESTMENT_PLAN.md)
+[National comparison](NATIONAL_RECORD.md) · [Investment programme](INVESTMENT_PLAN.md)
 
 <!-- begin sector-guide -->
 
@@ -11,8 +11,8 @@
 | What changes for my family? | Residents can afford the basic basket. In 2031 the model still shows a shortage of **3.37 million homes** and public services meet **16.5% of care needs**. | [Purchasing power and housing](#what-a-household-would-see) · [Care, learning and local services](#what-public-services-would-deliver) · [Sports, culture and leisure](#what-people-could-do-in-their-free-time) |
 | What could my business supply? | **13 of 15 local supply bids** attract investment by 2050. These include pumps, garments, software and food processing. | [Factories](#what-iraqi-factories-would-make) · [Everyday products](#everyday-products-for-iraqi-buyers) · [Farms and food](#farms-food-and-rural-industries) · [Materials and reuse](#where-the-inputs-could-come-from) · [Local tenders](#which-imports-iraqi-suppliers-could-replace) |
 | What does my area need before it can grow? | By 2031, **1,744 new schools** and **4,592 equipped hospital beds** open. Power and water shortages persist. | [How investment responds to shortages](#how-investment-responds-when-delivery-falls-short) · [Homes, schools and infrastructure](#homes-schools-and-infrastructure) · [Power and machines](#power-and-machinery-for-iraqi-production) · [AI and robotics](#where-ai-and-robotics-save-work) · [Visitor facilities](#how-to-serve-different-visitors) · [Regional proposals](#where-the-money-would-go) |
-| What could Iraq sell abroad? | **15 goods categories** and **21 service categories** receive investment for exports by 2050. The rest remain proposals for that market. | [Manufactured goods](#manufactured-goods-for-international-buyers) · [Service businesses](#services-iraq-could-sell-abroad) · [A free city](README.md#a-free-city-with-its-own-airport) |
-| How would Iraq pay for imported equipment? | Iraq borrows **$150bn** in 2027–31, pays **$32.81bn** in interest over the life of the loans and finishes repaying principal in **2040**. | [Investment and public spending](#what-the-plan-costs) · [Decisions by year](#what-to-check-before-expanding) · [Equipment loans](docs/transition-income.md) · [Alternative budgets](README.md#which-plan-improves-everyday-life) |
+| What could Iraq sell abroad? | **15 goods categories** and **21 service categories** receive investment for exports by 2050. The rest remain proposals for that market. | [Manufactured goods](#manufactured-goods-for-international-buyers) · [Service businesses](#services-iraq-could-sell-abroad) · [A free city](NATIONAL_RECORD.md#a-free-city-with-its-own-airport) |
+| How would Iraq pay for imported equipment? | Iraq borrows **$150bn** in 2027–31, pays **$32.81bn** in interest over the life of the loans and finishes repaying principal in **2040**. | [Investment and public spending](#what-the-plan-costs) · [Decisions by year](#what-to-check-before-expanding) · [Equipment loans](docs/transition-income.md) · [Alternative budgets](NATIONAL_RECORD.md#which-plan-improves-everyday-life) |
 
 **How to read this guide.** From here through the review checklist, the figures come from one [Basket First simulation](docs/data/transition-terms.json) except for the labelled comparison of earlier rules. They illustrate possible purchases by households, government and firms. The product ranges, candidate locations and customer tests are proposals. Iraq has made no commitments through this study. A funded industry can support many products. The simulation prices the industry or contract, without assuming a separate factory or a guaranteed sale for each example.
 
@@ -986,7 +986,7 @@ First spend is the first capital invoice for export capacity. A dash means none.
 | 2036–40 | Export teams report cash received after imported inputs and selling costs. Operators demonstrate uptime with fewer paid shifts. | Renew contracts, qualify new products and test reduced hours against missed essentials, public service gaps and foreign cash. |
 | 2041–50 | Residents, independent auditors and local authorities review assets, repairs, ecological effects, access and distribution. | Replace worn equipment, release shared facilities to new creators and publish the effect on real purchases, health, learning and free time. |
 
-[Back to the sector guide](#iraqs-economy-on-one-page) · [Basket First results](README.md#covering-the-basket-from-january-2027) · [Reference investment calendar](INVESTMENT_PLAN.md#annual-investment-plan) · [Alternative financing](README.md#when-should-iraq-borrow)
+[Back to the sector guide](#iraqs-economy-on-one-page) · [Basket First results](NATIONAL_RECORD.md#covering-the-basket-from-january-2027) · [Reference investment calendar](INVESTMENT_PLAN.md#annual-investment-plan) · [Alternative financing](NATIONAL_RECORD.md#when-should-iraq-borrow)
 
 **Comparing budgets.** The following sections use several other investment and payment rules. The detailed reference budgets use Shared prosperity unless labelled otherwise. Compare scenarios separately.
 

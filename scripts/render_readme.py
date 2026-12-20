@@ -1,4 +1,4 @@
-"""Replay the front-page experiments and render their CSVs and accessible SVGs."""
+"""Replay the national record experiments and render their CSVs and accessible SVGs."""
 
 import argparse
 import csv
@@ -688,7 +688,7 @@ def main():
     series = annual_accounts(opening)
     scenarios, sensitivity = supplier_finance(opening)
     finance.extend(scenarios)
-    readme = ROOT / "README.md"
+    readme = ROOT / "NATIONAL_RECORD.md"
     tables = schedules(series) | {"financing": sensitivity, "shared": journey}
     markdown = replace_tables(readme.read_text(), tables)
     sourcing = procurement()
@@ -717,14 +717,14 @@ def main():
             path.write_text(data)
     if readme.read_text() != markdown:
         if args.check:
-            raise SystemExit("Stale national tables in README.md")
+            raise SystemExit("Stale national tables in NATIONAL_RECORD.md")
         readme.write_text(markdown)
     print(
         "Verified" if args.check else "Wrote",
         len(outputs),
         "files and",
         len(tables),
-        "README tables",
+        "national record tables",
     )
 
 

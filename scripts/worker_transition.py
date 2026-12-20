@@ -523,7 +523,7 @@ def main():
     milestones, payments = handover_tables(results)
     work, demographics, risks = evidence_tables(results)
     for name, tables in (
-        ("README.md", {"national-cases": outcomes, "handover-years": milestones, "paid-work": work}),
+        ("NATIONAL_RECORD.md", {"national-cases": outcomes, "handover-years": milestones, "paid-work": work}),
         ("national/FOREIGN_EXCHANGE.md", {"case-credit": loans}),
         (
             "national/HANDOVER.md",

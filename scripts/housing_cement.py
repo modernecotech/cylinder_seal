@@ -276,7 +276,7 @@ Across **{months:,} monthly settlements**, {sum(s['timing_test']=='pass' for s i
 Run `python3 -B scripts/housing_cement.py --check` to reconstruct the tables, graphic and accounts. Omit `--check` to refresh them. The [audit](iraq/audit.py) reconstructs dispatch, priority, outstanding projects, working plants, commissioning and both currencies. In the downloads, `_bn` denotes billions in constant 2024 USD equivalents unless marked IQD. `_t` denotes metric tonnes, or tonnes per year for plant capacity. Blank material fields in controls mean untested. `lease_months` counts household-months. `end_gap` is the 2050 closing shortage.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"housing-cement": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"housing-cement": brief}),
         "national/HOUSING_CEMENT.md": guide,
         "docs/data/iraq-housing-cement.csv": columns(rows),
         "docs/data/iraq-housing-cement-annual.csv": columns([r for annual in shown.values() for r in annual]),

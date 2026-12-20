@@ -1,6 +1,6 @@
 # Institutional brief
 
-[العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](README.md#which-national-scenario-am-i-reading) · [Institutional options](docs/institutional-choices.md) · [Evidence and limits](STATUS.md)
+[العربية](INSTITUTIONAL_BRIEF_AR.md) · [National comparison](NATIONAL_RECORD.md#which-national-scenario-am-i-reading) · [Institutional options](docs/institutional-choices.md) · [Evidence and limits](STATUS.md)
 
 Iraq could give every resident the same basic domestic purchasing entitlement from the start of an automation programme. In [Basket first](national/SETTLEMENT.md), digital IQD settles once against additional eligible Iraqi deliveries. Employment, personal savings and the variable dividend do not determine entitlement. [Foreign receipts and equipment credit](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) pay foreign suppliers.
 

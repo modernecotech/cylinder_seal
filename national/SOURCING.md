@@ -1,8 +1,8 @@
 # Can demand support an Iraqi machinery industry?
 
-The [front-page comparison](../README.md#making-machinery-in-iraq) tests whether orders from residents, Iraqi businesses and foreign customers could sustain a network of domestic suppliers. Its results are conditional on the [technology assumptions](PRODUCTIVITY.md), available customers, actual payment and supplier capability. The simulation does not establish the size of Iraq’s future market.
+The [national comparison](../NATIONAL_RECORD.md#making-machinery-in-iraq) tests whether orders from residents, Iraqi businesses and foreign customers could sustain a network of domestic suppliers. Its results are conditional on the [technology assumptions](PRODUCTIVITY.md), available customers, actual payment and supplier capability. The simulation does not establish the size of Iraq’s future market.
 
-**Iraqi suppliers with credit** is the earlier comparison. The [shared prosperity plan](../README.md#what-changes-for-residents) retains the same domestic sourcing rules. Existing launch contracts remain in place. For ordinary orders the model buys as much as qualified Iraqi suppliers can deliver, importing the remaining finished equipment when funds allow.
+**Iraqi suppliers with credit** is the earlier comparison. The [shared prosperity plan](../NATIONAL_RECORD.md#what-changes-for-residents) retains the same domestic sourcing rules. Existing launch contracts remain in place. For ordinary orders the model buys as much as qualified Iraqi suppliers can deliver, importing the remaining finished equipment when funds allow.
 
 ## Two procurement choices with the same initial investment
 

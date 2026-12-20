@@ -514,8 +514,8 @@ def main():
             table([g for _, _, gaps in runs.values() for g in gaps]),
         ),
         (
-            ROOT / "README.md",
-            replace_tables((ROOT / "README.md").read_text(), {"trial-evidence": compare(data)}),
+            ROOT / "NATIONAL_RECORD.md",
+            replace_tables((ROOT / "NATIONAL_RECORD.md").read_text(), {"trial-evidence": compare(data)}),
         ),
         (OUTPUT, html),
         (ROOT / "docs/images/iraq-briefing.svg", chart(data)),

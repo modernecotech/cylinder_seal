@@ -1,6 +1,6 @@
 # When can Iraqi production support more family income?
 
-[National plan](../README.md#family-income-from-iraqi-production) · [Annual results](data/iraq-family-income.csv) · [Group statements](data/iraq-family-wallets.csv) · [Equipment by category](data/iraq-family-tooling.csv) · [Monthly settlement](../national/SETTLEMENT.md)
+[National plan](../NATIONAL_RECORD.md#family-income-from-iraqi-production) · [Annual results](data/iraq-family-income.csv) · [Group statements](data/iraq-family-wallets.csv) · [Equipment by category](data/iraq-family-tooling.csv) · [Monthly settlement](../national/SETTLEMENT.md)
 
 **Historical experiment.** This study's blanket restriction on additional orders ended when all back claims cleared in February 2044. The [current Rust planner](../planner/PROGRESS.md#additional-orders) tests demand from the first month and protects scarce supplies by product. The historical tables below preserve the original experiment.
 

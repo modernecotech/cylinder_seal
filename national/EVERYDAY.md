@@ -1,6 +1,6 @@
 # What makes a society prosperous?
 
-[National plan](GATEWAY.md) · [Household indicators](../README.md#everyday-life-in-iraq) · [Interactive dashboard](../docs/iraq-freedom.html) · [Annual accounts](../docs/data/iraq-gateway-annual.csv)
+[National plan](GATEWAY.md) · [Household indicators](../NATIONAL_RECORD.md#everyday-life-in-iraq) · [Interactive dashboard](../docs/iraq-freedom.html) · [Annual accounts](../docs/data/iraq-gateway-annual.csv)
 
 Start with the life someone wants to lead. A child needs a way to get to school. That might mean a bus, a safer walk, a nearer class or a different school timetable. Success could mean fewer journeys, a shorter wait and a lower family bill. The bus operator’s revenue alone gives no answer.
 
@@ -39,7 +39,7 @@ These are national priorities for the first month. Existing resources have compe
 | Entertainment | Share projection equipment, sports spaces and local stages | Locally produced events, games and performances | Affordable access, participation and creator income |
 | Furniture | Repair chairs, share tools and remanufacture parts | A refurbishment and exchange service | Usable household items and lifetime cost |
 
-**Additional priorities** include clean water, sanitation, safety, disability access, reliable communication, environmental restoration and the freedom to participate in community life. Targeted support remains available throughout. The model’s eight [community support activities](../README.md#income-care-and-the-choice-to-work) include respite and mobility-aid repair. Public hours supplied divided by assumed hours needed measures support workload. The denominator uses inherited household weights, adult numbers and the child-to-adult ratio. It requires direct evidence of need. It does not measure healthcare coverage.
+**Additional priorities** include clean water, sanitation, safety, disability access, reliable communication, environmental restoration and the freedom to participate in community life. Targeted support remains available throughout. The model’s eight [community support activities](../NATIONAL_RECORD.md#income-care-and-the-choice-to-work) include respite and mobility-aid repair. Public hours supplied divided by assumed hours needed measures support workload. The denominator uses inherited household weights, adult numbers and the child-to-adult ratio. It requires direct evidence of need. It does not measure healthcare coverage.
 
 ## Which methods would change?
 

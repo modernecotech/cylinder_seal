@@ -258,7 +258,7 @@ def publish(data):
 **Give host communities a choice.** Six proposed desert areas combine solar servicing, workshops, cold stores, water-efficient farming, habitat recovery, practical science and outdoor performances. Participation is voluntary. An early school and clinic programme matters more for the modelled Human Development Index than freight growth alone. [Explore the {len(data)} countrywide comparisons, costs and trade-offs](national/CROSSROADS.md). These bids are hypothetical."""
     guide = f"""# Iraq as a trading partner across three continents
 
-[National plan](../README.md) · [Scenario comparisons](../docs/data/iraq-crossroads-cases.csv) · [Annual accounts](../docs/data/iraq-crossroads-annual.csv) · [Shipments](../docs/data/iraq-crossroads-routes.csv) · [Desert locations](../docs/data/iraq-crossroads-sites.csv)
+[National plan](../NATIONAL_RECORD.md) · [Scenario comparisons](../docs/data/iraq-crossroads-cases.csv) · [Annual accounts](../docs/data/iraq-crossroads-annual.csv) · [Shipments](../docs/data/iraq-crossroads-routes.csv) · [Desert locations](../docs/data/iraq-crossroads-sites.csv)
 
 **What would bring a customer back to Iraq, and what would a resident gain?** Imagine a refrigerated truck bringing produce south from Türkiye. Its operator books an inspection window, a repair slot and a return load. An Iraqi workshop services the refrigeration unit. A nearby college trains technicians on the same equipment. A local cooperative uses spare cold storage after harvest. Each transaction has a different customer, cost and test of success.
 
@@ -358,7 +358,7 @@ The [freight model](iraq/life/crossroads.py) prices 36 hours of delay on late lo
 The [siting calculation](iraq/life/desert.py) runs after national settlement. Hosting, water and land changes reallocate potential locations only. They leave national services elsewhere when local requirements fail. Changes to equipment offers, staffing, trade and social investment rerun the national economy. The cases file holds 2050 results, cumulative `all_` columns and social investment through 2035. The annual file covers every case. Route and site files detail the open case. `_bn` and `_m` are billion and million USD equivalents unless a currency or physical unit is specified. IQD trillions use `_iqd_tn`.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"crossroads": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"crossroads": brief}),
         "national/CROSSROADS.md": guide,
         "docs/data/iraq-crossroads-cases.csv": table([s for s, *_ in data]),
         "docs/data/iraq-crossroads-annual.csv": table(annual),

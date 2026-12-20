@@ -1,8 +1,8 @@
 # Which run produced this table?
 
-[Current model and commands](../../national/README.md) · [Baseline and limitations](../iraq-calibration.md) · [Older research](../../national/STUDIES.md)
+[Study model and commands](../../national/README.md) · [Baseline and limitations](../iraq-calibration.md) · [Older research](../../national/STUDIES.md)
 
-Use [Basket first](transition-terms.json) as the reference. [Compare the three national cases](../../README.md#which-national-scenario-am-i-reading) before joining data. The managed handover has a separate population path and a larger credit facility. The detailed [monthly FX](iraq-fx-monthly.csv) and [domestic](iraq-domestic-monthly.csv) tables belong to Shared prosperity. The worker generator also checks the front-page comparison, handover milestones, insurance and [loan tables](../../national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
+The generated tables now live in the [national study record](../../NATIONAL_RECORD.md). For the research datasets here use [Basket first](transition-terms.json) as the reference. [Compare the three national cases](../../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) before joining data. The managed handover has a separate population path and a larger credit facility. The detailed [monthly FX](iraq-fx-monthly.csv) and [domestic](iraq-domestic-monthly.csv) tables belong to Shared prosperity. The worker generator also checks the front-page comparison, handover milestones, insurance and [loan tables](../../national/FOREIGN_EXCHANGE.md#reproduce-the-comparison).
 
 Run each command from the repository root. Each generator uses the documented terms for its comparison. Add `--check` to compare a fresh build with the publication. Some commands also regenerate charts and sections of the front page. Keep the listed sequence when rebuilding the entire collection.
 
@@ -52,7 +52,7 @@ These published comparisons predate Basket first. Their spending and export tota
 | `python3 -B scripts/family_income.py` | [iraq-family-income.csv](iraq-family-income.csv) · [iraq-family-tooling.csv](iraq-family-tooling.csv) · [iraq-family-wallets.csv](iraq-family-wallets.csv) |
 | `python3 -B scripts/human_development.py` | [iraq-guardrails.csv](iraq-guardrails.csv) · [iraq-human-development.csv](iraq-human-development.csv) · [iraq-technology.csv](iraq-technology.csv) |
 | `python3 -B scripts/wellbeing.py` | [iraq-wellbeing-infeasible.csv](iraq-wellbeing-infeasible.csv) · [iraq-wellbeing-years.csv](iraq-wellbeing-years.csv) · [iraq-wellbeing.csv](iraq-wellbeing.csv) |
-| `python3 -B scripts/wellbeing_reader.py` | [Offline comparison](../iraq-wellbeing.html) and [front-page table](../../README.md#which-plan-improves-everyday-life) from the wellbeing data above |
+| `python3 -B scripts/wellbeing_reader.py` | [Offline comparison](../iraq-wellbeing.html) and [national table](../../NATIONAL_RECORD.md#which-plan-improves-everyday-life) from the wellbeing data above |
 
 ## Independent inputs and prototypes
 

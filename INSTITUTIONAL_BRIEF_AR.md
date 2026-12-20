@@ -1,6 +1,6 @@
 # الموجز المؤسسي
 
-[English](INSTITUTIONAL_BRIEF.md) · [المقارنة الوطنية](README.md#which-national-scenario-am-i-reading) · [الخيارات المؤسسية](docs/institutional-choices.md) · [الأدلة والقيود](STATUS.md)
+[English](INSTITUTIONAL_BRIEF.md) · [المقارنة الوطنية](NATIONAL_RECORD.md#which-national-scenario-am-i-reading) · [الخيارات المؤسسية](docs/institutional-choices.md) · [الأدلة والقيود](STATUS.md)
 
 يمكن للعراق أن يمنح كل مقيم الحق نفسه في شراء السلع والخدمات المحلية الأساسية منذ بداية برنامج الأتمتة. في [سيناريو «السلّة أولاً»](national/SETTLEMENT.md) تُسوّى قيمة كل توريد عراقي إضافي مستوفٍ للشروط مرة واحدة بالدينار الرقمي. لا يتوقف الاستحقاق على العمل أو المدخرات الشخصية أو الأرباح الموزّعة. وتُستخدم [إيرادات النقد الأجنبي وقروض المعدات](national/FOREIGN_EXCHANGE.md#reproduce-the-comparison) لدفع مستحقات المورّدين في الخارج.
 

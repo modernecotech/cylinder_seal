@@ -260,12 +260,12 @@ h1{max-width:920px;margin:9px 0}
 <!-- RIVER -->
 <div class="hero-copy"><div class="overline">Iraq &nbsp; / &nbsp; 2027 – 2050 &nbsp; / &nbsp; LOCAL TEST</div>
 <h1>What could life in Iraq <br>look like in <span id="headline-year">2050</span>?</h1>
-<p>See how public services, technology and trade could change daily life for Iraqi families.</p>
+<p>Could Iraqi production give every resident access to essentials, even without a paid job?</p>
 <button type="button" id="choose-tour" aria-haspopup="dialog">Choose a guided tour <span aria-hidden="true">→</span></button></div>
 </div></div>
 <div id="toolbar"><div class="control-inner">
-<div class="choose-plan" role="group" aria-label="Select a plan">
-<button id="ambition" title="Expand local production, shared income, tourism, freight processing and locally operated automation" aria-pressed="true">Ambitious plan</button><button id="reference" title="Keep the same service and credit choices with the five expansion policies off" aria-pressed="false">Reference plan</button>
+<div class="choose-plan" role="radiogroup" aria-label="Select a plan">
+<button role="radio" id="ambition" title="Expand local production, shared income, tourism, freight processing and locally operated automation" aria-checked="true">Ambitious plan</button><button role="radio" id="reference" tabindex="-1" title="Keep the same service and credit choices with the five expansion policies off" aria-checked="false">Reference plan</button>
 </div>
 <div class="year-control"><label for="year">Year</label><output for="year" id="selected">2050</output>
 <button id="earlier" aria-label="Previous year">−</button><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span><button id="later" aria-label="Next year">+</button></div>
@@ -276,7 +276,8 @@ h1{max-width:920px;margin:9px 0}
 <p id="status" role="status">Opening Iraq’s national accounts…</p>
 <p id="pending" hidden>Results are paused. <a href="#assumptions">Review and recalculate the inputs</a> or restore the opening plan with Reset.</p>
 <div id="trail" hidden>
-<div class="crumb"><a href="#planner">Overview</a> <span aria-hidden="true">/</span> <button id="all-topics" aria-haspopup="dialog">All topics</button> / <span id="trail-section"></span></div>
+<div class="crumb">You are here &nbsp;<a href="#planner">Overview</a> <span aria-hidden="true">/</span> <button id="all-topics" aria-haspopup="dialog">All topics</button> / <span id="trail-section"></span></div>
+<span class="stamp" id="reading-status"></span>
 <h1 id="subject" tabindex="-1"></h1>
 <p id="question"></p>
 <div id="guide-step" hidden><strong id="step-position"></strong><p id="step-prompt"></p><nav id="guide-nav" aria-label="Guided tour"></nav></div>
@@ -309,21 +310,20 @@ h1{max-width:920px;margin:9px 0}
 <p id="unfunded-path" class="warning" hidden></p>
 <div class="warning" id="finance-warning" role="status" hidden></div>
 <div id="overview" hidden>
-<div data-page="planner">
-<nav id="pathways" aria-label="Start with a topic"></nav>
+<!-- WELCOME -->
 <div class="at-glance"><h2>Iraq at a glance</h2><p id="conditional"></p></div>
 <section id="national-growth" aria-label="National progress">
 <div class="progress-top">
   <button id="view-outcomes" aria-controls="national-outcomes">
-    <span>National progress · 6 measures</span><b id="breadth"></b><span id="direction-counts"></span>
+    <span>Modelled · National progress</span><b id="breadth"></b><span id="direction-counts"></span>
     <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes →</em>
   </button>
   <button id="view-income" aria-controls="resident-gains">
-    <span>Monthly share per resident</span><b id="shared-value"></b>
+    <span>Modelled · Monthly share per resident</span><b id="shared-value"></b>
     <span id="shared-split"></span><span id="other-orders"></span><em>Trace and change the dividend →</em>
   </button>
   <button id="view-relations" aria-controls="international">
-    <span>International partnerships</span><b id="trade-count"></b>
+    <span>Modelled · International partnerships</span><b id="trade-count"></b>
     <span id="trade-count-label"></span><span id="exchange-count"></span><em>Explore mutual benefits →</em>
   </button>
 </div>
@@ -344,13 +344,13 @@ h1{max-width:920px;margin:9px 0}
 </section>
 <h2 class="study-heading">What can the evidence support?</h2>
 <div class="national-views">
-<section><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person, independent of employment</p><div id="security-summary"></div><a href="#households">Check what people can obtain →</a></section>
-<section><h2>Buildable transition</h2><strong id="build-value"></strong><p>Hypothetical non-crude receipts when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan →</a></section>
-<section><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Selected plan’s non-crude receipts with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers →</a></section>
+<section><span class="stamp">Modelled</span><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person at that month’s prices. <span id="december-real"></span></p><div id="security-summary"></div><a href="#households">Check what people can obtain →</a></section>
+<section><span class="stamp">Modelled · Project test</span><h2>Buildable transition</h2><strong id="build-value"></strong><p>Annual non-crude receipts across Iraq when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan →</a></section>
+<section><span class="stamp">Modelled · Assumed buyers</span><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Annual non-crude receipts across Iraq with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers →</a></section>
 </div>
 <p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
 <div class="stats" id="stats"></div>
-</div>
+<!-- END WELCOME -->
 </div>
 <div data-page="resident-gains" hidden>
 <div class="progress-body" id="resident-gains">
@@ -392,9 +392,11 @@ h1{max-width:920px;margin:9px 0}
 <p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
 <div id="receipts"></div>
 </section>
-<section><h2>Public finances and service delivery</h2>
+<section id="public-finance"><h2>Public finances and service delivery</h2>
 <p>Billions of 2024 US dollars equivalent. Delivered services are part of public spending. The two debt balances close in December.</p>
 <div id="finances"></div>
+<p>Local contracts can pay Iraqi suppliers in dinars. Imported equipment and foreign services need FX. A loan can cover a timing gap and creates repayment obligations.</p>
+<a href="#project-check">Trace the cost of a power project →</a>
 </section>
 </div>
 <section>
@@ -975,7 +977,7 @@ function showViews(y) {
     const station=result.power_stations.find(x=>x.year===year)
     const physical=result.regional_provision.filter(x=>x.year===year&&x.month===12)
     const known=physical.filter(x=>x.physical_access==='verified').length
-    el('conditional').textContent=year+' scenario · 2024 prices · Local access unverified'
+    el('conditional').textContent=year+' · Modelled · USD in 2024 prices · Check local access separately'
     el('floor-value').textContent=fmt(y.base_iqd)+' IQD'
     el('security-summary').textContent=y.short_months+' months short of the basic order · '+y.provision_gaps+' with wider gaps. Physical access verified in '+known+' of '+physical.length+' areas.'
     el('build-value').textContent=compactUSD(build.exports_bn)
@@ -1043,8 +1045,10 @@ function drawProof(){
 function setPlan(){
     const id=result.score.id, settings=result.grid.economy
     const ambitious=id===data.reference,reference=id===data.reference-31
-    el('ambition').setAttribute('aria-pressed',String(ambitious))
-    el('reference').setAttribute('aria-pressed',String(reference))
+    el('ambition').setAttribute('aria-checked',String(ambitious))
+    el('ambition').tabIndex=reference?-1:0
+    el('reference').tabIndex=reference?0:-1
+    el('reference').setAttribute('aria-checked',String(reference))
     el('plan-description').textContent=(JSON.stringify(result.grid)!==JSON.stringify(data.grid)?'Custom national inputs · ':'')+(ambitious?'Ambitious plan · Shared resident income, visitor expansion, local suppliers, transit processing and Iraqi operation of AI and robotics.':reference?'Reference plan · Same service and credit choices. The five expansion switches are off, including local machine operation and visitor expansion.':'Custom plan · Use the selected industrial and service settings.')+' Plan '+id+' · '+el('test').selectedOptions[0].text+'.'
     el('require-projects').checked=settings.evidence.require_grid_projects
     const product=el('proof-product'),selected=product.value
@@ -1112,8 +1116,9 @@ function draw(){
     networkUI.draw(y)
     infrastructure.draw()
     showViews(y)
+    welcome.draw(y)
     experiments.showActivities(year)
-    el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
+    el('stats').innerHTML=stat('Annual purchases per person','$'+fmt(y.purchases_per_person),'including wages and savings')+
         stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'modelled service outcomes')
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
@@ -1560,6 +1565,7 @@ const worldPrices=/* WORLD PRICES */
 const observedTrade=/* SOURCES */
  /* IMPORTS */
 /* PROGRESS */
+/* VISITOR */
 /* NAVIGATION */
 /* JOURNEYS */
 /* INFRASTRUCTURE */
@@ -1572,6 +1578,7 @@ const networkUI=networkReader()
 const experiments=setupExperiments()
 const journeys=journeyReader()
 const infrastructure=infraReader()
+const welcome=visitorReader()
 reset()
 setupChoices()
 atlas.start()

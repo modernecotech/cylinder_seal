@@ -252,7 +252,7 @@ function progressReader(){
         text('trade-count-label','Simulated repeats across '+row.repeat_partners+' of '+annual.length+' commercial programmes')
         text('world-margin','All commercial programmes · '+amount(totalOf(annual,'collected_m'))+' in modelled receipts this year. Cumulative producer margin after programme work from 2027 through '+year+' · '+amount(cumulative)+'. Even a small positive receipt counts toward the reach measure. These are simulated orders.')
         const levels=history.filter(r=>r.partner===name)
-        text('exchange-count',result.grid.economy.cooperation.length?row.joint_partners+(row.joint_partners===1?' partner':' partners')+' sharing services':'Shared service commitments unspecified')
+        text('exchange-count',result.grid.economy.cooperation.length?row.joint_partners+(row.joint_partners===1?' partner':' partners')+' sharing services':'Unverified · No joint service targets entered. Trade is counted separately.')
         text('relations-heading','Working with other countries in '+year)
         text('country-title',name+' · '+(Object.hasOwn(neighbours,name)?'Neighbouring state':'Further partner'))
         const work=result.market_work.find(r=>r.year===year&&r.project===name)

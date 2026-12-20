@@ -226,7 +226,7 @@ Run `python3 -B scripts/supply_response.py --meter-book /private/path.json` with
 Rebuild with `python3 -B scripts/supply_response.py` or verify with `--check`. The [scheduling rules](iraq/life/resilience.py) feed [monthly settlement](iraq/life/settlement.py). The [audit](iraq/audit.py) checks energy, plant capability, tool budgets and payments. The monthly ledger shows the disrupted reference and the 10% and 75% responses under ordinary credit. The product ledger lists shortages and categories gaining or releasing capacity in those runs. Money columns ending in `_m` or `_bn` use millions or billions of 2024 USD equivalent unless marked IQD. Residents are millions of people. The real shortfall removes retail price changes. Capacity is potential supply and purchases record actual use.
 """
     return {
-        "README.md": replace_tables((ROOT / "README.md").read_text(), {"supply-response": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT / "NATIONAL_RECORD.md").read_text(), {"supply-response": brief}),
         "national/SUPPLY_RESPONSE.md": guide,
         "docs/data/iraq-response-cases.csv": table(rows),
         "docs/data/iraq-response-months.csv": table(months),

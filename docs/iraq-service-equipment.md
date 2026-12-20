@@ -2,7 +2,7 @@
 
 **What happens when a care team gets a better tool?** In the national simulation, meal rounds use packing and routing equipment, workshops test mobility aids, and referral teams match requests to available services. If the equipment works, the team can fulfil more requests or take shorter shifts. A purchase alone earns no time off and counts as no care.
 
-[National comparison](../README.md#can-iraqi-service-equipment-give-people-more-time) · [Annual budgets](data/iraq-service-equipment-years.csv) · [Monthly accounts](data/iraq-service-equipment-months.csv) · [All 2,256 orders](data/iraq-service-equipment-orders.csv) · [Staffing choices by year](data/iraq-service-shifts.csv)
+[National comparison](../NATIONAL_RECORD.md#can-iraqi-service-equipment-give-people-more-time) · [Annual budgets](data/iraq-service-equipment-years.csv) · [Monthly accounts](data/iraq-service-equipment-months.csv) · [All 2,256 orders](data/iraq-service-equipment-orders.csv) · [Staffing choices by year](data/iraq-service-shifts.csv)
 
 This study isolates the effect of service equipment. The [managed handover](../national/HANDOVER.md) also pays for new staff and plans utility capacity. Its care results use a different population and financing schedule.
 

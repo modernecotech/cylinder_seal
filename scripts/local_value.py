@@ -245,10 +245,10 @@ The [bid calculation](iraq/life/local_value.py) applies the existing delivered p
 
 Each year the [supplier ledger](iraq/life/competition.py) sizes new tooling against eligible orders. The existing machine forecast and installation rules still apply. Contracts buy next year's monthly service slots only against available funds and next year's installed supply. Unused slots expire. Buyers compare again before ordering. The unfilled portion stays on the original import invoice subject to FX availability. Delivery can improve future sourcing and export competitiveness. Neither the service fee nor a repeat sale authorises another issue of digital IQD.
 
-Run `python3 -B scripts/local_value.py --check` to replay {len(data)} whole-country paths, {len(data)*288:,} monthly settlements and {len(data)*360:,} supplier decisions. Omit `--check` to regenerate this guide, the calculator, README section and ledgers. The bid file contains direct, all-supplier and matched runs. The annual and case files cover every sensitivity, including each line by itself. The calculator changes the selected transaction only. Its price and time assumptions have no independent buyer or supplier verification.
+Run `python3 -B scripts/local_value.py --check` to replay {len(data)} whole-country paths, {len(data)*288:,} monthly settlements and {len(data)*360:,} supplier decisions. Omit `--check` to regenerate this guide, the calculator, national record section and ledgers. The bid file contains direct, all-supplier and matched runs. The annual and case files cover every sensitivity, including each line by itself. The calculator changes the selected transaction only. Its price and time assumptions have no independent buyer or supplier verification.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"local-value": lead}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"local-value": lead}),
         "national/LOCAL_VALUE.md": guide,
         "docs/iraq-local-value.html": calculator(routes[FIXED]),
         "docs/data/iraq-local-value-cases.csv": table(list(summaries.values())),

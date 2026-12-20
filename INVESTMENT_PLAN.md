@@ -1,4 +1,4 @@
-[National comparison](README.md) · [Sector guide](SECTOR_GUIDE.md)
+[National comparison](NATIONAL_RECORD.md) · [Sector guide](SECTOR_GUIDE.md)
 
 ## Industrialisation and tertiary industry
 
@@ -27,7 +27,7 @@
 
 <!-- end national-scale -->
 
-**How to read the figures.** Each row counts a different set of national invoices at 2024 prices. For 2027–31 the model pays **300.18tn digital IQD** for Iraqi work and **$380.17bn FX** for imports. Converting the IQD at 1,300 per dollar and adding the FX gives the five-year total. The FX already includes **$39.91bn of [loan draws](README.md#loan-repayments-and-cash-after-debt)**. The opening year sits inside the five years, and both sit inside the full period. [Download all 24 years by purpose, component, currency and loan funding](docs/data/iraq-capital.csv).
+**How to read the figures.** Each row counts a different set of national invoices at 2024 prices. For 2027–31 the model pays **300.18tn digital IQD** for Iraqi work and **$380.17bn FX** for imports. Converting the IQD at 1,300 per dollar and adding the FX gives the five-year total. The FX already includes **$39.91bn of [loan draws](NATIONAL_RECORD.md#loan-repayments-and-cash-after-debt)**. The opening year sits inside the five years, and both sit inside the full period. [Download all 24 years by purpose, component, currency and loan funding](docs/data/iraq-capital.csv).
 
 ### Industrial and service budgets
 
@@ -624,7 +624,7 @@ The nine itineraries cover pilgrimage, archaeology, architecture and crafts, foo
 <details>
 <summary><strong>Eight regional service and research proposals by year, $m</strong></summary>
 
-The first six columns cover capital. Science and technology are commissioned public work within the [producer-funded programmes](README.md#what-can-iraq-build-for-the-world). The domestic digital and studio budgets pay for product development and equipment. Separate venue invoices cover facilities. Use one asset register to prevent duplicate claims.
+The first six columns cover capital. Science and technology are commissioned public work within the [producer-funded programmes](NATIONAL_RECORD.md#what-can-iraq-build-for-the-world). The domestic digital and studio budgets pay for product development and equipment. Separate venue invoices cover facilities. Use one asset register to prevent duplicate claims.
 
 <!-- begin services-amounts -->
 
@@ -761,8 +761,8 @@ All columns use **$bn** except household spending in **bn IQD**. Public contract
 
 **The early cost falls on households.** With the full buyer pool, stopping after the pilots leaves households about $201 more per person in 2028 and avoids equipment borrowing. The full launch buys about $2,929 more per person in 2050. The case for expanding depends on realised productivity and repeat orders.
 
-**What could break the plan?** In the full case, services account for almost all $812.35bn in 2050 non-crude exports. AI and software alone account for $387.14bn. Halving the buyer pool cuts service sales to $649.58bn and household purchases by about $1,390 per person. The [lower oil price test](README.md#when-should-iraq-borrow) exposes an earlier risk to imports. In the default case the lowest foreign cash balance is $5.01bn in 2032. At that point prioritise essential inputs, scheduled debt and maintenance. Defer speculative factory copies, unleased server rooms and unbooked freight capacity first.
+**What could break the plan?** In the full case, services account for almost all $812.35bn in 2050 non-crude exports. AI and software alone account for $387.14bn. Halving the buyer pool cuts service sales to $649.58bn and household purchases by about $1,390 per person. The [lower oil price test](NATIONAL_RECORD.md#when-should-iraq-borrow) exposes an earlier risk to imports. In the default case the lowest foreign cash balance is $5.01bn in 2032. At that point prioritise essential inputs, scheduled debt and maintenance. Defer speculative factory copies, unleased server rooms and unbooked freight capacity first.
 
 The accounts show what could fit under the assumed costs and demand. They cannot establish enough buyers, trained crews, reliable utilities or a return on each bid. Publish quarterly results against local alternatives, revise failed orders and rerun the national accounts before scaling. [All four runs by year](docs/data/iraq-rollout-tests.csv) · [National industrial priorities in Iraq's development plan](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=61)
 
-[Back to the guide](README.md#reading-guide)
+[Back to the guide](NATIONAL_RECORD.md#reading-guide)

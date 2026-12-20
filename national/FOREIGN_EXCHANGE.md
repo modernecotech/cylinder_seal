@@ -8,9 +8,9 @@ For the [no-new-sales stress test](FX_CONTINUITY.md), follow the separate monthl
 
 ## Follow the Shared prosperity case
 
-The [front page](../README.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.
+The [front page](../NATIONAL_RECORD.md#annual-fx-cash-flow) reconciles every year from 2027 to 2050. The [monthly FX ledger](../docs/data/iraq-fx-monthly.csv) uses millions of 2024 US dollars for monetary amounts. Join its year and month to the [domestic ledger](../docs/data/iraq-domestic-monthly.csv) in millions of IQD. The [annual account](../docs/data/iraq-domestic-and-fx.csv) distinguishes annual flows in billions of dollars from closing balances and the minimum monthly FX balance.
 
-Shared prosperity borrows $39.91bn, pays $8.73bn of interest and clears the last principal in December 2040. The [loan schedule](../README.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $23.06bn and −$16.57bn respectively. Only the actual monthly payment is due that month.
+Shared prosperity borrows $39.91bn, pays $8.73bn of interest and clears the last principal in December 2040. The [loan schedule](../NATIONAL_RECORD.md#loan-repayments-and-cash-after-debt) distinguishes available cash from cash less principal. At year-end 2031 these stand at $23.06bn and −$16.57bn respectively. Only the actual monthly payment is due that month.
 
 The [financing data](../docs/data/iraq-credit.csv) contain two groups. The last seven rows use Shared prosperity with domestic suppliers. They vary the credit terms or oil price with procurement held constant. The other rows reproduce the earlier imported equipment comparison below. Run `python3 -B scripts/render_readme.py --check` to reconcile the ledgers and verify the generated tables, figures and CSVs against new simulations.
 

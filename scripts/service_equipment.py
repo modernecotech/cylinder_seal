@@ -297,7 +297,7 @@ def publication(cases, runs):
         ],
     )
     data = ROOT / "docs/data"
-    front = ROOT / "README.md"
+    front = ROOT / "NATIONAL_RECORD.md"
     doc = ROOT / "docs/iraq-service-equipment.md"
     return {
         front: replace_tables(front.read_text(), dict(equipment=comparison)),

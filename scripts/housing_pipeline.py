@@ -224,7 +224,7 @@ def publish(results):
 The everyday-life figures below retain the earlier baseline for comparison. They give no credit for additional opening projects."""
     guide = f"""# How many homes can Iraq bring into use?
 
-[National plan](../README.md) · [All {len(rows)} comparisons](../docs/data/iraq-housing-pipeline.csv) · [Annual spending and handovers](../docs/data/iraq-housing-pipeline-annual.csv) · [Inputs and sources](iraq/life/data/housing_pipeline.json)
+[National plan](../NATIONAL_RECORD.md) · [All {len(rows)} comparisons](../docs/data/iraq-housing-pipeline.csv) · [Annual spending and handovers](../docs/data/iraq-housing-pipeline-annual.csv) · [Inputs and sources](iraq/life/data/housing_pipeline.json)
 
 **Start with two million houses and apartments across Iraq, completed or under construction.** This is a proposed national starting inventory for testing. The cases extend to three million. The evidence below does not establish the precise count, its dates, or the share already included in the opening housing estimate.
 
@@ -299,7 +299,7 @@ The [opening ledger](iraq/life/housing_pipeline.py) subtracts counted and availa
 The [audit](iraq/audit.py) checks stock, delivery dates, financing and outstanding units. The case download covers all paths and the annual file covers the {len(years)//24} distinct table cases. Monetary `_bn` fields use billion 2024 USD equivalents unless marked IQD. Lease issue and reuse fields are nominal IQD. Run `python3 -B scripts/housing_pipeline.py --check` to reproduce the publication or omit `--check` to refresh it.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"housing-pipeline": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"housing-pipeline": brief}),
         "national/HOUSING_PIPELINE.md": guide,
         "docs/data/iraq-housing-pipeline.csv": table(rows),
         "docs/data/iraq-housing-pipeline-annual.csv": table(years),

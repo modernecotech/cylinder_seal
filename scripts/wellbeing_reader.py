@@ -1,4 +1,4 @@
-"""Build the offline budget comparison and its front-page table from verified CSVs."""
+"""Build the offline budget comparison and its table in the national record from verified CSVs."""
 
 import argparse
 import csv
@@ -49,7 +49,7 @@ def outputs():
     data = json.dumps(dict(rows=rows, terms=terms, years=years, failures=failures),
                       allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     template = (ROOT / "scripts/wellbeing.html").read_text()
-    readme = ROOT / "README.md"
+    readme = ROOT / "NATIONAL_RECORD.md"
     return {
         ROOT / "docs/iraq-wellbeing.html": template.replace("__DATA__", data),
         readme: replace_tables(readme.read_text(), {"wellbeing": comparison}),

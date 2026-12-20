@@ -2,7 +2,7 @@
 
 The first procurement decision is whether an Iraqi workshop can make an interchangeable part that a paying customer will accept. Start with pump housings, motor drives, food sorters and the instruments to check them. Use the next order to teach another supplier, improve local maintenance and offer the product to outside buyers.
 
-This page documents the **Shared prosperity comparison**. For the main **Basket first** plan see the [national guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page), [annual invoices](data/iraq-sector-invoices.csv) and [regional proposals](data/iraq-sector-sites.csv). Costs use constant 2024 prices. There are no approved sites, signed customer orders, supplier quotations or loan commitments behind these allocations. The [national accounts](../README.md#annual-fx-cash-flow) determine how much spending is available. The workshops, first customers, imported components and tests below are proposals for using it. They add no sales or growth to the simulation.
+This page documents the **Shared prosperity comparison**. For the main **Basket first** plan see the [national guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page), [annual invoices](data/iraq-sector-invoices.csv) and [regional proposals](data/iraq-sector-sites.csv). Costs use constant 2024 prices. There are no approved sites, signed customer orders, supplier quotations or loan commitments behind these allocations. The [national accounts](../NATIONAL_RECORD.md#annual-fx-cash-flow) determine how much spending is available. The workshops, first customers, imported components and tests below are proposals for using it. They add no sales or growth to the simulation.
 
 [Annual budgets](#annual-budgets) · [Calendar](#yearly-delivery-calendar) · [First ten tenders](#first-ten-tenders) · [Factory orders](#factory-orders) · [Other activities](#services-and-other-economic-activities) · [Machinery](#which-imports-remain) · [Sources](#evidence-and-estimates)
 
@@ -112,7 +112,7 @@ The launch requests $62bn, $56bn, $50bn, $44bn and $38bn from 2027 through 2031.
 
 ### Financing
 
-The national account pays $205.42bn for foreign launch equipment, including $39.91bn drawn during 2029–31. Interest is 4% a year on outstanding balances. Principal payments run from 2031 through 2040. [Follow every draw and payment](../README.md#loan-repayments-and-cash-after-debt). No dedicated project-level repayment stream has been verified. In particular, cash falls below the outstanding equipment principal from 2031 through 2033.
+The national account pays $205.42bn for foreign launch equipment, including $39.91bn drawn during 2029–31. Interest is 4% a year on outstanding balances. Principal payments run from 2031 through 2040. [Follow every draw and payment](../NATIONAL_RECORD.md#loan-repayments-and-cash-after-debt). No dedicated project-level repayment stream has been verified. In particular, cash falls below the outstanding equipment principal from 2031 through 2033.
 
 Each annual row in the budget CSV reconciles opening FX plus net export receipts, less programme FX funded from existing cash, remaining consumer and operating imports, interest and principal, to closing FX. Programme FX paid directly by loans has already been removed from the existing cash requirement. Foreign costs of exporting have already been deducted from net receipts.
 
@@ -152,4 +152,4 @@ All figures here are **billions of US dollars at 2024 prices**. For ordinary mac
 
 From the root run `python3 -B scripts/industrial_plan.py` and open `national/output/industrial-plan.html` offline. Run `python3 -B scripts/industrial_plan.py --check` to verify the published schedules. Change the [launch mix](../national/iraq/planning/launch.csv), [regional proposals](../national/iraq/planning/projects.csv) or [delivery calendar](../national/iraq/planning/calendar.csv) to test another allocation within the same national budgets. Annual request columns in the launch file use billions of dollars. Pilot amounts use millions. Changing construction scale, timing or loan terms requires a new simulation and reconciliation.
 
-[Back to the national comparison](../README.md)
+[Back to the national comparison](../NATIONAL_RECORD.md)

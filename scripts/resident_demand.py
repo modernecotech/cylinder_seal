@@ -11,7 +11,7 @@ from iraq.life import shared_terms, replay
 
 TERMS = ROOT / "national/iraq/life/resident_demand.json"
 CSV = ROOT / "docs/data/iraq-resident-demand.csv"
-README = ROOT / "README.md"
+README = ROOT / "NATIONAL_RECORD.md"
 
 
 def scenarios():

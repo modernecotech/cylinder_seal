@@ -61,7 +61,7 @@ Paid time is annual paid full-time equivalents multiplied by 1,600, divided by t
 
 ## Reproduce
 
-From the repository root with Python 3.13, run the following commands. Omit both `--check` flags to regenerate the data, offline reader and README comparison. The search uses four workers by default. Use the reader’s **Save inputs** button to replay any completed case individually.
+From the repository root with Python 3.13, run the following commands. Omit both `--check` flags to regenerate the data, offline reader and national record comparison. The search uses four workers by default. Use the reader’s **Save inputs** button to replay any completed case individually.
 
 ```sh
 python3 -B scripts/wellbeing.py --check

@@ -324,7 +324,7 @@ Run `python3 -B scripts/fx_continuity.py --check` at the repository root. Omit `
 The monthly download contains the unchanged case, previous orders with shared facilities and housing priority, and the central and disrupted versions of both the annual review and fixed schedule with the same priorities. Amounts ending in `_m` are millions of constant 2024 USD, except residents in millions of people. The target, cash set aside before expansion, and opening and closing FX are stocks. Other receipts and other financing are net entries. Protected, household, service and capital figures describe overlapping parts of the import account. Use total imports once. Basic issuance and household use refer to domestic provision. The unpaid basic amount tests the invoice alone. The full coverage test also checks household statements and goods after a completed run.
 """
     return {
-        "README.md": replace_tables((ROOT / "README.md").read_text(), {"fx-continuity": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT / "NATIONAL_RECORD.md").read_text(), {"fx-continuity": brief}),
         "national/FX_CONTINUITY.md": guide,
         "docs/data/iraq-fx-continuity-cases.csv": table(cases),
         "docs/data/iraq-fx-continuity-months.csv": table(monthly),

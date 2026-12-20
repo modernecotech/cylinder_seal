@@ -266,7 +266,7 @@ In the shared-terminal scenario, six services add **${total('delta_all_net_expor
 
 **Make a working product available at the next stop.** A customer sends pump components from India through Umm Qasr towards Türkiye and Europe. The freight operator offers a through booking. An Iraqi workshop offers to assemble the pump, run acceptance tests and include the results with the shipping documents. The customer can take either offer independently.
 
-[National comparison](../README.md) · [Freight corridors](CROSSROADS.md) · [Domestic supplier costs](LOCAL_VALUE.md) · [Service bids](iraq/life/data/transit_work.csv) · [Cases](../docs/data/iraq-transit-work-cases.csv) · [Annual accounts](../docs/data/iraq-transit-work-annual.csv) · [Load and workshop accounts](../docs/data/iraq-transit-work-orders.csv)
+[National comparison](../NATIONAL_RECORD.md) · [Freight corridors](CROSSROADS.md) · [Domestic supplier costs](LOCAL_VALUE.md) · [Service bids](iraq/life/data/transit_work.csv) · [Cases](../docs/data/iraq-transit-work-cases.csv) · [Annual accounts](../docs/data/iraq-transit-work-annual.csv) · [Load and workshop accounts](../docs/data/iraq-transit-work-orders.csv)
 
 **What the experiment found.** Accepting new customers and sizing workshop equipment from paid traffic beats buying for projected traffic in the shared-terminal case. Together the six services add ${total('delta_all_net_export_fx_bn'):,.1f}m to Iraq's net export earnings and ${total('delta_household_bn'):,.1f}m to household purchases over 2027–2050. Annual purchases rise by only **${resident:.2f} per resident in 2050**. These bids, volumes, service windows and renewals are assumptions. No customer contract or operating site has been verified.
 
@@ -344,10 +344,10 @@ The price tests change only the base processing fee. Removing overlap keeps the 
 
 The [national engine](iraq/life/transit_work.py) attaches at most one operation to each eligible load in its route book. The share of non-renewing prospects buying the service equals the fractional cost saving against the alternative when positive. Prior paid work can renew only on returning loads that still compete. The engine matches both groups to freight collections, installed capacity, trained specialists, site connections, factory access, input permission, labour and export collections. Booked sales costs can survive a cancelled shipment. The eight percentage points of additional trade inputs follow the existing export convention. Domestic suppliers can replace part of that invoice.
 
-All cases use [the same public contract schedule](LOCAL_VALUE.md) and whole-country population. The [generator](../scripts/transit_work.py) first replays the direct domestic offer to recover the monthly schedule. It then runs {len(data)} national paths covering {len(data)*288:,} monthly settlements. Run `python3 -B scripts/transit_work.py --check` to verify these results. Omit `--check` to publish the guide, chart, README and CSVs. The detailed job file covers the early and shared-terminal booked cases, with the shared queue and projected-volume comparisons. The annual and case files cover every run.
+All cases use [the same public contract schedule](LOCAL_VALUE.md) and whole-country population. The [generator](../scripts/transit_work.py) first replays the direct domestic offer to recover the monthly schedule. It then runs {len(data)} national paths covering {len(data)*288:,} monthly settlements. Run `python3 -B scripts/transit_work.py --check` to verify these results. Omit `--check` to publish the guide, chart, national record and CSVs. The detailed job file covers the early and shared-terminal booked cases, with the shared queue and projected-volume comparisons. The annual and case files cover every run.
 """
     return {
-        "README.md": replace_tables((ROOT/"README.md").read_text(), {"transit-work": brief}),
+        "NATIONAL_RECORD.md": replace_tables((ROOT/"NATIONAL_RECORD.md").read_text(), {"transit-work": brief}),
         "national/TRANSIT_WORK.md": guide,
         "docs/diagrams/iraq-transit-work.svg": chart(years),
         "docs/data/iraq-transit-work-cases.csv": table([s for s, _, _ in data.values()]),

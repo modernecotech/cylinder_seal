@@ -175,7 +175,7 @@ def main():
     comparison = grid(columns, [[r["scenario"], value(r["hdi_conditional"], 3), value(r["purchases_usd"], 0),
                                  value(r["paid_fte_m"]), value(r["care_pct"], 1), value(r["gdp_bn"], 0),
                                  value(r["exports_bn"], 0)] for r in summary if r["scenario"] in choices])
-    readme = ROOT / "README.md"
+    readme = ROOT / "NATIONAL_RECORD.md"
     review = ROOT / "docs/iraq-human-development.md"
     outputs = {
         review: replace_tables(review.read_text(), {"annual-technology": budgets(paths[ACTIVE])}),

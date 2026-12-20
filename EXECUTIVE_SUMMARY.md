@@ -1,6 +1,6 @@
 # Cylinder Seal executive summary
 
-[Compare the national scenarios](README.md#which-national-scenario-am-i-reading) · [Open the timeline](docs/iraq-worker-transition.html) · [Read the evidence limits](STATUS.md)
+[Compare the national scenarios](NATIONAL_RECORD.md#which-national-scenario-am-i-reading) · [Open the timeline](docs/iraq-worker-transition.html) · [Read the evidence limits](STATUS.md)
 
 Cylinder Seal asks how Iraq could make paid work a choice while raising productivity. The national simulation follows domestic orders, production, wages, public services and foreign payments from 2027 through 2050. The proposed universal entitlement covers residents from the outset, including people without paid jobs. A variable dividend shares net producer returns separately.
 

@@ -8,7 +8,7 @@ The model follows all residents for 288 months in the [staged AI and robotics ha
 
 ![Precision-tool orders and the part produced using earlier domestic machinery](../docs/images/iraq-machine-tools.svg)
 
-[Test the machinery assumption against paid trials](FIELDWORK.md#paid-trials-before-production-expands). The [matched comparison](../README.md#what-would-need-to-be-demonstrated) includes the opening and closing national payroll and the effect of absent production records on residents’ dividends.
+[Test the machinery assumption against paid trials](FIELDWORK.md#paid-trials-before-production-expands). The [matched comparison](../NATIONAL_RECORD.md#what-would-need-to-be-demonstrated) includes the opening and closing national payroll and the effect of absent production records on residents’ dividends.
 
 ## What residents gain
 

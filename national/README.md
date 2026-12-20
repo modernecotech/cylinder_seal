@@ -1,12 +1,14 @@
 # What makes life better in Iraq?
 
+[Current public guide](../GUIDE.md) · [Run the live planner](https://modernecotech.github.io/cylinder_seal/) · [National study comparisons](../NATIONAL_RECORD.md)
+
 Start with [household access, security and choice](EVERYDAY.md). Test quality, time residents control and the option to decline paid work or purchases. A fall in paid hours can reflect a lost job. Leave leisure and satisfaction unknown without direct observations. Assess funding against the [documented national path](GATEWAY.md#what-can-iraq-finance) alongside the full ambition.
 
 **Use the whole country for every national result.** Begin with the complete population, paid hours and realised national flows for each period. Reconcile regional totals to Iraq. Where registers are missing, state what aggregate records can establish and leave unobserved individual outcomes unknown. Do not project a selection of households or jobs onto the country.
 
 **Reconsider the work itself at every revision.** Describe the outcome a resident wants. Test whether a journey, purchase or task can disappear, whether existing equipment can serve a second purpose and whether an entirely new service could do better. Compare each change against the same national starting point, then test combinations and disruptions. For every limit, identify its physical, contractual or financial cause. Vary inherited policy assumptions, report what would release a bottleneck and cost that response. Keep failed alternatives visible. [See the household, service and tourism comparisons](EVERYDAY.md).
 
-The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands) connect documented procurement, customer receipts and measured productivity to the [national comparison](../README.md#what-would-need-to-be-demonstrated). Use the private review command for de-identified records. Published readers contain no submitted trials.
+The [paid trial requirements](FIELDWORK.md#paid-trials-before-production-expands) connect documented procurement, customer receipts and measured productivity to the [national comparison](../NATIONAL_RECORD.md#what-would-need-to-be-demonstrated). Use the private review command for de-identified records. Published readers contain no submitted trials.
 
 [Open Iraq](GATEWAY.md) connects surveyed industries, material throughput, additional infrastructure, paid qualifications and home production of AI and robots to national trade and provision. Compare the recovery and disrupted oil paths separately from the earlier national cases.
 
@@ -22,7 +24,7 @@ The [browser planner](https://modernecotech.github.io/cylinder_seal/) calculates
 
 ## Choose the calculation
 
-The [front-page comparison](../README.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.
+The [national comparison](../NATIONAL_RECORD.md#which-national-scenario-am-i-reading) uses constant 2024 prices. Read the [baseline and scale audit](../docs/iraq-calibration.md) before interpreting the results. The model assumes customers, programme costs and production schedules. A paid order alone cannot establish physical access.
 
 | Calculation | What it answers | Run from the repository root |
 | --- | --- | --- |
@@ -92,7 +94,7 @@ Choose **Physical provision** to test new housing, peak water and electricity ne
 
 Select **Basket first** or **First claim on Iraqi production** and set the year to 2027. Check months short, unfilled wallet orders, invoice payroll and the foreign equipment account against Plan 054. The [transition comparison](../docs/transition-income.md) tests earlier access to essentials alongside investment, take-up of private shifts and foreign borrowing.
 
-The [national sector guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page) follows Basket First from household orders through procurement and export receipts. Edit the [page template](iraq/planning/sectors.md.in) or [market proposals](iraq/planning/markets.csv), then run `python3 -B scripts/sector_guide.py` from the repository root. Run it with `--check` to verify the README tables, financing chart and annual invoice and export registers against a fresh settlement.
+The [national sector guide](../SECTOR_GUIDE.md#iraqs-economy-on-one-page) follows Basket First from household orders through procurement and export receipts. Edit the [page template](iraq/planning/sectors.md.in) or [market proposals](iraq/planning/markets.csv), then run `python3 -B scripts/sector_guide.py` from the repository root. Run it with `--check` to verify the national record tables, financing chart and annual invoice and export registers against a fresh settlement.
 
 Open the [scenario reader](../docs/iraq-scenarios.html) locally and move the investment year slider. For each feedback scenario, it shows the shortfall the model saw, the cost and potential benefit of expanding capacity, the extra work paid for and the new shortfall. Rebuild it with `python3 -B scripts/review_stresses.py`. The [method](SETTLEMENT.md#how-the-plan-responds-to-shortages) explains the inputs and limitations.
 
@@ -102,7 +104,7 @@ Open the [scenario reader](../docs/iraq-scenarios.html) locally and move the inv
 
 ## Iraqi AI, robotics and human development
 
-Compare **Same plan with slower automation** and **Family income from additional Iraqi deliveries**. Select 2028 and compare **Full equipment tenders from year one** with the eight-year rollout to isolate timing. Inspect service delivery and local operating rights through 2050. The [policy review](../docs/iraq-human-development.md) separates actual orders, simulated service delivery and assumed changes in human outcomes. The [inputs](iraq/life/data/development.json) include the UNDP observation, targets and local procurement terms. Run `python3 -B scripts/human_development.py --check` from the repository root to verify 36 comparisons, annual accounts, the task register, the figure and the front-page table.
+Compare **Same plan with slower automation** and **Family income from additional Iraqi deliveries**. Select 2028 and compare **Full equipment tenders from year one** with the eight-year rollout to isolate timing. Inspect service delivery and local operating rights through 2050. The [policy review](../docs/iraq-human-development.md) separates actual orders, simulated service delivery and assumed changes in human outcomes. The [inputs](iraq/life/data/development.json) include the UNDP observation, targets and local procurement terms. Run `python3 -B scripts/human_development.py --check` from the repository root to verify 36 comparisons, annual accounts, the task register, the figure and the table in the national record.
 
 From `national/`, run the earlier technology policy directly in Python.
 
@@ -143,7 +145,7 @@ Open **Shared prosperity** in the annual reader to change the comparison and sel
 
 ## Compare domestic consumption with foreign cash
 
-Choose **Imports & credit** in the reader. Select Shared prosperity to follow the [full FX cash flow](../README.md#annual-fx-cash-flow) and [repayment schedule](../README.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.
+Choose **Imports & credit** in the reader. Select Shared prosperity to follow the [full FX cash flow](../NATIONAL_RECORD.md#annual-fx-cash-flow) and [repayment schedule](../NATIONAL_RECORD.md#loan-repayments-and-cash-after-debt). Select **Test bridge credit** for the earlier imported equipment case. Compare local purchases, earnings after export costs, the timing of machinery imports and repayments. The [construction comparison](FOREIGN_EXCHANGE.md) explains the loan terms and stress cases. Run `python3 -B national --economy --terms national/iraq/life/hybrid.json --out national/output/credit-run` to export separate monthly IQD and foreign cash statements.
 
 Use **What can Iraqi suppliers make?** to compare [domestic machinery production](SOURCING.md) with buying the finished equipment abroad. Select a year and a population path to see how much still goes to raw materials, specialist parts and foreign selling costs. Each pair has the same automation planning rule and loan terms.
 

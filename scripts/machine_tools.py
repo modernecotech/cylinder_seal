@@ -341,7 +341,7 @@ def main():
         "docs/images/iraq-machine-tools.svg": chart(years),
     }
     for name, sections in (
-        ("README.md", {"machine-tools": compare(featured)}),
+        ("NATIONAL_RECORD.md", {"machine-tools": compare(featured)}),
         (
             "national/MACHINE_TOOLS.md",
             {

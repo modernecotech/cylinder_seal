@@ -322,7 +322,7 @@ def main():
         )
     ]
     for name, sections in (
-        ("README.md", {"technology-paths": comparison(featured)}),
+        ("NATIONAL_RECORD.md", {"technology-paths": comparison(featured)}),
         (
             "national/TECHNOLOGY.md",
             {"technology-paths": comparison(outcomes), "technology-budgets": budgets(annual)},
