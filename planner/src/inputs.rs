@@ -18,6 +18,8 @@ pub enum WalletChoice {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub struct Economy {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub response: Option<crate::decisions::Rules>,
     pub portfolio: crate::portfolio::Portfolio,
     pub world: crate::benchmarks::Policy,
     /// None reproduces the original machinery-dependent distribution rule.
@@ -184,6 +186,7 @@ pub struct Economy {
 impl Default for Economy {
     fn default() -> Self {
         Self {
+            response: None,
             industry: Default::default(),
             portfolio: Default::default(),
             world: Default::default(),
@@ -1259,6 +1262,7 @@ impl Inputs {
         let materials = crate::materials::Atlas::read(root, &sites, &lines, &design)?;
         let mut basket = crate::residents::Basket::read(&design, load(root, "essentials")?)?;
         basket.apply_preferences(e)?;
+        basket.apply_standards(e)?;
         Ok(Self {
             markets: crate::markets::Catalogue::read(root, &lines)?,
             input_orders: crate::input_orders::Book::new(&materials, &e.input_plants)?,

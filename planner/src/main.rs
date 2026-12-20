@@ -6,6 +6,7 @@ mod claims;
 mod construction;
 mod credentials;
 mod data;
+mod decisions;
 mod desktop;
 mod economy;
 mod engine;
@@ -77,6 +78,14 @@ enum Action {
         name: String,
         #[arg(long, default_value_t = 3)]
         depth: usize,
+    },
+    /// Test national responses to shortages and compare complete economic accounts.
+    Decide {
+        output: PathBuf,
+        #[arg(long, default_value_t = engine::REFERENCE)]
+        id: u32,
+        #[arg(long)]
+        study: Option<PathBuf>,
     },
     /// Match economic shocks across all 32 production configurations.
     Stress { output: PathBuf },
@@ -176,6 +185,23 @@ fn main() -> Result<()> {
                     println!(
                         "Verified 32 national paths, 9,216 months, 768 years and 18 reporting areas"
                     )
+                }
+                Action::Decide { output, id, study } => {
+                    let spec = if let Some(input) = study {
+                        serde_json::from_slice(&fs::read(input)?)?
+                    } else {
+                        decisions::Study {
+                            register: decisions::Register {
+                                rules: country.grid.economy.response.clone().unwrap_or_default(),
+                                ..Default::default()
+                            },
+                            ..Default::default()
+                        }
+                    };
+                    let report = decisions::run(&country.root, &country.grid, id, &spec)?;
+                    use std::io::Write;
+                    fs::File::create_new(&output)?.write_all(&serde_json::to_vec(&report)?)?;
+                    println!("16 policies, 4,608 national months · {}", output.display());
                 }
                 Action::Stress { output } => stress::run(country, &output)?,
                 Action::Search { output } => {

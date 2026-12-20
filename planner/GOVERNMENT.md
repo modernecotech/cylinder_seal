@@ -4,6 +4,8 @@
 
 **[Open the first five years](https://modernecotech.github.io/cylinder_seal/opening/)** · [Prepare a budget submission](opening/README.md) · [Download the monthly funding test](opening/liquidity.csv) · [Compare ten national cases](opening/cases.csv)
 
+[Compare sixteen national responses](DECISIONS.md) under seven conditions. See how the plan changes when government protects inputs, reprioritises unpaid work or puts household orders first. Compare the results with a dated local register before considering commitments.
+
 **The first decision is whether families can get essentials while the country builds.** In the ambitious scenario the 2027 basic order passes every month. The wider test fails every month. The year ends about 1,603,511 adequate homes short. Eight public service lines fall short, and electricity demand exceeds supply by 45,282 GWh across the year. The model protects essential power loads in that year. A household still needs a usable home, reliable services and a way to report a failure.
 
 This is a proposed programme. The responsibilities below are recommendations. No appropriation, project award, loan commitment or currency launch follows from a simulation. Iraq’s [National Development Plan 2024–2028, chapter 9](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=171) gives a starting point for assigning indicators, collecting evidence and correcting deviations.

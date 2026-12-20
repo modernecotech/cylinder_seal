@@ -17,6 +17,8 @@ pub mod construction;
 #[path = "../../src/credentials.rs"]
 pub mod credentials;
 mod data;
+#[path = "../../src/decisions.rs"]
+pub mod decisions;
 #[path = "../../src/economy.rs"]
 pub mod economy;
 #[path = "../../src/engine.rs"]
@@ -184,6 +186,10 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
             .context("open the national catalogue first")?;
         let c = &mut s.country;
         match action {
+            11 => {
+                let study:decisions::Study=serde_json::from_slice(&input)?;
+                decisions::run(root,&c.grid,arg,&study)
+            }
             2 => {
                 let (score, b) = c.replay(arg)?;
                 let report=progress::report(&b,&c.grid.economy)?;

@@ -189,6 +189,8 @@ struct Unit {
     cost: f64,
     fx: f64,
     quantity: f64,
+    requested: f64,
+    reported: bool,
     ordered: f64,
     extra_units: f64,
     extra_cost: f64,
@@ -445,6 +447,10 @@ impl Catalogue {
         let child = Self::child_share(r.year, r.opening_child_share);
         let factor = r.residents_m * (1. - child) / 12.;
         let needs = self.care_hours(child);
+        let measured = e
+            .response
+            .as_ref()
+            .and_then(|rules| rules.care_orders.get(&r.year));
         let mut counts = [0.; 3];
         let group = |a: &Activity| match a.family.as_str() {
             "care" => 0,
@@ -511,7 +517,10 @@ impl Catalogue {
                 let fx = equipment + materials;
                 let cost = paid * 4. + upkeep + lease + kwh * 0.10 + a.water_l * 0.001 + materials;
                 let quantity = if group(a) == 0 {
-                    needs * p.care * 52. * factor / counts[0] / (a.paid_h + a.volunteer_h)
+                    measured.and_then(|items| items.get(&a.id)).map_or_else(
+                        || needs * p.care * 52. * factor / counts[0] / (a.paid_h + a.volunteer_h),
+                        |order| order.units / 12e6,
+                    )
                 } else {
                     0.
                 };
@@ -537,6 +546,8 @@ impl Catalogue {
                     kwh,
                     cost,
                     fx,
+                    requested: quantity,
+                    reported: measured.is_some_and(|records| records.contains_key(&a.id)),
                     quantity,
                     ..Default::default()
                 });
@@ -597,6 +608,17 @@ impl Catalogue {
             let c = &mut out.care;
             c.adults_m = factor * 12.;
             c.need = needs * 52. * factor;
+            // Replace just the reported activity's share, once, in the overall
+            // service-hours requirement and its supplementary staffing bid.
+            if let Some(records) = measured {
+                for (a, u) in self.lines.iter().zip(&out.items) {
+                    if records.contains_key(&a.id) {
+                        c.need += u.requested * (a.paid_h + a.volunteer_h)
+                            - needs * 52. * factor / counts[0];
+                    }
+                }
+                c.need = c.need.max(0.);
+            }
             out.allocation_gwh = p.energy * factor * r.power;
             c.peak = out.allocation_gwh;
             c.water = p.water * factor * r.water;
@@ -626,7 +648,21 @@ impl Catalogue {
                 .filter(|(a, _)| a.family == "care")
             {
                 let h = a.paid_h + a.volunteer_h;
-                let n = c.gap / counts[0] / h;
+                let n = if let Some(records) = measured {
+                    let need = if records.contains_key(&a.id) {
+                        u.requested * h
+                    } else {
+                        needs * 52. * factor / counts[0]
+                    };
+                    let remaining = (c.need - c.base).max(0.);
+                    if remaining > 0. {
+                        c.gap * (need / h - u.quantity).max(0.) / remaining
+                    } else {
+                        0.
+                    }
+                } else {
+                    c.gap / counts[0] / h
+                };
                 let (job, eligible) = specialist(a);
                 let rate = if eligible { r.specialist[job] } else { 0. };
                 let machine =
@@ -653,6 +689,12 @@ impl Catalogue {
         }
         out
     }
+    pub fn care_unit(&self, id: &str) -> Option<&str> {
+        self.lines
+            .iter()
+            .find(|a| a.id == id && a.family == "care")
+            .map(|a| a.unit.as_str())
+    }
     pub fn index(&self, id: &str) -> Option<usize> {
         self.lines.iter().position(|a| a.id == id)
     }
@@ -668,6 +710,15 @@ impl Catalogue {
         };
         (u.quantity * paid.months + u.extra_units * paid.extra) * quality * 1e6
     }
+    fn annual_order(u: &Unit, paid: &Delivered) -> f64 {
+        // A reported order already includes the units that a supplementary
+        // staffing bid may fulfil. Do not post a second request for them.
+        if u.reported {
+            u.requested * 12.
+        } else {
+            u.ordered * 12. + u.extra_units * paid.requests
+        }
+    }
     /// Compare fulfilled care with ordered visits in original contact hours.
     /// The demographic need is checked separately, even if fewer visits were ordered.
     pub fn care_delivery(&self, offer: &Offer, paid: &Delivered) -> f64 {
@@ -681,7 +732,7 @@ impl Catalogue {
         {
             let u = &offer.items[i];
             let h = a.paid_h + a.volunteer_h;
-            due += (u.ordered * 12. + u.extra_units * paid.requests) * h;
+            due += Self::annual_order(u, paid) * h;
             received += self.quantity(i, offer, paid) * h / 1e6;
         }
         if due > 0. { fill(received, due) } else { 0. }
@@ -717,7 +768,7 @@ impl Catalogue {
                 method,
                 standard_lease_usd: u.standard,
                 lease_and_coordination_usd: u.lease + u.coordination,
-                ordered: (u.ordered * 12. + u.extra_units * paid.requests) * 1e6,
+                ordered: Self::annual_order(u, paid) * 1e6,
                 delivered: self.quantity(i, offer, paid),
                 paid_h: (n * u.paid + extra * u.extra_staff) * 1e6,
                 voluntary_h: n * u.voluntary * 1e6,

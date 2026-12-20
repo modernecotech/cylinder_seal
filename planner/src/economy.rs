@@ -166,6 +166,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     let mut demand_history = crate::settlement::Demand::default();
     let mut gdp = open.gdp;
     let mut unmet_work = 0.;
+    let mut unpaid_sites: f64 = 0.;
+    let rules = e.response.as_ref();
 
     let mut surplus: f64 = 0.;
     let mut dividend = 0.;
@@ -908,7 +910,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let order_fx =
                 (fx - equipment.foreign_bn - (prior_bills - sales).max(0.) * (11 - month) as f64)
                     .max(0.);
-            let emergency = (protected - fx).max(0.) * e.essential_shortfall_financed;
+            let window = rules.and_then(|r| r.credit_for(year, month as u32 + 1));
+            let emergency = ((protected - fx).max(0.) * e.essential_shortfall_financed)
+                .min(window.map_or(f64::INFINITY, |c| c.1));
             fx += emergency;
             let paid_basic = protected.min(fx.max(0.));
             let fraction = fill(paid_basic, protected);
@@ -1097,7 +1101,15 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let fallback = (local_demand - wallet).max(0.) * e.import_fallback;
             let wallet_imports = ordinary_need + fallback;
             let household_inputs = (wallet * input_cost + wallet_imports) / 12.;
-            let available = (fx - household_inputs).max(0.);
+            // A rolling reserve for the next settlement uses today's protected bill.
+            // Keep the balance in FX. The next month may spend it, and neither
+            // a draw nor a second household order is posted for the reserve.
+            let reserved_fx = if rules.is_some_and(|r| r.protect_inputs) && i + 1 < YEARS * 12 {
+                protected.min((fx - wallet * input_cost / 12. - equipment.foreign_bn).max(0.))
+            } else {
+                0.
+            };
+            let available = (fx - household_inputs - reserved_fx).max(0.);
 
             // Only settled receipts finance the bid. Working credit and
             // loans must subsequently be excluded from owner returns.
@@ -1124,7 +1136,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let local_inputs = wallet * input_cost / 12.;
             let local_payment = fx.max(0.).min(local_inputs);
             let delivered = fill(local_payment, local_inputs);
-            let projected_wallet = (wallet_imports / 12.).min((fx - local_payment).max(0.));
+            let projected_wallet =
+                (wallet_imports / 12.).min((fx - local_payment - reserved_fx).max(0.));
             let replacements = crate::input_orders::Tender {
                 year,
                 month: month as u32 + 1,
@@ -1176,7 +1189,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     + project_operations
                     + task_fx)
                     * e.industry.cover_months,
-                unused: if arrears > 1e-9 { 0. } else { unused },
+                unused: if arrears > 1e-9 {
+                    0.
+                } else {
+                    unused.min(window.map_or(f64::INFINITY, |c| c.0))
+                },
             }
             .buy(
                 requested * cost_index,
@@ -1225,7 +1242,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             y.automated_bn += processed;
             y.food_rebate_bn += rebate;
             y.food_cost_gain_bn += gain;
-            let foreign_wallet = (wallet_imports / 12.).min(fx.max(0.));
+            let foreign_wallet = (wallet_imports / 12.).min((fx - reserved_fx).max(0.));
             fx -= foreign_wallet;
             let (equipment_fx, equipment_gap) = equipment.settle(paid_local, foreign_wallet);
             paid_wallet += paid_local + foreign_wallet;
@@ -1277,7 +1294,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let extra = (revised - wanted)
                 .max(0.)
                 .min(flexible_cash.max(0.))
-                .min(fx.max(0.) / kit)
+                .min((fx - reserved_fx).max(0.) / kit)
                 .min(idle / (1. - kit));
             let extra_kit = extra * kit;
             let local_extra = extra - extra_kit;
@@ -1316,7 +1333,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 + purchase.imported
                 + foreign_wallet;
             let protected_fx = bills_due * 6. + bridge.debt;
-            let fx_room = (fx - extra_kit).max(0.);
+            let fx_room = (fx - extra_kit - reserved_fx).max(0.);
             let permitted = draw == 0.
                 && service_fx_gap < 1e-10
                 && wallet_imports / 12. - foreign_wallet - substituted < 1e-10
@@ -1431,7 +1448,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             .min((qualified_tools - made.total()).max(0.) / kit)
             .min((spare - made.total() * domestic_share).max(0.) / (1. - parts_share))
             .min(if parts_share > 0. {
-                (fx + made.total() * domestic_share).max(0.) / parts_share
+                (fx - reserved_fx + made.total() * domestic_share).max(0.) / parts_share
             } else {
                 f64::INFINITY
             });
@@ -1514,7 +1531,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             };
             let eligible = optional.iter().sum::<f64>() / 12.;
             let extra_issue = idle.min(eligible).min(if input_cost > 0. {
-                fx.max(0.) / input_cost
+                (fx - reserved_fx).max(0.) / input_cost
             } else {
                 f64::INFINITY
             });
@@ -1548,6 +1565,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     - family_inputs
                     - gross_equipment;
             let market_cash = opening_producer
+                .min(if reserved_fx > 0. {
+                    (fx - reserved_fx).max(0.)
+                } else {
+                    f64::INFINITY
+                })
                 .min(opening_producer + settled_margin - merchant)
                 // Overseas work is quoted before machinery and input
                 // savings can be released. Household substitution has cleared.
@@ -1759,9 +1781,9 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     let local = orders.local[j] * fraction / 12.;
                     let imported = (orders.requested[j] - orders.local[j]) * fraction / 12.;
                     let extra = optional[j] * family_fill / 12.;
+                    let (minimum, unit_price) = d.basket.terms(e, year, j);
                     let units = |value: f64| {
-                        (d.basket.unit_price[j] > 0.)
-                            .then(|| value * 1000. / residents / d.basket.unit_price[j])
+                        (unit_price > 0.).then(|| value * 1000. / residents / unit_price)
                     };
                     ledger.deliveries.push(crate::residents::Delivery {
                         year,
@@ -1780,7 +1802,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                             * fx_fraction
                             * 1000.
                             / 12.,
-                        required_units: (d.basket.minimum[j] > 0.).then_some(d.basket.minimum[j]),
+                        required_units: (minimum > 0.).then_some(minimum),
                         domestic_units: units(local),
                         delivered_units: units(local + imported),
                         price_index: quote,
@@ -2456,7 +2478,18 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             foreign_room = foreign_room
                 .min((y.source_machines_orders_bn - y.source_machines_bn).max(0.) * 1e3);
         }
-        let potential = fill(y.growth_capital_bn * bid_share * 1000., award.total_m)
+        // A rejected staffing order can justify repricing the actual unfunded
+        // machinery bid. Existing installation and prior-station claims stand.
+        let normal_task_bid = y.growth_capital_bn * bid_share * 1000.;
+        let task_bid = if rules.is_some_and(|r| r.rebid_tools) {
+            normal_task_bid
+                + (award.total_m - normal_task_bid)
+                    .max(0.)
+                    .min(y.staffing_gap_bn * 1000.)
+        } else {
+            normal_task_bid
+        };
+        let potential = fill(task_bid, award.total_m)
             .min(fill(foreign_room, award.equipment_m))
             .min(fill(
                 purse.local_m - prior * unit.local_m,
@@ -2543,6 +2576,11 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
         } else {
             e.fulfilled_works_share * 100.
         };
+        // Bring unpaid work back to tender from the flexible civil pool.
+        // This changes priority, never the total budget or the project backlog.
+        if rules.is_some_and(|r| r.rebid_sites) && total > 0. {
+            y.works_share_pct += (100. - y.works_share_pct).min(100. * unpaid_sites / total);
+        }
         q.export_cost = capital.rebid(d, e, &context);
         let allocation = capital.sites.award(
             d,
@@ -2560,6 +2598,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             },
             &mut y,
         );
+        unpaid_sites = (y.network_bid_bn - y.network_paid_bn).max(0.);
         prior_housing_gap = y.housing_gap;
         if y.housing_gap > 1e-6 && december_met {
             y.provision_gaps += 1;

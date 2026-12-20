@@ -41,6 +41,8 @@ Choose **Per resident** or **All Iraq** on the overview. Per-resident exports di
 
 Open the [government roadmap](https://modernecotech.github.io/cylinder_seal/#government) and select 2027. The ambitious plan covers the basic order for 12 months, yet housing, electricity and support services still fall short. Open **First 100 days**, then follow each annual decision from funding to a delivery check. Compare the [national schedules and their sources](planner/GOVERNMENT.md). A completed financial transfer alone cannot tell us who received a service.
 
+Choose **Compare sixteen responses** to see which changes help. For example, when no new customers place orders, the ambitious plan misses the basic order for six months. Giving household orders priority with Iraqi suppliers brings that count to zero. The wider test still fails in 271 of 288 months. Select a year to see which services fall short and [what government could do next](planner/DECISIONS.md).
+
 ## Choose a route
 
 - [Daily life](https://modernecotech.github.io/cylinder_seal/#guide-life-1) follows the order into goods and services. [Changing work](https://modernecotech.github.io/cylinder_seal/#guide-work-1) follows wages, insurance against lost pay and foreign earnings.

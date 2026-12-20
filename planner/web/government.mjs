@@ -203,3 +203,228 @@ function governmentReader(){
     }
     return {draw}
 }
+
+// Decisions live in a worker. Reading a year never recalculates a case. A
+// selected trial is replayed in the main solver only on explicit application.
+function decisionReader(){
+    const risks=[
+        ['selected','Selected conditions','Keep the active plan’s assumptions and compare only the response rules.'],
+        ['oil','Lower oil','Scale the oil volume path by the 2026 to 2025 first-half crude export value ratio. This prolonged stress also changes physical supply.'],
+        ['unfinanced','No bridge credit','Remove both the equipment and emergency credit facilities. Other financing arrangements stay in place.'],
+        ['combined','Lower oil and no bridge','Combine the lower oil volume path with no equipment or emergency credit.'],
+        ['projects','Document new power','Require qualifying projects for new power starts. An empty register tests dependence on unverified capacity.'],
+        ['buyers','No new customer orders','Set the new order factor to zero. Existing and separately modelled receipts can remain.'],
+        ['no_earmark','No automatic machinery allocation','Set the standing automation investment share to zero. Compare starting rules with Automation to see what can be installed in response to unfilled work.']
+    ]
+    const tabs=['Next decisions','Residents','Trade and technology','Public finance','Wellbeing','Local records']
+    const node=(tag,s)=>{const n=document.createElement(tag);n.textContent=s;return n}
+    const text=(id,s)=>{el(id).textContent=s}
+    const empty=()=>({assets:[],outcomes:[],projects:[],funding:[],invoices:[],rules:{standards:[],care_orders:{},releases:null}})
+    const amount=v=>v==null?'Unknown':typeof v!=='number'?String(v):Math.abs(v)<.5&&Math.abs(v)>1e-6?(v<0?'−<1':'<1'):fmt(v)
+    const label=code=>[code&1?'Inputs':'',code&2?'Works':'',code&4?'Automation':'',code&8?'Supplier switch':''].filter(Boolean).join(' + ')||'Starting rules'
+    const pressed=(buttons,i)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+    let original,worker,workerUrl,book,register,code=0,tab=0,risk=0,year,version=0
+    function stop(message=''){
+        worker?.terminate()
+        if(workerUrl)URL.revokeObjectURL(workerUrl)
+        worker=workerUrl=null
+        el('run-response').disabled=false
+        el('stop-response').hidden=true
+        text('response-note',message)
+    }
+    function clear(message=''){
+        stop(message)
+        el('save-response').disabled=el('response-csv').disabled=true
+        el('response-output').hidden=true
+        book=null
+    }
+    function switches(id,values,action){
+        const buttons=values.map((title,i)=>{
+            const b=node('button',title)
+            b.type='button'
+            b.onclick=()=>{pressed(buttons,i);action(i)}
+            el(id).append(b)
+            return b
+        })
+        pressed(buttons,0)
+        return buttons
+    }
+    const picks=switches('risks',risks.map(r=>r[1]),i=>{
+        risk=i;clear();text('risk-note',risks[i][2])
+    })
+    const views=switches('trial-tabs',tabs,i=>{tab=i;detail()})
+    const toggles=switches('response-switches',[1,2,4,8].map(label),i=>{
+        code^=1<<i
+        detail()
+    })
+    text('risk-note',risks[0][2])
+    function table(head,rows){
+        const wrap=node('div',''),t=node('table','')
+        wrap.tabIndex=0;wrap.className='wrap'
+        wrap.setAttribute('role','region')
+        wrap.setAttribute('aria-label',head.join(' · '))
+        const h=t.createTHead().insertRow()
+        for(const title of head)h.append(node('th',title))
+        const body=t.createTBody()
+        for(const row of rows){
+            const tr=body.insertRow()
+            for(const value of row)tr.insertCell().textContent=amount(value)
+        }
+        wrap.append(t)
+        el('trial-detail').append(wrap)
+    }
+    function detail(){
+        if(!book)return
+        const trial=book.trials[code],m=trial.measures,r=trial.years[year-2027],base=book.trials[0].years[year-2027]
+        pressed([...el('trial-table').querySelectorAll('button')],code)
+        toggles.forEach((b,i)=>b.setAttribute('aria-pressed',String(!!(code&(1<<i)))))
+        const start=book.trials[0].measures
+        text('response-choice',label(code)+' · Months with a shortfall')
+        el('response-impact').replaceChildren(...[['Basic order','missed'],['Wider provision','wider'],['Unpaid bills','arrears_months']].map(([title,k])=>{
+            const b=node('div',''),change=m[k]-start[k]
+            const diff=change===0?'Same as start':amount(Math.abs(change))+(change>0?' more':' fewer')+' than start'
+            b.append(node('span',title),node('strong',amount(m[k])),node('span',diff))
+            return b
+        }))
+        text('trial-title',year+' · '+label(code))
+        text('trial-history','Across 2027–2050 · First basic miss '+(trial.first_miss??'none')+' · First arrears '+(trial.first_overdue??'none')+'. Unfunded essential inputs over 24 years · '+amount(m.unfunded_inputs_m)+' million USD. Local household tenders take '+(trial.grid.economy.make_local.resident_first?'first':'standard')+' priority. A reported pass covers simulated orders only.')
+        const box=el('trial-detail')
+        box.replaceChildren()
+        const note=s=>box.append(node('p',s))
+        const compare=rows=>table(['Measure','Starting rules','Selected response','Change'],rows.map(([label,k])=>[label,base[k],r[k],r[k]-base[k]]))
+        text('trial-basis',year+' · National totals at 2024 prices unless labelled per resident. Dollar amounts use USD. All figures are modelled unless labelled reported.')
+        if(tab===0){
+            note('Proposed actions for the selected year. The amounts describe gaps or exposures and can overlap. A response needs its own costed bid.')
+            for(const a of r.actions){
+                const line=node('div','');line.className='action-row'
+                line.append(node('b',a.owner),node('span',a.need+' · '+amount(a.quantity)+' '+a.unit+'. '+a.response))
+                box.append(line)
+            }
+            if(r.services_short.length){
+                note('Reconcile these service estimates with actual requests before procurement. Without dated counts the model allocates assumed hours across care activities.')
+                table(['Public service','Missing units','Unit'],r.services_short.map(v=>[v.name,v.missing,v.unit]))
+            }
+        }else if(tab===1){
+            note('Monthly IQD per resident, adjusted to 2024 prices. The basic order and direct services stand apart from variable payments and optional requests.')
+            compare([['Basic domestic order','basic_iqd'],['Direct services','services_iqd'],['Common dividend','dividend_iqd'],['Additional requested','requested_iqd'],['Additional delivered','extra_iqd']])
+            compare([['Annual purchases · USD per person','purchases_usd'],['Paid hours per resident · diagnostic','paid_hours_per_resident'],['Homes missing in December','homes_missing'],['Basic misses · months','basic_misses'],['Wider misses · months','wider_misses'],['Domestic physical minimum missed · months','local_quantity_misses'],['December worker claims unpaid · million IQD','worker_unpaid_iqd_m']])
+            note('Categories without a physical standard in December — '+(r.missing_standards.join(', ')||'none')+'. Access to the separate public services still needs local evidence.')
+        }else if(tab===2){
+            const shortYears=t=>t.years.filter(y=>y.unstaffed_output_m>1e-6).length
+            note('Years with output lost to staffing gaps, 2027–2050 · '+shortYears(book.trials[0])+' under starting rules and '+shortYears(trial)+' with this response. If the ordinary allocation already meets the bid, a second tender buys nothing extra.')
+            compare([['Output lost to staffing gaps · $m','unstaffed_output_m'],['AI and robotics · billion IQD local','technology_local_bn'],['AI and robotics · $m imported','technology_fx_m'],['Hours saved against reference workload','task_hours_saved'],['Foreign costs avoided after inputs · $m','avoided_m'],['Non-crude receipts · $m','exports_m'],['Net non-crude FX · $m','net_exports_m'],['Total imports · $m','imports_m']])
+            table(['Iraqi tenders · $m','Quoted','Local awards','Imported inputs','Net FX saved'],r.channels.map(v=>[v.channel,v.invoice_m,v.local_awards_m,v.raw_m+v.advanced_m,v.avoided_fx_m]))
+            note('Forward orders with supporting records · '+amount(r.supported_usd)+' USD. Lines with repeat receipts in the evidence file · '+r.repeat_records+'. Compare the full customer pipeline under Export evidence. Simulated sales below include assumed buyers.')
+            table(['Product · $m','Commissioned','Receipts','Uncollected','Net FX'],r.products.map(v=>[v.product,v.commissioned_m,v.receipts_m,v.uncollected_m,v.net_m]))
+        }else if(tab===3){
+            compare([['Capital · billion IQD local','capital_local_bn'],['Capital · $m imported','capital_fx_m'],['Site requests · $m','sites_requested_m'],['Site awards · $m','sites_paid_m'],['Unfunded basic inputs · $m','unfunded_inputs_m'],['Equipment draws · $m','equipment_m'],['Emergency draws · $m','emergency_m'],['December bridge principal · $m','debt_m'],['December overdue service · $m','overdue_m'],['December Treasury arrears · million IQD','treasury_arrears_iqd_m'],['December usable FX · $m','fx_m']])
+            note('Overdue service can include unpaid principal. Do not add it to debt. The post-2050 schedule assumes immediate clearance of existing arrears. It does not establish repayment capacity.')
+            const future=trial.closing_schedule.if_arrears_paid
+            if(future.length)table(['Draw','Purpose','Next due','Maturity','Principal · $m','Interest · $m'],future.map(v=>[v.draw_month,v.purpose,v.first_remaining,v.maturity,v.principal_m,v.interest_m]))
+            else note('No additional scheduled bridge principal after 2050 if all past-due amounts clear.')
+        }else if(tab===4){
+            note('Since 2027 · '+r.improved+' improved, '+r.unchanged+' unchanged, '+r.declined+' worsened. Read each measure separately. Changes in paid work cannot establish personal choice, and income cannot establish happiness.')
+            table(['Measure','Unit','2027','Starting rules this year','Selected this year'],r.indicators.map(v=>[v.measure,v.unit,v.opening,base.indicators.find(b=>b.measure===v.measure)?.value,v.value]))
+            note('Partners delivering joint services · '+r.joint_partners+'. For measured satisfaction and control over personal time, open Local records. Missing reports stay unknown.')
+        }else{
+            const a=book.register
+            note('Reported inputs · '+a.area_ids.length+' areas in the model. Unknown outcomes remain separate from measured shortages. Only complete area returns with the same definition produce a national rate.')
+            const o=a.outcomes.filter(v=>v.year===year)
+            if(o.length)table(['Measure','Definition','Areas','Reached','Missed','Unknown','National %'],o.map(v=>[v.measure,v.definition,v.areas,v.reached,v.missed,v.unknown,v.national_pct]))
+            else note('No local outcome returns this year. Happiness, freedom and personal access remain unknown.')
+            const assets=a.stock.filter(v=>v.year===year)
+            if(assets.length)table(['Area','Category','Last reported stage','Quantity','Unit'],assets.map(v=>[v.area,v.category,v.stage,v.quantity,v.unit]))
+            else note('No dated asset observations for this year. A missing return says nothing about what exists.')
+            const app=a.appraisal
+            if(app.projects.length)table(['All projects','Owner','Due YYYYMM','Required','Accepted by due date','Unit','Next check'],app.projects.map(v=>[v.id,v.owner,String(v.due),v.required,v.accepted,v.unit,v.status]))
+            if(app.payments.length)table(['Source · all dates','YYYYMM','Due · IQD m','Due · USD m','Balance · IQD m','Balance · USD m'],app.payments.map(v=>[v.source_id,String(v.date),v.iqd_due_m,v.usd_due_m,v.iqd_close_m,v.usd_close_m]))
+            note('Project funding is checked separately. No submitted asset or invoice creates government revenue, national capacity or foreign currency.')
+        }
+        text('trial-evidence','December · '+r.areas_short+' areas short on the financial test. '+r.unknown_access+' areas missing quality or waiting-time records. Verified individual access remains unestablished.')
+    }
+    function render(){
+        const body=el('trial-table')
+        body.replaceChildren()
+        let fewest=288,clearCount=0
+        for(const t of book.trials){
+            const m=t.measures,row=body.insertRow(),b=node('button',label(t.code))
+            fewest=Math.min(fewest,m.missed)
+            if(!m.missed&&!m.wider&&!m.arrears_months)clearCount++
+            b.type='button';b.onclick=()=>{
+                code=t.code;detail()
+                el('response-list').open=false
+                el('response-list').querySelector('summary').focus({preventScroll:true})
+                el('response-switches').scrollIntoView({block:'start'})
+            }
+            row.insertCell().append(b)
+            for(const v of [m.missed,m.wider,m.arrears_months,m.emergency_m,m.debt_left_m,t.displaced_by.length?'Outperformed':'Trade-off'])row.insertCell().textContent=amount(v)
+        }
+        el('response-list').open=false
+        text('response-summary',clearCount+' of 16 pass all three tests · Fewest basic misses '+fewest+' months')
+        el('response-output').hidden=false
+        el('save-response').disabled=el('response-csv').disabled=false
+        detail()
+    }
+    el('response-template').onclick=()=>save(empty(),'iraq-decision-register')
+    el('response-file').onchange=async e=>{
+        const file=e.target.files?.[0]
+        if(!file)return
+        const token=++version
+        clear()
+        register=null
+        try{
+            const v=JSON.parse(await file.text())
+            if(token!==version)return
+            if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Expected a register object.')
+            register=v;text('register-status','Loaded '+file.name+'. Compare to validate. A download includes the register.')
+        }catch(err){if(token===version)text('register-status','File rejected. '+err.message)}
+    }
+    el('clear-response').onclick=()=>{
+        version++;register=null;el('response-file').value='';text('register-status','');clear()
+    }
+    el('save-response').onclick=()=>save({register,comparison:book},'iraq-decisions-'+book.plan)
+    el('response-csv').onclick=()=>{
+        const a=node('a','')
+        a.href=URL.createObjectURL(new Blob([decisionYearsCsv(book)],{type:'text/csv;charset=utf-8'}))
+        a.download='iraq-decisions-'+book.plan+'-'+book.stress+'.csv'
+        a.click()
+        setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    }
+    el('stop-response').onclick=()=>clear('Comparison stopped.')
+    el('run-response').onclick=()=>{
+        clear('Replaying 16 national policies on this device…')
+        try{
+            const grid=result.grid,id=result.score.id
+            const study={stress:risks[risk][0],register:register??{rules:grid.economy.response??{}}}
+            workerUrl=URL.createObjectURL(new Blob([workerScript],{type:'text/javascript'}))
+            const w=worker=new Worker(workerUrl)
+            el('run-response').disabled=true;el('stop-response').hidden=false
+            w.onerror=e=>{if(worker===w)clear('Comparison stopped. '+e.message)}
+            w.onmessage=({data})=>{
+                if(worker!==w)return
+                if(data.error)return clear('Comparison rejected. '+data.error)
+                book=data.decisions;code=0;tab=0;pressed(views,0)
+                stop('Plan '+id+' · '+risks[risk][1]+' · '+(risk===2||risk===3||study.register.rules?.releases?.length===0?'Both bridge facilities are closed.':study.register.rules?.releases==null?'Credit follows the plan’s assumptions.':'Credit draws require dated releases.'))
+                render()
+            }
+            w.postMessage({files,grid,decision:{id,study}})
+        }catch(err){clear(err.message)}
+    }
+    el('apply-response').onclick=()=>{
+        const choice=book.trials[code],grid=choice.grid
+        el('test').value=0
+        el('demand').value=grid.economy.new_orders_factor
+        el('price').value=grid.economy.imported_price
+        el('grid').value=JSON.stringify(grid,null,2)
+        solve()
+        if(result)text('response-note','Applied '+label(code)+' across the national planner. Reset restores the opening assumptions.')
+    }
+    return {
+        draw(y){
+            year=y.year
+            if(original!==result){original=result;clear();risk=0;pressed(picks,0);text('risk-note',risks[0][2])}
+            if(book)detail()
+        },
+        reset(){el('clear-response').click()}
+    }
+}

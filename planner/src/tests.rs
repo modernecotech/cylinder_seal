@@ -4181,3 +4181,195 @@ fn changed_household_size_reaches_current_housing_requirement() {
         assert!(((due - y.adequate_homes_stock).max(0.) - y.housing_gap).abs() < 1e-5);
     }
 }
+
+#[test]
+fn decision_responses_replay_whole_country_and_keep_losing_outcomes_visible() {
+    use crate::decisions::{Stress, Study, run};
+    let c = country();
+    for stress in [Stress::Selected, Stress::Combined] {
+        let study = Study {
+            stress,
+            ..Default::default()
+        };
+        let result = run(&c.root, &c.grid, REFERENCE, &study).unwrap();
+        let trials = result["trials"].as_array().unwrap();
+        assert_eq!(trials.len(), 16);
+        for (code, t) in trials.iter().enumerate() {
+            assert_eq!(t["code"], code);
+            let years = t["years"].as_array().unwrap();
+            assert_eq!(years.len(), 24);
+            let m = &t["measures"];
+            assert_eq!(
+                m["missed"],
+                years
+                    .iter()
+                    .map(|y| y["basic_misses"].as_u64().unwrap())
+                    .sum::<u64>()
+            );
+            assert_eq!(
+                m["wider"],
+                years
+                    .iter()
+                    .map(|y| y["wider_misses"].as_u64().unwrap())
+                    .sum::<u64>()
+            );
+            assert!(!t["displaced_by"].as_array().unwrap().contains(&t["code"]));
+            if stress == Stress::Combined {
+                assert_eq!(m["emergency_m"], 0.);
+                assert!(m["unfunded_inputs_m"].as_f64().unwrap() > 0.);
+                assert!(t["first_miss"].is_string());
+            }
+        }
+        let start = &trials[0]["measures"];
+        if stress == Stress::Selected {
+            assert_eq!(start["missed"], c.evaluate(REFERENCE).basic);
+            let works = &trials[2]["measures"];
+            assert!(
+                works["homes_short_years"].as_f64().unwrap()
+                    < start["homes_short_years"].as_f64().unwrap()
+            );
+            assert!(works["wider"].as_u64().unwrap() > start["wider"].as_u64().unwrap());
+            assert_ne!(
+                trials[0]["years"][23]["purchases_usd"],
+                trials[8]["years"][23]["purchases_usd"]
+            );
+        } else {
+            assert!(
+                trials[1]["measures"]["missed"].as_u64().unwrap()
+                    < start["missed"].as_u64().unwrap()
+            );
+        }
+    }
+}
+
+#[test]
+fn decision_dated_requirements_do_not_multiply_unrelated_orders() {
+    use serde_json::json;
+    let category = &country().inputs.basket.names[3];
+    let rules=serde_json::from_value(json!({
+        "standards":[{"category":category,"from":2028,"unit":"repair","monthly_units":1,"unit_usd":25,"source":"test threshold"}],
+        "care_orders":{"2029":{"care_aids":{"unit":"aid returned","units":1000000,"source":"order reconciliation test"}}}
+    })).unwrap();
+    let c = edited(|e| e.response = Some(rules));
+    let (score, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(score, c.evaluate(REFERENCE));
+    let d = &c.inputs.basket;
+    assert_eq!(d.terms(&c.grid.economy, 2027, 3), (0., 0.));
+    assert_eq!(d.terms(&c.grid.economy, 2028, 3), (1., 25.));
+    let original = &country().inputs.basket;
+    let request = |basket: &crate::residents::Basket, e| {
+        basket.plan(
+            1,
+            e,
+            crate::residents::Requirement {
+                residents_m: b.years[1].residents_m,
+                annual_usd: 1200.,
+                direct_m: 0.,
+                price: 1.,
+            },
+            basket.start,
+            100.,
+            0.,
+        )
+    };
+    let a = request(original, &country().grid.economy);
+    let z = request(d, &c.grid.economy);
+    assert!(z.requested[3] > a.requested[3]);
+    for i in 0..10 {
+        if i != 3 {
+            assert_eq!(z.requested[i], a.requested[i])
+        }
+    }
+    assert!((z.due - a.due - (z.requested[3] - a.requested[3])).abs() < 1e-7);
+    let order = b
+        .public_services
+        .iter()
+        .find(|v| v.year == 2029 && v.activity == "care_aids")
+        .unwrap();
+    assert!((order.ordered - 1e6).abs() < 1e-6 && order.delivered <= 1e6 + 1e-6);
+    for d in b.deliveries.iter().filter(|d| d.category == *category) {
+        assert_eq!(d.required_units, (d.year >= 2028).then_some(1.));
+    }
+    let mut bad = c.grid.clone();
+    bad.economy.response.as_mut().unwrap().standards[0].category = "new label".into();
+    assert!(Country::open(&c.root, bad).is_err());
+}
+#[test]
+fn decision_credit_is_dated_restricted_and_not_reused() {
+    use crate::decisions::{Release, Rules};
+    let line = Release {
+        year: 2027,
+        month: 1,
+        equipment_m: 1.,
+        essentials_m: 0.,
+        reference: "one authorised draw".into(),
+    };
+    let r = Rules {
+        releases: Some(vec![line.clone()]),
+        ..Default::default()
+    };
+    assert_eq!(r.credit_for(2027, 1), Some((0.001, 0.)));
+    assert_eq!(r.credit_for(2027, 2), Some((0., 0.)));
+    for releases in [vec![], vec![line.clone()]] {
+        let count = releases.len();
+        let c = edited(|e| {
+            e.response = Some(Rules {
+                releases: Some(releases),
+                ..Default::default()
+            })
+        });
+        let (s, b) = c.replay(REFERENCE).unwrap();
+        assert_eq!(c.evaluate(REFERENCE), s);
+        assert!(b.months[0].equipment_draw_m <= count as f64 + 1e-6);
+        assert!(b.months[1..].iter().all(|m| m.equipment_draw_m == 0.));
+        assert!(b.months.iter().all(|m| m.essential_draw_m == 0.));
+    }
+    let mut bad = r;
+    bad.releases.as_mut().unwrap().push(line);
+    assert!(bad.validate(&country().inputs).is_err());
+}
+#[test]
+fn decision_register_checks_delivery_time_shared_cash_and_area_completeness() {
+    use crate::decisions::{Register, Stage};
+    use serde_json::json;
+    let c = country();
+    let mut r:Register=serde_json::from_value(json!({
+        "assets":[{"id":"x","area":c.areas[0].id,"year":2026,"month":1,"category":"housing","quantity":5,"unit":"homes","stage":"building","source":"stock check"}],
+        "projects":[{"id":"p","asset_id":"x","owner":"Housing","purpose":"shelter","output":"connected","unit":"homes","required":5,"due":202801,"depends_on":[]}],
+        "funding":[{"source_id":"f","reference":"receipt","purpose":"shelter","date":202712,"iqd_m":3,"usd_m":2}],
+        "invoices":[{"id":"bill","project":"p","date":202712,"source_id":"f","local_capital_m":2,"local_running_m":1,"fx_capital_m":1,"fx_running_m":0,"principal_m":0.75,"interest_fees_m":0.25,"accepted":5,"receipt":"acceptance"}]
+    })).unwrap();
+    let mut open = r.assets[0].clone();
+    open.year = 2028;
+    open.stage = Stage::Operating;
+    r.assets.insert(0, open);
+    let status = |r: &Register| r.inspect(c).unwrap()["appraisal"]["projects"][0]["status"].clone();
+    assert_eq!(status(&r), "Reported operating");
+    r.assets[0].month = 2;
+    assert_eq!(status(&r), "Check operation");
+    r.assets[0].month = 1;
+    r.funding[0].date = 202801;
+    assert_eq!(status(&r), "Reconcile funding");
+    r.funding[0].date = 202712;
+    let mut duplicate = r.invoices[0].clone();
+    duplicate.id = "second".into();
+    r.invoices.push(duplicate);
+    assert!(r.inspect(c).is_err());
+    r.invoices[1].receipt = Some("another".into());
+    assert_eq!(status(&r), "Reconcile funding");
+    r.invoices.pop();
+    r.projects[0].depends_on.push("p".into());
+    assert!(r.inspect(c).is_err());
+    r.projects[0].depends_on.clear();
+    for a in &c.areas {
+        r.outcomes.push(serde_json::from_value(json!({"year":2027,"area":a.id,"measure":"access","definition":"same day","eligible":10,"reached":9,"unknown":0,"source":"test"})).unwrap());
+    }
+    let checked = r.inspect(c).unwrap();
+    assert_eq!(checked["stock"].as_array().unwrap().len(), 24);
+    assert_eq!(checked["stock"][1]["quantity"], 5.);
+    assert_eq!(checked["outcomes"][0]["national_pct"], 90.);
+    r.outcomes[0].unknown = 1;
+    assert!(r.inspect(c).unwrap()["outcomes"][0]["national_pct"].is_null());
+    r.outcomes.remove(0);
+    assert!(r.inspect(c).unwrap()["outcomes"][0]["national_pct"].is_null());
+}

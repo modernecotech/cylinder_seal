@@ -1161,6 +1161,7 @@ function draw(){
     showViews(y)
     welcome.draw(y)
     government.draw(y)
+    decisions.draw(y)
     experiments.showActivities(year)
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
@@ -1489,6 +1490,7 @@ el('industrial-options').onchange=()=>{
     }catch{el('status').textContent='Correct the national input settings before changing industry options.'}
 }
 function reset(){
+    decisions.reset()
     experiments.reset()
     el('proof-message').textContent='';el('test').value=0;el('grid').value=JSON.stringify(data.grid,null,2)
     el('plan').value=data.reference;el('demand').value=data.grid.economy.new_orders_factor;el('price').value=data.grid.economy.imported_price
@@ -1625,6 +1627,7 @@ const journeys=journeyReader()
 const infrastructure=infraReader()
 const welcome=visitorReader()
 const government=governmentReader()
+const decisions=decisionReader()
 reset()
 setupChoices()
 atlas.start()

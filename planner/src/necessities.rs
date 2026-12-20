@@ -1,4 +1,4 @@
-//! Physical counterpart of current domestic orders. Calculate the two rights
+//! Physical counterpart of current domestic orders. Calculate the specified rights
 //! nationally. The old statement labels are only a disaggregation for comparison.
 //! No person is sampled and these labels never set income, prices or production.
 use crate::{
@@ -69,7 +69,7 @@ pub fn post(
         let Some(required_units) = d.required_units else {
             continue;
         };
-        let unit_iqd = basket.unit_price[j] * m.rate * m.retail_price;
+        let unit_iqd = basket.terms(e, m.year, j).1 * m.rate * m.retail_price;
         let invoice_iqd = d.domestic_m * m.rate * m.retail_price / people_m;
         for (index, share) in weights.iter().enumerate() {
             if *share == 0. {
@@ -155,7 +155,13 @@ pub fn audit(country: &Country, book: &Ledger) -> Result<()> {
                         && r.unit_iqd > 0.
                         && eq(
                             r.unit_iqd,
-                            country.inputs.basket.unit_price[j] * m.retail_price * m.rate
+                            country
+                                .inputs
+                                .basket
+                                .terms(&country.grid.economy, m.year, j)
+                                .1
+                                * m.retail_price
+                                * m.rate
                         )
                         && eq(r.short_units, (required - r.local_units).max(0.))
                         && eq(r.local_units * r.unit_iqd, r.current_order_iqd)

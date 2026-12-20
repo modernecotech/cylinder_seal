@@ -35,6 +35,7 @@ export async function loadSolver(read) {
     }))
     return {
         open: grid => call(1, 0, grid ? encoder.encode(JSON.stringify(grid)) : undefined),
+        decide: (id,study) => call(11,id,encoder.encode(JSON.stringify(study))),
         replay: id => call(2,id), shock: index => call(3,index),
         block: (index,range) => call(4,index,range ? encoder.encode(JSON.stringify(range)) : undefined),
         frontier: policies => call(7,0,encoder.encode(JSON.stringify(policies))),

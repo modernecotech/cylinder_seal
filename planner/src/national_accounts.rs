@@ -414,7 +414,23 @@ impl Progress {
             }
         };
         let need = d.services.care_hours(p.children / (p.children + adults)) * 52.;
-        let care_share = actual[0] / adults / need;
+        let care_share = if c
+            .grid
+            .economy
+            .response
+            .as_ref()
+            .is_some_and(|r| r.care_orders.contains_key(&y.year))
+        {
+            let demand = b
+                .months
+                .iter()
+                .filter(|m| m.year == y.year)
+                .map(|m| m.care_need_h)
+                .sum::<f64>();
+            if demand > 0. { actual[0] / demand } else { 0. }
+        } else {
+            actual[0] / adults / need
+        };
         let paid = p.employment * 1600. / adults;
         let reach = |id: &str| {
             let target = d.sites.iter().find(|s| s.id == id).unwrap().quantity;

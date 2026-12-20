@@ -1477,6 +1477,9 @@ impl Country {
         places::boundaries(root, &areas)?;
         let inputs = crate::inputs::Inputs::read(root, &grid.economy)?;
         grid.economy.evidence.validate(&inputs.lines)?;
+        if let Some(rules) = &grid.economy.response {
+            rules.validate(&inputs)?;
+        }
         let mut country = Self {
             joint_bids: None,
             root: root.to_owned(),

@@ -93,6 +93,32 @@ export function annualDeliveryCsv(rows){
     }).join(','))].join('\n')+'\n'
 }
 
+// No free text or private source identifiers enter the public numeric CSV.
+export function decisionYearsCsv(book){
+    return annualDeliveryCsv(book.trials.flatMap(t=>t.years.map(y=>({
+        plan:book.plan,response:t.code,year:y.year,
+        protect_inputs:+!!(t.code&1),rebid_sites:+!!(t.code&2),rebid_tools:+!!(t.code&4),
+        switch_priority:+!!(t.code&8),resident_first:+t.grid.economy.make_local.resident_first,
+        residents:y.residents,basic_gaps_months:y.basic_misses,wider_gaps_months:y.wider_misses,
+        goods_gaps_months:y.local_quantity_misses,unmeasured_categories_dec:y.missing_standards.length,
+        areas_missing_access_evidence_dec:y.unknown_access,
+        basic_iqd_person_month:y.basic_iqd,services_iqd_person_month:y.services_iqd,
+        dividend_iqd_person_month:y.dividend_iqd,extra_asked_iqd_person_month:y.requested_iqd,
+        extra_delivered_iqd_person_month:y.extra_iqd,purchases_usd_person_year:y.purchases_usd,
+        paid_hours_person_year:y.paid_hours_per_resident,homes_missing_dec:y.homes_missing,
+        power_short_gwh:y.power_short_gwh,ecology_short_million_m3:y.ecology_short_mm3,
+        unstaffed_output_usd_m:y.unstaffed_output_m,automation_iqd_bn:y.technology_local_bn,
+        automation_usd_m:y.technology_fx_m,capital_iqd_bn:y.capital_local_bn,capital_usd_m:y.capital_fx_m,
+        imports_usd_m:y.imports_m,noncrude_usd_m:y.exports_m,net_noncrude_usd_m:y.net_exports_m,
+        supported_forward_orders_usd:y.supported_usd,net_import_savings_usd_m:y.avoided_m,
+        basic_inputs_unfunded_usd_m:y.unfunded_inputs_m,emergency_draw_usd_m:y.emergency_m,
+        equipment_draw_usd_m:y.equipment_m,principal_dec_usd_m:y.debt_m,
+        overdue_dec_usd_m:y.overdue_m,treasury_overdue_dec_iqd_m:y.treasury_arrears_iqd_m,
+        worker_claims_dec_iqd_m:y.worker_unpaid_iqd_m,fx_dec_usd_m:y.fx_m,
+        improved:y.improved,unchanged:y.unchanged,declined:y.declined
+    }))))
+}
+
 // A single good year is insufficient if the same gap returns.
 export function deliveryMilestones(rows){
     function lasting(test){

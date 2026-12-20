@@ -4,6 +4,8 @@
 
 This is a proposed method for turning the national simulation into decisions on public services, household security and investment. The [published programme](index.html) sets priorities and dates. This file describes how ministries, governorates and reviewers could replace the assumed amounts with actual work orders. No new public appropriation or authorised change to currency, benefits or wages is documented here.
 
+Use [national decisions](../DECISIONS.md) to test responses to shortages and reconcile local project bills. The opening study below keeps its original case names. Its `oil_no_loans` case corresponds to `combined` in the decision comparison.
+
 ## The first budget submission
 
 Submit two schedules for every district. The first maintains essential services and identifies each uncovered need under existing, confirmed funding. The second lists work that can start when named funding, staff, equipment or connections become available. Never assume that an unpriced service costs zero. Record urgent cases for immediate assistance even when the budget return is incomplete.

@@ -18,6 +18,7 @@ if(reuse && !testedRuntime()){
 run('web/check.mjs','--release')
 run('web/check-delivery.mjs')
 run('web/check-opening.mjs')
+run('web/check-decisions.mjs')
 const report=JSON.parse(await readFile(join(root,'target/native-check.json'),'utf8'))
 assert.equal(report.releaseReady,true)
 if(!reuse)run('web/match-accounts.mjs')

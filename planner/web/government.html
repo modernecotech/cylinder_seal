@@ -8,6 +8,43 @@
 <div id="gov-signals"></div>
 <p id="gov-priority"></p>
 <p id="gov-proof"></p>
+<div id="responses">
+<div class="overline">National decisions · Full country · 2027–2050</div>
+<h3>Which changes help families when resources run short?</h3>
+<p>Test the same plan sixteen ways. Protect the next month’s essential inputs, bring unpaid works back to tender, bid for automation where staffing falls short, or change which orders Iraqi suppliers fill first. Each combination competes for existing resources.</p>
+<div class="chip-bar" id="risks" role="group" aria-label="Conditions for all sixteen trials"></div>
+<p id="risk-note"></p>
+<div class="bar"><button type="button" id="run-response">Compare sixteen responses</button><button type="button" class="secondary" id="stop-response" hidden>Stop</button>
+<button type="button" class="secondary" id="save-response" disabled>Download decisions · JSON</button><button type="button" class="secondary" id="response-csv" disabled>Compare all years · CSV</button></div>
+<p id="response-note" role="status"></p>
+<details><summary>Use local records, dated loan releases or updated household needs</summary>
+<p>Load the national decision register as JSON. It stays on this device. Use public totals and anonymous IDs. Include a register of loan releases to restrict draws to the supplied dates. An empty list permits no draws. Without a list the selected model’s credit assumptions still apply.</p>
+<div class="bar"><button type="button" class="secondary" id="response-template">Get blank register</button>
+<label>Load register <input id="response-file" type="file" accept="application/json,.json"></label>
+<button type="button" id="clear-response" class="secondary">Clear register</button></div>
+<p id="register-status"></p>
+<a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/DECISIONS.md">Units, instructions and evidence limits</a></details>
+<div id="response-output" hidden>
+<h3 id="response-summary"></h3>
+<p>Try any combination below. Start with all four off to keep the plan’s supplier priority and disable the three new responses. The national plan stays unchanged until you apply your choice.</p>
+<div class="chip-bar" id="response-switches" role="group" aria-label="Combine national responses"></div>
+<p id="response-choice" role="status"></p>
+<div id="response-impact"></div>
+<p>Each count covers January 2027 through December 2050. The same month can appear in several counts. Reset before testing a different shock on the original plan.</p>
+<details id="response-list"><summary>Inspect all sixteen combinations, borrowing and debt</summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Sixteen full national replays"><table>
+<thead><tr><th>Response</th><th>Basic misses · months</th><th>Wider misses · months</th><th>Months in arrears</th><th>Emergency draws · $m</th><th>Final debt · $m</th><th>Compared with peers</th></tr></thead>
+<tbody id="trial-table"></tbody></table></div>
+<p>“Trade-off” means no tested option improved one of the 16 measures without worsening another. Multiple options can tie. An unpaid or undocumented plan can still appear here.</p>
+</details>
+<div class="bar"><h3 id="trial-title"></h3><button type="button" class="secondary" id="apply-response">Apply across the planner</button></div>
+<p id="trial-history"></p>
+<div id="trial-tabs" class="chip-bar" role="group" aria-label="Decision detail"></div>
+<p id="trial-basis"></p>
+<div id="trial-detail"></div>
+<p id="trial-evidence"></p>
+</div>
+</div>
 <details id="gov-start">
 <summary>First 100 days · Who does what before new commitments?</summary>
 <ol>

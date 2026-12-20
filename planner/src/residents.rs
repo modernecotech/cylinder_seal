@@ -128,6 +128,40 @@ impl Basket {
         self.preferences = Some(wants.map(|x| x / sum));
         Ok(())
     }
+    pub fn apply_standards(&mut self, e: &Economy) -> Result<()> {
+        let Some(rules) = &e.response else {
+            return Ok(());
+        };
+        for v in &rules.standards {
+            let i = self
+                .names
+                .iter()
+                .position(|k| k == &v.category)
+                .context("unknown household category")?;
+            ensure!(
+                self.start[i] > 0.
+                    && self.end[i] > 0.
+                    && !v.unit.trim().is_empty()
+                    && (self.units[i].is_empty() || self.units[i] == v.unit),
+                "invalid or inconsistent household unit"
+            );
+            self.units[i] = v.unit.clone();
+        }
+        Ok(())
+    }
+    pub fn terms(&self, e: &Economy, year: u32, i: usize) -> (f64, f64) {
+        e.response
+            .as_ref()
+            .and_then(|r| {
+                r.standards
+                    .iter()
+                    .filter(|v| v.category == self.names[i] && v.from <= year)
+                    .max_by_key(|v| v.from)
+            })
+            .map_or((self.minimum[i], self.unit_price[i]), |v| {
+                (v.monthly_units, v.unit_usd)
+            })
+    }
     pub fn plan(
         &self,
         t: usize,
@@ -153,8 +187,15 @@ impl Basket {
                 wants = wants.map(|v| v / total);
             }
         }
+        // Preserve the reference basket for unmodified rights. A new physical
+        // requirement can raise its own line without multiplying all the others.
+        let dated = e.response.as_ref().is_some_and(|r| !r.standards.is_empty());
+        let year = 2027 + t as u32;
         let floor = (0..N)
-            .filter(|&i| self.minimum[i] > 0.)
+            .filter(|&i| {
+                self.minimum[i] > 0.
+                    && !(dated && self.terms(e, year, i) != (self.minimum[i], self.unit_price[i]))
+            })
             .map(|i| self.minimum[i] * self.unit_price[i] / basic[i])
             .fold(0., f64::max);
         // A delivered service can cover part of the basket. It cannot
@@ -165,8 +206,16 @@ impl Basket {
             .max(0.);
         let common = (balance + choice).max(floor);
         let supplement = e.care_supplement_share * e.care_cost_iqd / e.iqd_per_usd;
-        let due = (common + supplement) * residents * 12. / 1000.;
-        let requested = basic.map(|x| x * due);
+        let mut due = (common + supplement) * residents * 12. / 1000.;
+        let mut requested = basic.map(|x| x * due);
+        if dated {
+            for (i, line) in requested.iter_mut().enumerate() {
+                let (qty, price) = self.terms(e, year, i);
+                let extra = (qty * price * residents * 12. / 1000. - *line).max(0.);
+                due += extra;
+                *line += extra;
+            }
+        }
         let available = supply.map(|s| s * capacity);
         let local: Mix = std::array::from_fn(|i| requested[i].min(available[i]));
         let remaining: Mix = std::array::from_fn(|i| (available[i] - local[i]).max(0.));
