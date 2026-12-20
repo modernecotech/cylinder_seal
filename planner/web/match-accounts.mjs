@@ -1,4 +1,4 @@
-// Replay the reference plan on both platforms. Compare every statement
+// Replay both public plans on both platforms. Compare every statement
 // independently of the comparison against the national research study.
 import { strict as assert } from 'node:assert'
 import { execFileSync } from 'node:child_process'
@@ -32,7 +32,7 @@ const family=new Set(['further_issue_bn','family_short_bn','family_tooling_bn','
 const market=new Set(['buyer_pool_bn','generic_repeat_bn','unreached_bn','market_collected_bn',
     'market_request_bn','market_paid_units','market_repeat_units','market_repeat_bn','returned_bn'])
 const priced=new Set(['unit_price','new_units','repeat_units','paid_units'])
-function noAttribute(name,row,key){
+function noAttribute(book,name,row,key){
     switch(name){
     case 'national_accounts':return row.year===2026
     case 'firms':return key==='denied_visits' && row.id!=='tourism'
@@ -62,11 +62,11 @@ function noAttribute(name,row,key){
 const path=new URL('../target/browser/',import.meta.url)
 const solver=await openSolver(name=>readFile(new URL(name,path)))
 const {reference}=solver.open()
-const book=solver.replay(reference)
 const folder=await mkdtemp(join(tmpdir(),'cylinder-accounts-'))
-try{
-    const directory=join(folder,'accounts')
-    execFileSync(resolve(process.argv[2]??'target/release/cylinder-plan'),['replay',String(reference),directory])
+async function compare(plan){
+    const book=solver.replay(plan)
+    const directory=join(folder,String(plan))
+    execFileSync(resolve(process.argv[2]??'target/release/cylinder-plan'),['replay',String(plan),directory])
     let tables=0,records=0,fields=0
     for(const [name,entries] of Object.entries(book)){
         if(!Array.isArray(entries))continue
@@ -91,7 +91,7 @@ try{
             for(let k=0;k<keys.length;k++){
                 const v=entry[keys[k]],text=row[k]
                 if(v===undefined){
-                    assert(noAttribute(name,entry,keys[k]),name+' row '+i+' missing '+keys[k])
+                    assert(noAttribute(book,name,entry,keys[k]),name+' row '+i+' missing '+keys[k])
                     assert.equal(text,'',keys[k]+' has no applicable value')
                     fields++
                     continue
@@ -107,6 +107,10 @@ try{
         tables++
         records+=i
     }
-    assert(tables>0)
-    console.log('Desktop and browser agree on',tables,'ledgers,',records,'records and',fields,'fields.')
+    assert.equal(tables,75)
+    console.log('Plan',plan,'· Desktop and browser agree on',tables,'ledgers,',records,'records and',fields,'fields.')
+}
+try{
+    await compare(reference-31)
+    await compare(reference)
 }finally{await rm(folder,{recursive:true,force:true})}

@@ -341,7 +341,7 @@ The test opens the local file in a fresh profile with network access disabled. I
 
 The guide check in `web/check-guide.mjs` recalculates requested, supplied and unfilled amounts in the [public example](../GUIDE.md#read-the-money-correctly) from the current scenario. It also checks the common introduction against the [editorial guide](../EDITORIAL.md).
 
-The desktop and browser check in `web/match-accounts.mjs` compares the 75 replay ledgers field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
+The desktop and browser check in `web/match-accounts.mjs` compares the 75 replay ledgers for each public plan field by field, including payment counterparties and units. It checks that the two builds implement the same calculation.
 
 The [reference data](tests/reference/README.md) are confined to tests. The command `node web/check.mjs` writes a readable comparison in `target/national-check.md`, the inventory in `target/native-check.json` and two difference files. `target/national-differences.csv` covers twelve annual measures across all configurations. `target/monthly-differences.csv` checks 48 comparable fields from plan 991487 over 288 months, including equipment imports and the amount set aside for dividends. The report identifies the first difference for each field. It reports missing fields and mismatched values separately. Use `node web/check.mjs --strict` to require full historical agreement. Use `node web/check.mjs --release` to check the publication decision. Both write the measured differences. The report keeps `strictMatch` and `releaseReady` separate.
 
