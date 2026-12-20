@@ -913,6 +913,7 @@ h1{max-width:920px;margin:9px 0}
 </details>
 </section>
 </div>
+<!-- GOVERNMENT -->
 <div data-page="open-plans" hidden>
 <section id="open-plans">
 <div class="overline">Design a national plan</div>
@@ -1159,6 +1160,7 @@ function draw(){
     infrastructure.draw()
     showViews(y)
     welcome.draw(y)
+    government.draw(y)
     experiments.showActivities(year)
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
@@ -1606,6 +1608,7 @@ const observedTrade=/* SOURCES */
  /* IMPORTS */
 /* LIVING */
 /* PROGRESS */
+/* GOVERNMENT */
 /* VISITOR */
 /* NAVIGATION */
 /* JOURNEYS */
@@ -1621,6 +1624,7 @@ const experiments=setupExperiments()
 const journeys=journeyReader()
 const infrastructure=infraReader()
 const welcome=visitorReader()
+const government=governmentReader()
 reset()
 setupChoices()
 atlas.start()

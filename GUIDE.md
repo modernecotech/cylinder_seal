@@ -35,6 +35,10 @@ The requested amount is the estimated value of goods and services people want. O
 
 Choose **Per resident** or **All Iraq** on the overview. Per-resident exports divide annual sales by the population. They describe the scale of trade. Residents do not receive that amount as income. Gross receipts include money needed to pay foreign costs.
 
+## What would government have to deliver?
+
+Open the [government roadmap](https://modernecotech.github.io/cylinder_seal/#government) and select 2027. The ambitious plan covers the basic order for 12 months, yet housing, electricity and support services still fall short. Open **First 100 days**, then follow each annual decision from funding to a delivery check. Compare the [national schedules and their sources](planner/GOVERNMENT.md). A completed financial transfer alone cannot tell us who received a service.
+
 ## Choose a route
 
 - [Daily life](https://modernecotech.github.io/cylinder_seal/#guide-life-1) follows the order into goods and services. [Changing work](https://modernecotech.github.io/cylinder_seal/#guide-work-1) follows wages, insurance against lost pay and foreign earnings.

@@ -1,0 +1,205 @@
+function governmentReader(){
+    const out=(id,value)=>{el('gov-'+id).textContent=value}
+    const element=(name,text)=>{
+        const node=document.createElement(name)
+        node.textContent=text
+        return node
+    }
+    const amount=n=>Math.abs(n)>1e-6&&Math.abs(n)<0.5?(n<0?'between −1 and 0':'<1'):fmt(n)
+    const usdM=n=>amount(n)+' million USD',iqdB=n=>amount(n)+' billion IQD'
+    const per=n=>amount(n)+' IQD'
+    const month=n=>['January','February','March','April','May','June','July','August','September','October','November','December'][n-1]
+    const pair=(local,imports)=>iqdB(local)+' local · '+usdM(imports)+' imported'
+    const col=(target,labels)=>el('gov-'+target).innerHTML=labels.map(row=>moneyRow(...row)).join('')
+    const table=(id,rows)=>el('gov-'+id).replaceChildren(...rows.map(row=>{
+        const tr=document.createElement('tr')
+        for(const text of row)tr.insertCell().textContent=text
+        return tr
+    }))
+    let book,schedule,r,report,ticket=0
+    const years=Array.from({length:24},(_,i)=>{
+        const year=2027+i,button=element('button',year)
+        button.type='button'
+        button.onclick=()=>{el('year').value=year;el('year').dispatchEvent(new Event('input'))}
+        return button
+    })
+    el('gov-years').append(...years)
+    function testCase(key){
+        atlas.go('change-one')
+        document.querySelector('[data-test="'+key+'"]').click()
+        el('single-run').click()
+    }
+    el('gov-credit').onclick=()=>testCase(book.grid.economy.equipment_financed===0?'credit-high':'credit-low')
+    el('gov-inventory').onclick=()=>testCase(book.grid.economy.inherited_unfinished_m===2?'unfinished-low':'unfinished-high')
+    el('gov-csv').onclick=()=>{
+        const a=element('a','')
+        a.href=URL.createObjectURL(new Blob([annualDeliveryCsv(schedule)],{type:'text/csv;charset=utf-8'}))
+        a.download='iraq-delivery-'+r.plan+'.csv'
+        a.click()
+        setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    }
+    el('gov-template').onclick=()=>save(governmentTemplate(r.year),'iraq-report-'+r.year)
+    function compare(){
+        const container=el('gov-actuals')
+        container.replaceChildren()
+        if(!report)return
+        if(report.year!==r.year)return out('notice','Report for '+report.year+' loaded. Select '+report.year+' to compare the same period.')
+        out('notice','Reported · Unverified · Difference is reported minus modelled for '+r.year+' at 2024 prices.')
+        for(const [key,item] of Object.entries(report.values)){
+            const [title,unit]=reportFields[key]
+            const diff=item.value-r[key]
+            const row=element('div','')
+            row.append(element('b',title+' · '+unit),
+                element('p','Reported '+amount(item.value)+' · Plan '+amount(r[key])+' · Difference '+(diff>=0.5?'+':'')+amount(diff)),
+                element('small',item.source+' · '+item.published))
+            container.append(row)
+        }
+    }
+    function clear(){ticket++;report=null;el('gov-file').value='';out('notice','No national report loaded.');compare()}
+    el('gov-clear').onclick=clear
+    el('reset').addEventListener('click',clear)
+    el('gov-file').onchange=async event=>{
+        const file=event.target.files[0]
+        if(!file)return
+        clear()
+        const current=ticket
+        try{
+            const text=await file.text()
+            if(current!==ticket)return
+            report=readGovernmentReport(JSON.parse(text))
+            compare()
+        }catch(error){
+            if(current===ticket)out('notice',error instanceof SyntaxError?'The file is not valid JSON. Check the reporting template.':error.message)
+        }
+    }
+    // Keep expansion and focus when the selected year changes.
+    const decisions=[]
+    function step(title,owner,body,rows,response,link){
+        const index=decisions.length+1,box=element('details','')
+        const note=element('p',''),metrics=element('div',''),check=element('p','')
+        const a=element('a',link[1]+' →')
+        a.href='#'+link[0]
+        box.append(element('summary',index+' · '+title),element('strong',owner),note,metrics,check,a)
+        decisions.push(()=>{
+            note.textContent=body
+            metrics.innerHTML=rows().map(v=>moneyRow(...v)).join('')
+            check.textContent=response()
+        })
+        el('gov-decisions').append(box)
+    }
+    step('Secure essentials and record unmet needs','Planning, governorates and service providers',
+        'Check every month by locality. Record quantity, price, wait, quality and complaints. The first three figures are monthly averages per resident at 2024 prices.',
+        ()=>[['Basic order',per(r.basic_monthly_iqd_per_resident)],['Direct services at cost',per(r.services_monthly_iqd_per_resident)],
+            ['Additional value requested but unfilled',per(r.extra_requested_monthly_iqd_per_resident-r.extra_supplied_monthly_iqd_per_resident)],
+            ['Months with a shortfall in measured goods',r.missing_goods_months+' of 12'],['Public service lines falling short',r.services_short+' of '+r.services_ordered]],
+        ()=>r.basic_gap_months||r.missing_goods_months?'Locate missed orders, release stocks or procure emergency supply. Check receipt before settlement.':
+        'Check access independently, including households with no wages. Give unresolved requests to the responsible local provider and publish the remedy.',
+        ['goods-panel','Inspect goods'])
+    step('Finance the work and reserve foreign currency','Finance, budget authorities and central bank analysts',
+        'Identify the public, enterprise and lender share of each investment. This is economy-wide capital, including renewal. Local spending is an IQD equivalent. It is not a digital money issue. Imported capital is already part of imports.',
+        ()=>[['Local capital',iqdB(r.domestic_capital_bn_iqd)],['Imported capital',usdM(r.capital_imports_m_usd)],['Total capital equivalent',usdM(r.investment_m_usd)],
+            ['Deferred capital',usdM(r.deferred_capital_m_usd)],['Treasury revenue equivalent',iqdB(r.treasury_revenue_bn_iqd)],['Treasury arrears in December',iqdB(r.treasury_arrears_dec_bn_iqd)],
+            ['Opening usable FX',usdM(r.fx_open_m_usd)],['Oil receipts',usdM(r.oil_m_usd)],['Non-crude receipts',usdM(r.non_crude_m_usd)],['All imports',usdM(r.imports_m_usd)],
+            ['Net financing',usdM(r.net_financing_m_usd)],['Other net FX flows',usdM(r.outward_income_m_usd+r.private_conversion_m_usd-r.foreign_returns_m_usd)],
+            ['Closing usable FX',usdM(r.fx_close_m_usd)],['Lowest month-end FX · '+month(r.fx_low_month),usdM(r.fx_low_m_usd)],['Bridge drawn',usdM(r.bridge_draw_m_usd)],['Principal paid',usdM(r.bridge_principal_m_usd)],
+            ['Interest paid',usdM(r.bridge_interest_m_usd)],['Highest month-end bridge balance'+(r.bridge_peak_m_usd>1e-6?' · '+month(r.bridge_peak_month):''),usdM(r.bridge_peak_m_usd)],['Bridge outstanding in December',usdM(r.bridge_balance_dec_m_usd)]],
+        ()=>'Loan flows are included in net financing. Verify draw dates, terms, servicing and the minimum monthly FX balance. '+(r.bridge_draw_m_usd>1e-6?'Obtain signed credit before promising imported equipment.':'Stress-test a fall in collections before committing spare FX.'),
+        ['accounts','Trace the monthly accounts'])
+    step('Connect electricity and water before opening sites','Electricity and water authorities with network operators',
+        'Match each site to funding, equipment, installation crews, water, grid connection and maintenance. Starts and commissioning can refer to different projects.',
+        ()=>[['Power construction starts',amount(r.power_starts_mw)+' MW'],['Eligible starts in the project register',amount(r.eligible_project_mw)+' MW'],
+            ['Commissioned this year',amount(r.power_commissioned_mw)+' MW'],['Installation work',amount(r.power_installation_hours)+' hours'],
+            ['Station capital',pair(r.power_local_bn_iqd,r.power_imports_m_usd)],['All unserved electricity',amount(r.power_unserved_gwh)+' GWh'],
+            ['Of which essential loads',amount(r.essential_power_short_gwh)+' GWh'],['Water shortage',amount(r.water_short_m_m3)+' million m³'],
+            ['Ecological shortfall',amount(r.ecological_gap_m_m3)+' million m³']],
+        ()=>r.power_starts_mw>r.eligible_project_mw+1e-6?'Proposed starts exceed documented eligibility. Get signed packages and run the project test before counting dependent output.':
+        'Confirm metered delivery and cooling supply before opening factories. Resequence loads where outages remain.',
+        ['project-check','Inspect power projects'])
+    step('Finish homes and connect neighbourhoods','Construction, municipal, transport, health and education authorities',
+        'Inspect unfinished units first. Exclude duplicates and uninhabitable units. Match handovers to water, clinics, school places and accessible public transport.',
+        ()=>[['Serviced homes ready, including inherited finishes',amount(r.homes_ready)],['Existing homes restored',amount(r.restored_homes)],
+            ['Unfunded inherited units',amount(r.homes_pipeline_unfunded)],['Housing and repairs',pair(r.housing_local_bn_iqd,r.housing_imports_m_usd)],
+            ['December shortage',amount(r.homes_gap_dec)+' homes'],['Urban rail in service',amount(r.rail_open_km)+' km']],
+        ()=>r.homes_gap_dec>1e-6?'Locate the shortage, compare completion with new construction and arrange temporary accommodation until accepted handover.':
+        'Check occupancy and travel times by neighbourhood. A national balance cannot locate an empty home near a family.',
+        ['infrastructure','Inspect the map'])
+    step('Staff services and protect incomes','Labour, education, health and employer representatives',
+        'Before automation, register lost earnings, offers of paid learning or reassignment, voluntary choices, accrued rights and appeals. Reconcile contributions and payments monthly.',
+        ()=>[['Care hours supplied against need',amount(r.care_filled_pct)+'%'],['Transition payments',iqdB(r.transition_paid_bn_iqd)],
+            ['Outstanding claims in December',iqdB(r.transition_claims_dec_bn_iqd)],['Linked resident records in December',fmt(r.linked_residents_dec)]],
+        ()=>r.linked_residents_dec?'Audit eligibility and coverage outside the register. Publish anonymous totals and resolve rejected claims.':
+        'No linked residents are supplied. Reconcile payroll, training capacity and claims before relying on the modelled insurance bill.',
+        ['employment','Follow a worker transition'])
+    step('Buy local capability and test automation','Industry, agriculture, universities and purchasing agencies',
+        'Publish product specifications and competing landed bids. Test Iraqi supply on quality, yields, repairs, import content and energy use. Reserve materials before awarding repeat work.',
+        ()=>[['AI and robotics capital',pair(r.ai_and_robot_local_bn_iqd,r.ai_and_robot_imports_m_usd)],
+            ['Domestic household deliveries',usdM(r.domestic_supplier_deliveries_m_usd)]],
+        ()=>'Investigate missed household orders. Compare extra shifts, training, equipment and alternative suppliers. Share only realised surplus after obligations.',
+        ['suppliers','Trace suppliers'])
+    step('Turn visitor and export opportunities into collections','Trade, tourism, cultural institutions and commercial partners',
+        'Match dated bookings to rooms, transfers, catering, water and local consent. Require landed prices, accepted trials, repeat receipts and operating capacity before counting a market as won.',
+        ()=>[['Trips on the visitor routes',amount(r.visitors_trips)],['Room starts',amount(r.rooms_started)],
+            ['Production lines with a recorded approach',r.contacted_lines+' of '+r.pipeline_lines],
+            ['Trial collections in submitted records',amount(r.collected_trial_usd)+' USD'],['Repeat collections in submitted records',amount(r.collected_repeat_usd)+' USD'],
+            ['Supported forward orders',amount(r.supported_forward_usd)+' USD']],
+        ()=>'An order can still fail to pay. Keep documented amounts separate from hypothetical receipts. Reprice routes with missing costs and test lower collections.',
+        ['customer-evidence','Inspect the buyer register'])
+    step('Reconcile, publish and revise the next allocation','Planning, independent auditors and resident representatives',
+        'Publish forecast, appropriation, contract, delivery and outcome separately. Reconcile failed deliveries, debt service and maintenance before allocating a surplus.',
+        ()=>[['Equal dividend · monthly per resident',per(r.dividend_monthly_iqd_per_resident)],
+            ['Areas with a financial gap in December',r.areas_financially_short_dec+' of '+r.areas],
+            ['Areas with verified access in December',r.areas_verified_dec+' of '+r.areas]],
+        ()=>'Report shortfalls with an owner and a new inspection date. Retest the proposed remedy against the same population and publish its costs and household effects.',
+        ['change-one','Compare a policy change'])
+    function draw(y){
+        if(book!==result){
+            book=result
+            schedule=deliverySchedule(result)
+            col('milestones',deliveryMilestones(schedule).map(([label,start])=>[label,start??'Still open in 2050']))
+        }
+        r=schedule[y.year-2027]
+        for(const button of years)button.setAttribute('aria-pressed',String(Number(button.textContent)===r.year))
+        out('date',el('score-title').textContent+' · Modelled · All Iraq · Annual flows at 2024 prices unless marked otherwise. Values round independently.')
+        const signals=[['Basic order',12-r.basic_gap_months+' / 12 months'],['Wider provision',12-r.wider_gap_months+' / 12 months'],
+            ['Homes short in December',amount(r.homes_gap_dec)],['Unserved electricity',amount(r.power_unserved_gwh)+' GWh']]
+        el('gov-signals').replaceChildren(...signals.map(([title,value])=>{
+            const box=element('div','')
+            box.append(element('small',title),element('b',value))
+            return box
+        }))
+        const issues=[]
+        if(r.basic_gap_months||r.missing_goods_months)issues.push('restore essential deliveries')
+        if(r.water_short_m_m3>1e-6||r.ecological_gap_m_m3>1e-6)issues.push('secure water and ecological flows')
+        if(r.power_unserved_gwh>1e-6)issues.push('resolve electricity shortages')
+        if(r.homes_gap_dec>1e-6)issues.push('arrange housing')
+        if(r.services_short)issues.push('review '+r.services_short+' service shortfalls')
+        if(r.power_starts_mw>r.eligible_project_mw+1e-6)issues.push('document power projects')
+        if(r.areas_verified_dec<r.areas)issues.push('verify local access')
+        out('priority',issues.length?'In '+y.year+', '+new Intl.ListFormat('en').format(issues)+'.':'Review maintenance, quality and the next year’s needs.')
+        out('proof','Evidence check · '+r.areas_verified_dec+' of '+r.areas+' areas have verified December access. '+r.contacted_lines+' of '+r.pipeline_lines+' production lines have a recorded buyer approach. '+fmt(r.eligible_project_mw)+' MW of new starts qualify under the power register.')
+        const short=result.public_services.filter(s=>s.year===y.year&&s.ordered-s.delivered>1e-6).sort((a,b)=>a.delivered/a.ordered-b.delivered/b.ordered)
+        out('service-note',y.year+' · '+(short.length?'Lowest share delivered first. Compare staffing, equipment, transport and funding for each service. Units differ and must be read separately.':'All recorded service orders clear. Verify local access and check for people unable to request service.'))
+        table('short-lines',short.map(s=>[s.title,s.unit,amount(s.ordered),amount(s.delivered),amount(s.ordered-s.delivered)]))
+        const unpriced=result.trade.filter(t=>t.year===y.year&&!(t.unit_price>0)).sort((a,b)=>b.sold_bn-a.sold_bn)
+        out('price-note',y.year+' · Annual receipts at 2024 prices, largest first. Specify a saleable unit, request a comparable quote and verify paid volume. A price alone cannot establish demand.')
+        table('unpriced',unpriced.map(t=>[t.product,amount(t.sold_bn*1000)]))
+        for(const update of decisions)update()
+        const low=schedule.reduce((a,b)=>a.fx_low_m_usd<=b.fx_low_m_usd?a:b)
+        out('low','The lowest month-end FX balance in the full plan is '+usdM(low.fx_low_m_usd)+' in '+month(low.fx_low_month)+' '+low.year+'. Test late collections and loan payments against that month before promising imports.')
+        out('stress','Requiring project records for new power changes '+y.year+' non-crude receipts from '+usdM(r.non_crude_m_usd)+' to '+usdM(r.project_test_exports_m_usd)+'. The project test leaves a December gap of '+amount(r.project_test_housing_gap)+' homes. This is a sensitivity to the supplied register. Other assumptions still apply.')
+        col('evidence',[
+            ['Household categories with physical minimum quantities',r.physical_minima+' of '+r.household_categories],
+            ['Areas with both wait and quality inputs in December',r.areas_with_wait_and_quality_dec+' of '+r.areas],
+            ['Trade lines missing a unit price',r.lines_without_unit_price+' of '+r.trade_lines],
+            ['Modelled receipts on those lines',usdM(r.sales_without_unit_price_m_usd)]])
+        out('lots-note',r.year+' · '+r.projects+' construction lines at 2024 prices. Starts and handovers belong to different vintages. These lines cover only part of national investment. Zeros are included.')
+        table('lots',result.construction.filter(c=>c.year===y.year).map(c=>[
+            c.asset,c.unit,amount(c.starts),amount(c.ready),amount(c.capital_iqd_tn*1000),amount(c.capital_fx_bn*1000)]))
+        out('month-note',r.year+' · Pass means the model meets that national test. Wider provision includes housing, services and essential utility loads. Unserved electricity includes other loads too. FX at 2024 prices.')
+        const areas=result.regional_provision.filter(row=>row.year===y.year&&!row.financial_coverage)
+        table('monthly',result.monthly.filter(m=>m.year===y.year).map(m=>[
+            m.month,m.basic?'Pass':'Gap',m.provision?'Pass':'Gap',areas.filter(row=>row.month===m.month).length+' of '+r.areas,amount(m.unserved_gwh),amount(m.reserves_m)]))
+        compare()
+    }
+    return {draw}
+}

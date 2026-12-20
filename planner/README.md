@@ -7,6 +7,7 @@ Analysts and developers who want to change assumptions, inspect settlement or re
 **Start here**
 
 - [Run the planner](https://modernecotech.github.io/cylinder_seal/) and [read the public guide](../GUIDE.md) for the six stages of an order, the glossary and the guided tours. **Simple view** and **Full model** use the same accounts.
+- [Follow the government roadmap](https://modernecotech.github.io/cylinder_seal/#government), [read the source review](GOVERNMENT.md) and [inspect coverage](coverage.csv). The annual schedules cover the [ambitious](delivery-991487.csv) and [reference](delivery-991456.csv) plans. The CSV rounds for display. Save results for underlying precision.
 - [Compare choices](#design-a-national-plan), [inspect the national comparison](#national-comparison) or [run the local checks](#run-the-local-checks). The public plan covers Iraq month by month from 2027 through 2050.
 - Use **What changed between plans?** to compare the two presets on the same inputs and year. This replays the other policy in a separate WebAssembly instance. If the current policy is custom, both presets run against the edited inputs.
 - [Change one assumption](https://modernecotech.github.io/cylinder_seal/#change-one) replays all 288 months after a single change. Public links include only an allowed preset, test key and year. Keep uploaded registers private.
@@ -17,7 +18,7 @@ Read the [visitor strategy and proposed industries](TOURISM.md), [annual account
 
 [Fashion & beauty](https://modernecotech.github.io/cylinder_seal/#world-standards) compares six proposals with leading suppliers in the UK market. Inspect the [industrial plan and evidence](WORLD_STANDARDS.md) and [36 choices with annual results](WORLD_LEDGER.md). The proposal is opt-in. The opening plan keeps its two broad markets.
 
-Use **Topics** to search all 35 sections. Switch short lists with the labelled buttons. Select a longer list’s current choice to search by name, or step through it with the arrows. Headcounts and quantities such as visitor trips display as whole numbers. Prices, rates and ratios keep useful precision. Machine-readable downloads retain the source values. The plan and reporting year stay with you as you move through the results. **Assumptions** changes the starting conditions. **Save results** downloads the current accounts and inputs. An ordinary link opens a topic or tour step with the opening inputs on a new device.
+Use **Topics** to search all 36 sections. Switch short lists with the labelled buttons. Select a longer list’s current choice to search by name, or step through it with the arrows. Headcounts and quantities such as visitor trips display as whole numbers. Prices, rates and ratios keep useful precision. The complete JSON download retains source values. The plan and reporting year stay with you as you move through the results. **Assumptions** changes the starting conditions. **Save results** downloads the current accounts and inputs. An ordinary link opens a topic or tour step with the opening inputs on a new device.
 
 The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
@@ -320,6 +321,7 @@ target/release/cylinder-plan pack ../national target/rebuilt
 diff -qr iraq target/rebuilt
 bash web/build.sh
 node web/check.mjs
+node web/check-delivery.mjs
 node web/match-accounts.mjs
 node web/check-experiments.mjs
 node web/preview.mjs

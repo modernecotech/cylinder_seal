@@ -12,6 +12,7 @@ The planner models all of Iraq month by month from 2027 to 2050. Change an assum
 
 | Start with a question | Where to explore |
 | --- | --- |
+| **What would government do first?** | [First 100 days and annual decisions](https://modernecotech.github.io/cylinder_seal/#government) · [Funding, delivery and data checks](planner/GOVERNMENT.md) |
 | **Understand the proposal** | [Follow one order](https://modernecotech.github.io/cylinder_seal/#idea) · [Daily life](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [When work changes](https://modernecotech.github.io/cylinder_seal/#guide-work-1) |
 | **What changes for a resident?** | [Explain the basic order](https://modernecotech.github.io/cylinder_seal/#package-detail) · [Track changing service needs](https://modernecotech.github.io/cylinder_seal/#current-needs) · [Test price protection](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=choice-high&year=2050) |
 | **Explore the national model** | [Change one assumption](https://modernecotech.github.io/cylinder_seal/#change-one) · [Iraqi producers](https://modernecotech.github.io/cylinder_seal/#guide-produce-1) · [Infrastructure map](https://modernecotech.github.io/cylinder_seal/#infrastructure) |

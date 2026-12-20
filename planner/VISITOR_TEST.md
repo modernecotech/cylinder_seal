@@ -12,6 +12,7 @@ Use the published [planner](https://modernecotech.github.io/cylinder_seal/) in a
 | Find two different basic-order figures for 2050 and explain the difference. | Do they recognise the time period and price basis? |
 | See what happens if foreign demand weakens in 2040. Reopen the same comparison. | Can they name the starting plan, find household and FX results, and reproduce the test from a link? |
 | Decide whether export customers and local access are proven. | Do they find the registers and distinguish assumed markets from collected sales? |
+| Find what government would have to deliver in 2027. Test the equipment credit and inspect 2034. | Can they distinguish total investment from government spending, starts from commissioned power and the lowest monthly FX balance from the closing balance? |
 | Return to the national overview. | Can they do so without losing their plan and year? |
 
 For each task record the first place tried, where the visitor hesitated, the explanation in their own words and whether they needed help. Keep notes anonymous. Prioritise mistaken conclusions about payments and evidence. Repeat the same tasks after any revision.

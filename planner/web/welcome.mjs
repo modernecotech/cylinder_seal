@@ -179,6 +179,8 @@ function visitorReader(){
 function visitorComparison(planName,preset){
     const hypotheses=[
         ['choice','Choice allowance','index_choice','Set the IQD amount in each monthly order using either a fixed face value or the retail price index. Recalculate deliveries, inflation, investment and foreign costs.',['Fixed in IQD',()=>false],['Track prices',()=>true]],
+        ['credit','Equipment credit','equipment_financed','Vary the available share of the industry credit line. Other financing settings stay fixed. Compare the capital actually bought, repayment schedule, power starts and housing gap.',['No line',()=>0],['Full line',()=>1]],
+        ['unfinished','Unfinished homes','inherited_unfinished_m','Test how many unfinished units can be offered for completion. Ready homes stay fixed. A unit still requires finishing funds and crews.',['None',()=>0],['Two million',()=>2]],
         ['oil','Crude exports','oil_exit_year','The phase-out reaches zero in the chosen year.',['Earlier · 2040',()=>2040],['Later · 2060',()=>2060]],
         ['automation','Automation','automation_efficiency','Change the share of conventional tasks open to automation. Installation, power and maintenance are still required.',['70% of tasks',()=>0.7],['100% of tasks',()=>1]],
         ['suppliers','Iraqi suppliers','supplier_elasticity','Change how strongly accumulated production experience expands qualified tooling capacity.',['Half the response',v=>v*0.5],['Twice the response',v=>v*2]],
@@ -216,7 +218,7 @@ function visitorComparison(planName,preset){
         if(test){
             const old=result.grid.economy[test.field],next=test.edit(old)
             same=JSON.stringify(old)===JSON.stringify(next)
-            const format=v=>typeof v==='boolean'?(v?'Tracks prices':'Fixed in IQD'):Array.isArray(v)?v.map(n=>fmt(n*1e6)).join(' / '):test.field==='oil_exit_year'?String(v):test.field==='export_service_pct'?fmt(v)+'%':fmt(100*v,2)+'%'
+            const format=v=>typeof v==='boolean'?(v?'Tracks prices':'Fixed in IQD'):Array.isArray(v)?v.map(n=>fmt(n*1e6)).join(' / '):test.field==='inherited_unfinished_m'?fmt(v*1e6)+' homes':test.field==='oil_exit_year'?String(v):test.field==='export_service_pct'?fmt(v)+'%':fmt(100*v,2)+'%'
             el('single-rule').textContent=test.rule+' '+format(old)+' → '+format(next)+'.'
         }else el('single-rule').textContent='Choose one change. The full 2027–2050 calculation runs on this device.'
         el('single-run').disabled=!key||same
@@ -255,6 +257,9 @@ function visitorComparison(planName,preset){
                 ['Residents',y.residents_m*1e6],
                 ['Homes required',p.homes_required],
                 ['Homes short',y.housing_gap],
+                ['Serviced homes ready',run.construction.find(c=>c.year===y.year&&c.id==='homes').ready],
+                ['Power starts in MW',run.power_stations[i].started_mw],
+                ['Power commissioned in MW',run.power_stations[i].commissioned_mw],
                 ['Months short of basics',y.short_months],
                 ['Months with wider gaps',y.provision_gaps],
                 ['Active service lines',p.active_services],
@@ -267,6 +272,10 @@ function visitorComparison(planName,preset){
                 ['Crude receipts',y.oil_bn*1000],
                 ['Investment',y.investment_bn*1000],
                 ['FX for capital goods',y.capital_fx_bn*1000],
+                ['Bridge drawn',y.draw_bn*1000],
+                ['Principal paid',y.repaid_bn*1000],
+                ['Interest paid',y.interest_bn*1000],
+                ['Bridge outstanding in December',y.debt_bn*1000],
                 ['Closing FX reserves',y.closing_fx_bn*1000]
             ]
         })
@@ -281,7 +290,7 @@ function visitorComparison(planName,preset){
         el('family-balance').textContent=context+'In the changed case, requests for additional orders average '+fmt(change.real_request_iqd)+' IQD per person per month in 2024 prices. Suppliers fill '+fmt(change.real_extra_iqd)+' IQD and leave '+fmt(change.real_unfilled_iqd)+' IQD unfilled.'
         const sections=new Map([
             ['Choice allowance in the order','Per resident · Monthly average · 2024 IQD'],
-            ['Residents','All Iraq · Annual counts and year-end housing'],
+            ['Residents','All Iraq · Annual quantities and year-end housing'],
             ['Domestic value for use in Iraq','All Iraq · Annual flows and closing reserves · Million 2024 USD']
         ])
         el('single-table').tBodies[0].replaceChildren(...output.start[i].flatMap(([label,a],j)=>{

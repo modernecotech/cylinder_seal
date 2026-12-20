@@ -1,0 +1,63 @@
+<div data-page="government" hidden>
+<section id="government">
+<div class="overline">Government roadmap · Proposed responsibilities</div>
+<div class="bar"><h2>What would Iraq need to deliver?</h2><button id="gov-csv" class="secondary">Download 24 years · CSV</button></div>
+<p>Start by protecting essentials. Then work backwards from the homes, services and production people need. Use the year buttons to see what must be paid for, what could open and what could still fall short.</p>
+<div id="gov-years" role="group" aria-label="Delivery year"></div>
+<p id="gov-date" role="status"></p>
+<div id="gov-signals"></div>
+<p id="gov-priority"></p>
+<p id="gov-proof"></p>
+<details id="gov-start">
+<summary>First 100 days · Who does what before new commitments?</summary>
+<ol>
+<li><b>Day one · Cabinet and local authorities.</b> Continue food, medicine, housing assistance, education, utility support, wages and pensions. Open a free route to report missed provision. Keep alternatives for residents without a device or paid work.</li>
+<li><b>Days 1–30 · Planning and statistics teams.</b> Reconcile residents, existing homes, unfinished units, school places, clinic capacity and outage logs by area. Give every site a unique ID. Publish missing records and dates.</li>
+<li><b>Days 31–60 · Finance and procuring ministries.</b> Get comparable bids, staff commitments and delivery dates. Identify local costs, foreign invoices, maintenance and loan terms separately. Test the plan again with delayed connections and fewer buyers.</li>
+<li><b>Days 61–100 · Cabinet, legislature and independent reviewers.</b> Publish the proposed appropriations, safeguards, conflicts of interest and appeals process. Test settlement alongside existing provision. Require evidence of receipt and a duplicate-payment check before any change to benefits.</li>
+</ol>
+<a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/GOVERNMENT.md">Read the implementation and audit guide →</a>
+</details>
+<h3>Annual decisions in order</h3>
+<p>Teams can prepare in parallel. Expand each decision for the responsible team, amount, proof required and response to a shortfall. These are modelled national requirements. An appropriation, signed contract and verified delivery each need separate records.</p>
+<div id="gov-decisions"></div>
+<p>Retest a decision on the current plan. <button id="gov-credit" class="secondary">Change equipment credit</button> <button id="gov-inventory" class="secondary">Change unfinished homes</button></p>
+<h3>What holds through 2050?</h3>
+<p>First year from which the selected plan keeps meeting each test. A later setback moves the date. The project test requires records for new generating projects while keeping the other assumptions.</p>
+<div id="gov-milestones"></div>
+<p id="gov-low"></p>
+<p id="gov-stress"></p>
+<h3>Where is the evidence missing?</h3>
+<div id="gov-evidence"></div>
+<p>Unknown means the plan cannot establish the answer. Missing buyer or project records tell us what has been submitted. They say nothing about unsubmitted activity in Iraq.</p>
+<details id="gov-short"><summary>Which public services fall short?</summary>
+<p id="gov-service-note"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Unfilled public services"><table><thead><tr><th>Service</th><th>Unit</th><th>Ordered</th><th>Delivered</th><th>Unfilled</th></tr></thead><tbody id="gov-short-lines"></tbody></table></div></details>
+<details id="gov-prices"><summary>Which trade lines need prices?</summary>
+<p id="gov-price-note"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Missing unit prices"><table><thead><tr><th>Product or service</th><th>Simulated receipts · USD m</th></tr></thead><tbody id="gov-unpriced"></tbody></table></div></details>
+<details id="gov-works">
+<summary>Inspect every construction line</summary>
+<p id="gov-lots-note"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Annual construction lines"><table>
+<thead><tr><th>Work</th><th>Unit</th><th>Starts</th><th>Ready this year</th><th>Local IQD bn</th><th>Imported USD m</th></tr></thead>
+<tbody id="gov-lots"></tbody></table></div>
+</details>
+<details id="gov-months">
+<summary>Inspect the 12 monthly checks</summary>
+<p id="gov-month-note"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Monthly national checks"><table>
+<thead><tr><th>Month</th><th>Basic order</th><th>Wider provision</th><th>Areas short financially</th><th>Unserved GWh</th><th>Closing FX · USD m</th></tr></thead>
+<tbody id="gov-monthly"></tbody></table></div>
+</details>
+<details id="gov-record">
+<summary>Compare reported results with the plan</summary>
+<p>Download a blank report for the selected year. Enter national totals and a dated public source for each value in the JSON file. Use 2024 prices and the exact units shown. Leave missing values blank as null. Never include personal information.</p>
+<div class="bar"><button id="gov-template" class="secondary">Download reporting template</button><label>Open a report on this device<input type="file" id="gov-file" accept=".json,application/json"></label><button id="gov-clear" class="secondary">Clear report</button></div>
+<p role="status" id="gov-notice">No national report loaded.</p>
+<div id="gov-actuals"></div>
+<small>Submitted figures stay in this tab and remain unverified. They do not change the simulation or enter the saved plan. Compare the same report with another plan by switching plans above.</small>
+</details>
+<p><a href="#accounts">Inspect the underlying accounts</a> · <a href="#basis-check">Understand the evidence</a> · <a href="#change-one">Retest one assumption</a></p>
+</section>
+</div>

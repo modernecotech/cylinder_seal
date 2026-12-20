@@ -45,6 +45,7 @@ function setupNavigation(){
         ]],
         ['Plan builder','Which choices change the outcome?', 'M3 21h18M6 17v-6h3v6zm6 0V4h3v13zm6 0V8h3v9z',[
             ['open-plans','Compare plans','design scenario simulations change create experiment choices product activity'],
+            ['government','Government roadmap','cabinet first 100 days delivery steps annual budget real results targets progress implementation evidence finance government action'],
             ['change-one','Change one assumption','compare assumption scenario test share oil exports automation population'],
             ['basis-check','Evidence & assumptions','observed funded contracted modelled assumed evidence status'],
             ['assumptions','Assumptions','edit inputs policy settings cost plan baseline reference'],
@@ -83,6 +84,7 @@ function setupNavigation(){
         buyers:'A market opportunity has to become a competitive offer and a paid order.',
         'customer-evidence':'A buyer enquiry gives a producer less certainty than a paid repeat order.',
         'open-plans':'Changes that work alone can compete for the same resources when combined.',
+        government:'Before committing money, check who can deliver, when capacity opens and which evidence is missing.',
         'change-one':'Holding other inputs steady helps explain which choice changed the outcome.',
         'basis-check':'An assumption about future demand is weaker evidence than an invoice and a payment.',
         assumptions:'The opening inputs shape every later result.',
