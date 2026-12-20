@@ -38,9 +38,24 @@ These are selected uses within the national plan. Do not add them to total inves
 The [Central Bank’s quarterly figures](https://cbi.iq/static/uploads/up/file-179429824938570.xlsx) show a 46% drop in first-half crude export values from 2025 to 2026, based on preliminary 2026 data. Two tests apply that change differently.
 
 - **Already signed invoices.** Removing the equipment draw and its debt service while keeping 2027 orders unchanged leaves a $759 million shortfall in December. If receipts also fall by the observed proportion for the first six months, the first cash gap appears in June and the year ends $23,594 million short. These are monthly liquidity requirements at 2024 prices before any reserve buffer.
-- **Adjustable orders.** Under a prolonged stress using the same proportion to reduce the oil volume path, the equipment-only case misses 60 months of basic provision starting in January 2046. Emergency borrowing covers the inputs but leaves $83,170 million principal outstanding and $18,919 million overdue debt service in December 2050. Those amounts overlap. The wider test fails throughout. A shrinking oil path and hypothetical future buyers make this a risk test. They do not establish a funding commitment.
+- **Adjustable orders.** Under a prolonged stress using the same proportion to reduce the oil volume path, the equipment-only case misses 60 months of basic provision starting in January 2046. Emergency borrowing covers the inputs but leaves $138,172 million principal outstanding and $41,245 million overdue debt service in December 2050. Those amounts overlap. The wider test fails throughout. A shrinking oil path and hypothetical future buyers make this a risk test. They do not establish a funding commitment.
 
 Ask for two priced schedules before award. Protect current supply and essential imports under confirmed finance. Quote additional capacity separately for release when suppliers, staff and funding are ready. [Read the financing method](opening/README.md#two-different-financing-questions).
+
+## Check local service and funding records
+
+Open **Government roadmap → What do we know about water and clinics in each area?** The [18-area table](evidence/local-services.json) preserves the boundaries and names used for this comparison. The [Ministry of Planning’s 2024 census analysis](https://hci.mop.gov.iq/wp-content/uploads/2026/12/%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A3%D9%87%D8%AF%D8%A7%D9%81-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AF%D8%A7%D9%85%D8%A9.pdf) reports two different things.
+
+- **Water, table 3.** In 2024, 83.6% of households reported piped water inside the dwelling as their main water source. The urban figure was 89.1% and the rural figure 68%. In Dhi Qar the corresponding figures were 84.2% and 38.3%. Use the published national estimate directly. A simple mean of the areas would give small and large populations the same weight.
+- **Clinics, table 9.** The 2022 inventory reports 2,914 primary health centres. Doctors managed 1,385 and other health professionals managed 1,529. The release check reconciles both columns to all 18 areas.
+
+Before planning a service increase, the water directorate should check each supply zone for hours, interruptions and water quality. Health authorities should verify operating sites, staff, medicines, travel and waiting times. Publish the date, numerator, eligible population, definition and missing records. Keep household water-source percentages separate from resident access rates. A historical building count creates no staffed service in the simulation.
+
+**Finance should reconcile each draw.** The [World Bank Iraq loan record](https://financesone.worldbank.org/countries/iraq) identifies rail P507282 (IBRD 98420, $930 million) and roads P510293 (IBRD 99770, $900 million). The [opening file](opening/records.json) uses appraisal schedules in nominal USD. Record actual releases by project, invoice and date before treating them as cash. Neither approval provides unrestricted credit for essential goods or industrial machinery. Use an empty release list to test no documented bridge funding.
+
+## When basic orders are at risk
+
+The [continuity test](DECISIONS.md#protect-basic-orders) compares sixteen combinations under identical shocks. In the lower-oil case without bridge loans, reducing assumed voluntary switching to imports from 85% to 25% alone leaves 38 months of missed basic orders. Changing site allocations and local supplier priority as well brings that count to zero. It leaves 34 months with unpaid bills and 279 months with wider shortages. Check actual willingness to substitute and the imported content of Iraqi deliveries before recommending that path.
 
 ## Annual decisions through 2050
 
@@ -83,9 +98,9 @@ These are matched replays of the whole country with one input changed from the a
 | [Remove equipment credit](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=credit-low&year=2027) | 21,354 | 42,247 | 157 | 2041 | 1,265,710 |
 | [Two million unfinished homes](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=unfinished-high&year=2027) | 23,720 | 52,810 | 129 | 2038 | 1,517,839 |
 | [Protect the choice allowance against prices](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=choice-high&year=2050) | 23,157 | 50,295 | 129 | 2038 | 1,480,051 |
-| [Require power project records](https://modernecotech.github.io/cylinder_seal/#project-check) with the empty opening register | 469,958 | 0 | 288 | Unreached | 1,390 |
+| [Require power project records](https://modernecotech.github.io/cylinder_seal/#project-check) with the empty opening register | 469,958 | 0 | 288 | Unreached | 1,363 |
 
-The housing test keeps the assumed one million ready homes and doubles the unfinished stock from one million to two million. Only paid finishing work enters service. The amount spent in 2027 is unchanged. Indexing raises the 2050 monthly basic order from 200,000 to 204,323 IQD per resident at 2024 prices. Under the empty power register, more resources initially reach housing, but shortages later reach 6,738,169 homes. Missing records tell us how exposed the model is to commissioning assumptions. They cannot establish that Iraq has no real projects.
+The housing test keeps the assumed one million ready homes and doubles the unfinished stock from one million to two million. Only paid finishing work enters service. The amount spent in 2027 is unchanged. Indexing raises the 2050 monthly basic order from 200,000 to 204,323 IQD per resident at 2024 prices. Under the empty power register, more resources initially reach housing, but shortages later reach 6,734,508 homes. Missing records tell us how exposed the model is to commissioning assumptions. They cannot establish that Iraq has no real projects.
 
 ## What the data can support
 

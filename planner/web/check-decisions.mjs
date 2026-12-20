@@ -25,10 +25,20 @@ function same(a,b,path){
 }
 const all=process.argv.includes('--native')
 const cases=['selected','combined','buyers','oil','projects','unfinanced','no_earmark']
+const exportIndex=process.argv.indexOf('--csv')
+const output=[]
+function collect(name,book){
+    if(exportIndex<0)return
+    const [header,...rows]=decisionYearsCsv(book).trimEnd().split('\n')
+    if(!output.length)output.push('case,'+header)
+    assert.equal(output[0],'case,'+header)
+    output.push(...rows.map(s=>name+','+s))
+}
 try{
     for(const stress of cases){
         const study={stress}
         const book=solver.decide(reference,study)
+        collect(stress,book)
         const {trials,register}=book
         assert.equal(trials.length,16)
         assert.equal(decisionYearsCsv(book).trim().split('\n').length,385)
@@ -83,7 +93,9 @@ try{
             assert.equal(trials[1].measures.missed,141)
         }
         if(stress==='buyers'){
-            assert.equal(a.missed,6)
+            assert.equal(a.missed,0)
+            assert.equal(a.wider,273)
+            near(a.emergency_m,0,stress)
             assert.equal(trials[8].measures.missed,0)
             assert.equal(trials[8].measures.wider,271)
         }
@@ -102,5 +114,57 @@ try{
         }
         console.log(stress,'· 16 full national responses ·',all?'Rust and Wasm agree':'Wasm verified')
     }
+    const scenarios=[
+        ['recovery',{}],['parts',{domestic_inputs_share:.02}],['buyers',{no_new_buyers:true}],
+        ['power',{documented_power:true}],['stack',{domestic_inputs_share:.02,no_new_buyers:true,documented_power:true}],
+        ['selected',{}]
+    ]
+    for(const [tag,edits] of scenarios){
+        const study={stress:tag==='selected'?'selected':'combined',continuity:{import_fallback:.25,works_share:.5,works_from:2031,...edits}}
+        const book=solver.decide(reference,study)
+        assert.equal(book.trials.length,16)
+        collect('continuity_'+tag,book)
+        const [header,...rows]=decisionYearsCsv(book).trim().split('\n')
+        assert.equal(rows.length,384)
+        const value=(i,k)=>Number(rows[24*i].split(',')[header.split(',').indexOf(k)])
+        for(const [i,t] of book.trials.entries()){
+            assert.equal(t.code,i)
+            const m=t.measures,e=t.grid.economy,end=t.years.at(-1)
+            assert.equal(t.years.length,24)
+            assert.equal(value(i,'continuity'),1)
+            assert.equal(value(i,'protect_inputs'),0)
+            assert.equal(value(i,'import_fallback_bp'),i&1?2500:8500)
+            assert.equal(value(i,'allocation_start'),i&2?2031:2034)
+            assert.equal(value(i,'works_fulfilled_bp'),i&4?5000:9500)
+            assert.equal(value(i,'domestic_inputs_bp'),edits.domestic_inputs_share?200:0)
+            assert.equal(e.make_local.resident_first,!!(i&8))
+            assert.equal(e.evidence.require_grid_projects,!!edits.documented_power)
+            assert.equal(e.new_orders_factor,edits.no_new_buyers?0:grid.economy.new_orders_factor)
+            for(const [measure,annual] of [['missed','basic_misses'],['wider','wider_misses'],['arrears_months','arrears_months'],['goods','local_quantity_misses']]){
+                assert.equal(m[measure],t.years.reduce((n,y)=>n+y[annual],0))
+            }
+            for(const y of t.years){
+                assert(y.fx_m>=-1e-6 && y.deferred_upkeep_m>=-1e-6 && y.programme_operations_m>=-1e-6)
+                if(tag!=='selected')assert.equal(y.emergency_m+y.equipment_m,0)
+            }
+            if(i===15||(tag==='recovery'&&[0,1,7,9,13,14].includes(i))){
+                const values=[i,m.missed,m.wider,m.arrears_months,m.unfunded_inputs_m,end.homes_missing]
+                const row='| '+tag+' | '+values.map(v=>Math.round(v).toLocaleString('en-US')).join(' | ')+' |'
+                assert(guide.includes(row),'Refresh DECISIONS.md '+row)
+            }
+        }
+        if(all){
+            const spec=join(temp,'continuity.json'),out=join(temp,'results.json')
+            writeFileSync(spec,JSON.stringify(study))
+            execFileSync('target/release/cylinder-plan',['decide',out,'--study',spec],{cwd:root})
+            same(book,JSON.parse(readFileSync(out)),'continuity.'+tag)
+        }
+        assert.deepEqual(solver.score(reference),original)
+        console.log(tag,'· 16 continuity responses ·',all?'Rust and Wasm agree':'Wasm verified')
+    }
     assert.throws(()=>solver.decide(reference,{register:{rules:{standards:[{}]}}}))
+    if(exportIndex>=0){
+        assert.equal(output.length,1+(cases.length+scenarios.length)*16*24)
+        writeFileSync(process.argv[exportIndex+1],output.join('\n')+'\n')
+    }
 }finally{rmSync(temp,{recursive:true,force:true})}

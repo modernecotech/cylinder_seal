@@ -8,7 +8,8 @@ Analysts and developers who want to change assumptions, inspect settlement or re
 
 - [Run the planner](https://modernecotech.github.io/cylinder_seal/) and [read the public guide](../GUIDE.md) for the six stages of an order, the glossary and the guided tours. **Simple view** and **Full model** use the same accounts.
 - [Plan the first five years](https://modernecotech.github.io/cylinder_seal/opening/) and [audit ten financing cases](opening/README.md). Separate signed invoices, possible changes in investment and emergency borrowing.
-- [Test sixteen responses](DECISIONS.md) to shortages, compare trade-offs, and inspect the register for dated service orders, household standards, funding and local results. Run `target/release/cylinder-plan decide decisions.json` to reproduce the comparison.
+- [Test basic orders during a disruption](DECISIONS.md#protect-basic-orders) under the same shocks and [check historical water and clinic records](GOVERNMENT.md#check-local-service-and-funding-records).
+- [Test sixteen immediate responses](DECISIONS.md) to shortages, compare trade-offs, and inspect the register for dated service orders, household standards, funding and local results. Run `target/release/cylinder-plan decide decisions.json` to reproduce the comparison.
 - [Follow the government roadmap](https://modernecotech.github.io/cylinder_seal/#government), [read the source review](GOVERNMENT.md) and [inspect coverage](coverage.csv). The annual schedules cover the [ambitious](delivery-991487.csv) and [reference](delivery-991456.csv) plans. The CSV rounds for display. Save results for underlying precision.
 - [Compare choices](#design-a-national-plan), [inspect the national comparison](#national-comparison) or [run the local checks](#run-the-local-checks). The public plan covers Iraq month by month from 2027 through 2050.
 - Use **What changed between plans?** to compare the two presets on the same inputs and year. This replays the other policy in a separate WebAssembly instance. If the current policy is custom, both presets run against the edited inputs.
@@ -51,7 +52,7 @@ The following results hold the opening plan’s policy settings fixed. Each row 
 | Lower population | 64.74m | $6,340bn | $97,932 | $1,699.16bn | 0 | 0 months |
 | Central population | 71.93m | $5,728bn | $79,629 | $1,514.13bn | 0 | 0 months |
 | Higher population | 79.12m | $3,211bn | $40,587 | $953.78bn | 0 | 0 months |
-| Named power projects required | 71.93m | $207bn | $2,875 | $1.39bn | 6,738,169 | 12 months |
+| Named power projects required | 71.93m | $202bn | $2,804 | $1.36bn | 6,734,508 | 12 months |
 
 The central path assumes 158.68 GW of operating capacity at new stations by 2050. The power test shows the exposure of these results to construction assumptions. A zero in the evidence register describes the supplied records. It says nothing about how many plants or customers exist in Iraq. Read the [assumptions and limitations](EVIDENCE.md) before interpreting any path.
 

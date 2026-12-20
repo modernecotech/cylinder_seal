@@ -49,6 +49,20 @@ assert.deepEqual(keys(designs,'hs').sort(),keys(prices,'hs').sort())
 console.log(names.length+' catalogue files in each build, six supplementary catalogues and dated source controls checked.')
 const solver=await openSolver(name=>file('target/browser/'+name))
 const data=solver.open()
+const local=json('evidence/local-services.json')
+const byArea=local.rows.filter(r=>r.area!=='Iraq'),national=local.rows.at(-1)
+assert.equal(national.area,'Iraq')
+assert.equal(local.rows.length,19)
+assert.deepEqual(keys(byArea,'area').sort(),keys(data.areas,'id').sort())
+assert.equal(new URL(local.source).hostname,'hci.mop.gov.iq')
+assert.deepEqual([national.urban,national.rural,national.all],[89.1,68,83.6])
+assert.deepEqual([national.doctor,national.professional,national.total],[1385,1529,2914])
+for(const k of ['doctor','professional','total'])assert.equal(sum(byArea,k),national[k])
+for(const r of local.rows){
+    assert.equal(r.doctor+r.professional,r.total)
+    assert(r.rural>=0 && r.urban<=100 && r.rural<=r.all && r.all<=r.urban)
+}
+
 const controls=['bank','budget','cash','credit','debt','energy','fx','goods','government','materials','population','water','workers']
 const reports=[]
 for(const plan of [data.reference-31,data.reference]){
@@ -166,7 +180,7 @@ for(const [edit,expected] of [
     [{equipment_financed:0},[21354,42247,157,2041,1265710]],
     [{inherited_unfinished_m:2},[23720,52810,129,2038,1517839]],
     [{index_choice:true},[23157,50295,129,2038,1480051]],
-    [{evidence:{...data.grid.economy.evidence,require_grid_projects:true}},[469958,0,288,null,1390]]
+    [{evidence:{...data.grid.economy.evidence,require_grid_projects:true}},[469958,0,288,null,1363]]
 ]){
     const grid=structuredClone(data.grid)
     Object.assign(grid.economy,edit)

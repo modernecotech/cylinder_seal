@@ -762,3 +762,19 @@ p.why{margin:6px 0 12px;max-width:80ch}
  #response-list td,#response-list th{padding:6px 4px}
  #response-list td:first-child{width:102px}
 }
+
+/* The year selector is also a calendar of missed deliveries. */
+.continuity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;padding-block:10px}
+.continuity-grid label{display:block;min-width:0;color:var(--ink);font-weight:600}
+.continuity-grid input[type=number]{display:block;margin:6px 0;padding:6px;width:100%;max-width:12em;box-sizing:border-box;font-size:16px}
+.continuity-grid small{display:block;font-size:14px;line-height:1.45;font-weight:400}
+#gov-local .wrap{overflow:auto;max-width:100%}
+#gov-local tr:last-child{font-weight:700;background:#e2ede8}
+#continuity-years{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#continuity-years button{display:grid;gap:2px;background:white;color:var(--ink);border:2px solid transparent;min-width:0;padding:3px;font:600 13px/1.5 system-ui;font-variant-numeric:tabular-nums}
+#continuity-years button:hover{border-color:var(--river)}
+#continuity-years button[aria-pressed=true]{background:var(--river);color:white}
+#continuity-years span:nth-child(n+2){display:flex;align-items:center;justify-content:space-between;gap:2px;padding-inline:3px;color:var(--ink);background:linear-gradient(to right,#f3c4a9 var(--missed),#edf3ed var(--missed))}
+@media(max-width:970px){#continuity-years{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){#continuity-years{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:410px){#continuity-years{grid-template-columns:repeat(3,minmax(0,1fr))}}

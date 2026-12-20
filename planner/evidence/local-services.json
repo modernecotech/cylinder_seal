@@ -1,0 +1,26 @@
+{
+  "source": "https://hci.mop.gov.iq/wp-content/uploads/2026/12/%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A3%D9%87%D8%AF%D8%A7%D9%81-%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AF%D8%A7%D9%85%D8%A9.pdf",
+  "water": "Table 3, pp. 17–18. Households reporting piped water inside the dwelling as their main source, percent, 2024.",
+  "health": "Table 9, p. 44. Primary health centres by management, 2022.",
+  "rows": [
+    { "area": "Nineveh", "urban": 88.7, "rural": 67.9, "all": 79.8, "doctor": 146, "professional": 60, "total": 206 },
+    { "area": "Kirkuk", "urban": 90.1, "rural": 59.8, "all": 83.3, "doctor": 70, "professional": 56, "total": 126 },
+    { "area": "Diyala", "urban": 90.2, "rural": 67.5, "all": 80.4, "doctor": 64, "professional": 41, "total": 105 },
+    { "area": "Anbar", "urban": 86.8, "rural": 77.6, "all": 83.1, "doctor": 79, "professional": 109, "total": 188 },
+    { "area": "Baghdad", "urban": 89.6, "rural": 66.4, "all": 86.7, "doctor": 246, "professional": 17, "total": 263 },
+    { "area": "Babil", "urban": 94.5, "rural": 69.4, "all": 81.8, "doctor": 62, "professional": 62, "total": 124 },
+    { "area": "Karbala", "urban": 93, "rural": 79.1, "all": 89.7, "doctor": 40, "professional": 23, "total": 63 },
+    { "area": "Wasit", "urban": 89.9, "rural": 65.8, "all": 82.3, "doctor": 21, "professional": 60, "total": 81 },
+    { "area": "Salah al-Din", "urban": 87.9, "rural": 67.6, "all": 78.5, "doctor": 43, "professional": 79, "total": 122 },
+    { "area": "Najaf", "urban": 94.7, "rural": 86.4, "all": 91.6, "doctor": 26, "professional": 55, "total": 81 },
+    { "area": "Qadisiyah", "urban": 94.5, "rural": 80, "all": 88.5, "doctor": 44, "professional": 40, "total": 84 },
+    { "area": "Muthanna", "urban": 94.3, "rural": 72.1, "all": 82.4, "doctor": 7, "professional": 69, "total": 76 },
+    { "area": "Dhi Qar", "urban": 84.2, "rural": 38.3, "all": 71.2, "doctor": 145, "professional": 23, "total": 168 },
+    { "area": "Maysan", "urban": 87.5, "rural": 52.2, "all": 80.1, "doctor": 36, "professional": 39, "total": 75 },
+    { "area": "Basra", "urban": 89.4, "rural": 66.7, "all": 86.2, "doctor": 43, "professional": 101, "total": 144 },
+    { "area": "Duhok", "urban": 89.1, "rural": 80.2, "all": 87.4, "doctor": 88, "professional": 83, "total": 171 },
+    { "area": "Sulaymaniyah", "urban": 84.6, "rural": 39.1, "all": 80, "doctor": 126, "professional": 430, "total": 556 },
+    { "area": "Erbil", "urban": 86.1, "rural": 72.3, "all": 84, "doctor": 99, "professional": 182, "total": 281 },
+    { "area": "Iraq", "urban": 89.1, "rural": 68, "all": 83.6, "doctor": 1385, "professional": 1529, "total": 2914 }
+  ]
+}

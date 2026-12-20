@@ -774,7 +774,7 @@ pub struct Opening {
     pub oil: f64,
     pub buyers: f64,
     pub wage: f64,
-    pub spares: bool,
+    pub net_recurring_fx_m: f64,
 }
 #[derive(Default, Debug)]
 pub struct Order {
@@ -1400,8 +1400,22 @@ impl Programme {
             if i == DESAL {
                 s.resource_limit = s.resource_limit.min(fill(c.water.brine_limit_mm3, s.brine));
             }
-            if !o.spares && s.operating_fx > 0. {
-                s.resource_limit = 0.;
+        }
+        // A positive balance cannot fund every operator. Share the uncommitted
+        // FX in proportion to feasible maintenance and distribution invoices.
+        // Keep domestic-only operations independent of the foreign bill.
+        let required: f64 = firms
+            .iter()
+            .map(|s| s.operating_fx * s.resource_limit)
+            .sum();
+        let available = o.reserves + o.net_recurring_fx_m + order.grid.infra_capital_m
+            - order.grid.service()
+            - order.imports;
+        let covered = fill(available.max(0.), required);
+        for &i in &sequence {
+            let s = &mut firms[i];
+            if s.operating_fx > 0. {
+                s.resource_limit *= covered;
             }
             let net = (s.fee - s.utility - s.upkeep - s.commission - s.wages - s.credit_service)
                 * s.resource_limit;

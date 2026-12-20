@@ -97,8 +97,13 @@ export function annualDeliveryCsv(rows){
 export function decisionYearsCsv(book){
     return annualDeliveryCsv(book.trials.flatMap(t=>t.years.map(y=>({
         plan:book.plan,response:t.code,year:y.year,
-        protect_inputs:+!!(t.code&1),rebid_sites:+!!(t.code&2),rebid_tools:+!!(t.code&4),
+        protect_inputs:+!!t.grid.economy.response?.protect_inputs,rebid_sites:+!!t.grid.economy.response?.rebid_sites,rebid_tools:+!!t.grid.economy.response?.rebid_tools,
         switch_priority:+!!(t.code&8),resident_first:+t.grid.economy.make_local.resident_first,
+        continuity:+!!book.continuity,import_fallback_bp:10000*t.grid.economy.import_fallback,
+        allocation_start:t.grid.economy.works_from,works_shortage_bp:10000*t.grid.economy.shortage_works_share,
+        works_fulfilled_bp:10000*t.grid.economy.fulfilled_works_share,domestic_inputs_bp:10000*t.grid.economy.domestic_inputs_share,
+        require_grid_projects:+t.grid.economy.evidence.require_grid_projects,new_orders_factor_bp:10000*t.grid.economy.new_orders_factor,
+        arrears_months:y.arrears_months,programme_operations_fx_usd_m:y.programme_operations_m,deferred_upkeep_usd_m:y.deferred_upkeep_m,
         residents:y.residents,basic_gaps_months:y.basic_misses,wider_gaps_months:y.wider_misses,
         goods_gaps_months:y.local_quantity_misses,unmeasured_categories_dec:y.missing_standards.length,
         areas_missing_access_evidence_dec:y.unknown_access,

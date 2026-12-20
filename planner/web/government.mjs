@@ -16,6 +16,12 @@ function governmentReader(){
         for(const text of row)tr.insertCell().textContent=text
         return tr
     }))
+    const local=/* LOCAL RECORDS */
+    const national=local.rows.find(v=>v.area==='Iraq')
+    const percent=v=>v.toLocaleString('en-US',{maximumFractionDigits:1})+'%'
+    el('local-source').href=local.source
+    el('local-baseline').textContent='In 2024, '+percent(national.urban)+' of urban households and '+percent(national.rural)+' of rural households reported piped water inside the home as their main source. Iraq recorded '+fmt(national.total)+' primary health centres in 2022.'
+    table('local-services',local.rows.map(v=>[v.area,percent(v.urban),percent(v.rural),percent(v.all),fmt(v.doctor),fmt(v.professional),fmt(v.total)]))
     let book,schedule,r,report,ticket=0
     const years=Array.from({length:24},(_,i)=>{
         const year=2027+i,button=element('button',year)
@@ -221,7 +227,8 @@ function decisionReader(){
     const text=(id,s)=>{el(id).textContent=s}
     const empty=()=>({assets:[],outcomes:[],projects:[],funding:[],invoices:[],rules:{standards:[],care_orders:{},releases:null}})
     const amount=v=>v==null?'Unknown':typeof v!=='number'?String(v):Math.abs(v)<.5&&Math.abs(v)>1e-6?(v<0?'−<1':'<1'):fmt(v)
-    const label=code=>[code&1?'Inputs':'',code&2?'Works':'',code&4?'Automation':'',code&8?'Supplier switch':''].filter(Boolean).join(' + ')||'Starting rules'
+    let compareContinuity=false
+    const label=code=>(compareContinuity?['Import choice','Start year','Site share','Supplier switch']:['Inputs','Works','Automation','Supplier switch']).filter((_,i)=>code&(1<<i)).join(' + ')||'Starting rules'
     const pressed=(buttons,i)=>buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
     let original,worker,workerUrl,book,register,code=0,tab=0,risk=0,year,version=0
     function stop(message=''){
@@ -248,6 +255,32 @@ function decisionReader(){
         })
         pressed(buttons,0)
         return buttons
+    }
+    const modes=switches('decision-mode',['Immediate responses','Protect basic orders'],i=>{
+        compareContinuity=i===1
+        clear()
+        modeNote()
+    })
+    function modeNote(){
+        el('continuity').hidden=!compareContinuity
+        text('mode-note',compareContinuity?'Choose alternatives to the active plan, then select the conditions below.':'Compare four changes to the same plan. Reserve next month’s inputs, reopen unpaid works, seek automation for unfilled tasks or switch local supplier priorities.')
+    }
+    modeNote()
+    el('continuity').addEventListener('input',()=>clear('Assumptions changed. Run the comparison again.'))
+    function alternatives(){
+        const number=id=>{
+            const field=el('continuity-'+id)
+            if(!field.checkValidity()){
+                const parent=field.closest('details')
+                if(parent)parent.open=true
+                field.reportValidity()
+                throw Error('Check the year and percentages.')
+            }
+            return field.valueAsNumber
+        }
+        return {import_fallback:number('fallback')/100,works_from:number('from'),works_share:number('share')/100,
+            domestic_inputs_share:el('continuity-inputs').value===''?null:number('inputs')/100,
+            no_new_buyers:el('continuity-buyers').checked,documented_power:el('continuity-power').checked}
     }
     const picks=switches('risks',risks.map(r=>r[1]),i=>{
         risk=i;clear();text('risk-note',risks[i][2])
@@ -286,6 +319,34 @@ function decisionReader(){
             b.append(node('span',title),node('strong',amount(m[k])),node('span',diff))
             return b
         }))
+        const policy=trial.grid.economy
+        text('response-terms',book.continuity?'This combination · '+(100*policy.import_fallback).toLocaleString('en-US')+'% of unfilled optional local requests switch to imports. From '+policy.works_from+', sites receive '+(policy.shortage_works_share*100).toLocaleString('en-US')+'% of the remaining pool during basic shortages and '+(policy.fulfilled_works_share*100).toLocaleString('en-US')+'% otherwise.':'')
+        el('continuity-result').hidden=!book.continuity
+        if(book.continuity){
+            const strip=el('continuity-years')
+            strip.replaceChildren(...trial.years.map(y=>{
+                const title=y.year+' · months with gaps · basic '+y.basic_misses+', wider '+y.wider_misses+', bills unpaid '+y.arrears_months
+                const button=node('button','')
+                button.type='button'
+                button.title=title
+                button.setAttribute('aria-label',title)
+                button.setAttribute('aria-pressed',String(y.year===year))
+                button.append(node('span',y.year))
+                for(const [name,v] of [['Basic',y.basic_misses],['Wider',y.wider_misses],['Bills',y.arrears_months]]){
+                    const row=node('span','')
+                    row.append(node('small',name),node('b',v))
+                    row.style.setProperty('--missed',100*v/12+'%')
+                    button.append(row)
+                }
+                button.onclick=()=>{
+                    el('year').value=y.year
+                    el('year').dispatchEvent(new Event('input'))
+                    if(book)strip.children[y.year-2027].focus({preventScroll:true})
+                }
+                return button
+            }))
+            text('continuity-note',year+' · '+r.basic_misses+' months missing basic orders, '+r.wider_misses+' missing wider provision and '+r.arrears_months+' with unpaid bills. Homes still needed in December · '+amount(r.homes_missing)+'. '+(m.missed?'Check the first missed order and its supplier inputs.':'Every basic order clears in this run. Check housing, services and payment delays separately.')+' Categories without physical standards in December · '+r.missing_standards.length+'. Open Residents for the list.')
+        }
         text('trial-title',year+' · '+label(code))
         text('trial-history','Across 2027–2050 · First basic miss '+(trial.first_miss??'none')+' · First arrears '+(trial.first_overdue??'none')+'. Unfunded essential inputs over 24 years · '+amount(m.unfunded_inputs_m)+' million USD. Local household tenders take '+(trial.grid.economy.make_local.resident_first?'first':'standard')+' priority. A reported pass covers simulated orders only.')
         const box=el('trial-detail')
@@ -318,6 +379,7 @@ function decisionReader(){
             table(['Product · $m','Commissioned','Receipts','Uncollected','Net FX'],r.products.map(v=>[v.product,v.commissioned_m,v.receipts_m,v.uncollected_m,v.net_m]))
         }else if(tab===3){
             compare([['Capital · billion IQD local','capital_local_bn'],['Capital · $m imported','capital_fx_m'],['Site requests · $m','sites_requested_m'],['Site awards · $m','sites_paid_m'],['Unfunded basic inputs · $m','unfunded_inputs_m'],['Equipment draws · $m','equipment_m'],['Emergency draws · $m','emergency_m'],['December bridge principal · $m','debt_m'],['December overdue service · $m','overdue_m'],['December Treasury arrears · million IQD','treasury_arrears_iqd_m'],['December usable FX · $m','fx_m']])
+            compare([['Project operating imports · $m','programme_operations_m'],['Project upkeep deferred · $m','deferred_upkeep_m'],['Months with unpaid bills','arrears_months']])
             note('Overdue service can include unpaid principal. Do not add it to debt. The post-2050 schedule assumes immediate clearance of existing arrears. It does not establish repayment capacity.')
             const future=trial.closing_schedule.if_arrears_paid
             if(future.length)table(['Draw','Purpose','Next due','Maturity','Principal · $m','Interest · $m'],future.map(v=>[v.draw_month,v.purpose,v.first_remaining,v.maturity,v.principal_m,v.interest_m]))
@@ -343,6 +405,7 @@ function decisionReader(){
         text('trial-evidence','December · '+r.areas_short+' areas short on the financial test. '+r.unknown_access+' areas missing quality or waiting-time records. Verified individual access remains unestablished.')
     }
     function render(){
+        toggles.forEach((b,i)=>b.textContent=label(1<<i))
         const body=el('trial-table')
         body.replaceChildren()
         let fewest=288,clearCount=0
@@ -396,6 +459,7 @@ function decisionReader(){
         try{
             const grid=result.grid,id=result.score.id
             const study={stress:risks[risk][0],register:register??{rules:grid.economy.response??{}}}
+            if(compareContinuity)study.continuity=alternatives()
             workerUrl=URL.createObjectURL(new Blob([workerScript],{type:'text/javascript'}))
             const w=worker=new Worker(workerUrl)
             el('run-response').disabled=true;el('stop-response').hidden=false
@@ -403,7 +467,7 @@ function decisionReader(){
             w.onmessage=({data})=>{
                 if(worker!==w)return
                 if(data.error)return clear('Comparison rejected. '+data.error)
-                book=data.decisions;code=0;tab=0;pressed(views,0)
+                book=data.decisions;code=book.continuity?15:0;tab=0;pressed(views,0)
                 stop('Plan '+id+' · '+risks[risk][1]+' · '+(risk===2||risk===3||study.register.rules?.releases?.length===0?'Both bridge facilities are closed.':study.register.rules?.releases==null?'Credit follows the plan’s assumptions.':'Credit draws require dated releases.'))
                 render()
             }
@@ -425,6 +489,13 @@ function decisionReader(){
             if(original!==result){original=result;clear();risk=0;pressed(picks,0);text('risk-note',risks[0][2])}
             if(book)detail()
         },
-        reset(){el('clear-response').click()}
+        reset(){
+            el('clear-response').click()
+            modes[0].click()
+            el('continuity').querySelectorAll('input').forEach(b=>{
+                if(b.type==='checkbox')b.checked=false
+                else b.value=b.defaultValue
+            })
+        }
     }
 }

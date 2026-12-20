@@ -4373,3 +4373,119 @@ fn decision_register_checks_delivery_time_shared_cash_and_area_completeness() {
     r.outcomes.remove(0);
     assert!(r.inspect(c).unwrap()["outcomes"][0]["national_pct"].is_null());
 }
+
+fn continuity_test() -> crate::decisions::Study {
+    serde_json::from_value(serde_json::json!({
+        "stress":"combined",
+        "continuity":{"import_fallback":0.25,"works_from":2031,"works_share":0.5}
+    }))
+    .unwrap()
+}
+
+#[test]
+fn continuity_keeps_the_counterfactual_and_the_household_right() {
+    use crate::decisions::prepare;
+    let c = country();
+    let mut test = continuity_test();
+    let base = prepare(&c.grid, &test, 0).unwrap();
+    let before = &base.economy;
+    for code in 0..16 {
+        let plan = prepare(&c.grid, &test, code).unwrap();
+        let e = &plan.economy;
+        assert_eq!(e.oil_fraction, before.oil_fraction);
+        assert_eq!(e.basic_monthly_usd, before.basic_monthly_usd);
+        assert_eq!(e.equipment_financed, 0.);
+        assert_eq!(e.essential_shortfall_financed, 0.);
+        assert_eq!(
+            e.import_fallback,
+            if code & 1 == 0 {
+                before.import_fallback
+            } else {
+                0.25
+            }
+        );
+        assert_eq!(
+            e.works_from,
+            if code & 2 == 0 {
+                before.works_from
+            } else {
+                2031
+            }
+        );
+        assert_eq!(
+            e.shortage_works_share,
+            if code & 4 == 0 {
+                before.shortage_works_share
+            } else {
+                0.5
+            }
+        );
+        assert_eq!(
+            e.fulfilled_works_share,
+            if code & 4 == 0 {
+                before.fulfilled_works_share
+            } else {
+                0.5
+            }
+        );
+        assert_eq!(
+            e.make_local.resident_first,
+            before.make_local.resident_first ^ (code & 8 != 0)
+        );
+    }
+    let model = Country::open(&c.root, prepare(&c.grid, &test, 15).unwrap()).unwrap();
+    let (score, book) = model.replay(REFERENCE).unwrap();
+    assert_eq!((score.basic, score.wider), (0, 279));
+    assert_eq!(book.regions.len(), 18 * 288);
+    assert!(book.months.iter().all(|m| m.bridge_draw_m == 0.));
+    assert!(book.provision.iter().all(|p| p.missing_goods == 0));
+    test.continuity.as_mut().unwrap().works_share = 1.01;
+    assert!(prepare(&c.grid, &test, 0).is_err());
+    test.continuity = None;
+    assert_eq!(
+        serde_json::to_value(base).unwrap(),
+        serde_json::to_value(prepare(&c.grid, &test, 0).unwrap()).unwrap()
+    );
+}
+
+#[test]
+fn project_upkeep_cannot_spend_the_same_foreign_balance_twice() {
+    let c = country();
+    let mut test = continuity_test();
+    test.continuity.as_mut().unwrap().domestic_inputs_share = Some(0.02);
+    let g = crate::decisions::prepare(&c.grid, &test, 15).unwrap();
+    let model = Country::open(&c.root, g).unwrap();
+    let (score, book) = model.replay(REFERENCE).unwrap();
+    assert_eq!(score.basic, 36);
+    assert_eq!(score.basic, model.evaluate(REFERENCE).basic);
+    assert!(book.months.iter().all(|m| m.reserves_m >= -1e-6));
+    let firms = book.firms.iter().filter(|s| s.year == 2050);
+    assert!(firms.clone().map(|s| s.deferred_upkeep).sum::<f64>() > 0.);
+    let invoices = firms.map(|s| s.operating_fx).sum::<f64>();
+    let paid = book
+        .months
+        .iter()
+        .filter(|m| m.year == 2050)
+        .map(|m| m.programme_operations_m)
+        .sum::<f64>();
+    assert!((paid - invoices).abs() < 1e-6);
+}
+
+#[test]
+fn a_fully_local_basket_needs_no_residual_import_at_zero_fx() {
+    let c = country();
+    let mut test = continuity_test();
+    test.continuity.as_mut().unwrap().no_new_buyers = true;
+    let g = crate::decisions::prepare(&c.grid, &test, 15).unwrap();
+    let (score, book) = Country::open(&c.root, g)
+        .unwrap()
+        .replay(REFERENCE)
+        .unwrap();
+    assert!(book.months.iter().any(|m| m.opening_fx_m.abs() < 1e-6));
+    assert!(
+        book.months
+            .iter()
+            .all(|m| m.basic == 1 && m.essential_gap_m == 0.)
+    );
+    assert_eq!((score.basic, score.wider), (0, 288));
+}

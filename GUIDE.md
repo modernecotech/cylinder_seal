@@ -41,7 +41,9 @@ Choose **Per resident** or **All Iraq** on the overview. Per-resident exports di
 
 Open the [government roadmap](https://modernecotech.github.io/cylinder_seal/#government) and select 2027. The ambitious plan covers the basic order for 12 months, yet housing, electricity and support services still fall short. Open **First 100 days**, then follow each annual decision from funding to a delivery check. Compare the [national schedules and their sources](planner/GOVERNMENT.md). A completed financial transfer alone cannot tell us who received a service.
 
-Choose **Compare sixteen responses** to see which changes help. For example, when no new customers place orders, the ambitious plan misses the basic order for six months. Giving household orders priority with Iraqi suppliers brings that count to zero. The wider test still fails in 271 of 288 months. Select a year to see which services fall short and [what government could do next](planner/DECISIONS.md).
+Choose **Compare sixteen responses** to see which changes help. For example, when no new customers place orders, the ambitious plan still covers the basic order. Giving household orders priority with Iraqi suppliers reduces the wider shortfall from 273 to 271 of 288 months. Select a year to see which services fall short and [what government could do next](planner/DECISIONS.md).
+
+To test a more severe disruption, select **Protect basic orders → Lower oil and no bridge → Compare sixteen responses**. The opening combination covers all 288 monthly basic orders. Turn off **Import choice** and 144 months fall short. The difference depends on households voluntarily switching fewer unfilled requests to imports. The [comparison](planner/DECISIONS.md#protect-basic-orders) also shows what happens when factories need more foreign parts or power projects lack records. Even a fully paid order leaves open [whether people can use local services](planner/GOVERNMENT.md#check-local-service-and-funding-records).
 
 ## Choose a route
 

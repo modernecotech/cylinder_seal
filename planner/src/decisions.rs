@@ -447,6 +447,23 @@ pub enum Stress {
 pub struct Study {
     pub register: Register,
     pub stress: Stress,
+    pub continuity: Option<Continuity>,
+}
+
+/// Alternative experiment. The same shock and household entitlements apply
+/// to all sixteen runs. The alternative values are hypotheses supplied by
+/// the caller, never new defaults for national planning.
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Continuity {
+    pub import_fallback: f64,
+    pub works_from: u32,
+    pub works_share: f64,
+    pub domestic_inputs_share: Option<f64>,
+    #[serde(default)]
+    pub no_new_buyers: bool,
+    #[serde(default)]
+    pub documented_power: bool,
 }
 /// Mutually comparable changes against the active national assumptions.
 /// The shock is common to the whole comparison, including the unchanged case.
@@ -475,9 +492,37 @@ pub fn prepare(base: &Grid, study: &Study, code: u32) -> Result<Grid> {
         e.portfolio.automation_investment_share = Some(0.);
     }
     let mut r = study.register.rules.clone();
-    r.protect_inputs = code & 1 != 0;
-    r.rebid_sites = code & 2 != 0;
-    r.rebid_tools = code & 4 != 0;
+    if let Some(p) = &study.continuity {
+        ensure!(
+            (2027..=2050).contains(&p.works_from)
+                && (0.0..=1.0).contains(&p.import_fallback)
+                && (0.0..=1.0).contains(&p.works_share),
+            "invalid continuity year or share"
+        );
+        if let Some(x) = p.domestic_inputs_share {
+            e.domestic_inputs_share = x;
+        }
+        if p.no_new_buyers {
+            e.new_orders_factor = 0.;
+        }
+        if p.documented_power {
+            e.evidence.require_grid_projects = true;
+        }
+        if code & 1 != 0 {
+            e.import_fallback = p.import_fallback;
+        }
+        if code & 2 != 0 {
+            e.works_from = p.works_from;
+        }
+        if code & 4 != 0 {
+            e.shortage_works_share = p.works_share;
+            e.fulfilled_works_share = p.works_share;
+        }
+    } else {
+        r.protect_inputs = code & 1 != 0;
+        r.rebid_sites = code & 2 != 0;
+        r.rebid_tools = code & 4 != 0;
+    }
     if code & 8 != 0 {
         e.make_local.resident_first = !e.make_local.resident_first;
     }
@@ -619,6 +664,7 @@ fn review(c: &Country, id: u32, code: u32) -> Result<Trial> {
         let sum = |f: fn(&crate::engine::Month) -> f64| months.iter().map(f).sum::<f64>();
         let last = &b.treasury[t * 12 + 11];
         let mut treasury_peak: f64 = 0.;
+        let prior_arrears = measures.arrears_months;
         let mut missed = 0;
         for (j, m) in months.iter().enumerate() {
             let tm = &b.treasury[t * 12 + j];
@@ -800,6 +846,9 @@ fn review(c: &Country, id: u32, code: u32) -> Result<Trial> {
         let a = &b.power_stations[t];
         years.push(json!({
             "year":year,"residents":y.residents_m*1e6,"basic_misses":y.short_months,"wider_misses":y.provision_gaps,
+            "arrears_months":measures.arrears_months-prior_arrears,
+            "programme_operations_m":sum(|m|m.programme_operations_m),
+            "deferred_upkeep_m":b.firms.iter().filter(|s|s.year==year).map(|s|s.deferred_upkeep).sum::<f64>(),
             "local_quantity_misses":missed,"missing_standards":missing,"areas_short":areas_short,"unknown_access":waiting,
             "basic_iqd":p.real_basic_iqd,"services_iqd":p.real_service_iqd,"dividend_iqd":p.real_dividend_iqd,
             "requested_iqd":p.real_request_iqd,"extra_iqd":p.real_extra_iqd,"purchases_usd":y.purchases_per_person,
@@ -849,5 +898,7 @@ pub fn run(root: &Path, grid: &Grid, id: u32, study: &Study) -> Result<Value> {
             .map(|p| p.code)
             .collect();
     }
-    Ok(json!({"plan":id,"stress":study.stress,"register":register,"trials":trials}))
+    Ok(
+        json!({"plan":id,"stress":study.stress,"continuity":study.continuity,"register":register,"trials":trials}),
+    )
 }

@@ -36,7 +36,17 @@ near(crude.cells.AB10,preliminary.cells.B11)
 near(crude.cells.AC10,preliminary.cells.H11)
 near(total(fiscal.sectors),fiscal.investment)
 near(fiscal.current+fiscal.investment,fiscal.expenditure,0.11) // published rounding
-for(const project of [rail,road])near(total(project.schedule),project.amount)
+const register=records.loan_register
+assert.equal(new URL(register.source).hostname,'financesone.worldbank.org')
+assert.equal(new Set([register.road.loan,register.rail.loan]).size,2)
+for(const [id,project] of Object.entries({rail,road})){
+    const entry=register[id]
+    near(total(project.schedule),project.amount)
+    near(entry.approved_m,project.amount)
+    assert(project.basis.includes(entry.project))
+    assert(read('opening/index.html').toString().includes(entry.loan))
+    assert.equal(entry.disbursed_m,null,'Review actual releases and eligible uses before changing cash flows')
+}
 near(total(road.uses),road.amount)
 const h125=crude.cells.W10+crude.cells.X10
 const h126=total(preliminary.cells)
@@ -160,8 +170,8 @@ assert.equal(Math.round(path('ambition')[0].homes_gap_dec),1603511)
 assert.equal(Math.round(path('housing')[0].homes_gap_dec),2621731)
 assert.deepEqual([blocks.singleFirst,blocks.singleGap,blocks.jointFirst,blocks.jointGap],['2027-12','759','2027-06','23,594'])
 assert.deepEqual(liquidity.slice(4,6).map(r=>Math.round(r.both_fx_m_usd)),[2817,-4287])
-assert.equal(Math.round(path('oil').at(-1).bridge_overdue_dec_m_usd),18919)
-assert.equal(Math.round(path('oil').at(-1).bridge_balance_dec_m_usd),83170)
+assert.equal(Math.round(path('oil').at(-1).bridge_overdue_dec_m_usd),41245)
+assert.equal(Math.round(path('oil').at(-1).bridge_balance_dec_m_usd),138172)
 assert.equal(sum(path('oil'),'wider_gap_months'),288)
 assert.equal(sum(path('oil'),'basic_gap_months'),0)
 assert.equal(sum(path('oil_equipment'),'basic_gap_months'),60)

@@ -18,6 +18,13 @@
     "revenue":124185.2, "expenditure":141228.0, "current":119163.7, "investment":22064.2,
     "sectors":{"Industrial":13924.1,"Buildings and services":4786.6,"Transport and communications":2356.9,"Education":834.9,"Agriculture":161.7}
   },
+  "loan_register": {
+    "source": "https://financesone.worldbank.org/countries/iraq",
+    "checked": "2026-12-20",
+    "basis": "Approved project principal, nominal USD millions. A blank disbursement field is unknown. Only eligible invoices belong to these facilities. No discretionary bridge release is evidenced.",
+    "rail": {"project":"P507282","loan":"IBRD98420","approval_date":"2025-06-24","approved_m":930,"disbursed_m":null},
+    "road": {"project":"P510293","loan":"IBRD99770","approval_date":"2026-06-04","approved_m":900,"disbursed_m":null}
+  },
   "rail": {
     "basis": "P507282, World Bank appraisal, expected disbursements by Bank fiscal year in nominal USD millions.",
     "url": "https://documents1.worldbank.org/curated/en/099604206252511674/pdf/SECBOS-e81b21b4-69f6-4d44-901f-70ad90113744.pdf",

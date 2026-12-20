@@ -8,10 +8,34 @@
 <div id="gov-signals"></div>
 <p id="gov-priority"></p>
 <p id="gov-proof"></p>
+<details id="gov-local"><summary>What do we know about water and clinics in each area?</summary>
+<p id="local-baseline"></p>
+<p>Ask water operators for outages and quality tests by district. Ask clinics for hours, staff, medicines and waiting times. A pipe can run dry and a building can be closed. The historical figures below cannot confirm future access.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Governorate water and health records">
+<table><thead><tr><th scope="col">Area</th><th scope="col">Water · urban %</th><th scope="col">Water · rural %</th><th scope="col">Water · all %</th><th scope="col">Centres run by doctors</th><th scope="col">By other health professionals</th><th scope="col">Total centres</th></tr></thead><tbody id="gov-local-services"></tbody></table>
+</div>
+<p>Percent of households reporting piped water inside the home as their main source in 2024. Primary health centres by management in 2022. Iraq totals come directly from the report. <a id="local-source">Ministry of Planning · 2024 census analysis, tables 3 and 9 (Arabic PDF)</a></p>
+</details>
 <div id="responses">
 <div class="overline">National decisions · Full country · 2027–2050</div>
 <h3>Which changes help families when resources run short?</h3>
-<p>Test the same plan sixteen ways. Protect the next month’s essential inputs, bring unpaid works back to tender, bid for automation where staffing falls short, or change which orders Iraqi suppliers fill first. Each combination competes for existing resources.</p>
+<div class="chip-bar" id="decision-mode" role="group" aria-label="Decision experiment"></div>
+<p id="mode-note"></p>
+<div id="continuity" hidden>
+<p><strong>Can every basic order still be filled?</strong> Test voluntary shopping choices and where Iraq invests. All residents keep the same eligibility. Select <b>Lower oil and no bridge</b> to repeat the disruption test.</p>
+<div class="continuity-grid">
+<label>Switch to imports (%)<input id="continuity-fallback" type="number" min="0" max="100" step="any" value="25" required><small>Share of unfilled optional local orders that households redirect to imports. The rest remain unfilled. Explicit import requests are unchanged.</small></label>
+<label>Start year<input id="continuity-from" type="number" min="2027" max="2050" step="1" value="2031" required><small>First year of the new allocation rule. Building and commissioning still take time.</small></label>
+<label>Construction share (%)<input id="continuity-share" type="number" min="0" max="100" step="any" value="50" required><small>Share of remaining investment after power, automation and tooling. More money for factories can delay housing and services.</small></label>
+</div>
+<p>The fourth switch changes whether Iraqi suppliers give household orders priority. All four alternatives are assumptions. Compare each with the starting plan before using a result.</p>
+<details><summary>Test supplier costs, customers and power across all sixteen cases</summary>
+<div class="continuity-grid">
+<label>Imported input factor (%)<input id="continuity-inputs" type="number" min="0" max="100" step="any" placeholder="Use plan"><small>Applies to the portion still sourced abroad for domestic orders, at the plan’s import price. Try 2% to test exposure to parts costs.</small></label>
+<label><input id="continuity-buyers" type="checkbox"> No new customer orders</label>
+<label><input id="continuity-power" type="checkbox"> Require project records for new power</label>
+</div></details>
+</div>
 <div class="chip-bar" id="risks" role="group" aria-label="Conditions for all sixteen trials"></div>
 <p id="risk-note"></p>
 <div class="bar"><button type="button" id="run-response">Compare sixteen responses</button><button type="button" class="secondary" id="stop-response" hidden>Stop</button>
@@ -26,11 +50,18 @@
 <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/DECISIONS.md">Units, instructions and evidence limits</a></details>
 <div id="response-output" hidden>
 <h3 id="response-summary"></h3>
-<p>Try any combination below. Start with all four off to keep the plan’s supplier priority and disable the three new responses. The national plan stays unchanged until you apply your choice.</p>
+<p>Switch individual changes on or off to see the effect. The national plan stays unchanged until you apply your choice.</p>
+<p id="response-terms"></p>
 <div class="chip-bar" id="response-switches" role="group" aria-label="Combine national responses"></div>
 <p id="response-choice" role="status"></p>
 <div id="response-impact"></div>
-<p>Each count covers January 2027 through December 2050. The same month can appear in several counts. Reset before testing a different shock on the original plan.</p>
+<div id="continuity-result" hidden>
+<p>Choose a year to see what fell short. The bars count months with unmet basic orders, wider gaps and unpaid bills. A full bar means 12 months.</p>
+<div id="continuity-years" role="group" aria-label="Shortfalls in each year"></div>
+<p id="continuity-note"></p>
+</div>
+<p>January 2027 through December 2050. A basic gap means an order lacked inputs or goods. The wider test also covers housing, power, water and public services. Unpaid bills include bridge, Treasury and worker arrears. The same month can appear in several counts.</p>
+<p>Reset before testing a different shock on the original plan.</p>
 <details id="response-list"><summary>Inspect all sixteen combinations, borrowing and debt</summary>
 <div class="wrap" tabindex="0" role="region" aria-label="Sixteen full national replays"><table>
 <thead><tr><th>Response</th><th>Basic misses · months</th><th>Wider misses · months</th><th>Months in arrears</th><th>Emergency draws · $m</th><th>Final debt · $m</th><th>Compared with peers</th></tr></thead>

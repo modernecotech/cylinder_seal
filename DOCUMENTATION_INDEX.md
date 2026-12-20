@@ -9,7 +9,7 @@ The [public guide](GUIDE.md) explains the proposal. The [Rust planner](planner/R
 | A family’s order and how much was supplied | [Read a worked example](GUIDE.md#read-the-money-correctly) |
 | The choices facing a worker | [Explore the employment transition](https://modernecotech.github.io/cylinder_seal/#guide-work-1) |
 | Government delivery from the first 100 days through 2050 | [First five years](https://modernecotech.github.io/cylinder_seal/opening/) · [Project register and ten financing cases](planner/opening/README.md) · [Roadmap and source checks](planner/GOVERNMENT.md) · [All 75 ledgers in both plans](planner/coverage.csv) |
-| How household needs, work, construction and import finance interact | [Compare national responses and check local records](planner/DECISIONS.md) |
+| How household needs, work, construction and import finance interact | [Compare immediate responses](planner/DECISIONS.md) · [Test basic orders during disruption](planner/DECISIONS.md#protect-basic-orders) · [Check area records](planner/GOVERNMENT.md#check-local-service-and-funding-records) |
 | A decision about investment or public finance | [Executive summary](EXECUTIVE_SUMMARY.md) |
 | A payment interface or test | [Dashboard prototype](crates/cbi-dashboard/) · [Merchant terminal](crates/cs-pos/) · [Android](android/core/core-ffi/) · [iOS](ios/) · [Payment tests](crates/cs-tests/) |
 | How to keep explanations consistent | [Editorial guide](EDITORIAL.md) · [Visitor checks](planner/VISITOR_TEST.md) |
