@@ -4088,3 +4088,96 @@ fn reject_duplicate_or_incoherent_international_trials() {
     grid.economy.world.trials[0].hs = "no record".into();
     assert!(invalid(&grid));
 }
+
+#[test]
+fn resident_package_distinguishes_service_offsets_prices_and_physical_minima() {
+    let c = country();
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let r = crate::progress::report(&b, &c.grid.economy).unwrap();
+    for (i, row) in r.years.iter().enumerate() {
+        assert!(
+            (row.real_basket_iqd + row.real_choice_iqd + row.real_floor_topup_iqd
+                - row.real_domestic_gap_iqd
+                - row.real_basic_iqd)
+                .abs()
+                < 1e-5
+        );
+        assert!((row.real_basic_iqd + row.real_service_iqd - row.real_package_iqd).abs() < 1e-5);
+        let y = &b.years[i];
+        assert!(
+            ((row.homes_required - y.adequate_homes_stock).max(0.) - y.housing_gap).abs() < 1e-5
+        );
+        let active = b
+            .public_services
+            .iter()
+            .filter(|s| s.year == row.year && s.ordered > 0.)
+            .count();
+        assert_eq!(row.active_services, active);
+        assert!(row.fulfilled_services <= active);
+        if i > 0 {
+            assert_eq!(
+                row.active_services + row.paused_services,
+                r.years[i - 1].active_services + row.new_services
+            );
+        }
+    }
+    let start = &r.years[0];
+    let end = r.years.last().unwrap();
+    assert!(end.real_choice_iqd < start.real_choice_iqd);
+    assert!(end.real_service_iqd > start.real_service_iqd);
+    assert!(end.real_floor_topup_iqd > 0.);
+    assert!(end.real_package_iqd < start.real_package_iqd);
+    assert!(r.years.iter().any(|r| r.new_services > 0));
+}
+
+#[test]
+fn choice_index_moves_real_orders_through_the_national_settlement() {
+    let c = edited(|e| e.index_choice = true);
+    let (score, b) = c.replay(REFERENCE).unwrap();
+    assert_eq!(score, c.evaluate(REFERENCE));
+    let e = &c.grid.economy;
+    let report = crate::progress::report(&b, e).unwrap();
+    for row in &report.years {
+        assert!((row.real_choice_iqd - e.choice_iqd).abs() < 1e-6);
+        assert!(
+            (row.real_package_iqd + row.real_domestic_gap_iqd + 1e-6)
+                >= b.basket_real_iqd + e.choice_iqd
+        );
+    }
+    for s in &b.statements {
+        let i = (s.year - 2027) * 12 + s.month - 1;
+        assert_eq!(
+            s.choice_iqd,
+            e.nominal_choice(b.months[i as usize].retail_price)
+        );
+    }
+    assert_ne!(
+        b.months.last().unwrap().base_iqd,
+        country()
+            .replay(REFERENCE)
+            .unwrap()
+            .1
+            .months
+            .last()
+            .unwrap()
+            .base_iqd
+    );
+    assert!(
+        b.months
+            .iter()
+            .all(|m| m.current_issue_m <= m.guarantee_due_m + 1e-6)
+    );
+}
+
+#[test]
+fn changed_household_size_reaches_current_housing_requirement() {
+    let c = edited(|e| e.people_per_home = Some(4.5));
+    let (_, b) = c.replay(REFERENCE).unwrap();
+    let r = crate::progress::report(&b, &c.grid.economy).unwrap();
+    for (i, y) in b.years.iter().enumerate() {
+        let due =
+            y.residents_m * 1e6 / crate::construction::size(&c.inputs, &c.grid.economy, i + 1);
+        assert!((r.years[i].homes_required - due).abs() < 1e-5);
+        assert!(((due - y.adequate_homes_stock).max(0.) - y.housing_gap).abs() < 1e-5);
+    }
+}

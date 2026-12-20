@@ -3,7 +3,6 @@ function visitorReader(){
     const text=(id,value)=>{el(id).textContent=value}
     const iqd=value=>fmt(value)+' IQD'
     const millions=bn=>Math.abs(bn)>=10?usd(bn)+' billion':usd(bn*1000)+' million'
-    const badge=label=>'<span class="stamp">'+label+'</span>'
     const rows=items=>items.map(([label,value])=>moneyRow(label,value)).join('')
     const buttons=(parent,labels,onChoose)=>labels.map((label,i)=>{
         const button=document.createElement('button')
@@ -116,16 +115,11 @@ function visitorReader(){
         text('daily-access',y.short_months+' months short of the basic order across Iraq. '+areas)
         text('score-title',planName()+' · '+year)
         text('policy-caption',el('plan-description').textContent)
-        text('plan-summary', (preset()==='Ambitious'?'This plan expands local supply, visitor routes, freight processing, Iraqi operation of AI and robotics, and the residents’ share of surplus.':preset()==='Reference'?'This plan keeps the same service and credit settings with the five expansion policies switched off.':'This plan uses your chosen policy settings.')+' Dollar figures are annual totals across Iraq at 2024 prices.')
+        text('plan-summary', (preset()==='Ambitious'?'This plan expands local supply, visitor routes, freight processing, Iraqi operation of AI and robotics, and the residents’ share of surplus.':preset()==='Reference'?'This plan keeps the same service and credit settings with the five expansion policies switched off.':'This plan uses your chosen policy settings.'))
         const override=result.grid.economy.resident_dividend_share
         el('policy-rows').innerHTML=rows([['Freight','Transit → local processing too'],['Local suppliers','Standard procurement → supplier desk'],['AI and robots','Imported systems → Iraqi operation and support'],['Visitors','Existing offer → route expansion'],['Resident share of eligible surplus at maturity',override==null?'30% → 50%':fmt(override*100)+'% for both per your override']])
-        const card=(label,heading,figure,note,link)=>'<a href="#'+link+'">'+badge(label)+'<h3>'+heading+'</h3><strong>'+figure+'</strong><p>'+note+'</p></a>'
-        el('headline-results').innerHTML=
-            card('Modelled','What changed for residents?',year===2027?'Starting year':p.improved+' of 6 improved since 2027',iqd(p.real_basic_iqd)+' basic order + '+iqd(p.real_dividend_iqd)+' dividend per person per month in 2024 prices. '+y.short_months+' months short of basics.','national-outcomes')+
-            card('Modelled','What did Iraq produce?',millions(a.domestic_value_bn),'Domestic value for use in Iraq. Local household purchases accounted for '+millions(a.local_household_bn)+'.','suppliers')+
-            card('Modelled · Assumed demand','What sold abroad?',millions(y.exports_bn),'Non-crude export receipts before costs. The buyer register supports '+usd(supported)+' in forward orders.','customer-evidence')+
-            card(verified===regions.length?'Modelled':'Unverified','What needs checking?',verified+' of '+regions.length+' areas','Areas with verified physical access in December. The plan still depends on buyers, staff, infrastructure and automation performance.','basis-check')
-        text('price-basis','The basic order averages '+iqd(p.real_basic_iqd)+' per resident per month in 2024 prices. In December '+year+' it is '+iqd(m.base_iqd)+' per person at that month’s prices. With a retail price index of '+fmt(100*m.retail_price)+' (2024 = 100), that buys the equivalent of '+iqd(m.base_iqd/m.retail_price)+' in 2024. The annual average adjusts each month separately. The dividend is additional. Progress compares six living conditions with 2027. Dollar figures are annual national totals at 2024 prices.')
+        living.drawReadings(y,p,verified,regions.length,supported)
+        text('price-basis','The basic order averages '+iqd(p.real_basic_iqd)+' per resident per month in 2024 prices. In December '+year+' it is '+iqd(m.base_iqd)+' per person at that month’s prices. With a retail price index of '+fmt(100*m.retail_price)+' (2024 = 100), that buys the equivalent of '+iqd(m.base_iqd/m.retail_price)+' in 2024. The annual average adjusts each month separately. The dividend is additional. Progress compares six living conditions with the selected starting year. All Iraq converts monthly amounts to annual totals using the population of that year. Per resident divides annual national sales by that same population.')
         text('proof-year','What can we check in '+year+'?')
         el('proof-list').innerHTML=rows([['Products with recorded paid trials',fmt(proof.filter(r=>r.trial_usd>0).length)+' of '+proof.length],['Products with recorded repeat collections',fmt(proof.filter(r=>r.repeat_usd>0).length)+' of '+proof.length],['Supported forward orders',usd(supported)],['New power projects in the register, all years',fmt(projects.length)],['Areas with verified December access',verified+' of '+regions.length]])
         compare.draw()
@@ -133,7 +127,7 @@ function visitorReader(){
     const compare=visitorComparison(planName,preset)
     function route(current,step,target,params){
         if(!result)return
-        if(target==='national-growth'||target==='national-outcomes')full(true)
+        if(['national-growth','national-outcomes','package-detail','current-needs'].includes(target))full(true)
         if(target==='idea')el('idea').open=true
         if(current==='employment'){
             stop=step?.index??0
@@ -148,6 +142,7 @@ function visitorReader(){
 // its grid, registries and policy search can never replace the active accounts.
 function visitorComparison(planName,preset){
     const hypotheses=[
+        ['choice','Choice allowance','index_choice','Set the IQD amount in each monthly order using either a fixed face value or the retail price index. Recalculate deliveries, inflation, investment and foreign costs.',['Fixed in IQD',()=>false],['Track prices',()=>true]],
         ['oil','Crude exports','oil_exit_year','The phase-out reaches zero in the chosen year.',['Earlier · 2040',()=>2040],['Later · 2060',()=>2060]],
         ['automation','Automation','automation_efficiency','Change the share of conventional tasks open to automation. Installation, power and maintenance are still required.',['70% of tasks',()=>0.7],['100% of tasks',()=>1]],
         ['suppliers','Iraqi suppliers','supplier_elasticity','Change how strongly accumulated production experience expands qualified tooling capacity.',['Half the response',v=>v*0.5],['Twice the response',v=>v*2]],
@@ -185,7 +180,7 @@ function visitorComparison(planName,preset){
         if(test){
             const old=result.grid.economy[test.field],next=test.edit(old)
             same=JSON.stringify(old)===JSON.stringify(next)
-            const format=v=>Array.isArray(v)?v.map(n=>fmt(n*1e6)).join(' / '):test.field==='oil_exit_year'?String(v):test.field==='export_service_pct'?fmt(v)+'%':fmt(100*v,2)+'%'
+            const format=v=>typeof v==='boolean'?(v?'Tracks prices':'Fixed in IQD'):Array.isArray(v)?v.map(n=>fmt(n*1e6)).join(' / '):test.field==='oil_exit_year'?String(v):test.field==='export_service_pct'?fmt(v)+'%':fmt(100*v,2)+'%'
             el('single-rule').textContent=test.rule+' '+format(old)+' → '+format(next)+'.'
         }else el('single-rule').textContent='Choose one change. The full 2027–2050 calculation runs on this device.'
         el('single-run').disabled=!key||same
@@ -213,18 +208,26 @@ function visitorComparison(planName,preset){
             const a=run.national_accounts.find(r=>r.year===y.year)
             const p=run.progress[i]
             return [
+                ['Choice allowance in the order',p.real_choice_iqd],
+                ['Basic order supplied locally',p.real_basic_iqd],
+                ['Direct services at cost',p.real_service_iqd],
+                ['Basic order plus services',p.real_package_iqd],
+                ['Cash dividend',p.real_dividend_iqd],
+                ['Extra orders requested',p.real_request_iqd],
+                ['Extra orders filled',p.real_extra_iqd],
+                ['Extra orders unfilled',p.real_unfilled_iqd],
+                ['Residents',y.residents_m*1e6],
+                ['Homes required',p.homes_required],
+                ['Homes short',y.housing_gap],
                 ['Months short of basics',y.short_months],
                 ['Months with wider gaps',y.provision_gaps],
-                ['Basic order · real IQD/person/month',p.real_basic_iqd],
-                ['Cash dividend · real IQD/person/month',p.real_dividend_iqd],
-                ['Extra orders requested · real IQD/person/month',p.real_request_iqd],
-                ['Extra orders filled · real IQD/person/month',p.real_extra_iqd],
-                ['Extra orders unfilled · real IQD/person/month',p.real_unfilled_iqd],
-                ['Homes short · units',y.housing_gap],
+                ['Active service lines',p.active_services],
+                ['Service lines fulfilled',p.fulfilled_services],
                 ['Domestic value for use in Iraq',a.domestic_value_bn*1000],
                 ['Household purchases from Iraqi suppliers',a.local_household_bn*1000],
                 ['All imports',y.imports_bn*1000],
-                ['Non-crude receipts',y.exports_bn*1000],
+                ['Gross non-crude receipts',y.exports_bn*1000],
+                ['Net of inputs and selling costs',y.net_non_crude_bn*1000],
                 ['Crude receipts',y.oil_bn*1000],
                 ['Investment',y.investment_bn*1000],
                 ['FX for capital goods',y.capital_fx_bn*1000],
@@ -238,9 +241,14 @@ function visitorComparison(planName,preset){
         const start=output.initial[i],change=output.changed[i]
         const steady=Math.round(start.real_extra_iqd)===Math.round(change.real_extra_iqd)
         const different=Math.round(start.real_request_iqd)!==Math.round(change.real_request_iqd)
-        const context=steady&&different?'Requests changed while deliveries stayed level at the displayed precision. Only eligible goods that can be supplied receive new IQD. ':''
+        const context=c.field==='index_choice'?'Basic orders and direct services together move from '+fmt(start.real_package_iqd)+' to '+fmt(change.real_package_iqd)+' IQD per resident per month at 2024 prices. The dividend is separate. ':steady&&different?'Requests changed while deliveries stayed level at the displayed precision. Only eligible goods that can be supplied receive new IQD. ':''
         el('family-balance').textContent=context+'In the changed case, extra family orders average '+fmt(change.real_request_iqd)+' IQD per person per month in 2024 prices. Suppliers fill '+fmt(change.real_extra_iqd)+' IQD and leave '+fmt(change.real_unfilled_iqd)+' IQD unfilled.'
-        el('single-table').tBodies[0].replaceChildren(...output.start[i].map(([label,a],j)=>{
+        const sections=new Map([
+            ['Choice allowance in the order','Per resident · Monthly average · 2024 IQD'],
+            ['Residents','All Iraq · Annual counts and year-end housing'],
+            ['Domestic value for use in Iraq','All Iraq · Annual flows and closing reserves · Million 2024 USD']
+        ])
+        el('single-table').tBodies[0].replaceChildren(...output.start[i].flatMap(([label,a],j)=>{
             const b=output.end[i][j][1],diff=b-a
             const tr=document.createElement('tr')
             const th=document.createElement('th')
@@ -248,7 +256,14 @@ function visitorComparison(planName,preset){
             th.textContent=label
             tr.append(th)
             for(const v of [fmt(a),fmt(b),(diff>=0.5?'+':'')+fmt(diff)])tr.insertCell().textContent=v
-            return tr
+            if(!sections.has(label))return [tr]
+            const group=document.createElement('tr')
+            group.className='unit-block'
+            const cell=document.createElement('th')
+            cell.colSpan=4
+            cell.textContent=sections.get(label)
+            group.append(cell)
+            return [group,tr]
         }))
         const gap=s=>s.basic+' months short of basics, '+millionsUSD(s.peak_arrears_bn)+' peak arrears, '+millionsUSD(s.service_fx_gap_bn)+' in unfunded service imports and '+millionsUSD(s.min_fx_bn)+' minimum reserves'
         function millionsUSD(bn){return usd(bn*1000)+' million'}
@@ -310,6 +325,11 @@ function visitorComparison(planName,preset){
         if(preset().toLowerCase()!==plan)el(plan==='ambitious'?'ambition':'reference').click()
         else el('year').dispatchEvent(new Event('input'))
         select(id)
+        run()
+    }
+    for(const name of ['try-index','compare-index'])el(name).onclick=()=>{
+        select(result.grid.economy.index_choice?'choice-low':'choice-high')
+        atlas.go('change-one')
         run()
     }
     el('single-run').onclick=run

@@ -314,7 +314,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                 };
                 // Commodity rebates reduce the debit. Split the physical
                 // volume at its pre-rebate price after the unmet basic order.
-                let essentials = (due - e.choice_iqd / scale - relief).max(0.);
+                let essentials = (due - e.nominal_choice(price) / scale - relief).max(0.);
                 let extras = (gross + relief - gap).max(0.);
                 let experiences = extras * e.experience_share;
                 let goods = extras - experiences;
@@ -404,7 +404,7 @@ pub fn post(c: &Country, b: &mut Ledger) -> Result<()> {
                     closing_iqd: savings[i] * scale,
                     direct_iqd: m.direct_service_m * share * scale,
                     care_cost_iqd: h.care_cost_iqd,
-                    choice_iqd: e.choice_iqd,
+                    choice_iqd: e.nominal_choice(price),
                     required_iqd: due * scale,
                     no_earnings_gap_iqd: gap * scale,
                     unfilled_iqd: unfilled * scale,

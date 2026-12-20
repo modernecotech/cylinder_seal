@@ -210,6 +210,17 @@ pub struct Progress {
     pub unchanged: u32,
     pub declined: u32,
     pub real_basic_iqd: f64,
+    pub real_choice_iqd: f64,
+    pub real_basket_iqd: f64,
+    pub real_floor_topup_iqd: f64,
+    pub real_domestic_gap_iqd: f64,
+    pub real_package_iqd: f64,
+    pub homes_required: f64,
+    pub ecological_need_mm3: f64,
+    pub active_services: usize,
+    pub fulfilled_services: usize,
+    pub new_services: usize,
+    pub paused_services: usize,
     pub real_dividend_iqd: f64,
     pub real_common_iqd: f64,
     pub real_service_iqd: f64,
@@ -255,6 +266,7 @@ pub struct Report {
 pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
     let mut report = Report::default();
     let mut initial = BTreeMap::new();
+    let mut prior_services = BTreeSet::new();
     for (i, y) in book.years.iter().enumerate() {
         let year = y.year;
         let months = &book.months[i * 12..(i + 1) * 12];
@@ -286,7 +298,62 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
         let per_resident = |m: &crate::engine::Month, nominal_m: f64| {
             nominal_m * e.iqd_per_usd / y.residents_m / m.retail_price / 12.
         };
+        // Public provision offsets the basket only up to the basket cost. The
+        // physical quantity floor can then raise the remaining domestic order.
+        // Explain the order by reconstructing it from settled monthly invoices,
+        // excluding targeted supplements, imports, wage purchases and dividends.
+        let mut real_choice_iqd = 0.;
+        let mut real_basket_iqd = 0.;
+        let mut real_floor_topup_iqd = 0.;
+        let mut real_domestic_gap_iqd = 0.;
+        for (m, p) in months.iter().zip(residents) {
+            let choice = e.nominal_choice(m.retail_price) / m.retail_price;
+            let basket = (book.basket_real_iqd - p.service_real_iqd).max(0.);
+            let due = m.guarantee_due_m * m.rate / y.residents_m / m.retail_price
+                - e.care_supplement_share * e.care_cost_iqd;
+            let received = p.base_iqd / p.national_price;
+            ensure!(
+                due + 1e-5 >= basket + choice && due + 1e-5 >= received,
+                "invalid basic order breakdown in {year} month {}",
+                m.month
+            );
+            real_choice_iqd += choice / 12.;
+            real_basket_iqd += basket / 12.;
+            real_floor_topup_iqd += (due - basket - choice).max(0.) / 12.;
+            real_domestic_gap_iqd += (due - received).max(0.) / 12.;
+        }
+        let real_service_iqd = residents.iter().map(|p| p.service_real_iqd).sum::<f64>() / 12.;
+        let mut active = BTreeSet::new();
+        let mut fulfilled_services = 0;
+        for line in book
+            .public_services
+            .iter()
+            .filter(|s| s.year == year && s.ordered > 0.)
+        {
+            ensure!(
+                active.insert(line.activity.as_str()),
+                "duplicate service order in {year}"
+            );
+            fulfilled_services +=
+                usize::from(line.delivered + line.ordered.max(1.) * 1e-12 >= line.ordered);
+        }
         let mut row = Progress {
+            real_service_iqd,
+            real_choice_iqd,
+            real_basket_iqd,
+            real_floor_topup_iqd,
+            real_domestic_gap_iqd,
+            real_package_iqd: real_basic_iqd + real_service_iqd,
+            homes_required: residents[0].households_m * 1e6,
+            ecological_need_mm3: months.iter().map(|m| m.eco_mm3 + m.eco_gap_mm3).sum(),
+            active_services: active.len(),
+            fulfilled_services,
+            new_services: if i == 0 {
+                0
+            } else {
+                active.difference(&prior_services).count()
+            },
+            paused_services: prior_services.difference(&active).count(),
             real_request_iqd: months
                 .iter()
                 .map(|m| per_resident(m, m.family_orders_m))
@@ -306,7 +373,7 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
             real_basic_iqd,
             real_dividend_iqd,
             real_common_iqd: real_basic_iqd + real_dividend_iqd,
-            real_service_iqd: residents.iter().map(|p| p.service_real_iqd).sum::<f64>() / 12.,
+
             real_extra_iqd: residents
                 .iter()
                 .map(|p| p.elective_m * e.iqd_per_usd / y.residents_m / p.national_price)
@@ -326,6 +393,7 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
                 <= 1e-6 + 1e-12 * row.real_request_iqd,
             "unbalanced family demand {year}"
         );
+        prior_services = active;
         row.access(&e.transit_access, book.regions.len() / book.months.len());
         // Compare at the displayed precision. Zero to a positive value is a
         // gain even when a percentage change would have no denominator.
@@ -371,15 +439,15 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
             Ok(s.delivered / y.residents_m / 1000.)
         };
         record(
-            "Basic order",
-            "real IQD / month",
+            "Basic order and direct services",
+            "2024 IQD / resident / month",
             0,
             Some(true),
-            real_basic_iqd,
+            row.real_package_iqd,
         )?;
         record(
             "Common dividend",
-            "real IQD / month",
+            "2024 IQD / resident / month",
             0,
             Some(true),
             real_dividend_iqd,
@@ -393,10 +461,10 @@ pub fn report(book: &Ledger, e: &Economy) -> Result<Report> {
         )?;
         record(
             "Homes missing",
-            "per 1,000 residents",
+            "% of homes required this year",
             2,
             Some(false),
-            y.housing_gap / y.residents_m / 1000.,
+            100. * y.housing_gap / row.homes_required,
         )?;
         record(
             "Health service funding",

@@ -1358,6 +1358,7 @@ pub struct Works {
 }
 #[derive(Default)]
 pub struct Ledger {
+    pub basket_real_iqd: f64,
     pub export_evidence: Vec<crate::evidence::Pipeline>,
     pub national_accounts: Vec<serde_json::Value>,
     pub programme_annual: Vec<crate::annual::Statement>,

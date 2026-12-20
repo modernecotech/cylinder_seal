@@ -29,6 +29,8 @@ The example explains the rule. The figures beside it cover Iraq. A national supp
 
 ## Read the money correctly
 
+Choose **Per resident** or **All Iraq** once for both sets of figures on the overview. Monthly amounts describe what reaches a resident. Annual trade per resident divides each year’s national transactions by that year’s population. Nobody receives that average as a payment. **All Iraq** shows annual totals. Read the year, price basis, currency and scale above each group. Choose **Since last year** to spot setbacks that a comparison with 2027 can hide.
+
 **Basic order.** The amount buys eligible provision. Read the monthly average per resident at 2024 prices to compare purchasing power over time. The December number in current IQD uses that month’s prices. For example, in the opening ambitious plan the 2050 average is 200,000 IQD in 2024 purchasing power. The December order is 271,940 nominal IQD at a price index of about 136 relative to 100 in 2024. These amounts describe the same order on different price and time bases. Never add them.
 
 **Cash and other purchases.** The common cash dividend depends on eligible previous surplus and can be zero. Extra family orders need available domestic supply. Wage and savings purchases are separate. Paid hours measure workload. Only evidence about choice, income and access can show whether time saved became time residents control.
@@ -36,6 +38,14 @@ The example explains the rule. The figures beside it cover Iraq. A national supp
 **Foreign currency.** Foreign earnings can remain in private FX balances. A voluntary sale debits FX and credits IQD once. An export receipt belongs to the seller. Exchanging it to pay a local bill creates no additional export. Domestic money carries no automatic right to foreign currency.
 
 **National results.** Annual local household purchases are part of domestic value. Gross export receipts still have foreign costs. Investment can include imported machinery. The comparison table reports dollars in millions at 2024 prices and marks other units separately. Rounding happens after calculation.
+
+## Why might a measure fall?
+
+[Follow the basic order](https://modernecotech.github.io/cylinder_seal/#package-detail) in the ambitious plan. Between 2027 and 2050 the order falls by 7,159 IQD per resident per month at 2024 prices. Services supplied directly rise by 4,373 IQD at cost. Combined, these fall from 235,130 to 232,344 IQD. The fixed choice allowance buys less as prices rise. Minimum food and clothing quantities offset part of that loss.
+
+[Try tracking retail prices](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=choice-high&year=2050). The combined amount stays at 236,667 IQD in each year of this run. The 2050 cash dividend, extra orders filled and closing foreign reserves all fall relative to the fixed case. Open [Resident income](https://modernecotech.github.io/cylinder_seal/#resident-gains) to apply either policy to the whole plan.
+
+[Inspect changing needs](https://modernecotech.github.io/cylinder_seal/#current-needs). A housing shortfall can grow when the number of households rises faster than adequate housing. For services, compare deliveries with what was requested. A falling delivery rate per 1,000 people can reflect lower demand or unmet orders. Check **New or paused** separately. New services have no opening delivery rate. A national total cannot establish individual access or quality.
 
 ## Compare a change
 

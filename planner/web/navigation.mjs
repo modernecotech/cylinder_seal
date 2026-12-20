@@ -170,7 +170,7 @@ function setupNavigation(){
     guideMenu.onclick=event=>{if(event.target===guideMenu)guideMenu.close()}
     const mapLinks=['map-people','map-industry','map-society','map-environment']
     const ledgerLinks={'transition-support':'transition support','personal-fx':'personal fx','resident-provision':'resident provision'}
-    const guide={ idea:'planner','public-finance':'households',...Object.fromEntries(Object.keys(ledgerLinks).map(k=>[k,'accounts'])), ...Object.fromEntries(mapLinks.map(k=>[k,'infrastructure'])), 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
+    const guide={ idea:'planner','package-detail':'planner','current-needs':'planner','public-finance':'households',...Object.fromEntries(Object.keys(ledgerLinks).map(k=>[k,'accounts'])), ...Object.fromEntries(mapLinks.map(k=>[k,'infrastructure'])), 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
         'net-view-systems':'city-networks','net-view-industry':'city-networks','net-view-cities':'city-networks',
         'import-evidence':'import-replacement','import-products':'import-replacement','import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
         settings:'assumptions','industrial-options':'assumptions'}
@@ -227,7 +227,7 @@ function setupNavigation(){
         if(page==='import-replacement')el(typeof tab==='string'?tab:'view-local').click()
         if(target==='add-activity')el(target).open=true
         el(home?'planner':'subject').focus({preventScroll:true})
-        if(['idea','public-finance','national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){
+        if(['idea','package-detail','current-needs','public-finance','national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){
             el(target).scrollIntoView({block:'start'})
         }else window.scrollTo(0,0)
     }

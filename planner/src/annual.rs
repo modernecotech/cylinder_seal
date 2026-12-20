@@ -768,7 +768,11 @@ pub fn close(c: &Country, b: &mut Ledger) -> Result<()> {
             living_gap_m: gap,
             guarantee_iqd: paid * scale,
             required_iqd: due * scale,
-            choice_iqd: c.grid.economy.choice_iqd,
+            choice_iqd: ms
+                .iter()
+                .map(|m| c.grid.economy.nominal_choice(m.retail_price))
+                .sum::<f64>()
+                / 12.,
             direct: direct / total,
             cash: paid / total,
             covered: ((direct + paid) / total).min(1.),

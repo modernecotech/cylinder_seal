@@ -267,10 +267,11 @@ function setupExperiments(){
             } catch(err){message(err.message,true)}
             finally{reopening=false}
         })
-        for(const v of [changes||'Unchanged inputs',row.cash_and_basic_pass?'Pass':'Shortfall',row.improved,row.declined,fmt(row.real_common_iqd),row.joint_partners,row.basic_gap_months,row.wider_gap_months,
-            fmt(row.housing_gap),row.hdi.toFixed(4),fmt(row.basic_iqd),fmt(row.dividend_iqd),
-            usd(row.purchases_per_resident),fmt(row.service_cost_m,2),fmt(row.visitor_trips_m*1e6),
-            fmt(row.service_exports_bn,2),fmt(row.exports_bn,2),fmt(row.imports_bn,2),fmt(row.net_fx_bn,2)]){
+        for(const v of [changes||'Unchanged inputs',row.cash_and_basic_pass?'Pass':'Shortfall',row.improved,row.declined,row.basic_gap_months,row.wider_gap_months,
+            fmt(row.housing_gap),row.hdi.toFixed(4),row.joint_partners,fmt(row.visitor_trips_m*1e6),
+            fmt(row.real_common_iqd-row.real_dividend_iqd),fmt(row.real_dividend_iqd),fmt(row.real_common_iqd),
+            usd(row.purchases_per_resident),fmt(row.service_cost_m),fmt(row.service_exports_bn*1000),
+            fmt(row.exports_bn*1000),fmt(row.imports_bn*1000),fmt(row.net_fx_bn*1000)]){
             tr.insertCell().textContent=v
         }
         if(!row.cash_and_basic_pass)tr.cells[2].className='reject'
@@ -278,17 +279,17 @@ function setupExperiments(){
     const measures={
         improved:['National indicators improved since 2027',0],
         declined:['National indicators declining since 2027',0],
-        real_common_iqd:['Shared real IQD · monthly average in 2050',0],
-        real_dividend_iqd:['Dividend · real monthly IQD in 2050',0],
+        real_common_iqd:['Order + dividend per resident · monthly 2024 IQD in 2050',0],
+        real_dividend_iqd:['Dividend per resident · monthly 2024 IQD in 2050',0],
         repeat_partners:['Commercial partners with repeats · 2050',0],
         joint_partners:['Joint service partners · 2050',0],
         wider_gap_months:['Months with wider gaps · 2027–2050',0],
         basic_gap_months:['Months short of basics · 2027–2050',0],
-        basic_iqd:['Basic order · December 2050 IQD',0],
-        dividend_iqd:['Common dividend · December 2050 IQD',0],
+        basic_iqd:['Basic order per resident · December 2050 nominal IQD',0],
+        dividend_iqd:['Common dividend per resident · December 2050 nominal IQD',0],
         housing_gap:['Homes missing · 2050',0],
         hdi:['Programme HDI · 2050',5],
-        purchases_per_resident:['Purchases per resident · 2050 USD',2],
+        purchases_per_resident:['Purchases per resident · 2050 annual 2024 USD',0],
         visitor_trips_m:['Visitor trips · 2050',0],
         guest_nights:['Guest nights · 2050',0],
         visitor_rooms:['Programme rooms open · 2050',0],

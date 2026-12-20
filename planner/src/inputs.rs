@@ -87,6 +87,9 @@ pub struct Economy {
     pub import_fallback: f64,
     pub basic_monthly_usd: Option<f64>,
     pub choice_iqd: f64,
+    /// Preserve opening purchasing power of the choice component of an order.
+    /// This changes demand only. Delivery and settlement still have to clear.
+    pub index_choice: bool,
     pub care_cost_iqd: f64,
     pub care_supplement_share: f64,
     pub service_turns: f64,
@@ -254,6 +257,7 @@ impl Default for Economy {
             import_fallback: 0.85,
             basic_monthly_usd: None,
             choice_iqd: 20000.,
+            index_choice: false,
             care_cost_iqd: 25000.,
             care_supplement_share: 0.05,
             service_turns: 2.,
@@ -349,6 +353,13 @@ impl Default for Economy {
     }
 }
 impl Economy {
+    pub fn nominal_choice(&self, retail_price: f64) -> f64 {
+        if self.index_choice {
+            self.choice_iqd * retail_price
+        } else {
+            self.choice_iqd
+        }
+    }
     // Front-loaded tenders end with the infrastructure advance. The service
     // programme continues to bid for its own share of expansion capital.
     pub fn export_fraction(&self, year: u32) -> f64 {

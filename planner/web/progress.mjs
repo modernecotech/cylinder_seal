@@ -16,24 +16,35 @@ function progressReader(){
         return '<svg viewBox="0 0 100 40" aria-hidden="true"><polyline points="'+points+'" fill="none" stroke="'+tint+'" stroke-width="2.4"/><circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+tint+'"/></svg>'
     }
     function drawOutcomes(row,y){
-        const {improved,unchanged,declined,year}=row
-        const total=improved+unchanged+declined
-        const start=year===2027
+        const {year}=row
+        const from=living.from(year), start=from===year
+        const base=new Map(result.outcomes.filter(r=>r.year===from).map(r=>[r.measure,r.value]))
+        const selected=result.outcomes.filter(r=>r.year===year).map(r=>{
+            if(from===2027)return r
+            const opening=base.get(r.measure)
+            const direction=Math.sign(Number(fmt(r.value,r.decimals).replaceAll(',',''))-Number(fmt(opening,r.decimals).replaceAll(',','')))*(r.higher_is_better===false?-1:1)
+            return {...r,opening,direction}
+        })
+        const measures=selected.filter(r=>r.higher_is_better!=null)
+        const total=measures.length
+        const improved=measures.filter(r=>r.direction>0).length,declined=measures.filter(r=>r.direction<0).length,unchanged=total-improved-declined
         text('breadth',start?'Opening year':improved+' of '+total+' improved')
-        text('direction-counts',start?total+' measures to follow through 2050':unchanged+' steady · '+declined+' declined since 2027')
+        text('direction-counts',start?total+' measures to follow through 2050':unchanged+' steady · '+declined+' declined since '+from)
         el('direction-bar').replaceChildren(...[improved,unchanged,declined].map((v,i)=>{
             const segment=document.createElement('span')
             segment.style.width=(100*v/total)+'%'
             segment.style.background=['#70dfb6','#96aaa9','#ff9d65'][i]
             return segment
         }))
-        text('outcome-heading',start?'The 2027 starting point':'What changed from 2027 to '+year+'?')
+        text('outcome-heading',start?'The 2027 starting point':'What changed from '+from+' to '+year+'?')
         for(const panel of ['wellbeing-grid','activity-grid']){
           const tracked=panel==='activity-grid'
-          el(panel).replaceChildren(...result.outcomes.filter(r=>r.year===year && (r.higher_is_better==null)===tracked).map(r=>{
+          el(panel).replaceChildren(...selected.filter(r=>(r.higher_is_better==null)===tracked).map(r=>{
             const item=document.createElement('div')
             item.className='indicator'
-            const label=start?'Opening':r.direction>0?(tracked?'Increased':'Improved'):r.direction<0?(tracked?'Decreased':'Declined'):'Steady'
+            const fullMonths=['Essential power and water met','Wider provision met'].includes(r.measure)&&r.value===12
+            const noGap=['Homes missing','Ecological water deficit'].includes(r.measure)&&r.value===0
+            const label=start?'Opening':r.direction>0?(tracked?'Increased':'Improved'):r.direction<0?(tracked?'Decreased':'Declined'):fullMonths?'All 12 months met':noGap?'No deficit':'Steady'
             const style=tracked?'':r.direction>0?'up':r.direction<0?'down':''
             const amount=start?fmt(r.value,r.decimals):fmt(r.opening,r.decimals)+' → '+fmt(r.value,r.decimals)
             // These names, units and numbers are defined in progress.rs.
@@ -112,6 +123,12 @@ function progressReader(){
         }
         return true
     }
+    for(const [id,enabled] of [['fixed-choice',false],['indexed-choice',true]]){
+        el(id).onclick=()=>{
+            if(result.grid.economy.index_choice!==enabled)
+                change(e=>{e.index_choice=enabled},'choice-status')
+        }
+    }
     function share(share){
         const prior=result.progress.map((r,i)=>({...r,spend:result.years[i].purchases_per_person,misses:result.years[i].provision_gaps}))
         if(change(e=>{e.resident_dividend_share=share},'share-status')){
@@ -136,6 +153,9 @@ function progressReader(){
         text('order-heading','Additional orders · '+year+' · real IQD per resident per month')
         const months=result.monthly.filter(m=>m.year===year)
         const e=result.grid.economy
+        el('fixed-choice').setAttribute('aria-pressed',String(!e.index_choice))
+        el('indexed-choice').setAttribute('aria-pressed',String(e.index_choice))
+        text('choice-status',fmt(e.choice_iqd)+(e.index_choice?' IQD at 2024 prices':' nominal IQD')+' per resident per month. In '+year+' this averages '+fmt(row.real_choice_iqd)+' IQD at 2024 prices before the minimum quantities test.')
         el('order-values').innerHTML=moneyRow('Requested',units(row.real_request_iqd))+
             moneyRow('Delivered and credited',units(extra))+moneyRow('Unfilled',units(row.real_unfilled_iqd))
         el('order-months').innerHTML=moneyRow('Months with requests',months.filter(m=>m.family_orders_m>0).length+' / 12')+
@@ -146,19 +166,21 @@ function progressReader(){
         text('income-heading',year===2027?'What reaches residents in 2027?':'What reaches residents? 2027 → '+year)
         const flow=(k,a,b,unit=' IQD')=>moneyRow(k,(year===2027?'':fmt(a)+' → ')+fmt(b)+unit)
         el('resident-flows').innerHTML=flow('Basic order',start.real_basic_iqd,basic)+
+            flow('Direct services at cost',start.real_service_iqd,row.real_service_iqd)+
+            flow('Basic order and services',start.real_package_iqd,row.real_package_iqd)+
             flow('Cash dividend',start.real_dividend_iqd,dividend)+
-            flow('Shared total',start.real_common_iqd,common)+
-            flow('Additional deliveries',start.real_extra_iqd,extra)+
-            flow('Public provision',start.real_service_iqd,row.real_service_iqd)+
-            flow('All purchases / year',first.purchases_per_person,y.purchases_per_person,' USD')+
-            flow('Output / person / year',start.output_per_person,row.output_per_person,' USD')
-        el('dividend-funding').innerHTML=moneyRow('Eligible operating surplus',money(row.surplus_m))+
+            flow('Basic order and dividend',start.real_common_iqd,common)+
+            flow('Additional deliveries',start.real_extra_iqd,extra)
+        el('resident-annual').innerHTML=flow('All household purchases',first.purchases_per_person,y.purchases_per_person,' USD')+
+            flow('Output',start.output_per_person,row.output_per_person,' USD')
+        const nationalUSD=m=>usd(m)+' million'
+        el('dividend-funding').innerHTML=moneyRow('Eligible operating surplus',nationalUSD(row.surplus_m))+
             moneyRow('Share reserved for residents',fmt(100*row.dividend_rate,3)+'%')+
-            moneyRow('Reserved this year',money(row.reserved_m))+
-            moneyRow('Outside this allocation',money(row.surplus_m-row.reserved_m))+
-            moneyRow('Paid this year',money(row.distributed_m))+
-            moneyRow('Investment across Iraq',compactUSD(y.investment_bn))+
-            moneyRow('Unpaid transition claims',compactUSD(y.outstanding_claims_bn))
+            moneyRow('Reserved this year',nationalUSD(row.reserved_m))+
+            moneyRow('Outside this allocation',nationalUSD(row.surplus_m-row.reserved_m))+
+            moneyRow('Paid this year',nationalUSD(row.distributed_m))+
+            moneyRow('Investment across Iraq',nationalUSD(y.investment_bn*1000))+
+            moneyRow('Unpaid transition claims',nationalUSD(y.outstanding_claims_bn*1000))
         const factor=(n,d)=>d>0?fmt(n/d,2)+' times its starting value':'an amount with no positive opening comparison'
         text('growth-diagnosis',year===2027?'Move the reporting year to compare future payments with this starting point.':
             'Since 2027, output per person reached '+factor(row.output_per_person,start.output_per_person)+'. The real shared monthly amount reached '+factor(common,start.real_common_iqd)+'. The monthly basic order changed by '+signed(basic-start.real_basic_iqd)+' real IQD and the dividend by '+signed(dividend-start.real_dividend_iqd)+' real IQD. The basic order reflects essential costs, services supplied directly and the buying power of the choice allowance.')

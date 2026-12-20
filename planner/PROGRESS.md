@@ -2,7 +2,7 @@
 
 [National progress](https://modernecotech.github.io/cylinder_seal/#national-growth) · [Resident income](https://modernecotech.github.io/cylinder_seal/#resident-gains) · [International relations](https://modernecotech.github.io/cylinder_seal/#international)
 
-A country can produce much more while a family’s basic order barely changes. In the opening national simulation, annual output per person grows about 26-fold between 2027 and 2050. The real monthly value of the basic order **falls 3.5%**. The cash dividend from net operating surplus accounts for the increase in the equal resident share. Without that surplus the cash component can disappear.
+A country can produce much more while a family’s basic order barely changes. In the opening national simulation, annual output per person grows about 26-fold between 2027 and 2050. The real monthly value of the basic order **falls 3.5%**. Counting direct provision alongside it reduces the decline to **1.2%**. The cash dividend from net operating surplus accounts for the increase in the equal resident share. Without that surplus the cash component can disappear.
 
 These are conditional results from the Rust planner’s ambitious plan 991487. No part of the assessment presumes that all projected customers, qualified workers or installations exist.
 
@@ -64,20 +64,53 @@ The **Apply from first surplus** option replaces this test with any selected fra
 
 The 75% run raises the real amount shared per resident and reduces months with wider gaps, while overall purchases fall. The 100% run fails the combined test and has no cash dividend in 2050. The solver retains failing cases so readers can investigate. These comparisons establish neither an optimal share nor a funding commitment.
 
+## Why the order changes
+
+[Inspect the arithmetic](https://modernecotech.github.io/cylinder_seal/#package-detail). The opening ambitious plan uses a fixed nominal choice allowance. Each column below shows monthly averages per resident in **2024 IQD**. The physical minimum can raise a small order. Domestic shortfalls reduce the delivered amount. Targeted support and imported fallback stay separate.
+
+| Component | 2027 | 2050 |
+| --- | ---: | ---: |
+| Basket left after direct provision | 188,696 | 184,323 |
+| Choice allowance after inflation | 18,463 | 14,731 |
+| Extra needed for minimum quantities | 0 | 947 |
+| Unfilled domestic amount to deduct | 0 | 0 |
+| Basic order delivered | 207,159 | 200,000 |
+| Services supplied directly at cost | 27,971 | 32,344 |
+| **Order and direct services together** | **235,130** | **232,344** |
+
+Monthly calculations use full precision. Independently rounded components can differ by one IQD. Direct provision replaces part of the basket. The choice allowance stays at 20,000 nominal IQD and loses buying power. Counting services once leaves a fall of 2,786 IQD. A rising dividend has a different funding source.
+
+[Compare the same plan with price protection](https://modernecotech.github.io/cylinder_seal/#change-one?plan=ambitious&case=choice-high&year=2050). Set `economy.index_choice` to true to multiply the allowance by each month’s retail price index before the minimum quantity test. This changes requests. The solver still checks delivery and funding. Existing inputs default to false.
+
+| Result in the ambitious simulation | Fixed face value | Tracks prices |
+| --- | ---: | ---: |
+| **Per resident, monthly average in 2050 at 2024 prices** | **IQD** | **IQD** |
+| Basic order and direct services | 232,344 | 236,667 |
+| Cash dividend | 2,022,368 | 1,975,355 |
+| Extra orders filled | 3,452,084 | 3,339,776 |
+| **Across Iraq** | | |
+| Closing FX reserves in 2050, million 2024 USD | 2,974,777 | 2,892,812 |
+| Months short of basics over 2027–2050 | 0 | 0 |
+| Months with wider gaps over 2027–2050 | 130 | 129 |
+
+These are two full national recalculations. Differences in closing reserves include all subsequent production, investment and trade responses. They cannot be interpreted as a direct FX cost of the allowance.
+
 ## What does national progress measure?
 
-The [Rust calculation](src/progress.rs) compares the displayed year with 2027 in the same scenario. The scorecard counts **six changes in national living conditions**. Each comparison uses the displayed precision and counts once. It shows how many measures move in each direction, without combining the changes into GDP, HDI or a happiness score.
+The [Rust calculation](src/progress.rs) compares the displayed year with 2027 in the same scenario. The browser can also compare consecutive years. The scorecard counts **six changes in national living conditions**. Each comparison uses the displayed precision and counts once. It shows how many measures move in each direction, without combining the changes into GDP, HDI or a happiness score.
 
 | What changes | How the planner measures it |
 |---|---|
-| Basic purchasing power | Real monthly value of the basic order per resident |
+| Basic provision | Monthly basic order plus direct provision at cost per resident, at 2024 prices |
 | Shared returns | Real monthly dividend per resident, paid from net surplus |
 | Wider provision | Months meeting the national supply, housing, service and staffing tests |
-| Housing | Missing adequate homes per 1,000 residents. Fewer is better. |
+| Housing | Missing adequate homes as a share of homes needed at that year’s population and household size. Fewer is better. |
 | Water | Ecological water deficit in million cubic metres. Less is better. |
 | Reliability | Months with essential power and required water supplied |
 
-In 2050 **three measures improve** relative to 2027. The housing shortage falls, wider provision improves and the dividend rises. The basic order loses real purchasing power. The water deficit and utility indicators hold steady. Across the transition **130 of 288 months** have a wider gap. The annual totals hide differences between places and cannot establish that a particular person received a service.
+In 2050 **three measures improve** relative to 2027. The housing shortage falls, wider provision improves and the dividend rises. The basic order and direct provision together lose real purchasing power. The water deficit and utility indicators hold steady. Across the transition **130 of 288 months** have a wider gap. The annual totals hide differences between places and cannot establish that a particular person received a service.
+
+[Current needs](https://modernecotech.github.io/cylinder_seal/#current-needs) uses the services actually ordered in each year. In the ambitious run, 87 of 95 lines are filled in 2027 and 99 of 99 in 2050. Four rail services enter in 2035. Compare continuing services in whole physical units per 1,000 residents using each year’s population. A decline may reflect a smaller order even at full delivery. The planner lists new and paused services separately and calculates fulfilment from unrounded amounts. More activity does not prove better outcomes.
 
 The separate activity panel shows health funding, adult course completions, public transport capacity, the mean proportion delivered across ordered arts and heritage activities, inspected marsh restoration and partners with repeat sales. Joint work adds a count of partners with matched units. These rows have a blank `higher_is_better` in the CSV. More activity earns no improvement in the score. Direct evidence of access, quality, satisfaction and freely chosen use of time remains necessary.
 

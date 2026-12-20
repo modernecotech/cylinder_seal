@@ -95,6 +95,27 @@ try{
                 wasm.open(inputs)
                 return wasm.replay(start.plan)
             }
+            const protectedChoice=alternative({index_choice:true})
+            const checkPair=(title,values)=>{
+                const row='| '+title+' | '+values.map(whole).join(' | ')+' |'
+                assert(guide.includes(row),'Refresh the provision comparison in PROGRESS.md. Expected '+row)
+            }
+            for(const [title,key] of [
+                ['Basket left after direct provision','real_basket_iqd'],
+                ['Choice allowance after inflation','real_choice_iqd'],
+                ['Extra needed for minimum quantities','real_floor_topup_iqd'],
+                ['Unfilled domestic amount to deduct','real_domestic_gap_iqd'],
+                ['Basic order delivered','real_basic_iqd'],
+                ['Services supplied directly at cost','real_service_iqd']
+            ])checkPair(title,[opening.progress[0][key],opening.progress.at(-1)[key]])
+            for(const [title,amount] of [
+                ['Basic order and direct services',b=>b.progress.at(-1).real_package_iqd],
+                ['Cash dividend',b=>b.progress.at(-1).real_dividend_iqd],
+                ['Extra orders filled',b=>b.progress.at(-1).real_extra_iqd],
+                ['Closing FX reserves in 2050, million 2024 USD',b=>b.years.at(-1).closing_fx_bn*1000],
+                ['Months short of basics over 2027–2050',b=>b.score.basic],
+                ['Months with wider gaps over 2027–2050',b=>b.score.wider]
+            ])checkPair(title,[amount(opening),amount(protectedChoice)])
             const purchases=book=>whole(book.years.at(-1).household_bn*1000/book.years.at(-1).residents_m)
             const road=alternative({annual_trains_per_route:0}).progress.at(-1)
             const rail=opening.progress.at(-1)

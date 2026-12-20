@@ -319,25 +319,46 @@ h1{max-width:920px;margin:9px 0}
     <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes →</em>
   </button>
   <button id="view-income" aria-controls="resident-gains">
-    <span>Modelled · Monthly share per resident</span><b id="shared-value"></b>
+    <span>Per resident · Monthly · 2024 IQD</span><b id="shared-value"></b>
     <span id="shared-split"></span><span id="other-orders"></span><em>Trace and change the dividend →</em>
   </button>
   <button id="view-relations" aria-controls="international">
-    <span>Modelled · International partnerships</span><b id="trade-count"></b>
+    <span>All Iraq · Annual repeat sales · 2024 USD</span><b id="trade-count"></b>
     <span id="trade-count-label"></span><span id="exchange-count"></span><em>Explore mutual benefits →</em>
   </button>
 </div>
 <div class="progress-body" id="national-outcomes">
   <div class="bar"><h2 id="outcome-heading"></h2><small>Each trend runs from 2027 to 2050. The dot marks your year.</small></div>
-  <p>These six comparisons track modelled purchasing power, provision and environmental security. Each counts once. A gain in one cannot make up for a loss in another.</p>
+  <p>Each row shows its own unit. Read the six directions alongside the changing requirements below. A steady result can mean full delivery, persistent shortage or no change in purchasing power.</p>
+  <div id="outcome-period" class="switch-view" role="group" aria-label="Outcome comparison"><button id="outcome-start">Since 2027</button><button id="outcome-prior">Since last year</button></div>
   <div id="wellbeing-grid"></div>
   <p id="growth-caution"></p>
+  <div class="policy-box" id="package-detail">
+    <h3 id="package-title"></h3><span class="stamp">Per resident · Monthly average · 2024 IQD</span>
+    <div id="provision-math"></div><p id="package-note"></p>
+    <button id="compare-index">Test price protection</button>
+    <a href="#resident-gains">Inspect wages, orders and dividends →</a>
+  </div>
+  <div class="policy-box" id="current-needs">
+    <h3 id="needs-title"></h3>
+    <p id="needs-diagnosis"></p><p id="water-diagnosis"></p>
+    <h3>How did service delivery change?</h3>
+    <p id="service-summary"></p>
+    <div class="switch-view" role="group" aria-label="Service quantities">
+      <button id="service-rate">Per 1,000 residents</button><button id="service-total">All Iraq</button>
+    </div>
+    <div id="service-view" class="switch-view" role="group" aria-label="Show service orders">
+      <button id="service-gap">Shortfalls</button><button id="service-lower">Less per 1,000</button><button id="service-change">New or paused</button><button id="service-all">All active</button>
+    </div>
+    <p id="service-note"></p><div id="service-list"></div>
+    <small>Changes compare whole units per 1,000 residents. The percentage uses unrounded orders and deliveries in the selected year. Each line keeps its own physical unit. A service with no orders has no delivery rate. These records cannot establish whether an individual received a good service.</small>
+  </div>
   <details><summary>Capacity and activity measures outside the progress count</summary>
     <p>These measures show what changed in the model. More contracts, passenger capacity or partner programmes alone cannot establish that anyone is better off.</p>
     <div id="activity-grid"></div>
   </details>
   <details><summary>What the measures tell us</summary>
-  <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. Fewer missing homes and a smaller ecological water deficit are improvements. The two monthly income figures use yearly averages adjusted for retail prices. The basic order pays for goods, while the dividend is cash from prior operating surplus.</p>
+  <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. The housing test uses the share of homes needed each year that is missing. The water deficit is the national ecological shortfall. The first measure combines basic orders and direct services at cost. The separate dividend comes from prior operating surplus. Both use monthly averages at 2024 prices.</p>
   <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. The arts and heritage measure averages the share fulfilled across ordered activities. A completely unfunded programme reports zero. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a separate measure counts partners with matched services.</p>
   <p>Personal access, quality, satisfaction and control of time need independent evidence. A smaller number of paid hours does not establish greater freedom. International measures describe economic and social activity. They cannot establish diplomatic trust or environmental outcomes.</p></details>
 </div>
@@ -349,18 +370,30 @@ h1{max-width:920px;margin:9px 0}
 <section><span class="stamp">Modelled · Assumed buyers</span><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Annual non-crude receipts across Iraq with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers →</a></section>
 </div>
 <p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
-<div class="stats" id="stats"></div>
+
 <!-- END WELCOME -->
 </div>
 <div data-page="resident-gains" hidden>
 <div class="progress-body" id="resident-gains">
   <h2 id="income-heading"></h2>
-  <p>Real IQD per person per month, averaged over the year. Every resident receives the same basic order and any common cash dividend regardless of paid work.</p>
+  <p>Every resident receives the same basic order and any common cash dividend regardless of paid work.</p>
   <div class="account-pair">
-    <div><h3>What residents receive</h3><div id="resident-flows"></div></div>
-    <div><h3>How Iraq funds the dividend this year</h3><div id="dividend-funding"></div></div>
+    <div><h3>Per resident · Monthly · 2024 IQD</h3><div id="resident-flows"></div>
+    <a href="#package-detail">Explain the change in basic provision →</a></div>
+    <div><h3>Per resident · Annual · 2024 USD</h3><div id="resident-annual"></div><p>Spending can use wages, savings and earlier receipts. Adding it to the income figures would count money twice.</p></div>
   </div>
   <p id="growth-diagnosis"></p>
+  <details><summary>How Iraq funds the dividend · National accounts</summary>
+    <p>Annual totals in millions of 2024 USD equivalent. Unpaid claims are the closing balance. A reservation this month can fund a payment next month.</p><div id="dividend-funding"></div>
+  </details>
+  <div class="policy-box" id="choice-policy">
+    <h3>How should the choice allowance change?</h3>
+    <p>Set the part of the basic order residents can choose how to use. Tracking retail prices protects its buying power when goods are available. Both options recalculate supply, prices and funding from 2027.</p>
+    <div class="switch-view" role="group" aria-label="Choice allowance in this plan">
+      <button id="fixed-choice">Fixed IQD amount</button><button id="indexed-choice">Track retail prices</button>
+    </div>
+    <p id="choice-status" role="status"></p>
+  </div>
   <div class="policy-box" id="family-orders">
     <h3 id="order-heading"></h3>
     <div class="account-pair"><div id="order-values"></div><div id="order-months"></div></div>
@@ -389,7 +422,7 @@ h1{max-width:920px;margin:9px 0}
 <div data-page="households" hidden>
 <div class="account-pair">
 <section id="households"><h2>Resident purchasing power</h2>
-<p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
+<p>National totals for the year in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
 <div id="receipts"></div>
 </section>
 <section id="public-finance"><h2>Public finances and service delivery</h2>
@@ -891,8 +924,11 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><h2>How do the choices compare?</h2><label>Measure<select id="indicator"></select></label></div>
 <div id="changes-chart"></div>
 <small>The centre line marks the starting case. Left means less and right means more. A smaller shortfall improves provision. Scroll across the table for every measure.</small>
-<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Shared real IQD</th><th>Joint partners</th><th>Basic gaps</th><th>Wider gaps</th><th>Homes missing</th><th>HDI</th><th>Basic IQD</th><th>Dividend IQD</th><th>Purchases / person</th><th>Public services $m</th><th>Visitor trips</th><th>Service exports $bn</th><th>All non-crude $bn</th><th>Imports $bn</th><th>Net FX $bn</th></tr></thead><tbody id="case-rows"></tbody></table></div>
-<small>Improved and declined compare six living conditions with each case’s own 2027 starting point. Changes in capacity and programme counts stay separate. Shared real IQD is the monthly average of basic orders and dividends. Joint partners counts modelled exchanges. Gap months cover the full transition. Other results show 2050 at 2024 prices, including December IQD per resident. Service exports are included in non-crude receipts. Each row opens its complete accounts below. All orders remain conditional.</small>
+<p>2050 at 2024 prices. Gap months span 2027–2050. The final five columns show all Iraq in millions of USD. Service exports are included in non-crude exports.</p>
+<div class="wrap"><table id="comparison-cases"><thead><tr><th>Open</th><th>Changes</th><th>Basic and FX test</th><th>Improved</th><th>Declined</th><th>Basic gap months</th><th>Wider gap months</th><th>Homes missing</th><th>HDI</th><th>Joint partners</th><th>Visitor trips</th>
+<th>Basic order / resident / month · IQD</th><th>Dividend / resident / month · IQD</th><th>Order + dividend / resident / month · IQD</th><th>Purchases / resident / year · USD</th>
+<th>Public services · $m</th><th>Service exports · $m</th><th>All non-crude exports · $m</th><th>Imports · $m</th><th>Closing FX less debt and unpaid interest · $m</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+<small>Improved and declined compare six living conditions with each case’s own 2027 starting point. Changes in capacity and programme counts stay separate. The table gives monthly averages for basic orders and dividends. The chart also offers separate December amounts at that month’s prices. Joint partners counts modelled exchanges. Each row opens its complete accounts below. All orders remain conditional.</small>
 </div>
 <details id="add-activity"><summary>Propose a new product or service</summary>
 <p id="proposal-scope"></p>
@@ -950,7 +986,6 @@ const millionsOfPeople=/^(?:people|residents|population|\w+_fte|visitor_trips|yo
 const wholeField=/(?:^|_)(?:people|residents|population|population_residual|births_proxy|children|older|working_age|workers|fte|jobs|specialists|trainees|mentors|enrolled|students|completions|qualified|graduates|applicants|users|households|trips|bookings|rooms|guests|room_starts|meal[s]?|transfer_legs|guest_nights|room_nights|activity_places|units|orders_count|car_orders_redirected|loads|hubs|stations|seats|lines|homes|housing_gap|room|visits|travellers|visitors|denied|awaiting_funds|awaiting_seat|awaiting_mentor|qualified_next_year|specialists_used|trained|residents_served|eligibles|processes|repairs|clients|floors|kits|deliveries|places|staff|instructors)$/
 const ledgerHeading=field=>(millionsOfPeople.test(field)?field.slice(0,-2):field).replaceAll('_',' ')
 const ledgerCell=(field,v)=>millionsOfPeople.test(field)?fmt(v*1e6):fmt(v,wholeField.test(field)||/(?:_iqd|_usd)$/.test(field)?0:/hdi|share|ratio|fraction/.test(field)?4:2)
-const stat=(label,value,unit)=>'<div><span>'+label+'</span><b>'+value+'</b><span>'+unit+'</span></div>'
 const source=async name=>Uint8Array.from(atob(files[name]),c=>c.charCodeAt(0))
 const solver=await openSolver(source).catch(error=>{
     el('status').textContent='Could not start the local planner. Check WebAssembly support and reload. '+error.message
@@ -1118,8 +1153,6 @@ function draw(){
     showViews(y)
     welcome.draw(y)
     experiments.showActivities(year)
-    el('stats').innerHTML=stat('Annual purchases per person','$'+fmt(y.purchases_per_person),'including wages and savings')+
-        stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'modelled service outcomes')
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
     const sum=k=>mm.reduce((n,m)=>n+m[k],0)
@@ -1564,6 +1597,7 @@ const worldPrices=/* WORLD PRICES */
 /* WORLD */
 const observedTrade=/* SOURCES */
  /* IMPORTS */
+/* LIVING */
 /* PROGRESS */
 /* VISITOR */
 /* NAVIGATION */
@@ -1571,6 +1605,7 @@ const observedTrade=/* SOURCES */
 /* INFRASTRUCTURE */
 /* CHOICES */
 const atlas=setupNavigation()
+const living=livingReader()
 const progressUI=progressReader()
 const importsUI=importReader()
 const worldUI=worldReader()

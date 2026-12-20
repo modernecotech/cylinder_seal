@@ -158,8 +158,8 @@ impl Basket {
             .map(|i| self.minimum[i] * self.unit_price[i] / basic[i])
             .fold(0., f64::max);
         // A delivered service can cover part of the basket. It cannot
-        // replace food or clothing. Choice is a fixed nominal entitlement.
-        let choice = e.choice_iqd / e.iqd_per_usd / need.price;
+        // replace food or clothing. The choice component may follow the retail index.
+        let choice = e.nominal_choice(need.price) / e.iqd_per_usd / need.price;
         let balance = (e.basic_monthly_usd.unwrap_or(need.annual_usd / 12.)
             - need.direct_m / residents)
             .max(0.);
@@ -597,6 +597,10 @@ pub struct Regional {
 pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledger) {
     let total = country.areas.iter().map(|a| a.residents).sum::<f64>();
     let e = &country.grid.economy;
+    book.basket_real_iqd = e
+        .basic_monthly_usd
+        .unwrap_or(country.inputs.services.annual_basket / 12.)
+        * e.iqd_per_usd;
     for ((m, lines), payment) in book
         .months
         .iter()
@@ -683,10 +687,7 @@ pub fn regions(country: &crate::engine::Country, book: &mut crate::engine::Ledge
         let children = people * age_share(m.year, terms.child_share, [0.329, 0.301, 0.274]);
         let older = people * age_share(m.year, terms.older_share, [0.040, 0.057, 0.074]);
         let working_age = people - children - older;
-        let census = &country.inputs.design.population;
-        let opening = census.census / census.households;
-        let size = opening
-            + (country.inputs.design.build.size - opening) * (m.year - 2026) as f64 / YEARS as f64;
+        let size = crate::construction::size(&country.inputs, e, (m.year - 2026) as usize);
         let households_m = y.residents_m / size;
         let short_people = regions
             .iter()

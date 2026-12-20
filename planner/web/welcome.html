@@ -28,7 +28,27 @@
 <p>Both presets keep the same population, service and credit settings. The five switches change together. Edits to national inputs remain in place when switching plans. Reset restores the original settings.</p>
 <a href="#change-one">Isolate one assumption →</a></details>
 <p id="plan-summary"></p>
-<div id="headline-results"></div>
+<section id="living">
+<div class="measure-controls">
+<div class="switch-view" role="group" aria-label="Amounts for"><button id="per-resident" aria-pressed="true">Per resident</button><button id="all-iraq" aria-pressed="false">All Iraq</button></div>
+<div class="switch-view" role="group" aria-label="Compare year with"><button id="from-opening" aria-pressed="true">Since 2027</button><button id="from-prior" aria-pressed="false">Since last year</button></div>
+</div>
+<p id="living-period"></p>
+<h3>What reaches residents?</h3><b class="stamp" id="house-unit"></b>
+<div class="reading-strip" id="headline-results"></div>
+<p id="living-change"></p>
+<div class="next-action"><a href="#package-detail">Why did provision change?</a><button class="text-choice" id="try-index">Test price protection →</button></div>
+<div class="production-readings">
+<h3>What did Iraq make and sell?</h3><b class="stamp" id="trade-unit"></b>
+<div class="reading-strip" id="headline-trade"></div>
+<p id="trade-basis"></p>
+</div></section>
+<section id="living-needs">
+<div class="welcome-head"><h2 id="needs-year"></h2><a href="#national-outcomes">Inspect living conditions →</a></div>
+<div id="needs-overview" class="reading-strip"></div>
+<p id="needs-movement"></p><p id="needs-note"></p>
+<a href="#current-needs">Find unmet needs and newly ordered services →</a>
+</section>
 <div class="explain">
 <details><summary>How is this calculated?</summary><p id="price-basis"></p>
 <p>Domestic value adds local household purchases, local public spending and local investment, then deducts operating imports. Household purchases are already included. Adding them again would count the same spending twice. Non-crude sales abroad show gross receipts before foreign costs.</p>
@@ -55,7 +75,7 @@
 <div data-page="daily" id="daily" hidden>
 <section><span class="stamp">Modelled</span><h2>What can I count on without a job?</h2>
 <p id="daily-year"></p>
-<div id="life-money"></div>
+<div id="life-money"></div><p><a href="#package-detail">How do prices and services affect the basic order?</a></p>
 <p>The basic order depends on eligible goods being supplied. The cash dividend can fall to zero. Wages, savings and extra orders are separate. You can decline paid work or a purchase.</p>
 <p id="daily-access"></p><a href="#resident-gains">Open all income, spending and savings accounts →</a>
 </section></div>
@@ -90,7 +110,7 @@
 <label id="share-box" hidden>Public scenario link<input readonly id="single-link"></label>
 <div id="single-report" hidden><h2 id="comparison-heading"></h2>
 <p id="family-balance"></p>
-<p>Modelled national totals in millions of 2024 US dollars unless marked otherwise. Changes use unrounded amounts. A displayed zero can hide a difference smaller than half a unit.</p>
+<p>Each group keeps one unit, population and time period. Changes use unrounded amounts. A displayed zero can hide a difference smaller than half a unit.</p>
 <table id="single-table"><thead><tr><th scope="col">Measure</th><th scope="col">Start</th><th scope="col">Changed</th><th scope="col">Change</th></tr></thead><tbody></tbody></table>
 <p id="single-warning"></p></div>
 <p>Only this comparison uses the changed assumption. The main planner and saved accounts keep the starting case. Public links contain only the preset, test and year. <a href="#open-plans">Compare more choices together →</a></p>
