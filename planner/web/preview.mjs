@@ -8,7 +8,9 @@ const embedded={}
 for(const name of ['solver.wasm','data/manifest.json',...Object.keys(data).map(k=>'data/'+k)]){
     embedded[name]=(await read(name)).toString('base64')
 }
-const page=await readFile(new URL('preview.html',import.meta.url),'utf8')
+const asset=name=>readFile(new URL(name,import.meta.url),'utf8')
+const [template,style,art,navigation]=await Promise.all(['preview.html','atlas.css','river.svg','navigation.mjs'].map(asset))
+const page=template.replace('/* ATLAS CSS */',()=>style).replace('<!-- RIVER -->',()=>art).replace('/* NAVIGATION */',()=>navigation)
 const {loadSolver}=await import(new URL("solver.mjs",base))
 const worker=loadSolver.toString()+"\n"+await readFile(new URL("search.mjs",import.meta.url),"utf8")
 const experiments=await readFile(new URL("experiments.mjs",import.meta.url),"utf8")

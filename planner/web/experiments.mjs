@@ -260,7 +260,7 @@ function setupExperiments(){
                 for(const r of table.rows)r.setAttribute('aria-current',String(r===tr))
                 if(el('added-lines').children.length)el('add-activity').open=true
                 message('Opened case '+row.case+'. The comparison retains its original starting case. Change the year above to explore the accounts.')
-                el('overview').scrollIntoView({block:'start'})
+                atlas.go('national-growth')
             } catch(err){message(err.message,true)}
             finally{reopening=false}
         })

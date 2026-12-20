@@ -68,7 +68,7 @@ function importReader(){
     }
     el('invoice-compare').onclick=()=>{
         el('sourcing-example').click()
-        el('open-plans').scrollIntoView()
+        atlas.go('open-plans')
         if(!el('try-cases').textContent.includes('Cancel'))el('try-cases').click()
     }
     function products(){

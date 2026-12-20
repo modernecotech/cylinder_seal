@@ -4,7 +4,7 @@
 
 A family might reach a clinic without buying a car. A motor workshop could supply trains, irrigation pumps and recycling lines. Iraqi operators could run the computing behind all three. The question is what gets delivered, what families can afford, how much equipment still comes from abroad and which other services lose resources along the way.
 
-The browser opens on the existing national simulation. Choose **Try the 139-city plan** to allocate urban track to cities, then **Try more frequent service and investment**. Move the year slider, choose a city or open the sections on industry and the equipment behind public services. Every run settles the country from 2027 through 2050, including households outside the urban register.
+The browser opens on the existing national simulation. Choose **Try the 139-city plan** to allocate urban track to cities, then **Test a denser timetable and more investment**. Move the year slider, choose a city or open the sections on industry and the equipment behind public services. Every run settles the country from 2027 through 2050, including households outside the urban register.
 
 ## Two decisions that change the outcome
 
@@ -52,6 +52,8 @@ The resulting **6,846.1 km** uses the existing urban works account. The target r
 The proposed order offers one line per city before second lines. Within a round, earlier entry in the UN series has priority, then higher projected population per route-km, then the UN identifier. Entry dates guide planning order and do not prohibit early construction. A multi-line city's length is divided equally across its lines until detailed segment schedules are available. The construction ledger decides what is funded and commissioned. A partly built line offers no service. A city's share of delivered urban capacity is proportional to its open kilometres. Intercity and regional offers stay separate. They cannot establish that two particular stations connect.
 
 The original timetable allows about 131,392 annual train-km per route-km. Summing annual train-km across all 18 outlines and dividing by total route length gives 236,520. The higher case tries this density as a common passenger timetable parameter on both networks. Frequency, clearance for freight, trainsets, staff and peaks need corridor-specific checks. Operating contracts share available funds, workers, power and water with other activities. The timetable limit carries no guarantee of actual dispatch. Case 79 delivers only the offer those contracts support.
+
+The browser divides each urban mode’s annual place-km by its places per vehicle, then sums those train-km. For a uniform operating day it multiplies active route-km by two directions, 18 hours, 60 minutes and 365 days, then divides by annual train-km. The [Baghdad proposal](https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md) supplies the operating day. In 2050 case 79 funds about 81.75 million urban train-km, about 5% of the proposed timetable. That is equivalent to a 66-minute interval if spread uniformly. A route with concentrated service can be much more frequent. Check actual waiting times before using the journey test. The construction account assumes operating costs are covered. Use the service contracts to check what runs.
 
 ## How could a household benefit?
 

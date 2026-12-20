@@ -94,7 +94,7 @@ function networkReader(){
     }
     el('network-compare').onclick=()=>{
         el('networks-example').click()
-        el('open-plans').scrollIntoView()
+        atlas.go('open-plans')
         if(!el('try-cases').textContent.includes('Cancel'))el('try-cases').click()
     }
     function setYear(y){
@@ -117,6 +117,18 @@ function networkReader(){
         return item
     }
     const x=v=>(v-38)*32,y=v=>(37.6-v)*36
+    // Uniform interval diagnostic only. Seat-km cannot be treated as train-km.
+    function frequency(){
+        const terms=result.grid.economy
+        const modes=new Map(terms.transit.filter(m=>m.network==='urban_rail').map(m=>['transit_'+m.id,m.places]))
+        const km=result.public_services.reduce((total,line)=>line.year===now.year&&modes.has(line.activity)
+            ?total+line.delivered/modes.get(line.activity):total,0)
+        const offered=terms.annual_trains_per_route*now.active_km
+        const funded=km>0&&offered>0
+        put('interval',funded?'About '+fmt(2*18*60*365*now.active_km/km,1)+' minutes between trains':'No urban rail service this year')
+        put('interval-explain',funded?fmt(km/1e6,2)+' million train-km funded in '+now.year+' · '+fmt(100*km/offered,1)+'% of the proposed timetable.':
+            now.active_km?'Track is available. Check the timetable and service budget.':'No completed urban track is available for service.')
+    }
     function cities(){
         const rows=result.city_rail.filter(r=>r.year===now.year)
         const r=rows.find(r=>r.code===+el('network-city').value)
@@ -218,6 +230,7 @@ function networkReader(){
             ' · Months with wider gaps over the whole transition '+undo.score.wider+' → '+result.score.wider+
             ' · Machinery FX '+money(undo.net[i].machines_fx_m)+' → '+money(now.machines_fx_m):'')
         cities()
+        frequency()
         const v=now
         pair('ride-count',[
             ['Urban trips',metric(v.trips_m,'million')],['Shifted from road',metric(v.shifted_m,'million')],

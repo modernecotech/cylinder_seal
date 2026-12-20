@@ -3,6 +3,8 @@ Cylinder Seal
 
 **[Run the Iraq simulation in your browser →](https://modernecotech.github.io/cylinder_seal/)** · [Compare the planner with the national study](planner/README.md#national-comparison)
 
+**Take a four-step tour** · [For residents](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [For decision makers](https://modernecotech.github.io/cylinder_seal/#guide-delivery-1) · [For producers](https://modernecotech.github.io/cylinder_seal/#guide-produce-1)
+
 **What makes life better in Iraq?**
 
 What would make a family in Iraq wealthier? A secure home. A school within reach. Medicine when someone is ill. A reliable way to get across town, time with friends and the means to try something new.

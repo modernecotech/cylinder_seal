@@ -2,6 +2,10 @@
 
 **[Run the WebAssembly planner](https://modernecotech.github.io/cylinder_seal/)** · Desktop Rust and browser WebAssembly calculate national plans from the same Iraqi inputs. Change an import price, credit offer or demand assumption to rerun the settlement locally. Both versions work without Python, a database server or an application server.
 
+Start with one of three guided questions. [Where does my income come from?](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [Can cities deliver the promised services?](https://modernecotech.github.io/cylinder_seal/#guide-delivery-1) · [What could Iraq make and sell?](https://modernecotech.github.io/cylinder_seal/#guide-produce-1)
+
+Use **Topics** to search all 25 sections. The plan and reporting year stay with you as you move through the results. **Assumptions** changes the starting conditions. **Save results** downloads the current accounts and inputs. A link opens a topic or tour step with the opening inputs on a new device.
+
 The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
 [Explore Iraq’s city networks](https://modernecotech.github.io/cylinder_seal/#city-networks) and [read the national comparison](NETWORKS.md). Follow construction, rail service, household travel costs, data centres, recycling and automation across industries. The [32 network choices](experiments/networks.json) and [80 service and investment choices](experiments/rail_delivery.json) share the same national accounts.
@@ -55,7 +59,7 @@ The national check compares twelve measures in every year of all 32 configuratio
 
 ### How does local operation change the need for paid work?
 
-In the [browser planner](https://modernecotech.github.io/cylinder_seal/), select **Restore baseline** and apply the two historical settings above. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Then change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
+In [Assumptions](https://modernecotech.github.io/cylinder_seal/#assumptions), select **Reset** and apply the two historical settings above. Change **AI and robotics** to **Import complete systems** and select **Recalculate**. Open **Assumptions** again and change **Private shifts** to **Offer additional voluntary shifts** and recalculate. The second change keeps plan 991483 and changes its workforce assumption. The default machine-tool strategy stays in place throughout.
 
 | 2050 scenario | Private workload staffed | Paid FTE | Household purchases | Non-crude receipts | Care needs served | Months with wider gaps in 2050 |
 |---|---:|---:|---:|---:|---:|---:|

@@ -1,28 +1,6 @@
 // All outcome values, directions and paired units come from the Rust ledgers.
 function progressReader(){
-    const panels={outcomes:'national-outcomes',income:'resident-gains',relations:'international'}
     const text=(id,v)=>el(id).textContent=v
-    function open(key){
-        for(const [name,id] of Object.entries(panels)){
-            el('view-'+name).setAttribute('aria-pressed',String(name===key))
-            el(id).hidden=name!==key
-        }
-    }
-    for(const name of Object.keys(panels))el('view-'+name).onclick=()=>open(name)
-    function locate(){
-        const key=Object.keys(panels).find(k=>location.hash==='#'+panels[k])
-        if(['#city-networks','#public-transport','#import-replacement','#family-orders'].includes(location.hash)){
-            open(location.hash==='#family-orders'?'income':'outcomes')
-            el(location.hash.slice(1)).scrollIntoView()
-        }else if(key){
-            open(key)
-            el('national-growth').scrollIntoView()
-        }else if(['#national-growth','#open-plans'].includes(location.hash)){
-            if(location.hash==='#national-growth')open('outcomes')
-            el(location.hash.slice(1)).scrollIntoView()
-        }
-    }
-    window.addEventListener('hashchange',locate)
     const units=v=>fmt(v)+' IQD'
     const signed=(v,d=0)=>(v>0&&fmt(v,d)!=='0'?'+':'')+fmt(v,d)
     const money=m=>compactUSD(m/1000)
@@ -146,7 +124,7 @@ function progressReader(){
     el('restore-rule').onclick=()=>share(null)
     for(const name of ['sharing','partners'])el('test-'+name).onclick=()=>{
         el(name+'-example').click()
-        el('open-plans').scrollIntoView()
+        atlas.go('open-plans')
     }
     function drawIncome(row){
         const {year,real_basic_iqd:basic,real_dividend_iqd:dividend,real_common_iqd:common,real_extra_iqd:extra}=row
@@ -331,5 +309,5 @@ function progressReader(){
         drawIncome(row)
         drawRelations(row)
     }
-    return {draw,locate,open}
+    return {draw}
 }

@@ -32,7 +32,7 @@ try{
         assert.equal(await file.failure(),null)
         return JSON.parse(await readFile(await file.path(),'utf8'))
     }
-    await page.goto(preview.href)
+    await page.goto(preview.href+'#comparison')
     const compare=page.locator('#compare')
     const status=page.locator('#search-note')
     const offers=page.locator('#choices button')
@@ -66,6 +66,8 @@ try{
     assert.equal(replay.monthly.length,288)
     assert.equal(replay.regional_provision.length,288*18)
     assert.deepEqual(replay.grid,comparison.grid)
+    await page.locator('#pathways').waitFor()
+    await page.locator('#edit-plan').click()
     await page.locator('#price').fill('1.2')
     assert.equal(await offers.count(),0)
     assert(await page.locator('#save-search').isHidden())

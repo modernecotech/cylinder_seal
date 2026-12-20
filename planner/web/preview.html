@@ -61,7 +61,7 @@ h1{max-width:920px;margin:9px 0}
 .scenario-tabs button{font-weight:600;padding:10px 15px}
 .scenario-tabs small{color:inherit;opacity:.86;margin-left:6px;font-size:12px}
 .scenario-tabs [aria-pressed=false]{background:white;color:#175950;border-color:#b9cfc6}
-#intro #plan-description,#conditional,#project-state{font-size:14px}
+#basis #plan-description,#conditional,#project-state{font-size:14px}
 .year-control{display:flex;gap:12px;background:#10393d;color:#fff;border-radius:9px;padding:10px 18px;margin:18px 0 10px}
 .year-control label{flex:0 0 auto}
 .year-control span{font-size:12px}
@@ -232,70 +232,209 @@ h1{max-width:920px;margin:9px 0}
 @media(max-width:900px){.progress-top button{padding:14px 10px}.progress-top button b{font-size:23px}#wellbeing-grid,#activity-grid{grid-template-columns:1fr}#cooperation-inputs{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.progress-top{grid-template-columns:1fr}.progress-top button{display:grid;grid-template-columns:1fr auto;width:100%;padding:11px 14px 8px;align-items:center;gap:4px 10px;font-size:13px;border-bottom-width:2px}.progress-top button b{font-size:20px}.progress-top button em{padding-top:0;font-size:13px}.progress-top button span:not(:first-child),.progress-top button em{grid-column:1/-1}.progress-top button span:first-child{font-size:11px}#direction-bar{margin:3px 0}.progress-body{padding:13px}.indicator{font-size:13px;grid-template-columns:1.1fr .55fr 1fr;gap:6px}.progress-body .money strong{white-space:normal;text-align:right}.progress-body .money{gap:7px}.progress-body .policy-box{padding:11px}}
 @media(max-width:470px){#cooperation-inputs{grid-template-columns:1fr}.progress-top button{grid-template-columns:1fr}.indicator small{font-size:11px}}
+/* ATLAS CSS */
 </style>
-<header><div><b>Cylinder Seal</b><span>IRAQ &nbsp; / &nbsp; 2027–2050 &nbsp; / &nbsp; LOCAL TEST</span></div></header>
-<main id="planner">
-<p class="warning"><strong>Development build.</strong> The native solver still differs from the national study. Results are for testing only.</p>
-<div id="intro">
-<div class="overline">Iraq · National scenarios</div>
-<h1>How does growth improve life in Iraq?</h1>
-<p>Follow what reaches residents, which services improve and how Iraq and its neighbours can benefit together.</p>
-<div class="scenario-tabs" role="group" aria-label="Choose a starting plan">
-<button type="button" id="ambition" aria-pressed="true">Ambitious plan <small>991487</small></button>
-<button type="button" id="reference" aria-pressed="false">Reference plan <small>991456</small></button>
+<body>
+<header id="mast"><div>
+<a class="wordmark" href="#planner" aria-label="Cylinder Seal home"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="4"/><path transform="rotate(0 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(45 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(90 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(135 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(180 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(225 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(270 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/><path transform="rotate(315 24 24)" d="M24 18q-7-6 0-13 7 7 0 13Z"/></svg>Cylinder Seal</a>
+<nav aria-label="Main navigation">
+<a href="#planner" id="home-link">Overview</a>
+<button type="button" aria-haspopup="dialog" id="topics-button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Topics</button>
+<a href="#open-plans" id="plans-link">Compare plans</a>
+<a href="#accounts" id="records-link">Accounts</a>
+</nav>
+<div class="actions"><button id="reset" title="Restore opening assumptions" aria-label="Restore opening assumptions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg><span>Reset</span></button>
+<button id="download" title="Download results and assumptions" aria-label="Download results and assumptions" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Save results</span></button></div>
+</div></header>
+<dialog id="topic-index" aria-labelledby="topic-title">
+<div class="bar"><h2 id="topic-title">Explore the national plan</h2><button id="close-topics" aria-label="Close topics">×</button></div>
+<label class="find"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="topic-query" type="search" placeholder="Search topics, e.g. housing or trains" aria-label="Search topics" autofocus></label>
+<nav id="topic-list" aria-label="All topics"></nav><p id="no-matches" role="status" hidden>Try a different word, such as income, rail or trade.</p>
+</dialog>
+<dialog id="tour-index" aria-labelledby="tour-title">
+<div class="bar"><h2 id="tour-title">Choose a guided tour</h2><button id="close-tours" aria-label="Close guided tours">×</button></div>
+<p>Follow one question through four parts of the plan. Change the year or the assumptions at any step.</p>
+<div id="tour-list"></div></dialog>
+<main id="planner" tabindex="-1">
+<div id="intro"><div class="hero-inner">
+<!-- RIVER -->
+<div class="hero-copy"><div class="overline">Iraq &nbsp; / &nbsp; 2027 – 2050 &nbsp; / &nbsp; LOCAL TEST</div>
+<h1>What could life in Iraq <br>look like in <span id="headline-year">2050</span>?</h1>
+<p>See how public services, technology and trade could change daily life for Iraqi families.</p>
+<button type="button" id="choose-tour" aria-haspopup="dialog">Choose a guided tour <span aria-hidden="true">→</span></button></div>
+</div></div>
+<div id="toolbar"><div class="control-inner">
+<div class="choose-plan" role="group" aria-label="Select a plan">
+<button id="ambition" title="Expand local production, shared income, tourism, freight processing and locally operated automation" aria-pressed="true">Ambitious plan</button><button id="reference" title="Keep the same service and credit choices with the five expansion policies off" aria-pressed="false">Reference plan</button>
 </div>
-<a class="build-link" href="#open-plans">Design your own national plan ↓</a><p id="plan-description"></p>
+<div class="year-control"><label for="year">Year</label><output for="year" id="selected">2050</output>
+<button id="earlier" aria-label="Previous year">−</button><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span><button id="later" aria-label="Next year">+</button></div>
+<a href="#assumptions" id="edit-plan"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>Assumptions</span></a>
+</div></div>
+<div id="frame">
+<noscript>This planner needs JavaScript and WebAssembly to run in your browser.</noscript>
+<p id="status" role="status">Opening Iraq’s national accounts…</p>
+<p id="pending" hidden>Results are paused. <a href="#assumptions">Review and recalculate the inputs</a> or restore the opening plan with Reset.</p>
+<div id="trail" hidden>
+<div class="crumb"><a href="#planner">Overview</a> <span aria-hidden="true">/</span> <button id="all-topics" aria-haspopup="dialog">All topics</button> / <span id="trail-section"></span></div>
+<h1 id="subject" tabindex="-1"></h1>
+<p id="question"></p>
+<div id="guide-step" hidden><strong id="step-position"></strong><p id="step-prompt"></p><nav id="guide-nav" aria-label="Guided tour"></nav></div>
+<nav id="siblings" aria-label="Related topics"></nav>
 </div>
+<div data-page="assumptions" id="assumptions" hidden>
+<section><h2>Change the starting assumptions</h2>
+<p>Adjust the controls, then recalculate all 24 years. The two plan buttons above switch the expansion policies and keep your edited inputs. Reset restores the opening assumptions.</p>
+<form class="settings" id="settings">
+<label>Economic test<select id="test"></select></label>
+<label>Policy number<input type="number" min="0" max="1048575" id="plan" required></label>
+<label>Order factor<input type="number" min="0" step="any" id="demand" required></label>
+<label>Import price factor<input type="number" min="0" step="any" id="price" required></label>
+<button>Recalculate</button>
+</form>
+<small>The policy number controls five expansion switches, service and credit choices and a stress case. Your wider assumptions and proposed activities travel with the saved plan.</small>
+<div class="bar" id="industrial-options">
+<label>AI and robotics<select id="systems"><option value="4">Iraqi operation and support</option><option value="0">Import complete systems</option></select></label>
+<label>Private shifts<select id="shifts"><option value="study">Study employment path</option><option value="flexible">Offer additional voluntary shifts</option></select></label>
+<label>Machine tools<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
+<label>Linked venture catalogue<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
+</div>
+<details><summary>All national inputs and service assumptions</summary>
+<p>These settings apply at the start of the run. The two factors above override their matching JSON fields. The selected economic test runs last.</p>
+<textarea id="grid" aria-label="Simulation settings"></textarea>
+</details>
+<button form="settings">Recalculate</button>
+</section></div>
+<div id="output" hidden>
+<p id="unfunded-path" class="warning" hidden></p>
+<div class="warning" id="finance-warning" role="status" hidden></div>
 <div id="overview" hidden>
-<div class="row year-control"><label for="year">Reporting year</label><output for="year" id="selected"></output><span>2027</span><input type="range" aria-label="Reporting year" id="year" min="2027" max="2050" value="2050"><span>2050</span></div>
-<p id="conditional"></p>
+<div data-page="planner">
+<nav id="pathways" aria-label="Start with a topic"></nav>
+<div class="at-glance"><h2>Iraq at a glance</h2><p id="conditional"></p></div>
 <section id="national-growth" aria-label="National progress">
 <div class="progress-top">
-  <button id="view-outcomes" aria-controls="national-outcomes" aria-pressed="true">
+  <button id="view-outcomes" aria-controls="national-outcomes">
     <span>National progress · 6 measures</span><b id="breadth"></b><span id="direction-counts"></span>
-    <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes ↓</em>
+    <span id="direction-bar" aria-hidden="true"></span><em>Explore outcomes →</em>
   </button>
-  <button id="view-income" aria-controls="resident-gains" aria-pressed="false">
-    <span>Shared monthly value per resident</span><b id="shared-value"></b>
-    <span id="shared-split"></span><span id="other-orders"></span><em>Trace and change the dividend ↓</em>
+  <button id="view-income" aria-controls="resident-gains">
+    <span>Monthly share per resident</span><b id="shared-value"></b>
+    <span id="shared-split"></span><span id="other-orders"></span><em>Trace and change the dividend →</em>
   </button>
-  <button id="view-relations" aria-controls="international" aria-pressed="false">
-    <span>International relations</span><b id="trade-count"></b>
-    <span id="trade-count-label"></span><span id="exchange-count"></span><em>Explore mutual benefits ↓</em>
+  <button id="view-relations" aria-controls="international">
+    <span>International partnerships</span><b id="trade-count"></b>
+    <span id="trade-count-label"></span><span id="exchange-count"></span><em>Explore mutual benefits →</em>
   </button>
 </div>
-<p id="unfunded-path" class="warning" hidden></p>
 <div class="progress-body" id="national-outcomes">
   <div class="bar"><h2 id="outcome-heading"></h2><small>Each trend runs from 2027 to 2050. The dot marks your year.</small></div>
   <p>These six comparisons track modelled purchasing power, provision and environmental security. Each counts once. A gain in one cannot make up for a loss in another.</p>
   <div id="wellbeing-grid"></div>
   <p id="growth-caution"></p>
-  <p><a href="#import-replacement">Explore finished goods, car imports and the national trade balance ↓</a></p>
-  <div id="public-transport" class="policy-box">
-    <h3 id="rail-heading"></h3>
-    <p>Can a family reach a school, a clinic and a market affordably without owning a car? Commissioned routes, service frequency and usable connections all matter.</p>
-    <div class="account-pair">
-      <div><h3>Modelled places offered</h3><small>Million place-km per year · One place offered for one kilometre</small><div id="transit-modes"></div></div>
-      <div><h3>Reported access</h3><small id="transit-coverage"></small><div id="transit-access"></div><small>Each resident counts once per access measure. An empty seat gives no evidence of a successful journey.</small></div>
-    </div>
-    <p id="transit-build"></p>
-    <details><summary>Change rail service and equipment sourcing</summary>
-      <div class="account-pair"><div id="transit-funding"></div><div id="transit-supply"></div></div>
-      <div class="bar">
-        <label>Equipment bids<select id="transit-source"><option value="local">Invite qualified Iraqi suppliers</option><option value="imports">Import fleet equipment</option></select></label>
-        <label>Train-km per route-km / year<input id="rail-frequency" type="number" min="0" step="any" required></label>
-        <button type="button" id="transit-run">Recalculate transport</button>
+  <details><summary>Capacity and activity measures outside the progress count</summary>
+    <p>These measures show what changed in the model. More contracts, passenger capacity or partner programmes alone cannot establish that anyone is better off.</p>
+    <div id="activity-grid"></div>
+  </details>
+  <details><summary>What the measures tell us</summary>
+  <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. Fewer missing homes and a smaller ecological water deficit are improvements. The two monthly income figures use yearly averages adjusted for retail prices. The basic order pays for goods, while the dividend is cash from prior operating surplus.</p>
+  <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. The arts and heritage measure averages the share fulfilled across ordered activities. A completely unfunded programme reports zero. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a separate measure counts partners with matched services.</p>
+  <p>Personal access, quality, satisfaction and control of time need independent evidence. A smaller number of paid hours does not establish greater freedom. International measures describe economic and social activity. They cannot establish diplomatic trust or environmental outcomes.</p></details>
+</div>
+</section>
+<h2 class="study-heading">What can the evidence support?</h2>
+<div class="national-views">
+<section><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person, independent of employment</p><div id="security-summary"></div><a href="#households">Check what people can obtain →</a></section>
+<section><h2>Buildable transition</h2><strong id="build-value"></strong><p>Hypothetical non-crude receipts when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan →</a></section>
+<section><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Selected plan’s non-crude receipts with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers →</a></section>
+</div>
+<p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
+<div class="stats" id="stats"></div>
+</div>
+</div>
+<div data-page="resident-gains" hidden>
+<div class="progress-body" id="resident-gains">
+  <h2 id="income-heading"></h2>
+  <p>Real IQD per person per month, averaged over the year. Every resident receives the same basic order and any common cash dividend regardless of paid work.</p>
+  <div class="account-pair">
+    <div><h3>What residents receive</h3><div id="resident-flows"></div></div>
+    <div><h3>How Iraq funds the dividend this year</h3><div id="dividend-funding"></div></div>
+  </div>
+  <p id="growth-diagnosis"></p>
+  <div class="policy-box" id="family-orders">
+    <h3 id="order-heading"></h3>
+    <div class="account-pair"><div id="order-values"></div><div id="order-months"></div></div>
+    <p id="order-explanation"></p>
+    <details><summary>Set a separate monthly request per resident</summary>
+      <p>The default estimates voluntary demand from current local wallet bids. A direct request also works without earnings. Both use the additional order factor. Only delivered Iraqi goods and services generate new digital IQD.</p>
+      <div class="bar" id="order-controls">
+        <label>Nominal IQD per resident<input type="number" id="order-bid" min="0" step="any" required placeholder="Enter amount"></label>
+        <button id="order-set" type="button">Apply request</button>
+        <button id="order-reset" type="button" class="quiet">Use current demand</button>
       </div>
-      <p role="status" id="transit-status"></p>
-      <p>Trams and metro share commissioned urban track. Regional and express services share the intercity timetable. The <a href="https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md">OpenSourceRail Baghdad design</a> supplies the starting service intensity and metro energy estimate. Applying that intensity elsewhere is a scenario assumption. The route account already includes construction.</p>
-      <p>Local awards retain imported components. Compare public transport costs with changes in household travel time, reliability and actual vehicle imports. Private car purchases avoided and emissions saved remain unknown.</p>
+      <p id="order-status" role="status"></p>
     </details>
   </div>
-  <div id="city-networks" class="policy-box">
+  <div class="policy-box">
+    <h3>How much surplus should residents share?</h3>
+    <p id="allocation-rule"></p>
+    <div class="bar"><label>Resident share, %<input type="number" min="0" max="100" step="any" id="resident-rate" required></label>
+    <button id="share-now">Apply from first surplus</button><button class="quiet" id="restore-rule">Use study rule</button><button class="quiet" id="test-sharing">Compare sharing choices</button></div>
+    <p id="share-status" role="status"></p><div id="matched-change"></div>
+  </div>
+  <p>The model reserves a share of positive net operating surplus after senior claims, equipment renewal and transition obligations. Payments arrive the following month. A larger share leaves less for producers to reinvest. If eligible surplus disappears, the cash dividend can fall to zero. The basic order has its own supply rule.</p>
+  <p>Additional family orders use new digital IQD only against eligible deliveries. Public provision is an in-kind value. Both are shown separately. Household purchases include spending from income and savings, so adding them to the receipts above would count some spending twice.</p>
+</div>
+</div>
+<div data-page="households" hidden>
+<div class="account-pair">
+<section id="households"><h2>Resident purchasing power</h2>
+<p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
+<div id="receipts"></div>
+</section>
+<section><h2>Public finances and service delivery</h2>
+<p>Billions of 2024 US dollars equivalent. Delivered services are part of public spending. The two debt balances close in December.</p>
+<div id="finances"></div>
+</section>
+</div>
+<section>
+<h2>What is left after the household basket?</h2>
+<p id="affordability-year"></p>
+<div class="account-pair"><div id="basket-cost"></div><div id="basket-access"></div></div>
+<small id="area-incidence"></small>
+</section>
+</div>
+<div data-page="goods-panel" hidden>
+<section id="goods-panel">
+<h2>How much of each essential order was supplied?</h2>
+<p id="goods-period"></p>
+<div id="goods"></div>
+<small>The lowest per-person domestic delivery across the entitlement records is shown for each category. An invoice cannot establish access at home or nutritional adequacy.</small>
+</section>
+</div>
+<div data-page="development" hidden>
+<div class="account-pair">
+<section>
+<h2>When can families move in?</h2>
+<p id="homes-year"></p>
+<div id="homes-account"></div>
+<small>Opening homes are in the initial stock. Finishing an inherited unit counts once at handover. New starts enter the stock only in their delivery year. This scenario assumes service readiness. The actual register remains unverified.</small>
+</section>
+<section id="development">
+<h2>Which services support the HDI result?</h2>
+<p id="learning-year"></p>
+<div id="hdi-paths"></div>
+<small>Medicine availability, teaching quality and individual access to care and education remain unverified. Service delivery uses orders filled, facilities open and funded provision. The programme adds assumed health and education gains from paid places. The income-only calculation holds schooling and life expectancy at their opening values.</small>
+<div id="learning-account"></div>
+<small>Annual contracts need funding in all twelve months. A funded place does not prove attendance or quality. The benchmark extrapolates Norway’s past gains and remains a scenario.</small>
+</section></div>
+</div>
+<div data-page="city-networks" hidden class="progress-body solo">
+<div id="city-networks" class="policy-box">
     <div class="overline">Shared infrastructure · 2027–2050</div>
     <h2>What could every city share?</h2>
-    <p>Connect neighbourhoods by rail, run computing locally and turn discarded goods into materials. Track the effect on household budgets and what Iraq still needs to buy abroad.</p>
-    <div class="bar"><button id="network-launch">Try the 139-city plan</button><button id="network-fast" class="secondary">Try more frequent service and investment</button><button id="network-compare" class="quiet">Compare 32 choices</button><button id="network-undo" class="quiet" disabled>Undo change</button></div>
+    <p>Try a network for 139 urban centres. Follow the track into service, then test what a family could save. The map combines 18 design outlines and 121 estimated corridors.</p>
+    <div class="bar"><button id="network-launch">Try the 139-city plan</button><button id="network-fast" class="secondary">Test a denser timetable and more investment</button><button id="network-compare" class="quiet">Compare 32 choices</button><button id="network-undo" class="quiet" disabled>Undo change</button></div>
     <small>The proposal expands urban track, gives trains five times the operating weight, sets computing overhead to 1.15 PUE and tests 3% resin in collections. It invites Iraqi equipment bids. The second option also asks for 236,520 train-km per route-km annually and a 56% later investment share. Ridership remains your choice.</small>
     <div id="network-impact" role="status"></div>
     <div class="bar"><label for="network-year">Year <strong id="network-date"></strong></label><input aria-label="Network year" id="network-year" type="range" min="2027" max="2050" value="2050"></div>
@@ -316,6 +455,9 @@ h1{max-width:920px;margin:9px 0}
         </div>
       </div>
       <small>All cities in the UN urban series during the plan. OpenSourceRail has outlines for 18. The other 121 use estimates based on area. Only complete lines can receive service. The map cannot establish station access or service frequency in a particular neighbourhood.</small>
+      <div id="rail-reading"><h3>How often could a train arrive?</h3>
+        <b id="interval"></b><p id="interval-explain"></p>
+        <small>This national comparison spreads all urban tram and metro service evenly in both directions over an 18-hour day. Actual waits depend on the line, timetable and transfers. The passenger test below uses your own door-to-door travel times.</small></div>
       <h3>What changes for a passenger?</h3>
       <button id="journey-try" class="secondary">Test 40% occupancy</button>
       <p id="travel-hypothesis">This test assumes 10 km trips, 60% shifted from roads, 25% to facilities, $1.25 and 45 minutes by road versus $0.25 and 30 minutes by rail. Change the figures below.</p>
@@ -354,7 +496,145 @@ h1{max-width:920px;margin:9px 0}
     <p id="network-message" role="status"></p>
     <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/NETWORKS.md">Project sources, full costs and assumptions ↗</a>
   </div>
-  <div id="import-replacement" class="policy-box">
+</div>
+<div data-page="public-transport" hidden class="progress-body solo">
+<div id="public-transport" class="policy-box">
+    <h3 id="rail-heading"></h3>
+    <p>Can a family reach a school, a clinic and a market affordably without owning a car? Commissioned routes, service frequency and usable connections all matter.</p>
+    <div class="account-pair">
+      <div><h3>Modelled places offered</h3><small>Million place-km per year · One place offered for one kilometre</small><div id="transit-modes"></div></div>
+      <div><h3>Reported access</h3><small id="transit-coverage"></small><div id="transit-access"></div><small>Each resident counts once per access measure. An empty seat gives no evidence of a successful journey.</small></div>
+    </div>
+    <p id="transit-build"></p>
+    <details><summary>Change rail service and equipment sourcing</summary>
+      <div class="account-pair"><div id="transit-funding"></div><div id="transit-supply"></div></div>
+      <div class="bar">
+        <label>Equipment bids<select id="transit-source"><option value="local">Invite qualified Iraqi suppliers</option><option value="imports">Import fleet equipment</option></select></label>
+        <label>Train-km per route-km / year<input id="rail-frequency" type="number" min="0" step="any" required></label>
+        <button type="button" id="transit-run">Recalculate transport</button>
+      </div>
+      <p role="status" id="transit-status"></p>
+      <p>Trams and metro share commissioned urban track. Regional and express services share the intercity timetable. The <a href="https://github.com/modernecotech/OpenSourceRail/blob/a4767abae4f7a244cc1a6f888c437809e6b84c9b/cities/Baghdad/METROPOLITAN-DELIVERY.md">OpenSourceRail Baghdad design</a> supplies the starting service intensity and metro energy estimate. Applying that intensity elsewhere is a scenario assumption. The route account already includes construction.</p>
+      <p>Local awards retain imported components. Compare public transport costs with changes in household travel time, reliability and actual vehicle imports. Private car purchases avoided and emissions saved remain unknown.</p>
+    </details>
+  </div>
+</div>
+<div data-page="regions" hidden id="regions">
+<div class="charts">
+<section><h2>Foreign currency</h2><p>Annual flows in billions of constant 2024 US dollars</p><div id="legend"></div><svg id="chart" viewBox="0 0 635 252"></svg></section>
+<section><div class="bar"><h2>Regional supply and access</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
+</div>
+</div>
+<div data-page="work-panel" hidden>
+<section id="work-panel">
+<h2>What does automation change for residents?</h2>
+<p id="work-summary"></p>
+<p>Explore <a href="#net-view-systems">data centres and recycling</a> or <a href="#net-view-industry">automation by industry</a>. The simulation assumes local control can expand the range of tasks machines handle.</p>
+<div class="account-pair">
+<div><h3>AI and robotics purchases</h3><div id="system-funding"></div></div>
+<div><h3>What available shifts can deliver</h3><div id="shift-coverage"></div></div>
+</div>
+<small>Imported systems use the existing machinery budget. Orders that lack staff can justify new equipment next year. They generate no revenue or digital IQD until delivery.</small>
+<p>Hours saved describe tasks. They do not establish chosen leisure, protected income or access. Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
+<div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
+<div class="machines" id="task-chart"></div>
+<p class="time-note" id="work-note"></p>
+<details>
+<summary>How much does automation take off a family’s food bill?</summary>
+<p id="food-example"></p>
+<div class="account-pair"><div id="food-investment"></div><div id="food-relief"></div></div>
+<small>Annual national totals in billions of 2024 USD. Only completed processing on ordinary purchases earns the discount. The common order remains separate. A machine enters service the year after purchase and runs for ten years. The model buys no new food machines in its final year.</small>
+</details>
+</section>
+</div>
+<div data-page="suppliers" hidden id="suppliers">
+<div class="account-pair">
+<section><h2>What Iraqi suppliers deliver</h2>
+<p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
+<div id="supplier-totals"></div>
+<small id="maintenance"></small>
+</section>
+<section><h2>Who receives the common share?</h2>
+<p id="common-note"></p>
+<div id="common-totals"></div>
+</section></div>
+<div class="account-pair">
+<section><h2>Can Iraqi workshops supply the next round of equipment?</h2>
+<p id="workshop-year"></p>
+<div class="wrap"><table><thead><tr><th>Line</th><th>Area</th><th>Orders</th><th>Delivered</th><th>Using Iraqi tools</th><th>New capital</th><th>Power, GWh</th></tr></thead><tbody id="workshops"></tbody></table></div>
+<small>Values in billions of 2024 USD, except power. Output made on Iraqi tools is part of deliveries. New capital must be commissioned before it can supply future orders.</small>
+</section>
+<section><h2>How do local orders support new businesses?</h2>
+<p id="enterprise-year"></p><div id="enterprise-orders"></div>
+<small>These are allocations inside the national accounts. A repeat payment is part of the venture’s sales. Buyer demand and site readiness still need field evidence.</small></section></div>
+</div>
+<div data-page="skills" hidden id="skills">
+<div class="account-pair">
+<section>
+<h2>Which orders can Iraqi producers fill?</h2>
+<p id="training-year"></p>
+<div id="skill-bills"></div>
+<small>Annual amounts in billions of constant 2024 USD. Products include visitor and freight routes once. The skill and network gaps refer to orders with production capacity available.</small>
+</section>
+<section>
+<h2>Who can operate the new capacity?</h2>
+<p id="training-summary"></p>
+<div id="courses"></div>
+<small>Courses require instructors, a place and a payment. The estimate of assisted completions assumes some learners also finish a paid adult course. Each new qualification becomes available in the following year.</small>
+</section></div>
+</div>
+<div data-page="materials" hidden id="materials">
+<div class="account-pair">
+<section>
+<h2>What did local processors replace?</h2>
+<p id="materials-year"></p>
+<div id="materials-account"></div>
+<small>Figures in millions of constant 2024 US dollars. Each processor can only claim the part of a paid invoice that earlier suppliers left open. Imported inputs reduce the FX saving.</small>
+</section>
+<section>
+<h2>Where do public contracts go?</h2>
+<p id="partnership-year"></p>
+<div id="partnership-account"></div>
+<small>Domestic work is valued at the model exchange rate. Overseas contracts require available foreign currency. Programme funding alone earns no export income.</small>
+</section></div>
+</div>
+<div data-page="utility-panel" hidden>
+<section id="utility-panel">
+<h2>Can the grid meet demand?</h2>
+<p>Monthly demand across Iraq after reserving electricity for operating machinery. Off-peak work uses power that would otherwise go unused.</p>
+<div><i class="swatch" style="background:#13746d"></i>Already served &nbsp; <i class="swatch" style="background:#68bba2"></i>Shifted off peak &nbsp; <i class="swatch" style="background:#c46832"></i>Unserved</div>
+<div id="dispatch-chart" role="img" aria-label="Monthly power balance"></div>
+<p id="dispatch-text"></p>
+<h3 id="grid-year"></h3>
+<div class="account-pair">
+<div id="grid-orders"></div>
+<div id="grid-payments"></div>
+</div>
+<p id="grid-note"></p>
+<small>Weather follows the national study’s Baghdad series. The utilities ledger shows water withdrawals after environmental releases, municipal demand and the water left for industry and farming.</small>
+</section>
+</div>
+<div data-page="project-check" hidden>
+<section id="project-check">
+<div class="overline">Power projects</div><h2 id="project-year"></h2>
+<p id="project-note"></p>
+<div class="account-pair"><div id="project-spending"></div><div id="project-needs"></div></div>
+<div id="named-projects"></div>
+<p>Two construction stages must clear before generation begins. Project budgets cover local work, imported equipment, crew hours, construction power, water and annual upkeep. The grid also needs an identified connection and operating staff.</p>
+<label class="check"><input type="checkbox" id="require-projects">Require project records for new generating capacity across the whole plan</label>
+<p id="project-state"></p>
+<small>With this setting off, the selected plan assumes sites and connections can be supplied. The buildable view always runs the project test. Both retain inherited generation and the separate public works programme.</small>
+</section>
+</div>
+<div data-page="infrastructure" hidden id="infrastructure">
+<section>
+<h2>Where does paid investment need more infrastructure?</h2>
+<div class="wrap"><table><thead><tr><th>Network</th><th>Unit</th><th>Operating</th><th>Required</th><th>Started</th><th>Due</th><th>Still unfunded</th></tr></thead><tbody id="shared-networks"></tbody></table></div>
+<small>Requirements include capacity on order. Unfunded quantities include the opening plan and later additions. Restored rail replaces the equivalent purchase of new track.</small>
+</section>
+</div>
+<div data-page="import-replacement" hidden class="progress-body solo">
+<div id="import-replacement" class="policy-box">
     <div class="overline">Trade and domestic production</div>
     <h2>What could Iraq make or replace?</h2>
     <div class="scenario-tabs" id="import-tabs">
@@ -421,48 +701,9 @@ h1{max-width:920px;margin:9px 0}
     <p id="import-error" role="status"></p>
     <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/IMPORTS.md">Read the sources, definitions and national comparisons ↗</a>
   </div>
-  <details><summary>Capacity and activity measures outside the progress count</summary>
-    <p>These measures show what changed in the model. More contracts, passenger capacity or partner programmes alone cannot establish that anyone is better off.</p>
-    <div id="activity-grid"></div>
-  </details>
-  <details><summary>What the measures tell us</summary>
-  <p>Count each indicator once at the precision shown. A larger gain in one area cannot cancel a decline elsewhere. Fewer missing homes and a smaller ecological water deficit are improvements. The two monthly income figures use yearly averages adjusted for retail prices. The basic order pays for goods, while the dividend is cash from prior operating surplus.</p>
-  <p>Wider provision requires the monthly basic order, housing, utilities, funded services and targeted support. Health counts funded service years. Completed learning counts modelled adult course completions. The arts and heritage measure averages the share fulfilled across ordered activities. A completely unfunded programme reports zero. The repeat measure counts partner programmes with collected repeat sales in the scenario. When a joint programme is specified, a separate measure counts partners with matched services.</p>
-  <p>Personal access, quality, satisfaction and control of time need independent evidence. A smaller number of paid hours does not establish greater freedom. International measures describe economic and social activity. They cannot establish diplomatic trust or environmental outcomes.</p></details>
 </div>
-<div class="progress-body" id="resident-gains" hidden>
-  <h2 id="income-heading"></h2>
-  <p>Real IQD per person per month, averaged over the year. Every resident receives the same basic order and any common cash dividend regardless of paid work.</p>
-  <div class="account-pair">
-    <div><h3>What residents receive</h3><div id="resident-flows"></div></div>
-    <div><h3>How Iraq funds the dividend this year</h3><div id="dividend-funding"></div></div>
-  </div>
-  <p id="growth-diagnosis"></p>
-  <div class="policy-box" id="family-orders">
-    <h3 id="order-heading"></h3>
-    <div class="account-pair"><div id="order-values"></div><div id="order-months"></div></div>
-    <p id="order-explanation"></p>
-    <details><summary>Set a separate monthly request per resident</summary>
-      <p>The default estimates voluntary demand from current local wallet bids. A direct request also works without earnings. Both use the additional order factor. Only delivered Iraqi goods and services generate new digital IQD.</p>
-      <div class="bar" id="order-controls">
-        <label>Nominal IQD per resident<input type="number" id="order-bid" min="0" step="any" required placeholder="Enter amount"></label>
-        <button id="order-set" type="button">Apply request</button>
-        <button id="order-reset" type="button" class="quiet">Use current demand</button>
-      </div>
-      <p id="order-status" role="status"></p>
-    </details>
-  </div>
-  <div class="policy-box">
-    <h3>How much surplus should residents share?</h3>
-    <p id="allocation-rule"></p>
-    <div class="bar"><label>Resident share, %<input type="number" min="0" max="100" step="any" id="resident-rate" required></label>
-    <button id="share-now">Apply from first surplus</button><button class="quiet" id="restore-rule">Use study rule</button><button class="quiet" id="test-sharing">Compare sharing choices</button></div>
-    <p id="share-status" role="status"></p><div id="matched-change"></div>
-  </div>
-  <p>The model reserves a share of positive net operating surplus after senior claims, equipment renewal and transition obligations. Payments arrive the following month. A larger share leaves less for producers to reinvest. If eligible surplus disappears, the cash dividend can fall to zero. The basic order has its own supply rule.</p>
-  <p>Additional family orders use new digital IQD only against eligible deliveries. Public provision is an in-kind value. Both are shown separately. Household purchases include spending from income and savings, so adding them to the receipts above would count some spending twice.</p>
-</div>
-<div class="progress-body" id="international" hidden>
+<div data-page="international" hidden>
+<div class="progress-body" id="international">
   <h2 id="relations-heading"></h2>
   <p>Explore trade, skills, cultural exchange and environmental cooperation with neighbours and partners further afield. Each proposal needs a contribution from both sides.</p>
   <p id="world-margin"></p>
@@ -489,16 +730,78 @@ h1{max-width:920px;margin:9px 0}
   <p>Iraqi costs are shares of existing service invoices. Programmes competing for the same delivery share it proportionally. Partner capacity is assumed. No extra sales, savings or improvements in wellbeing are credited for signing an agreement.</p>
   <a href="#customer-evidence">Check paid buyer evidence ↓</a>
 </div>
+</div>
+<div data-page="visitors" hidden>
+<div class="account-pair">
+<section id="visitors"><h2>Who visits Iraq?</h2>
+<p id="trip-summary"></p>
+<div id="visitor-flows"></div>
+<small>Modelled trips by route. Visitor demand, site access and residents’ access remain unverified. A visitor may travel more than once. Peak bookings reserve space for residents.</small>
 </section>
-<div class="national-views">
-<section><h2>Resident security</h2><strong id="floor-value"></strong><p>December basic order per person, independent of employment</p><div id="security-summary"></div><a href="#households">Check what people can obtain ↓</a></section>
-<section><h2>Buildable transition</h2><strong id="build-value"></strong><p>Hypothetical non-crude receipts when new power requires funded projects</p><div id="build-summary"></div><a href="#project-check">Check the construction plan ↓</a></section>
-<section><h2>Ambitious opportunity</h2><strong id="potential-value"></strong><p>Selected plan’s non-crude receipts with hypothetical customer demand</p><div id="potential-summary"></div><a href="#customer-evidence">Follow the buyers ↓</a></section>
+<section><h2>What does Iraq earn in transit?</h2>
+<p id="freight-summary"></p>
+<div id="freight-flows"></div>
+<small>Only collected service fees earn foreign currency. Processing receipts exclude the value of the cargo. Net FX deducts imported inputs and selling costs.</small>
+</section>
 </div>
-<p class="access-note">National supply is modelled. Local access, quality, freedom to decline paid work and time people can choose for themselves need separate evidence.</p>
 </div>
-<noscript>This planner needs JavaScript and WebAssembly to run in your browser.</noscript>
-<section id="open-plans" hidden>
+<div data-page="exporter" hidden>
+<section id="exporter">
+<h2>How modelled export earnings fund wages</h2>
+<p id="exporter-year"></p>
+<div class="account-pair"><div id="sold-abroad"></div><div id="paid-locally"></div></div>
+<small>These conversions fund part of the private earnings above. The exchange moves existing money. The payroll and the export sale each count once. Oil and personal FX sales have separate accounts.</small>
+</section>
+</div>
+<div data-page="buyers" hidden id="buyers">
+<section aria-labelledby="commercial-heading">
+<h2 id="commercial-heading">What do the hypothetical buyers pay?</h2>
+<details id="product-bids">
+<summary>Follow a product from a competing offer to collected sales</summary>
+<label>Product or service<select id="product-offer"></select></label>
+<p id="market-comparison"></p>
+<div class="account-pair"><div id="buyer-offers"></div><div id="product-receipts"></div></div>
+<small>Hypothetical sales in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
+</details>
+<p id="commercial-year"></p>
+<div class="account-pair">
+<div id="commercial-sales"></div>
+<div id="commercial-cost"></div>
+</div>
+<details><summary>See each partner’s orders and costs</summary>
+<div class="wrap"><table><thead><tr><th>Partner</th><th>Orders</th><th>Delivered</th><th>Collected</th><th>Of which repeats</th><th>Work paid</th><th>Next bid</th></tr></thead><tbody id="commercial-partners"></tbody></table></div>
+<small>Annual amounts in constant 2024 USD. The next bid competes for funding again.</small>
+</details>
+<small>These are hypothetical prospect lists. Collected payments already appear in national exports. Local work uses a share of paid contracts. Foreign invoices reduce FX. A buyer may have several introductions, each sharing credit for the same sale.</small>
+</section>
+</div>
+<div data-page="customer-evidence" hidden>
+<section id="customer-evidence">
+<div class="overline">Commercial evidence</div>
+<h2>Which customers support expansion?</h2>
+<p id="evidence-total"></p>
+<div class="account-pair">
+<label>Production line or route<select id="proof-product"></select></label>
+<label>Customer<select id="proof-buyer"></select></label>
+</div>
+<ol id="pipeline" aria-label="Customer evidence by stage"></ol>
+<div id="proof-label"></div>
+<div class="account-pair">
+<div><h3>Hypothetical market</h3><div id="assumed-market"></div></div>
+<div><h3>Buyer records for this year</h3><div id="documented-market"></div></div>
+</div>
+<small>Each invoice counts once. A forward order needs a paid repeat, a commissioned facility, reserved inputs and deliverable output. Supported orders are a separate comparison. They never add a second receipt to FX or GDP. An empty register means evidence is missing.</small>
+<details class="register"><summary>Load customer and power records on this device</summary>
+<p>Choose a register in JSON format. The planner checks consistency. It cannot authenticate the original documents. Use anonymous buyer IDs and reference codes. The saved plan includes the records you enter.</p>
+<p><a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/EVIDENCE.md">Register format and evidence rules</a></p>
+<label>Evidence register<input type="file" id="proof-file" accept=".json,application/json"></label>
+<button type="button" id="proof-save">Save current register</button>
+<p id="proof-message" role="status"></p>
+</details>
+</section>
+</div>
+<div data-page="open-plans" hidden>
+<section id="open-plans">
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
@@ -529,237 +832,16 @@ h1{max-width:920px;margin:9px 0}
 <div class="bar"><button id="save-experiment" class="secondary">Save experiment</button><label>Recalculate from a file<input id="load-experiment" type="file" accept=".json,application/json"></label></div>
 </details>
 </section>
-<p id="status" role="status">Opening local Parquet data…</p>
-<form class="settings" id="settings">
-<label>Economic test<select id="test"></select></label>
-<label>Policy number<input type="number" min="0" max="1048575" id="plan" required></label>
-<label>Order factor<input type="number" min="0" step="any" id="demand" required></label>
-<label>Import price factor<input type="number" min="0" step="any" id="price" required></label>
-<button>Recalculate</button>
-</form>
-<small>The policy number controls five expansion switches, service and credit choices and a stress case. Your wider assumptions and proposed activities travel with the saved plan.</small>
-<div class="bar" id="industrial-options">
-<label>AI and robotics<select id="systems"><option value="4">Iraqi operation and support</option><option value="0">Import complete systems</option></select></label>
-<label>Private shifts<select id="shifts"><option value="study">Study employment path</option><option value="flexible">Offer additional voluntary shifts</option></select></label>
-<label>Machine tools<select id="procurement"><option value="managed">Iraqi production and management</option><option value="assembly">Local assembly</option><option value="import">Import systems</option></select></label>
-<label>Linked venture catalogue<select id="ventures"><option value="6">Six study proposals</option><option value="39">Test all 39 proposals</option></select></label>
 </div>
-<details><summary>All national inputs and service assumptions</summary>
-<p>These settings apply at the start of the run. The two factors above override their matching JSON fields. The selected economic test runs last.</p>
-<textarea id="grid" aria-label="Simulation settings"></textarea>
-</details>
-<div class="bar"><button id="reset">Restore baseline</button><button id="download" disabled>Save results and assumptions</button></div>
-<div id="output" hidden>
-<nav aria-label="Explore results">
-<a href="#national-growth">National progress</a><a href="#resident-gains">Resident income</a><a href="#international">International relations</a><a href="#open-plans">Design a plan</a><a href="#households">Households</a><a href="#city-networks">City networks</a><a href="#import-replacement">Import replacement</a><a href="#customer-evidence">Buyer evidence</a><a href="#project-check">Power projects</a><a href="#population">Population</a><a href="#exporter">Exports</a><a href="#work-panel">Automation</a>
-<a href="#visitors">Tourism</a><a href="#utility-panel">Energy and water</a><a href="#development">Human development</a>
-<a href="#comparison">Compare policies</a><a href="#accounts">All accounts</a>
-</nav>
-
-<div class="stats" id="stats"></div>
-<section id="customer-evidence">
-<div class="overline">Commercial evidence</div>
-<h2>Which customers support expansion?</h2>
-<p id="evidence-total"></p>
-<div class="account-pair">
-<label>Production line or route<select id="proof-product"></select></label>
-<label>Customer<select id="proof-buyer"></select></label>
-</div>
-<ol id="pipeline" aria-label="Customer evidence by stage"></ol>
-<div id="proof-label"></div>
-<div class="account-pair">
-<div><h3>Hypothetical market</h3><div id="assumed-market"></div></div>
-<div><h3>Buyer records for this year</h3><div id="documented-market"></div></div>
-</div>
-<small>Each invoice counts once. A forward order needs a paid repeat, a commissioned facility, reserved inputs and deliverable output. Supported orders are a separate comparison. They never add a second receipt to FX or GDP. An empty register means evidence is missing.</small>
-<details class="register"><summary>Load customer and power records on this device</summary>
-<p>Choose a register in JSON format. The planner checks consistency. It cannot authenticate the original documents. Use anonymous buyer IDs and reference codes. The saved plan includes the records you enter.</p>
-<p><a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/EVIDENCE.md">Register format and evidence rules</a></p>
-<label>Evidence register<input type="file" id="proof-file" accept=".json,application/json"></label>
-<button type="button" id="proof-save">Save current register</button>
-<p id="proof-message" role="status"></p>
-</details>
-</section>
+<div data-page="population" hidden>
 <section id="population">
 <div class="overline">Matched population paths</div><h2 id="population-year"></h2>
 <p id="population-note"></p>
 <div class="wrap"><table aria-label="National outcomes by population"><thead><tr><th>Path</th><th>People</th><th>Purchases</th><th>Per person</th><th>Non-crude receipts</th><th>Homes missing</th><th>Wider gaps</th></tr></thead><tbody id="population-rows"></tbody></table></div>
 <small>Each run starts with the same 2026 population, policy, prices, age shares and market assumptions. Total purchases and receipts use constant 2024 USD. The outer paths test sensitivity and have no assigned probability.</small>
 </section>
-<section id="project-check">
-<div class="overline">Power projects</div><h2 id="project-year"></h2>
-<p id="project-note"></p>
-<div class="account-pair"><div id="project-spending"></div><div id="project-needs"></div></div>
-<div id="named-projects"></div>
-<p>Two construction stages must clear before generation begins. Project budgets cover local work, imported equipment, crew hours, construction power, water and annual upkeep. The grid also needs an identified connection and operating staff.</p>
-<label class="check"><input type="checkbox" id="require-projects">Require project records for new generating capacity across the whole plan</label>
-<p id="project-state"></p>
-<small>With this setting off, the selected plan assumes sites and connections can be supplied. The buildable view always runs the project test. Both retain inherited generation and the separate public works programme.</small>
-</section>
-
-<div class="charts">
-<section><h2>Foreign currency</h2><p>Annual flows in billions of constant 2024 US dollars</p><div id="legend"></div><svg id="chart" viewBox="0 0 635 252"></svg></section>
-<section><div class="bar"><h2>Regional supply and access</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
 </div>
-<div class="account-pair">
-<section id="households"><h2>Resident purchasing power</h2>
-<p>Annual flows across Iraq in trillions of digital IQD equivalent. The basic order is equal per resident. Care supplements cover additional needs.</p>
-<div id="receipts"></div>
-</section>
-<section><h2>Public finances and service delivery</h2>
-<p>Billions of 2024 US dollars equivalent. Delivered services are part of public spending. The two debt balances close in December.</p>
-<div id="finances"></div>
-</section>
-</div>
-<section>
-<h2>What is left after the household basket?</h2>
-<p id="affordability-year"></p>
-<div class="account-pair"><div id="basket-cost"></div><div id="basket-access"></div></div>
-<small id="area-incidence"></small>
-</section>
-<section id="exporter">
-<h2>How modelled export earnings fund wages</h2>
-<p id="exporter-year"></p>
-<div class="account-pair"><div id="sold-abroad"></div><div id="paid-locally"></div></div>
-<small>These conversions fund part of the private earnings above. The exchange moves existing money. The payroll and the export sale each count once. Oil and personal FX sales have separate accounts.</small>
-</section>
-<div class="warning" id="finance-warning" role="status" hidden></div>
-<section id="work-panel">
-<h2>What does automation change for residents?</h2>
-<p id="work-summary"></p>
-<div class="account-pair">
-<div><h3>AI and robotics purchases</h3><div id="system-funding"></div></div>
-<div><h3>What available shifts can deliver</h3><div id="shift-coverage"></div></div>
-</div>
-<small>Imported systems use the existing machinery budget. Orders that lack staff can justify new equipment next year. They generate no revenue or digital IQD until delivery.</small>
-<p>Hours saved describe tasks. They do not establish chosen leisure, protected income or access. Each bar shows the share of conventional task hours saved after errors and review. Only equipment already operating this year can save time.</p>
-<div id="task-mix"><i class="swatch" style="background:#14776c"></i>AI systems &nbsp; <i class="swatch" style="background:#9c5418"></i>Robotics</div>
-<div class="machines" id="task-chart"></div>
-<p class="time-note" id="work-note"></p>
-<details>
-<summary>How much does automation take off a family’s food bill?</summary>
-<p id="food-example"></p>
-<div class="account-pair"><div id="food-investment"></div><div id="food-relief"></div></div>
-<small>Annual national totals in billions of 2024 USD. Only completed processing on ordinary purchases earns the discount. The common order remains separate. A machine enters service the year after purchase and runs for ten years. The model buys no new food machines in its final year.</small>
-</details>
-</section>
-<div class="account-pair">
-<section>
-<h2>Which orders can Iraqi producers fill?</h2>
-<p id="training-year"></p>
-<div id="skill-bills"></div>
-<small>Annual amounts in billions of constant 2024 USD. Products include visitor and freight routes once. The skill and network gaps refer to orders with production capacity available.</small>
-</section>
-<section>
-<h2>Who can operate the new capacity?</h2>
-<p id="training-summary"></p>
-<div id="courses"></div>
-<small>Courses require instructors, a place and a payment. The estimate of assisted completions assumes some learners also finish a paid adult course. Each new qualification becomes available in the following year.</small>
-</section></div>
-<section>
-<h2>Where does paid investment need more infrastructure?</h2>
-<div class="wrap"><table><thead><tr><th>Network</th><th>Unit</th><th>Operating</th><th>Required</th><th>Started</th><th>Due</th><th>Still unfunded</th></tr></thead><tbody id="shared-networks"></tbody></table></div>
-<small>Requirements include capacity on order. Unfunded quantities include the opening plan and later additions. Restored rail replaces the equivalent purchase of new track.</small>
-</section>
-<div class="account-pair">
-<section><h2>What Iraqi suppliers deliver</h2>
-<p>Machinery and inputs supplied locally against foreign invoices, in billions of 2024 US dollars.</p>
-<div id="supplier-totals"></div>
-<small id="maintenance"></small>
-</section>
-<section><h2>Who receives the common share?</h2>
-<p id="common-note"></p>
-<div id="common-totals"></div>
-</section></div>
-<div class="account-pair">
-<section><h2>Can Iraqi workshops supply the next round of equipment?</h2>
-<p id="workshop-year"></p>
-<div class="wrap"><table><thead><tr><th>Line</th><th>Area</th><th>Orders</th><th>Delivered</th><th>Using Iraqi tools</th><th>New capital</th><th>Power, GWh</th></tr></thead><tbody id="workshops"></tbody></table></div>
-<small>Values in billions of 2024 USD, except power. Output made on Iraqi tools is part of deliveries. New capital must be commissioned before it can supply future orders.</small>
-</section>
-<section><h2>How do local orders support new businesses?</h2>
-<p id="enterprise-year"></p><div id="enterprise-orders"></div>
-<small>These are allocations inside the national accounts. A repeat payment is part of the venture’s sales. Buyer demand and site readiness still need field evidence.</small></section></div>
-<div class="account-pair">
-<section id="visitors"><h2>Who visits Iraq?</h2>
-<p id="trip-summary"></p>
-<div id="visitor-flows"></div>
-<small>Modelled trips by route. Visitor demand, site access and residents’ access remain unverified. A visitor may travel more than once. Peak bookings reserve space for residents.</small>
-</section>
-<section><h2>What does Iraq earn in transit?</h2>
-<p id="freight-summary"></p>
-<div id="freight-flows"></div>
-<small>Only collected service fees earn foreign currency. Processing receipts exclude the value of the cargo. Net FX deducts imported inputs and selling costs.</small>
-</section>
-</div>
-<section id="goods-panel">
-<h2>How much of each essential order was supplied?</h2>
-<p id="goods-period"></p>
-<div id="goods"></div>
-<small>The lowest per-person domestic delivery across the entitlement records is shown for each category. An invoice cannot establish access at home or nutritional adequacy.</small>
-</section>
-<section id="utility-panel">
-<h2>Can the grid meet demand?</h2>
-<p>Monthly demand across Iraq after reserving electricity for operating machinery. Off-peak work uses power that would otherwise go unused.</p>
-<div><i class="swatch" style="background:#13746d"></i>Already served &nbsp; <i class="swatch" style="background:#68bba2"></i>Shifted off peak &nbsp; <i class="swatch" style="background:#c46832"></i>Unserved</div>
-<div id="dispatch-chart" role="img" aria-label="Monthly power balance"></div>
-<p id="dispatch-text"></p>
-<h3 id="grid-year"></h3>
-<div class="account-pair">
-<div id="grid-orders"></div>
-<div id="grid-payments"></div>
-</div>
-<p id="grid-note"></p>
-<small>Weather follows the national study’s Baghdad series. The utilities ledger shows water withdrawals after environmental releases, municipal demand and the water left for industry and farming.</small>
-</section>
-<div class="account-pair">
-<section>
-<h2>When can families move in?</h2>
-<p id="homes-year"></p>
-<div id="homes-account"></div>
-<small>Opening homes are in the initial stock. Finishing an inherited unit counts once at handover. New starts enter the stock only in their delivery year. This scenario assumes service readiness. The actual register remains unverified.</small>
-</section>
-<section id="development">
-<h2>Which services support the HDI result?</h2>
-<p id="learning-year"></p>
-<div id="hdi-paths"></div>
-<small>Medicine availability, teaching quality and individual access to care and education remain unverified. Service delivery uses orders filled, facilities open and funded provision. The programme adds assumed health and education gains from paid places. The income-only calculation holds schooling and life expectancy at their opening values.</small>
-<div id="learning-account"></div>
-<small>Annual contracts need funding in all twelve months. A funded place does not prove attendance or quality. The benchmark extrapolates Norway’s past gains and remains a scenario.</small>
-</section></div>
-<div class="account-pair">
-<section>
-<h2>What did local processors replace?</h2>
-<p id="materials-year"></p>
-<div id="materials-account"></div>
-<small>Figures in millions of constant 2024 US dollars. Each processor can only claim the part of a paid invoice that earlier suppliers left open. Imported inputs reduce the FX saving.</small>
-</section>
-<section>
-<h2>Where do public contracts go?</h2>
-<p id="partnership-year"></p>
-<div id="partnership-account"></div>
-<small>Domestic work is valued at the model exchange rate. Overseas contracts require available foreign currency. Programme funding alone earns no export income.</small>
-</section></div>
-<section aria-labelledby="commercial-heading">
-<h2 id="commercial-heading">What do the hypothetical buyers pay?</h2>
-<details id="product-bids">
-<summary>Follow a product from a competing offer to collected sales</summary>
-<label>Product or service<select id="product-offer"></select></label>
-<p id="market-comparison"></p>
-<div class="account-pair"><div id="buyer-offers"></div><div id="product-receipts"></div></div>
-<small>Hypothetical sales in billions of 2024 USD. Competitive bids cover new demand. Total orders also include renewals and partner orders. Partner sales are already included. A bid for a later year earns no current receipts. Freight and new ventures use their own booking and contract rules.</small>
-</details>
-<p id="commercial-year"></p>
-<div class="account-pair">
-<div id="commercial-sales"></div>
-<div id="commercial-cost"></div>
-</div>
-<details><summary>See each partner’s orders and costs</summary>
-<div class="wrap"><table><thead><tr><th>Partner</th><th>Orders</th><th>Delivered</th><th>Collected</th><th>Of which repeats</th><th>Work paid</th><th>Next bid</th></tr></thead><tbody id="commercial-partners"></tbody></table></div>
-<small>Annual amounts in constant 2024 USD. The next bid competes for funding again.</small>
-</details>
-<small>These are hypothetical prospect lists. Collected payments already appear in national exports. Local work uses a share of paid contracts. Foreign invoices reduce FX. A buyer may have several introductions, each sharing credit for the same sale.</small>
-</section>
+<div data-page="comparison" hidden>
 <section id="comparison">
 <div class="bar"><h2>Stress-test the selected economy</h2><button id="compare">Run 1,048,576 policy tests</button></div>
 <p>Hold the selected economic assumptions and new activities fixed. Vary transit processing, supplier support, automation, visitor routes, resident distributions, hubs, school rotations, service priorities and credit terms. <a href="#open-plans">Change other national assumptions</a></p>
@@ -771,10 +853,16 @@ h1{max-width:920px;margin:9px 0}
 </div>
 <button id="save-search" hidden>Save all policy summaries</button>
 </section>
+</div>
+<div data-page="accounts" hidden>
 <section id="accounts"><div class="bar"><h2>Underlying accounts</h2><select id="ledger" aria-label="Ledger"></select></div>
 <p><small>Choose <strong>instructions</strong> for monthly authorisations, including unused lines. Choose <strong>transactions</strong> for settled payments. Each row gives the same amount in two currencies. Count only the settlement currency.</small></p>
 <div class="wrap"><table id="rows"></table></div></section>
-<p><a href="#planner">Back to assumptions</a></p>
+</div>
+</div>
+<nav id="continue" aria-label="Continue exploring" hidden></nav>
+<aside id="basis"><strong id="scenario-name"></strong><p id="plan-description"></p>
+<p class="warning"><strong>Development build.</strong> The native solver still differs from the national study. Results are for testing only.</p></aside>
 </div>
 </main>
 <script type="module">
@@ -809,7 +897,7 @@ function showViews(y) {
     const station=result.power_stations.find(x=>x.year===year)
     const physical=result.regional_provision.filter(x=>x.year===year&&x.month===12)
     const known=physical.filter(x=>x.physical_access==='verified').length
-    el('conditional').textContent=year+' · Conditional on buyers, automation performance, commissioned infrastructure and the selected population path. Values use 2024 prices.'
+    el('conditional').textContent=year+' scenario · 2024 prices · Local access unverified'
     el('floor-value').textContent=fmt(y.base_iqd)+' IQD'
     el('security-summary').textContent=y.short_months+' months short of the basic order · '+y.provision_gaps+' with wider gaps. Physical access verified in '+known+' of '+physical.length+' areas.'
     el('build-value').textContent=compactUSD(build.exports_bn)
@@ -938,13 +1026,14 @@ function draw(){
     const year=Number(el('year').value)
     el('selected').textContent=year
     const y=result.years[year-2027]
+    atlas.update(year)
     progressUI.draw(y)
     importsUI.draw(y)
     networkUI.draw(y)
     showViews(y)
     experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
-        stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'see service comparison below')
+        stat('Homes still needed',fmt(y.housing_gap),'modelled national shortage')+stat('Care supplied',fmt(y.care_pct,1)+'%','access unverified')+stat('Programme HDI',y.reference_hdi.toFixed(4),'modelled service outcomes')
     const mm=result.monthly.filter(m=>m.year===year)
     const cash=result.cash_checks.filter(m=>m.year===year)
     const sum=k=>mm.reduce((n,m)=>n+m[k],0)
@@ -1243,7 +1332,7 @@ function solve(){
         const {grid}=solver.shock(+el('test').value)
         result={...solver.replay(Number(el('plan').value)),grid}
         show()
-    }catch(e){el('added-lines').replaceChildren();el('download').disabled=true;el('output').hidden=true;el('overview').hidden=true;el('status').textContent=e.message;result=null}
+    }catch(e){el('added-lines').replaceChildren();el('download').disabled=true;el('output').hidden=true;el('overview').hidden=true;el('pending').hidden=false;el('status').textContent=e.message;result=null}
 }
 function syncSystems(){
     el('systems').value=String(Number(el('plan').value)&4)
@@ -1265,6 +1354,7 @@ function show(){
     products.replaceChildren(...result.trade.filter(r=>r.year===2027).map(r=>new Option(r.product,r.product)))
     if([...products.options].some(o=>o.value===retained))products.value=retained
     el('output').hidden=false
+    el('pending').hidden=true
     draw()
 }
 function syncIndustry(g){
@@ -1288,7 +1378,7 @@ function reset(){
     solve()
 }
 el('map').onclick=e=>{if(e.target.dataset.index!==undefined){el('area').value=e.target.dataset.index;draw()}}
-el('settings').onsubmit=e=>{e.preventDefault();solve()}
+el('settings').onsubmit=e=>{e.preventDefault();solve();if(result&&!el('assumptions').hidden)atlas.go('national-growth')}
 el('reset').onclick=reset
 for(const key of ['year','ledger','area']) el(key).oninput=draw
 const workerScript=/* WORKER */
@@ -1326,7 +1416,7 @@ function finishSearch(policies){
             experiments.clear()
             result={...solver.replay(p.weakest_case),grid:comparison.grid}
             show()
-            el('status').scrollIntoView({block:'center'})
+            atlas.go('national-growth')
         }
         tr.insertCell().append(button)
         for(const v of [p.policy,p.worst_hdi.toFixed(4),p.mean_hdi.toFixed(4),p.wider_gaps,fmt(p.household_bn,1),fmt(p.net_fx_bn,1),fmt(p.min_fx_bn,1)]){
@@ -1385,8 +1475,10 @@ el('save-search').onclick=()=>save(comparison,'iraq-policy-search')
 for(const id of ['settings','grid','industrial-options'])el(id).addEventListener('input',()=>{
     el('download').disabled=true
     el('overview').hidden=true
+    el('output').hidden=true
     experiments.clear()
     el('added-lines').replaceChildren()
+    el('pending').hidden=false
     el('status').textContent='Assumptions changed. Recalculate to update these results.'
     clearSearch('Settings changed. Recalculate to apply them.')
 })
@@ -1395,11 +1487,13 @@ const exampleChoices=/* EXAMPLES */
 /* NETWORKS */
 /* IMPORTS */
 /* PROGRESS */
+/* NAVIGATION */
+const atlas=setupNavigation()
 const progressUI=progressReader()
 const importsUI=importReader()
 const networkUI=networkReader()
 const experiments=setupExperiments()
 reset()
-progressUI.locate()
+atlas.start()
 </script>
 </html>

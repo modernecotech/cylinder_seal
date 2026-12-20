@@ -12,7 +12,7 @@ The desktop and WebAssembly planners use the same [Rust settlement](src/economy.
 
 ## Load the evidence register
 
-Under **Which customers support expansion?** open **Load customer and power records on this device**. Save the current register, edit the JSON and choose that file to recalculate. The desktop equivalent is the `economy.evidence` object in the grid supplied to `cylinder-plan --grid`. The initial register is empty.
+In [Buyer evidence](https://modernecotech.github.io/cylinder_seal/#customer-evidence), open **Load customer and power records on this device**. Save the current register, edit the JSON and choose that file to recalculate. The desktop equivalent is the `economy.evidence` object in the grid supplied to `cylinder-plan --grid`. The initial register is empty.
 
 ```json
 {

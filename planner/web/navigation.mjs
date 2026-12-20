@@ -1,0 +1,224 @@
+// Each chapter points at existing solver views. Navigation never replays a plan.
+function setupNavigation(){
+    const groups=[
+        ['Households','What can a family rely on?', 'M2 11 12 3l10 8M5 9v12h14V9M9 21v-7h6v7',[
+            ['resident-gains','Income & dividends','basic order dinar spending wages family additional orders savings'],
+            ['households','Household budgets','purchasing power expenses basket prices public finances'],
+            ['goods-panel','Essential goods','food clothing medicine delivery essentials supplies'],
+            ['development','Housing & health','education learning development HDI homes school care']
+        ]],
+        ['Cities & rail','Can people reach the places they need?', 'M6 17V6Q6 3 12 3t6 3v11q0 2-2 2H8q-2 0-2-2ZM6 12h12M6 7h12M9 15v.1M15 15v.1M6 22l3-3m9 3-3-3',[
+            ['city-networks','City networks','railway trains city map transport passenger travel time safety datacentre EcoCollect computing recycling industry 139'],
+            ['public-transport','Public transport','tram bus metro stations train timetable vehicles service imports'],
+            ['regions','Regional access','map governorate area local provision foreign currency']
+        ]],
+        ['Industry & AI','How can Iraqi producers do more with fewer resources?', 'M3 21V10l6 3V9l6 4 1-10h4l1 18H3ZM7 17v1m4-1v1m4-1v1',[
+            ['work-panel','AI & robotics','jobs paid hours free time automation productivity artificial intelligence'],
+            ['suppliers','Local suppliers','machines equipment tools workshops new businesses enterprise common share'],
+            ['skills','Skills & training','workers education human capital workforce specialists'],
+            ['materials','Processing & contracts','raw materials local processors public partnerships']
+        ]],
+        ['Energy & water','What needs to be built and paid for?', 'm13 2-9 12h7l-1 8 10-12h-8l1-8Z',[
+            ['utility-panel','Power & water','electricity demand irrigation environment grid'],
+            ['project-check','Power projects','power station funding evidence sites construction'],
+            ['infrastructure','Infrastructure','investments transport capacity needs construction projects']
+        ]],
+        ['Trade & culture','What could Iraq make, exchange and earn abroad?', 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-10 10 0 20 10-10 0-20Z',[
+            ['import-replacement','Imports & local goods','car replacement tariffs domestic suppliers trade balance machinery CBI'],
+            ['international','International relations','partners neighbouring countries cooperation diplomacy programmes exchanges'],
+            ['visitors','Tourism & freight','heritage visitors travel transit shipping services culture'],
+            ['exporter','Export earnings','wages foreign currency fx payments'],
+            ['buyers','Commercial offers','trade markets overseas prices competition orders'],
+            ['customer-evidence','Buyer evidence','customers trials demand data register']
+        ]],
+        ['Plan builder','Which choices change the outcome?', 'M3 21h18M6 17v-6h3v6zm6 0V4h3v13zm6 0V8h3v9z',[
+            ['open-plans','Compare plans','design scenario simulations change create experiment choices product activity'],
+            ['assumptions','Assumptions','edit inputs policy settings cost plan baseline reference'],
+            ['population','Population','demographics people growth paths'],
+            ['comparison','Stress tests','compare million policies 1048576 search'],
+            ['accounts','Accounts','data ledgers download payment records csv audit']
+        ]]
+    ]
+    const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+    const groupsByPage=new Map()
+    const index=el('topic-index'),field=el('topic-query')
+    const link=(id,label)=>{
+        const a=document.createElement('a')
+        a.href='#'+id
+        a.textContent=label
+        return a
+    }
+    function showTopics(){
+        field.value=''
+        filter()
+        index.showModal()
+        field.focus()
+    }
+    function filter(){
+        let hits=0
+        const words=field.value.trim().toLowerCase().split(/\s+/)
+        for(const group of el('topic-list').children){
+            let found=0
+            for(const a of group.querySelectorAll('a')){
+                a.hidden=!words.every(q=>a.dataset.search.includes(q))
+                if(!a.hidden)found++
+            }
+            group.hidden=!found
+            hits+=found
+        }
+        el('no-matches').hidden=!!hits
+    }
+    for(const group of groups){
+        const [title,,path,items]=group
+        const tile=link(items[0][0],title)
+        tile.innerHTML=icon(path)+'<span>'+title+'</span>'
+        el('pathways').append(tile)
+        const column=document.createElement('div')
+        const h=document.createElement('h3')
+        h.textContent=title
+        column.append(h)
+        for(const [id,label,terms] of items){
+            groupsByPage.set(id,group)
+            const a=link(id,label)
+            a.dataset.search=[title,label,terms].join(' ').toLowerCase()
+            column.append(a)
+        }
+        el('topic-list').append(column)
+    }
+    field.oninput=filter
+    field.onkeydown=ev=>{
+        if(ev.key==='Enter'){
+            const entry=index.querySelector('a:not([hidden])')
+            if(entry){ev.preventDefault();entry.click()}
+        }
+    }
+    el('topics-button').onclick=el('all-topics').onclick=showTopics
+    el('close-topics').onclick=()=>index.close()
+    index.onclick=ev=>{if(ev.target===index)index.close()}
+    const pages=Array.from(document.querySelectorAll('[data-page]'))
+    const routeList=groups.flatMap(g=>g[3])
+    // Each step has a stable URL. Guides only change the view, never the inputs.
+    const tours=[
+        ['life','For residents','Where does my income come from?',[
+            ['resident-gains','Move the year back to 2027. Compare the basic order, which is independent of work, with the dividend, which can fall to zero.'],
+            ['households','Check how much the household basket costs. Compare income, purchases and savings before deciding whether families are better off.'],
+            ['goods-panel','Look for essentials that were actually supplied. A funded order alone cannot tell you whether a family received everything it needed.'],
+            ['development','Check the housing shortage and the delivery of education and health services. Which improvements still need local evidence?']
+        ]],
+        ['delivery','For decision makers','Can cities deliver the promised services?',[
+            ['city-networks','Try the 139-city plan and move the year forward. Compare funded track, open lines and places on trains. Journey savings depend on the assumptions you enter.'],
+            ['public-transport','Compare the transport offered with reported access. Look for the evidence that residents can reach a school, clinic or market.'],
+            ['project-check','See how much electricity depends on proposed projects. Test what changes when only documented power projects can qualify.'],
+            ['population','Compare the same plan with fewer or more residents. Read the total purchases and homes needed alongside the per-person figures.']
+        ]],
+        ['produce','For producers','What could Iraq make and sell?',[
+            ['import-replacement','Choose a product. Test how much of the order an Iraqi supplier could win and how much foreign currency it would still need.'],
+            ['work-panel','Compare the cost of automation with the tasks it can perform. Time saved on a task does not measure a person’s leisure.'],
+            ['skills','Check which orders need qualified specialists. Look at what the plan pays for training and how long it takes.'],
+            ['customer-evidence','Choose a product and follow the buyer. Look for collected trials and repeat orders before relying on export receipts.']
+        ]]
+    ]
+    const steps=new Map()
+    const guideMenu=el('tour-index')
+    for(const [key,audience,goal,stops] of tours){
+        const start=link('guide-'+key+'-1',goal)
+        const role=document.createElement('strong')
+        role.textContent=audience+' · '+stops.length+' steps'
+        start.prepend(role)
+        el('tour-list').append(start)
+        stops.forEach(([page,prompt],i)=>{
+            const step=n=>'guide-'+key+'-'+n
+            steps.set(step(i+1),{page,prompt,position:audience+' · '+(i+1)+' of '+stops.length,
+                back:i?[step(i),'Previous']:['planner','Overview'],
+                next:i===stops.length-1?['planner','Finish tour']:[step(i+2),routeList.find(([id])=>id===stops[i+1][0])[1]]})
+        })
+    }
+    el('choose-tour').onclick=()=>guideMenu.showModal()
+    el('close-tours').onclick=()=>guideMenu.close()
+    guideMenu.onclick=event=>{if(event.target===guideMenu)guideMenu.close()}
+    const guide={ 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
+        'net-view-systems':'city-networks','net-view-industry':'city-networks','net-view-cities':'city-networks',
+        'import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
+        settings:'assumptions','industrial-options':'assumptions'}
+    function locate(){
+        const target=location.hash.slice(1)
+        const step=steps.get(target)
+        const page=step?.page??(Object.hasOwn(guide,target)?guide[target]:groupsByPage.has(target)?target:'planner')
+        if(guideMenu.open)guideMenu.close()
+        el('guide-step').hidden=!step
+        el('siblings').hidden=el('question').hidden=!!step
+        const home=page==='planner'
+        if(index.open)index.close()
+        for(const box of pages)box.hidden=box.dataset.page!==page
+        el('intro').hidden=!home
+        el('trail').hidden=el('continue').hidden=home
+        for(const a of document.querySelectorAll('#mast a:not(.wordmark),#topic-list a,#edit-plan')){
+            if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+            else a.removeAttribute('aria-current')
+        }
+        if(!home){
+            const [title,question,,items]=groupsByPage.get(page)
+            const idx=routeList.findIndex(([id])=>id===page)
+            el('trail-section').textContent=title
+            el('subject').textContent=routeList[idx][1]
+            el('question').textContent=question
+            el('siblings').replaceChildren(...items.map(([id,label])=>{
+                const a=link(id,label)
+                if(id===page)a.setAttribute('aria-current','page')
+                return a
+            }))
+            const prev=step?.back??routeList[idx-1]??['planner','Overview']
+            const next=step?.next??routeList[idx+1]??['planner','Overview']
+            if(step){
+                el('step-position').textContent=step.position
+                el('step-prompt').textContent=step.prompt
+                el('guide-nav').replaceChildren(link(prev[0],'← Back'),link(page,'Leave tour'),link(next[0],next[1]+' →'))
+            }
+            el('continue').replaceChildren(link(prev[0],'← '+prev[1]),link(next[0],next[1]+' →'))
+        }
+        const tab={'import-cars':'view-cars','import-invoices':'view-invoices'}[target]
+        if(page==='city-networks')el(target.startsWith('net-view-')?target:'net-view-cities').click()
+        if(page==='import-replacement')el(typeof tab==='string'?tab:'view-products').click()
+        if(target==='add-activity')el(target).open=true
+        el(home?'planner':'subject').focus({preventScroll:true})
+        if(['national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){
+            el(target).scrollIntoView({block:'start'})
+        }else window.scrollTo(0,0)
+    }
+    function go(id){
+        if(location.hash==='#'+id)locate()
+        else location.hash=id
+    }
+    function update(year){
+        el('headline-year').textContent=year
+        el('earlier').disabled=year<=2027
+        el('later').disabled=year>=2050
+        const id=result.score.id
+        const custom=JSON.stringify(result.grid)!==JSON.stringify(data.grid)
+        el('scenario-name').textContent='About this simulation'
+        el('edit-plan').querySelector('span').textContent=custom?'Edited inputs':'Assumptions'
+        el('edit-plan').title=el('plan-description').textContent
+        el('edit-plan').setAttribute('aria-label',custom?'Edit custom assumptions':'Edit plan assumptions')
+        el('edit-plan').classList.toggle('custom',custom||![data.reference,data.reference-31].includes(id))
+    }
+    for(const [key,step] of [['earlier',-1],['later',1]])el(key).onclick=()=>{
+        if(!result)return
+        el('year').value=Number(el('year').value)+step
+        draw()
+    }
+    for(const [key,id] of [['outcomes','national-outcomes'],['income','resident-gains'],['relations','international']]){
+        el('view-'+key).onclick=()=>go(id)
+    }
+    function start(){
+        if('scrollRestoration' in history) history.scrollRestoration='manual'
+        window.addEventListener('hashchange',locate)
+        document.addEventListener('click',e=>{
+            const a=e.target.closest('a[href^="#"]')
+            if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+            e.preventDefault()
+            go(a.hash.slice(1))
+        })
+        locate()
+    }
+    return {start,update,go}
+}

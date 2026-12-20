@@ -129,7 +129,50 @@ const local=new URL('../target/native-preview.html',import.meta.url)
 const publication=process.argv[2]?pathToFileURL(process.argv[2]):null
 const count=Object.keys(report.available).length
 
+async function topic(tab,id){
+    await tab.click('#topics-button')
+    await tab.click('#topic-list a[href="#'+id+'"]')
+    await tab.locator('[data-page="'+id+'"]').waitFor()
+}
+
+async function exerciseNavigation(tab){
+    const home=tab.locator('#pathways')
+    assert.equal(await home.locator('a').count(),6)
+    assert.equal(await tab.locator('#topic-list a').count(),25)
+    await tab.click('#earlier')
+    await tab.click('#topics-button')
+    await tab.fill('#topic-query','unmatchedword')
+    assert(await tab.isVisible('#no-matches'))
+    await tab.fill('#topic-query','housing')
+    await tab.press('#topic-query','Enter')
+    await tab.locator('#development').waitFor()
+    assert.equal(await tab.innerText('#selected'),'2049')
+    await tab.goBack()
+    await home.waitFor()
+    await tab.click('#later')
+    for(const tour of ['life','delivery','produce']){
+        await tab.click('#choose-tour')
+        await tab.click('#tour-list a[href="#guide-'+tour+'-1"]')
+        for(let step=1;step<=4;step++){
+            await tab.waitForFunction(n=>document.getElementById('step-position').textContent.endsWith(n+' of 4'),step)
+            assert.equal(await tab.locator('[data-page]:visible').count(),1)
+            assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+            await tab.click('#guide-nav a:last-child')
+        }
+        await home.waitFor()
+    }
+    await tab.click('#edit-plan')
+    await tab.fill('#price','1.01')
+    assert(await tab.isDisabled('#download'))
+    await tab.click('#settings button')
+    await home.waitFor()
+    assert(await tab.isEnabled('#download'))
+    assert.equal(await tab.innerText('#edit-plan'),'Edited inputs')
+    await tab.click('#reset')
+}
+
 async function exerciseRegister(tab) {
+    await topic(tab,'customer-evidence')
     // Test identifiers stay outside the downloadable page and the input pack.
     const product='Robotics & automation'
     const records={
@@ -158,12 +201,14 @@ async function exerciseRegister(tab) {
 }
 
 async function exerciseNetworks(tab){
-    await tab.click('#view-outcomes')
+    await topic(tab,'city-networks')
     await tab.click('#net-view-cities')
     assert.equal(await tab.locator('#network-city option').count(),139)
     assert.equal(await tab.locator('#city-layer circle').count(),139)
     await tab.click('#network-launch')
     assert.match(await tab.innerText('#network-count'),/139 of 139/)
+    assert.match(await tab.innerText('#interval'),/66 minutes/)
+    assert.match(await tab.innerText('#interval-explain'),/9.1%/)
     assert.match(await tab.innerText('#network-impact'),/79,629.*78,359/)
     await tab.selectOption('#network-city','3303')
     assert.match(await tab.innerText('#network-place'),/OpenSourceRail outline/)
@@ -180,6 +225,7 @@ async function exerciseNetworks(tab){
     assert.match(await tab.innerText('#ride-benefit'),/Unknown/)
     await tab.locator('#network-year').press('Home')
     assert.match(await tab.innerText('#network-count'),/^0 of 139/)
+    assert.match(await tab.innerText('#interval'),/No urban rail service/)
     await tab.locator('#network-year').press('End')
     await tab.click('#net-view-systems')
     assert.match(await tab.innerText('#resin-summary'),/10,408/)
@@ -199,6 +245,7 @@ async function exerciseNetworks(tab){
 }
 
 async function exerciseImports(tab){
+    await topic(tab,'import-replacement')
     await tab.click('#view-products')
     assert.equal(await tab.locator('#import-family option').count(),45)
     assert.equal(await tab.locator('#cbi-bars .route-row').count(),10)
@@ -231,6 +278,7 @@ async function exerciseImports(tab){
     await tab.locator('#case-report:visible').waitFor({timeout:120000})
     assert.equal(await tab.locator('#case-rows button').count(),33)
     assert.equal(await tab.inputValue('#indicator'),'trade_net_bn')
+    await topic(tab,'import-replacement')
     await tab.click('#view-products')
     await tab.click('#reset')
 }
@@ -242,6 +290,7 @@ async function exerciseProgress(tab) {
     assert.equal(await tab.locator('#transit-modes .route-row').count(),6)
     assert.match(await tab.innerText('#transit-modes'),/OpenSourceRail/)
     assert.match(await tab.innerText('#transit-access'),/Unknown/)
+    await topic(tab,'public-transport')
     await tab.click('#public-transport summary')
     await tab.selectOption('#transit-source','imports')
     await tab.fill('#rail-frequency','0')
@@ -251,6 +300,7 @@ async function exerciseProgress(tab) {
     assert.equal(await tab.locator('#transit-modes .route-row b').nth(3).textContent(),'0')
     await tab.click('#reset')
     assert.match(await tab.innerText('#shared-value'),/2,222,368/)
+    await tab.click('.wordmark')
     await tab.click('#view-income')
     await tab.click('#family-orders summary')
     await tab.fill('#order-bid','0')
@@ -275,6 +325,7 @@ async function exerciseProgress(tab) {
     await tab.click('#restore-rule')
     assert(await tab.locator('#unfunded-path').isHidden())
     assert.match(await tab.innerText('#shared-value'),/2,222,368/)
+    await tab.click('.wordmark')
     await tab.click('#view-relations')
     assert.match(await tab.innerText('#world-margin'),/52.66m/)
     await tab.selectOption('#partner-country','Türkiye')
@@ -288,10 +339,12 @@ async function exerciseProgress(tab) {
     assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await tab.click('#joint-results button')
     assert.equal(await tab.locator('#joint-results button').count(),0)
+    await tab.click('.wordmark')
     await tab.click('#view-outcomes')
     await tab.click('#reset')
 }
 async function exerciseOpenPlans(tab) {
+    await topic(tab,'open-plans')
     const ready=async n=>{
         await tab.locator('#case-report:visible').waitFor({timeout:120000})
         assert.equal(await tab.locator('#case-rows button').count(),n)
@@ -301,6 +354,8 @@ async function exerciseOpenPlans(tab) {
     await tab.click('#try-cases')
     await ready(9)
     await tab.locator('#case-rows button').last().click()
+    await tab.locator('#pathways').waitFor()
+    await topic(tab,'open-plans')
     const additions=await tab.locator('#added-lines').innerText()
     for(const item of ['Museum licences','Public performances','Iraqi heritage exhibitions'])assert(additions.includes(item))
     await tab.click('#add-activity summary')
@@ -319,6 +374,8 @@ async function exerciseOpenPlans(tab) {
     assert.equal(report.rows.length,9)
     assert.notEqual(report.rows[0].hdi,report.rows[1].hdi)
     await tab.locator('#case-rows button').nth(1).click()
+    await tab.locator('#pathways').waitFor()
+    await topic(tab,'open-plans')
     assert.equal(await tab.locator('#case-rows tr[aria-current=true]').count(),1)
     assert.match(await tab.locator('#plan-description').innerText(),/Custom national inputs/)
     await tab.click('#add-activity summary')
@@ -373,6 +430,7 @@ async function inspect(url,width) {
         assert.match(signature.pipeline,/Opportunity identified/)
         assert.equal(await tab.locator('#ledger option').count(),count)
         if(width===500 && url===publication){
+            await exerciseNavigation(tab)
             await exerciseRegister(tab)
             await tab.click('#reset')
             await exerciseProgress(tab);await exerciseOpenPlans(tab);await exerciseImports(tab);await exerciseNetworks(tab)
