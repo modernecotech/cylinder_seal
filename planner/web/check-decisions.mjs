@@ -154,7 +154,7 @@ try{
             }
         }
         if(all){
-            const spec=join(temp,'continuity.json'),out=join(temp,'results.json')
+            const spec=join(temp,'continuity.json'),out=join(temp,'results-'+tag+'.json')
             writeFileSync(spec,JSON.stringify(study))
             execFileSync('target/release/cylinder-plan',['decide',out,'--study',spec],{cwd:root})
             same(book,JSON.parse(readFileSync(out)),'continuity.'+tag)
