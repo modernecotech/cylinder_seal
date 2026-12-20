@@ -936,6 +936,29 @@ try {
         assert(script(page).length>1000)
         assert(script(page)===script(readFileSync(local,'utf8')),'Published and offline solver bundles differ')
     }
+    if(publication){
+        assert(page.includes('href="./opening/"'))
+        const reportURL=new URL('opening/index.html',publication)
+        for(const width of [320,500,1320]){
+            const tab=await chrome.newPage({viewport:{width,height:950},offline:true})
+            await tab.goto(reportURL.href)
+            const downloads=await tab.evaluate(()=>{
+                document.querySelectorAll('details').forEach(item=>item.open=true)
+                const ids=[...document.querySelectorAll('[id]')].map(el=>el.id)
+                if(new Set(ids).size!==ids.length)throw Error('Duplicate opening plan anchor')
+                for(const link of document.querySelectorAll('a[href^="#"]')){
+                    if(!document.getElementById(link.hash.slice(1)))throw Error(link.hash)
+                }
+                if(document.documentElement.scrollWidth>innerWidth)throw Error('Opening plan overflow')
+                return [...document.querySelectorAll('a[download]')].map(a=>a.href)
+            })
+            assert.equal(await tab.locator('#test table').last().locator('tbody tr').count(),10)
+            assert.equal(new Set(downloads).size,4)
+            for(const url of downloads)assert(readFileSync(new URL(url)).length)
+            await tab.context().close()
+        }
+        console.log('Government opening plan, tables and downloads checked at 320, 500 and 1320 pixels')
+    }
     for(const width of [500,1320]){
         const baseline=await inspect(local,width)
         if(publication) {

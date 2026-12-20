@@ -6,6 +6,8 @@ Cylinder Seal explores how Iraq could use local production and public services t
 
 Every resident would have the same **basic order** for essentials each month. A resident can decline work or a purchase. An **additional order** is a request for more goods or services beyond the basics.
 
+[See what government would do first](https://modernecotech.github.io/cylinder_seal/opening/). Follow the proposed first 100 days, check which projects have financing and see what happens to essentials if oil earnings fall.
+
 ## Follow one order
 
 [Try the six steps](https://modernecotech.github.io/cylinder_seal/#idea) with a school uniform.

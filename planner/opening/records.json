@@ -1,0 +1,35 @@
+{
+  "reviewed": "2026-12-20",
+  "crude": {
+    "basis": "CBI balance of payments, BOP row 10. FOB exports, nominal USD millions. 2026 preliminary.",
+    "url": "https://cbi.iq/static/uploads/up/file-179429824938570.xlsx",
+    "sha256": "7d81c4c3180b6fe8bf9df58e1ad524c722c0334c2841a43cc8c74af9892d1d8f",
+    "cells": {"W10":22365.4,"X10":20956.4,"AB10":18639.5,"AC10":4723.9}
+  },
+  "preliminary": {
+    "basis": "CBI Q1 and Q2 2026, preliminary, crude exports FOB, nominal USD millions.",
+    "url": "https://cbi.iq/static/uploads/up/file-179628158473936.xlsx",
+    "sha256": "2e4a721ce443cdaf8248bd7a3a5f84bd24f6cc47c2e2619b4d42768b98a3819b",
+    "cells": {"B11":18639.5,"H11":4723.9}
+  },
+  "fiscal": {
+    "basis": "CBI 2025 annual economic report, chapter on public finance including tables 21 and 22. Preliminary actuals, nominal IQD billions.",
+    "url": "https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=43",
+    "revenue":124185.2, "expenditure":141228.0, "current":119163.7, "investment":22064.2,
+    "sectors":{"Industrial":13924.1,"Buildings and services":4786.6,"Transport and communications":2356.9,"Education":834.9,"Agriculture":161.7}
+  },
+  "rail": {
+    "basis": "P507282, World Bank appraisal, expected disbursements by Bank fiscal year in nominal USD millions.",
+    "url": "https://documents1.worldbank.org/curated/en/099604206252511674/pdf/SECBOS-e81b21b4-69f6-4d44-901f-70ad90113744.pdf",
+    "approval": "https://www.worldbank.org/en/news/press-release/2025/06/25/iraq-new-us-930-million-project-to-extend-and-modernize-railways-promote-regional-connectivity-and-boost-growth",
+    "amount":930, "schedule":{"2025":0,"2026":20,"2027":150,"2028":180,"2029":250,"2030":260,"2031":50,"2032":20}
+  },
+  "road": {
+    "basis": "P510293, World Bank appraisal, expected disbursements by Bank fiscal year and Table 2, nominal USD millions.",
+    "url": "https://documents1.worldbank.org/curated/en/099051426131010265/pdf/BOSIB-1bf9624d-554a-4307-8589-6d4728cdb108.pdf",
+    "approval": "https://www.worldbank.org/en/news/press-release/2026/06/05/new-us-900-million-world-bank-financing-to-improve-iraq-s-road-connectivity-and-support-job-creation",
+    "amount":900, "upper_cost":1041,
+    "uses":{"Baghdad to Samarra":726,"E1-R9B":30,"Kurdistan Region roads":77.65,"Road safety":15,"Institutional capacity and preparation":11.6,"Implementation and management including fee":39.75},
+    "schedule":{"2026":0,"2027":45,"2028":63,"2029":90,"2030":252,"2031":405,"2032":45}
+  }
+}

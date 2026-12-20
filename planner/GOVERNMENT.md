@@ -2,6 +2,8 @@
 
 [Open the government roadmap](https://modernecotech.github.io/cylinder_seal/#government) · [Ambitious plan by year](delivery-991487.csv) · [Reference plan by year](delivery-991456.csv) · [Audit of every ledger](coverage.csv)
 
+**[Open the first five years](https://modernecotech.github.io/cylinder_seal/opening/)** · [Prepare a budget submission](opening/README.md) · [Download the monthly funding test](opening/liquidity.csv) · [Compare ten national cases](opening/cases.csv)
+
 **The first decision is whether families can get essentials while the country builds.** In the ambitious scenario the 2027 basic order passes every month. The wider test fails every month. The year ends about 1,603,511 adequate homes short. Eight public service lines fall short, and electricity demand exceeds supply by 45,282 GWh across the year. The model protects essential power loads in that year. A household still needs a usable home, reliable services and a way to report a failure.
 
 This is a proposed programme. The responsibilities below are recommendations. No appropriation, project award, loan commitment or currency launch follows from a simulation. Iraq’s [National Development Plan 2024–2028, chapter 9](https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=171) gives a starting point for assigning indicators, collecting evidence and correcting deviations.
@@ -28,6 +30,15 @@ Plan 991487 assumes **47,512 billion IQD in domestic capital spending** and **$7
 These are selected uses within the national plan. Do not add them to total investment again. The construction ledger applies a common annual FX share to site awards. It does not contain individual suppliers’ invoices. Finance should require itemised bids to replace those allocations.
 
 **FX reconciliation in 2027, million 2024 USD.** Start with 40,000 usable. Add 99,134 crude receipts, 12,900 other receipts and 51,734 net financing. Subtract 152,792 imports, including capital goods. The model closes at 50,975 using unrounded amounts. The financing already includes the 52,700 equipment draw and 966 interest payment. Across the plan, equipment draws total 184,793, principal repayments total 184,793 and interest totals 40,621. The bridge balance peaks at 147,157 in July 2031 and clears in 2040. This is separate from Treasury debt. The lowest month-end usable FX balance is 4,483 in October 2034. Retest delayed collections and payment dates before contracting.
+
+## What if oil earnings or credit fall short?
+
+The [Central Bank’s quarterly figures](https://cbi.iq/static/uploads/up/file-179429824938570.xlsx) show a 46% drop in first-half crude export values from 2025 to 2026, based on preliminary 2026 data. Two tests apply that change differently.
+
+- **Already signed invoices.** Removing the equipment draw and its debt service while keeping 2027 orders unchanged leaves a $759 million shortfall in December. If receipts also fall by the observed proportion for the first six months, the first cash gap appears in June and the year ends $23,594 million short. These are monthly liquidity requirements at 2024 prices before any reserve buffer.
+- **Adjustable orders.** Under a prolonged stress using the same proportion to reduce the oil volume path, the equipment-only case misses 60 months of basic provision starting in January 2046. Emergency borrowing covers the inputs but leaves $83,170 million principal outstanding and $18,919 million overdue debt service in December 2050. Those amounts overlap. The wider test fails throughout. A shrinking oil path and hypothetical future buyers make this a risk test. They do not establish a funding commitment.
+
+Ask for two priced schedules before award. Protect current supply and essential imports under confirmed finance. Quote additional capacity separately for release when suppliers, staff and funding are ready. [Read the financing method](opening/README.md#two-different-financing-questions).
 
 ## Annual decisions through 2050
 
@@ -93,4 +104,4 @@ The two delivery CSV files contain whole numbers rounded independently after rec
 
 From this directory, run the [local planner checks](README.md#run-the-local-checks). After building the browser inputs, run `node web/check-delivery.mjs`. It checks the 45-file manifests, six additional data catalogues, dated anchors, both public plans, 13 monthly balance residuals, annual accounts, regional and product coverage, the policy tests above and the published CSV files. The national pack rebuild and desktop comparison are separate checks. After investigating a deliberate change, regenerate the three CSV files with `node web/check-delivery.mjs --write` and review the diff.
 
-These checks establish reproducibility. They do not validate every unit cost, household choice, plant, loan or customer. The [five documented differences](record-differences.csv) in the historical study comparison remain separate from the current desktop and browser checks.
+These checks establish reproducibility. They do not validate every unit cost, household choice, plant, loan or customer. The separate opening programme uses [ten national replays and two checked CBI workbooks](opening/README.md#reproduce-and-update). The [five documented differences](record-differences.csv) in the historical study comparison remain separate from the current desktop and browser checks.

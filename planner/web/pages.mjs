@@ -17,6 +17,7 @@ if(reuse && !testedRuntime()){
 }
 run('web/check.mjs','--release')
 run('web/check-delivery.mjs')
+run('web/check-opening.mjs')
 const report=JSON.parse(await readFile(join(root,'target/native-check.json'),'utf8'))
 assert.equal(report.releaseReady,true)
 if(!reuse)run('web/match-accounts.mjs')
@@ -35,11 +36,18 @@ const note='<p class="warning"><strong>National simulation.</strong> Results dep
 const page=source.replace(warning,note)
     .replace('LOCAL TEST','NATIONAL SIMULATION')
     .replace('Native solver verification','Iraq national planner')
-    .replace('</main>','<footer><a href="'+repo+'README.md">Guide and assumptions · '+sha.slice(0,7)+'</a> · <a href="./THIRD-PARTY-NOTICES.txt">Software and data credits</a></footer></main>')
-for(const marker of ['NATIONAL SIMULATION','Iraq national planner',note,'./THIRD-PARTY-NOTICES.txt'])
+    .replace('<details id="gov-start">','<p><a href="./opening/">The first five years · What can Iraq fund and deliver?</a></p><details id="gov-start">')
+    .replace('</main>','<footer><a href="./opening/">The first five years</a> · <a href="'+repo+'README.md">Guide and assumptions · '+sha.slice(0,7)+'</a> · <a href="./THIRD-PARTY-NOTICES.txt">Software and data credits</a></footer></main>')
+for(const marker of ['NATIONAL SIMULATION','Iraq national planner',note,'./opening/','./THIRD-PARTY-NOTICES.txt'])
     assert(page.includes(marker),'Missing publication detail '+marker)
 const notices=execFileSync(process.execPath,['web/notices.mjs','--web'],{cwd:root,maxBuffer:64*1024*1024})
 await mkdir(dest)
 await writeFile(join(dest,'index.html'),page,{flag:'wx'})
 await writeFile(join(dest,'THIRD-PARTY-NOTICES.txt'),notices,{flag:'wx'})
+await mkdir(join(dest,'opening'))
+// Publish only the public report and blank form. Never copy submitted returns.
+for(const name of ['index.html','records.json','cases.csv','liquidity.csv','packages.csv']){
+    const bytes=await readFile(join(root,'opening',name))
+    await writeFile(join(dest,'opening',name),bytes,{flag:'wx'})
+}
 run('web/test-browser.mjs',join(dest,'index.html'))
