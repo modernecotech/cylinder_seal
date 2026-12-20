@@ -33,7 +33,7 @@ function setupNavigation(){
             ['infrastructure','Infrastructure','investments transport capacity needs construction projects']
         ]],
         ['Trade & culture','What could Iraq make, exchange and earn abroad?', 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-10 10 0 20 10-10 0-20Z',[
-            ['import-replacement','Imports & local goods','car replacement tariffs domestic suppliers trade balance machinery CBI'],
+            ['import-replacement','Imports & local goods','trucks tractors agricultural equipment car replacement tariffs domestic suppliers trade balance machinery CBI local digital IQD'],
             ['international','International relations','partners neighbouring countries cooperation diplomacy programmes exchanges'],
             ['freight','Freight & transit','transport shipping services logistics ports'],
             ['exporter','Export earnings','wages foreign currency fx payments'],
@@ -159,7 +159,7 @@ function setupNavigation(){
     guideMenu.onclick=event=>{if(event.target===guideMenu)guideMenu.close()}
     const guide={ 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
         'net-view-systems':'city-networks','net-view-industry':'city-networks','net-view-cities':'city-networks',
-        'import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
+        'import-evidence':'import-replacement','import-products':'import-replacement','import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
         settings:'assumptions','industrial-options':'assumptions'}
     function locate(){
         const target=location.hash.slice(1)
@@ -197,9 +197,9 @@ function setupNavigation(){
             }
             el('continue').replaceChildren(link(prev[0],'← '+prev[1]),link(next[0],next[1]+' →'))
         }
-        const tab={'import-cars':'view-cars','import-invoices':'view-invoices'}[target]
+        const tab={'import-evidence':'view-evidence','import-products':'view-products','import-cars':'view-cars','import-invoices':'view-invoices'}[target]
         if(page==='city-networks')el(target.startsWith('net-view-')?target:'net-view-cities').click()
-        if(page==='import-replacement')el(typeof tab==='string'?tab:'view-products').click()
+        if(page==='import-replacement')el(typeof tab==='string'?tab:'view-local').click()
         if(target==='add-activity')el(target).open=true
         el(home?'planner':'subject').focus({preventScroll:true})
         if(['national-growth','national-outcomes','family-orders','add-activity','industrial-options'].includes(target)){

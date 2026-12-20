@@ -4,15 +4,18 @@
 
 Start with the need. A family might want a cool room, affordable food or a reliable way to reach school. Iraq could make a finished product, repair one already in use or offer a better way to meet that need. Each approach changes the materials, skills and foreign currency required.
 
-The planner asks three different questions.
+Start with the [current records](https://modernecotech.github.io/cylinder_seal/#import-evidence) covering CBI imports through June 2026, the 2025 goods sections and partner declarations for 14 headings. The [Make in Iraq plan](LOCAL_SUPPLY.md) explains the direct links between household purchasing, public rail and factory procurement. The 2024 basket remains a fixed reference for individual bids.
+
+The planner asks four different questions.
 
 | Open this view | What changes | What to read |
 | --- | --- | --- |
+| **Make in Iraq** | Give household orders priority, place truck and tractor bids and redirect car orders after rail opens | [A national recalculation with invoice and income details](LOCAL_LEDGER.md) |
 | **Finished goods** | Choose a product, the share an Iraqi supplier delivers and its foreign costs | Annual FX left after replacing finished purchases at fixed 2024 prices and volumes |
 | **Rail and car imports** | Change the rail service, the fleet sourcing and the assumed effect on vehicle buying | Car purchases needed to cover rail FX in one year and over the whole transition |
 | **National trade** | Invite Iraqi bids across any combination of five purchasing channels | Recalculated household purchases, production, borrowing, imports, exports, service gaps and the resulting trade balance |
 
-Only the last view changes national procurement. The first two tests show what would justify a change. Their estimates never enter the Treasury, create digital dinars, or increase the trade balance a second time.
+**Make in Iraq** and **National trade** change national procurement. **Finished goods** and **Rail and car imports** are fixed-basket tests. Their estimates never enter the Treasury, create digital dinars, or increase the trade balance a second time.
 
 ## The 2024 starting point
 
@@ -121,10 +124,10 @@ The [experiment](experiments/sourcing.json) produces the starting case and the f
 
 | Ledger | Contents |
 | --- | --- |
-| `cbi_imports` | Ten CBI sections for 2023 and 2024 in USD millions |
+| `cbi_imports` | Ten CBI sections for 2023, 2024 and 2025 in USD millions |
 | `import_products` | Product families, source amounts in dollars, proposed activities and the fixed-basket comparison in millions |
 | `import_channels` | Annual paid invoices, awards, remaining imports, foreign inputs and domestic value for each of five channels |
-| `import_balance` | National trade balance in billions and separate annual and cumulative tests in millions, with rail capacity and counts of cars |
+| `import_balance` | National trade balance in billions, fleet orders and redirected car demand, plus separate annual and cumulative fixed-basket tests in millions |
 
 The test inputs live in `economy.replacement_test`. For the clothing calculation, set `products.apparel` to `{"delivered_share":0.5,"foreign_per_dollar":0.25,"fixed_fx_m":5}`. The car input is `cars_per_million`. Only `trade_net_bn` in the balance table gives the national trade balance. The combined test assumes the product bids and railway costs do not overlap. Remove any duplicate fleet or construction offer before combining them.
 

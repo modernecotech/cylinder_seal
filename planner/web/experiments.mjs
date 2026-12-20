@@ -309,6 +309,12 @@ function setupExperiments(){
         machine_avoided_bn:['Machinery FX avoided at same volume · 2050 USD bn',2],
         trade_net_bn:['Trade balance incl. oil and services · 2050 USD bn',2],
         sourcing_saved_bn:['FX avoided on local awards · 2050 USD bn',2],
+        household_bid_bn:['Household imports offered for local bids · 2050 USD bn',0],
+        household_made_bn:['Household orders made in Iraq · 2050 USD bn',0],
+        fleet_orders_m:['Fleet ordered · 2050 USD m',0],
+        fleet_made_m:['Fleet made in Iraq · 2050 USD m',0],
+        redirected_m:['Car orders redirected · 2050 USD m',0],
+        extra_iqd:['Additional delivery · monthly real IQD in 2050',0],
         sourcing_inputs_bn:['Imported inputs on local awards · 2050 USD bn',2],
         investment_bn:['Investment · 2050 USD bn',2],
         net_fx_bn:['Net FX · end 2050 USD bn',2],
@@ -375,6 +381,15 @@ function setupExperiments(){
         try{run(specification())}catch(err){message(err.message,true)}
     }
     function chooseExample(id){
+        if(id==='local'){
+            clear()
+            axes.replaceChildren()
+            setStructured(exampleChoices.local)
+            el('structured').open=false
+            el('indicator').value='real_common_iqd'
+            message('Compare 48 options on the same city railway. Vary fleet demand, car buying, household priority, later investment and raw imports. Change the values under Additional choices.')
+            return
+        }
         if(id==='horizons'){
             if(!result||el('download').disabled){message('Recalculate the starting plan first.',true);return}
             const choices=structuredClone(exampleChoices.horizons)

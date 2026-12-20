@@ -111,6 +111,10 @@ Choose an industry to identify the relevant specialist training and infrastructu
 
 The commercial solver calculates bids and competitive success, purchases capacity, commissions it after construction, and checks staff, infrastructure and dispatch. New businesses use the general commercial support and cost rules, without a bespoke supplier or learning advantage. They can show zero delivery. The new rows appear in production, trade, skills and buyer evidence. An installation whose lead time leaves no delivery year in the simulation has no within-period forward bid.
 
+## Match household choices with local production
+
+Open [Make in Iraq](https://modernecotech.github.io/cylinder_seal/#import-replacement) and choose **Compare 48 choices**. Every combination runs the same expanded city timetable. Test household priority, fleet demand, responses to road travel, later investment and raw input shares. [The annual accounts](LOCAL_LEDGER.md) give the selected comparisons and track costs through 2050. Case numbers are specific to [this experiment](experiments/local.json).
+
 ## Save, reproduce and extend
 
 Use **Save experiment** for the inputs or **Save comparison** for the inputs plus results. Loading either file in the browser recalculates it locally. A saved file includes any private evidence in its starting grid. Keep the file private when required.
@@ -119,6 +123,8 @@ From the planner directory, run the native Rust commands below. Choose fresh out
 
 ```sh
 cargo build --locked --release
+target/release/cylinder-plan explore experiments/local.json target/local-choices
+target/release/cylinder-plan explore target/local-choices/experiment.json target/local-case --case 47
 target/release/cylinder-plan explore experiments/sourcing.json target/sourcing
 target/release/cylinder-plan explore experiments/connected.json target/connected
 target/release/cylinder-plan explore experiments/creative.json target/creative

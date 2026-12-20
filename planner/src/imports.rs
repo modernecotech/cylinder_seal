@@ -47,7 +47,42 @@ pub struct Product {
     pub net_m: f64,
 }
 
+// IRAQ reported world imports, HS 2017, CIF 2024. These values set
+// relative weights for one tender inside existing machinery budgets.
+pub const FLEET: [f64; 5] = [352282146., 4096399., 93686132., 4761578., 11828641.];
+const PEOPLE_M: f64 = 46.118793;
+const CAR_USD: f64 = 3121801955.;
 const CAR_COUNT: f64 = 199805.;
+
+#[derive(Debug, Default, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Preference {
+    pub resident_first: bool,
+    pub fleet_scale: f64,
+    /// Prior urban passenger-km shifted from road per forgone import.
+    /// None explicitly leaves buying behaviour unchanged.
+    pub km_per_car: Option<f64>,
+}
+impl Preference {
+    pub fn validate(&self) -> Result<()> {
+        ensure!(
+            self.km_per_car.is_none_or(|x| x.is_finite() && x > 0.)
+                && self.fleet_scale.is_finite()
+                && self.fleet_scale >= 0.,
+            "invalid local purchasing proposal"
+        );
+        Ok(())
+    }
+    pub fn fleet_month_bn(&self, people_m: f64) -> f64 {
+        self.fleet_scale * FLEET.iter().sum::<f64>() / 1e9 * (people_m / PEOPLE_M) / 12.
+    }
+    pub fn rail_bid_bn(&self, people_m: f64, shifted_km: f64) -> f64 {
+        self.km_per_car.map_or(0., |km| {
+            (shifted_km / km).min(CAR_COUNT * people_m / PEOPLE_M) * (CAR_USD / CAR_COUNT) / 1e9
+        })
+    }
+}
+
 const CAR_LINE: &str = "cars";
 impl Test {
     pub fn validate(&self) -> Result<()> {
@@ -94,6 +129,7 @@ pub struct Section {
     pub description: &'static str,
     pub cif_2023_m: u32,
     pub cif_2024_m: u32,
+    pub cif_2025_m: u32,
 }
 pub fn cbi() -> Vec<Section> {
     // CBI Statistics and Research, imports by SITC 2021–25, table 2.
@@ -116,6 +152,8 @@ pub fn cbi() -> Vec<Section> {
         description,
         cif_2023_m,
         cif_2024_m,
+        // Annual Economic Report 2025, table 27 (rounded USD millions).
+        cif_2025_m: [4546, 1094, 1515, 8250, 5388, 5640, 9597, 32409, 13300, 2441][i],
     })
     .collect()
 }
@@ -139,6 +177,19 @@ pub struct Channel {
 pub struct Balance {
     pub year: u32,
     pub trade_net_bn: f64,
+    pub car_orders_redirected: f64,
+    pub redirected_m: f64,
+    pub fleet_order_m: f64,
+    pub fleet_local_m: f64,
+    pub fleet_domestic_iqd_bn: f64,
+    pub fleet_finished_fx_m: f64,
+    pub fleet_raw_fx_m: f64,
+    pub fleet_advanced_fx_m: f64,
+    pub trucks_m: f64,
+    pub tractors_m: f64,
+    pub special_m: f64,
+    pub implements_m: f64,
+    pub harvesting_m: f64,
     pub import_invoice_m: f64,
     pub input_fx_m: f64,
     pub avoided_fx_m: f64,
@@ -285,7 +336,38 @@ pub fn report(b: &Ledger, e: &Economy) -> Result<Report> {
             cumulative_net_m.is_finite(),
             "non-finite import sensitivity {year}"
         );
+        let fleet_order_m = y.fleet_orders_bn * 1e3;
+        let fleet_local_m = y.fleet_delivered_bn * 1e3;
+        let [trucks_m, tractors_m, special_m, implements_m, harvesting_m] =
+            FLEET.map(|weight| fleet_local_m * weight / FLEET.iter().sum::<f64>());
+        let fleet_raw_fx_m = fleet_local_m * e.tool_raw_share;
+        let fleet_advanced_fx_m = fleet_local_m * e.tool_advanced_share;
+        let fleet_finished_fx_m = (fleet_order_m - fleet_local_m).max(0.);
+        ensure!(
+            fleet_local_m <= fleet_order_m + 1e-6
+                && fleet_order_m <= y.source_machines_orders_bn * 1e3 + 1e-6
+                && fleet_local_m <= y.source_machines_bn * 1e3 + 1e-6
+                && fleet_finished_fx_m
+                    <= (y.source_machines_orders_bn - y.source_machines_bn) * 1e3 + 1e-6
+                && y.car_redirect_bn >= 0.,
+            "unmatched transport award {year}"
+        );
         balance.push(Balance {
+            car_orders_redirected: y.car_redirect_bn * 1e3 / unit,
+            redirected_m: y.car_redirect_bn * 1e3,
+            fleet_order_m,
+            fleet_local_m,
+            fleet_finished_fx_m,
+            fleet_raw_fx_m,
+            fleet_advanced_fx_m,
+            fleet_domestic_iqd_bn: (fleet_local_m - fleet_raw_fx_m - fleet_advanced_fx_m)
+                * e.iqd_per_usd
+                / 1000.,
+            trucks_m,
+            tractors_m,
+            special_m,
+            implements_m,
+            harvesting_m,
             year,
             trade_net_bn: y.oil_bn + y.exports_bn - y.imports_bn,
             import_invoice_m,

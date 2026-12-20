@@ -3837,3 +3837,107 @@ fn diaspora_industries_face_the_same_national_accounts_and_learn_after_launch() 
     g.economy.portfolio.offers[0].annual_cost_gain = 1.;
     assert!(Country::open(Path::new("iraq"), g).is_err());
 }
+
+#[test]
+fn imported_goods_and_partner_reports_are_separate() {
+    use crate::imports::*;
+    let evidence: serde_json::Value =
+        serde_json::from_str(include_str!("supply_evidence.json")).unwrap();
+    let goods = evidence["goods"].as_array().unwrap();
+    assert_eq!(goods.len(), 14);
+    for (hs, usd) in ["8704", "8701", "8705", "8432", "8433"].iter().zip(FLEET) {
+        let line = goods.iter().find(|v| v["hs"] == *hs).unwrap();
+        assert_eq!(line["iraq"].as_f64().unwrap(), usd);
+        assert_ne!(line["exports24"], line["iraq"]);
+    }
+    assert_eq!(cbi().iter().map(|s| s.cif_2025_m).sum::<u32>(), 84180);
+    assert_eq!(
+        evidence["cbi"][1]["fob"].as_f64().unwrap()
+            + evidence["cbi"][1]["services"].as_f64().unwrap(),
+        98439.
+    );
+    assert_eq!(goods[0]["units"], 199805);
+    assert_eq!(goods[0]["iraq"], 3121801955u64);
+}
+
+#[test]
+fn one_shop_cannot_satisfy_both_queues_with_the_same_capacity() {
+    let order = crate::industry::Bids {
+        machines: 8.,
+        household: 6.,
+        service: 3.,
+        ..Default::default()
+    };
+    let (first, vehicles) = order.prioritise(20., 4., 0.5, true, 5.);
+    assert_eq!(
+        (first.household, first.machines, vehicles, first.total()),
+        (6., 2., 2., 8.)
+    );
+    let (alternative, vehicles) = order.prioritise(8., 20., 0.5, false, 5.);
+    assert_eq!(vehicles, 5.);
+    assert!(alternative.household < 6. && alternative.total() <= 8.);
+    let (off, vehicles) = order.prioritise(0., 20., 0.5, true, 5.);
+    assert_eq!((off.total(), vehicles), (0., 0.));
+    for bad in [-1., f64::NAN, f64::INFINITY] {
+        let mut p = crate::imports::Preference {
+            fleet_scale: bad,
+            ..Default::default()
+        };
+        assert!(p.validate().is_err());
+        p.fleet_scale = 1.;
+        p.km_per_car = Some(bad);
+        assert!(p.validate().is_err());
+    }
+}
+#[test]
+fn national_fleet_orders_are_paid_within_machinery_and_rail_requires_prior_service() {
+    let study: crate::explore::Experiment =
+        serde_json::from_str(include_str!("../experiments/local.json")).unwrap();
+    let (id, g, _) = study.select(47).unwrap();
+    let c = Country::open(Path::new("iraq"), g).unwrap();
+    let (score, b) = c.replay(id).unwrap();
+    assert_eq!(score, c.evaluate(id));
+    let e = &c.grid.economy;
+    assert!(e.make_local.resident_first);
+    let r = crate::imports::report(&b, e).unwrap();
+    let n = crate::networks::report(&b, &c).unwrap();
+    assert_eq!(n.years.last().unwrap().cities, 139);
+    assert!(r.balance[0].fleet_order_m > 0. && r.balance[0].fleet_local_m == 0.);
+    assert!(r.balance[23].fleet_local_m > 0. && r.balance[23].car_orders_redirected > 0.);
+    let mut prior = 0.;
+    for (i, a) in r.balance.iter().enumerate() {
+        let same = |x: f64, y: f64| (x - y).abs() < 1e-5;
+        assert!(same(
+            a.fleet_order_m,
+            a.fleet_finished_fx_m
+                + a.fleet_raw_fx_m
+                + a.fleet_advanced_fx_m
+                + a.fleet_domestic_iqd_bn * 1000. / e.iqd_per_usd
+        ));
+        assert!(same(
+            a.fleet_local_m,
+            a.trucks_m + a.tractors_m + a.special_m + a.implements_m + a.harvesting_m
+        ));
+        assert!(same(
+            a.fleet_local_m,
+            a.fleet_local_m.min(r.channels[i * 5 + 1].local_awards_m)
+        ));
+        assert!(a.car_orders_redirected <= prior / 150000. + 1e-6);
+        prior = n.years[i].urban_m_km * 1e6 * e.networks.travel.load * e.networks.travel.road_share;
+        assert!(same(
+            a.trade_net_bn,
+            b.years[i].oil_bn + b.years[i].exports_bn - b.years[i].imports_bn
+        ));
+    }
+    let mut off = c.grid.clone();
+    off.economy.networks.travel.load = 0.;
+    off.economy.local_bids.machines = false;
+    let rejected = Country::open(Path::new("iraq"), off).unwrap();
+    let (_, b) = rejected.replay(id).unwrap();
+    assert!(
+        b.years
+            .iter()
+            .all(|y| y.car_redirect_bn == 0. && y.fleet_delivered_bn == 0.)
+    );
+    crate::imports::report(&b, &rejected.grid.economy).unwrap();
+}

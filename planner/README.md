@@ -16,7 +16,7 @@ The shared Rust engine is the calculation reference for new planner results. The
 
 [Explore the national scorecard](https://modernecotech.github.io/cylinder_seal/#national-growth) to compare the selected year with 2027. Read the real purchasing power of the basic order separately from the variable cash dividend. [Change the sharing rule](https://modernecotech.github.io/cylinder_seal/#resident-gains) or [pair public services with another country](https://modernecotech.github.io/cylinder_seal/#international). The [measurement guide](PROGRESS.md) gives all indicators, the distribution and cooperation rules, counterexamples and reproduction commands. Physical access and lived experience need additional evidence.
 
-[Explore Iraqi sourcing and rail](https://modernecotech.github.io/cylinder_seal/#import-replacement). Compare 45 product families, test the foreign costs of replacing finished imports, and rerun national procurement across five channels. The [import guide](IMPORTS.md) separates the observed goods basket from the full trade settlement.
+[Run Make in Iraq](https://modernecotech.github.io/cylinder_seal/#import-replacement). Connect household priority, rail use, trucks, tractors and implements to paid domestic orders and the national FX account. The [local supply plan](LOCAL_SUPPLY.md) explains the 2025 import bill, provisional first half of 2026 and [48 policy alternatives](LOCAL_LEDGER.md). The [fixed-basket tests](IMPORTS.md) cover 45 product families separately.
 
 ## Design a national plan
 

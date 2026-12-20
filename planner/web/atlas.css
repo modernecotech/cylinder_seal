@@ -337,3 +337,25 @@ select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important
  .voyage-pair .money,#venture-bid .money{flex-wrap:wrap;gap:4px}
  .voyage-pair strong,#venture-bid strong{white-space:normal;overflow-wrap:anywhere}
 }
+
+/* Trace a single funded invoice through domestic work and imported inputs. */
+.supply-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.supply-intro>*{min-width:0}
+.supply-intro h3{font-size:clamp(22px,2.8vw,35px);line-height:1.12;letter-spacing:-.02em;font-family:Georgia,serif;font-weight:400}
+.supply-snapshot{padding:0 18px 18px;background:#e4f2ee;border-radius:14px}
+.supply-snapshot h3{font-size:22px}
+#local-stack{border-radius:6px;background:#ece8df;height:30px;display:flex;overflow:hidden}
+#local-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;margin-top:16px}
+#local-keys>div{padding-left:10px;font-size:15px}
+#local-settings{margin-top:17px}
+#import-local .account-pair>*{min-width:0}
+#import-replacement .scenario-tabs button{white-space:normal;overflow-wrap:anywhere}
+#local-period,#local-products,#local-pick{margin:10px 0 15px}
+#local-shipments strong,.supply-snapshot strong{overflow-wrap:anywhere}
+@media(max-width:760px){.supply-intro{display:block}.supply-snapshot{padding-top:1px;margin-top:14px}#local-keys{grid-template-columns:1fr 1fr}#import-evidence .account-pair,#import-local .account-pair{display:block}}
+#local-gaps button,#local-products button{font-size:14px;padding:8px 11px}
+#local-gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))}
+#import-local h3,#import-evidence h3{margin:20px 0 10px}
+#import-local .supply-snapshot h3{margin-top:15px}
+#import-local .supply-intro{margin-top:15px}
+#import-local .supply-intro .overline+h3{margin-top:5px}

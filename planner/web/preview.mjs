@@ -19,9 +19,10 @@ const networks=await readFile(new URL("networks.mjs",import.meta.url),"utf8")
 const imports=await readFile(new URL('imports.mjs',import.meta.url),'utf8')
 const progress=await readFile(new URL('progress.mjs',import.meta.url),'utf8')
 const examples={}
-for(const key of ['rail_delivery','networks','sourcing','connected','everyday','visitors','horizons','creative','sharing','partners']){
+for(const key of ['rail_delivery','networks','local','sourcing','connected','everyday','visitors','horizons','creative','sharing','partners']){
     const spec=JSON.parse(await readFile(new URL('../experiments/'+key+'.json',import.meta.url)))
     examples[key]=spec.axes
 }
-const prepared=page.replace('/* NETWORKS */',()=>networks).replace('/* IMPORTS */',()=>imports).replace('/* PROGRESS */',()=>progress).replace('/* EXAMPLES */',()=>JSON.stringify(examples)).replace("/* EXPERIMENTS */",()=>experiments).replace("/* WORKER */",()=>JSON.stringify(worker)).replace('/* SOLVER */',()=>source.toString()).replace('/* CATALOGUE */',()=>JSON.stringify(embedded))
+const trade=await readFile(new URL('../src/supply_evidence.json',import.meta.url),'utf8')
+const prepared=page.replace('/* SOURCES */',()=>trade).replace('/* NETWORKS */',()=>networks).replace('/* IMPORTS */',()=>imports).replace('/* PROGRESS */',()=>progress).replace('/* EXAMPLES */',()=>JSON.stringify(examples)).replace("/* EXPERIMENTS */",()=>experiments).replace("/* WORKER */",()=>JSON.stringify(worker)).replace('/* SOLVER */',()=>source.toString()).replace('/* CATALOGUE */',()=>JSON.stringify(embedded))
 await writeFile(new URL('../native-preview.html',base),prepared)

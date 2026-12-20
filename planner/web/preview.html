@@ -635,14 +635,86 @@ h1{max-width:920px;margin:9px 0}
 </div>
 <div data-page="import-replacement" hidden class="progress-body solo">
 <div id="import-replacement" class="policy-box">
-    <div class="overline">Trade and domestic production</div>
-    <h2>What could Iraq make or replace?</h2>
+
     <div class="scenario-tabs" id="import-tabs">
-      <button id="view-products" aria-pressed="true">Finished goods</button>
+      <button id="view-local" aria-pressed="true">Make in Iraq</button>
+      <button id="view-evidence" aria-pressed="false">Current imports</button>
+      <button id="view-products" aria-pressed="false">Finished goods</button>
       <button id="view-cars" aria-pressed="false">Rail and car imports</button>
       <button id="view-invoices" aria-pressed="false">National trade</button>
     </div>
-    <div id="import-products">
+    <div id="import-local">
+      <div class="supply-intro">
+        <div>
+          <div class="overline">Make in Iraq · 2027–2050</div>
+          <h3>What can a dinar buy closer to home?</h3>
+          <p>A family can choose Iraqi goods or a train journey. A grower can order a tractor and local repairs. See what Iraq would still have to buy abroad.</p>
+          <div class="bar"><button id="local-launch">Run Make in Iraq</button><button id="local-compare" class="quiet">Compare 48 choices</button></div>
+          <small>From Reset, this runs case 47. It gives residents first call on general tooling, tests four times the fleet demand per person and a faster timetable across the 139-city proposal. Later investment rises to 56%. All are assumptions.</small>
+        </div>
+        <div class="supply-snapshot"><h3 id="local-label"></h3><div id="local-person"></div><small>Monthly average per resident in 2024 IQD. The common share covers the basic order and dividend. A separate request earns new digital IQD only for additional local delivery.</small></div>
+      </div>
+      <p id="local-change" class="summary-line" role="status" hidden></p>
+      <details id="local-settings"><summary>Change how households, railways and factories place orders</summary>
+        <div class="bar">
+          <label class="check"><input type="checkbox" id="local-home">Household priority and additional local requests</label>
+          <label class="check"><input type="checkbox" id="local-cities">Plan urban lines across 139 cities</label>
+          <label>Fleet order relative to 2024 per person<input id="local-scale" type="number" min="0" step="any" required></label>
+        </div>
+        <div class="bar">
+          <label>Urban rail occupancy · %<input id="local-load" type="number" min="0" max="100" step="any" required></label>
+          <label>Riders switching from road · %<input id="local-road" type="number" min="0" max="100" step="any" required></label>
+          <label>Road passenger-km per car purchase forgone · blank for no shift<input id="local-km" type="number" min="1" step="any"></label>
+        </div>
+        <div class="bar">
+          <label>Raw imports per $100 of Iraqi awards<input id="local-raw" type="number" min="0" max="100" step="any" required></label>
+          <label>Complex imports per $100 of Iraqi awards<input id="local-complex" type="number" min="0" max="100" step="any" required></label>
+          <button id="local-run">Recalculate Iraq</button>
+        </div>
+        <small>Raw materials and complex parts apply to all five bids. These shares require supplier quotations. Prepaid imports and essential orders keep their place. A local bid that fails can still require a finished import. The existing national tender switches apply. Set fleet demand to zero to leave these orders in the general machinery pool.</small>
+      </details>
+      <h3 id="local-flow-title"></h3>
+      <div class="scenario-tabs" id="local-pick"><button value="0">Households</button><button value="1">Machines</button><button value="2">Service equipment</button><button value="3">Factories</button><button value="4">Businesses</button></div>
+      <div id="local-stack" aria-hidden="true"></div><div id="local-keys"></div>
+      <p id="local-reading"></p>
+      <div class="account-pair">
+        <div><h3>Rail instead of a car</h3><div id="local-rail"></div>
+          <small>Only last year’s urban service can shift this year’s buying. An order moved to a local queue can still fall back to imports. Track, operations and fleet imports stay in the accounts.</small>
+          <p><a href="#city-networks">See the OpenSourceRail city map →</a></p>
+        </div>
+        <div><h3>Trucks, tractors and implements</h3><div id="local-fleet"></div>
+          <small>These contracts use existing machinery budgets and shared plant. Imported materials and specialist parts still use FX. Iraqi value is an invoice component, with no new currency issued on equipment.</small>
+        </div>
+      </div>
+      <div class="wrap"><table><thead><tr><th>Fleet line</th><th>Order $m</th><th>Local award $m</th><th>Still imported $m</th><th>Local units¹</th></tr></thead><tbody id="local-lines"></tbody></table></div>
+      <small>¹ Equivalent units at Iraqi 2024 customs prices. Tractor totals include road tractors. A dash means there is no reliable unit conversion. The five lines share one pool in proportion to the reported value. Dedicated production lines, supplier bids and tests still need verification.</small>
+      <h3>What still has to come from abroad?</h3>
+      <p id="local-residual"></p>
+      <div id="local-remaining"></div>
+      <p class="tab-note">Select a gap on the named supplier lines to see the order, tooling and next investment decision. Some inputs require foreign expertise or raw materials. Other gaps might close through new Iraqi capacity.</p>
+      <div id="local-gaps" class="scenario-tabs"></div>
+      <p id="local-action" class="summary-line"></p>
+      <h3>How did the whole country fare?</h3>
+      <div id="local-country"></div>
+      <p>Check what arrives as well as what it costs. National imports include purchases outside these tenders. Delivery and accessible local services require separate verification.</p>
+      <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/LOCAL_SUPPLY.md">Follow the annual orders and assumptions ↗</a>
+    </div>
+    <div id="import-evidence" hidden>
+      <h3>Iraq’s import bill</h3>
+      <p>The central bank moves freight and insurance into services. Add goods at the exporter’s border (FOB) to services. The delivered goods figure (CIF) already contains both costs.</p>
+      <div class="scenario-tabs" id="local-period"><button value="0">2024</button><button value="1">2025</button><button value="2">Jan–Jun 2026</button></div>
+      <div class="account-pair"><div id="local-observed"></div><div id="local-use"></div></div>
+      <small id="local-basis"></small> <a href="https://cbi.iq/page/145">CBI annual and quarterly accounts ↗</a>
+      <h3>What did Iraq buy in 2025?</h3>
+      <div id="local-sections"></div>
+      <small>USD millions including freight and insurance. <a href="https://cbi.iq/static/uploads/up/file-179628879146243.pdf#page=52">CBI table 27 ↗</a></small>
+      <h3>Follow a shipment from each side</h3>
+      <p>Iraq reported some detailed imports to the UN. Exporters also declare what they send to Iraq. Their coverage, trade routes and valuations differ. Compare the records separately.</p>
+      <div id="local-products" class="scenario-tabs"></div>
+      <div class="account-pair"><div id="local-shipments"></div><div><h3 id="local-product"></h3><p id="local-route"></p><p id="local-partner"></p></div></div>
+      <small>All available reporters for these headings in the December 2026 extract. Exports can include re-exports. No partner value increases the national balance or a fleet order. <a href="https://comtradeplus.un.org/">UN Comtrade ↗</a></small>
+    </div>
+    <div id="import-products" hidden>
       <p id="import-observed"></p>
       <div id="import-bands" aria-hidden="true"></div><div id="import-legend"></div>
       <details><summary>Central Bank of Iraq · All ten merchandise categories</summary>
@@ -801,7 +873,7 @@ h1{max-width:920px;margin:9px 0}
 <div class="overline">Design a national plan</div>
 <h2>What would you change in Iraq?</h2>
 <p>Combine choices about homes, food, learning, culture, tourism, energy, business, technology and trade. Each combination runs the whole country from 2027 to 2050.</p>
-<div class="bar"><small>Start with a question</small><button id="horizons-example" class="secondary">Tourism and new industries · 64 choices</button><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
+<div class="bar"><small>Start with a question</small><button id="horizons-example" class="secondary">Tourism and new industries · 64 choices</button><button id="rail_delivery-example" class="secondary">Rail service and investment · 80 choices</button><button id="networks-example" class="secondary">Cities, computing and recovery</button><button id="local-example" class="secondary">Make in Iraq · 48 choices</button><button id="sourcing-example" class="secondary">Iraqi supply and imports</button><button id="sharing-example" class="secondary">Sharing the surplus</button><button id="partners-example" class="secondary">International cooperation</button><button id="connected-example" class="secondary">Food, education & national investment</button><button id="everyday-example" class="secondary">Homes, culture & travel</button><button id="visitors-example" class="secondary">Tourism demand & investment</button><button id="creative-example" class="secondary">Build a creative industry</button></div>
 <div id="axes"></div>
 <details id="structured"><summary>Additional choices in JSON</summary>
 <p>Combine the controls above with more inputs, including alternative portfolios. Give each input once. Leave unused controls blank. Each list holds the alternatives for one field in the starting plan.</p>
@@ -869,7 +941,7 @@ const formats=Array.from({length:5},(_,d)=>new Intl.NumberFormat('en-US',{maximu
 const fmt=(n,d=0)=>formats[Math.min(d,4)].format(n).replace(/^-0(?:\.0+)?$/,'0')
 // Keep quantities and headcounts integral in the reader, with full precision in saved accounts.
 const millionsOfPeople=/^(?:people|residents|population|\w+_fte|visitor_trips|youth|youth_enrolled|adults|adults_25_plus|health|health_reach|completed|completions|returning|trips|facility_trips|shifted)_m$/
-const wholeField=/(?:^|_)(?:people|residents|population|population_residual|births_proxy|children|older|working_age|workers|fte|jobs|specialists|trainees|mentors|enrolled|students|completions|qualified|graduates|applicants|users|households|trips|bookings|rooms|guests|room_starts|meal[s]?|transfer_legs|guest_nights|room_nights|activity_places|units|orders_count|loads|hubs|stations|seats|lines|homes|housing_gap|room|visits|travellers|visitors|denied|awaiting_funds|awaiting_seat|awaiting_mentor|qualified_next_year|specialists_used|trained|residents_served|eligibles|processes|repairs|clients|floors|kits|deliveries|places|staff|instructors)$/
+const wholeField=/(?:^|_)(?:people|residents|population|population_residual|births_proxy|children|older|working_age|workers|fte|jobs|specialists|trainees|mentors|enrolled|students|completions|qualified|graduates|applicants|users|households|trips|bookings|rooms|guests|room_starts|meal[s]?|transfer_legs|guest_nights|room_nights|activity_places|units|orders_count|car_orders_redirected|loads|hubs|stations|seats|lines|homes|housing_gap|room|visits|travellers|visitors|denied|awaiting_funds|awaiting_seat|awaiting_mentor|qualified_next_year|specialists_used|trained|residents_served|eligibles|processes|repairs|clients|floors|kits|deliveries|places|staff|instructors)$/
 const ledgerHeading=field=>(millionsOfPeople.test(field)?field.slice(0,-2):field).replaceAll('_',' ')
 const ledgerCell=(field,v)=>millionsOfPeople.test(field)?fmt(v*1e6):fmt(v,wholeField.test(field)||/(?:_iqd|_usd)$/.test(field)?0:/hdi|share|ratio|fraction/.test(field)?4:2)
 const stat=(label,value,unit)=>'<div><span>'+label+'</span><b>'+value+'</b><span>'+unit+'</span></div>'
@@ -1477,7 +1549,8 @@ for(const id of ['settings','grid','industrial-options'])el(id).addEventListener
 const exampleChoices=/* EXAMPLES */
 /* EXPERIMENTS */
 /* NETWORKS */
-/* IMPORTS */
+const observedTrade=/* SOURCES */
+ /* IMPORTS */
 /* PROGRESS */
 /* NAVIGATION */
 /* JOURNEYS */

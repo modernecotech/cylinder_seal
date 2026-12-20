@@ -93,6 +93,7 @@ pub struct Economy {
     pub supplier_elasticity: f64,
     pub networks: crate::networks::Plan,
     pub replacement_test: crate::imports::Test,
+    pub make_local: crate::imports::Preference,
     pub local_bids: crate::industry::LocalBids,
     pub tool_raw_share: f64,
     pub tool_advanced_share: f64,
@@ -259,6 +260,7 @@ impl Default for Economy {
             supplier_elasticity: 0.12,
             networks: Default::default(),
             replacement_test: Default::default(),
+            make_local: Default::default(),
             local_bids: Default::default(),
             tool_raw_share: 0.12,
             tool_advanced_share: 0.05,
@@ -358,6 +360,7 @@ impl Economy {
     pub fn validate(&self) -> Result<()> {
         self.networks.validate()?;
         self.replacement_test.validate()?;
+        self.make_local.validate()?;
         ensure!(
             (0.0..1.0).contains(&self.population_spread),
             "population spread must keep the lower path positive"

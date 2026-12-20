@@ -185,6 +185,33 @@ impl Bids {
     pub fn total(self) -> f64 {
         self.machines + self.factory + self.household + self.service + self.business
     }
+    /// Reserve only actual requests against one shared shop floor. The
+    /// residual competition cannot use the same machine or order twice.
+    pub fn prioritise(
+        mut self,
+        qualified: f64,
+        idle: f64,
+        local: f64,
+        households: bool,
+        fleet: f64,
+    ) -> (Self, f64) {
+        if !households && fleet == 0. {
+            return (self.clear(qualified, idle, local), 0.);
+        }
+        let available = qualified.max(0.).min(idle.max(0.) / local);
+        let first = if households {
+            self.household.min(available)
+        } else {
+            0.
+        };
+        let vehicles = fleet.min(self.machines).min((available - first).max(0.));
+        self.household -= first;
+        self.machines = (self.machines - fleet).max(0.);
+        let mut made = self.clear((available - first - vehicles).max(0.), idle, local);
+        made.household += first;
+        made.machines += vehicles;
+        (made, vehicles)
+    }
     pub fn clear(self, qualified: f64, idle: f64, local: f64) -> Self {
         let available = qualified.max(0.).min(idle.max(0.) / local);
         let goods = self.machines + self.factory + self.household + self.service;

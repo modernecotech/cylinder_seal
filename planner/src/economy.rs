@@ -116,6 +116,7 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
     }
     crate::participation::signal(d, &mut capital, open.pop, 0., 0.);
     let mut unused = e.industry.line_bn * e.equipment_financed;
+    let mut shifted_km = 0.;
     let mut supplier_tools: f64 = 0.;
     let mut supplier_experience: f64 = 0.;
     let mut trial: f64 = 0.;
@@ -222,6 +223,8 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             .resident_dividend_share
             .unwrap_or(if mature { mature_share } else { 0.14 });
         let residents = pop.total / 1e6;
+        let rail_bid = e.make_local.rail_bid_bn(residents, shifted_km);
+        let fleet_bid = e.make_local.fleet_month_bn(residents);
         let adults = pop.age_25_plus / 1e6;
         let retention =
             ((pop.age_25_plus - pop.age_20_24 / 5.) / previous.age_25_plus).clamp(0., 1.);
@@ -1063,6 +1066,12 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             let ordinary_need = (regular * imported_need - replacement - project.repair / 1000.)
                 .max(equipment.foreign_bn.min(desired_wallet / 12.) * 12.)
                 + chosen;
+            // A different order within the same wallet. Never divert a
+            // selected import, an equipment contract or a protected order.
+            let shifted =
+                rail_bid.min((ordinary_need - chosen - equipment.foreign_bn * 12.).max(0.));
+            y.car_redirect_bn += shifted / 12.;
+            let ordinary_need = ordinary_need - shifted;
             let local_demand = (desired_wallet - ordinary_need).max(0.);
             let booked_plant = (remaining_plant - domestic_basic / 12.).max(0.);
             let launch = requested * local_share;
@@ -1386,11 +1395,16 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 household: (bids.household - specific.reserved.household).max(0.),
                 ..bids
             };
-            let mut made = e.local_bids.invite(generic).clear(
+            let fleet_order = fleet_bid.min(generic.machines);
+            let (mut made, fleet_made) = e.local_bids.invite(generic).prioritise(
                 qualified_tools,
                 (spare - reserved * domestic_share).max(0.),
                 domestic_share,
+                e.make_local.resident_first,
+                fleet_order,
             );
+            y.fleet_orders_bn += fleet_order;
+            y.fleet_delivered_bn += fleet_made;
             made.household += specific.made.household;
             made.machines += specific.made.machines;
             let qualified_tools = qualified_tools + reserved;
@@ -1467,7 +1481,15 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
             // The common order was settled first. Optional new issue can
             // buy only the remaining goods, with their inputs paid once.
             let idle = (spare - saved - added * (1. - kit)).max(0.);
-            let family_orders = demand_history.requested(e, residents, local_demand * price);
+            // In the local option households also request Iraqi alternatives
+            // to their ordinary import lines. This is a separate order,
+            // settled solely on additional production after wallet deliveries.
+            let additional_base = if e.make_local.resident_first {
+                local_demand + (ordinary_need - chosen - equipment.foreign_bn * 12.).max(0.)
+            } else {
+                local_demand
+            };
+            let family_orders = demand_history.requested(e, residents, additional_base * price);
             let optional = if e.replicate_study {
                 orders.study_additional(
                     supply,
@@ -1477,8 +1499,16 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                     fraction,
                 )
             } else {
-                let used =
-                    std::array::from_fn(|j| wallet_lines[j] * delivered + replacements[j] * 12.);
+                let used = std::array::from_fn(|j| {
+                    // Reserve the finished consumer lines already taken
+                    // by the local tender before requesting extras.
+                    let tender = if e.make_local.resident_first {
+                        made.household * orders.wants[j] * 12.
+                    } else {
+                        0.
+                    };
+                    wallet_lines[j] * delivered + replacements[j] * 12. + tender
+                });
                 let reserved = domestic_basic * (1. - fraction);
                 orders.additional(used, (idle * 12. - reserved).max(0.), family_orders / price)
             };
@@ -2317,6 +2347,17 @@ pub fn settle<const DETAIL: bool>(country: &Country, id: u32, ledger: &mut Ledge
                 ledger.months.push(row);
             }
             prior_supplier_sales = saved;
+        }
+        if e.make_local.km_per_car.is_some() {
+            shifted_km = e
+                .transit
+                .iter()
+                .filter(|a| a.network == crate::services::Network::UrbanRail)
+                .filter_map(|a| d.services.index(&format!("transit_{}", a.id)))
+                .map(|j| d.services.quantity(j, &offer, &contracts))
+                .sum::<f64>()
+                * e.networks.travel.load
+                * e.networks.travel.road_share;
         }
         q.made_fraction = [
             fill(y.source_factory_bn, q.inputs - q.service_inputs),

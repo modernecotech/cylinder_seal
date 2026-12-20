@@ -6,12 +6,220 @@ function importReader(){
     const channels=['household','machines','service','factory','business']
     let previous,comparison
     function tab(key){
-        for(const id of ['products','cars','invoices']){
+        for(const id of ['local','evidence','products','cars','invoices']){
             el('view-'+id).setAttribute('aria-pressed',String(id===key))
             el('import-'+id).hidden=id!==key
         }
     }
-    for(const id of ['products','cars','invoices'])el('view-'+id).onclick=()=>tab(id)
+    for(const id of ['local','evidence','products','cars','invoices'])el('view-'+id).onclick=()=>tab(id)
+    // Observations are references only. Replays read paid national orders.
+    const lines={
+        8703:['Cars','Frequent urban and intercity rail, integrated tickets and accessible stations give households a travel alternative.'],
+        8704:['Trucks','Start with local refrigerated boxes, tippers and distribution bodies. Develop frames, axles and electric drive integration.'],
+        8701:['Tractors','Separate farm tractors from road hauliers. Make implements, cabs and hitch systems, then qualify gearboxes and power units.'],
+        8705:['Special vehicles','Fit service bodies, municipal recovery equipment and workshop cranes to shared chassis. Test each application.'],
+        8432:['Field implements','Develop local seed drills, cultivators and field preparation tools with replaceable wear parts.'],
+        8433:['Harvesting','Repair harvesters and build crop-specific headers and graders. Retain precision controls where needed.'],
+        8716:['Trailers','Fabricate flatbeds, tank frames and refrigerated trailers near logistics hubs. Verify brakes and axle ratings.'],
+        8708:['Vehicle parts','Supply wiring looms, filters, seals and remanufactured components. Track warranties before taking on safety-critical systems.'],
+        8429:['Earthmovers','Make buckets and structural parts, rebuild hydraulic systems and share workshops with road and rail contractors.'],
+        8415:['Air conditioning','Build coils, cabinets and drives. Test hot-weather performance and retain imported compressors until replacements qualify.'],
+        8502:['Generators','Compare Iraqi generation, storage and reliable distribution with stand-alone units. Maintain essential backup.'],
+        1006:['Rice','Improve milling, storage and packing. Compare domestic water needs with imported grain before expanding cultivation.'],
+        3004:['Medicines','Protect continuity of proven treatments. Qualify local finished products and packaging independently, retaining specialist inputs.'],
+        9403:['Furniture','Make modular fittings for schools, apartments, hotels and workshops. Buy timber or specialised fittings where needed.']
+    }
+    const origins={156:'China',251:'France',276:'Germany',392:'Japan',410:'South Korea',414:'Kuwait',616:'Poland',699:'India',752:'Sweden',764:'Thailand',792:'Türkiye',826:'United Kingdom'}
+    const {cbi:periods,goods}=observedTrade
+    const fleetKeys=['trucks_m','tractors_m','special_m','implements_m','harvesting_m']
+    const fleet=goods.filter(g=>['8704','8701','8705','8432','8433'].includes(g.hs)).sort((a,b)=>['8704','8701','8705','8432','8433'].indexOf(a.hs)-['8704','8701','8705','8432','8433'].indexOf(b.hs))
+    const dollars=x=>'$'+fmt(x)+'m'
+    function mark(id,key){
+        for(const b of el(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===String(key)))
+    }
+    function observe(i){
+        mark('local-period',i)
+        const rows=i===2?periods.slice(2):[periods[i]]
+        const m=k=>sum(rows,k)
+        el('local-observed').innerHTML=moneyRow('Goods delivered · CIF',dollars(m('cif')))+
+            moneyRow('Less freight and insurance',dollars(m('cif')-m('fob')))+
+            moneyRow('Goods · FOB',dollars(m('fob')))+moneyRow('Services paid abroad',dollars(m('services')))+
+            moneyRow('Combined imports',dollars(m('fob')+m('services')))
+        el('local-use').innerHTML=moneyRow('Private consumption goods · FOB',dollars(m('privateConsumer')))+
+            moneyRow('Private capital goods · FOB',dollars(m('privateCapital')))+
+            moneyRow('Government goods · FOB',dollars(m('government')))+
+            moneyRow('Travel within service payments',dollars(m('travel')))
+        put('local-basis',(i===2?'Preliminary first half only. No annual projection. ':'Full calendar year. ')+'Nominal USD millions. Components round independently. Consumption in this table refers to the private sector.')
+    }
+    function shipment(hs){
+        const p=goods.find(g=>g.hs===hs)
+        mark('local-products',hs)
+        const money=n=>'$'+fmt(n)
+        put('local-product','HS '+hs+' · '+lines[hs][0])
+        put('local-route',lines[hs][1])
+        el('local-shipments').innerHTML=moneyRow('Iraq · 2024 CIF',money(p.iraq))+
+            (p.units?moneyRow('Reported units',fmt(p.units)):'')+
+            moneyRow('2024 FOB · '+p.n24+' exporters',money(p.exports24))+
+            moneyRow('2025 FOB · '+p.n25+' exporters',money(p.exports25))+
+            moneyRow('Same '+p.common+' reporters · 2024',money(p.same24))+
+            moneyRow('Same reporters · 2025',money(p.same25))
+        put('local-partner','Largest 2025 declarations · '+p.leaders.map(([id,v])=>(origins[id]||'Reporter '+id)+' '+money(v)).join(' and ')+'.')
+    }
+    for(const b of el('local-period').querySelectorAll('button'))b.onclick=()=>observe(+b.value)
+    for(const p of goods){
+        const b=document.createElement('button')
+        b.textContent=lines[p.hs][0]
+        b.value=p.hs
+        b.onclick=()=>shipment(p.hs)
+        el('local-products').append(b)
+    }
+    observe(2)
+    shipment('8704')
+    let selected=0,base,focusLine
+    const nextStep={
+        'Advanced processor fabrication':'Import leading chips where needed. Test board assembly, diagnostics and thermal management before a fabrication proposal.',
+        'Panel assembly and inverters':'Seek joint bids for frames, glass, mounting and inverter servicing. Test output in dust and heat before placing orders.',
+        'Precision machine tools':'Start with fixtures, calibration and rebuilds. Invite binding orders from the vehicle and rail workshops.',
+        'Electrical drives and cooling':'Pool orders for motors, wound coils and repair across workshops and cold stores. Check controller imports.',
+        'Food sorting and packing lines':'Contract shared graders and packing services with grower groups and hotel kitchens.',
+        'Pumps and irrigation controls':'Test locally cast housings, seals and controls on farms. Measure water per harvest.',
+        'Locally designed garments':'Link cutting, stitching, uniforms and retail orders. Retain imported fibres where they offer better performance.',
+        'Cooling and appliance repair':'Open spare-part depots. Compare local heat exchangers and appliance assembly on energy and warranty costs.',
+        'Protected vegetables':'Check seasonal deficits, cold storage and water use before adding growing area.',
+        'Dates and cold storage':'Offer orchard cooling and reusable packaging against paid harvest contracts.',
+        'Irrigated rice':'Compare local milling and imported grain against the water required by additional planting.',
+        'Pulses and flour':'Check harvest losses and shared milling before choosing additional land.',
+        'Insulating glass and interiors':'Qualify double glazing and modular fittings for homes and hotels.',
+        'Business software and support':'Offer locally hosted software, open migration tools and contracted maintenance.',
+        'Learning media in local languages':'Commission accessible lessons with teachers and evaluate learner access.'
+    }
+    function updateLocal(change){
+        const old=result
+        if(apply(change)){
+            base={progress:old.progress,years:old.years}
+            draw(result.years[+el('year').value-2027])
+        }
+    }
+    el('local-launch').onclick=()=>updateLocal(e=>{
+        e.make_local={resident_first:true,fleet_scale:4,km_per_car:150000}
+        Object.assign(e.networks,{city_rail:true,rail_weight:5})
+        Object.assign(e.networks.travel,{load:0.6,road_share:0.5})
+        e.annual_trains_per_route=236520
+        e.mature_investment_share=0.56
+        e.tool_raw_share=0.12
+    })
+    el('local-run').onclick=()=>{
+        const fields=['scale','load','road','km','raw','complex'].map(k=>el('local-'+k))
+        if(!fields.every(f=>f.reportValidity()))return
+        const [fleet_scale,load,road,km,raw,parts]=fields.map(f=>f.valueAsNumber)
+        if(raw+parts>=100){el('local-raw').setCustomValidity('Leave some of the order for Iraqi work.');el('local-raw').reportValidity();el('local-raw').setCustomValidity('');return}
+        updateLocal(e=>{
+            e.make_local={resident_first:el('local-home').checked,fleet_scale,km_per_car:Number.isNaN(km)?null:km}
+            e.networks.city_rail=el('local-cities').checked
+            e.tool_raw_share=raw/100
+            e.tool_advanced_share=parts/100
+            Object.assign(e.networks.travel,{load:load/100,road_share:road/100})
+        })
+    }
+    el('local-compare').onclick=()=>{
+        el('local-example').click()
+        atlas.go('open-plans')
+        if(!el('try-cases').textContent.includes('Cancel'))el('try-cases').click()
+    }
+    for(const b of el('local-pick').querySelectorAll('button'))b.onclick=()=>{
+        selected=+b.value
+        draw(result.years[+el('year').value-2027])
+    }
+    function settings(){
+        const e=result.grid.economy,n=e.networks
+        base=null
+        el('local-home').checked=e.make_local.resident_first
+        el('local-cities').checked=n.city_rail
+        el('local-scale').value=e.make_local.fleet_scale
+        el('local-load').value=+(100*n.travel.load).toFixed(6)
+        el('local-road').value=+(100*n.travel.road_share).toFixed(6)
+        el('local-km').value=e.make_local.km_per_car??''
+        el('local-raw').value=+(e.tool_raw_share*100).toFixed(6)
+        el('local-complex').value=+(e.tool_advanced_share*100).toFixed(6)
+        const c=result.cbi_imports,largest=Math.max(...c.map(r=>r.cif_2025_m))
+        el('local-sections').innerHTML=c.slice().sort((a,b)=>b.cif_2025_m-a.cif_2025_m).map(r=>
+            '<div class="route-row"><span>'+r.description+'</span><i style="width:'+100*r.cif_2025_m/largest+'%"></i><b>'+dollars(r.cif_2025_m)+'</b></div>').join('')
+    }
+    function local(y,t,r){
+        const g=result.progress[t],n=result.networks[t],e=result.grid.economy
+        const channels=result.import_channels.filter(c=>c.year===y.year),c=channels[selected]
+        const iqd=v=>fmt(v)+' IQD'
+        put('local-label','Household orders · '+y.year)
+        el('local-person').innerHTML=moneyRow('Basic order',iqd(g.real_basic_iqd))+moneyRow('Dividend',iqd(g.real_dividend_iqd))+
+            moneyRow('Common share',iqd(g.real_common_iqd))+moneyRow('Additional delivered orders',iqd(g.real_extra_iqd))+
+            moneyRow('Additional requests unfilled',iqd(g.real_unfilled_iqd))
+        el('local-change').hidden=!base
+        if(base){
+            const old=base.progress[t]
+            put('local-change',y.year+' · Before → after · Common monthly IQD '+fmt(old.real_common_iqd)+' → '+fmt(g.real_common_iqd)+
+                '. Extra orders '+fmt(old.real_extra_iqd)+' → '+fmt(g.real_extra_iqd)+' IQD. Total imports '+dollars(1000*base.years[t].imports_bn)+' → '+dollars(1000*y.imports_bn)+'.')
+        }
+        mark('local-pick',selected)
+        put('local-flow-title','Where each order goes · '+y.year)
+        const parts=[['Iraqi value',c.avoided_fx_m,'#0e7068'],['Raw materials',c.raw_m,'#b4742b'],['Advanced parts',c.advanced_m,'#4b78a6'],['Remaining foreign orders',c.still_imported_m,'#8a5865']]
+        el('local-stack').replaceChildren()
+        el('local-keys').replaceChildren()
+        for(const [label,value,color] of parts){
+            const band=document.createElement('i'),entry=document.createElement('div')
+            band.style.width=(c.invoice_m?100*value/c.invoice_m:0)+'%'
+            band.style.background=color
+            el('local-stack').append(band)
+            entry.style.borderLeft='4px solid '+color
+            entry.textContent=label+' · '+dollars(value)
+            el('local-keys').append(entry)
+        }
+        const share=c.invoice_m?fmt(100*c.local_awards_m/c.invoice_m)+'%':'No orders'
+        put('local-reading',c.channel+' · '+dollars(c.invoice_m)+' offered. '+share+' supplied locally, including imported inputs. Iraq retains '+fmt(c.domestic_iqd_bn)+' billion IQD of invoice value. Remaining FX '+dollars(c.after_fx_m)+'. This covers just the orders open to replacement. It creates no second payment.')
+        el('local-rail').innerHTML=moneyRow('Cities with urban service',e.networks.city_rail?fmt(n.cities)+' / 139':'National offer')+
+            moneyRow('Urban passenger-km from road',fmt(n.urban_m_km*1e6*e.networks.travel.load*e.networks.travel.road_share))+
+            moneyRow('Car orders redirected',fmt(r.car_orders_redirected))+
+            moneyRow('Wallet demand redirected',dollars(r.redirected_m))+
+            moneyRow('Rail FX including construction',dollars(r.rail_equipment_fx_m+r.rail_build_fx_m))
+        el('local-fleet').innerHTML=moneyRow('Inside the machinery budget',dollars(r.fleet_order_m))+moneyRow('Finished imports',dollars(r.fleet_finished_fx_m))+
+            moneyRow('Raw materials',dollars(r.fleet_raw_fx_m))+moneyRow('Specialist inputs',dollars(r.fleet_advanced_fx_m))+
+            moneyRow('Iraqi work and content',fmt(r.fleet_domestic_iqd_bn)+' bn IQD')
+        const table=el('local-lines')
+        table.replaceChildren()
+        const total=sum(fleet,'iraq')
+        for(const [i,p] of fleet.entries()){
+            const made=r[fleetKeys[i]],order=r.fleet_order_m*p.iraq/total
+            const row=table.insertRow()
+            for(const v of [lines[p.hs][0],fmt(order),fmt(made),fmt(Math.max(0,order-made)),p.units?fmt(made*1e6*p.units/p.iraq):'—'])row.insertCell().textContent=v
+        }
+        const after=sum(channels,'after_fx_m'),raw=sum(channels,'raw_m'),advanced=sum(channels,'advanced_m')
+        put('local-residual',y.year+' · '+dollars(after)+' of national imports are in these five channels. Other costs include equipment, operations and services. Orders outside the channels have no assumed local substitute.')
+        el('local-remaining').innerHTML=moneyRow('Raw inputs to Iraqi awards',dollars(raw))+
+            moneyRow('Advanced inputs to Iraqi awards',dollars(advanced))+
+            moneyRow('Orders still placed abroad',dollars(sum(channels,'still_imported_m')))+
+            moneyRow('Outside these five channels',dollars(y.imports_bn*1000-after))
+        const gaps=result.domestic_bids.filter(x=>x.year===y.year&&x.requested_bn>x.filled_bn+1e-8)
+            .sort((a,b)=>(b.requested_bn-b.filled_bn)-(a.requested_bn-a.filled_bn))
+        const host=el('local-gaps')
+        host.replaceChildren()
+        put('local-action','No shortfall on the named bids this year. Check the remaining foreign orders above.')
+        const showGap=bid=>{
+            mark('local-gaps',bid.line)
+            put('local-action',bid.area+' · '+dollars(1000*bid.filled_bn)+' of '+dollars(1000*bid.requested_bn)+' supplied. Tooling '+dollars(1000*bid.capital_bn)+'. Next bid · '+bid.decision+'. '+(nextStep[bid.line]||''))
+        }
+        for(const bid of gaps){
+            const button=document.createElement('button')
+            button.value=bid.line
+            button.textContent=bid.line+' · '+dollars((bid.requested_bn-bid.filled_bn)*1000)
+            button.onclick=()=>{focusLine=bid.line;showGap(bid)}
+            host.append(button)
+        }
+        if(gaps.length)showGap(gaps.find(b=>b.line===focusLine)||gaps[0])
+        el('local-country').innerHTML=moneyRow('All imports · constant 2024 USD',dollars(1000*y.imports_bn))+
+            moneyRow('All exports including oil',dollars(1000*(y.exports_bn+y.oil_bn)))+
+            moneyRow('Trade balance',dollars(1000*r.trade_net_bn))+
+            moneyRow('Months short of basics · full period',fmt(result.score.basic)+' / 288')+
+            moneyRow('Months with wider gaps',fmt(result.score.wider)+' / 288')
+    }
     const field=el('import-family')
     function current(){
         return result.import_products.find(p=>p.id===field.value)
@@ -116,6 +324,7 @@ function importReader(){
             previous=result
             comparison=null
             put('import-error','')
+            settings()
             products()
             el('car-rate').value=result.grid.economy.replacement_test.cars_per_million
             const table=el('invoice-rows')
@@ -130,6 +339,7 @@ function importReader(){
                 table.insertRow().insertCell().append(label)
             }
         }
+        local(y,t,r)
         el('car-bill').innerHTML=moneyRow('Cars imported in 2024',fmt(r.car_reference_units))+
             moneyRow('Passenger vehicle bill',usd(r.car_reference_m))+
             moneyRow('Average import value','$'+fmt(r.car_reference_m*1e6/r.car_reference_units))

@@ -1,0 +1,14 @@
+{
+  "axes": {
+    "/grid/economy/networks/city_rail": [true],
+    "/grid/economy/networks/rail_weight": [5],
+    "/grid/economy/networks/travel/load": [0.6],
+    "/grid/economy/networks/travel/road_share": [0.5],
+    "/grid/economy/annual_trains_per_route": [236520],
+    "/grid/economy/make_local/fleet_scale": [0, 1, 4],
+    "/grid/economy/make_local/km_per_car": [null, 150000],
+    "/grid/economy/make_local/resident_first": [false, true],
+    "/grid/economy/tool_raw_share": [0.12, 0.06],
+    "/grid/economy/mature_investment_share": [0.52, 0.56]
+  }
+}
