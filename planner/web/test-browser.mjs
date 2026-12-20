@@ -148,6 +148,95 @@ async function topic(tab,id){
     await tab.locator('[data-page="'+id+'"]').waitFor()
 }
 
+async function exerciseInfrastructure(tab){
+    await topic(tab,'infrastructure')
+    const layer=key=>tab.click('[data-layer="'+key+'"]')
+    const label=id=>tab.textContent('#infra-'+id)
+    const download=async()=>{
+        const file=tab.waitForEvent('download')
+        await tab.click('#infra-save')
+        const data=JSON.parse(readFileSync(await (await file).path()))
+        assert.equal(data.rows.length,18*24)
+        assert.equal(new Set(data.rows.map(r=>r.area+' / '+r.year)).size,432)
+        return data
+    }
+    await tab.click('#reset')
+    await tab.locator('#year').press('End')
+    await layer('theme-0')
+    assert.equal(await tab.locator('#infra-map polygon[role=button]').count(),18)
+    assert.equal(await tab.locator('#infra-options button').count(),131)
+    assert.equal(await tab.locator('#infra-history button').count(),24)
+    assert.equal(await tab.locator('#infra-rank button').count(),18)
+    const pop=await download()
+    assert.equal(Math.round(pop.rows.filter(r=>r.year===2050).reduce((s,r)=>s+r.value,0)),71928750)
+    await tab.locator('#infra-map polygon[data-index="7"]').press('Enter')
+    assert.equal(await label('area'),'Baghdad')
+    await layer('access')
+    assert.equal(await label('value'),'No record')
+    assert((await download()).rows.every(r=>r.value===null))
+    // Stress a missed service commitment, an immediate appointment and
+    // an unknown wait on the same map. None can stand in for another.
+    await tab.evaluate(()=>{
+        const box=document.getElementById('grid'),g=JSON.parse(box.value)
+        g.economy.local={
+            Duhok:{price:1.3,wait_days:8,agreed_days:3,access:0.72,quality:true},
+            Nineveh:{price:1.1,wait_days:0,agreed_days:3,access:1,quality:true}
+        }
+        box.value=JSON.stringify(g)
+        box.dispatchEvent(new Event('input',{bubbles:true}))
+        document.getElementById('settings').requestSubmit()
+    })
+    assert.deepEqual((await tab.locator('#infra-rank button span').allTextContents()).slice(0,3),['8','0','No record'])
+    await layer('basics')
+    assert.equal(await tab.locator('#infra-rank button span').first().textContent(),'12')
+    await tab.click('#reset')
+    await layer('access')
+    assert.equal(await tab.locator('#infra-rank button span').first().textContent(),'No record')
+    await layer('rail')
+    assert.equal(await tab.locator('#infra-map circle').count(),140) // 139 city positions and one area selection
+    await layer('theme-1')
+    assert.match(await label('facts'),/Baghdad and Mosul/)
+    await layer('theme-2')
+    await layer('project-college')
+    const places=await download()
+    assert.equal(Math.round(places.rows.filter(r=>r.year===2050).reduce((s,r)=>s+r.value,0)),6349)
+    await layer('visits')
+    assert.equal(await tab.locator('#infra-map polyline').count(),9)
+    await layer('theme-3')
+    await layer('land')
+    await tab.locator('#infra-rank button').filter({hasText:'Najaf'}).click()
+    assert.match(await label('facts'),/Najaf and Karbala/)
+    await tab.locator('#infra-history button').first().click()
+    assert.equal(await label('date'),'2027')
+    assert.equal(await label('area'),'Najaf')
+    assert.equal(await label('value'),'No record')
+    await tab.locator('#year').press('End')
+    await tab.click('#infra-picker summary')
+    await tab.fill('#infra-query','complaints')
+    await tab.press('#infra-query','Enter')
+    assert.equal(await label('scope'),'If shared by population')
+    assert.match(await label('facts'),/Local delivery\s*Unknown/)
+    await tab.click('#infra-sectors summary')
+    const total=await tab.evaluate(()=>{
+        const ids=[...document.querySelectorAll('#infra-works button')]
+        const lines=ids.flatMap(b=>{
+            b.click()
+            return [...document.querySelectorAll('#infra-lines tr')].map(r=>r.cells[1].textContent)
+        })
+        return [lines.length,new Set(lines).size]
+    })
+    assert.deepEqual(total,[87,87])
+    await tab.click('#infra-works button[value="digital"]')
+    await tab.click('#infra-work-show')
+    assert.equal(await label('title'),'Local digital access and shared computing')
+    assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await tab.click('#infra-sectors summary')
+    await layer('theme-0')
+    await tab.click('#reference')
+    assert.equal((await download()).plan,991456)
+    await tab.click('#ambition')
+}
+
 async function exerciseNavigation(tab){
     const home=tab.locator('#pathways')
     assert.equal(await home.locator('a').count(),8)
@@ -555,6 +644,7 @@ async function inspect(url,width) {
         assert.equal(await tab.locator('#ledger option').count(),count)
         if(width===500 && url===publication){
             await exerciseNavigation(tab)
+            await exerciseInfrastructure(tab)
             await exerciseDesigns(tab)
             await exerciseDestinations(tab)
             await exerciseRegister(tab)

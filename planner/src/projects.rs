@@ -187,6 +187,24 @@ pub struct Catalogue {
 }
 
 impl Catalogue {
+    /// The map reuses the regional accounts' installation weights. Key both
+    /// sides by name so area and product order need not match the GIS files.
+    #[cfg(any(target_arch = "wasm32", test))]
+    pub fn area_weights(&self) -> Map<&str, Map<&str, f64>> {
+        self.lines
+            .iter()
+            .map(|line| {
+                let by_area = self
+                    .areas
+                    .iter()
+                    .zip(&line.weights)
+                    .map(|(area, &weight)| (area.area.as_str(), weight))
+                    .collect();
+                (line.product.id.as_str(), by_area)
+            })
+            .collect()
+    }
+
     /// Paid places free some people's time for voluntary participation.
     /// Apply the participation assumption only to delivered places.
     pub fn installed_t(&self, row: &Application) -> f64 {

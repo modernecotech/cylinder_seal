@@ -1,0 +1,53 @@
+<section id="iraq-map" aria-label="Explore infrastructure across Iraq">
+    <div id="infra-groups" role="group" aria-label="Map theme"></div>
+    <div id="infra-fields" role="group" aria-label="Map layer"></div>
+    <details id="infra-picker">
+        <summary>Explore all construction programmes and public services</summary>
+        <p>Choose a national total to see how much each area would receive at equal provision per resident. This comparison leaves spending unchanged. Actual locations, staffing and local need require separate evidence.</p>
+        <div class="bar">
+            <input type="search" id="infra-query" aria-label="Find an asset or service" placeholder="Find clinics, solar, music, rail…">
+            <span id="infra-count"></span>
+        </div>
+        <div id="infra-options"></div>
+    </details>
+    <div class="infra-panels">
+        <div class="infra-paper">
+            <div class="infra-keyline"><span id="infra-scope"></span><b id="infra-date"></b></div>
+            <h2 id="infra-title"></h2>
+            <svg id="infra-map" viewBox="0 0 406 334" role="group" aria-labelledby="infra-title" aria-describedby="infra-legend"></svg>
+            <div id="infra-legend"></div>
+            <small id="infra-explain"></small>
+        </div>
+        <div class="infra-info">
+            <div id="infra-read" aria-live="polite" aria-atomic="true">
+                <div class="infra-keyline"><span id="infra-town"></span><span id="infra-period"></span></div>
+                <h2 id="infra-area"></h2>
+                <strong id="infra-value"></strong>
+                <p id="infra-basis"></p>
+            </div>
+            <div id="infra-history"></div>
+            <div class="infra-axis" id="infra-axis"><span>2027</span><span>Choose a year</span><span>2050</span></div>
+            <div id="infra-facts"></div>
+            <a id="infra-more"></a>
+        </div>
+    </div>
+    <div class="bar infra-compare"><h3 id="infra-compare-title">Compare all 18 areas</h3><button class="quiet" id="infra-save">Save map data</button></div>
+    <div id="infra-rank" role="group" aria-label="Choose an area"></div>
+    <div id="infra-related" role="group" aria-label="Other measures for this area"></div>
+    <details id="infra-sectors">
+        <summary>Which industries depend on these networks?</summary>
+        <p>Pick a network to see its national requirements, related industries and the businesses in this plan. You can also map an equal share of the construction programme for each resident.</p>
+        <div id="infra-works" role="group" aria-label="Shared networks"></div>
+        <p id="infra-work-summary"></p>
+        <button id="infra-work-show">Map this construction programme</button>
+        <div class="wrap"><table aria-label="National businesses by network"><thead><tr><th>Sector</th><th>Product or service</th><th>Delivered</th><th>Skills gap</th><th>Network gap</th><th>Net FX</th></tr></thead><tbody id="infra-lines"></tbody></table></div>
+        <small>National figures in constant 2024 US dollars. One primary network per sector. Other dependencies include training, power, staff and materials. An unmet order may have several causes. No part of these sales is assigned to a location.</small>
+    </details>
+    <details id="infra-method">
+        <summary>How to read this map</summary>
+        <p>Pick an area by name or on the map. The colour range stays fixed across 2027–2050 for each layer and plan. Darker means a larger value. The colour steps are closer together at the low end. The gold outline follows your selection. Bars show the selected area over time. Hatched areas lack an entry for this layer.</p>
+        <p>Annual results come from the active simulation. Some accounts allocate national funds by population or project weights. A financial entitlement, service contract or proposed site cannot verify household access, quality or waiting times. Use the equal-share test to compare places by population. Dollar amounts use constant 2024 prices.</p>
+        <p>Named areas can share a bid, route or site. Its total appears once in Iraq’s account. Links show associations between places, with no claim about roads, property boundaries or travel time. The map uses the planner’s 18 reporting areas and the city and tourism coordinates already in the plan. Boundaries from geoBoundaries and Wikimedia Commons, CC0.</p>
+        <a href="https://github.com/modernecotech/cylinder_seal/blob/main/planner/INFRASTRUCTURE.md">Sources and calculation guide ↗</a>
+    </details>
+</section>

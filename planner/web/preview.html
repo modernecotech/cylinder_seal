@@ -433,6 +433,7 @@ h1{max-width:920px;margin:9px 0}
 <div id="city-networks" class="policy-box">
     <div class="overline">Shared infrastructure · 2027–2050</div>
     <h2>What could every city share?</h2>
+    <p><a href="#infrastructure">Explore the infrastructure map across people, industry, society and the environment →</a></p>
     <p>Try a network for 139 urban centres. Follow the track into service, then test what a family could save. The map combines 18 design outlines and 121 estimated corridors.</p>
     <div class="bar"><button id="network-launch">Try the 139-city plan</button><button id="network-fast" class="secondary">Test a denser timetable and more investment</button><button id="network-compare" class="quiet">Compare 32 choices</button><button id="network-undo" class="quiet" disabled>Undo change</button></div>
     <small>The proposal expands urban track, gives trains five times the operating weight, sets computing overhead to 1.15 PUE and tests 3% resin in collections. It invites Iraqi equipment bids. The second option also asks for 236,520 train-km per route-km annually and a 56% later investment share. Ridership remains your choice.</small>
@@ -522,7 +523,7 @@ h1{max-width:920px;margin:9px 0}
 <div data-page="regions" hidden id="regions">
 <div class="charts">
 <section><h2>Foreign currency</h2><p>Annual flows in billions of constant 2024 US dollars</p><div id="legend"></div><svg id="chart" viewBox="0 0 635 252"></svg></section>
-<section><div class="bar"><h2>Regional supply and access</h2><select aria-label="Reporting area" id="area"></select></div><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
+<section><div class="bar"><h2>Regional supply and access</h2><select aria-label="Reporting area" id="area"></select></div><a href="#infrastructure">Compare all infrastructure layers →</a><svg id="map" viewBox="0 0 400 310"></svg><p id="note"></p><small>Area boundaries from geoBoundaries and Wikimedia Commons, CC0.</small></section>
 </div>
 </div>
 <div data-page="work-panel" hidden>
@@ -629,6 +630,7 @@ h1{max-width:920px;margin:9px 0}
 </section>
 </div>
 <div data-page="infrastructure" hidden id="infrastructure">
+<!-- INFRASTRUCTURE -->
 <section>
 <h2>Where does paid investment need more infrastructure?</h2>
 <div class="wrap"><table><thead><tr><th>Network</th><th>Unit</th><th>Operating</th><th>Required</th><th>Started</th><th>Due</th><th>Still unfunded</th></tr></thead><tbody id="shared-networks"></tbody></table></div>
@@ -1108,6 +1110,7 @@ function draw(){
     importsUI.draw(y)
     worldUI.draw(y)
     networkUI.draw(y)
+    infrastructure.draw()
     showViews(y)
     experiments.showActivities(year)
     el('stats').innerHTML=stat('Annual purchases','$'+fmt(y.purchases_per_person),'including wages and savings')+
@@ -1203,7 +1206,7 @@ function draw(){
     el('courses').innerHTML=[['Available qualifications','available_specialists'],['Awaiting an instructor','awaiting_mentor'],['Awaiting a place','awaiting_seat'],['Awaiting payment','awaiting_funds'],['Enrolled','enrolled'],['Qualified for next year','qualified_next_year'],['Of which assisted','supported_completions']].map(([label,key])=>line(label,aggregate(skills,key),'')).join('')
     el('shared-networks').replaceChildren(...works.map(w=>{
         const row=document.createElement('tr')
-        for(const value of [w.network,w.unit,fmt(w.operating,2),fmt(w.required_operating,2),fmt(w.starts,2),w.starts>0?w.due:'—',fmt(w.next_unfunded_units,2)])row.insertCell().textContent=value
+        for(const value of [w.network,w.unit,fmt(w.operating),fmt(w.required_operating),fmt(w.starts),w.starts>0?w.due:'—',fmt(w.next_unfunded_units)])row.insertCell().textContent=value
         return row
     }))
     const buyers=result.buyer_orders.filter(r=>r.year===year)
@@ -1559,6 +1562,7 @@ const observedTrade=/* SOURCES */
 /* PROGRESS */
 /* NAVIGATION */
 /* JOURNEYS */
+/* INFRASTRUCTURE */
 /* CHOICES */
 const atlas=setupNavigation()
 const progressUI=progressReader()
@@ -1567,6 +1571,7 @@ const worldUI=worldReader()
 const networkUI=networkReader()
 const experiments=setupExperiments()
 const journeys=journeyReader()
+const infrastructure=infraReader()
 reset()
 setupChoices()
 atlas.start()

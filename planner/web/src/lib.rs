@@ -162,6 +162,7 @@ fn handle(action: u32, arg: u32, mut input: Vec<u8>) -> Result<Value> {
         };
         let country = Country::open(root, grid.clone())?;
         let v = json!({"grid":grid,"reference":engine::REFERENCE,"cases":shocks::CASES,
+            "projectWeights":country.inputs.projects.area_weights(),
             "areas":country.areas,"boundaries":places::boundaries(root,&country.areas)?,
             "policies":POLICIES, "stresses":STRESSES, "networks":country.plans,"choices":COUNT,"priorities":engine::PRIORITIES,
             "industries":country.inputs.industries.iter().map(|s|&s.industry).collect::<Vec<_>>(),

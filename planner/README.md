@@ -12,6 +12,8 @@ Use **Topics** to search all 31 sections. Switch short lists with the labelled b
 
 The shared Rust engine is the calculation reference for new planner results. The Python [national research study](../national/README.md) supplies the independent historical comparison. Both builds calculate the whole country from inputs, including new policy combinations. The test data stay outside the solver. Agreement tests implementation. It cannot establish the availability of customers, infrastructure or local services.
 
+[Open the infrastructure map](https://modernecotech.github.io/cylinder_seal/#infrastructure) and [read the calculation guide](INFRASTRUCTURE.md). Follow people, industry, society and the environment across all 18 reporting areas. Choose an area for 24 annual readings. Where the model has only national totals, try the separate equal-share comparison.
+
 [Explore Iraq’s city networks](https://modernecotech.github.io/cylinder_seal/#city-networks) and [read the national comparison](NETWORKS.md). Follow construction, rail service, household travel costs, data centres, recycling and automation across industries. The [32 network choices](experiments/networks.json) and [80 service and investment choices](experiments/rail_delivery.json) share the same national accounts.
 
 ## National progress and resident benefits

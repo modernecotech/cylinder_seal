@@ -3,6 +3,8 @@ Cylinder Seal
 
 **[Run the Iraq simulation in your browser →](https://modernecotech.github.io/cylinder_seal/)** · [Compare the planner with the national study](planner/README.md#national-comparison)
 
+**[Explore the infrastructure map](https://modernecotech.github.io/cylinder_seal/#infrastructure)** · [People](https://modernecotech.github.io/cylinder_seal/#map-people) · [Industry](https://modernecotech.github.io/cylinder_seal/#map-industry) · [Society](https://modernecotech.github.io/cylinder_seal/#map-society) · [Environment](https://modernecotech.github.io/cylinder_seal/#map-environment). Choose an area and year to follow households, suppliers, public services and natural resources. The [map guide](planner/INFRASTRUCTURE.md) distinguishes project allocations from verified local access.
+
 **Take a four-step tour** · [For residents](https://modernecotech.github.io/cylinder_seal/#guide-life-1) · [For decision makers](https://modernecotech.github.io/cylinder_seal/#guide-delivery-1) · [For producers](https://modernecotech.github.io/cylinder_seal/#guide-produce-1)
 
 **[What could one visit to Iraq make possible?](https://modernecotech.github.io/cylinder_seal/#guide-visit-1)** Explore nine journeys, from a family visit in Kirkuk to a festival in Basra. Trace the same receipt through rooms, kitchens, transport, experiences and shops. [See the researched plan](planner/TOURISM.md) and [annual construction budgets and foreign exchange](planner/TOURISM_LEDGER.md).

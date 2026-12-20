@@ -301,7 +301,7 @@ function journeyReader(){
     el('try-pilot').onclick=()=>change('pilot-state',ideas[idea][0],e=>install(e.portfolio,[idea],true,true))
     el('hotel-source').href='https://cosit.gov.iq/documents/trade/tourism/%D9%85%D8%B3%D8%AD%20%D8%A7%D9%84%D9%81%D9%86%D8%A7%D8%AF%D9%82%20%D9%88%D9%85%D8%AC%D9%85%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D9%8A%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A2024%20.pdf#page=22'
     document.querySelector('.study-link').href='https://github.com/modernecotech/cylinder_seal/blob/main/planner/TOURISM.md'
-    return {draw(y){
+    return {places,circuits,draw(y){
         year=y.year
         showRoutes()
         showIdea()

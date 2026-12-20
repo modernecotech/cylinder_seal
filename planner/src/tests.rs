@@ -22,6 +22,31 @@ fn country() -> &'static Country {
     COUNTRY.get_or_init(|| Country::open(Path::new("iraq"), Grid::default()).unwrap())
 }
 #[test]
+fn map_weights_reproduce_regional_commitments_and_power() {
+    let c = country();
+    let weights = c.inputs.projects.area_weights();
+    assert_eq!(weights.len(), 13);
+    for line in weights.values() {
+        assert_eq!(line.len(), 18);
+        assert!(line.values().all(|&w| (0.0..=1.0).contains(&w)));
+        assert!((line.values().sum::<f64>() - 1.).abs() < 1e-12);
+    }
+    assert_eq!(weights["desal"]["Basra"], 1.);
+    let (_, book) = c.replay(REFERENCE).unwrap();
+    for r in &book.programme_regions {
+        let mut capital = 0.;
+        let mut solar = 0.;
+        for firm in book.firms.iter().filter(|s| s.year == r.year) {
+            let share = weights[firm.id][r.area.as_str()];
+            capital += share * firm.committed_m;
+            solar += share * firm.solar;
+        }
+        assert!((capital - r.allocation_m).abs() < 1e-8);
+        assert!((solar - r.pv_gwh).abs() < 1e-8);
+    }
+}
+
+#[test]
 fn all_areas_all_periods_no_sample() {
     let c = historical();
     assert_eq!(c.areas.len(), 18);

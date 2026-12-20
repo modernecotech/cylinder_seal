@@ -7,7 +7,8 @@ function setupNavigation(){
             ['goods-panel','Essential goods','food clothing medicine delivery essentials supplies'],
             ['development','Housing & health','education learning development HDI homes school care']
         ]],
-        ['Cities & rail','Can people reach the places they need?', 'M6 17V6Q6 3 12 3t6 3v11q0 2-2 2H8q-2 0-2-2ZM6 12h12M6 7h12M9 15v.1M15 15v.1M6 22l3-3m9 3-3-3',[
+        ['Maps & transport','Which places benefit, what connects them and where are the gaps?', 'M6 17V6Q6 3 12 3t6 3v11q0 2-2 2H8q-2 0-2-2ZM6 12h12M6 7h12M9 15v.1M15 15v.1M6 22l3-3m9 3-3-3',[
+            ['infrastructure','Infrastructure map','people industry society environment water heat ecology schools clinics hospitals housing suppliers factories corridors tourism rail solar climate desert digital energy capacity investment construction freight food access public services all areas map districts'],
             ['city-networks','City networks','railway trains city map transport passenger travel time safety datacentre EcoCollect computing recycling industry 139'],
             ['public-transport','Public transport','tram bus metro stations train timetable vehicles service imports'],
             ['regions','Regional access','map governorate area local provision foreign currency']
@@ -30,8 +31,7 @@ function setupNavigation(){
         ]],
         ['Energy & water','What needs to be built and paid for?', 'm13 2-9 12h7l-1 8 10-12h-8l1-8Z',[
             ['utility-panel','Power & water','electricity demand irrigation environment grid'],
-            ['project-check','Power projects','power station funding evidence sites construction'],
-            ['infrastructure','Infrastructure','investments transport capacity needs construction projects']
+            ['project-check','Power projects','power station funding evidence sites construction']
         ]],
         ['Trade & culture','What could Iraq make, exchange and earn abroad?', 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-10 10 0 20 10-10 0-20Z',[
             ['import-replacement','Imports & local goods','trucks tractors agricultural equipment car replacement tariffs domestic suppliers trade balance machinery CBI local digital IQD'],
@@ -158,7 +158,8 @@ function setupNavigation(){
     el('choose-tour').onclick=()=>guideMenu.showModal()
     el('close-tours').onclick=()=>guideMenu.close()
     guideMenu.onclick=event=>{if(event.target===guideMenu)guideMenu.close()}
-    const guide={ 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
+    const mapLinks=['map-people','map-industry','map-society','map-environment']
+    const guide={ ...Object.fromEntries(mapLinks.map(k=>[k,'infrastructure'])), 'national-growth':'planner','national-outcomes':'planner','family-orders':'resident-gains',
         'net-view-systems':'city-networks','net-view-industry':'city-networks','net-view-cities':'city-networks',
         'import-evidence':'import-replacement','import-products':'import-replacement','import-cars':'import-replacement','import-invoices':'import-replacement','add-activity':'open-plans',
         settings:'assumptions','industrial-options':'assumptions'}
@@ -199,6 +200,7 @@ function setupNavigation(){
             el('continue').replaceChildren(link(prev[0],'← '+prev[1]),link(next[0],next[1]+' →'))
         }
         const tab={'import-evidence':'view-evidence','import-products':'view-products','import-cars':'view-cars','import-invoices':'view-invoices'}[target]
+        if(page==='infrastructure')infrastructure.draw(mapLinks.indexOf(target))
         if(page==='city-networks')el(target.startsWith('net-view-')?target:'net-view-cities').click()
         if(page==='import-replacement')el(typeof tab==='string'?tab:'view-local').click()
         if(target==='add-activity')el(target).open=true

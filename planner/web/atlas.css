@@ -417,3 +417,94 @@ select[hidden],.choices[hidden],.catalogue button[hidden]{display:none!important
  #design-products svg{width:22px;flex-shrink:0}
  #design-results .money{font-size:13px}
 }
+
+/* Infrastructure map. Year and plan follow the national toolbar. */
+#iraq-map{padding:0;border:0;background:none;--line:#d2ded7;--soil:#954326}
+#iraq-map :is(button,a,summary){touch-action:manipulation}
+#infra-groups{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#e3e8e3;border-radius:12px}
+#infra-groups button{font-size:16px;padding:10px 5px;background:none;border:0;color:#35555a;font-weight:640}
+#infra-groups button[aria-pressed=true]{background:#12394a;color:#fff}
+#infra-fields,.infra-shortcuts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#infra-fields{margin:13px 0 10px}
+#infra-fields button{font-size:14px;background:white;border:1px solid var(--line);min-height:38px;padding:6px 13px;color:var(--ink);border-radius:22px}
+#infra-fields button[aria-pressed=true]{background:var(--river);color:white;border-color:var(--river)}
+.infra-shortcuts{width:100%;font-size:13px;font-weight:650;color:var(--soil)}
+#infra-fields .infra-shortcuts button{background:none;color:#2f5e63;border-radius:6px;font-weight:520;min-height:33px;padding:4px 8px;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+#infra-fields .infra-shortcuts button[aria-pressed=true]{background:#f9debf;color:#803414}
+#infra-picker,#infra-method{background:none;border:none;padding:0;margin:10px 0 15px}
+#infra-picker[open],#infra-method[open]{background:white;padding:15px;border:1px solid var(--line)}
+#infra-picker p,#infra-method p{margin:12px 0}
+#infra-picker input{flex:1;min-width:min(240px,100%)}
+#infra-count{font-size:14px;color:#40575f}
+#infra-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(214px,100%),1fr));max-height:310px;overflow:auto;margin-top:10px}
+#infra-options button{font-size:14px;padding:8px 12px;color:var(--ink);text-align:left;background:white;border:none;border-top:1px solid var(--line);border-radius:0}
+#infra-options button:before{content:attr(data-type);display:block;color:#61767d;text-transform:uppercase;font-size:11px;letter-spacing:.07em}
+.infra-panels{background:white;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.infra-paper,.infra-info{padding:clamp(18px,2.1vw,34px)}
+.infra-paper{background:radial-gradient(#59796e1a 1px,transparent 1px) 0 0/13px 13px,#f2f5ee}
+.infra-keyline{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--soil);font-size:12px;letter-spacing:.05em;text-transform:uppercase;gap:10px}
+.infra-panels h2{font-size:clamp(24px,2.3vw,36px);margin:7px 0}
+.infra-paper small{display:block;margin-top:8px;font-size:13px}
+#infra-map{width:100%;max-height:430px;overflow:visible;min-height:190px}
+#infra-map polygon[role=button]{cursor:pointer}
+#infra-map polygon[role=button]:hover,#infra-map polygon[role=button]:focus-visible{outline:none;fill:#ffd59b}
+#infra-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:13px;align-items:center;color:#244751;white-space:pre-wrap}
+#infra-legend i{width:4%;height:11px;display:block;border-radius:2px}
+#infra-value{display:block;font-size:clamp(19px,1.9vw,29px);font-weight:650;letter-spacing:-.025em;line-height:1.2;color:var(--river);overflow-wrap:anywhere}
+#infra-basis{margin:9px 0 16px}
+#infra-history{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));height:58px;background:#f6f8f5;border-block:1px solid var(--line)}
+#infra-history button{position:relative;min-width:0;min-height:0;height:100%;padding:0;border:none;background:transparent;border-radius:0}
+#infra-history span{position:absolute;width:76%;left:12%;background:#6da89f;border-radius:2px}
+#infra-history .negative{background:#627d99}
+#infra-history button[aria-pressed=true] span,#infra-history button:hover span{background:#b65327}
+#infra-history span.missing{background:transparent}
+#infra-history button[aria-pressed=true]{box-shadow:inset 0 -3px #b65327;background:#f4dcc36b}
+.infra-axis,#infra-facts div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.infra-axis{font-size:12px;color:#4d686f;margin:5px 0 14px}
+#infra-facts{margin-bottom:11px}
+#infra-facts div{font-size:14px;color:#456069;border-top:1px solid var(--line);padding:7px 0}
+#infra-facts b{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere;max-width:62%}
+#infra-more{font-size:14px;font-weight:650}
+.infra-compare{margin:20px 0 10px}
+.infra-compare h3{margin:0}
+#infra-rank,#infra-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#infra-rank button,#infra-related button{color:var(--ink);background:white;border:1px solid var(--line);font-size:14px;line-height:1.4;text-align:left}
+#infra-rank button{display:flex;justify-content:space-between;flex-wrap:wrap;padding:9px 11px;gap:3px;font-weight:600}
+#infra-rank button span{font-variant-numeric:tabular-nums;font-weight:450;overflow-wrap:anywhere}
+#infra-rank button[aria-pressed=true]{background:#12394a;color:white}
+#infra-related{grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0}
+#infra-related button{color:#29585c;background:#e8f1ec}
+#infra-related b{display:block;font-size:17px;margin-top:3px;overflow-wrap:anywhere}
+#iraq-map :is(#infra-fields,#infra-rank,#infra-related,#infra-options,#infra-groups) button:hover{background:#f9debf;color:#803414}
+@media(max-width:940px){
+    .infra-panels{grid-template-columns:1fr 1fr}
+    #infra-rank,#infra-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #infra-groups button{font-size:14px}
+}
+@media(max-width:740px){
+    .infra-panels{grid-template-columns:1fr}
+    #infra-map{max-height:335px}
+    .infra-keyline{font-size:11px}
+    #infra-groups button{font-size:13px;padding-inline:3px;min-height:38px}
+    #infra-fields{gap:4px}
+    #infra-fields button,#infra-fields .infra-shortcuts button{font-size:13px;min-height:34px;padding:5px 8px}
+    #infra-rank button,#infra-related button{font-size:13px;padding:8px}
+    #infra-legend{font-size:12px}
+}
+@media(max-width:465px){
+    #infra-groups{grid-template-columns:1fr 1fr}
+    .infra-shortcuts{gap:2px}
+    .infra-panels>div{padding:15px}
+    #infra-rank button{flex-direction:column}
+    #infra-related b{font-size:14px}
+}
+#infra-works{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+#infra-works button{min-height:35px;padding:5px 10px;color:var(--ink);border:1px solid var(--line);background:white}
+#infra-works button[aria-pressed=true]{color:white;background:var(--river)}
+#infra-works button:hover{background:#f9debf;color:var(--ink)}
+#infra-work-show{white-space:normal;max-width:100%;font-size:14px}
+#infra-sectors{margin:15px 0;padding:14px;min-width:0}
+#infra-sectors small{display:block;margin-top:12px}
+#infra-sectors p{margin:10px 0}
+#infra-lines td:nth-child(-n+2){text-align:left}
+#infra-history[hidden]{display:none}
